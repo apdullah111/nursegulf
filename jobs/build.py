@@ -309,8 +309,7 @@ def emit(rows):
         for r in js:
             r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{abs(hash(r['url']))%1000000}"
         c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector')} for r in js]}
-        n=NOTES.get(code) or (WAFNOTE if code in LOWNOTE else None)
-        if n and (not js or code in LOWNOTE): c['note']=n
+        pass
         countries.append(c)
     doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
     open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
