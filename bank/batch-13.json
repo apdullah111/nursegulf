@@ -136,8 +136,8 @@
    "explanation_correct": "The occluded artery is starving brain tissue right now, so restoring and protecting perfusion outranks the consequences of immobility.",
    "explanations_wrong": [
     "Weakness is a consequence of the perfusion problem and is addressed once perfusion is protected.",
-    "Skin breakdown develops over days, not in the first hours.",
-    "Anxiety matters but does not threaten brain tissue."
+    "Skin breakdown develops over days rather than in the first hours of this presentation.",
+    "Anxiety matters but does not threaten brain tissue the way the airway and perfusion do."
    ],
    "key_point": "In acute stroke the priority is cerebral perfusion.",
    "case_id": "nclex-case-006",
@@ -165,7 +165,7 @@
    "explanations_wrong": [
     "Frequent neurological checks are required during and after the infusion.",
     "Frequent blood pressure checks are required during and after the infusion.",
-    "Repeat imaging on deterioration is the correct response."
+    "Repeat imaging on deterioration is the correct response, so it is not the order to question."
    ],
    "key_point": "No aspirin or heparin for 24 hours after alteplase.",
    "case_id": "nclex-case-006",
@@ -191,9 +191,9 @@
    ],
    "explanation_correct": "A sudden severe headache with vomiting during thrombolysis suggests intracranial haemorrhage, so the infusion stops and the team is called for urgent imaging.",
    "explanations_wrong": [
-    "Continuing the infusion can enlarge a bleed.",
-    "An antiemetic treats the symptom and delays the diagnosis.",
-    "Positioning alone does not address a possible haemorrhage."
+    "Slowing the infusion and continuing can enlarge a bleed during alteplase.",
+    "An antiemetic treats the symptom and delays the diagnosis of a possible haemorrhage.",
+    "Lowering the head of the bed does not address a possible intracranial haemorrhage."
    ],
    "key_point": "Headache and vomiting during alteplase: stop and report.",
    "case_id": "nclex-case-006",
@@ -220,7 +220,7 @@
    "explanation_correct": "Returning strength in the affected limb is a direct sign of improved cerebral function.",
    "explanations_wrong": [
     "A blood pressure of 150/88 is acceptable but does not show neurological recovery.",
-    "Being afebrile only shows she has no infection.",
+    "Being afebrile only shows she has no infection; it does not show the treatment is working.",
     "A glucose of 140 mg/dL shows glycaemic control, not neurological recovery."
    ],
    "key_point": "Stroke recovery is measured by neurological function, not vital signs.",
@@ -251,9 +251,9 @@
    ],
    "explanation_correct": "This is autonomic dysreflexia, and sitting upright with removal of the trigger such as a distended bladder lowers the pressure while help is summoned.",
    "explanations_wrong": [
-    "Analgesia does not remove the trigger.",
-    "Lying flat raises the pressure further.",
-    "Waiting risks a seizure or stroke."
+    "An analgesic does not remove the trigger, which in autonomic dysreflexia is usually a full bladder or bowel.",
+    "Laying the patient flat raises the blood pressure further in autonomic dysreflexia.",
+    "A cool cloth and waiting risks a seizure or stroke while the pressure stays dangerously high."
    ],
    "key_point": "Autonomic dysreflexia: sit up, find the trigger.",
    "id": "nclex-0258"
@@ -278,8 +278,8 @@
    "explanation_correct": "Absent breath sounds with tracheal shift after central line insertion indicates tension pneumothorax, which needs oxygen and urgent decompression.",
    "explanations_wrong": [
     "Positioning does not relieve the pressure in the pleural space.",
-    "A nebuliser does not treat a collapsed lung under tension.",
-    "Observation allows cardiovascular collapse."
+    "A nebuliser does not treat the collapsed lung under tension.",
+    "Documenting and continuing to monitor allows cardiovascular collapse from the tension pneumothorax."
    ],
    "key_point": "Central line plus absent breath sounds and shift: tension pneumothorax.",
    "id": "nclex-0259"
@@ -303,8 +303,8 @@
    ],
    "explanation_correct": "Crush injury releases myoglobin and potassium, and generous fluids with monitoring limit acute kidney injury.",
    "explanations_wrong": [
-    "Restricting fluid allows pigment to obstruct the tubules.",
-    "A potassium-sparing diuretic raises the potassium further.",
+    "Fluid restriction allows the pigment to obstruct the renal tubules after a crush injury.",
+    "A potassium-sparing diuretic raises the potassium further in crush injury.",
     "Daily urine checks are far too infrequent in rhabdomyolysis."
    ],
    "key_point": "Crush injury: fluids to flush myoglobin, watch potassium.",
@@ -329,9 +329,9 @@
    ],
    "explanation_correct": "A potassium of 5.9 mEq/L risks arrhythmia under anaesthesia and is reported before surgery proceeds.",
    "explanations_wrong": [
-    "Proceeding risks a dangerous arrhythmia.",
-    "A supplement would raise the potassium further.",
-    "Repeating after surgery delays a needed intervention."
+    "Sending him to theatre with a potassium of 5.9 mEq/L risks a dangerous arrhythmia.",
+    "A potassium supplement would raise the level of 5.9 mEq/L further.",
+    "Repeating the test after surgery delays an intervention the potassium needs now."
    ],
    "key_point": "High potassium before surgery: report, do not proceed.",
    "id": "nclex-0261"
@@ -355,9 +355,9 @@
    ],
    "explanation_correct": "Shock with a firm but tender groin after femoral access suggests retroperitoneal bleeding, which is concealed and needs urgent escalation.",
    "explanations_wrong": [
-    "A delayed reassessment allows further blood loss.",
-    "Warm compresses do not address concealed bleeding.",
-    "Ambulation is unsafe in shock."
+    "A fluid bolus and delayed reassessment allows further blood loss at the catheter site.",
+    "Warm compresses do not address the concealed bleeding causing the shock.",
+    "Helping the patient walk to the bathroom is unsafe when the observations suggest shock from bleeding at the catheter site."
    ],
    "key_point": "Shock after femoral access: think retroperitoneal bleed.",
    "id": "nclex-0262"
@@ -382,7 +382,7 @@
    ],
    "explanation_correct": "Opioid-induced respiratory depression is treated by stopping the drug and giving naloxone while oxygen and ventilation are supported. Respiratory rate and depth with the sedation score track recovery, and aspiration and hypoxic cardiac arrest are the complications to anticipate.",
    "explanations_wrong": [
-    "A further opioid dose deepens the respiratory depression.",
+    "Another dose of the opioid deepens the respiratory depression he is showing.",
     "Four-hourly blood pressure monitoring is far too infrequent for a patient this unwell.",
     "Hypercalcaemia is not the complication that follows opioid-induced hypoventilation."
    ],
@@ -448,9 +448,9 @@
    ],
    "explanation_correct": "1.2 g is 0.6 of the 2 g in the vial, and 0.6 x 5 mL gives 3 mL.",
    "explanations_wrong": [
-    "1.5 mL would deliver only 600 mg.",
-    "6 mL would deliver 2.4 g, twice the ordered dose.",
-    "2.4 mL would deliver 960 mg, short of the order."
+    "1.5 mL would deliver only 600 mg, well short of the ordered 1.2 g.",
+    "6 mL would deliver 2.4 g of the drug, twice the 1.2 g that was ordered.",
+    "2.4 mL would deliver only 960 mg, which is short of the ordered 1.2 g."
    ],
    "key_point": "Dose over stock times volume, after matching the units.",
    "id": "nclex-0264"
@@ -501,8 +501,8 @@
    "explanation_correct": "Flushing during a rapid vancomycin infusion is an infusion-rate reaction, and slowing the rate relieves it without abandoning a needed antibiotic.",
    "explanations_wrong": [
     "Permanent discontinuation is not required for a rate reaction.",
-    "Speeding up the infusion worsens the reaction.",
-    "Continuing at the same rate keeps provoking the reaction."
+    "Increasing the rate to finish the dose worsens the vancomycin reaction.",
+    "An antihistamine and continuing at the same rate keeps provoking the reaction."
    ],
    "key_point": "Vancomycin flushing: slow the rate.",
    "id": "nclex-0266"
@@ -526,8 +526,8 @@
    ],
    "explanation_correct": "An INR of 5.2 without bleeding calls for withholding the dose and reporting so the prescriber can adjust therapy.",
    "explanations_wrong": [
-    "Giving the dose increases bleeding risk further.",
-    "An extra dose would raise the INR even higher.",
+    "Giving the warfarin dose as charted increases the bleeding risk at an INR of 5.2.",
+    "An extra warfarin dose would raise the INR of 5.2 even higher.",
     "Diet changes are not an emergency treatment for a raised INR."
    ],
    "key_point": "High INR without bleeding: hold and report.",
@@ -552,9 +552,9 @@
    ],
    "explanation_correct": "Stopping the infusion limits further tissue injury, and leaving the cannula in place allows the drug to be aspirated as prescribed.",
    "explanations_wrong": [
-    "Flushing pushes more vesicant into the tissue.",
+    "Flushing the line briskly pushes more vesicant into the tissue.",
     "Removing the cannula before aspiration loses the route out for the drug.",
-    "Continuing the infusion worsens the extravasation."
+    "Slowing the infusion and continuing worsens the extravasation."
    ],
    "key_point": "Extravasation: stop, keep the line, aspirate.",
    "id": "nclex-0268"
@@ -578,9 +578,9 @@
    ],
    "explanation_correct": "Undiluted or rapid potassium can cause fatal arrhythmia, so it is diluted and infused at a controlled rate.",
    "explanations_wrong": [
-    "Intravenous push of potassium chloride is never acceptable.",
-    "A rapid push can cause cardiac arrest.",
-    "Potassium must not be added to blood products."
+    "Giving potassium chloride undiluted by slow intravenous push is never acceptable.",
+    "A rapid push of intravenous potassium chloride can cause cardiac arrest and must never be given quickly.",
+    "Potassium must never be added to a blood transfusion because it causes haemolysis."
    ],
    "key_point": "Potassium chloride: dilute, infuse, never push.",
    "id": "nclex-0269"
@@ -604,8 +604,8 @@
    ],
    "explanation_correct": "Hypokalaemia with cramps needs reporting and replacement, because low potassium predisposes to arrhythmia.",
    "explanations_wrong": [
-    "Continuing the diuretic lowers the potassium further.",
-    "Sodium intake does not correct potassium loss.",
+    "The next furosemide dose lowers the potassium of 2.9 mEq/L further.",
+    "A high-sodium diet does not correct the potassium loss from furosemide.",
     "Cramps are a sign of the electrolyte problem, not a harmless complaint."
    ],
    "key_point": "Loop diuretics: watch potassium.",
@@ -626,9 +626,9 @@
    "correct_index": 0,
    "explanation_correct": "A first dose of a new intravenous antibiotic needs the registered nurse's assessment and monitoring, while hygiene for a stable patient and routine repositioning are within assistant scope.",
    "explanations_wrong": [
-    "Marking the first antibiotic dose as delegable would hand over assessment and monitoring of a new drug to unlicensed staff.",
-    "Marking a shower for a stable patient as nurse-only wastes the nurse's assessment time on a task the assistant can safely do.",
-    "Marking routine repositioning as nurse-only takes the nurse away from clinical assessment for a task the assistant can do."
+    "The first dose of a new intravenous antibiotic needs the registered nurse, so delegating it would hand assessment and monitoring of a new drug to unlicensed staff.",
+    "Assisting a stable patient with a shower is within assistant scope, so marking it nurse-only wastes the nurse's assessment time on a task the assistant can do.",
+    "Repositioning an immobile patient every two hours is within assistant scope, so marking it nurse-only takes the nurse away from clinical assessment."
    ],
    "key_point": "Delegate routine care; keep assessment, teaching and first doses.",
    "interaction": {
@@ -699,9 +699,9 @@
    ],
    "explanation_correct": "The nurse confirms understanding, voluntariness and identity, while the surgeon is responsible for explaining risks and benefits.",
    "explanations_wrong": [
-    "Explaining risks and benefits is the surgeon's duty.",
-    "The decision belongs to the patient and the surgeon.",
-    "A witness signature cannot replace the surgeon's role."
+    "Explaining the risks and benefits of surgery is the surgeon's duty, not the nurse's.",
+    "The decision to proceed belongs to the patient with the surgeon, not the nurse.",
+    "A witness signature cannot replace the surgeon's role in consent."
    ],
    "key_point": "Nurse verifies understanding; surgeon explains the procedure.",
    "id": "nclex-0273"
@@ -725,9 +725,9 @@
    ],
    "explanation_correct": "A competent adult may refuse treatment, and the nurse's role is to confirm understanding, document the decision and continue other care.",
    "explanations_wrong": [
-    "Giving treatment against a competent refusal is battery.",
-    "The family cannot overrule a competent adult.",
-    "Threatening abandonment is coercive and unethical."
+    "Giving the transfusion against a competent refusal is battery.",
+    "The family cannot overrule a competent adult who has refused the transfusion.",
+    "Telling the patient that refusal means no further care is coercive and unethical."
    ],
    "key_point": "Competent refusal is respected and documented.",
    "id": "nclex-0274"
@@ -752,8 +752,8 @@
    "explanation_correct": "The patient's own preference governs disclosure, so the nurse asks him what information he wants and honours that.",
    "explanations_wrong": [
     "A promise to withhold information may violate the patient's right to know.",
-    "Disclosure must follow the patient's wishes, not be forced.",
-    "Documenting without acting leaves the patient uninformed."
+    "Disclosure must follow the patient's wishes, not be forced by the daughter.",
+    "Documenting the daughter's request without acting leaves the patient uninformed."
    ],
    "key_point": "Ask the patient what he wants to know.",
    "id": "nclex-0275"
@@ -777,9 +777,9 @@
    ],
    "explanation_correct": "Any identifiable patient detail shared publicly breaches confidentiality, and the post must come down and be reported.",
    "explanations_wrong": [
-    "Asking for details spreads the breach further.",
-    "Sharing the post multiplies the disclosure.",
-    "A description can identify a patient even without a name."
+    "Commenting on the post to ask for details spreads the breach further.",
+    "Sharing the post with other staff multiplies the disclosure.",
+    "A description can identify a patient even when no name is used."
    ],
    "key_point": "Patient details never go on social media.",
    "id": "nclex-0276"
@@ -803,7 +803,7 @@
    ],
    "explanation_correct": "Incident reports support system review and prevention, and they do not replace the clinical record.",
    "explanations_wrong": [
-    "The report is not a disciplinary tool.",
+    "An incident report is not a disciplinary tool and is not used to punish the staff member involved.",
     "Clinical documentation in the record still has to be complete.",
     "The report is an internal quality document, not insurance evidence."
    ],
@@ -829,9 +829,9 @@
    ],
    "explanation_correct": "The nurse is accountable for practising within her competence and should raise the gap with the charge nurse for a safe assignment.",
    "explanations_wrong": [
-    "Accepting unsafe work puts patients at risk.",
-    "Informal cover leaves accountability unclear.",
-    "Refusing the whole shift is a disproportionate response."
+    "Accepting the assignment to avoid conflict puts patients at risk.",
+    "Asking a colleague to cover her patients informally leaves accountability unclear.",
+    "Refusing to work the whole shift is a disproportionate response to the assignment."
    ],
    "key_point": "Unsafe assignment: speak up and ask for a safe one.",
    "id": "nclex-0278"
@@ -855,9 +855,9 @@
    ],
    "explanation_correct": "Social work arranges home support, transport and community resources, which are the identified needs.",
    "explanations_wrong": [
-    "Physiotherapy addresses mobility, not meals and transport.",
-    "A meal plan does not provide food or help at home.",
-    "Emotional support does not meet practical needs."
+    "Physiotherapy addresses mobility, not meals and transport at home.",
+    "A dietitian's meal plan does not provide food or help at home.",
+    "Chaplaincy offers emotional support but does not meet his practical needs."
    ],
    "key_point": "Practical home needs: social work.",
    "id": "nclex-0279"
@@ -882,8 +882,8 @@
    "explanation_correct": "A low bed, an accessible call bell and frequent checks address the risk without restraint or injury.",
    "explanations_wrong": [
     "Four raised side rails are a restraint and increase injury risk.",
-    "Restraint increases agitation and injury.",
-    "A dark room increases disorientation."
+    "Restraining the patient to the chair increases agitation and the risk of injury.",
+    "Leaving the room dark increases disorientation and the risk of falling in an older patient with confusion."
    ],
    "key_point": "Falls: low bed, call bell, frequent checks.",
    "id": "nclex-0280"
@@ -908,8 +908,8 @@
    "explanation_correct": "Suction and oxygen support the airway after a seizure, whereas nothing is placed in the mouth during one.",
    "explanations_wrong": [
     "Objects in the mouth can break teeth and obstruct the airway.",
-    "Restraints during a seizure cause injury.",
-    "A padded tongue depressor is not placed in the mouth."
+    "Soft restraints during a seizure cause injury and must not be used.",
+    "A padded tongue depressor is not placed in the mouth during a seizure."
    ],
    "key_point": "Seizure precautions: suction, oxygen, safe space.",
    "id": "nclex-0281"
@@ -933,8 +933,8 @@
    ],
    "explanation_correct": "Oxygen supports combustion, so flames and petroleum products are kept away.",
    "explanations_wrong": [
-    "Changing the flow rate without an order is unsafe.",
-    "Tubing under bedding can kink and trap heat.",
+    "Increasing the flow rate without an order is unsafe self-adjustment of oxygen.",
+    "Keeping the tubing under the bedding can kink it and trap heat.",
     "Alcohol rub is flammable and must not be used near an oxygen source."
    ],
    "key_point": "Oxygen: no flames, no petroleum.",
@@ -959,9 +959,9 @@
    ],
    "explanation_correct": "Reconciliation catches omissions, duplications and interactions between home medicines and new orders.",
    "explanations_wrong": [
-    "It has nothing to do with stock control.",
-    "It adds to, rather than replaces, the prescriber's history.",
-    "Cost is not the clinical purpose."
+    "Medication reconciliation has nothing to do with reducing pharmacy stock.",
+    "Reconciliation adds to the prescriber's history rather than replacing it.",
+    "Cost is not the clinical purpose of medication reconciliation; the aim is to prevent error and duplication."
    ],
    "key_point": "Reconcile every medicine at every transition.",
    "id": "nclex-0283"
@@ -985,9 +985,9 @@
    ],
    "explanation_correct": "Cytotoxic spills need personal protective equipment and the designated spill kit to contain exposure.",
    "explanations_wrong": [
-    "Paper towels do not contain a hazardous drug safely.",
-    "Housekeeping is not trained for cytotoxic spills.",
-    "Water alone spreads the contamination."
+    "Paper towels do not contain a cytotoxic drug safely after a spill.",
+    "Housekeeping is not trained for cytotoxic spills and must not be left to clear it.",
+    "Rinsing with water alone spreads the cytotoxic contamination rather than removing it safely."
    ],
    "key_point": "Cytotoxic spill: protect yourself, use the kit.",
    "id": "nclex-0284"
@@ -1011,9 +1011,9 @@
    ],
    "explanation_correct": "Circulation, skin and breathing are checked frequently because restraints can impair perfusion and compromise the airway.",
    "explanations_wrong": [
-    "Weight and fluid balance are not restraint checks.",
-    "Blood glucose is unrelated to restraint safety.",
-    "Urine specific gravity does not assess restraint safety."
+    "Weight and fluid balance are not part of the checks for a patient in restraints.",
+    "Blood glucose is unrelated to the safety checks for soft wrist restraints.",
+    "Urine specific gravity does not assess the safety of soft wrist restraints."
    ],
    "key_point": "Restraints: check circulation, skin and breathing often.",
    "id": "nclex-0285"
@@ -1038,8 +1038,8 @@
    "explanation_correct": "Tuberculosis spreads by airborne particles, so a negative pressure room and an N95 respirator are required.",
    "explanations_wrong": [
     "A surgical mask does not filter airborne particles for the wearer.",
-    "Contact precautions alone do not address airborne spread.",
-    "Standard precautions are insufficient for tuberculosis."
+    "Contact precautions with a gown do not address the airborne spread of tuberculosis.",
+    "Standard precautions with no respirator are insufficient for suspected tuberculosis."
    ],
    "key_point": "Tuberculosis: negative pressure room and N95.",
    "id": "nclex-0286"
@@ -1064,8 +1064,8 @@
    "explanation_correct": "Alcohol withdrawal with autonomic overactivity is treated with benzodiazepines, and thiamine is given to prevent Wernicke encephalopathy.",
    "explanations_wrong": [
     "An antipsychotic alone does not control withdrawal or seizure risk.",
-    "Caffeine worsens tremor and anxiety.",
-    "Restraints increase agitation and risk."
+    "Caffeine worsens the tremor and anxiety of alcohol withdrawal.",
+    "Restraints increase agitation and the risk of injury in a patient in alcohol withdrawal."
    ],
    "key_point": "Alcohol withdrawal: benzodiazepine plus thiamine.",
    "id": "nclex-0287"
@@ -1089,9 +1089,9 @@
    ],
    "explanation_correct": "Delirium develops acutely with fluctuating attention, whereas dementia declines gradually with attention usually preserved until late.",
    "explanations_wrong": [
-    "A gradual multi-year decline describes dementia.",
-    "Stable memory loss with preserved attention fits dementia.",
-    "Family history is a risk factor, not a distinguishing sign."
+    "A gradual decline over several years describes dementia rather than delirium.",
+    "Stable memory loss with attention preserved is the dementia pattern, so it does not point to delirium.",
+    "A family history of dementia is a risk factor, not a sign that separates delirium from dementia."
    ],
    "key_point": "Acute and fluctuating: delirium, look for the cause.",
    "id": "nclex-0288"
@@ -1115,9 +1115,9 @@
    ],
    "explanation_correct": "Reducing stimulation with calm, clear limits protects the patient and others while the acute phase is managed.",
    "explanations_wrong": [
-    "Engaging increases stimulation.",
-    "Moving other patients does not address the behaviour.",
-    "Restricting fluids is unsafe and unrelated."
+    "Joining the conversation increases stimulation and reinforces the escalating behaviour.",
+    "Asking the other patients to move does not address the behaviour he is showing.",
+    "Restricting all fluids until he settles is unsafe and unrelated to the behaviour."
    ],
    "key_point": "Mania: low stimulation and firm, calm limits.",
    "id": "nclex-0289"
@@ -1142,8 +1142,8 @@
    "explanation_correct": "Severe malnutrition with hypokalaemia risks fatal arrhythmia and refeeding syndrome, which take priority over the psychological work.",
    "explanations_wrong": [
     "Motivation is addressed once the patient is medically stable.",
-    "Menu choice is a practical issue, not the priority.",
-    "Body image work comes after medical stabilisation."
+    "Difficulty choosing foods from a menu is a practical issue, not the priority here.",
+    "Body image work comes after the medical stabilisation of a potassium of 2.4 mEq/L."
    ],
    "key_point": "Anorexia with low potassium: the heart comes first.",
    "id": "nclex-0290"
@@ -1167,9 +1167,9 @@
    ],
    "explanation_correct": "Command hallucinations need direct assessment of the command and immediate safety measures for the patient and others.",
    "explanations_wrong": [
-    "Dismissing the experience does not address the risk.",
-    "Ignoring a threat to another person is unsafe.",
-    "Restraint is not the first step before assessment."
+    "Telling the patient the voices are not real dismisses his experience without addressing the risk.",
+    "Ignoring a threat to another person is unsafe and must be acted on.",
+    "Restraining the patient immediately is not the first step before assessment."
    ],
    "key_point": "Command hallucinations: assess the command and secure safety.",
    "id": "nclex-0291"
@@ -1193,9 +1193,9 @@
    ],
    "explanation_correct": "The 30-degree tilt avoids direct pressure on the sacrum and trochanter while keeping the patient comfortable.",
    "explanations_wrong": [
-    "Supine loading puts pressure straight on the sacrum.",
-    "A full 90-degree position loads the trochanter directly.",
-    "Sitting at 60 degrees increases shear over the sacrum."
+    "A flat supine position puts pressure straight on the sacrum.",
+    "A full 90-degree side-lying position loads the trochanter directly.",
+    "Sitting at 60 degrees increases shear over the sacrum rather than relieving it."
    ],
    "key_point": "Pressure relief: 30-degree tilt, pillows for support.",
    "id": "nclex-0292"
@@ -1219,9 +1219,9 @@
    ],
    "explanation_correct": "Side-lying positioning with suction protects the airway while the mouth is cleaned and inspected.",
    "explanations_wrong": [
-    "A supine position risks aspiration.",
+    "Using a firm toothbrush with the patient supine risks aspiration and injury to the gums.",
     "Lemon and glycerine do not clean the mouth and can harm tissue.",
-    "Oral fluids risk aspiration in an unconscious patient."
+    "Small sips of water risk aspiration in an unconscious patient."
    ],
    "key_point": "Unconscious oral care: side-lying, suction, inspect.",
    "id": "nclex-0293"
@@ -1245,9 +1245,9 @@
    ],
    "explanation_correct": "Clustering care and cutting noise and light supports the patient's own sleep without medication.",
    "explanations_wrong": [
-    "Sedation is not a routine measure.",
-    "Television adds light and noise.",
-    "Hourly waking fragments sleep."
+    "Giving a sedative to every patient at bedtime is not a routine measure and carries its own risks.",
+    "Keeping the television on adds light and noise that fragment sleep.",
+    "Waking the patient hourly to check on safety fragments sleep and defeats the purpose."
    ],
    "key_point": "Sleep: cluster care, quiet and dark.",
    "id": "nclex-0294"
@@ -1271,9 +1271,9 @@
    ],
    "explanation_correct": "Fluids, fibre and mobility address the cause of hospital constipation before laxatives are needed.",
    "explanations_wrong": [
-    "Nightly laxatives without assessment cause dependence.",
-    "Fluid restriction worsens constipation.",
-    "Immobility slows the bowel further."
+    "A laxative every night without assessment causes dependence and does not treat the cause.",
+    "Restricting fluids worsens constipation by hardening the stool further.",
+    "Avoiding all activity slows the bowel further and worsens the constipation."
    ],
    "key_point": "Constipation: fluids, fibre, movement.",
    "id": "nclex-0295"
@@ -1297,9 +1297,9 @@
    ],
    "explanation_correct": "Reduced sensation means the patient cannot feel a burn developing, so an alternative warmth source is safer.",
    "explanations_wrong": [
-    "Even the lowest setting can burn insensate skin.",
-    "Overnight use without sensation risks a serious burn.",
-    "Two hours is long enough for a burn to develop."
+    "Even the lowest setting can burn skin with diabetic neuropathy and no sensation.",
+    "Wrapping the pad in a towel and leaving it on overnight risks a serious burn.",
+    "Two hours is long enough for a burn to develop on insensate skin."
    ],
    "key_point": "Neuropathy: no heat applications, sensation is lost.",
    "id": "nclex-0296"
@@ -1323,9 +1323,9 @@
    ],
    "explanation_correct": "Average-risk screening begins at 45, because incidence rises from that age and early detection improves outcomes.",
    "explanations_wrong": [
-    "Waiting until 60 misses years of preventable disease.",
-    "Screening is for people without symptoms.",
-    "Men and women both need screening."
+    "Screening starts at 60 for everyone is wrong; it begins earlier for average-risk adults.",
+    "Screening is for people without symptoms, not only when symptoms appear.",
+    "Screening is recommended for both men and women, so saying it is not for men is wrong."
    ],
    "key_point": "Colorectal screening: start at 45 for average risk.",
    "id": "nclex-0297"
@@ -1351,7 +1351,7 @@
    "explanations_wrong": [
     "Older adults carry the highest risk from vaccine-preventable illness.",
     "Tetanus alone leaves influenza and other diseases uncovered.",
-    "Healthy older adults still need protection."
+    "Vaccines are not only for people with a chronic illness; healthy older adults need them too."
    ],
    "key_point": "Older adults: annual influenza plus the recommended schedule.",
    "id": "nclex-0298"
@@ -1376,8 +1376,8 @@
    "explanation_correct": "Folic acid started before conception protects the neural tube, which closes in the first weeks of pregnancy.",
    "explanations_wrong": [
     "Starting at the first visit is often too late for neural tube closure.",
-    "High-dose vitamin A can be teratogenic.",
-    "Dairy avoidance has no protective effect."
+    "A high daily dose of vitamin A can be teratogenic and is not advised when planning a pregnancy.",
+    "Avoiding all dairy has no protective effect against neural tube defects."
    ],
    "key_point": "Folic acid before conception, not after.",
    "id": "nclex-0299"
@@ -1401,9 +1401,9 @@
    ],
    "explanation_correct": "Counselling plus pharmacotherapy gives the highest quit rates, and both together work better than either alone.",
    "explanations_wrong": [
-    "Willpower alone has the lowest success rate.",
-    "Cutting down indefinitely rarely leads to quitting.",
-    "Water pipes carry the same or greater risks."
+    "Willpower alone has the lowest success rate of any smoking cessation method.",
+    "Cutting down to two cigarettes a day rarely leads to quitting.",
+    "Switching to a water pipe carries the same or greater risks than cigarettes."
    ],
    "key_point": "Quitting: counselling plus medication works best.",
    "id": "nclex-0300"
@@ -1427,9 +1427,9 @@
    ],
    "explanation_correct": "Weight-bearing exercise with adequate calcium and vitamin D maintains bone density and reduces falls.",
    "explanations_wrong": [
-    "Bed rest accelerates bone loss.",
-    "Protein alone does not protect bone density.",
-    "Avoiding exercise weakens bone and muscle."
+    "Bed rest accelerates bone loss and increases rather than reduces fracture risk.",
+    "A high-protein diet alone does not protect bone density after the menopause.",
+    "Avoiding all exercise weakens bone and muscle and increases fracture risk."
    ],
    "key_point": "Bone health: weight-bearing exercise, calcium, vitamin D.",
    "id": "nclex-0301"

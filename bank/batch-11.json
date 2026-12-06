@@ -104,7 +104,7 @@
    "explanations_wrong": [
     "A low dose would not explain an INR of 3.4 or this bleeding.",
     "Ibuprofen increases rather than protects against gastrointestinal bleeding.",
-    "A platelet count of 180,000 is within the normal range."
+    "A platelet count of 180,000 is within the normal range and is not dangerously low."
    ],
    "key_point": "Warfarin plus NSAID is a high bleeding-risk combination.",
    "case_id": "nclex-case-005",
@@ -130,9 +130,9 @@
    ],
    "explanation_correct": "Circulatory volume loss is the immediate threat to life, so restoring perfusion comes before pain, fall risk and anxiety.",
    "explanations_wrong": [
-    "Pain matters but is not the immediate threat.",
-    "Fall risk follows circulatory stabilisation.",
-    "Anxiety is addressed once he is stable."
+    "Acute pain matters but is not the immediate threat in a bleeding patient at 92/58 mmHg.",
+    "Fall risk follows circulatory stabilisation in a patient with a pressure of 92/58 mmHg.",
+    "Anxiety is addressed once the patient is haemodynamically stable; it is not the priority during active bleeding."
    ],
    "key_point": "Bleeding: circulation first.",
    "case_id": "nclex-case-005",
@@ -158,7 +158,7 @@
    ],
    "explanation_correct": "An anti-inflammatory drug in active gastrointestinal bleeding further inhibits platelets and irritates the mucosa, so it is inappropriate and the order is clarified.",
    "explanations_wrong": [
-    "Vitamin K reverses the warfarin effect and is appropriate.",
+    "Vitamin K reverses warfarin and is appropriate for the active bleed with a raised INR.",
     "A proton pump inhibitor reduces acid and stabilises clot, and is standard therapy.",
     "Transfusion is indicated with a haemoglobin of 6.8 g/dL and active bleeding."
    ],
@@ -186,9 +186,9 @@
    ],
    "explanation_correct": "Large-bore access with fluid and blood replacement restores circulating volume, which is the immediate priority in haemorrhagic shock.",
    "explanations_wrong": [
-    "Oral potassium is irrelevant and unsafe in this state.",
+    "Oral potassium is irrelevant and unsafe in an actively bleeding, hypotensive patient.",
     "A stool test confirms what is already known and delays treatment.",
-    "Oral fluids cannot restore volume in active bleeding."
+    "Sitting him up and encouraging oral fluids cannot restore the volume lost in active bleeding."
    ],
    "key_point": "Active bleed: two big lines, fluids, blood.",
    "case_id": "nclex-case-005",
@@ -216,7 +216,7 @@
    "explanations_wrong": [
     "Haemoglobin lags behind the clinical response and may stay low while bleeding is controlled.",
     "Persistent delayed capillary refill means perfusion is still poor.",
-    "A rising lactate indicates worsening hypoperfusion."
+    "A rising lactate indicates worsening hypoperfusion, so it does not show improvement."
    ],
    "key_point": "Resuscitation works when urine comes back and the pulse slows.",
    "case_id": "nclex-case-005",
@@ -247,7 +247,7 @@
    ],
    "explanation_correct": "In septic shock, cultures followed at once by antibiotics and weight-based fluids treat the cause. Perfusion is tracked by mean arterial pressure, mental status and urine output, and DIC and ARDS are the complications to anticipate.",
    "explanations_wrong": [
-    "Treating the fever alone delays antibiotics.",
+    "An antipyretic and reassessment delays the antibiotics needed for the urinary source of sepsis.",
     "Six-hourly temperature monitoring is far too infrequent in shock.",
     "Hyperkalaemia can occur but is not the complication this picture predicts."
    ],
@@ -308,9 +308,9 @@
    ],
    "explanation_correct": "Contact precautions for a resistant wound organism include a single room when available and dedicated equipment. A surgical mask is not required for contact transmission.",
    "explanations_wrong": [
-    "A single room is required when available, so marking it not required would leave the organism in a shared bay.",
-    "Dedicated cleaning equipment is required, so marking it not required would spread the organism between bed spaces.",
-    "A mask is not part of contact precautions because spread is by touch, not droplets."
+    "Moving the patient to a single room is required when one is available, so marking it not required would leave the organism in a shared bay.",
+    "A surgical mask for all contact is not required because this organism spreads by touch rather than by droplets.",
+    "Using dedicated cleaning equipment for the bed space is required, so marking it not required would spread the organism between bed spaces."
    ],
    "key_point": "Resistant wound organism: single room, dedicated equipment.",
    "interaction": {
@@ -349,11 +349,11 @@
     "2",
     "4"
    ],
-   "explanation_correct": "750 mg is 0.75 g, and 0.75 x 4 mL gives 3 mL.",
+   "explanation_correct": "750 mg is 0.75 g, which is three quarters of the 1 g in the vial, and three quarters of 4 mL is 3 mL.",
    "explanations_wrong": [
-    "1.5 mL would deliver 375 mg.",
-    "2 mL would deliver 500 mg.",
-    "4 mL would deliver the whole 1 g."
+    "1.5 mL would deliver 375 mg, only half of the 750 mg that was ordered.",
+    "2 mL would deliver 500 mg, which is short of the ordered 750 mg.",
+    "4 mL would deliver the whole 1 g, which is 250 mg more than was ordered."
    ],
    "key_point": "Convert units first, then use dose over stock times volume.",
    "correct_index": 0,
@@ -377,9 +377,9 @@
    ],
    "explanation_correct": "An upright position lowers the diaphragm, improves lung expansion and reduces the work of breathing in a breathless patient.",
    "explanations_wrong": [
-    "Lying flat worsens breathlessness.",
+    "Lying flat on the back worsens breathlessness because it reduces lung expansion and venous return.",
     "Prone positioning is used in specific critical care situations, not as the first step here.",
-    "Trendelenburg worsens breathing."
+    "Trendelenburg position worsens breathing by pushing abdominal contents up against the diaphragm."
    ],
    "key_point": "Breathless: sit them up.",
    "correct_index": 0,
@@ -403,9 +403,9 @@
    ],
    "explanation_correct": "Precautions begin on suspicion for a potentially transmissible bowel organism, with the specimen confirming the diagnosis.",
    "explanations_wrong": [
-    "Waiting for the culture exposes other patients.",
-    "Droplet precautions do not address faecal-oral spread.",
-    "The day room would spread the organism."
+    "Waiting for the culture before starting precautions exposes other patients to C. difficile.",
+    "Droplet precautions do not address the faecal-oral spread of C. difficile.",
+    "Placing the patient in the day room would spread a resistant bowel organism to other patients."
    ],
    "key_point": "Start precautions on suspicion.",
    "correct_index": 0,
@@ -429,9 +429,9 @@
    ],
    "explanation_correct": "Assistive personnel can record a measured value, but interpretation, decisions about insulin and teaching belong to the licensed nurse.",
    "explanations_wrong": [
-    "Interpreting a value requires clinical judgement.",
-    "Insulin decisions require a licensed nurse.",
-    "Teaching requires a registered nurse."
+    "Interpreting whether a blood glucose is normal requires clinical judgement and cannot be delegated.",
+    "Deciding whether to give a dose of insulin requires a licensed nurse.",
+    "Teaching a patient to use a glucose meter requires a registered nurse and cannot be delegated."
    ],
    "key_point": "Measurements can be delegated; interpretation cannot.",
    "correct_index": 0,
@@ -455,9 +455,9 @@
    ],
    "explanation_correct": "A patient just back from theatre with hypotension needs immediate assessment for bleeding and hypovolaemia.",
    "explanations_wrong": [
-    "A shower can wait.",
-    "A dressing change due later is not urgent.",
-    "A letter request is administrative."
+    "A request for a shower can wait until the patient with the deteriorating observation has been assessed.",
+    "A dressing change due later is not urgent compared with the patient who needs assessment.",
+    "A letter for work is administrative and does not take priority over a clinical assessment."
    ],
    "key_point": "Fresh post-op hypotension is the priority.",
    "correct_index": 0,
@@ -481,9 +481,9 @@
    ],
    "explanation_correct": "A patient with capacity can leave, and the nurse's role is to ensure informed understanding, address concerns and document the discussion.",
    "explanations_wrong": [
-    "Detaining a patient with capacity is unlawful.",
-    "Restraint is not permissible in this situation.",
-    "A patient with capacity does not need permission to leave."
+    "Locking the unit doors to keep a patient with capacity in is unlawful.",
+    "Asking security to restrain a patient with capacity is not permissible in this situation.",
+    "A patient with capacity does not need permission to leave hospital."
    ],
    "key_point": "Capacity means he may leave: explore, inform, document.",
    "correct_index": 0,
@@ -507,9 +507,9 @@
    ],
    "explanation_correct": "Objective documentation records the time, the patient's own report, the measure and the action taken.",
    "explanations_wrong": [
-    "Miserable and complaining are judgements.",
-    "Probably states a diagnosis the nurse cannot make.",
-    "Seemed is vague and gives no measure."
+    "Describing the patient as miserable and complaining is a judgement, not objective documentation.",
+    "Writing that he probably has a clot states a diagnosis the nurse cannot make.",
+    "The word seemed is vague and gives no measurable description of the patient's condition."
    ],
    "key_point": "Time, report, measure, action, no judgement.",
    "correct_index": 0,
@@ -533,9 +533,9 @@
    ],
    "explanation_correct": "These are signs of fluid overload, so the infusion is slowed or stopped, the patient is sat up and the provider is informed.",
    "explanations_wrong": [
-    "More fluid worsens pulmonary oedema.",
-    "Lying flat worsens breathlessness.",
-    "Another bolus is dangerous in overload."
+    "Increasing the rate worsens the pulmonary oedema this patient is showing signs of.",
+    "Laying the patient flat worsens breathlessness and increases venous return to the overloaded heart.",
+    "Another bolus would add more fluid to a patient who is already fluid overloaded."
    ],
    "key_point": "Fluid overload: stop the infusion, sit up, report.",
    "correct_index": 0,
@@ -559,9 +559,9 @@
    ],
    "explanation_correct": "Fasting patients need adjusted insulin, often a reduced basal dose with glucose monitoring, to avoid hypoglycaemia during surgery.",
    "explanations_wrong": [
-    "The usual dose with no intake risks hypoglycaemia.",
-    "No insulin at all risks hyperglycaemia.",
-    "Extra insulin risks hypoglycaemia."
+    "The usual full dose with no food intake risks hypoglycaemia before surgery.",
+    "Giving no insulin at all during fasting risks marked hyperglycaemia and ketosis.",
+    "An extra dose to cover the fasting period risks hypoglycaemia while the patient is not eating."
    ],
    "key_point": "Fasting surgery: adjust insulin and monitor glucose.",
    "correct_index": 0,
@@ -585,9 +585,9 @@
    ],
    "explanation_correct": "The trough is drawn just before the next dose, when the drug is at its lowest, and the peak is drawn after the infusion finishes.",
    "explanations_wrong": [
-    "Thirty minutes after the dose is closer to the peak.",
-    "Two hours after the dose is past the peak for most drugs.",
-    "Timing matters, so any convenient time is wrong."
+    "Thirty minutes after the dose is closer to the peak for most antibiotics than the alternatives.",
+    "Two hours after the dose is past the peak for most drugs, so it is not the peak level.",
+    "Timing matters for peak and trough levels, so any convenient time is wrong."
    ],
    "key_point": "Trough before the dose, peak after it.",
    "correct_index": 0,
@@ -611,9 +611,9 @@
    ],
    "explanation_correct": "An opioid combined with a sedative increases the risk of over-sedation and respiratory depression, so both are monitored after each dose.",
    "explanations_wrong": [
-    "Urine colour is unrelated to this risk.",
-    "Glucose is not the main risk.",
-    "Pupils alone do not detect respiratory depression."
+    "Urine colour is unrelated to the respiratory depression risk of an opioid combined with a sedative.",
+    "Blood glucose is not the main risk when an opioid is combined with a sedative.",
+    "Pupil size alone does not detect the respiratory depression this combination can cause."
    ],
    "key_point": "Opioid plus sedative: watch sedation and breathing.",
    "correct_index": 0,
@@ -638,7 +638,7 @@
    "explanation_correct": "Shallow breathing from pain leads to alveolar collapse and infection, which is why analgesia and lung expansion are priorities.",
    "explanations_wrong": [
     "Urinary infection relates to catheterisation, not breathing.",
-    "Dehiscence relates to wound healing and strain.",
+    "A wound dehiscence relates to healing and strain, not to urinary retention.",
     "Clot risk relates to immobility rather than breathing alone."
    ],
    "key_point": "Poor lung expansion after surgery leads to atelectasis.",
@@ -664,8 +664,8 @@
    "explanation_correct": "Persistent sleep disturbance and loss of interest months after a bereavement can indicate depression, which is treatable and should be screened for.",
    "explanations_wrong": [
     "Grief has no fixed timeline, so this judgement is unhelpful.",
-    "Simple reassurance does not address treatable symptoms.",
-    "Telling him to stop talking suppresses grief."
+    "Reassuring him that time will fix it does not address the symptoms he is describing.",
+    "Advising him to stop talking about his wife suppresses his grief."
    ],
    "key_point": "Grief plus persistent symptoms: screen for depression.",
    "correct_index": 0,
@@ -689,9 +689,9 @@
    ],
    "explanation_correct": "Weight loss, regular activity and reducing sugary drinks substantially reduce the risk of progression to type 2 diabetes.",
    "explanations_wrong": [
-    "Skipping meals does not improve long-term risk.",
-    "Supplement-only diets are not sustainable or recommended.",
-    "Carbohydrates are part of a balanced diet."
+    "Skipping breakfast does not reduce the long-term risk of type 2 diabetes.",
+    "Replacing meals with supplements is not sustainable or recommended for diabetes prevention.",
+    "Avoiding all carbohydrates permanently is not part of a balanced diet."
    ],
    "key_point": "Prevent type 2 diabetes: weight, activity, fewer sugary drinks.",
    "correct_index": 0,
@@ -715,9 +715,9 @@
    ],
    "explanation_correct": "Hygiene assistance for a stable patient is a routine task, while assessment, diet decisions and teaching require licensed judgement.",
    "explanations_wrong": [
-    "Wound assessment requires a licensed nurse.",
-    "Diet decisions follow swallowing and clinical assessment.",
-    "Teaching requires a registered nurse."
+    "Assessing a surgical wound requires a licensed nurse, not the new assistant.",
+    "Deciding whether a patient can eat follows a swallowing and clinical assessment by the nurse.",
+    "Teaching a patient about a new medicine requires a registered nurse and cannot be delegated."
    ],
    "key_point": "Routine hygiene can be delegated; assessment cannot.",
    "correct_index": 0,
@@ -742,8 +742,8 @@
    "explanation_correct": "Direct, respectful discussion focused on the patient's goals resolves most professional disagreements quickly.",
    "explanations_wrong": [
     "Escalating first avoids a conversation that could settle it.",
-    "Two conflicting plans confuse care and risk harm.",
-    "Asking the patient to arbitrate is inappropriate."
+    "Each nurse following her own plan for the patient confuses care and risks harm.",
+    "Asking the patient to choose between two clinical plans is inappropriate."
    ],
    "key_point": "Disagree directly, focus on the patient.",
    "correct_index": 0,
@@ -767,9 +767,9 @@
    ],
    "explanation_correct": "Confidentiality belongs to the patient, and his clear instruction is respected and documented.",
    "explanations_wrong": [
-    "Disclosure against his wish breaches confidentiality.",
-    "Hinting is still a disclosure.",
-    "A covert disclosure is dishonest and breaches his rights."
+    "Telling the family because they need to know breaches the confidentiality he asked for.",
+    "Asking the family to guess the diagnosis is still a disclosure of the information the patient asked to keep private.",
+    "Telling the family and asking them to keep it quiet is a covert disclosure and breaches his rights."
    ],
    "key_point": "The patient decides who is told.",
    "correct_index": 0,
@@ -793,9 +793,9 @@
    ],
    "explanation_correct": "A patient who cannot ask still feels pain, so behavioural assessment guides prescribed analgesia.",
    "explanations_wrong": [
-    "Waiting means untreated pain.",
-    "Giving the maximum without assessment is unsafe.",
-    "Withholding because he cannot ask is neglectful."
+    "Waiting for a drowsy patient to ask for analgesia means the pain goes untreated.",
+    "Giving the maximum dose without assessment is unsafe in a drowsy patient.",
+    "Withholding analgesia because he cannot ask for it is neglectful."
    ],
    "key_point": "Non-verbal patients still get assessed and treated for pain.",
    "correct_index": 0,
@@ -819,9 +819,9 @@
    ],
    "explanation_correct": "Handover must transfer the clinical picture, recent changes, pending results and specific concerns so the next nurse can act safely.",
    "explanations_wrong": [
-    "Full social history is not essential at every handover.",
-    "Personal opinions are not clinical information.",
-    "A task list alone omits the clinical picture."
+    "The full social history is not essential information at every handover.",
+    "The nurse's personal opinion of the patient is not clinical information for handover.",
+    "A list of tasks the nurse did not complete omits the clinical picture."
    ],
    "key_point": "Hand over condition, changes, pending results, what to watch.",
    "correct_index": 0,
@@ -845,9 +845,9 @@
    ],
    "explanation_correct": "Standard precautions apply to all patients and centre on hand hygiene, gloves when contact with body fluids is likely, and safe handling of sharps.",
    "explanations_wrong": [
-    "An N95 is for airborne precautions.",
-    "Gown and gloves are not needed for a conversation.",
-    "Single rooms are for transmission-based precautions."
+    "An N95 respirator belongs to airborne precautions, not to standard precautions for every patient.",
+    "A gown and gloves are not needed for every conversation with a patient.",
+    "Single rooms are for transmission-based precautions, not standard precautions for every patient."
    ],
    "key_point": "Standard precautions: clean hands, gloves for fluids, sharps safety.",
    "correct_index": 0,
@@ -871,9 +871,9 @@
    ],
    "explanation_correct": "Pertussis spreads by respiratory droplets, so a surgical mask within close range and a single room are used until the patient has been treated for the recommended period.",
    "explanations_wrong": [
-    "Airborne precautions are not required for pertussis.",
-    "Contact precautions do not address droplet spread.",
-    "Standard precautions alone are insufficient."
+    "Airborne precautions with an N95 are not required for pertussis, which spreads by droplets.",
+    "Contact precautions do not address the droplet spread of pertussis.",
+    "Standard precautions alone are insufficient for suspected pertussis."
    ],
    "key_point": "Pertussis: droplet precautions.",
    "correct_index": 0,
@@ -897,9 +897,9 @@
    ],
    "explanation_correct": "A torn sterile pack is considered contaminated because the barrier has failed, regardless of the size of the tear.",
    "explanations_wrong": [
-    "The barrier is broken, so the contents are not sterile.",
-    "Tape does not restore sterility.",
-    "Contamination is not limited to the area near the tear."
+    "The barrier is broken, so the contents are no longer sterile and cannot be used.",
+    "Taping over a tear does not restore the sterility of the pack, so it cannot be used.",
+    "Contamination is not limited to the area near the tear, so the whole pack is unsterile."
    ],
    "key_point": "Damaged sterile packaging is discarded.",
    "correct_index": 0,
@@ -923,9 +923,9 @@
    ],
    "explanation_correct": "A needle is disposed of immediately into a sharps container taken to the point of use, protecting everyone from injury.",
    "explanations_wrong": [
-    "Two-handed recapping causes needlestick injuries.",
-    "Housekeeping staff must not handle sharps.",
-    "Carrying an exposed needle risks injury."
+    "Recapping with two hands causes needlestick injuries and must not be done.",
+    "Housekeeping staff must not handle sharps; the nurse disposes of it herself.",
+    "Carrying an exposed needle to the bin risks a needlestick injury."
    ],
    "key_point": "Take the sharps bin to the needle, never the needle to the bin.",
    "correct_index": 0,
@@ -949,9 +949,9 @@
    ],
    "explanation_correct": "High-touch surfaces and shared equipment carry organisms, so terminal cleaning targets them, along with linen and waste.",
    "explanations_wrong": [
-    "Linen alone leaves contaminated surfaces.",
-    "Air exchange does not clean surfaces.",
-    "Invisible contamination still transmits infection."
+    "Changing the bed linen only leaves the contaminated surfaces in the room.",
+    "Opening a window and leaving the room does not clean the surfaces that transmit organisms.",
+    "Cleaning only visible dirt leaves invisible contamination that still transmits infection."
    ],
    "key_point": "Terminal clean: high-touch surfaces and equipment.",
    "correct_index": 0,
@@ -976,8 +976,8 @@
    "explanation_correct": "Older adults often show confusion or tachypnoea rather than fever when infected, so these signs are reported and assessed.",
    "explanations_wrong": [
     "A normal temperature does not exclude infection in older adults.",
-    "Waiting for fever delays treatment.",
-    "A laxative does not address possible pneumonia."
+    "Waiting for a higher temperature in an older patient delays treatment, because fever is often blunted.",
+    "A laxative does not address the possible pneumonia behind his temperature and confusion."
    ],
    "key_point": "Older adults: confusion and tachypnoea can replace fever.",
    "correct_index": 0,
@@ -1001,9 +1001,9 @@
    ],
    "explanation_correct": "A seizure beyond five minutes is status epilepticus and needs airway support and a benzodiazepine to stop it.",
    "explanations_wrong": [
-    "Waiting allows the seizure to become harder to stop.",
-    "Restraint causes injury.",
-    "Oral medication cannot be given safely during a seizure."
+    "Waiting for the seizure to stop on its own allows it to become harder to stop.",
+    "Holding the patient's limbs during a seizure causes injury such as fractures.",
+    "Oral medication cannot be given safely to a patient who is still seizing."
    ],
    "key_point": "Over five minutes: status epilepticus, treat now.",
    "correct_index": 0,
@@ -1027,9 +1027,9 @@
    ],
    "explanation_correct": "Fever, severe tachycardia and agitation in hyperthyroidism suggest thyroid storm, which needs urgent treatment.",
    "explanations_wrong": [
-    "Sedation alone does not treat a storm.",
-    "Warming raises the temperature further.",
-    "Delaying risks dysrhythmia and heart failure."
+    "Sedation alone does not treat a thyroid storm and masks the deterioration.",
+    "Warm blankets raise the temperature further in a patient who is already hyperthermic.",
+    "Reassessing in two hours delays treatment and risks dysrhythmia and heart failure."
    ],
    "key_point": "Thyroid storm: cool, beta block, escalate.",
    "correct_index": 0,
@@ -1053,9 +1053,9 @@
    ],
    "explanation_correct": "Anaemia with black stools suggests chronic gastrointestinal blood loss, which needs assessment and investigation.",
    "explanations_wrong": [
-    "Iron alone does not address ongoing bleeding.",
-    "Dismissing the finding delays diagnosis.",
-    "Vigorous exercise is unsafe with symptomatic anaemia."
+    "Iron tablets alone do not address the ongoing bleeding behind a haemoglobin of 7.0 g/dL.",
+    "Reassuring that anaemia is common dismisses the finding and delays diagnosis.",
+    "Vigorous exercise is unsafe in a patient who is symptomatic from anaemia."
    ],
    "key_point": "Anaemia plus black stools: investigate bleeding.",
    "correct_index": 0,
@@ -1105,9 +1105,9 @@
    ],
    "explanation_correct": "Consistent daily dosing maintains protection, and unusual bleeding or bruising is reported promptly.",
    "explanations_wrong": [
-    "It is taken daily regardless of symptoms.",
-    "Dental procedures need a plan from the prescriber.",
-    "Doubling a missed dose increases bleeding risk."
+    "A direct oral anticoagulant is taken daily regardless of how he feels.",
+    "Stopping it before dental work without a plan from the prescriber risks clotting.",
+    "Doubling the dose after a missed one increases the bleeding risk."
    ],
    "key_point": "Anticoagulant: same time daily, report bleeding.",
    "correct_index": 0,
@@ -1131,9 +1131,9 @@
    ],
    "explanation_correct": "Awake and able to swallow means oral carbohydrate is safe, followed by a recheck and a longer-acting snack.",
    "explanations_wrong": [
-    "Insulin would lower the glucose further.",
+    "Giving his usual insulin dose would lower the glucose of 42 mg/dL further.",
     "Oral hypoglycaemics are not used to treat acute hypoglycaemia.",
-    "Waiting risks neuroglycopenia."
+    "Waiting thirty minutes with a glucose of 42 mg/dL risks neuroglycopenia and seizure."
    ],
    "key_point": "Hypoglycaemia with a safe swallow: 15 to 20 g carbohydrate, recheck.",
    "correct_index": 0,
@@ -1157,9 +1157,9 @@
    ],
    "explanation_correct": "Rash with wheeze suggests an allergic reaction progressing to anaphylaxis, so the drug is stopped and the airway assessed immediately.",
    "explanations_wrong": [
-    "Continuing exposes the patient further.",
+    "Slowing the infusion and continuing still exposes the patient to the drug causing the reaction.",
     "An oral antihistamine is too slow in a possible anaphylaxis.",
-    "Continuing after a reaction is dangerous."
+    "Documenting the reaction and continuing the antibiotic after a rash and wheeze is dangerous."
    ],
    "key_point": "Possible anaphylaxis: stop the drug, assess the airway.",
    "correct_index": 0,
@@ -1183,9 +1183,9 @@
    ],
    "explanation_correct": "Illness increases corticosteroid requirement, and patients on long-term steroids may need stress dosing to prevent adrenal crisis.",
    "explanations_wrong": [
-    "Stopping risks adrenal crisis.",
-    "Reducing the dose risks insufficiency during stress.",
-    "Waiting for hypotension is too late."
+    "Stopping long-term steroid abruptly during an infection can precipitate an adrenal crisis.",
+    "Halving the steroid dose because of the infection risks insufficiency during stress.",
+    "Giving the steroid only when the blood pressure falls waits until the patient is already in crisis."
    ],
    "key_point": "Long-term steroids plus illness: expect stress dosing.",
    "correct_index": 0,
@@ -1209,9 +1209,9 @@
    ],
    "explanation_correct": "Low mood with social withdrawal and worthlessness warrants direct screening for suicidal thinking and prompt reporting.",
    "explanations_wrong": [
-    "Social advice does not assess risk.",
-    "Normalising the symptoms dismisses them.",
-    "Changing the subject closes the conversation."
+    "Advising a patient to socialise more does not assess his risk or address the hopelessness he described.",
+    "Reassuring him that everyone feels like that dismisses what he has described.",
+    "Changing the subject to something else closes the conversation about his hopelessness."
    ],
    "key_point": "Low mood: ask about self-harm directly.",
    "correct_index": 0,
@@ -1235,9 +1235,9 @@
    ],
    "explanation_correct": "Calm presence and coached slow breathing reduce hyperventilation and restore carbon dioxide levels.",
    "explanations_wrong": [
-    "Dismissing the attack increases distress.",
-    "High-flow oxygen does not treat hyperventilation.",
-    "Leaving her alone prolongs the attack."
+    "Telling her to stop overreacting dismisses the panic attack and increases her distress.",
+    "High-flow oxygen does not treat the hyperventilation of a panic attack.",
+    "Leaving a patient alone during a panic attack prolongs the hyperventilation and increases fear."
    ],
    "key_point": "Panic: stay, calm voice, slow breathing.",
    "correct_index": 0,
@@ -1261,9 +1261,9 @@
    ],
    "explanation_correct": "Withdrawal needs protocolised medication and monitoring for seizures and delirium, in a calm environment.",
    "explanations_wrong": [
-    "Restraint increases agitation and injury.",
-    "Stimulants worsen withdrawal.",
-    "Isolation risks unrecognised deterioration."
+    "Restraining him until he settles increases the agitation and the risk of injury.",
+    "Stimulants worsen withdrawal symptoms and increase the risk of seizure and arrhythmia.",
+    "Leaving him alone in a dark room risks unrecognised deterioration in withdrawal."
    ],
    "key_point": "Withdrawal: treat and monitor for seizures.",
    "correct_index": 0,
@@ -1287,9 +1287,9 @@
    ],
    "explanation_correct": "Stopping, explaining simply and proceeding calmly reduces fear and resistance, which is the basis of dementia care.",
    "explanations_wrong": [
-    "Rushing increases agitation.",
-    "Sedation is not the first response.",
-    "Holding him still increases distress."
+    "Rushing personal care increases agitation and distress in a patient with dementia.",
+    "Sedation is not the first response to agitation during care; changing the approach comes first.",
+    "Holding the patient still increases distress and the risk of injury to both patient and staff."
    ],
    "key_point": "Agitation in dementia: stop, explain, go slowly.",
    "correct_index": 0,
@@ -1313,9 +1313,9 @@
    ],
    "explanation_correct": "Gentle cleansing with a pH-balanced product and patting dry protect the skin barrier and prevent breakdown.",
    "explanations_wrong": [
-    "Vigorous rubbing damages the skin.",
-    "Damp skin macerates and breaks down.",
-    "Powder can cake and irritate."
+    "Soap and vigorous rubbing damage the skin barrier and worsen excoriation.",
+    "Leaving the skin damp allows maceration, which breaks the skin down further.",
+    "A thick layer of powder cakes in the skin folds and irritates the area."
    ],
    "key_point": "Incontinence care: gentle, pH-balanced, pat dry.",
    "correct_index": 0,
@@ -1339,9 +1339,9 @@
    ],
    "explanation_correct": "Assessment before mobilisation and assistance during it prevent orthostatic hypotension and falls after bed rest.",
    "explanations_wrong": [
-    "Unassisted walking risks a fall.",
-    "Sitting without assessment does not test tolerance safely.",
-    "Running is unsafe after bed rest."
+    "Asking a patient to walk to the bathroom alone after bed rest risks a fall from weakness.",
+    "Sitting him up for an hour and then letting him walk does not test his tolerance safely.",
+    "Encouraging running after bed rest is unsafe and can cause collapse or injury."
    ],
    "key_point": "Mobilise gradually with assessment and help.",
    "correct_index": 0,
@@ -1365,9 +1365,9 @@
    ],
    "explanation_correct": "Small frequent appealing meals with choice improve intake during recovery and support healing.",
    "explanations_wrong": [
-    "Large meals are off-putting when appetite is poor.",
-    "Supplements alone do not replace food.",
-    "Fluid restriction at meals is not the main issue."
+    "Insisting he finish three large meals is off-putting when his appetite is already poor.",
+    "Supplements alone do not replace food and do not provide the full range of nutrients needed for healing.",
+    "Restricting fluids during meals is not the main issue when his appetite is poor."
    ],
    "key_point": "Poor appetite: small frequent high-protein meals.",
    "correct_index": 0,
@@ -1391,9 +1391,9 @@
    ],
    "explanation_correct": "Moderate activity is beneficial in an uncomplicated pregnancy, while high-risk and contact sports are avoided.",
    "explanations_wrong": [
-    "Complete inactivity is not required.",
-    "High-intensity training is not advised without assessment.",
-    "Contact sports carry a risk of abdominal injury."
+    "Stopping all exercise in an uncomplicated pregnancy is unnecessary and reduces fitness.",
+    "Starting high-intensity training without assessment is not advised in early pregnancy.",
+    "Contact sports carry a risk of abdominal injury and are not safe at 8 weeks."
    ],
    "key_point": "Pregnancy: moderate activity is good.",
    "correct_index": 0,
@@ -1417,9 +1417,9 @@
    ],
    "explanation_correct": "Solids are introduced at around six months alongside milk, with no added salt or sugar.",
    "explanations_wrong": [
-    "Two months is far too early.",
-    "Cow's milk is not the main drink before 12 months.",
-    "Salt is harmful to infant kidneys."
+    "Starting solids at two months is far too early and does not help a baby sleep through the night.",
+    "Cow's milk is not the main drink before 12 months and displaces iron-rich foods.",
+    "Adding salt is harmful to an infant's immature kidneys and is not advised."
    ],
    "key_point": "Solids from about six months, no salt.",
    "correct_index": 0,
@@ -1443,9 +1443,9 @@
    ],
    "explanation_correct": "Thirst sensation declines with age, so planned regular drinks prevent dehydration.",
    "explanations_wrong": [
-    "Thirst is unreliable in older adults.",
-    "Restricting fluids increases risk.",
-    "Diuretics require a prescription and increase losses."
+    "Thirst is an unreliable guide in older adults, whose thirst sensation is blunted.",
+    "Restricting fluids to prevent night waking increases the risk of dehydration.",
+    "A diuretic daily without a prescription increases fluid losses in an older adult."
    ],
    "key_point": "Older adults: drink on schedule, not on thirst.",
    "correct_index": 0,

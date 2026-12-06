@@ -131,8 +131,8 @@
    "explanation_correct": "He is hypovolaemic from osmotic diuresis and vomiting, and perfusion must be restored before insulin can act safely and effectively.",
    "explanations_wrong": [
     "Infection is a possible trigger but is not the immediate threat shown by these signs.",
-    "Nutrition is addressed after the acute metabolic crisis.",
-    "Fall risk matters but follows circulatory stabilisation."
+    "Imbalanced nutrition is addressed after the acute metabolic crisis of ketoacidosis has been treated.",
+    "Fall risk matters but follows circulatory stabilisation in a patient with a pressure of 98/60 mmHg."
    ],
    "key_point": "DKA with hypotension: volume first.",
    "case_id": "nclex-case-002",
@@ -159,7 +159,7 @@
    "explanation_correct": "Potassium is not added while the level is above about 5.0 to 5.5 mEq/L or before urine output is established, because of the risk of hyperkalaemia and dysrhythmia. The order is clarified first.",
    "explanations_wrong": [
     "A saline bolus is the correct first step in hypovolaemic DKA.",
-    "A weight-based insulin infusion is standard therapy.",
+    "A weight-based insulin infusion at 0.1 units/kg/hour is standard therapy, so it is not the order to question.",
     "Hourly glucose monitoring is required during an insulin infusion."
    ],
    "key_point": "No potassium in DKA until the level falls and urine output is adequate.",
@@ -186,7 +186,7 @@
    ],
    "explanation_correct": "Volume resuscitation comes before insulin in hypovolaemic ketoacidosis, because insulin moves glucose and water into cells and can deepen the hypotension if the circulation is not restored first.",
    "explanations_wrong": [
-    "Insulin is started after the initial fluid resuscitation.",
+    "Insulin is started after the initial fluid resuscitation, so it is not the first action at a pressure of 98/60 mmHg.",
     "Potassium is given only when the level and urine output allow it.",
     "Long-acting insulin is part of the transition out of the infusion, not the first step."
    ],
@@ -308,9 +308,9 @@
    ],
    "explanation_correct": "MRSA is spread by contact, so gown and gloves for room entry and dedicated equipment are required. An N95 respirator is for airborne precautions and is not needed here.",
    "explanations_wrong": [
-    "Gown and gloves are required, so marking this as not required would breach contact precautions.",
-    "Dedicated equipment is required, so marking it as not required would allow the organism to travel on shared items.",
-    "An N95 respirator protects against airborne droplet nuclei, which is not how MRSA spreads."
+    "Gown and gloves for every room entry are required for contact precautions, so marking them not required would breach the precautions entirely.",
+    "A fitted N95 respirator is not required for routine care because MRSA spreads by contact rather than by airborne droplet nuclei.",
+    "Dedicated equipment such as a stethoscope kept in the room is required, so marking it not required would let the organism travel on shared items."
    ],
    "key_point": "MRSA: contact precautions with dedicated equipment, no N95 needed.",
    "interaction": {
@@ -381,9 +381,9 @@
    ],
    "explanation_correct": "Repositioning about every two hours, or sooner according to the skin and the support surface, relieves pressure before tissue damage occurs.",
    "explanations_wrong": [
-    "Four hours allows prolonged pressure over bony prominences.",
-    "Eight hours is far too long for a high-risk patient.",
-    "Twelve hours would almost certainly cause tissue damage."
+    "Four hours allows prolonged pressure over the bony prominences of a high-risk patient.",
+    "Eight hours is far too long between turns for a patient at high risk of pressure injury.",
+    "Twelve hours without repositioning would almost certainly cause tissue damage."
    ],
    "key_point": "High-risk patients: turn about every two hours.",
    "correct_index": 0,
@@ -433,9 +433,9 @@
    ],
    "explanation_correct": "Recording intake and output is a routine, measurable task with a predictable outcome, so it can be delegated with clear instructions and reporting expectations.",
    "explanations_wrong": [
-    "Interpreting a saturation requires licensed judgement.",
+    "Deciding whether an oxygen saturation is acceptable needs licensed judgement and cannot be delegated.",
     "Teaching needs a registered nurse's assessment and evaluation.",
-    "New chest pain requires registered nurse assessment."
+    "Assessing a patient with new chest pain requires a registered nurse and cannot be delegated."
    ],
    "key_point": "Delegate measurement tasks, not interpretation, teaching or assessment.",
    "correct_index": 0,
@@ -485,8 +485,8 @@
    ],
    "explanation_correct": "New confusion with tachycardia suggests hypoxia, infection, hypoglycaemia or another acute process and takes priority over comfort and administrative needs.",
    "explanations_wrong": [
-    "A sleeping tablet is a comfort request.",
-    "Discharge paperwork is administrative and can wait.",
+    "A request for a sleeping tablet is a comfort need and does not take priority over a deteriorating patient.",
+    "A patient waiting for discharge paperwork is administrative and can wait behind the others.",
     "Scheduled analgesia is important but not immediately life threatening."
    ],
    "key_point": "New confusion plus tachycardia is the priority.",
@@ -511,9 +511,9 @@
    ],
    "explanation_correct": "Routine dressing changes on stable wounds are within practical nurse scope, with the registered nurse accountable for assessment and care planning.",
    "explanations_wrong": [
-    "The initial assessment belongs to the registered nurse.",
+    "The initial assessment of a new admission belongs to the registered nurse, not the practical nurse.",
     "Deciding to withhold a prescribed drug requires registered nurse judgement and usually a provider order.",
-    "Care planning is a registered nurse responsibility."
+    "Developing the plan of care is a registered nurse responsibility, not the practical nurse's."
    ],
    "key_point": "Practical nurse: routine care within a stable plan.",
    "correct_index": 0,
@@ -537,9 +537,9 @@
    ],
    "explanation_correct": "High-alert medications carry a high risk of harm, so an independent double check of the drug, dose and pump settings is the standard safeguard.",
    "explanations_wrong": [
-    "The patient is not a substitute for an independent check.",
+    "The patient is not a substitute for an independent second check of a high-alert medicine.",
     "The label is one source but does not replace verification against the order.",
-    "Checking afterwards cannot prevent the error."
+    "Giving the dose and checking the chart afterwards cannot prevent a high-alert medication error."
    ],
    "key_point": "High-alert drugs: independent double check before giving.",
    "correct_index": 0,
@@ -563,7 +563,7 @@
    ],
    "explanation_correct": "Severe hyponatraemia with neurologic symptoms is a medical emergency requiring airway protection, urgent review and controlled correction.",
    "explanations_wrong": [
-    "Free water worsens the hyponatraemia.",
+    "Free water by mouth would lower the sodium further and worsen the cerebral oedema behind the seizure.",
     "Waiting four hours risks further seizures and cerebral oedema.",
     "Documentation alone leaves a life-threatening abnormality untreated."
    ],
@@ -589,9 +589,9 @@
    ],
    "explanation_correct": "Naming the feeling and inviting the patient to explain shows you heard him and opens the conversation without defensiveness.",
    "explanations_wrong": [
-    "Deflecting the anger dismisses the concern.",
+    "Telling the patient there is no need to be angry deflects the concern he is raising.",
     "Leaving without exploring the concern confirms his complaint.",
-    "Comparing him to other patients is dismissive."
+    "Comparing him with other patients is dismissive and does not address his complaint."
    ],
    "key_point": "Name the feeling, then invite the concern.",
    "correct_index": 0,
@@ -616,8 +616,8 @@
    "explanation_correct": "Acknowledging the fear and giving a concrete coping strategy reduces anxiety and gives the patient some control.",
    "explanations_wrong": [
     "Reassurance about the surgeon does not address his specific fear.",
-    "Isolation increases anxiety before surgery.",
-    "Sedation is not the first response to situational anxiety."
+    "Leaving him alone to calm down increases his anxiety before surgery rather than easing it.",
+    "A sedative before trying any other measure is not the first response to situational anxiety."
    ],
    "key_point": "Explore the fear, then give a coping tool.",
    "correct_index": 0,
@@ -642,8 +642,8 @@
    "explanation_correct": "Dry mucous membranes, a furrowed tongue and reduced urine output with concentrated urine support dehydration, especially because skin turgor is less reliable in older adults.",
    "explanations_wrong": [
     "Warm flushed skin suggests fever or vasodilation, not dehydration.",
-    "Bounding pulses suggest fluid overload.",
-    "Dehydration reduces urine output."
+    "Bounding pulses point to fluid overload, which is the opposite of the dehydration being assessed.",
+    "Dehydration concentrates urine and reduces output, so an increase would not support the assessment."
    ],
    "key_point": "In older adults, mouth and urine signs beat skin turgor.",
    "correct_index": 0,
@@ -667,9 +667,9 @@
    ],
    "explanation_correct": "A nurse who is new to the unit needs stable patients with predictable needs while building familiarity with the environment.",
    "explanations_wrong": [
-    "A desaturating tracheostomy needs airway expertise.",
-    "An active bleed needs rapid judgement.",
-    "New seizures need experienced assessment and monitoring."
+    "A desaturating patient with a new tracheostomy needs airway expertise, so this assignment should go to the experienced nurse.",
+    "An active gastrointestinal bleed needs rapid judgement and frequent reassessment, so it does not suit the least experienced nurse.",
+    "New-onset seizures need experienced assessment and monitoring, so this patient should go to the experienced nurse."
    ],
    "key_point": "New staff get stable, predictable patients.",
    "correct_index": 0,
@@ -694,8 +694,8 @@
    "explanation_correct": "A patient with capacity can refuse any care, including hygiene. The nurse documents the refusal and offers again later.",
    "explanations_wrong": [
     "Forcing hygiene over a refusal violates the patient's rights.",
-    "Refusing a bath is not misconduct.",
-    "Involving the family to override him disregards his choice."
+    "Declining a bath is a legitimate choice and not misconduct that should be reported to the manager.",
+    "Asking the family to persuade him disregards the choice of a patient who is competent to make it."
    ],
    "key_point": "Refusal of hygiene is a right: document and offer later.",
    "correct_index": 0,
@@ -719,9 +719,9 @@
    ],
    "explanation_correct": "A late entry is acceptable when it is clearly labelled with the time it is written and the time the event occurred, keeping the record honest.",
    "explanations_wrong": [
-    "Backdating a note is falsification.",
-    "An undocumented assessment is treated as not done.",
-    "Another nurse cannot sign for care she did not provide."
+    "Writing a note as though it was recorded at 10:00 is falsification of the clinical record.",
+    "Leaving the record blank and mentioning it verbally means the assessment is treated as not done.",
+    "Another nurse cannot sign for care she did not provide or witness."
    ],
    "key_point": "Late entries are fine if clearly marked; backdating is not.",
    "correct_index": 0,
@@ -747,7 +747,7 @@
    "explanations_wrong": [
     "Accepting the explanation leaves a possible safeguarding issue unreported.",
     "Confronting the family risks the patient's safety and compromises any investigation.",
-    "Waiting for the patient to raise it may never happen."
+    "Waiting for the patient to raise the bruises again may never happen and leaves her unsafe."
    ],
    "key_point": "Suspicious injuries: document and report through the policy.",
    "correct_index": 0,
@@ -771,8 +771,8 @@
    ],
    "explanation_correct": "A structured escalation gives the provider the information needed to act quickly and ends with a specific request.",
    "explanations_wrong": [
-    "A long narrative delays the key facts.",
-    "Vague information slows the response.",
+    "A long narrative from the beginning buries the key facts and delays the provider's response.",
+    "Saying only that the patient looks unwell gives the provider nothing to act on and slows the response.",
     "A message may not be read in time in a deteriorating patient."
    ],
    "key_point": "Escalate with status, background, assessment, recommendation.",
@@ -797,9 +797,9 @@
    ],
    "explanation_correct": "Urine is a body fluid, so gloves are worn and hand hygiene follows, as part of standard precautions for every patient.",
    "explanations_wrong": [
-    "A gown and mask are not required for this task.",
-    "An N95 is for airborne precautions.",
-    "Gloves are needed regardless of the volume."
+    "A gown and a mask are not required to empty a urinary drainage bag; gloves are.",
+    "An N95 respirator is for airborne precautions, not for emptying a urinary drainage bag.",
+    "Gloves are needed to empty a drainage bag regardless of how full it is."
    ],
    "key_point": "Body fluids: gloves, then hand hygiene.",
    "correct_index": 0,
@@ -824,8 +824,8 @@
    "explanation_correct": "Influenza spreads by respiratory droplets, so a surgical mask, a private room and droplet precautions are used, with standard precautions throughout.",
    "explanations_wrong": [
     "Airborne precautions are for organisms such as tuberculosis and measles.",
-    "Contact precautions alone do not address droplet spread.",
-    "Standard precautions alone are not enough for influenza."
+    "Contact precautions alone do not address the droplet spread of influenza.",
+    "Standard precautions alone are not enough for suspected influenza, which spreads by droplets."
    ],
    "key_point": "Influenza: droplet precautions with a surgical mask.",
    "correct_index": 0,
@@ -850,8 +850,8 @@
    "explanation_correct": "Pouring with the bottle outside the field and rinsing the lip first prevents contamination, and the cap is never placed on the sterile drape.",
    "explanations_wrong": [
     "Holding the bottle over the field risks contamination from the outside of the bottle.",
-    "The cap is not sterile and would contaminate the drape.",
-    "Touching the rim contaminates the solution."
+    "The bottle cap is not sterile and would contaminate the drape if it were rested there.",
+    "Touching the rim of the bottle contaminates the solution being poured."
    ],
    "key_point": "Pour from outside the field, rinse the lip, keep the cap off the drape.",
    "correct_index": 0,
@@ -875,8 +875,8 @@
    ],
    "explanation_correct": "Shared equipment such as cuffs, stethoscopes and commodes transfers organisms, so cleaning and disinfection between patients is required.",
    "explanations_wrong": [
-    "Once a day leaves contamination between patients.",
-    "Shared uncleaned cuffs spread organisms directly.",
+    "Wiping shared equipment once at the end of the day leaves contamination between patients.",
+    "Using the same blood pressure cuff for all patients without cleaning spreads organisms directly.",
     "Mixing clean and dirty equipment recontaminates the clean items."
    ],
    "key_point": "Clean shared equipment between every patient.",
@@ -903,7 +903,7 @@
    "explanations_wrong": [
     "Shaving with a razor creates micro-abrasions that harbour organisms.",
     "Antibiotics are given before the incision to reach adequate tissue levels.",
-    "Lotions interfere with skin antisepsis."
+    "Lotion on the skin interferes with the antiseptic and can harbour organisms at the incision site."
    ],
    "key_point": "Clip only if needed, just before surgery; never shave the night before.",
    "correct_index": 0,
@@ -928,8 +928,8 @@
    "explanation_correct": "Fever, severe tachycardia and agitation in thyrotoxicosis suggest thyroid storm, which is life threatening and needs urgent cooling, beta blockade and antithyroid therapy.",
    "explanations_wrong": [
     "Sedation alone does not treat a thyroid storm and can mask deterioration.",
-    "Warming increases the temperature further.",
-    "Delaying treatment risks dysrhythmia and heart failure."
+    "Warm blankets for the chills raise the temperature further in a thyroid storm.",
+    "Reassessing after an hour of rest delays treatment of a thyroid storm and risks dysrhythmia and heart failure."
    ],
    "key_point": "Thyroid storm: cool, beta block, antithyroid, escalate now.",
    "correct_index": 0,
@@ -953,9 +953,9 @@
    ],
    "explanation_correct": "Urine output is the most reliable bedside guide to burn resuscitation, with a target of about 0.5 mL/kg/hour in adults.",
    "explanations_wrong": [
-    "Persistent tachycardia suggests under-resuscitation.",
+    "A heart rate above 130/min suggests under-resuscitation in a major burn, not adequate resuscitation.",
     "A rising haematocrit reflects haemoconcentration from fluid loss.",
-    "Restlessness suggests hypoxia or inadequate perfusion."
+    "Increasing restlessness suggests hypoxia or inadequate perfusion, not that resuscitation is adequate."
    ],
    "key_point": "Burns: titrate fluids to urine output of 0.5 mL/kg/hour.",
    "correct_index": 0,
@@ -980,8 +980,8 @@
    "explanation_correct": "Hypotension with bradycardia and warm dry skin after a cervical injury indicates neurogenic shock from loss of sympathetic tone, treated with fluids, vasopressors and sometimes atropine.",
    "explanations_wrong": [
     "Atropine requires an order and does not address the blood pressure alone.",
-    "Blankets do not treat the loss of vascular tone.",
-    "Observation allows the shock to progress."
+    "Warm blankets do not treat the loss of vascular tone causing the pressure of 78/46 mmHg.",
+    "Documenting the vital signs and continuing to monitor allows the neurogenic shock to progress."
    ],
    "key_point": "Cervical injury with low pressure and slow pulse: neurogenic shock.",
    "correct_index": 0,
@@ -1005,9 +1005,9 @@
    ],
    "explanation_correct": "Long-term corticosteroids suppress the adrenal axis, so abrupt withdrawal can cause adrenal crisis; doses are tapered as prescribed.",
    "explanations_wrong": [
-    "Inconsistent dosing worsens control.",
+    "Intermittent dosing of long-term prednisolone worsens control and risks an adrenal crisis.",
     "Dose changes are made by the prescriber, though stress dosing may be prescribed.",
-    "Stopping when symptoms improve risks adrenal insufficiency."
+    "Stopping prednisolone once the symptoms resolve risks adrenal insufficiency after six months of treatment."
    ],
    "key_point": "Never stop long-term steroids suddenly: taper.",
    "correct_index": 0,
@@ -1031,9 +1031,9 @@
    ],
    "explanation_correct": "Aminoglycosides are nephrotoxic and ototoxic, so levels and renal function guide safe dosing.",
    "explanations_wrong": [
-    "Blood counts are not the primary monitoring for gentamicin.",
+    "Haemoglobin and platelet count are not the monitoring required for gentamicin, which is nephrotoxic and ototoxic.",
     "The INR monitors warfarin therapy and is not part of aminoglycoside monitoring.",
-    "Glucose and ketones are not relevant here."
+    "Blood glucose and urine ketones are not relevant to gentamicin therapy."
    ],
    "key_point": "Gentamicin: levels plus creatinine.",
    "correct_index": 0,
@@ -1057,8 +1057,8 @@
    ],
    "explanation_correct": "Contrast can impair renal function and increase the risk of metformin-associated lactic acidosis, so metformin is typically held around the study as prescribed and renal function rechecked.",
    "explanations_wrong": [
-    "Giving it before contrast increases the risk.",
-    "Doubling the dose increases the risk of lactic acidosis.",
+    "Giving metformin before intravenous contrast increases the risk of lactic acidosis rather than reducing it.",
+    "Doubling the metformin dose after the scan increases the risk of lactic acidosis.",
     "Treatment is resumed after renal function is confirmed, not stopped permanently."
    ],
    "key_point": "Metformin plus contrast: hold and recheck renal function.",
@@ -1083,9 +1083,9 @@
    ],
    "explanation_correct": "A daily nitrate-free interval restores responsiveness and prevents tolerance, following the prescribed schedule.",
    "explanations_wrong": [
-    "Two patches increase the risk of hypotension.",
+    "Two nitroglycerin patches increase the risk of hypotension without improving tolerance.",
     "Rotating sites prevents skin irritation but does not prevent tolerance.",
-    "Continuous use leads to tolerance and loss of effect."
+    "Keeping the patch on continuously leads to tolerance and loss of effect."
    ],
    "key_point": "Nitrate patches need a daily patch-free interval.",
    "correct_index": 0,
@@ -1110,7 +1110,7 @@
    "explanation_correct": "Non-selective beta blockers can precipitate bronchospasm in asthma, so the order is clarified and a cardioselective agent may be chosen with monitoring.",
    "explanations_wrong": [
     "Waiting a week to check the peak flow risks a severe attack.",
-    "Unilateral dose changes are not acceptable practice.",
+    "Giving half the dose without telling the provider is not acceptable practice for a prescribed beta blocker.",
     "Cardiac treatment is still needed; the choice of agent is the issue."
    ],
    "key_point": "Asthma plus beta blocker: clarify and choose a cardioselective agent.",
@@ -1135,9 +1135,9 @@
    ],
    "explanation_correct": "Lung expansion through spirometry, movement and pain control prevents alveolar collapse after abdominal surgery.",
    "explanations_wrong": [
-    "Bed rest promotes atelectasis and clots.",
-    "Uncontrolled pain prevents deep breathing and coughing.",
-    "Prevention must be routine, not only when symptoms appear."
+    "Strict bed rest for 48 hours promotes atelectasis and clots rather than preventing them.",
+    "Withholding analgesia so the patient stays alert prevents the deep breathing and coughing that prevent atelectasis.",
+    "Deep breathing only when he feels short of breath is too late; prevention must be routine after surgery."
    ],
    "key_point": "Prevent atelectasis: spirometry, ambulation, analgesia.",
    "correct_index": 0,
@@ -1161,9 +1161,9 @@
    ],
    "explanation_correct": "Cross-reactivity between latex and certain fruits is well recognised, and a latex allergy requires latex-free equipment to prevent anaphylaxis.",
    "explanations_wrong": [
-    "Doubling latex gloves does not prevent exposure.",
+    "Using latex gloves and doubling them does not prevent exposure in a patient with a latex allergy.",
     "A history of reaction is significant regardless of severity.",
-    "Brief contact can still trigger a reaction."
+    "Applying a latex tourniquet even briefly can trigger a reaction in a patient with latex allergy."
    ],
    "key_point": "Latex plus banana cross-reactivity: go latex-free.",
    "correct_index": 0,
@@ -1187,9 +1187,9 @@
    ],
    "explanation_correct": "A low bed, padded rails and suction reduce injury during a seizure, and nothing is forced into the mouth.",
    "explanations_wrong": [
-    "Restraints increase injury during a seizure.",
-    "Objects in the mouth cause dental and airway injury.",
-    "A closed dark room prevents observation."
+    "Restraining the limbs during a seizure increases the risk of injury.",
+    "A tongue blade inserted during a seizure causes dental and airway injury and must not be used.",
+    "Keeping the room dark with the door closed prevents observation during and after a seizure."
    ],
    "key_point": "Seizure precautions: low bed, padding, suction, nothing in the mouth.",
    "correct_index": 0,
@@ -1213,9 +1213,9 @@
    ],
    "explanation_correct": "Physical causes must be excluded first, so the nurse stays, calms and assesses; only then is the anxiety addressed with breathing work and prescribed treatment.",
    "explanations_wrong": [
-    "Dismissing the symptoms risks missing a physical cause.",
-    "Medication before assessment can mask deterioration.",
-    "Security involvement escalates without cause."
+    "Telling him it is only anxiety risks missing a physical cause such as a pulmonary embolism or dysrhythmia.",
+    "A benzodiazepine before assessing can mask the deterioration behind the palpitations and impending doom.",
+    "Restricting him to bed and calling security escalates a situation that needs assessment."
    ],
    "key_point": "Rule out physical causes before treating anxiety.",
    "correct_index": 0,
@@ -1239,9 +1239,9 @@
    ],
    "explanation_correct": "Refeeding syndrome causes a dangerous drop in phosphate, potassium and magnesium with cardiac and neuromuscular effects, and it can be fatal if missed.",
    "explanations_wrong": [
-    "Slow, controlled weight gain is the aim of treatment.",
-    "Involving the patient in choices supports adherence.",
-    "Anxiety before meals is expected."
+    "A gradual weight gain of 0.5 kg per week is the aim of refeeding, not a sign of trouble.",
+    "A request to choose her own meals supports her involvement in treatment and adherence.",
+    "Mild anxiety before meals is expected and does not indicate a refeeding complication."
    ],
    "key_point": "Refeeding: watch phosphate, potassium and magnesium.",
    "correct_index": 0,
@@ -1265,9 +1265,9 @@
    ],
    "explanation_correct": "Redirecting and acknowledging the feeling reduces distress without confrontation, which is the basis of dementia care.",
    "explanations_wrong": [
-    "Blunt reality orientation increases distress.",
+    "Telling him firmly that his dog is dead increases his distress rather than orienting him.",
     "Arguing with a fixed belief escalates agitation and damages trust.",
-    "Locking the door without explanation increases fear."
+    "Locking the unit door without explanation increases his fear and agitation."
    ],
    "key_point": "Dementia: acknowledge the feeling, then redirect.",
    "correct_index": 0,
@@ -1292,7 +1292,7 @@
    "explanation_correct": "Healing needs adequate protein and calories, so protein-rich foods are added at each meal with dietitian input.",
    "explanations_wrong": [
     "Refined carbohydrate alone does not supply the protein needed.",
-    "Fluid restriction impairs perfusion and healing.",
+    "Restricting fluids impairs perfusion and healing of the pressure injury rather than helping it.",
     "Vitamin C supports collagen but cannot replace protein and calories."
    ],
    "key_point": "Wound healing needs protein and calories.",
@@ -1317,9 +1317,9 @@
    ],
    "explanation_correct": "Clustering care and reducing noise and light supports natural sleep without medication.",
    "explanations_wrong": [
-    "Sedatives are not routine and increase fall risk.",
-    "Television light and noise disrupt sleep.",
-    "Hourly waking prevents consolidated sleep."
+    "A sedative for every patient at bedtime is not routine and increases the fall risk.",
+    "Keeping the television on adds light and noise that disrupt a patient's sleep.",
+    "Waking the patient hourly prevents the consolidated sleep he needs."
    ],
    "key_point": "Protect sleep: cluster care, dim lights, reduce noise.",
    "correct_index": 0,
@@ -1343,8 +1343,8 @@
    ],
    "explanation_correct": "A severe headache with visual change can signal pre-eclampsia and needs immediate assessment.",
    "explanations_wrong": [
-    "Occasional backache is common in pregnancy.",
-    "Mild dependent ankle swelling is expected.",
+    "Occasional backache after a long day is common in pregnancy and is not a symptom to report urgently.",
+    "Mild ankle swelling in the evening is expected at 30 weeks and is not a warning sign.",
     "Irregular contractions that settle with rest are practice contractions."
    ],
    "key_point": "Headache with visual change in pregnancy: report now.",
@@ -1369,9 +1369,9 @@
    ],
    "explanation_correct": "Back sleeping on a firm surface without loose bedding reduces the risk of sudden infant death.",
    "explanations_wrong": [
-    "Side sleeping is unstable and increases risk.",
-    "Pillows are a suffocation hazard.",
-    "Bed sharing increases the risk of overlay and suffocation."
+    "Side sleeping with a rolled blanket is unstable for a newborn and increases the risk of rolling onto the face.",
+    "A pillow in a newborn's cot is a suffocation hazard and is not part of safe sleep.",
+    "Bed sharing increases the risk of overlay and suffocation and is not advised for a newborn."
    ],
    "key_point": "Safe sleep: on the back, firm surface, nothing loose.",
    "correct_index": 0,
@@ -1395,9 +1395,9 @@
    ],
    "explanation_correct": "Persistently raised readings on separate occasions meet the definition of hypertension and need assessment, lifestyle intervention and treatment as indicated.",
    "explanations_wrong": [
-    "Two raised readings are not a single chance finding.",
-    "A year is too long to leave untreated hypertension.",
-    "Nurses do not initiate antihypertensive drug therapy."
+    "Two raised readings on separate visits are not a single chance finding, so reassurance is wrong.",
+    "Salt reduction alone with a recheck in a year leaves hypertension of 146/94 mmHg untreated too long.",
+    "Nurses do not start antihypertensive drug therapy; that is the prescriber's decision."
    ],
    "key_point": "Two raised readings equal hypertension: assess and treat.",
    "correct_index": 0,
@@ -1422,8 +1422,8 @@
    "explanation_correct": "Removing trip hazards and adding grab rails address the commonest causes of falls at home.",
    "explanations_wrong": [
     "Dim lighting hides trip hazards and reduces depth perception.",
-    "Loose slippers increase the risk of tripping.",
-    "High shelves encourage climbing and reaching."
+    "Loose slippers increase the risk of tripping at home rather than reducing it.",
+    "Keeping frequently used items on high shelves encourages climbing and reaching, which increases fall risk."
    ],
    "key_point": "Home fall prevention: no loose rugs, grab rails, good light.",
    "correct_index": 0,
