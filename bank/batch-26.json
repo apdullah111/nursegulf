@@ -1,0 +1,618 @@
+{
+ "batch_id": "batch-26",
+ "generated_at": "2026-12-07T00:36:18+02:00",
+ "title": "NurseBank batch 26",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "management_of_care": 6,
+   "pharm": 6,
+   "safety_infection_control": 6
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 18
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-044",
+   "title": "Hip fracture awaiting surgery",
+   "case_stem": "A 78-year-old woman is admitted after falling at home. She has a displaced fracture of the right femoral neck and is scheduled for surgery tomorrow morning. She lives alone, takes apixaban for atrial fibrillation and aspirin for arthritis, and has mild cognitive impairment at baseline.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs on admission",
+     "content": "Temperature 36.6 C | Heart rate 92/min, irregular | Respiratory rate 20/min | Blood pressure 148/82 mmHg | SpO2 95% on room air | Pain 8/10 right hip | Weight 54 kg"
+    },
+    {
+     "type": "lab_results",
+     "title": "Laboratory results",
+     "content": "Haemoglobin 10.8 g/dL | Platelets 190,000/mm3 | INR 1.1 | Creatinine 1.3 mg/dL | Sodium 134 mEq/L | Potassium 4.1 mEq/L | Glucose 142 mg/dL | Group and save done"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "NPO from midnight | Apixaban held before surgery | Enoxaparin as directed by the surgical team | Morphine 2 mg IV every 2 hours as needed | Neurovascular checks every 2 hours | Pressure-relieving mattress | Urinary catheter to be inserted"
+    },
+    {
+     "type": "nurses_notes",
+     "title": "Nurse's note, 1900",
+     "content": "Client drowsy but orientated to place and person. Right leg shortened and externally rotated, pain 8/10. Skin intact over the sacrum with a 2 cm area of blanching redness. Daughter states the client has seemed more forgetful than usual since the fall."
+    }
+   ]
+  },
+  {
+   "case_id": "nclex-case-045",
+   "title": "Digoxin toxicity in heart failure",
+   "case_stem": "A 76-year-old woman with heart failure has been taking digoxin and furosemide for two years. She comes to clinic with two weeks of nausea and poor appetite and says she has been seeing yellow halos around lights. She has had a chest infection and has been eating and drinking less than usual.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs in clinic",
+     "content": "Temperature 36.9 C | Heart rate 46/min, irregular | Respiratory rate 18/min | Blood pressure 132/78 mmHg | SpO2 96% on room air | Weight 0.3 kg above last week"
+    },
+    {
+     "type": "lab_results",
+     "title": "Laboratory results",
+     "content": "Digoxin level 2.8 ng/mL | Potassium 3.1 mEq/L | Creatinine 1.6 mg/dL (baseline 1.2) | Sodium 136 mEq/L | Magnesium 1.5 mg/dL | Haemoglobin 12.2 g/dL"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Hold digoxin | Potassium chloride 40 mEq IV over 4 hours | Continuous cardiac monitoring | Repeat digoxin and potassium levels in 6 hours | Digoxin immune Fab available | Notify provider of any new dysrhythmia"
+    },
+    {
+     "type": "nurses_notes",
+     "title": "Nurse's note, 1015",
+     "content": "Client reports nausea for two weeks, no appetite, and yellow halos around lights for three days. Apical pulse 46/min and irregular. Ankle oedema unchanged from her last visit."
+    }
+   ]
+  },
+  {
+   "case_id": "nclex-case-046",
+   "title": "Suspected central line infection",
+   "case_stem": "A 60-year-old man has a central venous catheter in place for total parenteral nutrition after bowel surgery. On day six he develops a temperature of 39.1 C with rigors and his blood pressure falls. The exit site looks clean and dry.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs",
+     "content": "Temperature 39.1 C | Heart rate 122/min | Respiratory rate 24/min | Blood pressure 96/58 mmHg | SpO2 94% on room air | Chills and rigors observed"
+    },
+    {
+     "type": "lab_results",
+     "title": "Laboratory results",
+     "content": "White blood cells 9,800/mm3 | Lactate 2.9 mmol/L | Creatinine 1.4 mg/dL | Glucose 186 mg/dL | Blood cultures pending, drawn from line and periphery"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Blood cultures from the central line and a peripheral site | Vancomycin IV as ordered | 0.9% sodium chloride 500 mL IV bolus | Repeat lactate in 2 hours | Vital signs every 2 hours | Continue parenteral nutrition"
+    },
+    {
+     "type": "nurses_notes",
+     "title": "Nurse's note, 1420",
+     "content": "Rigors lasted 10 minutes. Skin warm and dry, exit site clean with no drainage. Urine output 20 mL in the past hour. Client reports feeling cold and weak."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "hip_fracture_preparation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 78-year-old woman with a femoral neck fracture is awaiting surgery tomorrow. Which findings require action tonight?",
+   "options": [
+    "A haemoglobin of 10.8 g/dL with a heart rate of 92/min and new confusion",
+    "A sodium of 134 mEq/L",
+    "An irregular pulse at 92/min",
+    "A blood pressure of 148/82 mmHg"
+   ],
+   "explanation_correct": "Anaemia with tachycardia and new confusion in an older adult after a fracture suggests ongoing blood loss and early delirium, both of which need assessment and reporting before surgery. A raised pressure, an irregular but controlled pulse and a mildly low sodium are important but not the urgent cues.",
+   "explanations_wrong": [
+    "A pressure of 148/82 mmHg needs monitoring and treatment but is not the most urgent finding.",
+    "An irregular pulse at 92/min is her known atrial fibrillation and is rate controlled.",
+    "A sodium of 134 mEq/L is only mildly low and does not require urgent action tonight."
+   ],
+   "key_point": "Anaemia plus tachycardia plus new confusion: report before surgery.",
+   "case_id": "nclex-case-044",
+   "cj_step": "recognize cues",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0639"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "hip_fracture_preparation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The client is on apixaban and aspirin and is booked for surgery in the morning. What does the combination of new confusion, anaemia and anticoagulation most likely mean?",
+   "options": [
+    "Anxiety about the operation that will settle after surgery",
+    "Blood loss and a delirium risk that make her a fragile surgical candidate",
+    "A urinary tract infection as the only explanation for the confusion",
+    "Normal ageing that needs no further assessment"
+   ],
+   "explanation_correct": "Anticoagulation plus a fracture with a falling haemoglobin and new confusion points to blood loss with delirium risk, both of which change the surgical plan and need the team's attention. Infection may contribute but is not the only explanation, and dismissing the change as ageing or anxiety misses a treatable cause.",
+   "explanations_wrong": [
+    "Infection may be a contributor, but it does not explain the anaemia and the anticoagulant history.",
+    "New confusion in an older adult is never dismissed as normal ageing; it is a change that needs a cause.",
+    "Anxiety does not explain a haemoglobin of 10.8 g/dL with tachycardia."
+   ],
+   "key_point": "New confusion is a symptom to investigate, not a normal part of ageing.",
+   "case_id": "nclex-case-044",
+   "cj_step": "analyze cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0640"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "hip_fracture_preparation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem should the nurse address first before surgery?",
+   "options": [
+    "Risk of pressure injury over the sacrum",
+    "Anxiety of the daughter about the operation",
+    "Pain and neurovascular status of the injured leg",
+    "Need for bowel care while on bed rest"
+   ],
+   "explanation_correct": "Severe pain with a displaced fracture and the need for neurovascular checks come first because unrelieved pain and impaired perfusion change the surgical picture and the client's condition. Skin, family anxiety and bowel care are addressed in the same shift but do not take precedence.",
+   "explanations_wrong": [
+    "Pressure injury prevention matters, and repositioning can be done with the pain plan rather than instead of it.",
+    "The daughter's anxiety deserves attention but is not the client's most immediate need.",
+    "Bowel care is important during bed rest and can wait until the pain and perfusion are managed."
+   ],
+   "key_point": "Fracture: control pain, check perfusion first.",
+   "case_id": "nclex-case-044",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0641"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "hip_fracture_preparation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which set of actions is right for this client before surgery?",
+   "options": [
+    "Start the enoxaparin without checking the surgical team's timing",
+    "Withhold all analgesia so the surgeon can assess the pain in the morning",
+    "Leave the client undisturbed in the dark to encourage sleep",
+    "Give the ordered analgesia, complete the neurovascular checks, confirm the consent and NPO status, and keep her orientated"
+   ],
+   "explanation_correct": "Analgesia, neurovascular checks, confirmed consent and NPO status, and orientation measures address the immediate risks of pain, perfusion, consent validity and delirium. Withholding analgesia is unnecessary suffering, anticoagulant timing belongs to the surgical team, and a dark silent room worsens delirium.",
+   "explanations_wrong": [
+    "Withholding analgesia before surgery causes avoidable distress and does not improve the surgical assessment.",
+    "Starting enoxaparin without confirming the surgical timing risks bleeding in the operating room.",
+    "A dark, quiet room with no orientation cues increases the risk of delirium in an older adult."
+   ],
+   "key_point": "Pre-op: analgesia, perfusion checks, consent, NPO, orientation.",
+   "case_id": "nclex-case-044",
+   "cj_step": "generate solutions",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0642"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "hip_fracture_preparation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "At 2300 the client becomes more confused, tries to climb out of bed and does not recognise her daughter. Which action does the nurse take first?",
+   "options": [
+    "Applying wrist restraints so she cannot climb out",
+    "Staying with her, reorienting gently and moving her to a room where she can be seen",
+    "Giving a prescribed sedative without checking her oxygen saturation",
+    "Closing the door so the noise does not disturb other clients"
+   ],
+   "explanation_correct": "New delirium with climbing behaviour needs supervision, reorientation and a visible location, with a check of oxygenation, pain, bladder and bowels as possible causes. Restraints increase injury and delirium, a sedative without assessing the cause is unsafe, and closing the door removes the observation she needs.",
+   "explanations_wrong": [
+    "Restraints increase the risk of injury, falls and worsening delirium and require a specific justification and order.",
+    "Sedating a delirious client before checking oxygenation, pain and bladder retention masks a treatable cause.",
+    "Closing the door hides a client who is trying to climb out of bed and needs to be seen."
+   ],
+   "key_point": "Delirium: supervise, reorient, find the cause.",
+   "case_id": "nclex-case-044",
+   "cj_step": "take action",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0643"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "hip_fracture_preparation",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "The next morning the client is orientated, reports pain 3/10, and her haemoglobin is 9.9 g/dL with a heart rate of 84/min. Surgery is confirmed. Which evaluation is correct?",
+   "options": [
+    "The confusion has resolved and pain is controlled, so she is ready for surgery with continued monitoring",
+    "Her orientation means the earlier confusion was not important",
+    "The confusion will certainly return after surgery, so no further action is needed",
+    "The haemoglobin of 9.9 g/dL means surgery must be cancelled without discussion"
+   ],
+   "explanation_correct": "Resolved confusion with controlled pain and a stable heart rate shows the delirium was addressed, and surgery proceeds with monitoring and correction of any remaining anaemia. A haemoglobin of 9.9 g/dL is a decision for the surgical and anaesthetic team, not an automatic cancellation, and delirium after surgery is prevented rather than assumed.",
+   "explanations_wrong": [
+    "A haemoglobin of 9.9 g/dL is a team decision about transfusion and timing, not an automatic cancellation.",
+    "Assuming delirium will return removes the preventive measures that reduce it.",
+    "The earlier confusion was a real change that has now resolved; dismissing it loses the lesson for the postoperative period."
+   ],
+   "key_point": "Resolved delirium plus controlled pain equals ready, with prevention continued.",
+   "case_id": "nclex-case-044",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0644"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 76-year-old woman with heart failure has been taking digoxin and furosemide. She reports nausea, no appetite and seeing yellow halos. Which findings are the priority cues?",
+   "options": [
+    "A weight gain of 0.3 kg since yesterday",
+    "Nausea with visual halos and a heart rate of 46/min",
+    "A blood pressure of 132/78 mmHg",
+    "Ankle swelling that is unchanged from last week"
+   ],
+   "explanation_correct": "Nausea, visual halos and bradycardia are the classic triad of digoxin toxicity and need immediate action. A normal pressure, unchanged ankle swelling and a small weight change do not point to toxicity.",
+   "explanations_wrong": [
+    "A pressure of 132/78 mmHg is acceptable and not the priority finding.",
+    "Unchanged ankle oedema is her chronic baseline rather than a new problem.",
+    "A weight gain of 0.3 kg is within daily variation and is not the urgent cue."
+   ],
+   "key_point": "Nausea, halos and bradycardia equal digoxin toxicity.",
+   "case_id": "nclex-case-045",
+   "cj_step": "recognize cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0645"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The digoxin level is 2.8 ng/mL and the potassium is 3.1 mEq/L. Why does the low potassium matter here?",
+   "options": [
+    "The low potassium means the digoxin level is falsely high",
+    "A low potassium protects the heart from digoxin",
+    "Hypokalaemia increases the effect of digoxin and worsens toxicity",
+    "Potassium has no relationship to digoxin effect"
+   ],
+   "explanation_correct": "Digoxin and potassium compete at the same receptor site, so a low potassium leaves more receptors available to digoxin and produces toxicity at lower levels, which is why furosemide-induced hypokalaemia is dangerous with digoxin. Potassium does not protect the heart here and does not make the assay falsely high.",
+   "explanations_wrong": [
+    "A low potassium intensifies rather than protects against digoxin effect.",
+    "Potassium and digoxin act at the same site, so their relationship is central to toxicity.",
+    "The assay measures digoxin directly; a low potassium does not make the level falsely high."
+   ],
+   "key_point": "Low potassium amplifies digoxin toxicity.",
+   "case_id": "nclex-case-045",
+   "cj_step": "analyze cues",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0646"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem comes first for this client?",
+   "options": [
+    "Risk of a life-threatening dysrhythmia from digoxin toxicity",
+    "Impaired appetite with poor oral intake",
+    "Deficient knowledge about the medication",
+    "Risk of falls related to dizziness"
+   ],
+   "explanation_correct": "Bradycardia from digoxin toxicity can progress to heart block and ventricular dysrhythmias, so cardiac stability comes first. Teaching, fall risk and nutrition follow once the rhythm is safe.",
+   "explanations_wrong": [
+    "Teaching about digoxin matters for the long term but does not address the current rhythm risk.",
+    "Fall risk is real and is managed alongside cardiac monitoring, not before it.",
+    "Poor appetite is part of the toxicity and will improve with treatment."
+   ],
+   "key_point": "Toxicity: stabilise the rhythm first.",
+   "case_id": "nclex-case-045",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0647"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which plan is correct for this client now?",
+   "options": [
+    "Give the digoxin and hold the furosemide only",
+    "Give the next digoxin dose and recheck the level tomorrow",
+    "Hold digoxin, notify the provider, place on cardiac monitoring and replace potassium as ordered",
+    "Give an antidysrhythmic without telling the provider"
+   ],
+   "explanation_correct": "Digoxin is held, the provider is notified, the client goes on a monitor and potassium is replaced as ordered, with digoxin immune Fab available if toxicity is severe. Continuing the drug deepens the toxicity, and an antidysrhythmic needs an order and a rhythm assessment.",
+   "explanations_wrong": [
+    "Giving another dose of digoxin with a level of 2.8 ng/mL and a pulse of 46/min worsens the toxicity.",
+    "Holding only the diuretic leaves the toxic digoxin level in place.",
+    "Giving an antidysrhythmic without an order or rhythm assessment is unsafe and outside nursing practice."
+   ],
+   "key_point": "Digoxin toxicity: hold, monitor, replace potassium, notify.",
+   "case_id": "nclex-case-045",
+   "cj_step": "generate solutions",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0648"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Two hours later the heart rate is 58/min and the client reports the halos are gone but she is still nauseated. The potassium is now 3.9 mEq/L. Which action does the nurse take?",
+   "options": [
+    "Continuing the monitor and reporting the improvement with the new potassium",
+    "Giving another dose of potassium without an order",
+    "Giving the held digoxin dose because the halos have gone",
+    "Stopping the monitor because the heart rate has improved"
+   ],
+   "explanation_correct": "Improvement with a normalising potassium means the treatment is working, and the nurse continues monitoring and reports the trend so the provider can decide about restarting at a lower dose. Restarting on her own initiative or stopping the monitor removes the safeguards while the level is still elevated.",
+   "explanations_wrong": [
+    "Restarting digoxin without an order and while the level may still be high risks recurrent toxicity.",
+    "Stopping monitoring while the digoxin level is still elevated removes the warning for a dysrhythmia.",
+    "Potassium is a drug that requires an order and a level; giving more without either is unsafe."
+   ],
+   "key_point": "Improvement does not mean restart the drug; report and keep monitoring.",
+   "case_id": "nclex-case-045",
+   "cj_step": "take action",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0649"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "The next morning the heart rate is 72/min, the digoxin level is 1.1 ng/mL, potassium is 4.2 mEq/L and the client has eaten breakfast. Which evaluation is correct?",
+   "options": [
+    "Toxicity has resolved, and the plan should include teaching about early signs and potassium monitoring",
+    "The client is cured and needs no further teaching",
+    "The level of 1.1 ng/mL is toxic and the drug should stay held",
+    "The potassium of 4.2 mEq/L shows she is now hyperkalaemic"
+   ],
+   "explanation_correct": "A therapeutic level with a normal rate, normal potassium and returned appetite shows resolution, and the priority becomes teaching about early symptoms and regular potassium checks with a loop diuretic. No further teaching would leave her at risk of a repeat, 1.1 ng/mL is therapeutic, and 4.2 mEq/L is normal.",
+   "explanations_wrong": [
+    "Assuming no further teaching is needed leaves the client unable to recognise early toxicity next time.",
+    "A level of 1.1 ng/mL is within the therapeutic range, so the drug can be restarted at the ordered dose.",
+    "A potassium of 4.2 mEq/L is within the normal range, not hyperkalaemia."
+   ],
+   "key_point": "After toxicity: teach the early signs and keep checking potassium.",
+   "case_id": "nclex-case-045",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0650"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line_infection",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 60-year-old man with a central venous catheter for total parenteral nutrition has a temperature of 39.1 C, chills and a blood pressure of 96/58 mmHg. Which cues matter most?",
+   "options": [
+    "A white cell count of 9,800/mm3",
+    "The presence of the central line alone",
+    "Mild redness at the dressing edge",
+    "Fever with chills and hypotension in a client with a central line"
+   ],
+   "explanation_correct": "Fever with rigors and hypotension in a client with a central line suggests a catheter-related bloodstream infection, which needs cultures and treatment at once. The line alone, a normal white count and mild redness are not the urgent picture.",
+   "explanations_wrong": [
+    "The presence of a central line is a risk factor, not a finding that requires action on its own.",
+    "A white cell count of 9,800/mm3 is within the normal range and does not point to a bloodstream infection in this client.",
+    "Mild redness at the dressing edge is a local finding and less urgent than systemic sepsis signs."
+   ],
+   "key_point": "Fever and rigors with a central line: think bloodstream infection.",
+   "case_id": "nclex-case-046",
+   "cj_step": "recognize cues",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0651"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line_infection",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Blood cultures are drawn and the client's lactate is 2.9 mmol/L with a urine output of 20 mL/hour. What do these findings show?",
+   "options": [
+    "An expected response to the infusion",
+    "A local infection confined to the exit site",
+    "A systemic infection with early hypoperfusion",
+    "Dehydration from the parenteral nutrition"
+   ],
+   "explanation_correct": "A raised lactate with oliguria shows hypoperfusion from a systemic infection, which is why antibiotics and fluids cannot wait. Dehydration does not produce a lactate of 2.9 mmol/L in this setting, and a local infection does not cause systemic signs.",
+   "explanations_wrong": [
+    "Parenteral nutrition provides fluid; dehydration is not the explanation for a lactate of 2.9 mmol/L.",
+    "A local exit site infection does not produce hypotension and a raised lactate.",
+    "Neither a raised lactate nor oliguria is an expected response to parenteral nutrition."
+   ],
+   "key_point": "Lactate plus oliguria equals systemic infection with hypoperfusion.",
+   "case_id": "nclex-case-046",
+   "cj_step": "analyze cues",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0652"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line_infection",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem should the nurse address first for this client with a suspected central line infection?",
+   "options": [
+    "Inadequate perfusion from a suspected catheter-related bloodstream infection",
+    "Anxiety about the hospital stay",
+    "Risk of hyperglycaemia from the parenteral nutrition",
+    "Impaired skin integrity at the catheter site"
+   ],
+   "explanation_correct": "Perfusion is compromised by the infection, so cultures, antibiotics and fluids come first. Glucose control, site care and anxiety are all managed during the same period but are not the immediate threat.",
+   "explanations_wrong": [
+    "Hyperglycaemia needs management and is not the immediate cause of the hypotension.",
+    "Site integrity matters for prevention and does not address the systemic infection now.",
+    "Anxiety will ease once the client's condition is stabilised."
+   ],
+   "key_point": "Suspected line sepsis: perfusion first.",
+   "case_id": "nclex-case-046",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0653"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line_infection",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which actions are correct for this client?",
+   "options": [
+    "Clean the exit site and reassess in four hours",
+    "Stop the parenteral nutrition and give nothing until the cultures return",
+    "Draw cultures from the line and a peripheral site, start the ordered antibiotics, and give the ordered fluid bolus",
+    "Remove the central line immediately without an order"
+   ],
+   "explanation_correct": "Cultures from the line and a peripheral site, prompt antibiotics and fluid resuscitation are the standard response while the team decides about line removal. Stopping all nutrition and waiting, removing a line without an order, or cleaning the site and waiting four hours all delay treatment of a septic client.",
+   "explanations_wrong": [
+    "Withholding all fluids and nutrition while waiting for cultures leaves a hypotensive client untreated.",
+    "Removing a central line is a provider decision and not a nursing action on this client.",
+    "Cleaning the site and waiting four hours delays antibiotics in a client with a raised lactate."
+   ],
+   "key_point": "Line sepsis: cultures from both sites, antibiotics, fluids.",
+   "case_id": "nclex-case-046",
+   "cj_step": "generate solutions",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0654"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line_infection",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Twelve hours later the temperature is 37.8 C, lactate 1.6 mmol/L and urine output 50 mL/hour. The line remains in place. Which action is most important now?",
+   "options": [
+    "Using the line for routine blood draws to spare the client needlesticks",
+    "Changing the dressing only when it visibly falls off",
+    "Scrubbing the hub before every access and maintaining the dressing as policy requires",
+    "Stopping the alcohol hand rub before line care because the skin looks clean"
+   ],
+   "explanation_correct": "Once the client stabilises, preventing another infection depends on hub disinfection, dressing care and hand hygiene before every access. Skipping antisepsis, leaving a soiled dressing in place and using the line for every draw all add contamination risk.",
+   "explanations_wrong": [
+    "Skipping hand antisepsis before line care is a direct route to another bloodstream infection.",
+    "Dressings are changed on a schedule or when soiled or loose, not only when they fall off.",
+    "Using a central line for routine draws adds access events, and each one is a chance for contamination."
+   ],
+   "key_point": "Prevention: scrub the hub, care for the dressing, clean hands.",
+   "case_id": "nclex-case-046",
+   "cj_step": "take action",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0655"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line_infection",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Three days later the cultures grow Staphylococcus aureus, the client is afebrile with a lactate of 1.0 mmol/L and the team plans to keep the line until the antibiotic course ends. Which evaluation is correct?",
+   "options": [
+    "The infection is responding, and line care and monitoring continue for the rest of the course",
+    "The afebrile state means no further cultures are needed",
+    "The normal lactate means antibiotics can stop now",
+    "The positive culture means the line must be removed today without discussion"
+   ],
+   "explanation_correct": "A responding client with a planned course needs continued line care and monitoring, with escalation if fever or hypotension returns. Line removal is a team decision weighed against access needs, stopping antibiotics early risks relapse, and follow-up cultures may be needed to confirm clearance.",
+   "explanations_wrong": [
+    "Line removal is a team decision based on the organism, the response and the access needs, not an automatic step.",
+    "Stopping antibiotics because the lactate normalised allows the bloodstream infection to return.",
+    "Repeat cultures may be needed to confirm the infection has cleared, especially with S. aureus."
+   ],
+   "key_point": "Responding line infection: keep caring for the line, finish the course.",
+   "case_id": "nclex-case-046",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0656"
+  }
+ ]
+}
