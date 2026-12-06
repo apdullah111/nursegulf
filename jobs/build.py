@@ -176,6 +176,7 @@ def orc(host,site,country,employer,limit=5000):
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
+def kaaun(): return orc('fa-epxe-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','SA','King Abdullah bin Abdulaziz University Hospital')
 def sidra(): return orc('fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com','CX_7001','QA','Sidra Medicine')
 
 
@@ -285,7 +286,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,kfshrc,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,kaaun,kfshrc,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
