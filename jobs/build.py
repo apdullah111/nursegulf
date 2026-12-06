@@ -67,8 +67,9 @@ def nhs(limit=900):
 # ---------------- HSE (IE) ----------------
 def hse(limit=900):
     links=[]; seen=set()
-    for page in range(0,80):
-        try: x=get(f'https://about.hse.ie/jobs/job-search/?page={page}')
+    for page in range(-1,80):
+        u='https://about.hse.ie/jobs/job-search/' if page<0 else f'https://about.hse.ie/jobs/job-search/?page={page}'
+        try: x=get(u)
         except Exception: break
         new=0
         for u,t in re.findall(r'href="(/jobs/job-search/[^"]+)"[^>]*>\s*([^<]{3,160})',x):
