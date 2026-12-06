@@ -276,15 +276,18 @@ COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates'
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند')]
 CODES={c[0] for c in COUNTRIES}
-NOTES={'SA':'KFSHRC nursing postings listed (its page shows an apply-by date, not a posting date). MOH AllJobs renders empty; Jadarat is Cloudflare-blocked; Al Habib rejects automated reads.',
- 'AE':'NMC Healthcare and Aster feeds are live; only NMC has nursing postings inside 60 days. Dubai Careers needs AJAX.',
- 'QA':'Sidra Medicine feed is live but has no nursing requisitions inside 60 days; HMC is login-only.',
+NOTES_IN=1
+LOWNOTE={'US','CA','SA','AE','QA','OM','BH','IN'}
+WAFNOTE='Every listing on this page opens on a phone. Sources that only publish through Oracle-hosted career portals were removed because their links are blocked by Oracle\'s firewall in mobile browsers; they are being rebuilt on each employer\'s own careers domain, so this count is lower than the real number of openings.'
+NOTES={'SA':WAFNOTE or 'KFSHRC nursing postings listed (its page shows an apply-by date, not a posting date). MOH AllJobs renders empty; Jadarat is Cloudflare-blocked; Al Habib rejects automated reads.',
+ 'AE':WAFNOTE or 'NMC Healthcare and Aster feeds are live; only NMC has nursing postings inside 60 days. Dubai Careers needs AJAX.',
+ 'QA':WAFNOTE or 'Sidra Medicine feed is live but has no nursing requisitions inside 60 days; HMC is login-only.',
  'KW':'Kuwait MOH did not respond from our network; no public vacancy feed found.',
- 'OM':'Oman MOH publishes announcements, not a vacancy feed; private groups not reachable.',
- 'BH':'Bahrain MOH careers page lists no vacancies in HTML; hospital groups not reachable.',
+ 'OM':WAFNOTE or 'Oman MOH publishes announcements, not a vacancy feed; private groups not reachable.',
+ 'BH':WAFNOTE or 'Bahrain MOH careers page lists no vacancies in HTML; hospital groups not reachable.',
  'AU':'NSW is behind Cloudflare; Queensland SmartJobs returns no job links in HTML.',
  'IE':'HSE no longer exposes its job list server-side: the board renders one page with no pagination and no JSON API, so only the postings visible there are counted. A low number here reflects the source, not a lack of Irish nursing jobs.',
- 'US':'USAJOBS requires an API key; VA posts through USAJOBS.',
+ 'US':WAFNOTE or 'USAJOBS requires an API key; VA posts through USAJOBS.',
  'DE':'Bundesagentur Jobboerse API returns 403 from our network.',
  'CH':'No reachable Swiss health vacancy feed yet; EURES would cover it once cracked.',
  'EG':'Egypt MOH site did not resolve; no reachable official nursing feed found yet.'}
@@ -293,6 +296,7 @@ def emit(rows):
     seen=set(); ded=[]
     today=datetime.date.today().isoformat()
     for r in rows:
+        if 'oraclecloud.com' in (r.get('url') or ''): continue
         dl=r.get('deadline')
         if dl and dl<today: continue
         k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
@@ -305,7 +309,8 @@ def emit(rows):
         for r in js:
             r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{abs(hash(r['url']))%1000000}"
         c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector')} for r in js]}
-        if not js and code in NOTES: c['note']=NOTES[code]
+        n=NOTES.get(code) or (WAFNOTE if code in LOWNOTE else None)
+        if n and (not js or code in LOWNOTE): c['note']=n
         countries.append(c)
     doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
     open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
