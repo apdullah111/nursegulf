@@ -164,6 +164,54 @@ def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare'
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
 def sidra(): return orc('fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com','CX_7001','QA','Sidra Medicine')
 
+
+# ---------------- Michigan Medicine (US) ----------------
+def umich(limit=150):
+    out=[]
+    for page in range(0,10):
+        u=f'https://careers.umich.edu/search-jobs?keyword=nurse&page={page}'
+        try: x=get(u)
+        except Exception: break
+        rows=re.findall(r'<tr>(.*?)</tr>',x,re.S)
+        if not rows: break
+        added=0
+        for r in rows:
+            t=re.search(r'<a href="(/job_detail/[^"]+)"[^>]*>([^<]+)</a>',r)
+            if not t: continue
+            title=strip(t.group(2))
+            if not NURSE.search(title): continue
+            dm=re.search(r'<time datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})',r)
+            if not dm: continue
+            try: posted=datetime.date.fromisoformat(dm.group(1))
+            except: continue
+            if posted<CUT: continue
+            lm=re.search(r'work-location[^>]*>([^<]+)</td>',r)
+            city=(lm.group(1).replace('Michigan Medicine - ','').strip() if lm else '')
+            out.append(dict(title=title,employer='Michigan Medicine',city=city,
+                url='https://careers.umich.edu'+t.group(1),posted=d(posted),
+                source='Michigan Medicine',sector='hospital',country='US'))
+            added+=1
+            if len(out)>=limit: return out
+        if added==0: break
+    return out
+
+def mountsinai(limit=150):
+    out=[]
+    for page in range(0,10):
+        u=f'https://careers.mountsinai.org/search/?q=nurse&page={page}'
+        try: x=get(u)
+        except Exception: break
+        cards=re.findall(r'href="(/jobs/[0-9]+[^"]*)"[^>]*>\s*([^<]{3,160})',x)
+        if not cards: break
+        for href,title in cards:
+            title=strip(title)
+            if not NURSE.search(title): continue
+            url='https://careers.mountsinai.org'+href
+            out.append(dict(title=title,employer='Mount Sinai Health System',city='New York',
+                url=url,posted=None,source='Mount Sinai',sector='hospital',country='US'))
+            if len(out)>=limit: return out
+    return out
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
@@ -182,7 +230,7 @@ NOTES={'SA':'No fetchable official feed yet: MOH AllJobs renders empty, KFSHRC i
 
 def main():
     rows=[]
-    for fn in (nhs,hse,jobbank,mcf,nmc,aster,sidra):
+    for fn in (nhs,hse,jobbank,mcf,nmc,aster,sidra,umich):
         try:
             r=fn(); print(fn.__name__,len(r),file=sys.stderr); rows+=r
         except Exception as e:
