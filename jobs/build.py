@@ -226,11 +226,24 @@ def mountsinai(limit=150):
             if len(out)>=limit: return out
     return out
 
+
+# ---------------- KFSHRC (SA) : browser-collected, refreshed by the daily browser step ----------------
+def kfshrc(limit=5000):
+    import os,time
+    f='/downloads/nursegulf/kfshrc.json'
+    if not os.path.exists(f): return []
+    if time.time()-os.path.getmtime(f)>86400: return []
+    out=[]
+    for r in json.load(open(f)):
+        out.append(dict(title=r['title'],employer=r['employer'],city=r['city'],url=r['url'],
+            posted=None,source='KFSHRC',sector='hospital',country='SA'))
+    return out
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر')]
-NOTES={'SA':'No fetchable official feed yet: MOH AllJobs renders empty, KFSHRC is JS-only, Jadarat and Al Habib block automated reads.',
+NOTES={'SA':'KFSHRC nursing postings listed (its page shows an apply-by date, not a posting date). MOH AllJobs renders empty; Jadarat is Cloudflare-blocked; Al Habib rejects automated reads.',
  'AE':'NMC Healthcare and Aster feeds are live; only NMC has nursing postings inside 60 days. Dubai Careers needs AJAX.',
  'QA':'Sidra Medicine feed is live but has no nursing requisitions inside 60 days; HMC is login-only.',
  'KW':'Kuwait MOH did not respond from our network; no public vacancy feed found.',
@@ -245,7 +258,7 @@ NOTES={'SA':'No fetchable official feed yet: MOH AllJobs renders empty, KFSHRC i
 def emit(rows):
     seen=set(); ded=[]
     for r in rows:
-        k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip())
+        k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
         if k1 in seen or k2 in seen: continue
         seen.add(k1); seen.add(k2); ded.append(r)
     countries=[]
@@ -268,7 +281,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,kfshrc,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
