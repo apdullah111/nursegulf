@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
+import re,json,datetime,urllib.request,urllib.parse,sys,html
+
+UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
+TODAY=datetime.date.today()
+CUT=TODAY-datetime.timedelta(days=60)
+NURSE=re.compile(r'nurs|midwif|infirmi|enfermer|krankenschwester|pflegefach',re.I)
+MONTHS={m:i for i,m in enumerate(['january','february','march','april','may','june','july','august','september','october','november','december'],1)}
+
+def get(u,hdr=None,timeout=40):
+    h=dict(UA); h.update(hdr or {})
+    return urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=timeout).read().decode('utf-8','replace')
+
+def d(s):
+    return s.isoformat() if isinstance(s,datetime.date) else None
+
+def parse_uk(txt):
+    m=re.match(r'(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})',txt.strip())
+    if not m: return None
+    mo=MONTHS.get(m.group(2).lower())
+    if not mo: return None
+    try: return datetime.date(int(m.group(3)),mo,int(m.group(1)))
+    except: return None
+
+def strip(t): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))).strip()
+
+# ---------------- NHS Jobs (UK) ----------------
+def nhs(limit=120):
+    out=[];seen=set()
+    for page in range(1,16):
+        x=get(f'https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse&page={page}&language=en')
+        cards=re.findall(r'data-test="search-result-job-title"[^>]*>\s*([^<]{2,200}?)\s*</a>.*?href="(/candidate/jobadvert/[^"?]+)',x,re.S)
+        if not cards:
+            cards=[(t,u) for u,t in re.findall(r'href="(/candidate/jobadvert/[^"?]+)[^"]*"[^>]*data-test="search-result-job-title"[^>]*>\s*([^<]{2,200})',x)]
+        blocks=re.split(r'<li class="nhsuk-list-panel search-result',x)[1:]
+        for b in blocks:
+            u=re.search(r'href="(/candidate/jobadvert/[^"?]+)',b)
+            t=re.search(r'data-test="search-result-job-title"[^>]*>\s*([^<]+)',b)
+            if not u or not t: continue
+            if u.group(1) in seen: continue
+            seen.add(u.group(1))
+            loc=re.search(r'data-test="search-result-location">\s*<h3[^>]*>\s*([^<]+)\s*<div class="location-font-size">\s*([^<]+)',b,re.S)
+            emp=strip(loc.group(1)) if loc else ''
+            city=strip(loc.group(2)).split(',')[0].strip() if loc else ''
+            city=re.sub(r'\s+[A-Z]{1,2}\d.*$','',city).strip()
+            url='https://www.jobs.nhs.uk'+u.group(1)
+            title=strip(t.group(1))
+            try:
+                p=get(url,timeout=30)
+                pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
+                posted=parse_uk(pm.group(1)) if pm else None
+            except Exception:
+                posted=None
+            if not posted or posted<CUT: continue
+            out.append(dict(title=title,employer=emp,city=city,url=url,posted=d(posted),source='NHS Jobs',sector='hospital',country='GB'))
+            if len(out)>=limit: return out
+        if len(out)>=limit: break
+    return out
+
+# ---------------- HSE (IE) ----------------
+def hse(limit=150):
+    out=[];seen=set()
+    for page in range(0,17):
+        x=get(f'https://about.hse.ie/jobs/job-search/?page={page}')
+        for u,t in re.findall(r'href="(/jobs/job-search/[^"]+)"[^>]*>\s*([^<]{3,160})',x):
+            t=strip(t)
+            if not NURSE.search(t) or u in seen: continue
+            seen.add(u)
+            url='https://about.hse.ie'+u
+            try:
+                p=get(url,timeout=30)
+                pm=re.search(r'Date posted:\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
+                posted=parse_uk(pm.group(1)) if pm else None
+            except Exception:
+                posted=None
+            if not posted or posted<CUT: continue
+            emp='Health Service Executive'
+            city=''
+            out.append(dict(title=t,employer=emp,city=city,url=url,posted=d(posted),source='HSE',sector='hospital',country='IE'))
+            if len(out)>=limit: return out
+    return out
+
+# ---------------- Job Bank (CA) ----------------
+def jobbank(limit=150):
+    u='https://www.jobbank.gc.ca/jobsearch/feed/jobSearchRSSfeed?fn21=31301&fn21=31302&fn21=32101&fn21=33102&term=nurse&sort=D&rows=100'
+    x=get(u)
+    out=[]
+    for e in re.findall(r'<entry>(.*?)</entry>',x,re.S):
+        t=re.search(r'<title[^>]*><!\[CDATA\[(.*?)\]\]></title>',e,re.S)
+        l=re.search(r'<link[^>]*href="([^"]+)"',e)
+        up=re.search(r'<updated>([^<]+)</updated>',e)
+        s=re.search(r'<summary[^>]*><!\[CDATA\[(.*?)\]\]></summary>',e,re.S)
+        if not (t and l): continue
+        title=strip(t.group(1)); url=l.group(1)
+        body=strip(s.group(1)) if s else ''
+        if not NURSE.search(title): continue
+        emp=(re.search(r'Employer:\s*([^|]+?)(?:\s*Salary:|$)',body) or [None,''])[1] if body else ''
+        emp=re.sub(r'\s*Salary:.*$','',emp).strip()
+        locm=re.search(r'Location:\s*([^|]+?)(?:\s*Employer:|$)',body)
+        city=(locm.group(1) if locm else '').strip()
+        city=re.sub(r'\s*\([A-Z]{2}\)$','',city).split(',')[0].strip()
+        posted=None
+        if up:
+            try: posted=datetime.date.fromisoformat(up.group(1)[:10])
+            except: posted=None
+        if not posted or posted<CUT: continue
+        out.append(dict(title=title,employer=emp or 'Job Bank employer',city=city,url=url,posted=d(posted),source='Job Bank Canada',sector='healthcare',country='CA'))
+        if len(out)>=limit: break
+    return out
+
+# ---------------- MyCareersFuture (SG) ----------------
+def mcf(limit=150):
+    out=[]
+    for page in range(0,6):
+        j=json.loads(get(f'https://api.mycareersfuture.gov.sg/v2/jobs?search=nurse&limit=100&page={page}'))
+        rs=j.get('results',[])
+        if not rs: break
+        for r in rs:
+            title=r.get('title','')
+            if not NURSE.search(title): continue
+            md=r.get('metadata') or {}
+            posted=None
+            for k in ('newPostingDate','originalPostingDate'):
+                v=md.get(k)
+                if v:
+                    try: posted=datetime.date.fromisoformat(str(v)[:10]); break
+                    except: pass
+            if not posted or posted<CUT: continue
+            uuid=r.get('uuid')
+            url=f'https://www.mycareersfuture.gov.sg/job/{uuid}'
+            emp=(r.get('postedCompany') or {}).get('name') or (r.get('hiringCompany') or {}).get('name') or ''
+            city='Singapore'
+            out.append(dict(title=title.strip(),employer=emp.strip(),city=city,url=url,posted=d(posted),source='MyCareersFuture',sector='healthcare',country='SG'))
+            if len(out)>=limit: return out
+    return out
+
+COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
+ ('OM','Oman','عُمان'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
+ ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
+ ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر')]
+NOTES={'SA':'No fetchable official feed yet: MOH AllJobs is dynamic/empty, KFSHRC and Jadarat are JS or blocked.',
+ 'AE':'Working feeds (Aster Oracle, Dubai Careers) have no nursing postings inside 60 days or need login/AJAX.',
+ 'QA':'Sidra Medicine feed works but has no nursing requisitions today; HMC is login-only.',
+ 'KW':'Kuwait MOH did not respond from our network; no public feed found.',
+ 'OM':'Oman MOH publishes announcements, not a vacancy feed.',
+ 'BH':'Bahrain MOH careers page lists no vacancies in HTML.',
+ 'AU':'NSW is behind Cloudflare; Queensland SmartJobs returns no job links in HTML.',
+ 'US':'USAJOBS needs an API key; VA posts through USAJOBS.',
+ 'DE':'Bundesagentur Jobboerse API returns 403.',
+ 'CH':'No official Swiss health vacancy feed found yet; EURES would cover it.',
+ 'EG':'Egypt MOH site did not resolve from our network.'}
+
+def main():
+    rows=[]
+    for fn in (nhs,hse,jobbank,mcf):
+        try:
+            r=fn(); print(fn.__name__,len(r),file=sys.stderr); rows+=r
+        except Exception as e:
+            print(fn.__name__,'FAILED',e,file=sys.stderr)
+    # dedupe
+    seen=set(); ded=[]
+    for r in rows:
+        k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip())
+        if k1 in seen or k2 in seen: continue
+        seen.add(k1); seen.add(k2); ded.append(r)
+    countries=[]
+    for code,name,ar in COUNTRIES:
+        js=[r for r in ded if r['country']==code]
+        js.sort(key=lambda r:r['posted'] or '',reverse=True)
+        for i,r in enumerate(js):
+            r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{abs(hash(r['url']))%1000000}"
+        js=js[:150]
+        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r[k] for k in ('id','title','employer','city','country','url','posted','source','sector')} for r in js]}
+        if not js and code in NOTES: c['note']=NOTES[code]
+        countries.append(c)
+    doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
+    return doc
+
+if __name__=='__main__':
+    doc=main()
+    open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
+    print(json.dumps([{ 'code':c['code'],'count':c['count']} for c in doc['countries']]))
