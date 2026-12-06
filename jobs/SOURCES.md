@@ -74,3 +74,10 @@ jobs.chs.net/robots.txt lists Sitemap: https://jobs.chs.net/sitemap.xml (2,783 U
 ## Restoration attempts that failed verification 2026-12-07
 Parkview: parkviewcareers.hctsportals.com does not resolve from this network (DNS fail), so its postings cannot be verified and stay out. Its portal is a different ATS (own ids, not Oracle requisition ids).
 Saskatchewan: healthcareersinsask.ca / healthcareersk.ca is a recruitment marketing site (sitemap 174 URLs, no job postings); saskhealthauthority.ca publishes no posting deep links. No branded posting domain exists, so the 951 rows stay out.
+
+## Gulf tenant branded-domain check 2026-12-07
+SSMC: www.ssmc.ae robots.txt returns 403 from this network; no branded posting route found.
+NMC: nmc.ae has a sitemap index (content, doctors, specialities, branches) but no job postings in it; careers pages do not expose posting URLs.
+Aster: www.asterhospitals.ae sitemap.xml holds 5 URLs, none a job; postings live only on the Oracle host.
+KAAUH: kauh.med.sa does not resolve; the hospital's postings are only on the Oracle host.
+Conclusion: no sitemap-based restoration route exists for the Gulf tenants. Next option for them is browser scraping of each employer's careers page to capture whatever per-posting URLs it renders, one tenant at a time.
