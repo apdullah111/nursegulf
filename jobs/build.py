@@ -151,7 +151,7 @@ def mcf(limit=5000):
 
 
 # ---------------- Oracle Recruiting Cloud (generic) ----------------
-def orc(host,site,country,employer,limit=5000):
+def orc(host,site,country,employer,limit=5000,url_tmpl=None):
     out=[]; off=0; seen=set()
     while off<limit:
         f=f'findReqs;siteNumber={site},keyword=nurse,limit=200,offset={off}'
@@ -178,7 +178,7 @@ def orc(host,site,country,employer,limit=5000):
             city=loc.split(',')[0].strip()
             ped=(r.get('PostingEndDate') or '')[:10] or None
             out.append(dict(title=title,employer=employer,city=city,deadline=ped,
-                url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}',
+                url=(url_tmpl.format(id=rid) if url_tmpl else f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}'),
                 posted=posted,source=employer,sector='hospital',country=cc))
             if len(out)>=limit: break
         if len(rl)<200: break
@@ -187,7 +187,7 @@ def orc(host,site,country,employer,limit=5000):
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
-def lifepoint(): return orc('ibnjjb.fa.ocs.oraclecloud.com','CX_1001','US','Lifepoint Health')
+def lifepoint(): return orc('ibnjjb.fa.ocs.oraclecloud.com','CX_1001','US','Lifepoint Health',url_tmpl='https://jobs.lifepointhealth.net/job/x/x/{id}/')
 def providence(): return orc('evac.fa.us2.oraclecloud.com','CX_1001','US','Providence')
 def uchealth(): return orc('eswt.fa.us6.oraclecloud.com','CX_1001','US','UC Health')
 def fmol(): return orc('eqtm.fa.us2.oraclecloud.com','CX_1001','US','FMOL Health')
