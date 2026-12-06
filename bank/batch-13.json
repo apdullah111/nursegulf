@@ -100,10 +100,10 @@
    "item_type": "case_study",
    "stem": "Her blood pressure is 176/94 mmHg before alteplase is started. What does this mean for her treatment?",
    "options": [
-    "The pressure is within the acceptable range, so treatment proceeds with close monitoring",
-    "Treatment must be cancelled because the pressure is too high",
+    "A rapid intravenous antihypertensive should be given now",
     "The pressure must be lowered below 140/90 before treatment",
-    "A rapid intravenous antihypertensive should be given now"
+    "Treatment must be cancelled because the pressure is too high",
+    "The pressure is within the acceptable range, so treatment proceeds with close monitoring"
    ],
    "explanation_correct": "Thrombolysis is withheld above 185/110 mmHg, so a pressure of 176/94 allows treatment to proceed while it is monitored every 15 minutes.",
    "explanations_wrong": [
@@ -114,9 +114,9 @@
    "key_point": "Before thrombolysis keep the pressure under 185/110 and do not over-lower it.",
    "case_id": "nclex-case-006",
    "cj_step": "analyze cues",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0253"
   },
@@ -128,10 +128,10 @@
    "item_type": "case_study",
    "stem": "Which problem is the priority for this patient in the first hours after arrival?",
    "options": [
-    "Ineffective cerebral tissue perfusion related to arterial occlusion",
     "Impaired physical mobility related to weakness",
-    "Risk for impaired skin integrity related to bed rest",
-    "Anxiety related to hospital admission"
+    "Ineffective cerebral tissue perfusion related to arterial occlusion",
+    "Anxiety related to hospital admission",
+    "Risk for impaired skin integrity related to bed rest"
    ],
    "explanation_correct": "The occluded artery is starving brain tissue right now, so restoring and protecting perfusion outranks the consequences of immobility.",
    "explanations_wrong": [
@@ -142,9 +142,9 @@
    "key_point": "In acute stroke the priority is cerebral perfusion.",
    "case_id": "nclex-case-006",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0254"
   },
@@ -156,10 +156,10 @@
    "item_type": "case_study",
    "stem": "Which prescribed order should the nurse question before alteplase is given?",
    "options": [
-    "Aspirin 325 mg chewed now",
-    "Neurological checks every 15 minutes",
     "Blood pressure every 15 minutes",
-    "Computed tomography if she deteriorates"
+    "Computed tomography if she deteriorates",
+    "Aspirin 325 mg chewed now",
+    "Neurological checks every 15 minutes"
    ],
    "explanation_correct": "Antiplatelets and anticoagulants are withheld for 24 hours after thrombolysis because they add to bleeding risk, so the aspirin is queried.",
    "explanations_wrong": [
@@ -170,9 +170,9 @@
    "key_point": "No aspirin or heparin for 24 hours after alteplase.",
    "case_id": "nclex-case-006",
    "cj_step": "generate solutions",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0255"
   },
@@ -184,10 +184,10 @@
    "item_type": "case_study",
    "stem": "Halfway through the alteplase infusion she reports a severe headache and vomits. What should the nurse do first?",
    "options": [
+    "Lower the head of the bed and dim the lights",
     "Stop the infusion and report immediately",
     "Slow the infusion and continue to monitor",
-    "Give a prescribed antiemetic and reassess",
-    "Lower the head of the bed and dim the lights"
+    "Give a prescribed antiemetic and reassess"
    ],
    "explanation_correct": "A sudden severe headache with vomiting during thrombolysis suggests intracranial haemorrhage, so the infusion stops and the team is called for urgent imaging.",
    "explanations_wrong": [
@@ -198,9 +198,9 @@
    "key_point": "Headache and vomiting during alteplase: stop and report.",
    "case_id": "nclex-case-006",
    "cj_step": "take action",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0256"
   },
@@ -212,10 +212,10 @@
    "item_type": "case_study",
    "stem": "Twenty-four hours later, which finding best shows that reperfusion has helped her?",
    "options": [
-    "She lifts her left arm against gravity",
     "Her blood pressure is 150/88 mmHg",
+    "Her glucose is 140 mg/dL",
     "She is afebrile",
-    "Her glucose is 140 mg/dL"
+    "She lifts her left arm against gravity"
    ],
    "explanation_correct": "Returning strength in the affected limb is a direct sign of improved cerebral function.",
    "explanations_wrong": [
@@ -226,9 +226,9 @@
    "key_point": "Stroke recovery is measured by neurological function, not vital signs.",
    "case_id": "nclex-case-006",
    "cj_step": "evaluate outcomes",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0257"
   },
@@ -240,14 +240,14 @@
    "item_type": "mcq",
    "stem": "A patient with a T4 spinal cord injury suddenly has a blood pressure of 210/118 mmHg, a pounding headache and flushing above the injury. What should the nurse do first?",
    "options": [
-    "Sit the patient upright and check for bladder distension",
-    "Give a prescribed analgesic and reassess",
     "Lay the patient flat to improve perfusion",
+    "Give a prescribed analgesic and reassess",
+    "Sit the patient upright and check for bladder distension",
     "Apply a cool cloth and wait for the pressure to fall"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "This is autonomic dysreflexia, and sitting upright with removal of the trigger such as a distended bladder lowers the pressure while help is summoned.",
    "explanations_wrong": [
@@ -268,8 +268,8 @@
    "options": [
     "Apply oxygen and report immediately for suspected tension pneumothorax",
     "Reposition the patient onto the right side",
-    "Give a prescribed nebuliser and reassess",
-    "Document the findings and continue monitoring"
+    "Document the findings and continue monitoring",
+    "Give a prescribed nebuliser and reassess"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -292,14 +292,14 @@
    "item_type": "mcq",
    "stem": "A patient crushed under a wall is rescued and has dark urine and a potassium of 6.2 mEq/L. Which order should the nurse expect?",
    "options": [
-    "Aggressive intravenous fluids to protect the kidneys",
     "Fluid restriction to prevent overload",
+    "Bed rest with urine output checked daily",
     "A potassium-sparing diuretic",
-    "Bed rest with urine output checked daily"
+    "Aggressive intravenous fluids to protect the kidneys"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Crush injury releases myoglobin and potassium, and generous fluids with monitoring limit acute kidney injury.",
    "explanations_wrong": [
@@ -318,14 +318,14 @@
    "item_type": "mcq",
    "stem": "Before surgery a patient's potassium is 5.9 mEq/L. What should the nurse do?",
    "options": [
-    "Report the result to the prescriber before the patient goes to theatre",
-    "Send the patient to theatre as scheduled",
     "Give a potassium supplement as charted",
-    "Repeat the test after surgery"
+    "Repeat the test after surgery",
+    "Send the patient to theatre as scheduled",
+    "Report the result to the prescriber before the patient goes to theatre"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A potassium of 5.9 mEq/L risks arrhythmia under anaesthesia and is reported before surgery proceeds.",
    "explanations_wrong": [
@@ -344,14 +344,14 @@
    "item_type": "mcq",
    "stem": "Two hours after a cardiac catheterisation a patient is sweaty with a blood pressure of 88/56 mmHg and a heart rate of 116/min, and the groin is firm but tender. What should the nurse do first?",
    "options": [
-    "Report immediately for suspected retroperitoneal bleeding",
     "Give a prescribed fluid bolus and reassess in an hour",
+    "Help the patient walk to the bathroom",
     "Apply a warm compress to the groin",
-    "Help the patient walk to the bathroom"
+    "Report immediately for suspected retroperitoneal bleeding"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Shock with a firm but tender groin after femoral access suggests retroperitoneal bleeding, which is concealed and needs urgent escalation.",
    "explanations_wrong": [
@@ -437,14 +437,14 @@
    "item_type": "mcq",
    "stem": "The order is for 1.2 g. The vial contains 2 g in 5 mL. The nurse should give ___ mL.",
    "options": [
+    "2.4",
     "3",
-    "1.5",
     "6",
-    "2.4"
+    "1.5"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "1.2 g is 0.6 of the 2 g in the vial, and 0.6 x 5 mL gives 3 mL.",
    "explanations_wrong": [
@@ -463,14 +463,14 @@
    "item_type": "mcq",
    "stem": "A heparin infusion contains 25,000 units in 250 mL. The order is 15 units/kg/hour for a patient who weighs 80 kg. The nurse should set the pump at ___ mL/hour.",
    "options": [
-    "12",
-    "6",
     "24",
-    "8"
+    "8",
+    "6",
+    "12"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The order is 1,200 units per hour, and at 100 units per mL that is 12 mL per hour.",
    "explanations_wrong": [
@@ -489,14 +489,14 @@
    "item_type": "mcq",
    "stem": "During a vancomycin infusion a patient develops flushing of the face and neck with itching. What should the nurse do first?",
    "options": [
-    "Slow the infusion and report the reaction",
-    "Stop the antibiotic permanently and document an allergy",
+    "Give a prescribed antihistamine and continue at the same rate",
     "Increase the rate to finish the dose quickly",
-    "Give a prescribed antihistamine and continue at the same rate"
+    "Slow the infusion and report the reaction",
+    "Stop the antibiotic permanently and document an allergy"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Flushing during a rapid vancomycin infusion is an infusion-rate reaction, and slowing the rate relieves it without abandoning a needed antibiotic.",
    "explanations_wrong": [
@@ -515,14 +515,14 @@
    "item_type": "mcq",
    "stem": "A patient taking warfarin has an INR of 5.2 and no bleeding. What should the nurse do?",
    "options": [
-    "Withhold the dose and report the result",
     "Give the dose as charted and recheck tomorrow",
-    "Give an extra dose to stabilise the level",
-    "Encourage high-vitamin-K foods at once"
+    "Withhold the dose and report the result",
+    "Encourage high-vitamin-K foods at once",
+    "Give an extra dose to stabilise the level"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "An INR of 5.2 without bleeding calls for withholding the dose and reporting so the prescriber can adjust therapy.",
    "explanations_wrong": [
@@ -543,8 +543,8 @@
    "options": [
     "Stop the infusion and leave the cannula in place for aspiration",
     "Flush the line briskly to clear the drug",
-    "Remove the cannula at once and apply a warm compress",
-    "Slow the infusion and continue to observe"
+    "Slow the infusion and continue to observe",
+    "Remove the cannula at once and apply a warm compress"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -568,9 +568,9 @@
    "stem": "A nurse is preparing intravenous potassium chloride for a patient with hypokalaemia. Which action is correct?",
    "options": [
     "Dilute the dose and give it by controlled infusion",
-    "Give it undiluted by slow intravenous push",
+    "Add it to a blood transfusion",
     "Give it by rapid push over one minute",
-    "Add it to a blood transfusion"
+    "Give it undiluted by slow intravenous push"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -593,14 +593,14 @@
    "item_type": "mcq",
    "stem": "A patient receiving furosemide has a potassium of 2.9 mEq/L and reports leg cramps. What should the nurse do?",
    "options": [
-    "Report the result and expect potassium replacement as prescribed",
-    "Give the next furosemide dose on time",
     "Encourage a high-sodium diet",
-    "Reassure that cramps are harmless"
+    "Report the result and expect potassium replacement as prescribed",
+    "Reassure that cramps are harmless",
+    "Give the next furosemide dose on time"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Hypokalaemia with cramps needs reporting and replacement, because low potassium predisposes to arrhythmia.",
    "explanations_wrong": [
@@ -688,14 +688,14 @@
    "item_type": "mcq",
    "stem": "A patient is about to sign consent for surgery. What is the nurse's responsibility?",
    "options": [
-    "Verify the patient understands the procedure and that consent is voluntary",
     "Explain the risks and benefits of the operation in detail",
     "Decide whether the patient should have the operation",
-    "Sign as a witness in place of the surgeon"
+    "Sign as a witness in place of the surgeon",
+    "Verify the patient understands the procedure and that consent is voluntary"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The nurse confirms understanding, voluntariness and identity, while the surgeon is responsible for explaining risks and benefits.",
    "explanations_wrong": [
@@ -714,14 +714,14 @@
    "item_type": "mcq",
    "stem": "A competent adult refuses a prescribed blood transfusion and asks the nurse to support the decision. What should the nurse do?",
    "options": [
-    "Respect the refusal, ensure the patient understands the consequences and document",
-    "Give the transfusion because it is prescribed",
+    "Tell the patient that refusal will end the treatment relationship",
     "Ask the family to overrule the patient",
-    "Tell the patient that refusal will end the treatment relationship"
+    "Respect the refusal, ensure the patient understands the consequences and document",
+    "Give the transfusion because it is prescribed"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A competent adult may refuse treatment, and the nurse's role is to confirm understanding, document the decision and continue other care.",
    "explanations_wrong": [
@@ -740,14 +740,14 @@
    "item_type": "mcq",
    "stem": "A patient's daughter demands that her father not be told his cancer diagnosis. What should the nurse do first?",
    "options": [
-    "Ask the patient what he wants to know and follow his wishes",
     "Promise the daughter that he will not be told",
-    "Tell the patient immediately against the family's wishes",
-    "Document the daughter's request and say nothing more"
+    "Document the daughter's request and say nothing more",
+    "Ask the patient what he wants to know and follow his wishes",
+    "Tell the patient immediately against the family's wishes"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The patient's own preference governs disclosure, so the nurse asks him what information he wants and honours that.",
    "explanations_wrong": [
@@ -766,14 +766,14 @@
    "item_type": "mcq",
    "stem": "A nurse sees a colleague's social media post describing a patient's unusual wound. What should the nurse do?",
    "options": [
-    "Tell the colleague to remove the post and report it through the proper channel",
     "Comment on the post to ask for details",
     "Share the post with other staff for a laugh",
-    "Ignore it because no name was used"
+    "Ignore it because no name was used",
+    "Tell the colleague to remove the post and report it through the proper channel"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Any identifiable patient detail shared publicly breaches confidentiality, and the post must come down and be reported.",
    "explanations_wrong": [
@@ -792,14 +792,14 @@
    "item_type": "mcq",
    "stem": "What is the purpose of completing an incident report after a patient fall?",
    "options": [
-    "To record the facts for review and prevention of future harm",
     "To punish the staff member involved",
     "To replace documentation in the patient record",
+    "To record the facts for review and prevention of future harm",
     "To provide evidence for the family's insurance claim"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Incident reports support system review and prevention, and they do not replace the clinical record.",
    "explanations_wrong": [
@@ -819,9 +819,9 @@
    "stem": "A nurse is floated to a unit and is asked to care for patients requiring a skill she does not have. What should she do?",
    "options": [
     "Tell the charge nurse and ask for an assignment within her competence",
-    "Accept the assignment to avoid conflict",
     "Ask a colleague to cover her patients while she tries",
-    "Refuse to work the shift at all"
+    "Refuse to work the shift at all",
+    "Accept the assignment to avoid conflict"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -844,14 +844,14 @@
    "item_type": "mcq",
    "stem": "An older patient living alone will need help with meals and transport after discharge. Which referral should the nurse make first?",
    "options": [
-    "Social work for home support and transport planning",
-    "Physiotherapy for a walking aid",
     "Dietary for a meal plan",
-    "Chaplaincy for emotional support"
+    "Chaplaincy for emotional support",
+    "Social work for home support and transport planning",
+    "Physiotherapy for a walking aid"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Social work arranges home support, transport and community resources, which are the identified needs.",
    "explanations_wrong": [
@@ -870,14 +870,14 @@
    "item_type": "mcq",
    "stem": "Which measure best prevents falls in an older patient admitted with confusion?",
    "options": [
+    "Restrain the patient to the chair during the day",
     "Keep the bed low with the call bell in reach and check the patient frequently",
     "Raise all four side rails at night",
-    "Restrain the patient to the chair during the day",
     "Leave the room dark so the patient sleeps"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A low bed, an accessible call bell and frequent checks address the risk without restraint or injury.",
    "explanations_wrong": [
@@ -897,9 +897,9 @@
    "stem": "Which item should be at the bedside of a patient with a new seizure disorder?",
    "options": [
     "Suction equipment and oxygen",
-    "A tongue blade to place in the mouth",
+    "A padded tongue depressor",
     "A set of soft restraints",
-    "A padded tongue depressor"
+    "A tongue blade to place in the mouth"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -922,14 +922,14 @@
    "item_type": "mcq",
    "stem": "A patient is receiving nasal oxygen. Which instruction is most important?",
    "options": [
-    "No smoking and no petroleum products near the oxygen",
+    "Use alcohol rub on the face before the cannula",
     "Increase the flow rate whenever breathless",
     "Keep the tubing under the bedsheets",
-    "Use alcohol rub on the face before the cannula"
+    "No smoking and no petroleum products near the oxygen"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Oxygen supports combustion, so flames and petroleum products are kept away.",
    "explanations_wrong": [
@@ -948,14 +948,14 @@
    "item_type": "mcq",
    "stem": "Why is medication reconciliation completed on admission?",
    "options": [
-    "To compare the patient's home medicines with new orders and prevent duplication or error",
+    "To decide which medicines the patient will pay for",
     "To reduce the hospital pharmacy's stock",
-    "To replace the prescriber's medication history",
-    "To decide which medicines the patient will pay for"
+    "To compare the patient's home medicines with new orders and prevent duplication or error",
+    "To replace the prescriber's medication history"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Reconciliation catches omissions, duplications and interactions between home medicines and new orders.",
    "explanations_wrong": [
@@ -974,14 +974,14 @@
    "item_type": "mcq",
    "stem": "A nurse spills a cytotoxic drug on the floor. What should the nurse do first?",
    "options": [
-    "Don protective equipment and use the spill kit according to policy",
+    "Rinse the area with water only",
     "Wipe it up with paper towels and continue",
     "Leave it and call housekeeping",
-    "Rinse the area with water only"
+    "Don protective equipment and use the spill kit according to policy"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Cytotoxic spills need personal protective equipment and the designated spill kit to contain exposure.",
    "explanations_wrong": [
@@ -1000,14 +1000,14 @@
    "item_type": "mcq",
    "stem": "A patient is in soft wrist restraints. Which assessment is required at least every 15 minutes?",
    "options": [
-    "Circulation, skin integrity and respiratory status",
+    "Urine specific gravity",
     "Weight and fluid balance",
-    "Blood glucose",
-    "Urine specific gravity"
+    "Circulation, skin integrity and respiratory status",
+    "Blood glucose"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Circulation, skin and breathing are checked frequently because restraints can impair perfusion and compromise the airway.",
    "explanations_wrong": [
@@ -1026,14 +1026,14 @@
    "item_type": "mcq",
    "stem": "A patient is admitted with suspected pulmonary tuberculosis. Which precaution is correct?",
    "options": [
-    "A negative pressure room with an N95 respirator",
     "A private room with a surgical mask only",
     "Contact precautions with gown and gloves only",
-    "Standard precautions with no room change"
+    "Standard precautions with no room change",
+    "A negative pressure room with an N95 respirator"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Tuberculosis spreads by airborne particles, so a negative pressure room and an N95 respirator are required.",
    "explanations_wrong": [
@@ -1052,14 +1052,14 @@
    "item_type": "mcq",
    "stem": "A patient admitted with heavy alcohol use has a heart rate of 118/min, tremor and sweating eight hours after the last drink. Which order should the nurse implement first?",
    "options": [
+    "Encourage caffeine to improve alertness",
     "Give the prescribed benzodiazepine and thiamine",
     "Give a prescribed antipsychotic alone",
-    "Encourage caffeine to improve alertness",
     "Apply restraints until the tremor settles"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Alcohol withdrawal with autonomic overactivity is treated with benzodiazepines, and thiamine is given to prevent Wernicke encephalopathy.",
    "explanations_wrong": [
@@ -1078,14 +1078,14 @@
    "item_type": "mcq",
    "stem": "An older patient becomes confused and inattentive over two days, with symptoms that fluctuate. Which finding points to delirium rather than dementia?",
    "options": [
-    "An acute onset with fluctuating attention",
+    "A family history of dementia",
     "A gradual decline over several years",
-    "Stable memory loss with preserved attention",
-    "A family history of dementia"
+    "An acute onset with fluctuating attention",
+    "Stable memory loss with preserved attention"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Delirium develops acutely with fluctuating attention, whereas dementia declines gradually with attention usually preserved until late.",
    "explanations_wrong": [
@@ -1105,9 +1105,9 @@
    "stem": "A patient with mania is pacing, talking loudly and approaching other patients. What should the nurse do first?",
    "options": [
     "Guide the patient to a low-stimulation area and set clear limits",
-    "Join the conversation to redirect the energy",
+    "Restrict all fluids until the patient settles",
     "Ask the other patients to move away",
-    "Restrict all fluids until the patient settles"
+    "Join the conversation to redirect the energy"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1130,14 +1130,14 @@
    "item_type": "mcq",
    "stem": "A patient with anorexia nervosa has a potassium of 2.8 mEq/L and a BMI of 14. What is the priority concern?",
    "options": [
-    "Cardiac dysrhythmia from electrolyte imbalance and refeeding",
-    "Poor motivation to change eating habits",
     "Difficulty choosing foods from the menu",
-    "Concern about body image in group therapy"
+    "Concern about body image in group therapy",
+    "Cardiac dysrhythmia from electrolyte imbalance and refeeding",
+    "Poor motivation to change eating habits"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Severe malnutrition with hypokalaemia risks fatal arrhythmia and refeeding syndrome, which take priority over the psychological work.",
    "explanations_wrong": [
@@ -1156,14 +1156,14 @@
    "item_type": "mcq",
    "stem": "A patient with schizophrenia says the voices are telling him to hurt his roommate. What should the nurse do first?",
    "options": [
-    "Ask what the voices are saying and move the patient to a safe area",
+    "Restrain the patient immediately",
     "Tell the patient the voices are not real and leave",
     "Ignore the comment because it is part of the illness",
-    "Restrain the patient immediately"
+    "Ask what the voices are saying and move the patient to a safe area"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Command hallucinations need direct assessment of the command and immediate safety measures for the patient and others.",
    "explanations_wrong": [
@@ -1183,9 +1183,9 @@
    "stem": "Which position best relieves pressure over the sacrum for an immobile patient?",
    "options": [
     "A 30-degree lateral position with pillows supporting the back",
+    "A semi-recumbent position at 60 degrees",
     "A flat supine position with the head raised",
-    "A 90-degree side-lying position directly on the hip",
-    "A semi-recumbent position at 60 degrees"
+    "A 90-degree side-lying position directly on the hip"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1208,14 +1208,14 @@
    "item_type": "mcq",
    "stem": "How should the nurse provide oral care for an unconscious patient?",
    "options": [
-    "Turn the patient to the side, use suction and inspect the mouth",
-    "Use a firm toothbrush with the patient supine",
     "Swab the mouth with lemon and glycerine only",
-    "Give small sips of water to rinse"
+    "Give small sips of water to rinse",
+    "Turn the patient to the side, use suction and inspect the mouth",
+    "Use a firm toothbrush with the patient supine"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Side-lying positioning with suction protects the airway while the mouth is cleaned and inspected.",
    "explanations_wrong": [
@@ -1235,9 +1235,9 @@
    "stem": "Which nursing action best promotes sleep in hospital?",
    "options": [
     "Cluster care and reduce noise and light at night",
-    "Give a sedative to every patient at bedtime",
     "Keep the television on for distraction",
-    "Wake the patient hourly to check on safety"
+    "Wake the patient hourly to check on safety",
+    "Give a sedative to every patient at bedtime"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1260,14 +1260,14 @@
    "item_type": "mcq",
    "stem": "A patient reports constipation after three days in hospital. Which advice is best?",
    "options": [
-    "Increase fluids and fibre and walk as able",
-    "Take a laxative every night",
+    "Avoid all activity until the bowels move",
     "Restrict fluids to reduce bloating",
-    "Avoid all activity until the bowels move"
+    "Increase fluids and fibre and walk as able",
+    "Take a laxative every night"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Fluids, fibre and mobility address the cause of hospital constipation before laxatives are needed.",
    "explanations_wrong": [
@@ -1286,14 +1286,14 @@
    "item_type": "mcq",
    "stem": "A patient with diabetes and peripheral neuropathy asks for a heating pad for cold feet. What should the nurse do?",
    "options": [
-    "Explain the burn risk and offer a warm blanket instead",
-    "Apply the pad on the lowest setting",
     "Wrap the pad in a towel and leave it on overnight",
-    "Apply the pad and check the skin in two hours"
+    "Explain the burn risk and offer a warm blanket instead",
+    "Apply the pad and check the skin in two hours",
+    "Apply the pad on the lowest setting"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Reduced sensation means the patient cannot feel a burn developing, so an alternative warmth source is safer.",
    "explanations_wrong": [
@@ -1312,14 +1312,14 @@
    "item_type": "mcq",
    "stem": "A 46-year-old man with no family history asks when he should start colorectal cancer screening. Which answer is correct?",
    "options": [
-    "Screening is recommended from age 45 for average-risk adults",
-    "Screening starts at 60 for everyone",
     "Screening is only needed if symptoms appear",
+    "Screening starts at 60 for everyone",
+    "Screening is recommended from age 45 for average-risk adults",
     "Screening is not recommended for men"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Average-risk screening begins at 45, because incidence rises from that age and early detection improves outcomes.",
    "explanations_wrong": [
@@ -1338,14 +1338,14 @@
    "item_type": "mcq",
    "stem": "Which immunisation advice is correct for a healthy 70-year-old?",
    "options": [
-    "An annual influenza vaccine and the recommended older-adult vaccines",
     "No vaccines are needed after age 65",
     "Only a tetanus booster every ten years",
-    "Vaccines only if there is a chronic illness"
+    "Vaccines only if there is a chronic illness",
+    "An annual influenza vaccine and the recommended older-adult vaccines"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Annual influenza vaccination and the recommended older-adult schedule reduce serious illness in this age group.",
    "explanations_wrong": [
@@ -1364,14 +1364,14 @@
    "item_type": "mcq",
    "stem": "A woman planning a pregnancy asks what she can do to reduce the risk of neural tube defects. Which advice is correct?",
    "options": [
+    "Avoid all dairy products",
     "Take 400 micrograms of folic acid daily before conception",
-    "Start folic acid at the first antenatal visit",
     "Take a high dose of vitamin A daily",
-    "Avoid all dairy products"
+    "Start folic acid at the first antenatal visit"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Folic acid started before conception protects the neural tube, which closes in the first weeks of pregnancy.",
    "explanations_wrong": [
@@ -1391,8 +1391,8 @@
    "stem": "A patient who smokes asks how to stop. Which approach is most effective?",
    "options": [
     "Combine counselling with prescribed nicotine replacement",
-    "Use willpower alone",
     "Cut down to two cigarettes a day indefinitely",
+    "Use willpower alone",
     "Switch to a water pipe instead"
    ],
    "correct_index": 0,
@@ -1416,14 +1416,14 @@
    "item_type": "mcq",
    "stem": "Which advice best helps a postmenopausal woman reduce her risk of osteoporotic fracture?",
    "options": [
-    "Weight-bearing exercise with adequate calcium and vitamin D",
-    "Bed rest to avoid falls",
     "A high-protein diet alone",
+    "Bed rest to avoid falls",
+    "Weight-bearing exercise with adequate calcium and vitamin D",
     "Avoiding all exercise to protect the bones"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Weight-bearing exercise with adequate calcium and vitamin D maintains bone density and reduces falls.",
    "explanations_wrong": [

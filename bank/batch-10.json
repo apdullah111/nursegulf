@@ -36,14 +36,14 @@
    "item_type": "mcq",
    "stem": "A patient is recovering after a myocardial infarction. Which activity advice is correct?",
    "options": [
-    "Increase activity gradually and stop if chest pain, breathlessness or dizziness occurs",
     "Stay on strict bed rest for four weeks",
-    "Return to heavy lifting within a week",
-    "Avoid all activity until the next clinic visit"
+    "Increase activity gradually and stop if chest pain, breathlessness or dizziness occurs",
+    "Avoid all activity until the next clinic visit",
+    "Return to heavy lifting within a week"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Progressive activity with warning signs to stop supports recovery and reconditioning, while prolonged bed rest increases complications.",
    "explanations_wrong": [
@@ -64,8 +64,8 @@
    "options": [
     "Limiting fluid reduces the workload on the heart and prevents fluid building up in the lungs",
     "Drinking less makes the diuretic work faster",
-    "Fluid restriction cures heart failure",
-    "Fluids should be avoided completely"
+    "Fluids should be avoided completely",
+    "Fluid restriction cures heart failure"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -88,14 +88,14 @@
    "item_type": "mcq",
    "stem": "Two hours after cardiac surgery, a patient has a blood pressure of 84/60 mmHg, a heart rate of 124/min, distended neck veins and muffled heart sounds. What should the nurse do?",
    "options": [
+    "Document the findings and recheck in an hour",
     "Report immediately for suspected tamponade and prepare for drainage",
     "Give a prescribed diuretic and reassess",
-    "Sit him upright and encourage coughing",
-    "Document the findings and recheck in an hour"
+    "Sit him upright and encourage coughing"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Hypotension, tachycardia, raised venous pressure and muffled heart sounds after cardiac surgery indicate tamponade, which needs urgent drainage.",
    "explanations_wrong": [
@@ -114,14 +114,14 @@
    "item_type": "mcq",
    "stem": "A patient with three fractured ribs has paradoxical chest movement and increasing breathlessness. What should the nurse do first?",
    "options": [
-    "Apply oxygen and report immediately for a flail chest",
+    "Position him on the affected side and observe",
     "Apply a tight binder around the chest",
-    "Encourage deep breathing without analgesia",
-    "Position him on the affected side and observe"
+    "Apply oxygen and report immediately for a flail chest",
+    "Encourage deep breathing without analgesia"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Paradoxical movement indicates a flail segment with underlying lung injury, which needs oxygen, analgesia and urgent assessment.",
    "explanations_wrong": [
@@ -140,14 +140,14 @@
    "item_type": "mcq",
    "stem": "A patient uses a home nebuliser. Which instruction is correct?",
    "options": [
+    "Clean the equipment once a month only",
     "Clean and air-dry the nebuliser parts after each use as advised",
     "Rinse the mask with a shared cloth",
-    "Store the nebuliser wet in a closed bag",
-    "Clean the equipment once a month only"
+    "Store the nebuliser wet in a closed bag"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Regular cleaning and thorough drying prevent bacterial growth that can be inhaled into the lungs.",
    "explanations_wrong": [
@@ -166,14 +166,14 @@
    "item_type": "mcq",
    "stem": "A patient taking long-term prednisolone has a glucose of 265 mg/dL. What should the nurse do?",
    "options": [
-    "Report the glucose and monitor it while continuing the prescribed steroid",
-    "Stop the steroid immediately",
     "Restrict all carbohydrates without dietitian input",
-    "Give extra insulin without an order"
+    "Give extra insulin without an order",
+    "Report the glucose and monitor it while continuing the prescribed steroid",
+    "Stop the steroid immediately"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Corticosteroids raise glucose, and the response is monitoring and prescribed treatment rather than stopping a drug that may be essential.",
    "explanations_wrong": [
@@ -192,14 +192,14 @@
    "item_type": "mcq",
    "stem": "Six hours after a thyroidectomy, a patient has a rapidly swelling neck, difficulty breathing and stridor. What should the nurse do first?",
    "options": [
+    "Sit him up and document the findings",
     "Stay with the patient, call for urgent help and prepare for wound opening",
-    "Apply an ice pack to the neck and observe",
     "Give the prescribed analgesia and reassess",
-    "Sit him up and document the findings"
+    "Apply an ice pack to the neck and observe"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Neck swelling with stridor after thyroid surgery indicates a haematoma compressing the airway, which is an emergency requiring immediate wound decompression and airway support.",
    "explanations_wrong": [
@@ -218,14 +218,14 @@
    "item_type": "mcq",
    "stem": "A patient with a percutaneous endoscopic gastrostomy tube is going home. Which instruction is correct?",
    "options": [
+    "Use the tube only for medications",
     "Flush the tube with water before and after feeds and check the stoma site daily",
-    "Lie flat during feeds",
     "Skip flushing to avoid overhydration",
-    "Use the tube only for medications"
+    "Lie flat during feeds"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Flushing prevents blockage, and daily stoma inspection detects irritation or infection early, with the head elevated during feeds.",
    "explanations_wrong": [
@@ -244,14 +244,14 @@
    "item_type": "mcq",
    "stem": "A patient with cirrhosis and ascites asks about diet. Which advice is correct?",
    "options": [
-    "Limit salt and eat adequate protein as advised",
     "Avoid all protein to protect the liver",
     "Take large amounts of salt to improve appetite",
+    "Limit salt and eat adequate protein as advised",
     "Drink as much fluid as possible"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Salt restriction reduces ascites, and adequate protein is needed because malnutrition worsens outcomes in cirrhosis.",
    "explanations_wrong": [
@@ -270,14 +270,14 @@
    "item_type": "mcq",
    "stem": "A patient with advanced kidney disease is on a fluid restriction. Which measure best helps him cope?",
    "options": [
+    "Increase salt intake to reduce thirst",
     "Spread fluids across the day and use small cups, ice chips and mouth care",
     "Drink the whole allowance in the morning",
-    "Suck ice cubes made of salty water",
-    "Increase salt intake to reduce thirst"
+    "Suck ice cubes made of salty water"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Distributing fluids, using small containers and providing mouth care reduces thirst and helps adherence.",
    "explanations_wrong": [
@@ -296,14 +296,14 @@
    "item_type": "mcq",
    "stem": "A patient has continuous bladder irrigation after prostate surgery. Which finding requires immediate action?",
    "options": [
-    "Dark red urine with clots and a distended, painful bladder",
     "Pale pink drainage",
+    "Dark red urine with clots and a distended, painful bladder",
     "Clear drainage with a steady drip",
     "Mild bladder spasm after surgery"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Clots with a distended painful bladder suggest obstruction, which can cause retention and bleeding, and needs immediate irrigation and reporting.",
    "explanations_wrong": [
@@ -322,14 +322,14 @@
    "item_type": "mcq",
    "stem": "A patient has received thrombolysis for an ischaemic stroke. Which finding requires immediate reporting?",
    "options": [
-    "A sudden severe headache with a falling level of consciousness",
-    "A blood pressure of 150/90 mmHg",
+    "Improvement in the facial droop",
     "Mild bruising at the cannula site",
-    "Improvement in the facial droop"
+    "A sudden severe headache with a falling level of consciousness",
+    "A blood pressure of 150/90 mmHg"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A sudden severe headache with declining consciousness after thrombolysis suggests intracranial haemorrhage, which is an emergency.",
    "explanations_wrong": [
@@ -374,14 +374,14 @@
    "item_type": "mcq",
    "stem": "A patient is one day after a total hip replacement. Which instruction prevents dislocation?",
    "options": [
-    "Keep the legs apart and avoid bending the hip beyond 90 degrees",
-    "Cross the legs when sitting",
+    "Bend forward to pick things off the floor",
     "Sit in a low soft chair",
-    "Bend forward to pick things off the floor"
+    "Cross the legs when sitting",
+    "Keep the legs apart and avoid bending the hip beyond 90 degrees"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Hip precautions keep the prosthesis within safe range: no crossing, no deep hip flexion and no low seats.",
    "explanations_wrong": [
@@ -400,14 +400,14 @@
    "item_type": "mcq",
    "stem": "A patient is two days after a total knee replacement and the knee is swollen and stiff. Which action is best?",
    "options": [
-    "Elevate and apply cold as prescribed, and encourage the prescribed exercises",
-    "Keep the knee completely still for a week",
+    "Restrict movement until the swelling resolves",
     "Apply heat and massage the knee firmly",
-    "Restrict movement until the swelling resolves"
+    "Keep the knee completely still for a week",
+    "Elevate and apply cold as prescribed, and encourage the prescribed exercises"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Elevation and cold reduce swelling and pain, and early prescribed exercise restores range of motion and prevents stiffness.",
    "explanations_wrong": [
@@ -426,14 +426,14 @@
    "item_type": "mcq",
    "stem": "A patient receiving chemotherapy has painful mouth ulcers. Which intervention is best?",
    "options": [
+    "Avoid all oral care until the ulcers heal",
     "Frequent gentle oral care with a soft brush and prescribed topical analgesia",
-    "Mouthwash containing alcohol several times a day",
     "A firm toothbrush to remove the coating",
-    "Avoid all oral care until the ulcers heal"
+    "Mouthwash containing alcohol several times a day"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Gentle, frequent oral care with saline or bicarbonate rinses and prescribed analgesia maintains comfort and prevents infection.",
    "explanations_wrong": [
@@ -452,14 +452,14 @@
    "item_type": "mcq",
    "stem": "A patient with prostate cancer reports new back pain and leg weakness. What should the nurse do first?",
    "options": [
-    "Report immediately for suspected spinal cord compression",
     "Give the prescribed analgesia and reassess in an hour",
+    "Apply heat to the back and monitor",
     "Encourage mobilisation to strengthen the legs",
-    "Apply heat to the back and monitor"
+    "Report immediately for suspected spinal cord compression"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "New back pain with leg weakness in cancer suggests metastatic spinal cord compression, which needs urgent imaging and treatment to preserve function.",
    "explanations_wrong": [
@@ -478,14 +478,14 @@
    "item_type": "mcq",
    "stem": "A patient taking lithium has a tremor, vomiting, diarrhoea and confusion. What should the nurse do first?",
    "options": [
-    "Withhold the lithium and report for a lithium level",
+    "Restrict fluids to reduce the tremor",
     "Give the next lithium dose and monitor",
     "Encourage a low-salt diet",
-    "Restrict fluids to reduce the tremor"
+    "Withhold the lithium and report for a lithium level"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "These are signs of lithium toxicity, often triggered by dehydration or interacting drugs, and the level must be checked urgently.",
    "explanations_wrong": [
@@ -504,14 +504,14 @@
    "item_type": "mcq",
    "stem": "A patient has a painful blistering rash in a band on one side of the chest. Which action is most important?",
    "options": [
-    "Give prescribed antiviral and analgesia and keep the lesions covered",
     "Apply a hot compress and leave the area open",
+    "Encourage scratching to relieve the itch",
     "Give antibiotics as the only treatment",
-    "Encourage scratching to relieve the itch"
+    "Give prescribed antiviral and analgesia and keep the lesions covered"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "This is herpes zoster: antivirals started early reduce severity, analgesia manages neuropathic pain, and covering lesions reduces spread to vulnerable contacts.",
    "explanations_wrong": [
@@ -530,14 +530,14 @@
    "item_type": "mcq",
    "stem": "An 84-year-old man is admitted with confusion and a dry mouth. His family says he has been drinking less. What should the nurse do first?",
    "options": [
-    "Assess hydration status and start prescribed fluids",
     "Assume the confusion is dementia",
+    "Assess hydration status and start prescribed fluids",
     "Restrict fluids to prevent incontinence",
     "Give a sedative for the agitation"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Dehydration in older adults causes confusion and is reversible with assessment and fluid replacement.",
    "explanations_wrong": [
@@ -556,14 +556,14 @@
    "item_type": "mcq",
    "stem": "A woman at 30 weeks' gestation asks how to monitor her baby's movements. Which advice is correct?",
    "options": [
-    "Note the usual pattern of movements and report any clear reduction",
     "Count movements only once a month",
     "Expect movements to stop in the third trimester",
-    "Report every single movement as abnormal"
+    "Report every single movement as abnormal",
+    "Note the usual pattern of movements and report any clear reduction"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Women learn their baby's normal pattern, and a clear reduction in movements needs prompt assessment because it can signal fetal compromise.",
    "explanations_wrong": [
@@ -582,14 +582,14 @@
    "item_type": "mcq",
    "stem": "A pregnant woman asks which foods to avoid. Which advice is correct?",
    "options": [
-    "Avoid unpasteurised dairy, soft mould-ripened cheese and undercooked meat",
-    "Avoid all fruit and vegetables",
     "Avoid drinking water entirely",
-    "Avoid all dairy products including pasteurised milk"
+    "Avoid all fruit and vegetables",
+    "Avoid all dairy products including pasteurised milk",
+    "Avoid unpasteurised dairy, soft mould-ripened cheese and undercooked meat"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "These foods carry listeria and toxoplasma risk in pregnancy, while pasteurised dairy and washed produce are safe and nutritious.",
    "explanations_wrong": [
@@ -608,14 +608,14 @@
    "item_type": "mcq",
    "stem": "A woman in labour asks about pain relief options. Which statement is correct?",
    "options": [
-    "An epidural relieves pain but may lower the blood pressure and limit mobility",
     "An epidural has no effect on blood pressure",
+    "An epidural relieves pain but may lower the blood pressure and limit mobility",
     "Gas and air provides complete pain relief",
     "No pain relief is safe in labour"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Epidural analgesia is effective but causes vasodilation and hypotension and usually limits mobility, which is why blood pressure and bladder care are monitored.",
    "explanations_wrong": [
@@ -634,14 +634,14 @@
    "item_type": "mcq",
    "stem": "A woman has been in the second stage of labour for two hours with no descent of the head. What should the nurse do?",
    "options": [
-    "Report the lack of progress and prepare for possible assisted birth",
-    "Encourage her to push harder without review",
     "Leave her to rest for another hour",
-    "Give oxytocin without an order"
+    "Give oxytocin without an order",
+    "Encourage her to push harder without review",
+    "Report the lack of progress and prepare for possible assisted birth"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A prolonged second stage with no descent needs obstetric review for possible assistance, with fetal and maternal monitoring throughout.",
    "explanations_wrong": [
@@ -660,14 +660,14 @@
    "item_type": "mcq",
    "stem": "Ten days after delivery, a woman has fresh vaginal bleeding and passes a large clot. What should the nurse do?",
    "options": [
-    "Report for assessment of secondary postpartum haemorrhage",
-    "Reassure her that bleeding always returns at ten days",
     "Advise her to take a hot bath and rest",
-    "Tell her to stop breastfeeding"
+    "Tell her to stop breastfeeding",
+    "Reassure her that bleeding always returns at ten days",
+    "Report for assessment of secondary postpartum haemorrhage"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Fresh bleeding with a large clot after the first week suggests retained placental tissue or infection and needs assessment.",
    "explanations_wrong": [
@@ -686,14 +686,14 @@
    "item_type": "mcq",
    "stem": "Four days after delivery, a woman is not sleeping, is suspicious of her family and says the baby is in danger. What should the nurse do?",
    "options": [
+    "Advise her to sleep and review in a week",
     "Report immediately as a psychiatric emergency and stay with her",
     "Reassure the family that this is normal baby blues",
-    "Advise her to sleep and review in a week",
     "Tell her the thoughts are not real"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Sleeplessness, suspiciousness and concern about the baby days after birth suggest postpartum psychosis, which is a psychiatric emergency with risk to mother and infant.",
    "explanations_wrong": [
@@ -712,14 +712,14 @@
    "item_type": "mcq",
    "stem": "A newborn with a cleft lip is having difficulty feeding. Which approach is best?",
    "options": [
-    "Use a specialised teat or bottle and feed upright with frequent burping",
+    "Feed only by nasogastric tube for months",
     "Feed lying flat with a standard bottle",
     "Withhold feeds until surgery",
-    "Feed only by nasogastric tube for months"
+    "Use a specialised teat or bottle and feed upright with frequent burping"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Specialised teats and an upright position help the baby latch and reduce air intake, and feeding is established before surgery.",
    "explanations_wrong": [
@@ -740,8 +740,8 @@
    "options": [
     "Observe and reassure, documenting size and any change",
     "Aspirate the swelling with a needle",
-    "Apply firm pressure to reduce the swelling",
-    "Report immediately for emergency surgery"
+    "Report immediately for emergency surgery",
+    "Apply firm pressure to reduce the swelling"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -764,14 +764,14 @@
    "item_type": "mcq",
    "stem": "A 5-year-old has generalised oedema, frothy urine and a low albumin. What should the nurse do?",
    "options": [
-    "Monitor weight, urine and oedema and protect the skin",
-    "Encourage a high-salt diet",
     "Restrict fluids without an order",
-    "Encourage vigorous play"
+    "Encourage vigorous play",
+    "Encourage a high-salt diet",
+    "Monitor weight, urine and oedema and protect the skin"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Nephrotic syndrome causes oedema and skin fragility, so daily weights, fluid balance and skin protection are central, with prescribed steroids.",
    "explanations_wrong": [
@@ -790,14 +790,14 @@
    "item_type": "mcq",
    "stem": "A 9-year-old with type 1 diabetes is going on a school trip. Which advice is most important?",
    "options": [
+    "He should avoid all physical activity on the trip",
     "The school should have a written plan covering glucose checks, insulin and hypoglycaemia treatment",
     "He should skip insulin while away from home",
-    "He should avoid all physical activity on the trip",
     "The school should not be told about his diabetes"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A written individual plan keeps the child safe, with staff able to check glucose, give insulin and treat hypoglycaemia.",
    "explanations_wrong": [
@@ -816,14 +816,14 @@
    "item_type": "mcq",
    "stem": "A 5-year-old has an itchy rash with vesicles in different stages and a mild fever. What should the nurse advise?",
    "options": [
-    "Keep him home until the lesions crust, with prescribed comfort measures",
-    "Send him to school because it is not infectious",
     "Burst the vesicles to speed healing",
-    "Give aspirin for the fever"
+    "Keep him home until the lesions crust, with prescribed comfort measures",
+    "Give aspirin for the fever",
+    "Send him to school because it is not infectious"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Chickenpox is infectious until the lesions crust, and treatment is supportive with antipyretics other than aspirin and measures for itch.",
    "explanations_wrong": [
@@ -842,14 +842,14 @@
    "item_type": "mcq",
    "stem": "A 2-year-old suddenly coughs, wheezes and cannot cry after playing with small toys. What should the nurse do first?",
    "options": [
-    "Assess the airway and prepare for foreign body removal",
     "Give a drink of water to wash it down",
-    "Place him flat and observe",
-    "Give an antibiotic"
+    "Assess the airway and prepare for foreign body removal",
+    "Give an antibiotic",
+    "Place him flat and observe"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Sudden choking with inability to cry suggests an inhaled foreign body, which needs immediate airway assessment and removal.",
    "explanations_wrong": [
@@ -868,14 +868,14 @@
    "item_type": "mcq",
    "stem": "A 3-year-old is brought in after swallowing an unknown number of iron tablets. What should the nurse do first?",
    "options": [
-    "Assess the airway and report immediately for poisoning management",
     "Induce vomiting with salt water",
+    "Assess the airway and report immediately for poisoning management",
     "Give milk and observe at home",
     "Wait for symptoms before treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Iron overdose is serious and time critical; the child needs urgent assessment and treatment rather than home measures.",
    "explanations_wrong": [
@@ -894,14 +894,14 @@
    "item_type": "mcq",
    "stem": "A newborn has uneven thigh creases and limited hip abduction on one side. What should the nurse do?",
    "options": [
-    "Report for assessment of developmental dysplasia of the hip",
     "Reassure that this is normal in all newborns",
+    "Report for assessment of developmental dysplasia of the hip",
     "Apply tight double nappies and discharge",
     "Wait until the baby starts walking"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Uneven creases with limited abduction suggest developmental dysplasia of the hip, which is treated best when detected early.",
    "explanations_wrong": [
@@ -920,14 +920,14 @@
    "item_type": "mcq",
    "stem": "A parent is concerned that her 18-month-old says only two words. What should the nurse do?",
    "options": [
+    "Tell her to wait until school age",
     "Take the concern seriously and refer for hearing and developmental assessment",
     "Reassure her that speech delay never matters",
-    "Tell her to wait until school age",
     "Advise stopping all screen time as the only action"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Limited words at 18 months warrants hearing and developmental assessment, because early intervention improves outcomes.",
    "explanations_wrong": [
@@ -946,14 +946,14 @@
    "item_type": "mcq",
    "stem": "Which patient should not have a rectal temperature taken?",
    "options": [
-    "A patient with a low platelet count",
-    "A patient with a dry mouth",
     "A patient who has just eaten",
-    "A patient who is asleep"
+    "A patient with a dry mouth",
+    "A patient who is asleep",
+    "A patient with a low platelet count"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Rectal temperatures are avoided when platelets are low, after rectal surgery, and in diarrhoea, because of bleeding and injury risk.",
    "explanations_wrong": [
@@ -972,14 +972,14 @@
    "item_type": "mcq",
    "stem": "A nurse cannot feel a radial pulse. What should the nurse do next?",
    "options": [
-    "Assess the carotid pulse and start the required emergency response",
-    "Document that the patient has no pulse",
     "Try the radial artery on the other arm only",
-    "Give the prescribed medication"
+    "Assess the carotid pulse and start the required emergency response",
+    "Give the prescribed medication",
+    "Document that the patient has no pulse"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "An absent radial pulse requires immediate assessment of a central pulse and initiation of the emergency response if no pulse is present.",
    "explanations_wrong": [
@@ -998,14 +998,14 @@
    "item_type": "mcq",
    "stem": "A patient's SpO2 reads 88% but he is awake and talking normally. What should the nurse do first?",
    "options": [
-    "Check the probe position, perfusion and the patient before acting on the reading",
-    "Increase the oxygen to maximum immediately",
     "Ignore the reading because he looks well",
-    "Document the reading and continue"
+    "Check the probe position, perfusion and the patient before acting on the reading",
+    "Document the reading and continue",
+    "Increase the oxygen to maximum immediately"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Poor perfusion, cold fingers, nail polish or a misplaced probe cause false readings, so the patient and the technique are checked before treatment is changed.",
    "explanations_wrong": [
@@ -1024,14 +1024,14 @@
    "item_type": "mcq",
    "stem": "Which site is preferred for an intramuscular injection in an adult?",
    "options": [
-    "The ventrogluteal site",
     "The dorsogluteal site in all patients",
     "The forearm",
+    "The ventrogluteal site",
     "The abdomen"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The ventrogluteal site is preferred because it is away from major nerves and vessels and has a reliable muscle mass.",
    "explanations_wrong": [
@@ -1050,14 +1050,14 @@
    "item_type": "mcq",
    "stem": "A surgical wound has a clean suture line with no drainage. Which action is correct?",
    "options": [
-    "Keep the area clean and dry and observe for redness, swelling or discharge",
     "Clean the wound with alcohol every shift",
-    "Soak the wound in water several times a day",
-    "Apply a tight bandage to compress the wound"
+    "Keep the area clean and dry and observe for redness, swelling or discharge",
+    "Apply a tight bandage to compress the wound",
+    "Soak the wound in water several times a day"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A clean surgical wound needs protection and observation, with signs of infection reported; alcohol and soaking delay healing.",
    "explanations_wrong": [
@@ -1076,14 +1076,14 @@
    "item_type": "mcq",
    "stem": "A patient needs a stool specimen for culture. Which action is correct?",
    "options": [
+    "Mix the specimen with urine",
     "Collect the specimen in a clean container and send it promptly",
-    "Collect the specimen from the toilet bowl water",
     "Keep the specimen at room temperature for a day",
-    "Mix the specimen with urine"
+    "Collect the specimen from the toilet bowl water"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A clean container sent promptly preserves the organisms, and contamination with water or urine invalidates the result.",
    "explanations_wrong": [
@@ -1103,9 +1103,9 @@
    "stem": "A patient returns from surgery drowsy after general anaesthesia. Which position is safest?",
    "options": [
     "Side-lying with the head slightly raised until fully awake",
-    "Flat on the back with the head flat",
     "Sitting upright immediately",
-    "Prone position"
+    "Prone position",
+    "Flat on the back with the head flat"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1128,14 +1128,14 @@
    "item_type": "mcq",
    "stem": "A nurse must move a heavy, dependent patient up the bed. Which action protects the nurse and the patient?",
    "options": [
-    "Use a slide sheet or hoist and get help",
     "Pull the patient by the arms alone",
+    "Ask the patient to hold around the nurse's neck",
     "Lift with a twisted back",
-    "Ask the patient to hold around the nurse's neck"
+    "Use a slide sheet or hoist and get help"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Equipment and help reduce the force on the nurse's spine and prevent injury to the patient.",
    "explanations_wrong": [
@@ -1156,8 +1156,8 @@
    "options": [
     "Recording that he walked twice daily and can now walk further without breathlessness",
     "Writing the goal again at the end of the week",
-    "Asking the family whether he walked",
-    "Leaving the plan unchanged until discharge"
+    "Leaving the plan unchanged until discharge",
+    "Asking the family whether he walked"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1180,14 +1180,14 @@
    "item_type": "mcq",
    "stem": "A nurse is delegating to a nursing assistant and a licensed practical nurse. Which task should go to the practical nurse rather than the assistant?",
    "options": [
-    "Administering a prescribed oral antibiotic",
-    "Helping a patient to the toilet",
     "Making an occupied bed",
-    "Recording a fluid balance chart"
+    "Recording a fluid balance chart",
+    "Helping a patient to the toilet",
+    "Administering a prescribed oral antibiotic"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Medication administration requires a licence, so it goes to the practical nurse, while hygiene and recording tasks can go to the assistant.",
    "explanations_wrong": [
@@ -1206,14 +1206,14 @@
    "item_type": "mcq",
    "stem": "During a major incident, four patients arrive. Which should be treated first using triage principles?",
    "options": [
+    "A patient who is clearly deceased",
     "A patient with a tension pneumothorax and absent breath sounds",
     "A patient with a fractured wrist and normal vital signs",
-    "A patient with a minor laceration",
-    "A patient who is clearly deceased"
+    "A patient with a minor laceration"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Triage prioritises life-saving intervention with a good chance of survival, and a tension pneumothorax is immediately correctable.",
    "explanations_wrong": [
@@ -1234,8 +1234,8 @@
    "options": [
     "Review what went wrong, give specific feedback and clarify expectations",
     "Report the junior nurse to the manager immediately",
-    "Redo the task without telling her",
-    "Stop delegating to her entirely"
+    "Stop delegating to her entirely",
+    "Redo the task without telling her"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1259,9 +1259,9 @@
    "stem": "A ward's hand hygiene compliance is 55%. Which action is most likely to improve it?",
    "options": [
     "Make hand hygiene easy with accessible stations and give regular feedback on compliance",
-    "Punish staff who are observed missing hand hygiene",
+    "Reduce the number of hand hygiene stations to save money",
     "Add a poster once and review in a year",
-    "Reduce the number of hand hygiene stations to save money"
+    "Punish staff who are observed missing hand hygiene"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1285,9 +1285,9 @@
    "stem": "A family offers a nurse a valuable gift after their relative's care. What should the nurse do?",
    "options": [
     "Decline politely and explain the policy on gifts",
+    "Ask for cash instead",
     "Accept the gift and say nothing",
-    "Accept it and share it with the team",
-    "Ask for cash instead"
+    "Accept it and share it with the team"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1310,14 +1310,14 @@
    "item_type": "mcq",
    "stem": "A nurse is completing a care plan at the end of the shift. Which entry shows the plan has been evaluated?",
    "options": [
-    "The patient walked to the door twice today without breathlessness, so the goal is met",
     "The goal will be reviewed at some point next week",
+    "The plan is copied forward unchanged",
     "The patient seems to be doing well overall",
-    "The plan is copied forward unchanged"
+    "The patient walked to the door twice today without breathlessness, so the goal is met"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Evaluation states the measured outcome against the goal, which is what allows the plan to be continued, changed or closed.",
    "explanations_wrong": [

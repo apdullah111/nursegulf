@@ -37,9 +37,9 @@
    "stem": "A patient with atrial fibrillation has an apical rate of 128/min and a radial rate of 96/min. What does this mean?",
    "options": [
     "There is a pulse deficit and the apical rate should be reported",
-    "The radial rate is the true rate",
+    "The difference shows a blocked artery in the arm",
     "The two rates should always be identical",
-    "The difference shows a blocked artery in the arm"
+    "The radial rate is the true rate"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -62,14 +62,14 @@
    "item_type": "mcq",
    "stem": "A patient with heart failure is started on an ACE inhibitor. Which laboratory value should the nurse monitor?",
    "options": [
-    "Potassium and renal function",
     "Haemoglobin only",
+    "Platelet count",
     "Urine specific gravity",
-    "Platelet count"
+    "Potassium and renal function"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "ACE inhibitors raise potassium and affect renal function, so both are monitored after starting treatment.",
    "explanations_wrong": [
@@ -88,14 +88,14 @@
    "item_type": "mcq",
    "stem": "A patient is starting cardiac rehabilitation after a myocardial infarction. Which advice is correct?",
    "options": [
-    "Build activity gradually and stop if chest pain or breathlessness occurs",
     "Return to heavy lifting within a week",
-    "Avoid all activity for three months",
-    "Exercise only when the weather is cool"
+    "Build activity gradually and stop if chest pain or breathlessness occurs",
+    "Exercise only when the weather is cool",
+    "Avoid all activity for three months"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Gradual progression with a clear stop rule allows safe rehabilitation after infarction.",
    "explanations_wrong": [
@@ -114,14 +114,14 @@
    "item_type": "mcq",
    "stem": "A patient with stable angina asks how to use glyceryl trinitrate at home. Which instruction is correct?",
    "options": [
-    "Stop activity, sit down and take one dose, repeating as advised if pain persists",
     "Take three tablets at once at the first pain",
     "Continue the activity and wait for the pain to pass",
-    "Take the tablet with a phosphodiesterase inhibitor"
+    "Take the tablet with a phosphodiesterase inhibitor",
+    "Stop activity, sit down and take one dose, repeating as advised if pain persists"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Rest, sitting and a single dose repeated at the advised interval is the standard response, with emergency help if pain persists.",
    "explanations_wrong": [
@@ -140,14 +140,14 @@
    "item_type": "mcq",
    "stem": "A patient has a deep vein thrombosis in the left leg. Which action is correct?",
    "options": [
-    "Give the prescribed anticoagulant and avoid massaging the leg",
+    "Encourage the patient to stand still for long periods",
     "Massage the calf to improve circulation",
-    "Apply a hot water bottle to the calf",
-    "Encourage the patient to stand still for long periods"
+    "Give the prescribed anticoagulant and avoid massaging the leg",
+    "Apply a hot water bottle to the calf"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Anticoagulation treats the clot, and massage can dislodge it and cause a pulmonary embolism.",
    "explanations_wrong": [
@@ -167,9 +167,9 @@
    "stem": "Four hours after a femoral bypass graft, the patient's foot is pale and cool with absent pulses. What should the nurse do first?",
    "options": [
     "Report immediately for suspected graft occlusion",
-    "Apply a warm blanket to the foot",
     "Elevate the leg above heart level",
-    "Reassess the pulses in two hours"
+    "Reassess the pulses in two hours",
+    "Apply a warm blanket to the foot"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -192,14 +192,14 @@
    "item_type": "mcq",
    "stem": "A patient with a known abdominal aortic aneurysm reports sudden severe back pain and has a blood pressure of 88/50 mmHg. What should the nurse do first?",
    "options": [
+    "Palpate the abdomen deeply to assess the size",
     "Call for urgent help and prepare for resuscitation",
     "Give a prescribed analgesic and reassess",
-    "Palpate the abdomen deeply to assess the size",
     "Help the patient walk to radiology"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Sudden back pain with hypotension in a known aneurysm suggests rupture, which needs immediate resuscitation and surgery.",
    "explanations_wrong": [
@@ -218,14 +218,14 @@
    "item_type": "mcq",
    "stem": "A tall young man develops sudden sharp chest pain and breathlessness at rest. Which finding supports a spontaneous pneumothorax?",
    "options": [
+    "A raised temperature with rigors",
     "Reduced breath sounds on the affected side",
-    "Bilateral crackles at the bases",
     "A productive cough with green sputum",
-    "A raised temperature with rigors"
+    "Bilateral crackles at the bases"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Reduced breath sounds on one side with sudden pain and breathlessness point to a collapsed lung.",
    "explanations_wrong": [
@@ -244,14 +244,14 @@
    "item_type": "mcq",
    "stem": "A patient with COPD uses oxygen at home. Which instruction is correct?",
    "options": [
-    "Use the prescribed low flow rate and keep oxygen away from flames",
     "Increase the flow to 8 L/min when breathless",
+    "Use oil-based creams on the face before oxygen",
     "Store the cylinder near the cooker for convenience",
-    "Use oil-based creams on the face before oxygen"
+    "Use the prescribed low flow rate and keep oxygen away from flames"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "COPD patients usually need controlled low-flow oxygen, and oxygen must be kept away from ignition sources.",
    "explanations_wrong": [
@@ -270,14 +270,14 @@
    "item_type": "mcq",
    "stem": "Which measure best prevents a pulmonary embolism after major surgery?",
    "options": [
-    "Early mobilisation with prescribed compression and anticoagulation",
+    "Sitting with the legs crossed",
     "Strict bed rest for three days",
-    "Drinking less fluid to reduce swelling",
-    "Sitting with the legs crossed"
+    "Early mobilisation with prescribed compression and anticoagulation",
+    "Drinking less fluid to reduce swelling"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Early movement, compression and prescribed anticoagulation reduce venous stasis and clot formation.",
    "explanations_wrong": [
@@ -296,14 +296,14 @@
    "item_type": "mcq",
    "stem": "A patient with cirrhosis asks which over-the-counter medicine to avoid. Which answer is correct?",
    "options": [
-    "Paracetamol in high doses and all alcohol",
-    "Vitamin C",
     "Oral rehydration salts",
+    "Vitamin C",
+    "Paracetamol in high doses and all alcohol",
     "A stool softener"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The cirrhotic liver has limited reserve, so high-dose paracetamol and alcohol are avoided.",
    "explanations_wrong": [
@@ -322,14 +322,14 @@
    "item_type": "mcq",
    "stem": "Which advice helps prevent hepatitis A transmission in a household?",
    "options": [
-    "Wash hands after toileting and before preparing food",
     "Share towels and utensils freely",
-    "Drink untreated water",
-    "Avoid vaccination"
+    "Wash hands after toileting and before preparing food",
+    "Avoid vaccination",
+    "Drink untreated water"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Hepatitis A spreads by the faecal-oral route, so hand hygiene and vaccination protect household contacts.",
    "explanations_wrong": [
@@ -348,14 +348,14 @@
    "item_type": "mcq",
    "stem": "A patient with gout has an acute painful swollen big toe. Which advice is correct?",
    "options": [
-    "Rest and elevate the joint and take the prescribed anti-inflammatory",
-    "Massage the joint firmly",
     "Increase red meat and shellfish intake",
-    "Apply a hot compress for twenty minutes"
+    "Rest and elevate the joint and take the prescribed anti-inflammatory",
+    "Apply a hot compress for twenty minutes",
+    "Massage the joint firmly"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Rest, elevation and anti-inflammatory treatment settle an acute attack, while purine-rich foods are limited.",
    "explanations_wrong": [
@@ -374,14 +374,14 @@
    "item_type": "mcq",
    "stem": "Which advice helps a patient with knee osteoarthritis?",
    "options": [
+    "Climb stairs repeatedly for strengthening",
     "Keep active with low-impact exercise and lose excess weight",
     "Avoid all movement to protect the joint",
-    "Climb stairs repeatedly for strengthening",
     "Use a walking stick on the affected side"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Low-impact activity and weight loss reduce load on the joint and maintain function.",
    "explanations_wrong": [
@@ -400,14 +400,14 @@
    "item_type": "mcq",
    "stem": "A patient with rheumatoid arthritis has morning stiffness. Which advice is best?",
    "options": [
-    "Take a warm shower and gentle exercise in the morning",
-    "Rest completely until the stiffness passes",
+    "Avoid all activity in the morning",
     "Do vigorous exercise first thing",
-    "Avoid all activity in the morning"
+    "Take a warm shower and gentle exercise in the morning",
+    "Rest completely until the stiffness passes"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Warmth and gentle movement ease morning stiffness while preserving joint function.",
    "explanations_wrong": [
@@ -426,14 +426,14 @@
    "item_type": "mcq",
    "stem": "A patient is having long-term intravenous antibiotics for osteomyelitis. Which finding needs immediate reporting?",
    "options": [
-    "A new swollen, painful area with fever",
-    "Mild nausea in the first days",
     "A metallic taste",
-    "Mild diarrhoea"
+    "Mild nausea in the first days",
+    "Mild diarrhoea",
+    "A new swollen, painful area with fever"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "New swelling, pain and fever may mean the infection is not controlled or has spread, and need urgent review.",
    "explanations_wrong": [
@@ -453,9 +453,9 @@
    "stem": "A patient with Bell's palsy cannot close the right eye. Which instruction is most important?",
    "options": [
     "Use prescribed eye drops and tape the eyelid closed for sleep",
+    "Avoid all facial exercises",
     "Sleep with the eye uncovered",
-    "Rub the eye frequently",
-    "Avoid all facial exercises"
+    "Rub the eye frequently"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -478,14 +478,14 @@
    "item_type": "mcq",
    "stem": "A patient with epilepsy is starting a new anticonvulsant. Which advice is most important?",
    "options": [
+    "Skip doses when feeling well",
     "Take the medicine at the same times daily and do not stop suddenly",
     "Stop the medicine once seizure-free for a week",
-    "Take extra doses before driving",
-    "Skip doses when feeling well"
+    "Take extra doses before driving"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Steady levels prevent seizures, and abrupt withdrawal can trigger status epilepticus.",
    "explanations_wrong": [
@@ -506,8 +506,8 @@
    "options": [
     "Take it at the prescribed times and report new involuntary movements",
     "Take it with a high-protein meal",
-    "Double the dose when stiffness is worse",
-    "Stop it when the tremor improves"
+    "Stop it when the tremor improves",
+    "Double the dose when stiffness is worse"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -530,14 +530,14 @@
    "item_type": "mcq",
    "stem": "Which measure best reduces the risk of a patient with dementia wandering at night?",
    "options": [
-    "Keep a routine, provide orienting cues and use a safe observation plan",
     "Apply restraints every night",
     "Give a sedative each evening",
+    "Keep a routine, provide orienting cues and use a safe observation plan",
     "Leave the room dark and quiet"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Routine, orientation and safe observation reduce wandering without restraint or sedation.",
    "explanations_wrong": [
@@ -557,9 +557,9 @@
    "stem": "A woman at 34 weeks is taught the warning signs of pre-eclampsia. Which symptom should she report immediately?",
    "options": [
     "A severe headache with blurred vision",
-    "Mild ankle swelling in the evening",
+    "A need to pass urine at night",
     "Occasional heartburn after meals",
-    "A need to pass urine at night"
+    "Mild ankle swelling in the evening"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -582,14 +582,14 @@
    "item_type": "mcq",
    "stem": "A fetal heart tracing shows a baseline of 140/min with moderate variability and no decelerations. How should the nurse interpret this?",
    "options": [
+    "A tracing that should be repeated in four hours",
     "A reassuring tracing that needs continued monitoring",
     "A tracing that requires immediate delivery",
-    "A tracing showing fetal hypoxia",
-    "A tracing that should be repeated in four hours"
+    "A tracing showing fetal hypoxia"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A normal baseline with moderate variability and no decelerations is reassuring.",
    "explanations_wrong": [
@@ -609,9 +609,9 @@
    "stem": "What is the benefit of delayed cord clamping in a healthy term newborn?",
    "options": [
     "Improved iron stores from extra blood transfer",
+    "Prevention of jaundice",
     "Faster separation of the placenta",
-    "Reduced need for vitamin K",
-    "Prevention of jaundice"
+    "Reduced need for vitamin K"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -634,14 +634,14 @@
    "item_type": "mcq",
    "stem": "A woman breastfeeding reports cramping pains during feeds two days after delivery. What should the nurse explain?",
    "options": [
-    "These are afterpains from the uterus contracting and are expected",
     "The pains mean she has an infection",
-    "She should stop breastfeeding to relieve the pain",
-    "The pains mean the uterus is not contracting"
+    "The pains mean the uterus is not contracting",
+    "These are afterpains from the uterus contracting and are expected",
+    "She should stop breastfeeding to relieve the pain"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Feeding releases oxytocin, which contracts the uterus and causes afterpains, especially in later pregnancies.",
    "explanations_wrong": [
@@ -660,14 +660,14 @@
    "item_type": "mcq",
    "stem": "A breastfeeding mother asks how often to feed her newborn. Which advice is correct?",
    "options": [
-    "Feed on demand, about eight to twelve times in 24 hours",
     "Feed strictly every four hours",
     "Give water between feeds",
-    "Feed only when the baby cries hard"
+    "Feed only when the baby cries hard",
+    "Feed on demand, about eight to twelve times in 24 hours"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Demand feeding eight to twelve times a day establishes supply and prevents dehydration.",
    "explanations_wrong": [
@@ -686,14 +686,14 @@
    "item_type": "mcq",
    "stem": "Which factor increases a woman's risk of postpartum haemorrhage?",
    "options": [
-    "A prolonged labour with a large baby",
-    "A short second stage",
     "Breastfeeding in the first hour",
-    "An uncomplicated pregnancy"
+    "A short second stage",
+    "An uncomplicated pregnancy",
+    "A prolonged labour with a large baby"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Prolonged labour with overdistension of the uterus predisposes to uterine atony and heavy bleeding.",
    "explanations_wrong": [
@@ -712,14 +712,14 @@
    "item_type": "mcq",
    "stem": "A newborn has a heart rate of 96/min, slow irregular respirations, some flexion of the limbs, a grimace on stimulation and blue hands and feet. What Apgar score should the nurse record?",
    "options": [
-    "5",
+    "9",
     "7",
     "3",
-    "9"
+    "5"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Each of the five components scores one point here: heart rate under 100, slow irregular breathing, some flexion, grimace and acrocyanosis give a total of 5.",
    "explanations_wrong": [
@@ -764,14 +764,14 @@
    "item_type": "mcq",
    "stem": "Which instruction about circumcision care is correct?",
    "options": [
-    "Keep the area clean and apply the prescribed ointment or dressing",
-    "Wash the area with alcohol at each change",
     "Leave the area covered with a tight bandage for a week",
+    "Wash the area with alcohol at each change",
+    "Keep the area clean and apply the prescribed ointment or dressing",
     "Retract the skin forcefully to keep it clean"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Gentle cleaning with the prescribed ointment prevents infection and allows healing.",
    "explanations_wrong": [
@@ -790,14 +790,14 @@
    "item_type": "mcq",
    "stem": "A woman expecting twins asks about her diet. Which advice is correct?",
    "options": [
-    "Eat small frequent meals with extra protein, iron and calcium",
-    "Restrict fluids to reduce swelling",
     "Eat one large meal in the evening",
-    "Take no supplements"
+    "Restrict fluids to reduce swelling",
+    "Take no supplements",
+    "Eat small frequent meals with extra protein, iron and calcium"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Multiple pregnancy raises nutritional needs, and small frequent meals help with discomfort and intake.",
    "explanations_wrong": [
@@ -816,14 +816,14 @@
    "item_type": "mcq",
    "stem": "A pregnant woman has a urinary tract infection. Why should it be treated promptly?",
    "options": [
-    "It can ascend and cause preterm labour and kidney infection",
-    "It has no effect on pregnancy",
     "It protects against pre-eclampsia",
+    "It has no effect on pregnancy",
+    "It can ascend and cause preterm labour and kidney infection",
     "It only matters after delivery"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Untreated urinary infection in pregnancy can ascend to the kidneys and trigger preterm labour.",
    "explanations_wrong": [
@@ -842,14 +842,14 @@
    "item_type": "mcq",
    "stem": "Which instruction about pelvic floor exercises is correct after delivery?",
    "options": [
-    "Begin gently as soon as comfortable and practise regularly",
     "Wait six months before starting",
-    "Practise only when the bladder is full",
-    "Do them only while standing"
+    "Do them only while standing",
+    "Begin gently as soon as comfortable and practise regularly",
+    "Practise only when the bladder is full"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Early gentle pelvic floor work reduces incontinence and prolapse risk.",
    "explanations_wrong": [
@@ -868,14 +868,14 @@
    "item_type": "mcq",
    "stem": "A woman asks what a birth plan is for. Which explanation is best?",
    "options": [
-    "It records her preferences so the team can support informed choices",
     "It guarantees a particular delivery",
     "It replaces the need for consent during labour",
+    "It records her preferences so the team can support informed choices",
     "It is a legal contract the team must follow exactly"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A birth plan communicates preferences and supports informed choice, while care adapts to clinical needs.",
    "explanations_wrong": [
@@ -894,14 +894,14 @@
    "item_type": "mcq",
    "stem": "Which care is correct for an episiotomy wound?",
    "options": [
-    "Keep it clean and dry, change pads often and report increasing pain",
-    "Scrub the wound with antiseptic at each void",
     "Sit in the same position for long periods",
-    "Avoid all pelvic floor activity for six weeks"
+    "Scrub the wound with antiseptic at each void",
+    "Avoid all pelvic floor activity for six weeks",
+    "Keep it clean and dry, change pads often and report increasing pain"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Hygiene, frequent pad changes and reporting increasing pain prevent infection and detect problems early.",
    "explanations_wrong": [
@@ -920,14 +920,14 @@
    "item_type": "mcq",
    "stem": "A woman is not immune to rubella. When should vaccination be offered?",
    "options": [
-    "After delivery, before discharge, with advice to avoid pregnancy for a month",
-    "During the first trimester",
+    "Only after two years",
     "During labour",
-    "Only after two years"
+    "During the first trimester",
+    "After delivery, before discharge, with advice to avoid pregnancy for a month"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Live vaccines are avoided in pregnancy but can be given postpartum, with advice to delay a further pregnancy for about a month.",
    "explanations_wrong": [
@@ -946,14 +946,14 @@
    "item_type": "mcq",
    "stem": "A patient is on a fluid restriction. Which action is correct?",
    "options": [
-    "Record all intake including ice chips using a measured cup",
     "Count only drinks taken with meals",
     "Estimate the intake at the end of the day",
+    "Record all intake including ice chips using a measured cup",
     "Ignore ice chips because they are not fluid"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Ice chips melt to water, so they count as intake and must be measured and recorded.",
    "explanations_wrong": [
@@ -972,14 +972,14 @@
    "item_type": "mcq",
    "stem": "How should the nurse assess an irregular radial pulse?",
    "options": [
-    "Count for a full minute",
     "Count for fifteen seconds and multiply by four",
     "Count for five seconds and multiply by twelve",
-    "Estimate from the previous recording"
+    "Estimate from the previous recording",
+    "Count for a full minute"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An irregular pulse needs a full minute of counting for accuracy.",
    "explanations_wrong": [
@@ -998,14 +998,14 @@
    "item_type": "mcq",
    "stem": "A blood pressure cuff that is too small for the arm will give which reading?",
    "options": [
-    "A falsely high reading",
-    "A falsely low reading",
     "An accurate reading",
-    "No reading at all"
+    "No reading at all",
+    "A falsely low reading",
+    "A falsely high reading"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An undersized cuff over-compresses the artery and overestimates the pressure.",
    "explanations_wrong": [
@@ -1025,8 +1025,8 @@
    "stem": "Which patient should not be placed in the Trendelenburg position?",
    "options": [
     "A patient with a head injury and raised intracranial pressure",
-    "A patient with hypotension from dehydration",
     "A patient after a simple dressing change",
+    "A patient with hypotension from dehydration",
     "A patient awaiting a routine blood test"
    ],
    "correct_index": 0,
@@ -1051,9 +1051,9 @@
    "stem": "Which action protects the nurse's back when moving a patient?",
    "options": [
     "Bend the knees, keep the load close and get help when needed",
+    "Move the patient alone to save time",
     "Twist at the waist while lifting",
-    "Lift with straight legs and a bent back",
-    "Move the patient alone to save time"
+    "Lift with straight legs and a bent back"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1076,14 +1076,14 @@
    "item_type": "mcq",
    "stem": "A patient is to give a midstream urine specimen. Which instruction is correct?",
    "options": [
-    "Clean the area, start to void, then collect the middle of the stream",
     "Collect the first part of the stream",
-    "Collect the specimen after a full bladder scan",
-    "Collect at the end of the day only"
+    "Collect at the end of the day only",
+    "Clean the area, start to void, then collect the middle of the stream",
+    "Collect the specimen after a full bladder scan"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The midstream sample avoids contamination from the urethra and gives a better culture.",
    "explanations_wrong": [
@@ -1103,8 +1103,8 @@
    "stem": "Which action is correct before a capillary blood glucose test?",
    "options": [
     "Wash the finger with soap and water and dry it",
-    "Use an alcohol swab and test immediately while wet",
     "Squeeze the fingertip hard to get blood",
+    "Use an alcohol swab and test immediately while wet",
     "Use a cold finger to reduce pain"
    ],
    "correct_index": 0,
@@ -1129,9 +1129,9 @@
    "stem": "What is the purpose of a non-rebreather mask?",
    "options": [
     "To deliver a high concentration of oxygen",
-    "To deliver low-flow humidified oxygen",
+    "To provide positive pressure ventilation",
     "To measure the oxygen saturation",
-    "To provide positive pressure ventilation"
+    "To deliver low-flow humidified oxygen"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1154,14 +1154,14 @@
    "item_type": "mcq",
    "stem": "When is raising a bed rail appropriate for a patient in hospital?",
    "options": [
+    "To prevent a confused patient from getting out of bed",
     "When the patient requests it or needs it for safety and can call for help",
     "For every patient at all times",
-    "As a substitute for observation",
-    "To prevent a confused patient from getting out of bed"
+    "As a substitute for observation"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Rails used as an aid the patient can control are safe; using them to confine a confused patient is restraint.",
    "explanations_wrong": [
@@ -1180,14 +1180,14 @@
    "item_type": "mcq",
    "stem": "A nurse is caring for a patient with an open draining wound. Which personal protective equipment is required?",
    "options": [
+    "A full face shield for all conversation",
     "Gloves and a gown for contact with the wound and drainage",
     "Gloves only, for every task in the room",
-    "No protection if the wound is covered",
-    "A full face shield for all conversation"
+    "No protection if the wound is covered"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Contact with drainage requires gloves and a gown to prevent contamination of clothing and hands.",
    "explanations_wrong": [
@@ -1206,14 +1206,14 @@
    "item_type": "mcq",
    "stem": "At the start of a shift, what should the nurse in charge do first?",
    "options": [
-    "Review the acuity of the patients and match staff skills to needs",
     "Give out the medication keys",
     "Check the stationery supplies",
-    "Read the previous shift's social notes"
+    "Read the previous shift's social notes",
+    "Review the acuity of the patients and match staff skills to needs"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Matching skills to acuity at the start of the shift prevents unsafe allocation later.",
    "explanations_wrong": [
@@ -1232,14 +1232,14 @@
    "item_type": "mcq",
    "stem": "Why should near misses be reported even when no harm occurred?",
    "options": [
-    "They reveal system weaknesses before someone is harmed",
     "They are needed to discipline staff",
+    "They replace incident reports for actual harm",
     "They reduce the ward's insurance costs",
-    "They replace incident reports for actual harm"
+    "They reveal system weaknesses before someone is harmed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Near misses show where a process can fail, allowing prevention before injury.",
    "explanations_wrong": [
@@ -1259,9 +1259,9 @@
    "stem": "A new nurse is asked to use a piece of equipment she has not been trained on. What should she do?",
    "options": [
     "Say she has not been trained and ask for supervised practice",
-    "Use it and read the manual as she goes",
+    "Refuse to work for the rest of the shift",
     "Ask a colleague to sign off her competency",
-    "Refuse to work for the rest of the shift"
+    "Use it and read the manual as she goes"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1310,14 +1310,14 @@
    "item_type": "mcq",
    "stem": "Which information must be documented after discharge teaching?",
    "options": [
+    "A copy of the discharge letter",
     "What was taught, the patient's understanding and any questions referred on",
     "Only the date of discharge",
-    "Only the leaflets given",
-    "A copy of the discharge letter"
+    "Only the leaflets given"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Recording the content, the patient's understanding and follow-up shows the teaching was effective and accountable.",
    "explanations_wrong": [

@@ -37,9 +37,9 @@
    "stem": "A 58-year-old man arrives with chest pain that started 40 minutes ago. The ECG shows ST elevation in V2 to V5. Which action should the nurse take first?",
    "options": [
     "Prepare him for urgent reperfusion and give the prescribed antiplatelet therapy",
-    "Arrange a routine cardiology outpatient appointment",
+    "Wait for the troponin result before acting",
     "Give a nitrate and send him home if the pain settles",
-    "Wait for the troponin result before acting"
+    "Arrange a routine cardiology outpatient appointment"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -62,14 +62,14 @@
    "item_type": "mcq",
    "stem": "A 45-year-old man has a blood pressure of 214/124 mmHg, a severe headache and blurred vision, but no chest pain or breathlessness. Which action is correct?",
    "options": [
+    "Ask him to rest quietly and recheck in two hours",
     "Report immediately and give the prescribed intravenous antihypertensive with close monitoring",
-    "Give an oral antihypertensive and discharge him",
     "Lower the pressure to normal within fifteen minutes",
-    "Ask him to rest quietly and recheck in two hours"
+    "Give an oral antihypertensive and discharge him"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Severe hypertension with neurologic symptoms is a hypertensive emergency needing controlled intravenous reduction and monitoring, not a rapid drop to normal.",
    "explanations_wrong": [
@@ -89,9 +89,9 @@
    "stem": "A patient with an exacerbation of COPD has a pH of 7.32, PaCO2 of 62 mmHg and is becoming drowsy despite controlled oxygen. What should the nurse do?",
    "options": [
     "Report the rising CO2 and prepare for non-invasive ventilation",
-    "Increase the oxygen to 15 L/min by mask",
     "Give a sedative to help him rest",
-    "Leave him to sleep and recheck the gas in four hours"
+    "Leave him to sleep and recheck the gas in four hours",
+    "Increase the oxygen to 15 L/min by mask"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -115,9 +115,9 @@
    "stem": "A patient with pulmonary fibrosis is discharged on long-term oxygen. Which instruction is most important?",
    "options": [
     "Use the prescribed flow rate for at least the prescribed hours each day",
+    "Stop the oxygen once the saturation reaches 95%",
     "Use oxygen only when feeling breathless",
-    "Increase the flow whenever he feels tired",
-    "Stop the oxygen once the saturation reaches 95%"
+    "Increase the flow whenever he feels tired"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -140,14 +140,14 @@
    "item_type": "mcq",
    "stem": "A 22-year-old man has pain that began around the umbilicus and has moved to the right lower quadrant. He has a temperature of 38.1 C and rebound tenderness. What should the nurse do?",
    "options": [
-    "Keep him nil by mouth, give prescribed analgesia and prepare for surgery",
+    "Give oral fluids and a light diet",
     "Apply a warm compress and encourage him to walk",
-    "Give an enema to relieve the constipation",
-    "Give oral fluids and a light diet"
+    "Keep him nil by mouth, give prescribed analgesia and prepare for surgery",
+    "Give an enema to relieve the constipation"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Migrating pain with rebound tenderness suggests appendicitis. The patient is kept nil by mouth with analgesia and prepared for appendicectomy, avoiding anything that could rupture the appendix.",
    "explanations_wrong": [
@@ -166,14 +166,14 @@
    "item_type": "mcq",
    "stem": "A 50-year-old woman has severe right upper quadrant pain after a fatty meal, with fever and a positive Murphy sign. What should the nurse do first?",
    "options": [
-    "Keep her nil by mouth, give prescribed analgesia and monitor for worsening signs",
     "Encourage a fatty meal to confirm the diagnosis",
     "Apply heat and discharge her with antacids",
+    "Keep her nil by mouth, give prescribed analgesia and monitor for worsening signs",
     "Give a strong opioid and send her home"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Acute cholecystitis needs rest of the gallbladder, analgesia, antibiotics when prescribed and monitoring for complications such as perforation or cholangitis.",
    "explanations_wrong": [
@@ -192,14 +192,14 @@
    "item_type": "mcq",
    "stem": "A patient with diverticulitis has a temperature of 38.6 C, left lower quadrant pain and a rigid abdomen. What should the nurse do?",
    "options": [
-    "Report immediately for suspected perforation and prepare for further investigation",
     "Give a high-fibre diet and encourage ambulation",
-    "Give an antidiarrhoeal and reassess in four hours",
-    "Apply a hot water bottle to the abdomen"
+    "Report immediately for suspected perforation and prepare for further investigation",
+    "Apply a hot water bottle to the abdomen",
+    "Give an antidiarrhoeal and reassess in four hours"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A rigid abdomen with fever in diverticulitis suggests perforation and peritonitis, which needs urgent surgical assessment.",
    "explanations_wrong": [
@@ -218,14 +218,14 @@
    "item_type": "mcq",
    "stem": "A patient has a new ileostomy that is producing 1,500 mL of liquid output a day. Which nursing action is most important?",
    "options": [
-    "Monitor for dehydration and electrolyte loss and give prescribed replacement",
     "Encourage a high-fibre diet to thicken the output",
     "Restrict fluids to reduce the output",
+    "Monitor for dehydration and electrolyte loss and give prescribed replacement",
     "Reassure him that this volume is normal for an ileostomy"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "High-output ileostomies lose large volumes of water and sodium, so fluid and electrolyte balance is the priority, with dietary advice and monitoring.",
    "explanations_wrong": [
@@ -244,14 +244,14 @@
    "item_type": "mcq",
    "stem": "A patient with Graves disease is to receive radioactive iodine. Which instruction is most important?",
    "options": [
+    "Share towels and cutlery with the family as usual",
     "Avoid close contact with pregnant women and young children for the advised period",
     "Stop all thyroid medication immediately without telling the provider",
-    "Share towels and cutlery with the family as usual",
     "Have a routine blood test every day for a week"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Radioactive iodine is excreted in body fluids for a period, so close prolonged contact with pregnant women and young children is avoided as advised.",
    "explanations_wrong": [
@@ -270,14 +270,14 @@
    "item_type": "mcq",
    "stem": "Twelve hours after pituitary surgery, a patient passes 400 mL of very dilute urine in one hour and reports intense thirst. What should the nurse do?",
    "options": [
-    "Report suspected diabetes insipidus and monitor urine output and specific gravity",
     "Restrict fluids to reduce the urine output",
     "Give a dose of desmopressin without an order",
+    "Report suspected diabetes insipidus and monitor urine output and specific gravity",
     "Document the output and reassess at the end of the shift"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Large volumes of dilute urine with thirst after pituitary surgery suggest diabetes insipidus from lack of antidiuretic hormone, needing accurate fluid balance and prescribed desmopressin.",
    "explanations_wrong": [
@@ -296,14 +296,14 @@
    "item_type": "mcq",
    "stem": "A 19-year-old student has a fever, severe headache, neck stiffness and a non-blanching rash. What should the nurse do first?",
    "options": [
-    "Isolate him and report immediately for urgent assessment and antibiotics",
-    "Give a prescribed analgesic and dim the lights",
     "Encourage oral fluids and reassess in two hours",
-    "Perform a lumbar puncture without an order"
+    "Give a prescribed analgesic and dim the lights",
+    "Perform a lumbar puncture without an order",
+    "Isolate him and report immediately for urgent assessment and antibiotics"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Fever, neck stiffness and a non-blanching rash suggest meningococcal disease, which is a notifiable emergency needing isolation, immediate antibiotics and urgent assessment.",
    "explanations_wrong": [
@@ -322,14 +322,14 @@
    "item_type": "mcq",
    "stem": "A patient with Guillain-Barre syndrome has a vital capacity that has fallen from 1,200 mL to 700 mL. What should the nurse do?",
    "options": [
-    "Report the falling vital capacity and prepare for ventilatory support",
     "Encourage vigorous coughing and ambulation",
     "Give a sedative to reduce anxiety about breathing",
+    "Report the falling vital capacity and prepare for ventilatory support",
     "Reassess the vital capacity the next morning"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A falling vital capacity signals respiratory muscle weakness in Guillain-Barre, and ventilation may be needed before hypoxia appears.",
    "explanations_wrong": [
@@ -348,14 +348,14 @@
    "item_type": "mcq",
    "stem": "A patient with multiple sclerosis has new blurred vision in one eye and leg weakness that has worsened over two days. What should the nurse do?",
    "options": [
-    "Report the new symptoms for assessment and possible steroid treatment",
-    "Reassure him that new symptoms are permanent and need no review",
     "Encourage strenuous exercise to rebuild strength",
-    "Take him off his disease-modifying therapy without advice"
+    "Take him off his disease-modifying therapy without advice",
+    "Reassure him that new symptoms are permanent and need no review",
+    "Report the new symptoms for assessment and possible steroid treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "New or worsening neurologic symptoms over days suggest a relapse, which is assessed and may be treated with corticosteroids, with attention to infection as a trigger.",
    "explanations_wrong": [
@@ -374,14 +374,14 @@
    "item_type": "mcq",
    "stem": "A patient with HIV has a dry cough, breathlessness on exertion and an oxygen saturation of 88%. Which infection should the nurse anticipate?",
    "options": [
-    "Pneumocystis pneumonia",
     "Streptococcal pharyngitis",
+    "Cellulitis",
     "A urinary tract infection",
-    "Cellulitis"
+    "Pneumocystis pneumonia"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Dry cough, exertional breathlessness and hypoxia in advanced HIV suggest Pneumocystis pneumonia, treated with co-trimoxazole and steroids when hypoxic.",
    "explanations_wrong": [
@@ -401,8 +401,8 @@
    "stem": "Ten minutes after a prescribed antibiotic infusion starts, a patient has wheezing, facial swelling and a blood pressure of 80/40 mmHg. What should the nurse do first?",
    "options": [
     "Stop the infusion, call for help and give intramuscular adrenaline",
-    "Slow the infusion and give an oral antihistamine",
     "Document the reaction and continue the infusion",
+    "Slow the infusion and give an oral antihistamine",
     "Give intravenous fluids and wait for the provider"
    ],
    "correct_index": 0,
@@ -426,14 +426,14 @@
    "item_type": "mcq",
    "stem": "An 82-year-old woman with a urinary catheter has new confusion, a temperature of 38.2 C and cloudy urine. What should the nurse do?",
    "options": [
-    "Report for assessment of possible urosepsis and obtain a urine specimen as ordered",
-    "Change the catheter and reassess tomorrow",
     "Encourage fluids and give a prescribed antipyretic only",
-    "Assume the confusion is due to dementia"
+    "Assume the confusion is due to dementia",
+    "Change the catheter and reassess tomorrow",
+    "Report for assessment of possible urosepsis and obtain a urine specimen as ordered"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "New confusion with fever in an older catheterised patient suggests urinary sepsis, which needs assessment, a proper specimen and prompt treatment.",
    "explanations_wrong": [
@@ -453,8 +453,8 @@
    "stem": "A patient with a low platelet count has gum bleeding and new petechiae on both legs. Which action is most important?",
    "options": [
     "Use a soft toothbrush, avoid injections where possible and report the new bruising",
-    "Give aspirin for the discomfort",
     "Encourage vigorous exercise to improve circulation",
+    "Give aspirin for the discomfort",
     "Take the temperature rectally each shift"
    ],
    "correct_index": 0,
@@ -478,14 +478,14 @@
    "item_type": "mcq",
    "stem": "A 70-year-old woman has back pain and a height loss of 4 cm over two years. Which finding would most suggest a vertebral compression fracture?",
    "options": [
-    "Sudden severe back pain after lifting with local tenderness",
-    "Gradual weight gain over the same period",
+    "Pain that is worse when lying flat and better on walking",
     "Bilateral knee swelling",
-    "Pain that is worse when lying flat and better on walking"
+    "Sudden severe back pain after lifting with local tenderness",
+    "Gradual weight gain over the same period"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Sudden focal back pain after minimal lifting with tenderness over the spine in an older woman with height loss suggests an osteoporotic compression fracture, confirmed by imaging.",
    "explanations_wrong": [
@@ -504,14 +504,14 @@
    "item_type": "mcq",
    "stem": "A patient in hypovolaemic shock has received 2 litres of crystalloid with little change in blood pressure. Which finding best indicates that transfusion is needed?",
    "options": [
-    "Ongoing tachycardia with a falling haemoglobin and active bleeding",
-    "A urine output of 50 mL/hour",
     "Warm dry skin and clear lungs",
-    "A rising systolic pressure with a falling pulse"
+    "A rising systolic pressure with a falling pulse",
+    "A urine output of 50 mL/hour",
+    "Ongoing tachycardia with a falling haemoglobin and active bleeding"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Persistent tachycardia with falling haemoglobin and continuing blood loss means crystalloid alone is not restoring oxygen-carrying capacity, and blood products are required.",
    "explanations_wrong": [
@@ -530,14 +530,14 @@
    "item_type": "mcq",
    "stem": "A patient with diabetes has a painless ulcer on the sole of his foot with surrounding callus and poor pedal pulses. Which action is most important?",
    "options": [
-    "Keep weight off the foot, protect it and report for specialist assessment",
-    "Soak the foot in hot water twice a day",
+    "Cut away the callus with sterile scissors",
     "Walk barefoot to let the air reach the ulcer",
-    "Cut away the callus with sterile scissors"
+    "Keep weight off the foot, protect it and report for specialist assessment",
+    "Soak the foot in hot water twice a day"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Neuropathic and ischaemic ulcers heal only with pressure relief, protection and specialist care, alongside glycaemic control and infection monitoring.",
    "explanations_wrong": [
@@ -556,14 +556,14 @@
    "item_type": "mcq",
    "stem": "During labour, the membranes rupture and a loop of umbilical cord is felt at the introitus. What should the nurse do first?",
    "options": [
-    "Call for help, position her knee-chest and elevate the presenting part",
-    "Push the cord back inside the vagina",
     "Ask her to push with the next contraction",
-    "Clamp the cord and wait for the provider"
+    "Clamp the cord and wait for the provider",
+    "Push the cord back inside the vagina",
+    "Call for help, position her knee-chest and elevate the presenting part"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Cord prolapse is an obstetric emergency. Knee-chest or Trendelenburg position and elevation of the presenting part relieve compression while immediate delivery is arranged.",
    "explanations_wrong": [
@@ -583,9 +583,9 @@
    "stem": "A woman at 31 weeks' gestation is in preterm labour with intact membranes. Which prescribed interventions should the nurse expect?",
    "options": [
     "Corticosteroids for fetal lung maturity and tocolysis while monitoring mother and fetus",
-    "Immediate caesarean section without further assessment",
+    "Encouragement to walk to speed the labour",
     "A cervical examination every hour to track progress",
-    "Encouragement to walk to speed the labour"
+    "Immediate caesarean section without further assessment"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -608,14 +608,14 @@
    "item_type": "mcq",
    "stem": "A woman on an oxytocin infusion has contractions every 90 seconds lasting 70 seconds, and the fetal heart rate is showing late decelerations. What should the nurse do first?",
    "options": [
-    "Stop the oxytocin and reposition her on her side",
     "Increase the oxytocin to shorten labour",
     "Continue and reassess in thirty minutes",
+    "Stop the oxytocin and reposition her on her side",
     "Give her a prescribed analgesic"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Contractions this frequent with late decelerations indicate tachysystole with fetal compromise. Stopping the oxytocin and repositioning restores placental perfusion.",
    "explanations_wrong": [
@@ -634,14 +634,14 @@
    "item_type": "mcq",
    "stem": "Thirty minutes after an epidural is sited, a woman's blood pressure falls to 88/50 mmHg and she feels faint. What should the nurse do first?",
    "options": [
-    "Turn her onto her side, increase intravenous fluids as prescribed and give oxygen",
-    "Sit her upright to improve breathing",
     "Give the next epidural bolus",
+    "Sit her upright to improve breathing",
+    "Turn her onto her side, increase intravenous fluids as prescribed and give oxygen",
     "Leave her to sleep and recheck in an hour"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Epidural anaesthesia causes vasodilation and hypotension, which reduces placental perfusion. Lateral positioning, fluids and oxygen correct it quickly.",
    "explanations_wrong": [
@@ -660,14 +660,14 @@
    "item_type": "mcq",
    "stem": "A fetal heart rate tracing shows early decelerations that mirror each contraction and return to baseline at the end. What is the correct interpretation?",
    "options": [
-    "Head compression during contractions, which is a normal finding",
+    "Maternal fever requiring antibiotics",
     "Uteroplacental insufficiency requiring immediate delivery",
     "Umbilical cord compression requiring a position change",
-    "Maternal fever requiring antibiotics"
+    "Head compression during contractions, which is a normal finding"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Early decelerations mirror the contraction and reflect head compression as the fetus descends. They are benign and need observation, not intervention.",
    "explanations_wrong": [
@@ -686,14 +686,14 @@
    "item_type": "mcq",
    "stem": "A first-time mother is learning to breastfeed. Which observation shows an effective latch?",
    "options": [
-    "The baby's mouth is wide with lips flanged and chin touching the breast",
-    "The mother feels sharp pain throughout the feed",
     "Only the nipple is in the baby's mouth",
-    "The baby feeds for one minute and falls asleep"
+    "The mother feels sharp pain throughout the feed",
+    "The baby feeds for one minute and falls asleep",
+    "The baby's mouth is wide with lips flanged and chin touching the breast"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An effective latch takes a large mouthful of breast, with the chin touching, lips flanged and comfortable feeding rather than nipple pain.",
    "explanations_wrong": [
@@ -712,14 +712,14 @@
    "item_type": "mcq",
    "stem": "Which instruction about umbilical cord care should the nurse give the parents of a healthy newborn?",
    "options": [
-    "Keep the cord clean and dry and let it fall off naturally",
+    "Pull the cord off once it starts to loosen",
     "Apply alcohol and a tight dressing every feed",
-    "Cover the cord with plastic wrap until it falls off",
-    "Pull the cord off once it starts to loosen"
+    "Keep the cord clean and dry and let it fall off naturally",
+    "Cover the cord with plastic wrap until it falls off"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A clean, dry cord left exposed falls off safely in one to three weeks. Signs of infection such as redness, discharge or a foul smell need reporting.",
    "explanations_wrong": [
@@ -738,14 +738,14 @@
    "item_type": "mcq",
    "stem": "A 5-day-old baby is feeding poorly, has a temperature of 38.0 C and is unusually sleepy. What should the nurse advise the parents?",
    "options": [
-    "Take the baby for urgent assessment now",
-    "Wait until the next day and offer extra feeds",
+    "Switch to formula feeding to improve intake",
     "Give paracetamol and see how the baby is in the morning",
-    "Switch to formula feeding to improve intake"
+    "Take the baby for urgent assessment now",
+    "Wait until the next day and offer extra feeds"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Fever with poor feeding and lethargy in a neonate can indicate sepsis, which deteriorates quickly. Urgent assessment is needed.",
    "explanations_wrong": [
@@ -765,9 +765,9 @@
    "stem": "A mother is taught oral rehydration for her 2-year-old with mild diarrhoea and vomiting. Which instruction is correct?",
    "options": [
     "Give small frequent sips of oral rehydration solution and continue breastfeeding",
-    "Give large volumes of fruit juice to replace fluids",
+    "Give plain water only for the first day",
     "Stop all fluids until the vomiting settles",
-    "Give plain water only for the first day"
+    "Give large volumes of fruit juice to replace fluids"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -790,14 +790,14 @@
    "item_type": "mcq",
    "stem": "A 6-month-old has a runny nose, a cough and fast breathing with subcostal recession and an SpO2 of 91%. What should the nurse do?",
    "options": [
+    "Give a cough suppressant to help him sleep",
     "Give oxygen and report for assessment of bronchiolitis",
     "Give an oral antibiotic and send him home",
-    "Give a cough suppressant to help him sleep",
     "Encourage him to feed less often and give water"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Bronchiolitis in an infant with recession and hypoxia needs oxygen, feeding support and monitoring for respiratory failure.",
    "explanations_wrong": [
@@ -816,14 +816,14 @@
    "item_type": "mcq",
    "stem": "A 6-week-old boy has projectile vomiting after feeds and is hungry again immediately. He has lost weight and has a palpable olive-shaped mass. What should the nurse do?",
    "options": [
-    "Withhold feeds, report and prepare for surgical assessment",
     "Give a larger volume feed to settle him",
-    "Give an antiemetic and discharge him",
-    "Burp him more often and continue the same feeds"
+    "Withhold feeds, report and prepare for surgical assessment",
+    "Burp him more often and continue the same feeds",
+    "Give an antiemetic and discharge him"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Projectile non-bilious vomiting with hunger and an olive mass suggests pyloric stenosis, which needs fluid and electrolyte correction and surgery.",
    "explanations_wrong": [
@@ -842,14 +842,14 @@
    "item_type": "mcq",
    "stem": "A 2-year-old has episodes of drawing his legs up, screaming and passing redcurrant-jelly stools. What should the nurse do first?",
    "options": [
+    "Give oral fluids and observe for a few hours",
     "Report immediately and prepare for urgent investigation",
     "Give an enema to relieve the constipation",
-    "Give oral fluids and observe for a few hours",
     "Apply a warm compress and give an analgesic"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Colicky pain with drawing up of the legs and redcurrant-jelly stools suggests intussusception, which risks bowel ischaemia and needs urgent reduction.",
    "explanations_wrong": [
@@ -868,14 +868,14 @@
    "item_type": "mcq",
    "stem": "A 10-year-old with newly diagnosed type 1 diabetes has a glucose of 420 mg/dL, deep breathing and a fruity smell on the breath. What should the nurse do first?",
    "options": [
-    "Start intravenous fluids as prescribed and monitor closely",
-    "Give a subcutaneous dose of long-acting insulin only",
     "Encourage oral fluids and reassess in two hours",
-    "Give a dose of oral hypoglycaemic medication"
+    "Give a dose of oral hypoglycaemic medication",
+    "Give a subcutaneous dose of long-acting insulin only",
+    "Start intravenous fluids as prescribed and monitor closely"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Ketoacidosis needs intravenous fluid resuscitation first, then an insulin infusion with electrolyte monitoring, and treatment of the precipitating cause.",
    "explanations_wrong": [
@@ -894,14 +894,14 @@
    "item_type": "mcq",
    "stem": "A 3-year-old has a bulging red tympanic membrane and a temperature of 38.5 C. What should the nurse include in the teaching?",
    "options": [
+    "Place the child flat when feeding",
     "Give the prescribed analgesia and complete any antibiotic course as directed",
     "Insert cotton buds to clean the discharge",
-    "Stop antibiotics as soon as the fever settles",
-    "Place the child flat when feeding"
+    "Stop antibiotics as soon as the fever settles"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Acute otitis media is managed with analgesia and, when prescribed, a full course of antibiotics, with follow-up if symptoms persist.",
    "explanations_wrong": [
@@ -921,9 +921,9 @@
    "stem": "A 4-year-old is admitted with a burn to the chest and right arm from hot water. Which action should the nurse take first?",
    "options": [
     "Stop the burning process, remove loose clothing and assess the airway",
+    "Apply a thick ointment and cover the area",
     "Apply ice directly to the burned area",
-    "Rupture the blisters to release the fluid",
-    "Apply a thick ointment and cover the area"
+    "Rupture the blisters to release the fluid"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -946,14 +946,14 @@
    "item_type": "mcq",
    "stem": "A patient has just drunk a hot cup of tea. How long should the nurse wait before taking an oral temperature?",
    "options": [
-    "About 15 to 30 minutes",
     "No wait is needed",
     "At least 5 minutes",
-    "At least 2 hours"
+    "At least 2 hours",
+    "About 15 to 30 minutes"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Hot or cold drinks change the oral reading, so the nurse waits about 15 to 30 minutes or uses another route.",
    "explanations_wrong": [
@@ -974,8 +974,8 @@
    "options": [
     "Before touching a patient and after contact with body fluids",
     "Only when hands are visibly dirty",
-    "Only at the end of the shift",
-    "Only after removing gloves"
+    "Only after removing gloves",
+    "Only at the end of the shift"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -998,14 +998,14 @@
    "item_type": "mcq",
    "stem": "A confused patient keeps trying to climb out of bed. Which action should the nurse take first?",
    "options": [
-    "Try alternatives such as supervision, a lower bed and a family member present",
-    "Apply wrist restraints immediately",
+    "Give a sedative without an order",
     "Raise all four side rails and leave the room",
-    "Give a sedative without an order"
+    "Try alternatives such as supervision, a lower bed and a family member present",
+    "Apply wrist restraints immediately"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Least restrictive measures come first: observation, a low bed, alarms, orientation and involving family. Restraints are a last resort with an order and monitoring.",
    "explanations_wrong": [
@@ -1024,14 +1024,14 @@
    "item_type": "mcq",
    "stem": "A patient needs to provide a sputum specimen for culture. Which instruction is best?",
    "options": [
-    "Collect the specimen on waking, after rinsing the mouth, from a deep cough",
     "Collect saliva into the container",
     "Collect the specimen after a meal",
-    "Collect the specimen from the mouth with a swab"
+    "Collect the specimen from the mouth with a swab",
+    "Collect the specimen on waking, after rinsing the mouth, from a deep cough"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An early-morning deep-cough specimen after mouth rinsing gives the best sample and reduces contamination with oral flora.",
    "explanations_wrong": [
@@ -1050,14 +1050,14 @@
    "item_type": "mcq",
    "stem": "A patient has an indwelling urinary catheter. Which action reduces the risk of infection?",
    "options": [
-    "Keep the drainage bag below the level of the bladder",
     "Rinse the bag with tap water daily",
-    "Disconnect the tubing to empty the bag every shift",
-    "Routine catheter change every 48 hours"
+    "Keep the drainage bag below the level of the bladder",
+    "Routine catheter change every 48 hours",
+    "Disconnect the tubing to empty the bag every shift"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A dependent drainage bag prevents urine from flowing back into the bladder, and a closed system is maintained to limit organisms entering.",
    "explanations_wrong": [
@@ -1077,9 +1077,9 @@
    "stem": "A patient is prescribed a cleansing enema. Which position is usually correct?",
    "options": [
     "Left lateral with the knees flexed",
-    "Prone with the head turned",
+    "Supine with the legs straight",
     "High Fowler position",
-    "Supine with the legs straight"
+    "Prone with the head turned"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1102,14 +1102,14 @@
    "item_type": "mcq",
    "stem": "A nurse is changing a dressing on a healing surgical wound. Which action maintains asepsis?",
    "options": [
-    "Use sterile gloves for the dressing and clean from the wound centre outwards",
-    "Clean from the wound edges towards the centre",
     "Use the same gauze to clean and then dry the wound",
-    "Change the dressing without cleaning the wound"
+    "Change the dressing without cleaning the wound",
+    "Use sterile gloves for the dressing and clean from the wound centre outwards",
+    "Clean from the wound edges towards the centre"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Aseptic technique uses sterile supplies and cleans from the least contaminated area, the wound centre, outwards, with a new swab for each stroke.",
    "explanations_wrong": [
@@ -1128,14 +1128,14 @@
    "item_type": "mcq",
    "stem": "A nurse is giving a subcutaneous insulin injection to a slim patient. Which technique is correct?",
    "options": [
+    "Give the injection into the same site each time",
     "Pinch the skin, insert at 45 to 90 degrees and leave the needle in for ten seconds",
     "Insert at 15 degrees into the muscle",
-    "Massage the site firmly after the injection",
-    "Give the injection into the same site each time"
+    "Massage the site firmly after the injection"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A 45 to 90 degree angle into pinched subcutaneous tissue delivers the dose correctly, and rotating sites prevents lipohypertrophy.",
    "explanations_wrong": [
@@ -1154,14 +1154,14 @@
    "item_type": "mcq",
    "stem": "A patient cannot bear weight and must be transferred from bed to chair. Which action is safest?",
    "options": [
+    "Lift the patient with a sheet held by two staff",
     "Use a hoist with trained help and check the sling before lifting",
     "Pull the patient up by the arms with one helper",
-    "Ask the patient to stand and pivot without assistance",
-    "Lift the patient with a sheet held by two staff"
+    "Ask the patient to stand and pivot without assistance"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A hoist with trained staff and a checked sling protects both patient and nurse from injury when the patient cannot bear weight.",
    "explanations_wrong": [
@@ -1180,14 +1180,14 @@
    "item_type": "mcq",
    "stem": "A nurse notices swelling, coolness and pain at an intravenous site. What should the nurse do first?",
    "options": [
-    "Stop the infusion and remove the cannula, then restart elsewhere as prescribed",
-    "Flush the cannula to check patency",
     "Slow the infusion and apply warmth",
-    "Continue the infusion and reassess in an hour"
+    "Flush the cannula to check patency",
+    "Continue the infusion and reassess in an hour",
+    "Stop the infusion and remove the cannula, then restart elsewhere as prescribed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Swelling, coolness and pain indicate infiltration. The infusion is stopped, the cannula removed and a new site chosen, with the area elevated as needed.",
    "explanations_wrong": [
@@ -1206,14 +1206,14 @@
    "item_type": "mcq",
    "stem": "A patient is asked to rate pain on a 0 to 10 scale. Which statement by the nurse is correct?",
    "options": [
-    "You are the expert on your pain; tell me what the number is for you",
     "Your pain cannot be as severe as you say",
     "I will decide your pain score from your behaviour",
-    "Pain scores are only needed after surgery"
+    "Pain scores are only needed after surgery",
+    "You are the expert on your pain; tell me what the number is for you"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Pain is subjective and the patient's self-report is the most reliable measure, guiding reassessment and treatment.",
    "explanations_wrong": [
@@ -1233,8 +1233,8 @@
    "stem": "A nurse manager is planning the next shift. Which approach best supports safe care?",
    "options": [
     "Match patient acuity and dependency to staff skills and numbers",
-    "Assign equal numbers of patients to every nurse regardless of acuity",
     "Give the newest staff the most complex patients to build experience",
+    "Assign equal numbers of patients to every nurse regardless of acuity",
     "Plan staffing from the previous week's census only"
    ],
    "correct_index": 0,
@@ -1258,14 +1258,14 @@
    "item_type": "mcq",
    "stem": "A nurse notices that a medication is stored in the wrong place, which could lead to a mix-up, but no error has happened. What should she do?",
    "options": [
-    "Report the near miss so the risk can be fixed before harm occurs",
-    "Wait until an error happens and then report it",
+    "Mention it to a colleague only",
     "Move the medication quietly and say nothing",
-    "Mention it to a colleague only"
+    "Report the near miss so the risk can be fixed before harm occurs",
+    "Wait until an error happens and then report it"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Near-miss reporting is how systems catch hazards before a patient is harmed, and it is a core part of a safety culture.",
    "explanations_wrong": [
@@ -1284,14 +1284,14 @@
    "item_type": "mcq",
    "stem": "A new graduate is struggling to complete documentation on time. Which action by the senior nurse is most helpful?",
    "options": [
-    "Give specific, timely feedback and help her prioritise the workload",
-    "Report her to the manager immediately",
+    "Tell her that everyone struggles and leave her to it",
     "Take over her documentation without discussion",
-    "Tell her that everyone struggles and leave her to it"
+    "Give specific, timely feedback and help her prioritise the workload",
+    "Report her to the manager immediately"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Specific feedback with practical help builds competence and confidence, and keeps the record accurate.",
    "explanations_wrong": [
@@ -1310,14 +1310,14 @@
    "item_type": "mcq",
    "stem": "A nurse is preparing supplies for a dressing change. Which action reflects good resource stewardship without compromising care?",
    "options": [
-    "Open only the supplies needed for the procedure and check expiry dates",
     "Open several dressing packs in case extras are needed",
+    "Reuse single-use items after wiping them",
     "Use expired sterile supplies to avoid waste",
-    "Reuse single-use items after wiping them"
+    "Open only the supplies needed for the procedure and check expiry dates"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Opening only what is needed, checking expiry and avoiding waste keeps costs down without risking sterility or safety.",
    "explanations_wrong": [

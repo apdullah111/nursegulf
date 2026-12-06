@@ -66,14 +66,14 @@
    "item_type": "mcq",
    "stem": "A patient says the consent form was signed before the surgeon explained the operation. What should the nurse do?",
    "options": [
+    "Ask the patient to sign again without discussion",
     "Stop the process and inform the surgeon that consent must be obtained properly",
-    "Proceed because the form is signed",
     "Explain the operation personally and continue",
-    "Ask the patient to sign again without discussion"
+    "Proceed because the form is signed"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Valid consent requires explanation before signature, so the process pauses until the surgeon completes it.",
    "explanations_wrong": [
@@ -118,14 +118,14 @@
    "item_type": "mcq",
    "stem": "Two patients need the only available monitored bed. How should the charge nurse decide?",
    "options": [
-    "Assess clinical need and follow the unit's escalation policy",
+    "Choose the patient with the shortest stay expected",
     "Choose the patient who arrived first",
-    "Choose the patient with the loudest family",
-    "Choose the patient with the shortest stay expected"
+    "Assess clinical need and follow the unit's escalation policy",
+    "Choose the patient with the loudest family"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Clinical need with a transparent escalation policy is the defensible basis for allocating a scarce resource.",
    "explanations_wrong": [
@@ -144,14 +144,14 @@
    "item_type": "mcq",
    "stem": "A nurse notices a colleague about to give a medicine without checking the identity band. What should the nurse do?",
    "options": [
+    "Say nothing because it is not their patient",
     "Speak up immediately and stop the administration",
     "Report it to the manager after the shift",
-    "Say nothing because it is not their patient",
     "Wait to see whether the patient reacts"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Immediate, respectful intervention prevents the error from reaching the patient.",
    "explanations_wrong": [
@@ -171,8 +171,8 @@
    "stem": "A patient asks to see their medical record. What should the nurse do?",
    "options": [
     "Explain the process for accessing records and support the request",
-    "Refuse because records belong to the hospital",
     "Show the record without any process",
+    "Refuse because records belong to the hospital",
     "Ask the family to request it instead"
    ],
    "correct_index": 0,
@@ -197,9 +197,9 @@
    "stem": "In a mass casualty incident, which patient should be treated first?",
    "options": [
     "A patient with a tension pneumothorax and no pulse in one arm",
-    "A patient with a minor laceration asking for help",
     "A patient who is deceased",
-    "A patient with an obviously unsurvivable head injury"
+    "A patient with an obviously unsurvivable head injury",
+    "A patient with a minor laceration asking for help"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -222,14 +222,14 @@
    "item_type": "mcq",
    "stem": "Which entry is written correctly in the clinical record?",
    "options": [
-    "Objective description of what was observed and done, with time and signature",
     "The patient was rude and difficult all shift",
+    "Objective description of what was observed and done, with time and signature",
     "I think the doctor is wrong about the diagnosis",
     "The patient probably drank alcohol again"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Objective, factual entries with time and signature are defensible and useful.",
    "explanations_wrong": [
@@ -248,14 +248,14 @@
    "item_type": "mcq",
    "stem": "Which patient teaching approach suits a patient with low health literacy?",
    "options": [
-    "Use plain language, show one step at a time and check understanding",
-    "Give a long leaflet and move on",
     "Use technical terms for accuracy",
-    "Ask the family to read the leaflet to the patient"
+    "Give a long leaflet and move on",
+    "Ask the family to read the leaflet to the patient",
+    "Use plain language, show one step at a time and check understanding"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Short, plain steps with teach-back build understanding for patients with low literacy.",
    "explanations_wrong": [
@@ -274,14 +274,14 @@
    "item_type": "mcq",
    "stem": "A patient on intravenous antibiotics improves and asks to go home before finishing the course. What should the nurse explain?",
    "options": [
-    "Stopping early allows the infection to return and resistance to develop",
     "The infection is cured once the fever settles",
+    "Only the first dose matters",
     "Antibiotics can be stopped whenever the patient feels better",
-    "Only the first dose matters"
+    "Stopping early allows the infection to return and resistance to develop"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Completing the course eradicates the organism and limits resistance.",
    "explanations_wrong": [
@@ -300,14 +300,14 @@
    "item_type": "mcq",
    "stem": "A patient with severe cancer pain is on regular morphine and reports pain between doses. What should the nurse expect?",
    "options": [
+    "Stopping the regular medicine",
     "A prescribed breakthrough dose in addition to the regular medicine",
     "An increase in the interval between doses",
-    "Stopping the regular medicine",
     "A placebo for the breakthrough pain"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Regular background analgesia with breakthrough doses controls cancer pain.",
    "explanations_wrong": [
@@ -352,14 +352,14 @@
    "item_type": "mcq",
    "stem": "Which instruction about insulin injection sites is correct?",
    "options": [
-    "Rotate sites within the same area to keep absorption consistent",
     "Use the same spot every time",
-    "Inject only into the thigh",
-    "Massage the site after injecting"
+    "Massage the site after injecting",
+    "Rotate sites within the same area to keep absorption consistent",
+    "Inject only into the thigh"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Rotating within one area keeps absorption predictable and prevents lipohypertrophy.",
    "explanations_wrong": [
@@ -378,14 +378,14 @@
    "item_type": "mcq",
    "stem": "A patient is prescribed a long-acting bronchodilator for COPD. Which instruction is correct?",
    "options": [
-    "Use it regularly for maintenance and keep a short-acting reliever for rescue",
     "Use it only when breathless",
-    "Use two inhalers at once for a rescue",
-    "Stop it when breathing improves"
+    "Stop it when breathing improves",
+    "Use it regularly for maintenance and keep a short-acting reliever for rescue",
+    "Use two inhalers at once for a rescue"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Maintenance therapy is taken regularly, with a separate reliever for acute symptoms.",
    "explanations_wrong": [
@@ -405,8 +405,8 @@
    "stem": "A patient has a sodium of 118 mEq/L and is confused. Which order should the nurse question?",
    "options": [
     "Rapid correction of sodium over a few hours",
-    "Careful fluid restriction as prescribed",
     "Neurological observations",
+    "Careful fluid restriction as prescribed",
     "Slow correction with frequent sodium checks"
    ],
    "correct_index": 0,
@@ -430,14 +430,14 @@
    "item_type": "mcq",
    "stem": "A patient is prescribed vancomycin and reports ringing in the ears. What should the nurse do?",
    "options": [
-    "Report the symptom and expect a level check",
-    "Reassure that ringing is harmless",
     "Increase the infusion rate",
-    "Give the next dose early"
+    "Report the symptom and expect a level check",
+    "Give the next dose early",
+    "Reassure that ringing is harmless"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Tinnitus can signal vancomycin toxicity, so levels are checked and the prescriber informed.",
    "explanations_wrong": [
@@ -456,14 +456,14 @@
    "item_type": "mcq",
    "stem": "A patient on digoxin has a heart rate of 48/min and reports nausea. What should the nurse do first?",
    "options": [
-    "Withhold the dose and report",
-    "Give the dose and recheck in an hour",
     "Give a second dose to steady the level",
-    "Encourage the patient to walk"
+    "Withhold the dose and report",
+    "Encourage the patient to walk",
+    "Give the dose and recheck in an hour"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Bradycardia with nausea suggests digoxin toxicity, so the dose is withheld and reported.",
    "explanations_wrong": [
@@ -482,14 +482,14 @@
    "item_type": "mcq",
    "stem": "A patient taking levothyroxine reports palpitations and weight loss. What should the nurse do?",
    "options": [
+    "Stop the medicine permanently",
     "Report the symptoms for a possible dose reduction",
-    "Reassure that this shows the drug is working",
     "Advise taking a double dose",
-    "Stop the medicine permanently"
+    "Reassure that this shows the drug is working"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Palpitations with weight loss suggest over-replacement, which needs review and adjustment.",
    "explanations_wrong": [
@@ -510,8 +510,8 @@
    "options": [
     "Before the first meal of the day",
     "With the evening meal",
-    "At bedtime with an antacid",
-    "Only when symptoms occur"
+    "Only when symptoms occur",
+    "At bedtime with an antacid"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -534,14 +534,14 @@
    "item_type": "mcq",
    "stem": "A patient has a partial thickness burn to 20% of the body. Which finding indicates adequate fluid resuscitation?",
    "options": [
-    "Urine output of 0.5 mL/kg/hour",
-    "A heart rate of 130/min",
+    "Confusion improving slowly",
     "Haematocrit rising sharply",
-    "Confusion improving slowly"
+    "Urine output of 0.5 mL/kg/hour",
+    "A heart rate of 130/min"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Urine output is the standard bedside guide to adequate resuscitation in burns.",
    "explanations_wrong": [
@@ -560,14 +560,14 @@
    "item_type": "mcq",
    "stem": "A patient with a cervical spinal injury develops a heart rate of 42/min and hypotension with warm dry skin. What should the nurse do first?",
    "options": [
+    "Give a prescribed diuretic",
     "Report and prepare for prescribed fluids and atropine",
     "Sit the patient upright",
-    "Give a prescribed diuretic",
     "Lay the patient flat and give a hot drink"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Neurogenic shock from cervical injury causes bradycardia and hypotension, treated with fluids and atropine as prescribed.",
    "explanations_wrong": [
@@ -586,14 +586,14 @@
    "item_type": "mcq",
    "stem": "A patient with ascites has a distended abdomen and difficulty breathing. Which position helps most?",
    "options": [
-    "High Fowler's or sitting upright",
+    "Prone",
     "Flat supine",
     "Trendelenburg",
-    "Prone"
+    "High Fowler's or sitting upright"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Upright positioning reduces pressure on the diaphragm and eases breathing.",
    "explanations_wrong": [
@@ -613,9 +613,9 @@
    "stem": "A patient with a rising carbon dioxide level becomes drowsy with a respiratory rate of 10/min. What should the nurse do first?",
    "options": [
     "Support ventilation and report immediately",
-    "Give a high-flow oxygen mask and observe",
     "Encourage the patient to sleep",
-    "Give a prescribed sedative"
+    "Give a prescribed sedative",
+    "Give a high-flow oxygen mask and observe"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -638,14 +638,14 @@
    "item_type": "mcq",
    "stem": "A patient has had a bowel resection and now has a high-output stoma. Which complication should the nurse monitor for?",
    "options": [
-    "Dehydration and electrolyte loss",
-    "Hyperkalaemia from retention",
     "Fluid overload",
-    "Constipation"
+    "Constipation",
+    "Dehydration and electrolyte loss",
+    "Hyperkalaemia from retention"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "High stoma output loses water, sodium and potassium, so hydration and electrolytes are monitored.",
    "explanations_wrong": [
@@ -664,14 +664,14 @@
    "item_type": "mcq",
    "stem": "Which finding suggests a patient with chronic kidney disease is retaining fluid?",
    "options": [
-    "A weight gain of 2 kg in three days with pitting oedema",
-    "A fall in blood pressure",
     "Clear pale urine",
-    "A raised appetite"
+    "A raised appetite",
+    "A weight gain of 2 kg in three days with pitting oedema",
+    "A fall in blood pressure"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Rapid weight gain with oedema indicates fluid retention in renal impairment.",
    "explanations_wrong": [
@@ -690,14 +690,14 @@
    "item_type": "mcq",
    "stem": "Which finding in a patient with diabetes needs immediate reporting?",
    "options": [
-    "A blackened area on the heel that is painless",
-    "A fasting glucose of 130 mg/dL",
+    "A callus on the sole that is intact",
     "Dry skin on the shins",
-    "A callus on the sole that is intact"
+    "A blackened area on the heel that is painless",
+    "A fasting glucose of 130 mg/dL"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A painless black area suggests tissue necrosis from poor perfusion and neuropathy, needing urgent review.",
    "explanations_wrong": [
@@ -717,9 +717,9 @@
    "stem": "Which finding in a patient taking warfarin requires immediate reporting?",
    "options": [
     "Black tarry stools with dizziness",
-    "A small bruise on the forearm",
+    "Bleeding gums after brushing",
     "An INR of 2.4",
-    "Bleeding gums after brushing"
+    "A small bruise on the forearm"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -742,14 +742,14 @@
    "item_type": "mcq",
    "stem": "A patient is four days after abdominal surgery and suddenly has a swollen painful calf. What should the nurse do first?",
    "options": [
-    "Report immediately and keep the leg still",
     "Massage the calf to ease the pain",
-    "Encourage the patient to walk briskly",
-    "Apply a hot pack to the calf"
+    "Report immediately and keep the leg still",
+    "Apply a hot pack to the calf",
+    "Encourage the patient to walk briskly"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A swollen painful calf after surgery suggests deep vein thrombosis, which needs urgent assessment and no massage.",
    "explanations_wrong": [
@@ -768,14 +768,14 @@
    "item_type": "mcq",
    "stem": "Which patient is at highest risk of a transfusion reaction?",
    "options": [
+    "A patient who has never been pregnant",
     "A patient who had a reaction to a previous transfusion",
     "A patient receiving a first transfusion",
-    "A patient with well-controlled hypertension",
-    "A patient who has never been pregnant"
+    "A patient with well-controlled hypertension"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Previous reactions raise the risk of recurrence, so extra vigilance is required.",
    "explanations_wrong": [
@@ -820,14 +820,14 @@
    "item_type": "mcq",
    "stem": "Which intervention best reduces fall risk for a patient taking a diuretic at night?",
    "options": [
-    "Assist with toileting before sleep and keep the route lit",
+    "Raise all four side rails",
     "Restrict fluids after lunch",
-    "Apply restraints at night",
-    "Raise all four side rails"
+    "Assist with toileting before sleep and keep the route lit",
+    "Apply restraints at night"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Anticipating nocturia with assistance and lighting prevents night-time falls.",
    "explanations_wrong": [
@@ -848,8 +848,8 @@
    "options": [
     "Reposition regularly and use a pressure-redistributing surface",
     "Massage reddened bony prominences",
-    "Keep the head of the bed raised at 60 degrees",
-    "Apply a warm pack to pressure areas"
+    "Apply a warm pack to pressure areas",
+    "Keep the head of the bed raised at 60 degrees"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -872,14 +872,14 @@
    "item_type": "mcq",
    "stem": "Which moment requires hand hygiene according to the five moments?",
    "options": [
-    "Before touching a patient and after body fluid exposure risk",
     "Only after touching the patient",
     "Only before a sterile procedure",
+    "Before touching a patient and after body fluid exposure risk",
     "Only when leaving the ward"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The five moments include before patient contact and after exposure risk among others.",
    "explanations_wrong": [
@@ -898,14 +898,14 @@
    "item_type": "mcq",
    "stem": "A patient on oxygen reports a sore nose. Which action is correct?",
    "options": [
-    "Check the fit and use the prescribed water-based lubricant",
-    "Apply petroleum jelly to the nostrils",
+    "Tape the tubing tightly to the nose",
     "Increase the flow rate to improve comfort",
-    "Tape the tubing tightly to the nose"
+    "Check the fit and use the prescribed water-based lubricant",
+    "Apply petroleum jelly to the nostrils"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Correct fit with a water-based lubricant relieves irritation without fire risk.",
    "explanations_wrong": [
@@ -924,14 +924,14 @@
    "item_type": "mcq",
    "stem": "Which action is correct when a patient refuses a prescribed medicine?",
    "options": [
+    "Tell the patient they have no choice",
     "Respect the refusal, explore the reason and document it",
     "Hide it in food",
-    "Give it intramuscularly instead",
-    "Tell the patient they have no choice"
+    "Give it intramuscularly instead"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A competent refusal is respected, explored and documented, with the prescriber informed.",
    "explanations_wrong": [
@@ -950,14 +950,14 @@
    "item_type": "mcq",
    "stem": "Where should a used syringe and needle be disposed of?",
    "options": [
-    "In the sharps container at the point of use",
     "In the general waste bin",
     "In a bag at the nurses' station",
-    "In the patient's bin"
+    "In the patient's bin",
+    "In the sharps container at the point of use"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Immediate disposal in a sharps container prevents injury to staff and cleaners.",
    "explanations_wrong": [
@@ -976,14 +976,14 @@
    "item_type": "mcq",
    "stem": "A patient is on droplet precautions. Which protection is required on entering the room?",
    "options": [
-    "A surgical mask",
-    "An N95 respirator only",
+    "A gown only",
     "No mask if staying briefly",
-    "A gown only"
+    "An N95 respirator only",
+    "A surgical mask"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Droplet precautions require a surgical mask on entry to the room because large droplets travel only a short distance from the patient.",
    "explanations_wrong": [
@@ -1002,14 +1002,14 @@
    "item_type": "mcq",
    "stem": "Which patient needs a dietitian referral most urgently?",
    "options": [
+    "A patient asking about vegetarian options",
     "A patient with a new ileostomy and 5% weight loss",
     "A patient who dislikes hospital coffee",
-    "A patient asking about vegetarian options",
     "A patient who prefers smaller portions"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "New stoma surgery with weight loss needs dietetic support to prevent malnutrition.",
    "explanations_wrong": [
@@ -1028,14 +1028,14 @@
    "item_type": "mcq",
    "stem": "A patient is dying and has dry mouth. Which care is best?",
    "options": [
-    "Offer frequent small sips, ice chips or moistened swabs",
     "Encourage a large glass of water",
+    "Give mouthwash containing alcohol",
     "Suction the mouth hourly",
-    "Give mouthwash containing alcohol"
+    "Offer frequent small sips, ice chips or moistened swabs"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Frequent moisture relieves thirst and dry mouth without aspiration risk.",
    "explanations_wrong": [
@@ -1054,14 +1054,14 @@
    "item_type": "mcq",
    "stem": "Which intervention helps a patient with night-time pain to sleep?",
    "options": [
+    "Wake the patient hourly to assess",
     "Give the prescribed analgesia before bedtime",
     "Give the analgesia only when pain is severe",
-    "Keep the lights on for safety",
-    "Wake the patient hourly to assess"
+    "Keep the lights on for safety"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Pre-emptive analgesia before sleep prevents pain waking the patient.",
    "explanations_wrong": [
@@ -1080,14 +1080,14 @@
    "item_type": "mcq",
    "stem": "Which patient needs a physiotherapy referral before mobilising?",
    "options": [
-    "A patient with a new below-knee amputation",
     "A patient who walks with a stick at home",
+    "A patient with a new below-knee amputation",
     "A patient asking to sit in a chair",
     "A patient who prefers to use a commode"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A new amputation needs assessment and prosthetic or transfer training from physiotherapy.",
    "explanations_wrong": [
@@ -1107,8 +1107,8 @@
    "stem": "Which action is correct when a patient wears a hearing aid?",
    "options": [
     "Remove it at night and store it safely with the battery out",
-    "Wash it in water each night",
     "Leave it in during bathing",
+    "Wash it in water each night",
     "Store it in a tissue on the tray"
    ],
    "correct_index": 0,
@@ -1132,14 +1132,14 @@
    "item_type": "mcq",
    "stem": "Which finding should prompt a patient to seek assessment for possible cancer?",
    "options": [
-    "A mole that has changed shape and colour",
-    "A new grey hair",
     "Dry skin in winter",
-    "A craving for sweet food"
+    "A new grey hair",
+    "A craving for sweet food",
+    "A mole that has changed shape and colour"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Change in a mole is a red flag for melanoma and needs prompt assessment.",
    "explanations_wrong": [
@@ -1158,14 +1158,14 @@
    "item_type": "mcq",
    "stem": "Which advice best reduces the risk of type 2 diabetes in a person at risk?",
    "options": [
+    "Avoid all carbohydrates permanently",
     "Lose modest weight with regular activity and a balanced diet",
     "Skip breakfast every day",
-    "Drink only fruit juice",
-    "Avoid all carbohydrates permanently"
+    "Drink only fruit juice"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Modest weight loss with activity and a balanced diet reduces progression to diabetes.",
    "explanations_wrong": [
@@ -1185,9 +1185,9 @@
    "stem": "Which advice is correct about emergency contraception?",
    "options": [
     "It works best the sooner it is taken after unprotected sex",
-    "It works only after two weeks",
+    "It can replace regular contraception",
     "It protects against sexually transmitted infection",
-    "It can replace regular contraception"
+    "It works only after two weeks"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1210,14 +1210,14 @@
    "item_type": "mcq",
    "stem": "Which home modification best reduces fall risk in an older adult?",
    "options": [
-    "Remove loose rugs and add night lighting with grab rails",
-    "Wax the floors for cleanliness",
     "Wear socks without soles indoors",
-    "Keep frequently used items on high shelves"
+    "Keep frequently used items on high shelves",
+    "Remove loose rugs and add night lighting with grab rails",
+    "Wax the floors for cleanliness"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Removing trip hazards with lighting and rails reduces falls at home.",
    "explanations_wrong": [
@@ -1236,14 +1236,14 @@
    "item_type": "mcq",
    "stem": "A patient is anxious before surgery and asks repeated questions. What should the nurse do?",
    "options": [
-    "Answer honestly and repeat information calmly with simple explanations",
-    "Tell the patient to stop worrying",
     "Avoid the questions until the surgeon arrives",
-    "Give a sedative without an order"
+    "Tell the patient to stop worrying",
+    "Give a sedative without an order",
+    "Answer honestly and repeat information calmly with simple explanations"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Honest, calm repetition reduces anxiety and builds trust before surgery.",
    "explanations_wrong": [
@@ -1262,14 +1262,14 @@
    "item_type": "mcq",
    "stem": "A patient with alcohol dependence is admitted and develops tremor and sweating. Which complication should the nurse anticipate?",
    "options": [
-    "Seizures and delirium tremens",
     "Hyperglycaemia and polyuria",
-    "Bradycardia and hypothermia",
-    "Renal stones"
+    "Seizures and delirium tremens",
+    "Renal stones",
+    "Bradycardia and hypothermia"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Alcohol withdrawal can progress to seizures and delirium tremens, which are life threatening.",
    "explanations_wrong": [
@@ -1288,14 +1288,14 @@
    "item_type": "mcq",
    "stem": "A patient with bulimia has a potassium of 3.0 mEq/L. Which finding should the nurse watch for?",
    "options": [
-    "Cardiac dysrhythmias",
     "Increased appetite",
+    "Cardiac dysrhythmias",
     "High blood pressure",
     "Weight gain"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Repeated vomiting depletes potassium and risks dangerous dysrhythmias.",
    "explanations_wrong": [
@@ -1314,14 +1314,14 @@
    "item_type": "mcq",
    "stem": "A patient with a chronic lung condition asks about pneumococcal vaccination. Which advice is best?",
    "options": [
-    "It is recommended because chronic lung disease raises the risk of severe infection",
-    "It is only for children",
     "It replaces the influenza vaccine",
-    "It should be avoided in chronic illness"
+    "It should be avoided in chronic illness",
+    "It is recommended because chronic lung disease raises the risk of severe infection",
+    "It is only for children"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Chronic lung disease increases the risk of severe pneumococcal infection, so vaccination is recommended.",
    "explanations_wrong": [
