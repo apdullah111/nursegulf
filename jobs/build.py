@@ -199,7 +199,25 @@ def cottage(): return orc('eglz.fa.us2.oraclecloud.com','CX_1001','US','Cottage 
 def goodsam(): return orc('fa-exgl-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','Good Samaritan Hospital')
 def sask(): return orc('emqk.fa.ca3.oraclecloud.com','CX_1001','CA','HealthCareersInSask.ca')
 def parkview(): return orc('parkview-ibyyjb.fa.ocs.oraclecloud.com','CX_1001','US','Parkview Health')
-def chs(): return orc('fa-evxo-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','CHS')
+def chs():
+    import xml.etree.ElementTree as ET
+    rows=orc('fa-evxo-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','CHS')
+    try:
+        sm=get('https://jobs.chs.net/sitemap.xml')
+    except Exception as e:
+        print('chs sitemap fail',e,file=sys.stderr); return []
+    m={}
+    for loc in re.findall(r'<loc>([^<]+)</loc>',sm):
+        mm=re.search(r'-(\d+)-jobs--',loc)
+        if mm: m[mm.group(1)]=loc
+    out=[]
+    for r in rows:
+        rid=re.search(r'/job/(\d+)$',r['url'] or '')
+        if not rid: continue
+        u=m.get(rid.group(1))
+        if not u: continue
+        r['url']=u; out.append(r)
+    return out
 def ucm(): return orc('fa-etnf-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','UCM')
 def texaschildrens(): return orc('eohh.fa.us2.oraclecloud.com','CX_1001','US',"Texas Children's")
 def uwhealth(): return orc('eimy.fa.us6.oraclecloud.com','CX_1001','US','UW Health')

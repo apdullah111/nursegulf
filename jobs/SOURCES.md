@@ -67,3 +67,6 @@ Real careers URLs found by search and fetched (no guessing): cleopatrahospitals.
 Result: every one returns 200 but is a brochure page with an HR mailto or an application form. None exposes a vacancy list with posting URLs, and none mentions nursing vacancies in HTML. app.anmchosp.com timed out.
 Aggregators: wuzzuf.net 403, eg.indeed.com 403, bayt.com 403, tanqeeb/jobzella guessed paths 404 (paths unverified, do not treat as dead).
 Next attempt for Egypt: open wuzzuf.net/jobs/egypt/nursing in a real browser (curl is 403, a browser may render it) and check whether each listing has a direct posting URL that opens on a phone. Only ship rows whose link opens. Do not guess aggregator paths.
+
+## CHS restored 2026-12-07 via its own sitemap
+jobs.chs.net/robots.txt lists Sitemap: https://jobs.chs.net/sitemap.xml (2,783 URLs, 2,582 job URLs, 1,413 nurse URLs). Posting URL shape: https://jobs.chs.net/jobs/<title-slug>-<city>-<state>-<ORC_ID>-jobs--nursing-- ; the numeric segment IS the Oracle requisition id, so ORC rows map exactly by id. Adapter chs() builds rows from the ORC feed and rewrites each url from the sitemap map, dropping rows with no sitemap match (1,059 of 1,082). Verified in a browser (config-b; config-c could not route to jobs.chs.net at all): page title "RN EP Lab Full-time Days - Fort Wayne, IN | CHS Careers".
