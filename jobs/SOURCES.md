@@ -32,3 +32,7 @@ search box (not the global EU search), submit, and read the captured request bod
 - SSMC Sheikh Shakhbout Medical City (Abu Dhabi, AE): fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com site CX_1001 — 121 nurse reqs, no PostingEndDate; 70 posted 2026-02 (bulk batch), 3 inside 60-day window.
 - KAAUH King Abdullah bin Abdulaziz University Hospital (SA): fa-epxe-saasfaprod1.fa.ocs.oraclecloud.com site CX_1001 — 2 nurse reqs.
 - Other tenants answering keyword=nurse but US-only: elar.fa.us2 (Inova, VA, 421), erou.fa.us2 (CA state, 44), fa-ewqy (AZ, 94). fa-exxn (Lebanon, 6) — employer name not resolvable, not added. ejwt.fa.em2, iaasbk: no site answered.
+
+## Policy change 2026-12-07 (owner): no posted-date window
+Include any requisition live on the employer's own site with no end date or an end date in the future; exclude past apply-by dates and withdrawn reqs. posted stays null when the source publishes none. ORC adapters now page the finder (offset 0,200,400...) and take country from PrimaryLocationCountry, so multi-country tenants (Aster: AE/IN/QA/OM/BH) land in the right country.
+US ORC tenants added: Inova (elar.fa.us2 CX_1), Northbay (erou.fa.us2 CX_1001), Kingman Regional Medical Center (fa-ewqy CX_1001).

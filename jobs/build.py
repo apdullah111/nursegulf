@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
 TODAY=datetime.date.today()
-CUT=TODAY-datetime.timedelta(days=60)
+CUT=datetime.date(2000,1,1)  # no posted-date window: live reqs stay
 NURSE=re.compile(r'nurs|midwif|infirmi|enfermer|krankenschwester|pflegefach',re.I)
 MONTHS={m:i for i,m in enumerate(['january','february','march','april','may','june','july','august','september','october','november','december'],1)}
 
@@ -152,31 +152,44 @@ def mcf(limit=5000):
 
 # ---------------- Oracle Recruiting Cloud (generic) ----------------
 def orc(host,site,country,employer,limit=5000):
-    out=[]
-    f=f'findReqs;siteNumber={site},keyword=nurse,limit=200'
-    u=f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder='+urllib.parse.quote(f)
-    try:
-        j=json.loads(get(u))
-    except Exception as e:
-        print('orc fail',host,e,file=sys.stderr); return out
-    for r in (j.get('items') or [{}])[0].get('requisitionList',[]):
-        title=(r.get('Title') or '').strip()
-        if not NURSE.search(title): continue
-        pd=(r.get('PostedDate') or '')[:10]
-        try: posted=datetime.date.fromisoformat(pd)
-        except: continue
-        if posted<CUT: continue
-        loc=r.get('PrimaryLocation') or ''
-        city=loc.split(',')[0].strip()
-        ped=(r.get('PostingEndDate') or '')[:10]
-        out.append(dict(title=title,employer=employer,city=city,deadline=ped or None,
-            url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r.get("Id")}',
-            posted=d(posted),source=employer,sector='hospital',country=country))
-        if len(out)>=limit: break
+    out=[]; off=0; seen=set()
+    while off<limit:
+        f=f'findReqs;siteNumber={site},keyword=nurse,limit=200,offset={off}'
+        u=f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder='+urllib.parse.quote(f)
+        try:
+            j=json.loads(get(u))
+        except Exception as e:
+            print('orc fail',host,off,e,file=sys.stderr); break
+        rl=(j.get('items') or [{}])[0].get('requisitionList',[])
+        for r in rl:
+            rid=str(r.get('Id'))
+            if rid in seen: continue
+            seen.add(rid)
+            title=(r.get('Title') or '').strip()
+            if not NURSE.search(title): continue
+            pd=(r.get('PostedDate') or '')[:10]
+            posted=None
+            if pd:
+                try: posted=d(datetime.date.fromisoformat(pd))
+                except: posted=None
+            cc=(r.get('PrimaryLocationCountry') or country)
+            if cc not in CODES: continue
+            loc=r.get('PrimaryLocation') or ''
+            city=loc.split(',')[0].strip()
+            ped=(r.get('PostingEndDate') or '')[:10] or None
+            out.append(dict(title=title,employer=employer,city=city,deadline=ped,
+                url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}',
+                posted=posted,source=employer,sector='hospital',country=cc))
+            if len(out)>=limit: break
+        if len(rl)<200: break
+        off+=200
     return out
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
+def inova(): return orc('elar.fa.us2.oraclecloud.com','CX_1','US','Inova Health System')
+def northbay(): return orc('erou.fa.us2.oraclecloud.com','CX_1001','US','Northbay Health')
+def kingman(): return orc('fa-ewqy-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','Kingman Regional Medical Center')
 def ssmc(): return orc('fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','AE','Sheikh Shakhbout Medical City')
 def kaaun(): return orc('fa-epxe-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','SA','King Abdullah bin Abdulaziz University Hospital')
 def sidra(): return orc('fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com','CX_7001','QA','Sidra Medicine')
@@ -245,7 +258,8 @@ def kfshrc(limit=5000):
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
- ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر')]
+ ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند')]
+CODES={c[0] for c in COUNTRIES}
 NOTES={'SA':'KFSHRC nursing postings listed (its page shows an apply-by date, not a posting date). MOH AllJobs renders empty; Jadarat is Cloudflare-blocked; Al Habib rejects automated reads.',
  'AE':'NMC Healthcare and Aster feeds are live; only NMC has nursing postings inside 60 days. Dubai Careers needs AJAX.',
  'QA':'Sidra Medicine feed is live but has no nursing requisitions inside 60 days; HMC is login-only.',
@@ -288,7 +302,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,ssmc,kaaun,kfshrc,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,northbay,kingman,ssmc,kaaun,kfshrc,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
