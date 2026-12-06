@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T22:37:07+00:00",
+ "generated_at": "2026-12-06T22:16:28+00:00",
  "countries": [
   {
    "code": "SA",
@@ -7,147 +7,15 @@
    "name_ar": "السعودية",
    "count": 0,
    "jobs": [],
-   "note": "No fetchable official feed yet: MOH AllJobs renders empty, KFSHRC is JS-only, Jadarat and Al Habib block automated reads."
+   "note": "No fetchable official feed yet: MOH AllJobs is dynamic/empty, KFSHRC and Jadarat are JS or blocked."
   },
   {
    "code": "AE",
    "name": "United Arab Emirates",
    "name_ar": "الإمارات",
-   "count": 12,
-   "jobs": [
-    {
-     "id": "ae-nmc-healthca-551418",
-     "title": "Registered Nurse - OBGYN",
-     "employer": "NMC Healthcare",
-     "city": "Dubai",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13219",
-     "posted": "2026-11-27",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-219286",
-     "title": "Assistant Nurse - OPD",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12979",
-     "posted": "2026-11-20",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-534002",
-     "title": "Registered Nurse - LTCU",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13134",
-     "posted": "2026-11-20",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-455478",
-     "title": "Nurse Manager – Emergency Department",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13149",
-     "posted": "2026-11-20",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-909506",
-     "title": "Registered Midwife",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12288",
-     "posted": "2026-11-19",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-79635",
-     "title": "Nurse Manager – OPD",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12996",
-     "posted": "2026-11-11",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-310645",
-     "title": "Registered Nurse - LTC",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12848",
-     "posted": "2026-11-05",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-658167",
-     "title": "Assistant Nurse -OPD",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12720",
-     "posted": "2026-11-05",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-337987",
-     "title": "Registered Nurse -ICU",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12813",
-     "posted": "2026-11-04",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-289301",
-     "title": "Registered Nurse - OT",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12871",
-     "posted": "2026-11-03",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-529826",
-     "title": "Registered Nurse",
-     "employer": "NMC Healthcare",
-     "city": "Abu Dhabi",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12557",
-     "posted": "2026-10-30",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    },
-    {
-     "id": "ae-nmc-healthca-70903",
-     "title": "Assistant Nurse",
-     "employer": "NMC Healthcare",
-     "city": "Sharjah",
-     "country": "AE",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12879",
-     "posted": "2026-10-23",
-     "source": "NMC Healthcare",
-     "sector": "hospital"
-    }
-   ]
+   "count": 0,
+   "jobs": [],
+   "note": "Working feeds (Aster Oracle, Dubai Careers) have no nursing postings inside 60 days or need login/AJAX."
   },
   {
    "code": "QA",
@@ -155,7 +23,7 @@
    "name_ar": "قطر",
    "count": 0,
    "jobs": [],
-   "note": "Sidra Medicine feed is live but has no nursing requisitions inside 60 days; HMC is login-only."
+   "note": "Sidra Medicine feed works but has no nursing requisitions today; HMC is login-only."
   },
   {
    "code": "KW",
@@ -163,7 +31,7 @@
    "name_ar": "الكويت",
    "count": 0,
    "jobs": [],
-   "note": "Kuwait MOH did not respond from our network; no public vacancy feed found."
+   "note": "Kuwait MOH did not respond from our network; no public feed found."
   },
   {
    "code": "OM",
@@ -171,14 +39,7 @@
    "name_ar": "عُمان",
    "count": 0,
    "jobs": [],
-   "note": "Oman MOH publishes announcements, not a vacancy feed; private groups not reachable."
-  },
-  {
-   "code": "JO",
-   "name": "Jordan",
-   "name_ar": "الأردن",
-   "count": 0,
-   "jobs": []
+   "note": "Oman MOH publishes announcements, not a vacancy feed."
   },
   {
    "code": "BH",
@@ -186,7 +47,7 @@
    "name_ar": "البحرين",
    "count": 0,
    "jobs": [],
-   "note": "Bahrain MOH careers page lists no vacancies in HTML; hospital groups not reachable."
+   "note": "Bahrain MOH careers page lists no vacancies in HTML."
   },
   {
    "code": "GB",
@@ -194,61 +55,6 @@
    "name_ar": "المملكة المتحدة",
    "count": 117,
    "jobs": [
-    {
-     "id": "gb-nhs-jobs-382470",
-     "title": "Nurse",
-     "employer": "InHealth Group",
-     "city": "Kettering",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0035-26-00038",
-     "posted": "2026-12-04",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-416420",
-     "title": "Nurse",
-     "employer": "InHealth Group",
-     "city": "Rugby",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0035-26-00040",
-     "posted": "2026-12-04",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-183222",
-     "title": "Nurse",
-     "employer": "InHealth Group",
-     "city": "Cambridge",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0035-26-00046",
-     "posted": "2026-12-04",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-220247",
-     "title": "Nurse",
-     "employer": "InHealth Group",
-     "city": "Leicester",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0035-26-00039",
-     "posted": "2026-12-04",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-659921",
-     "title": "Registered Nurse",
-     "employer": "NHS Professionals Limited",
-     "city": "Plymouth",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0042-26-00037",
-     "posted": "2026-12-04",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
     {
      "id": "gb-nhs-jobs-692227",
      "title": "Practice Nurse",
@@ -327,23 +133,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-357553",
+     "id": "gb-nhs-jobs-619658",
      "title": "Practice Nurse",
-     "employer": "Diamond Health Group",
-     "city": "Yeovil",
+     "employer": "Downham Family Medical Practice",
+     "city": "Bromley",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A3449-26-00000",
-     "posted": "2026-12-04",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-953811",
-     "title": "Staff Nurse",
-     "employer": "Barts Health NHS Trust",
-     "city": "London",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9259-26-00068",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A0275-26-00000",
      "posted": "2026-12-04",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -360,6 +155,17 @@
      "sector": "hospital"
     },
     {
+     "id": "gb-nhs-jobs-538778",
+     "title": "Nursing Associate",
+     "employer": "City Health Care Partnership CIC",
+     "city": "Hull",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E9810-26-00028",
+     "posted": "2026-12-04",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
      "id": "gb-nhs-jobs-748449",
      "title": "Charge Nurse",
      "employer": "Elysium Healthcare",
@@ -371,12 +177,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-538778",
-     "title": "Nursing Associate",
-     "employer": "City Health Care Partnership CIC",
-     "city": "Hull",
+     "id": "gb-nhs-jobs-875062",
+     "title": "Nurse",
+     "employer": "InHealth Group",
+     "city": "Kettering",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E9810-26-00028",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0035-26-00041",
      "posted": "2026-12-04",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -393,28 +199,6 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-364814",
-     "title": "Practice Nurse",
-     "employer": "Sandy Lane Surgery",
-     "city": "Mansfield",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A4343-26-0007",
-     "posted": "2026-12-03",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-384427",
-     "title": "Staff Nurse",
-     "employer": "Great Ormond Street Hospital for Children NHS Foundation Trust",
-     "city": "London",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9271-26-00026",
-     "posted": "2026-12-03",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
      "id": "gb-nhs-jobs-123889",
      "title": "Nurse HCC625462",
      "employer": "Hampshire County Council",
@@ -426,23 +210,23 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-589423",
-     "title": "Immunisation Nurse",
-     "employer": "Hertfordshire Community NHS Trust",
-     "city": "Witham",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9812-26-00019",
-     "posted": "2026-12-03",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
      "id": "gb-nhs-jobs-941065",
      "title": "Dental Nurse",
      "employer": "East Cheshire NHS Trust",
      "city": "Macclesfield",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9209-26-00026",
+     "posted": "2026-12-03",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-589423",
+     "title": "Immunisation Nurse",
+     "employer": "Hertfordshire Community NHS Trust",
+     "city": "Witham",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9812-26-00019",
      "posted": "2026-12-03",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -503,17 +287,6 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-36599",
-     "title": "Practice Nurse",
-     "employer": "Honeybeerecruitment.com Ltd. trading as Military Medical Personnel (MMP)",
-     "city": "Suffolk",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/Q0004-43482",
-     "posted": "2026-12-03",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
      "id": "gb-nhs-jobs-879007",
      "title": "Registered Nurse",
      "employer": "Bristol NHS Foundation Trust",
@@ -525,23 +298,34 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-106275",
-     "title": "Senior Nurse - District Nursing Service",
-     "employer": "East Lancashire Hospitals NHS Trust",
-     "city": "ELHT Footprint",
+     "id": "gb-nhs-jobs-36599",
+     "title": "Practice Nurse",
+     "employer": "Honeybeerecruitment.com Ltd. trading as Military Medical Personnel (MMP)",
+     "city": "Suffolk",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9435-26-00034",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/Q0004-43482",
      "posted": "2026-12-03",
      "source": "NHS Jobs",
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-366646",
-     "title": "Practice Nurse",
-     "employer": "Dr G A Lees & Partners",
-     "city": "Leeds",
+     "id": "gb-nhs-jobs-441741",
+     "title": "Staff Nurse",
+     "employer": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+     "city": "London",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A1058-26-00000",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9271-26-00028",
+     "posted": "2026-12-03",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-345001",
+     "title": "Bank Nurse",
+     "employer": "Fresenius Kabi Ltd",
+     "city": "Chelmsford",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/U0117-26-00002",
      "posted": "2026-12-02",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -569,12 +353,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-345001",
-     "title": "Bank Nurse",
-     "employer": "Fresenius Kabi Ltd",
-     "city": "Chelmsford",
+     "id": "gb-nhs-jobs-366646",
+     "title": "Practice Nurse",
+     "employer": "Dr G A Lees & Partners",
+     "city": "Leeds",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/U0117-26-00002",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A1058-26-00000",
      "posted": "2026-12-02",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -602,23 +386,23 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-189648",
-     "title": "Practice Nurse",
-     "employer": "Primary Care Careers",
-     "city": "Norwich",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0038-26-00036",
-     "posted": "2026-12-02",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
      "id": "gb-nhs-jobs-747735",
      "title": "Practice Nurse",
      "employer": "The Arrow Surgery",
      "city": "Alcester",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A3854-26-00000",
+     "posted": "2026-12-02",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-189648",
+     "title": "Practice Nurse",
+     "employer": "Primary Care Careers",
+     "city": "Norwich",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/M0038-26-00036",
      "posted": "2026-12-02",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -635,78 +419,23 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-788013",
-     "title": "Staff Nurse",
-     "employer": "Elysium Healthcare",
-     "city": "Newark",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0132-26-00097",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-538054",
-     "title": "Admiral Nurse",
-     "employer": "Shropshire Community Health NHS Trust",
-     "city": "Shrewsbury",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9825-26-00013",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-124961",
-     "title": "Practice Nurse",
-     "employer": "Pocklington Group Practice",
-     "city": "Pocklington",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A1360-26-011226",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-396833",
-     "title": "Staff Nurse",
-     "employer": "Elysium Healthcare",
-     "city": "Grimsby",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0132-26-00119",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-352427",
-     "title": "Staff Nurse",
-     "employer": "Elysium Healthcare",
-     "city": "Prescot",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0132-26-00122",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-567260",
-     "title": "Staff Nurse",
-     "employer": "Elysium Healthcare",
-     "city": "Salford",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0132-26-00121",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
      "id": "gb-nhs-jobs-457870",
      "title": "Mental Health Nurse/Staff Nurse",
      "employer": "Elysium Healthcare",
      "city": "Worcestershire",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0132-26-00094",
+     "posted": "2026-12-01",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-640690",
+     "title": "Practice Nurse",
+     "employer": "Whitley House Surgery",
+     "city": "Chelmsford",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A5934-26-00000",
      "posted": "2026-12-01",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -734,34 +463,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-640690",
-     "title": "Practice Nurse",
-     "employer": "Whitley House Surgery",
-     "city": "Chelmsford",
+     "id": "gb-nhs-jobs-349005",
+     "title": "Nursery Nurse",
+     "employer": "Berkshire Healthcare Foundation Trust",
+     "city": "Reading",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A5934-26-00000",
-     "posted": "2026-12-01",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-463994",
-     "title": "Chepstow Community Nurse - District Nursing",
-     "employer": "Aneurin Bevan University Health Board",
-     "city": "Chepstow",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/H9040-26-00037",
-     "posted": "2026-11-30",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
-     "id": "gb-nhs-jobs-463918",
-     "title": "Community Nurse",
-     "employer": "Livewell Southwest",
-     "city": "Plymouth",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/B9832-2026-NM-10474-3",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9371-26-00043",
      "posted": "2026-11-30",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -795,6 +502,17 @@
      "city": "Chelmsford",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9390-26-00160",
+     "posted": "2026-11-30",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-463994",
+     "title": "Chepstow Community Nurse - District Nursing",
+     "employer": "Aneurin Bevan University Health Board",
+     "city": "Chepstow",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/H9040-26-00037",
      "posted": "2026-11-30",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -855,23 +573,56 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-281343",
-     "title": "Specialist Nurse: Pain Specialist Nurse",
-     "employer": "Royal Cornwall Hospitals Trust",
-     "city": "Truro",
-     "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9156-26-00008",
-     "posted": "2026-11-30",
-     "source": "NHS Jobs",
-     "sector": "hospital"
-    },
-    {
      "id": "gb-nhs-jobs-902960",
      "title": "Staff Nurse - Registered General Nurse",
      "employer": "Oxleas NHS Foundation Trust",
      "city": "Eastchurch",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9277-26-00034",
+     "posted": "2026-11-27",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-581331",
+     "title": "Practice Nurse",
+     "employer": "Integrated Care 24 Ltd",
+     "city": "Brighton",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/B0214-26-00008",
+     "posted": "2026-11-27",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-273974",
+     "title": "Practice Nurse",
+     "employer": "Honeybeerecruitment.com Ltd. trading as Military Medical Personnel (MMP)",
+     "city": "Surrey",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/Q0004-43409",
+     "posted": "2026-11-27",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-574416",
+     "title": "Nursery Nurse",
+     "employer": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+     "city": "Winchester",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9348-26-00092",
+     "posted": "2026-11-27",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-143747",
+     "title": "Registered Nurse",
+     "employer": "Kent Community Health NHS Foundation Trust",
+     "city": "Canterbury",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9846-26-00028",
      "posted": "2026-11-27",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -899,6 +650,17 @@
      "sector": "hospital"
     },
     {
+     "id": "gb-nhs-jobs-952214",
+     "title": "Respiratory Nurse",
+     "employer": "The Hillingdon Hospital NHS Foundation Trust",
+     "city": "Uxbridge",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9394-26-00016",
+     "posted": "2026-11-27",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
      "id": "gb-nhs-jobs-91306",
      "title": "Nursing Assistant",
      "employer": "Devon Partnership NHS Trust",
@@ -921,12 +683,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-315095",
-     "title": "Registered Nurse",
-     "employer": "City Health Care Partnership CIC",
-     "city": "Hull",
+     "id": "gb-nhs-jobs-828590",
+     "title": "Community Nurse",
+     "employer": "NELFT North East London Foundation Trust",
+     "city": "Brentwood",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E9810-26-00010",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9395-26-00040",
      "posted": "2026-11-26",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -938,6 +700,17 @@
      "city": "Morpeth",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9263-26-00037",
+     "posted": "2026-11-26",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-315095",
+     "title": "Registered Nurse",
+     "employer": "City Health Care Partnership CIC",
+     "city": "Hull",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E9810-26-00010",
      "posted": "2026-11-26",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -1009,6 +782,17 @@
      "sector": "hospital"
     },
     {
+     "id": "gb-nhs-jobs-645111",
+     "title": "Staff Nurse",
+     "employer": "Black Country Healthcare NHS Foundation Trust",
+     "city": "Dudley",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9285-26-00020",
+     "posted": "2026-11-25",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
      "id": "gb-nhs-jobs-200190",
      "title": "Nurse Associate",
      "employer": "North Liverpool Primary Care Network",
@@ -1053,12 +837,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-54421",
-     "title": "Vulnerable Children’s nurse/ YJS Nurse",
-     "employer": "Midlands Partnership NHS Foundation Trust",
-     "city": "Stafford",
+     "id": "gb-nhs-jobs-89449",
+     "title": "Practice Nurse",
+     "employer": "South Wigan Medical Practice",
+     "city": "Wigan",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9301-26-00035",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A4937-26-00000",
      "posted": "2026-11-24",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -1081,6 +865,17 @@
      "city": "STAINES-UPON-THAMES",
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/B9074-26-0034-2",
+     "posted": "2026-11-24",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-54421",
+     "title": "Vulnerable Children’s nurse/ YJS Nurse",
+     "employer": "Midlands Partnership NHS Foundation Trust",
+     "city": "Stafford",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9301-26-00035",
      "posted": "2026-11-24",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -1361,12 +1156,12 @@
      "sector": "hospital"
     },
     {
-     "id": "gb-nhs-jobs-782608",
-     "title": "Admiral Nurse, Dementia Nurse Specialist",
-     "employer": "Isle of Wight NHS Trust",
-     "city": "Southwick Hill Road",
+     "id": "gb-nhs-jobs-921698",
+     "title": "Registered Nurse",
+     "employer": "Akari Care Limited",
+     "city": "Gateshead",
      "country": "GB",
-     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9470-26-0646",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/W0033-26-1450",
      "posted": "2026-11-12",
      "source": "NHS Jobs",
      "sector": "hospital"
@@ -1379,6 +1174,50 @@
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C8192-26-0621",
      "posted": "2026-11-12",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-702824",
+     "title": "Nutrition Nurse",
+     "employer": "Manx Care",
+     "city": "Braddan",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/K0006-26-0166",
+     "posted": "2026-11-11",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-433356",
+     "title": "Practice Nurse",
+     "employer": "Omnes Healthcare Limited",
+     "city": "East Dulwich",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A1797-26-0350",
+     "posted": "2026-11-11",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-362769",
+     "title": "Practice Nurse",
+     "employer": "The Leith Hill Practice",
+     "city": "Capel",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A3889-LHPPN",
+     "posted": "2026-11-10",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-119459",
+     "title": "Scrub Nurse",
+     "employer": "Optegra UK Ltd",
+     "city": "LONDON",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0110-26-0001QAS",
+     "posted": "2026-11-09",
      "source": "NHS Jobs",
      "sector": "hospital"
     },
@@ -1416,6 +1255,17 @@
      "sector": "hospital"
     },
     {
+     "id": "gb-nhs-jobs-257392",
+     "title": "Scrub Nurse",
+     "employer": "Optegra UK Ltd",
+     "city": "West Malling",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/E0110-26-0020Maid",
+     "posted": "2026-10-30",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
      "id": "gb-nhs-jobs-679996",
      "title": "Practice Nurse",
      "employer": "Glyndon PMS",
@@ -1423,6 +1273,17 @@
      "country": "GB",
      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/A4370-26-0005",
      "posted": "2026-10-29",
+     "source": "NHS Jobs",
+     "sector": "hospital"
+    },
+    {
+     "id": "gb-nhs-jobs-293656",
+     "title": "Registered Nurse",
+     "employer": "Akari Care Limited",
+     "city": "Prudhoe",
+     "country": "GB",
+     "url": "https://www.jobs.nhs.uk/candidate/jobadvert/W0033-26-1405",
+     "posted": "2026-10-27",
      "source": "NHS Jobs",
      "sector": "hospital"
     },
@@ -1869,52 +1730,8 @@
    "code": "CA",
    "name": "Canada",
    "name_ar": "كندا",
-   "count": 22,
+   "count": 18,
    "jobs": [
-    {
-     "id": "ca-job-bank-can-32680",
-     "title": "nurse",
-     "employer": "HealthOPM",
-     "city": "Cambridge",
-     "country": "CA",
-     "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50873747",
-     "posted": "2026-12-06",
-     "source": "Job Bank Canada",
-     "sector": "healthcare"
-    },
-    {
-     "id": "ca-job-bank-can-415371",
-     "title": "nurse",
-     "employer": "HealthOPM",
-     "city": "Brantford",
-     "country": "CA",
-     "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50873769",
-     "posted": "2026-12-06",
-     "source": "Job Bank Canada",
-     "sector": "healthcare"
-    },
-    {
-     "id": "ca-job-bank-can-851642",
-     "title": "nurse",
-     "employer": "HealthOPM",
-     "city": "Calgary",
-     "country": "CA",
-     "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50873771",
-     "posted": "2026-12-06",
-     "source": "Job Bank Canada",
-     "sector": "healthcare"
-    },
-    {
-     "id": "ca-job-bank-can-584306",
-     "title": "nurse practitioner",
-     "employer": "Spark Lifecare",
-     "city": "Halifax",
-     "country": "CA",
-     "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50873760",
-     "posted": "2026-12-06",
-     "source": "Job Bank Canada",
-     "sector": "healthcare"
-    },
     {
      "id": "ca-job-bank-can-507899",
      "title": "nurse practitioner",
@@ -2059,23 +1876,23 @@
      "sector": "healthcare"
     },
     {
-     "id": "ca-job-bank-can-730796",
-     "title": "nurse practitioner",
-     "employer": "Dr Preutu Medicine Professional Corporation",
-     "city": "Queenston",
-     "country": "CA",
-     "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50868229",
-     "posted": "2026-12-05",
-     "source": "Job Bank Canada",
-     "sector": "healthcare"
-    },
-    {
      "id": "ca-job-bank-can-653926",
      "title": "nurse",
      "employer": "Backline Outsourcing",
      "city": "Kenora",
      "country": "CA",
      "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50868484",
+     "posted": "2026-12-05",
+     "source": "Job Bank Canada",
+     "sector": "healthcare"
+    },
+    {
+     "id": "ca-job-bank-can-730796",
+     "title": "nurse practitioner",
+     "employer": "Dr Preutu Medicine Professional Corporation",
+     "city": "Queenston",
+     "country": "CA",
+     "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50868229",
      "posted": "2026-12-05",
      "source": "Job Bank Canada",
      "sector": "healthcare"
@@ -2129,7 +1946,7 @@
    "name_ar": "الولايات المتحدة",
    "count": 0,
    "jobs": [],
-   "note": "USAJOBS requires an API key; VA posts through USAJOBS."
+   "note": "USAJOBS needs an API key; VA posts through USAJOBS."
   },
   {
    "code": "DE",
@@ -2137,7 +1954,7 @@
    "name_ar": "ألمانيا",
    "count": 0,
    "jobs": [],
-   "note": "Bundesagentur Jobboerse API returns 403 from our network."
+   "note": "Bundesagentur Jobboerse API returns 403."
   },
   {
    "code": "CH",
@@ -2145,7 +1962,7 @@
    "name_ar": "سويسرا",
    "count": 0,
    "jobs": [],
-   "note": "No reachable Swiss health vacancy feed yet; EURES would cover it once cracked."
+   "note": "No official Swiss health vacancy feed found yet; EURES would cover it."
   },
   {
    "code": "SG",
@@ -2876,7 +2693,7 @@
    "name_ar": "مصر",
    "count": 0,
    "jobs": [],
-   "note": "Egypt MOH site did not resolve; no reachable official nursing feed found yet."
+   "note": "Egypt MOH site did not resolve from our network."
   }
  ]
 }
