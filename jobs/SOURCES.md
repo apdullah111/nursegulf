@@ -54,3 +54,10 @@ Not added: fa-ewfb (portal name "Nursing GEMS", Stamford CT, 76) and ekcm.fa.us6
 Oracle's own WAF returns "W4S-102: Blocked by WAF4SaaS" on a real phone for *.oraclecloud.com CandidateExperience posting URLs (owner screenshot, us2 host). They open in a desktop cloud browser, which is why earlier checks passed. Rule from the owner: links must open on a phone immediately; row count is not a goal.
 Builder now drops every row whose URL host is *.oraclecloud.com. Remaining feed: SA 11 (KFSHRC, own domain), GB 303 (NHS Jobs), IE 3 (HSE), CA 30 (Job Bank), US 62 (Michigan Medicine), SG 1,941 (MyCareersFuture).
 Proven replacement form, per tenant: find the employer's own careers domain that fronts the same ORC tenant and use its posting path. PROVEN: Lifepoint -> https://jobs.lifepointhealth.net/job/x/x/<ORC_ID>/ (dummy slugs are ignored, id resolves the posting). Next tenants to map the same way: CHS, Providence, Parkview, UCM, Texas Children's, Inova, FMOL, UC Health, Christ, Mosaic, Adena, Hoag, Cottage, Good Samaritan, Saskatchewan; then Aster/NMC/SSMC/KAAUH for AE/IN/QA/OM/BH.
+
+## Branded-domain restoration queue (2026-12-07, after WAF incident)
+DONE: Lifepoint -> https://jobs.lifepointhealth.net/job/x/x/<ORC_ID>/ (dummy slugs ignored; verified on ids 362669 and 331487).
+CHS: jobs.chs.net/job/<id> and /jobs/<id> both 404; www.communityhealth.careers/job/<id> 404. jobs.chs.net/career-areas/nursing is client-rendered (126 KB, no job links in HTML). CHS needs a browser scrape of its own listing, not an id mapping.
+Parkview: parkviewcareers.hctsportals.com/jobs/<hcts_id>-<slug> is a different ATS with its own ids (2188424), so ORC ids do not map. Treat as its own source or skip.
+Inova: no branded careers domain found yet; its only posting URLs found are on elar.fa.us2 (blocked host).
+Saskatchewan: saskhealthauthority.ca careers pages are not posting deep links; saskjobs.ca uses its own job_order_id.
