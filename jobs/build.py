@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
 TODAY=datetime.date.today()
 CUT=datetime.date(2000,1,1)  # no posted-date window: live reqs stay
-NURSE=re.compile(r'nurs|midwif|infirmi|enfermer|krankenschwester|pflegefach',re.I)
+NURSE=re.compile(r'nurs|midwif|infirmi|enfermer|krankenschwester|pflegefach|\brn\b|\blpn\b|\bcna\b|\bcrna\b',re.I)
 MONTHS={m:i for i,m in enumerate(['january','february','march','april','may','june','july','august','september','october','november','december'],1)}
 
 def get(u,hdr=None,timeout=40):
@@ -187,6 +187,11 @@ def orc(host,site,country,employer,limit=5000):
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
+def parkview(): return orc('parkview-ibyyjb.fa.ocs.oraclecloud.com','CX_1001','US','Parkview Health')
+def chs(): return orc('fa-evxo-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','CHS')
+def ucm(): return orc('fa-etnf-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','UCM')
+def texaschildrens(): return orc('eohh.fa.us2.oraclecloud.com','CX_1001','US',"Texas Children's")
+def uwhealth(): return orc('eimy.fa.us6.oraclecloud.com','CX_1001','US','UW Health')
 def inova(): return orc('elar.fa.us2.oraclecloud.com','CX_1','US','Inova Health System')
 def northbay(): return orc('erou.fa.us2.oraclecloud.com','CX_1001','US','Northbay Health')
 def kingman(): return orc('fa-ewqy-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','Kingman Regional Medical Center')
@@ -302,7 +307,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,northbay,kingman,ssmc,kaaun,kfshrc,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
