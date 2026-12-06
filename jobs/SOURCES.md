@@ -44,3 +44,8 @@ US ORC tenants added 2026-12-07 (2): Parkview Health (parkview-ibyyjb CX_1001, 8
 - Saudi German Hospital: career.saudigermanhealth.com timed out from this network.
 - Oracle tenant edns.fa.em2.oraclecloud.com site CX_1001 has 5 reqs in Al Ahsa incl. one "Nurse" (2026-04-16), but the tenant portal 404s and no employer name could be confirmed, so it is not in the feed (same rule as the anonymous Lebanon tenant).
 - Nahdi (efan.fa.em3 CX_1001) and Abdulla-Fouad (hdgp.fa.em3 CX_1001) are Oracle tenants with 0 nursing reqs.
+
+## More Oracle tenants 2026-12-07 (3)
+US: Lifepoint Health (ibnjjb CX_1001, 2347 reqs), Providence (evac.fa.us2 CX_1001, 965), UC Health (eswt.fa.us6 CX_1001, 339), FMOL Health (eqtm.fa.us2 CX_1001, 538), The Christ Hospital Health Network (fa-etxt CX_1001, 274), Mosaic Health System (ibcjqy CX_1001, 241), Adena Health (eord.fa.us2 CX_1001, 96), Cottage Health (eglz CX_1001, 62), Hoag (iaucqy CX_1001, 61), Good Samaritan Hospital Vincennes IN (fa-exgl CX_1001, 55).
+Canada: HealthCareersInSask.ca (emqk.fa.ca3 CX_1001, 1157 reqs, Saskatchewan Health Authority postings).
+Not added: fa-ewfb (portal name "Nursing GEMS", Stamford CT, 76) and ekcm.fa.us6 (558, Lafayette IN, unnamed) and elij.fa.em2 (150, Nottingham UK, unnamed) — no confirmable employer name. hddl.fa.us2 and fa-exjh answered no site number.

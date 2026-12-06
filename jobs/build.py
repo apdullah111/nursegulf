@@ -187,6 +187,17 @@ def orc(host,site,country,employer,limit=5000):
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
+def lifepoint(): return orc('ibnjjb.fa.ocs.oraclecloud.com','CX_1001','US','Lifepoint Health')
+def providence(): return orc('evac.fa.us2.oraclecloud.com','CX_1001','US','Providence')
+def uchealth(): return orc('eswt.fa.us6.oraclecloud.com','CX_1001','US','UC Health')
+def fmol(): return orc('eqtm.fa.us2.oraclecloud.com','CX_1001','US','FMOL Health')
+def christ(): return orc('fa-etxt-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','The Christ Hospital Health Network')
+def mosaic(): return orc('ibcjqy.fa.ocs.oraclecloud.com','CX_1001','US','Mosaic Health System')
+def adena(): return orc('eord.fa.us2.oraclecloud.com','CX_1001','US','Adena Health')
+def hoag(): return orc('iaucqy.fa.ocs.oraclecloud.com','CX_1001','US','Hoag')
+def cottage(): return orc('eglz.fa.us2.oraclecloud.com','CX_1001','US','Cottage Health')
+def goodsam(): return orc('fa-exgl-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','Good Samaritan Hospital')
+def sask(): return orc('emqk.fa.ca3.oraclecloud.com','CX_1001','CA','HealthCareersInSask.ca')
 def parkview(): return orc('parkview-ibyyjb.fa.ocs.oraclecloud.com','CX_1001','US','Parkview Health')
 def chs(): return orc('fa-evxo-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','CHS')
 def ucm(): return orc('fa-etnf-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','UCM')
@@ -307,7 +318,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,lifepoint,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
