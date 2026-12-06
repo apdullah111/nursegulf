@@ -135,25 +135,54 @@ def mcf(limit=150):
             if len(out)>=limit: return out
     return out
 
+
+# ---------------- Oracle Recruiting Cloud (generic) ----------------
+def orc(host,site,country,employer,limit=150):
+    out=[]
+    f=f'findReqs;siteNumber={site},keyword=nurse,limit=200'
+    u=f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder='+urllib.parse.quote(f)
+    try:
+        j=json.loads(get(u))
+    except Exception as e:
+        print('orc fail',host,e,file=sys.stderr); return out
+    for r in (j.get('items') or [{}])[0].get('requisitionList',[]):
+        title=(r.get('Title') or '').strip()
+        if not NURSE.search(title): continue
+        pd=(r.get('PostedDate') or '')[:10]
+        try: posted=datetime.date.fromisoformat(pd)
+        except: continue
+        if posted<CUT: continue
+        loc=r.get('PrimaryLocation') or ''
+        city=loc.split(',')[0].strip()
+        out.append(dict(title=title,employer=employer,city=city,
+            url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r.get("Id")}',
+            posted=d(posted),source=employer,sector='hospital',country=country))
+        if len(out)>=limit: break
+    return out
+
+def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
+def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
+def sidra(): return orc('fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com','CX_7001','QA','Sidra Medicine')
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
- ('OM','Oman','عُمان'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
+ ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر')]
-NOTES={'SA':'No fetchable official feed yet: MOH AllJobs is dynamic/empty, KFSHRC and Jadarat are JS or blocked.',
- 'AE':'Working feeds (Aster Oracle, Dubai Careers) have no nursing postings inside 60 days or need login/AJAX.',
- 'QA':'Sidra Medicine feed works but has no nursing requisitions today; HMC is login-only.',
- 'KW':'Kuwait MOH did not respond from our network; no public feed found.',
- 'OM':'Oman MOH publishes announcements, not a vacancy feed.',
- 'BH':'Bahrain MOH careers page lists no vacancies in HTML.',
+NOTES={'SA':'No fetchable official feed yet: MOH AllJobs renders empty, KFSHRC is JS-only, Jadarat and Al Habib block automated reads.',
+ 'AE':'NMC Healthcare and Aster feeds are live; only NMC has nursing postings inside 60 days. Dubai Careers needs AJAX.',
+ 'QA':'Sidra Medicine feed is live but has no nursing requisitions inside 60 days; HMC is login-only.',
+ 'KW':'Kuwait MOH did not respond from our network; no public vacancy feed found.',
+ 'OM':'Oman MOH publishes announcements, not a vacancy feed; private groups not reachable.',
+ 'BH':'Bahrain MOH careers page lists no vacancies in HTML; hospital groups not reachable.',
  'AU':'NSW is behind Cloudflare; Queensland SmartJobs returns no job links in HTML.',
- 'US':'USAJOBS needs an API key; VA posts through USAJOBS.',
- 'DE':'Bundesagentur Jobboerse API returns 403.',
- 'CH':'No official Swiss health vacancy feed found yet; EURES would cover it.',
- 'EG':'Egypt MOH site did not resolve from our network.'}
+ 'US':'USAJOBS requires an API key; VA posts through USAJOBS.',
+ 'DE':'Bundesagentur Jobboerse API returns 403 from our network.',
+ 'CH':'No reachable Swiss health vacancy feed yet; EURES would cover it once cracked.',
+ 'EG':'Egypt MOH site did not resolve; no reachable official nursing feed found yet.'}
 
 def main():
     rows=[]
-    for fn in (nhs,hse,jobbank,mcf):
+    for fn in (nhs,hse,jobbank,mcf,nmc,aster,sidra):
         try:
             r=fn(); print(fn.__name__,len(r),file=sys.stderr); rows+=r
         except Exception as e:
