@@ -37,3 +37,10 @@ search box (not the global EU search), submit, and read the captured request bod
 Include any requisition live on the employer's own site with no end date or an end date in the future; exclude past apply-by dates and withdrawn reqs. posted stays null when the source publishes none. ORC adapters now page the finder (offset 0,200,400...) and take country from PrimaryLocationCountry, so multi-country tenants (Aster: AE/IN/QA/OM/BH) land in the right country.
 US ORC tenants added: Inova (elar.fa.us2 CX_1), Northbay (erou.fa.us2 CX_1001), Kingman Regional Medical Center (fa-ewqy CX_1001).
 US ORC tenants added 2026-12-07 (2): Parkview Health (parkview-ibyyjb CX_1001, 852 reqs), CHS (fa-evxo CX_1001, 1614), UCM (fa-etnf CX_1001, 315), Texas Children's (eohh.fa.us2 CX_1001, 218), UW Health (eimy.fa.us6 CX_1001, 109). Title matcher extended to RN/LPN/CNA/CRNA because US tenants title reqs "Inpatient RN ..." not "Nurse".
+
+## Saudi sweep 2026-12-07 (second pass, unfinished)
+- Fakeeh Care: careers.fakeeh.care is a Next.js Elevatus career portal (account_uuid fe1d238f-8a7e-43ff-85ae-3e70cfb22978, "Fakeeh - Master", currency SAR). /jobs returns a shell only; job data loads client-side and the API host is not api.elevatus.io (does not resolve). Needs one cloud-browser lease: open https://careers.fakeeh.care/jobs, read the rendered list, then Load More.
+- Dr Sulaiman Al Habib: careers.drsulaimanalhabib.ae/jobs is the same Elevatus platform but the portal there is "Dubai Medical Center" (AED), i.e. Habib's UAE arm, not the Saudi group. The Saudi Habib site did not resolve from here.
+- Saudi German Hospital: career.saudigermanhealth.com timed out from this network.
+- Oracle tenant edns.fa.em2.oraclecloud.com site CX_1001 has 5 reqs in Al Ahsa incl. one "Nurse" (2026-04-16), but the tenant portal 404s and no employer name could be confirmed, so it is not in the feed (same rule as the anonymous Lebanon tenant).
+- Nahdi (efan.fa.em3 CX_1001) and Abdulla-Fouad (hdgp.fa.em3 CX_1001) are Oracle tenants with 0 nursing reqs.
