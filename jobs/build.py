@@ -258,7 +258,10 @@ NOTES={'SA':'KFSHRC nursing postings listed (its page shows an apply-by date, no
 
 def emit(rows):
     seen=set(); ded=[]
+    today=datetime.date.today().isoformat()
     for r in rows:
+        dl=r.get('deadline')
+        if dl and dl<today: continue
         k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
         if k1 in seen or k2 in seen: continue
         seen.add(k1); seen.add(k2); ded.append(r)
