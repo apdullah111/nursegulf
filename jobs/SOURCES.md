@@ -61,3 +61,9 @@ CHS: jobs.chs.net/job/<id> and /jobs/<id> both 404; www.communityhealth.careers/
 Parkview: parkviewcareers.hctsportals.com/jobs/<hcts_id>-<slug> is a different ATS with its own ids (2188424), so ORC ids do not map. Treat as its own source or skip.
 Inova: no branded careers domain found yet; its only posting URLs found are on elar.fa.us2 (blocked host).
 Saskatchewan: saskhealthauthority.ca careers pages are not posting deep links; saskjobs.ca uses its own job_order_id.
+
+## Egypt reconnaissance 2026-12-07 (before build)
+Real careers URLs found by search and fetched (no guessing): cleopatrahospitals.com/en/careers/, tibahospital.com/careers/, townhospitaleg.com/en/career/, ganna-hospital.com/careers, assalammaadi.alameda-hc.com/careers-2/, landingpage.shifaegypt.com/job/, ganzourihospital.com/en/careers-and-training/, elsallabnh.com/recruitment.
+Result: every one returns 200 but is a brochure page with an HR mailto or an application form. None exposes a vacancy list with posting URLs, and none mentions nursing vacancies in HTML. app.anmchosp.com timed out.
+Aggregators: wuzzuf.net 403, eg.indeed.com 403, bayt.com 403, tanqeeb/jobzella guessed paths 404 (paths unverified, do not treat as dead).
+Next attempt for Egypt: open wuzzuf.net/jobs/egypt/nursing in a real browser (curl is 403, a browser may render it) and check whether each listing has a direct posting URL that opens on a phone. Only ship rows whose link opens. Do not guess aggregator paths.
