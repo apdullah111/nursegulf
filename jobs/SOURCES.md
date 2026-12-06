@@ -1,0 +1,34 @@
+# NurseGulf jobs feed - verified sources (as of 2026-12-07 00:12 EET)
+
+## Proven working (fetched, real posting URLs)
+- UK  NHS Jobs        HTML  https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse  -> 5135 jobs, 10/page, /candidate/jobadvert/<id>
+- IE  HSE             HTML  https://about.hse.ie/jobs/job-search/?page=N  -> 16 pages, /jobs/job-search/<slug>/
+- CA  Job Bank        Atom  https://www.jobbank.gc.ca/jobsearch/feed/jobSearchRSSfeed?fn21=31301&fn21=31302&fn21=32101&term=nurse  (plain term= ignored; NOC filters required) -> 25 nursing
+- SG  MyCareersFuture JSON  https://api.mycareersfuture.gov.sg/v2/jobs?search=nurse&limit=100&page=N  -> total 2123
+- QA  Sidra Medicine  JSON  https://fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_7001,keyword=nurse,limit=100  -> 2 total, 0 nursing
+- AE  Aster Hospitals JSON  https://hcdt.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX,keyword=nurse,limit=200  -> 344 nurse, 119 UAE, 0 within 60d
+- Intl ICRC           HTML  https://careers.icrc.org/search/?q=nurse  -> 7 links, 0 nursing
+
+## Blocked / unusable (do not retry blindly)
+EURES (SPA, no public JSON found) | USAJOBS (API key 401; site /api/search 404, client-rendered) | VA (points to USAJOBS)
+Bundesagentur (403 with/without X-API-Key) | HMC Qatar (login) | Dubai Careers (Taleo AJAX; www TLS broken, apex host works)
+Saudi MOH (dynamic empty) | KFSHRC (JS) | Jadarat (403 CF) | NSW iworkfor (Cloudflare) | QLD SmartJobs (no links in HTML)
+ReliefWeb (v1 dead, v2 appname 403, pages empty) | UN careers / WHO (SPA) | publicjobs.tal.net (robots bans AI crawlers)
+Kuwait MOH (timeout) | Egypt moh.gov.eg (DNS fail) | Oman MOH (announcements only) | Bahrain MOH (no vacancies in HTML)
+
+## Still to do
+EURES API, USAJOBS key, German API, private hospital groups via Oracle ORC / Workday tenants, agencies.
+Then: jobs/index.json builder, deploy key, push to apdullah111/nursegulf.
+
+## EURES (in progress, 2026-12-07 00:20)
+Real API found by watching the portal's own network calls:
+  https://europa.eu/eures/api/jv-searchengine/public/jv-search/search   (POST only; GET = 405)
+  https://europa.eu/eures/api/jv-searchengine/public/statistics/getNumberOfJobs  (GET, works: 2,540,520 jobs)
+POST with the documented-style body returns 500 with empty body from curl; needs the exact payload/headers the portal sends
+(likely a session/XSRF token). Next: patch fetch in the browser on europa.eu/eures/portal/jv-se/search, type in the EURES
+search box (not the global EU search), submit, and read the captured request body.
+
+## Oracle ORC tenants found 2026-12-07 (API: /hcmRestApi/resources/latest/recruitingCEJobRequisitions?finder=findReqs;siteNumber=…,keyword=nurse)
+- SSMC Sheikh Shakhbout Medical City (Abu Dhabi, AE): fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com site CX_1001 — 121 nurse reqs, no PostingEndDate; 70 posted 2026-02 (bulk batch), 3 inside 60-day window.
+- KAAUH King Abdullah bin Abdulaziz University Hospital (SA): fa-epxe-saasfaprod1.fa.ocs.oraclecloud.com site CX_1001 — 2 nurse reqs.
+- Other tenants answering keyword=nurse but US-only: elar.fa.us2 (Inova, VA, 421), erou.fa.us2 (CA state, 44), fa-ewqy (AZ, 94). fa-exxn (Lebanon, 6) — employer name not resolvable, not added. ejwt.fa.em2, iaasbk: no site answered.

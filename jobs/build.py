@@ -168,7 +168,8 @@ def orc(host,site,country,employer,limit=5000):
         if posted<CUT: continue
         loc=r.get('PrimaryLocation') or ''
         city=loc.split(',')[0].strip()
-        out.append(dict(title=title,employer=employer,city=city,
+        ped=(r.get('PostingEndDate') or '')[:10]
+        out.append(dict(title=title,employer=employer,city=city,deadline=ped or None,
             url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r.get("Id")}',
             posted=d(posted),source=employer,sector='hospital',country=country))
         if len(out)>=limit: break
@@ -176,6 +177,7 @@ def orc(host,site,country,employer,limit=5000):
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
 def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
+def ssmc(): return orc('fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','AE','Sheikh Shakhbout Medical City')
 def kaaun(): return orc('fa-epxe-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','SA','King Abdullah bin Abdulaziz University Hospital')
 def sidra(): return orc('fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com','CX_7001','QA','Sidra Medicine')
 
@@ -286,7 +288,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,kaaun,kfshrc,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,ssmc,kaaun,kfshrc,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
