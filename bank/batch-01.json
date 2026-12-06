@@ -1,0 +1,1332 @@
+{
+ "batch_id": "batch-01",
+ "generated_at": "2026-12-06T22:04:34+02:00",
+ "title": "NurseBank batch 01",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 20,
+   "fundamentals": 10,
+   "management": 5,
+   "maternal_child": 15
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 50,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 62-year-old man in the emergency department has crushing chest pain and ST elevation in leads II, III and aVF. Blood pressure is 88/54 mmHg, lungs are clear, and he is diaphoretic. The provider orders sublingual nitroglycerin. What is the nurse's best action?",
+   "options": [
+    "Give the nitroglycerin as ordered because clear lungs rule out fluid overload",
+    "Give the nitroglycerin and recheck the blood pressure in five minutes",
+    "Withhold the nitroglycerin and notify the provider of the hypotension",
+    "Give half the ordered dose and monitor the blood pressure closely"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "ST elevation in II, III and aVF is an inferior infarct, and hypotension with clear lungs points to right ventricular involvement. In that setting the right ventricle depends on preload, so nitrates can drop the pressure further; the nurse holds the drug and reports.",
+   "explanations_wrong": [
+    "Clear lungs do not exclude right ventricular infarction; the hypotension with an inferior pattern is the warning sign.",
+    "Giving the drug first and reassessing later exposes the patient to a preventable collapse.",
+    "There is no safe reduced dose here; the drug itself is the problem, so it is held and reported."
+   ],
+   "key_point": "In inferior MI with hypotension, hold nitrates and notify the provider.",
+   "id": "gulf-0001"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 74-year-old woman with heart failure takes digoxin, furosemide and carvedilol. She reports nausea and blurred vision. Apical pulse is 46/min, potassium is 3.1 mEq/L and the digoxin level is 2.4 ng/mL. What should the nurse do first?",
+   "options": [
+    "Withhold the digoxin and notify the provider",
+    "Give the digoxin as ordered and recheck the level in eight hours",
+    "Give the prescribed potassium supplement and continue the digoxin",
+    "Administer atropine for the bradycardia"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Nausea, visual changes, bradycardia and a level above the therapeutic range (0.5-2.0 ng/mL) indicate digoxin toxicity, and hypokalemia increases the risk. The nurse holds the dose and reports so the provider can adjust therapy.",
+   "explanations_wrong": [
+    "Giving a toxic dose worsens the dysrhythmia risk.",
+    "Replacing potassium does not make it safe to give a toxic digoxin dose.",
+    "Atropine is not indicated for digoxin-induced bradycardia until the toxic exposure is addressed and it is prescribed."
+   ],
+   "key_point": "Digoxin level above 2.0 with bradycardia, nausea and hypokalemia means toxicity: hold and report.",
+   "id": "gulf-0002"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 68-year-old man with COPD has increasing breathlessness. Respiratory rate is 28/min, SpO2 is 88% on room air, and he is using accessory muscles. Arterial blood gas shows pH 7.28 and PaCO2 58 mmHg. What is the priority nursing action?",
+   "options": [
+    "Titrate oxygen to keep SpO2 at 88-92% and prepare for non-invasive ventilation",
+    "Apply a non-rebreather mask at 15 L/min to correct the hypoxia quickly",
+    "Place him flat and encourage slow deep breaths",
+    "Withhold oxygen until the provider reviews the blood gas"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "In an acute COPD exacerbation with hypercapnic acidosis, oxygen is titrated to a target of 88-92% while ventilation is supported, usually with non-invasive ventilation. Uncontrolled high-flow oxygen can worsen CO2 retention.",
+   "explanations_wrong": [
+    "A non-rebreather delivers uncontrolled high FiO2, which can worsen hypercapnia in this patient.",
+    "Lying flat reduces lung expansion and worsens ventilation.",
+    "Withholding oxygen leaves a hypoxic patient untreated."
+   ],
+   "key_point": "COPD exacerbation: target SpO2 88-92% and support ventilation, do not flood with oxygen.",
+   "id": "gulf-0003"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 71-year-old woman is on day three after a total hip replacement. She suddenly becomes dyspneic with pleuritic chest pain, heart rate 118/min, SpO2 89% on room air, and her right calf is swollen and tender. What should the nurse do first?",
+   "options": [
+    "Apply oxygen, stay with her and call the rapid response team",
+    "Elevate both legs and apply warm compresses to the calf",
+    "Help her ambulate to see whether the breathlessness improves",
+    "Give the scheduled opioid and reassess in thirty minutes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sudden dyspnea, tachycardia, hypoxia and pleuritic pain after joint surgery with a swollen calf point to pulmonary embolism, which is an emergency. Oxygen and immediate escalation come first.",
+   "explanations_wrong": [
+    "Warm compresses and leg elevation do not treat a pulmonary embolus and delay care.",
+    "Ambulating a hypoxic patient with a suspected embolus is unsafe.",
+    "The symptom is not pain-driven, so an opioid only delays recognition."
+   ],
+   "key_point": "Post-operative sudden dyspnea with unilateral calf swelling means suspected PE: oxygen and rapid response.",
+   "id": "gulf-0004"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 24-year-old man with type 1 diabetes is admitted with glucose 486 mg/dL, pH 7.18, bicarbonate 10 mEq/L, potassium 5.6 mEq/L and deep rapid respirations. Which prescribed order should the nurse implement first?",
+   "options": [
+    "An intravenous bolus of 0.9% sodium chloride",
+    "A continuous intravenous insulin infusion at 0.1 units/kg/hour",
+    "Intravenous sodium bicarbonate to correct the pH",
+    "Intravenous potassium chloride added to the current bag"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Diabetic ketoacidosis is corrected by restoring volume first, because insulin and potassium move into cells only once perfusion is restored. Fluid resuscitation is the first order implemented.",
+   "explanations_wrong": [
+    "Insulin comes after the initial fluid resuscitation, not before it.",
+    "Bicarbonate is reserved for severe acidosis and is not the first action.",
+    "Potassium is not given while the level is 5.6 mEq/L; it is added once the level falls and urine output is adequate."
+   ],
+   "key_point": "DKA: fluids first, then insulin, then potassium once the level permits.",
+   "id": "gulf-0005"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A 55-year-old woman with diabetes is alert, shaky and sweaty. Her capillary glucose is 52 mg/dL and she can swallow safely. What should the nurse give first?",
+   "options": [
+    "Fifteen to twenty grams of a fast-acting oral carbohydrate",
+    "An intravenous bolus of 50% dextrose",
+    "An intramuscular dose of glucagon",
+    "Nothing, and recheck the glucose in thirty minutes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An alert patient who can swallow is treated with oral fast-acting carbohydrate, followed by a recheck in 15 minutes and a longer-acting snack. Intravenous dextrose and glucagon are for patients who cannot take oral treatment.",
+   "explanations_wrong": [
+    "Intravenous dextrose is reserved for patients who cannot swallow or are unresponsive.",
+    "Glucagon is used when intravenous access is unavailable and the patient cannot take oral carbohydrate.",
+    "Leaving a glucose of 52 untreated risks progression to severe hypoglycemia."
+   ],
+   "key_point": "Alert and able to swallow: oral carbohydrate first, then recheck.",
+   "id": "gulf-0006"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Twelve hours after a total thyroidectomy, a 40-year-old woman reports tingling around her mouth and in her fingertips. She is restless and her hand spasms when the blood pressure cuff inflates. What should the nurse do?",
+   "options": [
+    "Notify the provider and prepare intravenous calcium gluconate",
+    "Document the finding and continue routine postoperative observations",
+    "Encourage her to breathe into a paper bag",
+    "Give a dose of the prescribed opioid for the discomfort"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Perioral and acral tingling with carpopedal spasm after thyroid surgery indicate hypocalcemia from parathyroid manipulation. Treatment is intravenous calcium, so the nurse reports and prepares it.",
+   "explanations_wrong": [
+    "The finding is a medical emergency, not a routine observation.",
+    "Rebreathing addresses hyperventilation, not hypocalcemia, and delays treatment.",
+    "An opioid does not treat tetany and masks the deterioration."
+   ],
+   "key_point": "Post-thyroidectomy tingling with carpopedal spasm means hypocalcemia: report and give IV calcium.",
+   "id": "gulf-0007"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 66-year-old man with small cell lung cancer has confusion and a sodium level of 122 mEq/L. Serum osmolality is low and urine osmolality is high. He is hemodynamically stable. Which intervention should the nurse expect?",
+   "options": [
+    "Fluid restriction with close monitoring of sodium and neurologic status",
+    "Rapid correction of sodium with hypertonic saline over one hour",
+    "Encouragement of liberal oral fluids to flush the sodium",
+    "Administration of a loop diuretic as the only treatment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The picture is syndrome of inappropriate antidiuretic hormone: dilute serum, concentrated urine, euvolaemia. First-line management is fluid restriction with monitoring for seizures, and slow correction.",
+   "explanations_wrong": [
+    "Hypertonic saline is reserved for severe symptomatic hyponatremia and must be corrected slowly.",
+    "Extra fluid worsens dilutional hyponatremia.",
+    "A diuretic alone is not the standard first step in this presentation."
+   ],
+   "key_point": "SIADH: restrict fluid and correct sodium slowly while watching for neurologic change.",
+   "id": "gulf-0008"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 58-year-old man with acute kidney injury has a potassium of 6.9 mEq/L. The monitor shows tall peaked T waves and a widening QRS. Which prescribed medication should the nurse give first?",
+   "options": [
+    "Intravenous calcium gluconate",
+    "Intravenous regular insulin with dextrose",
+    "Oral sodium polystyrene sulfonate",
+    "Intravenous sodium bicarbonate"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Calcium stabilizes the myocardium within minutes and is the first drug for hyperkalemia with ECG changes. Insulin with dextrose, bicarbonate and binders lower the potassium afterwards.",
+   "explanations_wrong": [
+    "Insulin and dextrose shift potassium but act more slowly than calcium and do not protect the heart immediately.",
+    "An oral binder takes hours and is used for ongoing removal, not for an unstable rhythm.",
+    "Bicarbonate is an adjunct and does not stabilize the myocardium first."
+   ],
+   "key_point": "Hyperkalemia with ECG changes: calcium first to protect the heart.",
+   "id": "gulf-0009"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 45-year-old man has a new arteriovenous fistula in his left forearm. Which instruction should the nurse include in discharge teaching?",
+   "options": [
+    "Check the fistula for a thrill and bruit and avoid pressure on that arm",
+    "Allow blood pressure to be measured on the left arm",
+    "Keep the left arm fully immobilised and elevated at all times",
+    "Sleep on the left side to improve blood flow through the fistula"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A functioning fistula has a palpable thrill and audible bruit. The arm is protected from pressure, blood pressure cuffs and venipuncture so the access is not occluded.",
+   "explanations_wrong": [
+    "Blood pressure measurement on the access arm can thrombose the fistula.",
+    "Full immobilisation is not required; gentle use and exercise are encouraged.",
+    "Sleeping on the access arm can compress the fistula."
+   ],
+   "key_point": "Fistula care: check thrill and bruit, protect the arm from pressure and venipuncture.",
+   "id": "gulf-0010"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 70-year-old woman arrives 45 minutes after the sudden onset of right-sided weakness and slurred speech. Blood pressure is 186/104 mmHg and glucose is 118 mg/dL. What is the priority action?",
+   "options": [
+    "Activate the stroke pathway and prepare her for urgent brain imaging",
+    "Give a prescribed antihypertensive to lower the pressure below 140/90",
+    "Give aspirin 300 mg immediately by mouth",
+    "Place her in a darkened room and reassess in one hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "She is within the thrombolysis window, so the priority is rapid imaging to distinguish ischaemic from haemorrhagic stroke before any reperfusion decision. Blood pressure is not lowered aggressively before imaging.",
+   "explanations_wrong": [
+    "Aggressive lowering before imaging can reduce perfusion to the ischaemic penumbra.",
+    "Antiplatelet therapy is withheld until haemorrhage is excluded and is not given before imaging.",
+    "Delaying assessment loses the treatment window."
+   ],
+   "key_point": "Acute stroke: image the brain fast; do not lower pressure or give aspirin before CT.",
+   "id": "gulf-0011"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 34-year-old man is brought in actively convulsing. The seizure has lasted four minutes and he has no intravenous access. Which action should the nurse take?",
+   "options": [
+    "Protect him from injury, position him to maintain the airway and prepare intravenous lorazepam",
+    "Insert an oral airway between his teeth to keep the tongue clear",
+    "Restrain his limbs to stop the jerking",
+    "Wait for the seizure to end before any intervention"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A seizure lasting more than five minutes is status epilepticus and needs airway protection plus a benzodiazepine. Forced objects in the mouth and restraints cause harm.",
+   "explanations_wrong": [
+    "Forcing an object into the mouth can break teeth and obstruct the airway.",
+    "Restraints increase injury risk and do not stop seizure activity.",
+    "Waiting allows the seizure to continue and become harder to terminate."
+   ],
+   "key_point": "Status epilepticus: protect, support the airway, give a benzodiazepine.",
+   "id": "gulf-0012"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 29-year-old man with a traumatic brain injury had a Glasgow Coma Scale of 12 on admission. Two hours later he opens his eyes only to pain, makes no verbal response and withdraws from pain. His right pupil is dilated and fixed. What should the nurse do?",
+   "options": [
+    "Notify the provider immediately and prepare for measures to lower intracranial pressure",
+    "Repeat the assessment in thirty minutes and document the trend",
+    "Give the prescribed analgesic and dim the lights",
+    "Suction the airway vigorously to improve oxygenation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A falling Glasgow score with a fixed dilated pupil signals rising intracranial pressure and possible herniation, which needs immediate escalation and treatment.",
+   "explanations_wrong": [
+    "Repeating the assessment later allows herniation to progress.",
+    "An analgesic does not explain or treat a fixed pupil and falling consciousness.",
+    "Suctioning raises intracranial pressure and should be brief and pre-oxygenated, not vigorous."
+   ],
+   "key_point": "Falling GCS plus a fixed dilated pupil is herniation until proven otherwise: escalate now.",
+   "id": "gulf-0013"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 60-year-old man is admitted with two days of black tarry stools and dizziness on standing. Heart rate is 122/min, blood pressure 92/60 mmHg and haemoglobin 7.2 g/dL. What should the nurse do first?",
+   "options": [
+    "Establish two large-bore intravenous lines and prepare for blood products",
+    "Give oral iron tablets with vitamin C",
+    "Obtain a stool sample for occult blood and wait for the result",
+    "Encourage oral fluids to restore circulating volume"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "He is hypovolaemic from an upper gastrointestinal bleed. Large-bore access, crystalloid and cross-matched blood are the immediate priorities, with monitoring for further bleeding.",
+   "explanations_wrong": [
+    "Oral iron treats chronic deficiency, not acute haemorrhage.",
+    "A stool test confirms bleeding but does not treat shock.",
+    "Oral fluids cannot restore volume fast enough in active bleeding."
+   ],
+   "key_point": "Acute GI bleed with shock: two large-bore lines and blood, not oral iron.",
+   "id": "gulf-0014"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 48-year-old woman has severe epigastric pain radiating to the back, vomiting and a lipase four times the upper limit of normal. Which order should the nurse implement first?",
+   "options": [
+    "Keep her nothing by mouth and start intravenous fluid resuscitation",
+    "Give a high-fat diet to stimulate gallbladder emptying",
+    "Insert a nasogastric tube for routine decompression",
+    "Encourage her to drink clear fluids to prevent dehydration"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acute pancreatitis is managed by resting the pancreas with nothing by mouth and restoring volume with intravenous fluids, alongside analgesia and monitoring.",
+   "explanations_wrong": [
+    "Fat stimulates pancreatic secretion and worsens pain.",
+    "Routine nasogastric decompression is not indicated unless there is ileus or vomiting that cannot be controlled.",
+    "Oral fluids stimulate pancreatic secretion in the acute phase."
+   ],
+   "key_point": "Acute pancreatitis: nothing by mouth plus IV fluids and analgesia.",
+   "id": "gulf-0015"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 72-year-old man with a small bowel obstruction has a nasogastric tube on low suction. Six hours later he reports sudden severe abdominal pain and his abdomen is rigid. What should the nurse do?",
+   "options": [
+    "Stop the suction, notify the provider immediately and prepare for surgery",
+    "Irrigate the nasogastric tube and continue to monitor",
+    "Give the prescribed enema to relieve the obstruction",
+    "Reposition him and reassess the pain in one hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sudden severe pain with a rigid abdomen in obstruction suggests perforation, a surgical emergency. The nurse reports at once and prepares for definitive management.",
+   "explanations_wrong": [
+    "Irrigation does not address a perforation and delays surgery.",
+    "An enema is contraindicated when perforation is suspected.",
+    "Waiting an hour risks peritonitis and shock."
+   ],
+   "key_point": "Rigid abdomen with sudden severe pain in obstruction means perforation: escalate immediately.",
+   "id": "gulf-0016"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "critical_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two days after emergency laparotomy, a 66-year-old man has a temperature of 38.9 C, heart rate 124/min, blood pressure 86/50 mmHg, urine output 15 mL/hour and lactate 3.8 mmol/L. Which action should the nurse take?",
+   "options": [
+    "Draw blood cultures and give the prescribed broad-spectrum antibiotics and fluid bolus promptly",
+    "Give an antipyretic and reassess the vital signs in two hours",
+    "Wait for the urine output to improve before giving antibiotics",
+    "Restrict fluids because the blood pressure is low and the lungs may be wet"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "This is septic shock: fever, tachycardia, hypotension, oliguria and raised lactate. Cultures followed immediately by antibiotics and fluid resuscitation within the first hour improve survival.",
+   "explanations_wrong": [
+    "Treating only the fever delays antibiotics in a time-critical condition.",
+    "Antibiotics must not wait on urine output.",
+    "Fluid restriction is wrong in hypovolaemic septic shock without evidence of fluid overload."
+   ],
+   "key_point": "Septic shock: cultures then antibiotics and fluids within the hour.",
+   "id": "gulf-0017"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "oncology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 51-year-old woman receiving chemotherapy for leukaemia has a temperature of 38.4 C. Her absolute neutrophil count is 400 cells/mm3 and she feels mildly tired but has no other symptoms. What should the nurse do?",
+   "options": [
+    "Obtain cultures and start the prescribed broad-spectrum antibiotic without delay",
+    "Give paracetamol and reassess the temperature in four hours",
+    "Wait for the next scheduled blood count before acting",
+    "Place her in a private room and monitor without treatment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Febrile neutropenia is an emergency: infection can progress to shock within hours. Cultures are drawn and antibiotics started immediately, generally within one hour, along with neutropenic precautions.",
+   "explanations_wrong": [
+    "Antipyretics mask the only sign of infection and delay treatment.",
+    "Waiting for the next count delays antibiotics in a patient who can deteriorate fast.",
+    "Isolation alone does not treat an established infection."
+   ],
+   "key_point": "Febrile neutropenia: cultures then antibiotics within the hour.",
+   "id": "gulf-0018"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "psychiatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 45-year-old man with a history of heavy alcohol use is admitted with poor nutrition and a glucose of 48 mg/dL. He is drowsy but can swallow. Which order should the nurse question?",
+   "options": [
+    "Dextrose given before thiamine",
+    "Thiamine given before dextrose",
+    "A banana bag containing thiamine and folate",
+    "Frequent capillary glucose monitoring"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "In malnourished patients with alcohol use, thiamine is given before or with glucose, because a glucose load without thiamine can precipitate Wernicke encephalopathy.",
+   "explanations_wrong": [
+    "Thiamine before dextrose is the correct sequence.",
+    "A bag containing thiamine and folate with fluids is standard therapy.",
+    "Glucose monitoring is appropriate and expected."
+   ],
+   "key_point": "Give thiamine before glucose in malnourished patients with alcohol use.",
+   "id": "gulf-0019"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "musculoskeletal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 25-year-old man has a short leg cast after a tibial fracture. He reports pain that is not relieved by the prescribed opioid. The foot is pale, cool and numb, and pain increases when the toes are stretched. What should the nurse do?",
+   "options": [
+    "Notify the provider immediately and prepare to have the cast removed",
+    "Elevate the leg above heart level and reassess in one hour",
+    "Give a second dose of opioid and document the response",
+    "Apply a warm compress to the toes and encourage movement"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pain out of proportion, pallor, coolness, paraesthesia and pain on passive stretch indicate compartment syndrome, which threatens the limb and needs urgent cast release and provider review.",
+   "explanations_wrong": [
+    "Elevation and delay allow muscle and nerve ischaemia to progress.",
+    "Escalating analgesia masks the warning sign without treating the cause.",
+    "Warmth and movement do not relieve compartment pressure."
+   ],
+   "key_point": "Compartment syndrome: pain on passive stretch plus the six Ps means urgent cast release.",
+   "id": "gulf-0020"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 34-year-old woman at 34 weeks' gestation has a blood pressure of 168/112 mmHg, a severe headache, blurred vision and 3+ proteinuria. Which order should the nurse implement first?",
+   "options": [
+    "Give the prescribed magnesium sulfate and monitor deep tendon reflexes and respiratory rate",
+    "Encourage her to walk to help the blood pressure settle",
+    "Restrict fluids to 1 litre a day",
+    "Give a prescribed diuretic to reduce the proteinuria"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Severe pre-eclampsia with cerebral symptoms needs magnesium sulfate for seizure prophylaxis plus antihypertensive therapy, with close monitoring of reflexes, respiration and urine output.",
+   "explanations_wrong": [
+    "Activity raises blood pressure and seizure risk in severe pre-eclampsia.",
+    "Fluid restriction does not treat pre-eclampsia and can worsen placental perfusion.",
+    "Diuretics are not used; the plasma volume is already reduced."
+   ],
+   "key_point": "Severe pre-eclampsia: magnesium sulfate for seizure prophylaxis with reflex and respiratory monitoring.",
+   "id": "gulf-0021"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman receiving magnesium sulfate for pre-eclampsia has a respiratory rate of 10/min, absent deep tendon reflexes and urine output of 20 mL/hour. What should the nurse do first?",
+   "options": [
+    "Stop the infusion and notify the provider",
+    "Increase the infusion rate to maintain therapeutic levels",
+    "Give the next scheduled dose and reassess in one hour",
+    "Encourage her to take deep breaths and continue the infusion"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Absent reflexes, respiratory depression and oliguria are signs of magnesium toxicity. The infusion is stopped at once, the provider is notified, and calcium gluconate is prepared as the antidote.",
+   "explanations_wrong": [
+    "Increasing the rate worsens toxicity.",
+    "Giving the next dose continues the accumulation.",
+    "Coaching breaths does not remove the drug; the infusion must stop."
+   ],
+   "key_point": "Magnesium toxicity: stop the infusion, report, prepare calcium gluconate.",
+   "id": "gulf-0022"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Thirty minutes after a vaginal delivery, a woman has heavy vaginal bleeding. Her uterus is boggy and displaced to the right of the umbilicus, and her bladder is distended. What should the nurse do first?",
+   "options": [
+    "Massage the fundus and empty the bladder",
+    "Give the prescribed oxytocin and wait for the uterus to contract",
+    "Place her in Trendelenburg position and call for surgery",
+    "Perform a sterile vaginal examination to look for tears"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Uterine atony with a full bladder is the commonest cause of early postpartum haemorrhage. Fundal massage plus bladder emptying restores contraction before uterotonics are added.",
+   "explanations_wrong": [
+    "Waiting for the drug to work wastes time when massage is immediately effective.",
+    "Surgery is not the first step for atony.",
+    "A vaginal examination does not treat atony and delays the essential action."
+   ],
+   "key_point": "Boggy uterus plus full bladder: massage the fundus and empty the bladder first.",
+   "id": "gulf-0023"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman in labour receiving oxytocin has a fetal heart rate tracing showing repetitive late decelerations. What should the nurse do first?",
+   "options": [
+    "Stop the oxytocin and reposition her on her side",
+    "Increase the oxytocin to speed the labour",
+    "Ask her to push with the next contraction",
+    "Document the tracing and reassess in fifteen minutes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Late decelerations reflect uteroplacental insufficiency. The first steps are to stop the oxytocin, reposition to the left lateral, give oxygen and increase intravenous fluids, then notify the provider.",
+   "explanations_wrong": [
+    "More oxytocin strengthens contractions and worsens placental perfusion.",
+    "Pushing during an insufficient-placenta pattern worsens fetal hypoxia.",
+    "Delayed reassessment allows ongoing fetal compromise."
+   ],
+   "key_point": "Late decelerations: stop oxytocin, reposition, oxygen, fluids, notify.",
+   "id": "gulf-0024"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "During labour, a fetal heart rate tracing shows variable decelerations that do not improve after turning the woman onto her left side. What should the nurse do next?",
+   "options": [
+    "Change to a knee-chest position and assess for cord prolapse",
+    "Start an oxytocin infusion to accelerate delivery",
+    "Perform a vaginal examination to rupture the membranes",
+    "Give the prescribed opioid and continue monitoring"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Variable decelerations indicate umbilical cord compression. When a position change does not help, a knee-chest or Trendelenburg position, a vaginal examination for prolapse and possible amnioinfusion are the next steps.",
+   "explanations_wrong": [
+    "Oxytocin increases compression during contractions.",
+    "Rupturing membranes can worsen cord compression if a loop is present.",
+    "An opioid does not relieve cord compression."
+   ],
+   "key_point": "Variable decelerations that persist: knee-chest position and check for cord prolapse.",
+   "id": "gulf-0025"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A newborn of a mother with gestational diabetes is jittery, has a poor suck and a capillary glucose of 28 mg/dL at one hour of life. What should the nurse do?",
+   "options": [
+    "Give intravenous dextrose as prescribed and recheck the glucose",
+    "Offer a breastfeed and recheck the glucose in two hours",
+    "Wrap the baby warmly and observe for another hour",
+    "Give oral water and continue routine newborn care"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A symptomatic newborn with a glucose below 40 mg/dL needs intravenous dextrose and frequent rechecks. Feeding alone is for asymptomatic infants with mild hypoglycaemia.",
+   "explanations_wrong": [
+    "Oral feeding is insufficient for a symptomatic infant at this level.",
+    "Observation delays treatment of neuroglycopenic symptoms.",
+    "Water provides no glucose and risks hyponatraemia."
+   ],
+   "key_point": "Symptomatic neonatal hypoglycaemia below 40: IV dextrose, not just a feed.",
+   "id": "gulf-0026"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A term newborn is 36 hours old and has a total bilirubin of 15 mg/dL. He is breastfeeding poorly and has lost 8% of his birth weight. What should the nurse do?",
+   "options": [
+    "Start phototherapy as prescribed and support effective feeding",
+    "Reassure the parents that jaundice after 24 hours is always harmless",
+    "Stop breastfeeding and switch to formula feeding",
+    "Delay treatment until the bilirubin is repeated in 24 hours"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Jaundice with a rising bilirubin and poor intake needs phototherapy plus support for feeding and hydration to promote bilirubin excretion.",
+   "explanations_wrong": [
+    "Pathologic jaundice needs treatment; it is not automatically benign.",
+    "Breastfeeding is supported, not stopped; supplementation is added only if indicated.",
+    "Delaying treatment risks kernicterus."
+   ],
+   "key_point": "Rising bilirubin plus poor feeding: phototherapy and feeding support.",
+   "id": "gulf-0027"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A baby born at 32 weeks' gestation has grunting, nasal flaring, intercostal retractions and a respiratory rate of 72/min at two hours of life. What should the nurse do?",
+   "options": [
+    "Apply nasal continuous positive airway pressure as prescribed and monitor closely",
+    "Place the baby supine with the head flat and observe",
+    "Give a bolus of intravenous fluid for suspected sepsis",
+    "Feed the baby by bottle to strengthen the respiratory effort"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "These are signs of respiratory distress syndrome from surfactant deficiency. CPAP keeps the alveoli open and improves oxygenation while surfactant and further support are arranged.",
+   "explanations_wrong": [
+    "A flat supine position worsens work of breathing and does not treat the cause.",
+    "A fluid bolus is not the response to surfactant deficiency.",
+    "Bottle feeding a tachypnoeic preterm infant risks aspiration."
+   ],
+   "key_point": "Preterm grunting and retractions: CPAP and close monitoring.",
+   "id": "gulf-0028"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 34 weeks' gestation reports a sudden gush of painless bright red vaginal bleeding. Her uterus is soft and non-tender and the fetal heart rate is 140/min. What should the nurse do?",
+   "options": [
+    "Withhold vaginal examination and prepare her for an ultrasound",
+    "Perform a vaginal examination to determine cervical dilatation",
+    "Rupture the membranes to assess the fluid colour",
+    "Encourage her to walk to the bathroom to pass the remaining blood"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Painless bright red bleeding with a soft uterus suggests placenta praevia. A vaginal examination can provoke catastrophic haemorrhage, so imaging comes first.",
+   "explanations_wrong": [
+    "A vaginal examination with praevia can cause severe haemorrhage.",
+    "Rupturing membranes is contraindicated before the placental site is known.",
+    "Ambulating a bleeding woman risks syncope and concealed haemorrhage."
+   ],
+   "key_point": "Painless bright red bleeding: no vaginal examination until praevia is excluded.",
+   "id": "gulf-0029"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 33 weeks' gestation has ruptured membranes. She has no contractions and the fetal heart rate is 145/min. Which nursing action is the priority?",
+   "options": [
+    "Monitor maternal temperature and fetal heart rate for signs of infection",
+    "Perform a sterile vaginal examination every two hours",
+    "Encourage frequent ambulation in the corridor",
+    "Withhold the prescribed antenatal corticosteroids until 34 weeks"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "After preterm prelabour rupture of membranes the main risks are infection and cord compression, so temperature, fetal heart rate and fluid character are monitored closely while corticosteroids and antibiotics are given.",
+   "explanations_wrong": [
+    "Repeated vaginal examinations introduce infection.",
+    "Ambulation is restricted while the cord is at risk.",
+    "Corticosteroids are indicated before 34 weeks, not withheld."
+   ],
+   "key_point": "PPROM: watch for infection and give steroids and antibiotics.",
+   "id": "gulf-0030"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "An 18-month-old with three days of diarrhoea is lethargic with sunken eyes, no tears, a heart rate of 168/min and capillary refill of four seconds. What should the nurse do first?",
+   "options": [
+    "Give a 20 mL/kg isotonic fluid bolus as prescribed",
+    "Give oral rehydration solution by spoon every ten minutes",
+    "Weigh the child and obtain a stool culture before treatment",
+    "Give an antidiarrhoeal medicine to stop the losses"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Severe dehydration with shock needs rapid intravenous isotonic fluid, typically 20 mL/kg, before oral therapy is considered. Oral solution is for mild to moderate dehydration.",
+   "explanations_wrong": [
+    "Oral rehydration is too slow for a child in shock.",
+    "Investigations must not delay resuscitation.",
+    "Antidiarrhoeals are contraindicated in children and do not replace lost volume."
+   ],
+   "key_point": "Severe dehydration in a child: 20 mL/kg isotonic bolus first.",
+   "id": "gulf-0031"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 6-year-old with asthma has audible wheezing, intercostal retractions, speaks in single words and has an SpO2 of 90% on room air. What should the nurse do first?",
+   "options": [
+    "Give oxygen and nebulised albuterol as prescribed",
+    "Give the prescribed oral steroid and reassess in one hour",
+    "Encourage him to lie flat and take slow breaths",
+    "Withhold bronchodilators until the peak flow is measured"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Severe asthma needs oxygen and rapid-acting inhaled bronchodilators immediately, with systemic steroids and close monitoring. Single-word speech and hypoxia mark a severe exacerbation.",
+   "explanations_wrong": [
+    "An oral steroid is an adjunct and works too slowly alone.",
+    "Lying flat increases work of breathing.",
+    "Peak flow must not delay treatment in a severe attack."
+   ],
+   "key_point": "Severe paediatric asthma: oxygen plus nebulised albuterol now.",
+   "id": "gulf-0032"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 4-year-old has a high fever, drooling, a muffled voice and sits leaning forward with his neck extended. He has stridor but no cough. What should the nurse do?",
+   "options": [
+    "Keep him calm, avoid inspecting the throat and prepare for emergency airway management",
+    "Depress the tongue to look at the epiglottis",
+    "Obtain a throat swab for culture",
+    "Place him supine and start nebulised epinephrine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Drooling, tripod positioning, stridor and fever without cough suggest epiglottitis. Any attempt to look in the throat can trigger complete airway obstruction, so the child stays calm while airway support is arranged.",
+   "explanations_wrong": [
+    "Examining the throat can cause sudden airway occlusion.",
+    "A throat swab risks the same catastrophe and is not the priority.",
+    "Lying the child flat worsens airway obstruction."
+   ],
+   "key_point": "Suspected epiglottitis: do not look in the throat; keep calm and prepare the airway.",
+   "id": "gulf-0033"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A 2-year-old has a generalised seizure lasting two minutes during a fever of 39.2 C. He is now alert and playful. Which advice should the nurse give the parents?",
+   "options": [
+    "Febrile seizures are common with rapid fever and do not mean the child has epilepsy",
+    "He will need daily anticonvulsant medicine from now on",
+    "Antipyretics reliably prevent further febrile seizures",
+    "He should not receive routine childhood vaccinations"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A simple febrile seizure in a child of this age carries a good prognosis and does not require long-term anticonvulsants. Parents are taught first aid, when to seek help and that antipyretics ease discomfort but do not prevent recurrence.",
+   "explanations_wrong": [
+    "Long-term anticonvulsants are not indicated for a simple febrile seizure.",
+    "Antipyretics treat fever discomfort but do not prevent febrile seizures.",
+    "Vaccination is not contraindicated and prevents the infections that cause high fever."
+   ],
+   "key_point": "Simple febrile seizure: reassure, teach first aid, no long-term anticonvulsant.",
+   "id": "gulf-0034"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 3-month-old with a ventricular septal defect feeds poorly and becomes sweaty and breathless during feeds. Weight gain has been poor. Which nursing action is most appropriate?",
+   "options": [
+    "Give smaller, more frequent feeds with rest breaks and monitor weight",
+    "Feed larger volumes quickly to reduce the total feeding time",
+    "Withhold all oral feeds and rely on intravenous fluids",
+    "Delay feeds until the respiratory rate falls below 30/min"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Infants with a left-to-right shunt tire quickly and burn more calories. Small frequent feeds with pauses, and monitoring weight and signs of heart failure, support intake and growth.",
+   "explanations_wrong": [
+    "Larger fast feeds increase fatigue and aspiration risk.",
+    "Stopping oral feeds entirely is not indicated and removes a growth route.",
+    "A rate of 30/min is unrealistic for a small infant and would starve the baby."
+   ],
+   "key_point": "Shunt-dependent infant: small frequent feeds with rest breaks, watch weight.",
+   "id": "gulf-0035"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "acid_base",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An arterial blood gas shows pH 7.30, PaCO2 50 mmHg and bicarbonate 25 mEq/L. Which interpretation is correct?",
+   "options": [
+    "Respiratory acidosis",
+    "Respiratory alkalosis",
+    "Metabolic acidosis",
+    "Metabolic alkalosis"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low pH with a raised PaCO2 and a normal bicarbonate is respiratory acidosis, which here reflects hypoventilation.",
+   "explanations_wrong": [
+    "Alkalosis would show a pH above 7.45.",
+    "Metabolic acidosis shows a low bicarbonate with compensatory hyperventilation.",
+    "Metabolic alkalosis shows a raised bicarbonate and a raised pH."
+   ],
+   "key_point": "Low pH with high CO2 and normal bicarbonate equals respiratory acidosis.",
+   "id": "gulf-0036"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "electrolytes",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 70-year-old woman taking furosemide has generalised muscle weakness and a potassium of 3.0 mEq/L. The monitor shows flattened T waves. What should the nurse do?",
+   "options": [
+    "Give the prescribed potassium replacement and monitor the cardiac rhythm",
+    "Withhold potassium because the level is already too low",
+    "Give intravenous calcium gluconate for the rhythm change",
+    "Encourage a low-salt diet and reassess the level tomorrow"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Loop diuretics cause potassium loss. Hypokalaemia produces weakness, flattened T waves and dysrhythmia risk, so replacement is given and the rhythm monitored.",
+   "explanations_wrong": [
+    "Withholding potassium worsens the deficiency.",
+    "Calcium is for hyperkalaemia with ECG changes, not hypokalaemia.",
+    "Waiting until tomorrow risks dysrhythmia."
+   ],
+   "key_point": "Hypokalaemia with ECG changes: replace potassium and monitor the rhythm.",
+   "id": "gulf-0037"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "medication_administration",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with a nasogastric tube has four prescribed medications, one of which is a sustained-release tablet. What should the nurse do?",
+   "options": [
+    "Give each medication separately and flush the tube with water before and after",
+    "Mix all the medications together and give them as one bolus",
+    "Crush the sustained-release tablet and give it with the others",
+    "Stop the feed for one minute only, then give the medications"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Enteral medications are given one at a time with a water flush before, between and after to prevent interactions and tube blockage. Sustained-release forms must not be crushed unless the specific product allows it.",
+   "explanations_wrong": [
+    "Mixing medications risks interactions and tube blockage.",
+    "Crushing a sustained-release tablet releases the dose at once and can harm the patient.",
+    "Feeds are stopped for a sufficient interval, not one minute, and the tube is flushed."
+   ],
+   "key_point": "Give enteral medicines separately with water flushes; never crush sustained-release tablets.",
+   "id": "gulf-0038"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "dosage_calculation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "An order reads: 1,000 mL of 0.9% sodium chloride over 8 hours. The giving set delivers 15 drops per mL. What is the correct flow rate?",
+   "options": [
+    "31 drops per minute",
+    "21 drops per minute",
+    "42 drops per minute",
+    "62 drops per minute"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "1,000 mL x 15 drops/mL divided by 480 minutes equals 31.25, so the rate is 31 drops per minute.",
+   "explanations_wrong": [
+    "21 drops per minute would deliver roughly 670 mL over 8 hours.",
+    "42 drops per minute would deliver about 1,340 mL over 8 hours.",
+    "62 drops per minute would run the litre in about 4 hours."
+   ],
+   "key_point": "Drops per minute equals volume x drop factor divided by minutes.",
+   "id": "gulf-0039"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "infection_control",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient has watery diarrhoea and is suspected of having Clostridioides difficile infection. Which action should the nurse take?",
+   "options": [
+    "Use soap and water for hand hygiene and place the patient in contact precautions",
+    "Use alcohol-based hand rub alone because it is faster",
+    "Wear gloves only when handling stool directly",
+    "Clean the room with a standard detergent once a week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "C. difficile spores survive alcohol rub. Hand hygiene with soap and water, gloves and gown for contact, and sporicidal cleaning of the environment are required.",
+   "explanations_wrong": [
+    "Alcohol rub does not kill C. difficile spores.",
+    "Gloves and gown are needed for all contact, not just visible stool.",
+    "Routine detergent does not kill spores; a chlorine-based agent is used."
+   ],
+   "key_point": "C. difficile: soap and water, contact precautions, sporicidal cleaning.",
+   "id": "gulf-0040"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "wound_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 78-year-old immobile patient has a stage 3 pressure injury over the sacrum with a clean red wound bed and no infection. Which dressing approach should the nurse use?",
+   "options": [
+    "Irrigate with normal saline and apply a moist dressing that maintains a moist wound bed",
+    "Clean the wound with hydrogen peroxide and leave it open to the air",
+    "Pack the wound tightly with dry gauze to absorb exudate",
+    "Apply a heating pad to the area to increase blood flow"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A clean granulating stage 3 injury heals best in a moist environment. Gentle saline irrigation and an appropriate moist dressing protect new tissue; cytotoxic agents and dry packing damage it.",
+   "explanations_wrong": [
+    "Hydrogen peroxide damages granulation tissue and delays healing.",
+    "Dry packing adheres to new tissue and causes trauma at removal.",
+    "Heat does not heal the wound and can burn insensate skin."
+   ],
+   "key_point": "Clean granulating wound: saline irrigation and a moist dressing.",
+   "id": "gulf-0041"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "positioning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a suspected unstable spinal injury must be turned. Which technique should the nurse use?",
+   "options": [
+    "Log-roll the patient with enough staff to keep the spine aligned",
+    "Ask the patient to turn himself while the nurse supports the shoulders",
+    "Pull the patient towards the nurse by the arms",
+    "Turn the patient with a hip and shoulder twist to test stability"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Log-rolling with manual spinal alignment and adequate staff prevents shearing of the spinal column until stability is confirmed.",
+   "explanations_wrong": [
+    "Self-turning loads the unstable spine.",
+    "Pulling by the arms does not control spinal alignment and risks injury.",
+    "Twisting is precisely what must be avoided."
+   ],
+   "key_point": "Unstable spine: log-roll with alignment and enough help.",
+   "id": "gulf-0042"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "physical_assessment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse is preparing to assess a patient's abdomen. Which sequence is correct?",
+   "options": [
+    "Inspect, auscultate, percuss, palpate",
+    "Inspect, palpate, percuss, auscultate",
+    "Palpate, inspect, auscultate, percuss",
+    "Auscultate, palpate, inspect, percuss"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Auscultation comes before percussion and palpation because handling the abdomen alters bowel sounds.",
+   "explanations_wrong": [
+    "Palpation before auscultation changes bowel sounds.",
+    "Starting with palpation both alters sounds and may cause pain before observation.",
+    "Auscultating first without inspection misses visible cues such as distension and scars."
+   ],
+   "key_point": "Abdominal assessment: look, listen, tap, then feel.",
+   "id": "gulf-0043"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient becomes upset and refuses a prescribed medication. Which entry is the most appropriate nursing documentation?",
+   "options": [
+    "Patient states he does not want the medication; refusal reported to the provider at 14:10",
+    "Patient was difficult and uncooperative about his medication",
+    "Patient refused his medication because he is non-compliant",
+    "Patient refused; nurse will try again later when he is calmer"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Objective documentation records the patient's own words, the action taken and the notification of the provider, without judgement or speculation.",
+   "explanations_wrong": [
+    "Words such as difficult are judgemental and not objective.",
+    "Non-compliant is a label, not an observation.",
+    "A plan for later is acceptable only alongside the actual refusal and notification."
+   ],
+   "key_point": "Chart what the patient said and did, plus who was notified, without labels.",
+   "id": "gulf-0044"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient taking warfarin asks which foods he should avoid. What is the nurse's best response?",
+   "options": [
+    "Keep your intake of leafy green vegetables steady rather than avoiding them",
+    "Avoid all green vegetables for as long as you take warfarin",
+    "Eat large amounts of leafy greens to protect against clots",
+    "Take a vitamin K supplement every day with the warfarin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vitamin K in food antagonises warfarin, so the goal is a consistent intake rather than elimination, with INR monitoring guiding the dose.",
+   "explanations_wrong": [
+    "Eliminating greens makes the INR unstable and removes a healthy food group.",
+    "A sudden large intake lowers the INR and reduces protection.",
+    "A daily vitamin K supplement directly opposes warfarin."
+   ],
+   "key_point": "Warfarin and vitamin K: keep intake consistent, do not eliminate or load.",
+   "id": "gulf-0045"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A registered nurse is working with a nursing assistant on a busy ward. Which task is appropriate to delegate to the assistant?",
+   "options": [
+    "Obtaining vital signs on a stable patient who is ready for discharge",
+    "Assessing a newly admitted patient with breathlessness",
+    "Administering an intravenous push medication",
+    "Teaching a patient how to inject insulin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Delegation to unlicensed assistive personnel covers routine, stable tasks with predictable outcomes. Assessment, intravenous medication and teaching stay with the registered nurse.",
+   "explanations_wrong": [
+    "Assessment is a registered nurse responsibility and cannot be delegated.",
+    "Intravenous push medication requires a licensed nurse.",
+    "Teaching requires a registered nurse's judgement and evaluation."
+   ],
+   "key_point": "Delegate stable routine tasks, never assessment, IV push drugs or teaching.",
+   "id": "gulf-0046"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "prioritisation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse has four patients. Which patient should the nurse assess first?",
+   "options": [
+    "A patient two days after abdominal surgery who reports sudden breathlessness",
+    "A patient asking for help to the bathroom",
+    "A patient whose intravenous site is due for a routine dressing change",
+    "A patient requesting pain relief for chronic back pain"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sudden breathlessness after abdominal surgery suggests pulmonary embolism or another acute deterioration and takes priority over routine and chronic needs.",
+   "explanations_wrong": [
+    "A request for help to the bathroom can wait a few minutes.",
+    "A routine dressing change is not time critical.",
+    "Chronic pain is important but not immediately life threatening."
+   ],
+   "key_point": "New acute breathlessness outranks routine and chronic needs.",
+   "id": "gulf-0047"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "legal_ethical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is scheduled for a surgical procedure and the consent form is brought to the nurse for a signature. What is the nurse's responsibility?",
+   "options": [
+    "Verify that the patient understands the procedure and witness the signature",
+    "Explain the risks and benefits of the surgery in detail",
+    "Sign as the person who obtained the consent",
+    "Obtain consent from the family if the patient seems anxious"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The provider obtains informed consent and explains risks and benefits. The nurse confirms understanding, answers questions within scope and witnesses the signature.",
+   "explanations_wrong": [
+    "Explaining risks and benefits is the provider's responsibility.",
+    "The nurse witnesses, not obtains, the consent.",
+    "A competent adult signs for himself regardless of anxiety."
+   ],
+   "key_point": "The provider obtains consent; the nurse verifies understanding and witnesses.",
+   "id": "gulf-0048"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "quality_safety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse realises she has given a patient another patient's oral medication. The patient is asymptomatic. What should the nurse do first?",
+   "options": [
+    "Assess the patient and notify the provider",
+    "Complete the incident report before anything else",
+    "Wait to see whether any symptoms develop",
+    "Record the medication as given and monitor quietly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Patient safety comes first: assess for effects of the wrong drug, inform the provider and monitor. Incident reporting follows, and the record must be accurate.",
+   "explanations_wrong": [
+    "Paperwork never precedes patient assessment.",
+    "Waiting for symptoms delays treatment.",
+    "Falsifying the record is unsafe and dishonest."
+   ],
+   "key_point": "After a medication error: assess the patient and call the provider first.",
+   "id": "gulf-0049"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "leadership",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is assigned six acutely ill patients while a less experienced colleague has two. The nurse believes the assignment is unsafe. What should the nurse do first?",
+   "options": [
+    "Discuss the concern with the charge nurse and ask for the assignment to be reviewed",
+    "Accept the assignment and hope the shift settles",
+    "Refuse to provide any care until the manager arrives",
+    "Ask the patients' families to complain on her behalf"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Unsafe staffing is raised through the chain of command in a professional, timely way so care can be redistributed. Accepting silently or abandoning patients are both unsafe.",
+   "explanations_wrong": [
+    "Accepting an unsafe assignment risks patient harm.",
+    "Withholding all care harms patients; escalation is the route.",
+    "Families are not the mechanism for resolving staffing concerns."
+   ],
+   "key_point": "Unsafe assignment: escalate to the charge nurse or manager promptly.",
+   "id": "gulf-0050"
+  }
+ ]
+}

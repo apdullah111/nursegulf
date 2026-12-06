@@ -1,0 +1,1332 @@
+{
+ "batch_id": "batch-14",
+ "generated_at": "2026-12-06T22:50:00+02:00",
+ "title": "NurseBank batch 14",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 20,
+   "fundamentals": 10,
+   "management": 5,
+   "maternal_child": 15
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 50,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "heart_failure",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with heart failure has gained 2 kg in two days and reports needing extra pillows to breathe. What should the nurse do?",
+   "options": [
+    "Report the weight gain and worsening breathlessness",
+    "Reassure that weight fluctuates day to day",
+    "Encourage extra fluids to thin secretions",
+    "Weigh the patient again next week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rapid weight gain with orthopnoea indicates fluid retention and needs prompt review of the treatment plan.",
+   "explanations_wrong": [
+    "A 2 kg gain in two days is fluid, not normal variation.",
+    "Extra fluids worsen the overload.",
+    "Weekly weighing misses the deterioration."
+   ],
+   "key_point": "Heart failure: 2 kg in two days means fluid.",
+   "id": "gulf-0351"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "anticoagulation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient taking apixaban for atrial fibrillation asks about bleeding precautions. Which advice is correct?",
+   "options": [
+    "Use a soft toothbrush and an electric razor and report unusual bruising",
+    "Take aspirin with it for extra protection",
+    "Stop the drug whenever bruising appears",
+    "Double the dose after a missed dose"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Soft toothbrushes, electric razors and reporting unusual bleeding reduce the risk of harm from anticoagulation.",
+   "explanations_wrong": [
+    "Adding aspirin increases bleeding risk.",
+    "Stopping without advice risks a stroke.",
+    "Doubling a missed dose increases bleeding risk."
+   ],
+   "key_point": "Anticoagulant: prevent bleeding, report it, never double.",
+   "id": "gulf-0352"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypertension",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient is learning to measure blood pressure at home. Which instruction is correct?",
+   "options": [
+    "Sit quietly for five minutes before measuring with the arm supported at heart level",
+    "Measure immediately after climbing the stairs",
+    "Measure over thick clothing on the wrist",
+    "Take the reading only when feeling unwell"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rest, correct arm position and a supported arm give reliable readings.",
+   "explanations_wrong": [
+    "Recent activity raises the reading falsely.",
+    "Thick clothing and a wrist position reduce accuracy.",
+    "Readings taken only when unwell miss the trend."
+   ],
+   "key_point": "Home blood pressure: rest first, arm supported, heart level.",
+   "id": "gulf-0353"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with COPD is learning pursed-lip breathing. Which instruction is correct?",
+   "options": [
+    "Breathe in through the nose and out slowly through pursed lips",
+    "Breathe in and out quickly through the mouth",
+    "Hold the breath as long as possible after each breath",
+    "Breathe only through pursed lips on inhalation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pursed-lip breathing slows expiration and prevents airway collapse, reducing breathlessness.",
+   "explanations_wrong": [
+    "Rapid mouth breathing increases trapping.",
+    "Breath holding increases air trapping.",
+    "Pursing on inhalation does not slow expiration."
+   ],
+   "key_point": "Pursed lips on the way out, not the way in.",
+   "id": "gulf-0354"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pneumonia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient admitted with pneumonia has an order for a sputum culture. What should the nurse do first?",
+   "options": [
+    "Collect the specimen before the first antibiotic dose",
+    "Give the antibiotic and collect the sample later",
+    "Collect saliva from the mouth",
+    "Wait until the next morning to collect"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Antibiotics reduce the yield of the culture, so the specimen is collected first.",
+   "explanations_wrong": [
+    "Giving the antibiotic first can sterilise the sample.",
+    "Saliva is not a sputum specimen.",
+    "Delay postpones the antibiotic the patient already needs."
+   ],
+   "key_point": "Culture first, then antibiotics.",
+   "id": "gulf-0355"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "asthma",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with asthma uses a peak flow meter. A reading in the yellow zone means what?",
+   "options": [
+    "The asthma is worsening and the action plan should be followed",
+    "The asthma is well controlled",
+    "The patient should stop all inhalers",
+    "The reading is meaningless and can be ignored"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The yellow zone signals worsening control and prompts the agreed step up in treatment.",
+   "explanations_wrong": [
+    "Well controlled readings sit in the green zone.",
+    "Stopping inhalers during worsening control is dangerous.",
+    "Ignoring the zone delays treatment."
+   ],
+   "key_point": "Yellow zone: worsening, act on the plan.",
+   "id": "gulf-0356"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "chronic_kidney_disease",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with chronic kidney disease is prescribed a phosphate binder. When should it be taken?",
+   "options": [
+    "With meals",
+    "On an empty stomach two hours before food",
+    "Once a week",
+    "Only when phosphate is high on a blood test"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Phosphate binders work by binding dietary phosphate in the gut, so they are taken with meals.",
+   "explanations_wrong": [
+    "An empty stomach leaves nothing to bind.",
+    "Weekly dosing does not control phosphate.",
+    "Timing is with meals, not by test result alone."
+   ],
+   "key_point": "Phosphate binders go with food.",
+   "id": "gulf-0357"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "peritoneal_dialysis",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient on peritoneal dialysis has cloudy effluent and abdominal pain. What should the nurse do first?",
+   "options": [
+    "Report immediately for suspected peritonitis",
+    "Increase the dwell time and reassess",
+    "Reassure that cloudiness is normal",
+    "Stop dialysis permanently"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cloudy effluent with pain suggests peritonitis, which needs urgent culture and antibiotics.",
+   "explanations_wrong": [
+    "Longer dwells do not treat infection.",
+    "Cloudy effluent is never normal.",
+    "Stopping dialysis without a plan is unsafe."
+   ],
+   "key_point": "Cloudy effluent: peritonitis until proven otherwise.",
+   "id": "gulf-0358"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "liver_disease",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has had a paracentesis for ascites. Which finding after the procedure needs immediate reporting?",
+   "options": [
+    "A steady leak of fluid from the puncture site with a falling blood pressure",
+    "Mild tenderness at the site",
+    "A desire to sleep",
+    "A small bruise at the puncture point"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Continued leakage with hypotension suggests bleeding or a persistent leak and needs urgent assessment.",
+   "explanations_wrong": [
+    "Mild tenderness at the puncture site is an expected finding after paracentesis.",
+    "Sleepiness alone is not the priority sign here.",
+    "A small bruise is a common minor finding."
+   ],
+   "key_point": "Post-paracentesis: leaking fluid plus hypotension is a problem.",
+   "id": "gulf-0359"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "liver_disease",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with cirrhosis becomes confused and drowsy. Which prescribed medicine should the nurse expect?",
+   "options": [
+    "Lactulose",
+    "A sedative for rest",
+    "A high-protein diet",
+    "An opioid for discomfort"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Confusion in cirrhosis suggests hepatic encephalopathy, and lactulose lowers ammonia by clearing the bowel.",
+   "explanations_wrong": [
+    "Sedatives worsen encephalopathy.",
+    "Protein is not restricted acutely in the way this implies.",
+    "Opioids depress consciousness further and worsen hepatic encephalopathy."
+   ],
+   "key_point": "Encephalopathy: lactulose, not sedation.",
+   "id": "gulf-0360"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pancreatitis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with acute pancreatitis has severe abdominal pain. Which position usually eases it?",
+   "options": [
+    "Curled on the side with the knees drawn up",
+    "Flat on the back with legs straight",
+    "Lying face down",
+    "Sitting bolt upright with legs dangling"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fetal positioning relaxes the abdominal wall and reduces pain in pancreatitis.",
+   "explanations_wrong": [
+    "Supine positioning stretches the abdomen and increases pain.",
+    "Face down is uncomfortable and does not help.",
+    "Sitting upright increases abdominal tension."
+   ],
+   "key_point": "Pancreatitis pain eases with knees drawn up.",
+   "id": "gulf-0361"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "inflammatory_bowel_disease",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with ulcerative colitis is having a flare. Which diet advice is best?",
+   "options": [
+    "Eat small low-residue meals and drink enough fluids",
+    "Eat a high-fibre diet with raw vegetables",
+    "Drink only clear fluids for a week",
+    "Increase spicy foods to stimulate the bowel"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Low-residue small meals reduce bowel stimulation during a flare while fluids maintain hydration.",
+   "explanations_wrong": [
+    "High fibre worsens diarrhoea during a flare.",
+    "A week of clear fluids causes weakness and poor healing.",
+    "Spicy food irritates the inflamed bowel."
+   ],
+   "key_point": "Colitis flare: low residue, small meals, fluids.",
+   "id": "gulf-0362"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "anaemia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is starting oral iron for iron deficiency anaemia. Which instruction is correct?",
+   "options": [
+    "Take it with vitamin C and expect dark stools",
+    "Take it with tea or coffee",
+    "Take it with an antacid",
+    "Stop it as soon as the tiredness improves"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vitamin C improves absorption, dark stools are harmless, and treatment continues until the stores are replaced.",
+   "explanations_wrong": [
+    "Tea and coffee reduce absorption.",
+    "Antacids raise the stomach pH and reduce absorption of the medicine.",
+    "Stopping early leaves the stores depleted."
+   ],
+   "key_point": "Iron: vitamin C helps, dark stools are expected, finish the course.",
+   "id": "gulf-0363"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neutropenia",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with neutropenia is being taught about infection prevention. Which instruction is most important?",
+   "options": [
+    "Avoid fresh flowers, standing water and unwashed salad and report a fever at once",
+    "Eat plenty of raw fruit and vegetables",
+    "Take paracetamol for any fever and wait",
+    "Keep the room warm and closed with no ventilation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Neutropenic patients must avoid sources of environmental organisms and report fever immediately because infection can progress rapidly.",
+   "explanations_wrong": [
+    "Raw produce carries organisms that can cause infection.",
+    "Masking a fever with paracetamol delays treatment.",
+    "Poor ventilation does not protect against infection."
+   ],
+   "key_point": "Neutropenia: avoid sources, report fever immediately.",
+   "id": "gulf-0364"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hiv",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with HIV asks about taking antiretroviral therapy. Which advice is correct?",
+   "options": [
+    "Take the medicines at the same times every day without missing doses",
+    "Stop treatment when the viral load becomes undetectable",
+    "Take the medicines only when symptoms appear",
+    "Double the dose after a missed day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Consistent adherence keeps the viral load suppressed and prevents resistance.",
+   "explanations_wrong": [
+    "Stopping allows the virus to rebound.",
+    "Symptoms are not a guide to treatment.",
+    "Doubling doses increases toxicity."
+   ],
+   "key_point": "HIV treatment: every day, same time, never stop.",
+   "id": "gulf-0365"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "diabetes",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with diabetes is learning foot care. Which instruction is correct?",
+   "options": [
+    "Inspect the feet daily and wear well-fitting shoes",
+    "Cut corns at home with a sharp blade",
+    "Walk barefoot at home to air the feet",
+    "Soak the feet in hot water every evening"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Daily inspection and proper footwear prevent ulcers in feet with reduced sensation.",
+   "explanations_wrong": [
+    "Cutting corns at home risks infection.",
+    "Barefoot walking risks injury.",
+    "Hot water can burn insensate feet."
+   ],
+   "key_point": "Diabetes: check the feet daily, protect them.",
+   "id": "gulf-0366"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "thyroid",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is starting levothyroxine. Which instruction is correct?",
+   "options": [
+    "Take it on an empty stomach in the morning and report palpitations",
+    "Take it with breakfast and calcium",
+    "Take it at bedtime with an antacid",
+    "Stop it when the energy level improves"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Levothyroxine is absorbed best on an empty stomach, and palpitations may signal over-replacement.",
+   "explanations_wrong": [
+    "Food and calcium reduce absorption.",
+    "Antacids raise the stomach pH and reduce absorption of the medicine.",
+    "Stopping allows the hypothyroidism to return."
+   ],
+   "key_point": "Levothyroxine: empty stomach, morning, watch for palpitations.",
+   "id": "gulf-0367"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cushing_syndrome",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding should the nurse expect in a patient with Cushing syndrome?",
+   "options": [
+    "Central weight gain with thin arms and a rounded face",
+    "Weight loss with generalised muscle wasting",
+    "Hypotension with a craving for salt",
+    "Hyperpigmentation with low blood pressure"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Excess cortisol causes central fat deposition, facial rounding and thin limbs.",
+   "explanations_wrong": [
+    "Weight loss suggests the opposite endocrine picture.",
+    "Hypotension is not typical of cortisol excess.",
+    "Hyperpigmentation with low pressure suggests adrenal insufficiency."
+   ],
+   "key_point": "Cushing: central fat, thin limbs, round face.",
+   "id": "gulf-0368"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "glaucoma",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is learning to instil eye drops for glaucoma. Which action is correct?",
+   "options": [
+    "Press on the inner corner of the eye after instilling the drop",
+    "Touch the dropper tip to the eye",
+    "Use the same bottle for both eyes without cleaning",
+    "Skip the drops once the pressure feels normal"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Punctal pressure keeps the drop in the eye and reduces systemic absorption.",
+   "explanations_wrong": [
+    "Touching the tip contaminates the bottle.",
+    "Sharing bottles spreads infection.",
+    "Stopping drops allows the pressure to rise again."
+   ],
+   "key_point": "Eye drops: punctal pressure, no touching the tip.",
+   "id": "gulf-0369"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cataract_surgery",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient is going home the day after cataract surgery. Which instruction is correct?",
+   "options": [
+    "Avoid straining, bending and rubbing the eye and use the drops as prescribed",
+    "Sleep on the operated side to protect the eye",
+    "Stop the eye drops once vision clears",
+    "Return to heavy lifting the next day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Avoiding straining and rubbing with prescribed drops protects the healing eye.",
+   "explanations_wrong": [
+    "Lying on the operated side increases pressure on the eye.",
+    "Drops must be completed as prescribed.",
+    "Heavy lifting raises pressure in the eye."
+   ],
+   "key_point": "After cataract surgery: no strain, no rub, use the drops.",
+   "id": "gulf-0370"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "intrapartum",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Thirty minutes after an epidural a labouring woman's blood pressure falls to 84/48 mmHg. What should the nurse do first?",
+   "options": [
+    "Turn her onto her side, increase the intravenous fluids and report",
+    "Sit her upright to improve breathing",
+    "Give her a hot drink to raise the pressure",
+    "Ask her to push with the next contraction"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Epidural-induced hypotension is managed by left lateral positioning and fluid administration while the team is informed.",
+   "explanations_wrong": [
+    "Sitting upright worsens the pressure drop.",
+    "Oral fluids are unsafe in labour and act too slowly.",
+    "Pushing does not address the hypotension."
+   ],
+   "key_point": "Epidural hypotension: turn side, fluids, report.",
+   "id": "gulf-0371"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "intrapartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is receiving oxytocin to augment labour. Which assessment is essential?",
+   "options": [
+    "Contraction frequency, duration and fetal heart rate",
+    "Maternal weight every four hours",
+    "Urine specific gravity once a shift",
+    "Fundal height every hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxytocin can cause excessive contractions and fetal compromise, so contraction pattern and fetal heart rate are monitored closely.",
+   "explanations_wrong": [
+    "Weight does not reflect the oxytocin effect.",
+    "Specific gravity is not the key monitoring parameter.",
+    "Fundal height does not change hourly in labour."
+   ],
+   "key_point": "Oxytocin: watch contractions and the fetal heart.",
+   "id": "gulf-0372"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which instruction about perineal care is correct after a vaginal delivery?",
+   "options": [
+    "Clean from front to back and change pads frequently",
+    "Clean from back to front after each void",
+    "Use the same pad for a full day",
+    "Douche daily with an antiseptic"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Front-to-back cleaning with frequent pad changes reduces the risk of infection.",
+   "explanations_wrong": [
+    "Back-to-front spreads bowel organisms towards the wound.",
+    "A pad worn all day encourages infection.",
+    "Douching disrupts normal flora and is not advised."
+   ],
+   "key_point": "Perineal care: front to back, change pads often.",
+   "id": "gulf-0373"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which measure best prevents a thromboembolism after caesarean birth?",
+   "options": [
+    "Early mobilisation with leg exercises and prescribed compression",
+    "Strict bed rest for two days",
+    "Crossing the legs when sitting",
+    "Avoiding all fluids until flatus"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Early movement, leg exercises and compression reduce venous stasis after caesarean birth.",
+   "explanations_wrong": [
+    "Bed rest increases venous stasis and the risk of a clot forming.",
+    "Crossing the legs impairs venous return.",
+    "Fluid restriction does not prevent clots."
+   ],
+   "key_point": "After caesarean: move early, exercise the legs.",
+   "id": "gulf-0374"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Three days after delivery a woman reports her lochia has become heavier and red again. What should the nurse do?",
+   "options": [
+    "Assess the fundus and report the change",
+    "Reassure that this is normal at three days",
+    "Advise a hot bath to relieve cramps",
+    "Tell her to stop breastfeeding"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Lochia normally lightens, so a return to heavy red bleeding suggests retained tissue or infection and is assessed and reported.",
+   "explanations_wrong": [
+    "Lochia should be lightening by this stage.",
+    "A hot bath does not address the bleeding.",
+    "Breastfeeding is not the cause."
+   ],
+   "key_point": "Lochia that gets heavier again is a warning sign.",
+   "id": "gulf-0375"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which instruction about cord care is correct for a newborn at home?",
+   "options": [
+    "Keep the cord clean and dry and let it fall off on its own",
+    "Pull the cord off when it starts to loosen",
+    "Cover the cord with a tight dressing",
+    "Apply alcohol and powder several times a day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A clean, dry cord that is allowed to separate prevents infection and heals best.",
+   "explanations_wrong": [
+    "Pulling risks bleeding and infection.",
+    "A tight dressing traps moisture.",
+    "Powder and frequent alcohol delay separation."
+   ],
+   "key_point": "Cord: clean, dry, leave it alone.",
+   "id": "gulf-0376"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why is vitamin K given to a newborn shortly after birth?",
+   "options": [
+    "To prevent vitamin K deficiency bleeding",
+    "To prevent jaundice",
+    "To boost the birth weight",
+    "To treat infection"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Newborns have low vitamin K stores, and the injection prevents serious bleeding in the first weeks.",
+   "explanations_wrong": [
+    "Vitamin K has no effect on bilirubin handling and so does not prevent jaundice.",
+    "Vitamin K has no effect on weight or growth in the newborn.",
+    "Vitamin K is not an antibiotic and does not treat or prevent infection."
+   ],
+   "key_point": "Vitamin K at birth prevents bleeding.",
+   "id": "gulf-0377"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A breastfeeding mother reports sore nipples. Which advice is best?",
+   "options": [
+    "Check the latch so the baby takes a wide mouthful of breast",
+    "Limit feeds to five minutes each side",
+    "Wash the nipples with soap after every feed",
+    "Give a bottle at night to rest the nipples"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Most nipple pain comes from a shallow latch, so correcting attachment resolves it while supply is protected.",
+   "explanations_wrong": [
+    "Short feeds reduce supply and do not fix the latch.",
+    "Soap dries the skin and removes protective oils.",
+    "Bottles reduce supply and can confuse the latch."
+   ],
+   "key_point": "Sore nipples: fix the latch, not the feed length.",
+   "id": "gulf-0378"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action screens for postpartum depression at the routine review?",
+   "options": [
+    "Ask about mood and interest using a validated tool and follow up positive answers",
+    "Ask only whether she is happy with the baby",
+    "Wait until she mentions feeling low",
+    "Ask the partner whether she seems fine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A validated questionnaire with follow-up identifies depression that routine conversation misses.",
+   "explanations_wrong": [
+    "A single social question is not a screen.",
+    "Waiting for the woman to raise it misses many cases.",
+    "A partner's impression does not replace screening."
+   ],
+   "key_point": "Screen with a validated tool, then follow up.",
+   "id": "gulf-0379"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman at 30 weeks is in preterm labour and is given a tocolytic. Which finding must be reported immediately?",
+   "options": [
+    "A maternal heart rate of 128/min with chest tightness",
+    "Mild uterine cramping",
+    "A fetal heart rate of 140/min",
+    "An urge to pass urine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Tocolytics can cause maternal tachycardia and pulmonary oedema, so chest symptoms with a fast heart rate need urgent review.",
+   "explanations_wrong": [
+    "Mild cramping is part of preterm labour.",
+    "A fetal heart rate of 140/min is normal.",
+    "An urge to void is not a tocolytic complication."
+   ],
+   "key_point": "Tocolytic plus chest tightness: report at once.",
+   "id": "gulf-0380"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman with gestational diabetes needs insulin. Which instruction is correct?",
+   "options": [
+    "Rotate injection sites and check the glucose as prescribed",
+    "Reuse the same site to reduce pain",
+    "Stop the insulin when the diet is good",
+    "Store the pen in the freezer"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Site rotation prevents lipohypertrophy and glucose monitoring guides the dose.",
+   "explanations_wrong": [
+    "Repeated sites cause lumpy tissue and erratic absorption.",
+    "Insulin is not stopped on the basis of diet alone.",
+    "Freezing destroys the insulin protein so the dose no longer works."
+   ],
+   "key_point": "Insulin: rotate sites, monitor, do not freeze.",
+   "id": "gulf-0381"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A pregnant woman has iron deficiency anaemia. Which advice is best?",
+   "options": [
+    "Take prescribed iron with vitamin C and expect dark stools",
+    "Take iron with milk to reduce nausea",
+    "Take iron only in the last month",
+    "Stop iron if constipation occurs"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vitamin C aids absorption and dark stools are harmless; constipation is managed rather than a reason to stop.",
+   "explanations_wrong": [
+    "Milk and its calcium reduce the absorption of oral iron.",
+    "Iron is needed throughout pregnancy.",
+    "Constipation is managed with fluids and fibre, not by stopping."
+   ],
+   "key_point": "Pregnancy iron: vitamin C, expect dark stools, treat constipation.",
+   "id": "gulf-0382"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "intrapartum",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "After spontaneous rupture of membranes the umbilical cord is felt at the introitus. What should the nurse do first?",
+   "options": [
+    "Call for help, position knee-chest and lift the presenting part off the cord",
+    "Ask the woman to push to deliver quickly",
+    "Clamp the cord and wait",
+    "Help the woman walk to the delivery room"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cord prolapse is an obstetric emergency: relieving pressure on the cord and summoning help are immediate priorities.",
+   "explanations_wrong": [
+    "Pushing compresses the cord further.",
+    "Clamping does not relieve the compression.",
+    "Walking worsens compression of the cord."
+   ],
+   "key_point": "Cord prolapse: knee-chest, lift the part, call for help.",
+   "id": "gulf-0383"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Four days after delivery a woman has a temperature of 38.6 C, lower abdominal pain and foul lochia. What should the nurse do?",
+   "options": [
+    "Report for suspected endometritis and obtain the prescribed cultures",
+    "Reassure that this is normal after delivery",
+    "Advise a warm bath and reassess tomorrow",
+    "Stop breastfeeding until the fever settles"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever, abdominal pain and foul lochia suggest uterine infection, which needs cultures and antibiotics.",
+   "explanations_wrong": [
+    "These findings are not normal on day four.",
+    "Waiting allows the infection to spread.",
+    "Breastfeeding is not the cause and can continue."
+   ],
+   "key_point": "Fever plus foul lochia: endometritis, report.",
+   "id": "gulf-0384"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman in her first trimester asks what she should avoid. Which advice is correct?",
+   "options": [
+    "Avoid alcohol, smoking and hot tubs, and continue folic acid",
+    "Avoid all exercise until delivery",
+    "Avoid folic acid after the first month",
+    "Avoid all dairy products"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Alcohol, smoking and overheating are avoided in pregnancy, and folic acid continues through the first trimester.",
+   "explanations_wrong": [
+    "Moderate exercise is encouraged in an uncomplicated pregnancy.",
+    "Folic acid is needed through neural tube development.",
+    "Dairy provides calcium and is not avoided."
+   ],
+   "key_point": "First trimester: no alcohol or smoking, keep folic acid.",
+   "id": "gulf-0385"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "infection_control",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "When should a nurse perform hand hygiene?",
+   "options": [
+    "Before and after every patient contact and after removing gloves",
+    "Only when hands look dirty",
+    "Only before sterile procedures",
+    "Once at the start of each shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hand hygiene before and after contact and after glove removal is the single most effective way to prevent transmission.",
+   "explanations_wrong": [
+    "Visible dirt is not the only indication.",
+    "Hand hygiene is needed far more often than before sterile procedures.",
+    "Once a shift leaves hands contaminated all day."
+   ],
+   "key_point": "Clean hands before and after every contact.",
+   "id": "gulf-0386"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "vital_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How should the nurse measure for orthostatic hypotension?",
+   "options": [
+    "Measure the pressure and pulse lying, then after standing",
+    "Measure only while the patient is sitting",
+    "Measure after exercise",
+    "Measure once in each arm at different times"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A lying and standing comparison detects the drop in pressure that defines orthostatic hypotension.",
+   "explanations_wrong": [
+    "A single sitting reading cannot show a postural drop.",
+    "Exercise changes the readings and does not test posture.",
+    "Two arms at different times does not test posture."
+   ],
+   "key_point": "Orthostatic: lying then standing.",
+   "id": "gulf-0387"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "specimen_collection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 24-hour urine collection is starting. What should the nurse do first?",
+   "options": [
+    "Discard the first void and start the collection from that point",
+    "Save the first void of the day",
+    "Collect only overnight urine",
+    "Add the first void and the last void together"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The first void is discarded so the collection covers exactly 24 hours from that point.",
+   "explanations_wrong": [
+    "Including the first void adds urine from before the start.",
+    "Overnight collection is not a 24-hour sample.",
+    "Including the first void makes the timing wrong."
+   ],
+   "key_point": "24-hour urine: discard the first void.",
+   "id": "gulf-0388"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "bowel_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is having a cleansing enema. Which position is usually correct?",
+   "options": [
+    "Left side lying with the knees drawn up",
+    "Right side lying with legs straight",
+    "Flat on the back",
+    "Sitting upright on a commode"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Left lateral positioning follows the direction of the descending colon and helps the fluid reach higher.",
+   "explanations_wrong": [
+    "Right lateral does not follow the colon's course.",
+    "Supine positioning does not aid flow.",
+    "An upright position causes early expulsion."
+   ],
+   "key_point": "Enema: left side, knees up.",
+   "id": "gulf-0389"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "catheter_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action prevents catheter-associated urinary tract infection?",
+   "options": [
+    "Keep the bag below bladder level and off the floor",
+    "Disconnect the bag to check the urine hourly",
+    "Rinse the bag with tap water daily",
+    "Clamp the catheter between voiding"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A dependent bag with a closed system prevents backflow of organisms.",
+   "explanations_wrong": [
+    "Disconnecting breaks the closed system.",
+    "Tap water introduces organisms.",
+    "Clamping causes stasis and infection."
+   ],
+   "key_point": "Catheter: closed system, bag below the bladder.",
+   "id": "gulf-0390"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "transfusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two nurses are checking a unit of blood before transfusion. Which check is required?",
+   "options": [
+    "Patient identity, blood group, unit number and expiry",
+    "The patient's weight only",
+    "The colour of the bag only",
+    "The patient's allergies only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Identity, group, unit number and expiry are verified by two staff to prevent a mismatch.",
+   "explanations_wrong": [
+    "Weight does not prevent a mismatch.",
+    "Colour alone does not verify compatibility.",
+    "Allergies matter but do not replace the compatibility checks."
+   ],
+   "key_point": "Two-person check: identity, group, unit, expiry.",
+   "id": "gulf-0391"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "transfusion",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Ten minutes into a transfusion a patient has chills, back pain and a temperature of 38.9 C. What should the nurse do first?",
+   "options": [
+    "Stop the transfusion and keep the line open with saline",
+    "Slow the transfusion and give an antipyretic",
+    "Take the blood pressure and continue",
+    "Flush the line with the blood remaining in the tubing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "These signs suggest a haemolytic reaction, so the transfusion stops at once and saline keeps the line patent while help is called.",
+   "explanations_wrong": [
+    "Slowing still delivers incompatible blood.",
+    "Continuing the transfusion risks a severe reaction.",
+    "Flushing the line pushes more of the unit in."
+   ],
+   "key_point": "Reaction: stop the blood, run saline, report.",
+   "id": "gulf-0392"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "oxygen",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which limitation of pulse oximetry should the nurse remember?",
+   "options": [
+    "Poor perfusion and nail polish can make the reading unreliable",
+    "It measures the carbon dioxide level",
+    "It replaces arterial blood gas analysis in all cases",
+    "It is accurate only during exercise"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Perfusion, movement, nail polish and other factors affect the reading, so it is interpreted with the clinical picture.",
+   "explanations_wrong": [
+    "Oximetry measures oxygen saturation, not carbon dioxide.",
+    "It does not replace blood gas analysis for ventilation or acid-base status.",
+    "Resting readings are usually more reliable than during exercise."
+   ],
+   "key_point": "Oximetry is a trend, not the whole picture.",
+   "id": "gulf-0393"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "wound_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "When is a sterile dressing technique required?",
+   "options": [
+    "For a fresh surgical incision and any invasive device site",
+    "For every simple abrasion",
+    "For a healed wound with intact skin",
+    "For a dressing change on intact skin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sterile technique protects incisions and invasive sites from introduced organisms.",
+   "explanations_wrong": [
+    "Simple abrasions can be managed with clean technique.",
+    "Intact skin needs no dressing.",
+    "Intact skin does not require sterile technique."
+   ],
+   "key_point": "Sterile for incisions and device sites.",
+   "id": "gulf-0394"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "patient_safety",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which identifier should the nurse use before giving a medicine?",
+   "options": [
+    "Two identifiers such as full name and date of birth",
+    "The bed number",
+    "The patient's diagnosis",
+    "The patient's room number"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Two approved identifiers confirm the right patient before any intervention.",
+   "explanations_wrong": [
+    "Bed numbers change and are not identifiers.",
+    "Diagnosis does not identify a person.",
+    "Room numbers are not identifiers."
+   ],
+   "key_point": "Two identifiers, never the bed number.",
+   "id": "gulf-0395"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "communication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which information belongs first in a handover using a structured format?",
+   "options": [
+    "The patient's current situation and any recent deterioration",
+    "The patient's full social history",
+    "The planned date of discharge",
+    "The list of previous admissions"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A structured handover leads with the current situation so the receiving nurse hears the urgent information first.",
+   "explanations_wrong": [
+    "Social history follows the urgent clinical picture.",
+    "Discharge planning is not the priority in handover.",
+    "Past admissions are background, not the lead."
+   ],
+   "key_point": "Handover: situation first, then background.",
+   "id": "gulf-0396"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "escalation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse is worried about a patient whose respiratory rate has risen from 18 to 30/min over two hours. What should she do first?",
+   "options": [
+    "Escalate using the early warning score and the track and trigger process",
+    "Wait for the next scheduled observation",
+    "Give oxygen without an order",
+    "Ask the family what they think"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A rising respiratory rate is an early warning sign, and escalation follows the track and trigger process.",
+   "explanations_wrong": [
+    "Waiting allows further deterioration.",
+    "Oxygen needs to follow an order or protocol.",
+    "The family cannot replace clinical escalation."
+   ],
+   "key_point": "Rising respiratory rate: escalate now.",
+   "id": "gulf-0397"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "bed_management",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A ward needs a bed for an emergency admission and a patient is medically fit for discharge. What should the charge nurse do first?",
+   "options": [
+    "Confirm the discharge arrangements and escalate any delay",
+    "Move a stable patient into the corridor",
+    "Cancel the emergency admission",
+    "Delay the discharge until the next day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Completing the discharge of a medically fit patient is the safest way to free capacity, with delays escalated.",
+   "explanations_wrong": [
+    "Corridor care is not acceptable practice.",
+    "Cancelling an emergency admission is unsafe.",
+    "Delaying discharge keeps a bed blocked unnecessarily."
+   ],
+   "key_point": "Free capacity by completing safe discharges.",
+   "id": "gulf-0398"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which task can the nurse delegate to a nursing assistant?",
+   "options": [
+    "Measuring and recording vital signs for a stable patient",
+    "Interpreting a deteriorating vital sign trend",
+    "Deciding whether to escalate to the doctor",
+    "Teaching a patient about a new medicine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Measuring and recording observations for a stable patient is within assistant scope, while interpretation and escalation stay with the nurse.",
+   "explanations_wrong": [
+    "Interpretation requires nursing judgment.",
+    "Escalation decisions are a nurse's responsibility.",
+    "Teaching is not delegated to assistants."
+   ],
+   "key_point": "Delegate measurement, keep interpretation.",
+   "id": "gulf-0399"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "education",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A ward has had three medication errors in a month. What is the best first action for the nurse manager?",
+   "options": [
+    "Review the errors for common causes and target the system",
+    "Discipline the staff involved individually",
+    "Add another signature requirement without analysis",
+    "Wait for the next audit to confirm the trend"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Analysing the pattern identifies the system weaknesses that let errors through.",
+   "explanations_wrong": [
+    "Individual blame hides the system causes.",
+    "Extra signatures without analysis add work without safety.",
+    "Waiting for the audit allows more medication errors to happen."
+   ],
+   "key_point": "Errors: look for the system cause.",
+   "id": "gulf-0400"
+  }
+ ]
+}

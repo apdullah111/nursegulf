@@ -1,0 +1,1306 @@
+{
+ "batch_id": "batch-03",
+ "generated_at": "2026-12-06T22:12:35+02:00",
+ "title": "NurseBank batch 03",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 20,
+   "fundamentals": 9,
+   "management": 5,
+   "maternal_child": 15
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 49,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 76-year-old woman with atrial fibrillation has a heart rate of 138/min and a blood pressure of 132/80 mmHg. She is alert and has no chest pain. Which prescribed intervention should the nurse expect first?",
+   "options": [
+    "Rate-control medication such as a beta blocker",
+    "Immediate electrical cardioversion under sedation",
+    "A loading dose of intravenous amiodarone for rhythm control",
+    "No treatment because atrial fibrillation is chronic"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An alert, stable patient with rapid atrial fibrillation is managed by controlling the ventricular rate first, with attention to stroke risk and anticoagulation.",
+   "explanations_wrong": [
+    "Emergency cardioversion is for instability such as hypotension, ischaemia or pulmonary oedema.",
+    "Rhythm control is a later decision, not the first step in a stable patient.",
+    "A ventricular rate of 138/min needs treatment even in chronic fibrillation."
+   ],
+   "key_point": "Stable rapid AF: control the rate first, then think about rhythm and stroke risk.",
+   "id": "gulf-0051"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 70-year-old man with aortic stenosis reports exertional chest tightness and one episode of fainting. Which instruction is most important?",
+   "options": [
+    "Report any fainting or worsening breathlessness immediately",
+    "Begin a vigorous aerobic exercise programme",
+    "Take a vasodilator at the first sign of chest pain",
+    "Reduce fluid intake to less than one litre a day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Syncope and angina in aortic stenosis mark severe disease and a high risk of sudden death, so symptoms are reported urgently and activity is moderated while valve replacement is considered.",
+   "explanations_wrong": [
+    "Vigorous exercise increases the risk of syncope and sudden death.",
+    "Vasodilators can cause profound hypotension in fixed outflow obstruction.",
+    "Routine fluid restriction is not part of aortic stenosis care."
+   ],
+   "key_point": "Syncope or angina in aortic stenosis is a red flag: report and moderate activity.",
+   "id": "gulf-0052"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Three days after a myocardial infarction, a 58-year-old man has sharp chest pain that is worse on inspiration and relieved by sitting forward. He has a pericardial friction rub. What should the nurse do?",
+   "options": [
+    "Report the findings and give the prescribed anti-inflammatory as ordered",
+    "Encourage deep breathing and mobilisation",
+    "Prepare for immediate thrombolysis",
+    "Apply heat to the chest and reassure him"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Positional pleuritic pain with a friction rub after infarction suggests pericarditis, treated with anti-inflammatory therapy and monitoring for effusion or tamponade.",
+   "explanations_wrong": [
+    "Deep breathing worsens the pain and does not treat pericarditis.",
+    "Thrombolysis is not indicated for pericarditis and would add bleeding risk.",
+    "Heat does not treat pericardial inflammation."
+   ],
+   "key_point": "Post-MI positional pain with a rub means pericarditis: anti-inflammatory and watch for tamponade.",
+   "id": "gulf-0053"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 72-year-old man with pneumonia has a temperature of 38.9 C, respiratory rate of 30/min, SpO2 of 90% and new confusion. What should the nurse do first?",
+   "options": [
+    "Apply oxygen and obtain a full set of observations including blood pressure",
+    "Give the prescribed oral antibiotic and reassess in four hours",
+    "Encourage coughing and deep breathing only",
+    "Document the confusion as age related"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypoxia with tachypnoea and new confusion in pneumonia suggests developing sepsis. Oxygen and a complete assessment, including blood pressure and perfusion, come first.",
+   "explanations_wrong": [
+    "Delaying assessment and treatment while waiting four hours risks deterioration.",
+    "Coughing exercises alone do not correct hypoxia.",
+    "New confusion in an older adult is a sign of deterioration, not normal ageing."
+   ],
+   "key_point": "Pneumonia with hypoxia and new confusion: oxygen and full assessment now.",
+   "id": "gulf-0054"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Immediately after a central line is inserted, a patient becomes breathless with chest pain on the right side and reduced breath sounds on that side. What should the nurse do?",
+   "options": [
+    "Apply oxygen, stay with the patient and call for urgent help",
+    "Ask the patient to cough and then re-auscultate",
+    "Reposition the patient onto the right side and observe",
+    "Flush the line briskly to check patency"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sudden breathlessness and unilateral absent breath sounds after central line insertion suggest pneumothorax, which needs immediate oxygen, assessment and medical escalation.",
+   "explanations_wrong": [
+    "Coughing does not treat a pneumothorax and delays help.",
+    "Positioning alone does not resolve a pneumothorax.",
+    "Flushing the line does not address the collapsed lung."
+   ],
+   "key_point": "Sudden unilateral chest signs after a central line: pneumothorax until proven otherwise.",
+   "id": "gulf-0055"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 30-year-old woman with acute asthma has a peak flow of 45% of predicted, speaks in phrases, and has a respiratory rate of 30/min. She has already used her reliever inhaler. What should the nurse do?",
+   "options": [
+    "Give oxygen and repeated nebulised salbutamol with the prescribed steroid",
+    "Wait to see whether the inhaler starts working",
+    "Give a sedative to reduce her distress",
+    "Encourage her to lie flat and breathe slowly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A peak flow below half predicted with speech in phrases is a moderate to severe attack needing oxygen, repeated bronchodilators and systemic steroids.",
+   "explanations_wrong": [
+    "Waiting allows the attack to worsen.",
+    "Sedation in asthma is dangerous and can mask deterioration.",
+    "Lying flat increases work of breathing."
+   ],
+   "key_point": "Moderate to severe asthma: oxygen, repeated bronchodilator, steroid.",
+   "id": "gulf-0056"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 26-year-old woman with type 1 diabetes has vomiting and diarrhoea and cannot keep food down. Her glucose is 280 mg/dL and she has large ketones in her urine. What should the nurse advise?",
+   "options": [
+    "Come to hospital now, because insulin is still needed and dehydration is likely",
+    "Stop insulin until she can eat normally again",
+    "Take extra insulin only if the glucose rises above 400 mg/dL",
+    "Drink sugary fluids and rest at home"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "During illness, insulin requirements often rise even without food, and vomiting prevents oral intake. Ketones with vomiting mean she needs assessment and intravenous fluids.",
+   "explanations_wrong": [
+    "Stopping insulin allows ketones to rise and risks ketoacidosis.",
+    "Insulin is needed during illness regardless of food intake.",
+    "Sugary fluids worsen hyperglycaemia and do not treat dehydration."
+   ],
+   "key_point": "Sick day rules: never stop insulin, and ketones with vomiting mean hospital.",
+   "id": "gulf-0057"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 65-year-old woman with hypothyroidism has become drowsy and confused after a chest infection. Her temperature is 35.2 C, pulse 52/min and breathing is shallow. What should the nurse do?",
+   "options": [
+    "Report immediately and prepare for thyroid hormone replacement and warming",
+    "Apply extra blankets and reassess in two hours",
+    "Encourage her to walk to improve circulation",
+    "Give a stimulant to keep her awake"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypothermia, bradycardia and reduced consciousness in a patient with hypothyroidism suggest myxoedema coma, which needs urgent hormone replacement and supportive care.",
+   "explanations_wrong": [
+    "Blankets alone do not treat the underlying hormone deficiency.",
+    "Ambulating a drowsy hypothermic patient is unsafe.",
+    "Stimulants do not reverse myxoedema."
+   ],
+   "key_point": "Cold, slow and drowsy in hypothyroidism: myxoedema coma, escalate now.",
+   "id": "gulf-0058"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "On the second day after an adrenalectomy, a patient has a blood pressure of 82/50 mmHg, sodium of 129 mEq/L and potassium of 5.8 mEq/L. What should the nurse do?",
+   "options": [
+    "Notify the provider of suspected adrenal crisis and prepare intravenous hydrocortisone",
+    "Give a potassium supplement and encourage fluids",
+    "Withhold all corticosteroids because the gland is removed",
+    "Restrict sodium and increase potassium in the diet"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypotension, hyponatraemia and hyperkalaemia after adrenalectomy indicate adrenal crisis from insufficient corticosteroid replacement, which needs immediate intravenous steroid and volume.",
+   "explanations_wrong": [
+    "Extra potassium worsens the hyperkalaemia of adrenal crisis.",
+    "Steroids are essential after adrenalectomy and must not be withheld.",
+    "Diet changes do not correct an acute crisis."
+   ],
+   "key_point": "Post-adrenalectomy collapse with low sodium and high potassium: adrenal crisis, give steroid.",
+   "id": "gulf-0059"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 60-year-old man with lung cancer is confused, constipated and has a calcium of 13.2 mg/dL. Which order should the nurse expect?",
+   "options": [
+    "Intravenous fluids with a bisphosphonate and monitoring of the cardiac rhythm",
+    "Oral calcium supplements with vitamin D",
+    "A fluid restriction to 1 litre a day",
+    "A high-calcium diet to strengthen the bones"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypercalcaemia of malignancy is treated with volume repletion and a bisphosphonate, with monitoring for dysrhythmia and worsening confusion.",
+   "explanations_wrong": [
+    "Calcium supplements worsen hypercalcaemia.",
+    "Fluid restriction concentrates the calcium further.",
+    "A high-calcium diet is the opposite of what is needed."
+   ],
+   "key_point": "Malignant hypercalcaemia: fluids plus bisphosphonate, watch the rhythm.",
+   "id": "gulf-0060"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 55-year-old man with cirrhosis has increasing confusion, a liver flap and ascites. Which prescribed medication should the nurse expect to reduce the confusion?",
+   "options": [
+    "Lactulose to reduce ammonia absorption",
+    "A diuretic to remove the ascites",
+    "A sedative to settle his agitation",
+    "A proton pump inhibitor to protect the stomach"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hepatic encephalopathy is driven by ammonia. Lactulose traps ammonia in the gut and promotes its excretion, which improves mental status.",
+   "explanations_wrong": [
+    "Diuretics treat ascites, not encephalopathy.",
+    "Sedatives worsen encephalopathy.",
+    "Acid suppression does not lower ammonia."
+   ],
+   "key_point": "Hepatic encephalopathy: lactulose to clear ammonia.",
+   "id": "gulf-0061"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with cirrhosis vomits a large amount of fresh blood. He is pale and his heart rate is 126/min. What should the nurse do first?",
+   "options": [
+    "Protect the airway, establish large-bore access and prepare for blood products",
+    "Give oral lactulose and monitor the stool",
+    "Encourage him to drink iced water",
+    "Place him flat and give a sedative"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Variceal bleeding is a life-threatening emergency: airway protection, large-bore access and blood products, with vasoactive therapy and endoscopy to follow.",
+   "explanations_wrong": [
+    "Lactulose addresses encephalopathy, not active bleeding.",
+    "Oral fluids are unsafe in active haematemesis.",
+    "A sedative impairs airway protection and masks shock."
+   ],
+   "key_point": "Variceal bleed: airway, big lines, blood, then endoscopy.",
+   "id": "gulf-0062"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 28-year-old woman with ulcerative colitis has had 12 bloody stools a day for a week. She is weak and her haemoglobin is 8.6 g/dL. What should the nurse do first?",
+   "options": [
+    "Assess for hypovolaemia and report the bleeding and stool frequency",
+    "Give a high-fibre diet to firm the stool",
+    "Give an antidiarrhoeal to reduce stool frequency",
+    "Encourage her to walk to build strength"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Severe colitis with frequent bloody stools risks haemorrhage, dehydration and toxic megacolon, so assessment and prompt reporting come first, with fluids and prescribed therapy.",
+   "explanations_wrong": [
+    "High fibre irritates an inflamed colon during a flare.",
+    "Antidiarrhoeals can precipitate toxic megacolon in severe colitis.",
+    "Activity does not address the blood loss."
+   ],
+   "key_point": "Severe bloody colitis: assess volume status and report; avoid antidiarrhoeals.",
+   "id": "gulf-0063"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 24-year-old man has generalised oedema, a urine protein-to-creatinine ratio in the nephrotic range and a serum albumin of 2.1 g/dL. Which nursing intervention is most appropriate?",
+   "options": [
+    "Monitor weight, oedema and urine output daily and protect the skin",
+    "Encourage a high-sodium diet to improve appetite",
+    "Restrict all fluids to 500 mL a day without an order",
+    "Encourage prolonged bed rest for several weeks"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Nephrotic syndrome causes marked oedema and skin fragility from fluid shifts, so daily weights, fluid balance and skin protection are central, alongside prescribed therapy.",
+   "explanations_wrong": [
+    "A high-sodium diet worsens oedema.",
+    "Fluid restriction is prescribed individually, not applied routinely.",
+    "Prolonged bed rest increases clot risk and does not treat the syndrome."
+   ],
+   "key_point": "Nephrotic syndrome: daily weights, oedema and skin care.",
+   "id": "gulf-0064"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with chronic kidney disease has a phosphate level of 6.8 mg/dL. Which instruction should the nurse give about the prescribed phosphate binder?",
+   "options": [
+    "Take it with meals so it binds the phosphate in the food",
+    "Take it on an empty stomach first thing in the morning",
+    "Take it only when the phosphate is high",
+    "Take it with a calcium supplement for better effect"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Phosphate binders work in the gut on the phosphate in food, so they are taken with meals to reduce absorption.",
+   "explanations_wrong": [
+    "On an empty stomach there is no dietary phosphate to bind.",
+    "Binders are taken consistently with food, not only when the level is high.",
+    "Additional calcium without an order risks hypercalcaemia."
+   ],
+   "key_point": "Phosphate binders are taken with meals.",
+   "id": "gulf-0065"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 32-year-old man with a spinal cord injury at T4 has a sudden severe headache and a blood pressure of 210/110 mmHg. His heart rate is 52/min and he is sweating above the injury. What should the nurse do first?",
+   "options": [
+    "Sit him upright and check for bladder distension or other noxious stimuli",
+    "Give a prescribed opioid for the headache",
+    "Place him flat and give intravenous fluids",
+    "Document the blood pressure and recheck in fifteen minutes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "This is autonomic dysreflexia, triggered by a noxious stimulus below the injury, most often a full bladder. Sitting the patient up lowers the pressure while the cause is found and removed.",
+   "explanations_wrong": [
+    "An opioid does not treat the hypertensive crisis.",
+    "Lying flat raises the blood pressure further.",
+    "Delayed reassessment risks stroke and seizure."
+   ],
+   "key_point": "Autonomic dysreflexia: sit up, find and remove the trigger, usually a full bladder.",
+   "id": "gulf-0066"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 70-year-old man with Parkinson's disease is admitted for a chest infection. His tremor and rigidity are much worse and he is slow to move. Which action is most important?",
+   "options": [
+    "Give his Parkinson's medications on time and do not omit doses",
+    "Withhold the medications until the infection clears",
+    "Give the medications only when he feels stiff",
+    "Substitute a sedative for the evening dose"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Abrupt interruption of dopaminergic therapy can cause severe rigidity and a life-threatening reaction, so doses are given on schedule, especially when oral intake is threatened.",
+   "explanations_wrong": [
+    "Stopping the drugs risks a dangerous withdrawal reaction.",
+    "Scheduled dosing maintains function; as-needed dosing is not appropriate.",
+    "Sedation worsens immobility and confusion."
+   ],
+   "key_point": "Parkinson's drugs are never omitted: give on time.",
+   "id": "gulf-0067"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "musculoskeletal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 52-year-old woman with rheumatoid arthritis is starting methotrexate. Which instruction is most important?",
+   "options": [
+    "Take folic acid as prescribed and report fever or sore throat at once",
+    "Take the tablets with alcohol to improve absorption",
+    "Double the dose if the joints are especially painful",
+    "Stop the drug once the pain improves"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Methotrexate suppresses bone marrow and is taken with folic acid; fever or sore throat can signal infection or marrow suppression and needs urgent review.",
+   "explanations_wrong": [
+    "Alcohol increases liver toxicity with methotrexate.",
+    "Dose changes are made only by the prescriber.",
+    "Stopping abruptly without advice can cause a flare."
+   ],
+   "key_point": "Methotrexate: folic acid plus prompt reporting of fever or sore throat.",
+   "id": "gulf-0068"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "haematology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Thirty minutes into a blood transfusion, a patient has chills, a temperature of 38.6 C and back pain. What should the nurse do first?",
+   "options": [
+    "Stop the transfusion and maintain intravenous access with normal saline",
+    "Slow the transfusion and give an antipyretic",
+    "Continue the transfusion and monitor the temperature",
+    "Flush the line with the blood product to clear it"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever with chills and back pain during transfusion suggests an acute haemolytic reaction. The transfusion is stopped at once, access is kept with saline, and the provider and blood bank are notified.",
+   "explanations_wrong": [
+    "Slowing the transfusion still delivers the incompatible blood.",
+    "Continuing risks severe haemolysis and shock.",
+    "Flushing with the product increases the exposure."
+   ],
+   "key_point": "Transfusion reaction: stop the blood, keep the line with saline, report.",
+   "id": "gulf-0069"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "oncology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 30-year-old man with leukaemia has started chemotherapy. Two days later he has a potassium of 6.2 mEq/L, phosphate of 6.5 mg/dL, uric acid of 12 mg/dL and urine output of 20 mL/hour. What should the nurse do?",
+   "options": [
+    "Report suspected tumour lysis syndrome and prepare for intravenous hydration",
+    "Give a potassium supplement and encourage oral fluids",
+    "Withhold all fluids until the electrolytes normalise",
+    "Document the values and repeat them the next morning"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rapid cell breakdown after chemotherapy releases potassium, phosphate and uric acid, and can cause acute kidney injury. Vigorous hydration and treatment of the abnormalities are urgent.",
+   "explanations_wrong": [
+    "Extra potassium worsens a dangerous hyperkalaemia.",
+    "Fluid restriction allows uric acid and phosphate to crystallise in the kidneys.",
+    "Waiting until morning risks dysrhythmia and renal failure."
+   ],
+   "key_point": "Tumour lysis: high potassium, phosphate and uric acid with oliguria means hydrate and escalate.",
+   "id": "gulf-0070"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 10 weeks' gestation has persistent vomiting, has lost 4 kg and has ketones in her urine. What should the nurse do first?",
+   "options": [
+    "Assess hydration and prepare for intravenous fluids and antiemetics",
+    "Advise her to eat three large meals a day",
+    "Reassure her that vomiting in pregnancy needs no treatment",
+    "Give oral iron tablets to replace the lost nutrients"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Weight loss with ketonuria indicates hyperemesis gravidarum with dehydration, which needs intravenous fluids, antiemetics and electrolyte monitoring.",
+   "explanations_wrong": [
+    "Large meals worsen nausea in hyperemesis.",
+    "Untreated hyperemesis leads to dehydration and electrolyte disturbance.",
+    "Iron does not treat vomiting and often worsens nausea."
+   ],
+   "key_point": "Hyperemesis with ketones and weight loss: fluids and antiemetics.",
+   "id": "gulf-0071"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 28 weeks' gestation is advised to have a glucose tolerance test. She asks why it is needed when she feels well. Which response is best?",
+   "options": [
+    "Gestational diabetes often causes no symptoms but affects the baby's growth and birth",
+    "The test is only needed if the baby is measuring small",
+    "The test replaces the need for any later blood tests",
+    "It is a routine test that has no effect on your care"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gestational diabetes is usually silent and, untreated, increases macrosomia, birth trauma and neonatal hypoglycaemia, so it is screened for and treated.",
+   "explanations_wrong": [
+    "A large baby is more typical than a small one.",
+    "The test does not replace later monitoring.",
+    "The result changes diet, monitoring and birth planning."
+   ],
+   "key_point": "Gestational diabetes is silent but treatable: screening matters.",
+   "id": "gulf-0072"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman at 36 weeks' gestation has sudden severe abdominal pain, a hard tender uterus and dark vaginal bleeding. The fetal heart rate is 100/min. What should the nurse do first?",
+   "options": [
+    "Report immediately, apply oxygen and prepare for emergency delivery",
+    "Perform a vaginal examination to assess dilatation",
+    "Encourage her to walk to relieve the pain",
+    "Give a prescribed opioid and reassess in an hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Painful bleeding with a rigid uterus and fetal compromise suggests placental abruption, an obstetric emergency needing immediate escalation and usually delivery.",
+   "explanations_wrong": [
+    "A vaginal examination does not help and delays delivery.",
+    "Ambulating a woman with an abruption is unsafe.",
+    "Analgesia must not delay escalation in fetal compromise."
+   ],
+   "key_point": "Painful rigid uterus with bleeding and fetal bradycardia: abruption, escalate for delivery.",
+   "id": "gulf-0073"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman in the latent phase of labour has been 2 cm dilated for six hours. She is exhausted and discouraged. What should the nurse do?",
+   "options": [
+    "Offer rest, hydration, comfort measures and reassurance that this phase can be long",
+    "Tell her that labour has failed and caesarean section is needed",
+    "Encourage vigorous pushing with each contraction",
+    "Withhold all fluids until she is fully dilated"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The latent phase can last many hours, especially in a first labour. Rest, fluids, comfort and emotional support help her cope and progress.",
+   "explanations_wrong": [
+    "A long latent phase is not failure and does not by itself indicate caesarean section.",
+    "Pushing before full dilatation causes cervical trauma and exhaustion.",
+    "Fluids and energy are needed in labour."
+   ],
+   "key_point": "Latent labour: rest, fluids, comfort and reassurance.",
+   "id": "gulf-0074"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "During the second stage of labour, the fetal heart rate drops to 90/min during a contraction and does not recover between contractions. What should the nurse do first?",
+   "options": [
+    "Stop pushing, reposition her and call for urgent review",
+    "Tell her to push harder to deliver quickly",
+    "Leave her to rest and recheck in ten minutes",
+    "Give the prescribed oxytocin to speed delivery"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A sustained bradycardia in the second stage needs immediate action: stop pushing, change position, give oxygen and summon urgent obstetric review, often with preparation for assisted delivery.",
+   "explanations_wrong": [
+    "Pushing harder reduces placental perfusion further.",
+    "Waiting ten minutes with a sustained bradycardia risks fetal hypoxia.",
+    "Oxytocin would intensify contractions and worsen the pattern."
+   ],
+   "key_point": "Sustained fetal bradycardia in second stage: stop pushing, reposition, escalate.",
+   "id": "gulf-0075"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "After delivery of the head, the shoulders do not deliver and the head retracts. Which action should the nurse take?",
+   "options": [
+    "Help position the woman with the hips flexed and apply suprapubic pressure as directed",
+    "Apply fundal pressure to push the baby out",
+    "Pull firmly on the baby's head",
+    "Leave the woman in the same position and wait"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "This is shoulder dystocia. McRoberts positioning with suprapubic pressure and a coordinated team response relieve the impaction and prevent brachial plexus injury and hypoxia.",
+   "explanations_wrong": [
+    "Fundal pressure increases impaction and injury risk.",
+    "Traction on the head can cause brachial plexus injury.",
+    "Waiting wastes time while the fetus becomes hypoxic."
+   ],
+   "key_point": "Shoulder dystocia: McRoberts plus suprapubic pressure, never fundal pressure.",
+   "id": "gulf-0076"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A woman is two days after a vaginal delivery with an episiotomy. Which instruction supports healing?",
+   "options": [
+    "Keep the perineum clean and dry, change pads often and wash front to back",
+    "Use a strong antiseptic wash several times a day",
+    "Avoid all perineal hygiene until the stitches dissolve",
+    "Sit in the same position for long periods to rest the area"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Perineal care with front-to-back cleansing, frequent pad changes and good hygiene prevents infection and supports healing, along with prescribed analgesia.",
+   "explanations_wrong": [
+    "Strong antiseptics irritate healing tissue.",
+    "Cleansing is needed; avoiding it increases infection risk.",
+    "Staying in one position increases pressure and oedema."
+   ],
+   "key_point": "Perineal care: clean, dry, front to back, change pads often.",
+   "id": "gulf-0077"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman who is breastfeeding has a red, painful, hot area on one breast and a temperature of 38.5 C. What should she do?",
+   "options": [
+    "Continue feeding and report for assessment and prescribed antibiotics",
+    "Stop breastfeeding completely and discard the milk",
+    "Apply cold packs and stop all breast stimulation",
+    "Wait for the redness to spread before seeking help"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "These signs suggest mastitis. Continued drainage of the breast plus prescribed antibiotics and analgesia resolve it, and stopping feeding risks an abscess.",
+   "explanations_wrong": [
+    "Abrupt weaning worsens stasis and can lead to abscess.",
+    "Cold and stopping stimulation increase engorgement.",
+    "Waiting allows progression to abscess."
+   ],
+   "key_point": "Mastitis: keep feeding and start antibiotics promptly.",
+   "id": "gulf-0078"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two weeks after delivery, a woman says she cries every day, cannot sleep even when the baby sleeps and feels she is a bad mother. What should the nurse do?",
+   "options": [
+    "Screen for postpartum depression and arrange follow-up and support",
+    "Reassure her that this is normal and will pass without help",
+    "Advise her to stop breastfeeding to improve her mood",
+    "Tell her to get more sleep and check back in a month"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Persistent low mood, sleep disturbance and feelings of worthlessness beyond the early postpartum days suggest postpartum depression, which needs formal screening and treatment.",
+   "explanations_wrong": [
+    "Dismissing these symptoms delays treatment.",
+    "Weaning does not treat depression and may add distress.",
+    "A month is too long to wait for a treatable condition."
+   ],
+   "key_point": "Persistent low mood at two weeks: screen for postpartum depression.",
+   "id": "gulf-0079"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A newborn is placed skin to skin but becomes cold, with a temperature of 36.0 C, and is jittery. What should the nurse do first?",
+   "options": [
+    "Dry the baby, apply a hat and warm surface, and recheck the temperature",
+    "Give a bottle feed to provide energy",
+    "Place the baby under a cooling blanket",
+    "Leave the baby to adjust without intervention"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Newborns lose heat quickly. Drying, skin-to-skin contact, a hat and a warm surface correct hypothermia, with glucose checked because cold stress increases glucose use.",
+   "explanations_wrong": [
+    "Feeding does not correct heat loss and a cold baby may not feed safely.",
+    "Cooling a cold newborn worsens the problem.",
+    "Cold stress leads to hypoglycaemia and acidosis if untreated."
+   ],
+   "key_point": "Cold newborn: dry, warm, hat, recheck and check glucose.",
+   "id": "gulf-0080"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which routine medication should a healthy newborn receive shortly after birth to prevent haemorrhagic disease?",
+   "options": [
+    "Vitamin K by intramuscular injection",
+    "Oral vitamin D drops",
+    "Oral iron syrup",
+    "A dose of antibiotics"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Newborns are deficient in vitamin K and receive an intramuscular dose after birth to prevent vitamin K deficiency bleeding.",
+   "explanations_wrong": [
+    "Vitamin D is given later for growth, not for bleeding prevention.",
+    "Iron is not given to prevent haemorrhagic disease.",
+    "Antibiotics are not routine for a healthy newborn."
+   ],
+   "key_point": "Every newborn gets intramuscular vitamin K.",
+   "id": "gulf-0081"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A newborn is delivered through thick meconium-stained fluid and is limp with a heart rate of 80/min. What should the nurse do first?",
+   "options": [
+    "Begin positive pressure ventilation with the team and avoid routine suctioning before assessment",
+    "Suction the mouth and nose vigorously before anything else",
+    "Dry the baby and observe for five minutes",
+    "Give chest compressions immediately"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A non-vigorous newborn with meconium needs airway assessment and positive pressure ventilation as the priority; routine intubation and suctioning are no longer automatic.",
+   "explanations_wrong": [
+    "Vigorous suctioning before ventilation delays the breath the baby needs.",
+    "A heart rate of 80/min needs ventilation now, not observation.",
+    "Compressions are added when the heart rate stays below 60/min despite effective ventilation."
+   ],
+   "key_point": "Non-vigorous meconium newborn: ventilate first, do not routine suction.",
+   "id": "gulf-0082"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 2-year-old has a barking cough, a hoarse voice and inspiratory stridor that is worse at night. He is not drooling and has a low fever. What should the nurse do?",
+   "options": [
+    "Keep him calm and give the prescribed nebulised treatment and steroid",
+    "Inspect the throat with a tongue depressor",
+    "Place him flat and apply a cold compress",
+    "Give a sedative to help him sleep"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Barking cough with stridor and no drooling suggests croup. Calm handling, nebulised epinephrine for stridor at rest and a corticosteroid reduce airway swelling.",
+   "explanations_wrong": [
+    "Examining the throat risks worsening airway obstruction.",
+    "Lying flat increases stridor and distress.",
+    "Sedation can mask deterioration in a child with airway swelling."
+   ],
+   "key_point": "Croup: keep calm, nebulised treatment, steroid.",
+   "id": "gulf-0083"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 9-year-old with sickle cell disease has a fever of 39.0 C and pain in his legs and back. What should the nurse do first?",
+   "options": [
+    "Obtain cultures and give the prescribed antibiotic promptly while treating the pain",
+    "Apply cold packs to the painful limbs",
+    "Give an oral opioid and reassess in four hours",
+    "Encourage vigorous exercise to improve circulation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever in sickle cell disease is a medical emergency because functional asplenia makes sepsis likely. Cultures and prompt antibiotics, plus analgesia and hydration for the crisis, come first.",
+   "explanations_wrong": [
+    "Cold packs cause vasoconstriction and worsen sickling.",
+    "Pain relief alone misses the life-threatening infection risk.",
+    "Vigorous exercise worsens hypoxia and sickling."
+   ],
+   "key_point": "Sickle cell plus fever: cultures and antibiotics urgently.",
+   "id": "gulf-0084"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 6-year-old is newly diagnosed with type 1 diabetes. Which statement by the mother shows she understands the teaching?",
+   "options": [
+    "I will check his blood glucose before meals and give insulin as prescribed",
+    "I can stop the insulin once his glucose is normal for a week",
+    "I should give extra insulin whenever he is ill and not eating",
+    "He can eat whatever he wants as long as he feels well"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Blood glucose monitoring before meals with insulin adjusted as prescribed is the basis of safe control in a newly diagnosed child.",
+   "explanations_wrong": [
+    "Insulin is lifelong and is never stopped in type 1 diabetes.",
+    "Illness needs a prescribed sick-day plan, not unplanned extra insulin.",
+    "Diet still affects glucose, even when the child feels well."
+   ],
+   "key_point": "Type 1 diabetes: check before meals, give insulin as prescribed, never stop.",
+   "id": "gulf-0085"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "vital_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse suspects orthostatic hypotension in an older patient. How should the measurements be taken?",
+   "options": [
+    "Lying, then sitting or standing, with readings taken one to three minutes apart",
+    "Only while the patient is lying flat",
+    "Only after the patient has walked for ten minutes",
+    "Once, at the end of the shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Orthostatic hypotension is detected by comparing blood pressure and pulse lying, then on sitting or standing after one to three minutes.",
+   "explanations_wrong": [
+    "A lying reading alone cannot show a postural drop.",
+    "Walking for ten minutes is not part of the standard test.",
+    "A single reading cannot show a change with position."
+   ],
+   "key_point": "Orthostatic test: lie, then sit or stand, compare within one to three minutes.",
+   "id": "gulf-0086"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "oxygen_safety",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient is receiving oxygen by nasal cannula. Which instruction is most important?",
+   "options": [
+    "No smoking or open flames near the oxygen",
+    "Increase the flow rate whenever breathless",
+    "Use petroleum jelly on the nostrils to prevent dryness",
+    "Keep the cannula off during meals"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxygen supports combustion, so smoking and open flames near the equipment are the key safety hazard, along with secure storage of the cylinder.",
+   "explanations_wrong": [
+    "Flow rates are set by prescription, not self-adjusted.",
+    "Oil-based products near oxygen are a fire risk.",
+    "Oxygen is usually continued during meals unless prescribed otherwise."
+   ],
+   "key_point": "Oxygen: no smoking or flames, never adjust the flow yourself.",
+   "id": "gulf-0087"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "specimen_collection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse needs a clean-catch midstream urine specimen from a mobile patient. Which action is correct?",
+   "options": [
+    "Clean the area, discard the first part of the stream and collect the middle portion",
+    "Collect the first urine of the stream",
+    "Collect the specimen from the drainage bag of a catheter",
+    "Collect the specimen after the patient has drunk 2 litres of water"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A midstream specimen reduces contamination by flushing the urethra first, then collecting the urine that best reflects the bladder.",
+   "explanations_wrong": [
+    "The first portion carries urethral organisms.",
+    "Bag urine is not appropriate for a clean-catch specimen.",
+    "Large fluid intake dilutes the specimen and reduces its value."
+   ],
+   "key_point": "Clean catch: clean, discard the first part, collect midstream.",
+   "id": "gulf-0088"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "heat_cold",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse applies a cold pack to a patient's sprained ankle. Which assessment is most important during the application?",
+   "options": [
+    "Check the skin colour, temperature and sensation every few minutes",
+    "Leave the pack on for one hour without checking",
+    "Apply the pack directly to bare skin",
+    "Place the pack over the toes rather than the ankle"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cold application can cause tissue injury, so skin colour, temperature, sensation and comfort are checked regularly, with a barrier between the pack and the skin.",
+   "explanations_wrong": [
+    "An hour without checking risks cold injury.",
+    "Direct contact with bare skin can damage tissue.",
+    "The pack is applied to the injured area, not the toes."
+   ],
+   "key_point": "Cold therapy: check skin every few minutes, use a barrier.",
+   "id": "gulf-0089"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "mobility",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has been on bed rest for a week. Which intervention best prevents a foot drop?",
+   "options": [
+    "Support the feet in a neutral position and perform passive range of motion",
+    "Place heavy blankets over the feet to keep them warm",
+    "Keep the feet pointed down against the mattress",
+    "Restrict movement to prevent injury"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Foot drop comes from prolonged plantar flexion. Neutral positioning with support and regular passive range of motion maintains the joint and muscle length.",
+   "explanations_wrong": [
+    "Heavy blankets push the feet into plantar flexion.",
+    "Pointing the feet down is the position that causes foot drop.",
+    "Restricting movement increases contracture risk."
+   ],
+   "key_point": "Prevent foot drop with neutral foot support and range of motion.",
+   "id": "gulf-0090"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "admission_assessment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is admitted to the ward. Which assessment should the nurse complete first?",
+   "options": [
+    "Airway, breathing and circulation",
+    "Full skin and wound assessment",
+    "Dietary history and preferences",
+    "Discharge planning needs"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The first assessment addresses immediate threats to life: airway, breathing and circulation, before the more detailed history and examination.",
+   "explanations_wrong": [
+    "Skin assessment follows the primary survey.",
+    "Dietary history is part of the fuller assessment.",
+    "Discharge planning comes later in the admission process."
+   ],
+   "key_point": "Assess airway, breathing and circulation first.",
+   "id": "gulf-0091"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "medication_safety",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which action best prevents giving a medication to the wrong patient?",
+   "options": [
+    "Confirm two patient identifiers before administration",
+    "Ask the patient whether this is his medication",
+    "Check the bed number against the chart",
+    "Rely on the patient's name band alone being visible"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Two independent identifiers, such as name and date of birth or medical record number, confirmed against the order and the band, prevent misidentification.",
+   "explanations_wrong": [
+    "Asking the patient alone is unreliable in confusion or drowsiness.",
+    "Bed numbers change and are not identifiers.",
+    "One identifier is not enough for safe administration."
+   ],
+   "key_point": "Two identifiers every time, checked against the order.",
+   "id": "gulf-0092"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "nutrition",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient who has had a stroke is on a texture-modified diet after a swallow assessment. He is drooling and has a wet voice after eating. What should the nurse do?",
+   "options": [
+    "Stop feeding, keep him upright and report for reassessment",
+    "Give him water to clear his throat and continue",
+    "Lay him flat to help him swallow",
+    "Continue the meal and document the wet voice"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Drooling with a wet voice suggests aspiration. Feeding stops, the patient stays upright and the swallowing plan is reviewed before the next meal.",
+   "explanations_wrong": [
+    "Thin fluids are the hardest to swallow and increase aspiration risk.",
+    "Lying flat increases aspiration risk.",
+    "Continuing to feed risks aspiration pneumonia."
+   ],
+   "key_point": "Wet voice and drooling during a meal: stop and reassess swallowing.",
+   "id": "gulf-0093"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "documentation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse is documenting care at the end of a shift. Which entry is written correctly?",
+   "options": [
+    "At 14:00 patient reported pain 7/10 in the left leg; analgesia given as prescribed",
+    "Patient seemed to be in pain most of the afternoon",
+    "Patient was very difficult and demanding today",
+    "Patient probably has an infection because of the fever"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Documentation records what was observed, when, and what was done, in factual and measurable terms.",
+   "explanations_wrong": [
+    "Seemed is vague and gives no time, measure or action.",
+    "Difficult is a judgement about the patient.",
+    "Probably states a conclusion rather than findings."
+   ],
+   "key_point": "Chart time, observation, measure and action, without judgement.",
+   "id": "gulf-0094"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "conflict",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse notices a colleague did not perform hand hygiene before entering a patient's room. What is the most professional first action?",
+   "options": [
+    "Speak to the colleague privately and directly about the observation",
+    "Report the colleague to the manager without speaking to her",
+    "Announce it in front of the other staff at the desk",
+    "Ignore it to avoid conflict on the unit"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Addressing a safety concern directly and privately respects the colleague and resolves the issue fastest, with escalation only if it continues.",
+   "explanations_wrong": [
+    "Escalating first can damage trust when a direct conversation would work.",
+    "Public criticism humiliates and does not improve practice.",
+    "Ignoring a safety issue puts patients at risk."
+   ],
+   "key_point": "Raise a safety concern privately with the colleague first.",
+   "id": "gulf-0095"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A charge nurse is allocating patients for the shift. Which patient should be assigned to the nurse with the least experience?",
+   "options": [
+    "A stable patient admitted for intravenous antibiotics with a known plan",
+    "A patient with new chest pain awaiting review",
+    "A patient returning from theatre with a fresh tracheostomy",
+    "A patient with an active gastrointestinal bleed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "New or less experienced nurses should receive stable patients with predictable needs, with support available and a clear escalation route.",
+   "explanations_wrong": [
+    "New chest pain needs an experienced assessment.",
+    "A fresh tracheostomy needs airway expertise.",
+    "An active bleed needs rapid judgement and intervention."
+   ],
+   "key_point": "Match acuity to experience: stable and predictable for the newest nurse.",
+   "id": "gulf-0096"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "discharge_planning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 78-year-old woman is recovering from a hip fracture and lives alone. Which action best supports a safe discharge?",
+   "options": [
+    "Involve the multidisciplinary team early to plan mobility, home safety and support",
+    "Arrange discharge on the day she can walk a few steps",
+    "Leave discharge planning until the day she leaves",
+    "Ask the family to organise everything after discharge"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Early multidisciplinary discharge planning, with physiotherapy, occupational therapy and social support, prevents readmission and unsafe discharge.",
+   "explanations_wrong": [
+    "A few steps is not enough for safe independence at home.",
+    "Planning on the day of discharge leads to unsafe gaps.",
+    "Families need time and information to prepare."
+   ],
+   "key_point": "Start discharge planning early with the whole team.",
+   "id": "gulf-0097"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "advocacy",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed a treatment that conflicts with his religious beliefs. He asks the nurse for help. What should the nurse do?",
+   "options": [
+    "Support him in discussing alternatives with the provider and document his wishes",
+    "Tell him he must accept the treatment as prescribed",
+    "Decide for him based on what is medically best",
+    "Ask the family to overrule his decision"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The nurse's role is to advocate: make sure the patient's beliefs are heard, facilitate discussion with the provider about alternatives and record his decisions.",
+   "explanations_wrong": [
+    "Coercion denies the patient's right to refuse.",
+    "The nurse does not decide for a competent adult.",
+    "The family cannot overrule a competent patient."
+   ],
+   "key_point": "Advocate: hear the belief, arrange discussion, document the choice.",
+   "id": "gulf-0098"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "social_media",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse wants to post a photograph from the ward on social media. Which rule applies?",
+   "options": [
+    "No patient information or identifiable images may be posted at all",
+    "It is acceptable if the patient's face is blurred",
+    "It is acceptable if no name is mentioned",
+    "It is acceptable if the post is deleted later"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Patient confidentiality covers any information that could identify a patient, including images, room details and clinical details, and posting breaches it even if the post is later removed.",
+   "explanations_wrong": [
+    "Blurring does not remove the risk of identification.",
+    "Omitting a name does not make the post anonymous.",
+    "Deleting later does not undo the disclosure."
+   ],
+   "key_point": "Never post patient information or identifiable images.",
+   "id": "gulf-0099"
+  }
+ ]
+}

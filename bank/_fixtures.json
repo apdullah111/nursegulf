@@ -1,0 +1,330 @@
+{
+  "batch_id": "fixtures",
+  "title": "Renderer fixtures (not part of the shipped bank)",
+  "generated_at": "2026-12-06T22:00:00+02:00",
+  "disclaimer": "Local fixtures used to test each item type. Loaded only with ?fixtures=1 and never included in the shipped bank.",
+  "blueprints": {},
+  "counts": { "nclex": 12 },
+  "totals": { "nclex": 12 },
+  "schema_notes": {},
+  "cases": [
+    {
+      "case_id": "case-pneumonia",
+      "title": "Community-acquired pneumonia with early sepsis",
+      "stem": "The nurse in the emergency department is caring for a 74-year-old man brought in by his daughter with two days of fever, productive cough and increasing breathlessness. He has a history of type 2 diabetes and hypertension.",
+      "exhibits": [
+        {
+          "label": "Nurses' Notes",
+          "body": "1400: Brought to the ED by his daughter with two days of fever, productive cough with green sputum and worsening breathlessness. Type 2 diabetes, hypertension. Alert and oriented to person, place and time. Skin warm and flushed. Breathing laboured with coarse crackles at both bases. Peripheral IV placed in the left forearm.\n\n1430: Vital signs: T 38.9 C (102 F), P 108, RR 26, BP 96/58, SpO2 90% on room air. Urine output 30 mL since arrival. Daughter reports he has been more drowsy since the morning and did not recognise her at first."
+        },
+        {
+          "label": "Laboratory results",
+          "body": "1435: White cell count 18.2 x 10^9/L. Lactate 3.4 mmol/L. Creatinine 148 micromol/L (baseline 88). Blood glucose 15.1 mmol/L. Arterial blood gas on room air: pH 7.31, PaCO2 33 mmHg, PaO2 62 mmHg, HCO3 17 mmol/L."
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "fx-mcq-01",
+      "track": "nclex",
+      "section": "pharmacology",
+      "topic": "cardiac_medications",
+      "difficulty": "medium",
+      "item_type": "mcq",
+      "stem": "A client started on digoxin three days ago reports nausea, blurred vision with yellow halos, and a pulse of 48 beats per minute. Which action should the nurse take first?",
+      "options": [
+        "Give the next dose with food to reduce the nausea",
+        "Withhold the dose and notify the provider",
+        "Encourage the client to drink more fluids",
+        "Recheck the pulse in one hour and give the dose if it is above 50"
+      ],
+      "correct_index": 1,
+      "correct_indices": [1],
+      "explanation_correct": "Nausea, visual halos and bradycardia are the classic early signs of digoxin toxicity. The nurse holds the drug and reports, because the next step is a digoxin level and possibly an antidote.",
+      "explanations_wrong": [
+        "Food does not change digoxin toxicity, and the visual changes and bradycardia still need reporting.",
+        "Fluids do not address the drug level; the pulse is already below the usual hold threshold.",
+        "A pulse of 48 is below the threshold for holding the dose, so waiting an hour delays the response."
+      ],
+      "key_point": "Digoxin: hold for a pulse below 60 with nausea or visual changes, and report."
+    },
+    {
+      "id": "fx-sata-01",
+      "track": "nclex",
+      "section": "safety_infection",
+      "topic": "isolation_precautions",
+      "difficulty": "medium",
+      "item_type": "sata",
+      "stem": "The nurse is preparing to care for a client with suspected pulmonary tuberculosis. Which actions should the nurse take? Select all that apply.",
+      "options": [
+        "Place the client in a room with monitored negative air pressure",
+        "Wear an N95 respirator when entering the room",
+        "Wear a surgical mask when entering the room",
+        "Keep the door to the room closed",
+        "Place the client in a room with another client who has the same diagnosis"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0, 1, 3],
+      "explanation_correct": "Tuberculosis spreads by airborne droplets, so it needs airborne precautions: negative-pressure room with the door closed, and an N95 respirator fitted before entry.",
+      "explanations_wrong": [
+        "A surgical mask does not filter airborne droplet nuclei; an N95 is required.",
+        "Two clients with suspected tuberculosis are not placed together until the diagnosis is confirmed."
+      ],
+      "key_point": "Airborne precautions: negative pressure, door closed, N95."
+    },
+    {
+      "id": "fx-cloze-01",
+      "track": "nclex",
+      "section": "physiological_adaptation",
+      "topic": "acid_base",
+      "difficulty": "hard",
+      "item_type": "cloze",
+      "stem": "A client with a three-day history of vomiting has an arterial blood gas showing pH 7.48, PaCO2 46 mmHg, HCO3 32 mmol/L. Complete the sentence: the client is most likely experiencing metabolic ________.",
+      "options": ["acidosis", "alkalosis", "compensation", "respiratory failure"],
+      "correct_index": 1,
+      "correct_indices": [1],
+      "explanation_correct": "A raised pH with a raised bicarbonate after vomiting points to metabolic alkalosis, because gastric acid is lost and the kidney retains bicarbonate.",
+      "explanations_wrong": [
+        "Acidosis lowers the pH below 7.35, and this pH is raised.",
+        "Compensation describes the body's response, not the primary disorder.",
+        "Respiratory failure is defined by oxygenation and carbon dioxide, not by a raised bicarbonate."
+      ],
+      "key_point": "Vomiting loses acid, so bicarbonate rises and the pH rises."
+    },
+    {
+      "id": "fx-highlight-01",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "deterioration",
+      "difficulty": "hard",
+      "item_type": "highlight",
+      "stem": "A client is six hours after an open cholecystectomy. The nurse reviews the record. Click the phrase that shows the earliest sign of hypovolaemic shock. The client is restless and anxious, reports thirst, has a urine output of 15 mL per hour, and has a blood pressure of 104/70 mmHg with a pulse of 96.",
+      "options": [
+        "is restless and anxious",
+        "reports thirst",
+        "urine output of 15 mL per hour",
+        "blood pressure of 104/70 mmHg with a pulse of 96"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0],
+      "explanation_correct": "Restlessness and anxiety from cerebral hypoperfusion are the earliest measurable sign; the blood pressure is still holding because of compensation.",
+      "explanations_wrong": [
+        "Thirst is a later, less specific sign than the change in mentation.",
+        "Oliguria is a sign of established hypovolaemia, after the mental status change.",
+        "This blood pressure is still within the normal range; compensation is masking the loss."
+      ],
+      "key_point": "Early shock shows in mental status and urine output before the blood pressure falls."
+    },
+    {
+      "id": "fx-matrix-01",
+      "track": "nclex",
+      "section": "safety_infection",
+      "topic": "post_operative",
+      "difficulty": "medium",
+      "item_type": "matrix",
+      "stem": "A client is 12 hours after a total hip replacement. For each intervention, indicate whether it is indicated or not indicated.",
+      "options": [
+        "Place a pillow between the legs when turning",
+        "Flex the hip beyond 90 degrees to check range of motion",
+        "Keep the affected leg in abduction",
+        "Encourage sitting in a low chair for long periods",
+        "Teach the client to report calf pain or swelling"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0, 2, 4],
+      "interaction": { "columns": ["Indicated", "Not indicated"], "correct": [0, 1, 0, 1, 0] },
+      "explanation_correct": "A hip replacement is kept in abduction with a pillow between the legs; hip flexion past 90 degrees and low chairs risk dislocation.",
+      "explanations_wrong": [
+        "Flexing past 90 degrees can dislocate the new joint.",
+        "Low chairs force the hip past 90 degrees of flexion."
+      ],
+      "key_point": "Posterior hip replacement: no flexion past 90 degrees, no adduction, no internal rotation."
+    },
+    {
+      "id": "fx-bowtie-01",
+      "track": "nclex",
+      "section": "physiological_adaptation",
+      "topic": "sepsis",
+      "difficulty": "hard",
+      "item_type": "bowtie",
+      "stem": "A client with sepsis has a lactate of 4.2 mmol/L, a blood pressure of 84/46 mmHg and mottled knees. Complete the diagram for this client's care.",
+      "options": [
+        "Begin a rapid isotonic fluid bolus",
+        "Give a broad-spectrum antibiotic after cultures",
+        "Repeat the lactate every 2 to 4 hours",
+        "Monitor urine output hourly",
+        "Anticipate vasopressor support",
+        "Anticipate respiratory failure",
+        "Give a diuretic to increase urine output",
+        "Delay antibiotics until the culture result returns",
+        "Restrict fluids to 500 mL per day"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0, 1, 2, 3, 4, 5],
+      "interaction": {
+        "columns": [
+          { "name": "Actions to take", "count": 2 },
+          { "name": "Parameters to monitor", "count": 2 },
+          { "name": "Potential complications", "count": 2 }
+        ]
+      },
+      "explanation_correct": "Sepsis care is fluids and early antibiotics, watched through lactate clearance and hourly urine output, while preparing for vasopressors and respiratory failure.",
+      "explanations_wrong": [
+        "A diuretic reduces preload in a client who is already hypotensive.",
+        "Antibiotics are given within the hour; waiting for cultures increases mortality.",
+        "Fluid restriction worsens the hypovolaemia driving the low pressure."
+      ],
+      "key_point": "Sepsis: fluids and antibiotics first, then reassess perfusion."
+    },
+
+    {
+      "id": "fx-case-01",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "pneumonia_sepsis",
+      "difficulty": "medium",
+      "item_type": "case_study",
+      "case_id": "case-pneumonia",
+      "cj_step": "recognize_cues",
+      "stem": "Select the four findings that require immediate follow-up.",
+      "options": [
+        "Temperature 38.9 C",
+        "Respiratory rate 26",
+        "SpO2 90% on room air",
+        "Blood pressure 96/58 mmHg",
+        "Daughter reports new drowsiness",
+        "Coarse crackles at both bases"
+      ],
+      "correct_index": 0,
+      "correct_indices": [2, 3, 4, 5],
+      "explanation_correct": "Hypoxia, hypotension, new confusion and the deterioration in mentation are the findings that signal sepsis and respiratory failure now; they are the cues that change the plan.",
+      "explanations_wrong": [
+        "A temperature of 38.9 C is abnormal but is expected with pneumonia and does not by itself demand immediate action.",
+        "A respiratory rate of 26 is raised, but it is the oxygenation and the confusion that set the urgency."
+      ],
+      "key_point": "In sepsis, mental status and perfusion cues outrank a single abnormal vital sign."
+    },
+    {
+      "id": "fx-case-02",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "pneumonia_sepsis",
+      "difficulty": "hard",
+      "item_type": "case_study",
+      "case_id": "case-pneumonia",
+      "cj_step": "analyze_cues",
+      "stem": "For each finding, indicate whether it supports pneumonia, sepsis, or both.",
+      "options": ["Fever", "Lactate 3.4 mmol/L", "Coarse crackles", "New confusion"],
+      "correct_index": 0,
+      "correct_indices": [0, 1, 2, 3],
+      "interaction": { "columns": ["Pneumonia", "Sepsis", "Both"], "correct": [2, 1, 0, 1] },
+      "explanation_correct": "Fever and crackles belong to the lung infection; a raised lactate and new confusion belong to the systemic response, and fever appears in both.",
+      "explanations_wrong": [],
+      "key_point": "Separate the organ problem from the systemic response."
+    },
+    {
+      "id": "fx-case-03",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "pneumonia_sepsis",
+      "difficulty": "medium",
+      "item_type": "case_study",
+      "case_id": "case-pneumonia",
+      "cj_step": "prioritize_hypotheses",
+      "stem": "Which problem should the nurse address first?",
+      "options": [
+        "Impaired gas exchange",
+        "Risk for unstable blood glucose",
+        "Activity intolerance",
+        "Deficient knowledge about the inhaler"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0],
+      "explanation_correct": "Oxygenation comes first under the ABCs; the glucose and mobility problems are real but can wait until the airway and breathing are secured.",
+      "explanations_wrong": [
+        "Glucose is raised but is not the immediate threat to life.",
+        "Activity intolerance follows the oxygenation problem, it does not precede it.",
+        "Teaching is a later priority once the client is stable."
+      ],
+      "key_point": "Airway, breathing, circulation first, then the rest."
+    },
+    {
+      "id": "fx-case-04",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "pneumonia_sepsis",
+      "difficulty": "medium",
+      "item_type": "case_study",
+      "case_id": "case-pneumonia",
+      "cj_step": "generate_solutions",
+      "stem": "Which orders should the nurse anticipate? Select all that apply.",
+      "options": [
+        "Titrate oxygen to keep SpO2 at 94% or above",
+        "Blood cultures before the first antibiotic dose",
+        "An isotonic fluid bolus",
+        "A diuretic to dry the lungs",
+        "Repeat lactate in 2 to 4 hours"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0, 1, 2, 4],
+      "explanation_correct": "Oxygen, cultures before antibiotics, a fluid bolus and lactate reassessment are the standard early sepsis bundle.",
+      "explanations_wrong": [
+        "A diuretic lowers preload in a client who is hypotensive from sepsis."
+      ],
+      "key_point": "The sepsis bundle: oxygen, cultures, antibiotics, fluids, lactate."
+    },
+    {
+      "id": "fx-case-05",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "pneumonia_sepsis",
+      "difficulty": "hard",
+      "item_type": "case_study",
+      "case_id": "case-pneumonia",
+      "cj_step": "take_action",
+      "stem": "The provider is not reachable. Which action should the nurse take first?",
+      "options": [
+        "Start the prescribed oxygen and the fluid bolus, and call the rapid response team",
+        "Wait for the provider to return the call",
+        "Give the antibiotic that is already prescribed and continue to monitor",
+        "Document the findings and reassess in 30 minutes"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0],
+      "explanation_correct": "The nurse can start oxygen and the prescribed fluids and escalate through the rapid response team; waiting on an unreachable provider delays care the client needs now.",
+      "explanations_wrong": [
+        "Waiting leaves a hypotensive, hypoxic client untreated.",
+        "Giving only the antibiotic ignores the oxygenation and perfusion problems.",
+        "Documenting and reassessing in 30 minutes is too slow for a deteriorating client."
+      ],
+      "key_point": "Escalate through the rapid response team rather than waiting."
+    },
+    {
+      "id": "fx-case-06",
+      "track": "nclex",
+      "section": "reduction_risk",
+      "topic": "pneumonia_sepsis",
+      "difficulty": "medium",
+      "item_type": "case_study",
+      "case_id": "case-pneumonia",
+      "cj_step": "evaluate_outcomes",
+      "stem": "Two hours later, which finding shows the interventions are working?",
+      "options": [
+        "Urine output 60 mL in the past two hours",
+        "Lactate 4.0 mmol/L",
+        "Respiratory rate 30",
+        "New mottling of the knees"
+      ],
+      "correct_index": 0,
+      "correct_indices": [0],
+      "explanation_correct": "A recovering urine output shows the kidneys are being perfused again, which is the earliest sign that the fluid resuscitation is working.",
+      "explanations_wrong": [
+        "A lactate that stays high means the hypoperfusion has not resolved.",
+        "A rising respiratory rate is deterioration, not improvement.",
+        "New mottling is worsening perfusion."
+      ],
+      "key_point": "Perfusion is judged by urine output, mentation and skin."
+    }
+  ]
+}

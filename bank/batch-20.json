@@ -1,0 +1,1310 @@
+{
+ "batch_id": "batch-20",
+ "generated_at": "2026-12-06T23:07:32+02:00",
+ "title": "NurseBank batch 20",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 5,
+   "health_promotion": 7,
+   "management_of_care": 9,
+   "pharm": 7,
+   "physiological_adaptation": 6,
+   "psychosocial": 5,
+   "risk_potential": 5,
+   "safety_infection_control": 5
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 49
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "prioritisation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse receives handover on four patients. Which finding should be assessed first?",
+   "options": [
+    "A patient with a new blood pressure of 84/50 mmHg and cool skin",
+    "A patient asking for a sleeping tablet",
+    "A patient wanting help to write a letter",
+    "A patient requesting a different meal"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "New hypotension with cool skin indicates shock and takes priority over comfort and requests.",
+   "explanations_wrong": [
+    "A sleeping tablet can wait until the unstable patient is assessed.",
+    "Writing a letter is not urgent.",
+    "A meal preference is not urgent."
+   ],
+   "key_point": "Hypotension with cool skin comes first.",
+   "id": "nclex-0452"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which task can be delegated to an experienced nursing assistant?",
+   "options": [
+    "Recording a stable patient's fluid balance each hour",
+    "Assessing a patient's new shortness of breath",
+    "Teaching a patient to use an inhaler",
+    "Deciding whether to escalate a worrying observation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Recording fluid balance for a stable patient is a routine task within assistant scope.",
+   "explanations_wrong": [
+    "New breathlessness needs nursing assessment.",
+    "Teaching is a nursing responsibility.",
+    "Escalation decisions belong to the nurse."
+   ],
+   "key_point": "Delegate recording, keep assessment and teaching.",
+   "id": "nclex-0453"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "conflict",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two nurses disagree about a patient's pain management. What should the charge nurse do?",
+   "options": [
+    "Facilitate a private discussion focused on the patient's needs and the evidence",
+    "Tell them to sort it out alone",
+    "Take the side of the more senior nurse",
+    "Move one nurse to another ward"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Private, patient-focused discussion resolves clinical disagreement and protects the team.",
+   "explanations_wrong": [
+    "Leaving it unresolved risks the patient's care.",
+    "Seniority alone is not evidence of the better clinical argument.",
+    "Moving a nurse avoids rather than resolves the issue."
+   ],
+   "key_point": "Conflict: private, patient-focused discussion.",
+   "id": "nclex-0454"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "staffing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which factor most affects the safety of a nurse's patient allocation?",
+   "options": [
+    "The acuity of the patients matched to the nurse's competence",
+    "The number of beds on the ward",
+    "The nurse's length of service only",
+    "The distance from the nurses' station"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acuity matched to competence is the core determinant of safe allocation.",
+   "explanations_wrong": [
+    "Bed numbers alone do not determine workload.",
+    "Length of service alone does not describe competence.",
+    "Distance from the station is a minor factor compared with acuity."
+   ],
+   "key_point": "Safe allocation: acuity plus competence.",
+   "id": "nclex-0455"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "consent",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is confused and needs an urgent procedure. Who can consent?",
+   "options": [
+    "The person legally authorised to act on the patient's behalf, following local law",
+    "Any nurse on duty",
+    "The patient's roommate",
+    "The most senior doctor alone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "When a patient lacks capacity, consent comes from the legally authorised representative under local law.",
+   "explanations_wrong": [
+    "A nurse cannot consent for a patient.",
+    "A roommate has no legal standing.",
+    "Seniority does not replace legal authority to consent."
+   ],
+   "key_point": "No capacity: legally authorised representative.",
+   "id": "nclex-0456"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "quality",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A ward has repeated delays in giving time-critical antibiotics. What should the nurse manager do first?",
+   "options": [
+    "Map the process to find where the delay occurs",
+    "Ask staff to try harder",
+    "Add another signature to the order",
+    "Wait for the next accreditation visit"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Process mapping identifies the step causing delay so it can be fixed.",
+   "explanations_wrong": [
+    "Effort alone does not fix a broken process.",
+    "An extra signature may add delay.",
+    "Waiting for the next accreditation visit allows more delays to occur."
+   ],
+   "key_point": "Delays: map the process.",
+   "id": "nclex-0457"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "advocacy",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient's family asks the nurse not to discuss the diagnosis with the patient, who is competent. What should the nurse do?",
+   "options": [
+    "Explore the family's concern and support the patient's right to information",
+    "Agree to keep the diagnosis secret",
+    "Tell the patient the family's exact words",
+    "Refuse to speak to the family at all"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A competent patient has a right to information, and the nurse explores the family's worry while protecting that right.",
+   "explanations_wrong": [
+    "Promising secrecy may breach the patient's rights.",
+    "Repeating the family's words can damage relationships.",
+    "Refusing to engage is not helpful."
+   ],
+   "key_point": "Competent patient: the right to know stands.",
+   "id": "nclex-0458"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which record entry reflects correct practice after a patient fall?",
+   "options": [
+    "Time found, position, injuries, observations, who was informed and actions taken",
+    "Patient fell, no harm, nothing else to add",
+    "Patient was careless and fell again",
+    "The fall was the assistant's fault"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A factual, complete account with time, findings and actions supports care and review.",
+   "explanations_wrong": [
+    "An incomplete entry misses essential clinical detail.",
+    "Blaming the patient is judgemental.",
+    "Blaming a colleague is unprofessional and irrelevant."
+   ],
+   "key_point": "Fall: record facts, findings, actions.",
+   "id": "nclex-0459"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "teamwork",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is unsure how to use a new infusion pump. What should the nurse do?",
+   "options": [
+    "Ask for a supervised demonstration before using it",
+    "Guess the settings and check the patient later",
+    "Ask another inexperienced colleague",
+    "Use a different pump without telling anyone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Supervised demonstration establishes competence before the pump is used on a patient.",
+   "explanations_wrong": [
+    "Guessing risks a serious infusion error.",
+    "Two inexperienced staff do not create competence.",
+    "Substituting equipment silently hides the gap."
+   ],
+   "key_point": "Unsure of equipment: get supervised practice.",
+   "id": "nclex-0460"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "analgesia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed regular paracetamol and a codeine combination. Why should the nurse check the combined dose?",
+   "options": [
+    "Paracetamol is present in both and the total must stay within the safe limit",
+    "Codeine cancels the paracetamol",
+    "The combination is always unsafe",
+    "Paracetamol has no maximum dose"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Duplicate paracetamol across products can exceed the safe daily limit and cause liver injury.",
+   "explanations_wrong": [
+    "Codeine does not cancel paracetamol.",
+    "The combination can be used safely within limits.",
+    "Paracetamol has a well-defined maximum daily dose."
+   ],
+   "key_point": "Check for hidden paracetamol in combinations.",
+   "id": "nclex-0461"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antihypertensives",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient on an ACE inhibitor develops a persistent dry cough. What should the nurse do?",
+   "options": [
+    "Report it so the prescriber can consider an alternative",
+    "Reassure that the cough will always resolve",
+    "Stop the medicine permanently without advice",
+    "Double the dose to settle the cough"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A dry cough is a recognised ACE inhibitor effect, and the prescriber may switch to another class.",
+   "explanations_wrong": [
+    "The cough often persists without a change.",
+    "Stopping without advice risks uncontrolled blood pressure.",
+    "Increasing the dose does not settle a cough caused by the drug."
+   ],
+   "key_point": "ACE inhibitor cough: report for an alternative.",
+   "id": "nclex-0462"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diabetes",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with type 2 diabetes on insulin has a glucose of 52 mg/dL and is drowsy but able to swallow. What should the nurse do first?",
+   "options": [
+    "Give 15 g of fast-acting carbohydrate and recheck in fifteen minutes",
+    "Give the next insulin dose",
+    "Give a dose of long-acting insulin",
+    "Wait for the next scheduled glucose check"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypoglycaemia is treated with fast-acting carbohydrate and a recheck after fifteen minutes.",
+   "explanations_wrong": [
+    "Insulin lowers the glucose further.",
+    "Long-acting insulin worsens hypoglycaemia.",
+    "Waiting allows the glucose to fall further."
+   ],
+   "key_point": "Low glucose: 15 g carbohydrate, recheck in fifteen.",
+   "id": "nclex-0463"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotics",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding should the nurse report before giving a prescribed antibiotic?",
+   "options": [
+    "A documented anaphylactic reaction to a related antibiotic",
+    "A mild rash from a different drug class last year",
+    "A dislike of tablets",
+    "A preference for liquid medicine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A previous anaphylactic reaction to a related drug is a contraindication and must be reported before administration.",
+   "explanations_wrong": [
+    "A rash from an unrelated class is noted but does not block this drug.",
+    "Tablet dislike can be managed with an alternative form.",
+    "Form preference is not a safety issue."
+   ],
+   "key_point": "Anaphylaxis to a related drug: report before giving.",
+   "id": "nclex-0464"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is starting amiodarone. Which monitoring should the nurse expect?",
+   "options": [
+    "Thyroid, liver and lung function checks",
+    "Only a weekly weight",
+    "Only blood glucose",
+    "Only a urine culture"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Amiodarone affects the thyroid, liver and lungs, so baseline and ongoing monitoring is required.",
+   "explanations_wrong": [
+    "Weight alone does not detect these effects.",
+    "Glucose is not the main monitoring parameter.",
+    "A urine culture has no bearing on amiodarone monitoring."
+   ],
+   "key_point": "Amiodarone: thyroid, liver, lungs.",
+   "id": "nclex-0465"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "renal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with reduced kidney function is prescribed a medicine cleared by the kidneys. What should the nurse expect?",
+   "options": [
+    "A reduced dose or longer interval as prescribed",
+    "The usual dose unchanged",
+    "A doubled dose",
+    "Dosing only when symptoms appear"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Renal impairment slows clearance, so doses or intervals are adjusted to avoid toxicity.",
+   "explanations_wrong": [
+    "The usual dose may accumulate to toxic levels.",
+    "A doubled dose increases toxicity.",
+    "Symptom-based dosing is not appropriate for this drug."
+   ],
+   "key_point": "Renal impairment: adjust the dose.",
+   "id": "nclex-0466"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "pain_management",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed an opioid and reports no bowel movement for three days. What should the nurse expect?",
+   "options": [
+    "A prescribed bowel regimen alongside the opioid",
+    "A higher opioid dose",
+    "No treatment until the patient complains of pain",
+    "A fluid restriction"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Opioids cause constipation, so a preventive bowel regimen is prescribed alongside.",
+   "explanations_wrong": [
+    "More opioid worsens constipation.",
+    "Waiting for complaints allows faecal impaction to develop.",
+    "Fluid restriction worsens constipation."
+   ],
+   "key_point": "Opioids: prevent constipation.",
+   "id": "nclex-0467"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "cardiac",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with an ST elevation myocardial infarction develops crackles and breathlessness. What should the nurse do first?",
+   "options": [
+    "Sit the patient upright, give prescribed oxygen and report",
+    "Lay the patient flat to improve perfusion",
+    "Encourage the patient to drink fluids",
+    "Give a prescribed diuretic without assessment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Crackles with breathlessness after infarction suggests heart failure, needing upright positioning, oxygen and escalation.",
+   "explanations_wrong": [
+    "Lying flat worsens pulmonary congestion.",
+    "Extra fluids worsen the pulmonary congestion.",
+    "A diuretic needs assessment and an order."
+   ],
+   "key_point": "Post-infarction crackles: sit up, oxygen, report.",
+   "id": "nclex-0468"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "endocrine",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with a pituitary tumour has a urine output of 500 mL/hour and a rising sodium. What should the nurse do first?",
+   "options": [
+    "Report immediately and monitor fluid balance closely",
+    "Restrict all fluids",
+    "Give a prescribed diuretic",
+    "Encourage the patient to drink more water"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Profuse dilute urine with rising sodium suggests diabetes insipidus, which needs urgent assessment and prescribed replacement.",
+   "explanations_wrong": [
+    "Restricting fluids worsens the hypernatraemia.",
+    "A diuretic increases the loss.",
+    "Encouraging water does not treat the underlying deficiency."
+   ],
+   "key_point": "Dilute urine plus rising sodium: diabetes insipidus.",
+   "id": "nclex-0469"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "haematology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a low haemoglobin reports fatigue and breathlessness on exertion. Which action is best?",
+   "options": [
+    "Pace activities and report worsening breathlessness",
+    "Encourage vigorous exercise to build stamina",
+    "Restrict fluids",
+    "Give a prescribed iron tablet with tea"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pacing conserves oxygen while the anaemia is treated and reviewed.",
+   "explanations_wrong": [
+    "Vigorous exercise increases oxygen demand.",
+    "Fluid restriction does not help anaemia.",
+    "Tea contains tannins that reduce iron absorption."
+   ],
+   "key_point": "Anaemia: pace activity, report worsening breathlessness.",
+   "id": "nclex-0470"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a tracheostomy has thick secretions and difficulty clearing them. What should the nurse do first?",
+   "options": [
+    "Humidify the airway and encourage coughing, suctioning as needed",
+    "Suction every fifteen minutes regardless",
+    "Reduce fluid intake to dry the secretions",
+    "Remove the inner cannula permanently"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Humidification loosens secretions so the patient can clear them with suction only when needed.",
+   "explanations_wrong": [
+    "Routine frequent suctioning injures the airway.",
+    "Fluid restriction thickens secretions.",
+    "The inner cannula is needed for a patent airway."
+   ],
+   "key_point": "Tracheostomy: humidify, then suction when needed.",
+   "id": "nclex-0471"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "wound_healing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A surgical wound is red, warm and has purulent discharge with a fever. What should the nurse do first?",
+   "options": [
+    "Report for suspected wound infection and obtain the prescribed culture",
+    "Apply a tight dressing and observe",
+    "Irrigate with alcohol",
+    "Reassure that this is normal healing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Redness, warmth, purulent discharge and fever indicate infection, needing culture and treatment.",
+   "explanations_wrong": [
+    "A tight dressing traps the infection.",
+    "Alcohol damages healing tissue.",
+    "These signs are not normal healing."
+   ],
+   "key_point": "Wound infection: culture and report.",
+   "id": "nclex-0472"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "neurological",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a new diagnosis of epilepsy asks about safety at home. Which advice is most important?",
+   "options": [
+    "Take baths rather than showers and avoid swimming alone",
+    "Stop the medicine once a month is seizure free",
+    "Sleep as little as possible to avoid seizures",
+    "Drive as normal without any review"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Baths and swimming carry drowning risk during a seizure, and treatment review governs driving.",
+   "explanations_wrong": [
+    "Stopping treatment after a month risks further seizures.",
+    "Sleep deprivation lowers the seizure threshold.",
+    "Driving requires review and legal advice."
+   ],
+   "key_point": "Epilepsy at home: no baths alone, no solo swimming.",
+   "id": "nclex-0473"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "falls",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding suggests a patient is at risk of a fall from orthostatic hypotension?",
+   "options": [
+    "A drop in systolic pressure of 20 mmHg on standing with dizziness",
+    "A lying blood pressure of 150/90 mmHg",
+    "A pulse of 70/min while resting",
+    "A weight gain of 1 kg in a week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A significant postural drop with symptoms predicts falls on standing.",
+   "explanations_wrong": [
+    "A raised lying pressure alone does not show a postural drop.",
+    "A resting pulse of 70/min is normal.",
+    "Weight gain is unrelated to postural symptoms."
+   ],
+   "key_point": "Postural drop with dizziness: fall risk.",
+   "id": "nclex-0474"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "infection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has an indwelling catheter and develops a fever with flank pain. What should the nurse do first?",
+   "options": [
+    "Report and obtain the prescribed urine culture and antibiotics",
+    "Remove the catheter and observe",
+    "Encourage cranberry juice only",
+    "Document the fever and recheck in four hours"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever with flank pain suggests ascending urinary infection, needing culture and prompt treatment.",
+   "explanations_wrong": [
+    "Removing the catheter alone does not treat infection.",
+    "Cranberry juice does not treat infection.",
+    "Delay allows the infection to progress."
+   ],
+   "key_point": "Catheter fever with flank pain: culture and treat.",
+   "id": "nclex-0475"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "perioperative",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient scheduled for surgery has had nothing by mouth since midnight and has a glucose of 58 mg/dL. What should the nurse do first?",
+   "options": [
+    "Report to the team and treat the hypoglycaemia as prescribed",
+    "Send the patient to theatre as scheduled",
+    "Give a full breakfast",
+    "Ignore it because fasting is expected"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypoglycaemia before surgery needs treatment and team discussion, since fasting does not excuse it.",
+   "explanations_wrong": [
+    "Proceeding risks hypoglycaemia under anaesthesia.",
+    "A full breakfast breaks the fasting requirement.",
+    "Fasting does not make hypoglycaemia acceptable."
+   ],
+   "key_point": "Low glucose before surgery: treat and report.",
+   "id": "nclex-0476"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a new tracheostomy is being discharged. Which finding must be reported before discharge?",
+   "options": [
+    "Increasing breathlessness with new bleeding around the stoma",
+    "A healed stoma site with no redness",
+    "A cough that clears secretions",
+    "A stable oxygen saturation on room air"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Bleeding and worsening breathlessness may signal a serious airway complication and must be reviewed.",
+   "explanations_wrong": [
+    "A healed stoma site with no redness is a normal finding.",
+    "Coughing to clear secretions is normal.",
+    "A stable saturation is reassuring."
+   ],
+   "key_point": "Tracheostomy: bleeding plus breathlessness is urgent.",
+   "id": "nclex-0477"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "medication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed two medicines that both lower blood pressure. What should the nurse monitor?",
+   "options": [
+    "Blood pressure and symptoms of dizziness on standing",
+    "Only the temperature",
+    "Only the respiratory rate",
+    "Only the blood glucose"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Combined antihypertensives can cause additive hypotension, so pressure and postural symptoms are monitored.",
+   "explanations_wrong": [
+    "Temperature does not reflect this interaction.",
+    "Respiratory rate is not the key measure here.",
+    "Glucose is not the key measure here."
+   ],
+   "key_point": "Two antihypertensives: watch the pressure.",
+   "id": "nclex-0478"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "hand_hygiene",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "At which point in a procedure should the nurse remove gloves?",
+   "options": [
+    "Immediately after the task and before touching other surfaces",
+    "At the end of the shift",
+    "After seeing two more patients",
+    "Only when visibly soiled"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gloves are removed straight after the task to prevent transferring organisms to the environment.",
+   "explanations_wrong": [
+    "Wearing them through the shift spreads organisms.",
+    "Seeing other patients in the same gloves cross-contaminates.",
+    "Gloves can carry organisms even when they look clean."
+   ],
+   "key_point": "Gloves off straight after the task.",
+   "id": "nclex-0479"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "falls",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action is correct for a patient found on the floor after an unwitnessed fall?",
+   "options": [
+    "Do not move them, assess for injury and call for help",
+    "Lift them straight back into bed",
+    "Ask them to stand and walk",
+    "Leave them to fetch the hoist alone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Assessment before movement prevents worsening a possible fracture or spinal injury.",
+   "explanations_wrong": [
+    "Lifting before assessment risks further injury.",
+    "Standing risks collapse and injury.",
+    "Leaving the patient alone is unsafe."
+   ],
+   "key_point": "Unwitnessed fall: assess first, do not move.",
+   "id": "nclex-0480"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "oxygen",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which patient requires the most urgent review of oxygen therapy?",
+   "options": [
+    "A patient with COPD whose oxygen has been increased to 6 L/min and who is now drowsy",
+    "A patient on 2 L/min who is comfortable",
+    "A patient whose saturation is 96% on 1 L/min",
+    "A patient asking for the nasal prongs to be adjusted"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "High-flow oxygen in COPD can cause carbon dioxide retention with drowsiness, so this needs immediate review.",
+   "explanations_wrong": [
+    "A comfortable patient on low flow is stable.",
+    "A saturation of 96% on low flow is satisfactory.",
+    "Adjusting prongs is a comfort issue."
+   ],
+   "key_point": "COPD on high-flow oxygen with drowsiness: review now.",
+   "id": "nclex-0481"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "moving_handling",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which patient needs a hoist rather than a manual transfer?",
+   "options": [
+    "A patient who cannot bear weight and cannot follow instructions",
+    "A patient who can stand with a frame",
+    "A patient who walks with a stick",
+    "A patient who can pivot with one assistant"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Inability to bear weight with limited cooperation requires a hoist for safe transfer.",
+   "explanations_wrong": [
+    "Standing with a frame allows a supported transfer.",
+    "A patient walking with a stick can transfer with assistance.",
+    "A patient able to pivot needs assistance, not a hoist."
+   ],
+   "key_point": "No weight bearing and no cooperation: hoist.",
+   "id": "nclex-0482"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed a medicine by a route they cannot take. What should the nurse do?",
+   "options": [
+    "Clarify the order with the prescriber",
+    "Change the route independently",
+    "Omit the dose without telling anyone",
+    "Crush a modified-release tablet to give orally"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Route changes need a prescriber's order, and modified-release forms must not be crushed.",
+   "explanations_wrong": [
+    "Nurses cannot change the prescribed route.",
+    "Silent omission leaves the patient untreated.",
+    "Crushing a modified-release tablet can cause overdose."
+   ],
+   "key_point": "Wrong route: clarify with the prescriber.",
+   "id": "nclex-0483"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "grief",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient whose partner died last month says she cannot stop thinking about it. What should the nurse do?",
+   "options": [
+    "Listen and explore how she is coping and sleeping",
+    "Tell her to move on",
+    "Change the subject to something happier",
+    "Suggest she stop talking about it"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Listening with exploration of coping and sleep identifies those who need bereavement support.",
+   "explanations_wrong": [
+    "Telling someone to move on dismisses their grief.",
+    "Changing the subject closes the conversation.",
+    "Asking someone to stop talking blocks expression."
+   ],
+   "key_point": "Grief: listen, explore coping and sleep.",
+   "id": "nclex-0484"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "psychosis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with schizophrenia is withdrawn and not eating. Which action is best first?",
+   "options": [
+    "Approach quietly, offer small amounts and build trust",
+    "Insist on a full meal in the dining room",
+    "Restrict fluids until the patient eats",
+    "Discuss the behaviour in front of other patients"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Quiet approach with small offers and trust building supports nutrition without increasing distress.",
+   "explanations_wrong": [
+    "Insisting increases anxiety and refusal.",
+    "Fluid restriction is unsafe and punitive.",
+    "Discussing the patient in front of others is humiliating."
+   ],
+   "key_point": "Withdrawn patient: quiet approach, small offers.",
+   "id": "nclex-0485"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with anxiety has hyperventilated and reports tingling in the hands. What should the nurse do first?",
+   "options": [
+    "Calmly coach slow breathing and stay with the patient",
+    "Give oxygen at high flow",
+    "Leave the patient alone to settle",
+    "Tell the patient to breathe faster"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Slow breathing corrects the hypocarbia causing tingling, and a calm presence reduces fear.",
+   "explanations_wrong": [
+    "High-flow oxygen does not correct hyperventilation.",
+    "Leaving a hyperventilating patient alone increases fear.",
+    "Faster breathing worsens the symptoms."
+   ],
+   "key_point": "Hyperventilation: coach slow breathing.",
+   "id": "nclex-0486"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "substance_use",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient is admitted with opioid intoxication and a respiratory rate of 7/min. What should the nurse do first?",
+   "options": [
+    "Support ventilation and give the prescribed naloxone",
+    "Give another opioid dose",
+    "Leave the patient to sleep it off",
+    "Encourage the patient to walk"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Opioid-induced respiratory depression needs ventilatory support and naloxone.",
+   "explanations_wrong": [
+    "More opioid deepens the depression.",
+    "Leaving the patient risks respiratory arrest.",
+    "Walking is unsafe and does not reverse the depression."
+   ],
+   "key_point": "Opioid overdose: support breathing, naloxone.",
+   "id": "nclex-0487"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "therapeutic_communication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient says he feels like a burden to his family. What is the best response?",
+   "options": [
+    "Tell me more about what makes you feel that way",
+    "You should not feel like that",
+    "Your family loves you so it is not true",
+    "Let us talk about something else"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An open invitation explores the feeling and may reveal risk of self-harm.",
+   "explanations_wrong": [
+    "Dismissing the feeling closes the conversation.",
+    "Reassurance contradicts the patient's experience.",
+    "Changing the subject avoids assessment."
+   ],
+   "key_point": "Feeling a burden: explore it directly.",
+   "id": "nclex-0488"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "nutrition",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is starting a clear liquid diet after surgery. Which item is appropriate?",
+   "options": [
+    "Clear broth",
+    "Milk",
+    "Ice cream",
+    "Wholegrain toast"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Clear liquids are transparent and leave little residue, such as broth and clear juice.",
+   "explanations_wrong": [
+    "Milk is opaque and is not part of a clear liquid diet.",
+    "Ice cream is not a clear liquid.",
+    "Wholegrain toast is solid food and not allowed on clear liquids."
+   ],
+   "key_point": "Clear liquids: broth, clear juice, water.",
+   "id": "nclex-0489"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "positioning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which position is unsafe for a patient with severe acid reflux during tube feeding?",
+   "options": [
+    "Flat supine",
+    "Head of bed raised 30 to 45 degrees",
+    "Sitting upright in a chair",
+    "Left lateral with the head raised"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Flat positioning during tube feeding increases aspiration risk from reflux.",
+   "explanations_wrong": [
+    "A raised head of bed reduces reflux.",
+    "Feeding in an upright position is safe and reduces aspiration.",
+    "Left lateral with the head raised is acceptable."
+   ],
+   "key_point": "Tube feeding: never flat.",
+   "id": "nclex-0490"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "skin_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which patient is at highest risk of a moisture-associated skin injury?",
+   "options": [
+    "A patient with diarrhoea and urinary incontinence who is immobile",
+    "A patient who is mobile and continent",
+    "A patient with a dry surgical wound",
+    "A patient using a walking frame"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Continence problems with immobility keep skin exposed to moisture and friction.",
+   "explanations_wrong": [
+    "Mobility and continence protect the skin.",
+    "A dry wound does not cause moisture injury.",
+    "Using a frame indicates mobility."
+   ],
+   "key_point": "Moisture injury: incontinence plus immobility.",
+   "id": "nclex-0491"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "oral_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How often should mouth care be given to a patient who is nil by mouth?",
+   "options": [
+    "At least every two to four hours",
+    "Once a day",
+    "Only when the patient asks",
+    "Twice a week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Frequent mouth care prevents dryness, infection and discomfort when a patient is not eating.",
+   "explanations_wrong": [
+    "Once a day is far too infrequent.",
+    "Waiting for a request leaves the mouth uncomfortable.",
+    "Twice-weekly mouth care is far too infrequent for a patient who is nil by mouth."
+   ],
+   "key_point": "Nil by mouth: mouth care every two to four hours.",
+   "id": "nclex-0492"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "comfort",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which action best relieves a patient's thirst while on a fluid restriction?",
+   "options": [
+    "Offer ice chips counted in the intake and frequent mouth care",
+    "Give a large glass of water",
+    "Suction the mouth",
+    "Increase the intravenous rate"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Ice chips counted within the allowance with mouth care relieve thirst safely.",
+   "explanations_wrong": [
+    "A large drink breaks the restriction.",
+    "Suctioning does not relieve thirst.",
+    "Increasing the infusion rate needs an order."
+   ],
+   "key_point": "Thirst on restriction: counted ice chips, mouth care.",
+   "id": "nclex-0493"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "pregnancy",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice is correct for a woman planning a pregnancy who takes folic acid?",
+   "options": [
+    "Start it before conception and continue through the first trimester",
+    "Start it at twenty weeks",
+    "Stop it once pregnant",
+    "Take it only with iron tablets"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Neural tube closure happens early, so folic acid starts before conception and continues early in pregnancy.",
+   "explanations_wrong": [
+    "Starting folic acid at twenty weeks is far too late for neural tube closure.",
+    "Stopping in pregnancy removes the protection.",
+    "It is taken on its own schedule, not only with iron."
+   ],
+   "key_point": "Folic acid: before conception, through the first trimester.",
+   "id": "nclex-0494"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "screening",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which patient should be screened for depression in primary care?",
+   "options": [
+    "An adult with fatigue and loss of interest for several weeks",
+    "An adult attending for a sprain",
+    "A child with a cough",
+    "An adult requesting a travel vaccine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Persistent fatigue with loss of interest warrants depression screening.",
+   "explanations_wrong": [
+    "A sprain does not indicate screening need.",
+    "A cough in a child is not a depression presentation.",
+    "A travel vaccine request does not indicate screening."
+   ],
+   "key_point": "Fatigue plus anhedonia: screen for depression.",
+   "id": "nclex-0495"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "nutrition",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice best supports a healthy diet in an older adult living alone?",
+   "options": [
+    "Plan simple meals with protein at each meal and keep hydrated",
+    "Skip meals to save money",
+    "Rely only on tea and toast",
+    "Avoid all protein to protect the kidneys"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Protein at each meal with hydration maintains muscle and prevents malnutrition.",
+   "explanations_wrong": [
+    "Skipping meals causes malnutrition.",
+    "Tea and toast alone lacks protein and vitamins.",
+    "Protein restriction without a clinical reason causes muscle loss."
+   ],
+   "key_point": "Older adults: protein each meal, keep drinking.",
+   "id": "nclex-0496"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "activity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice helps a patient with osteoporosis reduce fracture risk at home?",
+   "options": [
+    "Remove trip hazards, use good lighting and do weight-bearing exercise",
+    "Rest in bed to avoid falls",
+    "Avoid all exercise to protect bones",
+    "Wax the floors regularly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fall prevention at home with weight-bearing exercise reduces fracture risk.",
+   "explanations_wrong": [
+    "Bed rest accelerates bone loss.",
+    "Avoiding exercise weakens bone and muscle.",
+    "Waxed floors increase slipping."
+   ],
+   "key_point": "Osteoporosis: prevent falls, keep weight bearing.",
+   "id": "nclex-0497"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "hypertension",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's home blood pressure readings are consistently 150/95 mmHg. What should the nurse advise?",
+   "options": [
+    "Book a review for assessment and possible treatment",
+    "Stop measuring because the readings are consistent",
+    "Change the medicine without advice",
+    "Reduce salt only and ignore the readings"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Persistently raised readings need clinical review for diagnosis and treatment.",
+   "explanations_wrong": [
+    "Consistent readings are exactly why review is needed.",
+    "Nurses and patients do not change treatment independently.",
+    "Diet helps but does not replace assessment."
+   ],
+   "key_point": "Consistently raised: get reviewed.",
+   "id": "nclex-0498"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "sexual_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice about condom use is correct?",
+   "options": [
+    "Use a condom consistently and correctly to reduce infection and pregnancy risk",
+    "Use two condoms at once for extra protection",
+    "Use oil-based lubricant with latex condoms",
+    "Condoms are only needed for one partner"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Consistent correct use reduces both infection and pregnancy risk.",
+   "explanations_wrong": [
+    "Two condoms increase friction and breakage.",
+    "Oil-based lubricant damages latex.",
+    "Condoms are needed with any partner."
+   ],
+   "key_point": "Condoms: correct use every time.",
+   "id": "nclex-0499"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "immunisation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which group should receive the annual influenza vaccine?",
+   "options": [
+    "Adults aged 65 and over and those with chronic conditions",
+    "Only children under five",
+    "Only people who work in offices",
+    "Only people who have never had flu"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Older adults and people with chronic disease carry the highest risk of complications.",
+   "explanations_wrong": [
+    "Children under five are a group, but not the only one.",
+    "Office workers are not the priority group.",
+    "Having had flu before does not remove the need."
+   ],
+   "key_point": "Influenza: older adults and chronic disease.",
+   "id": "nclex-0500"
+  }
+ ]
+}
