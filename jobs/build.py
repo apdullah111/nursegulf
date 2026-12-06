@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
 import re,json,datetime,urllib.request,urllib.parse,sys,html
+from concurrent.futures import ThreadPoolExecutor
 
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
 TODAY=datetime.date.today()
@@ -26,63 +27,75 @@ def parse_uk(txt):
 def strip(t): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))).strip()
 
 # ---------------- NHS Jobs (UK) ----------------
-def nhs(limit=120):
-    out=[];seen=set()
-    for page in range(1,16):
-        x=get(f'https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse&page={page}&language=en')
-        cards=re.findall(r'data-test="search-result-job-title"[^>]*>\s*([^<]{2,200}?)\s*</a>.*?href="(/candidate/jobadvert/[^"?]+)',x,re.S)
-        if not cards:
-            cards=[(t,u) for u,t in re.findall(r'href="(/candidate/jobadvert/[^"?]+)[^"]*"[^>]*data-test="search-result-job-title"[^>]*>\s*([^<]{2,200})',x)]
+def nhs(limit=900):
+    cards=[]; seen=set()
+    for page in range(1,700):
+        try: x=get(f'https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse&page={page}&language=en')
+        except Exception: break
         blocks=re.split(r'<li class="nhsuk-list-panel search-result',x)[1:]
+        if not blocks: break
+        new=0
         for b in blocks:
             u=re.search(r'href="(/candidate/jobadvert/[^"?]+)',b)
             t=re.search(r'data-test="search-result-job-title"[^>]*>\s*([^<]+)',b)
             if not u or not t: continue
             if u.group(1) in seen: continue
-            seen.add(u.group(1))
+            seen.add(u.group(1)); new+=1
             loc=re.search(r'data-test="search-result-location">\s*<h3[^>]*>\s*([^<]+)\s*<div class="location-font-size">\s*([^<]+)',b,re.S)
             emp=strip(loc.group(1)) if loc else ''
             city=strip(loc.group(2)).split(',')[0].strip() if loc else ''
             city=re.sub(r'\s+[A-Z]{1,2}\d.*$','',city).strip()
-            url='https://www.jobs.nhs.uk'+u.group(1)
-            title=strip(t.group(1))
-            try:
-                p=get(url,timeout=30)
-                pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
-                posted=parse_uk(pm.group(1)) if pm else None
-            except Exception:
-                posted=None
-            if not posted or posted<CUT: continue
-            out.append(dict(title=title,employer=emp,city=city,url=url,posted=d(posted),source='NHS Jobs',sector='hospital',country='GB'))
-            if len(out)>=limit: return out
-        if len(out)>=limit: break
+            cards.append(dict(title=strip(t.group(1)),employer=emp,city=city,
+                url='https://www.jobs.nhs.uk'+u.group(1),source='NHS Jobs',sector='hospital',country='GB'))
+        if new==0: break
+    def det(c):
+        try:
+            p=get(c['url'],timeout=25)
+            pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
+            c['posted']=d(parse_uk(pm.group(1))) if pm else None
+        except Exception: c['posted']=None
+        return c
+    out=[]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for c in ex.map(det,cards):
+            if c['posted'] and datetime.date.fromisoformat(c['posted'])>=CUT:
+                out.append(c)
+                if len(out)>=limit: break
+    print('nhs cards',len(cards),file=sys.stderr)
     return out
 
 # ---------------- HSE (IE) ----------------
-def hse(limit=150):
-    out=[];seen=set()
-    for page in range(0,17):
-        x=get(f'https://about.hse.ie/jobs/job-search/?page={page}')
+def hse(limit=900):
+    links=[]; seen=set()
+    for page in range(0,80):
+        try: x=get(f'https://about.hse.ie/jobs/job-search/?page={page}')
+        except Exception: break
+        new=0
         for u,t in re.findall(r'href="(/jobs/job-search/[^"]+)"[^>]*>\s*([^<]{3,160})',x):
             t=strip(t)
             if not NURSE.search(t) or u in seen: continue
-            seen.add(u)
-            url='https://about.hse.ie'+u
-            try:
-                p=get(url,timeout=30)
-                pm=re.search(r'Date posted:\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
-                posted=parse_uk(pm.group(1)) if pm else None
-            except Exception:
-                posted=None
-            if not posted or posted<CUT: continue
-            emp='Health Service Executive'
-            city=''
-            out.append(dict(title=t,employer=emp,city=city,url=url,posted=d(posted),source='HSE',sector='hospital',country='IE'))
-            if len(out)>=limit: return out
+            seen.add(u); new+=1
+            links.append(dict(title=t,employer='Health Service Executive',city='',
+                url='https://about.hse.ie'+u,source='HSE',sector='hospital',country='IE'))
+        if new==0: break
+    def det(c):
+        try:
+            p=get(c['url'],timeout=25)
+            pm=re.search(r'Date posted:\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
+            c['posted']=d(parse_uk(pm.group(1))) if pm else None
+        except Exception: c['posted']=None
+        return c
+    out=[]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for c in ex.map(det,links):
+            if c['posted'] and datetime.date.fromisoformat(c['posted'])>=CUT:
+                out.append(c)
+                if len(out)>=limit: break
+    print('hse links',len(links),file=sys.stderr)
     return out
 
 # ---------------- Job Bank (CA) ----------------
-def jobbank(limit=150):
+def jobbank(limit=5000):
     u='https://www.jobbank.gc.ca/jobsearch/feed/jobSearchRSSfeed?fn21=31301&fn21=31302&fn21=32101&fn21=33102&term=nurse&sort=D&rows=100'
     x=get(u)
     out=[]
@@ -110,9 +123,9 @@ def jobbank(limit=150):
     return out
 
 # ---------------- MyCareersFuture (SG) ----------------
-def mcf(limit=150):
+def mcf(limit=5000):
     out=[]
-    for page in range(0,6):
+    for page in range(0,80):
         j=json.loads(get(f'https://api.mycareersfuture.gov.sg/v2/jobs?search=nurse&limit=100&page={page}'))
         rs=j.get('results',[])
         if not rs: break
@@ -137,7 +150,7 @@ def mcf(limit=150):
 
 
 # ---------------- Oracle Recruiting Cloud (generic) ----------------
-def orc(host,site,country,employer,limit=150):
+def orc(host,site,country,employer,limit=5000):
     out=[]
     f=f'findReqs;siteNumber={site},keyword=nurse,limit=200'
     u=f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder='+urllib.parse.quote(f)
@@ -166,9 +179,9 @@ def sidra(): return orc('fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com','CX_7001','
 
 
 # ---------------- Michigan Medicine (US) ----------------
-def umich(limit=150):
+def umich(limit=5000):
     out=[]
-    for page in range(0,10):
+    for page in range(0,60):
         u=f'https://careers.umich.edu/search-jobs?keyword=nurse&page={page}'
         try: x=get(u)
         except Exception: break
@@ -228,14 +241,7 @@ NOTES={'SA':'No fetchable official feed yet: MOH AllJobs renders empty, KFSHRC i
  'CH':'No reachable Swiss health vacancy feed yet; EURES would cover it once cracked.',
  'EG':'Egypt MOH site did not resolve; no reachable official nursing feed found yet.'}
 
-def main():
-    rows=[]
-    for fn in (nhs,hse,jobbank,mcf,nmc,aster,sidra,umich):
-        try:
-            r=fn(); print(fn.__name__,len(r),file=sys.stderr); rows+=r
-        except Exception as e:
-            print(fn.__name__,'FAILED',e,file=sys.stderr)
-    # dedupe
+def emit(rows):
     seen=set(); ded=[]
     for r in rows:
         k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip())
@@ -245,16 +251,41 @@ def main():
     for code,name,ar in COUNTRIES:
         js=[r for r in ded if r['country']==code]
         js.sort(key=lambda r:r['posted'] or '',reverse=True)
-        for i,r in enumerate(js):
+        for r in js:
             r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{abs(hash(r['url']))%1000000}"
-        js=js[:150]
         c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r[k] for k in ('id','title','employer','city','country','url','posted','source','sector')} for r in js]}
         if not js and code in NOTES: c['note']=NOTES[code]
         countries.append(c)
     doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
+    open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
+    print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),file=sys.stderr)
     return doc
 
+import os,time
+CACHE='/downloads/nursegulf/cache'
+def main():
+    os.makedirs(CACHE,exist_ok=True)
+    only=sys.argv[1:] 
+    rows=[]
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,hse,nhs):
+        if only and fn.__name__ not in only: 
+            pass
+        cf=os.path.join(CACHE,fn.__name__+'.json')
+        data=None
+        if os.path.exists(cf) and not os.environ.get('FORCE'):
+            age=time.time()-os.path.getmtime(cf)
+            if age<14400:
+                try: data=json.load(open(cf))
+                except Exception: data=None
+        if data is None:
+            if only and fn.__name__ not in only: continue
+            try:
+                data=fn(); json.dump(data,open(cf,'w'))
+                print(fn.__name__,len(data),file=sys.stderr)
+            except Exception as e:
+                print(fn.__name__,'FAILED',e,file=sys.stderr); continue
+        rows+=data; emit(rows)
+    return emit(rows)
+
 if __name__=='__main__':
-    doc=main()
-    open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
-    print(json.dumps([{ 'code':c['code'],'count':c['count']} for c in doc['countries']]))
+    main()
