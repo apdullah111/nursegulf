@@ -278,6 +278,17 @@ def mountsinai(limit=150):
 
 
 # ---------------- KFSHRC (SA) : browser-collected, refreshed by the daily browser step ----------------
+def egypt(limit=5000):
+    import os
+    f='/downloads/nursegulf/egypt.json'
+    if not os.path.exists(f): return []
+    out=[]
+    for r in json.load(open(f)):
+        out.append(dict(title=r['title'],employer=r['employer'],city=r['city'],url=r['url'],
+            posted=r.get('posted'),deadline=r.get('deadline'),source=r.get('source','Wuzzuf'),
+            sector=r.get('sector','healthcare'),country='EG'))
+    return out[:limit]
+
 def kfshrc(limit=5000):
     import os,time
     f='/downloads/nursegulf/kfshrc.json'
@@ -340,7 +351,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,lifepoint,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,lifepoint,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,egypt,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')

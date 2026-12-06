@@ -34,3 +34,10 @@ kfshrc.json into jobs/, commit, push with the nursegulf-jobs-bot deploy key.
 
 ## 4. Report
 Only when something breaks, a source dies, or a country drops from jobs to zero.
+
+## Egypt (browser step, after KFSHRC)
+Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py; they persist until the file is rewritten.
+- Wuzzuf: https://wuzzuf.net/a/Nursing-Jobs-in-Egypt (the filtered nursing category; the general search returns unrelated rows). Read a[href*="/jobs/p/"].
+- Forasna: https://forasna.com/a/<nursing category slug> and https://forasna.com/<jobs slug>?query=تمريض , ?query=ممرض . Read a[href*="/job/p/"].
+- Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
+- Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
