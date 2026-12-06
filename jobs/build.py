@@ -236,7 +236,7 @@ def kfshrc(limit=5000):
     out=[]
     for r in json.load(open(f)):
         out.append(dict(title=r['title'],employer=r['employer'],city=r['city'],url=r['url'],
-            posted=None,source='KFSHRC',sector='hospital',country='SA'))
+            posted=None,deadline=r.get('deadline'),source='KFSHRC',sector='hospital',country='SA'))
     return out
 
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
@@ -250,6 +250,7 @@ NOTES={'SA':'KFSHRC nursing postings listed (its page shows an apply-by date, no
  'OM':'Oman MOH publishes announcements, not a vacancy feed; private groups not reachable.',
  'BH':'Bahrain MOH careers page lists no vacancies in HTML; hospital groups not reachable.',
  'AU':'NSW is behind Cloudflare; Queensland SmartJobs returns no job links in HTML.',
+ 'IE':'HSE no longer exposes its job list server-side: the board renders one page with no pagination and no JSON API, so only the postings visible there are counted. A low number here reflects the source, not a lack of Irish nursing jobs.',
  'US':'USAJOBS requires an API key; VA posts through USAJOBS.',
  'DE':'Bundesagentur Jobboerse API returns 403 from our network.',
  'CH':'No reachable Swiss health vacancy feed yet; EURES would cover it once cracked.',
@@ -267,7 +268,7 @@ def emit(rows):
         js.sort(key=lambda r:r['posted'] or '',reverse=True)
         for r in js:
             r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{abs(hash(r['url']))%1000000}"
-        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r[k] for k in ('id','title','employer','city','country','url','posted','source','sector')} for r in js]}
+        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector')} for r in js]}
         if not js and code in NOTES: c['note']=NOTES[code]
         countries.append(c)
     doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
