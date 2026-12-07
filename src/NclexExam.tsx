@@ -92,6 +92,13 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
   const [answers, setAnswers] = useState<Record<string, Answer>>(initial.answers || {});
   const [noAnswer, setNoAnswer] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
+  // Escape opens the way out, the one key the general shell binds. Answering and Next are native
+  // buttons, so Tab and Enter already work here; this was the only key with no equivalent.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setLeaveOpen(true); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [calcOpen, setCalcOpen] = useState(false);
   const [tab, setTab] = useState(0);
   // the calculator in the real client is a plain four-function one; it has to actually work

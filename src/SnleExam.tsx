@@ -113,6 +113,13 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const [prefs, setPrefs] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [dialog, setDialog] = useState<null | 'sec1' | 'sec2' | 'test1' | 'test2' | 'exit'>(null);
+  // Escape opens the way out, the one key the general shell binds. Options and the Next control are
+  // native buttons, so Tab and Enter already work; this was the only key with no equivalent.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDialog('exit'); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // the browser back gesture asks the same question instead of dropping him somewhere else
   useEffect(() => {
