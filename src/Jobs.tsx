@@ -6,6 +6,7 @@ import {
   Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, loadJobs,
   totalJobs,
 } from './jobs';
+import { Empty } from './Empty';
 
 const STALE_HOURS = 36;
 
@@ -82,15 +83,16 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
       </div>
 
       {country.jobs.length === 0 ? (
-        <div className="card pad jobs-empty">
-          <div className="jobs-empty-ic"><IconBriefcase size={22} stroke={1.7} /></div>
-          <div>
-            <h3>Nothing open in {country.name} today</h3>
-            {withJobsCount > 0 && (
-              <button className="btn s jobs-empty-btn" onClick={onShowWithJobs}>Show countries with jobs</button>
-            )}
-          </div>
-        </div>
+        <Empty
+          kind="place"
+          title={`Nothing open in ${country.name} today`}
+          body={`No board the feed reads has a nursing vacancy in ${country.name} right now. That is the current state of the feed, not a filter hiding anything.`}
+          actions={
+            withJobsCount > 0
+              ? <button className="btn s" onClick={onShowWithJobs}>Show countries with jobs</button>
+              : undefined
+          }
+        />
       ) : (
         <>
           <div className="jobs-filters">
@@ -127,13 +129,14 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
           </p>
 
           {shown.length === 0 ? (
-            <div className="card pad jobs-empty">
-              <div className="jobs-empty-ic"><IconSearch size={22} stroke={1.7} /></div>
-              <div>
-                <h3>No vacancy here matches that filter</h3>
-                <button className="btn s jobs-empty-btn" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>
-              </div>
-            </div>
+            <Empty
+              inline
+              level={3}
+              kind="match"
+              title="No vacancy here matches that filter"
+              body={`${country.name} has ${country.jobs.length} open ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}; the filter is hiding all of them.`}
+              actions={<button className="btn s" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>}
+            />
           ) : (
             <div className="job-list">{shown.map((j) => <JobRow key={j.id} job={j} />)}</div>
           )}
@@ -179,13 +182,24 @@ export function Jobs() {
   const age = feed ? feedAgeHours(feed.generatedAt) : null;
 
   if (state.kind === 'loading') {
+    /* The skeleton is the shape of what is coming: the same grid, the same
+       tile height, the same count line above it. When the file lands the page
+       does not move. */
     return (
       <>
-        <h1 style={{ marginBottom: 8 }}>Jobs</h1>
-        <p className="sub">Nursing vacancies by country, from the boards the feed reads. Loading today's file…</p>
-        <div className="card pad jobs-skel">
-          <span className="jobs-spin" /> Reading jobs/index.json
+        <div className="ui-head">
+          <h1 className="ui-title">Jobs</h1>
+          <p className="ui-lede">Nursing vacancies by country, from the boards the feed reads.</p>
         </div>
+        <div className="ui-grid" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="ui-skel-card" style={{ minHeight: 64 }}>
+              <span className="ui-skel ui-skel-line ui-skel-line--title" />
+              <span className="ui-skel ui-skel-line ui-skel-line--short" />
+            </div>
+          ))}
+        </div>
+        <p className="ui-note" role="status">Reading today&rsquo;s file.</p>
       </>
     );
   }
@@ -194,14 +208,19 @@ export function Jobs() {
     const missing = state.kind === 'missing';
     return (
       <>
-        <h1 style={{ marginBottom: 8 }}>Jobs</h1>
-        <div className="card pad jobs-fail">
-          <div className="jobs-fail-ic"><IconAlertTriangle size={22} stroke={1.8} /></div>
-          <div>
-            <h3>{missing ? 'The jobs feed is not there' : 'The jobs feed could not be read'}</h3>
-            <button className="btn s jobs-empty-btn" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>
-          </div>
+        <div className="ui-head">
+          <h1 className="ui-title">Jobs</h1>
         </div>
+        <Empty
+          kind="down"
+          title={missing ? 'The jobs list is not published yet' : 'The jobs list could not be read'}
+          body={
+            missing
+              ? 'The file the site reads for vacancies has not been published. Nothing is missing from the page that should be here; there is nothing to list today.'
+              : 'The file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
+          }
+          actions={<button className="btn s" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>}
+        />
       </>
     );
   }
@@ -224,8 +243,10 @@ export function Jobs() {
 
   return (
     <>
-      <h1 style={{ marginBottom: 8 }}>Jobs</h1>
-      <p className="sub">Nursing vacancies in every country the feed covers.</p>
+      <div className="ui-head">
+        <h1 className="ui-title">Jobs</h1>
+        <p className="ui-lede">Nursing vacancies in every country the feed covers.</p>
+      </div>
 
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the feed'}</span>
@@ -295,23 +316,23 @@ export function Jobs() {
       )}
 
       {shownWith.length === 0 && (onlyWithJobs || needle) && (
-        <div className="card pad jobs-empty">
-          <div className="jobs-empty-ic"><IconSearch size={22} stroke={1.7} /></div>
-          <div>
-            <h3>No country matches</h3>
-            <button className="btn s jobs-empty-btn" onClick={() => { setQ(''); setOnlyWithJobs(false); }}>Show every country</button>
-          </div>
-        </div>
+        <Empty
+          inline
+          level={3}
+          kind="match"
+          title="No country matches"
+          body={`The feed covers ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}; the search and the listings filter are hiding all of them.`}
+          actions={<button className="btn s" onClick={() => { setQ(''); setOnlyWithJobs(false); }}>Show every country</button>}
+        />
       )}
 
       {countries.length === 0 && (
-        <div className="card pad jobs-empty">
-          <div className="jobs-empty-ic"><IconAlertTriangle size={22} stroke={1.7} /></div>
-          <div>
-            <h3>The feed has no countries</h3>
-            <button className="btn s jobs-empty-btn" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>
-          </div>
-        </div>
+        <Empty
+          kind="list"
+          title="The feed has no countries in it"
+          body="The file loaded and it carries no countries, which is a fault in the feed rather than an empty section. Retrying is worth one attempt."
+          actions={<button className="btn s" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>}
+        />
       )}
 
     </>

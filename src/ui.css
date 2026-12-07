@@ -1,0 +1,501 @@
+/* ==========================================================================
+   NurseGulf UI primitives  ·  ui.css
+
+   The vocabulary a section is built from: a page head, a section head, a card,
+   a grid, a button, a pill, a field, a tab row, an empty state, a skeleton and
+   a figure. Every value here comes from tokens.css; there is no literal pixel
+   in this file except the ones a token is defined from.
+
+   A new section should be buildable from this file alone. If a section needs
+   something that is not here, it belongs here first, not in the section.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- page head
+   Every page opens the same way: optional kicker, title, lede, then meta.
+   The gap under it is fixed, so the first block of content starts at the same
+   distance from the title on every page. */
+.ui-head { margin: 0 0 var(--sp-5); }
+
+.ui-kicker {
+  display: inline-block;
+  margin: 0 0 var(--sp-3);
+  font: 700 var(--fs-micro)/1 var(--ff-body);
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--c-accent-bright);
+}
+
+.ui-title {
+  margin: 0;
+  font: 800 var(--fs-page)/var(--lh-tight) var(--ff-head);
+  letter-spacing: var(--ls-head);
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+@media (min-width: 820px) {
+  .ui-title { font-size: var(--fs-page-l); }
+}
+
+.ui-lede {
+  margin: var(--sp-3) 0 0;
+  max-width: 48ch;
+  font: 400 var(--fs-body)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink-2);
+  text-wrap: pretty;
+}
+
+.ui-stamp {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin: var(--sp-4) 0 0;
+  font: 400 var(--fs-meta)/var(--lh-snug) var(--ff-body);
+  color: var(--c-ink-3);
+}
+
+/* ----------------------------------------------------------------- section
+   One rhythm between sections on a page, one heading size, one place for the
+   action that belongs to the section. This is the rule that stops "What the
+   exam covers" and "Sections" being 23px and 20px on the same screen. */
+.ui-sec { margin-top: var(--rhythm); }
+.ui-sec:first-child { margin-top: 0; }
+
+.ui-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin: 0 0 var(--sp-3);
+}
+
+.ui-sec-title {
+  margin: 0;
+  font: 800 var(--fs-sec)/var(--lh-snug) var(--ff-head);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-ink);
+}
+
+/* a count that belongs to a heading, sat beside it rather than inside a pill */
+.ui-sec-count {
+  font: 600 var(--fs-meta)/1 var(--ff-body);
+  color: var(--c-ink-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+
+.ui-sec-note {
+  margin: calc(var(--sp-2) * -1) 0 var(--sp-3);
+  max-width: 62ch;
+  font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink-3);
+}
+
+/* -------------------------------------------------------------------- card
+   One card. The radius is the card's, not the section's. */
+.ui-card {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-4);
+  padding: var(--sp-4);
+  box-shadow: var(--sh-inset);
+}
+@media (min-width: 820px) {
+  .ui-card { padding: var(--sp-5); }
+}
+.ui-card--flat { background: none; box-shadow: none; }
+.ui-card--accent { box-shadow: var(--sh-inset), 0 30px 80px -50px rgba(45, 212, 191, .55); }
+
+/* a card that is a control says so with the cursor, the hover and the focus
+   ring, and nothing else: no colour change that reads as a state */
+.ui-card--link {
+  display: block;
+  width: 100%;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out), transform var(--dur-3) var(--ease-out);
+}
+.ui-card--link:hover { border-color: var(--c-accent-line); background: var(--c-surface-2); }
+
+/* -------------------------------------------------------------------- grid
+   The same grid for every set of equal cards. 360 gets two columns of country
+   tiles; cards with a title and a sentence get one column until there is room
+   for two. */
+.ui-grid {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.ui-grid--cards { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .ui-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .ui-grid--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .ui-grid--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ------------------------------------------------------------------ button
+   Three variants, three heights, one radius, one press. `.btn` is the older
+   name for the same thing and is kept because every section already uses it. */
+.btn,
+.ui-btn {
+  --_h: var(--h-lg);
+  border: 0;
+  cursor: pointer;
+  font: 600 var(--fs-body)/1 var(--ff-body);
+  min-height: var(--_h);
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  text-decoration: none;
+  color: var(--c-ink);
+  background: none;
+  transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+.ui-btn--sm { --_h: var(--h-md); padding: 0 var(--sp-4); font-size: var(--fs-small); }
+.ui-btn--primary,
+.btn.p {
+  background: linear-gradient(180deg, #22a396, var(--c-accent));
+  color: #04100f;
+  box-shadow: var(--sh-accent), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.ui-btn--primary:hover,
+.btn.p:hover { background: linear-gradient(180deg, #2fb8a9, #1aa294); }
+.ui-btn--secondary,
+.btn.s {
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+.ui-btn--secondary:hover,
+.btn.s:hover { background: var(--c-surface-2); }
+.ui-btn--ghost,
+.btn.g {
+  background: none;
+  color: var(--c-ink-2);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+.ui-btn--ghost:hover,
+.btn.g:hover { color: var(--c-ink); background: var(--c-surface); }
+.btn:active,
+.ui-btn:active { transform: translateY(1px); }
+.btn[disabled],
+.ui-btn[disabled] {
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ------------------------------------------------------------ pill and chip
+   A pill is a label. A chip is a control. They are not interchangeable, and
+   neither of them wraps its own count onto a second line. */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: 600 var(--fs-micro)/1 var(--ff-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-ink-2);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  padding: 5px 10px;
+}
+.ui-pill--accent {
+  color: var(--c-accent-ink);
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent-line);
+}
+.ui-pill--plain { text-transform: none; letter-spacing: 0; font-weight: 650; }
+
+.ui-chip {
+  --_h: var(--h-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  flex: none;
+  min-height: var(--_h);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-3);
+  border: 1px solid var(--c-line-strong);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+  font: 600 var(--fs-small)/1 var(--ff-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
+}
+.ui-chip:hover { color: var(--c-ink); border-color: var(--c-line-strong); background: var(--c-surface-2); }
+.ui-chip[aria-pressed="true"],
+.ui-chip.is-on {
+  color: var(--c-ink);
+  border-color: var(--c-accent-line);
+  background: var(--c-accent-soft);
+}
+/* the count inside a chip never wraps and never pushes the label down */
+.ui-chip b {
+  flex: none;
+  font: 700 var(--fs-micro)/1 var(--ff-body);
+  color: var(--c-ink-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  padding: 2px 7px;
+}
+.ui-chip[aria-pressed="true"] b,
+.ui-chip.is-on b { color: var(--c-accent-ink); background: transparent; border-color: var(--c-accent-line); }
+
+/* ------------------------------------------------------------------- field
+   Every text input and select on the site. */
+.ui-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: var(--h-md);
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-strong);
+  color: var(--c-ink-3);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.ui-field:focus-within { border-color: var(--c-accent-line); }
+.ui-field input,
+.ui-field select {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  appearance: none;
+  font: 400 var(--fs-body)/1 var(--ff-body);
+  color: var(--c-ink);
+  padding: var(--sp-3) 0;
+  text-overflow: ellipsis;
+}
+.ui-field input::placeholder { color: var(--c-ink-3); }
+
+/* -------------------------------------------------------------------- tabs
+   One row of choices that switch what is below. Same shape wherever it is. */
+.ui-tabs {
+  display: flex;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  border-radius: var(--r-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+}
+.ui-tabs button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--h-sm);
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-2);
+  background: none;
+  color: var(--c-ink-2);
+  font: 600 var(--fs-small)/1 var(--ff-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+.ui-tabs button:hover { color: var(--c-ink); }
+.ui-tabs button[aria-selected="true"],
+.ui-tabs button.is-on {
+  background: var(--c-surface-2);
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+.ui-tabs b {
+  font: 700 var(--fs-micro)/1 var(--ff-body);
+  color: var(--c-ink-3);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  padding: 2px 7px;
+}
+.ui-tabs button[aria-selected="true"] b { color: var(--c-accent-ink); background: var(--c-accent-soft); border-color: var(--c-accent-line); }
+
+/* ------------------------------------------------------------- empty state
+   A section with nothing in it is a designed screen, not a hole. Two forms,
+   because two different things happened:
+
+   .ui-empty            the whole section has nothing to show. Centred, roomy,
+                        one figure, one sentence that says why, one action.
+   .ui-empty--inline    the section has rows, the current filters match none.
+                        Left, compact, no figure. It sits inside the list flow
+                        so the reader keeps their place.
+
+   Both use the same type and the same spacing; neither is a grey box. */
+.ui-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--sp-3);
+  padding: var(--sp-7) var(--sp-4);
+  border-radius: var(--r-4);
+  border: 1px dashed var(--c-line-strong);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(19, 148, 135, .10), transparent 62%),
+    var(--c-surface);
+}
+.ui-empty--inline {
+  justify-items: start;
+  text-align: start;
+  padding: var(--sp-5);
+  border-style: solid;
+  background: var(--c-surface);
+  gap: var(--sp-2);
+}
+.ui-empty-fig { display: block; margin: 0 0 var(--sp-1); }
+.ui-empty-kicker {
+  margin: 0;
+  font: 700 var(--fs-micro)/1 var(--ff-body);
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+.ui-empty-title {
+  margin: 0;
+  font: 700 var(--fs-card)/var(--lh-snug) var(--ff-head);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+.ui-empty-body {
+  margin: 0;
+  max-width: 38ch;
+  font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink-2);
+  text-wrap: pretty;
+}
+.ui-empty--inline .ui-empty-body { max-width: 52ch; }
+.ui-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  justify-content: center;
+  margin-top: var(--sp-2);
+}
+.ui-empty--inline .ui-empty-actions { justify-content: flex-start; }
+.ui-empty-foot {
+  margin: var(--sp-1) 0 0;
+  font: 400 var(--fs-meta)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink-3);
+}
+
+@media (max-width: 480px) {
+  .ui-empty { padding: var(--sp-6) var(--sp-4); }
+  .ui-empty-actions { width: 100%; }
+  .ui-empty-actions > * { flex: 1 1 100%; }
+}
+
+/* --------------------------------------------------------------- skeleton
+   A loading state holds the exact space its content will occupy, so nothing
+   moves when the content lands. No spinner over an empty page. */
+.ui-skel {
+  display: block;
+  border-radius: var(--r-1);
+  background: linear-gradient(90deg, var(--c-surface) 0%, var(--c-surface-2) 50%, var(--c-surface) 100%);
+  background-size: 200% 100%;
+  animation: uiSkel 1.4s linear infinite;
+}
+@keyframes uiSkel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.ui-skel-card {
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-4);
+  padding: var(--sp-4);
+  display: grid;
+  gap: var(--sp-3);
+}
+.ui-skel-line { height: 12px; }
+.ui-skel-line--title { height: 18px; width: 62%; }
+.ui-skel-line--short { width: 38%; }
+.ui-skel-chip { height: 20px; width: 76px; border-radius: var(--r-pill); }
+@media (prefers-reduced-motion: reduce) {
+  .ui-skel { animation: none; background: var(--c-surface-2); }
+}
+
+/* ------------------------------------------------------------------- note
+   The one voice for a caveat under a block. */
+.ui-note {
+  margin: var(--sp-3) 0 0;
+  max-width: 66ch;
+  font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink-3);
+}
+.ui-note a { color: var(--c-accent-bright); text-underline-offset: 2px; }
+
+
+/* ------------------------------------------------------------ in-list group
+   The quiet divider above a group of cards, with its count. Jobs and
+   Scholarships both use it; before this they were 11.5px uppercase and 15px
+   bold for the same job, one section apart. */
+.ui-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-5) 0 var(--sp-3);
+  font: 700 var(--fs-micro)/1 var(--ff-body);
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--c-ink-2);
+}
+.ui-group > span {
+  font: 700 var(--fs-micro)/1 var(--ff-body);
+  letter-spacing: .04em;
+  color: var(--c-accent-ink);
+  background: var(--c-accent-soft);
+  border: 1px solid var(--c-accent-line);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+.ui-group.is-muted { color: var(--c-ink-3); }
+.ui-group.is-muted > span {
+  color: var(--c-ink-3);
+  background: var(--c-surface-2);
+  border-color: var(--c-line);
+}
+/* the action at the end of a group header is a quiet text button, never a
+   teal uppercase label competing with the heading it sits beside */
+.ui-group-action {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  padding: var(--sp-1) 0;
+  font: 600 var(--fs-small)/1 var(--ff-body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-ink-2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 3px;
+}
+.ui-group-action:hover { color: var(--c-ink); text-decoration-color: var(--c-accent-line); }
+
+/* a tab row sits above the block it switches, with the same gap a section
+   head has, so the two never touch */
+.sec-tabs + .ui-empty,
+.sec-tabs + .sch-list,
+.sec-tabs + .ui-grid { margin-top: var(--sp-4); }

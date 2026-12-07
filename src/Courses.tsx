@@ -6,6 +6,7 @@ import {
   Course, DASH, EventItem, Loaded, byPrestige, cardIssuer, dateRange, feeChip, fmtDay, fmtStamp, issuerName, levelLabel,
   loadCourses, loadDiplomas, loadEvents, stated,
 } from './courses';
+import { Empty, feedEmptyCopy } from './Empty';
 
 type Part = 'courses' | 'events' | 'diplomas';
 
@@ -139,18 +140,6 @@ function EventDetail({ event, onBack }: { event: EventItem; onBack: () => void }
   );
 }
 
-/** one quiet state for a file that is not there yet, a file that broke, and a file with no rows */
-function Nothing({ onRetry }: { onRetry: () => void }) {
-  return (
-    <div className="card pad jobs-empty">
-      <div className="jobs-empty-ic"><IconCalendarEvent size={22} stroke={1.7} /></div>
-      <div>
-        <h3>Nothing listed here today</h3>
-        <button className="btn s jobs-empty-btn" onClick={onRetry}><IconRefresh size={16} stroke={2} />Try again</button>
-      </div>
-    </div>
-  );
-}
 
 function useFeed<T>(loader: () => Promise<Loaded<T>>) {
   const [state, setState] = useState<Loaded<T>>({ kind: 'ok', rows: [], generatedAt: null });
@@ -163,6 +152,12 @@ const TITLES: Record<Part, string> = {
   courses: 'Courses & certificates',
   diplomas: 'Professional diplomas',
   events: 'Events & conferences',
+};
+
+const WHAT: Record<Part, string> = {
+  courses: 'course',
+  diplomas: 'diploma',
+  events: 'event',
 };
 
 const SUBS: Record<Part, string> = {
@@ -257,14 +252,18 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
 
   return (
     <>
-      {part === 'courses' && <div className="specimen-gap" aria-hidden="true" />}
-      <h1 style={{ marginBottom: 8 }}>{TITLES[part]}</h1>
-      <p className="sub">{SUBS[part]}</p>
+      <div className="ui-head">
+        <h1 className="ui-title">{TITLES[part]}</h1>
+        <p className="ui-lede">{SUBS[part]}</p>
+      </div>
 
       <div className="sec-tabs" role="tablist" aria-label="Courses, diplomas and events">
-        {tabs.filter((t) => t.count > 0).map((t) => (
+        {/* All three stay on the row when a feed is empty. The tab is how the
+            section is reached, so hiding it on a zero count left a visitor
+            looking at a blank strip with no way across to the other two. */}
+        {tabs.map((t) => (
           <button key={t.key} role="tab" aria-selected={part === t.key} className={part === t.key ? 'on' : ''} onClick={() => onPart(t.key)}>
-            {t.label} <b>{t.count}</b>
+            {t.label}{t.count > 0 && <b>{t.count}</b>}
           </button>
         ))}
       </div>
@@ -277,7 +276,11 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
       )}
 
       {total === 0 ? (
-        <Nothing onRetry={reload} />
+        <Empty
+          kind={activeFeed.kind === 'error' ? 'down' : 'list'}
+          {...feedEmptyCopy(activeFeed.kind === 'ok' ? 'empty' : activeFeed.kind, WHAT[part])}
+          actions={<button className="btn s" onClick={reload}><IconRefresh size={16} stroke={2} />Try again</button>}
+        />
       ) : (
         <>
           <div className="jobs-filters">
@@ -353,13 +356,14 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
           )}
 
           {matched === 0 ? (
-            <div className="card pad jobs-empty">
-              <div className="jobs-empty-ic"><IconSearch size={22} stroke={1.7} /></div>
-              <div>
-                <h3>Nothing matches those filters</h3>
-                <button className="btn s jobs-empty-btn" onClick={clear}>Clear filters</button>
-              </div>
-            </div>
+            <Empty
+              inline
+              level={3}
+              kind="match"
+              title="Nothing matches those filters"
+              body={`This section has ${total} ${total === 1 ? 'entry' : 'entries'}; every one of them is hidden by the filters you have on.`}
+              actions={<button className="btn s" onClick={clear}>Clear filters</button>}
+            />
           ) : (
             <div className="sch-list">
               {isEvents

@@ -3,7 +3,15 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/inter';
 import '@mantine/core/styles.css';
+/* Order is the cascade: tokens define the scales, style.css is the product
+   stylesheet, ui.css and fig.css are the primitives that win over the older
+   per-section rules, then the exam shells and the motion layer. The exam
+   shells sit after the product layer on purpose: they must never inherit it. */
+import './tokens.css';
+import './base.css';
 import './style.css';
+import './ui.css';
+import './fig.css';
 import './exam.css';
 import './motion.css';
 import './scene/scene.css';

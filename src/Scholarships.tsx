@@ -6,6 +6,7 @@ import {
   CLOSE_DAYS, Deadline, Eligible, Entry, FUNDING, Funding, LEVELS, Level, ScholarshipsState, counts, daysUntil,
   eligibleLabel, fmtDate, fmtStamp, fundingLabel, levelLabel, loadScholarships, stated, usableIn,
 } from './scholarships';
+import { Empty } from './Empty';
 
 /** the collector's three types, each with its own words; an unknown type renders no tag at all */
 const TYPE_LABEL: Record<string, string> = {
@@ -233,11 +234,28 @@ export function Scholarships() {
   const filtered = level !== 'all' || funding !== 'all' || Boolean(needle);
 
   if (state.kind === 'loading') {
+    /* the skeleton is the shape of what is coming: the filter row, then the
+       cards, at the heights the real ones have, so the page never jumps */
     return (
       <>
-        <h1 style={{ marginBottom: 8 }}>Scholarships &amp; Masters</h1>
-        <p className="sub">Nursing scholarships, master's programmes and PhD funding, from the pages the collector checks. Loading today's file…</p>
-        <div className="card pad jobs-skel"><span className="jobs-spin" /> Reading scholarships/index.json</div>
+        <div className="ui-head">
+          <h1 className="ui-title">Scholarships &amp; Masters</h1>
+          <p className="ui-lede">Nursing scholarships, master&rsquo;s programmes and PhD funding, from the pages the collector checks.</p>
+        </div>
+        <div className="ui-skel-card" aria-hidden="true">
+          <span className="ui-skel ui-skel-line ui-skel-line--short" />
+          <span className="ui-skel ui-skel-line" />
+        </div>
+        <div className="sch-list" aria-hidden="true" style={{ marginTop: 'var(--sp-3)' }}>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="ui-skel-card">
+              <span className="ui-skel ui-skel-line ui-skel-line--title" />
+              <span className="ui-skel ui-skel-line" />
+              <span className="ui-skel ui-skel-line ui-skel-line--short" />
+            </div>
+          ))}
+        </div>
+        <p className="ui-note" role="status">Reading today&rsquo;s file.</p>
       </>
     );
   }
@@ -246,15 +264,20 @@ export function Scholarships() {
     const missing = state.kind === 'missing';
     return (
       <>
-        <h1 style={{ marginBottom: 8 }}>Scholarships &amp; Masters</h1>
-        <p className="sub">Nursing scholarships, master's programmes and PhD funding, from the pages the collector checks.</p>
-        <div className="card pad jobs-fail">
-          <div className="jobs-fail-ic"><IconAlertTriangle size={22} stroke={1.8} /></div>
-          <div>
-            <h3>{missing ? 'The scholarships file is not there' : 'The scholarships file could not be read'}</h3>
-            <button className="btn s jobs-empty-btn" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>
-          </div>
+        <div className="ui-head">
+          <h1 className="ui-title">Scholarships &amp; Masters</h1>
+          <p className="ui-lede">Nursing scholarships, master&rsquo;s programmes and PhD funding, from the pages the collector checks.</p>
         </div>
+        <Empty
+          kind="down"
+          title={missing ? 'The scholarships list is not published yet' : 'The scholarships list could not be read'}
+          body={
+            missing
+              ? 'The file the site reads for funding has not been published. Nothing is missing from the page that should be here; there is nothing to list today.'
+              : 'The file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
+          }
+          actions={<button className="btn s" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>}
+        />
       </>
     );
   }
@@ -263,9 +286,10 @@ export function Scholarships() {
 
   return (
     <>
-      <div className="specimen-gap" aria-hidden="true" />
-      <h1 style={{ marginBottom: 8 }}>Scholarships &amp; Masters</h1>
-      <p className="sub">Nursing scholarships, master's programmes and PhD funding, in every country the file covers.</p>
+      <div className="ui-head">
+        <h1 className="ui-title">Scholarships &amp; Masters</h1>
+        <p className="ui-lede">Nursing scholarships, master&rsquo;s programmes and PhD funding, in every country the file covers.</p>
+      </div>
 
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the file'}</span>
@@ -331,13 +355,21 @@ export function Scholarships() {
       )}
 
       {matched.length === 0 && (
-        <div className="card pad jobs-empty">
-          <div className="jobs-empty-ic"><IconSchool size={22} stroke={1.7} /></div>
-          <div>
-            <h3>Nothing in the file matches</h3>
-            <button className="btn s jobs-empty-btn" onClick={() => { setLevel('all'); setFunding('all'); setQ(''); }}>Show every entry</button>
-          </div>
-        </div>
+        <Empty
+          inline={filtered}
+          kind={filtered ? 'match' : 'list'}
+          title={filtered ? 'Nothing in the file matches' : 'Nothing listed here today'}
+          body={
+            filtered
+              ? `The file has ${c.all} ${c.all === 1 ? 'entry' : 'entries'}; every one of them is hidden by the filters you have on.`
+              : 'The funding file loaded and it is empty right now. It is refreshed through the day, so this is the current state rather than a broken page.'
+          }
+          actions={
+            <button className="btn s" onClick={() => { setLevel('all'); setFunding('all'); setQ(''); }}>
+              {filtered ? 'Show every entry' : 'Check again'}
+            </button>
+          }
+        />
       )}
 
       {group === 'funding' && byFunding.map((f) => f.rows.length > 0 && (
