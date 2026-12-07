@@ -80,6 +80,7 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'scholarships', 'pathways', 'courses', 'events', 'diplomas']);
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'scholarships', 'pathways', 'pathway']);
 
 const dayKey = (ts: number) => {
@@ -119,6 +120,19 @@ function writeResult(r: ExamResult | null) {
 function readExam(): ExamState | null {
   try { return JSON.parse(localStorage.getItem(EXAM_KEY) || 'null'); } catch { return null; }
 }
+/**
+ * Was this document loaded by a reload?
+ * Only a reload may reopen a live attempt by itself. Back and forward arrive as other navigation
+ * types, so they can never drop a candidate back into a running clock.
+ */
+function loadedByReload(): boolean {
+  try {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav && nav.type) return nav.type === 'reload';
+  } catch { /* navigation timing unavailable */ }
+  return (performance as any).navigation?.type === 1;
+}
+
 function writeExam(s: ExamState | null) {
   try { s ? localStorage.setItem(EXAM_KEY, JSON.stringify(s)) : localStorage.removeItem(EXAM_KEY); } catch { /* ignore */ }
 }
@@ -248,6 +262,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
   {
     title: 'Explore',
     items: [
+      { key: 'jobs', label: 'Jobs', desc: 'Nursing vacancies in every country the feed covers', Icon: IconBriefcase },
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
       ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free certificates, conferences and events', Icon: IconBook }] : []),
@@ -308,13 +323,13 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [store, setStore] = useState<Store>(() => readStore());
   const [route, setRoute] = useState<Route>(() => { migrateLegacyHash(); return parsePath(); });
-  // An attempt reopens by itself only on the mock route. Anywhere else it waits on the mock
-  // screen to be resumed on purpose, so leaving the exam, or coming back to the site by the back
-  // button, cannot silently drop a candidate into a timed exam.
+  // An attempt reopens by itself only when it is live, the route is the mock route and this load
+  // was a reload. Leaving the exam, or coming back by the back or forward button, cannot silently
+  // drop a candidate into a timed exam; the mock screen still offers the attempt back.
   const [exam, setExam] = useState<ExamState | null>(() => {
     const e = readExam();
-    if (!e || e.paused) return null;
-    return parsePath().name === 'mock' ? e : null;
+    if (!e || e.paused || !e.live) return null;
+    return parsePath().name === 'mock' && loadedByReload() ? e : null;
   });
   const [result, setResult] = useState<ExamResult | null>(() => readResult());
   const [moreOpen, setMoreOpen] = useState(false);
@@ -374,6 +389,7 @@ export function App() {
         writeExam({
           ...current,
           paused: true,
+          live: false,
           // leaving is not supposed to cost exam time: keep exactly what was left on the clock
           remainingMs: Math.max(0, current.deadline - now),
           breakRemainingMs: current.phase === 'break' ? Math.max(0, (current.breakEndsAt ?? 0) - now) : undefined,
@@ -395,6 +411,7 @@ export function App() {
     setExam({
       ...saved,
       paused: false,
+      live: true,
       deadline: now + remaining,
       breakEndsAt: saved.phase === 'break' ? now + (saved.breakRemainingMs ?? 0) : saved.breakEndsAt,
       remainingMs: undefined,
@@ -573,6 +590,9 @@ export function App() {
     const honestTitle = /full simulation/i.test(title) && itemList.length < spec.minItems
       ? `Simulation · ${itemList.length} items`
       : title;
+    // The SNLE shell runs every attempt as two blocks, so its clock is per block: the attempt's
+    // own minutes split in half, not the whole session on the first block.
+    const blockMinutes = shell === 'snle' && itemList.length > 1 ? Math.max(1, Math.round(minutes / 2)) : undefined;
     const state: ExamState = {
       key: 'exam-' + Date.now(),
       track,
@@ -582,11 +602,13 @@ export function App() {
       answers: {},
       flags: {},
       startedAt: Date.now(),
-      deadline: Date.now() + minutes * 60000,
+      deadline: Date.now() + (blockMinutes ?? minutes) * 60000,
       breakUsed: false,
       phase: 'exam',
       part: 0,
       shell,
+      live: true,
+      blockMinutes,
     };
     markSeen(state.itemIds);
     setExam(state);
@@ -641,9 +663,17 @@ export function App() {
               <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
             </button>
             <nav className="nav-d" aria-label="Main">
-              {[['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['mistakes', 'Mistakes'], ['progress', 'Progress'], ['jobs', 'Jobs'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])].map(([k, n]) => (
-                <button key={k} className={route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? 'on' : ''} onClick={() => go(k)}>{n}</button>
+              {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam']] as [string, string][]).map(([k, n]) => (
+                <button key={k} className={route.name === k ? 'on' : ''} onClick={() => go(k)}>{n}</button>
               ))}
+              {/* The secondary items need about 1100 px to sit beside the track switch and Sign in.
+                  Below that they fold into the More sheet, which the phone already has, instead of
+                  pushing the last one past the edge: it was still painted there, under the clip, and
+                  no longer clickable. */}
+              {([['mistakes', 'Mistakes'], ['progress', 'Progress'], ['jobs', 'Jobs'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+                <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
+              ))}
+              <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
             </nav>
             <div className="track-switch" role="group" aria-label="Exam track">
               <button className={track === 'gulf' ? 'on' : ''} onClick={() => setTrack('gulf')}>Saudi SNLE</button>
@@ -937,7 +967,10 @@ function Recap({ bank, track, sectionId, go, store }: any) {
       .then((r) => r.json()).then((d) => setNotes(d.sections || [])).catch(() => setNotes([]));
   }, []);
   const note = (notes || []).find((n) => n.track === track && sectionMeta(track, n.section).id === meta.id);
-  const n = itemsForSection(bank, track, meta.id).length;
+  /* This route is count-only: it never loads a batch file, so counting bank.items always said zero
+     and the page told every visitor the section had no items. The counts are written into the
+     manifest at build time, which is where the Study list already reads them. */
+  const n = sectionCounts(bank, track).get(meta.id) ?? 0;
   return (
     <>
       <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
@@ -1095,11 +1128,26 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const pool = bank.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
   const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
   const full = spec.minItems;
+  // the exam's own minutes, without the scheduled break: the break is not exam time and the card
+  // must not count it as if it were
+  const examMinutes = spec.parts.reduce((n, p) => n + p.minutes, 0);
+  // the SNLE shell runs every attempt as two blocks, so its card says so: the exam's own counter is
+  // per block, and a card promising twenty items over a header reading "of 10" reads as a short-change
+  const splitInTwo = (o: any) => track === 'gulf' && !o.caseId && (o.items || 0) > 1;
+  /* The batches arrive long after the first paint - 101 files, minutes on a phone - so a number
+     derived from bank.items is a zero that means "not loaded", not "not there". Until the items
+     are in, the same numbers come from the manifest the page already holds; while even that is
+     missing the card says it is loading rather than showing a zero. */
+  const itemsReady = bank.items.length > 0;
+  const poolCount: number | null = itemsReady ? pool.length
+    : typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : null;
+  const caseScreens: number | null = itemsReady ? (cases[0]?.items.length || 0)
+    : bank.casesByTrack?.[track]?.first?.screens ?? null;
   const options = [
-    { id: 'quick', title: 'Quick mock', items: Math.min(20, pool.length), minutes: Math.round(20 * spec.paceMinutes), blurb: 'A short timed set across every section, to check your pace.' },
-    { id: 'case', title: 'Case study set', items: cases[0]?.items.length || 0, minutes: Math.round(((cases[0]?.items.length || 6) * spec.paceMinutes)), blurb: 'One full case study: six linked screens, one per clinical-judgment step.', caseId: cases[0]?.id },
-    { id: 'half', title: 'Half mock', items: Math.min(Math.round(full / 2), pool.length), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
-    { id: 'full', title: 'Full simulation', items: full, minutes: spec.timeLimitMinutes, blurb: `${full} items, ${Math.round(spec.timeLimitMinutes / 60)} hours, the real interface and the real clock.` },
+    { id: 'quick', title: 'Quick mock', items: poolCount == null ? null : Math.min(20, poolCount), minutes: Math.round(20 * spec.paceMinutes), blurb: 'A short timed set across every section, to check your pace.' },
+    { id: 'case', title: 'Case study set', items: caseScreens, minutes: Math.round(((caseScreens || 6) * spec.paceMinutes)), blurb: 'One full case study: six linked screens, one per clinical-judgment step.', caseId: cases[0]?.id },
+    { id: 'half', title: 'Half mock', items: poolCount == null ? null : Math.min(Math.round(full / 2), poolCount), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
+    { id: 'full', title: 'Full simulation', items: full, minutes: examMinutes, blurb: `${full} items, ${Math.round(examMinutes / 60)} hours, the real interface and the real clock.` },
   ].filter((o) => track !== 'gulf' || o.id !== 'case');
   return (
     <>
@@ -1120,18 +1168,30 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
 
       <div className="grid-t">
         {options.map((o) => {
-          const disabled = o.items === 0 || (!(o as any).caseId && pool.length < o.items);
+          const loading = o.items === null;
+          const n = o.items ?? 0;
+          const short = !loading && !(o as any).caseId && itemsReady && pool.length < n;
+          const disabled = loading || n === 0 || short;
+          const label = loading ? 'Loading the bank…'
+            : n === 0 ? 'No items for this set in the bank yet'
+            : short ? 'Not enough items in the bank for this set yet'
+            : 'Start';
           return (
             <div key={o.id} className="topic" style={{ cursor: 'default' }}>
-              <div className="top"><div className="ic"><IconClock /></div><span className="tag">{o.items} items · {o.minutes} min</span></div>
-              <div><h3>{o.title}</h3><p>{o.blurb}</p></div>
+              <div className="top"><div className="ic"><IconClock /></div><span className="tag">{loading ? 'Loading items…' : splitInTwo(o)
+                ? `${n} items · two blocks of ${Math.ceil(n / 2)} · ${Math.round(o.minutes / 2)} min each`
+                : `${n} items · ${o.minutes} min`}</span></div>
+              <div><h3>{o.title}</h3><p>{o.blurb}</p>
+                {short && <p className="note">This set needs {n} items; the bank holds {pool.length}.</p>}
+              </div>
               <button className="btn p" data-gate="" disabled={disabled} onClick={() => {
+                if (loading) return;
                 const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
                 const list = forcedId ? forcedId.split(',').map((id) => bank.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
-                  : (o as any).caseId ? (cases.find((c: any) => c.id === (o as any).caseId)?.items || []) : pickItems(pool, o.items);
+                  : (o as any).caseId ? (cases.find((c: any) => c.id === (o as any).caseId)?.items || []) : pickItems(pool, n);
                 startExam(list, `${spec.name} · ${o.title}`, o.minutes);
               }}>
-                {disabled ? `Needs ${o.items} items` : 'Start'}
+                {label}
               </button>
             </div>
           );

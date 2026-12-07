@@ -30,6 +30,22 @@ const PATHS: Record<string, Meta> = {
     title: 'US NCLEX-RN from Egypt: state board, TruMerit, visa · NurseGulf',
     desc: 'The U.S. licence from the state board to the visa: the SSN gate, credentials evaluation, English scores, the exam fee rise, VisaScreen and the green card step.',
   },
+  jobs: {
+    title: 'Nursing jobs abroad · NurseGulf',
+    desc: "Nursing posts abroad from the site's own feed, with the employer, the city and the licence each post asks for.",
+  },
+  scholarships: {
+    title: 'Nursing scholarships and funding · NurseGulf',
+    desc: "Nursing scholarships and funding from the site's own feed, with the country, the level and the deadline.",
+  },
+  courses: {
+    title: 'Nursing courses and continuing education · NurseGulf',
+    desc: "Courses and continuing education for nurses, from the site's own feed.",
+  },
+  events: {
+    title: 'Nursing events and exam sittings · NurseGulf',
+    desc: "Conferences, open days and exam sittings, from the site's own feed.",
+  },
   india: {
     title: 'Sitting the NCLEX in India: Delhi and Mumbai · NurseGulf',
     desc: 'The whole trip from Cairo to an NCLEX seat: the visa at the Cairo counter, the nonstop flights, the four centres, the metro, hotels and the exam room.',
@@ -38,6 +54,7 @@ const PATHS: Record<string, Meta> = {
 
 export function metaOf(route: { name: string; arg?: string }): Meta {
   if (route.name === 'pathways') return PATHS.hub;
+  if (PATHS[route.name]) return PATHS[route.name];
   if (route.name === 'pathway') {
     const p = pathwayById(route.arg);
     if (p && PATHS[p.id]) return PATHS[p.id];

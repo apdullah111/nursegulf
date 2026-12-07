@@ -697,6 +697,13 @@ button{font-family:inherit}
   .sch-actions .btn{width:100%}
 }
 /* nav must never overflow once the extra sections are in it */
+.nav-d .nav-more{display:none}
+@media (max-width:1120px){
+  /* measured: with every item in the row, Sign in ends at 1070 against a 1024 client, so the row
+     needs 1100 to fit. Below that the secondary items live in the More sheet. */
+  .nav-d .nav-2{display:none}
+  .nav-d .nav-more{display:inline-flex;align-items:center}
+}
 @media (max-width:1180px){
   .nav-d button{padding:8px 10px;font-size:13px}
   .top-in{gap:10px;padding:12px 16px}

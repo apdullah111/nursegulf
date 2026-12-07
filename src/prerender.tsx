@@ -54,9 +54,31 @@ function home(summary: any) {
   );
 }
 
+/**
+ * The feed pages. Their data lives in public/<id>/index.json and is fetched by the app at runtime, so
+ * the static HTML carries the heading and the document title, and the app fills the list on load.
+ * Before this existed, /jobs/ and its three siblings had no index.html at all, so the directory
+ * served the feed itself as the default document and a direct link showed raw JSON.
+ */
+const FEED_PAGES: Record<string, string> = {
+  jobs: 'Jobs',
+  scholarships: 'Scholarships',
+  courses: 'Courses',
+  events: 'Events',
+};
+
 /** Route id (the last path segment) to rendered markup. */
 export function renderRoute(id: string, summary?: any): string | null {
   if (id === 'home') return home(summary);
+  if (FEED_PAGES[id]) {
+    return staticNav(id) + renderToStaticMarkup(
+      <main className="wrap">
+        <section className="sec">
+          <div className="sec-head"><h1>{FEED_PAGES[id]}</h1></div>
+        </section>
+      </main>,
+    );
+  }
   if (id === 'pathways') return staticNav('pathways') + renderToStaticMarkup(<PathwaysHub go={noop} />);
   const page = PATHWAY_PAGES.find((p) => p.id === id);
   if (!page) return null;
@@ -67,5 +89,6 @@ export function renderRoute(id: string, summary?: any): string | null {
 export const PRERENDER_ROUTES: { id: string; path: string }[] = [
   { id: 'home', path: '' },
   { id: 'pathways', path: 'pathways' },
+  ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
 ];

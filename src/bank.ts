@@ -46,6 +46,10 @@ export type Bank = {
   topics?: Record<string, Record<string, Record<string, number>>>;
   types?: Record<string, Record<string, number>>;
   totals?: Record<string, number>;
+  /** items that stand alone, outside a case set: what a timed mock can draw from */
+  standalone?: Record<string, number>;
+  /** case sets per track, with the first one's screen count, so the picker can count before loading */
+  casesByTrack?: Record<string, { count: number; first: { id: string; screens: number } | null }>;
   summary?: { items: number; cases: number; files: number };
   items: Item[];
   cases: CaseStudy[];
@@ -158,6 +162,8 @@ function summaryFromManifest(manifest: any, errors: string[] = []): Bank {
     topics: manifest?.topics,
     types: manifest?.types,
     totals: manifest?.totals,
+    standalone: manifest?.standalone,
+    casesByTrack: manifest?.casesByTrack,
     summary: manifest?.summary,
   };
 }
@@ -199,43 +205,47 @@ export async function loadBankSummary(opts: { fresh?: boolean } = {}): Promise<B
 
 const DEV = !!(import.meta as any).env?.DEV;
 
+/* The bank ships inside the app: scripts/bank-bundle.mjs turns the 101 batch files into a handful
+   of JS modules at build time. They are imported lazily so the landing never pays for them, and the
+   picker preloads them the moment it mounts, which is what makes Start a read instead of a fetch.
+   One promise, shared, so a preload and a Start never parse the bank twice. */
+const bankModules = import.meta.glob('./generated/bank/group-*.ts') as Record<string, () => Promise<{ default: { file: string; data: any }[] }>>;
+let bundled: Promise<{ file: string; data: any }[]> | null = null;
+
+export function preloadBank() {
+  if (!bundled) {
+    const keys = Object.keys(bankModules).sort();
+    bundled = Promise.all(keys.map((k) => bankModules[k]())).then((mods) => mods.flatMap((m) => m.default));
+  }
+  return bundled;
+}
+
 export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank> {
   if (bankCache.value && !opts.fixtures) return bankCache.value;
 
   const base = (import.meta as any).env?.BASE_URL || '/';
   const root = `${base}bank/`.replace(/\/{2,}/g, '/');
   const errors: string[] = [];
-  let manifest: any = { files: [] };
+  const results: { f: string; data?: any; error?: string }[] = [];
   try {
-    const r = await fetch(`${root}index.json`, { cache: 'no-store' });
-    if (!r.ok) throw new Error(`manifest ${r.status}`);
-    manifest = await r.json();
+    (await preloadBank()).forEach((b) => results.push({ f: b.file, data: b.data }));
   } catch (e: any) {
-    errors.push(`Could not read the bank manifest (${e?.message || e}).`);
+    errors.push(`Could not read the question bank (${e?.message || e}).`);
   }
-
-  const files: string[] = arr(manifest.files).map((f: any) => str(f));
-  /* Fixtures are a development tool: the file is not in the build, so this line can never point at
-     a shipped file. ?fixtures=1 in a production URL must not be able to show invented items. */
-  if (opts.fixtures && DEV) files.push('_fixtures.json');
+  /* Fixtures are a development tool: the file is not in the build, so this can never point at a
+     shipped file. ?fixtures=1 in a production URL must not be able to show invented items. */
+  if (opts.fixtures && DEV) {
+    try {
+      const r = await fetch(`${root}_fixtures.json`, { cache: 'no-store' });
+      if (r.ok) results.push({ f: '_fixtures.json', data: await r.json() });
+    } catch { /* dev only */ }
+  }
 
   const byId = new Map<string, Item>();
   const casesById = new Map<string, CaseStudy>();
   const loaded: string[] = [];
   let disclaimer = '';
   let title = '';
-
-  const results = await Promise.all(
-    files.map(async (f) => {
-      try {
-        const r = await fetch(`${root}${f}`, { cache: 'no-store' });
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return { f, data: await r.json() };
-      } catch (e: any) {
-        return { f, error: e?.message || String(e) };
-      }
-    }),
-  );
 
   results.forEach((res: any, i) => {
     if (res.error) { errors.push(`${res.f}: ${res.error}`); return; }

@@ -21,6 +21,9 @@ const counts = {};   // { track: { section: n } }
 const topics = {};   // { track: { section: { topic: n } } }
 const totals = {};   // { track: n }
 const types = {};    // { track: { item_type: n } }
+const standalone = {};   // { track: n } items that stand alone, outside a case set
+const caseScreens = {};  // { case_id: n } linked screens per case
+const caseList = [];     // [{ track, id }] in file order, so the first case is the same one the app opens
 let items = 0;
 let cases = 0;
 
@@ -39,16 +42,31 @@ for (const f of files) {
     topics[track][section][topic] = (topics[track][section][topic] || 0) + 1;
     types[track] = types[track] || {};
     types[track][type] = (types[track][type] || 0) + 1;
+    if (!raw.case_id && !raw.caseId) standalone[track] = (standalone[track] || 0) + 1;
+    if (raw.case_id || raw.caseId) { const cid = raw.case_id || raw.caseId; caseScreens[cid] = (caseScreens[cid] || 0) + 1; }
     items++;
   }
   for (const c of data.cases || []) {
     const track = (c.items && c.items[0] && c.items[0].track) || c.track || 'nclex';
     cases++;
     totals[`${track}_cases`] = (totals[`${track}_cases`] || 0) + 1;
+    caseList.push({ track, id: c.case_id || c.id });
   }
 }
 
+/* The mock picker needs three numbers before a single batch file is loaded: how many items stand
+   alone (so a set can be filled), how many case sets there are, and how many screens the first one
+   has. Counting them here keeps the picker's numbers exact on the first paint. */
+const casesByTrack = {};
+for (const { track, id } of caseList) {
+  const entry = casesByTrack[track] = casesByTrack[track] || { count: 0, first: null };
+  entry.count++;
+  if (!entry.first) entry.first = { id, screens: caseScreens[id] || 0 };
+}
+
 index.counts = counts;
+index.standalone = standalone;
+index.casesByTrack = casesByTrack;
 index.topics = topics;
 index.types = types;
 index.totals = totals;

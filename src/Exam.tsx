@@ -27,6 +27,11 @@ export type ExamState = {
   remainingMs?: number;
   /** time left in a scheduled break when the attempt was paused */
   breakRemainingMs?: number;
+  /** set at the start of an attempt and cleared when it is paused or finished: only a live attempt
+      may reopen by itself, and only on a reload */
+  live?: boolean;
+  /** minutes per block in a two-block shell: the attempt's own minutes split in half */
+  blockMinutes?: number;
 };
 
 export type ExamResult = {

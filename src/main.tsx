@@ -11,6 +11,38 @@ import './hero/hero.css';
 import { MantineProvider, createTheme } from '@mantine/core';
 import { App } from './App';
 
+/* A publish replaces every hashed file, so a tab that is already open holds chunk URLs that no
+   longer exist: the dynamic import 404s and the route renders with nothing in it. Vite fires
+   `vite:preloadError` when that happens, on every lazy route in the app. Reload once onto the new
+   build, which is the same as pressing reload, and if a reload inside ten seconds did not fix it,
+   say so plainly instead of looping. */
+const RELOAD_STAMP = 'ng.chunk-reload-at';
+const RELOAD_WINDOW_MS = 10000;
+
+function chunkFailureScreen() {
+  const root = document.getElementById('root');
+  if (!root) return;
+  root.innerHTML = '';
+  const box = document.createElement('div');
+  box.setAttribute('style', 'min-height:100vh;display:grid;place-items:center;padding:24px;background:#080e0f;color:#e6f6f3;font:16px/1.6 "Inter Variable",system-ui,sans-serif;text-align:center');
+  box.innerHTML = '<div><h1 style="font-size:22px;margin:0 0 12px">This page did not finish loading</h1>'
+    + '<p style="margin:0 0 20px;color:#9fb3ae;max-width:46ch">A newer version of the site was published while this tab was open. Reload to continue where you were.</p>'
+    + '<a href="" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Reload the page</a></div>';
+  root.appendChild(box);
+}
+
+window.addEventListener('vite:preloadError' as any, ((event: Event) => {
+  event.preventDefault();
+  let recent = false;
+  try {
+    const at = Number(sessionStorage.getItem(RELOAD_STAMP) || 0);
+    recent = at > 0 && Date.now() - at < RELOAD_WINDOW_MS;
+    if (!recent) sessionStorage.setItem(RELOAD_STAMP, String(Date.now()));
+  } catch { /* storage blocked: one reload is still worth trying */ }
+  if (recent) { chunkFailureScreen(); return; }
+  location.reload();
+}) as EventListener);
+
 const theme = createTheme({
   primaryColor: 'brand',
   colors: { brand: ['#e6f6f3','#c6ebe4','#9fdcd1','#72cbbd','#4bb9a8','#2dd4bf','#14b8a6','#0f766e','#0b625c','#084e49'] },
