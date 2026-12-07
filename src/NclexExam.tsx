@@ -74,6 +74,11 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
   const [noAnswer, setNoAnswer] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const [tab, setTab] = useState(0);
+  // the calculator in the real client is a plain four-function one; it has to actually work
+  const [disp, setDisp] = useState('0');
+  const [acc, setAcc] = useState<number | null>(null);
+  const [op, setOp] = useState<string | null>(null);
+  const [fresh, setFresh] = useState(true);
   const [left, setLeft] = useState(() => Math.max(0, initial.deadline - Date.now()));
   const deadline = useRef(initial.deadline);
 
@@ -116,7 +121,13 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
   }
 
   const kase = item.caseId ? bank.cases.find((c) => c.id === item.caseId) : null;
-  // a full-length attempt counts against the real ceiling; a short practice set counts its own items
+  /* Counter rule, and it must not be flattened later:
+       - a standalone practice set counts its own items ("2 of 6");
+       - a case set drawn INSIDE a full-length attempt counts the attempt ("37 of 150"), because the
+         real client's top-right counter is the candidate's position in the whole exam, while the
+         gutter chip carries "Case Study Screen n of 6".
+     The test below is what implements that: at or above the exam minimum length the attempt is an
+     exam and counts against the ceiling; anything shorter is a set and counts itself. */
   const counterMax = items.length >= SPECS.nclex.minItems ? MAX_ITEMS : items.length;
 
   const pick = answers[item.id] ?? null;
@@ -133,6 +144,34 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
       setAnswers((a) => ({ ...a, [item.id]: n }));
     }
   };
+
+  const num = (v: number) => String(Number(v.toFixed(8)));
+  const digit = (d: string) => {
+    setDisp(fresh ? (d === '.' ? '0.' : d) : d === '.' && disp.includes('.') ? disp : disp === '0' && d !== '.' ? d : disp + d);
+    setFresh(false);
+  };
+  const compute = (a: number, b: number, o: string) =>
+    o === '+' ? a + b : o === '-' ? a - b : o === '\u00D7' ? a * b : b === 0 ? NaN : a / b;
+  const chooseOp = (o: string) => {
+    const v = parseFloat(disp);
+    if (acc !== null && op && !fresh) {
+      const r = compute(acc, v, op);
+      setAcc(Number.isFinite(r) ? r : null);
+      setDisp(Number.isFinite(r) ? num(r) : 'Error');
+    } else setAcc(v);
+    setOp(o);
+    setFresh(true);
+  };
+  const equals = () => {
+    if (acc === null || !op) return;
+    const r = compute(acc, parseFloat(disp), op);
+    setDisp(Number.isFinite(r) ? num(r) : 'Error');
+    setAcc(null);
+    setOp(null);
+    setFresh(true);
+  };
+  const clearAll = () => { setDisp('0'); setAcc(null); setOp(null); setFresh(true); };
+  const backspace = () => { if (!fresh) setDisp(disp.length > 1 ? disp.slice(0, -1) : '0'); };
 
   const next = () => {
     if (!answered(pick)) { setNoAnswer(true); return; }
@@ -219,7 +258,28 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
       {calcOpen && (
         <div className="nc-calc" role="dialog" aria-label="Calculator">
           <div className="nc-calc-hd">Calculator<button className="nc-calc-x" onClick={() => setCalcOpen(false)} aria-label="Close calculator">&times;</button></div>
-          <p className="nc-calc-body">A basic calculator is available in the real client. Bring it up here when the item needs one.</p>
+          <output className="nc-calc-disp" aria-live="polite">{disp}</output>
+          <div className="nc-calc-keys">
+            {[
+              ['C', '\u232B', '\u00F7', '\u00D7'],
+              ['7', '8', '9', '\u2212'],
+              ['4', '5', '6', '+'],
+              ['1', '2', '3', '='],
+              ['0', '.'],
+            ].map((row, r) => (
+              <div className="nc-calc-row" key={r}>
+                {row.map((k) => {
+                  const cls = k === '=' ? 'nc-calc-k eq' : k === 'C' || k === '\u232B' || '\u00F7\u00D7\u2212+'.includes(k) ? 'nc-calc-k fn' : 'nc-calc-k';
+                  const act = k === 'C' ? clearAll
+                    : k === '\u232B' ? backspace
+                    : k === '=' ? equals
+                    : '\u00F7\u00D7\u2212+'.includes(k) ? () => chooseOp(k === '\u2212' ? '-' : k === '\u00D7' ? '\u00D7' : k === '\u00F7' ? '\u00F7' : '+')
+                    : () => digit(k);
+                  return <button key={k} className={cls} onClick={act}>{k}</button>;
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

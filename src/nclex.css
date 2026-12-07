@@ -237,3 +237,31 @@
   .nc-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
   .nc-tab { font-size: 12px; padding: 3px 9px; white-space: nowrap; flex: 0 0 auto; }
 }
+
+/* ---------- calculator, four functions ---------- */
+.nc-calc-disp {
+  display: block;
+  margin: 10px 12px 8px;
+  padding: 6px 8px;
+  border: 1px solid #b9c6d0;
+  background: #f7fafc;
+  text-align: right;
+  font: 600 16px 'Arial', sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-height: 32px;
+}
+.nc-calc-keys { display: flex; flex-direction: column; gap: 6px; padding: 0 12px 12px; }
+.nc-calc-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.nc-calc-k {
+  height: 34px;
+  border: 1px solid #9aa9b4;
+  border-radius: 3px;
+  background: #fff;
+  color: #14303f;
+  font: 600 14px 'Arial', sans-serif;
+  cursor: pointer;
+}
+.nc-calc-k:hover { background: #eef4f8; }
+.nc-calc-k.fn { background: #e8eef4; }
+.nc-calc-k.eq { background: #006daa; border-color: #006daa; color: #fff; }
+.nc-calc-k.eq:hover { background: #005a8c; }
