@@ -54,3 +54,20 @@ holds 172 cloze, highlight, matrix and bowtie items; inside the shell they are p
 option list rather than the presentation the candidate will sit. The app's own `ItemView` already
 renders those types properly, so closing this is work in the shell's item branch, not new
 presentation work.
+
+## Next-gen item types inside the NCLEX driver
+
+The capture we matched shows two item types: a four-option single answer, and a
+multiple response. Those keep the measured markup. The bank also serves cloze,
+highlight, matrix and bowtie items on the NCLEX track (45, 39, 21 and 15), and a
+simulation draws them.
+
+What is observed: the shell around those items. Title bar, tool bar, gutter,
+counter, Next and Pause are the same measured chrome, and the item sits in the
+same white content panel at the same padding.
+
+What is ours: the presentation of those four item types. We have no capture of a
+cloze, highlight, matrix or bowtie inside the Pearson client, so their look here
+is adapted from the product's own item view, not measured. Their marks follow the
+driver's own 16px ring (border #767676 on white) rather than the product's lighter
+one, because inside this shell a candidate should meet one mark, not two.

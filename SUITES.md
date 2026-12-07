@@ -43,3 +43,14 @@ without them. Nothing about this switch ships: it lives in `.swapserver.mjs`, a 
 - **A truncated blob cannot prove a sentence is missing.** Reading the dialog's `innerText` cut to
   200 characters put the abandonment sentence past the cut and made it look absent. Read the
   element that holds the sentence.
+
+### .nextgen.mjs — next-gen item types in the NCLEX driver (25 checks)
+
+Cloze, highlight, matrix and bowtie now render inside the NCLEX shell through the shared
+`ItemView`; single-answer and multiple-response items keep the shell's own measured markup.
+This suite starts its own `vite dev` server on :5179 (a drawn simulation is random, so reaching
+a specific item type needs the dev-only `?item=` hook in App.tsx) and blocks the two gate scripts
+at the request layer, the same intent as `NO_GATE=1` for the dist server. It checks that each
+widget renders, that the shell chrome around it is unchanged, that answering satisfies Next,
+that an unanswered next-gen item still raises Response Required, and that nothing scrolls
+sideways at 360px. Run: `node .nextgen.mjs` (no server needed; it starts one).

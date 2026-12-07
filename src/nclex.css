@@ -354,3 +354,81 @@
 .nc-calc-k.fn { background: #e8eef4; }
 .nc-calc-k.eq { background: #006daa; border-color: #006daa; color: #fff; }
 .nc-calc-k.eq:hover { background: #005a8c; }
+
+/* ---------- next-gen item types inside this driver ----------
+   Cloze, highlight, matrix and bowtie are rendered by the shared ItemView so the interaction
+   model matches the rest of the product. ItemView's own styling is scoped to the general
+   exam shell (.ex-shell) and must not leak across surfaces, so the rules it needs are
+   restated here under .nc, at this driver's type scale (15px, Tahoma, black on white).
+   No reference capture of these four item types inside the Pearson client exists in our
+   tree, so their look here is ours, adapted, not a measurement. See PARITY-NOTES.md. */
+.nc .nc-gen { max-width: 62em; }
+.nc .iv-stem { font-size: 15px; line-height: 1.55; margin: 0 0 14px; max-width: 62em; color: var(--nc-ink); }
+.nc .iv-instr { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; line-height: 1.55; margin: 0 0 16px; color: var(--nc-ink); max-width: 62em; }
+.nc .iv-arrow { color: #1f5c8b; font-size: 12px; line-height: 1.6; flex: none; }
+.nc .iv-instr b { font-weight: 700; }
+.nc .iv-opts { list-style: none; margin: 0; padding: 0; }
+.nc .iv-opt {
+  display: flex; gap: 0; align-items: flex-start; width: 100%; text-align: left;
+  padding: 11px 0; font: inherit; color: var(--nc-ink);
+  background: none; border: 0; cursor: pointer; min-height: 32px;
+}
+.nc .iv-opt input {
+  /* the same mark the measured rows use: 16px, #767676 ring, white inside */
+  appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 2px 10px 0 0;
+  border-radius: 50%; background: #fff; border: 1px solid #767676; flex: none; position: relative;
+}
+.nc .iv-opt input[type='checkbox'] { border-radius: 2px; }
+.nc .iv-opt input:checked { background: var(--nc-blue); border-color: var(--nc-blue); }
+.nc .iv-opt input:checked::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fff; }
+.nc .iv-opt input[type='checkbox']:checked::after { border-radius: 1px; inset: 3px; }
+.nc .iv-opt .iv-n { width: 22px; flex: none; font-variant-numeric: tabular-nums; }
+.nc .iv-opt .iv-text { flex: 1; }
+.nc .iv-opt.struck .iv-text { text-decoration: line-through; color: #6b6b6b; }
+.nc .iv-opt.sel, .nc .iv-opt.ok, .nc .iv-opt.bad { background: none; }
+.nc .iv-hl { font-size: 15px; line-height: 1.8; margin: 8px 0 0; max-width: 62em; }
+.nc .iv-hl-seg { font: inherit; color: inherit; background: none; border: 0; padding: 1px 2px; cursor: pointer; border-bottom: 1px dotted #8d9ba2; }
+.nc .iv-hl-seg:hover { background: #eef4f8; }
+.nc .iv-hl-seg.sel { background: #ffe9a8; border-bottom-color: #8a6d1f; }
+.nc .iv-hl-seg.ok { background: #d8f0d8; border-bottom-color: #4c7a4c; }
+.nc .iv-hl-seg.bad { background: #fadada; border-bottom-color: #a05656; }
+.nc .iv-select { font: inherit; padding: 3px 4px; min-height: 32px; min-width: 130px; max-width: 100%; border: 1px solid #6f7c83; background: #fff; color: var(--nc-ink); border-radius: 0; }
+.nc .iv-select.ok { border-color: #3f7d3f; }
+.nc .iv-select.bad { border-color: #a04848; }
+.nc .iv-note { font-size: 13px; color: #4a4a4a; margin: 14px 0 0; }
+.nc .iv-matrix-wrap { overflow-x: auto; margin-top: 4px; }
+.nc .iv-matrix { border-collapse: collapse; width: 100%; font-size: 13px; }
+.nc .iv-matrix th, .nc .iv-matrix td { border: 1px solid #9aa7ae; padding: 7px 9px; }
+.nc .iv-matrix thead th { background: #dde9f3; font-weight: 700; text-align: center; }
+.nc .iv-matrix tbody th { text-align: left; font-weight: 400; background: #fbfbfb; }
+.nc .iv-matrix td { text-align: center; width: 110px; }
+.nc .iv-matrix tr.ok th, .nc .iv-matrix tr.ok td { background: #f4faf4; }
+.nc .iv-matrix tr.bad th, .nc .iv-matrix tr.bad td { background: #fdf4f4; }
+.nc .iv-matrix-cap { display: none; }
+.nc .iv-cell { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-width: 32px; min-height: 32px; justify-content: center; }
+.nc .iv-cell-label { display: none; }
+.nc .iv-cell input { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border-radius: 2px; background: #fff; border: 1px solid #767676; }
+.nc .iv-cell input:checked { background: var(--nc-blue); border-color: var(--nc-blue); box-shadow: inset 0 0 0 3px #fff; }
+.nc .iv-cell-mark { color: #2f7d32; font-size: 12px; }
+.nc .iv-bowtie { display: grid; gap: 14px; margin-top: 8px; }
+@media (min-width: 900px) { .nc .iv-bowtie { grid-template-columns: repeat(3, 1fr); } }
+.nc .iv-bowtie-col { border: 1px solid #9aa7ae; padding: 0; background: #fff; }
+.nc .iv-bowtie-col h4 { margin: 0 0 10px; font: 700 13px Tahoma, Arial; color: var(--nc-ink); background: var(--nc-gutter); border-bottom: 1px solid #9aa7ae; padding: 6px 10px; text-align: center; }
+.nc .iv-bowtie-col .iv-select { width: calc(100% - 20px); margin: 0 10px 8px; }
+.nc .bt-diagram { position: relative; display: grid; grid-template-columns: 1fr; gap: 14px; margin: 8px 0 20px; }
+.nc .bt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; display: none; }
+.nc .bt-lines line { stroke: #7cc4de; stroke-width: 1.5; }
+@media (min-width: 820px) { .nc .bt-lines { display: block; } .nc .bt-diagram { grid-template-columns: 1fr 1.15fr 1fr; gap: 26px; align-items: center; } }
+.nc .bt-slot { display: block; width: 100%; min-height: 44px; padding: 8px 10px; text-align: center; border: 1px dashed #6f8b99; background: #f2f7fa; color: #3f5561; font: inherit; font-size: 14px; line-height: 1.35; cursor: pointer; }
+.nc .bt-slot.filled { border: 1px solid #4f9cbb; background: #bfe6f5; color: #123; text-align: left; }
+.nc .bt-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.nc .bt-chip { padding: 6px 10px; min-height: 32px; border: 1px solid #6f8b99; background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.nc .bt-chip.used { opacity: .45; }
+
+/* at phone widths the matrix has to fit its own box: tighter cells rather than a sideways scroll */
+@media (max-width: 520px) {
+  .nc .iv-matrix { font-size: 12px; }
+  .nc .iv-matrix th, .nc .iv-matrix td { padding: 6px 5px; }
+  .nc .iv-matrix td { width: auto; min-width: 62px; }
+  .nc .iv-cell { min-width: 32px; min-height: 34px; }
+}

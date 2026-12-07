@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Answer, Bank, Item, markSeen } from './bank';
 import { SPECS } from './taxonomy';
+import { ItemView } from './ItemView';
 import type { ExamResult, ExamState } from './Exam';
 import './nclex.css';
 
@@ -157,6 +158,15 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
      exam and counts against the ceiling; anything shorter is a set and counts itself. */
   const counterMax = items.length >= SPECS.nclex.minItems ? MAX_ITEMS : items.length;
 
+  /* Which item types get the shell's own numbered-choice list, and which get the shared item
+     presentation. The capture shows a four-option single-answer item and a multiple-response
+     item, so those two keep the measured markup above. Cloze, highlight, matrix and bowtie are
+     real NCLEX item types that the capture does not show; for those we reuse ItemView, the same
+     presentation the rest of the product uses, so a candidate meets one interaction model
+     rather than a second, thinner one invented for this driver. Answer encoding is shared
+     (bank.ts), so scoring and review read these items the same way everywhere. */
+  const listItem = item.itemType === 'mcq' || item.itemType === 'case_study' || item.itemType === 'sata';
+
   const pick = answers[item.id] ?? null;
   // the bank marks multiple-response items either by item type or by more than one correct index
   const multi = item.itemType === 'sata' || (item.correctIndices?.length || 0) > 1;
@@ -254,8 +264,18 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
               {kase.exhibits[tab] && <div className="nc-exhibit">{kase.exhibits[tab].body}</div>}
             </div>
           )}
-          <p className="nc-stem">{item.stem}</p>
-          <ul className={multi ? 'nc-opts multi' : 'nc-opts'} role={multi ? 'group' : 'radiogroup'} aria-label="Answer choices">
+          {!listItem && (
+            <div className="nc-gen">
+              <ItemView
+                item={item}
+                answer={pick}
+                onChange={(a) => setAnswers((prev) => ({ ...prev, [item.id]: a }))}
+                mode="exam"
+              />
+            </div>
+          )}
+          {listItem && <p className="nc-stem">{item.stem}</p>}
+          {listItem && <ul className={multi ? 'nc-opts multi' : 'nc-opts'} role={multi ? 'group' : 'radiogroup'} aria-label="Answer choices">
             {item.options.map((opt, n) => {
               const on = multi ? Array.isArray(pick) && pick.includes(n) : pick === n;
               return (
@@ -273,7 +293,7 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
                 </li>
               );
             })}
-          </ul>
+          </ul>}
         </div>
       </div>
 
