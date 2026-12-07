@@ -1,0 +1,428 @@
+{
+ "batch_id": "batch-92",
+ "generated_at": "2026-12-07T16:46:34+02:00",
+ "title": "NurseBank batch 92",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 1,
+   "health_promotion": 3,
+   "psychosocial": 9
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 13
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-062",
+   "title": "Alcohol withdrawal on a surgical ward",
+   "case_stem": "A 48-year-old man is admitted for an elective hernia repair. On the evening of admission he says he drinks a bottle of spirits most days and stopped two days ago. He is restless, sweating and says he can see insects on the wall.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Heart rate 116/min | Blood pressure 152/94 mmHg | Respiratory rate 22/min | Temperature 37.8 C | SpO2 96% on room air | Tremor of both hands | Sweating"
+    },
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Agitated and unable to sit still | Disorientated to time | Reports seeing insects that are not there | Pupils dilated | Tongue dry | Abdomen soft | No jaundice"
+    },
+    {
+     "type": "orders",
+     "title": "Orders and results",
+     "content": "Withdrawal scale observations every hour | Prescribed benzodiazepine according to the withdrawal scale | Thiamine and vitamins as prescribed | Intravenous fluids if unable to drink | Magnesium and potassium checked | Inform the surgical team"
+    }
+   ],
+   "situation": "alcohol_withdrawal"
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which findings point to alcohol withdrawal?",
+   "options": [
+    "Tremor, sweating, a rising pulse and hallucinations two days after stopping",
+    "A temperature of 37.8 C with a soft abdomen",
+    "Dilated pupils with a dry tongue",
+    "A blood pressure of 152/94 mmHg on admission"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Tremor, sweating, tachycardia and hallucinations starting a couple of days after the last drink are the picture of alcohol withdrawal.",
+   "explanations_wrong": [
+    "A low grade temperature and a soft abdomen do not indicate withdrawal.",
+    "Dilated pupils and a dry tongue are supportive but not the defining features.",
+    "A raised pressure alone is not the withdrawal picture."
+   ],
+   "key_point": "Withdrawal: tremor, sweating, tachycardia, hallucinations after stopping.",
+   "case_id": "nclex-case-062",
+   "cj_step": "recognize cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1478"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which explanation best fits his hallucinations and agitation?",
+   "options": [
+    "The brain has adapted to alcohol and is overactive without it",
+    "The hernia is causing him pain that he cannot describe",
+    "He is having a reaction to the admission paperwork",
+    "The hallucinations are a normal part of going into hospital"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Long term alcohol use changes the brain's balance, and removing it leaves the nervous system overactive, which produces tremor, agitation and hallucinations.",
+   "explanations_wrong": [
+    "Hernia pain does not cause hallucinations.",
+    "Paperwork does not cause this picture.",
+    "Hallucinations are not a normal part of admission."
+   ],
+   "key_point": "Withdrawal hallucinations come from an overactive nervous system.",
+   "case_id": "nclex-case-062",
+   "cj_step": "analyze cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1479"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "He is tremulous, sweating and confused and an elective hernia repair is booked for tomorrow morning. Which problem is the priority tonight?",
+   "options": [
+    "The risk of seizures and a dangerous rise in pulse and blood pressure",
+    "The hernia repair being delayed",
+    "His embarrassment about the hallucinations",
+    "The need for dietary advice"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Withdrawal can progress to seizures and severe cardiovascular instability, so that risk governs the care tonight.",
+   "explanations_wrong": [
+    "The operation can be rescheduled safely.",
+    "His embarrassment is addressed with dignity but is not the priority.",
+    "Dietary advice comes later, once he is medically stable and no longer withdrawing."
+   ],
+   "key_point": "Withdrawal priority: seizures and cardiovascular instability.",
+   "case_id": "nclex-case-062",
+   "cj_step": "prioritize hypotheses",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1480"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "He is now scored as moderate withdrawal with a pulse of 118 and no seizure history. Which plan should the nurse put in place?",
+   "options": [
+    "Hourly withdrawal scoring with the prescribed medicine given by the scale, thiamine, fluids and a calm well lit area",
+    "A dark quiet room with no observations overnight",
+    "Withholding all medicines until the surgeon reviews in the morning",
+    "Restraints to stop him moving about"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Structured scoring with prescribed treatment by the scale, thiamine and fluids, and a calm well lit environment reduce the risk of severe withdrawal.",
+   "explanations_wrong": [
+    "Isolation in the dark without observation is unsafe in withdrawal.",
+    "Withholding treatment overnight allows the withdrawal to escalate.",
+    "Restraints increase agitation and injury."
+   ],
+   "key_point": "Withdrawal plan: score hourly, treat by the scale, thiamine, fluids, calm area.",
+   "case_id": "nclex-case-062",
+   "cj_step": "generate solutions",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1481"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "During withdrawal he is tremulous, sweating and seeing insects on the wall. Which action should the nurse take first?",
+   "options": [
+    "Complete the withdrawal score, stay with him calmly and give the prescribed medicine as the score directs",
+    "Argue with him that the insects are not real",
+    "Leave him alone to sleep it off",
+    "Call security to restrain him"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Scoring, calm presence and the prescribed medicine treat the withdrawal at the stage it has reached, which is what prevents progression.",
+   "explanations_wrong": [
+    "Arguing about the hallucination increases distress.",
+    "Leaving him alone risks an unwitnessed seizure.",
+    "Security and restraint are not the first response to withdrawal."
+   ],
+   "key_point": "Withdrawal now: score, stay calm, give the prescribed medicine.",
+   "case_id": "nclex-case-062",
+   "cj_step": "take action",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1482"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Two days later his score is low, he is orientated and eating. Which evaluation is correct?",
+   "options": [
+    "The withdrawal is settling with treatment, and he needs a plan for ongoing support before discharge",
+    "He is cured and needs no further follow-up",
+    "He can be discharged immediately without any plan",
+    "The hallucinations prove he has a permanent psychiatric illness"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A falling score with orientation and eating shows the withdrawal is settling, and a plan for ongoing support addresses the reason he was at risk.",
+   "explanations_wrong": [
+    "Settling withdrawal does not remove the need for follow-up.",
+    "Discharge without a plan risks a return to drinking and another withdrawal.",
+    "Withdrawal hallucinations do not indicate a permanent illness."
+   ],
+   "key_point": "Settling withdrawal: plan ongoing support before discharge.",
+   "case_id": "nclex-case-062",
+   "cj_step": "evaluate outcomes",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1483"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "denial_after_diagnosis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client newly diagnosed with diabetes insists the test results must be wrong. What should the nurse do?",
+   "options": [
+    "Accept his reaction, give the information simply and revisit it when he is ready",
+    "Argue with him until he accepts the diagnosis",
+    "Tell him he is being childish",
+    "Avoid all teaching from now on"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Denial early after a diagnosis is a normal reaction, and accepting it while offering information again later allows him to adjust.",
+   "explanations_wrong": [
+    "Arguing with him about the results only increases his resistance to accepting them.",
+    "Belittling him damages the trust he needs to accept the diagnosis.",
+    "Avoiding teaching altogether leaves him unprepared."
+   ],
+   "key_point": "Early denial: accept it, give information simply, revisit it.",
+   "id": "nclex-1484"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "carer_stress_support",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A daughter caring for her father with dementia says she cannot cope. What should the nurse do?",
+   "options": [
+    "Acknowledge the strain and refer her for a carer assessment and support",
+    "Tell her she should be grateful she still has him",
+    "Suggest she simply tries harder",
+    "Arrange admission for him without discussing it"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acknowledging the strain and arranging a carer assessment brings practical help and recognises the work she is doing.",
+   "explanations_wrong": [
+    "Guilt does not help and dismisses her experience.",
+    "Telling her to try harder offers nothing practical.",
+    "Admission without discussion takes the decision from the family."
+   ],
+   "key_point": "Carer strain: acknowledge and refer for a carer assessment.",
+   "id": "nclex-1485"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "falls_prevention_vision",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which simple measure reduces an older client's risk of falling at home?",
+   "options": [
+    "Making sure his glasses prescription is up to date and the lenses are clean",
+    "Wearing dark glasses indoors",
+    "Removing all lighting from the hallway",
+    "Walking in socks on polished floors"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Good vision with an up to date prescription helps him see hazards, which is one of the simplest measures to reduce falls.",
+   "explanations_wrong": [
+    "Dark glasses indoors reduce vision further.",
+    "Removing lighting makes hazards invisible.",
+    "Socks on polished floors are slippery."
+   ],
+   "key_point": "Falls: keep vision corrected and glasses clean.",
+   "id": "nclex-1486"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "vaccination_older_adult",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which vaccines are commonly recommended for an older adult? Select all that apply.",
+   "options": [
+    "An annual influenza vaccine",
+    "Pneumococcal vaccination as recommended for his age and risk",
+    "Shingles vaccination where it is offered",
+    "A yellow fever vaccine for everyone over 65",
+    "No vaccines are needed after 65",
+    "A tetanus booster only if he is injured"
+   ],
+   "explanation_correct": "Influenza, pneumococcal and shingles vaccines are commonly recommended for older adults, while yellow fever is travel related and boosters follow the schedule.",
+   "explanations_wrong": [
+    "Yellow fever is given for travel to risk areas, not routinely.",
+    "Vaccination continues to matter in older age.",
+    "Tetanus boosters follow the recommended schedule, not only after injury."
+   ],
+   "key_point": "Older adults: influenza, pneumococcal, shingles.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1487"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "grief_support_actions",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client's wife died two days ago and he is withdrawn. Which actions support him? Select all that apply.",
+   "options": [
+    "Sitting with him quietly and acknowledging the loss",
+    "Asking what he needs and offering practical help with the things he mentions",
+    "Allowing him to talk about her as much or as little as he wishes",
+    "Telling him it was for the best",
+    "Encouraging him to stop thinking about it",
+    "Deciding for him when he should return home"
+   ],
+   "explanation_correct": "Quiet presence, asking what he needs and allowing him to talk as he wishes support a grieving client. Dismissing the loss, telling him to stop thinking about it and making his decisions for him do not.",
+   "explanations_wrong": [
+    "Telling him it was for the best dismisses his loss.",
+    "Telling him to stop thinking about it denies his grief.",
+    "Decisions about going home are his to make with support."
+   ],
+   "key_point": "Grief: presence, practical help, let him talk as he wishes.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1488"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "hygiene_dignity",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which actions protect a client's dignity during personal care? Select all that apply.",
+   "options": [
+    "Closing the door or curtains and covering him as much as possible",
+    "Explaining what you are going to do before starting",
+    "Asking his preference and letting him do what he can himself",
+    "Discussing his care with a colleague across the bay",
+    "Leaving the door open for easy access",
+    "Deciding for him that he does not need to wash"
+   ],
+   "explanation_correct": "Privacy, explanation, his preferences and letting him do what he can all protect dignity. Discussing him in earshot, leaving the door open and deciding for him do not.",
+   "explanations_wrong": [
+    "Discussing his care across the bay can be overheard and is undignified.",
+    "An open door removes his privacy.",
+    "Deciding he does not need to wash ignores his own wishes."
+   ],
+   "key_point": "Dignity: privacy, explain first, his preferences, let him do what he can.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1489"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "diabetes_self_care_findings",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A client with type 2 diabetes is being reviewed. Findings: Attends his annual eye screening | Checks his feet daily | Has an HbA1c above his target | Smokes 15 cigarettes a day | Blood pressure 128/76 mmHg with no review of his kidney function or cholesterol recorded | Walks 20 minutes most days. Click to highlight the three findings that need action.",
+   "options": [
+    "Has an HbA1c above his target",
+    "Smokes 15 cigarettes a day",
+    "Blood pressure 128/76 mmHg with no review of his kidney function or cholesterol recorded",
+    "Attends his annual eye screening",
+    "Checks his feet daily",
+    "Walks 20 minutes most days"
+   ],
+   "explanation_correct": "An HbA1c above target, smoking and an incomplete review of the other risk factors are the gaps to act on. Attending screening, daily foot checks and regular walking are already protective.",
+   "explanations_wrong": [
+    "Attending eye screening is a protective behaviour.",
+    "Checking his feet daily protects him from ulceration.",
+    "Walking most days is protective."
+   ],
+   "key_point": "Diabetes review: act on the HbA1c, smoking and the remaining risk checks.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1490"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.png':'image/png','.json':'application/json'};
+const PORT=5091;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';
+  const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));return true}catch{return false}};
+  const f=path.join('dist',u==='/'?'index.html':u);
+  if(send(f))return; if(send(path.join('.',u)))return;
+  if(send(path.join('dist','404.html')))return; r.statusCode=404;r.end('')}).listen(PORT);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+await pg.goto('http://localhost:'+PORT+'/nursegulf/',{waitUntil:'load'}); await new Promise(r=>setTimeout(r,6000));
+const box=await pg.evaluate(()=>{const el=document.querySelector('.heart-stage');const b=el.getBoundingClientRect();return {x:Math.round(b.x),y:Math.round(b.y),w:Math.round(b.width),h:Math.round(b.height)};});
+console.log('stage', JSON.stringify(box));
+const cx=Math.max(0,box.x-200), cy=Math.max(0,box.y-200);
+await pg.screenshot({path:'/downloads/heart-ref-700.png', clip:{x:cx,y:cy,width:700,height:700}});
+// hide the 3D so we also have the real backdrop behind the heart
+await pg.evaluate(()=>{const c=document.querySelector('.heart-3d'); if(c) c.style.visibility='hidden'; const s=document.querySelector('.heart-sparks'); if(s) s.style.visibility='hidden';});
+await new Promise(r=>setTimeout(r,600));
+await pg.screenshot({path:'/downloads/heart-backdrop-700.png', clip:{x:cx,y:cy,width:700,height:700}});
+console.log('backdrop clip', cx, cy);
+await b.close(); srv.close();

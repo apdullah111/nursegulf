@@ -1,0 +1,581 @@
+{
+ "batch_id": "batch-59",
+ "generated_at": "2026-12-07T15:12:37+02:00",
+ "title": "NurseBank batch 59",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 2,
+   "health_promotion": 3,
+   "management_of_care": 5,
+   "pharm": 5,
+   "physiological_adaptation": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 21
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "acuity_assignment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A charge nurse is allocating clients for the shift. Which approach is safest?",
+   "options": [
+    "Match each nurse's assignment to the acuity of the clients and the nurse's competence",
+    "Give every nurse the same number of clients regardless of acuity",
+    "Give the newest nurse the most complex clients to learn",
+    "Allocate by room number for convenience"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Matching acuity to competence distributes risk fairly and keeps complex clients with nurses who can manage them.",
+   "explanations_wrong": [
+    "Equal numbers ignore how sick the clients are.",
+    "The most complex clients need experience.",
+    "Room number has nothing to do with clinical need."
+   ],
+   "key_point": "Assignment: match acuity to competence.",
+   "id": "nclex-0882"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "confused_consent",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client who is confused is asked to sign a consent form. What should the nurse do?",
+   "options": [
+    "Report that the client cannot give informed consent and ask for a proper assessment",
+    "Witness the signature because the client agreed",
+    "Sign on the client's behalf",
+    "Ask another client to witness"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A confused client may not be able to give informed consent, so this is reported so capacity can be assessed properly.",
+   "explanations_wrong": [
+    "Witnessing a signature from a client who cannot understand is not valid consent.",
+    "The nurse cannot sign for a client.",
+    "Another client cannot witness consent."
+   ],
+   "key_point": "Confusion: question capacity before consent.",
+   "id": "nclex-0883"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "leaving_against_advice",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A competent client wants to leave hospital against medical advice. What should the nurse do?",
+   "options": [
+    "Explore his reasons, explain the risks, document the discussion and inform the provider",
+    "Lock the doors to prevent him leaving",
+    "Hide his clothes until he agrees to stay",
+    "Give him a sedative to keep him in bed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A competent client may leave, and the nurse explains the risks, documents the discussion and informs the provider.",
+   "explanations_wrong": [
+    "Detaining a competent client is unlawful.",
+    "Hiding clothing is a form of detention.",
+    "Sedation without an order and against his wishes is unsafe."
+   ],
+   "key_point": "Leaving against advice: explain, document, inform the provider.",
+   "id": "nclex-0884"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "floating",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is floated to a unit she has not worked on before. What should she do?",
+   "options": [
+    "Tell the charge nurse what she can safely do and ask for orientation to the unit",
+    "Refuse to work and go home",
+    "Accept any assignment without mentioning her limits",
+    "Ask another floated nurse to cover her clients"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Stating her competence and asking for orientation keeps clients safe while meeting the staffing need.",
+   "explanations_wrong": [
+    "Leaving the shift removes a nurse without resolving the gap.",
+    "Accepting unfamiliar work without disclosure risks clients.",
+    "Passing work to another unfamiliar nurse does not help."
+   ],
+   "key_point": "Floating: state your scope and ask for orientation.",
+   "id": "nclex-0885"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "scarce_resource",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Two clients need the only available intensive care bed. How should the decision be made?",
+   "options": [
+    "By the clinical team using agreed criteria about likely benefit",
+    "By which client arrived first",
+    "By which family complains most",
+    "By the nurse's personal preference"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Scarce resources are allocated on clinical criteria and likely benefit through the agreed process, not on seniority or pressure.",
+   "explanations_wrong": [
+    "Arrival order is not a clinical criterion.",
+    "Family pressure must not decide clinical allocation.",
+    "Personal preference is not a defensible basis."
+   ],
+   "key_point": "Scarce resources: agreed clinical criteria.",
+   "id": "nclex-0886"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_double_check",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why is insulin checked by a second nurse before administration?",
+   "options": [
+    "It is a high-alert drug, and an independent check catches dose and type errors",
+    "It is required for all medicines",
+    "It speeds up the medication round",
+    "It allows the dose to be changed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Insulin errors cause serious harm, so an independent double check of the type and dose is used.",
+   "explanations_wrong": [
+    "Not every medicine needs a double check.",
+    "It takes longer rather than speeding things up.",
+    "A check does not authorise changing a prescribed dose."
+   ],
+   "key_point": "Insulin: independent double check.",
+   "id": "nclex-0887"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antihistamine_sedation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client is prescribed a sedating antihistamine. Which instruction does the nurse give?",
+   "options": [
+    "Avoid driving or operating machinery until you know how it affects you",
+    "Take it with alcohol to help you sleep",
+    "Double the dose if the symptoms persist",
+    "Take it only when you plan to drive"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sedating antihistamines impair alertness, so driving and machinery are avoided until the effect is known.",
+   "explanations_wrong": [
+    "Alcohol adds to the sedation and should be avoided with this drug.",
+    "Doubling the dose increases sedation and other effects.",
+    "Taking it before driving is dangerous."
+   ],
+   "key_point": "Sedating antihistamine: no driving until you know the effect.",
+   "id": "nclex-0888"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "steroid_glucose",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starts a course of oral corticosteroids. Which monitoring does the nurse plan?",
+   "options": [
+    "Blood glucose checks and observation for mood and fluid changes",
+    "Weekly chest X-rays",
+    "Daily urine cultures",
+    "Monthly hearing tests"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Steroids raise blood glucose and can cause mood change and fluid retention, so these are monitored during the course.",
+   "explanations_wrong": [
+    "Chest X-rays are not routine monitoring for steroids.",
+    "Urine cultures are not indicated by steroid use.",
+    "Hearing tests have no place in monitoring steroid therapy."
+   ],
+   "key_point": "Steroids: monitor glucose, mood and fluid.",
+   "id": "nclex-0889"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diuretic_weight",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on a diuretic is being monitored at home. Which instruction is correct?",
+   "options": [
+    "Weigh daily and report a rapid weight loss with dizziness",
+    "Stop the diuretic if you lose any weight",
+    "Avoid all fluids to increase the effect",
+    "Take the diuretic at bedtime"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rapid weight loss with dizziness may mean over-diuresis and dehydration, which needs review.",
+   "explanations_wrong": [
+    "Weight loss may be the intended effect, but dizziness needs reporting rather than stopping the drug.",
+    "Severe fluid restriction is unsafe.",
+    "Bedtime dosing disturbs sleep."
+   ],
+   "key_point": "Diuretic: weigh daily, report dizziness.",
+   "id": "nclex-0890"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "protamine",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client on a heparin infusion has a major bleed. Which prescribed antidote does the nurse prepare?",
+   "options": [
+    "Protamine sulfate",
+    "Vitamin K",
+    "Naloxone",
+    "Acetylcysteine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Protamine sulfate neutralises heparin and is used for serious bleeding on heparin.",
+   "explanations_wrong": [
+    "Vitamin K reverses warfarin, not heparin.",
+    "Naloxone reverses opioids rather than heparin.",
+    "Acetylcysteine treats acetaminophen overdose."
+   ],
+   "key_point": "Heparin bleeding: protamine sulfate.",
+   "id": "nclex-0891"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "confusion_hazards",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse make the room safer for a confused client?",
+   "options": [
+    "Remove clutter and hazards, keep the bed low and the call bell in reach",
+    "Keep the television on for company",
+    "Leave the room dark at all times",
+    "Place personal items out of sight"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A clear, familiar, low-risk environment with a reachable call bell reduces falls and agitation.",
+   "explanations_wrong": [
+    "Constant television adds stimulation and confusion.",
+    "Constant darkness increases disorientation.",
+    "Hiding familiar items increases confusion."
+   ],
+   "key_point": "Confused client: clear room, low bed, call bell in reach.",
+   "id": "nclex-0892"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "cauti_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action helps prevent catheter-associated urinary tract infection?",
+   "options": [
+    "Keep the drainage bag below the bladder and the system closed",
+    "Irrigate the catheter routinely every shift",
+    "Disconnect the catheter to collect urine samples",
+    "Raise the bag to bed level for observation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A closed system with the bag below bladder level prevents urine reflux and contamination.",
+   "explanations_wrong": [
+    "Routine irrigation introduces organisms.",
+    "Disconnecting breaks the closed system.",
+    "A bag at bed level allows reflux."
+   ],
+   "key_point": "Catheter care: closed system, bag below the bladder.",
+   "id": "nclex-0893"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "hand_hygiene_aseptic",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "When must the nurse clean her hands during a dressing change?",
+   "options": [
+    "Before touching the sterile equipment and after removing gloves",
+    "Only at the end of the procedure",
+    "Only if the gloves tear",
+    "Only when the dressing is visibly soiled"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hand hygiene before aseptic contact and after glove removal prevents organisms reaching the wound or the nurse.",
+   "explanations_wrong": [
+    "Cleaning only at the end leaves the procedure unprotected.",
+    "Waiting for a tear is too late.",
+    "Hand hygiene is not based on visible soiling."
+   ],
+   "key_point": "Dressing change: clean hands before aseptic work and after gloves.",
+   "id": "nclex-0894"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "narrow_pulse_pressure",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client in shock has a blood pressure of 88/70 mmHg. What does the narrow pulse pressure suggest?",
+   "options": [
+    "Reduced stroke volume with peripheral vasoconstriction",
+    "A normal finding in a resting adult",
+    "That the blood pressure is falsely low",
+    "Fluid overload with a high cardiac output"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A narrow pulse pressure in shock reflects a falling stroke volume and compensating vasoconstriction.",
+   "explanations_wrong": [
+    "A narrow pressure is not a normal resting finding.",
+    "There is no reason to assume a false reading.",
+    "Fluid overload tends to produce a wide pulse pressure."
+   ],
+   "key_point": "Narrow pulse pressure in shock: low stroke volume.",
+   "id": "nclex-0895"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "desaturation_ambulation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's oxygen saturation falls from 96% to 88% when walking. What should the nurse do?",
+   "options": [
+    "Stop the activity, rest the client and report the desaturation",
+    "Encourage him to keep walking to build tolerance",
+    "Increase the walking distance each time despite the drop",
+    "Ignore it because saturation varies"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A significant fall on activity indicates inadequate respiratory reserve, so the activity is stopped and the finding reported.",
+   "explanations_wrong": [
+    "Continuing activity risks severe hypoxia.",
+    "Increasing the distance worsens the desaturation.",
+    "A fall of eight points is not normal variation."
+   ],
+   "key_point": "Desaturation on walking: stop, rest, report.",
+   "id": "nclex-0896"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "cardiac_pain_referral",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client reports chest pain that spreads to the left arm and jaw. What does the nurse do first?",
+   "options": [
+    "Obtain an ECG and give the prescribed treatment while reporting",
+    "Give an antacid and reassess in an hour",
+    "Ask him to walk to see whether the pain changes",
+    "Record the pain as muscular and continue the round"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pain radiating to the arm and jaw suggests cardiac ischaemia, so an ECG and treatment come first.",
+   "explanations_wrong": [
+    "An antacid delays treatment of possible ischaemia.",
+    "Walking increases cardiac workload.",
+    "Labelling it as muscular risks missing infarction."
+   ],
+   "key_point": "Chest pain radiating to arm or jaw: ECG now.",
+   "id": "nclex-0897"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "child_dental",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What dental advice does the nurse give for a young child?",
+   "options": [
+    "Brush twice daily with fluoride toothpaste and limit sugary snacks",
+    "Give a bottle of sweetened juice at bedtime",
+    "Brush only when the teeth look dirty",
+    "Give sweets as a reward each day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Regular brushing with fluoride and fewer sugary snacks prevent dental decay.",
+   "explanations_wrong": [
+    "A sweetened bedtime bottle causes decay.",
+    "Brushing only when visible is too infrequent.",
+    "Sweets given every day increase the risk of dental decay."
+   ],
+   "key_point": "Children: brush twice daily, limit sugar.",
+   "id": "nclex-0898"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "stress_management",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which advice helps a client manage everyday stress?",
+   "options": [
+    "Regular activity, planned breaks and consistent sleep",
+    "Working longer hours without breaks",
+    "Drinking more caffeine to keep going",
+    "Ignoring the signs of stress until they pass"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Activity, breaks and sleep reduce physiological stress and improve coping.",
+   "explanations_wrong": [
+    "Longer hours without breaks increase strain.",
+    "More caffeine disturbs sleep and raises arousal.",
+    "Ignoring signs allows stress to build."
+   ],
+   "key_point": "Stress: activity, breaks, sleep.",
+   "id": "nclex-0899"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "sensory_screening",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why are vision and hearing checked in an older adult at a routine visit?",
+   "options": [
+    "Sensory loss is common, treatable and linked to falls and isolation",
+    "To decide whether the client can drive only",
+    "Because it replaces a physical examination",
+    "To compare the client with others of the same age"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Untreated sensory loss contributes to falls, confusion and isolation, and it can be corrected.",
+   "explanations_wrong": [
+    "Driving is only one consequence.",
+    "Screening does not replace examination.",
+    "Comparison with others is not the aim."
+   ],
+   "key_point": "Older adults: check vision and hearing, both are treatable.",
+   "id": "nclex-0900"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "turn_schedule",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse plan repositioning for a client at risk of pressure injury?",
+   "options": [
+    "A written schedule at intervals that suit the client's tissue tolerance and surface",
+    "Turning once per shift",
+    "Turning only when the client asks",
+    "Turning every hour regardless of the surface or condition"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Repositioning is planned around the individual's tissue tolerance and support surface, with the schedule documented.",
+   "explanations_wrong": [
+    "Once per shift is not enough to relieve pressure.",
+    "Waiting for a request means pressure is not relieved.",
+    "A fixed hourly rule may not suit the surface or the client."
+   ],
+   "key_point": "Pressure care: individual schedule, documented.",
+   "id": "nclex-0901"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "denture_night",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a client about dentures at night?",
+   "options": [
+    "Remove them, clean them and store them in water in a labelled container",
+    "Sleep with them in to keep the shape",
+    "Store them dry on the bedside table",
+    "Clean them with hot water and bleach"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Removing dentures at night rests the gums, and storing them moist keeps them from warping.",
+   "explanations_wrong": [
+    "Sleeping in dentures causes gum inflammation.",
+    "Dry storage distorts dentures.",
+    "Hot water and bleach damage them."
+   ],
+   "key_point": "Dentures: out at night, stored in water, labelled.",
+   "id": "nclex-0902"
+  }
+ ]
+}

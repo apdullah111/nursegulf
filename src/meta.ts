@@ -1,0 +1,59 @@
+/**
+ * Per-route document title and description.
+ *
+ * The app is client-rendered, so this is the only thing that makes a route's title distinct in a
+ * tab, a bookmark, a shared link preview, or a crawler that runs scripts. The base values live in
+ * index.html; anything not listed here falls back to them.
+ */
+import { pathwayById } from './pathways';
+
+export const BASE_TITLE = 'NurseGulf Practice · Gulf nursing licensing exam question bank';
+export const BASE_DESC =
+  'Practice questions with clear explanations and timed mock exams for nurses preparing for Gulf nursing licensing exams.';
+
+type Meta = { title: string; desc: string };
+
+const PATHS: Record<string, Meta> = {
+  hub: {
+    title: 'Pathways: from the Egyptian licence to a licence abroad · NurseGulf',
+    desc: 'The Egyptian paperwork, the Saudi SNLE route and the US NCLEX-RN route, step by step, with every fee, form and source dated and linked.',
+  },
+  egypt: {
+    title: 'The Egyptian nursing licence and the paperwork behind it · NurseGulf',
+    desc: 'The qualification exam, the Ministry licence, the syndicate card, and the two separate verifications, each with the sender that owns it.',
+  },
+  snle: {
+    title: 'Saudi SNLE from Egypt: DataFlow, Mumaris+, Prometric · NurseGulf',
+    desc: 'The eight steps to a Saudi nursing licence, with the classification, verification, exam and renewal fees and rules dated and linked to SCFHS.',
+  },
+  nclex: {
+    title: 'US NCLEX-RN from Egypt: state board, TruMerit, visa · NurseGulf',
+    desc: 'The U.S. licence from the state board to the visa: the SSN gate, credentials evaluation, English scores, the exam fee rise, VisaScreen and the green card step.',
+  },
+  india: {
+    title: 'Sitting the NCLEX in India: Delhi and Mumbai · NurseGulf',
+    desc: 'The whole trip from Cairo to an NCLEX seat: the visa at the Cairo counter, the nonstop flights, the four centres, the metro, hotels and the exam room.',
+  },
+};
+
+export function metaOf(route: { name: string; arg?: string }): Meta {
+  if (route.name === 'pathways') return PATHS.hub;
+  if (route.name === 'pathway') {
+    const p = pathwayById(route.arg);
+    if (p && PATHS[p.id]) return PATHS[p.id];
+  }
+  return { title: BASE_TITLE, desc: BASE_DESC };
+}
+
+export function applyRouteMeta(route: { name: string; arg?: string }) {
+  if (typeof document === 'undefined') return;
+  const { title, desc } = metaOf(route);
+  if (document.title !== title) document.title = title;
+  let el = document.querySelector('meta[name="description"]');
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute('name', 'description');
+    document.head.appendChild(el);
+  }
+  if (el.getAttribute('content') !== desc) el.setAttribute('content', desc);
+}

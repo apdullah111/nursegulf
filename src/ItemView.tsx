@@ -1,0 +1,559 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Answer, Item, bowtieBuckets, bowtieColumns, isCorrect, matrixColumns, matrixRows } from './bank';
+
+type Props = {
+  item: Item;
+  answer: Answer;
+  onChange: (a: Answer) => void;
+  mode: 'exam' | 'app';
+  reveal?: boolean;
+  disabled?: boolean;
+  /** true when the case stem on screen already contains this item's context */
+  hideContext?: boolean;
+  /** number the choices A, B, C ... instead of 1, 2, 3 ... */
+  letters?: boolean;
+};
+
+const INSTRUCTION: Record<string, string> = {
+  mcq: 'Select the one best answer.',
+  case_study: 'Select the one best answer.',
+  sata: 'Select all that apply.',
+  cloze: 'Complete the sentence by choosing from the list of options.',
+  highlight: 'Click to highlight the finding that answers the instruction.',
+  matrix: 'For each row, select one option.',
+  bowtie: 'Complete the grid. Each column takes two selections.',
+};
+
+/** Split a paragraph so each option phrase inside it becomes a clickable span. */
+function segments(stem: string, options: string[]) {
+  type Hit = { start: number; end: number; opt: number };
+  const hits: Hit[] = [];
+  options.forEach((phrase, opt) => {
+    if (!phrase) return;
+    const at = stem.indexOf(phrase);
+    if (at >= 0) hits.push({ start: at, end: at + phrase.length, opt });
+  });
+  hits.sort((a, b) => a.start - b.start);
+  const out: { text: string; opt?: number }[] = [];
+  let cursor = 0;
+  hits.forEach((h) => {
+    if (h.start < cursor) return;
+    if (h.start > cursor) out.push({ text: stem.slice(cursor, h.start) });
+    out.push({ text: stem.slice(h.start, h.end), opt: h.opt });
+    cursor = h.end;
+  });
+  if (cursor < stem.length) out.push({ text: stem.slice(cursor) });
+  return { parts: out, found: hits.length };
+}
+
+
+/** Bold the operative keyword the way the NCLEX preview does ("first", "most", "best", ...). */
+const KEY = /\b(first|initial|priority|prioritize|most|best|immediately|next|correct|highest|lowest|least|require|requires)\b/i;
+function boldKey(text: string) {
+  const m = KEY.exec(text);
+  if (!m) return text;
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <b>{m[0]}</b>
+      {text.slice(m.index + m[0].length)}
+    </>
+  );
+}
+
+/** Split a stem into the context paragraph and the instruction sentence the preview bullets. */
+function splitAsk(stem: string) {
+  const parts = stem.trim().split(/(?<=[.?])\s+/).filter(Boolean);
+  if (parts.length < 2) return { context: '', ask: stem.trim() };
+  return { context: parts.slice(0, -1).join(' '), ask: parts[parts.length - 1] };
+}
+
+const instructionSentence = (stem: string) => {
+  const parts = stem.split(/(?<=[.?])\s+/);
+  const hit = [...parts].reverse().find((p) => /\b(click|select|choose|highlight)\b/i.test(p));
+  return (hit || parts[parts.length - 1] || '').trim();
+};
+
+
+/** The bow-tie diagram: the target boxes plus the connector lines between them,
+    drawn from measured positions so the lines meet the boxes exactly. */
+function BowtieDiagram({ children, version }: { children: React.ReactNode; version: string }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [lines, setLines] = useState<{ x1: number; y1: number; x2: number; y2: number }[]>([]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const box = el.getBoundingClientRect();
+      const slots = (sel: string) => Array.from(el.querySelectorAll(sel)) as HTMLElement[];
+      const left = slots('.bt-left .bt-slot');
+      const mid = slots('.bt-centre .bt-slot');
+      const right = slots('.bt-right .bt-slot');
+      const edge = (n: HTMLElement, side: 'l' | 'r') => {
+        const r = n.getBoundingClientRect();
+        return { x: (side === 'r' ? r.right : r.left) - box.left, y: r.top - box.top + r.height / 2 };
+      };
+      const out: { x1: number; y1: number; x2: number; y2: number }[] = [];
+      const centre = el.querySelector('.bt-centre') as HTMLElement | null;
+      if (centre && (left.length || right.length)) {
+        const c = centre.getBoundingClientRect();
+        const clampY = (y: number) => Math.min(Math.max(y, c.top + 10 - box.top), c.bottom - 10 - box.top);
+        left.forEach((l) => {
+          const a = edge(l, 'r');
+          out.push({ x1: a.x, y1: a.y, x2: c.left - box.left, y2: clampY(a.y) });
+        });
+        right.forEach((r) => {
+          const b = edge(r, 'l');
+          out.push({ x1: c.right - box.left, y1: clampY(b.y), x2: b.x, y2: b.y });
+        });
+      } else {
+        mid.forEach((m) => {
+          left.forEach((l) => { const a = edge(l, 'r'); const b = edge(m, 'l'); out.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y }); });
+          right.forEach((r) => { const a = edge(m, 'r'); const b = edge(r, 'l'); out.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y }); });
+        });
+      }
+      setLines(out);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+  }, [version]);
+
+  return (
+    <div className="bt-diagram" ref={ref}>
+      <svg className="bt-lines" aria-hidden="true">
+        {lines.map((l, i) => (
+          <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+        ))}
+      </svg>
+      {children}
+    </div>
+  );
+}
+
+export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideContext, letters }: Props) {
+  const isCase = !!item.caseId;
+  const type = item.itemType;
+  const correctSet = new Set(item.correctIndices);
+  const chosen = (i: number) =>
+    type === 'sata' || type === 'bowtie' ? Array.isArray(answer) && (answer as number[]).includes(i) : answer === i;
+
+  const instruction = INSTRUCTION[type] || INSTRUCTION.mcq;
+
+  // ---------------------------------------------------------------- choices
+  if (type === 'mcq' || type === 'case_study' || type === 'sata') {
+    const multi = type === 'sata';
+    const ask = splitAsk(item.stem);
+    const set = (i: number) => {
+      if (disabled) return;
+      if (multi) {
+        const list = Array.isArray(answer) ? [...(answer as number[])] : [];
+        onChange(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
+      } else {
+        onChange(i);
+      }
+    };
+    return (
+      <div className={'iv iv-' + mode}>
+        {!isCase && !hideContext && ask.context && <p className="iv-stem">{ask.context}</p>}
+        {!isCase && (
+          <p className="iv-instr">
+            <span className="iv-arrow" aria-hidden>➤</span>
+            <span>{boldKey(ask.ask)}{multi && !/select all that apply/i.test(ask.ask) && <b> Select all that apply.</b>}</span>
+          </p>
+        )}
+        <ul className="iv-opts" role={multi ? 'group' : 'radiogroup'} aria-label="Answer choices">
+          {item.options.map((opt, i) => {
+            const sel = chosen(i);
+            const ok = reveal && correctSet.has(i);
+            const bad = reveal && sel && !correctSet.has(i);
+            // a multiple-response item earns or costs per option, so the mark says which
+            const mark = multi && reveal ? (ok && sel ? '+1' : sel ? '-1' : ok ? 'missed' : '') : '';
+            return (
+              <li key={i}>
+                <label
+                  className={
+                    'iv-opt' + (sel ? ' sel' : '') + (ok ? ' ok' : '') + (bad ? ' bad' : '')
+                    + (multi && reveal && ok && sel ? ' earned' : '')
+                    + (multi && reveal && ok && !sel ? ' missed' : '')
+                    + (multi && reveal && !ok && sel ? ' cost' : '')
+                  }
+                >
+                  <input
+                    type={multi ? 'checkbox' : 'radio'}
+                    name={item.id}
+                    checked={sel}
+                    disabled={disabled}
+                    onChange={() => set(i)}
+                  />
+                  <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
+                  <span className="iv-text">{opt}</span>
+                  {mark && <span className={'iv-mark ' + (mark === '+1' ? 'earned' : mark === '-1' ? 'cost' : 'missed')}>{mark}</span>}
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+              </div>
+    );
+  }
+
+  // ---------------------------------------------------------------- highlight
+  if (type === 'highlight') {
+    const { parts, found } = segments(item.stem, item.options);
+    const toggle = (i: number) => {
+      if (disabled) return;
+      const list = Array.isArray(answer) ? [...(answer as number[])] : [];
+      onChange(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
+    };
+    return (
+      <div className={'iv iv-' + mode}>
+        {!isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span>{instruction}</p>}
+        {hideContext && found > 0 && (
+          <ul className="iv-opts">
+            {item.options.map((opt, i) => (
+              <li key={i}>
+                <button
+                  type="button"
+                  className={'iv-opt' + (chosen(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '') + (reveal && chosen(i) && !correctSet.has(i) ? ' bad' : '')}
+                  onClick={() => toggle(i)}
+                  aria-pressed={chosen(i)}
+                >
+                  <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
+                  <span className="iv-text">{opt}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {hideContext ? null : found > 0 ? (
+          <p className="iv-hl">
+            {parts.map((p, k) =>
+              p.opt === undefined ? (
+                <span key={k}>{p.text}</span>
+              ) : (
+                <button
+                  type="button"
+                  key={k}
+                  className={
+                    'iv-hl-seg' + (chosen(p.opt) ? ' sel' : '') + (reveal && correctSet.has(p.opt) ? ' ok' : '') + (reveal && chosen(p.opt) && !correctSet.has(p.opt) ? ' bad' : '')
+                  }
+                  onClick={() => toggle(p.opt)}
+                  aria-pressed={chosen(p.opt)}
+                >
+                  {p.text}
+                </button>
+              ),
+            )}
+          </p>
+        ) : (
+          <>
+            <p className="iv-stem">{item.stem}</p>
+            <ul className="iv-opts">
+              {item.options.map((opt, i) => (
+                <li key={i}>
+                  <button
+                    type="button"
+                    className={'iv-opt' + (chosen(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '')}
+                    onClick={() => toggle(i)}
+                    aria-pressed={chosen(i)}
+                  >
+                    <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
+                    <span className="iv-text">{opt}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+              </div>
+    );
+  }
+
+  // ---------------------------------------------------------------- cloze
+  if (type === 'cloze') {
+    const blank = /_{2,}|\[\s*\]/.exec(item.stem);
+    const before = blank ? item.stem.slice(0, blank.index) : item.stem;
+    const after = blank ? item.stem.slice(blank.index + blank[0].length) : '';
+    return (
+      <div className={'iv iv-' + mode}>
+        {!isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{instruction}</span></p>}
+        {isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{boldKey(item.stem)}</span></p>}
+        {!isCase && (
+          <p className="iv-stem iv-cloze">
+            {before}
+            <select
+              className={'iv-select' + (reveal ? (isCorrect(item, answer) ? ' ok' : ' bad') : '')}
+              value={typeof answer === 'number' ? answer : ''}
+              disabled={disabled}
+              onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
+              aria-label="Choose one option"
+            >
+              <option value="">Select…</option>
+              {item.options.map((o, i) => (
+                <option key={i} value={i}>{o}</option>
+              ))}
+            </select>
+            {after}
+          </p>
+        )}
+        {isCase && (
+          <ul className="iv-opts">
+            {item.options.map((opt, i) => (
+              <li key={i}>
+                <label className={'iv-opt' + (chosen(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '') + (reveal && chosen(i) && !correctSet.has(i) ? ' bad' : '')}>
+                  <input type="radio" name={item.id} checked={chosen(i)} disabled={disabled} onChange={() => onChange(i)} />
+                  <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
+                  <span className="iv-text">{opt}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+        {reveal && !isCorrect(item, answer) && (
+          <p className="iv-note">Correct: {item.options[item.correctIndex]}</p>
+        )}
+      </div>
+    );
+  }
+
+  // ---------------------------------------------------------------- matrix
+  if (type === 'matrix') {
+    const cols = matrixColumns(item);
+    const rows = matrixRows(item);
+    const ask = splitAsk(item.stem);
+    const picks = Array.isArray(answer) ? (answer as number[]) : rows.map(() => -1);
+    const set = (row: number, col: number) => {
+      if (disabled) return;
+      const next = rows.map((_, i) => (i === row ? col : picks[i] ?? -1));
+      onChange(next);
+    };
+    return (
+      <div className={'iv iv-' + mode}>
+        {!isCase && !hideContext && ask.context && <p className="iv-stem">{ask.context}</p>}
+        <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{isCase ? item.stem : boldKey(ask.ask)}</span></p>
+        <div className="iv-matrix-wrap">
+          <table className="iv-matrix">
+            <caption className="iv-matrix-cap">Each row needs one selection.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Assessment Findings</th>
+                {cols.map((c) => <th key={c} scope="col">{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, ri) => (
+                <tr key={ri} className={reveal ? (picks[ri] === r.correct ? 'ok' : 'bad') : ''}>
+                  <th scope="row">{r.label}</th>
+                  {cols.map((_, ci) => (
+                    <td key={ci}>
+                      <label className="iv-cell">
+                        <input
+                          type="radio"
+                          name={`${item.id}-r${ri}`}
+                          checked={picks[ri] === ci}
+                          disabled={disabled}
+                          onChange={() => set(ri, ci)}
+                        />
+                        {reveal && r.correct === ci && <span className="iv-cell-mark" aria-hidden>✓</span>}
+                        <span className="iv-cell-label">{cols[ci]}</span>
+                      </label>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="iv-note">Note: each row must have 1 response option selected.</p>
+      </div>
+    );
+  }
+
+  // ---------------------------------------------------------------- bowtie
+  if (type === 'bowtie') {
+    const cols = bowtieColumns(item);
+    const buckets = bowtieBuckets(item);
+    const ask = splitAsk(item.stem);
+    // The bank carries the six correct choices but no column key, so no column names are invented:
+    // the item renders as a plain multi-select and is scored on the set of six.
+    if (!cols.length) {
+      const need = item.correctIndices.length;
+      const picks = Array.isArray(answer) ? (answer as number[]).filter((n) => n >= 0) : [];
+      const toggle = (i: number) => {
+        if (disabled) return;
+        onChange(picks.includes(i) ? picks.filter((x) => x !== i) : [...picks, i]);
+      };
+      return (
+        <div className={'iv iv-' + mode}>
+          {!isCase && <p className="iv-stem">{item.stem}</p>}
+          <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span>Select the {need} that apply.</p>
+          <ul className="iv-opts">
+            {item.options.map((opt, i) => (
+              <li key={i}>
+                <label className={'iv-opt' + (picks.includes(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '') + (reveal && picks.includes(i) && !correctSet.has(i) ? ' bad' : '')}>
+                  <input type="checkbox" checked={picks.includes(i)} disabled={disabled} onChange={() => toggle(i)} />
+                  <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
+                  <span className="iv-text">{opt}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <p className="iv-note">Note: {need} selections are required.{reveal ? ` Correct selections: ${item.correctIndices.map((i) => i + 1).join(', ')}.` : ''}</p>
+        </div>
+      );
+    }
+    const slots: { col: number; k: number }[] = [];
+    cols.forEach((c, ci) => { for (let k = 0; k < c.count; k++) slots.push({ col: ci, k }); });
+    const picks = slots.map((_, i) => (Array.isArray(answer) ? Number((answer as number[])[i] ?? -1) : -1));
+    const setSlot = (slot: number, value: number) => {
+      if (disabled) return;
+      const next = [...picks];
+      next[slot] = value;
+      onChange(next);
+    };
+    const used = new Set(picks.filter((n) => n >= 0));
+    const rank = (name: string) => {
+      const n = name.toLowerCase();
+      return n.includes('action') ? 0 : (n.includes('condition') || n.includes('complication')) ? 1 : 2;
+    };
+    const bucketOf = (name: string) => {
+      const n = name.toLowerCase();
+      if (n.includes('action')) return 'left';
+      if (n.includes('condition') || n.includes('complication')) return 'centre';
+      return 'right';
+    };
+    const slotFor = (col: number) => slots.map((sl, si) => ({ sl, si })).filter((x) => x.sl.col === col);
+    const place = (chip: number) => {
+      if (disabled) return;
+      const free = picks.findIndex((v) => v < 0);
+      if (free >= 0) setSlot(free, chip);
+    };
+    const slotLabel = (name: string) => {
+      const n = name.toLowerCase();
+      if (n.includes('action')) return 'Action to Take';
+      if (n.includes('parameter') || n.includes('monitor')) return 'Parameter to Monitor';
+      return name;
+    };
+    const renderSlot = (col: number, name: string) =>
+      slotFor(col).map(({ si }) => {
+        const value = picks[si];
+        const filled = value >= 0;
+        return (
+          <button
+            key={si}
+            type="button"
+            className={'bt-slot' + (filled ? ' filled' : '')}
+            onClick={() => setSlot(si, -1)}
+            onDragOver={(e) => { e.preventDefault(); }}
+            onDrop={(e) => {
+              e.preventDefault();
+              const v = Number(e.dataTransfer.getData('text/plain'));
+              if (Number.isFinite(v) && v >= 0) setSlot(si, v);
+            }}
+            aria-label={filled ? `${slotLabel(name)}: ${item.options[value]}` : `Empty ${slotLabel(name)}`}
+          >
+            {filled ? item.options[value] : slotLabel(name)}
+          </button>
+        );
+      });
+    return (
+      <div className={'iv iv-' + mode}>
+        {!isCase && ask.context && <p className="iv-stem">{ask.context}</p>}
+        <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{isCase ? item.stem : boldKey(ask.ask)}</span></p>
+        <BowtieDiagram version={picks.join(',') + cols.map((c) => c.name).join('|')}>
+          {cols
+            .map((c, ci) => ({ c, ci }))
+            .sort((a, b) => rank(a.c.name) - rank(b.c.name))
+            .map(({ c, ci }) => (
+              <div key={c.name} className={'bt-col bt-' + bucketOf(c.name)}>
+                {renderSlot(ci, c.name)}
+              </div>
+            ))}
+        </BowtieDiagram>
+        <div className="bt-bank" role="group" aria-label="Choices to place">
+          {item.options.map((o, i) => (
+            <button
+              key={i}
+              type="button"
+              className={'bt-chip' + (used.has(i) ? ' used' : '')}
+              draggable={!disabled && !used.has(i)}
+              onDragStart={(e) => e.dataTransfer.setData('text/plain', String(i))}
+              onClick={() => place(i)}
+              disabled={disabled || used.has(i)}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+        <p className="iv-note">Note: {slots.length} selections in total. Click a choice to place it, or drag it into a box.</p>
+      </div>
+    );
+  }
+
+  // ---------------------------------------------------------------- fallback
+  return (
+    <div className={'iv iv-' + mode}>
+      <p className="iv-stem">{item.stem}</p>
+      <ul className="iv-opts">
+        {item.options.map((opt, i) => (
+          <li key={i}>
+            <label className={'iv-opt' + (chosen(i) ? ' sel' : '')}>
+              <input type="radio" name={item.id} checked={chosen(i)} disabled={disabled} onChange={() => onChange(i)} />
+              <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
+              <span className="iv-text">{opt}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Per-option explanations, used in practice feedback and the end-of-exam review. */
+export function Explanations({ item }: { item: Item }) {
+  const wrong = Object.keys(item.wrongExplanations).map(Number).sort((a, b) => a - b);
+  const rowNotes = item.itemType === 'matrix' ? (item.rowNotes || []) : [];
+  const kp = (item.keyPoint || '').trim();
+  const dupKey = kp.length > 20 && item.explanationCorrect.toLowerCase().includes(kp.toLowerCase().slice(0, 40));
+  return (
+    <div className="expl">
+      <section className="expl-block expl-right">
+        <h4>Why {item.correctIndices.length > 1 ? 'these are right' : 'this is right'}</h4>
+        <p>{item.explanationCorrect}</p>
+      </section>
+      {rowNotes.length > 0 && (
+        <section className="expl-block expl-wrong">
+          <h4>Notes on the rows</h4>
+          <ul>
+            {rowNotes.map((note, k) => (
+              <li key={k}><span className="expl-why">{note}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {wrong.length > 0 && (
+        <section className="expl-block expl-wrong">
+          <h4>Why the other options are wrong</h4>
+          <ul>
+            {wrong.map((i) => (
+              <li key={i}>
+                <span className="expl-opt">{i + 1}. {item.options[i]}</span>
+                <span className="expl-why">{item.wrongExplanations[i]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {kp && !dupKey && (
+        <section className="expl-block expl-key">
+          <h4>Key point</h4>
+          <p>{kp}</p>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png'};
+const PORT=4882;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';
+  const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));return true}catch{return false}};
+  if(send(path.join('dist',u==='/'?'index.html':u)))return; if(send(path.join('dist','404.html')))return; r.statusCode=404;r.end('')}).listen(PORT);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+await pg.goto(`http://localhost:${PORT}/nursegulf/mock`,{waitUntil:'domcontentloaded'}); await wait(2500);
+console.log(JSON.stringify(await pg.evaluate(()=>[...document.querySelectorAll('button')].map(x=>({t:(x.textContent||'').trim().slice(0,24), d:x.disabled, c:x.className.slice(0,20)})))));
+await b.close(); srv.close();

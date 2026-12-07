@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];let p=path.join('dist',u==='/'?'index.html':u);try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end()}}).listen(4228);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+await pg.goto('http://localhost:4228/#/mock',{waitUntil:'networkidle0'}); await pg.evaluate(()=>localStorage.clear());
+await pg.goto('http://localhost:4228/#/mock',{waitUntil:'networkidle0'}); await wait(700);
+await pg.evaluate(()=>{const c=[...document.querySelectorAll('.topic')].find(x=>x.querySelector('h3')?.textContent.includes('Full simulation'));c?.querySelector('button')?.click()});
+await wait(1000);
+// force a bowtie item id into the SNLE exam state and reload
+await pg.evaluate(()=>{const s=JSON.parse(localStorage.getItem('ng.exam.v2')); s.itemIds=['nclex-0007', ...s.itemIds.slice(1)]; s.index=0; localStorage.setItem('ng.exam.v2', JSON.stringify(s));});
+await pg.reload({waitUntil:'networkidle0'}); await wait(1200);
+const guard=await pg.evaluate(()=>({body:document.querySelector('.ex-main')?.textContent?.slice(0,90), bt:!!document.querySelector('.bt-diagram'), cls:document.querySelector('.ex-shell')?.className}));
+console.log('GUARD:', JSON.stringify(guard));
+await pg.screenshot({path:'/downloads/shots13/d-snle-guard.png'});
+await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://localhost:4228/#/home',{waitUntil:'networkidle0'}); await wait(900);
+await pg.evaluate(()=>window.scrollTo(0,600)); await wait(500);
+await pg.screenshot({path:'/downloads/shots13/m-home-scrolled.png'});
+await b.close(); srv.close(); console.log('done');

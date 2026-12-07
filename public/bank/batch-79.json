@@ -1,0 +1,810 @@
+{
+ "batch_id": "batch-79",
+ "generated_at": "2026-12-07T16:14:41+02:00",
+ "title": "NurseBank batch 79",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 18,
+   "fundamentals": 4,
+   "management": 1,
+   "maternal_child": 4
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 27,
+  "nclex": 0
+ },
+ "cases": [
+  {
+   "case_id": "gulf-case-006",
+   "title": "New confusion after a hip replacement",
+   "case_stem": "An older woman is two days after a hip replacement. Yesterday she was alert and orientated. Today she is disorientated, restless and seeing things that are not there. She has taken little fluid, she is in pain, and her bladder is not emptying.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Heart rate 96/min | Temperature 37.9 C | Haemoglobin 9.8 g/dL | Sodium raised | Bowels not open since the operation"
+    },
+    {
+     "type": "assessment",
+     "title": "Wound and bladder",
+     "content": "Hip wound dry with no redness | Bladder not emptying, urine retained | Possible urinary infection"
+    },
+    {
+     "type": "notes",
+     "title": "Change from yesterday",
+     "content": "Yesterday alert and orientated | Today disorientated with hallucinations and restlessness | Daughter at the bedside"
+    }
+   ],
+   "situation": "postoperative_delirium"
+  }
+ ],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_delirium_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which findings suggest this client has become acutely confused rather than simply being forgetful?",
+   "options": [
+    "New disorientation with hallucinations and restlessness that were not present yesterday",
+    "A haemoglobin of 9.8 g/dL after an operation",
+    "A wound that is dry with no redness",
+    "A pulse of 96/min and a temperature of 37.9 C"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A change from being alert and orientated to disorientated with hallucinations and restlessness is an acute change, which is what distinguishes delirium from a long-standing problem.",
+   "explanations_wrong": [
+    "A low haemoglobin after surgery is a possible cause but is not itself the confusion.",
+    "A dry clean wound is a reassuring finding.",
+    "A slightly raised pulse and temperature are the possible cause, not the evidence of confusion."
+   ],
+   "key_point": "Delirium: an acute change in attention and orientation from a previous baseline.",
+   "case_id": "gulf-case-006",
+   "cj_step": "recognize cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1147"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_delirium_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which combination best explains the new confusion?",
+   "options": [
+    "Pain, poor fluid intake with a high sodium, urine retention and a possible urinary infection",
+    "The hip replacement itself, which always causes confusion",
+    "A reaction to the visiting family",
+    "Normal ageing, which does not need investigating"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Pain, dehydration with a raised sodium, retention and infection are the common, treatable causes of delirium after surgery, and all four are present here.",
+   "explanations_wrong": [
+    "Surgery is a risk factor but does not make confusion inevitable.",
+    "Family visits do not cause delirium.",
+    "New confusion in an older client is investigated, never written off as ageing."
+   ],
+   "key_point": "Delirium after surgery: look for pain, dehydration, retention and infection.",
+   "case_id": "gulf-case-006",
+   "cj_step": "analyze cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1148"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_delirium_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "With these findings, which problem should the nurse address first?",
+   "options": [
+    "The bladder that is not emptying, because retention is painful and adds to the confusion",
+    "The haemoglobin of 9.8 g/dL",
+    "The bowels not having opened",
+    "The daughter's worry about her mother"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A bladder that is not draining is a common and quickly reversible cause of agitation, and relieving it can settle the confusion within hours.",
+   "explanations_wrong": [
+    "A haemoglobin of 9.8 g/dL is noted and monitored but is not the immediate cause to fix.",
+    "Constipation is addressed, but it is not the most urgent of these.",
+    "The daughter's concern is met by explanation once the client is being treated."
+   ],
+   "key_point": "Reversible causes first: relieve retention.",
+   "case_id": "gulf-case-006",
+   "cj_step": "prioritize hypotheses",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1149"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_delirium_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which plan of care should the nurse put in place for this client tonight?",
+   "options": [
+    "Relieve pain, encourage oral fluids, remove the catheter if possible and keep a familiar person with her",
+    "Keep the room dark and quiet and avoid all contact so she can sleep",
+    "Restrain her limbs at night so she cannot climb out of bed",
+    "Give a sedative each evening to settle her"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Treating pain, correcting the fluid deficit, removing the catheter and providing familiar company address the causes and reduce the agitation.",
+   "explanations_wrong": [
+    "Isolation and darkness worsen disorientation.",
+    "Restraints increase agitation and injury and are not the first approach.",
+    "Sedation masks the picture and raises the risk of falls."
+   ],
+   "key_point": "Delirium care: treat the cause, fluids, orientation, familiar company.",
+   "case_id": "gulf-case-006",
+   "cj_step": "generate solutions",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1150"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_delirium_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which action should the nurse take now, before the team arrives?",
+   "options": [
+    "Check for a full bladder, offer fluids, orientate her gently and report the change to the team",
+    "Wait for the morning ward round to mention it",
+    "Move her to a side room away from the other clients",
+    "Ask the daughter to stay away until the confusion settles"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Checking the bladder and hydration while orientating her gently treats the likely cause and keeps her safe, and the team needs to know now.",
+   "explanations_wrong": [
+    "Waiting allows the cause to continue and the confusion to deepen.",
+    "Isolating her removes the orientation she needs.",
+    "Excluding family removes a source of reassurance."
+   ],
+   "key_point": "New confusion: check bladder and fluids, orientate, report now.",
+   "case_id": "gulf-case-006",
+   "cj_step": "take action",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1151"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_delirium_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Two days later she is orientated, passing urine normally and eating. Which evaluation is correct?",
+   "options": [
+    "The delirium has resolved with treatment of its causes, and she needs a review of her falls risk before mobilising",
+    "She is cured, so no further review is needed",
+    "The confusion will certainly return, so she should stay in bed",
+    "Her confusion was caused by dementia, which has now cleared"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Resolving after the causes were treated confirms delirium rather than dementia, and her falls risk needs review before she walks again.",
+   "explanations_wrong": [
+    "A client who has been delirious needs a review of risk before mobilising.",
+    "Delirium can recur with a new trigger, but that does not justify bed rest.",
+    "Delirium clearing does not mean the episode was dementia."
+   ],
+   "key_point": "Delirium resolving: review falls risk before mobilising.",
+   "case_id": "gulf-case-006",
+   "cj_step": "evaluate outcomes",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1152"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "asthma_attack_first_action",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with asthma is breathless and wheezing after a chest infection. What should the nurse do first?",
+   "options": [
+    "Sit her upright and give the prescribed reliever inhaler with a spacer",
+    "Lay her flat and give a strong sedative",
+    "Give the preventer inhaler only and observe",
+    "Leave her to rest and recheck in an hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sitting upright aids breathing and the reliever bronchodilates, which is the immediate treatment of an attack.",
+   "explanations_wrong": [
+    "Lying flat makes breathing harder and sedation is dangerous in an attack.",
+    "A preventer does not relieve an acute attack.",
+    "An hour of waiting allows the attack to worsen."
+   ],
+   "key_point": "Asthma attack: sit upright, reliever via spacer.",
+   "id": "gulf-1153"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_pursed_lip_breathing",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse teach pursed lip breathing to a client with COPD?",
+   "options": [
+    "It keeps the airways open longer so more air can leave the lungs",
+    "It increases the amount of oxygen the lungs absorb directly",
+    "It strengthens the heart muscle",
+    "It reduces the need for any inhalers"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Breathing out through pursed lips creates a back pressure that holds the small airways open and helps empty the over-inflated chest.",
+   "explanations_wrong": [
+    "It helps air leave; it does not add oxygen directly.",
+    "It does not strengthen the heart.",
+    "It supports, but does not replace, prescribed inhalers."
+   ],
+   "key_point": "Pursed lip breathing: keeps airways open, helps air out.",
+   "id": "gulf-1154"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "diabetic_footwear_advice",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client with diabetes and reduced foot sensation asks about shoes. What does the nurse advise?",
+   "options": [
+    "Well-fitting shoes with a closed toe, checked inside for objects before putting them on",
+    "Going barefoot at home so the feet get air",
+    "Tight shoes that support the arch firmly",
+    "New shoes worn all day the first time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Well-fitting closed shoes and checking inside protect a foot that cannot feel injury, which is how ulcers start.",
+   "explanations_wrong": [
+    "Barefoot walking allows unnoticed injury.",
+    "Tight shoes press on the skin and cause damage.",
+    "New shoes should be broken in gradually to avoid blisters."
+   ],
+   "key_point": "Diabetes: closed well-fitting shoes, check inside first.",
+   "id": "gulf-1155"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "post_mi_cardiac_rehab",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is recovering from a heart attack. What does the nurse explain about activity?",
+   "options": [
+    "A structured walking programme that builds up gradually, stopping if there is chest pain or breathlessness",
+    "Complete bed rest for six weeks",
+    "Return to heavy lifting as soon as he feels well",
+    "Exercise only if he can do it without any breathlessness"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Graded activity within a rehabilitation programme improves recovery and confidence, with warning signs to stop.",
+   "explanations_wrong": [
+    "Prolonged bed rest causes weakness and other complications.",
+    "Heavy lifting early strains the healing heart.",
+    "Some breathlessness with effort is expected; it is not a reason to avoid all activity."
+   ],
+   "key_point": "After a heart attack: graded walking, stop for chest pain.",
+   "id": "gulf-1156"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypertension_salt_advice",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client with high blood pressure asks about diet. Which advice is most useful?",
+   "options": [
+    "Reduce salt, including processed and tinned foods, and eat more fruit and vegetables",
+    "Add salt to food to replace what is lost in sweat",
+    "Drink only soft drinks instead of water",
+    "Eat more processed meat for protein"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Reducing salt lowers blood pressure, and fruit and vegetables support that change, which is why it is the first dietary advice given.",
+   "explanations_wrong": [
+    "Extra salt raises the pressure.",
+    "Sugary drinks add calories without helping the pressure.",
+    "Processed meat is high in salt."
+   ],
+   "key_point": "High blood pressure: less salt, more fruit and vegetables.",
+   "id": "gulf-1157"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastric_aspiration_position",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with a nasogastric feed vomits and becomes breathless during the feed. What should the nurse do first?",
+   "options": [
+    "Stop the feed, sit him upright and clear the airway while checking his breathing",
+    "Continue the feed at a slower rate",
+    "Lay him flat and give a drink of water",
+    "Note the vomit and continue after a short pause"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Stopping the feed and protecting the airway comes first, because aspirated feed in the lungs is an emergency.",
+   "explanations_wrong": [
+    "Continuing the feed adds to the aspiration.",
+    "Lying flat worsens the aspiration.",
+    "Continuing later without assessment risks a repeat."
+   ],
+   "key_point": "Feed aspiration: stop, sit up, protect the airway.",
+   "id": "gulf-1158"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "antibiotic_course_completion",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client feels better after three days of a seven day antibiotic course. What does the nurse advise?",
+   "options": [
+    "Complete the full course as prescribed even though he feels better",
+    "Stop the antibiotic now that the symptoms have gone",
+    "Save the remaining tablets for the next illness",
+    "Take the rest of the course only if the fever returns"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Finishing the course clears the infection and reduces the chance of resistance and relapse, even after symptoms improve.",
+   "explanations_wrong": [
+    "Stopping early allows the infection to return and encourages resistance.",
+    "Saving antibiotics for later is unsafe and can be the wrong drug.",
+    "Waiting for the fever to return means the infection is not fully treated."
+   ],
+   "key_point": "Antibiotics: finish the prescribed course.",
+   "id": "gulf-1159"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "dka_insulin_infusion",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with diabetic ketoacidosis is on a fixed rate insulin infusion. Why does the nurse check the potassium?",
+   "options": [
+    "Insulin moves potassium into the cells, so the level can fall dangerously",
+    "Potassium has no relation to insulin treatment",
+    "Insulin raises the potassium and can cause a high level",
+    "Potassium only needs checking once at admission"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Insulin drives potassium into cells, so the blood level can drop quickly during treatment and needs replacing.",
+   "explanations_wrong": [
+    "The relation is central to the treatment, which is why it is monitored.",
+    "Insulin lowers rather than raises the blood potassium.",
+    "Repeated checks are needed through the treatment."
+   ],
+   "key_point": "DKA: insulin lowers potassium, so monitor and replace.",
+   "id": "gulf-1160"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "urinary_incontinence_advice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older client has urgency incontinence. What does the nurse suggest first?",
+   "options": [
+    "Bladder training with planned toileting and reducing caffeine",
+    "Restricting all fluids to one litre a day",
+    "An indwelling catheter for convenience",
+    "Drinking a large volume at bedtime"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Planned toileting and less caffeine reduce urgency, and they are the first measures before devices are considered.",
+   "explanations_wrong": [
+    "Severe fluid restriction concentrates urine and irritates the bladder.",
+    "A catheter brings infection risk and is not the first step.",
+    "Large volumes at bedtime worsen night-time wetting."
+   ],
+   "key_point": "Urgency: bladder training, planned toileting, less caffeine.",
+   "id": "gulf-1161"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_vaccination_advice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse discuss vaccination with a client who has COPD?",
+   "options": [
+    "Respiratory infections worsen his lung disease, and vaccination reduces that risk",
+    "Vaccination cures COPD",
+    "Vaccination replaces his inhalers",
+    "Vaccination is only for children"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An infection can cause a serious exacerbation in COPD, so vaccination reduces the risk of that decline.",
+   "explanations_wrong": [
+    "There is no cure for COPD; vaccination lowers the risk of flare-ups.",
+    "Inhalers remain the treatment for the lung disease.",
+    "Adults with lung disease are a group who benefit most."
+   ],
+   "key_point": "COPD: vaccination reduces infective exacerbations.",
+   "id": "gulf-1162"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antenatal_anaemia_iron",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 20 weeks has a low haemoglobin and is started on iron. What does the nurse teach?",
+   "options": [
+    "Take the tablets with orange juice and report black stools or severe constipation",
+    "Take them with milk for a better effect",
+    "Stop them when the tiredness lifts",
+    "Take two tablets a day if she forgets one"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vitamin C aids absorption, and dark stools are expected; severe constipation is reported so it can be managed.",
+   "explanations_wrong": [
+    "Milk reduces iron absorption and should not be taken with the tablet.",
+    "Iron is continued through the pregnancy once started.",
+    "Doubling doses is not advised without the team's agreement."
+   ],
+   "key_point": "Antenatal iron: vitamin C, expect dark stools, finish the course.",
+   "id": "gulf-1163"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breastfeeding_demand_feeding",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A breastfeeding mother asks how often to feed her two week old baby. What does the nurse advise?",
+   "options": [
+    "Feed on demand, which is often eight to twelve times in 24 hours, including at night",
+    "Feed every four hours by the clock",
+    "Give water between feeds to quench thirst",
+    "Feed only when the baby cries loudly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Feeding on demand, including at night, builds the milk supply and meets the baby's needs in the early weeks.",
+   "explanations_wrong": [
+    "Clock feeding reduces the supply and can leave the baby hungry.",
+    "Water is not needed and displaces milk feeds.",
+    "Early feeding cues come before loud crying."
+   ],
+   "key_point": "Breastfeeding: feed on demand, 8 to 12 times a day.",
+   "id": "gulf-1164"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_umbilical_infection_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding at the umbilical stump should a mother report?",
+   "options": [
+    "Redness spreading around the stump with a bad smell or discharge",
+    "The stump turning black and dry",
+    "A small amount of dried blood at the base",
+    "The stump coming away after a week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Spreading redness, a bad smell or discharge suggest infection, which needs review quickly in a newborn.",
+   "explanations_wrong": [
+    "Blackening and drying is the normal process of separation.",
+    "A little dried blood is common as the stump separates.",
+    "Separation around a week or two is expected."
+   ],
+   "key_point": "Cord infection: spreading redness, smell, discharge.",
+   "id": "gulf-1165"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "fluid_balance_chart_accuracy",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse record every drink, intravenous infusion and drain output on the fluid chart?",
+   "options": [
+    "So that the intake and output can be compared and a deficit or overload spotted early",
+    "Because the chart is required for the audit only",
+    "So the kitchen knows how much to send",
+    "Because it replaces the need to weigh the client"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A complete chart lets the nurse see the balance across the day, which is how a developing deficit or overload is caught.",
+   "explanations_wrong": [
+    "The clinical purpose comes before any audit use.",
+    "Catering is not the reason for the record.",
+    "Weighing and charting give different information and both are used."
+   ],
+   "key_point": "Fluid chart: complete records show the balance.",
+   "id": "gulf-1166"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "temperature_route_choice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which route does the nurse avoid for temperature in a client who has just had hot fluids?",
+   "options": [
+    "The oral route",
+    "The tympanic route",
+    "The axillary route",
+    "The temporal artery route"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hot or cold drinks change the mouth temperature, so the oral reading is delayed or another route is used.",
+   "explanations_wrong": [
+    "The tympanic route is unaffected by a drink.",
+    "The axillary route is unaffected by a drink.",
+    "The temporal artery route is unaffected by a drink."
+   ],
+   "key_point": "Oral temperature: wait after hot or cold fluids, or use another route.",
+   "id": "gulf-1167"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "documentation_objective_language",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which entry is written correctly in the client's record?",
+   "options": [
+    "At 14:00 the client was found on the floor beside the bed, complaining of pain in the left hip",
+    "At 14:00 the client was being difficult and fell on purpose",
+    "At 14:00 the client had a fall, staff at fault",
+    "At 14:00 the client probably fell because he was confused"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An entry records what was seen and heard, with the time, and avoids judgement about intent or blame.",
+   "explanations_wrong": [
+    "Describing a client as difficult is judgemental and not a record of fact.",
+    "Assigning fault is not the nurse's role in the record.",
+    "Speculation about the cause belongs in discussion, not as fact in the record."
+   ],
+   "key_point": "Records: objective facts with times, no blame or labels.",
+   "id": "gulf-1168"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "transfusion_reaction_actions",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Ten minutes into a blood transfusion a client has a temperature of 38.6 C, rigors and back pain. Which actions should the nurse take? Select all that apply.",
+   "options": [
+    "Stop the transfusion immediately",
+    "Keep the intravenous line patent with sodium chloride as policy allows",
+    "Check the vital signs and report to the team at once",
+    "Return the unit and giving set for investigation as policy requires",
+    "Slow the transfusion and continue to observe",
+    "Give the next unit as soon as the rigors settle"
+   ],
+   "explanation_correct": "A febrile reaction with rigors and back pain means the transfusion is stopped at once, the line kept open, the team informed and the unit returned for investigation. Slowing the rate or continuing risks a severe reaction.",
+   "explanations_wrong": [
+    "Slowing the rate keeps the incompatible blood flowing and is unsafe.",
+    "Giving another unit before the reaction is investigated risks a repeat."
+   ],
+   "key_point": "Suspected reaction: stop, keep the line open, report, return the unit.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "gulf-1169"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "oxygen_therapy_nursing",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client has just started oxygen by nasal cannula. Which nursing actions apply? Select all that apply.",
+   "options": [
+    "Checking that the flow rate matches the prescription",
+    "Inspecting the skin behind the ears and over the nose for pressure",
+    "Keeping the humidifier topped up as required and the tubing free of kinks",
+    "Applying petroleum jelly to the nostrils to prevent dryness",
+    "Setting the flow as high as possible to be safe",
+    "Leaving the client alone without checking his breathing"
+   ],
+   "explanation_correct": "Checking the prescribed flow, skin condition and the equipment keeps the therapy safe and effective. Petroleum jelly near oxygen is a fire risk, and higher flow is not automatically better.",
+   "explanations_wrong": [
+    "Petroleum jelly near oxygen creates a serious fire risk.",
+    "A higher flow than prescribed can be harmful, especially in COPD.",
+    "The breathing is reassessed after oxygen is started."
+   ],
+   "key_point": "Oxygen: prescribed flow, skin checks, equipment in order.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1170"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "apgar_scoring",
+   "difficulty": "hard",
+   "item_type": "cloze",
+   "stem": "One minute after birth a baby has a heart rate of 110/min, a slow irregular effort, some flexion of the limbs, a grimace when stimulated and blue extremities with a pink body. The Apgar score is ___.",
+   "options": [
+    "6",
+    "4",
+    "8",
+    "9"
+   ],
+   "explanation_correct": "Heart rate above 100 scores 2, slow irregular breathing 1, some flexion 1, grimace 1 and blue extremities with a pink body 1, which totals 6.",
+   "explanations_wrong": [
+    "A score of 4 would need lower marks in several categories than this baby has.",
+    "A score of 8 would need strong crying, active movement and a fully pink colour.",
+    "A score of 9 would need almost every category at the top mark."
+   ],
+   "key_point": "Apgar: add the five category scores at one and five minutes.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1171"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypovolaemic_shock_early",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A man is four hours after a road traffic collision with a suspected internal injury. Findings: Pulse 116/min and thready | Blood pressure 104/70 mmHg | Cool pale skin with delayed capillary refill | Respiratory rate 24/min | Anxious and restless | Urine output 20 mL in the last two hours. Click to highlight the three findings that suggest early shock.",
+   "options": [
+    "Pulse 116/min and thready",
+    "Cool pale skin with delayed capillary refill",
+    "Urine output 20 mL in the last two hours",
+    "Blood pressure 104/70 mmHg",
+    "Respiratory rate 24/min",
+    "Anxious and restless"
+   ],
+   "explanation_correct": "A thready tachycardia, cool pale skin with delayed refill and a falling urine output are the signs of reduced perfusion in early shock. The pressure is still maintained, which is why it is not a reliable early sign, and anxiety with a mildly raised respiratory rate is a general response.",
+   "explanations_wrong": [
+    "A maintained pressure of 104/70 mmHg can hide early shock, since compensation keeps it up.",
+    "A respiratory rate of 24/min is a general stress response rather than the clearest perfusion sign.",
+    "Anxiety is a general response and less specific than the perfusion findings."
+   ],
+   "key_point": "Early shock: tachycardia, cool skin, falling urine output before the pressure drops.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1172"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "specimen_and_test_matrix",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "For each specimen, decide whether the nurse must collect it before or after the prescribed treatment starts. The matrix marks the specimen that must be collected before treatment.",
+   "options": [
+    "A sputum sample for culture from a client about to start antibiotics",
+    "A blood glucose reading before the next insulin dose",
+    "A repeat haemoglobin after two units of blood have been given",
+    "A urine sample for a routine dipstick from a client with no symptoms"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Culture samples and glucose readings are taken before the treatment so they are not altered by it, while a repeat haemoglobin is checked after the transfusion to see its effect.",
+   "explanations_wrong": [
+    "A repeat haemoglobin after transfusion is taken afterwards, by design.",
+    "A routine dipstick in a client without symptoms does not depend on treatment timing.",
+    "A culture taken after antibiotics have started can miss the organism, so that specimen cannot wait."
+   ],
+   "key_point": "Collect before treatment when the treatment would change the result.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Before treatment",
+     "After treatment starts",
+     "Either time is acceptable"
+    ],
+    "rows": [
+     {
+      "text": "A sputum sample for culture from a client about to start antibiotics",
+      "correct_column": "Before treatment"
+     },
+     {
+      "text": "A blood glucose reading before the next insulin dose",
+      "correct_column": "Before treatment"
+     },
+     {
+      "text": "A repeat haemoglobin after two units of blood have been given",
+      "correct_column": "After treatment starts"
+     },
+     {
+      "text": "A urine sample for a routine dipstick from a client with no symptoms",
+      "correct_column": "Either time is acceptable"
+     }
+    ]
+   },
+   "id": "gulf-1173"
+  }
+ ]
+}

@@ -1,0 +1,661 @@
+{
+ "batch_id": "batch-55",
+ "generated_at": "2026-12-07T14:52:49+02:00",
+ "title": "NurseBank batch 55",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 2,
+   "health_promotion": 2,
+   "management_of_care": 5,
+   "pharm": 4,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 24
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "priority_airway",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse has four clients. Which should be seen first?",
+   "options": [
+    "A client with noisy breathing and a swollen tongue",
+    "A client requesting pain medication",
+    "A client asking about discharge papers",
+    "A client who needs a dressing changed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Noisy breathing with tongue swelling suggests airway obstruction, which is the highest priority.",
+   "explanations_wrong": [
+    "Pain relief is important but not immediately life threatening.",
+    "Discharge paperwork can wait until the urgent assessments are done.",
+    "A routine dressing change is not urgent."
+   ],
+   "key_point": "Airway problem: assess first.",
+   "id": "nclex-0956"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "lpn_scope",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which client is appropriate to assign to a licensed practical nurse?",
+   "options": [
+    "A client with stable diabetes needing routine insulin",
+    "A client with new onset confusion and fever",
+    "A client just returned from a cardiac catheterisation",
+    "A client with a new tracheostomy"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A stable client with routine care needs matches the practical nurse's scope with supervision available.",
+   "explanations_wrong": [
+    "New confusion with fever needs nursing assessment.",
+    "A recent catheterisation needs close monitoring.",
+    "A new tracheostomy needs advanced airway skills."
+   ],
+   "key_point": "Practical nurse: stable clients, routine care.",
+   "id": "nclex-0781"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "cultural_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client follows a religious practice that affects his diet. What should the nurse do?",
+   "options": [
+    "Ask about his preferences and involve the dietitian to accommodate them",
+    "Tell him the hospital diet cannot be changed",
+    "Assume his preferences from his religion",
+    "Ask the family to bring all his food without discussion"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Asking the client and involving the dietitian respects his practice while meeting nutritional needs.",
+   "explanations_wrong": [
+    "Refusing to accommodate ignores a legitimate need.",
+    "Assumptions may be wrong for this individual.",
+    "Food brought from home needs discussion of safety and nutrition."
+   ],
+   "key_point": "Cultural diet: ask the client, involve the dietitian.",
+   "id": "nclex-0782"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "advance_directive",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is unresponsive and has a documented advance directive refusing intubation. What should the nurse do?",
+   "options": [
+    "Follow the documented directive and inform the team and family",
+    "Intubate because it may save his life",
+    "Wait for the family to decide at the bedside",
+    "Ignore the document until a court order arrives"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A valid advance directive guides care when the client cannot speak, so it is honoured and communicated to the team.",
+   "explanations_wrong": [
+    "Intubation against a valid directive disregards the client's wishes.",
+    "The document, not the family's immediate preference, records his decision.",
+    "Waiting for a court order is unnecessary when a valid directive exists."
+   ],
+   "key_point": "Advance directive: honour it and inform the team.",
+   "id": "nclex-0783"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "reporting_competence",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse notices a colleague repeatedly omitting hand hygiene before wound care. What should she do?",
+   "options": [
+    "Speak to the colleague and report the concern through the proper channel",
+    "Ignore it to avoid conflict on the unit",
+    "Mention it to other staff but not to a manager",
+    "Do the wound care herself and say nothing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Client safety requires the concern to be raised directly and then formally if the practice continues.",
+   "explanations_wrong": [
+    "Silence leaves clients exposed to infection.",
+    "Discussing it with others does not correct the practice.",
+    "Taking over the task hides the problem."
+   ],
+   "key_point": "Unsafe practice: raise it, then report it.",
+   "id": "nclex-0784"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "metoprolol_hold",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A prescription reads: hold metoprolol if the heart rate is below 55/min. The client's rate is 50/min. What should the nurse do?",
+   "options": [
+    "Withhold the dose and notify the prescriber",
+    "Give the dose and recheck the rate in an hour",
+    "Give half the dose and document it",
+    "Give the dose with food to reduce the effect"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The hold parameter is met, so the dose is withheld and the prescriber informed.",
+   "explanations_wrong": [
+    "Giving the drug against the parameter risks symptomatic bradycardia.",
+    "Halving the dose is not what the prescription says.",
+    "Food does not change the effect on the heart rate."
+   ],
+   "key_point": "Hold parameter met: withhold and notify.",
+   "id": "nclex-0785"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotic_allergy",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client reports a rash and swelling after penicillin in the past. Which action is required before giving a cephalosporin?",
+   "options": [
+    "Check the documented allergy and clarify with the prescriber before giving it",
+    "Give the drug because the allergy is to a different class",
+    "Give a test dose and observe for ten minutes",
+    "Record the allergy after the dose is given"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cross-reactivity is possible, so the documented allergy is verified and the prescriber consulted before administration.",
+   "explanations_wrong": [
+    "Assuming no cross-reactivity is unsafe.",
+    "A test dose is not given without a prescribed protocol.",
+    "Recording an allergy after a dose misses the risk."
+   ],
+   "key_point": "Penicillin allergy: clarify before a cephalosporin.",
+   "id": "nclex-0786"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_side_effects",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting an opioid for cancer pain is prescribed a stool softener and a laxative. Why?",
+   "options": [
+    "Opioids cause constipation, so bowel care is started preventively",
+    "The laxative increases the pain relief",
+    "The laxative prevents dependence on the opioid",
+    "The laxative replaces the need for fluids"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Opioids slow the bowel, so preventive bowel care is started at the same time as the opioid.",
+   "explanations_wrong": [
+    "Laxatives do not increase analgesia.",
+    "Laxatives do not prevent dependence.",
+    "Fluids and fibre still matter alongside the laxative."
+   ],
+   "key_point": "Opioids: prevent constipation from the start.",
+   "id": "nclex-0787"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_hypoglycemia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on insulin is sweating and shaky with a glucose of 58 mg/dL and can swallow. What should the nurse give first?",
+   "options": [
+    "About 15 g of fast-acting carbohydrate and recheck in 15 minutes",
+    "The next scheduled insulin dose",
+    "A high-protein snack only",
+    "Nothing, and recheck in an hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A conscious client who can swallow is treated with fast carbohydrate and the glucose rechecked, repeating if still low.",
+   "explanations_wrong": [
+    "Insulin would lower the glucose further.",
+    "Protein alone acts too slowly.",
+    "Waiting an hour risks severe hypoglycaemia."
+   ],
+   "key_point": "Hypoglycaemia: 15 g fast carbohydrate, recheck.",
+   "id": "nclex-0788"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "isolation_supplies",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse keep outside the room of a client on contact precautions?",
+   "options": [
+    "A cart with gloves, gowns and hand hygiene supplies at the door",
+    "The client's personal clothing in the corridor",
+    "Shared equipment for all clients",
+    "The medication trolley inside the room"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Supplies at the door allow correct donning and doffing without contaminating the corridor.",
+   "explanations_wrong": [
+    "Personal clothing in the corridor is not appropriate storage.",
+    "Shared equipment spreads organisms.",
+    "Medications are not stored inside an isolation room."
+   ],
+   "key_point": "Contact precautions: supplies at the door.",
+   "id": "nclex-0789"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_rights",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which check is part of safe medication administration?",
+   "options": [
+    "Confirming the client, drug, dose, route and time against the order",
+    "Asking a colleague to confirm from memory",
+    "Preparing medicines in advance for the whole shift",
+    "Leaving medicines at the bedside for later"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The rights of administration are checked against the written order at the time of giving.",
+   "explanations_wrong": [
+    "A colleague confirming from memory is an unreliable check.",
+    "Preparing in advance increases errors and labelling mistakes.",
+    "Medicines left at the bedside can be taken incorrectly."
+   ],
+   "key_point": "Medication: check the rights against the order.",
+   "id": "nclex-0790"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "oxygen_precaution",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client is receiving oxygen by nasal cannula. Which safety teaching does the nurse give?",
+   "options": [
+    "No smoking or open flames near the oxygen",
+    "Petroleum jelly inside the nose is helpful",
+    "The flow can be raised if breathless",
+    "Oxygen can be stored loose in the bed area"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxygen enriches the surrounding air, so flames and smoking are kept away.",
+   "explanations_wrong": [
+    "Petroleum products increase fire risk.",
+    "The flow is set by prescription.",
+    "Cylinders must be secured upright."
+   ],
+   "key_point": "Oxygen: no flames, no smoking.",
+   "id": "nclex-0791"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypoglycemia_signs",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which set of findings suggests hypoglycaemia in a client with diabetes?",
+   "options": [
+    "Sweating, tremor and confusion",
+    "Polyuria, thirst and blurred vision",
+    "Flushed dry skin and deep breathing",
+    "Bradycardia with hypertension"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sweating, tremor and confusion reflect the adrenergic and neurological response to a low glucose.",
+   "explanations_wrong": [
+    "Polyuria and thirst suggest hyperglycaemia.",
+    "Flushed dry skin with deep breathing suggests another metabolic state.",
+    "Bradycardia with hypertension is not typical of hypoglycaemia."
+   ],
+   "key_point": "Hypoglycaemia: sweating, tremor, confusion.",
+   "id": "nclex-0792"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "dehydration_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which findings suggest dehydration in an older client?",
+   "options": [
+    "Dry mucous membranes, concentrated urine and a rising urea",
+    "Bounding pulse with crackles",
+    "Weight gain with oedema",
+    "Raised jugular venous pressure"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Dry membranes, concentrated urine and rising urea reflect a fluid deficit, which is common and easily missed in older clients.",
+   "explanations_wrong": [
+    "A bounding pulse with crackles suggests fluid excess.",
+    "Weight gain with oedema suggests overload.",
+    "A raised venous pressure suggests overload."
+   ],
+   "key_point": "Dehydration: dry mouth, concentrated urine, rising urea.",
+   "id": "nclex-0793"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypoxia_late",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding is a late sign of hypoxia?",
+   "options": [
+    "Cyanosis",
+    "Restlessness",
+    "Tachycardia",
+    "Confusion"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cyanosis appears late, when oxygen saturation has fallen considerably, so earlier signs must be acted on first.",
+   "explanations_wrong": [
+    "Restlessness is an early sign.",
+    "Tachycardia appears early as the body compensates.",
+    "Confusion is early rather than late."
+   ],
+   "key_point": "Cyanosis is a late sign of hypoxia.",
+   "id": "nclex-0794"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "breast_self_awareness",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a client about breast awareness?",
+   "options": [
+    "Know what is normal for her and report any persistent change",
+    "Perform a strict self-examination on the same date each month only",
+    "Report only lumps, not skin or nipple changes",
+    "Have imaging every month to be safe"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Knowing her normal and reporting persistent changes covers lumps, skin and nipple changes without unnecessary testing.",
+   "explanations_wrong": [
+    "Rigid monthly timing alone misses changes noticed at other times.",
+    "Skin and nipple changes are important too.",
+    "Monthly imaging is not recommended."
+   ],
+   "key_point": "Breast awareness: know your normal, report persistent change.",
+   "id": "nclex-0795"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "child_immunisation_record",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse review a child's immunisation record at a well visit?",
+   "options": [
+    "To identify any missed doses and offer them",
+    "To decide whether the child can attend school",
+    "To replace the parent's responsibility for records",
+    "To compare the child with other children"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Reviewing the record identifies gaps so missing doses can be offered on schedule.",
+   "explanations_wrong": [
+    "School attendance is not the clinical purpose.",
+    "The record supports rather than replaces parental responsibility.",
+    "Comparison with other children is not the aim."
+   ],
+   "key_point": "Well visit: check the immunisation record for gaps.",
+   "id": "nclex-0796"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "oral_care_dry_mouth",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client has a dry mouth from oxygen therapy. Which action helps?",
+   "options": [
+    "Offer frequent sips of water and mouth care",
+    "Restrict all fluids to reduce the dryness",
+    "Give a strong antiseptic mouthwash hourly",
+    "Suction the mouth every hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fluids and frequent mouth care relieve dryness caused by oxygen, while harsh rinses and suction cause further irritation.",
+   "explanations_wrong": [
+    "Fluid restriction worsens dryness.",
+    "Hourly strong antiseptic irritates the mucosa.",
+    "Routine suctioning dries and damages the mouth."
+   ],
+   "key_point": "Dry mouth: sips and mouth care.",
+   "id": "nclex-0797"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "foot_care_bedbound",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse care for a bed-bound client's feet?",
+   "options": [
+    "Wash and dry them daily, check the skin and keep the heels off the mattress",
+    "Apply lotion between the toes",
+    "Cut the toenails short with scissors each day",
+    "Keep socks on wet feet to soften the skin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Daily washing and drying with skin checks and heel offloading prevents maceration and pressure injury.",
+   "explanations_wrong": [
+    "Lotion between the toes encourages fungal growth.",
+    "Daily nail cutting risks injury.",
+    "Wet socks macerate the skin and encourage fungal infection."
+   ],
+   "key_point": "Bed-bound feet: wash, dry, check, offload the heels.",
+   "id": "nclex-0798"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "aspiration_precaution",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which client is at highest risk of aspiration?",
+   "options": [
+    "A client with a stroke and a weak cough",
+    "A client with a fractured wrist",
+    "A client with hypertension",
+    "A client recovering from a knee replacement"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A stroke with a weak cough impairs airway protection during swallowing, which raises aspiration risk.",
+   "explanations_wrong": [
+    "A wrist fracture does not affect swallowing.",
+    "Hypertension does not impair swallowing.",
+    "Knee surgery does not affect airway protection."
+   ],
+   "key_point": "Weak cough after stroke: high aspiration risk.",
+   "id": "nclex-0799"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "dvt_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which measure reduces the risk of deep vein thrombosis after surgery?",
+   "options": [
+    "Early ambulation with prescribed compression and anticoagulation",
+    "Prolonged bed rest",
+    "Crossing the legs while sitting",
+    "Massaging the calves firmly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Movement, compression and prescribed prophylaxis reduce venous stasis after surgery.",
+   "explanations_wrong": [
+    "Prolonged bed rest increases venous stasis in the legs.",
+    "Crossing the legs obstructs venous return.",
+    "Massage can dislodge an existing clot."
+   ],
+   "key_point": "After surgery: mobilise, compress, give prophylaxis.",
+   "id": "nclex-0800"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "latex_free_cart",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a known latex allergy is admitted. What should the nurse arrange?",
+   "options": [
+    "A latex-free room with latex-free supplies and clear signage",
+    "Standard supplies with gloves used only briefly",
+    "Powdered gloves to reduce friction",
+    "No special arrangements if the allergy is mild"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A latex-free environment with clear signage prevents accidental exposure, which can cause a severe reaction.",
+   "explanations_wrong": [
+    "Brief exposure can still trigger a reaction.",
+    "Powdered gloves disperse latex particles.",
+    "Even mild allergy can escalate with repeated exposure."
+   ],
+   "key_point": "Latex allergy: latex-free room and supplies.",
+   "id": "nclex-0801"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "grief_support",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is tearful after a terminal diagnosis. Which response is most helpful?",
+   "options": [
+    "Sit with the client and acknowledge the feelings without offering false reassurance",
+    "Tell the client everything will be fine",
+    "Change the subject to treatment plans",
+    "Suggest the client be grateful for what he has"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Presence and acknowledgement allow the client to express feelings without being shut down.",
+   "explanations_wrong": [
+    "False reassurance closes the conversation.",
+    "Redirecting avoids the client's feelings.",
+    "Telling him to be grateful dismisses his grief."
+   ],
+   "key_point": "Grief: sit, listen, do not offer false reassurance.",
+   "id": "nclex-0802"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety_teaching",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which technique helps a client manage acute anxiety?",
+   "options": [
+    "Slow breathing with a focus on a simple calming task",
+    "Encouraging him to talk about every fear at once",
+    "Leaving him alone until the anxiety passes",
+    "Telling him to stop feeling anxious"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Slow breathing and a simple focus reduce physiological arousal, which helps the client regain control.",
+   "explanations_wrong": [
+    "Flooding with every fear increases anxiety.",
+    "Leaving him alone removes the support that helps him settle.",
+    "Telling someone to stop feeling anxious does not help."
+   ],
+   "key_point": "Anxiety: slow breathing and a simple focus.",
+   "id": "nclex-0803"
+  }
+ ]
+}

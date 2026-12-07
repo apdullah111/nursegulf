@@ -1,0 +1,634 @@
+{
+ "batch_id": "batch-61",
+ "generated_at": "2026-12-07T15:14:54+02:00",
+ "title": "NurseBank batch 61",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 4,
+   "management_of_care": 4,
+   "pharm": 3,
+   "physiological_adaptation": 2,
+   "psychosocial": 4,
+   "risk_potential": 4,
+   "safety_infection_control": 2
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 23
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "handover_sbar",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which handover report gives the receiving nurse what she needs for the next shift?",
+   "options": [
+    "A structured report with the client's situation, background, current assessment and a clear recommendation",
+    "A list of the tasks that were completed during the shift",
+    "The client's diagnosis and the names of his doctors",
+    "A description of how busy the shift was"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A structured report with assessment and a recommendation transfers the information the next nurse must act on.",
+   "explanations_wrong": [
+    "Completed tasks do not tell her what to watch for now.",
+    "A diagnosis alone leaves out the current condition and the plan.",
+    "Staffing pressure is not client information."
+   ],
+   "key_point": "Handover: situation, background, assessment, recommendation.",
+   "id": "nclex-0957"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "informed_consent_role",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is the nurse's role when a client is asked to sign consent for surgery?",
+   "options": [
+    "Confirm the client understands the procedure and report any concern to the provider",
+    "Explain the risks and benefits of the operation herself",
+    "Sign as a witness to the client's signature only",
+    "Persuade the client to agree so the list is not delayed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The nurse verifies understanding and answers questions within her scope, while the provider obtains the consent.",
+   "explanations_wrong": [
+    "Explaining risks and benefits is the provider's responsibility.",
+    "Witnessing alone does not check that the consent is informed.",
+    "Pressure makes the consent invalid."
+   ],
+   "key_point": "Consent: the nurse checks understanding, the provider explains.",
+   "id": "nclex-0958"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "staffing_concern",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "The nurse is given seven clients including two who need close monitoring. What should she do?",
+   "options": [
+    "Raise the concern with the charge nurse and ask for the assignment to be reviewed",
+    "Accept it and work faster to cover everything",
+    "Ask a colleague to check on her clients when she is busy",
+    "Refuse to take the assignment and leave the ward"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Reporting an unsafe workload through the chain of command is the professional step, and it keeps the clients monitored.",
+   "explanations_wrong": [
+    "Working faster does not make the assignment safe.",
+    "Informal cover does not fix an unsafe allocation.",
+    "Leaving the ward abandons the clients who need monitoring."
+   ],
+   "key_point": "Unsafe workload: escalate for review.",
+   "id": "nclex-0959"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "quality_indicator",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding is a nursing sensitive quality indicator on a surgical ward?",
+   "options": [
+    "The rate of pressure injuries acquired during admission",
+    "The number of operations performed each week",
+    "The average age of the surgeons",
+    "The cost of the ward's supplies"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pressure injuries acquired in hospital reflect the quality of the nursing care the client receives.",
+   "explanations_wrong": [
+    "Surgical volume reflects workload, not nursing quality.",
+    "The age of the surgeons has no bearing on nursing care.",
+    "Supply cost is a budget measure."
+   ],
+   "key_point": "Nursing sensitive indicator: a care outcome such as pressure injury rate.",
+   "id": "nclex-0960"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_site_rotation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse rotate insulin injection sites within one area?",
+   "options": [
+    "To prevent fat changes that make absorption unpredictable",
+    "To keep the injections painless",
+    "To use less insulin",
+    "To avoid bruising the skin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rotating within an area prevents lipohypertrophy, which alters how the insulin is absorbed.",
+   "explanations_wrong": [
+    "Comfort is not the reason for rotation.",
+    "The dose is set by the glucose reading, not by the site.",
+    "Bruising is not the main concern."
+   ],
+   "key_point": "Rotate insulin sites within one area: absorption stays predictable.",
+   "id": "nclex-0961"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "nitroglycerin_storage",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse teach a client to store sublingual nitroglycerin?",
+   "options": [
+    "In the original dark container, away from heat and moisture",
+    "In a weekly pill organiser",
+    "In the bathroom cabinet",
+    "In the refrigerator door"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The tablets lose potency with light, heat and moisture, so the original container keeps them effective.",
+   "explanations_wrong": [
+    "A pill organiser exposes them to air and light.",
+    "A bathroom cabinet is warm and humid, which spoils the tablets.",
+    "Refrigeration does not protect them from moisture."
+   ],
+   "key_point": "Nitroglycerin: original dark container, cool and dry.",
+   "id": "nclex-0962"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_constipation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting a regular opioid for cancer pain asks about bowel changes. What should the nurse teach?",
+   "options": [
+    "Start a prescribed bowel regimen and report if he does not pass a stool",
+    "Take the opioid only when the pain is severe",
+    "Reduce his fluid intake to prevent loose stools",
+    "Expect diarrhoea in the first week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Opioids slow the bowel, so a preventive bowel regimen and reporting constipation keep him comfortable.",
+   "explanations_wrong": [
+    "Irregular dosing leaves the pain uncontrolled.",
+    "Less fluid makes constipation worse.",
+    "Constipation is expected, not diarrhoea."
+   ],
+   "key_point": "Opioids: prevent constipation from the start.",
+   "id": "nclex-0963"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "isolation_visitors",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach the family of a client in contact isolation?",
+   "options": [
+    "Clean their hands before and after visiting and check with the nurse before bringing items in",
+    "Wear a gown only if they sit on the bed",
+    "Avoid all contact with the client",
+    "Bring fresh flowers each visit"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hand hygiene and checking with the nurse limit the spread of the organism while the client keeps his visitors.",
+   "explanations_wrong": [
+    "Gown use follows the unit's instructions rather than a guess about sitting.",
+    "Isolation does not mean no contact with family.",
+    "Fresh flowers can carry organisms and are usually restricted."
+   ],
+   "key_point": "Contact isolation: hand hygiene, follow staff instructions.",
+   "id": "nclex-0964"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "sharps_injury",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse sustains a needlestick from a used needle. What should she do first?",
+   "options": [
+    "Wash the site with soap and water and report the exposure at once",
+    "Squeeze the site hard to make it bleed",
+    "Cover it and finish the round before reporting",
+    "Apply alcohol and say nothing if the client is low risk"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Washing and immediate reporting start the exposure process, which decides whether prophylaxis is needed.",
+   "explanations_wrong": [
+    "Squeezing can damage tissue and does not remove the risk.",
+    "Delaying the report delays any prophylaxis.",
+    "Silence leaves the nurse unprotected and the incident unrecorded."
+   ],
+   "key_point": "Needlestick: wash, report immediately.",
+   "id": "nclex-0965"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "post_op_atelectasis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is the most effective measure to prevent atelectasis after abdominal surgery?",
+   "options": [
+    "Teach and help the client to take deep breaths and cough while splinting the wound",
+    "Keep him flat and still for the first day",
+    "Give oxygen by mask continuously",
+    "Limit oral fluids until bowel sounds return"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Deep breathing and coughing expand the lungs and clear secretions, which prevents collapse of the alveoli.",
+   "explanations_wrong": [
+    "Stillness allows secretions to collect.",
+    "Oxygen does not open collapsed alveoli by itself.",
+    "Fluid restriction is unrelated to atelectasis."
+   ],
+   "key_point": "Post-operative: deep breathing and coughing prevent atelectasis.",
+   "id": "nclex-0966"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "dvt_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which measure does the nurse use to help prevent deep vein thrombosis after surgery?",
+   "options": [
+    "Apply the prescribed compression stockings and encourage early walking",
+    "Massage the calves firmly each shift",
+    "Keep the legs crossed while sitting",
+    "Restrict walking until the sutures are removed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Compression and early mobility keep venous blood moving, which lowers the risk of a clot.",
+   "explanations_wrong": [
+    "Firm calf massage can dislodge an existing clot.",
+    "Crossing the legs impedes venous return.",
+    "Prolonged rest increases the risk."
+   ],
+   "key_point": "DVT prevention: compression and early walking.",
+   "id": "nclex-0967"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "sepsis_early_signs",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which set of findings in a client on day two after surgery suggests developing sepsis?",
+   "options": [
+    "Temperature 38.6 C, heart rate 112/min, respiratory rate 24/min and new confusion",
+    "Temperature 36.8 C, heart rate 78/min and clear urine",
+    "Pain at the wound scored 4 out of 10",
+    "Blood pressure 128/78 mmHg with warm dry skin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever, tachycardia, tachypnoea and new confusion together suggest sepsis, which needs urgent review.",
+   "explanations_wrong": [
+    "These values are within normal limits.",
+    "Wound pain alone is an expected post-operative finding.",
+    "This blood pressure and skin are reassuring."
+   ],
+   "key_point": "Fever, fast heart and breathing with confusion: think sepsis.",
+   "id": "nclex-0968"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "labile_glucose_steroid",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client on high dose steroids has glucose readings of 210 to 340 mg/dL. What should the nurse do?",
+   "options": [
+    "Report the pattern so the treatment plan can be adjusted",
+    "Record the readings and continue as prescribed",
+    "Withhold his steroid without an order",
+    "Restrict all carbohydrates without dietitian review"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Steroids raise the glucose, and a clear pattern reported to the provider allows the plan to be reviewed safely.",
+   "explanations_wrong": [
+    "Ignoring the pattern leaves the glucose uncontrolled.",
+    "Stopping a prescribed steroid without an order is unsafe.",
+    "Unofficial diet restriction is not a nursing decision."
+   ],
+   "key_point": "Steroid hyperglycaemia: report the pattern.",
+   "id": "nclex-0969"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "copd_oxygen_target",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "What oxygen saturation range does the nurse aim for in a client with chronic obstructive pulmonary disease?",
+   "options": [
+    "88% to 92%",
+    "95% to 100%",
+    "78% to 82%",
+    "100% only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A target of 88% to 92% gives adequate oxygen while avoiding the carbon dioxide retention that high oxygen can cause.",
+   "explanations_wrong": [
+    "95% to 100% risks carbon dioxide retention in these clients.",
+    "78% to 82% is dangerously low.",
+    "A fixed target of 100% is not safe in this group."
+   ],
+   "key_point": "COPD: aim for 88% to 92%.",
+   "id": "nclex-0970"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_first",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client develops hives, wheeze and a falling blood pressure after an antibiotic infusion. What should the nurse do first?",
+   "options": [
+    "Stop the infusion and call for help",
+    "Slow the infusion and observe",
+    "Give the next dose with an antihistamine",
+    "Document the reaction and continue"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Stopping the culprit drug immediately removes the trigger, and help is needed for what may be anaphylaxis.",
+   "explanations_wrong": [
+    "Slowing the infusion keeps the trigger flowing.",
+    "Continuing the drug would worsen the reaction.",
+    "Documentation comes after the emergency is managed."
+   ],
+   "key_point": "Anaphylaxis: stop the drug first, then treat.",
+   "id": "nclex-0971"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "sleep_routine",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which action helps an older client in hospital sleep at night?",
+   "options": [
+    "Cluster care so he has an uninterrupted block of sleep",
+    "Leave the television on for company",
+    "Give a sleeping tablet without an order",
+    "Wake him hourly to check on him"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Clustering care protects a block of undisturbed sleep, which supports rest and recovery.",
+   "explanations_wrong": [
+    "Background noise disturbs sleep.",
+    "Sedation without an order is unsafe.",
+    "Hourly waking breaks his sleep."
+   ],
+   "key_point": "Sleep: cluster care, protect a quiet block.",
+   "id": "nclex-0972"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "bed_to_chair_transfer",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client can bear weight on one leg after a stroke. How does the nurse move him from bed to chair?",
+   "options": [
+    "Stand on his weak side, support him and pivot on his strong leg",
+    "Stand on his strong side and pull him by the arm",
+    "Lift him under the arms without help",
+    "Ask him to hop to the chair on his own"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Standing on the weak side lets the nurse support the affected leg while he pivots on the strong one.",
+   "explanations_wrong": [
+    "Standing on the strong side gives no support to the weak leg.",
+    "Lifting under the arms risks injury to the nurse and the client.",
+    "Hopping on one leg without help risks a fall."
+   ],
+   "key_point": "Transfer: stand on the weak side, pivot on the strong leg.",
+   "id": "nclex-0973"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "pressure_relief_chair",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client sits in a chair for two hours. What does the nurse teach him to do?",
+   "options": [
+    "Shift his weight and lift himself every fifteen minutes",
+    "Sit still to avoid sliding forward",
+    "Lean to one side for the whole time",
+    "Put his feet on the floor and stay motionless"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Regular weight shifting restores blood flow to the tissue under pressure and prevents a pressure injury.",
+   "explanations_wrong": [
+    "Stillness keeps the same tissue compressed.",
+    "Leaning to one side loads one area continuously.",
+    "Staying motionless has the same effect as sitting still."
+   ],
+   "key_point": "Sitting: shift the weight every fifteen minutes.",
+   "id": "nclex-0974"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "denture_care",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse clean a client's dentures?",
+   "options": [
+    "Brush them over a basin lined with a towel and rinse them in cool water",
+    "Soak them in hot water to sterilise them",
+    "Brush them over the bare sink",
+    "Leave them wrapped in tissue on the locker"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Brushing over a lined basin stops them breaking if they slip, and cool water protects the shape of the acrylic.",
+   "explanations_wrong": [
+    "Hot water warps the acrylic so the dentures stop fitting.",
+    "A bare sink means a dropped denture breaks.",
+    "Wrapped in tissue they dry out and are easily lost."
+   ],
+   "key_point": "Dentures: lined basin, cool water.",
+   "id": "nclex-0975"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "grief_listening_2",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client whose wife died last month says he cannot stop thinking about her. What is the nurse's best response?",
+   "options": [
+    "Sit with him and ask him to tell her about his wife",
+    "Tell him that time heals everything",
+    "Suggest he distract himself with television",
+    "Change the subject to his medication"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Inviting him to talk acknowledges the loss and gives him space to grieve, which is what he is asking for.",
+   "explanations_wrong": [
+    "Clichés close the conversation down.",
+    "Distraction avoids the grief he needs to express.",
+    "Changing the subject tells him the loss is not welcome."
+   ],
+   "key_point": "Grieving: listen and invite him to talk.",
+   "id": "nclex-0976"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety_hyperventilation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is panicking and breathing fast with tingling in his hands. What should the nurse do first?",
+   "options": [
+    "Stay with him, speak calmly and guide him to slow his breathing",
+    "Leave him alone to calm down",
+    "Tell him to stop overreacting",
+    "Give a sedative without an order"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Calm presence and paced breathing lower the anxiety and correct the effect of hyperventilation.",
+   "explanations_wrong": [
+    "Leaving him alone increases his fear.",
+    "Telling him off dismisses a real symptom.",
+    "Sedation without an order is unsafe."
+   ],
+   "key_point": "Panic with hyperventilation: stay, calm, slow the breathing.",
+   "id": "nclex-0977"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "mania_safety",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with mania is pacing, talking loudly and has not slept for two nights. What should the nurse do?",
+   "options": [
+    "Reduce stimulation and offer a quiet space with frequent short contacts",
+    "Join in the conversation to keep him company",
+    "Arrange a group activity to use his energy",
+    "Tell him firmly that he must lie down"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Lower stimulation and brief frequent contact help him settle without confrontation.",
+   "explanations_wrong": [
+    "Joining in adds to the stimulation he cannot filter out.",
+    "A group raises stimulation further.",
+    "A firm demand invites conflict."
+   ],
+   "key_point": "Mania: cut the stimulation, keep contacts short.",
+   "id": "nclex-0978"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "boundaries_self_disclosure",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client asks the nurse personal questions about her marriage. What is the best response?",
+   "options": [
+    "Redirect the conversation to his care and how he is feeling",
+    "Answer briefly so he does not feel rejected",
+    "Tell him his question is rude",
+    "Share the details to build trust"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Redirecting keeps a therapeutic focus and avoids the boundary problems that personal disclosure creates.",
+   "explanations_wrong": [
+    "Brief answers still cross the professional boundary.",
+    "Calling him rude damages the relationship.",
+    "Personal disclosure shifts the focus to the nurse."
+   ],
+   "key_point": "Personal questions: redirect to the client's care.",
+   "id": "nclex-0979"
+  }
+ ]
+}

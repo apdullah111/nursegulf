@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{let p=path.join('dist',q.url==='/'?'index.html':q.url.split('?')[0]);try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end()}}).listen(4202);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox']});
+const pg=await b.newPage(); pg.on('pageerror',e=>console.log('PAGEERROR',String(e).slice(0,400)));
+await pg.setViewport({width:390,height:844,isMobile:true});
+await pg.goto('http://localhost:4202/',{waitUntil:'networkidle0'});
+await pg.evaluate(()=>[...document.querySelectorAll('.tabbar button')].find(b=>b.textContent.startsWith('Mock')).click());
+await new Promise(r=>setTimeout(r,500));
+console.log(await pg.evaluate(()=>[...document.querySelectorAll('button')].map(b=>JSON.stringify(b.textContent.trim().slice(0,40))).join(' | ')));
+await b.close();srv.close();

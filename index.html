@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>NurseGulf Practice · Gulf nursing licensing exam question bank</title>
+<meta name="description" content="Practice questions with clear explanations and timed mock exams for nurses preparing for Gulf nursing licensing exams." />
+<script>
+/* The account bundle (supabase, config, the dialog) is 255 KB and nothing on the page needs it to
+   paint. It loads once the page is loaded and the browser is idle, or the moment Sign in is used. */
+(function () {
+  var B = '%BASE_URL%';
+  var pending = null;
+  window.__ngLoadAuth = function () {
+    if (pending) return pending;
+    pending = new Promise(function (done) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = B + 'auth/ng-auth.css';
+      document.head.appendChild(css);
+      var srcs = [B + 'auth/vendor/supabase.js', B + 'auth/config.js', B + 'auth/ng-auth.js'];
+      (function next(i) {
+        if (i >= srcs.length) { done(); return; }
+        var s = document.createElement('script');
+        s.src = srcs[i];
+        s.onload = s.onerror = function () { next(i + 1); };
+        document.head.appendChild(s);
+      })(0);
+    });
+    return pending;
+  };
+  /* A signed-out visitor downloads none of this: the bundle waits for the click. Someone who is
+     already signed in needs it to show their account, so their session is read from storage first
+     and, only then, the bundle is fetched once the page is idle. */
+  var signedIn = function () {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (k.indexOf('nursegulf-auth') === 0 || k.indexOf('sb-') === 0) return true;
+      }
+    } catch (e) { /* storage blocked: treat as signed out */ }
+    return false;
+  };
+  var idle = function () {
+    if (!signedIn()) return;
+    if (window.requestIdleCallback) window.requestIdleCallback(function () { window.__ngLoadAuth(); }, { timeout: 3000 });
+    else window.setTimeout(function () { window.__ngLoadAuth(); }, 2000);
+  };
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+})();
+</script>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

@@ -1,0 +1,1350 @@
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
+  IconBriefcase, IconChartBar, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
+  IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
+  IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots,
+} from '@tabler/icons-react';
+import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSummary, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
+import type { ExamResult, ExamState } from './Exam';
+/* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
+   the shared parts, not the exam shells and the three feed pages. */
+const Exam = React.lazy(() => import('./Exam').then((m) => ({ default: m.Exam })));
+const SnleExam = React.lazy(() => import('./SnleExam').then((m) => ({ default: m.SnleExam })));
+const Review = React.lazy(() => import('./Review').then((m) => ({ default: m.Review })));
+const Jobs = React.lazy(() => import('./Jobs').then((m) => ({ default: m.Jobs })));
+const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
+const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
+import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
+import { probeSection } from './courses';
+import { Explanations, ItemView } from './ItemView';
+import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
+import { Bar, Counter, Tilt } from './motion';
+import { Heart, Ring } from './heart';
+import { useMotionPref } from './scene/motionPref';
+import { applyRouteMeta } from './meta';
+
+/** the WebGL backdrop lives in its own chunk so first paint never waits for it */
+const MedicalBackground = React.lazy(() => import('./scene/MedicalBackground'));
+
+const ICONS: Record<string, any> = {
+  stethoscope: IconStethoscope, baby: IconBabyCarriage, heart: IconHeart, users: IconUsers, pill: IconPill,
+  activity: IconActivity, shield: IconShieldCheck, alert: IconAlertTriangle, brain: IconBrain, leaf: IconLeaf,
+  droplet: IconDroplet, target: IconTarget, layers: IconLayersLinked, book: IconBook, notes: IconNotes,
+  chart: IconChartBar, check: IconListCheck,
+};
+const Icon = ({ name, size = 20 }: { name: string; size?: number }) => {
+  const C = ICONS[name] || IconBook;
+  return <C size={size} stroke={1.8} />;
+};
+
+// ------------------------------------------------------------------ storage
+
+type Mistake = {
+  track: TrackId;
+  /** how many times it has been answered wrong or left blank */
+  wrong: number;
+  /** distinct calendar days it has been answered correctly since the last miss */
+  days: string[];
+  lastCorrectAt: number;
+  lastWrongAt: number;
+  firstAt: number;
+};
+
+type Store = {
+  track: TrackId;
+  answers: Record<string, { ok: boolean; at: number }>;
+  mocks: { at: number; score: number; total: number; secs: number; label: string; track: TrackId }[];
+  last?: { track: TrackId; section: string };
+  /** the mistakes collection, keyed by item id, across every attempt */
+  mistakes: Record<string, Mistake>;
+};
+const STORE_KEY = 'ng.store.v2';
+const EXAM_KEY = 'ng.exam.v2';
+const RESULT_KEY = 'ng.result.v2';
+
+const emptyStore: Store = { track: 'gulf', answers: {}, mocks: [], mistakes: {} };
+
+function readStore(): Store {
+  try { return { ...emptyStore, ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') }; } catch { return emptyStore; }
+}
+function writeStore(s: Store) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch { /* ignore */ }
+}
+/** One convention for every count on the site: an item is counted once, case-study items included.
+    Case sets are counted per item, never as one set, so the practice total and the mock page agree. */
+const trackTotal = (bank: Bank, track: TrackId) =>
+  bank.totals && typeof bank.totals[track] === 'number' ? bank.totals[track] : bank.items.filter((i) => i.track === track).length;
+
+// Routes that show nothing but counts, so they never need a batch file. Everything else asks for
+// the bank when you open it, which is what keeps the landing page down to one small manifest.
+const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'scholarships', 'pathways', 'pathway']);
+
+const dayKey = (ts: number) => {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+/** An item clears only after two correct answers on two different days, with no miss in between.
+    A miss wipes the streak, so a mastered item that goes wrong again comes straight back. */
+function trackAnswer(mistakes: Record<string, Mistake>, item: Item, ok: boolean, at: number): Record<string, Mistake> {
+  const next = { ...mistakes };
+  const m = next[item.id];
+  if (ok) {
+    if (!m) return next;
+    const days = Array.from(new Set([...m.days, dayKey(at)]));
+    if (days.length >= 2) delete next[item.id];
+    else next[item.id] = { ...m, days, lastCorrectAt: at };
+  } else {
+    next[item.id] = {
+      track: item.track,
+      wrong: (m?.wrong ?? 0) + 1,
+      days: [],
+      lastCorrectAt: 0,
+      lastWrongAt: at,
+      firstAt: m?.firstAt ?? at,
+    };
+  }
+  return next;
+}
+
+function readResult(): ExamResult | null {
+  try { return JSON.parse(localStorage.getItem(RESULT_KEY) || 'null'); } catch { return null; }
+}
+function writeResult(r: ExamResult | null) {
+  try { r ? localStorage.setItem(RESULT_KEY, JSON.stringify(r)) : localStorage.removeItem(RESULT_KEY); } catch { /* ignore */ }
+}
+function readExam(): ExamState | null {
+  try { return JSON.parse(localStorage.getItem(EXAM_KEY) || 'null'); } catch { return null; }
+}
+function writeExam(s: ExamState | null) {
+  try { s ? localStorage.setItem(EXAM_KEY, JSON.stringify(s)) : localStorage.removeItem(EXAM_KEY); } catch { /* ignore */ }
+}
+
+// ------------------------------------------------------------------ backdrop
+
+function Backdrop({ motion }: { motion: boolean }) {
+  const ref = useRef<HTMLCanvasElement | null>(null);
+  const [sceneState, setSceneState] = useState<'idle' | 'ready' | 'gone'>('idle');
+  const [showScene, setShowScene] = useState(false);
+  /** the old 2D dots stay as the fallback: no WebGL, or the scene failed to start */
+  const dotsOn = sceneState !== 'ready';
+
+  useEffect(() => {
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    let timer = 0;
+    if (typeof idle === 'function') idle(() => setShowScene(true), { timeout: 2500 });
+    else timer = window.setTimeout(() => setShowScene(true), 1400);
+    return () => { if (timer) window.clearTimeout(timer); };
+  }, []);
+
+  useEffect(() => {
+    if (!dotsOn) return;
+    const canvas = ref.current;
+    if (!canvas) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !motion;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let raf = 0;
+    let w = 0;
+    let h = 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dots: { x: number; y: number; vx: number; vy: number; r: number }[] = [];
+    const resize = () => {
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const target = Math.max(18, Math.min(52, Math.round((w * h) / 34000)));
+      dots.length = 0;
+      for (let i = 0; i < target; i++) {
+        dots.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, r: Math.random() * 1.5 + 0.7 });
+      }
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        if (!reduce) { d.x += d.vx; d.y += d.vy; }
+        if (d.x < 0 || d.x > w) d.vx *= -1;
+        if (d.y < 0 || d.y > h) d.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(94,234,212,0.42)';
+        ctx.fill();
+      }
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.strokeStyle = `rgba(45,212,191,${0.09 * (1 - dist / 130)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    };
+    draw();
+    const onVis = () => { if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) { raf = requestAnimationFrame(draw); } };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [dotsOn, motion]);
+  return (
+    <div className="bg" aria-hidden>
+      <div className="aurora a1" /><div className="aurora a2" /><div className="aurora a3" />
+      {dotsOn && <canvas ref={ref} className="particles" />}
+      {showScene && (
+        <Suspense fallback={null}>
+          <MedicalBackground
+            motion={motion}
+            onReady={() => setSceneState('ready')}
+            onUnavailable={() => setSceneState('gone')}
+          />
+        </Suspense>
+      )}
+      <div className="grid" /><div className="grain" /><div className="veil" />
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ app
+
+type Route = { name: string; arg?: string };
+
+/**
+ * The bottom bar is data: five destinations plus More. Adding a section later is a change to
+ * this list (or to MORE_GROUPS below), never a layout change in the bar.
+ */
+const TABS: { key: string; label: string; Icon: any; aria: string }[] = [
+  { key: 'home', label: 'Home', Icon: IconHeartbeat, aria: 'Home' },
+  { key: 'learn', label: 'Study', Icon: IconNotes, aria: 'Study' },
+  { key: 'practice', label: 'Practice', Icon: IconListCheck, aria: 'Practice' },
+  { key: 'mock', label: 'Mock exam', Icon: IconClock, aria: 'Mock exam' },
+  { key: 'jobs', label: 'Jobs', Icon: IconBriefcase, aria: 'Jobs' },
+];
+
+/** everything not in the bar, grouped. A new section is one entry here. */
+const moreGroups = (hasSection: boolean): { title: string; items: { key: string; label: string; desc: string; Icon: any }[] }[] => [
+  {
+    title: 'Your progress',
+    items: [
+      { key: 'progress', label: 'Progress', desc: 'Accuracy, weak areas and every mock you have taken', Icon: IconChartBar },
+      { key: 'mistakes', label: 'Mistakes', desc: 'Every item you have got wrong, ready to retry', Icon: IconRotate },
+    ],
+  },
+  {
+    title: 'Explore',
+    items: [
+      { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
+      { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
+      ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free certificates, conferences and events', Icon: IconBook }] : []),
+    ],
+  },
+];
+
+/** measured from the real bar, never guessed: drives every page's bottom padding */
+function setNavHeight() {
+  const el = document.querySelector('.tabbar');
+  const h = el ? Math.round(el.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--nav-h', `${h}px`);
+}
+
+/** A quiet way in for anyone who wants their progress on another device. It never gates anything:
+    the site works fully without an account, and this only opens the account dialog. It renders
+    nothing once a session exists, because the account chip takes its place. */
+function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }) {
+  const [session, setSession] = useState<any>(null);
+  useEffect(() => {
+    const read = () => {
+      const a = (window as any).NurseGulfAuth;
+      setSession(a && a.getSession ? a.getSession() : null);
+    };
+    read();
+    const id = setInterval(read, 1500);
+    return () => clearInterval(id);
+  }, []);
+  if (session) return null;
+  const open = () => {
+    if (onDone) onDone();
+    const a = (window as any).NurseGulfAuth;
+    if (a && a.open) { a.open('signin'); return; }
+    // the account bundle loads on demand: a click is the first thing that needs it
+    const load = (window as any).__ngLoadAuth;
+    if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open('signin'); });
+  };
+  if (where === 'sheet') {
+    return (
+      <div className="more-group">
+        <h4>Account</h4>
+        <button className="more-item signin-sheet" onClick={open}>
+          <span className="more-ic"><IconUser size={18} stroke={1.8} /></span>
+          <span className="more-txt">
+            <b>Sign in</b>
+          </span>
+          <IconChevronRight size={16} stroke={2} />
+        </button>
+      </div>
+    );
+  }
+  return <button className="signin-link" onClick={open}>Sign in</button>;
+}
+
+export function App() {
+  // the landing's counts are written into the HTML at build time: the first paint has them
+  const [bank, setBank] = useState<Bank | null>(() => readInlineSummary());
+  const [error, setError] = useState<string | null>(null);
+  const [store, setStore] = useState<Store>(() => readStore());
+  const [route, setRoute] = useState<Route>(() => { migrateLegacyHash(); return parsePath(); });
+  const [exam, setExam] = useState<ExamState | null>(() => readExam());
+  const [result, setResult] = useState<ExamResult | null>(() => readResult());
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [motion, setMotion] = useMotionPref();
+  // the courses section only exists on the site once its data files do: a nav item leading to an
+  // empty page is worse than no nav item, so the entry is built from what the files contain
+  const [hasSection, setHasSection] = useState(false);
+  const roRef = useRef<ResizeObserver | null>(null);
+
+  useEffect(() => { probeSection().then((a) => setHasSection(a.courses || a.events || a.diplomas)); }, []);
+
+  // The bar's real height, safe-area inset included, becomes --nav-h. Page bottom padding is
+  // built from that number, so no page can end up under the bar whatever the labels do.
+  const tabRef = useCallback((el: HTMLElement | null) => {
+    roRef.current?.disconnect();
+    roRef.current = null;
+    if (!el) return;
+    setNavHeight();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => setNavHeight());
+      ro.observe(el);
+      roRef.current = ro;
+    }
+  }, []);
+
+  useEffect(() => {
+    setNavHeight();
+    const on = () => setNavHeight();
+    window.addEventListener('resize', on);
+    window.addEventListener('orientationchange', on);
+    return () => {
+      roRef.current?.disconnect();
+      window.removeEventListener('resize', on);
+      window.removeEventListener('orientationchange', on);
+    };
+  }, []);
+
+  useEffect(() => { setMoreOpen(false); }, [route.name, route.arg]);
+
+  // Title and description follow the route: one shared title for every page is a defect on its own.
+  useEffect(() => { applyRouteMeta(route); }, [route.name, route.arg]);
+
+  // Back, or any hash change, must not quietly drop him out of a live exam: it asks the same
+  // exit question the button does, and the exam stays on screen until he answers it.
+  useEffect(() => {
+    if (!exam) return;
+    const guard = () => {
+      if (location.pathname === pathFor('mock')) return;
+      history.replaceState({}, '', pathFor('mock'));
+      window.dispatchEvent(new Event('ng:exit-ask'));
+    };
+    window.addEventListener('popstate', guard);
+    return () => window.removeEventListener('popstate', guard);
+  }, [exam]);
+  useEffect(() => {
+    if (!moreOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMoreOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [moreOpen]);
+
+  /* Development-only switches. A production URL must not be able to swap in fixture items or
+     dictate which questions a run uses; both were conveniences from building the app. */
+  const dev = !!(import.meta as any).env?.DEV;
+  const fixtures = dev && /fixtures=1/.test(location.search);
+
+  useEffect(() => {
+    if (fixtures || !readInlineSummary()) {
+      loadBankSummary().then(setBank).catch((e) => setError(String(e?.message || e)));
+      return;
+    }
+    /* The counts are already in the page, so nothing waits for them. But they were written at build
+       time: if the bank changed since, the page would keep showing an old number and nothing on it
+       would say so. Once the page is idle, read the manifest again and correct the numbers in place
+       if they moved. Silent when they match, which is every ordinary visit. */
+    let cancelled = false;
+    const recheck = () => loadBankSummary({ fresh: true })
+      .then((fresh) => {
+        if (cancelled || !fresh || !fresh.counts) return;
+        setBank((cur) => {
+          if (!cur) return fresh;
+          const same = JSON.stringify(cur.counts) === JSON.stringify(fresh.counts)
+            && JSON.stringify(cur.totals) === JSON.stringify(fresh.totals);
+          if (same) return cur;
+          return { ...cur, counts: fresh.counts, topics: fresh.topics, types: fresh.types, totals: fresh.totals, summary: fresh.summary };
+        });
+      })
+      .catch(() => { /* the page is already correct as built; a failed recheck changes nothing */ });
+    const w = window as any;
+    const id = w.requestIdleCallback ? w.requestIdleCallback(recheck, { timeout: 6000 }) : window.setTimeout(recheck, 4000);
+    return () => {
+      cancelled = true;
+      if (w.cancelIdleCallback && w.requestIdleCallback) w.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, [fixtures]);
+
+  // Items arrive when a screen needs them, not before: the landing only reads the manifest.
+  const needsItems = !COUNT_ONLY.has(route.name);
+  const [itemsLoading, setItemsLoading] = useState(false);
+  useEffect(() => {
+    if (!needsItems || !bank || bank.items.length || itemsLoading) return;
+    setItemsLoading(true);
+    loadBank({ fixtures })
+      .then((full) => { setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary }); })
+      .catch((e) => setError(String(e?.message || e)))
+      .finally(() => setItemsLoading(false));
+  }, [needsItems, bank, itemsLoading, fixtures]);
+
+  useEffect(() => { writeStore(store); }, [store]);
+  // the exam shell owns the whole screen: page chrome that floats over it must stand down
+  useEffect(() => {
+    document.body.classList.toggle('exam-live', !!exam);
+    return () => document.body.classList.remove('exam-live');
+  }, [exam]);
+  useEffect(() => { writeExam(exam); }, [exam]);
+
+  useEffect(() => {
+    const onPop = () => setRoute(parsePath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const go = useCallback((name: string, arg?: string) => {
+    const url = pathFor(name, arg);
+    if (location.pathname !== url) history.pushState({}, '', url);
+    setRoute({ name, arg });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const setTrack = (track: TrackId) => setStore((s) => ({ ...s, track }));
+
+  if (error) {
+    return (
+      <>
+        <Backdrop motion={motion} />
+        <div className="app"><div className="wrap"><div className="card pad"><h2>Could not load the question bank</h2><p className="sub">{error}</p></div></div></div>
+      </>
+    );
+  }
+  if (!bank) {
+    return (
+      <>
+        <Backdrop />
+        <div className="app"><div className="wrap"><div className="loading"><span className="spinner" />Loading the bank…</div></div></div>
+      </>
+    );
+  }
+
+  if (exam) {
+    const ExamShell = (exam.shell ?? (exam.track === 'gulf' ? 'snle' : 'app')) === 'snle' ? SnleExam : Exam;
+    return (
+      <React.Suspense fallback={null}><ExamShell
+        bank={bank}
+        initial={exam}
+        onPersist={(s) => setExam(s)}
+        onFinish={(r) => {
+          const score = r.itemIds.filter((id) => {
+            const it = bank.items.find((i) => i.id === id);
+            return it ? isCorrect(it, r.answers[id] ?? null) : false;
+          }).length;
+          const record = {
+            ...store,
+            answers: { ...store.answers },
+            mocks: [...store.mocks, { at: r.finishedAt, score, total: r.itemIds.length, secs: Math.round((r.finishedAt - r.startedAt) / 1000), label: r.title, track: r.track }],
+          };
+          let mistakes = record.mistakes || {};
+          r.itemIds.forEach((id) => {
+            const it = bank.items.find((i) => i.id === id);
+            if (it) {
+              const ok = isCorrect(it, r.answers[id] ?? null);
+              record.answers[id] = { ok, at: r.finishedAt };
+              mistakes = trackAnswer(mistakes, it, ok, r.finishedAt);
+            }
+          });
+          record.mistakes = mistakes;
+          setStore(record);
+          setExam(null);
+          writeResult(r);
+          setResult(r);
+          go('results');
+        }}
+        onExit={() => {
+          // abandoning means the attempt is gone now, not after the next render: clear the
+          // stored exam before leaving, so the mock screen cannot offer to resume it
+          try { localStorage.removeItem(EXAM_KEY); } catch { /* storage blocked */ }
+          setExam(null);
+          go('mock');
+        }}
+      /></React.Suspense>
+    );
+  }
+
+  const track = store.track;
+  const spec = SPECS[track];
+  const sections = trackSections(track);
+  const counts = sectionCounts(bank, track);
+
+  const startExam = (rawList: Item[], title: string, minutes: number) => {
+    // Hard gate: an exam may only contain items from its own track, and the SNLE track is
+    // four-option MCQ only. This runs after every caller, so no pin, collection or case
+    // study can put a bowtie, matrix, cloze or case item into the SNLE shell.
+    // A case set is not the simulation: its items are case_study screens, so they are allowed
+    // through on the Gulf track and run in the general exam shell, which is the one built for
+    // them. Only an all-MCQ Gulf attempt opens the SNLE shell.
+    const itemList = rawList.filter((i) => i.track === track && (track !== 'gulf' || i.itemType === 'mcq' || !!i.caseId));
+    if (!itemList.length) return;
+    const shell: 'snle' | 'app' = track === 'gulf' && itemList.every((i) => i.itemType === 'mcq' && !i.caseId) ? 'snle' : 'app';
+    // A short attempt must never call itself a full simulation, however it was started.
+    const honestTitle = /full simulation/i.test(title) && itemList.length < spec.minItems
+      ? `Simulation · ${itemList.length} items`
+      : title;
+    const state: ExamState = {
+      key: 'exam-' + Date.now(),
+      track,
+      title: honestTitle,
+      itemIds: itemList.map((i) => i.id),
+      index: 0,
+      answers: {},
+      flags: {},
+      startedAt: Date.now(),
+      deadline: Date.now() + minutes * 60000,
+      breakUsed: false,
+      phase: 'exam',
+      part: 0,
+      shell,
+    };
+    markSeen(state.itemIds);
+    setExam(state);
+  };
+
+  const body = () => {
+    switch (route.name) {
+      case 'learn':
+        return route.arg
+          ? <Recap bank={bank} track={track} sectionId={route.arg} go={go} store={store} />
+          : <Learn bank={bank} track={track} go={go} counts={counts} />;
+      case 'practice':
+        return <Practice bank={bank} track={track} sectionId={route.arg || 'all'} store={store} setStore={setStore} go={go} />;
+      case 'cases':
+        return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
+      case 'mock':
+        return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} />;
+      case 'progress':
+        return <Progress bank={bank} store={store} go={go} />;
+      case 'mistakes':
+        return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
+      case 'pathways':
+        return <PathwaysHub go={go} />;
+      case 'pathway': {
+        const pw = pathwayById(route.arg);
+        return pw ? <PathwayPage page={pw} go={go} /> : <PathwaysHub go={go} />;
+      }
+      case 'jobs':
+        return <Jobs />;
+      case 'scholarships':
+        return <Scholarships />;
+      case 'courses':
+      case 'events':
+      case 'diplomas':
+        return <Courses part={route.name as 'courses' | 'events' | 'diplomas'} onPart={(p) => go(p)} />;
+      case 'results':
+        return <Results bank={bank} result={result} go={go} />;
+      default:
+        return <Home bank={bank} track={track} setTrack={setTrack} go={go} counts={counts} store={store} />;
+    }
+  };
+
+  return (
+    <>
+      <Backdrop />
+      <div className="app">
+        <header className="top">
+          <div className="top-in">
+            <button className="logo" onClick={() => go('home')} aria-label="Home">
+              <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
+            </button>
+            <nav className="nav-d" aria-label="Main">
+              {[['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['mistakes', 'Mistakes'], ['progress', 'Progress'], ['jobs', 'Jobs'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])].map(([k, n]) => (
+                <button key={k} className={route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? 'on' : ''} onClick={() => go(k)}>{n}</button>
+              ))}
+            </nav>
+            <div className="track-switch" role="group" aria-label="Exam track">
+              <button className={track === 'gulf' ? 'on' : ''} onClick={() => setTrack('gulf')}>Saudi SNLE</button>
+              <button className={track === 'nclex' ? 'on' : ''} onClick={() => setTrack('nclex')}>NCLEX-RN</button>
+            </div>
+            <SignInEntry />
+          </div>
+        </header>
+        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}>{body()}</Suspense>
+          <p className="asset-credit">3D anatomy models: <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noreferrer">Human Reference Atlas</a>, CC BY 4.0</p>
+        </main>
+        <nav className="tabbar" aria-label="Main" ref={tabRef}>
+          {TABS.map((t) => (
+            <button
+              key={t.key}
+              className={route.name === t.key ? 'on' : ''}
+              onClick={() => go(t.key)}
+              aria-label={t.aria}
+              aria-current={route.name === t.key ? 'page' : undefined}
+            >
+              <span className="ic"><t.Icon size={19} stroke={1.9} /></span>
+              <span className="lbl">{t.label}</span>
+            </button>
+          ))}
+          <button
+            className={'more-btn' + (moreOpen ? ' on' : '')}
+            onClick={() => setMoreOpen((v) => !v)}
+            aria-label="More sections"
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+          >
+            <span className="ic"><IconDots size={19} stroke={2.1} /></span>
+            <span className="lbl">More</span>
+          </button>
+        </nav>
+
+        {moreOpen && (
+          <div className="more-wrap" role="dialog" aria-modal="true" aria-label="More sections">
+            <button className="more-scrim" onClick={() => setMoreOpen(false)} aria-label="Close menu" tabIndex={-1} />
+            <div className="more-sheet">
+              <div className="more-head">
+                <div>
+                  <h3>More</h3>
+                </div>
+                <button className="more-x" onClick={() => setMoreOpen(false)} aria-label="Close menu">
+                  <IconX size={18} stroke={2.2} />
+                </button>
+              </div>
+              {moreGroups(hasSection).map((g) => (
+                <div className="more-group" key={g.title}>
+                  <h4>{g.title}</h4>
+                  {g.items.map((it) => (
+                    <button
+                      key={it.key}
+                      className={'more-item' + (route.name === it.key || (it.key === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')}
+                      onClick={() => { setMoreOpen(false); go(it.key); }}
+                    >
+                      <span className="more-ic"><it.Icon size={18} stroke={1.8} /></span>
+                      <span className="more-txt">
+                        <b>{it.label}</b>
+                        <em>{it.desc}</em>
+                      </span>
+                      <IconChevronRight size={16} stroke={2} />
+                    </button>
+                  ))}
+                </div>
+              ))}
+              <SignInEntry where="sheet" onDone={() => setMoreOpen(false)} />
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
+
+/** The URL a route is served at. Home is the base itself, so the site's root is the home page. */
+function pathFor(name: string, arg?: string) {
+  if (name === 'home') return BASE;
+  // The trailing slash is the form a static host serves from a directory, and the form the
+  // prerendered files and the canonical links use, so the app pushes exactly that.
+  return `${BASE}${name}${arg ? '/' + arg : ''}/`;
+}
+
+function parsePath(): Route {
+  const root = BASE.replace(/\/$/, '');
+  let p = location.pathname;
+  if (root && p.startsWith(root)) p = p.slice(root.length);
+  p = p.replace(/^\/+/, '').replace(/\/+$/, '');
+  const [name, arg] = p.split('/');
+  return { name: name || 'home', arg: arg || undefined };
+}
+
+/**
+ * Old links carry the route in the fragment (#/pathway/snle). A fragment is not a page to a
+ * crawler and not a page to GitHub Pages, so the fragment form is retired: anything that arrives
+ * with one is moved to the real path before the router reads the URL, and the entry is replaced so
+ * the back button does not bounce through the old form.
+ */
+function migrateLegacyHash() {
+  if (!location.hash.startsWith('#/')) return;
+  const legacy = location.hash.slice(2).replace(/^\/+/, '');
+  const [name, arg] = legacy.split('/');
+  const url = pathFor(name || 'home', arg);
+  try { history.replaceState({}, '', url); } catch { /* ignore */ }
+}
+
+// ------------------------------------------------------------------ home
+
+export function Home({ bank, track, setTrack, go, counts, store }: any) {
+  const spec = SPECS[track as TrackId];
+  const sections = trackSections(track);
+  const total = trackTotal(bank, track);
+  const last = store.last;
+  return (
+    <>
+      <section className="hero">
+        <Heart />
+        <div className="hero-copy">
+          <span className="eyebrow"><span className="dot" />{track === 'gulf' ? 'Saudi SNLE · Gulf licensing' : 'NCLEX-RN · 2026 test plan'}</span>
+          <h1>Practise on the blueprint. <em>Understand every answer.</em></h1>
+          <p className="lead">
+            {track === 'gulf'
+              ? 'A question bank for the Saudi Nursing Licensure Examination, built around the SCFHS published content shares, with an explanation for every option.'
+              : 'An NCLEX-RN bank built around the 2026 test plan, including clinical-judgment case studies in the same six-step format as the exam.'}
+          </p>
+          <div className="hero-actions">
+            <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising <IconArrowRight size={18} /></button>
+            <button className="btn s" data-gate="" onClick={() => go('mock')}>Take a mock exam</button>
+          </div>
+          <p className="note">{total} practice items</p>
+        </div>
+        <Tilt className="card pad glow preview" max={7}>
+          <div className="qtop"><span className="tag teal">{spec.name}</span><span>{spec.adaptive ? 'Computer adaptive' : 'Fixed length'}</span></div>
+          <ul className="facts">
+            {spec.facts.map((f: string) => <li key={f}><IconCheck size={15} />{f}</li>)}
+          </ul>
+          <p className="note">Source: {spec.source.label}</p>
+        </Tilt>
+      </section>
+
+      <section className="sec">
+        <h2>What the exam covers</h2>
+        <p className="sub">
+          {track === 'gulf' ? 'Saudi Nursing Licensure Examination, by nursing area.' : 'NCLEX-RN 2026 test plan, by category.'}
+        </p>
+        <div className="panel">
+          {sections.map((s) => {
+            const n = counts.get(s.id) || 0;
+            const shown = s.weight;
+            return (
+              <div key={s.id} style={{ marginBottom: 16 }}>
+                <div className="meta">
+                  <b>{s.name}</b>
+                  <span>{s.range ? `${s.range[0]}–${s.range[1]}%` : `${s.weight}%`} · {n} items</span>
+                </div>
+                <Bar pct={(shown / 40) * 100} />
+              </div>
+            );
+          })}
+          <p className="note">
+            Source: <a href={spec.source.url} target="_blank" rel="noreferrer">{spec.source.label}</a>
+          </p>
+        </div>
+      </section>
+
+      {last && (
+        <section className="sec">
+          <div className="card pad resume">
+            <div>
+              <span className="tag teal">Continue</span>
+              <h3>{sectionMeta(last.track, last.section).name}</h3>
+            </div>
+            <button className="btn p" data-gate="" onClick={() => go('practice', last.section)}>Continue <IconArrowRight size={18} /></button>
+          </div>
+        </section>
+      )}
+
+      <section className="sec">
+        <div className="beyond">
+          <div className="card pad jobs-home">
+            <div className="jobs-home-ic"><IconBriefcase size={21} stroke={1.8} /></div>
+            <div className="jobs-home-copy">
+              <span className="tag teal">Jobs</span>
+              <h3>Nursing vacancies by country</h3>
+            </div>
+            <button className="btn s" onClick={() => go('jobs')}>Browse jobs <IconChevronRight size={16} /></button>
+          </div>
+          <div className="card pad jobs-home">
+            <div className="jobs-home-ic"><IconSchool size={21} stroke={1.8} /></div>
+            <div className="jobs-home-copy">
+              <span className="tag teal">Scholarships</span>
+              <h3>Scholarships and master's programmes</h3>
+            </div>
+            <button className="btn s" onClick={() => go('scholarships')}>Browse funding <IconChevronRight size={16} /></button>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-head"><h2>Sections</h2><button className="btn g" onClick={() => go('learn')}>Study sheets <IconChevronRight size={16} /></button></div>
+        <div className="grid-t">
+          {sections.slice(0, 6).map((s) => (
+            <button key={s.id} className="topic" onClick={() => go('practice', s.id)}>
+              <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
+              <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
+            </button>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ learn
+
+function Learn({ bank, track, go, counts }: any) {
+  const sections = trackSections(track);
+  const collections = trackCollections(track);
+  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  return (
+    <>
+      <div style={{ marginBottom: 18 }}>
+        <h1>Study</h1>
+        <p className="sub">One screen per section.</p>
+      </div>
+      <div className="grid-t">
+        {sections.map((s: SectionMeta) => (
+          <button key={s.id} className="topic" onClick={() => go('learn', s.id)}>
+            <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
+            <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
+          </button>
+        ))}
+      </div>
+
+      {collections.length > 0 && (
+        <section className="sec">
+          <div className="sec-head"><h2>Focused practice</h2></div>
+          <p className="sub">Sets that cut across the categories.</p>
+          <div className="grid-t">
+            {collections.map((c: any) => {
+              const n = c.cases ? cases.length : bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length;
+              return (
+                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'c:' + c.id))}>
+                  <div className="top"><div className="ic"><Icon name={c.icon} /></div><span className="tag">{n} {c.cases ? 'cases' : 'items'}</span></div>
+                  <div><h3>{c.name}</h3><p>{c.blurb}</p></div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+function Recap({ bank, track, sectionId, go, store }: any) {
+  const [notes, setNotes] = useState<any[] | null>(null);
+  const meta = sectionMeta(track, sectionId);
+  useEffect(() => {
+    fetch(((import.meta as any).env?.BASE_URL || '/') + 'bank/notes.json', { cache: 'no-store' })
+      .then((r) => r.json()).then((d) => setNotes(d.sections || [])).catch(() => setNotes([]));
+  }, []);
+  const note = (notes || []).find((n) => n.track === track && sectionMeta(track, n.section).id === meta.id);
+  const n = itemsForSection(bank, track, meta.id).length;
+  return (
+    <>
+      <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+      <div className="recap">
+        <span className="tag teal">{track === 'gulf' ? 'SNLE' : 'NCLEX-RN'}</span>
+        <h1>{meta.name}</h1>
+        <p className="sub">{note?.intro || meta.blurb}</p>
+        {notes === null && <p className="note">Loading the study sheet…</p>}
+        {notes !== null && !note && <div className="card pad"><p className="sub" style={{ margin: 0 }}>No study sheet for this section yet.</p></div>}
+        {note && (
+          <ul className="sheet">
+            {note.bullets.map((b: string) => <li key={b}>{b}</li>)}
+          </ul>
+        )}
+        <div className="actions">
+          <button className="btn p" data-gate="" onClick={() => go('practice', meta.id)}>Practise this section <IconArrowRight size={18} /></button>
+          {n === 0 && <span className="note">Items for this section are still being written.</span>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ practice
+
+/**
+ * The credit a multiple-response answer earned, at a glance: what was right, what was picked
+ * that cost, and whether the item counts. The rule is switchable, the items are not.
+ */
+function SataSummary({ item, answer, rule }: { item: Item; answer: Answer; rule: SataRule }) {
+  const s = scoreSata(item, answer, rule);
+  return (
+    <div className={'sata-sum' + (s.correct ? ' ok' : ' bad')}>
+      <div className="sata-sum-row">
+        <b>{s.hits} of {s.correctCount} right</b>
+        {s.misses > 0 && <span className="sata-sum-cost">{s.misses} wrong {s.misses === 1 ? 'pick' : 'picks'}</span>}
+        <span className="sata-sum-credit">credit {s.credit} of {s.correctCount}</span>
+        <span className="sata-sum-verdict">{s.correct ? 'Counts as correct' : 'Counts as wrong'}</span>
+      </div>
+      <div className="sata-sum-bar" aria-hidden="true">
+        <i style={{ width: `${Math.round(s.fraction * 100)}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function Practice({ bank, track, sectionId, store, setStore, go }: any) {
+  const collection = sectionId.startsWith('c:') ? COLLECTIONS.find((c) => c.id === sectionId.slice(2)) : null;
+  const forced = useMemo(() => ((import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null), []);
+  const pool = useMemo(() => {
+    if (forced) return forced.split(',').map((id) => bank.items.find((i: Item) => i.id === id.trim())).filter(Boolean).filter((i: Item) => i.track === track && (track !== 'gulf' || i.itemType === 'mcq'));
+    if (collection) return bank.items.filter((i: Item) => i.track === track && !i.caseId && collection.match(i));
+    if (sectionId === 'all') return bank.items.filter((i: Item) => i.track === track && !i.caseId);
+    return itemsForSection(bank, track, sectionId);
+  }, [bank, track, sectionId]);
+
+  const [set, setSet] = useState<Item[]>(() => pickItems(pool, 10));
+  const [i, setI] = useState(0);
+  const [pick, setPick] = useState<Answer>(null);
+  const [checked, setChecked] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [rule, setRule] = useState<SataRule>(() => getSataRule());
+  const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
+
+  useEffect(() => {
+    setSet(pickItems(pool, 10));
+    setI(0); setPick(null); setChecked(false); setCorrectCount(0);
+  }, [pool]);
+
+  useEffect(() => { if (set.length) markSeen([set[0].id]); }, [set]);
+
+  const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
+  const q = set[i];
+
+  if (!set.length) {
+    return (
+      <>
+        <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+        <div className="card pad empty">
+          <div className="ic"><IconNotes size={26} /></div>
+          <h3>No items here yet</h3>
+          <p>This section is waiting for its first batch. Everything else in the bank is ready to practise.</p>
+          <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Practise all items</button>
+        </div>
+      </>
+    );
+  }
+
+  if (!q) {
+    return (
+      <div className="card pad empty">
+        <div className="ic"><IconCheck size={26} /></div>
+        <h3>Set finished</h3>
+        <p>{correctCount} of {set.length} right. A fresh set pulls items you have not seen before.</p>
+        <div className="actions" style={{ justifyContent: 'center' }}>
+          <button className="btn p" data-gate="" onClick={() => { setSet(pickItems(pool, 10)); setI(0); setPick(null); setChecked(false); setCorrectCount(0); }}>New set</button>
+          <button className="btn s" onClick={() => go('progress')}>View progress</button>
+        </div>
+      </div>
+    );
+  }
+
+  const check = () => {
+    const ok = isCorrect(q, pick);
+    setChecked(true);
+    setCorrectCount((c) => c + (ok ? 1 : 0));
+    setStore((s: Store) => ({ ...s, last: { track, section: sectionId }, answers: { ...s.answers, [q.id]: { ok, at: Date.now() } }, mistakes: trackAnswer(s.mistakes || {}, q, ok, Date.now()) }));
+  };
+
+  const advance = () => {
+    const nx = i + 1;
+    setI(nx); setPick(emptyAnswer(set[nx] || q)); setChecked(false);
+    if (set[nx]) markSeen([set[nx].id]);
+  };
+
+  return (
+    <>
+      <div className="qhead">
+        <div>
+          <span className="tag teal">{meta.name}</span>
+          <span className="note" style={{ marginLeft: 10 }}>{i + 1} of {set.length} · {q.itemType.replace(/_/g, ' ')} · {q.difficulty}</span>
+        </div>
+        <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+      </div>
+      <div className="card pad qcard">
+        <ItemView item={q} answer={pick} onChange={setPick} mode="app" disabled={checked} reveal={checked} />
+        {q.itemType === 'sata' && (
+          <div className="sata-rule" role="group" aria-label="Scoring rule for multiple-response items">
+            <span>Scoring</span>
+            <button className={rule === 'partial' ? 'on' : ''} onClick={() => pickRule('partial')}>Partial credit</button>
+            <button className={rule === 'all' ? 'on' : ''} onClick={() => pickRule('all')}>All or nothing</button>
+          </div>
+        )}
+        {checked && q.itemType === 'sata' && <SataSummary item={q} answer={pick} rule={rule} />}
+        {checked && <Explanations item={q} />}
+        <div className="actions">
+          {!checked
+            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0))} onClick={check}>{pick === null ? 'Choose an answer' : 'Check answer'}</button>
+            : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ mock
+
+function Mock({ bank, track, startExam, go, counts, resume }: any) {
+  const spec = SPECS[track as TrackId];
+  // The SNLE simulation is four-option single-best-answer only. Varied gulf types live in
+  // practice, never here, so no mock can carry a cloze, matrix or case screen into the exam shell.
+  // one counting convention: every item of the track, case-study items included, is counted everywhere.
+  // A case item only makes sense inside its six-screen set, so the mock draws from the standalone
+  // items; the Gulf simulation stays four-option single-best-answer, which is what keeps it at 200.
+  const pool = bank.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
+  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  const full = spec.minItems;
+  const options = [
+    { id: 'quick', title: 'Quick mock', items: Math.min(20, pool.length), minutes: Math.round(20 * spec.paceMinutes), blurb: 'A short timed set across every section, to check your pace.' },
+    { id: 'case', title: 'Case study set', items: cases[0]?.items.length || 0, minutes: Math.round(((cases[0]?.items.length || 6) * spec.paceMinutes)), blurb: 'One full case study: six linked screens, one per clinical-judgment step.', caseId: cases[0]?.id },
+    { id: 'half', title: 'Half mock', items: Math.min(Math.round(full / 2), pool.length), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
+    { id: 'full', title: 'Full simulation', items: full, minutes: spec.timeLimitMinutes, blurb: `${full} items, ${Math.round(spec.timeLimitMinutes / 60)} hours, the real interface and the real clock.` },
+  ].filter((o) => track !== 'gulf' || o.id !== 'case');
+  return (
+    <>
+      <div style={{ marginBottom: 18 }}>
+        <h1>Mock exam</h1>
+        
+      </div>
+
+      {resume && (
+        <div className="card pad resume" style={{ marginBottom: 18 }}>
+          <div>
+            <span className="tag teal">Exam in progress</span>
+            <h3>{resume.title}</h3>
+          </div>
+          <button className="btn p" onClick={() => location.reload()}>Resume</button>
+        </div>
+      )}
+
+      <div className="grid-t">
+        {options.map((o) => {
+          const disabled = o.items === 0 || (!(o as any).caseId && pool.length < o.items);
+          return (
+            <div key={o.id} className="topic" style={{ cursor: 'default' }}>
+              <div className="top"><div className="ic"><IconClock /></div><span className="tag">{o.items} items · {o.minutes} min</span></div>
+              <div><h3>{o.title}</h3><p>{o.blurb}</p></div>
+              <button className="btn p" data-gate="" disabled={disabled} onClick={() => {
+                const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
+                const list = forcedId ? forcedId.split(',').map((id) => bank.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
+                  : (o as any).caseId ? (cases.find((c: any) => c.id === (o as any).caseId)?.items || []) : pickItems(pool, o.items);
+                startExam(list, `${spec.name} · ${o.title}`, o.minutes);
+              }}>
+                {disabled ? `Needs ${o.items} items` : 'Start'}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      <section className="sec">
+        <div className="sec-head"><h2>Blueprint readiness</h2></div>
+        <p className="sub">The bank holds {trackTotal(bank, track)} items for this track.</p>
+        <div className="panel">
+          {trackSections(track).map((s: SectionMeta) => (
+            <div key={s.id} style={{ marginBottom: 14 }}>
+              <div className="meta"><b>{s.name}</b><span>{counts.get(s.id) || 0} items</span></div>
+              <Bar pct={Math.min(100, ((counts.get(s.id) || 0) / 25) * 100)} />
+            </div>
+          ))}
+        </div>
+        {cases.length > 0 && <p className="note">{cases.length} case stud{cases.length > 1 ? 'ies' : 'y'} in the bank, {cases.reduce((n: number, c: any) => n + c.items.length, 0)} linked screens.</p>}
+      </section>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ cases
+
+function Cases({ bank, track, go, startExam, pace }: any) {
+  // Each track keeps its own case library: a Gulf visitor sees the Gulf sets, an NCLEX visitor the
+  // NCLEX ones. The sets are written to different step counts, so the line under the title is
+  // worked out from the sets actually on screen rather than hard-coded.
+  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  const perCase = new Set<number>(cases.map((c: any) => c.items.length as number));
+  const firstCount = [...perCase][0];
+  const SCREEN_WORDS: Record<number, string> = { 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven' };
+  const screensLine = perCase.size === 1 && firstCount
+    ? `${SCREEN_WORDS[firstCount] || firstCount} linked screens per case.`
+    : 'One screen per clinical-judgment step.';
+  const [open, setOpen] = useState<string | null>(null);
+  if (!cases.length) {
+    return (
+      <>
+        <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+        <div className="card pad empty">
+          <div className="ic"><IconLayersLinked size={26} /></div>
+          <h3>Case studies are on the way</h3>
+          <p>Each case is a set of linked screens that walk the clinical-judgment steps: recognise, analyse, prioritise, plan, act, evaluate.</p>
+        </div>
+      </>
+    );
+  }
+  const active = cases.find((c: any) => c.id === open);
+  if (active) {
+    return (
+      <>
+        <button className="back" onClick={() => setOpen(null)}><IconArrowLeft size={16} /> Case studies</button>
+        <h1 style={{ marginBottom: 10 }}>{active.title}</h1>
+        <p className="sub">{active.stem}</p>
+        {startExam && active.items.length > 0 && (
+          <div style={{ margin: '0 0 18px' }}>
+            <button
+              className="btn p"
+              data-gate=""
+              onClick={() => startExam(active.items, `Case study · ${active.title}`, Math.round(active.items.length * (pace || 1.4)))}
+            >
+              Practise this case <IconArrowRight size={18} />
+            </button>
+          </div>
+        )}
+        <div className="exhibits">
+          {active.exhibits.map((e: any) => (
+            <div key={e.label} className="card pad exhibit">
+              <h4>{e.label}</h4>
+              {e.body.split('\n').map((l: string, i: number) => <p key={i}>{l}</p>)}
+            </div>
+          ))}
+        </div>
+        <div className="steps">
+          {active.items.map((it: Item, k: number) => (
+            <details key={it.id} className="card pad step">
+              <summary><span className="tag teal">Screen {k + 1}</span><b>{it.cjStep?.replace(/_/g, ' ')}</b></summary>
+              <ItemView item={it} answer={emptyAnswer(it)} onChange={() => {}} mode="app" disabled reveal />
+              <Explanations item={it} />
+            </details>
+          ))}
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <div style={{ marginBottom: 18 }}>
+        <h1>Case studies</h1>
+        <p className="sub">{screensLine}</p>
+      </div>
+      <div className="grid-t">
+        {cases.map((c: any) => (
+          <button key={c.id} className="topic" onClick={() => setOpen(c.id)}>
+            <div className="top"><div className="ic"><IconLayersLinked /></div><span className="tag">{c.items.length} screens</span></div>
+            <div><h3>{c.title}</h3><p>{c.stem.slice(0, 120)}…</p></div>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ progress
+
+function Progress({ bank, store, go }: any) {
+  const attempted = Object.keys(store.answers).length;
+  const mistakeCount = Object.entries(store.mistakes || {}).filter(([id, m]: any) => {
+    const it = bank.items.find((i: Item) => i.id === id);
+    return it && it.track === store.track && (m.days || []).length < 2;
+  }).length;
+  if (attempted === 0 && store.mocks.length === 0) {
+    return (
+      <>
+        <h1 style={{ marginBottom: 18 }}>Progress</h1>
+        <button className="card pad mist-link" onClick={() => go('mistakes')}>
+          <span className="ic"><IconAlertTriangle size={20} /></span>
+          <span className="mist-link-copy">
+            <b>Mistakes</b>
+            <span>{mistakeCount ? `${mistakeCount} ${mistakeCount === 1 ? 'item' : 'items'} still to clear` : 'Nothing to clear right now'}</span>
+          </span>
+          <IconChevronRight size={18} />
+        </button>
+        <div className="card pad empty">
+          <div className="ic"><IconChartBar size={26} /></div>
+          <h3>Nothing to show yet</h3>
+          <p>Answer a few questions and your accuracy by section will appear here, so you can see what to study next.</p>
+          <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising</button>
+        </div>
+      </>
+    );
+  }
+  const rows = SECTIONS.map((s) => {
+    const items = bank.items.filter((i: Item) => i.track === s.track && sectionMeta(s.track, i.section).id === s.id);
+    const done = items.filter((i: Item) => store.answers[i.id]);
+    const ok = done.filter((i: Item) => store.answers[i.id].ok).length;
+    return { s, n: items.length, done: done.length, ok };
+  }).filter((r) => r.done > 0);
+  const best = store.mocks.length ? Math.max(...store.mocks.map((m: any) => Math.round((m.score / m.total) * 100))) : null;
+  return (
+    <>
+      <h1 style={{ marginBottom: 8 }}>Progress</h1>
+      
+      <button className="card pad mist-link" onClick={() => go('mistakes')}>
+        <span className="ic"><IconAlertTriangle size={20} /></span>
+        <span className="mist-link-copy">
+          <b>Mistakes</b>
+          <span>{mistakeCount ? `${mistakeCount} ${mistakeCount === 1 ? 'item' : 'items'} still to clear` : 'Nothing to clear right now'}</span>
+        </span>
+        <IconChevronRight size={18} />
+      </button>
+      <div className="prog-top card pad sheet-in" style={{ marginBottom: 18 }}>
+        <Ring value={Math.round((Object.values(store.answers).filter((a: any) => a.ok).length / Math.max(1, attempted)) * 100)} label="accuracy" size={132} />
+        <div>
+          <h3>Where you stand</h3>
+        </div>
+      </div>
+      <div className="stats" style={{ marginBottom: 24 }}>
+        <div className="stat"><b><Counter value={attempted} /></b><span>items answered</span></div>
+        <div className="stat"><b><Counter value={store.mocks.length} /></b><span>mock exams</span></div>
+        <div className="stat"><b>{best === null ? '—' : <Counter value={best} suffix="%" />}</b><span>best mock</span></div>
+        <div className="stat"><b><Counter value={Object.values(store.answers).filter((a: any) => a.ok).length} /></b><span>answered right</span></div>
+      </div>
+      <div className="card pad">
+        <h3 style={{ marginBottom: 14 }}>By section</h3>
+        {rows.map((r) => (
+          <div key={r.s.id} style={{ marginBottom: 14 }}>
+            <div className="meta"><b>{r.s.name}</b><span>{r.ok}/{r.done} right</span></div>
+            <Bar pct={(r.ok / Math.max(1, r.done)) * 100} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ mistakes
+
+function Mistakes({ bank, track, store, startExam, go }: any) {
+  const rows = Object.entries(store.mistakes || {})
+    .map(([id, m]: any) => ({ it: bank.items.find((i: Item) => i.id === id) as Item | undefined, m }))
+    .filter((r: any) => r.it && r.it.track === track && (r.m.days || []).length < 2)
+    .sort((a: any, b: any) => b.m.wrong - a.m.wrong || b.m.lastWrongAt - a.m.lastWrongAt);
+  const items = rows.map((r: any) => r.it) as Item[];
+  const count = items.length;
+  const spec = SPECS[track];
+  const minutes = Math.max(10, Math.min(spec.parts.reduce((n: number, p: any) => n + p.minutes, 0), count * 1.5));
+  const reason = (m: any) =>
+    (m.days || []).length === 0 ? 'needs two correct answers, on two different days' : 'needs one more correct, on another day';
+
+  return (
+    <>
+      <h1 style={{ marginBottom: 8 }}>Mistakes</h1>
+      <p className="sub">Every item you have answered wrong on this track.</p>
+
+      <div className="card pad sheet-in mist-hero">
+        <div>
+          <b className="mist-count">{count}</b>
+          <span className="mist-count-label">{count === 1 ? 'item to clear' : 'items to clear'}</span>
+        </div>
+        <div className="mist-hero-copy">
+          <h3>{count ? 'Drill only what is still wrong' : 'Nothing in the collection'}</h3>
+        </div>
+        <button className="btn p" data-gate="" disabled={!count} onClick={() => startExam(items, 'Mistakes drill', minutes)}>
+          Start the drill
+        </button>
+      </div>
+
+      {count > 0 && (
+        <div className="card pad sheet-in" style={{ marginTop: 18 }}>
+          <div className="mist-head">
+            <h3 style={{ margin: 0 }}>What is still in it</h3>
+            <button className="btn s" onClick={() => go('practice', 'all')}>Practise all sections</button>
+          </div>
+          {rows.map((r: any) => (
+            <div className="mist-row" key={r.it.id}>
+              <div className="mist-row-main">
+                <span className={'pill ' + ((r.m.days || []).length ? 'a' : 'r')}>
+                  {(r.m.days || []).length ? 'half way' : 'not yet right'}
+                </span>
+                <span className="mist-stem">{r.it.stem}</span>
+              </div>
+              <div className="mist-row-meta">
+                <span>{sectionMeta(r.it.track, r.it.section).name}</span>
+                <span>missed {r.m.wrong}{r.m.wrong === 1 ? ' time' : ' times'}</span>
+                <span className="mist-reason">{reason(r.m)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ results
+
+function Results({ bank, result, go }: any) {
+  if (!result) {
+    return <div className="card pad empty"><h3>No exam result yet</h3><button className="btn p" onClick={() => go('mock')}>Take a mock</button></div>;
+  }
+  const items = result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) as Item[];
+  const rows = items.map((it) => ({ it, ok: isCorrect(it, result.answers[it.id] ?? null), a: result.answers[it.id] ?? null }));
+  const score = rows.filter((r) => r.ok).length;
+  const pct = Math.round((score / Math.max(1, rows.length)) * 100);
+  const secs = Math.round((result.finishedAt - result.startedAt) / 1000);
+  // never let a short attempt call itself a full simulation, even from an older saved result
+  const honestTitle = /full simulation/i.test(result.title) && rows.length < SPECS[result.track as TrackId].minItems
+    ? `Simulation · ${rows.length} items`
+    : result.title;
+  const bySection = new Map<string, { n: number; ok: number; name: string }>();
+  rows.forEach((r) => {
+    const meta = sectionMeta(result.track, r.it.section);
+    const cur = bySection.get(meta.id) || { n: 0, ok: 0, name: meta.name };
+    cur.n += 1; cur.ok += r.ok ? 1 : 0;
+    bySection.set(meta.id, cur);
+  });
+  return (
+    <>
+      <h1 style={{ marginBottom: 6 }}>{honestTitle}</h1>
+      <p className="sub">
+        {result.reason === 'timeout' ? 'Time ran out. ' : ''}
+        {secs < 60 ? `Finished in ${secs} seconds.` : `Finished in ${Math.floor(secs / 60)} min ${secs % 60} s.`}
+      </p>
+      <div className="score-hero card pad glow sheet-in">
+        <div className="score-ring">
+          <Ring value={pct} label="score" size={150} />
+          <div className="score-meta">
+            <b>{score} of {rows.length} correct</b>
+            <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
+          </div>
+        </div>
+        <div className="actions" style={{ margin: 0 }}>
+          <button className="btn p" onClick={() => go('mock')}>Another mock</button>
+          <button
+            className="btn s"
+            onClick={() => document.querySelector('.rv')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          >
+            Review every question
+          </button>
+          <button className="btn s" onClick={() => go('mistakes')}>Work on your mistakes</button>
+          <button className="btn s" onClick={() => go('progress')}>View progress</button>
+        </div>
+      </div>
+      <Review items={items} answers={result.answers} title={honestTitle} />
+      <div className="card pad sheet-in" style={{ marginTop: 18 }}>
+        <h3 style={{ marginBottom: 14 }}>By section</h3>
+        {[...bySection.values()].map((s) => (
+          <div key={s.name} style={{ marginBottom: 14 }}>
+            <div className="meta"><b>{s.name}</b><span>{s.ok}/{s.n}</span></div>
+            <Bar pct={(s.ok / s.n) * 100} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}

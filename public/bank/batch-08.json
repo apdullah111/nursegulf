@@ -1,0 +1,1332 @@
+{
+ "batch_id": "batch-08",
+ "generated_at": "2026-12-06T22:30:29+02:00",
+ "title": "NurseBank batch 08",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 20,
+   "fundamentals": 10,
+   "management": 5,
+   "maternal_child": 15
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 50,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 62-year-old woman with diabetes reports unusual fatigue and mild indigestion for two hours. She has no chest pain. What should the nurse do?",
+   "options": [
+    "Give an antacid and reassess in two hours",
+    "Obtain an ECG and cardiac markers and report the atypical presentation",
+    "Ask her to walk to see whether the symptoms change",
+    "Reassure her that indigestion is not cardiac"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "People with diabetes often present with atypical ischaemic symptoms such as fatigue and indigestion, so an ECG and markers are indicated.",
+   "explanations_wrong": [
+    "Atypical symptoms are common in diabetes and must not be dismissed.",
+    "An antacid delays recognition of cardiac ischaemia in a woman with diabetes.",
+    "Asking her to walk to see whether the symptoms continue is unsafe during possible ischaemia."
+   ],
+   "key_point": "Diabetes: fatigue or indigestion can be cardiac.",
+   "id": "gulf-0201"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient started on an ACE inhibitor two weeks ago has a new dry cough. What should the nurse do?",
+   "options": [
+    "Give a cough suppressant and continue",
+    "Report the cough so the prescriber can consider an alternative",
+    "Tell the patient to stop the drug immediately",
+    "Increase the dose to settle the cough"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A persistent dry cough is a recognised ACE inhibitor effect, and the prescriber may switch to an angiotensin receptor blocker.",
+   "explanations_wrong": [
+    "Stopping without advice can destabilise heart failure or hypertension.",
+    "A cough suppressant does not address the ACE inhibitor causing the dry cough.",
+    "Increasing the dose does not settle a cough caused by the drug and may make it worse."
+   ],
+   "key_point": "ACE inhibitor cough: report for a possible switch.",
+   "id": "gulf-0202"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cardiac",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with hypertension asks what else he can do besides medication. Which advice is best?",
+   "options": [
+    "Take extra coffee to raise energy",
+    "Stop the medication once the pressure improves",
+    "Reduce salt, lose excess weight and take regular activity",
+    "Restrict all activity to avoid raising the pressure"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Lifestyle measures lower blood pressure and complement medication, and are continued alongside it.",
+   "explanations_wrong": [
+    "Stopping the medication once the pressure improves allows the hypertension to return.",
+    "Extra coffee can raise the blood pressure and is not a treatment for hypertension.",
+    "Restricting all activity to avoid raising the pressure removes the benefit exercise gives."
+   ],
+   "key_point": "Hypertension: salt, weight, activity, keep the medication.",
+   "id": "gulf-0203"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with community-acquired pneumonia is producing sputum. Which nursing action supports recovery?",
+   "options": [
+    "Restrict fluids to reduce sputum",
+    "Keep the patient flat and still",
+    "Give a cough suppressant at night",
+    "Encourage hydration, deep breathing and early mobilisation"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Hydration loosens secretions, and deep breathing with early mobilisation helps clear the lungs and prevents complications.",
+   "explanations_wrong": [
+    "Restricting fluids thickens sputum and makes it harder to clear in pneumonia.",
+    "Keeping the patient flat and still promotes atelectasis and retention of secretions.",
+    "A cough suppressant at night retains the infected secretions he needs to clear."
+   ],
+   "key_point": "Pneumonia: fluids, deep breathing, mobilise.",
+   "id": "gulf-0204"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient using a metered-dose inhaler with a spacer asks how to use it. Which step is correct?",
+   "options": [
+    "Use the inhaler only when symptoms are severe",
+    "Breathe out forcefully right after inhaling the dose",
+    "Take several quick puffs without waiting",
+    "Shake the inhaler, exhale, press and breathe in slowly, then hold the breath"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Slow inhalation with a breath hold deposits the drug in the airways, and a spacer improves delivery.",
+   "explanations_wrong": [
+    "Exhaling immediately after inhaling expels the drug before it reaches the lungs.",
+    "Several quick puffs without waiting reduces lung deposition from the inhaler.",
+    "Preventer inhalers are used regularly, not only in severe symptoms."
+   ],
+   "key_point": "Inhaler: shake, exhale, press, slow breath, hold.",
+   "id": "gulf-0205"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which advice best reduces exacerbations in a patient with COPD?",
+   "options": [
+    "Stop smoking and take the recommended influenza and pneumococcal vaccines",
+    "Take antibiotics every month as prevention",
+    "Use oxygen at high flow when breathless",
+    "Avoid all activity to reduce breathlessness"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Smoking cessation and vaccination reduce exacerbations and hospitalisation, along with inhaler therapy and pulmonary rehabilitation.",
+   "explanations_wrong": [
+    "Avoiding all activity causes deconditioning, which increases breathlessness over time.",
+    "High-flow oxygen when breathless can worsen the hypercapnia in COPD.",
+    "Monthly antibiotics as prevention promote resistance without reducing exacerbations."
+   ],
+   "key_point": "COPD: stop smoking, vaccinate, keep active.",
+   "id": "gulf-0206"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "respiratory",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a provoked pulmonary embolism after surgery asks how long treatment lasts. What is the nurse's best response?",
+   "options": [
+    "You can stop the anticoagulant once you feel better",
+    "You will need treatment for life in every case",
+    "Treatment is only needed while you are in hospital",
+    "Treatment usually continues for about three months, and the doctor will review it"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Provoked pulmonary embolism is usually treated for around three months, with the duration reviewed against bleeding risk and the provoking factor.",
+   "explanations_wrong": [
+    "Feeling better is not a reason to stop anticoagulation; stopping early allows the clot to recur.",
+    "Lifelong anticoagulation is for unprovoked or recurrent events, not every provoked embolism.",
+    "Stopping at discharge leaves the pulmonary embolism inadequately treated and risks recurrence."
+   ],
+   "key_point": "Provoked PE: about three months, then review.",
+   "id": "gulf-0207"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with diabetes asks how to care for his feet. Which instruction is correct?",
+   "options": [
+    "Inspect the feet daily, wear well-fitting shoes and report any break in the skin",
+    "Cut corns and calluses with a sharp blade",
+    "Soak the feet in hot water every evening",
+    "Walk barefoot at home to let the feet breathe"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Daily inspection, protective footwear and prompt reporting prevent the ulcers and infections that lead to amputation.",
+   "explanations_wrong": [
+    "Cutting corns at home risks infection and injury in a foot with reduced sensation.",
+    "Walking barefoot at home risks injury to a foot that cannot feel pain.",
+    "Hot water can burn feet with reduced sensation and dries the skin further."
+   ],
+   "key_point": "Diabetes: inspect daily, protect, report any break.",
+   "id": "gulf-0208"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is going home with a new supply of insulin. Which storage instruction is correct?",
+   "options": [
+    "Store all insulin in the freezer for long life",
+    "Keep unopened vials in the fridge and never freeze them",
+    "Use insulin past its expiry date if it looks clear",
+    "Keep insulin in direct sunlight for warmth"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Unopened insulin is refrigerated and never frozen; in-use pens or vials are kept at room temperature for the period the manufacturer allows.",
+   "explanations_wrong": [
+    "Freezing denatures insulin, so any vial that has been frozen is discarded.",
+    "Heat and direct sunlight degrade insulin so that it no longer works reliably.",
+    "Expired insulin may have lost potency even when it looks normal."
+   ],
+   "key_point": "Insulin: fridge, never frozen, no heat.",
+   "id": "gulf-0209"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "endocrine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with hypothyroidism is starting levothyroxine. Which instruction is most important?",
+   "options": [
+    "Take it only when feeling tired",
+    "Take it with breakfast and a calcium supplement",
+    "Take it on an empty stomach before breakfast and separate it from calcium and iron",
+    "Stop it once the energy level improves"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Levothyroxine is absorbed best on an empty stomach, and calcium, iron and some foods reduce absorption.",
+   "explanations_wrong": [
+    "Food and calcium reduce the absorption of levothyroxine, so it must be taken on an empty stomach.",
+    "Levothyroxine is taken daily rather than only when he feels tired.",
+    "Stopping levothyroxine once his energy improves allows the hypothyroidism to return."
+   ],
+   "key_point": "Levothyroxine: empty stomach, away from calcium and iron.",
+   "id": "gulf-0210"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is treated for a duodenal ulcer caused by Helicobacter pylori. Which statement shows understanding?",
+   "options": [
+    "I only need to take the acid suppressant",
+    "I should take ibuprofen for the pain",
+    "I can stop the antibiotics when the pain goes",
+    "I will take the full course of all the medicines even when I feel better"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Eradication needs the full combination course, and stopping early leads to treatment failure and resistance.",
+   "explanations_wrong": [
+    "Stopping the antibiotics when the pain goes causes treatment failure of the H. pylori infection.",
+    "NSAIDs worsen ulcer healing and increase the risk of further bleeding.",
+    "The acid suppressant alone does not eradicate H. pylori, so the antibiotics are needed too."
+   ],
+   "key_point": "H. pylori: complete the whole combination course.",
+   "id": "gulf-0211"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gastrointestinal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has had a liver biopsy. Which instruction is most important afterwards?",
+   "options": [
+    "Return to normal activity straight away",
+    "Lie on the right side and report any abdominal pain or dizziness",
+    "Eat a large meal immediately",
+    "Take aspirin for discomfort"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Right lateral positioning applies pressure to the biopsy site, and pain or dizziness can indicate bleeding, which needs urgent review.",
+   "explanations_wrong": [
+    "Returning to normal activity straight after a liver biopsy increases the bleeding risk.",
+    "Aspirin increases bleeding risk after a liver biopsy, so it should be avoided in the hours that follow.",
+    "A large meal immediately after a liver biopsy is uncomfortable and unnecessary."
+   ],
+   "key_point": "After liver biopsy: right side, watch for bleeding.",
+   "id": "gulf-0212"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a renal stone is in severe flank pain. Which intervention is most appropriate?",
+   "options": [
+    "Encourage a high-calcium diet",
+    "Give the prescribed analgesia and encourage oral fluids if not vomiting",
+    "Restrict fluids to reduce urine",
+    "Give a diuretic to flush the stone"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Pain control and adequate fluid intake support stone passage, with straining of urine to catch the stone and analgesia titrated to the pain.",
+   "explanations_wrong": [
+    "Restricting fluids concentrates the urine and worsens the renal colic.",
+    "A diuretic does not flush a stone out and can worsen pain by increasing urine flow against an obstruction.",
+    "A high-calcium diet is not advised without assessing the stone type."
+   ],
+   "key_point": "Renal colic: analgesia plus fluids.",
+   "id": "gulf-0213"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient on peritoneal dialysis has cloudy effluent and abdominal pain with a temperature of 38.2 C. What should the nurse do first?",
+   "options": [
+    "Reassure the patient that cloudy fluid is normal",
+    "Report suspected peritonitis and send the effluent for culture as ordered",
+    "Give a prescribed laxative for the pain",
+    "Increase the dwell time and continue"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Cloudy effluent with pain and fever indicates peritonitis, which needs prompt culture and intraperitoneal antibiotics.",
+   "explanations_wrong": [
+    "Continuing the same dwell while the effluent is cloudy delays treatment of the peritonitis.",
+    "A laxative does not treat peritonitis and distracts from the antibiotics this patient needs.",
+    "Cloudy peritoneal effluent is never normal and always needs investigation for infection."
+   ],
+   "key_point": "Cloudy peritoneal effluent: peritonitis, report and culture.",
+   "id": "gulf-0214"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient had a transient ischaemic attack yesterday and has no symptoms now. What should the nurse emphasise?",
+   "options": [
+    "This is a warning sign, so assessment and treatment are needed urgently",
+    "He should wait for another episode before seeking help",
+    "He should stop his blood pressure medication",
+    "Nothing needs to be done because the symptoms have gone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A transient ischaemic attack carries a high short-term stroke risk, so urgent assessment and secondary prevention are essential.",
+   "explanations_wrong": [
+    "Doing nothing because the symptoms have resolved leaves the stroke risk unaddressed.",
+    "Waiting for another episode before seeking review risks a completed stroke.",
+    "Stopping his antihypertensive increases the risk of a further event."
+   ],
+   "key_point": "TIA is a warning: assess and treat urgently.",
+   "id": "gulf-0215"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "neurological",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has had a lumbar puncture. Which instruction is most important afterwards?",
+   "options": [
+    "Restrict fluids to prevent headache",
+    "Take aspirin for the back discomfort",
+    "Lie flat as advised, drink fluids and report a severe headache",
+    "Sit upright immediately and mobilise"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Lying flat and maintaining hydration reduce the post-dural puncture headache, and a severe headache is reported for assessment.",
+   "explanations_wrong": [
+    "Sitting upright immediately and mobilising increases the headache after a lumbar puncture.",
+    "Restricting fluids after a lumbar puncture worsens the post-puncture headache rather than relieving it.",
+    "Aspirin increases the bleeding risk at the lumbar puncture site."
+   ],
+   "key_point": "After lumbar puncture: lie flat, hydrate, report severe headache.",
+   "id": "gulf-0216"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "musculoskeletal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a new arm cast reports numbness and tingling in the fingers and the fingers look pale. What should the nurse do?",
+   "options": [
+    "Loosen the cast at home and return next week",
+    "Elevate the arm and report immediately for assessment",
+    "Give the prescribed analgesic and continue",
+    "Apply a warm compress and reassess tomorrow"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Numbness, tingling and pallor suggest neurovascular compromise, which needs urgent assessment and possible cast release.",
+   "explanations_wrong": [
+    "A warm compress and reassessment tomorrow does not relieve the pressure inside the cast.",
+    "An analgesic masks the numbness and tingling without treating the cause.",
+    "Loosening the cast at home is unsafe and risks further injury."
+   ],
+   "key_point": "Cast plus neurovascular signs: elevate and escalate.",
+   "id": "gulf-0217"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "musculoskeletal",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which instruction protects the back when lifting?",
+   "options": [
+    "Bend at the waist and lift quickly",
+    "Bend the knees, keep the load close and avoid twisting",
+    "Twist while lifting to place the load",
+    "Hold the load at arm's length"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Knee bending with the load close and no twisting reduces spinal load and injury risk.",
+   "explanations_wrong": [
+    "Bending at the waist under a load transfers the strain to the lumbar spine and causes injury.",
+    "Holding the load away from the body increases the moment force.",
+    "Twisting while lifting is a common cause of back injury and must be avoided."
+   ],
+   "key_point": "Lift with the legs, load close, no twisting.",
+   "id": "gulf-0218"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "oncology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is having radiotherapy to the chest. Which skin care advice is correct?",
+   "options": [
+    "Apply a strong scented cream several times a day",
+    "Scrub the area firmly to keep it clean",
+    "Wash gently with mild soap and water and avoid rubbing or sun exposure",
+    "Expose the area to sun to help it heal"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "The irradiated area is treated gently: mild washing, patting dry, no rubbing, no sun and only products approved by the team.",
+   "explanations_wrong": [
+    "Scrubbing damages irradiated skin, which is fragile and heals poorly during treatment.",
+    "Scented products irritate irradiated skin and add a chemical insult to the treatment area.",
+    "Sun exposure worsens the skin reaction to radiotherapy and should be avoided."
+   ],
+   "key_point": "Radiotherapy skin: gentle, unscented, no sun.",
+   "id": "gulf-0219"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "palliative_care",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient in the last days of life has noisy breathing and his family are distressed by it. What should the nurse do?",
+   "options": [
+    "Reposition him and explain that the noise does not mean distress, giving prescribed medication if indicated",
+    "Suction him deeply every hour",
+    "Tell the family to leave the room",
+    "Restrict fluids further without an order"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Noisy breathing from pooled secretions is common at the end of life. Repositioning, explanation and prescribed antisecretory medication ease distress, and deep suctioning is avoided.",
+   "explanations_wrong": [
+    "Repeated deep suctioning causes discomfort and does not help.",
+    "Restricting fluids further without an order may not help and can cause distress.",
+    "Telling the family to leave removes their chance to be present in his last days."
+   ],
+   "key_point": "End-of-life noisy breathing: reposition, explain, treat if prescribed.",
+   "id": "gulf-0220"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 20 weeks' gestation is offered an anomaly scan. She asks what it is for. Which response is correct?",
+   "options": [
+    "It tells you the baby's sex with certainty and nothing else",
+    "It replaces all later antenatal visits",
+    "It is only done if there is a family history of problems",
+    "It checks the baby's growth and looks for structural problems"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "The mid-trimester scan assesses fetal anatomy, growth, placental position and amniotic fluid, and is offered to all pregnant women.",
+   "explanations_wrong": [
+    "Sex determination is not the purpose and is not always possible.",
+    "The anomaly scan does not replace the later antenatal monitoring and visits.",
+    "The anomaly scan is offered routinely, not only when there is a family history."
+   ],
+   "key_point": "Anomaly scan: anatomy, growth, placenta, fluid.",
+   "id": "gulf-0221"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman who is rhesus negative has a bleed at 28 weeks' gestation. Which intervention should the nurse expect?",
+   "options": [
+    "Anti-D immunoglobulin as prescribed",
+    "No treatment because the bleed is small",
+    "Immediate delivery by caesarean section",
+    "A repeat blood group test in a month only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A rhesus negative woman with antenatal bleeding needs anti-D to prevent sensitisation, which would affect future pregnancies.",
+   "explanations_wrong": [
+    "Even a small bleed can sensitise a rhesus negative woman, so anti-D is still needed.",
+    "A repeat blood group test in a month does not prevent rhesus sensitisation.",
+    "Immediate caesarean delivery is not indicated at 28 weeks for a bleed alone."
+   ],
+   "key_point": "Rh negative with bleeding: give anti-D.",
+   "id": "gulf-0222"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A woman in the first stage of labour is coping well. Which nursing action best supports normal labour?",
+   "options": [
+    "Encourage mobility, fluids and upright positions with continuous support",
+    "Advise her to push with every contraction",
+    "Restrict oral fluids and discourage movement",
+    "Keep her flat in bed with continuous monitoring"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Mobility, upright positions, fluids and support shorten labour and improve the birth experience for low-risk women.",
+   "explanations_wrong": [
+    "Keeping her flat in bed with continuous monitoring reduces progress and comfort in labour.",
+    "Fluid restriction and immobility are not helpful in normal labour.",
+    "Advising her to push with every contraction before full dilatation causes cervical trauma."
+   ],
+   "key_point": "Normal labour: move, drink, upright, support.",
+   "id": "gulf-0223"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman has an assisted birth with forceps. Which assessment is most important for the newborn?",
+   "options": [
+    "Weigh the baby before any other assessment",
+    "Check the length and head circumference only",
+    "Observe the head for swelling or bruising and monitor feeding and tone",
+    "Delay all observations for 24 hours"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Assisted birth can cause scalp trauma and, rarely, intracranial injury, so the head, tone and feeding are assessed closely.",
+   "explanations_wrong": [
+    "Length and head circumference alone do not detect an injury from a forceps birth.",
+    "Delaying observations for 24 hours after a forceps birth misses early signs of maternal or neonatal complications.",
+    "Weighing the baby first delays the assessment that matters after a forceps birth."
+   ],
+   "key_point": "After forceps: check the head, tone and feeding.",
+   "id": "gulf-0224"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is preparing for a caesarean birth. Which preoperative action is most important?",
+   "options": [
+    "Confirm consent, fasting status and allergies and prepare for thromboprophylaxis as prescribed",
+    "Give a large breakfast to provide energy",
+    "Shave the abdominal wall with a razor",
+    "Give all regular medications including oral anticoagulants"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Consent, fasting, allergies and prescribed thromboprophylaxis are the key preoperative steps, and razors are avoided in favour of clipping if hair removal is needed.",
+   "explanations_wrong": [
+    "A large breakfast before anaesthesia increases the aspiration risk at caesarean birth.",
+    "Razor shaving creates micro-abrasions that increase the risk of a surgical site infection.",
+    "Regular oral anticoagulants may need withholding before surgery and are not simply continued."
+   ],
+   "key_point": "Caesarean prep: consent, fasting, allergies, clot prevention.",
+   "id": "gulf-0225"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Five days after delivery, a woman has a perineal wound that is more painful, red and has purulent discharge. What should the nurse do?",
+   "options": [
+    "Report for assessment and wound culture",
+    "Advise stronger antiseptic washing at home",
+    "Tell her to stop breastfeeding",
+    "Reassure her that this is normal healing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Increasing pain, redness and pus suggest wound infection, which needs assessment and culture with prescribed antibiotics.",
+   "explanations_wrong": [
+    "Increasing pain, redness and discharge from a perineal wound are signs of infection, not normal healing.",
+    "Strong antiseptics irritate tissue and do not treat infection.",
+    "Breastfeeding is unrelated to the perineal wound infection and should not be stopped."
+   ],
+   "key_point": "Perineal wound infection: report and culture.",
+   "id": "gulf-0226"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternity",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A woman asks about contraception six weeks after delivery and is breastfeeding. Which response is best?",
+   "options": [
+    "Recommend only permanent sterilisation",
+    "Discuss the options with her, noting that breastfeeding alone is not reliable contraception",
+    "Advise her to wait two years before considering contraception",
+    "Tell her breastfeeding fully protects her from pregnancy"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Breastfeeding provides partial protection only under strict conditions, so contraception is discussed individually with attention to options compatible with breastfeeding.",
+   "explanations_wrong": [
+    "Breastfeeding alone is not a reliable contraceptive, so it cannot be offered as full protection.",
+    "Waiting two years leaves her without contraception during that time.",
+    "Sterilisation is one option among many and is a personal choice."
+   ],
+   "key_point": "Breastfeeding is not reliable contraception: discuss options.",
+   "id": "gulf-0227"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A newborn at one minute has a heart rate of 120/min, a vigorous cry, some flexion of the limbs, a grimace to stimulation and blue extremities. What Apgar score should the nurse record?",
+   "options": [
+    "7",
+    "10",
+    "8",
+    "6"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Heart rate above 100 scores 2, a vigorous cry 2, some flexion 1, a grimace 1 and blue extremities 1, which totals 7 at one minute.",
+   "explanations_wrong": [
+    "8 would require fully pink colour, and acrocyanosis loses a point for colour.",
+    "6 would require a lower score in another component, such as a slow heart rate or a weak cry.",
+    "10 requires pink colour, active movement and a strong cry, none of which are fully met here."
+   ],
+   "key_point": "Apgar: 2+2+1+1+1 equals 7 with blue extremities.",
+   "id": "gulf-0228"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which behaviour indicates a newborn is ready to feed?",
+   "options": [
+    "Turning the head away from the breast",
+    "Crying continuously for several minutes",
+    "Rooting, hand to mouth and sucking on the fist",
+    "Sleeping quietly for long periods"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Early feeding cues such as rooting, hand to mouth and sucking are calmer and more effective than waiting for crying.",
+   "explanations_wrong": [
+    "Long sleeps are not a feeding cue; a newborn who sleeps through feeds may simply be missing them.",
+    "Crying continuously for several minutes is a late feeding cue and makes latching harder.",
+    "Turning the head away from the breast is a disengagement cue that the baby has finished feeding."
+   ],
+   "key_point": "Feed on early cues: rooting, hands to mouth.",
+   "id": "gulf-0229"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A baby is discharged at 48 hours with a bilirubin of 12 mg/dL and is breastfeeding well. What should the nurse advise?",
+   "options": [
+    "Stop breastfeeding for two days",
+    "Return only if the baby becomes jaundiced",
+    "Keep feeding frequently and attend the follow-up bilirubin check",
+    "Expose the baby to direct sunlight for an hour a day"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Frequent feeding supports bilirubin excretion, and a scheduled recheck detects a rising level before it becomes dangerous.",
+   "explanations_wrong": [
+    "Stopping breastfeeding for two days reduces intake and worsens the jaundice.",
+    "Direct sunlight for an hour risks burns and is not recommended for jaundice.",
+    "Waiting to return only if the baby becomes jaundiced ignores the bilirubin of 12 mg/dL he already has."
+   ],
+   "key_point": "Jaundice at discharge: feed often and recheck.",
+   "id": "gulf-0230"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 4-year-old has a fever and a red rash that started on the face and spread downwards. He has a cough and red eyes. What should the nurse do?",
+   "options": [
+    "Encourage him to play with other children",
+    "Apply a soothing cream to the rash and reassess in a week",
+    "Isolate him and report for assessment of a possible measles infection",
+    "Give an antibiotic and send him home"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Fever, cough, conjunctivitis and a rash spreading from the face suggest measles, which is highly infectious and needs airborne isolation and notification.",
+   "explanations_wrong": [
+    "Antibiotics do not treat measles, which is viral, and sending the child home misses the need for isolation.",
+    "Encouraging him to play with other children spreads the measles infection.",
+    "A soothing cream and a week of delay risks spreading the infection and complications."
+   ],
+   "key_point": "Measles: isolate, report, airborne precautions.",
+   "id": "gulf-0231"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 6-year-old is going home the day after a tonsillectomy. Which diet instruction is correct?",
+   "options": [
+    "No fluids until the pain settles",
+    "Hot soup and spicy food to soothe the throat",
+    "Cool, soft foods and fluids, avoiding sharp or spicy foods",
+    "Crisps and toast to help clean the throat"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Cool soft foods and fluids are comfortable and reduce bleeding risk, while sharp, hot or spicy foods can irritate the surgical bed.",
+   "explanations_wrong": [
+    "Crisps and toast can scratch the surgical area and cause bleeding.",
+    "Hot soup and spicy food increase the discomfort and the bleeding risk after tonsillectomy.",
+    "No fluids until the pain settles risks dehydration in a child after tonsillectomy."
+   ],
+   "key_point": "Post-tonsillectomy: cool, soft, no sharp or spicy food.",
+   "id": "gulf-0232"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 3-year-old with a fever of 38.9 C is alert and drinking. Which advice should the nurse give the parents?",
+   "options": [
+    "Give fluids, dress him lightly and give paracetamol as directed",
+    "Give an antibiotic from a previous illness",
+    "Give aspirin to bring the temperature down",
+    "Wrap him in blankets to sweat the fever out"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Comfort measures, fluids, light clothing and weight-appropriate paracetamol manage fever, with advice on when to seek help.",
+   "explanations_wrong": [
+    "Over-wrapping prevents heat loss and raises the temperature.",
+    "Aspirin is avoided in children because of the risk of Reye syndrome.",
+    "An antibiotic left from a previous illness is unsafe and inappropriate for a viral fever."
+   ],
+   "key_point": "Childhood fever: fluids, light clothing, paracetamol.",
+   "id": "gulf-0233"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which instruction supports skin care for a child with eczema?",
+   "options": [
+    "Use emollients daily, lukewarm baths and cotton clothing",
+    "Bathe in hot water and scrub the skin",
+    "Stop emollients once the skin looks clear",
+    "Use perfumed soap and woollen clothing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Daily emollients restore the skin barrier, and lukewarm water with cotton clothing reduces irritation and flare-ups.",
+   "explanations_wrong": [
+    "Hot water and scrubbing damage the skin barrier in a child with eczema.",
+    "Perfumed soap and woollen clothing irritate eczematous skin.",
+    "Stopping the emollients once the skin looks clear allows the eczema to flare again."
+   ],
+   "key_point": "Eczema: emollients, lukewarm, cotton.",
+   "id": "gulf-0234"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pediatric",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 15-year-old asks that her parents not be told about her request for contraception advice. How should the nurse respond?",
+   "options": [
+    "Refuse to discuss the subject at all",
+    "Promise absolute confidentiality in all circumstances",
+    "Explain the limits of confidentiality and involve her in decisions about sharing information",
+    "Tell the parents immediately without discussion"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Adolescents need confidential care with clear explanation of the limits, such as risk of serious harm, and involvement in decisions about disclosure.",
+   "explanations_wrong": [
+    "Telling the parents immediately without discussion breaks the trust she has placed in the nurse.",
+    "Refusing to discuss the subject leaves her without the advice she asked for.",
+    "Absolute confidentiality cannot be promised where safety is at risk."
+   ],
+   "key_point": "Adolescent care: explain the limits, involve her in disclosure.",
+   "id": "gulf-0235"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "respiratory_assessment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's respiratory rate is 28/min and shallow, with an SpO2 of 91%. Which action should the nurse take first?",
+   "options": [
+    "Give a sedative to slow the breathing",
+    "Record the observations and return in an hour",
+    "Restrict fluids to reduce secretions",
+    "Sit the patient upright, encourage deeper breathing and apply prescribed oxygen"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Upright positioning and oxygen improve ventilation, and a shallow rapid pattern with hypoxia needs prompt action and reassessment.",
+   "explanations_wrong": [
+    "Recording the observations and returning in an hour allows further deterioration.",
+    "A sedative slows the breathing further and worsens the respiratory depression.",
+    "Restricting fluids thickens secretions and makes them harder to clear in a patient who is already hypoxic."
+   ],
+   "key_point": "Shallow rapid breathing with hypoxia: position, oxygen, reassess.",
+   "id": "gulf-0236"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "medication_administration",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse must give 7.5 mL of an oral suspension. Which measuring method is most accurate?",
+   "options": [
+    "Use a kitchen tablespoon",
+    "Draw it up in an oral syringe",
+    "Use a household teaspoon",
+    "Estimate the volume in a medicine cup"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "An oral syringe measures liquid doses accurately, whereas household spoons vary widely.",
+   "explanations_wrong": [
+    "A household teaspoon varies from 3 to 7 mL and is not an accurate measure.",
+    "A kitchen tablespoon is not a standard measure and can give a dose well outside the prescribed volume.",
+    "Estimating the volume in a medicine cup is inaccurate and can underdose or overdose the patient."
+   ],
+   "key_point": "Measure oral liquids with an oral syringe.",
+   "id": "gulf-0237"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "specimen_collection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is collecting a 24-hour urine specimen. Which instruction is correct?",
+   "options": [
+    "Keep the container at room temperature",
+    "Collect the first specimen of the day and finish with the last",
+    "Add the first specimen and stop after 12 hours",
+    "Discard the first specimen and start the collection from that point"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "The collection starts after the first void is discarded and ends with the final void at the same time the next day, with the container kept cool.",
+   "explanations_wrong": [
+    "Collecting the first specimen of the day and including it over-collects the 24-hour period.",
+    "Keeping the container at room temperature allows bacterial growth in the specimen.",
+    "Stopping after 12 hours gives a 12-hour collection, not a 24-hour specimen."
+   ],
+   "key_point": "24-hour urine: discard the first void, then collect to the same time next day.",
+   "id": "gulf-0238"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "positioning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a nasogastric feed is lying flat. Which position should the nurse use during and after the feed?",
+   "options": [
+    "Flat on the back",
+    "Trendelenburg position",
+    "Prone position",
+    "Head of bed raised 30 to 45 degrees"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "An upright position keeps the stomach above the airway and reduces the risk of aspiration during and after enteral feeding.",
+   "explanations_wrong": [
+    "Flat on the back allows the feed to reflux and increases the aspiration risk.",
+    "The Trendelenburg position raises the aspiration risk during a nasogastric feed.",
+    "Prone positioning is unsafe during enteral feeding because it increases the risk of aspiration."
+   ],
+   "key_point": "Tube feeding: head up 30 to 45 degrees.",
+   "id": "gulf-0239"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "patient_identification",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which action best prevents a patient identification error?",
+   "options": [
+    "Ask the patient to confirm his name only",
+    "Check the identification band against the order using two identifiers",
+    "Rely on the chart being in the right place",
+    "Use the bed number to identify the patient"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Two identifiers checked against the order and the band confirm the right patient before any intervention.",
+   "explanations_wrong": [
+    "A single identifier is not sufficient; two identifiers are needed to confirm the right patient.",
+    "Using the bed number to identify the patient is unsafe because bed numbers change.",
+    "The position of the chart on the desk does not identify the patient."
+   ],
+   "key_point": "Two identifiers, checked against the order.",
+   "id": "gulf-0240"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "nutrition",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed a clear liquid diet. Which item is allowed?",
+   "options": [
+    "Clear broth",
+    "Ice cream",
+    "Milk",
+    "Custard"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Clear liquids are see-through at room temperature and leave little residue: broth, clear juice, water and clear jelly.",
+   "explanations_wrong": [
+    "Milk is opaque and leaves residue, so it is not part of a clear liquid diet.",
+    "Custard is opaque and contains residue, so it is not allowed on a clear liquid diet.",
+    "Ice cream is not a clear liquid and is not allowed on a clear liquid diet."
+   ],
+   "key_point": "Clear liquids: see-through, low residue.",
+   "id": "gulf-0241"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "urinary_catheter",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's urinary catheter is being removed. Which action supports successful voiding?",
+   "options": [
+    "Leave the catheter clamped for 24 hours",
+    "Restrict fluids to prevent urgency",
+    "Recatheterise if no urine is passed in one hour",
+    "Encourage oral fluids and monitor for voiding within six to eight hours"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Adequate fluids and monitoring for voiding in the hours after removal detect retention early without unnecessary recatheterisation.",
+   "explanations_wrong": [
+    "Restricting fluids to prevent urgency reduces urine production and does not help voiding.",
+    "Recatheterising if no urine is passed in one hour is too soon to judge retention.",
+    "Leaving the catheter clamped for 24 hours is not standard practice after removal."
+   ],
+   "key_point": "After catheter removal: fluids and watch for voiding.",
+   "id": "gulf-0242"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "infection_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is handling soiled linen from a patient's bed. Which action is correct?",
+   "options": [
+    "Carry the linen against the uniform",
+    "Shake the linen to remove debris",
+    "Place soiled linen on the floor until collected",
+    "Hold the linen away from the body and place it in the correct bag without shaking"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Linen is handled without shaking, held away from the body and bagged correctly to prevent the spread of organisms.",
+   "explanations_wrong": [
+    "Shaking the linen disperses organisms into the air and is not how soiled linen is handled.",
+    "Carrying the linen against the uniform contaminates the nurse's clothing.",
+    "Placing soiled linen on the floor contaminates the environment and is not acceptable."
+   ],
+   "key_point": "Soiled linen: no shaking, away from the body, bag it.",
+   "id": "gulf-0243"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "mobility",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which benefit of early ambulation after surgery should the nurse explain to a patient?",
+   "options": [
+    "It reduces the risk of chest infection and blood clots",
+    "It should be avoided until the wound is fully healed",
+    "It increases the risk of wound infection",
+    "It replaces the need for pain relief"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Early movement improves lung expansion and venous return, reducing pneumonia and thromboembolism, and supports bowel function.",
+   "explanations_wrong": [
+    "Early ambulation does not increase the risk of wound infection; it reduces complications.",
+    "Early ambulation does not replace analgesia; the patient still needs pain relief for comfort and movement.",
+    "Avoiding ambulation until the wound is fully healed increases the risk of complications."
+   ],
+   "key_point": "Early ambulation: fewer chest infections and clots.",
+   "id": "gulf-0244"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is assigning tasks at the start of the shift. Which task is appropriate to delegate to a licensed practical nurse?",
+   "options": [
+    "Deciding whether a patient needs a rapid response call",
+    "Writing the care plan for a newly admitted patient",
+    "Performing the initial assessment after a fall",
+    "Administering oral medication to a stable patient"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Medication administration to stable patients is within practical nurse scope, with the registered nurse retaining assessment and care planning.",
+   "explanations_wrong": [
+    "Deciding to call a rapid response requires registered nurse judgement.",
+    "The initial assessment after a fall is a registered nurse responsibility, not a practical nurse task.",
+    "Writing the care plan for a newly admitted patient belongs to the registered nurse."
+   ],
+   "key_point": "Practical nurse: medication to stable patients.",
+   "id": "gulf-0245"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "prioritisation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse is caring for four patients. Which one should be seen first?",
+   "options": [
+    "A patient due for a routine dressing change",
+    "A patient asking for a discharge letter",
+    "A patient who had a seizure five minutes ago and is now confused",
+    "A patient requesting a different meal"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A recent seizure with ongoing confusion needs immediate assessment for airway, injury and recurrence.",
+   "explanations_wrong": [
+    "A routine dressing change can wait behind a patient whose condition is deteriorating.",
+    "A discharge letter is administrative and does not take priority over clinical assessment.",
+    "A request for a different meal can safely wait until the medication round is finished."
+   ],
+   "key_point": "Post-seizure confusion is the priority.",
+   "id": "gulf-0246"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "leadership",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse manager is planning a staff meeting about a rise in medication errors. Which agenda best addresses the problem?",
+   "options": [
+    "Announce that staff will be disciplined for any error",
+    "Read out the names of staff involved",
+    "Present the policy again without discussion",
+    "Review the error reports together and agree on system changes"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Analysing errors together and agreeing system changes addresses causes and encourages reporting, which is the basis of a safety culture.",
+   "explanations_wrong": [
+    "Announcing that staff will be disciplined discourages reporting and hides the causes of the errors.",
+    "Reading out the names of staff involved is punitive and unprofessional.",
+    "Presenting the policy again without discussion does not change practice."
+   ],
+   "key_point": "Medication errors: review, discuss, fix the system.",
+   "id": "gulf-0247"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "quality_improvement",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An audit shows that pain scores are recorded but reassessment after analgesia is often missing. What should the nurse manager do?",
+   "options": [
+    "Report individual staff to the regulator",
+    "Share the results with the team and agree a simple reassessment standard",
+    "Ignore the finding because scores are recorded",
+    "Increase the number of forms staff must complete"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Feeding back audit results and agreeing a workable standard improves practice and is more effective than adding paperwork.",
+   "explanations_wrong": [
+    "Recording without reassessment does not improve pain control.",
+    "Increasing the number of forms adds burden without addressing the reassessment practice.",
+    "Individual escalation is not appropriate for a system issue."
+   ],
+   "key_point": "Audit, feed back, agree a simple standard.",
+   "id": "gulf-0248"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "research_ethics",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient is invited to take part in a clinical trial. Which statement by the nurse is correct?",
+   "options": [
+    "He cannot withdraw once he has signed",
+    "Participation is voluntary and refusal will not affect his care",
+    "He must join because his doctor recommends it",
+    "The research team will decide whether he understands the study"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Research participation requires informed, voluntary consent, and refusal or withdrawal does not affect clinical care.",
+   "explanations_wrong": [
+    "A doctor's recommendation is not a requirement, and participation in a trial must be voluntary.",
+    "Participants may withdraw from a clinical trial at any time without giving a reason.",
+    "Consent capacity is assessed properly, not decided by the team alone."
+   ],
+   "key_point": "Research: voluntary, withdraw any time, care unaffected.",
+   "id": "gulf-0249"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "injection_technique",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is giving a subcutaneous heparin injection. Which technique is correct?",
+   "options": [
+    "Inject into the abdominal tissue at a 90 degree angle and do not massage the site",
+    "Aspirate before injecting and massage firmly afterwards",
+    "Use the same abdominal site for every dose",
+    "Inject into the deltoid muscle at a 45 degree angle"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Subcutaneous heparin is given into the abdominal fat at 90 degrees without aspiration or massage, and sites are rotated to prevent bruising and haematoma.",
+   "explanations_wrong": [
+    "Aspiration and massage increase bruising and are not recommended.",
+    "The deltoid is an intramuscular site and is not used for heparin.",
+    "Repeated use of one site causes haematoma and poor absorption."
+   ],
+   "key_point": "Subcutaneous heparin: abdomen, 90 degrees, no aspiration or massage, rotate sites.",
+   "id": "gulf-0250"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];let p=path.join('dist',u==='/'?'index.html':u);try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end('')}}).listen(4250);
+const files=JSON.parse(fs.readFileSync('public/bank/index.json'))['files'];
+const all=[]; for(const f of files){const d=JSON.parse(fs.readFileSync('public/bank/'+f));all.push(...(d.items||d));}
+const gulf=all.filter(i=>i.track==='gulf'&&i.item_type==='mcq').slice(0,6);
+const answers={}; gulf.forEach((it,k)=>{ answers[it.id]=k===0?((it.correct_index??0)+1)%4:(it.correct_index??0); });
+const result={key:'r',track:'gulf',title:'Full simulation',itemIds:gulf.map(i=>i.id),answers,startedAt:Date.now()-3600e3,finishedAt:Date.now(),reason:'submitted'};
+const mistakes={}; mistakes[gulf[0].id]={track:'gulf',wrong:1,days:[],lastCorrectAt:0,lastWrongAt:Date.now()-86400000,firstAt:Date.now()-86400000};
+const store={track:'gulf',answers:{},mocks:[],mistakes};
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--hide-scrollbars']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage();
+const out='/downloads/shots16/';
+await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://localhost:4250/#/home',{waitUntil:'networkidle0'});
+await pg.evaluate((s,r)=>{localStorage.clear();localStorage.setItem('ng.store.v2',JSON.stringify(s));localStorage.setItem('ng.result.v2',JSON.stringify(r));},store,result);
+await pg.goto('http://localhost:4250/?r='+Date.now()+'#/results',{waitUntil:'networkidle0'}); await wait(1100);
+console.log('results buttons:', await pg.evaluate(()=>[...document.querySelectorAll('.score-hero .actions button')].map(b=>b.innerText).join(' | ')));
+await pg.screenshot({path:out+'results-mistakes-390.png'});
+await pg.evaluate(()=>[...document.querySelectorAll('.score-hero .actions button')].find(b=>/mistakes/i.test(b.textContent))?.click()); await wait(800);
+console.log('after click hash:', await pg.evaluate(()=>location.hash), '| count:', await pg.evaluate(()=>document.querySelector('.mist-count')?.innerText));
+await b.close(); srv.close();

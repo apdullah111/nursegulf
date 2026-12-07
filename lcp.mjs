@@ -1,0 +1,23 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png'};
+const PORT=4911;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';
+  const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));return true}catch{return false}};
+  if(send(path.join('dist',u==='/'?'index.html':u)))return;
+  if(u.endsWith('/')){if(send(path.join('dist',u,'index.html')))return;}
+  if(send(path.join('dist','404.html')))return; r.statusCode=404;r.end('')}).listen(PORT);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const pg=await b.newPage(); await pg.setViewport({width:390,height:844,deviceScaleFactor:2});
+await pg.emulateCPUThrottling(4);
+const cdp=await pg.target().createCDPSession(); await cdp.send('Network.enable');
+await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1.6*1024*1024/8,uploadThroughput:750*1024/8});
+await pg.evaluateOnNewDocument(()=>{window.__l=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__l.push({t:Math.round(e.startTime),s:Math.round(e.renderTime||e.loadTime),el:(e.element&&(e.element.tagName+'.'+e.element.className))||null,size:e.size});}).observe({type:'largest-contentful-paint',buffered:true});});
+await pg.goto('http://localhost:'+PORT+'/nursegulf/',{waitUntil:'load'});
+await new Promise(r=>setTimeout(r,9000));
+const out=await pg.evaluate(()=>{
+  const res=performance.getEntriesByType('resource').map(r=>({n:r.name.split('/').pop(),t:Math.round(r.startTime),d:Math.round(r.duration),kb:Math.round(r.transferSize/1024)})).filter(r=>r.kb>20);
+  return {lcp:window.__l, res, nav:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd|0};
+});
+console.log(JSON.stringify(out,null,1));
+await b.close(); srv.close();

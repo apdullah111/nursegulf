@@ -1,0 +1,24 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
+const PORT=4751;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0]; let p=path.join('dist',u==='/'?'index.html':u);
+  try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end('')}}).listen(PORT);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+pg.on('pageerror',e=>console.log('PAGEERR',e.message));
+await pg.goto(`http://localhost:${PORT}/#/`,{waitUntil:'domcontentloaded'}); await wait(900);
+await pg.evaluate(()=>{localStorage.clear(); localStorage.setItem('ng.store.v2',JSON.stringify({track:'gulf',answers:{},mocks:[],mistakes:{}}));});
+await pg.reload({waitUntil:'domcontentloaded'}); await wait(2200);
+await pg.goto(`http://localhost:${PORT}/?z=1#/cases`,{waitUntil:'domcontentloaded'}); await wait(1500);
+console.log('cards', await pg.evaluate(()=>document.querySelectorAll('.grid-t .topic').length));
+await pg.evaluate(()=>{const c=document.querySelectorAll('.grid-t .topic')[4]; c.click();}); await wait(600);
+console.log('detail h1', await pg.evaluate(()=>document.querySelector('h1')?.textContent));
+console.log('btns', await pg.evaluate(()=>[...document.querySelectorAll('button')].map(x=>x.textContent.trim()).slice(0,8)));
+await pg.evaluate(()=>{const btn=[...document.querySelectorAll('button')].find(x=>/Practise this case/i.test(x.textContent||'')); btn.click();});
+for (const w of [500,1000,2000,3000]) { await wait(w===500?500:w-500);
+  console.log(w, await pg.evaluate(()=>({url:location.hash, badge:(document.querySelector('.ex-badge')||{}).textContent||'', opts:document.querySelectorAll('.ex-main .iv-opts li').length, body:document.body.innerText.replace(/\s+/g,' ').slice(0,140)})));
+}
+await pg.screenshot({path:'/downloads/final3/case-start-gulf.png'});
+await b.close(); srv.close();

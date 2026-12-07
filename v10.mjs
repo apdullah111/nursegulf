@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];let p=path.join('dist',u==='/'?'index.html':u);try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end()}}).listen(4225);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage();
+const shot=n=>pg.screenshot({path:`/downloads/shots12/${n}.png`});
+await pg.setViewport({width:1280,height:900});
+await pg.goto('http://localhost:4225/#/home',{waitUntil:'networkidle0'}); await wait(1700); await shot('d-home');
+await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true}); await wait(900); await shot('m-home');
+await b.close(); srv.close(); console.log('ok');

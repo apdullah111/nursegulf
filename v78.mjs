@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];let p=path.join('dist',u==='/'?'index.html':u);try{r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end('')}}).listen(4381);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+await pg.goto('http://localhost:4381/',{waitUntil:'load'}); await wait(3500);
+await pg.screenshot({path:'/tmp/f1.png'}); await wait(2500); await pg.screenshot({path:'/tmp/f2.png'});
+await wait(2500); await pg.screenshot({path:'/tmp/f3.png'});
+await b.close(); srv.close();

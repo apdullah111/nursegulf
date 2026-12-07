@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
+const FILES={'/courses/index.json':'/tmp/live-courses.json','/events/index.json':'/tmp/live-events.json'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];
+  if(Object.prototype.hasOwnProperty.call(FILES,u)){r.setHeader('content-type','application/json');return r.end(fs.readFileSync(FILES[u]));}
+  let p=path.join('dist',u==='/'?'index.html':u);
+  try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end('')}}).listen(4448);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage(); const errs=[];
+pg.on('pageerror',e=>errs.push('pageerror:'+e.message));
+await pg.setViewport({width:1280,height:900});
+await pg.goto('http://localhost:4448/#/',{waitUntil:'load'}); await wait(2200);
+console.log('BTNS', JSON.stringify(await pg.evaluate(()=>[...document.querySelectorAll('button')].map(x=>x.textContent.trim()).filter(t=>/NCLEX|Gulf|SNLE/i.test(t)).slice(0,8))));
+await pg.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/NCLEX/i.test(x.textContent||'')); if(b) b.click();});
+await wait(1200);
+console.log('STORE', await pg.evaluate(()=>localStorage.getItem('ng.store.v2')));
+await pg.goto('http://localhost:4448/#/mock',{waitUntil:'load'}); await wait(1800);
+console.log('MOCKTRACK', await pg.evaluate(()=>({h1:document.querySelector('h1')?.textContent, store:localStorage.getItem('ng.store.v2'), cards:[...document.querySelectorAll('.topic h3')].map(x=>x.textContent)})));
+console.log('ERRORS',JSON.stringify(errs.slice(0,5)));
+await b.close(); srv.close();

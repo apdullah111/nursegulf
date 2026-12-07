@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];let p=path.join('dist',u==='/'?'index.html':u);try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end('')}}).listen(4235);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:800});
+await pg.goto('http://localhost:4235/#/home',{waitUntil:'networkidle0'});
+const st=(part,index)=>({key:'k'+Date.now(),track:'gulf',title:'Full simulation',itemIds:['gulf-0001','gulf-0002','gulf-0003','gulf-0004','gulf-0005','gulf-0006'],index,answers:{},flags:{},startedAt:Date.now(),deadline:Date.now()+120*60000,breakUsed:false,phase:'exam',part});
+await pg.evaluate((s)=>{localStorage.clear();localStorage.setItem('ng.store.v2',JSON.stringify({track:'gulf'}));localStorage.setItem('ng.exam.v2',JSON.stringify(s));},st(1,3));
+await pg.goto('http://localhost:4235/?r='+Date.now()+'#/home',{waitUntil:'networkidle0'}); await wait(800);
+console.log('stored part/index:', await pg.evaluate(()=>{const s=JSON.parse(localStorage.getItem('ng.exam.v2')||'{}');return s.part+'/'+s.index;}));
+console.log('header:', await pg.evaluate(()=>document.querySelector('.sn-hd-left')?.innerText.replace(/\n/g,' / ')||'no shell'));
+await b.close(); srv.close();

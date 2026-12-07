@@ -1,0 +1,26 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];let p=path.join('dist',u==='/'?'index.html':u);try{r.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end('')}}).listen(4244);
+const files=JSON.parse(fs.readFileSync('public/bank/index.json'))['files'];
+const all=[]; for(const f of files){const d=JSON.parse(fs.readFileSync('public/bank/'+f));all.push(...(d.items||d));}
+const gulf=all.filter(i=>i.track==='gulf'&&i.item_type==='mcq').slice(0,120);
+const answers={}; gulf.forEach((it,k)=>{ answers[it.id]={ok:k%4!==0, at:Date.now()-k*60000}; });
+const store={track:'gulf',answers,mocks:[{at:Date.now()-86400000,score:78,total:100,secs:7200,label:'Full simulation',track:'gulf'}]};
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--hide-scrollbars']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pg=await b.newPage();
+await pg.setViewport({width:1100,height:760,deviceScaleFactor:1});
+await pg.goto('http://localhost:4244/#/home',{waitUntil:'networkidle0'});
+await pg.evaluate((s)=>{localStorage.clear();localStorage.setItem('ng.store.v2',JSON.stringify(s));},store);
+await pg.goto('http://localhost:4244/?r='+Date.now()+'#/home',{waitUntil:'networkidle0'}); await wait(1600);
+const dir='/tmp/clip2'; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
+let n=0; const t0=Date.now();
+const shoot=async(ms)=>{ const end=Date.now()+ms; while(Date.now()<end){ await pg.screenshot({path:path.join(dir,'f'+String(n++).padStart(5,'0')+'.jpg'), type:'jpeg', quality:86}); } };
+await shoot(3000);
+await pg.evaluate(()=>{const a=[...document.querySelectorAll('a,button')].find(x=>/Progress/.test(x.textContent)); a?.click();});
+await wait(120);
+await shoot(3400);
+const el=Date.now()-t0;
+console.log('frames',n,'ms',el,'fps',(n/(el/1000)).toFixed(1));
+await b.close(); srv.close();

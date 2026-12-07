@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png'};
+const PORT=4971;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';
+  const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));return true}catch{return false}};
+  if(send(path.join('dist',u==='/'?'index.html':u)))return;
+  if(u.endsWith('/')){if(send(path.join('dist',u,'index.html')))return;}
+  if(send(path.join('dist','404.html')))return; r.statusCode=404;r.end('')}).listen(PORT);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const pg=await b.newPage(); await pg.setViewport({width:390,height:844});
+await pg.goto('http://localhost:'+PORT+'/nursegulf/',{waitUntil:'load'}); await new Promise(r=>setTimeout(r,4000));
+await pg.evaluate(()=>{const bt=[...document.querySelectorAll('button')].find(x=>/More|\.\.\./.test((x.getAttribute('aria-label')||x.textContent||'')));if(bt)bt.click();});
+await new Promise(r=>setTimeout(r,900));
+await pg.evaluate(()=>{const el=[...document.querySelectorAll('.signin-sheet')][0]; if(el) el.scrollIntoView({block:'center'});});
+await new Promise(r=>setTimeout(r,600));
+await pg.screenshot({path:'/downloads/final3/more-m.png'});
+const txt=await pg.evaluate(()=>{const el=document.querySelector('.signin-sheet');return el?{row:(el.innerText||'').replace(/\s+/g,' '),h:Math.round(el.getBoundingClientRect().height)}:null});
+console.log(JSON.stringify(txt));
+await b.close(); srv.close();

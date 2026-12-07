@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=swiftshader']});
+const p=await b.newPage(); const bad=[],errs=[];
+p.on('requestfailed',r=>bad.push(r.url()+' :: '+(r.failure()||{}).errorText));
+p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});
+p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,200))});
+await p.goto('https://apdullah111.github.io/nursegulf/',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,4000));
+console.log('BAD',JSON.stringify(bad,null,1)); console.log('ERR',JSON.stringify(errs,null,1));
+await b.close();

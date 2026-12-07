@@ -1,0 +1,100 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { reducedMotion } from './motion';
+const Heart3D = React.lazy(() => import('./Heart3D').then((m) => ({ default: m.Heart3D })));
+
+/** Anatomical hero: the Human Reference Atlas heart in natural tissue colour,
+    with pointer parallax. Nothing is drawn in its place before it arrives. */
+export function Heart() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  // the model and its loader are their own chunks: mount after first paint
+  const [mount3d, setMount3d] = useState(false);
+  useEffect(() => {
+    /* ?lite=1 leaves the page without any 3D: the escape hatch for a slow device */
+    if (/(?:^|[?&])lite=1/.test(window.location.hash || window.location.search)) return;
+    /* The model is the heaviest thing on the page. It mounts once the page is loaded and the
+       browser is idle, so its download and its first frame never sit in front of the text. */
+    const w = window as any;
+    let id: any = 0;
+    let done = false;
+    const start = () => {
+      if (done) return;
+      id = w.requestIdleCallback ? w.requestIdleCallback(() => setMount3d(true), { timeout: 4000 }) : window.setTimeout(() => setMount3d(true), 1200);
+    };
+    const onLoad = () => start();
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      done = true;
+      window.removeEventListener('load', onLoad);
+      if (w.cancelIdleCallback && w.requestIdleCallback) w.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion()) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty('--px', px.toFixed(3));
+        el.style.setProperty('--py', py.toFixed(3));
+      });
+    };
+    const leave = () => { el.style.setProperty('--px', '0'); el.style.setProperty('--py', '0'); };
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerleave', leave);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div className="heart-stage" ref={ref} aria-hidden>
+      <div className="heart-halo" />
+      <div className="heart-3d">
+        {/* nothing stands in for the model: the hero stays empty until the
+            anatomical heart itself is on screen, so no other heart is ever seen */}
+        {mount3d && <React.Suspense fallback={null}><Heart3D /></React.Suspense>}
+      </div>
+      <div className="heart-sparks">
+        {Array.from({ length: 9 }).map((_, i) => <i key={i} style={{ ['--i' as any]: i }} />)}
+      </div>
+    </div>
+  );
+}
+
+/** Giant number inside a glowing ring, counting up once. */
+export function Ring({ value, suffix = '%', label, size = 168 }: { value: number; suffix?: string; label?: string; size?: number }) {
+  const r = 46;
+  const c = 2 * Math.PI * r;
+  const [n, setN] = useState(() => (reducedMotion() ? value : 0));
+  useEffect(() => {
+    if (reducedMotion()) { setN(value); return; }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / 900);
+      setN(value * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return (
+    <div className="ring" style={{ width: size, height: size }} role="img" aria-label={`${Math.round(value)}${suffix}${label ? ' ' + label : ''}`}>
+      <svg viewBox="0 0 110 110">
+        <circle className="ring-track" cx="55" cy="55" r={r} />
+        <circle className="ring-bar" cx="55" cy="55" r={r} strokeDasharray={c} strokeDashoffset={c - (Math.min(100, n) / 100) * c} />
+      </svg>
+      <div className="ring-mid"><b>{Math.round(n)}{suffix}</b>{label && <span>{label}</span>}</div>
+    </div>
+  );
+}

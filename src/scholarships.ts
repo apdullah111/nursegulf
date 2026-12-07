@@ -1,0 +1,255 @@
+/* Feed paths are site-root paths, never page-relative: a page at /pathway/egypt/ must ask the
+   site root for its data, not its own folder. */
+const BASE = (import.meta as any).env?.BASE_URL || '/';
+// Scholarships and master's programmes reader.
+//
+// The file is scholarships/index.json, written by the collector in the shape
+// { generated_at, entries: [...] }. Nothing here fills a gap in that data: a deadline that the
+// source page did not state stays the words "not stated on the page", and funding is only ever
+// one of the three values the file uses.
+
+export type Funding = 'full' | 'partial' | 'none';
+
+/** the collector's Egyptian-applicant check: can he actually use this entry */
+export type Eligible = 'yes' | 'conditional' | 'no';
+
+export type Level = 'masters' | 'phd';
+
+/** the collector's type field: funder-run schemes, university master's and university PhD awards */
+export type EntryType = 'scholarship_scheme' | 'masters_programme' | 'phd_programme' | '';
+
+export type Entry = {
+  id: string;
+  type: EntryType;
+  name: string;
+  country: string;
+  countryCode: string;
+  city: string;
+  institution: string;
+  level: Level;
+  levelRaw: string;
+  field: string;
+  duration: string;
+  fundingAmount: string;
+  howToApply: string;
+  applyUrl: string;
+  infoUrl: string;
+  language: string;
+  lastChecked: string;
+  funding: Funding;
+  eligible: Eligible;
+  covers: string;
+  eligibility: string;
+  deadlineRaw: string;
+  deadline: Deadline;
+  url: string;
+  sourceChecked: string;
+};
+
+export type Deadline =
+  | { kind: 'date'; iso: string; note: string }
+  | { kind: 'none' }
+  | { kind: 'text'; text: string };
+
+export type Feed = { generatedAt: string | null; entries: Entry[] };
+
+export type ScholarshipsState =
+  | { kind: 'loading' }
+  | { kind: 'ok'; feed: Feed; skipped: number }
+  | { kind: 'missing' }
+  | { kind: 'error'; detail: string };
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+const httpUrl = (v: unknown) => {
+  const s = str(v);
+  return /^https?:\/\//i.test(s) ? s : '';
+};
+
+export const FUNDING: { key: Funding; label: string; short: string }[] = [
+  { key: 'full', label: 'Fully funded', short: 'Full' },
+  { key: 'partial', label: 'Partial funding', short: 'Partial' },
+  { key: 'none', label: 'No funding', short: 'None' },
+];
+
+export const fundingLabel = (f: Funding) => FUNDING.find((x) => x.key === f)?.label || '';
+
+export const ELIGIBLE: { key: Eligible; label: string }[] = [
+  { key: 'yes', label: 'Open to you' },
+  { key: 'conditional', label: 'Check the conditions' },
+  { key: 'no', label: 'Not open to you' },
+];
+
+export const eligibleLabel = (e: Eligible) => ELIGIBLE.find((x) => x.key === e)?.label || '';
+
+export const LEVELS: { key: Level; label: string }[] = [
+  { key: 'masters', label: "Master's" },
+  { key: 'phd', label: 'PhD' },
+];
+
+export const levelLabel = (l: Level) => LEVELS.find((x) => x.key === l)?.label || '';
+
+/** a value the page did not state is not a value: it renders as a quiet dash, never a blank box */
+export const stated = (v: string) => {
+  const s = str(v);
+  if (!s) return '';
+  if (/^not stated on the page\.?$/i.test(s)) return '';
+  if (/^amount not stated on the page\.?$/i.test(s)) return '';
+  if (/^n\/?a$/i.test(s)) return '';
+  return s;
+};
+
+const TYPES: EntryType[] = ['scholarship_scheme', 'masters_programme', 'phd_programme'];
+const parseType = (raw: string): EntryType => {
+  const s = raw.trim().toLowerCase();
+  return (TYPES as string[]).includes(s) ? (s as EntryType) : '';
+};
+
+const parseLevel = (raw: string, type: string): Level => {
+  const s = raw.toLowerCase();
+  if (s.includes('phd') || s.includes('doctor') || s.includes('dphil')) return 'phd';
+  return 'masters';
+};
+
+/**
+ * A deadline is one of three things and the three never merge: a real calendar date (possibly
+ * with the page's own words after it), the literal "not stated on the page", or plain text such
+ * as "annual, opens August 2027". Only the first is ever rendered as a date.
+ */
+export function parseDeadline(raw: string, dateOnly?: string): Deadline {
+  const iso = str(dateOnly);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso) && !Number.isNaN(Date.parse(iso))) {
+    return { kind: 'date', iso, note: '' };
+  }
+  const s = str(raw);
+  if (!s) return { kind: 'none' };
+  if (/^not stated on the page\.?$/i.test(s)) return { kind: 'none' };
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+  if (m) {
+    const iso = `${m[1]}-${m[2]}-${m[3]}`;
+    if (!Number.isNaN(Date.parse(iso))) {
+      let note = m[4].trim();
+      if (note.startsWith('(') && note.endsWith(')')) note = note.slice(1, -1).trim();
+      return { kind: 'date', iso, note };
+    }
+  }
+  return { kind: 'text', text: s };
+}
+
+export function normalise(raw: any): { feed: Feed; skipped: number } {
+  let skipped = 0;
+  const entries: Entry[] = [];
+  const seen = new Set<string>();
+  for (const e of Array.isArray(raw?.entries) ? raw.entries : []) {
+    const name = str(e?.name);
+    const country = str(e?.country);
+    const url = httpUrl(e?.url);
+    const id = str(e?.id) || url || name;
+    const fundingRaw = (str(e?.funding_type) || str(e?.funding)).toLowerCase();
+    const funding = fundingRaw === 'fully_funded' ? 'full' : fundingRaw === 'fully funded' ? 'full' : fundingRaw;
+    const eligRaw = str(e?.eligible_egypt).toLowerCase();
+    const eligible: Eligible = eligRaw === 'yes' || eligRaw === 'conditional' || eligRaw === 'no' ? eligRaw : 'conditional';
+    if (!name || !country || !url || seen.has(id)) {
+      skipped += 1;
+      continue;
+    }
+    if (funding !== 'full' && funding !== 'partial' && funding !== 'none') {
+      skipped += 1;
+      continue;
+    }
+    seen.add(id);
+    const levelRaw = str(e?.level);
+    const infoUrl = httpUrl(e?.info_url) || url;
+    entries.push({
+      id,
+      type: parseType(str(e?.type)),
+      name,
+      country,
+      countryCode: str(e?.country_code).toUpperCase(),
+      city: str(e?.city),
+      institution: str(e?.institution),
+      level: parseLevel(levelRaw, str(e?.type)),
+      levelRaw,
+      field: str(e?.field),
+      duration: str(e?.duration),
+      fundingAmount: str(e?.funding_amount),
+      howToApply: str(e?.how_to_apply),
+      applyUrl: httpUrl(e?.apply_url) || url,
+      infoUrl,
+      language: str(e?.language),
+      lastChecked: str(e?.last_checked) || str(e?.source_checked),
+      funding,
+      eligible,
+      covers: str(e?.covers),
+      eligibility: str(e?.eligibility),
+      deadlineRaw: str(e?.deadline_text) || str(e?.deadline),
+      deadline: parseDeadline(str(e?.deadline_text) || str(e?.deadline), str(e?.deadline_date)),
+      url,
+      sourceChecked: str(e?.source_checked),
+    });
+  }
+  return { feed: { generatedAt: str(raw?.generated_at) || null, entries }, skipped };
+}
+
+export async function loadScholarships(): Promise<ScholarshipsState> {
+  let res: Response;
+  try {
+    res = await fetch(BASE + 'scholarships/index.json', { cache: 'no-store' });
+  } catch {
+    return { kind: 'missing' };
+  }
+  if (res.status === 404) return { kind: 'missing' };
+  if (!res.ok) return { kind: 'error', detail: `The file answered with HTTP ${res.status}.` };
+  let raw: any;
+  try {
+    raw = await res.json();
+  } catch {
+    return { kind: 'error', detail: 'The file is not readable as JSON.' };
+  }
+  if (!raw || !Array.isArray(raw.entries)) {
+    return { kind: 'error', detail: 'The file loaded but has no entries list.' };
+  }
+  return { kind: 'ok', ...normalise(raw) };
+}
+
+export const counts = (entries: Entry[]) => ({
+  all: entries.length,
+  full: entries.filter((e) => e.funding === 'full').length,
+  partial: entries.filter((e) => e.funding === 'partial').length,
+  none: entries.filter((e) => e.funding === 'none').length,
+  schemes: entries.filter((e) => e.type === 'scholarship_scheme').length,
+  masters: entries.filter((e) => e.type === 'masters_programme').length,
+  phdProgrammes: entries.filter((e) => e.type === 'phd_programme').length,
+  yes: entries.filter((e) => e.eligible === 'yes').length,
+  conditional: entries.filter((e) => e.eligible === 'conditional').length,
+  blocked: entries.filter((e) => e.eligible === 'no').length,
+  usable: entries.filter((e) => e.eligible !== 'no').length,
+});
+
+/** how many of one funding group he can actually use, versus the true file count */
+export const usableIn = (entries: Entry[], funding: Funding) =>
+  entries.filter((e) => e.funding === funding && e.eligible !== 'no').length;
+
+export const fmtDate = (iso: string) => {
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return iso;
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+export const fmtStamp = (iso: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return '';
+  return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
+
+/** whole days from today to the deadline date; negative once it has passed */
+export const daysUntil = (iso: string) => {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return null;
+  const today = new Date();
+  const a = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const b = Date.parse(iso.slice(0, 10));
+  return Math.round((b - a) / 86400000);
+};
+
+export const CLOSE_DAYS = 60;

@@ -1,0 +1,239 @@
+/* Feed paths are site-root paths, never page-relative: a page at /pathway/egypt/ must ask the
+   site root for its data, not its own folder. */
+const BASE = (import.meta as any).env?.BASE_URL || '/';
+// Jobs feed reader.
+//
+// The feed is written once a day by a separate collector to /jobs/index.json in the repo
+// root (served at runtime as jobs/index.json). Nothing here invents a country, a count or a
+// listing: every row on screen came out of that file. A missing or broken file is a distinct
+// state from "no jobs", and the two are never allowed to look the same.
+
+/** the feed's own level when it sends one; empty when the row has to be read from its title */
+export type Level = 'entry' | 'advanced' | 'specialist' | '';
+
+export type Salary = {
+  min: number;
+  max: number;
+  currency: string;
+  period: 'hour' | 'month' | 'year';
+  /** the feed could not read a figure from the posting and sent a range instead */
+  estimated: boolean;
+};
+
+export type Job = {
+  id: string;
+  title: string;
+  employer: string;
+  city: string;
+  url: string;
+  posted: string;
+  source: string;
+  sector: string;
+  level: Level;
+  salary: Salary | null;
+};
+
+export type Country = {
+  code: string;
+  name: string;
+  nameAr: string;
+  /** the feed's own explanation when a country has no vacancies; shown verbatim, never invented */
+  note: string;
+  jobs: Job[];
+};
+
+export type Feed = {
+  generatedAt: string | null;
+  countries: Country[];
+};
+
+export type JobsState =
+  | { kind: 'loading' }
+  | { kind: 'ok'; feed: Feed; skipped: number }
+  | { kind: 'missing' }
+  | { kind: 'error'; detail: string };
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+const httpUrl = (v: unknown) => {
+  const s = str(v);
+  return /^https?:\/\//i.test(s) ? s : '';
+};
+
+const postedValue = (j: Job) => {
+  const t = Date.parse(j.posted);
+  return Number.isNaN(t) ? -1 : t;
+};
+
+const PERIODS: Salary['period'][] = ['hour', 'month', 'year'];
+
+/** a pay range is only used when it is complete enough to print honestly: a real minimum and a currency */
+function parseSalary(raw: any): Salary | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const min = typeof raw.min === 'number' && Number.isFinite(raw.min) && raw.min > 0 ? raw.min : null;
+  if (min === null) return null;
+  const currency = str(raw.currency).toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency)) return null;
+  const period = str(raw.period).toLowerCase() as Salary['period'];
+  if (!PERIODS.includes(period)) return null;
+  const rawMax = typeof raw.max === 'number' && Number.isFinite(raw.max) ? raw.max : min;
+  const max = rawMax >= min ? rawMax : min;
+  return { min, max, currency, period, estimated: raw.estimated === true };
+}
+
+/** newest posting first; anything with an unusable date sinks to the bottom */
+export const byNewest = (a: Job, b: Job) =>
+  postedValue(b) - postedValue(a) || a.title.localeCompare(b.title);
+
+/**
+ * Read the feed defensively. A row without a title, an employer or a real http(s) link is
+ * dropped and counted, because a job row that cannot link out to the source posting has no
+ * business on the page.
+ */
+export function normalise(raw: any): { feed: Feed; skipped: number } {
+  let skipped = 0;
+  const countries: Country[] = [];
+  const seenCountry = new Set<string>();
+  const rawCountries = Array.isArray(raw?.countries) ? raw.countries : [];
+
+  for (const c of rawCountries) {
+    const code = str(c?.code).toUpperCase();
+    const name = str(c?.name);
+    if (!code || !name || seenCountry.has(code)) {
+      skipped += 1;
+      continue;
+    }
+    seenCountry.add(code);
+
+    const jobs: Job[] = [];
+    const seenJob = new Set<string>();
+    for (const j of Array.isArray(c?.jobs) ? c.jobs : []) {
+      const url = httpUrl(j?.url);
+      const title = str(j?.title);
+      const employer = str(j?.employer);
+      const id = str(j?.id) || url;
+      if (!title || !employer || !url || seenJob.has(id)) {
+        skipped += 1;
+        continue;
+      }
+      seenJob.add(id);
+      const level = str(j?.level).toLowerCase();
+      jobs.push({
+        id,
+        title,
+        employer,
+        city: str(j?.city),
+        url,
+        posted: str(j?.posted),
+        source: str(j?.source),
+        sector: str(j?.sector),
+        level: level === 'entry' || level === 'advanced' || level === 'specialist' ? (level as Level) : '',
+        salary: parseSalary(j?.salary),
+      });
+    }
+    jobs.sort(byBestForYou);
+    countries.push({ code, name, nameAr: str(c?.name_ar), note: str(c?.note), jobs });
+  }
+
+  return { feed: { generatedAt: str(raw?.generated_at) || null, countries }, skipped };
+}
+
+export async function loadJobs(): Promise<JobsState> {
+  let res: Response;
+  try {
+    res = await fetch(BASE + 'jobs/index.json', { cache: 'no-store' });
+  } catch {
+    return { kind: 'missing' };
+  }
+  if (res.status === 404) return { kind: 'missing' };
+  if (!res.ok) return { kind: 'error', detail: `The feed answered with HTTP ${res.status}.` };
+  let raw: any;
+  try {
+    raw = await res.json();
+  } catch {
+    return { kind: 'error', detail: 'The feed file is not readable as JSON.' };
+  }
+  if (!raw || !Array.isArray(raw.countries)) {
+    return { kind: 'error', detail: 'The feed file loaded but has no countries list.' };
+  }
+  return { kind: 'ok', ...normalise(raw) };
+}
+
+/** jobs per country come from the rows themselves, never from the feed's own count field */
+export const totalJobs = (feed: Feed) => feed.countries.reduce((n, c) => n + c.jobs.length, 0);
+
+export const fmtDate = (iso: string) => {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(+d)) return '';
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+export const fmtStamp = (iso: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return '';
+  return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
+
+/** hours since the feed was generated, or null when it carries no usable timestamp */
+export const feedAgeHours = (iso: string | null) => {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return null;
+  return (Date.now() - t) / 3600000;
+};
+
+
+// ---------- who the job is for ----------
+//
+// Three groups, in the order a registered nurse with a bachelor's wants them: his own level
+// first, specialist and advanced posts next, leadership and anything unrecognised last.
+// The feed may send its own `level`; when it does that wins and the title is not read at all.
+
+const LEADERSHIP = /\b(directors?|chiefs?|managers?|matrons?|consultants?|superintendents?|head of|dean|executives?)\b/i;
+const ADVANCED = /\b(charge nurses?|sisters?|head nurses?|clinical nurse specialists?|nurse specialists?|specialists?|nurse practitioners?|practitioners?|nurse educators?|educators?|midwives?|theatre|operating|icu|intensive care|critical care|emergency|a&e|er|advanced|senior|coordinators?|team lead|lead nurses?)\b/i;
+const ENTRY = /\b(staff nurses?|registered nurses?|registered general nurses?|practice nurses?|community nurses?|newly qualified|newly-qualified|graduate nurses?|nurses?|rn|rgn)\b/i;
+
+/** 0 = his level, 1 = advanced and specialist, 2 = leadership and everything else */
+export function titleGroup(title: string): 0 | 1 | 2 {
+  if (LEADERSHIP.test(title)) return 2;
+  if (ADVANCED.test(title)) return 1;
+  if (ENTRY.test(title)) return 0;
+  return 2;
+}
+
+export const levelGroup = (job: Job): 0 | 1 | 2 => {
+  if (job.level === 'entry') return 0;
+  if (job.level === 'advanced' || job.level === 'specialist') return 1;
+  return titleGroup(job.title);
+};
+
+/** the default order: his level first, newest first inside each group */
+export const byBestForYou = (a: Job, b: Job) => levelGroup(a) - levelGroup(b) || byNewest(a, b);
+
+/** the midpoint of the range, annualised for ranking only; the card always shows pay as stated */
+const annualPay = (s: Salary) => {
+  const mid = (s.min + s.max) / 2;
+  return s.period === 'hour' ? mid * 2080 : s.period === 'month' ? mid * 12 : mid;
+};
+const payRank = (job: Job) => (job.salary ? annualPay(job.salary) : -1);
+
+/** highest stated pay first, rows with no stated pay after them, level order as the tiebreak */
+export const byHighestPay = (a: Job, b: Job) => payRank(b) - payRank(a) || byBestForYou(a, b);
+
+const SYMBOL: Record<string, string> = { GBP: '£', USD: '$', EUR: '€' };
+
+const money = (n: number, currency: string) => {
+  const num = Math.round(n).toLocaleString('en-GB');
+  const sym = SYMBOL[currency];
+  return sym ? sym + num : `${currency} ${num}`;
+};
+
+/**
+ * "£36,483–£44,962 / year", "~$45–60 / hour", "€1,900–2,300 / month".
+ * The tilde is the only mark that a range was estimated; nothing else is added anywhere.
+ */
+export const fmtSalary = (s: Salary) => {
+  const from = money(s.min, s.currency);
+  const to = s.max !== s.min ? `–${money(s.max, s.currency)}` : '';
+  return `${s.estimated ? '~' : ''}${from}${to} / ${s.period}`;
+};

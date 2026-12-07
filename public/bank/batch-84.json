@@ -1,0 +1,615 @@
+{
+ "batch_id": "batch-84",
+ "generated_at": "2026-12-07T16:19:41+02:00",
+ "title": "NurseBank batch 84",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 8,
+   "fundamentals": 4,
+   "management": 1,
+   "maternal_child": 7
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 20,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "new_medicine_rash_report",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client develops a widespread itchy rash two days after starting a new medicine. What should the nurse do?",
+   "options": [
+    "Report it at once and record the reaction and the medicine involved",
+    "Give the next dose and see whether the rash settles",
+    "Apply a cream and say nothing until the review",
+    "Stop all his other medicines at the same time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A new rash after a new medicine may be the start of a serious reaction, so it is reported and recorded with the drug involved.",
+   "explanations_wrong": [
+    "Giving the next dose can make a reaction much worse.",
+    "Treating the skin without reporting hides the cause.",
+    "Stopping other medicines without advice can be harmful."
+   ],
+   "key_point": "New rash after a new medicine: report and record it.",
+   "id": "gulf-1281"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "post_operative_nausea_action",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is nauseated and has vomited once after surgery. What should the nurse do?",
+   "options": [
+    "Position him safely, give the prescribed antiemetic and check whether pain relief is contributing",
+    "Give him a large drink to settle his stomach",
+    "Lay him flat on his back and leave him to rest",
+    "Ignore it because vomiting is expected after surgery"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A safe position protects the airway, the prescribed antiemetic treats the nausea and pain, especially opioid pain relief, is a common contributor.",
+   "explanations_wrong": [
+    "A large drink increases the risk of further vomiting.",
+    "Lying flat raises the risk of aspiration.",
+    "Vomiting is common but is treated, not ignored."
+   ],
+   "key_point": "Post-operative nausea: position, antiemetic, review the analgesia.",
+   "id": "gulf-1282"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "diuretic_morning_dose",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse give a client's diuretic in the morning?",
+   "options": [
+    "So the increased urine output happens during the day and does not disturb sleep",
+    "Because it works only in the morning",
+    "Because the tablets are easier to swallow early",
+    "Because evening doses raise the blood pressure"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A morning dose puts the diuresis in the daytime, which protects the client's sleep and reduces the risk of a night-time fall to the toilet.",
+   "explanations_wrong": [
+    "It works whenever it is given; the timing is about the effect on the day.",
+    "Swallowing is not the reason for the timing.",
+    "The timing is about urine output, not the blood pressure effect."
+   ],
+   "key_point": "Diuretics: morning dose, daytime diuresis.",
+   "id": "gulf-1283"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "nitrate_patch_free_interval",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client uses a glyceryl trinitrate patch. Why does the nurse explain the need for a patch-free period each day?",
+   "options": [
+    "Continuous use leads to tolerance, so a free period keeps the patch effective",
+    "The patch loses its stickiness after a day",
+    "A free period prevents the skin from tanning",
+    "The patch must be removed to check the blood pressure"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The body adapts to continuous nitrate and the effect fades, so a patch-free interval each day restores the response.",
+   "explanations_wrong": [
+    "Adhesion is not the reason for the interval.",
+    "Skin appearance is not the reason.",
+    "The interval is about tolerance, not measuring the pressure."
+   ],
+   "key_point": "Nitrate patch: a free period each day prevents tolerance.",
+   "id": "gulf-1284"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stoma_diet_gas",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a new colostomy has troublesome wind. What does the nurse suggest?",
+   "options": [
+    "Eat slowly, avoid very gassy foods for now and try them again in small amounts later",
+    "Stop eating altogether until the wind settles",
+    "Drink through a straw to reduce swallowed air",
+    "Take a strong laxative to move the wind along"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Eating slowly and testing gassy foods one at a time lets him find what suits him without removing foods he may tolerate.",
+   "explanations_wrong": [
+    "Stopping eating is unnecessary and weakens him.",
+    "Drinking through a straw increases swallowed air.",
+    "A laxative does not treat wind and can cause problems with a stoma."
+   ],
+   "key_point": "Stoma wind: eat slowly, test gassy foods one at a time.",
+   "id": "gulf-1285"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "returning_to_work_expressing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A breastfeeding mother will be back at work in a month and wants to keep feeding. What does the nurse suggest?",
+   "options": [
+    "Start expressing and storing milk now and plan when and where she can express at work",
+    "Stop breastfeeding before she returns",
+    "Give formula during the week and breastfeed only at weekends",
+    "Express only once a day to keep the supply"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Building a store and planning the times and place to express keeps the supply and lets breastfeeding continue alongside work.",
+   "explanations_wrong": [
+    "Stopping is not necessary and may not be what she wants.",
+    "Formula in the week reduces the supply she is trying to keep.",
+    "One expression a day is usually not enough to maintain supply."
+   ],
+   "key_point": "Returning to work: build a store, plan expression times.",
+   "id": "gulf-1286"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_sticky_eye",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A baby has a sticky eye with a little discharge on day four. What should the nurse advise?",
+   "options": [
+    "Clean gently with cooled boiled water and have it reviewed, because a newborn eye needs checking",
+    "Leave it alone until the six week check",
+    "Apply a cream from the family's medicine box",
+    "Express breast milk into the eye and wait a week"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A sticky eye in a newborn can be a blocked tear duct or an infection, and it needs review with gentle cleaning in the meantime.",
+   "explanations_wrong": [
+    "Waiting weeks risks an untreated infection.",
+    "Using someone else's cream is unsafe.",
+    "Expressing milk into the eye does not treat an infection."
+   ],
+   "key_point": "Newborn sticky eye: clean with cooled boiled water and get it reviewed.",
+   "id": "gulf-1287"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "previous_caesarean_discussion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman with a previous caesarean asks about having a vaginal birth this time. What does the nurse do?",
+   "options": [
+    "Explain that both options exist and refer her to the team to discuss the risks and benefits for her",
+    "Tell her a vaginal birth is not possible after a caesarean",
+    "Promise her a vaginal birth will be safe",
+    "Tell her the decision is made on the day and there is nothing to discuss"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Both a planned repeat caesarean and a vaginal birth can be considered, and the decision is made with the team using her history.",
+   "explanations_wrong": [
+    "A vaginal birth may be possible, so ruling it out is wrong.",
+    "Promising safety takes a decision that needs assessment.",
+    "The discussion happens in the antenatal period, not on the day."
+   ],
+   "key_point": "Previous caesarean: explain the options and refer for a full discussion.",
+   "id": "gulf-1288"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "weight_based_dose_check",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Why does the nurse confirm a client's current weight before a dose calculated by body weight?",
+   "options": [
+    "Because the dose is worked out from the weight, and an out of date weight gives the wrong dose",
+    "Because the weight is needed for the food chart",
+    "Because the weight decides the visiting arrangements",
+    "Because the weight is only needed for children"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A weight based dose is only right if the weight is current, so an old or estimated weight can lead to an under or over dose.",
+   "explanations_wrong": [
+    "The food chart does not depend on the weight in this way.",
+    "Visiting has no relation to the weight.",
+    "Weight based dosing applies to adults as well as children."
+   ],
+   "key_point": "Weight based dose: confirm the current weight first.",
+   "id": "gulf-1289"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "illegible_prescription_action",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A prescription is unclear and the nurse cannot read the dose. What should she do?",
+   "options": [
+    "Contact the prescriber to clarify and have the prescription corrected before giving anything",
+    "Guess the most likely dose from the usual range",
+    "Ask a colleague to read it and give what she thinks",
+    "Give the medicine and write what she gave in the notes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An unclear prescription is clarified with the prescriber and corrected, because a guess is how a serious error happens.",
+   "explanations_wrong": [
+    "Guessing a dose from the usual range is unsafe.",
+    "A second opinion on handwriting does not make the prescription clear.",
+    "Giving first and documenting later leaves the client exposed."
+   ],
+   "key_point": "Unclear prescription: clarify with the prescriber and get it corrected.",
+   "id": "gulf-1290"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "responding_to_complaint",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A family member complains that their relative waited a long time for pain relief. What should the nurse do?",
+   "options": [
+    "Listen, acknowledge the concern, explain what can be shared and report it through the complaints process",
+    "Explain that the ward was busy and they should expect delays",
+    "Promise that it will never happen again",
+    "Tell them to write to the hospital director instead"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Listening and acknowledging the concern, sharing what is appropriate and reporting it through the process is what resolves a complaint and improves care.",
+   "explanations_wrong": [
+    "Explaining the workload dismisses a real concern.",
+    "A promise about the future cannot be kept.",
+    "Redirecting them avoids the ward's responsibility to respond."
+   ],
+   "key_point": "Complaint: listen, acknowledge, explain, report it.",
+   "id": "gulf-1291"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "nasogastric_feed_care",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client is receiving feeds through a nasogastric tube. Which actions belong in the nursing care? Select all that apply.",
+   "options": [
+    "Sitting him upright during the feed and for a while afterwards",
+    "Checking the tube position as policy requires before each feed",
+    "Flushing the tube as policy requires and recording the feed and the fluid balance",
+    "Lying him flat during the feed to reduce the risk of aspiration",
+    "Leaving the feed running while he goes to the bathroom",
+    "Adding medicines to the feed container to save time"
+   ],
+   "explanation_correct": "An upright position, position checks before each feed, flushing and accurate records are the core of safe tube feeding. Lying flat, feeding while walking about and mixing medicines into the feed all add risk.",
+   "explanations_wrong": [
+    "Lying flat during a feed increases the risk of aspiration.",
+    "Walking about with a feed running risks the tube being pulled and aspiration.",
+    "Medicines are given separately with flushing, not mixed into the feed."
+   ],
+   "key_point": "Tube feeding: upright, check position, flush, record.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1292"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "new_pacemaker_discharge",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client has had a pacemaker inserted. Which discharge advice applies? Select all that apply.",
+   "options": [
+    "Carry the device identification card and show it at appointments",
+    "Avoid keeping a mobile phone or magnet close to the device",
+    "Attend the follow-up checks of the device",
+    "Lift heavy weights with the affected arm from the first day",
+    "Skip the follow-up checks unless he feels unwell",
+    "Use a strong magnet on the chest to test the device"
+   ],
+   "explanation_correct": "The identification card, keeping phones and magnets away from the device and attending the checks are the advice that keeps a pacemaker working safely. Heavy lifting early and missing checks are not advised, and a magnet is never used by the client to test it.",
+   "explanations_wrong": [
+    "Heavy lifting with the affected arm early can displace the leads.",
+    "The follow-up checks are scheduled regardless of how he feels.",
+    "A magnet on the chest can change the device's settings and is not for client use."
+   ],
+   "key_point": "Pacemaker: carry the card, keep magnets away, attend checks.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1293"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_bath_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A mother asks how to bath her newborn at home. Which points apply? Select all that apply.",
+   "options": [
+    "Have everything ready first and never leave the baby alone in the water",
+    "Check the water temperature with the wrist or elbow and keep the room warm",
+    "Support the head and back throughout and wash the face with plain water",
+    "Fill the bath deeply so the baby floats",
+    "Add a strong antiseptic to the water each time",
+    "Bath the baby straight after a feed"
+   ],
+   "explanation_correct": "Preparation, never leaving the baby, a checked warm temperature with head support and plain water on the face are the safe practice. A deep bath, antiseptics and bathing straight after a feed all add risk.",
+   "explanations_wrong": [
+    "A deep bath makes it harder to hold the baby safely.",
+    "Strong antiseptics irritate a newborn's skin.",
+    "Bathing straight after a feed increases possetting."
+   ],
+   "key_point": "Newborn bath: ready first, warm room, never leave, support the head.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1294"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_exercise_advice",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A woman two weeks after a normal birth asks about exercise. Which advice applies? Select all that apply.",
+   "options": [
+    "Start with gentle walking and build up as she feels able",
+    "Do pelvic floor exercises regularly through the day",
+    "Stop and seek advice if she has pain, heavy bleeding or leakage that worsens",
+    "Start running long distances in the first week",
+    "Do heavy abdominal work to flatten the tummy quickly",
+    "Avoid all movement until the six week check"
+   ],
+   "explanation_correct": "Gentle walking, pelvic floor work and stopping if symptoms worsen are the advice that supports recovery. Intense exercise early and complete rest are both unhelpful.",
+   "explanations_wrong": [
+    "Running long distances in the first week is too much too soon.",
+    "Heavy abdominal work early can worsen the recovery of the abdominal wall.",
+    "Gentle movement is encouraged rather than avoided."
+   ],
+   "key_point": "After birth: gentle walking, pelvic floor work, stop if symptoms worsen.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1295"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "blood_test_preparation",
+   "difficulty": "easy",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which actions belong in preparing a client for a blood test? Select all that apply.",
+   "options": [
+    "Confirming the client's identity and the tests requested",
+    "Checking whether fasting is needed and whether any medicine should be withheld as advised",
+    "Explaining the procedure and choosing a suitable vein",
+    "Labelling the tube before the sample is taken away from the bedside",
+    "Using the same needle for two tubes after a failed attempt",
+    "Sending the sample without a request form"
+   ],
+   "explanation_correct": "Identity, the tests requested, any fasting or medicine instructions and an explanation with a suitable vein are the preparation that makes the result reliable. Labelling away from the bedside and reusing a needle are unsafe.",
+   "explanations_wrong": [
+    "Labelling away from the bedside is how a wrong-patient sample happens.",
+    "A needle is used once only, and a second tube needs a new one.",
+    "A request form is needed for the laboratory to process the sample."
+   ],
+   "key_point": "Blood test: identity, fasting, explanation, label at the bedside.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1296"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "wound_assessment_documentation",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which details belong in the documentation of a wound? Select all that apply.",
+   "options": [
+    "The site, size and appearance of the wound edges",
+    "The type and amount of any discharge and its odour",
+    "Whether the surrounding skin is red, warm or broken",
+    "The nurse's view that the wound looks like it will heal well",
+    "The name of the nurse's favourite dressing",
+    "The client's opinion of the food"
+   ],
+   "explanation_correct": "Site, size, edges, discharge and the surrounding skin are the objective findings that show whether a wound is healing. Opinions and unrelated details do not belong.",
+   "explanations_wrong": [
+    "A prediction about healing is an opinion, not an observation.",
+    "A dressing preference is not a wound assessment.",
+    "The client's view of the food is unrelated to the wound."
+   ],
+   "key_point": "Wound record: site, size, edges, discharge, surrounding skin.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1297"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "tablet_count_calculation",
+   "difficulty": "easy",
+   "item_type": "cloze",
+   "stem": "A prescription asks for 0.5 g of a medicine. The stock tablets are 250 mg each. The nurse gives ___ tablet or tablets.",
+   "options": [
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "explanation_correct": "0.5 g is 500 mg, and 500 mg divided by 250 mg per tablet is two tablets.",
+   "explanations_wrong": [
+    "One tablet gives 250 mg, half the prescription.",
+    "Four tablets give 1 g, double the prescription.",
+    "Three tablets give 750 mg, more than prescribed."
+   ],
+   "key_point": "Convert grams to milligrams before dividing.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1298"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_infection_findings",
+   "difficulty": "hard",
+   "item_type": "highlight",
+   "stem": "A baby is five days old and the community nurse is visiting. Findings: Temperature 38.2 C | Feeding much less than yesterday | Grunting with a respiratory rate of 70/min | Yellow discharge from the umbilicus | Weight down 9% from birth | Passing wet nappies six times a day. Click to highlight the three findings that need urgent review.",
+   "options": [
+    "Temperature 38.2 C",
+    "Grunting with a respiratory rate of 70/min",
+    "Yellow discharge from the umbilicus",
+    "Feeding much less than yesterday",
+    "Weight down 9% from birth",
+    "Passing wet nappies six times a day"
+   ],
+   "explanation_correct": "A fever, grunting with a raised respiratory rate and discharge from the umbilicus are signs of a possible serious infection in a newborn and need urgent review. Reduced feeding is a warning too, but the fever, breathing and cord findings are the ones that make this urgent.",
+   "explanations_wrong": [
+    "Reduced feeding matters and is reported, but it is less specific than the fever and breathing findings.",
+    "A 9% weight loss is within the range that is monitored rather than an emergency sign.",
+    "Six wet nappies a day suggests hydration is being maintained."
+   ],
+   "key_point": "Newborn: fever, grunting, cord discharge mean urgent review.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1299"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_findings_matrix",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "For each finding in a baby on day two, decide whether it is expected or needs reporting. The matrix marks the finding that needs reporting.",
+   "options": [
+    "Grunting with a respiratory rate of 70/min",
+    "A temperature of 36.2 C with cool feet and poor feeding",
+    "Passing meconium in the first day",
+    "Mild jaundice on the face on day two"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Grunting with a fast breathing rate and a cold baby who is not feeding need reporting, while meconium on the first day and mild facial jaundice on day two are expected findings.",
+   "explanations_wrong": [
+    "Meconium passed in the first day is the normal course.",
+    "Mild jaundice appearing on day two is common and monitored.",
+    "A cool baby with poor feeding is not an expected finding on day two."
+   ],
+   "key_point": "Newborn: grunting and cold with poor feeding need reporting.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Needs reporting",
+     "Expected finding"
+    ],
+    "rows": [
+     {
+      "text": "Grunting with a respiratory rate of 70/min",
+      "correct_column": "Needs reporting"
+     },
+     {
+      "text": "A temperature of 36.2 C with cool feet and poor feeding",
+      "correct_column": "Needs reporting"
+     },
+     {
+      "text": "Passing meconium in the first day",
+      "correct_column": "Expected finding"
+     },
+     {
+      "text": "Mild jaundice on the face on day two",
+      "correct_column": "Expected finding"
+     }
+    ]
+   },
+   "id": "gulf-1300"
+  }
+ ]
+}

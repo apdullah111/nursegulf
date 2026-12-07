@@ -1,0 +1,500 @@
+// Bank loader. Reads a manifest, merges any number of batch files by item id,
+// and never needs a rebuild when a new file is added: drop the file in and list it.
+
+import type { TrackId } from './taxonomy';
+import { sectionMeta } from './taxonomy';
+
+export type ItemType = 'mcq' | 'sata' | 'cloze' | 'highlight' | 'matrix' | 'bowtie' | 'case_study';
+
+export type Exhibit = { label: string; body: string };
+
+export type Item = {
+  id: string;
+  track: TrackId;
+  section: string;
+  topic: string;
+  difficulty: string;
+  itemType: ItemType;
+  rawType: string;
+  stem: string;
+  options: string[];
+  correctIndex: number;
+  correctIndices: number[];
+  explanationCorrect: string;
+  /** explanation for each wrong option, keyed by option index */
+  wrongExplanations: Record<number, string>;
+  /** matrix only: the raw per-row notes, in the order the bank wrote them */
+  rowNotes?: string[];
+  keyPoint: string;
+  interaction: any;
+  caseId?: string;
+  cjStep?: string;
+  tags: string[];
+};
+
+export type CaseStudy = {
+  id: string;
+  title: string;
+  stem: string;
+  exhibits: Exhibit[];
+  items: Item[];
+};
+
+export type Bank = {
+  /** counts written into bank/index.json at build time, so the landing needs no batch files */
+  counts?: Record<string, Record<string, number>>;
+  topics?: Record<string, Record<string, Record<string, number>>>;
+  types?: Record<string, Record<string, number>>;
+  totals?: Record<string, number>;
+  summary?: { items: number; cases: number; files: number };
+  items: Item[];
+  cases: CaseStudy[];
+  loaded: string[];
+  errors: string[];
+  disclaimer: string;
+  title: string;
+};
+
+const KNOWN_TYPES: ItemType[] = ['mcq', 'sata', 'cloze', 'highlight', 'matrix', 'bowtie', 'case_study'];
+
+const str = (v: any, fallback = '') => (typeof v === 'string' ? v : v == null ? fallback : String(v));
+const arr = (v: any): any[] => (Array.isArray(v) ? v : v == null ? [] : [v]);
+
+function normalizeType(raw: any, correctCount: number): ItemType {
+  const t = str(raw).toLowerCase().replace(/[^a-z_]/g, '');
+  if (KNOWN_TYPES.includes(t as ItemType)) return t as ItemType;
+  if (t === 'select_all_that_apply' || t === 'sata' || t === 'multiple_response') return 'sata';
+  if (t === 'dropdown' || t === 'dropdown_cloze') return 'cloze';
+  if (t === 'highlight_text' || t === 'highlight') return 'highlight';
+  if (t === 'matrix_multiple_choice' || t === 'matrix') return 'matrix';
+  if (t === 'bow_tie' || t === 'bowtie') return 'bowtie';
+  if (t === 'case' || t === 'case_study') return 'case_study';
+  return correctCount > 1 ? 'sata' : 'mcq';
+}
+
+export function normalizeItem(raw: any, index: number): Item {
+  const options = arr(raw.options).map((o: any) => str(o));
+  const correctIndices = arr(raw.correct_indices).map((n: any) => Number(n)).filter((n) => Number.isFinite(n) && n >= 0);
+  const ci = Number.isFinite(Number(raw.correct_index)) ? Number(raw.correct_index) : -1;
+  if (ci >= 0 && !correctIndices.includes(ci)) correctIndices.unshift(ci);
+  const correctIndex = ci >= 0 ? ci : correctIndices[0] ?? 0;
+  const itemType = normalizeType(raw.item_type ?? raw.itemType, correctIndices.length);
+
+  // explanations_wrong lists the wrong options in order
+  const wrongExplanations: Record<number, string> = {};
+  const wrongTexts = arr(raw.explanations_wrong ?? raw.explanationsWrong).map((t: any) => str(t));
+  let w = 0;
+  if (itemType !== 'matrix') {
+    options.forEach((_, i) => {
+      if (correctIndices.includes(i)) return;
+      if (wrongTexts[w]) wrongExplanations[i] = wrongTexts[w];
+      w += 1;
+    });
+  }
+
+  return {
+    id: str(raw.id, `item-${index}`),
+    track: str(raw.track).toLowerCase() === 'nclex' ? 'nclex' : 'gulf',
+    section: str(raw.section, 'unfiled'),
+    topic: str(raw.topic, ''),
+    difficulty: str(raw.difficulty, 'medium'),
+    itemType,
+    rawType: str(raw.item_type ?? raw.itemType),
+    stem: str(raw.stem ?? raw.question),
+    options,
+    correctIndex,
+    correctIndices: correctIndices.length ? correctIndices : [correctIndex],
+    explanationCorrect: str(raw.explanation_correct ?? raw.explanationCorrect ?? raw.why),
+    wrongExplanations,
+    rowNotes: itemType === 'matrix' ? wrongTexts : undefined,
+    keyPoint: str(raw.key_point ?? raw.keyPoint),
+    interaction: raw.interaction ?? null,
+    caseId: raw.case_id ? str(raw.case_id) : undefined,
+    cjStep: raw.cj_step ? str(raw.cj_step) : undefined,
+    tags: arr(raw.tags).map((t: any) => str(t)),
+  };
+}
+
+function normalizeExhibit(e: any, i: number): Exhibit {
+  if (typeof e === 'string') return { label: `Exhibit ${i + 1}`, body: e };
+  return {
+    label: str(e?.label ?? e?.title ?? e?.name, `Exhibit ${i + 1}`),
+    body: str(e?.body ?? e?.content ?? e?.text ?? e?.notes),
+  };
+}
+
+export function normalizeCase(raw: any, index: number): CaseStudy {
+  const exhibits = arr(raw.exhibits ?? raw.exhibit).map(normalizeExhibit);
+  return {
+    id: str(raw.case_id ?? raw.id, `case-${index}`),
+    title: str(raw.title ?? raw.name, 'Case study'),
+    stem: str(raw.stem ?? raw.case_stem ?? raw.scenario ?? raw.presentation ?? raw.description),
+    exhibits,
+    items: [],
+  };
+}
+
+export type LoadResult = Bank;
+
+const bankCache: { value: Bank | null } = { value: null };
+
+/**
+ * The manifest on its own: item counts per track and per section, and nothing else.
+ *
+ * The landing page shows four numbers. Loading 101 batch files to compute them was the single
+ * largest cost on the site, so the counts are written into index.json at build time by
+ * scripts/bank-counts.mjs and this reads only that file. Batches are fetched by loadBank() when a
+ * session actually needs items.
+ */
+function summaryFromManifest(manifest: any, errors: string[] = []): Bank {
+  return {
+    items: [],
+    cases: [],
+    loaded: [],
+    errors,
+    disclaimer: '',
+    title: '',
+    counts: manifest?.counts,
+    topics: manifest?.topics,
+    types: manifest?.types,
+    totals: manifest?.totals,
+    summary: manifest?.summary,
+  };
+}
+
+/**
+ * The manifest as it was written into the page at build time.
+ *
+ * The first screen used to wait for a network round trip before it could paint anything, which on a
+ * slow connection meant staring at a loading line. scripts/prerender.mjs copies the same index.json
+ * into the HTML as JSON, so the landing has its counts before the first paint and asks for nothing.
+ */
+export function readInlineSummary(): Bank | null {
+  try {
+    const el = document.getElementById('ng-bank-summary');
+    if (!el || !el.textContent) return null;
+    const manifest = JSON.parse(el.textContent);
+    return summaryFromManifest(manifest);
+  } catch {
+    return null;
+  }
+}
+
+export async function loadBankSummary(opts: { fresh?: boolean } = {}): Promise<Bank> {
+  const inline = opts.fresh ? null : readInlineSummary();
+  if (inline) return inline;
+  const base = (import.meta as any).env?.BASE_URL || '/';
+  const root = `${base}bank/`.replace(/\/{2,}/g, '/');
+  const errors: string[] = [];
+  let manifest: any = {};
+  try {
+    const r = await fetch(`${root}index.json`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`manifest ${r.status}`);
+    manifest = await r.json();
+  } catch (e: any) {
+    errors.push(`Could not read the bank manifest (${e?.message || e}).`);
+  }
+  return summaryFromManifest(manifest, errors);
+}
+
+const DEV = !!(import.meta as any).env?.DEV;
+
+export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank> {
+  if (bankCache.value && !opts.fixtures) return bankCache.value;
+
+  const base = (import.meta as any).env?.BASE_URL || '/';
+  const root = `${base}bank/`.replace(/\/{2,}/g, '/');
+  const errors: string[] = [];
+  let manifest: any = { files: [] };
+  try {
+    const r = await fetch(`${root}index.json`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`manifest ${r.status}`);
+    manifest = await r.json();
+  } catch (e: any) {
+    errors.push(`Could not read the bank manifest (${e?.message || e}).`);
+  }
+
+  const files: string[] = arr(manifest.files).map((f: any) => str(f));
+  /* Fixtures are a development tool: the file is not in the build, so this line can never point at
+     a shipped file. ?fixtures=1 in a production URL must not be able to show invented items. */
+  if (opts.fixtures && DEV) files.push('_fixtures.json');
+
+  const byId = new Map<string, Item>();
+  const casesById = new Map<string, CaseStudy>();
+  const loaded: string[] = [];
+  let disclaimer = '';
+  let title = '';
+
+  const results = await Promise.all(
+    files.map(async (f) => {
+      try {
+        const r = await fetch(`${root}${f}`, { cache: 'no-store' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return { f, data: await r.json() };
+      } catch (e: any) {
+        return { f, error: e?.message || String(e) };
+      }
+    }),
+  );
+
+  results.forEach((res: any, i) => {
+    if (res.error) { errors.push(`${res.f}: ${res.error}`); return; }
+    const data = res.data || {};
+    loaded.push(res.f);
+    if (!disclaimer && data.disclaimer) disclaimer = str(data.disclaimer);
+    if (!title && data.title) title = str(data.title);
+    arr(data.items).forEach((raw: any, k: number) => {
+      const item = normalizeItem(raw, k);
+      byId.set(item.id, item); // later files win, so a correction can supersede an item
+    });
+    arr(data.cases).forEach((raw: any, k: number) => {
+      const c = normalizeCase(raw, k);
+      const prev = casesById.get(c.id);
+      casesById.set(c.id, prev ? { ...prev, ...c, exhibits: c.exhibits.length ? c.exhibits : prev.exhibits } : c);
+    });
+  });
+
+  const items = [...byId.values()];
+  items.forEach((item) => {
+    if (!item.caseId) return;
+    const c = casesById.get(item.caseId);
+    if (c) c.items.push(item);
+  });
+
+  const cases = [...casesById.values()].map((c) => ({
+    ...c,
+    items: c.items.sort((a, b) => cjRank(a.cjStep) - cjRank(b.cjStep)),
+  }));
+
+  const bank: Bank = { items, cases, loaded, errors, disclaimer, title };
+  if (!opts.fixtures) bankCache.value = bank;
+  return bank;
+}
+
+export const CJ_STEPS = ['recognize_cues', 'analyze_cues', 'prioritize_hypotheses', 'generate_solutions', 'take_action', 'evaluate_outcomes'];
+
+export function cjRank(step?: string) {
+  if (!step) return 99;
+  const s = step.toLowerCase().replace(/[^a-z]+/g, '_');
+  const i = CJ_STEPS.findIndex((x) => x === s || x.startsWith(s) || s.startsWith(x));
+  return i < 0 ? 99 : i;
+}
+
+export const cjLabel = (step?: string) => {
+  if (!step) return '';
+  const s = step.toLowerCase().replace(/[^a-z]+/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+// ---------------------------------------------------------------- seen items
+
+const SEEN_KEY = 'ng.seen.v1';
+
+type SeenMap = Record<string, number>;
+
+export function readSeen(): SeenMap {
+  try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch { return {}; }
+}
+
+export function markSeen(ids: string[]) {
+  const seen = readSeen();
+  const now = Date.now();
+  ids.forEach((id) => { seen[id] = (seen[id] || 0) + 1; });
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch { /* storage full or blocked */ }
+  return now;
+}
+
+export function unseenCount(items: Item[]) {
+  const seen = readSeen();
+  return items.filter((i) => !seen[i.id]).length;
+}
+
+/**
+ * Prefer items this device has never shown. Least-seen first, then random,
+ * so a section only recycles once its pool is used up.
+ */
+export function pickItems(items: Item[], count: number, seed = Date.now()): Item[] {
+  const seen = readSeen();
+  const shuffled = [...items]
+    .map((item) => ({ item, r: pseudoRandom(seed, item.id) }))
+    .sort((a, b) => (seen[a.item.id] || 0) - (seen[b.item.id] || 0) || a.r - b.r)
+    .map((x) => x.item);
+  return shuffled.slice(0, count);
+}
+
+function pseudoRandom(seed: number, key: string) {
+  let h = seed ^ 0x9e3779b9;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 2654435761);
+  return ((h >>> 0) % 100000) / 100000;
+}
+
+// ---------------------------------------------------------------- answers
+
+export type Answer = number | number[] | null;
+
+export function emptyAnswer(item: Item): Answer {
+  switch (item.itemType) {
+    case 'sata':
+    case 'bowtie':
+      return [];
+    case 'matrix':
+      return matrixRows(item).map(() => -1);
+    default:
+      return null;
+  }
+}
+
+export function matrixColumns(item: Item): string[] {
+  const cols = item.interaction?.columns;
+  if (Array.isArray(cols) && cols.length) return cols.map((c: any) => (typeof c === 'string' ? c : str(c?.name ?? c?.label)));
+  const mcols = item.interaction?.matrix?.columns;
+  if (Array.isArray(mcols) && mcols.length) return mcols.map((c: any) => str(c?.name ?? c?.label ?? c));
+  return ['Indicated', 'Not indicated'];
+}
+
+export function matrixRows(item: Item): { label: string; correct: number }[] {
+  const rows = item.interaction?.rows;
+  if (Array.isArray(rows) && rows.length) {
+    return rows.map((r: any, i: number) => ({
+      label: str(r?.label ?? r?.text ?? r?.statement ?? r),
+      correct: Number(r?.correct ?? r?.correct_column ?? r?.correct_index ?? r?.answer ?? item.interaction?.correct?.[i] ?? 0),
+    }));
+  }
+  const correct = arr(item.interaction?.correct ?? item.interaction?.correct_indices).map((n: any) => Number(n));
+  return item.options.map((label, i) => ({ label, correct: Number.isFinite(correct[i]) ? correct[i] : i === item.correctIndex ? 1 : 0 }));
+}
+
+export function bowtieBuckets(item: Item): { name: string; correct: number[] }[] {
+  const it = item.interaction || {};
+  const names: string[] = Array.isArray(it.buckets) ? it.buckets : [];
+  const rows: any[] = Array.isArray(it.rows) ? it.rows : [];
+  if (!names.length || !rows.length) return [];
+  const label = (b: string) => String(b).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  return names.map((b) => {
+    const row = rows.find((r) => String(r.bucket) === String(b)) || {};
+    const correct = arr(row.correct_indices).map((n: any) => Number(n)).filter((n) => Number.isFinite(n));
+    return { name: label(b), correct };
+  });
+}
+
+export function bowtieColumns(item: Item): { name: string; count: number }[] {
+  const buckets = bowtieBuckets(item);
+  if (buckets.length) return buckets.map((b) => ({ name: b.name, count: b.correct.length || 2 }));
+  const cols = item.interaction?.columns ?? item.interaction?.bowtie?.columns;
+  if (Array.isArray(cols) && cols.length) {
+    return cols.map((c: any) => ({ name: str(c?.name ?? c?.label ?? c), count: Number(c?.count) || 2 }));
+  }
+  return [];
+}
+
+// ---------------------------------------------------------------- multiple response scoring
+//
+// Two rules, one switch, no item changes. "partial" is the NCLEX plus/minus method: +1 for each
+// correct option picked, -1 for each wrong option picked, floored at zero, over the number of
+// correct options. An item counts as correct when that score reaches half. "all" is the plain
+// all-or-nothing rule: every correct option and nothing else.
+
+export type SataRule = 'partial' | 'all';
+
+const SATA_RULE_KEY = 'ng.sata.rule.v1';
+
+function readSataRule(): SataRule {
+  try { return localStorage.getItem(SATA_RULE_KEY) === 'all' ? 'all' : 'partial'; } catch { return 'partial'; }
+}
+
+let SATA_RULE: SataRule = readSataRule();
+
+export const getSataRule = (): SataRule => SATA_RULE;
+export function setSataRule(rule: SataRule) {
+  SATA_RULE = rule === 'all' ? 'all' : 'partial';
+  try { localStorage.setItem(SATA_RULE_KEY, SATA_RULE); } catch { /* storage blocked */ }
+}
+
+export type SataScore = {
+  /** how many of the correct options were picked */
+  hits: number;
+  /** how many wrong options were picked */
+  misses: number;
+  /** how many options are correct in this item */
+  correctCount: number;
+  /** plus/minus points, never below zero */
+  credit: number;
+  /** credit as a share of the item, 0 to 1 */
+  fraction: number;
+  /** whether the item counts as correct under the active rule */
+  correct: boolean;
+  /** whether the answer is exactly the key, whatever the rule */
+  exact: boolean;
+};
+
+export function scoreSata(item: Item, answer: Answer, rule: SataRule = SATA_RULE): SataScore {
+  const key = item.correctIndices || [];
+  const picked = Array.isArray(answer) ? (answer as number[]).filter((n) => typeof n === 'number' && n >= 0) : [];
+  const hits = picked.filter((n) => key.includes(n)).length;
+  const misses = picked.filter((n) => !key.includes(n)).length;
+  const correctCount = key.length || 1;
+  const credit = Math.max(0, hits - misses);
+  const fraction = Math.min(1, credit / correctCount);
+  const exact = hits === key.length && misses === 0;
+  return {
+    hits,
+    misses,
+    correctCount,
+    credit,
+    fraction,
+    exact,
+    correct: rule === 'all' ? exact : fraction >= 0.5,
+  };
+}
+
+export function isCorrect(item: Item, answer: Answer): boolean {
+  if (answer == null) return false;
+  const eq = (a: number[], b: number[]) => a.length === b.length && [...a].sort().join(',') === [...b].sort().join(',');
+  switch (item.itemType) {
+    case 'sata':
+      return scoreSata(item, answer).correct;
+    case 'bowtie': {
+      const buckets = bowtieBuckets(item);
+      if (buckets.length && Array.isArray(answer)) {
+        let slot = 0;
+        return buckets.every((b) => {
+          const got = [(answer as number[])[slot], (answer as number[])[slot + 1]].filter((x) => typeof x === 'number' && x >= 0);
+          slot += 2;
+          return eq(got, b.correct);
+        });
+      }
+      return Array.isArray(answer) && eq((answer as number[]).filter((x) => x >= 0), item.correctIndices);
+    }
+    case 'matrix': {
+      const rows = matrixRows(item);
+      return Array.isArray(answer) && rows.every((r, i) => (answer as number[])[i] === r.correct);
+    }
+    default:
+      return typeof answer === 'number' && item.correctIndices.includes(answer);
+  }
+}
+
+export function answeredCount(answers: Record<string, Answer>) {
+  return Object.values(answers).filter((a) => a !== null && (!Array.isArray(a) || a.some((x) => x >= 0))).length;
+}
+
+// ---------------------------------------------------------------- selection helpers
+
+export function itemsForSection(bank: Bank, track: TrackId, section: string) {
+  return bank.items.filter((i) => i.track === track && sectionMeta(track, i.section).id === section && !i.caseId);
+}
+
+export function sectionCounts(bank: Bank, track: TrackId) {
+  const map = new Map<string, number>();
+  const pre = bank.counts?.[track];
+  if (pre && !bank.items.length) {
+    Object.entries(pre).forEach(([k, v]) => map.set(sectionMeta(track, k).id, v));
+    return map;
+  }
+  bank.items.forEach((i) => {
+    if (i.track !== track) return;
+    const id = sectionMeta(track, i.section).id;
+    map.set(id, (map.get(id) || 0) + 1);
+  });
+  return map;
+}
