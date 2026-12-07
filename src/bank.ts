@@ -209,7 +209,8 @@ const DEV = !!(import.meta as any).env?.DEV;
    of JS modules at build time. They are imported lazily so the landing never pays for them, and the
    picker preloads them the moment it mounts, which is what makes Start a read instead of a fetch.
    One promise, shared, so a preload and a Start never parse the bank twice. */
-const bankModules = import.meta.glob('./generated/bank/group-*.ts') as Record<string, () => Promise<{ default: { file: string; data: any }[] }>>;
+const bankModules = import.meta.glob('./generated/bank/exam-group-*.ts') as Record<string, () => Promise<{ default: { file: string; data: any }[] }>>;
+const reviewModules = import.meta.glob('./generated/bank/review-group-*.ts') as Record<string, () => Promise<{ default: [string, { e: string; w: Record<string, string>; k: string }][] }>>;
 let bundled: Promise<{ file: string; data: any }[]> | null = null;
 
 export function preloadBank() {
@@ -218,6 +219,45 @@ export function preloadBank() {
     bundled = Promise.all(keys.map((k) => bankModules[k]())).then((mods) => mods.flatMap((m) => m.default));
   }
   return bundled;
+}
+
+/* The rationale is not part of what a question needs on screen: it is a second payload, streamed
+   after the exam payload and attached by item id. Until it lands the review screen shows the
+   question and its answer, with one quiet line where the rationale goes. */
+let reviewMap: Map<string, { e: string; w: Record<string, string>; k: string }> | null = null;
+let reviewPromise: Promise<void> | null = null;
+const reviewListeners = new Set<() => void>();
+
+export const reviewIsLoading = () => reviewMap === null;
+export function onReviewReady(fn: () => void) {
+  reviewListeners.add(fn);
+  return () => { reviewListeners.delete(fn); };
+}
+
+function attachReview(bank: Bank) {
+  if (!reviewMap) return;
+  bank.items.forEach((it) => {
+    const r = reviewMap!.get(it.id);
+    if (!r) return;
+    if (r.e) it.explanationCorrect = r.e;
+    if (r.w && Object.keys(r.w).length) it.wrongExplanations = r.w;
+    if (r.k) it.keyPoint = r.k;
+  });
+}
+
+export function preloadReview() {
+  if (reviewPromise) return reviewPromise;
+  const keys = Object.keys(reviewModules).sort();
+  reviewPromise = Promise.all(keys.map((k) => reviewModules[k]()))
+    .then((mods) => {
+      const map = new Map<string, { e: string; w: Record<string, string>; k: string }>();
+      mods.forEach((m) => m.default.forEach(([id, r]) => map.set(id, r)));
+      reviewMap = map;
+      if (bankCache.value) attachReview(bankCache.value);
+      reviewListeners.forEach((f) => f());
+    })
+    .catch(() => { reviewMap = new Map(); reviewListeners.forEach((f) => f()); });
+  return reviewPromise;
 }
 
 export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank> {
@@ -277,6 +317,7 @@ export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank>
   }));
 
   const bank: Bank = { items, cases, loaded, errors, disclaimer, title };
+  attachReview(bank);
   if (!opts.fixtures) bankCache.value = bank;
   return bank;
 }

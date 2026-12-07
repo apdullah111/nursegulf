@@ -5,7 +5,7 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots,
 } from '@tabler/icons-react';
-import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSummary, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
    the shared parts, not the exam shells and the three feed pages. */
@@ -509,6 +509,12 @@ export function App() {
       .catch((e) => setError(String(e?.message || e)))
       .finally(() => setItemsLoading(false));
   }, [needsItems, bank, itemsLoading, fixtures]);
+
+  /* the rationale streams in after the questions, and the screen that shows it has to re-render
+     when it lands rather than waiting for the next click */
+  const [, setReviewTick] = useState(0);
+  useEffect(() => onReviewReady(() => setReviewTick((v) => v + 1)), []);
+  useEffect(() => { if (bank && bank.items.length) preloadReview(); }, [bank]);
 
   useEffect(() => { writeStore(store); }, [store]);
   // the exam shell owns the whole screen: page chrome that floats over it must stand down
@@ -1144,6 +1150,7 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
 
 function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const spec = SPECS[track as TrackId];
+  const [starting, setStarting] = useState<string | null>(null);
   // The SNLE simulation is four-option single-best-answer only. Varied gulf types live in
   // practice, never here, so no mock can carry a cloze, matrix or case screen into the exam shell.
   // one counting convention: every item of the track, case-study items included, is counted everywhere.
@@ -1208,14 +1215,24 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
               <div><h3>{o.title}</h3><p>{o.blurb}</p>
                 {short && <p className="note">This set needs {n} items; the bank holds {pool.length}.</p>}
               </div>
-              <button className="btn p" data-gate="" disabled={disabled} onClick={() => {
+              <button className="btn p" data-gate="" disabled={disabled} onClick={async () => {
                 if (loading) return;
-                const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
-                const list = forcedId ? forcedId.split(',').map((id) => bank.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
-                  : (o as any).caseId ? (cases.find((c: any) => c.id === (o as any).caseId)?.items || []) : pickItems(pool, n);
-                startExam(list, `${spec.name} · ${o.title}`, o.minutes);
+                /* Start must open the first question, never an empty shell. The picker has been
+                   warming the bank since it mounted, so this is normally already in memory and the
+                   await costs nothing; if it is not, the button says so for the moment it takes. */
+                if (starting) return;
+                setStarting(o.id);
+                try {
+                  const ready = bank.items.length ? bank : await loadBank();
+                  const rpool = ready.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
+                  const rcases = ready.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+                  const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
+                  const list = forcedId ? forcedId.split(',').map((id) => ready.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
+                    : (o as any).caseId ? (rcases.find((c: any) => c.id === (o as any).caseId)?.items || []) : pickItems(rpool, n);
+                  startExam(list, `${spec.name} · ${o.title}`, o.minutes);
+                } finally { setStarting(null); }
               }}>
-                {label}
+                {starting === o.id ? 'Starting…' : label}
               </button>
             </div>
           );
