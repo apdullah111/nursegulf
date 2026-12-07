@@ -2,6 +2,14 @@
 # build the deploy zip from dist, never shipping the data feeds the deploy side owns
 set -e
 cd "$(dirname "$0")"
+# a killed test run leaves headless Chrome behind, and nine of them at 75% CPU each turn a
+# ten-second build into a two-minute one. Clear them before building.
+leaked=$(ps -eo pid,args | grep '[p]uppeteer_dev_chrome_profile' | awk '{print $1}')
+if [ -n "$leaked" ]; then
+  echo "killing $(echo "$leaked" | wc -l | tr -d ' ') leaked headless Chrome process(es)"
+  echo "$leaked" | xargs -r kill -9 2>/dev/null || true
+  sleep 1
+fi
 # one command, no manual step: sitemap, client build, prerender, 404.html
 npm run build:site
 cd dist
