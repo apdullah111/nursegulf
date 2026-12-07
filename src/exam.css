@@ -22,7 +22,8 @@
   flex: none; height: 47px; display: flex; align-items: center; gap: 14px;
   padding: 0 16px; background: #006daa; color: #fff;
 }
-.ex-brand { font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ex-brand { font: 400 15px Tahoma, Arial, sans-serif; color: #fff; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-decoration: none; }
+.ex-brand:hover { text-decoration: underline; }
 .ex-cand { margin-left: auto; font-size: 13px; color: #dceaf5; white-space: nowrap; }
 
 /* ---------- secondary bar ---------- */

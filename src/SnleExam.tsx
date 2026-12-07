@@ -11,6 +11,8 @@ type Props = {
   onPersist: (state: ExamState) => void;
   onFinish: (result: ExamResult) => void;
   onExit: () => void;
+  /** leave the exam and keep the attempt saved, so the mock screen can offer it back */
+  onLeave?: () => void;
 };
 
 const pad = (n: number) => String(Math.max(0, n)).padStart(2, '0');
@@ -42,7 +44,7 @@ const CANDIDATE = 'Practice Candidate';
  *   scroll gate the item cannot be left until its content has been scrolled to the end
  * The branding in the bars is ours; no SCFHS or Prometric wordmark is reproduced.
  */
-export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) {
+export function SnleExam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Props) {
   const spec = SPECS.gulf;
   const items = useMemo(
     () => initial.itemIds.map((id) => bank.items.find((i) => i.id === id)).filter(Boolean) as Item[],
@@ -81,10 +83,11 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, []);
+  // Escape opens the way out; the wordmark in the bar is the visible one
   useEffect(() => {
-    const ask = () => setDialog('exit');
-    window.addEventListener('ng:exit-ask', ask);
-    return () => window.removeEventListener('ng:exit-ask', ask);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDialog('exit'); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
   useEffect(() => {
     setSectionMins(Math.max(1, Math.round((state.deadline - Date.now()) / 60000)));
@@ -151,6 +154,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     onPersist(state);
   }
 
+  const leave = () => (onLeave ?? onExit)();
   const setAnswer = (a: Answer) => { if (item) update({ answers: { ...state.answers, [item.id]: a } }); };
   const goTo = (local: number) => { update({ index: blockStart + local }); };
   const back = () => { if (localIndex > 0) goTo(localIndex - 1); };
@@ -174,7 +178,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const bar = (mid: string) => (
     <div className="sn-top">
       <span className="sn-top-l">Page {localIndex + 1} of {blockItems.length}</span>
-      <span className="sn-top-c"><b>{CANDIDATE}</b><span>{mid}</span></span>
+      <span className="sn-top-c"><b><button className="sn-wordmark" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice</button></b><span>{mid}</span></span>
       <span className="sn-top-r">
         {alertBand > 0 && <b className="sn-warn">{alertBand} minutes remaining</b>}
         Time Remaining {hms(left)}
@@ -210,7 +214,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       <div className="sn">
         <div className="sn-top">
           <span className="sn-top-l">Page 1 of 1</span>
-          <span className="sn-top-c"><b>{CANDIDATE}</b><span>{TEST_NAME}</span></span>
+          <span className="sn-top-c"><b><button className="sn-wordmark" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice</button></b><span>{TEST_NAME}</span></span>
           <span className="sn-top-r">Time Remaining 0:00:00</span>
         </div>
         <div className="sn-body">
@@ -233,7 +237,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       <div className="sn">
         <div className="sn-top">
           <span className="sn-top-l">Scheduled break</span>
-          <span className="sn-top-c"><b>{CANDIDATE}</b><span>{TEST_NAME}</span></span>
+          <span className="sn-top-c"><b><button className="sn-wordmark" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice</button></b><span>{TEST_NAME}</span></span>
           <span className="sn-top-r">Time Remaining {hms(breakLeft)}</span>
         </div>
         <div className="sn-body">
@@ -260,7 +264,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       <div className="sn">
         <div className="sn-top">
           <span className="sn-top-l">Tutorial</span>
-          <span className="sn-top-c"><b>{CANDIDATE}</b><span>{TEST_NAME}</span></span>
+          <span className="sn-top-c"><b><button className="sn-wordmark" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice</button></b><span>{TEST_NAME}</span></span>
           <span className="sn-top-r">Time Remaining {hms(left)}</span>
         </div>
         <div className="sn-body">
@@ -358,7 +362,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     <div className="sn">
       <div className="sn-top">
         <span className="sn-top-l">Page {localIndex + 1} of {blockItems.length}</span>
-        <span className="sn-top-c"><b>{CANDIDATE}</b><span>{TEST_NAME}</span></span>
+        <span className="sn-top-c"><b><button className="sn-wordmark" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice</button></b><span>{TEST_NAME}</span></span>
         <span className="sn-top-r">
           {alertBand > 0 && <b className="sn-warn">{alertBand} minutes remaining</b>}
           Time Remaining {hms(left)}
@@ -404,28 +408,28 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
         <div className="sn-overlay" role="dialog" aria-modal="true">
           <div className="sn-dialog">
             <div className="sn-dialog-hd">
-              {dialog === 'exit' ? 'Exit the examination' : dialog === 'test1' || dialog === 'test2' ? 'End the test' : 'End the section'}
+              {dialog === 'exit' ? 'Leave the exam?' : dialog === 'test1' || dialog === 'test2' ? 'End the test' : 'End the section'}
             </div>
             <div className="sn-dialog-bd">
               <p>
                 {dialog === 'exit'
-                  ? 'Leaving now abandons this attempt. Nothing you have answered is scored and this attempt is not saved.'
+                  ? 'Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you.'
                   : dialog === 'test1' || dialog === 'test2'
                     ? `You have answered ${answeredInBlock} of ${blockItems.length} questions in this block and marked ${markedInBlock}. Ending the test now submits your answers and you cannot return.`
                     : `You have answered ${answeredInBlock} of ${blockItems.length} questions in this block. Ending the section takes you to ${twoBlocks && block === 0 ? 'your scheduled break' : 'the end of the test'}, and you cannot return to this block.`}
               </p>
               <div className="sn-dialog-row">
-                <button className="sn-navbtn" onClick={() => setDialog(null)}>No</button>
+                <button className="sn-navbtn" onClick={() => setDialog(null)}>STAY</button>
                 <button className="sn-navbtn" onClick={() => {
                   const d = dialog;
                   setDialog(null);
-                  if (d === 'exit') return onExit();
+                  if (d === 'exit') return leave();
                   if (d === 'sec1' || d === 'sec2') {
                     if (block === 0 && twoBlocks) return startBreak();
                     return finishNow('submitted');
                   }
                   finishNow('submitted');
-                }}>Yes</button>
+                }}>{dialog === 'exit' ? 'LEAVE THE EXAM' : 'YES'}</button>
               </div>
             </div>
           </div>

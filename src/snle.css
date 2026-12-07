@@ -25,6 +25,8 @@
 .sn-top-l { white-space: nowrap; }
 .sn-top-c { text-align: center; display: flex; flex-direction: column; line-height: 1.25; font-size: 12px; }
 .sn-top-c b { font-weight: 700; }
+.sn-wordmark { font: 700 12px 'Times New Roman', Times, serif; color: #fff; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.sn-wordmark:hover { text-decoration: underline; }
 .sn-top-r { text-align: right; white-space: nowrap; display: flex; gap: 12px; justify-content: flex-end; align-items: center; }
 .sn-warn { color: #ffd9d9; }
 

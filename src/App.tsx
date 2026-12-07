@@ -305,7 +305,14 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [store, setStore] = useState<Store>(() => readStore());
   const [route, setRoute] = useState<Route>(() => { migrateLegacyHash(); return parsePath(); });
-  const [exam, setExam] = useState<ExamState | null>(() => readExam());
+  // An attempt reopens by itself only on the mock route. Anywhere else it waits on the mock
+  // screen to be resumed on purpose, so leaving the exam, or coming back to the site by the back
+  // button, cannot silently drop a candidate into a timed exam.
+  const [exam, setExam] = useState<ExamState | null>(() => {
+    const e = readExam();
+    if (!e || e.paused) return null;
+    return parsePath().name === 'mock' ? e : null;
+  });
   const [result, setResult] = useState<ExamResult | null>(() => readResult());
   const [moreOpen, setMoreOpen] = useState(false);
   const [motion, setMotion] = useMotionPref();
@@ -347,18 +354,38 @@ export function App() {
   // Title and description follow the route: one shared title for every page is a defect on its own.
   useEffect(() => { applyRouteMeta(route); }, [route.name, route.arg]);
 
-  // Back, or any hash change, must not quietly drop him out of a live exam: it asks the same
-  // exit question the button does, and the exam stays on screen until he answers it.
+  const go = useCallback((name: string, arg?: string) => {
+    const url = pathFor(name, arg);
+    if (location.pathname !== url) history.pushState({}, '', url);
+    setRoute({ name, arg });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  // leaving an exam keeps the saved attempt, so the persist effect must not erase it on the way out
+  const keepSaved = useRef(false);
+  const leaveExam = useCallback(() => {
+    keepSaved.current = true;
+    setExam((current) => {
+      if (current) writeExam({ ...current, paused: true });
+      return null;
+    });
+    go('mock');
+  }, [go]);
+
+  /** resume is deliberate: the candidate picks the attempt back up from the mock screen */
+  const resumeExam = useCallback(() => {
+    const saved = readExam();
+    if (saved) setExam({ ...saved, paused: false });
+  }, []);
+
+  // Back leaves the exam instead of trapping him in it. A dialog on the back button is the trap,
+  // so the attempt is kept and the mock screen offers it back to him when he wants it.
   useEffect(() => {
     if (!exam) return;
-    const guard = () => {
-      if (location.pathname === pathFor('mock')) return;
-      history.replaceState({}, '', pathFor('mock'));
-      window.dispatchEvent(new Event('ng:exit-ask'));
-    };
+    const guard = () => leaveExam();
     window.addEventListener('popstate', guard);
     return () => window.removeEventListener('popstate', guard);
-  }, [exam]);
+  }, [exam, leaveExam]);
   useEffect(() => {
     if (!moreOpen) return;
     const prev = document.body.style.overflow;
@@ -424,19 +451,19 @@ export function App() {
     document.body.classList.toggle('exam-live', !!exam);
     return () => document.body.classList.remove('exam-live');
   }, [exam]);
-  useEffect(() => { writeExam(exam); }, [exam]);
+  const firstWrite = useRef(true);
+  useEffect(() => {
+    // the first run must not write: on a boot with a paused attempt it would erase the very
+    // attempt the mock screen is about to offer back
+    if (firstWrite.current) { firstWrite.current = false; return; }
+    if (keepSaved.current) { keepSaved.current = false; return; }
+    writeExam(exam);
+  }, [exam]);
 
   useEffect(() => {
     const onPop = () => setRoute(parsePath());
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, []);
-
-  const go = useCallback((name: string, arg?: string) => {
-    const url = pathFor(name, arg);
-    if (location.pathname !== url) history.pushState({}, '', url);
-    setRoute({ name, arg });
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
   const setTrack = (track: TrackId) => setStore((s) => ({ ...s, track }));
@@ -498,6 +525,7 @@ export function App() {
           setExam(null);
           go('mock');
         }}
+        onLeave={leaveExam}
       /></React.Suspense>
     );
   }
@@ -551,7 +579,7 @@ export function App() {
       case 'cases':
         return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
       case 'mock':
-        return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} />;
+        return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} />;
       case 'progress':
         return <Progress bank={bank} store={store} go={go} />;
       case 'mistakes':
@@ -1004,7 +1032,7 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
 
 // ------------------------------------------------------------------ mock
 
-function Mock({ bank, track, startExam, go, counts, resume }: any) {
+function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const spec = SPECS[track as TrackId];
   // The SNLE simulation is four-option single-best-answer only. Varied gulf types live in
   // practice, never here, so no mock can carry a cloze, matrix or case screen into the exam shell.
@@ -1033,7 +1061,7 @@ function Mock({ bank, track, startExam, go, counts, resume }: any) {
             <span className="tag teal">Exam in progress</span>
             <h3>{resume.title}</h3>
           </div>
-          <button className="btn p" onClick={() => location.reload()}>Resume</button>
+          <button className="btn p" onClick={() => resumeExam && resumeExam()}>Resume</button>
         </div>
       )}
 

@@ -21,6 +21,8 @@ export type ExamState = {
   breakEndsAt?: number;
   /** which shell runs this attempt: the SNLE simulation shell or the general exam shell */
   shell?: 'snle' | 'app';
+  /** set when the candidate left on purpose: the attempt is kept but does not reopen by itself */
+  paused?: boolean;
 };
 
 export type ExamResult = {
@@ -69,9 +71,11 @@ type Props = {
   onPersist: (state: ExamState) => void;
   onFinish: (result: ExamResult) => void;
   onExit: () => void;
+  /** leave the exam and keep the attempt saved, so the mock screen can offer it back */
+  onLeave?: () => void;
 };
 
-export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
+export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Props) {
   const [state, setState] = useState<ExamState>(initial);
   const [now, setNow] = useState(Date.now());
   const [dialog, setDialog] = useState<null | 'unanswered' | 'max' | 'end' | 'exit'>(null);
@@ -100,17 +104,21 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   useEffect(() => { onPersist(state); }, [state]);
   useEffect(() => { markSeen([state.itemIds[0]]); }, []);
 
-  // the browser back gesture asks the same question instead of dropping him somewhere else
+  // Escape opens the way out. The delivery client has no exit control, but a candidate who
+  // cannot leave a practice tool is trapped in it, so ours is the wordmark in the bar.
   useEffect(() => {
-    const ask = () => setDialog('exit');
-    window.addEventListener('ng:exit-ask', ask);
-    return () => window.removeEventListener('ng:exit-ask', ask);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDialog('exit'); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, []);
+
+  /** the way out: the attempt stays saved, the app goes back to the mock screen */
+  const leave = () => (onLeave ?? onExit)();
 
   const finish = (reason: 'submitted' | 'timeout') => {
     if (finished.current) return;
@@ -145,17 +153,6 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
     if (state.phase === 'break' && breakLeft <= 0) endBreak();
   }, [breakLeft, state.phase]);
 
-  // back button stays inside the exam
-  useEffect(() => {
-    const guard = () => {
-      window.history.pushState({ exam: true }, '', location.pathname + location.search);
-      setDialog('exit');
-    };
-    window.history.pushState({ exam: true }, '', location.pathname + location.search);
-    window.addEventListener('popstate', guard);
-    return () => window.removeEventListener('popstate', guard);
-  }, []);
-
   /* The delivery client will not let a candidate leave an item whose content runs past the
      bottom of the screen until it has been read to the end: the Next control stays inert and
      a "Scroll Down" button appears. Measured on the client, kept here. */
@@ -184,7 +181,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   if (snle && item.itemType !== 'mcq') {
     return (
       <div className="ex-shell">
-        <div className="ex-top"><div className="ex-brand">NurseGulf Practice Exam</div></div>
+        <div className="ex-top"><button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice Exam</button></div>
         <div className="ex-sub"><span className="ex-chip">Practice</span></div>
         <div className="ex-main"><p>This question type is not part of the SNLE exam.</p></div>
         <div className="ex-foot"><span className="ex-note">Independent practice tool, not the official exam</span></div>
@@ -227,7 +224,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   const chrome = (mid: React.ReactNode, foot: React.ReactNode, main: React.ReactNode) => (
     <div className="ex-shell">
       <div className="ex-top">
-        <div className="ex-brand">{state.title || 'NurseGulf Practice Exam'}</div>
+        <button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">{state.title || 'NurseGulf Practice Exam'}</button>
       </div>
       <div className="ex-sub">{mid}</div>
       <div className="ex-body">
@@ -259,7 +256,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   return (
     <div className="ex-shell">
       <div className="ex-top">
-        <div className="ex-brand">{state.title || 'NurseGulf Practice Exam'}</div>
+        <button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">{state.title || 'NurseGulf Practice Exam'}</button>
       </div>
       <div className="ex-sub">
         <button className="ex-calc" onClick={() => setCalc((v) => !v)} aria-pressed={calc}>
@@ -339,9 +336,9 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
           ok={() => finish('submitted')} okLabel="End the exam" cancel={() => setDialog(null)} />
       )}
       {dialog === 'exit' && (
-        <Dialog title="Exit the examination" onClose={() => setDialog(null)}
-          body="Leaving now abandons this attempt. Nothing you have answered is scored and this attempt is not saved."
-          ok={() => onExit()} okLabel="Exit and abandon" cancel={() => setDialog(null)} />
+        <Dialog title="Leave the exam?" onClose={() => setDialog(null)}
+          body="Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you."
+          ok={() => leave()} okLabel="Leave the exam" cancel={() => setDialog(null)} />
       )}
     </div>
   );
