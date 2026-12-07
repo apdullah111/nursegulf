@@ -813,7 +813,10 @@ function parsePath(): Route {
   if (root && p.startsWith(root)) p = p.slice(root.length);
   p = p.replace(/^\/+/, '').replace(/\/+$/, '');
   const [name, arg] = p.split('/');
-  return { name: name || 'home', arg: arg || undefined };
+  /* /study/ was never a route of this app, but it is the word in the nav and the one a visitor
+     types or bookmarks. It used to fall through to the home page; it is Study. */
+  const alias = name === 'study' ? 'learn' : name;
+  return { name: alias || 'home', arg: arg || undefined };
 }
 
 /**

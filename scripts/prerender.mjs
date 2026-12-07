@@ -24,7 +24,7 @@ const mod = await import('../dist-ssr/prerender.mjs');
 const summary = fs.existsSync(path.join(DIST, 'bank', 'index.json'))
   ? JSON.parse(fs.readFileSync(path.join(DIST, 'bank', 'index.json'), 'utf8'))
   : null;
-const { renderRoute, PRERENDER_ROUTES } = mod;
+const { renderRoute, PRERENDER_ROUTES, APP_PATHS } = mod;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -79,8 +79,19 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
   written++;
 }
 
+/* The routes the app renders on the client get the shell as their own index.html. Without these a
+   reload, a bookmark, a shared link or a home-screen icon is a 404: the page works when you click
+   into it and fails the moment you come back to it. */
+let appPages = 0;
+for (const rel of APP_PATHS || []) {
+  const dir = path.join(DIST, rel);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), shell);
+  appPages++;
+}
+
 // GitHub Pages serves 404.html for a path with no file. It has to be the app shell, or a deep
 // link that arrives before the prerendered files exist would show Pages' own 404.
 fs.writeFileSync(path.join(DIST, '404.html'), shell);
 
-console.log(`prerender: ${written} page(s) written, 404.html copied`);
+console.log(`prerender: ${written} page(s) written, ${appPages} app route page(s), 404.html copied`);

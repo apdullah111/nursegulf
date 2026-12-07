@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
 import { sectionCounts } from './bank';
+import { SECTIONS } from './taxonomy';
 
 const noop = () => {};
 const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
@@ -84,6 +85,20 @@ export function renderRoute(id: string, summary?: any): string | null {
   if (!page) return null;
   return staticNav(id) + renderToStaticMarkup(<PathwayPage page={page} go={noop} />);
 }
+
+/**
+ * Every route the app can be on, as a directory that gets its own index.html.
+ *
+ * A client-rendered route works when it is clicked into, because the app pushes the path itself. It
+ * does not work when it is reloaded, bookmarked, shared or added to a phone's home screen: GitHub
+ * Pages has no file at that path, so the visitor gets a 404. These pages carry the app shell; the
+ * client boots and renders the right screen from the path, exactly as it does on a click-through.
+ */
+export const APP_PATHS: string[] = [
+  'practice', 'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases',
+  ...SECTIONS.map((s) => `practice/${s.id}`),
+  ...SECTIONS.map((s) => `learn/${s.id}`),
+];
 
 /** Every route that gets its own HTML file, as a path relative to the site root. */
 export const PRERENDER_ROUTES: { id: string; path: string }[] = [

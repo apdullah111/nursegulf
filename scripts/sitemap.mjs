@@ -16,6 +16,15 @@ const ROUTES = [
   { path: 'pathway/snle/', priority: '0.8', changefreq: 'monthly', live: true },
   { path: 'pathway/nclex/', priority: '0.8', changefreq: 'monthly', live: true },
   { path: 'pathway/india/', priority: '0.8', changefreq: 'monthly', live: true },
+  /* the app's own screens: real pages now that each has an index.html */
+  { path: 'practice/', priority: '0.9', changefreq: 'weekly', live: true },
+  { path: 'mock/', priority: '0.9', changefreq: 'weekly', live: true },
+  { path: 'learn/', priority: '0.9', changefreq: 'weekly', live: true },
+  { path: 'mistakes/', priority: '0.6', changefreq: 'weekly', live: true },
+  { path: 'progress/', priority: '0.6', changefreq: 'weekly', live: true },
+  { path: 'exam/', priority: '0.6', changefreq: 'monthly', live: true },
+  { path: 'cases/', priority: '0.7', changefreq: 'weekly', live: true },
+  { path: 'diplomas/', priority: '0.5', changefreq: 'monthly', live: true },
 ];
 
 const live = ROUTES.filter((r) => r.live);
