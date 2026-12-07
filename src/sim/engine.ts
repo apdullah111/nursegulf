@@ -304,6 +304,8 @@ export class Sim {
       if (this.bagMl <= 0.5) { this.bagMl = 0; this.infusionMlH = 0; this.push('act', 'Bag empty'); }
     }
 
+    if (!this.lastNibp) this.lastNibp = { sbp: Math.round(this.v.sbp), dbp: Math.round(this.v.dbp), at: 0 };
+
     // ---- NIBP: a cycle finishes and reports what it measured -------------
     if (this.nibpStartedAt && this.t >= this.nibpDoneAt && (!this.lastNibp || this.lastNibp.at < this.nibpStartedAt)) {
       this.lastNibp = { sbp: Math.round(this.v.sbp), dbp: Math.round(this.v.dbp), at: this.t };

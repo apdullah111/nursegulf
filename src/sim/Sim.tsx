@@ -22,7 +22,7 @@ export function SimPage() {
   const pumpRef = useRef<HTMLDivElement | null>(null);
   const alarmRef = useRef<HTMLDivElement | null>(null);
 
-  const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0 });
+  const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0, limits: { mapLo: 65, spo2Lo: 92, hrHi: 130, rrHi: 30 }, silenced: false, nibpRunning: false });
   /* the bay is a world of objects with places; the page only draws where they are */
   const worldRef = useRef<World | null>(null);
   if (!worldRef.current) worldRef.current = new World(() => simRef.current);
@@ -62,7 +62,7 @@ export function SimPage() {
     worldRef.current!.clear();
     setPlaces({ ...worldRef.current!.places });
     setRunning(false); setRate(0);
-    setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl });
+    setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl, limits: simRef.current.limits, silenced: simRef.current.silenced, nibpRunning: simRef.current.nibpRunning });
   }, [scenario]);
 
   useEffect(() => { if (simRef.current) simRef.current.speed = speed; }, [speed]);
@@ -75,6 +75,7 @@ export function SimPage() {
       const s = simRef.current;
       if (s && !prebrief && !debrief) {
         s.step(dt);
+        s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
         const st = stageRef.current;
         if (st) {
@@ -86,7 +87,7 @@ export function SimPage() {
         acc += dt;
         if (acc > 0.25) {
           acc = 0;
-          setSnap({ t: s.t, v: s.v, alarms: s.alarms, verdict: s.verdict(), log: s.log.slice(-8), bag: s.bagMl });
+          setSnap({ t: s.t, v: s.v, alarms: s.alarms, verdict: s.verdict(), log: s.log.slice(-8), bag: s.bagMl, limits: s.limits, silenced: s.silenced, nibpRunning: s.nibpRunning });
         }
       }
       raf = requestAnimationFrame(loop);
@@ -256,6 +257,7 @@ export function SimPage() {
 
         <Monitor register={register} alarmRef={alarmRef} />
 
+
         {call.open && (
           <div className="sim-call" role="region" aria-label={'Call ' + SUPERVISOR.name + ', ' + SUPERVISOR.role}>
             <div className="sim-call-h">
@@ -333,6 +335,32 @@ export function SimPage() {
             ) : (
               <p className="sim-pump-hint">Drag a drug here</p>
             )}
+          </div>
+        </div>
+
+        <div className="sim-monctl" role="group" aria-label="Monitor controls">
+          <button
+            className={'mc' + (snap.silenced ? ' on' : '')}
+            onClick={() => { simRef.current?.silenceAlarms(120); }}
+            aria-pressed={snap.silenced}
+          >
+            {snap.silenced ? 'Silenced' : 'Silence'}
+          </button>
+          <button
+            className={'mc' + (snap.nibpRunning ? ' on' : '')}
+            onClick={() => { simRef.current?.startNibp(); }}
+          >
+            {snap.nibpRunning ? 'Measuring…' : 'NIBP'}
+          </button>
+          <div className="mc-lim">
+            <span>MAP ≥ {snap.limits.mapLo}</span>
+            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo - 5)} aria-label="Lower the MAP limit">−</button>
+            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo + 5)} aria-label="Raise the MAP limit">+</button>
+          </div>
+          <div className="mc-lim">
+            <span>SpO₂ ≥ {snap.limits.spo2Lo}</span>
+            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.max(70, snap.limits.spo2Lo - 1))} aria-label="Lower the SpO₂ limit">−</button>
+            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.min(100, snap.limits.spo2Lo + 1))} aria-label="Raise the SpO₂ limit">+</button>
           </div>
         </div>
 

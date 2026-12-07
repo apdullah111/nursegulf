@@ -322,7 +322,7 @@
 
 
 /* the pump is a module on the bed rail, not a box on the patient */
-.sim-dock{ position:relative; display:flex; justify-content:flex-end; padding:8px 2px 0; }
+.sim-dock{ position:relative; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding:8px 2px 0; }
 .sim-dock .sim-pump{ position:static; right:auto; bottom:auto; width:min(64%,240px); }
 .sim-dock{padding-inline:0}
 
@@ -344,4 +344,18 @@
   .sim-shelf{grid-column:2; grid-row:2; width:100%; max-width:none; margin:0; align-self:start}
   .sim-foot{grid-column:1 / -1; width:100%; max-width:none}
   .sim-cats{flex-wrap:wrap; overflow:visible}
+}
+
+/* ------------------------------------------------------- monitor controls */
+.sim-monctl{display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding-left:10px}
+.sim-monctl .mc{
+  font:inherit; font-size:10.5px; padding:4px 8px; border-radius:999px; cursor:pointer;
+  background:rgba(12,26,34,.82); color:#cfe6f0; border:1px solid rgba(120,200,225,.35);
+}
+.sim-monctl .mc.on{background:rgba(255,196,120,.22); border-color:rgba(255,196,120,.6); color:#ffd9a8}
+.sim-monctl .mc-lim{display:flex; align-items:center; gap:3px; font-size:10px; color:#cfe6f0; background:rgba(12,26,34,.82); border:1px solid rgba(120,200,225,.22); border-radius:999px; padding:2px 4px 2px 8px}
+.sim-monctl .mc-lim span{font-variant-numeric:tabular-nums}
+.sim-monctl .mc-lim button{font:inherit; font-size:11px; line-height:1; width:18px; height:18px; border-radius:50%; cursor:pointer; background:rgba(120,200,225,.18); color:#e6f6fb; border:1px solid rgba(120,200,225,.35)}
+@media (max-width:520px){
+  .sim-monctl{padding-left:0; width:100%; justify-content:flex-start}
 }
