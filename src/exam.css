@@ -1,104 +1,109 @@
-/* Formal exam shell.
-   Layout is taken screen for screen from the NCSBN NCLEX-RN Exam Preview (file-73c2c685.pdf):
-   teal header with the item counter, a grey band down the left, plain numbered option rows,
-   square checkboxes for multi-select, a table matrix, tabbed exhibits on case screens,
-   and a footer with the page counter. No product styling reaches this file. */
+/* NCLEX exam shell.
+   Every measurement here is taken from the live Pearson VUE delivery client that runs the
+   official NCSBN sample test (home.pearsonvue.com/ncsbn/sample-test/ngn/enu), read with
+   getComputedStyle on that page, not from a screenshot:
+     primary bar   #006DAA, 47px, white Tahoma 16px
+     secondary bar #80AEE1, 32px, Calculator left, item counter right
+     content       white, 155px #F2F2F2 gutter down the left
+     footer bar    #006DAA, 35px, Next at the far right
+   No product styling reaches this file: the shell is the exam's, the branding is ours and
+   sits in the bars, and the practice notice rides on the bar itself. */
 
 .ex-shell {
-  position: fixed; inset: 0; z-index: 200; background: #fff; color: #333;
-  font-family: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif;
+  position: fixed; inset: 0; z-index: 200; background: #fff; color: #1b1b1b;
+  font-family: Tahoma, Arial, Helvetica, 'Liberation Sans', sans-serif;
   font-size: 15px; display: flex; flex-direction: column; overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
 .ex-shell * { animation: none !important; transition: none !important; }
 
-/* ---------- header: title left, item counter right, teal rule ---------- */
+/* ---------- primary bar ---------- */
 .ex-top {
-  flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
-  height: 62px; padding: 0 24px 9px; border-bottom: 3px solid #00759a; background: #fff;
+  flex: none; height: 47px; display: flex; align-items: center; gap: 14px;
+  padding: 0 16px; background: #006daa; color: #fff;
 }
-.ex-brand { color: #00759a; font-size: 19px; font-weight: 400; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.ex-top-right { display: flex; align-items: center; gap: 18px; flex: none; }
-.ex-badge { font-size: 13px; white-space: nowrap; }
-.ex-badge.teal { color: #00759a; }
-.ex-badge.pill { background: #00759a; color: #fff; padding: 5px 13px; font-size: 13px; }
-.ex-badge.orange { background: #f26522; color: #fff; padding: 3px 10px; font-weight: 700; letter-spacing: .02em; }
-/* Mode marker: this shell deliberately copies the real exam interface, so it must say so.
-   Without it a first-time candidate reads the light screen as the site breaking. */
-.ex-mode { color: #00759a; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-right: 14px; white-space: nowrap; }
-@media (max-width: 560px) {
-  .ex-foot { flex-wrap: wrap; row-gap: 3px; }
-  .ex-mode { flex-basis: 100%; margin-right: 0; }
-}
-.ex-clock { font-variant-numeric: tabular-nums; font-size: 13px; color: #555; }
-.ex-clock.low { color: #a40000; }
-.ex-part { font-size: 13px; color: #555; white-space: nowrap; }
-.ex-rule { display: none; }
+.ex-brand { font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ex-cand { margin-left: auto; font-size: 13px; color: #dceaf5; white-space: nowrap; }
 
-/* ---------- body with the grey band ---------- */
-.ex-body { flex: 1; display: flex; overflow: auto; }
-.ex-gutter { display: none; width: 17%; max-width: 260px; flex: none; background: #eeefef; }
-@media (min-width: 760px) { .ex-gutter { display: block; } }
-.ex-main { flex: 1; padding: 30px 22px 40px; min-width: 0; }
-@media (min-width: 760px) { .ex-main { padding: 34px 40px 44px 4.2%; } }
-.ex-single { max-width: 740px; }
+/* ---------- secondary bar ---------- */
+.ex-sub {
+  flex: none; height: 32px; display: flex; align-items: center; gap: 10px;
+  padding: 0 8px; background: #80aee1; color: #fff;
+}
+.ex-calc {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px;
+  background: none; border: 1px solid rgba(255, 255, 255, .55); color: #fff;
+  font: 400 13px Tahoma, Arial, sans-serif; cursor: pointer;
+}
+.ex-calc:hover { background: rgba(255, 255, 255, .16); }
+.ex-chip {
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+  color: #fff; border: 1px solid rgba(255, 255, 255, .6); padding: 2px 7px; background: rgba(255, 255, 255, .16);
+}
+.ex-sub-right { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 13px; }
+.ex-count { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ex-clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-clock.low { color: #ffe1e1; font-weight: 700; }
+
+/* ---------- body ---------- */
+.ex-body { flex: 1; display: flex; overflow: hidden; min-height: 0; }
+.ex-gutter { display: none; width: 155px; flex: none; background: #f2f2f2; }
+@media (min-width: 900px) { .ex-gutter { display: block; } }
+.ex-main { flex: 1; overflow: auto; padding: 22px 28px 36px; min-width: 0; }
+@media (min-width: 900px) { .ex-main { padding: 24px 34px 40px 30px; } }
+.ex-single { max-width: 880px; }
+.ex-case-tag {
+  display: inline-block; font-size: 12px; color: #333; border: 1px solid #9a9a9a;
+  padding: 2px 8px; margin: 0 0 14px;
+}
 
 /* ---------- item text ---------- */
-.ex-shell .iv-stem { font-size: 15px; line-height: 1.5; margin: 0 0 14px; max-width: 78ch; color: #333; }
-.ex-shell .iv-instr { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; line-height: 1.5; margin: 0 0 14px; color: #333; max-width: 78ch; }
-.ex-shell .iv-arrow, .ex-arrow { color: #00759a; font-size: 13px; line-height: 1.55; flex: none; }
+.ex-shell .iv-stem { font-size: 15px; line-height: 1.55; margin: 0 0 14px; max-width: 92ch; color: #1b1b1b; }
+.ex-shell .iv-instr { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; line-height: 1.55; margin: 0 0 16px; color: #1b1b1b; max-width: 92ch; }
+.ex-shell .iv-arrow, .ex-arrow { color: #1f5c8b; font-size: 12px; line-height: 1.6; flex: none; }
 .ex-shell .iv-instr b, .ex-instr b { font-weight: 700; }
-.ex-instr { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
+.ex-instr { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; line-height: 1.55; margin: 0 0 14px; }
 
-/* ---------- options: plain rows, no boxes ---------- */
+/* ---------- options: numbered rows, generous spacing, no boxes ---------- */
 .ex-shell .iv-opts { list-style: none; margin: 0; padding: 0; }
 .ex-shell .iv-opt {
   display: flex; gap: 0; align-items: flex-start; width: 100%; text-align: left;
-  padding: 5px 0; font: 400 15px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #333;
+  padding: 11px 0; font: 400 15px/1.5 Tahoma, Arial, sans-serif; color: #1b1b1b;
   background: none; border: 0; cursor: pointer;
 }
 .ex-shell .iv-opt:hover { background: none; }
 .ex-shell .iv-opt input {
-  appearance: none; -webkit-appearance: none; width: 14px; height: 14px; margin: 4px 8px 0 0;
-  border-radius: 50%; background: #dcdcdc; border: 1px solid #c9c9c9; flex: none; position: relative;
+  appearance: none; -webkit-appearance: none; width: 15px; height: 15px; margin: 3px 10px 0 0;
+  border-radius: 50%; background: #dcdcdc; border: 1px solid #b9b9b9; flex: none; position: relative;
 }
 .ex-shell .iv-opt input[type='checkbox'] { border-radius: 2px; }
-.ex-shell .iv-opt input:checked { background: #00759a; border-color: #00759a; }
-.ex-shell .iv-opt input:checked::after {
-  content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fff;
-}
+.ex-shell .iv-opt input:checked { background: #006daa; border-color: #006daa; }
+.ex-shell .iv-opt input:checked::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fff; }
 .ex-shell .iv-opt input[type='checkbox']:checked::after { border-radius: 1px; inset: 3px; }
-.ex-shell .iv-opt .iv-n { width: 20px; flex: none; color: #333; font-variant-numeric: tabular-nums; }
+.ex-shell .iv-opt .iv-n { width: 22px; flex: none; color: #1b1b1b; font-variant-numeric: tabular-nums; }
 .ex-shell .iv-opt .iv-text { flex: 1; }
-.ex-shell .iv-opt.sel { background: none; }
-.ex-shell .iv-opt.ok { background: none; }
-.ex-shell .iv-opt.bad { background: none; }
+.ex-shell .iv-opt.struck .iv-text { text-decoration: line-through; color: #8a8a8a; }
+.ex-shell .iv-opt.sel, .ex-shell .iv-opt.ok, .ex-shell .iv-opt.bad { background: none; }
 
 /* ---------- highlight ---------- */
-.ex-shell .iv-hl { font-size: 15px; line-height: 1.8; margin: 8px 0 0; max-width: 78ch; }
-.ex-shell .iv-hl-seg {
-  font: inherit; color: inherit; background: none; border: 0; padding: 1px 2px; cursor: pointer;
-  border-bottom: 1px dotted #b9c7ce;
-}
-.ex-shell .iv-hl-seg:hover { background: #f3f8fa; }
+.ex-shell .iv-hl { font-size: 15px; line-height: 1.8; margin: 8px 0 0; max-width: 92ch; }
+.ex-shell .iv-hl-seg { font: inherit; color: inherit; background: none; border: 0; padding: 1px 2px; cursor: pointer; border-bottom: 1px dotted #b9c7ce; }
+.ex-shell .iv-hl-seg:hover { background: #eef4f8; }
 .ex-shell .iv-hl-seg.sel { background: #ffe9a8; border-bottom-color: #d7b34a; }
 .ex-shell .iv-hl-seg.ok { background: #d8f0d8; border-bottom-color: #7bb87b; }
 .ex-shell .iv-hl-seg.bad { background: #fadada; border-bottom-color: #cf8f8f; }
 
 /* ---------- cloze ---------- */
-.ex-shell .iv-select {
-  font: 400 14px Helvetica, Arial, sans-serif; padding: 2px 4px; min-width: 130px; max-width: 100%;
-  border: 1px solid #9aa7ae; background: #fff; color: #333; border-radius: 0;
-}
+.ex-shell .iv-select { font: 400 14px Tahoma, Arial, sans-serif; padding: 2px 4px; min-width: 130px; max-width: 100%; border: 1px solid #9aa7ae; background: #fff; color: #1b1b1b; border-radius: 0; }
 .ex-shell .iv-select.ok { border-color: #4c9a4c; }
 .ex-shell .iv-select.bad { border-color: #b45c5c; }
 .ex-shell .iv-note { font-size: 13px; color: #555; margin: 14px 0 0; }
 
-/* ---------- matrix: bordered table, square boxes, light blue header ---------- */
+/* ---------- matrix ---------- */
 .ex-shell .iv-matrix-wrap { overflow-x: auto; margin-top: 4px; }
 .ex-shell .iv-matrix { border-collapse: collapse; width: 100%; font-size: 13px; }
 .ex-shell .iv-matrix th, .ex-shell .iv-matrix td { border: 1px solid #cfcfcf; padding: 7px 9px; }
-.ex-shell .iv-matrix thead th { background: #e6eff7; font-weight: 700; text-align: center; font-size: 13px; }
+.ex-shell .iv-matrix thead th { background: #dde9f3; font-weight: 700; text-align: center; font-size: 13px; }
 .ex-shell .iv-matrix tbody th { text-align: left; font-weight: 400; background: #fbfbfb; }
 .ex-shell .iv-matrix td { text-align: center; width: 110px; }
 .ex-shell .iv-matrix tr.ok th, .ex-shell .iv-matrix tr.ok td { background: #f4faf4; }
@@ -106,126 +111,99 @@
 .ex-shell .iv-matrix-cap { display: none; }
 .ex-shell .iv-cell { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .ex-shell .iv-cell-label { display: none; }
-.ex-shell .iv-cell input {
-  appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border-radius: 2px;
-  background: #dcdcdc; border: 1px solid #c9c9c9;
-}
-.ex-shell .iv-cell input:checked { background: #00759a; border-color: #00759a; box-shadow: inset 0 0 0 3px #fff; }
+.ex-shell .iv-cell input { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border-radius: 2px; background: #dcdcdc; border: 1px solid #b9b9b9; }
+.ex-shell .iv-cell input:checked { background: #006daa; border-color: #006daa; box-shadow: inset 0 0 0 3px #fff; }
 .ex-shell .iv-cell-mark { color: #2f7d32; font-size: 12px; }
 
 /* ---------- bowtie ---------- */
 .ex-shell .iv-bowtie { display: grid; gap: 14px; margin-top: 8px; }
 @media (min-width: 900px) { .ex-shell .iv-bowtie { grid-template-columns: repeat(3, 1fr); } }
 .ex-shell .iv-bowtie-col { border: 1px solid #cfcfcf; padding: 0; background: #fff; }
-.ex-shell .iv-bowtie-col h4 { margin: 0 0 10px; font: 700 13px Helvetica, Arial; color: #333; background: #f2f2f2; border-bottom: 1px solid #cfcfcf; padding: 6px 10px; text-align: center; }
+.ex-shell .iv-bowtie-col h4 { margin: 0 0 10px; font: 700 13px Tahoma, Arial; color: #1b1b1b; background: #f2f2f2; border-bottom: 1px solid #cfcfcf; padding: 6px 10px; text-align: center; }
 .ex-shell .iv-bowtie-col .iv-select { width: calc(100% - 20px); margin: 0 10px 8px; }
-
-/* ---------- bowtie: diagram + chip bank (PDF p.128) ---------- */
 .bt-diagram { position: relative; display: grid; grid-template-columns: 1fr; gap: 14px; margin: 8px 0 20px; }
 .bt-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; display: none; }
 .bt-lines line { stroke: #7cc4de; stroke-width: 1.5; }
-@media (min-width: 820px) { .bt-lines { display: block; } }
-@media (min-width: 820px) { .bt-diagram { grid-template-columns: 1fr 1.15fr 1fr; gap: 26px; align-items: center; } }
+@media (min-width: 820px) { .bt-lines { display: block; } .bt-diagram { grid-template-columns: 1fr 1.15fr 1fr; gap: 26px; align-items: center; } }
 .bt-col { display: flex; flex-direction: column; gap: 8px; }
-.bt-slot {
-  display: block; width: 100%; min-height: 44px; padding: 8px 10px; text-align: center;
-  border: 1px dashed #b7cdd9; background: #f2f7fa; color: #7b95a3; font: 400 13px/1.35 Helvetica, Arial; cursor: pointer;
-}
+.bt-slot { display: block; width: 100%; min-height: 44px; padding: 8px 10px; text-align: center; border: 1px dashed #b7cdd9; background: #f2f7fa; color: #7b95a3; font: 400 13px/1.35 Tahoma, Arial; cursor: pointer; }
 .bt-slot.filled { border: 1px solid #8ecfe8; background: #bfe6f5; color: #123; text-align: left; }
 .bt-bank { display: flex; flex-wrap: wrap; gap: 8px; border: 1px solid #cfcfcf; padding: 12px; }
-.bt-chip {
-  background: #bfe6f5; border: 1px solid #8ecfe8; color: #123; font: 400 13px/1.35 Helvetica, Arial;
-  padding: 8px 10px; cursor: pointer; text-align: left; max-width: 100%;
-}
+.bt-chip { background: #bfe6f5; border: 1px solid #8ecfe8; color: #123; font: 400 13px/1.35 Tahoma, Arial; padding: 8px 10px; cursor: pointer; text-align: left; max-width: 100%; }
 .bt-chip.used { opacity: .3; cursor: default; }
 .bt-chip:hover:not(:disabled) { background: #a8dcf0; }
 
-/* ---------- case study: exhibits left, item right ---------- */
+/* ---------- case study ---------- */
 .ex-case { display: grid; gap: 26px; }
-@media (min-width: 980px) { .ex-case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }
-.ex-case-stem { font-size: 15px; line-height: 1.5; margin: 0 0 16px; color: #333; }
+@media (min-width: 980px) { .ex-case { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 34px; } }
+.ex-case-stem { font-size: 15px; line-height: 1.55; margin: 0 0 14px; color: #1b1b1b; }
 .ex-notes { margin-top: 4px; }
 .ex-notes-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: -1px; align-items: flex-end; }
-.ex-notes-tab {
-  font: 700 12px Helvetica, Arial; padding: 6px 10px; background: #f2f2f2; color: #333;
-  border: 1px solid #cfcfcf; border-bottom: 0; border-radius: 4px 4px 0 0; cursor: pointer; white-space: nowrap;
-}
-.ex-notes-tab.on { background: #fff; color: #333; border-bottom: 1px solid #fff; margin-bottom: -1px; padding-bottom: 7px; position: relative; z-index: 1; }
-.ex-notes-body { border: 1px solid #cfcfcf; padding: 14px 16px; font-size: 14px; line-height: 1.5; max-height: 64vh; overflow: auto; }
+.ex-notes-tab { font: 700 12px Tahoma, Arial; padding: 6px 12px; background: #eeeeee; color: #1b1b1b; border: 1px solid #999; border-bottom: 0; border-radius: 4px 4px 0 0; cursor: pointer; white-space: nowrap; }
+.ex-notes-tab.on { background: #fff; border-bottom: 1px solid #fff; margin-bottom: -1px; padding-bottom: 7px; position: relative; z-index: 1; }
+.ex-notes-body { border: 1px solid #999; padding: 14px 16px; font-size: 14px; line-height: 1.55; max-height: 58vh; overflow: auto; }
 .ex-notes-body p { margin: 0 0 9px; }
 .ex-notes-body p:last-child { margin-bottom: 0; }
 .ex-meta { display: none; }
 
-/* ---------- navigation ---------- */
-.ex-nav {
-  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 9px 24px; border-top: 1px solid #dcdcdc; background: #fff; flex-wrap: wrap;
-}
-.ex-nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.ex-btn {
-  font: 400 13px Helvetica, Arial, sans-serif; padding: 7px 16px; min-height: 33px;
-  background: #fff; color: #333; border: 1px solid #c2c2c2; border-radius: 2px; cursor: pointer;
-}
-.ex-btn:hover:not(:disabled) { background: #f2f6f8; }
-.ex-btn.primary { background: #00759a; border-color: #00759a; color: #fff; }
-.ex-btn.primary:hover:not(:disabled) { background: #00607f; }
-.ex-btn.quiet { border-color: transparent; color: #777; background: none; }
-.ex-btn:disabled { opacity: .45; cursor: not-allowed; }
-.ex-btn.on { background: #fdf3e6; border-color: #c98a3c; color: #7a4d12; }
-
+/* ---------- footer bar ---------- */
 .ex-foot {
-  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 9px 24px; font-size: 12px; color: #8a8a8a; border-top: 1px solid #e6e6e6; background: #fff;
+  flex: none; height: 35px; display: flex; align-items: center; gap: 12px;
+  padding: 0 12px; background: #006daa; color: #fff;
 }
-.ex-page { font-size: 12px; color: #00759a; font-variant-numeric: tabular-nums; }
-
-/* ---------- review panel ---------- */
-.ex-panel { position: fixed; inset: 0; z-index: 210; background: #fff; display: flex; flex-direction: column; }
-.ex-panel-body { flex: 1; overflow: auto; padding: 24px 24px 32px; }
-.ex-panel-count { font-size: 14px; color: #444; margin: 0 0 16px; }
-.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; max-width: 900px; }
-.ex-cell {
-  min-height: 44px; border: 1px solid #c2c2c2; background: #fff; font: 400 13px Helvetica, Arial;
-  cursor: pointer; color: #333; position: relative; border-radius: 0;
+.ex-note { font-size: 10.5px; color: rgba(255, 255, 255, .88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ex-foot-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
+.ex-btn {
+  font: 400 13px Tahoma, Arial, sans-serif; padding: 4px 16px; min-height: 25px;
+  background: none; color: #fff; border: 1px solid rgba(255, 255, 255, .75); border-radius: 2px; cursor: pointer;
 }
-.ex-cell:hover { background: #f2f6f8; }
-.ex-cell.ans { background: #e6eff7; border-color: #00759a; }
-.ex-cell.cur { outline: 2px solid #00759a; outline-offset: 1px; }
-.ex-cell.case { border-left: 3px solid #00759a; }
-.ex-cell.flag::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #c98a3c; }
-.ex-legend { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; color: #555; margin: 16px 0 0; }
-.ex-legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid #c2c2c2; margin-right: 6px; vertical-align: -2px; }
-.ex-legend i.ans { background: #e6eff7; border-color: #00759a; }
-.ex-legend i.case { border-left: 3px solid #00759a; }
-.ex-panel-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.ex-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .16); }
+.ex-btn.primary { background: #fff; border-color: #fff; color: #006daa; font-weight: 700; }
+.ex-btn.primary:hover:not(:disabled) { background: #eaf3f9; }
+.ex-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ex-hint { font-size: 11px; color: #ffe9b0; }
 
-/* ---------- dialogs ---------- */
-.ex-overlay { position: fixed; inset: 0; z-index: 220; background: rgba(25, 32, 38, .38); display: grid; place-items: center; padding: 20px; }
-.ex-dialog { background: #fff; border: 1px solid #c2c2c2; max-width: 470px; width: 100%; padding: 22px 24px; }
-.ex-dialog h3 { margin: 0 0 10px; font: 700 17px Helvetica, Arial; color: #333; }
-.ex-dialog p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #444; }
+/* ---------- dialogs: blue header, white body, as the client shows them ---------- */
+.ex-overlay { position: fixed; inset: 0; z-index: 220; background: rgba(20, 30, 40, .35); display: grid; place-items: center; padding: 20px; }
+.ex-dialog { background: #fff; border: 1px solid #7f8f9c; width: 100%; max-width: 460px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.ex-dialog-hd { background: #006daa; color: #fff; font: 700 14px Tahoma, Arial; padding: 8px 14px; display: flex; align-items: center; gap: 8px; }
+.ex-dialog-bd { padding: 16px 18px 18px; }
+.ex-dialog-bd p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #1b1b1b; }
 .ex-dialog-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.ex-dialog .ex-btn { border-color: #7f8f9c; color: #1b1b1b; }
+.ex-dialog .ex-btn.primary { background: #006daa; border-color: #006daa; color: #fff; }
+
+/* ---------- calculator panel (geometry only; the vendor name is not reproduced) ---------- */
+.ex-calcpanel { position: fixed; right: 24px; top: 92px; z-index: 215; width: 232px; background: #6e7f8c; border: 1px solid #46545f; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
+.ex-calcpanel-hd { background: #24506e; color: #fff; font: 700 12px Tahoma, Arial; padding: 4px 8px; display: flex; align-items: center; justify-content: space-between; }
+.ex-calcpanel-hd button { background: none; border: 0; color: #fff; font-size: 13px; cursor: pointer; line-height: 1; }
+.ex-calcpanel-bd { padding: 8px; }
+.ex-calcdisp { background: #f7f7f2; border: 1px solid #46545f; height: 34px; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px; font: 400 16px 'Courier New', monospace; color: #111; margin-bottom: 6px; }
+.ex-calcbrand { font-size: 9px; color: #e8eef3; text-align: right; margin-bottom: 5px; letter-spacing: .04em; }
+.ex-calcgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.ex-calcgrid button { height: 24px; background: #cfd8dd; border: 1px solid #8a99a3; font: 400 11px Tahoma, Arial; color: #16202a; cursor: pointer; }
+.ex-calcgrid button.op { background: #9fb4c2; }
+.ex-calcgrid button:hover { background: #e3ebef; }
 
 /* ---------- break ---------- */
-.ex-break { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 6px; }
-.ex-break h2 { font: 400 22px Helvetica, Arial; margin: 0 0 6px; color: #333; }
-.ex-break p { font-size: 15px; color: #444; max-width: 44ch; margin: 0; }
-.ex-break-clock { font-size: 40px !important; font-variant-numeric: tabular-nums; margin: 18px 0 22px !important; color: #333 !important; }
+.ex-break { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 6px; background: #fff; }
+.ex-break h2 { font: 400 21px Tahoma, Arial; margin: 0 0 6px; color: #1b1b1b; }
+.ex-break p { font-size: 15px; color: #333; max-width: 46ch; margin: 0; }
+.ex-break-clock { font-size: 40px !important; font-variant-numeric: tabular-nums; margin: 18px 0 22px !important; color: #006daa !important; }
+.ex-break .ex-btn { border-color: #006daa; color: #006daa; padding: 7px 18px; }
+.ex-break .ex-btn.primary { background: #006daa; border-color: #006daa; color: #fff; }
 
-@media (max-width: 520px) {
-  /* two rows on a phone, with a height fixed per breakpoint so the body never starts under the
-     header: the exam title takes the first line, the counter, clock and exit the second */
-  .ex-top { height: 78px; min-height: 78px; padding: 8px 12px 7px; align-items: center; flex-wrap: wrap; row-gap: 6px; }
-  .ex-brand { flex: 1 1 100%; }
-  .ex-top-right { flex: 1 1 100%; justify-content: space-between; gap: 8px; min-width: 0; }
-  .ex-badge { font-size: 12px; }
-  .ex-badge.pill { padding: 4px 10px; font-size: 12px; }
-  .ex-exit { padding: 5px 9px; font-size: 11px; }
-  .ex-brand { font-size: 15px; }
-  .ex-part { display: none; }
-  .ex-nav, .ex-foot { padding: 8px 14px; }
-  .ex-foot { font-size: 11px; gap: 10px; }
-  .ex-foot span:first-child { flex: 1 1 auto; }
-  .ex-page { flex: none; white-space: nowrap; }
-  .ex-main { padding: 22px 16px 32px; }
+/* ---------- phone: the client has no mobile layout, this is our own adaptation ---------- */
+@media (max-width: 640px) {
+  .ex-top { height: auto; min-height: 42px; padding: 7px 12px; }
+  .ex-brand { font-size: 13px; }
+  .ex-cand { display: none; }
+  .ex-sub { height: auto; min-height: 30px; flex-wrap: wrap; row-gap: 4px; padding: 4px 8px; }
+  .ex-sub-right { font-size: 12px; gap: 10px; }
+  .ex-main { padding: 16px 14px 28px; }
+  .ex-foot { height: auto; min-height: 38px; padding: 6px 10px; flex-wrap: wrap; row-gap: 4px; }
+  .ex-note { flex: 1 1 100%; font-size: 10px; white-space: normal; }
+  .ex-shell .iv-opt { padding: 9px 0; }
+  .ex-break-clock { font-size: 32px !important; }
+  .ex-calcpanel { right: 8px; top: 78px; width: 210px; }
 }

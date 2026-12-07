@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Answer, Bank, Item, isCorrect, markSeen } from './bank';
+import { Answer, Bank, Item, markSeen } from './bank';
 import { SPECS, TrackId, sectionMeta } from './taxonomy';
 import { ItemView } from './ItemView';
 
@@ -42,6 +42,27 @@ const fmt = (ms: number) => {
   return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
 };
 
+const WORDS: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
+
+/**
+ * How many selections a multiple-response item allows.
+ * The delivery client shows a "Maximum Selections" dialog when the candidate tries to pick one
+ * more than the item permits, and the item's own instruction is what states the number
+ * ("Select the 3 findings that require follow-up"). 0 means no stated maximum.
+ */
+export function maxSelections(item: Item): number {
+  if (item.itemType !== 'sata') return 0;
+  const m = /select\s+(?:the\s+)?(\d+|two|three|four|five|six|seven)\b/i.exec(item.stem);
+  if (!m) return 0;
+  const key = m[1].toLowerCase();
+  return WORDS[key] ?? (Number(key) || 0);
+}
+
+const hasAnswer = (a: Answer | undefined) => {
+  if (a === null || a === undefined) return false;
+  return Array.isArray(a) ? a.some((x) => x >= 0) : true;
+};
+
 type Props = {
   bank: Bank;
   initial: ExamState;
@@ -52,17 +73,13 @@ type Props = {
 
 export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   const [state, setState] = useState<ExamState>(initial);
-  const [review, setReview] = useState(false);
-  const [confirm, setConfirm] = useState(false);
-
-  // the browser back gesture asks the same question instead of dropping him somewhere else
-  useEffect(() => {
-    const ask = () => setLeave(true);
-    window.addEventListener('ng:exit-ask', ask);
-    return () => window.removeEventListener('ng:exit-ask', ask);
-  }, []);
-  const [leave, setLeave] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const [dialog, setDialog] = useState<null | 'unanswered' | 'max' | 'end' | 'exit'>(null);
+  const [calc, setCalc] = useState(false);
+  /** struck-out options, per item: the delivery client lets you strike a choice to rule it out */
+  const [strikes, setStrikes] = useState<Record<string, number[]>>({});
+  const [gateOpen, setGateOpen] = useState(true);
+  const mainRef = useRef<HTMLDivElement | null>(null);
   const finished = useRef(false);
 
   const items = useMemo(
@@ -70,11 +87,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
     [state.itemIds, bank],
   );
   const spec = SPECS[state.track];
-  // the shell is decided when the attempt is created: an all-MCQ Gulf attempt is the SNLE
-  // simulation, a Gulf case set runs here as a case study. Older stored attempts fall back to
-  // the track rule.
   const snle = (state.shell ?? (state.track === 'gulf' ? 'snle' : 'app')) === 'snle';
-  const shellCls = 'ex-shell' + (snle ? ' snle' : '');
   const item = items[state.index];
   // A case set is one short linked run, not a two-part simulation: it never shows a part counter.
   const multiPart = spec.parts.length > 1 && !item?.caseId;
@@ -87,7 +100,13 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   useEffect(() => { onPersist(state); }, [state]);
   useEffect(() => { markSeen([state.itemIds[0]]); }, []);
 
-  // clock
+  // the browser back gesture asks the same question instead of dropping him somewhere else
+  useEffect(() => {
+    const ask = () => setDialog('exit');
+    window.addEventListener('ng:exit-ask', ask);
+    return () => window.removeEventListener('ng:exit-ask', ask);
+  }, []);
+
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
@@ -130,24 +149,45 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   useEffect(() => {
     const guard = () => {
       window.history.pushState({ exam: true }, '', location.pathname + location.search);
-      setLeave(true);
+      setDialog('exit');
     };
     window.history.pushState({ exam: true }, '', location.pathname + location.search);
     window.addEventListener('popstate', guard);
     return () => window.removeEventListener('popstate', guard);
   }, []);
 
+  /* The delivery client will not let a candidate leave an item whose content runs past the
+     bottom of the screen until it has been read to the end: the Next control stays inert and
+     a "Scroll Down" button appears. Measured on the client, kept here. */
+  const measureGate = () => {
+    const el = mainRef.current;
+    if (!el) return;
+    const overflow = el.scrollHeight - el.clientHeight > 6;
+    setGateOpen(!overflow || el.scrollTop + el.clientHeight >= el.scrollHeight - 6);
+  };
+
+  useEffect(() => {
+    const el = mainRef.current;
+    if (el) el.scrollTop = 0;
+    setGateOpen(true);
+    const t = window.setTimeout(measureGate, 60);
+    return () => window.clearTimeout(t);
+  }, [state.index, item?.id]);
+
+  useEffect(() => {
+    window.addEventListener('resize', measureGate);
+    return () => window.removeEventListener('resize', measureGate);
+  }, []);
+
   if (!item) return <div className="ex-shell" />;
   // Defence in depth for the SNLE shell: it may only ever show a four-option MCQ.
   if (snle && item.itemType !== 'mcq') {
     return (
-      <div className={shellCls}>
-        <div className="ex-top">
-          <div className="ex-brand">{state.title}</div>
-          <div className="ex-top-right"><span className="ex-badge">Question {state.index + 1} of {items.length}</span></div>
-        </div>
+      <div className="ex-shell">
+        <div className="ex-top"><div className="ex-brand">NurseGulf Practice Exam</div></div>
+        <div className="ex-sub"><span className="ex-chip">Practice</span></div>
         <div className="ex-main"><p>This question type is not part of the SNLE exam.</p></div>
-        <div className="ex-foot"><span>Original practice items</span><span className="ex-page">Page {state.index + 1}/{items.length}</span></div>
+        <div className="ex-foot"><span className="ex-note">Independent practice tool, not the official exam</span></div>
       </div>
     );
   }
@@ -155,178 +195,230 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit }: Props) {
   const caseId = item.caseId;
   const caseItems = caseId ? items.filter((i) => i.caseId === caseId) : [];
   const casePos = caseId ? caseItems.findIndex((i) => i.id === item.id) + 1 : 0;
-  const answered = Object.entries(state.answers).filter(([id, a]) => {
-    const it = items.find((x) => x.id === id);
-    if (!it || a === null) return false;
-    return Array.isArray(a) ? a.some((x) => x >= 0) : true;
-  }).length;
-  const flagged = Object.values(state.flags).filter(Boolean).length;
+  const answered = items.filter((it) => hasAnswer(state.answers[it.id])).length;
   const last = state.index === items.length - 1;
-  const accent = caseId ? 'orange' : 'teal';
+  const cap = maxSelections(item);
 
   const setAnswer = (a: Answer) => update({ answers: { ...state.answers, [item.id]: a } });
-  const go = (i: number) => { update({ index: i }); setReview(false); };
+  const toggleStrike = (i: number) => setStrikes((prev) => {
+    const list = prev[item.id] ?? [];
+    return { ...prev, [item.id]: list.includes(i) ? list.filter((x) => x !== i) : [...list, i] };
+  });
 
   const breakAt = spec.parts.length > 1 ? spec.parts[0].items : spec.breakAfterItem;
+
+  /* Next never skips: an unanswered item stops it, exactly as the client does. */
   const next = () => {
+    if (!hasAnswer(state.answers[item.id])) { setDialog('unanswered'); return; }
+    if (!gateOpen) {
+      const el = mainRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+      return;
+    }
     const nextIndex = state.index + 1;
-    if (breakAt && !state.breakUsed && nextIndex === breakAt && nextIndex < items.length) {
+    if (nextIndex >= items.length) { setDialog('end'); return; }
+    if (breakAt && !state.breakUsed && nextIndex === breakAt) {
       update({ index: nextIndex, breakUsed: true, phase: 'break', breakEndsAt: Date.now() + spec.breakMinutes * 60000 });
       return;
     }
     update({ index: nextIndex });
   };
 
-  if (state.phase === 'break') {
-    return (
-      <div className={shellCls}>
-        <div className="ex-top">
-          <div className="ex-brand">{state.title}</div>
-          <div className="ex-top-right">
-            <span className="ex-badge teal">Break</span>
-          </div>
-        </div>
-        <div className="ex-rule" />
-        <div className="ex-break">
-          <h2>Scheduled break</h2>
-          <p>You have {spec.breakMinutes} minutes. {multiPart ? `Part ${part + 2} of ${spec.parts.length} starts on its own when the break ends, with a full ${spec.parts[part + 1]?.minutes ?? 120} minutes.` : 'The five-hour limit includes this break.'}</p>
-          <p className="ex-break-clock" role="timer" aria-label="Break remaining">{fmt(breakLeft)}</p>
-          <button className="ex-btn primary" onClick={endBreak}>End break and start {multiPart ? `part ${part + 2}` : 'the exam'}</button>
-        </div>
-        <div className="ex-foot">
-          <span>Original practice item · not a past exam question</span>
-          <span className="ex-page">Break</span>
-        </div>
+  const chrome = (mid: React.ReactNode, foot: React.ReactNode, main: React.ReactNode) => (
+    <div className="ex-shell">
+      <div className="ex-top">
+        <div className="ex-brand">{state.title || 'NurseGulf Practice Exam'}</div>
       </div>
+      <div className="ex-sub">{mid}</div>
+      <div className="ex-body">
+        <div className="ex-gutter" aria-hidden />
+        <div className="ex-main" ref={mainRef} onScroll={measureGate}>{main}</div>
+      </div>
+      <div className="ex-foot">{foot}</div>
+    </div>
+  );
+
+  if (state.phase === 'break') {
+    return chrome(
+      <><span className="ex-chip">Practice</span><div className="ex-sub-right"><span className="ex-count">Scheduled break</span></div></>,
+      <span className="ex-note">Independent practice tool, not the official exam</span>,
+      <div className="ex-break">
+        <h2>Scheduled break</h2>
+        <p>
+          You have {spec.breakMinutes} minutes.{' '}
+          {multiPart
+            ? `Part ${part + 2} of ${spec.parts.length} starts on its own when the break ends, with a full ${spec.parts[part + 1]?.minutes ?? 120} minutes.`
+            : 'The exam clock does not stop for this break.'}
+        </p>
+        <p className="ex-break-clock" role="timer" aria-label="Break remaining">{fmt(breakLeft)}</p>
+        <button className="ex-btn primary" onClick={endBreak}>End break and continue</button>
+      </div>,
     );
   }
 
   return (
-    <div className={shellCls}>
+    <div className="ex-shell">
       <div className="ex-top">
-        <div className="ex-brand">{state.title}</div>
-        <div className="ex-top-right">
-          {multiPart && <span className="ex-part">Part {part + 1} of {spec.parts.length}</span>}
-          {caseId
-            ? <span className="ex-badge pill">Case Study Screen {casePos} of {caseItems.length}</span>
-            : snle
-              ? <span className="ex-badge snle-count">Question {state.index + 1} of {items.length}</span>
-              : <span className="ex-badge teal">Item: {state.index + 1}</span>}
-          <span className={'ex-clock' + (left < 300000 ? ' low' : '')} role="timer" aria-label="Time remaining">{fmt(left)}</span>
-          <button className="ex-exit" onClick={() => setLeave(true)} aria-label="Exit the exam">
-            <span aria-hidden="true">x</span> Exit exam
-          </button>
+        <div className="ex-brand">{state.title || 'NurseGulf Practice Exam'}</div>
+      </div>
+      <div className="ex-sub">
+        <button className="ex-calc" onClick={() => setCalc((v) => !v)} aria-pressed={calc}>
+          <span aria-hidden="true">▣</span> Calculator
+        </button>
+        <span className="ex-chip" title="Independent practice tool, not the official exam">Practice</span>
+        <div className="ex-sub-right">
+          {multiPart && <span>Part {part + 1} of {spec.parts.length}</span>}
+          <span className="ex-count">Item: {state.index + 1}</span>
+          <span className={'ex-clock' + (left < 300000 ? ' low' : '')} role="timer" aria-label="Time remaining">
+            Time Remaining {fmt(left)}
+          </span>
         </div>
       </div>
-      <div className={'ex-rule ' + accent} />
 
       <div className="ex-body">
         <div className="ex-gutter" aria-hidden />
-        <main className="ex-main">
+        <div className="ex-main" ref={mainRef} onScroll={measureGate}>
           {caseId ? (
-            <CaseScreen bank={bank} item={item} answer={state.answers[item.id] ?? null} onChange={setAnswer} />
+            <>
+              <span className="ex-case-tag">Screen {casePos} of {caseItems.length}</span>
+              <CaseScreen
+                bank={bank}
+                item={item}
+                answer={state.answers[item.id] ?? null}
+                onChange={setAnswer}
+                struck={strikes[item.id] ?? []}
+                onStrike={toggleStrike}
+                cap={cap}
+                onMax={() => setDialog('max')}
+              />
+            </>
           ) : (
             <div className="ex-single">
-              <ItemView item={item} answer={state.answers[item.id] ?? null} onChange={setAnswer} mode="exam" />
+              <ItemView
+                item={item}
+                answer={state.answers[item.id] ?? null}
+                onChange={setAnswer}
+                mode="exam"
+                struck={strikes[item.id] ?? []}
+                onStrike={toggleStrike}
+                maxSelections={cap}
+                onMaxHit={() => setDialog('max')}
+              />
             </div>
-          )}
-        </main>
-      </div>
-
-      <div className="ex-nav">
-        <span className="ex-part">{answered} answered · {flagged} flagged</span>
-        <div className="ex-nav-btns">
-          <button className="ex-btn" disabled={state.index === 0} onClick={() => go(state.index - 1)}>Previous</button>
-          <button className={'ex-btn' + (state.flags[item.id] ? ' on' : '')} onClick={() => update({ flags: { ...state.flags, [item.id]: !state.flags[item.id] } })}>
-            {state.flags[item.id] ? 'Unflag' : 'Flag'}
-          </button>
-          <button className="ex-btn" onClick={() => setReview(true)}>Review</button>
-          {last ? (
-            <button className="ex-btn primary" onClick={() => setConfirm(true)}>Submit exam</button>
-          ) : (
-            <button className="ex-btn primary" onClick={next}>Next</button>
           )}
         </div>
       </div>
 
       <div className="ex-foot">
-        <span className="ex-mode">NurseGulf exam simulation</span>
-        <span>Original practice items · written to the published blueprint, not past exam questions</span>
-        <span className="ex-page">Page {state.index + 1}/{items.length}</span>
+        <span className="ex-note">
+          Independent practice tool, not the official exam, not affiliated with the board or its testing vendor
+        </span>
+        <div className="ex-foot-right">
+          {!gateOpen && <span className="ex-hint">Scroll to the end of the item to continue</span>}
+          <button className="ex-btn primary" onClick={next} disabled={!gateOpen}>
+            {last ? 'End Exam' : 'Next'} <span aria-hidden="true">▶</span>
+          </button>
+        </div>
       </div>
 
-      {review && (
-        <div className="ex-panel">
-          <div className="ex-top">
-            <div className="ex-brand">Review</div>
-            <div className="ex-top-right">
-              <span className="ex-clock">{fmt(left)}</span>
-              <button className="ex-btn" onClick={() => setReview(false)}>Return to question</button>
-            </div>
-          </div>
-          <div className={'ex-rule ' + accent} />
-          <div className="ex-panel-body">
-            <p className="ex-panel-count">{answered} of {items.length} answered · {flagged} flagged</p>
-            <div className="ex-grid">
-              {items.map((it, k) => {
-                const a = state.answers[it.id];
-                const isAns = a !== null && a !== undefined && (!Array.isArray(a) || a.some((x) => x >= 0));
-                return (
-                  <button
-                    key={it.id}
-                    className={'ex-cell' + (isAns ? ' ans' : '') + (k === state.index ? ' cur' : '') + (state.flags[it.id] ? ' flag' : '') + (it.caseId ? ' case' : '')}
-                    onClick={() => go(k)}
-                  >
-                    {k + 1}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="ex-legend">
-              <span><i className="ans" />Answered</span>
-              <span><i />Not answered</span>
-              <span><i className="case" />Case study screen</span>
-              <span>Dot = flagged</span>
-            </div>
-            <div className="ex-panel-actions">
-              <button className="ex-btn" onClick={() => setReview(false)}>Return to question</button>
-              <button className="ex-btn primary" onClick={() => setConfirm(true)}>Submit exam</button>
-              <button className="ex-btn quiet" onClick={() => setLeave(true)}>Exit the exam</button>
-            </div>
-          </div>
-        </div>
-      )}
+      {calc && <Calculator onClose={() => setCalc(false)} />}
 
-      {confirm && (
-        <div className="ex-overlay">
-          <div className="ex-dialog">
-            <h3>Submit exam?</h3>
-            <p>
-              {items.length - answered > 0
-                ? `${items.length - answered} question${items.length - answered > 1 ? 's are' : ' is'} unanswered and will be scored as incorrect.`
-                : 'All questions are answered.'}
-              {flagged > 0 ? ` ${flagged} flagged.` : ''} You cannot return to the exam after submitting.
-            </p>
-            <div className="ex-dialog-row">
-              <button className="ex-btn" onClick={() => setConfirm(false)}>Return to exam</button>
-              <button className="ex-btn primary" onClick={() => finish('submitted')}>Submit exam</button>
-            </div>
-          </div>
-        </div>
+      {dialog === 'unanswered' && (
+        <Dialog title="Response Required" onClose={() => setDialog(null)}
+          body="You cannot continue with this question unanswered. Select the response you think is correct, then choose Next."
+          ok={() => setDialog(null)} />
       )}
+      {dialog === 'max' && (
+        <Dialog title="Maximum Selections" onClose={() => setDialog(null)}
+          body={`You have reached the maximum number of selections for this item. Deselect a response before choosing another one.`}
+          ok={() => setDialog(null)} />
+      )}
+      {dialog === 'end' && (
+        <Dialog title="End of the examination" onClose={() => setDialog(null)}
+          body={`You have answered ${answered} of ${items.length} items. This is the last item, and the examination ends when you continue. You cannot return to an item once you leave it.`}
+          ok={() => finish('submitted')} okLabel="End the exam" cancel={() => setDialog(null)} />
+      )}
+      {dialog === 'exit' && (
+        <Dialog title="Exit the examination" onClose={() => setDialog(null)}
+          body="Leaving now abandons this attempt. Nothing you have answered is scored and this attempt is not saved."
+          ok={() => onExit()} okLabel="Exit and abandon" cancel={() => setDialog(null)} />
+      )}
+    </div>
+  );
+}
 
-      {leave && (
-        <div className="ex-overlay">
-          <div className="ex-dialog">
-            <h3>Exit the exam?</h3>
-            <p>Leaving now <b>abandons this attempt</b>. Nothing you have answered is scored and this mock is not saved. You will go back to the Mock exam screen, where you can start a fresh attempt.</p>
-            <div className="ex-dialog-row">
-              <button className="ex-btn primary" onClick={() => setLeave(false)}>Stay in the exam</button>
-              <button className="ex-btn" onClick={() => onExit()}>Exit and abandon</button>
-            </div>
+function Dialog({ title, body, ok, okLabel, cancel, onClose }: {
+  title: string; body: string; ok: () => void; okLabel?: string; cancel?: () => void; onClose: () => void;
+}) {
+  return (
+    <div className="ex-overlay" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="ex-dialog">
+        <div className="ex-dialog-hd"><span aria-hidden="true">ⓘ</span> {title}</div>
+        <div className="ex-dialog-bd">
+          <p>{body}</p>
+          <div className="ex-dialog-row">
+            {cancel && <button className="ex-btn" onClick={cancel}>Return to the exam</button>}
+            <button className="ex-btn primary" onClick={ok}>{okLabel ?? 'OK'}</button>
           </div>
         </div>
-      )}
+        <button hidden onClick={onClose} aria-hidden="true" tabIndex={-1} />
+      </div>
+    </div>
+  );
+}
+
+/** The on-screen calculator: the client floats a four-function panel over the item. */
+function Calculator({ onClose }: { onClose: () => void }) {
+  const [display, setDisplay] = useState('0');
+  const [acc, setAcc] = useState<number | null>(null);
+  const [op, setOp] = useState<string | null>(null);
+  const [fresh, setFresh] = useState(true);
+
+  const digit = (d: string) => {
+    setDisplay((cur) => (fresh || cur === '0' ? d : cur + d));
+    setFresh(false);
+  };
+  const point = () => {
+    if (fresh) { setDisplay('0.'); setFresh(false); return; }
+    setDisplay((cur) => (cur.includes('.') ? cur : cur + '.'));
+  };
+  const apply = (a: number, b: number, o: string) =>
+    o === '+' ? a + b : o === '-' ? a - b : o === '×' ? a * b : o === '÷' ? (b === 0 ? NaN : a / b) : b;
+  const operate = (nextOp: string | null) => {
+    const cur = Number(display);
+    const value = acc !== null && op ? apply(acc, cur, op) : cur;
+    const shown = Number.isFinite(value) ? String(Math.round(value * 1e10) / 1e10) : 'Error';
+    setDisplay(shown);
+    setAcc(nextOp ? Number(shown) : null);
+    setOp(nextOp);
+    setFresh(true);
+  };
+  const keys = ['7', '8', '9', '÷', 'C', '4', '5', '6', '×', 'CE', '1', '2', '3', '-', '%', '0', '.', '±', '+', '='];
+  const press = (k: string) => {
+    if (/^[0-9]$/.test(k)) return digit(k);
+    if (k === '.') return point();
+    if (k === 'C' || k === 'CE') { setDisplay('0'); setAcc(null); setOp(null); setFresh(true); return; }
+    if (k === '±') { setDisplay((cur) => (cur.startsWith('-') ? cur.slice(1) : '-' + cur)); return; }
+    if (k === '%') { setDisplay((cur) => String(Number(cur) / 100)); return; }
+    if (k === '=') return operate(null);
+    return operate(k);
+  };
+
+  return (
+    <div className="ex-calcpanel" role="dialog" aria-label="Calculator">
+      <div className="ex-calcpanel-hd">
+        <span>Calculator</span>
+        <button onClick={onClose} aria-label="Close the calculator">✕</button>
+      </div>
+      <div className="ex-calcpanel-bd">
+        <div className="ex-calcdisp" aria-live="polite">{display}</div>
+        <div className="ex-calcbrand">Practice calculator</div>
+        <div className="ex-calcgrid">
+          {keys.map((k) => (
+            <button key={k} className={/[÷×\-+=%]/.test(k) ? 'op' : ''} onClick={() => press(k)}>{k}</button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -348,7 +440,10 @@ const instructionLine = (stem: string) => {
   return (hit || '').trim();
 };
 
-function CaseScreen({ bank, item, answer, onChange }: { bank: Bank; item: Item; answer: Answer; onChange: (a: Answer) => void }) {
+function CaseScreen({ bank, item, answer, onChange, struck, onStrike, cap, onMax }: {
+  bank: Bank; item: Item; answer: Answer; onChange: (a: Answer) => void;
+  struck: number[]; onStrike: (i: number) => void; cap: number; onMax: () => void;
+}) {
   const study = bank.cases.find((c) => c.id === item.caseId);
   const [tab, setTab] = useState(0);
   const exhibits = study?.exhibits || [];
@@ -389,7 +484,17 @@ function CaseScreen({ bank, item, answer, onChange }: { bank: Bank; item: Item; 
       </div>
       <div className="ex-case-right">
         {lead && <p className="ex-instr"><span className="ex-arrow" aria-hidden>➤</span><span>{lead}</span></p>}
-        <ItemView item={item} answer={answer} onChange={onChange} mode="exam" hideContext />
+        <ItemView
+          item={item}
+          answer={answer}
+          onChange={onChange}
+          mode="exam"
+          hideContext
+          struck={struck}
+          onStrike={onStrike}
+          maxSelections={cap}
+          onMaxHit={onMax}
+        />
         <p className="ex-meta">{meta.short} · {item.topic.replace(/_/g, ' ')}</p>
       </div>
     </div>

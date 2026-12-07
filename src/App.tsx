@@ -405,7 +405,9 @@ export function App() {
   }, [fixtures]);
 
   // Items arrive when a screen needs them, not before: the landing only reads the manifest.
-  const needsItems = !COUNT_ONLY.has(route.name);
+  // A restored attempt needs them on any route: reloading in the middle of an exam must not leave
+  // the shell with no items behind it.
+  const needsItems = !COUNT_ONLY.has(route.name) || !!exam;
   const [itemsLoading, setItemsLoading] = useState(false);
   useEffect(() => {
     if (!needsItems || !bank || bank.items.length || itemsLoading) return;

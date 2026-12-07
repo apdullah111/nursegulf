@@ -12,6 +12,14 @@ type Props = {
   hideContext?: boolean;
   /** number the choices A, B, C ... instead of 1, 2, 3 ... */
   letters?: boolean;
+  /** options the candidate has struck out, by index */
+  struck?: number[];
+  /** right-click on an option strikes it out; the delivery clients both do this */
+  onStrike?: (i: number) => void;
+  /** stated maximum for a multiple-response item; 0 means no maximum */
+  maxSelections?: number;
+  /** called when the candidate tries to pick one more than the item allows */
+  onMaxHit?: () => void;
 };
 
 const INSTRUCTION: Record<string, string> = {
@@ -134,7 +142,7 @@ function BowtieDiagram({ children, version }: { children: React.ReactNode; versi
   );
 }
 
-export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideContext, letters }: Props) {
+export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit }: Props) {
   const isCase = !!item.caseId;
   const type = item.itemType;
   const correctSet = new Set(item.correctIndices);
@@ -151,7 +159,10 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
       if (disabled) return;
       if (multi) {
         const list = Array.isArray(answer) ? [...(answer as number[])] : [];
-        onChange(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
+        if (list.includes(i)) { onChange(list.filter((x) => x !== i)); return; }
+        // the item states its own maximum; the client refuses the extra selection and says so
+        if (maxSelections > 0 && list.length >= maxSelections) { onMaxHit?.(); return; }
+        onChange([...list, i]);
       } else {
         onChange(i);
       }
@@ -175,8 +186,9 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
             return (
               <li key={i}>
                 <label
+                  onContextMenu={onStrike ? (e) => { e.preventDefault(); onStrike(i); } : undefined}
                   className={
-                    'iv-opt' + (sel ? ' sel' : '') + (ok ? ' ok' : '') + (bad ? ' bad' : '')
+                    'iv-opt' + (struck.includes(i) ? ' struck' : '') + (sel ? ' sel' : '') + (ok ? ' ok' : '') + (bad ? ' bad' : '')
                     + (multi && reveal && ok && sel ? ' earned' : '')
                     + (multi && reveal && ok && !sel ? ' missed' : '')
                     + (multi && reveal && !ok && sel ? ' cost' : '')
