@@ -58,14 +58,15 @@
 @keyframes sim-flow{to{stroke-dashoffset:-40}}
 
 /* --------------------------------------------------------------- monitor */
-.sim-mon{position:absolute; right:3%; top:5%; width:min(44%, 320px); z-index:3}
+.sim-mon{position:absolute; right:2%; top:3%; width:min(40%, 240px); z-index:3}
 .sim-mon-bezel{border-radius:10px; background:linear-gradient(180deg,#1a2a31,#0d171c); border:1px solid rgba(180,220,230,.18); box-shadow:0 18px 40px -18px #000, inset 0 1px 0 rgba(255,255,255,.07)}
 .sim-mon-bar{display:flex; justify-content:space-between; padding:4px 8px; font-size:9px; letter-spacing:.12em; color:#7fa4ae; font-weight:700}
-.sim-mon-screen{position:relative; aspect-ratio:16/10; border-radius:0 0 9px 9px; background:radial-gradient(120% 100% at 50% 0%,#04191c,#020c0e); overflow:hidden}
-.sim-mon-screen canvas{position:absolute; inset:0; width:100%; height:100%}
-.sim-mon-nums{position:absolute; inset:0; pointer-events:none; padding:6px 8px; display:grid; grid-template-columns:1fr 1fr; gap:0 6px; align-content:start}
+.sim-mon-screen{position:relative; aspect-ratio:10/11; border-radius:0 0 9px 9px; background:radial-gradient(120% 100% at 50% 0%,#04191c,#020c0e); overflow:hidden; display:flex; flex-direction:column}
+.sim-mon-screen canvas{position:relative; flex:1 1 auto; width:100%; min-height:0}
+.sim-mon-nums{position:relative; flex:0 0 42%; pointer-events:none; padding:2px 6px 5px; display:grid; grid-template-columns:1fr 1fr; gap:1px 4px; align-content:center; border-top:1px solid rgba(110,231,183,.16)}
 .sim-mon-nums .nm{display:flex; align-items:baseline; gap:3px; font-variant-numeric:tabular-nums}
-.sim-mon-nums .nm span{font-size:clamp(15px,4.4vw,22px); font-weight:800; line-height:1; color:#d8f7ef; text-shadow:0 0 12px rgba(45,212,191,.55)}
+
+.sim-mon-nums .nm span{font-size:clamp(13px,3.6vw,19px); font-weight:800; line-height:1; color:#d8f7ef; text-shadow:0 0 12px rgba(45,212,191,.55)}
 .sim-mon-nums .nm i{font-style:normal; font-size:8px; letter-spacing:.1em; color:#6f9aa4; font-weight:700}
 .sim-mon-nums .nm b{font-size:9px; color:#7fb3bd; font-weight:600}
 .sim-mon-nums .hr span{color:#6ee7b7}
@@ -75,7 +76,7 @@
 @keyframes sim-alarm{0%,100%{box-shadow:0 0 0 1px rgba(248,113,113,.25),0 18px 40px -18px #000}50%{box-shadow:0 0 0 2px rgba(248,113,113,.65),0 18px 40px -18px #000}}
 
 /* ------------------------------------------------------------------ pump */
-.sim-pump{position:absolute; right:3%; top:52%; width:min(44%,320px); z-index:3; border-radius:10px; background:linear-gradient(180deg,#16262d,#0b151a); border:1px solid rgba(180,220,230,.14); box-shadow:0 16px 34px -20px #000; transition:border-color var(--dur-3), transform var(--dur-3) var(--ease-out)}
+.sim-pump{position:absolute; right:2%; bottom:5%; width:min(38%,250px); z-index:3; border-radius:10px; background:linear-gradient(180deg,#16262d,#0b151a); border:1px solid rgba(180,220,230,.14); box-shadow:0 16px 34px -20px #000; transition:border-color var(--dur-3), transform var(--dur-3) var(--ease-out)}
 .sim-pump.loaded{border-color:rgba(45,212,191,.4)}
 .sim-pump-top{display:flex; align-items:center; gap:6px; padding:5px 8px; border-bottom:1px solid rgba(180,220,230,.1)}
 .sim-pump-ch{font-size:9px; font-weight:800; color:#0b151a; background:#5d7d88; border-radius:3px; padding:1px 5px}
@@ -117,13 +118,13 @@
 .sim-cats button i{font-style:normal; color:var(--c-ink-3); font-size:9px}
 .sim-cats button.on{background:var(--c-accent-soft); border-color:var(--c-accent-line); color:var(--c-accent-ink)}
 .sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2)}
-.sim-item{display:flex; align-items:center; gap:8px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:grab; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
+.sim-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:grab; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
 .sim-item:hover,.sim-item.on{border-color:var(--c-accent-line); transform:translateY(-1px); box-shadow:0 12px 24px -18px #000}
 .sim-item.empty{cursor:default; opacity:.4; border-style:dashed}
-.sim-item-t{display:flex; flex-direction:column; min-width:0; flex:1}
+.sim-item-t{display:flex; flex-direction:column; min-width:0; flex:1 1 60px}
 .sim-item-t b{font-size:var(--fs-meta); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .sim-item-t i{font-style:normal; font-size:10px; color:var(--c-ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.sim-item-cls{font-size:8px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 5px; border-radius:3px; align-self:flex-start}
+.sim-item-cls{order:3; width:100%; text-align:center; font-size:8px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 5px; border-radius:3px; align-self:flex-start}
 
 /* the containers themselves: real shapes, no manufacturer branding */
 .sim-vial{position:relative; flex:0 0 auto; width:26px; height:38px; display:block}
@@ -188,9 +189,9 @@
 .sim-debrief p{margin:2px 0 0; font-size:var(--fs-meta); color:var(--c-ink-2)}
 
 @media (max-width:520px){
-  .sim-stage{height:min(46vh,340px); min-height:250px}
-  .sim-mon{width:52%; top:4%}
-  .sim-pump{width:52%; top:50%}
+  .sim-stage{height:min(50vh,380px); min-height:270px}
+  .sim-mon{width:47%; top:3%}
+  .sim-pump{width:47%; bottom:5%}
   .sim-dl{grid-template-columns:1fr}
   .sim-dl dt{padding-top:8px}
 }

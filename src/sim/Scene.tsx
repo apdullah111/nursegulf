@@ -92,7 +92,7 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
       </g>
 
       <rect x="0" y="0" width="420" height="640" fill="url(#doorSpill)" />
-      <ellipse cx="470" cy="300" rx="330" ry="190" fill="#cfeeff" opacity="0.05" filter="url(#softer)" />
+      <ellipse cx="470" cy="300" rx="360" ry="210" fill="#cfeeff" opacity="0.10" filter="url(#softer)" />
 
       <g>
         <path d="M1000 96 L860 112 L858 124 L1000 112 Z" fill="#22333b" />
@@ -119,6 +119,7 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
       </g>
 
       <ellipse cx="470" cy="560" rx="380" ry="52" fill="#000" opacity="0.5" filter="url(#softer)" />
+      <g transform="translate(-30,-41) scale(1.15)">
 
       <g opacity="0.85">
         <path d="M196 300 L206 300 L206 470 L196 470 Z" fill="#31454f" />
@@ -136,6 +137,9 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
       <path d="M232 358 C290 372 360 372 398 356" stroke="#5d747f" strokeWidth="2" fill="none" opacity="0.6" />
 
       <g className="sim-patient">
+        {/* the shadow the body throws into the mattress: without this the figure floats */}
+        <ellipse cx="452" cy="452" rx="196" ry="46" fill="#0a1216" opacity="0.62" filter="url(#soft)" />
+        <ellipse cx="300" cy="404" rx="66" ry="40" fill="#0a1216" opacity="0.5" filter="url(#soft)" />
         <path d="M300 352 C348 336 430 330 500 336 C556 342 590 360 596 388 L588 430 C520 442 420 446 350 440 C312 436 292 424 288 404 Z" fill="url(#gown)" />
         <path d="M340 372 C370 386 392 404 398 438" stroke="#5f7783" strokeWidth="2.4" fill="none" opacity="0.55" />
         <path d="M420 360 C440 382 452 408 454 440" stroke="#5f7783" strokeWidth="2" fill="none" opacity="0.45" />
@@ -149,6 +153,8 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
         <path d="M540 424 C556 454 562 490 560 524" stroke="#22363f" strokeWidth="2.4" fill="none" opacity="0.35" />
         <path d="M660 428 C672 456 676 490 674 522" stroke="#22363f" strokeWidth="2.2" fill="none" opacity="0.3" />
         <path d="M356 428 C450 418 540 416 610 422" stroke="#8fa9b5" strokeWidth="2.6" fill="none" opacity="0.35" />
+        <path d="M430 436 C470 452 500 470 508 494" stroke="#9fc4cf" strokeWidth="2" fill="none" opacity="0.45" />
+        <path d="M432 437 C472 453 502 471 510 495" stroke="#e2fffa" strokeWidth="1" fill="none" opacity="0.5" />
         <g className="sim-chest">
           <path d="M352 424 C420 414 500 412 560 416 C540 400 470 392 400 398 C372 402 356 412 352 424 Z" fill="#7d97a3" opacity="0.28" />
         </g>
@@ -175,6 +181,7 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
             <path d="M248 314 L240 316" stroke="#cfe6ee" strokeWidth="2.6" strokeLinecap="round" />
             <path d="M246 314 C228 316 214 322 206 334" stroke="#bcdbe6" strokeWidth="2.2" fill="none" opacity="0.7" />
           </g>
+          <path d="M330 262 C338 280 338 304 328 320" stroke="#cdeee8" strokeWidth="2.4" fill="none" opacity="0.32" strokeLinecap="round" />
           <ellipse cx="278" cy="262" rx="16" ry="7" fill="#ffe9dc" opacity="0.16" filter="url(#tight)" />
           <ellipse cx="268" cy="306" rx="10" ry="5" fill="#ffe9dc" opacity="0.10" filter="url(#tight)" />
         </g>
@@ -193,6 +200,11 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
         </g>
 
         <path d="M604 424 C622 420 636 424 642 434 C646 442 638 450 626 450 C612 450 600 442 600 432 Z" fill="#c08a6e" opacity="0.9" />
+        {/* rim: a cool edge where the monitor's light catches the shoulder, the blanket crest and the arm */}
+        <path d="M330 340 C352 330 372 330 392 336" stroke="#bff3ec" strokeWidth="2.6" fill="none" opacity="0.5" strokeLinecap="round" />
+        <path d="M352 424 C430 412 520 410 600 416 C660 420 712 430 752 444" stroke="#a8e6e0" strokeWidth="2.2" fill="none" opacity="0.34" strokeLinecap="round" />
+        <path d="M356 428 C450 418 540 416 610 422" stroke="#d8fff8" strokeWidth="1.5" fill="none" opacity="0.3" />
+        <path d="M350 410 C392 420 448 434 506 456" stroke="#cdf6ef" strokeWidth="1.8" fill="none" opacity="0.4" strokeLinecap="round" />
       </g>
 
       <g>
@@ -208,6 +220,7 @@ export function Scene({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flow
         <circle cx="512" cy="461" r="12" fill="none" stroke="#2dd4bf" strokeWidth="1.6" opacity={lineAttached ? 0.25 : 0.75} />
       </g>
 
+      </g>
       <g opacity="0.96">
         <path d="M0 520 L250 502 L268 640 L0 640 Z" fill="#0d191f" />
         <path d="M0 520 L250 502 L252 512 L0 530 Z" fill="#25404b" />

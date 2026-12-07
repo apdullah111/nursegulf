@@ -265,7 +265,7 @@ export function SimPage() {
               </button>
             );
           })}
-          {!q && Array.from({ length: Math.max(0, active.bays - items.length) }).map((_, i) => (
+          {!q && Array.from({ length: Math.min(3, Math.max(0, active.bays - items.length)) }).map((_, i) => (
             <div key={'e' + i} className="sim-item empty" aria-hidden="true"><span className="sim-vial ghost" /><span className="sim-item-t"><b>—</b><i>reference pending</i></span></div>
           ))}
         </div>
@@ -353,7 +353,7 @@ export function SimPage() {
               <li>Watch an effect begin, plateau and wear off, and act again when it does.</li>
             </ul>
             <button className="sim-begin" onClick={() => setPrebrief(false)}>Begin</button>
-            <p className="sim-sup">Section supervised by Shaimaa · designed to the INACSL Healthcare Simulation Standards of Best Practice (2021).</p>
+            <p className="sim-sup">Supervised and maintained by Shaimaa · built to the INACSL Healthcare Simulation Standards of Best Practice (2021): prebriefing, simulation design, facilitation, debriefing · every number and every drug in this section carries its source.</p>
           </div>
         </div>
       )}
