@@ -227,7 +227,10 @@ const TABS: { key: string; label: string; Icon: any; aria: string }[] = [
   { key: 'learn', label: 'Study', Icon: IconNotes, aria: 'Study' },
   { key: 'practice', label: 'Practice', Icon: IconListCheck, aria: 'Practice' },
   { key: 'mock', label: 'Mock exam', Icon: IconClock, aria: 'Mock exam' },
-  { key: 'jobs', label: 'Jobs', Icon: IconBriefcase, aria: 'Jobs' },
+  /* Jobs gives up its slot to Analytics. The bar is six columns and the labels only fit at this
+     width; Jobs keeps a card and a button on the home page and its own row in the More sheet, so
+     it is one tap from the landing, while analytics is the surface a candidate returns to. */
+  { key: 'progress', label: 'Analytics', Icon: IconChartBar, aria: 'Analytics' },
 ];
 
 /** everything not in the bar, grouped. A new section is one entry here. */
