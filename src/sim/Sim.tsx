@@ -114,7 +114,8 @@ export function SimPage() {
     if (item.kind === 'fluid') {
       if (over(hookRef, e.clientX, e.clientY, 90)) {
         setBagOn(true);
-        s.giveFluid(CRYSTALLOID.bagMl);
+        // a hung bag runs at a rate, so taking it down stops it; wide open here
+        s.startFluid(999, CRYSTALLOID.bagMl);
         window.setTimeout(() => setLineOn(true), 700);
         say('Bag hung. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
@@ -199,7 +200,21 @@ export function SimPage() {
       </div>
 
       <div className="sim-stage" ref={stageRef}>
-        <Bay bagRef={bagRef} hookRef={hookRef} hubRef={hubRef} bagAttached={bagOn} lineAttached={lineOn} flowing={running} />
+        <Bay
+          bagRef={bagRef}
+          hookRef={hookRef}
+          hubRef={hubRef}
+          bagAttached={bagOn}
+          lineAttached={lineOn}
+          flowing={running || bagOn}
+          onBagClick={() => {
+            const s = simRef.current;
+            s?.stopFluid();
+            setBagOn(false);
+            setLineOn(false);
+            say('Bag down, infusion stopped. The line comes with it.');
+          }}
+        />
 
         <Monitor register={register} alarmRef={alarmRef} />
 

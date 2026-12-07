@@ -105,6 +105,10 @@ export class Sim {
   private rand = rng(0x5eed);
   private spo2Lag = 0.97;
   private pendingFluid: { ml: number; left: number }[] = [];
+  // A hung bag is a running infusion, not a bolus: it gives at a rate and it
+  // stops when the bag comes down. Wide-open gravity is ~999 mL/h.
+  infusionMlH = 0;
+  bagMl = 0;
   private fired = new Set<string>();
   private lastAlarmKey = '';
   private alarmSaid = new Map<string, number>();
@@ -269,6 +273,15 @@ export class Sim {
     }
     this.pendingFluid = this.pendingFluid.filter((b) => b.left > 0.5);
 
+    // ---- infusion from the hung bag --------------------------------------
+    if (this.infusionMlH > 0 && this.bagMl > 0) {
+      const give = Math.min(this.bagMl, (this.infusionMlH / 60) * dm);
+      this.bagMl -= give;
+      s.vol += give / (this.scenario.weightKg * 40);
+      this.fluidMl += give;
+      if (this.bagMl <= 0.5) { this.bagMl = 0; this.infusionMlH = 0; this.push('act', 'Bag empty'); }
+    }
+
     // ---- slow drifts ------------------------------------------------------
     const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
     s.lactate = clamp(s.lactate - clearance * dm, 0.4, 15);
@@ -345,6 +358,24 @@ export class Sim {
     if (!p.running) return;
     p.running = false;
     this.push('act', d.name + ' stopped');
+  }
+
+  startFluid(mlH: number, bagMl = 1000) {
+    this.bagMl = bagMl;
+    this.infusionMlH = mlH;
+    this.push('act', 'Crystalloid hanging, running at ' + mlH + ' mL/h');
+  }
+
+  setFluidRate(mlH: number) {
+    if (this.infusionMlH === 0 && mlH > 0) { this.push('act', 'Infusion restarted at ' + mlH + ' mL/h'); }
+    else if (mlH === 0 && this.infusionMlH > 0) { this.push('act', 'Infusion stopped'); }
+    this.infusionMlH = mlH;
+  }
+
+  stopFluid() {
+    if (this.infusionMlH > 0) this.push('act', 'Bag taken down, infusion stopped');
+    this.infusionMlH = 0;
+    this.bagMl = 0;
   }
 
   giveFluid(ml: number) {

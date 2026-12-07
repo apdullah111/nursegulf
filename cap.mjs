@@ -87,17 +87,41 @@ for (const tag of want) {
   await wait(1200);
   if (tag.endsWith('-bag')) {
     const wait2 = (ms) => new Promise((r) => setTimeout(r, ms));
-    await pg.evaluate(() => { const b=[...document.querySelectorAll('.sim-cats button')].find(x=>x.textContent.startsWith('Fluids')); b?.click(); });
-    await wait2(500);
-    const a = await pg.evaluate(() => { const e=document.querySelector('.sim-items .sim-item'); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
-    const z = await pg.evaluate(() => { const e=document.querySelector('.sim-hook'); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
-    if (!a || !z) throw new Error('drag targets missing');
-    const send = (type, x, y) => pg.evaluate((t, X, Y) => { const el=document.querySelector('.sim-page'); el.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:X,clientY:Y,pointerId:1,isPrimary:true})); }, type, x, y);
-    await send('pointerdown', a.x, a.y); await wait2(120);
-    for (let i=1;i<=10;i++){ await send('pointermove', a.x+(z.x-a.x)*i/10, a.y+(z.y-a.y)*i/10); await wait2(45); }
-    await send('pointerup', z.x, z.y); await wait2(1200);
-    const log = await pg.evaluate(() => document.querySelector('.sim-log')?.innerText.replace(/\n/g,' ').slice(-60));
-    console.log('BAG', log);
+    // the site's account dialog is .ng-overlay[data-open], not .sim-modal: it covers
+    // the whole page at the top z-index, so nothing behind it can be clicked.
+    const gate = await pg.evaluate(() => !!document.querySelector('.ng-overlay[data-open]'));
+    if (gate) throw new Error('account dialog still open: clicks cannot reach the bay');
+    const tab = await pg.evaluate(() => { const b=[...document.querySelectorAll('.sim-cats button')].find(x=>/Fluid/i.test(x.textContent)); if(!b) return null; b.scrollIntoView({block:'center'}); const r=b.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
+    if (!tab) throw new Error('no Fluids tab');
+    console.log('BEFORE', JSON.stringify(await pg.evaluate(()=>({sel:[...document.querySelectorAll('.sim-cats button')].filter(b=>b.getAttribute('aria-selected')==='true').map(b=>b.textContent), items:[...document.querySelectorAll('.sim-items .sim-item b')].map(x=>x.textContent)}))));
+    console.log('TABHIT', JSON.stringify(await pg.evaluate(({x,y})=>{const e=document.elementFromPoint(x,y);return e?e.tagName+'.'+(e.getAttribute('class')||''):null}, tab)));
+    await pg.mouse.click(tab.x, tab.y);
+    console.log('MOUNTS', JSON.stringify(await pg.evaluate(()=>({cats:document.querySelectorAll('.sim-cats').length, pages:document.querySelectorAll('.sim-page').length, items:document.querySelectorAll('.sim-items').length, bay:document.querySelectorAll('.sim-bay-photo').length}))));
+    console.log('DOMCLICK', JSON.stringify(await pg.evaluate(()=>{const b=[...document.querySelectorAll('.sim-cats button')].find(x=>/Fluid/i.test(x.textContent));b.click();return {sel:[...document.querySelectorAll('.sim-cats button')].filter(y=>y.getAttribute('aria-selected')==='true').map(y=>y.textContent)}})));
+    await wait2(400);
+    console.log('DOMAFTER', JSON.stringify(await pg.evaluate(()=>({items:[...document.querySelectorAll('.sim-items .sim-item b')].map(x=>x.textContent)}))));
+    console.log('AFTER', JSON.stringify(await pg.evaluate(()=>({sel:[...document.querySelectorAll('.sim-cats button')].filter(b=>b.getAttribute('aria-selected')==='true').map(b=>b.textContent), items:[...document.querySelectorAll('.sim-items .sim-item b')].map(x=>x.textContent)}))));
+    for (let i=0;i<20;i++) { const ok = await pg.evaluate(() => [...document.querySelectorAll('.sim-items .sim-item b')].some(x=>/crystalloid/i.test(x.textContent))); if (ok) break; await wait2(150); }
+    const a = await pg.evaluate(() => { const e=[...document.querySelectorAll('.sim-items .sim-item')].find(x=>/crystalloid/i.test(x.textContent)); if(!e) return null; e.scrollIntoView({block:'center'}); const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
+    const z = await pg.evaluate(() => { const e=document.querySelector('.sim-hook'); const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
+    if (!a || !z) throw new Error('drag targets missing ' + JSON.stringify(await pg.evaluate(() => ({ cats: [...document.querySelectorAll('.sim-cats button')].map(x=>x.textContent), items: [...document.querySelectorAll('.sim-items .sim-item')].map(x=>x.querySelector('b')?.textContent) }))));
+    await pg.mouse.move(a.x, a.y); await pg.mouse.down(); await wait2(150);
+    for (let i=1;i<=12;i++){ await pg.mouse.move(a.x+(z.x-a.x)*i/12, a.y+(z.y-a.y)*i/12); await wait2(40); }
+    await pg.mouse.up(); await wait2(1500);
+    const hung = await pg.evaluate(() => !!document.querySelector('.sim-bag.on'));
+    const log1 = await pg.evaluate(() => document.querySelector('.sim-log')?.innerText.replace(/\n/g,' '));
+    console.log('BAG hung=' + hung + ' log=' + log1);
+    if (!hung) throw new Error('the bag did not hang: ' + log1);
+    await wait2(5000);
+    await pg.screenshot({ path: '/tmp/cap-' + tag + '-up.png' });
+    // take it down with a real click on the bag: the object leaves the hook and the infusion stops
+    const box = await pg.evaluate(() => { const e=document.querySelector('.sim-bag.on'); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
+    if (!box) throw new Error('bag vanished before take-down');
+    await pg.mouse.click(box.x, box.y); await wait2(1000);
+    const down = await pg.evaluate(() => ({ stillOn: !!document.querySelector('.sim-bag.on'), line: !!document.querySelector('.sim-line'), log: document.querySelector('.sim-log')?.innerText.replace(/\n/g,' ') }));
+    console.log('BAGDOWN ' + JSON.stringify(down));
+    if (down.stillOn || down.line) throw new Error('take-down did not remove the bag and line: ' + JSON.stringify(down));
+    if (!/Bag taken down, infusion stopped/.test(down.log || '')) throw new Error('take-down not logged: ' + JSON.stringify(down));
   }
   if (phone) {
     const cdp = await pg.target().createCDPSession();
@@ -112,7 +136,7 @@ for (const tag of want) {
   // every frame proves its own preconditions
   const pre = await pg.evaluate(() => {
     const img = document.querySelector('.sim-bay-photo');
-    const blocked = [...document.querySelectorAll('.sim-modal')].some((m) => /Before you begin|Create your account/i.test(m.textContent));
+    const blocked = [...document.querySelectorAll('.sim-modal')].some((m) => /Before you begin|Create your account/i.test(m.textContent)) || !!document.querySelector('.ng-overlay[data-open]');
     const nums = [...document.querySelectorAll('.sim-mon-nums .nm span, .sim-mon-nums .nm b')].map((e) => e.textContent);
     return { loaded: !!(img && img.naturalWidth > 0), blocked, placeholders: nums.filter((n) => n === '--' || n === '--/--').length, nums };
   });

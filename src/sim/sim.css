@@ -260,7 +260,9 @@
 .sim-pole path{fill:none;stroke:#c9d4d8;stroke-width:.55}
 .sim-pole-foot{fill:#b3bfc4;opacity:.7}
 .sim-bag{opacity:0;transition:opacity .18s ease}
-.sim-bag.on{opacity:1}
+.sim-bag.on{opacity:1;cursor:pointer}
+.sim-bag.on:hover{filter:drop-shadow(0 0 1.2px var(--sim-accent,#7fd1e8))}
+.sim-bag.on:focus-visible{outline:none;filter:drop-shadow(0 0 2px var(--sim-accent,#7fd1e8))}
 .sim-bag-body{fill:#dfeef4;opacity:.55;stroke:#eef7fa;stroke-width:.25}
 .sim-bag-fluid{fill:#cfe6f0;opacity:.9}
 .sim-bag-drop{stroke:#bfe0ee;stroke-width:.3;fill:none}
@@ -329,10 +331,13 @@
     max-width:1180px; margin-inline:auto;
   }
   .sim-head{grid-column:1 / -1; width:100%; max-width:none}
-  .sim-stage{grid-column:1; grid-row:2; width:100%; max-width:none; margin:0; aspect-ratio:4/5; height:auto; max-height:76vh; align-self:start}
-  .sim-dock{grid-column:1; grid-row:3; padding-top:10px}
-  .sim-shelf{grid-column:2; grid-row:2 / span 2; width:100%; max-width:none; margin:0; align-self:stretch}
-  .sim-log{grid-column:2; grid-row:4; width:100%; max-width:none; margin:0}
+  /* the bay and the drop target must both fit the first screen: the primary action
+     cannot require a scroll on a desktop. The photograph keeps its 4:5 uncropped, so the
+     height is what is capped, not the width. */
+  .sim-stage{grid-column:1; grid-row:2; margin:0; aspect-ratio:4/5; height:min(calc(100vh - 320px), 620px); width:auto; max-width:none; align-self:start; justify-self:start}
+  .sim-dock{grid-column:1; grid-row:3; padding-top:10px; justify-content:flex-start}
+  .sim-shelf{grid-column:2; grid-row:2; width:100%; max-width:none; margin:0; align-self:start}
+  .sim-log{grid-column:2; grid-row:3; width:100%; max-width:none; margin:0; align-self:start}
   .sim-foot{grid-column:1 / -1; width:100%; max-width:none}
   .sim-cats{flex-wrap:wrap; overflow:visible}
 }

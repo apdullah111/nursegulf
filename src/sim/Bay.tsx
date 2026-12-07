@@ -21,9 +21,10 @@ type Props = {
   bagAttached: boolean;
   lineAttached: boolean;
   flowing: boolean;
+  onBagClick?: () => void;
 };
 
-export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowing }: Props) {
+export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowing, onBagClick }: Props) {
   return (
     <div className="sim-bay">
       <img className="sim-bay-photo" src={bayPhoto} alt="" draggable={false} />
@@ -57,7 +58,15 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
         </g>
 
         {/* the bag, when one is hung: fluid, a drip chamber, and a port */}
-        <g ref={bagRef} className={'sim-bag' + (bagAttached ? ' on' : '')}>
+        <g
+          ref={bagRef}
+          className={'sim-bag' + (bagAttached ? ' on' : '')}
+          role={bagAttached ? 'button' : undefined}
+          aria-label={bagAttached ? 'Fluid bag, take it down' : undefined}
+          tabIndex={bagAttached ? 0 : undefined}
+          onClick={bagAttached ? onBagClick : undefined}
+          onKeyDown={bagAttached ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onBagClick?.(); } } : undefined}
+        >
           <path d="M8.0 11.2 h1.6" stroke="#dbe9ee" strokeWidth="0.3" fill="none" />
           <rect x="6.2" y="11.6" width="7.2" height="13.2" rx="1.4" className="sim-bag-body" />
           <rect x="6.2" y="13.4" width="7.2" height="11.4" rx="1.3" fill="url(#fluid)" opacity="0.92" />
