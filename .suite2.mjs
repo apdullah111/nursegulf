@@ -14,9 +14,9 @@ const shell=async p=>p.evaluate(()=>({exam:!!document.querySelector('.sn, .ex-sh
 {const p=await b.newPage();await p.setViewport({width:1280,height:900});await seed(p);
  await p.goto(B+'/nursegulf/mock/',{waitUntil:'networkidle2'});await sleep(900);
  const t=await p.evaluate(()=>[...document.querySelectorAll('.topic .tag')].map(e=>e.textContent.trim()));
- ok('gulf quick mock card',t[0]==='20 items · two blocks of 10 · 12 min each',t[0]);
- ok('gulf half mock card',t[1]==='100 items · two blocks of 50 · 60 min each',t[1]);
- ok('gulf full simulation card',t[2]==='200 items · two blocks of 100 · 120 min each',t[2]);
+ ok('gulf quick mock card',t[0]==='20 items · 24 min',t[0]);
+ ok('gulf half mock card',t[1]==='100 items · 120 min',t[1]);
+ ok('gulf full simulation card',t[2]==='200 items · 240 min',t[2]);
  await clickText(p,'button','NCLEX-RN');await sleep(800);
  const t2=await p.evaluate(()=>[...document.querySelectorAll('.topic .tag')].map(e=>e.textContent.trim()));
  ok('nclex card is not split',t2[0]==='20 items · 48 min',t2[0]);
