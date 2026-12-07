@@ -127,6 +127,11 @@ Run the same checks as any deploy, against `https://<domain>/`:
 - Six routes return 200 with prerendered content: `/`, `/pathways/`, `/pathway/egypt/`,
   `/pathway/snle/`, `/pathway/nclex/`, `/pathway/india/`. Each pathway page shows its article text
   with the top nav and the bottom bar.
+- Content, not just status: open `/pathway/india/` and `/pathway/egypt/` on the new domain and read the
+  article. India must show its step list and the Delhi/Mumbai comparison, Egypt must show the licence
+  steps and the sentence "Every figure here carries the date it was checked". A page that returns 200
+  and renders empty is the failure this whole runbook exists to prevent, so check the text itself,
+  not the status code and not the byte-identical file.
 - The live `sitemap.xml` is byte-identical to `dist/sitemap.xml`, has six `<loc>` entries, and every
   one carries `<domain>`; each listed URL returns 200 with real content, not a 404 page served with a
   200.
@@ -142,12 +147,15 @@ Run the same checks as any deploy, against `https://<domain>/`:
 
 Do these by hand on the day:
 
-- **Supabase Auth.** Project Settings -> Auth -> URL Configuration: the Site URL and the redirect
-  allowlist must include `https://<domain>/`. Without it, email-code sign-in and password-recovery
-  links point at the old origin.
-- **Passkeys.** The auth vendor library reads `window.location.origin`, so a passkey registered on the
-  github.io origin will not work on the new domain; those users re-register. If passkeys are off in
-  the project, ignore this.
+- **Supabase Auth.** Confirmed reachable on 7 December 2026: the cloud-browser profile is signed in
+  as `apdullahhassan8@gmail.com`, the only member of the NurseGulf organisation and its **Owner**, so
+  the project `nqvloooqjaxdhyasmlvr` is ours to configure. Current URL Configuration today: Site URL
+  `https://apdullah111.github.io/nursegulf/`, and **no redirect URLs at all**. On the day: set the
+  Site URL to `https://<domain>/` and add `https://<domain>/**` to the redirect allowlist. Without
+  that, email-code sign-in and password-recovery links point at the old origin.
+- **Passkeys.** Off in the project on 7 December 2026 (the Enable Passkey authentication switch reads
+  off), so the origin change breaks no one today. If passkeys are ever switched on, remember that a
+  credential registered on the github.io origin is bound to it and will not work on the new domain.
 - **Search Console.** Add `<domain>` as a property and submit the new sitemap. The old property keeps
   its history.
 - **Signed-in flow.** Sign in through the real button on the new domain with a throwaway account,
