@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T09:54:54+00:00",
+ "generated_at": "2026-12-07T09:58:36+00:00",
  "countries": [
   {
    "code": "SA",
@@ -12491,7 +12491,13 @@
      "source": "HSE",
      "sector": "hospital",
      "level": "specialist",
-     "salary": null
+     "salary": {
+      "min": 72230,
+      "max": 81606,
+      "currency": "EUR",
+      "period": "year",
+      "estimated": true
+     }
     }
    ]
   },
@@ -91483,7 +91489,13 @@
      "source": "inPA",
      "sector": "public health",
      "level": "specialist",
-     "salary": null
+     "salary": {
+      "min": 23000.0,
+      "max": 28000.0,
+      "currency": "EUR",
+      "period": "year",
+      "estimated": false
+     }
     },
     {
      "id": "it-inpa-fadadcd35e",

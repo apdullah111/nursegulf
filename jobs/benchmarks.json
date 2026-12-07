@@ -1,16 +1,76 @@
 {
  "GB": {
-  "entry": {"min": 31049, "max": 37796, "currency": "GBP", "period": "year"},
-  "advanced": {"min": 38682, "max": 46580, "currency": "GBP", "period": "year"},
-  "specialist": {"min": 47810, "max": 125637, "currency": "GBP", "period": "year"}
+  "entry": {
+   "min": 31049,
+   "max": 37796,
+   "currency": "GBP",
+   "period": "year"
+  },
+  "advanced": {
+   "min": 38682,
+   "max": 46580,
+   "currency": "GBP",
+   "period": "year"
+  },
+  "specialist": {
+   "min": 47810,
+   "max": 125637,
+   "currency": "GBP",
+   "period": "year"
+  }
  },
  "US": {
-  "entry": {"min": 68940, "max": 97550, "currency": "USD", "period": "year"},
-  "advanced": {"min": 97550, "max": 137470, "currency": "USD", "period": "year"},
-  "specialist": {"min": 137470, "max": 177390, "currency": "USD", "period": "year"}
+  "entry": {
+   "min": 68940,
+   "max": 97550,
+   "currency": "USD",
+   "period": "year"
+  },
+  "advanced": {
+   "min": 97550,
+   "max": 137470,
+   "currency": "USD",
+   "period": "year"
+  },
+  "specialist": {
+   "min": 137470,
+   "max": 177390,
+   "currency": "USD",
+   "period": "year"
+  }
  },
  "CA": {
-  "entry": {"min": 40.24, "max": 48.48, "currency": "CAD", "period": "hour"},
-  "advanced": {"min": 48.48, "max": 57.68, "currency": "CAD", "period": "hour"}
+  "entry": {
+   "min": 40.24,
+   "max": 48.48,
+   "currency": "CAD",
+   "period": "hour"
+  },
+  "advanced": {
+   "min": 48.48,
+   "max": 57.68,
+   "currency": "CAD",
+   "period": "hour"
+  }
+ },
+ "IE": {
+  "entry": {
+   "min": 37288,
+   "max": 46620,
+   "currency": "EUR",
+   "period": "year"
+  },
+  "advanced": {
+   "min": 46620,
+   "max": 55477,
+   "currency": "EUR",
+   "period": "year"
+  },
+  "specialist": {
+   "min": 72230,
+   "max": 81606,
+   "currency": "EUR",
+   "period": "year"
+  }
  }
 }

@@ -311,7 +311,12 @@ def italy(limit=5000):
             sedi=it.get('sedi') or []
             pd=(it.get('dataPubblicazione') or '')[:10]
             dl=(it.get('dataScadenza') or '')[:10]
-            out.append(dict(title=tit[:180],employer=(enti[0] if enti else 'Ente non indicato'),
+            smin=it.get('salaryMin'); smax=it.get('salaryMax'); sal=None
+            try:
+                if smin and smax and float(smax)>float(smin):
+                    sal={'min':float(smin),'max':float(smax),'currency':'EUR','period':'year','estimated':False}
+            except Exception: sal=None
+            out.append(dict(salary=sal,title=tit[:180],employer=(enti[0] if enti else 'Ente non indicato'),
                 city=(sedi[-1] if sedi else ''),posted=pd or None,deadline=dl or None,
                 url='https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id='+str(it.get('id')),
                 source='inPA',sector='public health',country='IT'))
