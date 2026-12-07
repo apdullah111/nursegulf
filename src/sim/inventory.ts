@@ -116,7 +116,7 @@ export const ITEMS: ShelfItem[] = [
   },
   {
     id: 'cannula', kind: 'device', name: 'Peripheral cannula', strength: '20 G',
-    form: 'cannula', classId: 'device', use: 'Access · the patient already has one in the right forearm',
+    form: 'cannula', classId: 'device', use: 'Access · a 20 G cannula, sited in the back of the hand',
   },
 ];
 

@@ -7,7 +7,7 @@ import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
 import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
-import { World, type Place } from './objects';
+import { World, accessReady, loadedDrug, type Place } from './objects';
 
 const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
 
@@ -22,20 +22,22 @@ export function SimPage() {
   const pumpRef = useRef<HTMLDivElement | null>(null);
   const alarmRef = useRef<HTMLDivElement | null>(null);
 
-  const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[] });
+  const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0 });
   /* the bay is a world of objects with places; the page only draws where they are */
   const worldRef = useRef<World | null>(null);
   if (!worldRef.current) worldRef.current = new World(() => simRef.current);
   const [places, setPlaces] = useState<Record<string, Place>>({ ...worldRef.current.places });
   const bagOn = places.crystalloid === 'patient';
   const lineOn = places.line === 'patient';
+  const cannulaOn = places.cannula === 'patient';
+  const pumpDrug = loadedDrug(worldRef.current!);
   const put = (id: string, to: Place) => {
     const w = worldRef.current!;
     if (!w.move(id, to)) return false;
     setPlaces({ ...w.places });
     return true;
   };
-  const [pumpDrug, setPumpDrug] = useState<string | null>(null);
+
   const [rate, setRate] = useState(0);
   const [running, setRunning] = useState(false);
   const [cat, setCat] = useState(CATEGORIES[0].id);
@@ -59,8 +61,8 @@ export function SimPage() {
     simRef.current = new Engine(scenario);
     worldRef.current!.clear();
     setPlaces({ ...worldRef.current!.places });
-    setPumpDrug(null); setRunning(false); setRate(0);
-    setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice() });
+    setRunning(false); setRate(0);
+    setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl });
   }, [scenario]);
 
   useEffect(() => { if (simRef.current) simRef.current.speed = speed; }, [speed]);
@@ -84,7 +86,7 @@ export function SimPage() {
         acc += dt;
         if (acc > 0.25) {
           acc = 0;
-          setSnap({ t: s.t, v: s.v, alarms: s.alarms, verdict: s.verdict(), log: s.log.slice(-8) });
+          setSnap({ t: s.t, v: s.v, alarms: s.alarms, verdict: s.verdict(), log: s.log.slice(-8), bag: s.bagMl });
         }
       }
       raf = requestAnimationFrame(loop);
@@ -124,19 +126,34 @@ export function SimPage() {
     const item = ITEMS.find((i) => i.id === d.id)!;
     const s = simRef.current;
     if (!s) return;
+    if (item.id === 'cannula') {
+      if (over(hubRef, e.clientX, e.clientY, 70)) {
+        put('cannula', 'patient');
+        say('Cannula sited in the back of the hand. Access is in.');
+      } else say('Site the cannula in the back of the hand.');
+      return;
+    }
+    if (item.id === 'givingset') {
+      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
+      say('The giving set comes with the bag: hang the bag and it runs down to the cannula.');
+      return;
+    }
     if (item.kind === 'fluid') {
       if (over(hookRef, e.clientX, e.clientY, 90)) {
+        if (!cannulaOn) { say('No access. Site a cannula before you hang the bag.'); return; }
         // placing the bag starts the infusion; the set follows it down
-        put('crystalloid', 'patient');
+        if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
         window.setTimeout(() => put('line', 'patient'), 700);
         say('Bag hung, pressure bag wide open: a litre in about four minutes. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
     }
     if (item.drugId && over(pumpRef, e.clientX, e.clientY, 90)) {
-      if (!lineOn) { say('No access. Connect the line to the cannula first.'); return; }
+      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
+      if (!lineOn) { say('No line. Hang a bag so the giving set reaches the cannula.'); return; }
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
-      setPumpDrug(drug.id); setRate(drug.start.lo); setRunning(false);
+      if (!put(drug.id, 'pump')) { say('No access. Site a cannula and hang a bag first.'); return; }
+      setRate(drug.start.lo); setRunning(false);
       say(drug.name + ' loaded. Set the rate, then start it.');
       return;
     }
@@ -203,6 +220,12 @@ export function SimPage() {
         </div>
         <div className="sim-head-r">
           <button className={'sim-verdict ' + snap.verdict.tone}>{snap.verdict.text}</button>
+          <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
+            Guide
+          </button>
+          <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
+            {SUPERVISOR.callLabel}
+          </button>
           <div className="sim-speed" role="group" aria-label="Simulation speed">
             {[1, 2, 4].map((x) => (
               <button key={x} className={speed === x ? 'on' : ''} onClick={() => setSpeed(x)}>{x}×</button>
@@ -218,6 +241,8 @@ export function SimPage() {
           hubRef={hubRef}
           bagAttached={bagOn}
           lineAttached={lineOn}
+          cannulaIn={cannulaOn}
+          bagFill={bagOn ? Math.max(0, Math.min(1, (snap.bag || 0) / CRYSTALLOID.bagMl)) : 0}
           flowing={running || bagOn}
           onBagClick={() => {
             // taking the bag away undoes what placing it did, and the set comes with it
@@ -228,15 +253,6 @@ export function SimPage() {
         />
 
         <Monitor register={register} alarmRef={alarmRef} />
-
-        <div className="sim-tools">
-          <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
-            Guide
-          </button>
-          <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
-            {SUPERVISOR.callLabel}
-          </button>
-        </div>
 
         {call.open && (
           <div className="sim-call" role="region" aria-label={'Call ' + SUPERVISOR.name + ', ' + SUPERVISOR.role}>

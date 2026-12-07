@@ -20,11 +20,14 @@ type Props = {
   hubRef: React.Ref<SVGGElement>;
   bagAttached: boolean;
   lineAttached: boolean;
+  cannulaIn: boolean;
   flowing: boolean;
+  /** 0..1 of the bag still to run */
+  bagFill: number;
   onBagClick?: () => void;
 };
 
-export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowing, onBagClick }: Props) {
+export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowing, cannulaIn, bagFill, onBagClick }: Props) {
   return (
     <div className="sim-bay">
       <img className="sim-bay-photo" src={bayPhoto} alt="" draggable={false} />
@@ -47,50 +50,68 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
               <stop offset="1" stopColor="#cfe8f3" stopOpacity="0.98" />
             </linearGradient>
           </defs>
-          <rect x="3.05" y="9.5" width="0.5" height="88" rx="0.25" fill="url(#chrome)" />
+          <rect x="4.05" y="16.2" width="0.5" height="82" rx="0.25" fill="url(#chrome)" />
           {/* hook crown */}
-          <path d="M1.6 10.2 h3.4" stroke="#cfdde2" strokeWidth="0.4" fill="none" />
-          <path d="M2.1 10.2 v1.6 a1.1 1.1 0 0 0 2.2 0 v-1.6" stroke="#cfdde2" strokeWidth="0.32" fill="none" />
+          <path d="M2.6 16.9 h3.4" stroke="#cfdde2" strokeWidth="0.4" fill="none" />
+          <path d="M3.1 16.9 v1.6 a1.1 1.1 0 0 0 2.2 0 v-1.6" stroke="#cfdde2" strokeWidth="0.32" fill="none" />
           {/* base */}
-          <path d="M0.7 97.4 h5.2" stroke="#b9c8ce" strokeWidth="0.45" fill="none" />
-          <circle cx="1.0" cy="98.2" r="0.42" fill="#8b9ba2" />
-          <circle cx="6.0" cy="98.2" r="0.42" fill="#8b9ba2" />
+          <path d="M1.7 98.2 h5.2" stroke="#b9c8ce" strokeWidth="0.45" fill="none" />
+          <circle cx="2.0" cy="99.0" r="0.42" fill="#8b9ba2" />
+          <circle cx="7.0" cy="99.0" r="0.42" fill="#8b9ba2" />
         </g>
 
-        {/* the bag, when one is hung: fluid, a drip chamber, and a port */}
+        {/* the bag, when one is hung. It has to read as a bag of fluid at 360 px:
+            contrast against the wall, a label, a drip chamber, and a fluid level that
+            falls as it runs. The tappable area is larger than the drawing, because a
+            thumb is not a mouse. */}
         <g
           ref={bagRef}
           className={'sim-bag' + (bagAttached ? ' on' : '')}
           role={bagAttached ? 'button' : undefined}
-          aria-label={bagAttached ? 'Fluid bag, take it down' : undefined}
+          aria-label={bagAttached ? 'Fluid bag, running at 15000 mL/h, take it down' : undefined}
           tabIndex={bagAttached ? 0 : undefined}
           onClick={bagAttached ? onBagClick : undefined}
           onKeyDown={bagAttached ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onBagClick?.(); } } : undefined}
         >
-          <path d="M8.0 11.2 h1.6" stroke="#dbe9ee" strokeWidth="0.3" fill="none" />
-          <rect x="6.2" y="11.6" width="7.2" height="13.2" rx="1.4" className="sim-bag-body" />
-          <rect x="6.2" y="13.4" width="7.2" height="11.4" rx="1.3" fill="url(#fluid)" opacity="0.92" />
-          <rect x="7.0" y="12.1" width="1.0" height="11.6" rx="0.5" fill="#ffffff" opacity="0.35" />
-          {/* drip chamber */}
-          <rect x="9.2" y="25.2" width="1.3" height="3.0" rx="0.45" fill="#e8f4f9" opacity="0.9" />
-          <circle cx="9.85" cy="27.0" r="0.22" fill="#9fd3e6" className="sim-bag-drop" />
+          {/* hit area: at least 44 by 44 CSS px on a phone, wider than the drawing */}
+          <rect x="2.5" y="15.0" width="16" height="21.5" fill="transparent" />
+          {/* the hanger */}
+          <path d="M8.2 16.9 h5.4" stroke="#cfe6f0" strokeWidth="0.34" fill="none" />
+          <rect x="10.3" y="16.5" width="1.3" height="1.0" rx="0.25" fill="#dfeef4" opacity="0.95" />
+          {/* the bag: clear film, then the fluid inside it */}
+          <rect x="6.4" y="17.3" width="9.0" height="15.4" rx="1.6" className="sim-bag-body" />
+          <rect
+            x="6.9"
+            y={31.6 - 12.2 * bagFill}
+            width="8.0"
+            height={12.2 * bagFill}
+            rx="1.2"
+            className="sim-bag-fluid"
+          />
+          <path d={`M6.9 ${31.6 - 12.2 * bagFill} h8.0`} stroke="#f2fbff" strokeWidth="0.36" opacity="0.95" />
+          {/* label: a real bag carries one, so this one has a label band, not invented text */}
+          <rect x="7.4" y="23.0" width="7.0" height="4.8" rx="0.35" fill="#f4fbfd" opacity="0.96" />
+          <path d="M7.9 24.3 h3.6 M7.9 25.3 h4.8 M7.9 26.3 h2.8" stroke="#25454f" strokeWidth="0.22" opacity="0.78" />
+          {/* drip chamber and a falling drop */}
+          <rect x="10.3" y="32.8" width="1.5" height="3.6" rx="0.5" className="sim-bag-chamber" />
+          <circle cx="11.05" cy="34.6" r="0.28" className="sim-bag-drop" />
         </g>
 
         {/* where a bag goes */}
         <g ref={hookRef} className="sim-hook">
-          <circle cx="9.8" cy="11.0" r="2.0" />
+          <circle cx="10.9" cy="17.6" r="2.2" />
         </g>
 
         {/* the line: a tube from the drip chamber to the cannula, with a sag and a highlight */}
         {lineAttached && (
           <g className={'sim-line' + (flowing ? ' flowing' : '')}>
-            <path d="M9.85 28.4 C 10.6 42, 15.5 62, 26.5 78.5" fill="none" className="sim-line-core" />
-            <path d="M9.85 28.4 C 10.6 42, 15.5 62, 26.5 78.5" fill="none" className="sim-line-hi" />
+            <path d="M11.05 36.6 C 11.6 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-core" />
+            <path d="M11.05 36.6 C 11.6 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-hi" />
           </g>
         )}
 
-        {/* the cannula hub on the back of his hand: where a line attaches */}
-        <g ref={hubRef} className={'sim-hub' + (lineAttached ? ' on' : '')}>
+        {/* where a cannula goes, and the hub once one is in: where a line attaches */}
+        <g ref={hubRef} className={'sim-hub' + (cannulaIn ? ' in' : '') + (lineAttached ? ' on' : '')}>
           <circle cx="26.5" cy="78.5" r="2.1" />
         </g>
       </svg>
