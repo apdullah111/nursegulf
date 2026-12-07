@@ -4,14 +4,14 @@ import { detectTier, densityFor, webglAvailable, Tier } from './quality';
 import { motionState, subscribeMotion } from './motionPref';
 import { subscribeFrameBudget } from './renderBudget';
 
-type Props = { motion: boolean; onReady: () => void; onUnavailable: () => void };
+type Props = { motion: boolean; quiet?: boolean; onReady: () => void; onUnavailable: () => void };
 
 /**
  * Mounts the WebGL layer. It reports back so the page can keep the old 2D dots
  * when WebGL is missing, and it never throws into React: a failure here has to
  * leave the site exactly as it was.
  */
-export default function MedicalBackground({ motion, onReady, onUnavailable }: Props) {
+export default function MedicalBackground({ motion, quiet = false, onReady, onUnavailable }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<Engine | null>(null);
 
@@ -28,7 +28,7 @@ export default function MedicalBackground({ motion, onReady, onUnavailable }: Pr
     host.appendChild(canvas);
     let engine: Engine;
     try {
-      engine = createEngine(canvas, { density: densityFor(detectTier()), tier: detectTier(), motion: motionState() });
+      engine = createEngine(canvas, { density: densityFor(detectTier()), tier: detectTier(), motion: motionState(), quiet });
     } catch {
       onUnavailable();
       return;

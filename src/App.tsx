@@ -21,6 +21,8 @@ import { Explanations, ItemView } from './ItemView';
 import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
 import { Bar, Counter, Tilt } from './motion';
 import { Heart, Ring } from './heart';
+import { HeroHelix } from './hero/HeroHelix';
+import { HeroStat } from './hero/HeroStat';
 import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 
@@ -123,7 +125,7 @@ function writeExam(s: ExamState | null) {
 
 // ------------------------------------------------------------------ backdrop
 
-function Backdrop({ motion }: { motion: boolean }) {
+function Backdrop({ motion, quiet = false }: { motion?: boolean; quiet?: boolean }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
   const [sceneState, setSceneState] = useState<'idle' | 'ready' | 'gone'>('idle');
   const [showScene, setShowScene] = useState(false);
@@ -206,7 +208,8 @@ function Backdrop({ motion }: { motion: boolean }) {
       {showScene && (
         <Suspense fallback={null}>
           <MedicalBackground
-            motion={motion}
+            motion={Boolean(motion)}
+            quiet={quiet}
             onReady={() => setSceneState('ready')}
             onUnavailable={() => setSceneState('gone')}
           />
@@ -628,7 +631,9 @@ export function App() {
 
   return (
     <>
-      <Backdrop />
+      {/* the landing carries the hero helix, so the backdrop drops its own DNA, instruments and ECG
+          there: two helices and a stethoscope behind one headline is clutter, not atmosphere */}
+      <Backdrop motion={motion} quiet={route.name === 'home'} />
       <div className="app">
         <header className="top">
           <div className="top-in">
@@ -758,6 +763,11 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
   return (
     <>
       <section className="hero">
+        <HeroHelix />
+        {/* The heart is a swappable node, not part of the scene: the hero only places <Heart /> in the
+            .heart-stage column. Mesh, materials and lights live in Heart3D.tsx and the model in
+            public/models/heart.glb, so replacing the heart is a change in those two files and nothing
+            in the hero layout or the helix knows about it. */}
         <Heart />
         <div className="hero-copy">
           <span className="eyebrow"><span className="dot" />{track === 'gulf' ? 'Saudi SNLE · Gulf licensing' : 'NCLEX-RN · 2026 test plan'}</span>
@@ -771,15 +781,37 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
             <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising <IconArrowRight size={18} /></button>
             <button className="btn s" data-gate="" onClick={() => go('mock')}>Take a mock exam</button>
           </div>
-          <p className="note">{total} practice items</p>
         </div>
-        <Tilt className="card pad glow preview" max={7}>
-          <div className="qtop"><span className="tag teal">{spec.name}</span><span>{spec.adaptive ? 'Computer adaptive' : 'Fixed length'}</span></div>
-          <ul className="facts">
-            {spec.facts.map((f: string) => <li key={f}><IconCheck size={15} />{f}</li>)}
-          </ul>
-          <p className="note">Source: {spec.source.label}</p>
-        </Tilt>
+        {/* the count belongs under the heart: it gives the left column a composition of its own
+            instead of one small object floating in a void */}
+        <HeroStat
+          value={total}
+          label="Practice items"
+          caption={track === 'gulf'
+            ? 'Across four nursing areas, with an explanation for every option.'
+            : 'Across nine NCLEX categories, with an explanation for every option.'}
+        />
+        <div className="hero-cards">
+          <Tilt className="card pad glow preview" max={7}>
+            <div className="qtop"><span className="tag teal">{spec.name}</span><span>{spec.adaptive ? 'Computer adaptive' : 'Fixed length'}</span></div>
+            <ul className="facts">
+              {spec.facts.map((f: string) => <li key={f}><IconCheck size={15} />{f}</li>)}
+            </ul>
+            <p className="note">Source: {spec.source.label}</p>
+          </Tilt>
+          <div className="card pad hc-blueprint">
+            <div className="qtop"><span className="tag teal">Content shares</span><span>{sections.length} areas</span></div>
+            <div className="hc-bar" role="img" aria-label={sections.map((s: any) => `${s.name} ${s.weight}%`).join(', ')}>
+              {sections.map((s: any, i: number) => <i key={s.id} className={'hc-seg s' + (i % 4)} style={{ flexGrow: s.weight }} />)}
+            </div>
+            <ul className="hc-legend">
+              {[...sections].sort((a: any, b: any) => b.weight - a.weight).slice(0, 4).map((s: any) => (
+                <li key={s.id}><i className={'hc-sw s' + (sections.indexOf(s) % 4)} />{s.short}<b>{s.weight}%</b></li>
+              ))}
+            </ul>
+            <p className="note">{track === 'gulf' ? 'SCFHS SNLE content shares' : 'NCLEX-RN 2026 test plan shares'}</p>
+          </div>
+        </div>
       </section>
 
       <section className="sec">

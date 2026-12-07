@@ -53,10 +53,14 @@ function pivotFor(obj: THREE.Object3D, base: THREE.Vector3, axis: THREE.Vector3)
   return pivot;
 }
 
-/* how far the hero turns either side of its opening angle, and how slowly */
-const SWAY = 0.42;
-/* the opening yaw that shows the anterior surface, not the cut face */
-const SWAY_CENTRE = 2.7;
+/* Idle motion only, and a yaw only: three degrees, no pitch. This specimen is an atlas
+   heart with deliberate cut planes, and any rotation off its own orientation walks onto
+   one of them - a pitch tips the trimmed vessel ends toward the viewer and the top of
+   the heart becomes a row of flat lids. */
+const SWAY = 0.052;
+/* the model's own orientation, which is the only one that presents a closed silhouette:
+   coronary tree across the face, pulmonary trunk at the top edge, the cut ends a sliver */
+const SWAY_CENTRE = 0;
 const SWAY_PERIOD = 26;
 
 export function Heart3D({ onReady }: { onReady?: () => void }) {
@@ -79,9 +83,9 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 12);
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.001, 20);
 
-    scene.add(new THREE.AmbientLight(PALETTE.navy, 2.4));
+    scene.add(new THREE.AmbientLight(PALETTE.navy, 1.7));
     const key = new THREE.DirectionalLight(0xfff2ee, 2.0);
     key.position.set(0.22, 0.34, 0.42);
     scene.add(key);
@@ -92,9 +96,17 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     const front = new THREE.DirectionalLight(0xffe9e2, 0.5);
     front.position.set(0.1, -0.2, 0.6);
     scene.add(front);
-    const rim = new THREE.PointLight(PALETTE.teal, 0.9, 1.6, 2);
-    rim.position.set(-0.5, 0.35, -0.5);
+    /* the accent rim: upper left, behind the specimen, so the left edge carries a bright
+       teal edge and the cut plane on the upper left falls away into shadow instead of
+       reading as a flat lid */
+    const rim = new THREE.PointLight(PALETTE.teal, 3.2, 1.5, 2);
+    rim.position.set(-0.72, 0.5, -0.62);
     scene.add(rim);
+    /* a second, dimmer accent from the same side but in front, so the rim wraps the
+       silhouette rather than lighting only the back edge */
+    const rim2 = new THREE.PointLight(PALETTE.teal, 0.5, 1.2, 2);
+    rim2.position.set(-0.62, 0.05, -0.1);
+    scene.add(rim2);
 
     const root = new THREE.Group();
     scene.add(root);
@@ -112,8 +124,10 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     };
     (window as any).__ngHeart = state;
 
+    let specimen: THREE.Object3D | null = null;
     let ventricles: { pivot: THREE.Group; lv: boolean }[] = [];
     let atria: Rig['atria'] = [];
+    /* bounding sphere radius, for a camera distance that stays put */
     let radius = 0.12;
 
     const resize = () => {
@@ -121,8 +135,20 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
       const h = el.clientHeight || 1;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      const dist = (radius / Math.tan((camera.fov * Math.PI) / 360)) * 0.63;
+      /* A pinned distance, computed from the bounding sphere and never refitted per frame:
+         rotating changes the sphere and the heart would breathe in size for the wrong
+         reason. 0.78 of the fit leaves it filling about two thirds of the frame; on a
+         portrait stage the width is the binding edge, so the fit uses the narrower of the
+         two half-angles and the sides never crop. */
+      const halfV = (camera.fov * Math.PI) / 360;
+      const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
+      /* how much of the frame the specimen fills, per breakpoint: the phone wants the
+         heart large in a narrow column, the desktop wants it at a fixed 240px so the cut
+         plane does not grow with it */
+      const fill = parseFloat(getComputedStyle(el).getPropertyValue('--heart-fill')) || 0.78;
+      const dist = (radius / Math.tan(Math.min(halfV, halfH))) * fill;
       camera.position.set(0, 0, dist);
+      camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
     };
 
@@ -144,7 +170,34 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
 
         for (const m of parts) {
           const name = (m.name || '').toLowerCase();
-          m.material = paletteMaterial(name, state.dim);
+          const mat = paletteMaterial(name, state.dim);
+          /* the specimen carries six per-structure colours (artery, pulmonary, vein,
+             muscle, atrium, valve). Repainting by mesh name would flatten them into one
+             tissue tone, so the loaded colour wins and the palette only supplies the
+             lighting model. */
+          const orig = m.material as THREE.MeshStandardMaterial | undefined;
+          if (orig && (orig as any).color) {
+            /* the specimen's muscle tone is darker than the tissue the hero was built
+               around, and against a near-black page it sinks. Lift the muscle only:
+               the vessel colours stay as loaded so the coronaries keep their contrast */
+            const lift = name.includes('muscle') ? 1.34 : 1;
+            mat.color.copy((orig as any).color).multiplyScalar(state.dim * lift);
+            mat.emissive.copy(mat.color).multiplyScalar(name.includes('muscle') ? 0.1 : 0.05);
+          }
+          /* The right atrium wall is the one surface in this specimen whose normals
+             barely vary, so the key light lands flat across its whole face and it reads
+             as a sheet of paper glued to the side rather than tissue that happens to be
+             facing the light. Corrected in material only: albedo down to the ventricular
+             wall's value and roughness up so the specular spreads instead of forming a
+             highlight. The rim light still catches its edge. Geometry untouched - hiding
+             the node opens a hole where the atrium should be. */
+          if (name.includes('right-atrium-wall')) {
+            mat.color.multiplyScalar(0.62);
+            mat.emissive.copy(mat.color).multiplyScalar(0.05);
+            mat.roughness = 0.82;
+            mat.metalness = 0;
+          }
+          m.material = mat;
           const geom = m.geometry;
           geom.computeBoundingSphere();
           state.tris += (geom.index ? geom.index.count : geom.attributes.position.count) / 3;
@@ -168,14 +221,19 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
           }
         }
 
-        // frame the model: centre it, then pull the camera back to fit
-        const box = new THREE.Box3().setFromObject(model);
-        const sphere = box.getBoundingSphere(new THREE.Sphere());
-        radius = sphere.radius;
-        const centre = sphere.center;
-        model.position.sub(centre);
+        // frame the model on the union of its meshes: setFromObject over the whole
+        // scene graph also measures empty and helper nodes, and an inflated box shrinks
+        // the fit until the heart floats small in the middle of its stage.
+        specimen = model;
         root.add(model);
-        root.rotation.set(0.1, SWAY_CENTRE, 0.06);
+        /* centre the specimen on its own bounding sphere and leave its orientation alone:
+           the model is authored in the pose that reads, and every rotation off zero turns
+           one of the atlas cut planes toward the camera */
+        const box = new THREE.Box3().setFromObject(root);
+        const sphere = box.getBoundingSphere(new THREE.Sphere());
+        root.position.sub(sphere.center);
+        root.rotation.set(0, 0, 0);
+        radius = sphere.radius;
 
         resize();
         state.ready = true;
@@ -206,6 +264,12 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
       }
       for (const a of atria) {
         a.obj.scale.setScalar(1 - 0.05 * atr);
+      }
+      /* this specimen is six structure meshes with no shared vertices: squeezing the
+         ventricular wall on its own would open a seam at the valves, so the opening
+         beat moves the whole specimen and the CSS pulse carries the resting rhythm */
+      if (!ventricles.length && specimen) {
+        specimen.scale.set(1 + 0.012 * sys, 1 - 0.02 * sys, 1 + 0.012 * sys);
       }
 
       /* the specimen has a cut face: a full revolution would show the chambers
@@ -242,7 +306,8 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
           cv.style.transformOrigin = '50% 55%';
           cv.style.willChange = 'transform';
         }
-        draw(INTRO_MS / 1000);
+        /* rest on a neutral pose rather than wherever the intro happened to stop */
+        draw(TIMING.beat);
       }
     }
 

@@ -8,7 +8,7 @@ import { dimGroup } from './materials';
 import { createAnatomyPiece, PieceKind } from './AnatomyPiece';
 import { resolveMotion, type Tier } from './quality';
 
-export type EngineOptions = { density: Density; tier: Tier; motion: boolean; onSlow?: (next: Tier) => void };
+export type EngineOptions = { density: Density; tier: Tier; motion: boolean; quiet?: boolean; onSlow?: (next: Tier) => void };
 
 export type Engine = {
   start: () => void;
@@ -28,7 +28,7 @@ const KINDS = ['stethoscope', 'syringe'];
  * gives the whole layer its parallax.
  */
 export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): Engine {
-  const { density, tier, onSlow } = opts;
+  const { density, tier, onSlow, quiet = false } = opts;
   let motion = resolveMotion(opts.motion);
   console.info('[scene] init motion=' + motion + ' tier=' + tier + ' particles=' + density.particles);
 
@@ -61,14 +61,19 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
   let anatomy: ReturnType<typeof createAnatomyPiece> | null = null;
   let organKind: PieceKind | null = null;
 
-  const particles = createParticles(density.particles, density.links, new THREE.Vector3(8, 4.4, 3.2));
+  /* quiet: the landing draws its own helix in the hero, so this layer keeps only the dust field.
+     No DNA, no instruments, no ECG, and no link lines - the constellation mesh reads as noise
+     behind a headline that already has a particle helix behind it. */
+  const particles = createParticles(density.particles, quiet ? 0 : density.links, new THREE.Vector3(8, 4.4, 3.2));
   particles.setPixelRatio(Math.min(window.devicePixelRatio || 1, density.dpr));
-  const dna = createDNA({ radius: 0.8, height: 6.4, turns: 3.1, segments: 110, rungs: density.rungs });
-  const ecg = density.ecg ? createECG({ width: 12.5, samples: 280, beats: 2.2 }) : null;
-  const objects = createFloatingObjects(KINDS.slice(0, density.objects));
-  dimGroup(dna.group, 0.52);
-  dimGroup(objects.group, 0.72);
-  root.add(particles.group, dna.group, objects.group);
+  const dna = quiet ? null : createDNA({ radius: 0.8, height: 6.4, turns: 3.1, segments: 110, rungs: density.rungs });
+  const ecg = !quiet && density.ecg ? createECG({ width: 12.5, samples: 280, beats: 2.2 }) : null;
+  const objects = quiet ? null : createFloatingObjects(KINDS.slice(0, density.objects));
+  if (dna) dimGroup(dna.group, 0.52);
+  if (objects) dimGroup(objects.group, 0.72);
+  root.add(particles.group);
+  if (dna) root.add(dna.group);
+  if (objects) root.add(objects.group);
   if (ecg) root.add(ecg.line);
 
   /* a back light for the specimen only: it catches the silhouette edge */
@@ -85,14 +90,16 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     const narrow = aspect < 0.95;
     const sx = narrow ? 0.5 : aspect < 1.4 ? 0.78 : 1;
     /* the specimen owns the right corner: the helix steps to the other side while one is mounted */
-    dna.group.position.set((organKind ? -4.9 : 4.9) * sx, organKind ? 0.55 : 0.25, -1.8);
-    dna.group.scale.setScalar(narrow ? 0.82 : 0.86);
-    dna.group.rotation.z = 0.12;
+    if (dna) {
+      dna.group.position.set((organKind ? -4.9 : 4.9) * sx, organKind ? 0.55 : 0.25, -1.8);
+      dna.group.scale.setScalar(narrow ? 0.82 : 0.86);
+      dna.group.rotation.z = 0.12;
+    }
     if (ecg) {
       ecg.line.position.set(0, narrow ? -3.15 : -3.05, -1.2);
       ecg.line.scale.setScalar(narrow ? 0.8 : 1);
     }
-    objects.place([
+    objects?.place([
       new THREE.Vector3(-4.7 * sx, 2.05, -1.1),
       new THREE.Vector3(3.9 * sx, -2.2, 0.5),
       new THREE.Vector3(-4.35 * sx, -2.35, 0.9),
@@ -161,8 +168,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     camera.lookAt(0, 0, 0);
 
     particles.update(elapsed);
-    dna.update(elapsed);
-    objects.update(elapsed);
+    dna?.update(elapsed);
+    objects?.update(elapsed);
     if (ecg) ecg.update(elapsed);
     anatomy?.update(elapsed);
     renderer.render(scene, camera);
@@ -196,8 +203,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     stop();
     elapsed = 0.001;
     particles.update(elapsed);
-    dna.update(elapsed);
-    objects.update(elapsed);
+    dna?.update(elapsed);
+    objects?.update(elapsed);
     if (ecg) ecg.update(elapsed);
     camera.position.set(0, 0, 10.5);
     camera.lookAt(0, 0, 0);
@@ -238,8 +245,8 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     stop();
     window.removeEventListener('resize', onResize);
     particles.dispose();
-    dna.dispose();
-    objects.dispose();
+    dna?.dispose();
+    objects?.dispose();
     anatomy?.dispose();
     anatomy = null;
     ecg?.dispose();
