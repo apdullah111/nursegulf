@@ -31,12 +31,13 @@ def nhs(limit=900):
     cards=[]; seen=set()
     for page in range(1,700):
         x=None
-        for attempt in range(3):
+        for attempt in range(5):
             try:
                 x=get(f'https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse&page={page}&language=en'); break
             except Exception:
-                time.sleep(2)
+                time.sleep(3*(attempt+1))
         if x is None: break
+        time.sleep(0.4)
         blocks=re.split(r'<li class="nhsuk-list-panel search-result',x)[1:]
         if not blocks: break
         new=0
@@ -54,18 +55,21 @@ def nhs(limit=900):
                 url='https://www.jobs.nhs.uk'+u.group(1),source='NHS Jobs',sector='hospital',country='GB'))
         if new==0: break
     def det(c):
-        try:
-            p=get(c['url'],timeout=25)
-            pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
-            c['posted']=d(parse_uk(pm.group(1))) if pm else None
-        except Exception: c['posted']=None
+        for attempt in range(3):
+            try:
+                p=get(c['url'],timeout=25)
+                pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
+                c['posted']=d(parse_uk(pm.group(1))) if pm else None
+                return c
+            except Exception:
+                time.sleep(1)
+        c['posted']=None
         return c
     out=[]
     with ThreadPoolExecutor(max_workers=6) as ex:
         for c in ex.map(det,cards):
-            if c['posted'] and datetime.date.fromisoformat(c['posted'])>=CUT:
-                out.append(c)
-                if len(out)>=limit: break
+            out.append(c)
+            if len(out)>=limit: break
     print('nhs cards',len(cards),file=sys.stderr)
     return out
 
@@ -94,9 +98,8 @@ def hse(limit=900):
     out=[]
     with ThreadPoolExecutor(max_workers=6) as ex:
         for c in ex.map(det,links):
-            if c['posted'] and datetime.date.fromisoformat(c['posted'])>=CUT:
-                out.append(c)
-                if len(out)>=limit: break
+            out.append(c)
+            if len(out)>=limit: break
     print('hse links',len(links),file=sys.stderr)
     return out
 
@@ -283,6 +286,35 @@ def mountsinai(limit=150):
 
 
 # ---------------- KFSHRC (SA) : browser-collected, refreshed by the daily browser step ----------------
+def italy(limit=5000):
+    out=[]; page=0
+    while page<10:
+        body=json.dumps({'text':'infermiere','status':['OPEN'],'searchOnDataPubblicazione':True}).encode('utf8')
+        u=f'https://portale.inpa.gov.it/concorsi-smart/api/concorso-public-area/search-better?page={page}&size=100'
+        try:
+            req=urllib.request.Request(u,data=body,headers={'Content-Type':'application/json','Accept':'application/json','User-Agent':UA.get('User-Agent','Mozilla/5.0')})
+            d=json.loads(urllib.request.urlopen(req,timeout=40).read())
+        except Exception as e:
+            print('inpa fail',page,e,file=sys.stderr); break
+        items=d.get('content') or []
+        for it in items:
+            tit=(it.get('titolo') or '').strip()
+            fig=(it.get('figuraRicercata') or '')
+            if not re.search(r'infermier|ostetric', tit+' '+fig, re.I): continue
+            if (it.get('calculatedStatus') or '')!='OPEN': continue
+            enti=it.get('entiRiferimento') or []
+            sedi=it.get('sedi') or []
+            pd=(it.get('dataPubblicazione') or '')[:10]
+            dl=(it.get('dataScadenza') or '')[:10]
+            out.append(dict(title=tit[:180],employer=(enti[0] if enti else 'Ente non indicato'),
+                city=(sedi[-1] if sedi else ''),posted=pd or None,deadline=dl or None,
+                url='https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id='+str(it.get('id')),
+                source='inPA',sector='public health',country='IT'))
+            if len(out)>=limit: return out
+        if len(items)<100: break
+        page+=1
+    return out
+
 def egypt(limit=5000):
     import os
     f='/downloads/nursegulf/egypt.json'
@@ -308,7 +340,7 @@ def kfshrc(limit=5000):
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
- ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند')]
+ ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا')]
 CODES={c[0] for c in COUNTRIES}
 NOTES_IN=1
 LOWNOTE={'US','CA','SA','AE','QA','OM','BH','IN'}
@@ -366,7 +398,7 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,lifepoint,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,egypt,hse,nhs):
+    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,lifepoint,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,egypt,italy,hse,nhs):
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')

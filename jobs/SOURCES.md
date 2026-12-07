@@ -84,3 +84,7 @@ Conclusion: no sitemap-based restoration route exists for the Gulf tenants. Next
 
 ## Id generation fixed 2026-12-07
 Ids used Python's salted hash(url) % 1e6, which collided (3 SG pairs) and changed on every rebuild. Now id = <cc>-<source>-<md5(url)[:10]>, deterministic and stable across runs. emit() also enforces uniqueness: a repeat id gets a -2 suffix, and the build exits with an error if any duplicate survives. Verified: 4,832 rows, 0 duplicate ids, 0 duplicate urls, identical id set across two consecutive builds.
+
+## Italy live 2026-12-07 (inPA)
+API: POST https://portale.inpa.gov.it/concorsi-smart/api/concorso-public-area/search-better?page=N&size=100 with {"text":"infermiere","status":["OPEN"],"searchOnDataPubblicazione":true}. Public detail URL: https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=<id>. 41 open nursing/midwifery concorsi; verified two pages in a browser (Treviso "Concorso pubblico ... Infermiere" and Liguria "Concorso Infermieri 300 posti ... 600 posti"). Rows use titolo, entiRiferimento[0], sedi[-1], dataPubblicazione, dataScadenza.
+Germany reconnaissance: Bundesagentur Jobsuche API still 403. Server-rendered leads: karriere.charite.de/stellenangebote (10 detail links per page, /stellenangebote/detail/<id>, Pflege filter not applied server-side, needs pagination), uke.de careers pages (no detail links in HTML), karriere.vivantes.de 502, karriere.asklepios.com redirect, helios DNS fail, karriere.uk-koeln.de 200 (no job links in HTML). Charité is the most promising German route.
