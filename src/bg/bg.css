@@ -1,0 +1,21 @@
+/* The field layer, and the two things that have to travel with it.
+
+   Everything a later theme would want to change sits behind a --ng-* variable, so the token pass
+   can repoint colour and spacing in one edit without touching the module itself. */
+:root{
+  --ng-field-nav-fill:#050f10;
+  --ng-field-panel:rgba(5,15,16,.86);
+}
+
+.ng-field{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* While the field is live the old decorative layers are redundant and expensive: the aurora is
+   three 70px blurs repainting over a moving canvas, and the grid is a dot pattern, which is the
+   exact thing the field replaces. Grain and veil stay - they are what keep text legible. */
+html.ng-field-live .bg{background:#050d0e}
+html.ng-field-live .bg .aurora,
+html.ng-field-live .bg .grid{display:none}
+
+/* The header must fully occlude whatever passes under it. It is already opaque; this pins it to a
+   variable so a later theme change cannot quietly make it translucent over a live field. */
+html.ng-field-live .top{background:var(--ng-field-nav-fill)}
