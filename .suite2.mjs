@@ -55,6 +55,16 @@ const shell=async p=>p.evaluate(()=>({exam:!!document.querySelector('.sn, .ex-sh
  ok('a plain navigation does not reopen a live attempt',!(await shell(p)).exam);
  await p.reload({waitUntil:'networkidle2'});await sleep(900);
  ok('a reload does reopen it',(await shell(p)).exam);
+ // separation: the SNLE shell must carry none of the NCLEX client's furniture or palette
+ const sepSn=await p.evaluate(()=>{
+   const blue=['rgb(0, 109, 170)','rgb(128, 174, 225)'];
+   const els=[...document.querySelectorAll('.sn, .sn *')];
+   const blueHit=els.filter(e=>{const c=getComputedStyle(e);return blue.includes(c.backgroundColor)||blue.includes(c.color)||blue.includes(c.borderTopColor);}).map(e=>e.className).slice(0,4);
+   return {nc:!!document.querySelector('.nc'),ncTitle:!!document.querySelector('.nc-title'),ncGutter:!!document.querySelector('.nc-gutter'),
+           blueHit, rail:!!document.querySelector('.sn-rail'), strip:(()=>{const e=document.querySelector('.sn-strip');return e?getComputedStyle(e).backgroundColor:null;})()};
+ });
+ ok('SNLE shell carries no NCLEX furniture or Pearson blue', !sepSn.nc && !sepSn.ncTitle && !sepSn.ncGutter && sepSn.blueHit.length===0, JSON.stringify(sepSn));
+ ok('SNLE shell is present and green, not empty', sepSn.rail && sepSn.strip==='rgb(140, 198, 63)', JSON.stringify({rail:sepSn.rail,strip:sepSn.strip}));
  await p.close();
  // the opening screen must never reach an exam: a fresh session going straight to each exam route
  // has to find the overlay gone from the DOM, not merely invisible
