@@ -36,7 +36,7 @@ function paletteMaterial(name: string, dim: number) {
       roughness: rough,
       metalness: metal,
       clearcoat: coat,
-      clearcoatRoughness: 0.12,
+      clearcoatRoughness: 0.46,
       emissive: new THREE.Color(hex).multiplyScalar(em),
       transparent: false,
       side: THREE.DoubleSide,
@@ -50,23 +50,31 @@ function paletteMaterial(name: string, dim: number) {
           vec3 nW = normalize(vNormal);
           vec3 vW = normalize(vViewPosition);
           /* thin flesh carries light: the grazing edges warm up, and they warm with the beat */
-          float rim = pow(1.0 - clamp(dot(nW, vW), 0.0, 1.0), 2.2);
-          outgoingLight += vec3(0.62, 0.10, 0.07) * rim * (0.30 + 0.30 * uPulse);
+          float rim = pow(1.0 - clamp(dot(nW, vW), 0.0, 1.0), 2.6);
+          outgoingLight += vec3(0.44, 0.09, 0.06) * rim * (0.20 + 0.22 * uPulse);
           /* the shine in the blood: one virtual light, circling slowly in front of the model */
           vec3 L = normalize(vec3(sin(uTime * 0.55) * 0.75, 0.45 + 0.25 * sin(uTime * 0.31), 0.85));
-          float spec = pow(max(dot(reflect(-vW, nW), L), 0.0), 72.0);
-          outgoingLight += vec3(1.0, 0.86, 0.78) * spec * 1.5;
+          /* broad and soft, the sheen on a moist surface rather than a varnish hotspot */
+          float spec = pow(max(dot(reflect(-vW, nW), L), 0.0), 22.0);
+          outgoingLight += vec3(0.98, 0.88, 0.82) * spec * 0.42;
           #include <opaque_fragment>`);
     };
     return mat;
   };
 
-  if (name.includes('valve')) return make(ANATOMY.valve, 0.38, 0.02, 0.04, 0.7);
-  if (name.includes('pulmonary_artery') || name.includes('pulmonary_trunk')) return make(ANATOMY.pulmonaryArtery, 0.30, 0.08, 0.05);
-  if (name.includes('vein') || name.includes('cava')) return make(ANATOMY.vein, 0.32, 0.08, 0.05);
-  if (name.includes('vessel')) return make(ANATOMY.artery, 0.28, 0.08, 0.05);
-  if (name.includes('atrium')) return make(ANATOMY.atrium, 0.38, 0.04, 0.04);
-  return make(ANATOMY.myocardium, 0.36, 0.04, 0.04);
+  /* One specimen, several tissues. The atlas mesh carries named structures and nothing else -
+     there is no material map to read - so the zones are the variation: the ventricular wall is
+     duller and darker than the atria, the fat that carries the coronaries is paler and much
+     rougher, the great vessels are smoother and greyer, the valves paler still. A single finish
+     over all of it is what makes a scan read as a model. */
+  if (name.includes('valve')) return make(ANATOMY.valve, 0.62, 0.01, 0.03, 0.18);
+  if (name.includes('fat') || name.includes('adipose')) return make(0xc9a99a, 0.86, 0.0, 0.02, 0.06);
+  if (name.includes('pulmonary_artery') || name.includes('pulmonary_trunk')) return make(ANATOMY.pulmonaryArtery, 0.44, 0.06, 0.03, 0.22);
+  if (name.includes('vein') || name.includes('cava')) return make(ANATOMY.vein, 0.46, 0.06, 0.03, 0.22);
+  if (name.includes('vessel')) return make(ANATOMY.artery, 0.40, 0.06, 0.03, 0.26);
+  if (name.includes('atrium')) return make(ANATOMY.atrium, 0.52, 0.03, 0.03, 0.30);
+  if (name.includes('left_ventricle') || name.includes('right_ventricle') || name.includes('septum')) return make(ANATOMY.myocardium, 0.58, 0.03, 0.03, 0.26);
+  return make(ANATOMY.myocardium, 0.56, 0.03, 0.03, 0.28);
 }
 
 function pivotFor(obj: THREE.Object3D, base: THREE.Vector3, axis: THREE.Vector3) {
@@ -210,11 +218,12 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
             /* the specimen's muscle tone is darker than the tissue the hero was built
                around, and against a near-black page it sinks. Lift the muscle only:
                the vessel colours stay as loaded so the coronaries keep their contrast */
-            /* deeper and warmer than the atlas tone, and lifted only where it would
-               otherwise sink into a near-black page */
-            const lift = name.includes('muscle') ? 1.22 : 1;
+            /* the atlas tone leads. The muscle is taken a shade darker and a little less
+               saturated - real myocardium is a dull red-brown, not a bright red - and lifted
+               only as far as it takes to keep it off the near-black page */
+            const lift = name.includes('muscle') ? 1.06 : 1;
             mat.color.copy((orig as any).color).multiplyScalar(state.dim * lift);
-            if (name.includes('muscle')) mat.color.offsetHSL(0, 0.10, -0.02);
+            if (name.includes('muscle')) mat.color.offsetHSL(0, -0.07, -0.035);
             mat.emissive.copy(mat.color).multiplyScalar(name.includes('muscle') ? 0.1 : 0.05);
           }
           /* The right atrium wall is the one surface in this specimen whose normals
