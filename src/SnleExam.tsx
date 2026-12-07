@@ -307,6 +307,40 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit, onLeave }
     return frame('', <p className="sn-lead">This question type is not part of the SNLE exam.</p>, <div className="sn-nav" />);
   }
 
+  /* The confirm belongs to the shell, not to the item screen: END SECTION lives on the review
+     listing, so the dialog has to be renderable from there too. */
+  const confirmDialog = dialog && (
+      <div className="sn-overlay" role="dialog" aria-modal="true">
+        <div className="sn-dialog">
+          <div className="sn-dialog-hd">
+            {dialog === 'exit' ? 'Leave the exam?' : dialog === 'test1' || dialog === 'test2' ? 'End the test' : 'End the section'}
+          </div>
+          <div className="sn-dialog-bd">
+            <p>
+              {dialog === 'exit'
+                ? 'Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you.'
+                : dialog === 'test1' || dialog === 'test2'
+                  ? `You have answered ${answeredInBlock} of ${blockItems.length} questions in this block and marked ${markedInBlock}. Ending the test now submits your answers and you cannot return.`
+                  : `You have answered ${answeredInBlock} of ${blockItems.length} questions in this block. Ending the section takes you to ${twoBlocks && block === 0 ? 'your scheduled break' : 'the end of the test'}, and you cannot return to this block.`}
+            </p>
+            <div className="sn-dialog-row">
+              <button className="sn-navbtn" onClick={() => setDialog(null)}>STAY</button>
+              <button className="sn-navbtn" onClick={() => {
+                const d = dialog;
+                setDialog(null);
+                if (d === 'exit') return leave();
+                if (d === 'sec1' || d === 'sec2') {
+                  if (block === 0 && twoBlocks) return startBreak();
+                  return finishNow('submitted');
+                }
+                finishNow('submitted');
+              }}>{dialog === 'exit' ? 'LEAVE THE EXAM' : 'YES'}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  );
+
   /* ---------- review screen ---------- */
   if (review) {
     const rows = blockItems
@@ -318,7 +352,8 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit, onLeave }
         if (filter === 'incomplete') return !done;
         return true;
       });
-    return frame('Reviewing items', (
+    // the confirm has to reach the DOM from the review listing: END SECTION lives here
+    return (<>{frame('Reviewing items', (
       <div className="sn-review">
         <h1>Reviewing items</h1>
         <table className="sn-rtable">
@@ -354,7 +389,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit, onLeave }
         </div>
         <button className="sn-backlink" onClick={() => setReview(false)}>Return to the question</button>
       </div>
-    ), <div className="sn-nav" />);
+    ), <div className="sn-nav" />)}{confirmDialog}</>);
   }
 
   /* ---------- item ---------- */
@@ -405,37 +440,8 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit, onLeave }
         </div>
       )}
 
-      {dialog && (
-        <div className="sn-overlay" role="dialog" aria-modal="true">
-          <div className="sn-dialog">
-            <div className="sn-dialog-hd">
-              {dialog === 'exit' ? 'Leave the exam?' : dialog === 'test1' || dialog === 'test2' ? 'End the test' : 'End the section'}
-            </div>
-            <div className="sn-dialog-bd">
-              <p>
-                {dialog === 'exit'
-                  ? 'Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you.'
-                  : dialog === 'test1' || dialog === 'test2'
-                    ? `You have answered ${answeredInBlock} of ${blockItems.length} questions in this block and marked ${markedInBlock}. Ending the test now submits your answers and you cannot return.`
-                    : `You have answered ${answeredInBlock} of ${blockItems.length} questions in this block. Ending the section takes you to ${twoBlocks && block === 0 ? 'your scheduled break' : 'the end of the test'}, and you cannot return to this block.`}
-              </p>
-              <div className="sn-dialog-row">
-                <button className="sn-navbtn" onClick={() => setDialog(null)}>STAY</button>
-                <button className="sn-navbtn" onClick={() => {
-                  const d = dialog;
-                  setDialog(null);
-                  if (d === 'exit') return leave();
-                  if (d === 'sec1' || d === 'sec2') {
-                    if (block === 0 && twoBlocks) return startBreak();
-                    return finishNow('submitted');
-                  }
-                  finishNow('submitted');
-                }}>{dialog === 'exit' ? 'LEAVE THE EXAM' : 'YES'}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {confirmDialog}
+
     </div>
   );
 }

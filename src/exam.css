@@ -166,7 +166,7 @@
 
 /* ---------- dialogs: blue header, white body, as the client shows them ---------- */
 .ex-overlay { position: fixed; inset: 0; z-index: 220; background: rgba(20, 30, 40, .35); display: grid; place-items: center; padding: 20px; }
-.ex-dialog { background: #fff; border: 1px solid #7f8f9c; width: 100%; max-width: 460px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.ex-dialog { background: #fff; border: 1px solid #7f8f9c; width: 100%; max-width: 460px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); color: #111; }
 .ex-dialog-hd { background: #006daa; color: #fff; font: 700 14px Tahoma, Arial; padding: 8px 14px; display: flex; align-items: center; gap: 8px; }
 .ex-dialog-bd { padding: 16px 18px 18px; }
 .ex-dialog-bd p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #1b1b1b; }

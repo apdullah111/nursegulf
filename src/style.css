@@ -42,7 +42,12 @@ button{font-family:inherit}
 @media (prefers-reduced-motion: reduce){.bg .aurora,.bg .grid{animation:none}}
 
 /* ---------- shell ---------- */
-.app{position:relative;z-index:1;min-height:100vh;padding-bottom:calc(var(--nav-h) + var(--nav-gap))}
+.app{position:relative;z-index:1;min-height:100vh;padding-bottom:calc(var(--nav-h) + var(--nav-gap));overflow-x:clip}
+/* The hero's strand layer is sized off the hero box and bleeds past it on purpose, which put the
+   document 41px wider than the window at 1280 and 64px at 390. The page box is exactly the viewport
+   at every width, so it owns the cut: the field still runs off the edge, it just stops at the window
+   instead of past it. clip, not hidden, because hidden would make a scroll container and unstick the
+   header. */
 .top{position:sticky;top:0;z-index:30;
   /* solid, not translucent: nothing scrolling under the header can read through the logo or the toggles */
   background:#080e0f;border-bottom:1px solid var(--line);box-shadow:0 16px 36px -24px rgba(0,0,0,.95)}
