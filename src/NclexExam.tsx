@@ -49,9 +49,26 @@ const answered = (a: Answer | undefined) => {
 };
 
 const Calc = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <rect x="4" y="2.5" width="16" height="19" rx="2" />
-    <path d="M7.5 6.5h9M7.5 12h.01M12 12h.01M16.5 12h.01M7.5 16.5h.01M12 16.5h.01M16.5 16.5h.01" strokeLinecap="round" />
+  <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <rect x="1" y="1" width="12" height="16" rx="2" />
+    <path d="M2.6 6.6h8.8" />
+  </svg>
+);
+
+/* the capture's item counter glyph: a rounded slot with a bar inside, a short line above and below */
+const CounterMark = () => (
+  <svg width="20" height="15" viewBox="0 0 20 15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <path d="M5.2 1.6h9.6" />
+    <rect x="1" y="4.4" width="18" height="6.4" rx="3.2" />
+    <path d="M3.8 7.6h7" />
+    <path d="M5.2 13.4h9.6" />
+  </svg>
+);
+
+/* solid arrow to match the capture's Next glyph */
+const NextArrow = () => (
+  <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true" fill="currentColor">
+    <path d="M0 7h5.4V.8L14 9l-8.6 8.2V11H0z" />
   </svg>
 );
 
@@ -192,6 +209,7 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
       <div className="nc-title">
         <span className="nc-wordmark">NurseGulf</span>
         <span className="nc-title-text">NCLEX-RN &middot; {CANDIDATE}</span>
+        <span className="nc-count" aria-label="Item number"><CounterMark />{index + 1} of {counterMax}</span>
       </div>
 
       <div className="nc-bar">
@@ -201,7 +219,6 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
         <div className="nc-bar-right">
           <span className="nc-time" aria-label="Time remaining">{clock(left)}</span>
           <button className="nc-tool nc-tool-icon" aria-label="Help"><HelpMark /></button>
-          <span className="nc-count" aria-label="Item number">{index + 1} of {counterMax}</span>
         </div>
       </div>
 
@@ -252,7 +269,7 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
 
       <div className="nc-foot">
         <button className="nc-pause" onClick={onExit}>Pause and exit</button>
-        <button className="nc-next" onClick={next}>Next &gt;</button>
+        <button className="nc-next" onClick={next}>Next<NextArrow /></button>
       </div>
 
       {calcOpen && (
