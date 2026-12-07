@@ -365,7 +365,7 @@
       });
       wrap.appendChild(reveal);
     }
-    var node = h('div', { class: 'ng-field' + (opts.type === 'password' ? ' ng-field--pw' : '') }, [
+    var node = h('div', { class: 'ng-form-field' + (opts.type === 'password' ? ' ng-form-field--pw' : '') }, [
       h('label', { for: opts.id, text: opts.label }), wrap, hint, err
     ]);
     return { node: node, input: input, err: err, hint: hint };
@@ -855,12 +855,12 @@
   function mountChip(chip) {
     var host = chipHost();
     if (host) {
-      chip.classList.remove('ng-user--float');
+      chip.classList.remove('ng-auth-user--float');
       if (chip.parentElement !== host) host.appendChild(chip);
       return true;
     }
     if (!chip.isConnected) {
-      chip.classList.add('ng-user--float');
+      chip.classList.add('ng-auth-user--float');
       document.body.appendChild(chip);
     }
     return false;
@@ -875,17 +875,17 @@
   }
 
   function renderChip() {
-    var existing = document.querySelector('.ng-user');
+    var existing = document.querySelector('.ng-auth-user');
     if (!state.session || !state.verified) {
       if (existing) existing.remove();
       if (chipWatch) { clearInterval(chipWatch); chipWatch = null; }
       return;
     }
     var name = displayName();
-    var chip = existing || h('button', { class: 'ng-user', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
+    var chip = existing || h('button', { class: 'ng-auth-user', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
     chip.innerHTML = '';
     chip.appendChild(h('span', { class: 'ng-avatar', text: initials(name) }));
-    chip.appendChild(h('span', { class: 'ng-user-name', text: firstName(name) || 'Account' }));
+    chip.appendChild(h('span', { class: 'ng-auth-user-name', text: firstName(name) || 'Account' }));
     chip.setAttribute('aria-label', 'Account: ' + (name || state.email));
     if (!existing) {
       chip.addEventListener('click', function (e) {
@@ -1087,7 +1087,7 @@
   var GATE_EVERY_ACTION = true;
 
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
-  var OWN_UI = '.ng-root, .ng-user, .ng-menu, .ng-toast';
+  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast';
 
   function gate(e) {
     if (state.replay) return;

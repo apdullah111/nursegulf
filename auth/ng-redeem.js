@@ -158,7 +158,7 @@
     ui.hint = h('p', { class: 'ng-hint', id: 'ngr-help', text: 'Each Key ID is a code that works once, on one account.' });
 
     ui.form = h('div', { class: 'ngr-form' }, [
-      h('div', { class: 'ng-field' }, [
+      h('div', { class: 'ng-form-field' }, [
         h('label', { for: 'ngr-code', text: 'Key ID' }),
         ui.input,
         ui.err,
