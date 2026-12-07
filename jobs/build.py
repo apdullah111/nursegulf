@@ -30,8 +30,13 @@ def strip(t): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))).
 def nhs(limit=900):
     cards=[]; seen=set()
     for page in range(1,700):
-        try: x=get(f'https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse&page={page}&language=en')
-        except Exception: break
+        x=None
+        for attempt in range(3):
+            try:
+                x=get(f'https://www.jobs.nhs.uk/candidate/search/results?keyword=nurse&page={page}&language=en'); break
+            except Exception:
+                time.sleep(2)
+        if x is None: break
         blocks=re.split(r'<li class="nhsuk-list-panel search-result',x)[1:]
         if not blocks: break
         new=0
@@ -377,7 +382,11 @@ def main():
                 data=fn(); json.dump(data,open(cf,'w'))
                 print(fn.__name__,len(data),file=sys.stderr)
             except Exception as e:
-                print(fn.__name__,'FAILED',e,file=sys.stderr); continue
+                print(fn.__name__,'FAILED',e,file=sys.stderr)
+                try:
+                    data=json.load(open(cf)); print(fn.__name__,'using stale cache',len(data),file=sys.stderr)
+                except Exception:
+                    continue
         rows+=data; emit(rows)
     return emit(rows)
 
