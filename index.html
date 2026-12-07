@@ -176,7 +176,15 @@ html.ng-intro-on #ng-intro{display:block}
     var isHome = !location.hash || location.hash === '#' || location.hash === '#/';
     var seen = false;
     try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
-    if (!isRoot || !isHome || seen) return;
+    if (!isRoot || !isHome || seen) {
+      /* not showing: take the overlay out of the DOM entirely rather than leaving it hidden,
+         so nothing later in the page can light it up and an exam route cannot inherit it */
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('ng-intro');
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      return;
+    }
     try { sessionStorage.setItem('ng-intro-seen', '1'); } catch (e) {}
     document.documentElement.className += ' ng-intro-on';
   } catch (e) {}
