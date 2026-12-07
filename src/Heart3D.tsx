@@ -196,7 +196,8 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     (window as any).__ngHeart = state;
 
     let specimen: THREE.Object3D | null = null;
-    let ventricles: { pivot: THREE.Group; lv: boolean }[] = [];
+    let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion }[] = [];
+    const vessels: { obj: THREE.Object3D; slow: boolean }[] = [];
     let atria: Rig['atria'] = [];
     /* bounding sphere radius, for a camera distance that stays put */
     let radius = 0.12;
@@ -286,13 +287,16 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
           const name = (m.name || '').toLowerCase();
           if (ventricular.test(name)) {
             const p = pivotFor(m, lvBase, lvAxis);
-            if (p) ventricles.push({ pivot: p, lv: name.includes('left_ventricle') });
+            if (p) ventricles.push({ pivot: p, lv: name.includes('left_ventricle'), rest: p.quaternion.clone() });
           } else if (atrial.test(name)) {
             const centre = name.includes('left')
               ? new THREE.Vector3(-0.58, 0.41, -2.13)
               : new THREE.Vector3(-3.93, -0.95, 1.44);
             const base = centre.multiplyScalar(CM);
             atria.push({ obj: m, base });
+          } else if (/aorta|pulmonary_trunk|pulmonary_artery|cava/.test(name)) {
+            /* the great vessels move on their own, later clock; the vena cava barely moves */
+            vessels.push({ obj: m, slow: name.includes('cava') });
           }
         }
 
@@ -324,37 +328,54 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
       },
     );
 
+    /* A resting heart at about 75 bpm, with the two things that make a beat read as a beat rather
+       than as a breath: the atria go first and the ventricles follow after the AV delay, and the
+       motion is shortening along the long axis with a little torsion, not a scale. */
+    const BEAT = 0.8;
+    const AV = 0.14;
+    const pulse = (p: number, a: number, b: number) => {
+      if (p <= a || p >= b) return 0;
+      const u = (p - a) / (b - a);
+      /* a fast squeeze and a slower release, which is what a contraction looks like */
+      return Math.pow(Math.sin(Math.PI * Math.pow(u, 0.72)), 2);
+    };
+    /* sinus rhythm is not metronomic: the interval wanders by a few percent, deterministically */
+    const phaseOf = (seconds: number) => {
+      let t = seconds;
+      let i = 0;
+      let len = BEAT;
+      while (t >= len) { t -= len; i += 1; len = BEAT * (1 + 0.045 * Math.sin(i * 2.399)); }
+      return t / len;
+    };
+    const TORSION = new THREE.Quaternion();
+
     function draw(seconds: number) {
-      const beat = TIMING.beat;
-      const t = (seconds % beat) / beat;
+      const p = phaseOf(seconds);
+      const atrial = pulse(p, 0.0, 0.14);
+      const vent = pulse(p, AV, 0.52);
+      const late = pulse(p, 0.30, 0.72);
+      state.contract = Number(vent.toFixed(3));
 
-      // systole: 0 -> 1 -> 0 across the first third of the cycle
-      const sys = state.forceContract ?? (t < 0.34 ? 0.5 - 0.5 * Math.cos((Math.PI * t) / 0.34) : 0);
-      // atrial kick late in the cycle, small and its own motion
-      const atr = t > 0.8 ? 0.5 - 0.5 * Math.cos((Math.PI * (t - 0.8)) / 0.2) : 0;
-      state.contract = Number(sys.toFixed(3));
-
-      /* the ventricles do the work: they squeeze in along the long axis and widen as they
-         shorten, and the atria only kick. A heart that scales as one object reads as a
-         pulsing icon, not as muscle. */
       for (const v of ventricles) {
-        v.pivot.scale.set(1 + 0.078 * sys, 1 - 0.125 * sys, 1 + 0.078 * sys);
+        /* base to apex: the pivot's local Y is the long axis, so a shorter Y with a wider X/Z is
+           the wall thickening as the chamber empties. The amplitude is small on purpose - a
+           resting heart barely changes its outline. */
+        v.pivot.scale.set(1 + 0.026 * vent, 1 - 0.052 * vent, 1 + 0.026 * vent);
+        TORSION.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.05 * vent);
+        v.pivot.quaternion.copy(v.rest).multiply(TORSION);
       }
       for (const a of atria) {
-        a.obj.scale.setScalar(1 - 0.062 * atr);
+        a.obj.scale.setScalar(1 - 0.032 * atrial);
       }
-      /* this specimen is six structure meshes with no shared vertices: squeezing the
-         ventricular wall on its own would open a seam at the valves, so the opening
-         beat moves the whole specimen and the CSS pulse carries the resting rhythm */
-      if (!ventricles.length && specimen) {
-        specimen.scale.set(1 + 0.02 * sys, 1 - 0.03 * sys, 1 + 0.02 * sys);
+      for (const g of vessels) {
+        g.obj.scale.setScalar(1 + (g.slow ? 0.004 : 0.012) * late);
       }
 
       /* the specimen has a cut face: a full revolution would show the chambers
          from inside, so the hero sways within the exterior arc instead */
       root.rotation.y = state.yaw ?? SWAY_CENTRE + SWAY * Math.sin((seconds * Math.PI * 2) / SWAY_PERIOD);
       U_TIME.value = seconds;
-      U_PULSE.value = sys;
+      U_PULSE.value = vent;
       renderer.render(scene, camera);
       state.frames += 1;
       state.draws = renderer.info.render.calls;
