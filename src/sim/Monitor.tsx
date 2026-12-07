@@ -102,7 +102,7 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
       put('hr', String(Math.round(hr)));
       put('spo2', String(Math.round(v.spo2)));
       put('map', String(Math.round(v.map)));
-      put('bp', Math.round(v.sbp) + '/' + Math.round(v.dbp));
+      put('bp', 'NIBP ' + Math.round(v.sbp) + '/' + Math.round(v.dbp));
       put('rr', String(Math.round(v.rr)));
       put('temp', v.temp.toFixed(1));
       put('lac', v.lactate.toFixed(1));

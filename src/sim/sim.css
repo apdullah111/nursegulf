@@ -295,7 +295,8 @@
 .sim-mon-nums .nm span{font-size:clamp(11px,3vw,15px)}
 .sim-mon-nums .nm i{font-size:6.5px; letter-spacing:.02em}
 .sim-mon-nums .nm b{font-size:7px; letter-spacing:0}
-.sim-mon-nums .map b{font-size:6px; letter-spacing:-.01em}
+.sim-mon-nums .map b{font-size:6.5px; letter-spacing:-.01em}
+.sim-mon-nums .map{grid-column:auto}
 .sim-mon-nums .map{gap:2px}
 /* pump: a compact module at the bed edge, not a box on the chest */
 .sim-pump{right:1.5%; bottom:1.6%; width:42%; max-width:185px; padding:0}
