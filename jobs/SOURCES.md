@@ -81,3 +81,6 @@ NMC: nmc.ae has a sitemap index (content, doctors, specialities, branches) but n
 Aster: www.asterhospitals.ae sitemap.xml holds 5 URLs, none a job; postings live only on the Oracle host.
 KAAUH: kauh.med.sa does not resolve; the hospital's postings are only on the Oracle host.
 Conclusion: no sitemap-based restoration route exists for the Gulf tenants. Next option for them is browser scraping of each employer's careers page to capture whatever per-posting URLs it renders, one tenant at a time.
+
+## Id generation fixed 2026-12-07
+Ids used Python's salted hash(url) % 1e6, which collided (3 SG pairs) and changed on every rebuild. Now id = <cc>-<source>-<md5(url)[:10]>, deterministic and stable across runs. emit() also enforces uniqueness: a repeat id gets a -2 suffix, and the build exits with an error if any duplicate survives. Verified: 4,832 rows, 0 duplicate ids, 0 duplicate urls, identical id set across two consecutive builds.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
-import re,json,datetime,urllib.request,urllib.parse,sys,html
+import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib
 from concurrent.futures import ThreadPoolExecutor
 
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
@@ -336,10 +336,20 @@ def emit(rows):
         js=[r for r in ded if r['country']==code]
         js.sort(key=lambda r:r['posted'] or '',reverse=True)
         for r in js:
-            r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{abs(hash(r['url']))%1000000}"
+            r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{hashlib.md5(r['url'].encode('utf8')).hexdigest()[:10]}"
         c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector')} for r in js]}
         pass
         countries.append(c)
+    seen_ids={}
+    for c in countries:
+        for r in c['jobs']:
+            i=r['id']
+            if i in seen_ids:
+                seen_ids[i]+=1; r['id']=f"{i}-{seen_ids[i]}"
+            else: seen_ids[i]=1
+    allids=[r['id'] for c in countries for r in c['jobs']]
+    if len(allids)!=len(set(allids)):
+        raise SystemExit('duplicate job ids in feed')
     doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
     open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
     print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),file=sys.stderr)
