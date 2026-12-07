@@ -365,8 +365,17 @@ export function App() {
   const keepSaved = useRef(false);
   const leaveExam = useCallback(() => {
     keepSaved.current = true;
+    const now = Date.now();
     setExam((current) => {
-      if (current) writeExam({ ...current, paused: true });
+      if (current) {
+        writeExam({
+          ...current,
+          paused: true,
+          // leaving is not supposed to cost exam time: keep exactly what was left on the clock
+          remainingMs: Math.max(0, current.deadline - now),
+          breakRemainingMs: current.phase === 'break' ? Math.max(0, (current.breakEndsAt ?? 0) - now) : undefined,
+        });
+      }
       return null;
     });
     go('mock');
@@ -375,7 +384,19 @@ export function App() {
   /** resume is deliberate: the candidate picks the attempt back up from the mock screen */
   const resumeExam = useCallback(() => {
     const saved = readExam();
-    if (saved) setExam({ ...saved, paused: false });
+    if (!saved) return;
+    const now = Date.now();
+    // The confirm promises they resume where they stopped, so the clock is rebuilt from the time
+    // they had left. An attempt paused past its old deadline still resumes with the time it had.
+    const remaining = saved.remainingMs ?? Math.max(0, saved.deadline - now);
+    setExam({
+      ...saved,
+      paused: false,
+      deadline: now + remaining,
+      breakEndsAt: saved.phase === 'break' ? now + (saved.breakRemainingMs ?? 0) : saved.breakEndsAt,
+      remainingMs: undefined,
+      breakRemainingMs: undefined,
+    });
   }, []);
 
   // Back leaves the exam instead of trapping him in it. A dialog on the back button is the trap,

@@ -30,23 +30,23 @@
  "cases": [
   {
    "case_id": "gulf-case-007",
-   "title": "Dehydration in a child with diarrhoea",
-   "case_stem": "A child with diarrhoea is admitted. His eyes are sunken, a skin pinch is slow to go back and his hands are cold and mottled. His weight today is 11 kg; a recent weight was 12 kg.",
+   "title": "A toddler with vomiting and diarrhoea",
+   "case_stem": "A two-year-old boy is brought in by his mother with two days of vomiting and watery diarrhoea. He has been drinking little and his nappies have been drier than usual. He is drowsy but wakes when spoken to, and his mother says he has not passed urine since this morning.",
    "exhibits": [
     {
      "type": "vital_signs",
-     "title": "Observations on admission",
-     "content": "Temperature 38.1 C | Capillary refill four seconds | Hands cold and mottled | Pulse rising | Weight 11 kg today, 12 kg recently"
+     "title": "Observations",
+     "content": "Weight 11 kg (was 12 kg two weeks ago) | Heart rate 148/min | Respiratory rate 34/min | Blood pressure 84/50 mmHg | Temperature 38.1 C | Capillary refill 4 seconds"
     },
     {
      "type": "assessment",
-     "title": "Examination",
-     "content": "Eyes sunken | Skin pinch slow to return | Abdomen soft with increased bowel sounds"
+     "title": "Assessment",
+     "content": "Sunken eyes with a dry mouth and no tears when crying | Skin pinch on the abdomen returns slowly | Cold hands and feet with mottled skin | Drowsy but rousable | Passing no urine since this morning | Abdomen soft, bowels sounds increased"
     },
     {
-     "type": "results",
-     "title": "Investigations and care",
-     "content": "Sodium 133 mEq/L | Stool sample not yet sent | Mother asking about his feeding"
+     "type": "labs_orders",
+     "title": "Results and orders",
+     "content": "Sodium 133 mEq/L | Potassium 3.4 mEq/L | Bicarbonate 16 mEq/L | Orders: oral rehydration solution by nasogastric tube if not tolerating orally | Intravenous fluid bolus as prescribed | Strict fluid balance and hourly observations | Stool sample"
     }
    ],
    "situation": "paediatric_dehydration"

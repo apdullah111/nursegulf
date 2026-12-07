@@ -23,6 +23,10 @@ export type ExamState = {
   shell?: 'snle' | 'app';
   /** set when the candidate left on purpose: the attempt is kept but does not reopen by itself */
   paused?: boolean;
+  /** time left on the exam clock when the attempt was paused; resume rebuilds the deadline from it */
+  remainingMs?: number;
+  /** time left in a scheduled break when the attempt was paused */
+  breakRemainingMs?: number;
 };
 
 export type ExamResult = {
@@ -79,6 +83,10 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
   const [state, setState] = useState<ExamState>(initial);
   const [now, setNow] = useState(Date.now());
   const [dialog, setDialog] = useState<null | 'unanswered' | 'max' | 'end' | 'exit'>(null);
+  /** the time band last announced in text; 0 when none is showing */
+  const [alertBand, setAlertBand] = useState(0);
+  /** the clock reached zero: the shell says so before the result does */
+  const [timeUp, setTimeUp] = useState(false);
   const [calc, setCalc] = useState(false);
   /** struck-out options, per item: the delivery client lets you strike a choice to rule it out */
   const [strikes, setStrikes] = useState<Record<string, number[]>>({});
@@ -144,9 +152,22 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
     }
   };
 
+  /* At zero the exam does not vanish into a results page. The shell says the time is up and what
+     that means for the answers, and the result is handed over only when the candidate continues,
+     so closing the tab on this screen still resumes on it. */
   useEffect(() => {
-    if (left <= 0 && state.phase === 'exam') finish('timeout');
+    if (left <= 0 && state.phase === 'exam' && !finished.current) setTimeUp(true);
   }, [left, state.phase]);
+
+  /* Time warnings in text, not only a colour change on the clock. Bands shorter than the session
+     itself only, so a 90-minute attempt does not open with "30 minutes remaining". */
+  const sessionMins = Math.max(1, Math.round(spec.parts[part]?.minutes ?? spec.timeLimitMinutes));
+  useEffect(() => {
+    if (state.phase !== 'exam') { setAlertBand(0); return; }
+    const mins = Math.ceil(left / 60000);
+    // smallest band at or above the minutes left, so five minutes left reads "5", not "30"
+    setAlertBand([5, 15, 30].filter((b) => b < sessionMins).find((b) => mins <= b) ?? 0);
+  }, [left, state.phase, sessionMins]);
 
   // the break runs its own countdown and hands back to the exam on its own
   useEffect(() => {
@@ -253,6 +274,39 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
     );
   }
 
+  if (timeUp) {
+    return (
+      <div className="ex-shell">
+        <div className="ex-top">
+          <button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">{state.title || 'NurseGulf Practice Exam'}</button>
+        </div>
+        <div className="ex-sub"><span className="ex-chip">Practice</span></div>
+        <div className="ex-body">
+          <div className="ex-gutter" aria-hidden />
+          <div className="ex-main">
+            <div className="ex-timeup">
+              <div className="ex-timeup-hd">Time is up</div>
+              <div className="ex-timeup-bd">
+                <h2>The examination has ended</h2>
+                <p>Time ran out before you ended the exam, so the exam ended here. You answered {answered} of {items.length} items; anything you left blank counts as unanswered.</p>
+                <p>Your answers are saved and your result is ready.</p>
+                <button className="ex-btn primary" onClick={() => finish('timeout')}>See your result <span aria-hidden="true">▶</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="ex-foot">
+          <span className="ex-note">Independent practice tool, not the official exam, not affiliated with the board or its testing vendor</span>
+        </div>
+        {dialog === 'exit' && (
+          <Dialog title="Leave the exam?" onClose={() => setDialog(null)}
+            body="Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you."
+            ok={() => leave()} okLabel="Leave the exam" cancel={() => setDialog(null)} />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="ex-shell">
       <div className="ex-top">
@@ -271,6 +325,13 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
           </span>
         </div>
       </div>
+
+      {alertBand > 0 && (
+        <div className="ex-warn" role="status" aria-live="polite">
+          <span className="ex-warn-dot" aria-hidden="true" />
+          {alertBand} minutes remaining
+        </div>
+      )}
 
       <div className="ex-body">
         <div className="ex-gutter" aria-hidden />

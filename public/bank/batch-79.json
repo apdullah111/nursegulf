@@ -31,25 +31,25 @@
   {
    "case_id": "gulf-case-006",
    "title": "New confusion after a hip replacement",
-   "case_stem": "An older woman is two days after a hip replacement. Yesterday she was alert and orientated. Today she is disorientated, restless and seeing things that are not there. She has taken little fluid, she is in pain, and her bladder is not emptying.",
+   "case_stem": "An 84-year-old woman is two days after a hip replacement for a fractured neck of femur. She lives alone and was independent before the fall. Her daughter says she has been talking about people who are not there and tried to climb out of bed during the night. She was alert and orientated yesterday.",
    "exhibits": [
     {
      "type": "vital_signs",
      "title": "Observations",
-     "content": "Heart rate 96/min | Temperature 37.9 C | Haemoglobin 9.8 g/dL | Sodium raised | Bowels not open since the operation"
+     "content": "Temperature 37.9 C | Pulse 96/min | Blood pressure 132/78 mmHg | Respiratory rate 18/min | SpO2 95% on room air | Urine output 250 mL in the last 8 hours | Bowels not open since admission"
     },
     {
      "type": "assessment",
-     "title": "Wound and bladder",
-     "content": "Hip wound dry with no redness | Bladder not emptying, urine retained | Possible urinary infection"
+     "title": "Assessment",
+     "content": "Disorientated to place and time, alert but restless | Pupils equal and reactive | Chest clear | Wound dry with no redness | Catheter in place, urine dark and concentrated | Not passing urine freely, says it does not feel like it used to"
     },
     {
-     "type": "notes",
-     "title": "Change from yesterday",
-     "content": "Yesterday alert and orientated | Today disorientated with hallucinations and restlessness | Daughter at the bedside"
+     "type": "labs_orders",
+     "title": "Results and orders",
+     "content": "Sodium 149 mEq/L | Potassium 4.6 mEq/L | Haemoglobin 9.8 g/dL | White cell count raised | C-reactive protein raised | Urine dipstick: nitrites and leucocytes positive | Orders: encourage fluids, remove catheter if possible, urine culture, review analgesia"
     }
    ],
-   "situation": "postoperative_delirium"
+   "situation": "postop_delirium"
   }
  ],
  "items": [

@@ -97,7 +97,8 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit, onLeave }
   useEffect(() => {
     if (state.phase !== 'exam' || intro || ended) return;
     const mins = Math.ceil(left / 60000);
-    const band = [30, 15, 5].filter((b) => b < sectionMins).find((b) => mins <= b) ?? 0;
+    // smallest band at or above the minutes left: ascending order, or five minutes left reads "30"
+    const band = [5, 15, 30].filter((b) => b < sectionMins).find((b) => mins <= b) ?? 0;
     if (band !== alertBand) setAlertBand(band);
   }, [left, state.phase, intro, ended, sectionMins]);
 
