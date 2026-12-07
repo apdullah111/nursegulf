@@ -1308,6 +1308,14 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
         })}
       </div>
 
+      {/* The simulation card already describes the real exam's routing. What the candidate still
+          needs at the point of starting is the plain difference between that and what they are
+          about to sit: this mock is fixed length. One line, no hedging, and it does not pretend
+          the mock adapts. */}
+      {track === 'nclex' && (
+        <p className="note">This mock is a fixed length. The real NCLEX-RN adapts to your answers and can stop at {spec.minItems} items or run to {spec.maxItems}, so a fixed set rehearses the items, not the routing.</p>
+      )}
+
       <section className="sec">
         <div className="sec-head"><h2>Blueprint readiness</h2></div>
         <p className="sub">The bank holds {trackTotal(bank, track)} items for this track.</p>

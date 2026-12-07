@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage']});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+const read=async(track)=>{await p.evaluateOnNewDocument(t=>{localStorage.setItem('ng.store.v2',JSON.stringify({track:t,answers:{},mocks:[],mistakes:{}}));localStorage.removeItem('ng.exam.v2');},track);
+  await p.goto('http://localhost:4180/nursegulf/mock/',{waitUntil:'networkidle2'});await sleep(1200);
+  return p.evaluate(()=>{const n=[...document.querySelectorAll('.note')].map(x=>x.textContent.trim()).filter(t=>/fixed length|adapts/i.test(t));return n;});};
+console.log('nclex:',JSON.stringify(await read('nclex')));
+console.log('gulf:',JSON.stringify(await read('gulf')));
+await b.close();
