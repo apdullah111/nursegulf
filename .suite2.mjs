@@ -1,3 +1,6 @@
+/* NOTE: these suites serve /tmp/liveB, a copy of dist that is refreshed by hand.
+   Refresh it (rm -rf /tmp/liveB && cp -a dist /tmp/liveB) after every build, or a stale copy
+   will make this suite lie about code you just wrote. */
 import puppeteer from 'puppeteer-core';
 const B='http://localhost:4180';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=swiftshader','--enable-unsafe-swiftshader']});
