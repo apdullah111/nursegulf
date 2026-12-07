@@ -4,7 +4,7 @@ import { Sim as Engine } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
-import { Scene } from './Scene';
+import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
 
@@ -199,14 +199,14 @@ export function SimPage() {
       </div>
 
       <div className="sim-stage" ref={stageRef}>
-        <Scene bagRef={bagRef} hookRef={hookRef} hubRef={hubRef} bagAttached={bagOn} lineAttached={lineOn} flowing={running} />
+        <Bay bagRef={bagRef} hookRef={hookRef} hubRef={hubRef} bagAttached={bagOn} lineAttached={lineOn} flowing={running} />
 
         <Monitor register={register} alarmRef={alarmRef} />
 
         <div className={'sim-pump' + (pumpDrug ? ' loaded' : '') + (running ? ' running' : '')} ref={pumpRef}>
           <div className="sim-pump-top">
             <span className="sim-pump-ch">A</span>
-            <span className="sim-pump-name">{loaded ? loaded.name : 'Empty channel'}</span>
+            <span className="sim-pump-name">{loaded ? loaded.name : 'Channel A'}</span>
             <span className={'sim-pump-led' + (running ? ' on' : '')} />
           </div>
           <div className="sim-pump-body">
@@ -220,18 +220,19 @@ export function SimPage() {
                 <button className={'sim-pump-go' + (running ? ' stop' : '')} onClick={toggleRun}>{running ? 'Stop' : 'Start'}</button>
               </>
             ) : (
-              <p className="sim-pump-hint">Drag a drug here to load the pump.</p>
+              <p className="sim-pump-hint">Drag a drug here</p>
             )}
           </div>
         </div>
 
-        <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
-          Guide
-        </button>
-
-        <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
-          {SUPERVISOR.callLabel}
-        </button>
+        <div className="sim-tools">
+          <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
+            Guide
+          </button>
+          <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
+            {SUPERVISOR.callLabel}
+          </button>
+        </div>
 
         {call.open && (
           <div className="sim-call" role="region" aria-label={'Call ' + SUPERVISOR.name + ', ' + SUPERVISOR.role}>
