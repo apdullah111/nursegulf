@@ -487,8 +487,12 @@ def verify_live(rows):
             time.sleep(0.12)
     dead=set()
     for u,st in res.items():
+        if st in DEAD:
+            time.sleep(1.5)
+            st2=_probe(u)
+            if st2 in DEAD: dead.add(u)
+            else: st=st2 or st
         if st: cache[u]={'t':today.isoformat(),'s':st}
-        if st in DEAD: dead.add(u)
     try: json.dump(cache,open(LIVE_CACHE,'w'))
     except Exception: pass
     print(f'liveness: probed {len(todo)} urls in {time.time()-t0:.0f}s, {len(dead)} dead',file=sys.stderr)
@@ -589,7 +593,14 @@ def main():
     os.makedirs(CACHE,exist_ok=True)
     only=sys.argv[1:] 
     rows=[]
-    for fn in (jobbank,mcf,nmc,aster,sidra,umich,inova,parkview,lifepoint,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,chs,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun,kfshrc,egypt,italy,hse,nhs):
+    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,egypt,italy,hse,nhs]
+    # Oracle Recruiting Cloud tenants (nmc, aster, sidra, inova, parkview, providence, uchealth, fmol,
+    # christ, mosaic, adena, hoag, cottage, goodsam, sask, ucm, texaschildrens, uwhealth, northbay,
+    # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
+    # they return is dropped at emit. Re-enable one only when it has a working branded URL.
+    if os.environ.get('ORACLE'):
+        SOURCES += [nmc,aster,sidra,inova,parkview,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun]
+    for fn in SOURCES:
         if only and fn.__name__ not in only: 
             pass
         cf=os.path.join(CACHE,fn.__name__+'.json')
@@ -602,7 +613,15 @@ def main():
         if data is None:
             if only and fn.__name__ not in only: continue
             try:
-                data=fn(); json.dump(data,open(cf,'w'))
+                fresh=fn()
+                prev=None
+                try: prev=json.load(open(cf))
+                except Exception: prev=None
+                if prev and len(prev)>=20 and len(fresh)<0.6*len(prev):
+                    print(fn.__name__,'SHORT',len(fresh),'vs cached',len(prev),'-> keeping cache',file=sys.stderr)
+                    data=prev
+                else:
+                    data=fresh; json.dump(fresh,open(cf,'w'))
                 print(fn.__name__,len(data),file=sys.stderr)
             except Exception as e:
                 print(fn.__name__,'FAILED',e,file=sys.stderr)
