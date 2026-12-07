@@ -101,7 +101,9 @@ export function SimPage() {
   const startDrag = (e: React.PointerEvent, id: string) => {
     const item = ITEMS.find((i) => i.id === id)!;
     setSel(id);
-    if (item.kind === 'device') { say('That one is already in use on this patient.'); return; }
+    /* the cannula is a device you can site; the rest of the devices are already in
+       use, and saying so is better than letting a drag start that can never land */
+    if (item.kind === 'device' && item.id !== 'cannula') { say('That one is already in use on this patient.'); return; }
     try { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); } catch { /* a synthetic pointer has no capture to take */ }
     setDrag({ id, x: e.clientX, y: e.clientY });
   };
