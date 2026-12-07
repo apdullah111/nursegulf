@@ -78,13 +78,27 @@ const shots = process.argv.slice(2);
 const want = shots.length ? shots : ['360', '1280'];
 
 for (const tag of want) {
-  const phone = tag === '360';
+  const phone = tag.startsWith('360');
   const pg = await browser.newPage();
   await pg.setViewport({ width: phone ? 360 : 1280, height: phone ? 800 : 900, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone });
   pg.on('pageerror', (e) => console.log('PAGEERROR', String(e).slice(0, 200)));
   await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`, { waitUntil: 'load', timeout: 60000 });
   await enter(pg);
   await wait(1200);
+  if (tag.endsWith('-bag')) {
+    const wait2 = (ms) => new Promise((r) => setTimeout(r, ms));
+    await pg.evaluate(() => { const b=[...document.querySelectorAll('.sim-cats button')].find(x=>x.textContent.startsWith('Fluids')); b?.click(); });
+    await wait2(500);
+    const a = await pg.evaluate(() => { const e=document.querySelector('.sim-items .sim-item'); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
+    const z = await pg.evaluate(() => { const e=document.querySelector('.sim-hook'); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; });
+    if (!a || !z) throw new Error('drag targets missing');
+    const send = (type, x, y) => pg.evaluate((t, X, Y) => { const el=document.querySelector('.sim-page'); el.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:X,clientY:Y,pointerId:1,isPrimary:true})); }, type, x, y);
+    await send('pointerdown', a.x, a.y); await wait2(120);
+    for (let i=1;i<=10;i++){ await send('pointermove', a.x+(z.x-a.x)*i/10, a.y+(z.y-a.y)*i/10); await wait2(45); }
+    await send('pointerup', z.x, z.y); await wait2(1200);
+    const log = await pg.evaluate(() => document.querySelector('.sim-log')?.innerText.replace(/\n/g,' ').slice(-60));
+    console.log('BAG', log);
+  }
   if (phone) {
     const cdp = await pg.target().createCDPSession();
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -95,6 +109,17 @@ for (const tag of want) {
     console.log('FPS', JSON.stringify(await fps(pg)));
     await pg.screenshot({ path: `/tmp/cap-${tag}.png` });
   }
+  // every frame proves its own preconditions
+  const pre = await pg.evaluate(() => {
+    const img = document.querySelector('.sim-bay-photo');
+    const blocked = [...document.querySelectorAll('.sim-modal')].some((m) => /Before you begin|Create your account/i.test(m.textContent));
+    const nums = [...document.querySelectorAll('.sim-mon-nums .nm span, .sim-mon-nums .nm b')].map((e) => e.textContent);
+    return { loaded: !!(img && img.naturalWidth > 0), blocked, placeholders: nums.filter((n) => n === '--' || n === '--/--').length, nums };
+  });
+  if (!pre.loaded || pre.blocked || pre.placeholders > 0) {
+    throw new Error('frame preconditions failed: ' + JSON.stringify(pre));
+  }
+  console.log('preconditions ok', JSON.stringify(pre.nums));
   console.log('shot', tag);
   await pg.close();
 }
