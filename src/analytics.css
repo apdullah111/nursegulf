@@ -187,6 +187,10 @@
   .ana-gauge-value{font-size:38px}
   .ana-head{margin-bottom:16px}
   .ana-mist-go{display:none}
+  /* the caption pill cannot sit beside the eyebrow on a phone: 251px of nowrap text in a
+     318px card was clipped mid-word. Let the head row wrap and the pill take its own line. */
+  .ana-card-head{flex-wrap:wrap;row-gap:8px}
+  .ana-pill{white-space:normal}
 }
 
 /* stillness: the final state, no motion at all */

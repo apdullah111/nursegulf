@@ -95,7 +95,7 @@ export function renderRoute(id: string, summary?: any): string | null {
  * client boots and renders the right screen from the path, exactly as it does on a click-through.
  */
 export const APP_PATHS: string[] = [
-  'practice', 'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'credits',
+  'practice', 'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits',
   ...SECTIONS.map((s) => `practice/${s.id}`),
   ...SECTIONS.map((s) => `learn/${s.id}`),
 ];
