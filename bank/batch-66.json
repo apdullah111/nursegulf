@@ -1,0 +1,658 @@
+{
+ "batch_id": "batch-66",
+ "generated_at": "2026-12-07T15:22:34+02:00",
+ "title": "NurseBank batch 66",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 2,
+   "management_of_care": 4,
+   "pharm": 4,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 24
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "verbal_order_readback",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A provider gives the nurse a verbal order for a new medicine. What should the nurse do?",
+   "options": [
+    "Write it down and read it back to the provider before acting on it",
+    "Act on it and record it at the end of the shift",
+    "Ask another nurse to remember it for her",
+    "Wait for the provider to write it himself later"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Reading the order back confirms the drug and dose, which is where verbal orders go wrong.",
+   "explanations_wrong": [
+    "Recording at the end of the shift relies on memory.",
+    "Passing the order to a colleague breaks the chain of accountability.",
+    "Waiting delays a treatment that may be needed now."
+   ],
+   "key_point": "Verbal orders: write, read back, then act.",
+   "id": "nclex-1073"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "phone_information_disclosure",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A caller says he is the client's son and asks about his condition. What should the nurse do?",
+   "options": [
+    "Check whether the client has agreed to share information with this person before saying anything",
+    "Give the details because he says he is family",
+    "Say the client is stable and end the call",
+    "Read the plan of care to him over the phone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Information is shared only with people the client has agreed to, and identity on the phone has to be checked.",
+   "explanations_wrong": [
+    "A claim of family relationship is not proof of consent.",
+    "Even a general statement discloses information.",
+    "Reading the plan discloses far more than a caller may be entitled to."
+   ],
+   "key_point": "Phone enquiries: confirm consent before disclosing.",
+   "id": "nclex-1074"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "moving_client_at_night",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse avoid moving a client to a different bed at night?",
+   "options": [
+    "Unfamiliar surroundings increase confusion and the risk of falling",
+    "Beds are harder to clean at night",
+    "The night staff cannot lift clients",
+    "It changes the client's breakfast time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A move at night costs sleep and orientation, which raises the risk of confusion and falls.",
+   "explanations_wrong": [
+    "Cleaning schedules are not the reason.",
+    "Lifting equipment is available at night.",
+    "Meal times are not affected by a bed move."
+   ],
+   "key_point": "Avoid night moves: sleep and orientation matter.",
+   "id": "nclex-1075"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "wrong_medication_disclosure",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "The nurse realises she gave a client the wrong tablet. What should she do first?",
+   "options": [
+    "Assess the client and report the error so treatment can be given if needed",
+    "Wait to see whether the client has any effect",
+    "Record the correct medicine as though it had been given",
+    "Tell the client it was the right tablet to avoid worry"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Assessment and reporting come first, because the client may need treatment and the team needs to know.",
+   "explanations_wrong": [
+    "Waiting delays any treatment the error requires.",
+    "Recording a false entry is falsification.",
+    "Misleading the client removes his chance to be monitored."
+   ],
+   "key_point": "Medication error: assess, report, then document honestly.",
+   "id": "nclex-1076"
+  },
+  {
+   "id": "nclex-1077",
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "allopurinol_onset",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting allopurinol for gout asks when the attacks will stop. What does the nurse teach?",
+   "options": [
+    "It may take several weeks, so keep taking it and report any rash",
+    "It works within an hour of the first dose",
+    "It should be stopped between attacks",
+    "It replaces the need to reduce alcohol"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "The drug lowers urate slowly, so attacks settle over weeks and a rash needs reporting because it can signal a reaction.",
+   "explanations_wrong": [
+    "An hour is far too soon for the urate to fall.",
+    "Stopping between attacks allows the urate to rise again.",
+    "Alcohol still triggers attacks and still needs limiting."
+   ],
+   "key_point": "Allopurinol: weeks to work, keep taking it, report a rash."
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "eye_drop_punctal_occlusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse teach a client to press on the inner corner of the eye after eye drops?",
+   "options": [
+    "It keeps the drops in the eye and reduces the amount absorbed into the body",
+    "It makes the drops sting less",
+    "It stops the drops running onto the cheek only",
+    "It makes the bottle last longer"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pressing on the tear duct keeps the drug on the eye surface and limits systemic effects.",
+   "explanations_wrong": [
+    "Stinging is not what the pressure changes.",
+    "Reducing run off is a small part of the purpose.",
+    "Bottle life is unaffected by the technique."
+   ],
+   "key_point": "Eye drops: press the inner corner after instilling.",
+   "id": "nclex-1078"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "nitrate_sublingual_route",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why is glyceryl trinitrate given under the tongue for angina?",
+   "options": [
+    "It is absorbed quickly through the mouth into the circulation",
+    "It tastes better that way",
+    "It protects the stomach lining",
+    "It can then be swallowed slowly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The sublingual route bypasses the gut and gives a rapid effect when the pain needs relieving now.",
+   "explanations_wrong": [
+    "Taste is not the reason for the route.",
+    "Gastric protection is unrelated to this drug.",
+    "Swallowing it slows the effect the client needs."
+   ],
+   "key_point": "GTN: under the tongue for fast absorption.",
+   "id": "nclex-1079"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_storage",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse teach a client to store unopened insulin?",
+   "options": [
+    "In the refrigerator, never next to the freezer compartment",
+    "In the freezer to keep it fresh longer",
+    "In a warm cupboard near the cooker",
+    "In direct sunlight on a windowsill"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cool storage keeps insulin potent, while freezing destroys it.",
+   "explanations_wrong": [
+    "Freezing inactivates the insulin.",
+    "Warmth degrades the insulin so it loses its effect.",
+    "Sunlight and heat break it down."
+   ],
+   "key_point": "Insulin: refrigerate, never freeze.",
+   "id": "nclex-1080"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "fire_response",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The nurse sees flames in a store room. What should she do first?",
+   "options": [
+    "Move the clients who are closest to the fire to safety",
+    "Look for the source of the fire before moving anyone",
+    "Collect the client notes before leaving",
+    "Open the windows to let the smoke out"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Removing people from danger comes first, and the alarm and containment follow.",
+   "explanations_wrong": [
+    "Searching for the cause delays the evacuation.",
+    "Notes are not worth a life and can be replaced.",
+    "Open windows feed the fire with air."
+   ],
+   "key_point": "Fire: people first, then alarm and containment.",
+   "id": "nclex-1081"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "body_fluid_spill",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse clean a spill of blood on the floor?",
+   "options": [
+    "Wear gloves, absorb the spill, then clean the area with the prescribed disinfectant",
+    "Wipe it with a paper towel and continue",
+    "Rinse it with water only",
+    "Leave it for the cleaning staff without telling anyone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gloves, absorption and a disinfectant that kills blood borne organisms protect staff and clients.",
+   "explanations_wrong": [
+    "A paper towel alone leaves organisms on the floor.",
+    "Water does not disinfect the area.",
+    "An unmarked spill endangers everyone who walks there."
+   ],
+   "key_point": "Blood spill: gloves, absorb, disinfect.",
+   "id": "nclex-1082"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "sharps_container_full",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse do when a sharps container is three quarters full?",
+   "options": [
+    "Close it and replace it with a new container",
+    "Press the contents down to make room",
+    "Carry it to the bin at the end of the shift",
+    "Keep using it until it is completely full"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Replacing it before it is full prevents needlestick injuries from items sticking out.",
+   "explanations_wrong": [
+    "Pressing the contents down is how injuries happen.",
+    "Carrying a full container risks a spill.",
+    "An overfull container is unsafe to use."
+   ],
+   "key_point": "Sharps bin: replace it before it is full.",
+   "id": "nclex-1083"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "dysphagia_thickened_fluids",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a recent stroke coughs when drinking water. What should the nurse do?",
+   "options": [
+    "Stop giving thin fluids and ask for a swallowing assessment",
+    "Give water more slowly through a straw",
+    "Encourage larger sips to build tolerance",
+    "Give fluids only with meals"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Coughing on thin fluids suggests aspiration risk, and a swallowing assessment decides what is safe.",
+   "explanations_wrong": [
+    "A straw gives less control over the amount swallowed.",
+    "Larger sips increase the risk of aspiration.",
+    "Limiting to meals does not make thin fluids safe."
+   ],
+   "key_point": "Coughing on fluids: stop and get a swallowing assessment.",
+   "id": "nclex-1084"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "drain_output_change",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A wound drain that was draining serous fluid suddenly puts out 200 mL of bright blood in an hour. What should the nurse do?",
+   "options": [
+    "Report it at once and check the client's pulse and blood pressure",
+    "Empty the drain and record the volume at the end of the shift",
+    "Clamp the drain and say nothing",
+    "Turn the drain off suction and continue observing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A sudden bloody output suggests fresh bleeding, which needs immediate vital signs and reporting.",
+   "explanations_wrong": [
+    "Waiting until the end of the shift risks missing deterioration.",
+    "Clamping without an order is unsafe.",
+    "Simply observing delays the response the client needs."
+   ],
+   "key_point": "Drain: sudden blood means check vitals and report.",
+   "id": "nclex-1085"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "preop_checklist",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which item belongs on the pre-operative checklist before a client goes to theatre?",
+   "options": [
+    "Allergy status, consent, fasting status and removal of jewellery and dentures",
+    "The client's next of kin's telephone number",
+    "The number of visitors expected",
+    "The client's preferred meal after surgery"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "These four items prevent the commonest pre-operative errors, from allergic reactions to retained metal.",
+   "explanations_wrong": [
+    "Contact details are useful but not a safety check.",
+    "Visitor numbers do not affect theatre safety.",
+    "Meal preference is not a safety item."
+   ],
+   "key_point": "Pre-op: allergies, consent, fasting, jewellery and dentures.",
+   "id": "nclex-1086"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypoglycaemia_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which findings suggest hypoglycaemia in a client with diabetes?",
+   "options": [
+    "Sweating, tremor, hunger and confusion",
+    "Dry skin, thirst and frequent urination",
+    "Deep rapid breathing with a fruity breath",
+    "Slow speech with cold intolerance and weight gain"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low glucose produces sweating, tremor, hunger and confusion because the brain lacks fuel.",
+   "explanations_wrong": [
+    "These findings suggest high glucose.",
+    "Deep rapid breathing with fruity breath suggests ketoacidosis.",
+    "These suggest an underactive thyroid."
+   ],
+   "key_point": "Hypoglycaemia: sweaty, shaky, hungry and confused.",
+   "id": "nclex-1087"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema_sputum",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with heart failure is breathless and coughing up pink frothy sputum. What should the nurse do first?",
+   "options": [
+    "Sit him upright, give oxygen as prescribed and call for help",
+    "Lay him flat to ease breathing",
+    "Give a large drink of water",
+    "Leave him to rest and reassess in an hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pink frothy sputum means fluid in the lungs, so sitting him up, oxygen and urgent help are needed.",
+   "explanations_wrong": [
+    "Lying flat worsens the congestion.",
+    "Drinking adds to the fluid load and risks aspiration.",
+    "An hour's delay could be fatal."
+   ],
+   "key_point": "Pink frothy sputum: upright, oxygen, urgent help.",
+   "id": "nclex-1088"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_urine_output",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client's urine output has fallen to 18 mL/hour for two shifts and his creatinine is rising. What does this suggest?",
+   "options": [
+    "Acute kidney injury, which needs reporting and fluid assessment",
+    "Normal overnight concentration of urine",
+    "An expected change with age that needs no action",
+    "Overhydration with a good output"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low output with a rising creatinine shows the kidneys are not filtering, which needs prompt review.",
+   "explanations_wrong": [
+    "This output is below the expected minimum for an adult.",
+    "A rising creatinine is not a normal age change.",
+    "The low output is the opposite of overhydration."
+   ],
+   "key_point": "Low output with rising creatinine: acute kidney injury.",
+   "id": "nclex-1089"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "osteoporosis_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach an older woman about protecting her bones?",
+   "options": [
+    "Weight bearing exercise, enough calcium and vitamin D, and not smoking",
+    "Only swimming, because it protects the joints",
+    "Calcium supplements alone are enough",
+    "Avoid all exercise to prevent fractures"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Bone loading through weight bearing exercise, adequate calcium and vitamin D and not smoking all slow bone loss.",
+   "explanations_wrong": [
+    "Swimming does not load the bones in the same way.",
+    "Supplements without exercise and vitamin D do less.",
+    "Inactivity speeds bone loss and raises the risk of fracture."
+   ],
+   "key_point": "Bones: weight bearing exercise, calcium, vitamin D, no smoking.",
+   "id": "nclex-1090"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "listeria_pregnancy",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which food does the nurse advise a pregnant woman to avoid?",
+   "options": [
+    "Unpasteurised soft cheese and chilled ready to eat meats",
+    "Cooked chicken that is piping hot",
+    "Washed fresh fruit",
+    "Pasteurised milk"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "These foods can carry listeria, which causes infection that can harm the pregnancy.",
+   "explanations_wrong": [
+    "Thoroughly cooked food is safe.",
+    "Washed fruit is not the risk in this advice.",
+    "Pasteurised milk is safe and does not carry this risk."
+   ],
+   "key_point": "Pregnancy: avoid unpasteurised soft cheese and chilled ready to eat meats.",
+   "id": "nclex-1091"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "eating_disorder_meal",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "What does the nurse do during a meal with a client who has anorexia nervosa?",
+   "options": [
+    "Stay with her through the meal and the set period afterwards",
+    "Leave her alone so she does not feel watched",
+    "Allow her to choose whether she eats",
+    "Discuss her weight at the table"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Staying through the meal and the period after it prevents hiding or discarding food and gives consistent support.",
+   "explanations_wrong": [
+    "Leaving her alone allows food to be hidden or thrown away.",
+    "The treatment plan sets the intake, not her choice at the table.",
+    "Weight talk at meals increases anxiety."
+   ],
+   "key_point": "Eating disorder: stay through the meal and after it.",
+   "id": "nclex-1092"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "use_of_silence",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client stops talking in the middle of describing his wife's death. What is the best response?",
+   "options": [
+    "Stay quietly with him and give him time to continue",
+    "Fill the silence with questions",
+    "Leave the room to give him privacy",
+    "Tell him to carry on because time is short"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Silence gives him room to feel and to find the words, which is part of the therapeutic relationship.",
+   "explanations_wrong": [
+    "Filling the silence takes the moment away from him.",
+    "Leaving ends the contact he may still want.",
+    "Rushing him closes the conversation down."
+   ],
+   "key_point": "Silence can be the therapeutic response.",
+   "id": "nclex-1093"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "perineal_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse give perineal care to a female client?",
+   "options": [
+    "Wash from front to back, using a clean part of the cloth each stroke",
+    "Wash from back to front",
+    "Use the same cloth for the whole area",
+    "Use hot water and no soap"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Front to back with a clean area each stroke carries organisms away from the urethra and prevents infection.",
+   "explanations_wrong": [
+    "Back to front moves organisms towards the urethra.",
+    "Reusing the cloth spreads contamination.",
+    "Hot water without soap irritates and does not clean."
+   ],
+   "key_point": "Perineal care: front to back, clean cloth each stroke.",
+   "id": "nclex-1094"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "gait_belt_ambulation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse use a gait belt when helping a client to walk?",
+   "options": [
+    "Fasten it around his waist over clothing and hold it from behind at his side",
+    "Fasten it around his chest under his arms",
+    "Hold the belt loosely in front of him",
+    "Use it only after he has fallen"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A waist belt over clothing gives the nurse a secure hold to support him without pulling on his arms.",
+   "explanations_wrong": [
+    "A chest strap under the arms can injure the ribs and shoulders.",
+    "A loose hold in front gives no control if he stumbles.",
+    "The belt is for support while walking, not only after a fall."
+   ],
+   "key_point": "Gait belt: waist, over clothing, hold from the side and behind.",
+   "id": "nclex-1095"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "safe_bed_position",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse leave the bed of a client at risk of falling?",
+   "options": [
+    "Lowest height, brakes on and the call bell within reach",
+    "Highest height with the brakes off",
+    "Lowest height with the side rails up on both sides",
+    "At waist height with the call bell on the locker"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low bed with the brakes on and the bell in reach lowers the injury if he does get up alone.",
+   "explanations_wrong": [
+    "A high bed with no brakes is the most dangerous combination.",
+    "Raising both rails on a confused client increases climbing injuries.",
+    "The bell must be within his reach, not on the locker."
+   ],
+   "key_point": "Falling risk: low bed, brakes on, bell in reach.",
+   "id": "nclex-1096"
+  }
+ ]
+}

@@ -1,0 +1,661 @@
+{
+ "batch_id": "batch-63",
+ "generated_at": "2026-12-07T15:18:10+02:00",
+ "title": "NurseBank batch 63",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 2,
+   "management_of_care": 4,
+   "pharm": 4,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 24
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "task_priority_new_admission",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse has four tasks due at the same time. Which does she complete first?",
+   "options": [
+    "The admission assessment of a client just arrived from theatre with a new tracheostomy",
+    "The discharge paperwork for a client leaving tomorrow",
+    "The stock check of the emergency trolley",
+    "The teaching session booked with a stable client"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A new tracheostomy needs an immediate airway assessment, which only the nurse can do.",
+   "explanations_wrong": [
+    "Tomorrow's discharge papers can wait for the round.",
+    "A trolley check is routine and can be delegated or delayed.",
+    "Booked teaching with a stable client is not time critical."
+   ],
+   "key_point": "New airway: assess it before routine tasks.",
+   "id": "nclex-1001"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation_scope_check",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nursing assistant reports that a client's blood pressure has dropped since the last reading. What should the nurse do?",
+   "options": [
+    "Assess the client herself and decide what action is needed",
+    "Ask the assistant to recheck it in an hour",
+    "Record the reading and continue the round",
+    "Tell the assistant to give the client a drink of water"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Interpreting a change and deciding the response is the nurse's job, and a falling blood pressure needs her assessment.",
+   "explanations_wrong": [
+    "An hour's delay risks missing deterioration.",
+    "Recording without acting leaves the change unmanaged.",
+    "Instructing a drink does not address the cause."
+   ],
+   "key_point": "Reported change: the nurse assesses and decides.",
+   "id": "nclex-1002"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "incident_report_purpose",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse complete an incident report after a client's fall?",
+   "options": [
+    "To record the facts so the system can be improved and the risk reduced",
+    "To place the report in the client's notes",
+    "To identify which staff member to discipline",
+    "To protect the ward from complaints"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Incident reports feed review of what went wrong so the same fall is less likely to happen again.",
+   "explanations_wrong": [
+    "The report is kept separate from the clinical record.",
+    "Blame does not improve safety.",
+    "Protecting the ward is not the purpose."
+   ],
+   "key_point": "Incident report: facts for system improvement, not blame.",
+   "id": "nclex-1003"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "resource_stewardship",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse notices that dressing packs are opened and unused every shift. What should she do?",
+   "options": [
+    "Raise it with the team so packs are opened only when needed",
+    "Ignore it because the budget is not her concern",
+    "Hide the packs to stop staff using them",
+    "Report a colleague to management"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Unused opened packs are waste, and a team-level fix keeps supplies available when they are needed.",
+   "explanations_wrong": [
+    "Waste affects what is available for clients.",
+    "Hiding stock disrupts care and does not stop the waste.",
+    "Reporting a colleague before raising it with the team is disproportionate."
+   ],
+   "key_point": "Waste: fix it with the team.",
+   "id": "nclex-1004"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_before_dose",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse check before giving a prescribed dose of digoxin?",
+   "options": [
+    "The apical pulse, withholding the dose and reporting if it is below the prescribed limit",
+    "The radial pulse for fifteen seconds",
+    "The client's weight only",
+    "The urine output from the previous shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The apical pulse reflects the effect on the heart, and a slow rate means the dose must be withheld and reported.",
+   "explanations_wrong": [
+    "A radial count for fifteen seconds is not accurate enough here.",
+    "Weight alone does not show the drug's effect.",
+    "Urine output is unrelated to the immediate decision."
+   ],
+   "key_point": "Digoxin: count the apical pulse first.",
+   "id": "nclex-1005"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "aminoglycoside_peak",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Why does the nurse time the blood sample for an aminoglycoside level as prescribed?",
+   "options": [
+    "Peak and trough timing shows whether the dose is effective and whether it is accumulating",
+    "It makes the blood test cheaper",
+    "It prevents the client feeling pain",
+    "It replaces the need to monitor renal function"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Correctly timed levels guide dosing, because too low is ineffective and too high risks toxicity.",
+   "explanations_wrong": [
+    "Cost is not the reason for the timing.",
+    "Timing has nothing to do with comfort.",
+    "Renal function still needs monitoring."
+   ],
+   "key_point": "Aminoglycosides: timed levels guide safe dosing.",
+   "id": "nclex-1006"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antacid_timing",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse teach a client to take an antacid in relation to other medicines?",
+   "options": [
+    "Separate it from other medicines by the interval the pharmacist advises",
+    "Take everything together for convenience",
+    "Take the antacid only with food",
+    "Stop the other medicines while taking the antacid"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Antacids change gastric pH and absorption, so spacing them apart keeps the other medicines working.",
+   "explanations_wrong": [
+    "Taking them together reduces absorption of some drugs.",
+    "Food timing is not the main issue.",
+    "Stopping prescribed medicines is unsafe."
+   ],
+   "key_point": "Antacids: space them from other medicines.",
+   "id": "nclex-1007"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "subcutaneous_heparin_site",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which site does the nurse choose for a subcutaneous heparin injection?",
+   "options": [
+    "The abdomen, avoiding the area around the umbilicus and any bruised skin",
+    "The deltoid muscle",
+    "The thigh muscle",
+    "Directly over a scar"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The abdomen gives a consistent absorption area, and avoiding the umbilicus and bruised skin prevents injury.",
+   "explanations_wrong": [
+    "The deltoid is a muscle site, not for this injection.",
+    "A muscle site is not used for this drug.",
+    "Injecting over a scar gives unpredictable absorption."
+   ],
+   "key_point": "Subcutaneous heparin: abdomen, away from the umbilicus.",
+   "id": "nclex-1008"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "oxygen_safety_ward",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is receiving oxygen by nasal cannula. What does the nurse remove from the room?",
+   "options": [
+    "Any oil based creams and alcohol rubs near the client",
+    "The call bell",
+    "The water jug",
+    "The client's spectacles"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxygen supports combustion, so oil based products and alcohol increase the fire risk near the client.",
+   "explanations_wrong": [
+    "The call bell is needed for safety and stays.",
+    "A water jug carries no fire risk.",
+    "Spectacles are unrelated to oxygen safety."
+   ],
+   "key_point": "Oxygen: keep oils and alcohol away.",
+   "id": "nclex-1009"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "urine_sample_catheter",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse collect a urine sample from a client with an indwelling catheter?",
+   "options": [
+    "Clamp the tubing briefly and draw from the sampling port with a sterile syringe",
+    "Take urine from the drainage bag",
+    "Disconnect the catheter from the tubing",
+    "Empty the bag into a clean cup"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The sampling port gives a fresh specimen without breaking the closed system, which protects against infection.",
+   "explanations_wrong": [
+    "Bag urine is stale and contaminated.",
+    "Disconnecting the system allows organisms in.",
+    "Bag contents are not a suitable specimen."
+   ],
+   "key_point": "Catheter specimen: sampling port, sterile syringe.",
+   "id": "nclex-1010"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "latex_allergy_prep",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client reports swelling and itching after contact with rubber gloves. What should the nurse do?",
+   "options": [
+    "Flag the allergy and use latex free gloves and equipment for all contact",
+    "Wear two pairs of latex gloves instead",
+    "Continue with latex gloves but wash afterwards",
+    "Ask the client to confirm the reaction before acting"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A latex allergy can progress to a severe reaction, so latex free equipment is used from the start.",
+   "explanations_wrong": [
+    "Doubling latex gloves increases exposure.",
+    "Washing does not prevent the reaction.",
+    "Waiting for confirmation risks a serious reaction."
+   ],
+   "key_point": "Latex allergy: latex free everything, flagged.",
+   "id": "nclex-1011"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "smoking_cessation_preop",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse advise stopping smoking before planned surgery?",
+   "options": [
+    "It improves lung function and lowers the risk of breathing and wound complications",
+    "It reduces the cost of the operation",
+    "It shortens the theatre list",
+    "It removes the need for physiotherapy"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Stopping smoking improves oxygenation and healing, which reduces respiratory and wound problems after surgery.",
+   "explanations_wrong": [
+    "Cost is not the reason for the advice.",
+    "Theatre scheduling is unaffected.",
+    "Physiotherapy is still needed afterwards."
+   ],
+   "key_point": "Pre-operative: stopping smoking improves outcomes.",
+   "id": "nclex-1012"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "bmi_wound_risk",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which client is at greatest risk of poor wound healing?",
+   "options": [
+    "A client with poorly controlled diabetes and a body mass index of 34",
+    "A client with a body mass index of 23 and normal glucose",
+    "A client who walks two miles daily",
+    "A client with a healed appendectomy scar"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Raised glucose and obesity both impair perfusion and healing, which makes wound breakdown more likely.",
+   "explanations_wrong": [
+    "A normal weight and glucose carry a low risk.",
+    "Regular walking supports healing.",
+    "An old healed scar is not a current risk."
+   ],
+   "key_point": "Healing risk: high glucose and obesity together.",
+   "id": "nclex-1013"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "iodine_contrast_check",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Before a client has an iodine based contrast scan, which question matters most?",
+   "options": [
+    "Whether he has had a reaction to contrast or is allergic to iodine",
+    "Whether he has eaten in the last two hours",
+    "Whether he takes a vitamin supplement",
+    "Whether he has had a chest radiograph before"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A previous reaction or iodine allergy predicts a further reaction and changes how the scan is given.",
+   "explanations_wrong": [
+    "Fasting is not the key concern for this risk.",
+    "Vitamins do not predict a contrast reaction.",
+    "A previous radiograph carries no risk here."
+   ],
+   "key_point": "Contrast: ask about previous reactions and iodine allergy.",
+   "id": "nclex-1014"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "asthma_attack_position",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which position helps a client during an acute asthma attack?",
+   "options": [
+    "Sitting upright and leaning slightly forward",
+    "Flat on the back",
+    "Lying on the left side",
+    "Head down with the legs raised"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sitting upright with a slight forward lean lets the accessory muscles work and eases the effort of breathing.",
+   "explanations_wrong": [
+    "Lying flat makes breathing harder.",
+    "Side lying does not support the accessory muscles.",
+    "Head down positioning worsens breathlessness."
+   ],
+   "key_point": "Asthma: sit the client upright and leaning forward.",
+   "id": "nclex-1015"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "chest_tube_bubbling",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client's chest drain bubbles continuously in the water seal chamber. What should the nurse do?",
+   "options": [
+    "Check the tubing and insertion site and report the continuous bubbling",
+    "Clamp the tube and leave it clamped",
+    "Add water to the chamber and observe",
+    "Milk the tubing firmly towards the client"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Continuous bubbling in the water seal suggests an air leak, so the system and site are checked and the finding reported.",
+   "explanations_wrong": [
+    "Clamping can cause a tension pneumothorax.",
+    "Adding water does not address an air leak.",
+    "Firm milking can damage the tubing and pleura."
+   ],
+   "key_point": "Water seal bubbling: look for an air leak and report.",
+   "id": "nclex-1016"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypocalcaemia_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding does the nurse expect in a client with a low calcium level?",
+   "options": [
+    "Tingling in the fingers and a positive Trousseau sign",
+    "Flushing and a slow pulse",
+    "Muscle weakness with no sensory change",
+    "Deep rapid breathing with a sweet breath"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Low calcium raises neuromuscular excitability, which causes tingling and carpopedal spasm on testing.",
+   "explanations_wrong": [
+    "Flushing and a slow pulse are not typical of low calcium.",
+    "Weakness alone is not the classic sign.",
+    "Deep rapid breathing with sweet breath suggests ketoacidosis."
+   ],
+   "key_point": "Low calcium: tingling and carpopedal spasm.",
+   "id": "nclex-1017"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "prenatal_folic_acid",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a woman planning a pregnancy about folic acid?",
+   "options": [
+    "Start it before conception to reduce the risk of neural tube defects",
+    "Start it only after the pregnancy is confirmed",
+    "Take it only if she has a family history",
+    "Take it in the last trimester only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The neural tube forms in the first weeks, so starting before conception is what protects the pregnancy.",
+   "explanations_wrong": [
+    "Starting later misses the period when the tube forms.",
+    "It is advised for all women planning pregnancy.",
+    "Late pregnancy is too late for this effect."
+   ],
+   "key_point": "Folic acid: before conception, not after.",
+   "id": "nclex-1018"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "physical_activity_older",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse recommend about physical activity for an older adult?",
+   "options": [
+    "Regular moderate activity such as walking, with balance work added",
+    "Only strenuous exercise counts",
+    "Rest as much as possible to protect the joints",
+    "Activity once a month is enough"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Regular moderate activity with balance work keeps strength, mobility and independence.",
+   "explanations_wrong": [
+    "Strenuous exercise is not required for benefit.",
+    "Excessive rest speeds loss of strength.",
+    "Once a month gives no lasting benefit."
+   ],
+   "key_point": "Older adults: regular moderate activity plus balance work.",
+   "id": "nclex-1019"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "crisis_suicide_question",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client says his life is not worth living. What should the nurse do?",
+   "options": [
+    "Ask directly whether he has thoughts of harming himself and stay with him",
+    "Change the subject so he does not dwell on it",
+    "Promise to keep the statement confidential",
+    "Tell him he has a lot to live for"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A direct question opens the assessment and keeping him company protects him while help is arranged.",
+   "explanations_wrong": [
+    "Avoiding the topic leaves the risk unassessed.",
+    "A promise of secrecy blocks the protection he needs.",
+    "Reassurance alone does not address the risk."
+   ],
+   "key_point": "Possible self-harm: ask directly and stay with him.",
+   "id": "nclex-1020"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anger_limit_setting",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client shouts that the nurse does not care about him. What is the best response?",
+   "options": [
+    "Acknowledge his anger, state calmly that shouting is not acceptable and offer to talk",
+    "Shout back so he knows she will not be treated that way",
+    "Walk away without a word",
+    "Agree with him to end the conversation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Naming the feeling, setting a limit and offering to talk keeps the relationship open without accepting the behaviour.",
+   "explanations_wrong": [
+    "Shouting back escalates the conflict.",
+    "Silent withdrawal leaves him without support.",
+    "Agreeing is dishonest and ends the contact."
+   ],
+   "key_point": "Anger: acknowledge, set the limit, offer to talk.",
+   "id": "nclex-1021"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "back_massage_limits",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "For which client does the nurse avoid a back massage?",
+   "options": [
+    "A client with a fractured rib and an unhealed spinal injury",
+    "A client who is anxious before surgery",
+    "A client with a headache after a long journey",
+    "A client who cannot sleep in a strange bed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Pressure over a fracture or an unstable spine can cause pain and injury, so massage is avoided there.",
+   "explanations_wrong": [
+    "Massage is helpful for pre-operative anxiety.",
+    "A headache is not a reason to avoid a back massage.",
+    "Difficulty sleeping is a common reason for massage."
+   ],
+   "key_point": "Massage: avoid fractured or unstable areas.",
+   "id": "nclex-1022"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "foot_drop_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do to prevent foot drop in a client who is immobile after a stroke?",
+   "options": [
+    "Support the feet in a neutral position with a footboard or a firm pillow",
+    "Leave the feet unsupported so they can move freely",
+    "Place a heavy blanket over the feet to keep them down",
+    "Turn the feet outwards and prop them on the side rails"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Neutral support keeps the ankle at a right angle, which prevents the permanent plantar flexion of foot drop.",
+   "explanations_wrong": [
+    "Unsupported feet fall into plantar flexion.",
+    "A heavy blanket pushes the toes down rather than supporting them.",
+    "Turning the feet outwards adds hip rotation and does not prevent foot drop."
+   ],
+   "key_point": "Foot drop: support the feet in neutral.",
+   "id": "nclex-1023"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "napkin_change_skin",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse do to protect the skin when changing an incontinent client?",
+   "options": [
+    "Clean gently, dry the skin fully and apply the prescribed barrier cream",
+    "Use hot water and scrub the skin hard",
+    "Leave the skin damp to save time",
+    "Apply powder thickly to every area"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gentle cleaning, thorough drying and a barrier cream protect the skin from moisture damage.",
+   "explanations_wrong": [
+    "Hot water and scrubbing damage the skin.",
+    "Damp skin breaks down quickly.",
+    "Thick powder can cake and cause further irritation."
+   ],
+   "key_point": "Incontinence care: clean, dry, then barrier cream.",
+   "id": "nclex-1024"
+  }
+ ]
+}
