@@ -428,7 +428,7 @@ OCC_PATS=[('LEAD',r'\b(director|manager|chief|supervisor|administrator|head of|e
  ('NP',r'\b(nurse practitioner|np|arnp|aprn|crna|anesthetist|anaesthetist|midwife|advanced practice)\b'),
  ('LPN',r'\b(lpn|lvn|licensed practical|licensed vocational)\b'),
  ('NA',r'\b(nursing assistant|nurse assistant|cna|patient care tech|patient care technician|pct|nurse aide|nursing aide|aides?|technician|tech|orderly|patient care assistant|pca|support worker|healthcare assistant|hca)\b'),
- ('RN',r'\b(registered nurse|staff nurse|nurse resident|nurse extern|rn|infermier|nurse)\b')]
+ ('RN',r'\b(registered nurses?|staff nurses?|nurse residents?|nurse externs?|rn|infermier\w*|ostetric\w*|nurses?)\b')]
 def occupation_of(title):
     t=(title or '').lower()
     for k,p in OCC_PATS:
