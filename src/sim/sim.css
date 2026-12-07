@@ -198,3 +198,50 @@
 @media (prefers-reduced-motion:reduce){
   .sim-patient,.sim-chest,.sim-bag.on,.sim-line-flow.on,.sim-pump-led.on,.sim-mon[data-low="1"] .sim-mon-bezel{animation:none!important; transform:none!important}
 }
+
+/* --- escalation: the nurse in charge is a character in the bay --- */
+.sim-callbtn {
+  position: absolute; left: 2%; bottom: 22%;
+  padding: 7px 13px; border-radius: 999px;
+  border: 1px solid rgba(122, 200, 220, .45);
+  background: rgba(14, 34, 44, .82); color: #bfe6f0;
+  font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: .01em;
+  backdrop-filter: blur(6px); cursor: pointer; z-index: 4;
+}
+.sim-callbtn:hover { border-color: rgba(122, 200, 220, .8); color: #e6f7fb; }
+.sim-callbtn.done { border-color: rgba(120, 220, 170, .55); color: #b7ecd4; }
+
+.sim-call {
+  position: absolute; left: 2%; right: 2%; bottom: 2%;
+  z-index: 9; padding: 12px 13px 10px;
+  border-radius: 14px;
+  background: rgba(10, 22, 29, .94);
+  border: 1px solid rgba(122, 200, 220, .28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(10px);
+}
+.sim-call-h { display: flex; align-items: baseline; gap: 7px; margin-bottom: 8px; }
+.sim-call-h b { font-size: 14px; color: #eaf7fb; }
+.sim-call-h span { font-size: 11px; color: #8fb3c0; letter-spacing: .04em; text-transform: uppercase; }
+.sim-call-h button {
+  margin-left: auto; border: 0; background: transparent; color: #8fb3c0;
+  font-size: 17px; line-height: 1; cursor: pointer; padding: 0 2px;
+}
+.sim-call-say, .sim-call-you { font-size: 12.5px; line-height: 1.5; margin: 0 0 7px; }
+.sim-call-say { color: #d7ecf2; }
+.sim-call-you { color: #a9c8d3; }
+.sim-call-say b, .sim-call-you b { color: #9ad9ea; }
+.sim-call-opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.sim-call-opts button {
+  text-align: left; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .04); color: #dceef4;
+  font: inherit; font-size: 12px; line-height: 1.45; cursor: pointer;
+}
+.sim-call-opts button:hover { border-color: rgba(122, 200, 220, .55); background: rgba(122, 200, 220, .1); }
+.sim-call-end {
+  margin-top: 2px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(122, 200, 220, .5); background: rgba(122, 200, 220, .14);
+  color: #d8f2f8; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.sim-call-fic { margin: 8px 0 0; font-size: 10.5px; color: #6f8d99; line-height: 1.4; }

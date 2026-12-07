@@ -5,6 +5,7 @@ import { SCENARIOS, scenarioById } from './scenario';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
 import { Scene } from './Scene';
+import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
 
 const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
@@ -35,6 +36,7 @@ export function SimPage() {
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
+  const [call, setCall] = useState<any>({ open: false, stage: 'ask', picked: null, done: false, line: '', asks: 0 });
   const drawFns = useRef<((v: any, dt: number) => void)[]>([]);
   const register = useCallback((fn: (v: any, dt: number) => void) => {
     drawFns.current.push(fn);
@@ -162,6 +164,23 @@ export function SimPage() {
     target: (snap.v?.map || 0) >= scenario.targets.map && (snap.v?.spo2 || 0) >= scenario.targets.spo2,
   };
 
+  const pickOption = (o: CallOption) => {
+    const sim: any = simRef.current;
+    const stable = (snap.v?.map || 0) >= scenario.targets.map;
+    if (o.carries) {
+      const line = stable ? SUPERVISOR.alreadyStable : SUPERVISOR.accepts[0];
+      setCall((c: any) => ({ ...c, stage: 'reply', picked: o.id, done: true, line }));
+      sim?.log?.push({ t: sim.t, kind: 'note', text: `Called ${SUPERVISOR.name} and gave her the picture.` });
+    } else {
+      setCall((c: any) => ({
+        ...c, stage: 'reply', picked: o.id, done: false,
+        line: SUPERVISOR.asksBack[(c.asks || 0) % SUPERVISOR.asksBack.length],
+        asks: (c.asks || 0) + 1,
+      }));
+      sim?.log?.push({ t: sim.t, kind: 'note', text: `Called ${SUPERVISOR.name}. She asked for the numbers.` });
+    }
+  };
+
   return (
     <div className="sim-page" onPointerMove={moveDrag} onPointerUp={endDrag}>
       <div className="sim-head">
@@ -209,6 +228,42 @@ export function SimPage() {
         <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
           Guide
         </button>
+
+        <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
+          {SUPERVISOR.callLabel}
+        </button>
+
+        {call.open && (
+          <div className="sim-call" role="region" aria-label={'Call ' + SUPERVISOR.name + ', ' + SUPERVISOR.role}>
+            <div className="sim-call-h">
+              <b>{SUPERVISOR.name}</b>
+              <span>{SUPERVISOR.role}</span>
+              <button onClick={() => setCall((c: any) => ({ ...c, open: false }))} aria-label="End call">&times;</button>
+            </div>
+            {call.stage === 'ask' ? (
+              <>
+                <p className="sim-call-say"><b>{SUPERVISOR.name}:</b> {SUPERVISOR.opening}</p>
+                <p className="sim-call-you">You:</p>
+                <div className="sim-call-opts">
+                  {SUPERVISOR.options.map((o) => (
+                    <button key={o.id} onClick={() => pickOption(o)}>{o.say}</button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="sim-call-you"><b>You:</b> {SUPERVISOR.options.find((o) => o.id === call.picked)?.say}</p>
+                <p className="sim-call-say"><b>{SUPERVISOR.name}:</b> {call.line}</p>
+                {call.done ? (
+                  <button className="sim-call-end" onClick={() => setCall((c: any) => ({ ...c, open: false }))}>End call</button>
+                ) : (
+                  <button className="sim-call-end" onClick={() => setCall((c: any) => ({ ...c, stage: 'ask' }))}>Say it again</button>
+                )}
+              </>
+            )}
+            <p className="sim-call-fic">{SUPERVISOR.fiction}</p>
+          </div>
+        )}
 
         {toast && <div className="sim-toast">{toast}</div>}
 
@@ -346,6 +401,7 @@ export function SimPage() {
               <p>Nothing you do here can harm anyone, and there is no penalty for trying something that turns out wrong.
                 The numbers on the monitor are computed from a physiological model, and every drug on the shelf carries
                 its dose and its source. When you are ready, hang the fluid, load the pump, and watch what the patient does.</p>
+              <p>{FICTION_NOTICE}</p>
             </div>
             <ul className="sim-objs">
               <li>Recognise a patient who is not perfusing, and say what is wrong with them.</li>
@@ -371,6 +427,12 @@ export function SimPage() {
               ))}
             </ol>
             <p className="sim-lead">{snap.verdict.text}.</p>
+            <div className="sim-contract">
+              <b>{SUPERVISOR.name}, {SUPERVISOR.role.toLowerCase()}</b>
+              <p>{call.done
+                ? 'You called her with the numbers and the ask, so the deterioration had someone coming to it. That is the part of escalation that is hard to practise alone.'
+                : 'You never called her. In the bay that means the deterioration had nobody coming to help with it, however good your own next move was.'}</p>
+            </div>
             <button className="sim-begin" onClick={() => setDebrief(false)}>Back to the patient</button>
           </div>
         </div>
