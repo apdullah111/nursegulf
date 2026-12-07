@@ -321,7 +321,7 @@ export function SimPage() {
             );
           })}
           {!q && Array.from({ length: Math.min(3, Math.max(0, active.bays - items.length)) }).map((_, i) => (
-            <div key={'e' + i} className="sim-item empty" aria-hidden="true"><span className="sim-vial ghost" /><span className="sim-item-t"><b>—</b><i>reference pending</i></span></div>
+            <div key={'e' + i} className="sim-item empty" aria-hidden="true"><span className="sim-vial ghost" /></div>
           ))}
         </div>
       </div>
