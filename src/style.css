@@ -154,7 +154,13 @@ button{font-family:inherit}
 /* ---------- topic cards ---------- */
 .topic{display:flex;flex-direction:column;gap:14px;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;transition:border-color .2s,transform .2s,background .2s}
 .topic:hover{border-color:rgba(45,212,191,.45);transform:translateY(-2px);background:rgba(255,255,255,.05)}
-.topic .top{display:flex;justify-content:space-between;align-items:center}
+.topic .top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+/* A badge inside a card is allowed to wrap. It was nowrap, so a long meta line ("20 items · two
+   blocks of 10 · 12 min each") set a minimum width the card could not go below and pushed the whole
+   card past the screen edge on a phone. The card must never be wider than its column. */
+.topic .top .tag{white-space:normal;max-width:100%;text-align:end;overflow-wrap:anywhere}
+.topic,.card{min-width:0;max-width:100%}
+.resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-width:0}
 .topic .ic{width:40px;height:40px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center}
 .topic h3{font-size:17px;margin:0}
 .topic p{margin:5px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
@@ -703,6 +709,13 @@ button{font-family:inherit}
      needs 1100 to fit. Below that the secondary items live in the More sheet. */
   .nav-d .nav-2{display:none}
   .nav-d .nav-more{display:inline-flex;align-items:center}
+}
+@media (max-width:400px){
+  /* 320-wide phones: the wordmark and the switch cannot both sit at full size, and the switch was
+     running 11px past the edge. The mark stays, the word goes, the switch tightens. */
+  .logo-word{display:none}
+  .track-switch button{padding:7px 8px;font-size:12px}
+  .top-in{gap:8px;padding:10px 12px}
 }
 @media (max-width:1180px){
   .nav-d button{padding:8px 10px;font-size:13px}
