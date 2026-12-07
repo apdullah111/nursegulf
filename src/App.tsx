@@ -139,7 +139,7 @@ function writeExam(s: ExamState | null) {
 
 // ------------------------------------------------------------------ backdrop
 
-function Backdrop({ motion, quiet = false }: { motion?: boolean; quiet?: boolean }) {
+function Backdrop({ motion, quiet = false, scene = false }: { motion?: boolean; quiet?: boolean; scene?: boolean }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
   const [sceneState, setSceneState] = useState<'idle' | 'ready' | 'gone'>('idle');
   const [showScene, setShowScene] = useState(false);
@@ -219,7 +219,10 @@ function Backdrop({ motion, quiet = false }: { motion?: boolean; quiet?: boolean
     <div className="bg" aria-hidden>
       <div className="aurora a1" /><div className="aurora a2" /><div className="aurora a3" />
       {dotsOn && <canvas ref={ref} className="particles" />}
-      {showScene && (
+      {/* The 3D backdrop is a home-page composition. Everywhere else it was still pulling the
+          whole WebGL library down the wire after idle - 524 KB on the mock route, where there is no
+          hero and nothing to see it behind. */}
+      {scene && showScene && (
         <Suspense fallback={null}>
           <MedicalBackground
             motion={Boolean(motion)}
@@ -512,9 +515,23 @@ export function App() {
 
   /* the rationale streams in after the questions, and the screen that shows it has to re-render
      when it lands rather than waiting for the next click */
+  /* The exam route is its own chunk and used to be imported at the moment of the tap: the data was
+     in memory but the shell code was not, which is most of the 752 ms between tap and question. */
+  useEffect(() => {
+    if (route.name !== 'mock' && route.name !== 'cases' && !exam) return;
+    import('./Exam');
+    import('./SnleExam');
+  }, [route.name, !!exam]);
+
   const [, setReviewTick] = useState(0);
   useEffect(() => onReviewReady(() => setReviewTick((v) => v + 1)), []);
-  useEffect(() => { if (bank && bank.items.length) preloadReview(); }, [bank]);
+  /* The rationale payload is a third of the bank. It is only read on a review screen or after
+     checking an answer, so it starts loading when one of those is on screen - never on the picker,
+     where it would compete with the questions the candidate is waiting for. */
+  useEffect(() => {
+    if (!bank || !bank.items.length) return;
+    if (exam || route.name === 'practice' || route.name === 'results') preloadReview();
+  }, [bank, !!exam, route.name]);
 
   useEffect(() => { writeStore(store); }, [store]);
   // the exam shell owns the whole screen: page chrome that floats over it must stand down
@@ -685,7 +702,7 @@ export function App() {
     <>
       {/* the landing carries the hero helix, so the backdrop drops its own DNA, instruments and ECG
           there: two helices and a stethoscope behind one headline is clutter, not atmosphere */}
-      <Backdrop motion={motion} quiet={route.name === 'home'} />
+      <Backdrop motion={motion} quiet={route.name === 'home'} scene={route.name === 'home'} />
       <div className="app">
         <header className="top">
           <div className="top-in">
