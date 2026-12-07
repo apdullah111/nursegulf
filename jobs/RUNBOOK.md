@@ -41,3 +41,6 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Forasna: https://forasna.com/a/<nursing category slug> and https://forasna.com/<jobs slug>?query=تمريض , ?query=ممرض . Read a[href*="/job/p/"].
 - Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
+
+## Link liveness in the daily run
+build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.

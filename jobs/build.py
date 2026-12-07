@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
-import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib
+import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib,socket
+socket.setdefaulttimeout(25)
 from concurrent.futures import ThreadPoolExecutor
 
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
@@ -441,7 +442,60 @@ US_OCC={'RN':{'entry':(68940,97550),'advanced':(97550,137470)},
  'NP':{'entry':(102190,134920),'advanced':(134920,224490)},
  'LEAD':{'entry':(73390,123860),'advanced':(123860,224340)}}
 
+LIVE_CACHE='/downloads/nursegulf/live_cache.json'
+CHECK_ALL={'Michigan Medicine'}
+ROTATE=60
+DEAD=(404,410)
+
+def _probe(url):
+    for method in ('HEAD','GET'):
+        try:
+            req=urllib.request.Request(url,method=method,headers=UA)
+            with urllib.request.urlopen(req,timeout=12) as r: return r.status
+        except urllib.error.HTTPError as e:
+            if method=='HEAD' and e.code in (403,405,429,400): continue
+            return e.code
+        except Exception:
+            return None
+    return None
+
+def verify_live(rows):
+    """Drop rows whose posting URL is gone. Small hard-404 sources are checked every
+    run; everything else is checked on a rotating slice so the daily volume stays low."""
+    import concurrent.futures as cf
+    try: cache=json.load(open(LIVE_CACHE))
+    except Exception: cache={}
+    today=datetime.date.today(); doy=today.timetuple().tm_yday
+    def stale(u,days):
+        t=cache.get(u,{}).get('t')
+        if not t: return True
+        try: return (today-datetime.date.fromisoformat(t[:10])).days>=days
+        except Exception: return True
+    todo=[]
+    for r in rows:
+        u=r.get('url') or ''
+        if not u: continue
+        if r['source'] in CHECK_ALL: todo.append(u)
+        elif (int(hashlib.md5(u.encode()).hexdigest(),16)%25)==(doy%25) and stale(u,3): todo.append(u)
+    todo=list(dict.fromkeys(todo))[:ROTATE+len(CHECK_ALL)*200]
+    if not todo: return rows
+    t0=time.time(); res={}
+    with cf.ThreadPoolExecutor(max_workers=6) as ex:
+        futs={ex.submit(_probe,u):u for u in todo}
+        for f in cf.as_completed(futs):
+            res[futs[f]]=f.result()
+            time.sleep(0.12)
+    dead=set()
+    for u,st in res.items():
+        if st: cache[u]={'t':today.isoformat(),'s':st}
+        if st in DEAD: dead.add(u)
+    try: json.dump(cache,open(LIVE_CACHE,'w'))
+    except Exception: pass
+    print(f'liveness: probed {len(todo)} urls in {time.time()-t0:.0f}s, {len(dead)} dead',file=sys.stderr)
+    return [r for r in rows if (r.get('url') or '') not in dead]
+
 def emit(rows):
+    rows=verify_live(rows)
     seen=set(); ded=[]
     today=datetime.date.today().isoformat()
     for r in rows:
@@ -523,7 +577,9 @@ def emit(rows):
     if len(allids)!=len(set(allids)):
         raise SystemExit('duplicate job ids in feed')
     doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
-    open('/downloads/nursegulf/index.json','w').write(json.dumps(doc,ensure_ascii=False,indent=1))
+    tmp='/downloads/nursegulf/index.json.tmp'
+    open(tmp,'w').write(json.dumps(doc,ensure_ascii=False,indent=1))
+    os.replace(tmp,'/downloads/nursegulf/index.json')
     print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),file=sys.stderr)
     return doc
 
@@ -554,7 +610,7 @@ def main():
                     data=json.load(open(cf)); print(fn.__name__,'using stale cache',len(data),file=sys.stderr)
                 except Exception:
                     continue
-        rows+=data; emit(rows)
+        rows+=data
     return emit(rows)
 
 if __name__=='__main__':
