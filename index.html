@@ -101,6 +101,9 @@ html.ng-intro-on #ng-intro{display:block}
 
 #ng-intro .ngi-sign{
   margin:0; max-width:min(940px,92vw);
+  /* no orphan last line: at 320px the sentence needs four lines, and balance
+     keeps the last one from being a single word */
+  text-wrap:balance;
   font-size:var(--ngi-size); line-height:1.5;
   font-weight:700; letter-spacing:.012em;
   color:var(--ngi-core); opacity:0; will-change:opacity;
@@ -127,21 +130,6 @@ html.ng-intro-on #ng-intro{display:block}
     0 0 92px rgba(19,148,135,.6);
 }
 
-#ng-intro .ngi-ar{
-  margin-top:.72em; font-size:calc(var(--ngi-size) * .74); font-weight:600;
-  line-height:1.8; letter-spacing:0;
-  font-family:'Noto Naskh Arabic','Noto Sans Arabic','Geeza Pro','Segoe UI',Tahoma,system-ui,sans-serif;
-  text-shadow:
-    0 0 1px #eafffb,
-    0 0 5px rgba(184,255,242,.8),
-    0 0 12px var(--ngi-teal),
-    0 0 24px rgba(45,212,191,.7),
-    0 0 46px rgba(19,148,135,.5),
-    0 0 86px rgba(19,148,135,.3);
-}
-
-#ng-intro[data-lang="en"] .ngi-ar{display:none}
-#ng-intro[data-lang="ar"] .ngi-en{display:none}
 
 #ng-intro .ngi-hint{
   position:absolute; left:50%; transform:translateX(-50%);
@@ -177,8 +165,8 @@ html.ng-intro-on #ng-intro{display:block}
     var seen = false;
     try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
     if (!isRoot || !isHome || seen) {
-      /* not showing: take the overlay out of the DOM entirely rather than leaving it hidden,
-         so nothing later in the page can light it up and an exam route cannot inherit it */
+      /* ours, not the builder's: take the overlay out of the DOM entirely rather than leaving it
+         hidden, so nothing later in the page can light it up and an exam route cannot inherit it */
       document.addEventListener('DOMContentLoaded', function () {
         var el = document.getElementById('ng-intro');
         if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -193,16 +181,15 @@ html.ng-intro-on #ng-intro{display:block}
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
 </head>
 <body>
-<div id="ng-intro" data-lang="both" role="note">
+<div id="ng-intro" data-lang="en" role="note">
   <div class="ngi-bg"></div>
   <div class="ngi-spill"></div>
   <div class="ngi-stage">
-    <p class="ngi-sign ngi-en">This website was designed by <b>Abdullah Hassan</b>, a nursing student at the Egyptian-Chinese University.</p>
-    <p class="ngi-sign ngi-ar" lang="ar" dir="rtl">&#1607;&#1584;&#1575; &#1575;&#1604;&#1605;&#1608;&#1602;&#1593; &#1605;&#1606; &#1578;&#1589;&#1605;&#1610;&#1605; &#1593;&#1576;&#1583;&#1575;&#1604;&#1604;&#1607; &#1581;&#1587;&#1606;&#1548; &#1591;&#1575;&#1604;&#1576; &#1578;&#1605;&#1585;&#1610;&#1590; &#1601;&#1610; &#1575;&#1604;&#1580;&#1575;&#1605;&#1593;&#1577; &#1575;&#1604;&#1605;&#1589;&#1585;&#1610;&#1577; &#1575;&#1604;&#1589;&#1610;&#1606;&#1610;&#1577;.</p>
+    <p class="ngi-sign">This website was designed by <b>Abdullah Hassan</b>, a nursing student at the Egyptian Chinese University.</p>
   </div>
   <canvas class="ngi-dust" aria-hidden="true"></canvas>
   <div class="ngi-bloom" aria-hidden="true"></div>
-  <div class="ngi-hint">tap to skip</div>
+  <div class="ngi-hint">tap anywhere to skip</div>
 </div>
 <!-- /ng-intro -->
 <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>

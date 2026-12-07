@@ -229,7 +229,7 @@ export function Jobs() {
 
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the feed'}</span>
-        <span>{total} open {total === 1 ? 'vacancy' : 'vacancies'} across {withJobs.length} of {countries.length} countries</span>
+        <span>{total} open {total === 1 ? 'vacancy' : 'vacancies'} across {withJobs.length} countries with listings</span>
       </div>
 
       {age !== null && age > STALE_HOURS && (
@@ -247,7 +247,7 @@ export function Jobs() {
           {q && <button className="jobs-clear" onClick={() => setQ('')} aria-label="Clear search"><IconX size={14} stroke={2.2} /></button>}
         </label>
         <button className={'jobs-toggle' + (onlyWithJobs ? ' on' : '')} onClick={() => setOnlyWithJobs((v) => !v)}>
-          Only countries with jobs
+          Show countries with listings only
         </button>
       </div>
 
@@ -275,7 +275,7 @@ export function Jobs() {
             onClick={() => setShowEmpty((v) => !v)}
             aria-expanded={showEmpty || Boolean(needle)}
           >
-            No jobs in today's feed <span>{shownWithout.length}</span>
+            No current listings <span>{shownWithout.length}</span>
             <em>{showEmpty || needle ? 'Hide' : 'Show'}</em>
           </button>
           {(showEmpty || Boolean(needle)) && (
