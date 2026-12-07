@@ -115,9 +115,9 @@ export function SimPage() {
       if (over(hookRef, e.clientX, e.clientY, 90)) {
         setBagOn(true);
         // a hung bag runs at a rate, so taking it down stops it; wide open here
-        s.startFluid(999, CRYSTALLOID.bagMl);
+        s.startFluid(15000, CRYSTALLOID.bagMl);
         window.setTimeout(() => setLineOn(true), 700);
-        say('Bag hung. The giving set follows down to the cannula.');
+        say('Bag hung, pressure bag wide open: a litre in about four minutes. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
     }
@@ -343,6 +343,13 @@ export function SimPage() {
             null
           ))}
         </div>
+
+        <div className="sim-log" role="log" aria-label="Run log">
+          <span className="sim-log-h">Run log</span>
+          {snap.log.slice(-4).map((l: any, i) => (
+            <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
+          ))}
+        </div>
       </div>
 
       {selItem && (
@@ -383,12 +390,6 @@ export function SimPage() {
           )}
         </div>
       )}
-
-      <div className="sim-log">
-        {snap.log.slice(-4).map((l: any, i) => (
-          <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
-        ))}
-      </div>
 
       <div className="sim-foot">
         <button className="sim-link" onClick={() => setDebrief(true)}>Debrief this run</button>

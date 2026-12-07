@@ -67,13 +67,13 @@ export const SEPTIC: Scenario = {
     vco2: 235,          // fever raises CO2 production
     temp: 38.9,
     lactate: 3.8,
-    leak: 0.006,        // capillary leak, volume per minute
+    leak: 0.0015,       // capillary leak, volume per minute (about 290 mL/h)
   },
   timeline: [
     {
       id: 'leak', at: 75,
       text: 'Capillary leak continues — the pressure is drifting down again.',
-      apply: (s) => { s.leak = 0.010; },
+      apply: (s) => { s.leak = 0.008; },
     },
     {
       id: 'fatigue', at: 210,

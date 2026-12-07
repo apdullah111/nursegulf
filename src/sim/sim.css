@@ -155,7 +155,8 @@
 .sim-dl cite a{color:var(--c-accent-ink)}
 
 /* ------------------------------------------------------------------- log */
-.sim-log{display:flex; flex-direction:column; gap:3px; min-height:52px}
+.sim-log{display:flex; flex-direction:column; gap:3px; min-height:52px; margin-top:auto; border-top:1px solid var(--c-line); padding-top:8px}
+.sim-log-h{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700}
 .sim-log .l{font-size:var(--fs-meta); color:var(--c-ink-3); display:flex; gap:8px}
 .sim-log .l b{font-variant-numeric:tabular-nums; color:var(--c-ink-3); font-weight:600; flex:0 0 34px}
 .sim-log .l.act{color:var(--c-ink)}
@@ -337,7 +338,6 @@
   .sim-stage{grid-column:1; grid-row:2; margin:0; aspect-ratio:4/5; height:min(calc(100vh - 320px), 620px); width:auto; max-width:none; align-self:start; justify-self:start}
   .sim-dock{grid-column:1; grid-row:3; padding-top:10px; justify-content:flex-start}
   .sim-shelf{grid-column:2; grid-row:2; width:100%; max-width:none; margin:0; align-self:start}
-  .sim-log{grid-column:2; grid-row:3; width:100%; max-width:none; margin:0; align-self:start}
   .sim-foot{grid-column:1 / -1; width:100%; max-width:none}
   .sim-cats{flex-wrap:wrap; overflow:visible}
 }

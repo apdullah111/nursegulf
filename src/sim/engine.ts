@@ -172,10 +172,15 @@ export class Sim {
 
     // ---- preload and stroke volume --------------------------------------
     // Frank-Starling: saturating, so extra volume stops helping once full.
-    const preload = 1 - Math.exp(-1.6 * Math.max(0.05, s.vol));
+    /* Starling curve, anchored so an under-filled patient sits on its steep
+       part: with the old 1.6 the curve was already three-quarters saturated at
+       vol 0.8, so a litre of fluid could not move stroke volume enough to be
+       visible. Half the coefficient and a matching gain on the constant keeps
+       every baseline unchanged and gives volume somewhere to work. */
+    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol));
     // afterload costs stroke volume: a clamped circulation empties less well
     const afterload = 1 / (1 + 0.035 * Math.max(0, svr - 9));
-    const sv = 72 * preload * (s.contractility * contractFactor) * afterload;
+    const sv = 109.6 * preload * (s.contractility * contractFactor) * afterload;
 
     // ---- rate: intrinsic + baroreflex + hypoxic drive --------------------
     const mapPrev = this.v ? this.v.map : 65;
@@ -268,7 +273,7 @@ export class Sim {
       b.left -= give;
       // one unit of vol is roughly 55 mL/kg of distributable volume, so 500 mL
       // in an 80 kg adult is +0.11: helpful, partial, and not a fix on its own
-      s.vol += give / (this.scenario.weightKg * 40);
+      s.vol += give / (this.scenario.weightKg * 30);
       this.fluidMl += give;
     }
     this.pendingFluid = this.pendingFluid.filter((b) => b.left > 0.5);
@@ -277,7 +282,7 @@ export class Sim {
     if (this.infusionMlH > 0 && this.bagMl > 0) {
       const give = Math.min(this.bagMl, (this.infusionMlH / 60) * dm);
       this.bagMl -= give;
-      s.vol += give / (this.scenario.weightKg * 40);
+      s.vol += give / (this.scenario.weightKg * 30);
       this.fluidMl += give;
       if (this.bagMl <= 0.5) { this.bagMl = 0; this.infusionMlH = 0; this.push('act', 'Bag empty'); }
     }
