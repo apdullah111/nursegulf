@@ -844,6 +844,21 @@ function migrateLegacyHash() {
   try { history.replaceState({}, '', url); } catch { /* ignore */ }
 }
 
+/**
+ * Cut a summary at the last whole word before a character budget, then let the CSS clamp hold
+ * the height. -webkit-line-clamp truncates at the last character that fits, so a card that only
+ * clamped cut words in half ("the bab...", "independe..."). The budget is what three lines hold at
+ * the narrowest width the site serves (360px), so the text never reaches the clamp; the clamp stays
+ * as a guard for a summary that is one very long word.
+ */
+function clipWords(text: string, budget: number): string {
+  const t = (text || '').trim();
+  if (t.length <= budget) return t;
+  const cut = t.slice(0, budget);
+  const space = cut.lastIndexOf(' ');
+  return (space > budget * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.\-]+$/, '') + '\u2026';
+}
+
 // ------------------------------------------------------------------ home
 
 export function Home({ bank, track, setTrack, go, counts, store }: any) {
@@ -1392,7 +1407,7 @@ function Cases({ bank, track, go, startExam, pace }: any) {
         {cases.map((c: any) => (
           <button key={c.id} className="topic" onClick={() => setOpen(c.id)}>
             <div className="top"><div className="ic"><IconLayersLinked /></div><span className="tag">{c.items.length} screens</span></div>
-            <div><h3>{c.title}</h3><p className="clamp-3">{c.stem}</p></div>
+            <div><h3>{c.title}</h3><p className="clamp-3">{clipWords(c.stem, 108)}</p></div>
           </button>
         ))}
       </div>
