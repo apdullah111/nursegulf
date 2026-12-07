@@ -42,6 +42,10 @@ const PATHS: Record<string, Meta> = {
     title: 'Nursing courses and continuing education · NurseGulf',
     desc: "Courses and continuing education for nurses, from the site's own feed.",
   },
+  credits: {
+    title: 'Credits: what NurseGulf is built on · NurseGulf',
+    desc: 'The 3D anatomy models, the typefaces and the interface icons, with the licence each one comes under.',
+  },
   events: {
     title: 'Nursing events and exam sittings · NurseGulf',
     desc: "Conferences, open days and exam sittings, from the site's own feed.",

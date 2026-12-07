@@ -3,7 +3,7 @@ import {
   IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
   IconBriefcase, IconChartBar, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
-  IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots,
+  IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
 import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
 import type { ExamResult, ExamState } from './Exam';
@@ -26,6 +26,8 @@ import { HeroHelix } from './hero/HeroHelix';
 import { HeroStat } from './hero/HeroStat';
 import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
+import { Empty } from './Empty';
+import { Credits } from './Credits';
 
 /** the WebGL backdrop lives in its own chunk so first paint never waits for it */
 const MedicalBackground = React.lazy(() => import('./scene/MedicalBackground'));
@@ -81,8 +83,8 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
-const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'scholarships', 'pathways', 'courses', 'events', 'diplomas']);
-const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'scholarships', 'pathways', 'pathway']);
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'scholarships', 'pathways', 'courses', 'events', 'diplomas', 'credits']);
+const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'scholarships', 'pathways', 'pathway', 'credits']);
 
 const dayKey = (ts: number) => {
   const d = new Date(ts);
@@ -270,6 +272,12 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
       ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free certificates, conferences and events', Icon: IconBook }] : []),
+    ],
+  },
+  {
+    title: 'About',
+    items: [
+      { key: 'credits', label: 'Credits', desc: 'The models, typefaces and icons this site is built on', Icon: IconInfoCircle },
     ],
   },
 ];
@@ -693,6 +701,8 @@ export function App() {
       case 'events':
       case 'diplomas':
         return <Courses part={route.name as 'courses' | 'events' | 'diplomas'} onPart={(p) => go(p)} />;
+      case 'credits':
+        return <Credits />;
       case 'results':
         return <Results bank={bank} result={result} go={go} />;
       default:
@@ -732,7 +742,6 @@ export function App() {
           </div>
         </header>
         <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
-          <p className="asset-credit">3D anatomy models: <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noreferrer">Human Reference Atlas</a>, CC BY 4.0</p>
         </main>
         <nav className="tabbar" aria-label="Main" ref={tabRef}>
           {TABS.map((t) => (
@@ -1115,12 +1124,12 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
     return (
       <>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
-        <div className="card pad empty">
-          <div className="ic"><IconNotes size={26} /></div>
-          <h3>No items here yet</h3>
-          <p>This section is waiting for its first batch. Everything else in the bank is ready to practise.</p>
-          <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Practise all items</button>
-        </div>
+        <Empty
+          kind="list"
+          title="No items in this section yet"
+          body="This section is waiting for its first batch. Everything else in the bank is ready to practise."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Practise all items</button>}
+        />
       </>
     );
   }
@@ -1327,11 +1336,11 @@ function Cases({ bank, track, go, startExam, pace }: any) {
     return (
       <>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
-        <div className="card pad empty">
-          <div className="ic"><IconLayersLinked size={26} /></div>
-          <h3>Case studies are on the way</h3>
-          <p>Each case is a set of linked screens that walk the clinical-judgment steps: recognise, analyse, prioritise, plan, act, evaluate.</p>
-        </div>
+        <Empty
+          kind="list"
+          title="No case studies in the bank yet"
+          body="Each case is a set of linked screens that walk the clinical-judgment steps: recognise, analyse, prioritise, plan, act, evaluate."
+        />
       </>
     );
   }
@@ -1383,7 +1392,7 @@ function Cases({ bank, track, go, startExam, pace }: any) {
         {cases.map((c: any) => (
           <button key={c.id} className="topic" onClick={() => setOpen(c.id)}>
             <div className="top"><div className="ic"><IconLayersLinked /></div><span className="tag">{c.items.length} screens</span></div>
-            <div><h3>{c.title}</h3><p>{c.stem.slice(0, 120)}…</p></div>
+            <div><h3>{c.title}</h3><p className="clamp-3">{c.stem}</p></div>
           </button>
         ))}
       </div>
@@ -1411,12 +1420,12 @@ function Progress({ bank, store, go }: any) {
           </span>
           <IconChevronRight size={18} />
         </button>
-        <div className="card pad empty">
-          <div className="ic"><IconChartBar size={26} /></div>
-          <h3>Nothing to show yet</h3>
-          <p>Answer a few questions and your accuracy by section will appear here, so you can see what to study next.</p>
-          <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising</button>
-        </div>
+        <Empty
+          kind="data"
+          title="Nothing recorded yet"
+          body="Answer a few questions and your accuracy by section appears here, so you can see what to study next."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising</button>}
+        />
       </>
     );
   }
@@ -1527,7 +1536,14 @@ function Mistakes({ bank, track, store, startExam, go }: any) {
 
 function Results({ bank, result, go }: any) {
   if (!result) {
-    return <div className="card pad empty"><h3>No exam result yet</h3><button className="btn p" onClick={() => go('mock')}>Take a mock</button></div>;
+    return (
+      <Empty
+        kind="data"
+        title="No exam result yet"
+        body="A mock exam's score and its question-by-question review appear here once you finish one."
+        actions={<button className="btn p" onClick={() => go('mock')}>Take a mock</button>}
+      />
+    );
   }
   const items = result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) as Item[];
   const rows = items.map((it) => ({ it, ok: isCorrect(it, result.answers[it.id] ?? null), a: result.answers[it.id] ?? null }));
