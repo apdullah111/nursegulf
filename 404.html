@@ -31,7 +31,20 @@
     });
     return pending;
   };
+  /* A signed-out visitor downloads none of this: the bundle waits for the click. Someone who is
+     already signed in needs it to show their account, so their session is read from storage first
+     and, only then, the bundle is fetched once the page is idle. */
+  var signedIn = function () {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (k.indexOf('nursegulf-auth') === 0 || k.indexOf('sb-') === 0) return true;
+      }
+    } catch (e) { /* storage blocked: treat as signed out */ }
+    return false;
+  };
   var idle = function () {
+    if (!signedIn()) return;
     if (window.requestIdleCallback) window.requestIdleCallback(function () { window.__ngLoadAuth(); }, { timeout: 3000 });
     else window.setTimeout(function () { window.__ngLoadAuth(); }, 2000);
   };
@@ -39,8 +52,8 @@
   else window.addEventListener('load', idle, { once: true });
 })();
 </script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-B7NiSUxy.js"></script>
-  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CzLod2qz.css">
+  <script type="module" crossorigin src="/nursegulf/assets/index-l7Qc_cZC.js"></script>
+  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-ClGAp1sd.css">
 </head>
 <body><div id="root"></div><script type="application/json" id="ng-bank-summary">{
   "files": [
