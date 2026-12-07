@@ -20,7 +20,7 @@ export type ExamState = {
   /** wall-clock time the break ends; only set while phase === 'break' */
   breakEndsAt?: number;
   /** which shell runs this attempt: the SNLE simulation shell or the general exam shell */
-  shell?: 'snle' | 'app';
+  shell?: 'snle' | 'nclex' | 'app';
   /** set when the candidate left on purpose: the attempt is kept but does not reopen by itself */
   paused?: boolean;
   /** time left on the exam clock when the attempt was paused; resume rebuilds the deadline from it */

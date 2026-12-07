@@ -11,6 +11,7 @@ import type { ExamResult, ExamState } from './Exam';
    the shared parts, not the exam shells and the three feed pages. */
 const Exam = React.lazy(() => import('./Exam').then((m) => ({ default: m.Exam })));
 const SnleExam = React.lazy(() => import('./SnleExam').then((m) => ({ default: m.SnleExam })));
+const NclexExam = React.lazy(() => import('./NclexExam'));
 const Review = React.lazy(() => import('./Review').then((m) => ({ default: m.Review })));
 const Jobs = React.lazy(() => import('./Jobs').then((m) => ({ default: m.Jobs })));
 const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
@@ -574,7 +575,8 @@ export function App() {
   }
 
   if (exam) {
-    const ExamShell = (exam.shell ?? (exam.track === 'gulf' ? 'snle' : 'app')) === 'snle' ? SnleExam : Exam;
+    const which = exam.shell ?? (exam.track === 'gulf' ? 'snle' : 'app');
+    const ExamShell = which === 'snle' ? SnleExam : which === 'nclex' ? NclexExam : Exam;
     return (
       <React.Suspense fallback={null}><ExamShell
         bank={bank}
@@ -632,7 +634,7 @@ export function App() {
     // them. Only an all-MCQ Gulf attempt opens the SNLE shell.
     const itemList = rawList.filter((i) => i.track === track && (track !== 'gulf' || i.itemType === 'mcq' || !!i.caseId));
     if (!itemList.length) return;
-    const shell: 'snle' | 'app' = track === 'gulf' && itemList.every((i) => i.itemType === 'mcq' && !i.caseId) ? 'snle' : 'app';
+    const shell: 'snle' | 'nclex' | 'app' = track === 'gulf' && itemList.every((i) => i.itemType === 'mcq' && !i.caseId) ? 'snle' : track === 'nclex' ? 'nclex' : 'app';
     // A short attempt must never call itself a full simulation, however it was started.
     const honestTitle = /full simulation/i.test(title) && itemList.length < spec.minItems
       ? `Simulation · ${itemList.length} items`
@@ -1228,10 +1230,10 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const caseScreens: number | null = itemsReady ? (cases[0]?.items.length || 0)
     : bank.casesByTrack?.[track]?.first?.screens ?? null;
   const options = [
-    { id: 'quick', title: 'Quick mock', items: poolCount == null ? null : Math.min(20, poolCount), minutes: Math.round(20 * spec.paceMinutes), blurb: 'A short timed set across every section, to check your pace.' },
+    { id: 'quick', title: track === 'nclex' ? 'Quick practice run' : 'Quick mock', items: poolCount == null ? null : Math.min(20, poolCount), minutes: Math.round(20 * spec.paceMinutes), blurb: track === 'nclex' ? 'Twenty items in the app\u2019s own practice interface. Practice, not the exam, and it does not wear the exam chrome.' : 'A short timed set across every section, to check your pace.' },
     { id: 'case', title: 'Case study set', items: caseScreens, minutes: Math.round(((caseScreens || 6) * spec.paceMinutes)), blurb: 'One full case study: six linked screens, one per clinical-judgment step.', caseId: cases[0]?.id },
     { id: 'half', title: 'Half mock', items: poolCount == null ? null : Math.min(Math.round(full / 2), poolCount), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
-    { id: 'full', title: 'Full simulation', items: full, minutes: examMinutes, blurb: `${full} items, ${Math.round(examMinutes / 60)} hours, the real interface and the real clock.` },
+    { id: 'full', title: 'Full simulation', items: full, minutes: examMinutes, blurb: track === 'nclex' ? `${full} items, the official minimum, up to ${Math.round(examMinutes / 60)} hours: the real exam adapts between ${spec.minItems} and ${spec.maxItems} items inside that clock.` : `${full} items, ${Math.round(examMinutes / 60)} hours, the real interface and the real clock.` },
   ].filter((o) => track !== 'gulf' || o.id !== 'case');
   return (
     <>
