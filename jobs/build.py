@@ -61,6 +61,9 @@ def nhs(limit=900,start=1,end=700):
                 p=get(c['url'],timeout=25)
                 pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
                 c['posted']=d(parse_uk(pm.group(1))) if pm else None
+                mm=re.search(r'<main[^>]*>(.*?)</main>',p,re.S)
+                body=strip(re.sub(r'<(script|style)[^>]*>.*?</\1>',' ',mm.group(1) if mm else p,flags=re.S))
+                c['description']=body[:4000] or None
                 sm=re.search(r'([£][0-9][0-9,.]{4,}\s*(?:to|-|–)\s*[£]?[0-9][0-9,.]{4,}[^<]{0,30})',p)
                 if sm:
                     sal=money(sm.group(1))
@@ -159,7 +162,21 @@ def mcf(limit=5000):
             url=f'https://www.mycareersfuture.gov.sg/job/{uuid}'
             emp=(r.get('postedCompany') or {}).get('name') or (r.get('hiringCompany') or {}).get('name') or ''
             city='Singapore'
-            out.append(dict(title=title.strip(),employer=emp.strip(),city=city,url=url,posted=d(posted),source='MyCareersFuture',sector='healthcare',country='SG'))
+            desc=strip(r.get('description') or '')[:4000] or None
+            sal=r.get('salary') or {}
+            salary=None
+            try:
+                lo=sal.get('minimum'); hi=sal.get('maximum')
+                stype=((sal.get('type') or {}).get('salaryType') or '').lower()
+                per='year' if ('annual' in stype or 'year' in stype) else 'month'
+                if lo and hi and float(hi)>float(lo):
+                    salary={'min':float(lo),'max':float(hi),'currency':'SGD','period':per,'estimated':False}
+            except Exception: salary=None
+            sk=[x.get('skill') for x in (r.get('skills') or []) if x.get('skill')][:12]
+            ets=', '.join(e.get('employmentType','') for e in (r.get('employmentTypes') or []) if e.get('employmentType')) or None
+            out.append(dict(title=title.strip(),employer=emp.strip(),city=city,url=url,posted=d(posted),
+                source='MyCareersFuture',sector='healthcare',country='SG',description=desc,salary=salary,
+                min_years=r.get('minimumYearsExperience'),skills=sk or None,employment_type=ets))
             if len(out)>=limit: return out
     return out
 
@@ -565,7 +582,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
-        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary')} for r in js]}
+        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
@@ -606,19 +623,25 @@ CACHE='/downloads/nursegulf/cache'
 STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
+def _richness(r):
+    return sum(1 for k in ('description','salary','posted','deadline','city') if r.get(k))
+
 def load_caches():
-    rows=[]
-    for n in STAGE_SOURCES+['nhs']:
+    seen={}; order=[]
+    files=[n for n in STAGE_SOURCES+['nhs']]+list(NHS_CHUNKS)
+    for n in files:
         p=os.path.join(CACHE,n+'.json')
-        if os.path.exists(p):
-            try: rows+=json.load(open(p))
-            except Exception: print('bad cache',n,file=sys.stderr)
-    for n in NHS_CHUNKS:
-        p=os.path.join(CACHE,n+'.json')
-        if os.path.exists(p):
-            try: rows+=json.load(open(p))
-            except Exception: print('bad cache',n,file=sys.stderr)
-    return rows
+        if not os.path.exists(p): continue
+        try: part=json.load(open(p))
+        except Exception: print('bad cache',n,file=sys.stderr); continue
+        for r in part:
+            u=r.get('url')
+            if not u: continue
+            if u not in seen:
+                seen[u]=r; order.append(u)
+            elif _richness(r)>_richness(seen[u]):
+                seen[u]=r
+    return [seen[u] for u in order]
 
 def run_stage(name):
     t0=time.time()

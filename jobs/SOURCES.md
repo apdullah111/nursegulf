@@ -122,3 +122,18 @@ Nine Michigan Medicine rows returned hard 404s on 7 Dec. Cause: careers.umich.ed
 - build.py verify_live() runs inside emit(): every Michigan Medicine row is probed on every build (62 rows, about 8s at 6 workers); every other row is probed on a rotating slice (md5(url) % 25 == day-of-year % 25, roughly 1/25 of the feed), skipping anything checked in the last 3 days. About 270 requests a day total, 6 workers, 0.12s gap, 25s socket timeout. 404/410 drops the row only after a second probe 1.5s later confirms it; timeouts, 403, 429 and 5xx keep it.
 - Fragile domains: careers.umich.edu (every build). jobs.lifepointhealth.net and jobs.chs.net are large and Oracle-backed, so they only ever get the rotating slice, never a full sweep.
 - Also fixed: emit() ran after every source, so index.json was rewritten repeatedly and a killed build could leave a partial feed on disk. It now writes once, atomically (index.json.tmp then os.replace).
+
+## Descriptions and structured fields 2026-12-07 (night)
+- MyCareersFuture: the v2 list endpoint already returns, per posting, `description` (full text), `minimumYearsExperience`, `skills[]`, `salary.minimum/maximum` with `type.salaryType`, `employmentTypes[]`, `positionLevels[]`, `numberOfVacancies`. No detail call needed, so descriptions cost nothing extra. Wired: description capped at 4000 chars, stated monthly salary (SGD) where both min and max exist, min_years, skills (max 12), employment_type.
+- NHS Jobs: advert pages carry the text in `<main>`; captured and stripped to 4000 chars. Tonight only 302 of 697 GB rows carry text because repeat scraping of the NHS search returned fewer cards than the earlier full sweep, so the chunk caches cover part of the set; the union of the older list and the new chunk rows is kept, preferring the richer row per URL.
+- New fields are additive: description, min_years, skills, employment_type. Every existing field is unchanged, so the site keeps reading what it read before.
+- Feed size is now about 8.4 MB with descriptions (was 2.6 MB). Flagging in case the page fetches the whole file on a phone.
+
+## Gulf recon 2026-12-07 (night)
+All six named Gulf sources are client-rendered or blocked to a plain fetch tonight, none exposes server-rendered postings:
+- Fakeeh (careers.fakeeh.care): Next.js Elevatus portal, renders "No Data" to a fetch; job list loads client-side. Needs a browser lease.
+- Dr Sulaiman Al Habib (careers.drsulaimanalhabib.ae): Elevatus shell only, "Career portal" with no listing in the HTML. Needs a browser lease. Note this portal is the UAE arm (Dubai Medical Center, AED), not the Saudi group.
+- Saudi German (career.saudigermanhealth.com): returns a "Home" shell, no postings. Needs a browser lease.
+- SSMC (www.ssmc.ae/en/careers): page renders a title but no posting links; robots.txt 403s from this network. Needs a browser lease.
+- Hamad Medical Corporation (www.hamad.qa careers): nothing returned.
+- Aster UAE, KAAUH: postings exist only on Oracle hosts, which are WAF-blocked for candidates; no branded route found earlier.
