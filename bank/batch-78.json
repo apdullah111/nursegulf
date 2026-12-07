@@ -30,26 +30,26 @@
  "cases": [
   {
    "case_id": "gulf-case-005",
-   "title": "Bleeding after birth from a soft uterus",
-   "case_stem": "A woman on the postnatal ward is bleeding heavily after giving birth. The pad and sheet under her are soaked with clots, and the fundus feels soft, sits high and is displaced to the right. Her perineum is intact. She has an oxytocin infusion running and a urinary catheter in place.",
+   "title": "Heavy bleeding after a caesarean birth",
+   "case_stem": "A 31-year-old woman is six hours after a caesarean birth, her second pregnancy. She has an intravenous line with oxytocin running and a urinary catheter in place. She tells the nurse she feels wet and dizzy when she moves. Her pad and the bed sheet under her are soaked with dark red blood.",
    "exhibits": [
     {
      "type": "vital_signs",
-     "title": "Observations",
-     "content": "Heart rate 122/min | Respiratory rate 22/min | Temperature 36.9 C | Blood pressure falling | Skin cool and clammy"
+     "title": "Observations now, compared with one hour ago",
+     "content": "Pulse 122/min (was 88/min) | Blood pressure 96/58 mmHg (was 124/78 mmHg) | Respiratory rate 22/min | SpO2 97% on room air | Temperature 36.9 C | Urine output 30 mL in the last hour, blood stained"
     },
     {
      "type": "assessment",
-     "title": "Fundus, perineum and blood loss",
-     "content": "Fundus soft, sitting high and displaced to the right | Perineum intact with no tears | Pad and sheet soaked with clots | Haemoglobin 8.1 g/dL, down from 11.2 g/dL"
+     "title": "Assessment",
+     "content": "Fundus soft and two fingers above the umbilicus, displaced to the right | Pad and sheet soaked with dark red blood, with several clots | Uterus not contracting on palpation | Skin cool and clammy | Dizzy on sitting up | Perineum intact"
     },
     {
-     "type": "orders",
-     "title": "Treatment in place",
-     "content": "Oxytocin infusion running | Urinary catheter in place, urine blood stained | Urine output 30 mL in the last hour | Obstetric team to be called"
+     "type": "labs_orders",
+     "title": "Results and orders",
+     "content": "Haemoglobin 8.1 g/dL (was 11.2 g/dL on admission) | Group and save on file | Orders: oxytocin infusion as prescribed | Prepare for possible blood transfusion | Notify the obstetric team | Strict fluid balance"
     }
    ],
-   "situation": "postpartum_hemorrhage"
+   "situation": "postpartum_haemorrhage"
   }
  ],
  "items": [

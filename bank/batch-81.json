@@ -30,26 +30,26 @@
  "cases": [
   {
    "case_id": "gulf-case-008",
-   "title": "High ileostomy output and a sodium deficit",
-   "case_stem": "A man with a new ileostomy has a bag that fills with liquid output. He says he feels dizzy when he stands up, his mouth is dry, and he has lost three kilograms.",
+   "title": "A new ileostomy with a high output",
+   "case_stem": "A 45-year-old man is four days after surgery that left him with a new ileostomy for ulcerative colitis. He is reluctant to look at the stoma. The bag has filled with liquid output six times since the morning, and he says he feels light headed when he stands.",
    "exhibits": [
     {
      "type": "vital_signs",
      "title": "Observations",
-     "content": "Temperature 37.2 C | Mouth dry | Dizzy on standing | Weight down 3 kg"
+     "content": "Pulse 108/min | Blood pressure 104/66 mmHg on standing, 118/72 mmHg lying | Respiratory rate 18/min | Temperature 37.2 C | Weight 68 kg (was 71 kg on admission)"
     },
     {
      "type": "assessment",
-     "title": "Stoma and abdomen",
-     "content": "Ileostomy pink and moist | Bag filling with liquid output | Abdomen soft with no tenderness | Wound dry"
+     "title": "Assessment",
+     "content": "Stoma pink and moist, functioning | Liquid output 1,400 mL since 08:00 | Abdomen soft with no tenderness | Dry mouth with reduced skin turgor | Dizzy on standing | Declining food, taking small sips of water | Wound dry"
     },
     {
-     "type": "results",
-     "title": "Blood results and plan",
-     "content": "Sodium low | Creatinine raised | Dietitian review requested"
+     "type": "labs_orders",
+     "title": "Results and orders",
+     "content": "Sodium 131 mEq/L | Potassium 3.6 mEq/L | Creatinine raised from his admission value | Orders: encourage oral intake of sodium containing fluids | Stoma care teaching | Consider antimotility medicine as prescribed | Daily weight and fluid balance"
     }
    ],
-   "situation": "ileostomy_high_output"
+   "situation": "high_output_ileostomy"
   }
  ],
  "items": [
