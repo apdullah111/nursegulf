@@ -8,6 +8,7 @@ import './exam.css';
 import './motion.css';
 import './scene/scene.css';
 import './hero/hero.css';
+import './bg/bg.css';
 import { MantineProvider, createTheme } from '@mantine/core';
 import { App } from './App';
 

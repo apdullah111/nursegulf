@@ -27,8 +27,8 @@ import { HeroStat } from './hero/HeroStat';
 import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 
-/** the WebGL backdrop lives in its own chunk so first paint never waits for it */
-const MedicalBackground = React.lazy(() => import('./scene/MedicalBackground'));
+/** the field lives in its own chunk so first paint never waits for it */
+const BgLayer = React.lazy(() => import('./bg/BgLayer'));
 
 const ICONS: Record<string, any> = {
   stethoscope: IconStethoscope, baby: IconBabyCarriage, heart: IconHeart, users: IconUsers, pill: IconPill,
@@ -219,20 +219,10 @@ function Backdrop({ motion, quiet = false, scene = false }: { motion?: boolean; 
   return (
     <div className="bg" aria-hidden>
       <div className="aurora a1" /><div className="aurora a2" /><div className="aurora a3" />
-      {dotsOn && <canvas ref={ref} className="particles" />}
-      {/* The 3D backdrop is a home-page composition. Everywhere else it was still pulling the
-          whole WebGL library down the wire after idle - 524 KB on the mock route, where there is no
-          hero and nothing to see it behind. */}
-      {scene && showScene && (
-        <Suspense fallback={null}>
-          <MedicalBackground
-            motion={Boolean(motion)}
-            quiet={quiet}
-            onReady={() => setSceneState('ready')}
-            onUnavailable={() => setSceneState('gone')}
-          />
-        </Suspense>
-      )}
+      {/* The field is site-wide and replaces both the 2D dot canvas and the home-page 3D scene:
+          one lit, rendered surface behind every route instead of particles, and one WebGL context
+          in the page rather than two. */}
+      <Suspense fallback={null}><BgLayer variant="section" /></Suspense>
       <div className="grid" /><div className="grain" /><div className="veil" />
     </div>
   );
