@@ -30,6 +30,10 @@ const PATHS: Record<string, Meta> = {
     title: 'US NCLEX-RN from Egypt: state board, TruMerit, visa · NurseGulf',
     desc: 'The U.S. licence from the state board to the visa: the SSN gate, credentials evaluation, English scores, the exam fee rise, VisaScreen and the green card step.',
   },
+  cv: {
+    title: 'CV check: what your CV already proves · NurseGulf',
+    desc: 'Your CV read against what the postings in this feed actually ask for, and against the SCFHS classification file, with every gap named and sourced.',
+  },
   jobs: {
     title: 'Nursing jobs abroad · NurseGulf',
     desc: "Nursing posts abroad from the site's own feed, with the employer, the city and the licence each post asks for.",

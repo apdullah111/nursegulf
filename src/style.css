@@ -684,9 +684,10 @@ header.top{position:sticky;top:0;z-index:30;
 }
 /* nav must never overflow once the extra sections are in it */
 .nav-d .nav-more{display:none}
-@media (max-width:1120px){
+@media (max-width:1220px){
   /* measured: with every item in the row, Sign in ends at 1070 against a 1024 client, so the row
-     needs 1100 to fit. Below that the secondary items live in the More sheet. */
+     needed 1100. The CV check item adds about 90, so the row now needs roughly 1190 and the fold
+     point moves with it. Below this the secondary items live in the More sheet. */
   .nav-d .nav-2{display:none}
   .nav-d .nav-more{display:inline-flex;align-items:center}
 }

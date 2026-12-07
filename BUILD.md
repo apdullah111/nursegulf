@@ -160,3 +160,49 @@ One command does the whole build, and it is the one to run anywhere, unattended 
     sh build-zip.sh         # the same, then the deploy zip
 
 `npm run build` alone is not enough for a deploy: it skips the sitemap and the prerendered pages.
+
+## CV check (`/cv/`)
+
+A visitor pastes a CV or opens a PDF, DOCX or TXT. The page reads it, reports what is missing and
+why, and ranks the postings in the feed by how many of the requirements they state appear in the
+CV. Two rules hold everywhere in it: a finding names the thing to add, where it goes, and the basis
+it rests on; and a posting with no readable requirements is never ranked, only counted.
+
+    src/Cv.tsx                 the page
+    src/cv.css                 its styles; every colour and timing is a variable at the top of the file
+    src/cv/vocabulary.json     the requirement vocabulary, shared by the build step and the browser
+    src/cv/vocab.ts            compiles that vocabulary, plus the specialty clusters
+    src/cv/parse.ts            CV text to facts: sections, dates, contact lines, certificates
+    src/cv/requirements.ts     destination requirements, each with the authority it comes from
+    src/cv/score.ts            findings, and the posting ranking
+    src/cv/extract.ts          PDF (pdf.js) and DOCX (mammoth) to text, both loaded on demand
+    scripts/cv/build-profile.mjs   builds the requirement data from the feed
+
+### The generated data
+
+`public/cv/profile.json` and `public/cv/req-<CC>.json` are build products, committed so the site
+works without a build step. Regenerate them after the feed is refreshed:
+
+    node scripts/cv/build-profile.mjs --country SG,GB
+
+What they hold, and where it comes from:
+
+- `req-<CC>.json` - one record per posting: the vocabulary items its own text asks for, the minimum
+  years it states, its specialty cluster. Only postings with readable text get a record.
+- `profile.json` - per country, per specialty, how many of those postings mention each item. This is
+  the only source of a "N of M postings mention it" line. `min_sample` is the floor below which a
+  segment is not quoted at all.
+
+Sources today: Singapore from the MyCareersFuture API (full description, structured
+`minimumYearsExperience`, skills), the United Kingdom from NHS Jobs advert pages. Saudi Arabia
+publishes no description text in the feed, so `req-SA.json` is deliberately empty and the page says
+so instead of ranking on titles. A country with no records produces no frequency claims either.
+
+### What it will not do
+
+- It does not score writing quality, competence, or the chance of being hired. That last one is
+  stated in the interface, not only in a comment.
+- It does not treat a missing line as likely present. An unreadable PDF is reported as unreadable.
+- It does not add a line for a licence the destination board issues (SNB, NMC, SCFHS). Those are
+  marked "Before applying", because no CV edit can produce them.
+- It does not touch the exam shells, their CSS or their item renderers.

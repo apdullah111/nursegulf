@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+/**
+ * Build the CV check's requirement data from the jobs feed.
+ *
+ * Reads public/jobs/index.json, fetches posting text from the sources that publish it, and writes:
+ *   public/cv/profile.json    per-country aggregate counts, for the "what employers ask for" lines
+ *   public/cv/req-<CC>.json   one compact requirement record per posting, for the ranking
+ *
+ * A posting with no readable text produces no record, and a country with no records produces no
+ * frequency claims and no ranking. Nothing is estimated to fill a gap.
+ *
+ * Run it after the feed is refreshed:
+ *   node scripts/cv/build-profile.mjs --country SG,GB
+ *
+ * Flags: --feed <path>  --out <dir>  --country <codes>  --budget <seconds>  --cache <dir>
+ * The cache keeps fetched pages, so a second run only fetches what is new.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => {
+  if (v.startsWith('--')) a.push([v.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : 'true']);
+  return a;
+}, []));
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const FEED = path.resolve(args.feed || path.join(ROOT, 'public/jobs/index.json'));
+const OUT = path.resolve(args.out || path.join(ROOT, 'public/cv'));
+const CACHE = path.resolve(args.cache || path.join(ROOT, '.cache/cv'));
+const BUDGET_S = Number(args.budget || 900);
+const ONLY = args.country ? args.country.split(',') : ['SG', 'GB'];
+const UA = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' };
+
+fs.mkdirSync(CACHE, { recursive: true });
+fs.mkdirSync(path.join(OUT, '..', 'cv'), { recursive: true });
+
+const vocab = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/cv/vocabulary.json'), 'utf8'));
+const ITEMS = vocab.items.map((it) => ({ ...it, re: new RegExp('(?:' + it.patterns.join('|') + ')', 'iu') }));
+const CLUSTERS = vocab.clusters.map((c) => ({ id: c.id, re: new RegExp(c.pattern, 'i') }));
+const clusterOf = (title) => (CLUSTERS.find((c) => c.re.test(title || '')) || { id: 'general' }).id;
+const REQUIREMENT_CATS = new Set(['registration', 'certification', 'education', 'clinical', 'skill', 'language', 'availability']);
+
+const start = Date.now();
+const budgetLeft = () => BUDGET_S * 1000 - (Date.now() - start);
+const stripHtml = (s) => String(s || '')
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+async function getText(url, cacheKey) {
+  const f = path.join(CACHE, cacheKey + '.txt');
+  if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8');
+  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const body = await r.text();
+  fs.writeFileSync(f, body);
+  return body;
+}
+
+const itemsIn = (text) => ITEMS.filter((v) => REQUIREMENT_CATS.has(v.cat) && v.re.test(text)).map((v) => v.id);
+
+function yearsIn(text) {
+  const pats = [
+    /(?:at least|minimum of|minimum|min\.?)\s*(\d{1,2})\s*\+?\s*years?/i,
+    /(\d{1,2})\s*\+?\s*years?(?:'|’)?\s*(?:of\s*)?(?:relevant\s*|post[- ]registration\s*|nursing\s*)?experience/i,
+    /experience[^.]{0,40}?(?:of\s*)?(\d{1,2})\s*\+?\s*years?/i,
+  ];
+  for (const p of pats) {
+    const m = text.match(p);
+    if (m) { const n = Number(m[1]); if (n >= 0 && n <= 45) return n; }
+  }
+  return null;
+}
+
+const feed = JSON.parse(fs.readFileSync(FEED, 'utf8'));
+const rowsFor = (code) => (feed.countries.find((c) => c.code === code)?.jobs) || [];
+
+async function sg() {
+  const rows = rowsFor('SG');
+  const byUuid = new Map();
+  for (let page = 0; page < 60 && budgetLeft() > 20000; page++) {
+    const f = path.join(CACHE, `mcf-page-${page}.json`);
+    let body;
+    if (fs.existsSync(f)) body = fs.readFileSync(f, 'utf8');
+    else {
+      const r = await fetch(`https://api.mycareersfuture.gov.sg/v2/jobs?search=nurse&limit=100&page=${page}`,
+        { headers: UA, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) break;
+      body = await r.text();
+      fs.writeFileSync(f, body);
+      await new Promise((res) => setTimeout(res, 300));
+    }
+    const res = JSON.parse(body).results || [];
+    if (!res.length) break;
+    for (const j of res) byUuid.set(j.uuid, j);
+    if (res.length < 100) break;
+  }
+  const records = [];
+  for (const row of rows) {
+    const uuid = (row.url.match(/\/job\/([0-9a-f]{32})/) || [])[1];
+    const j = uuid && byUuid.get(uuid);
+    if (!j) continue;
+    const text = stripHtml(j.description) + ' ' + stripHtml(j.otherRequirements === 'None' ? '' : j.otherRequirements);
+    if (text.length < 80) continue;
+    const yrs = j.minimumYearsExperience && j.minimumYearsExperience !== 'None' ? Number(j.minimumYearsExperience) : yearsIn(text);
+    records.push({ id: row.id, title: row.title, spec: clusterOf(row.title), level: row.level, years: Number.isFinite(yrs) ? yrs : null, items: itemsIn(text) });
+  }
+  return { code: 'SG', rows, records, source: 'MyCareersFuture API v2 (full description, minimumYearsExperience, skills)' };
+}
+
+async function gb() {
+  const rows = rowsFor('GB');
+  const records = [];
+  let fetched = 0;
+  let i = 0;
+  async function worker() {
+    while (i < rows.length && budgetLeft() > 6000) {
+      const row = rows[i++];
+      const key = 'nhs-' + (row.url.split('/jobadvert/')[1] || row.id).replace(/[^\w.-]/g, '_');
+      let body;
+      try { body = await getText(row.url, key); } catch { continue; }
+      fetched++;
+      const text = stripHtml(body);
+      if (text.length < 200) continue;
+      records.push({ id: row.id, title: row.title, spec: clusterOf(row.title), level: row.level, years: yearsIn(text), items: itemsIn(text) });
+    }
+  }
+  await Promise.all(Array.from({ length: 10 }, worker));
+  return { code: 'GB', rows, records, source: `NHS Jobs advert pages (fetched ${fetched})` };
+}
+
+const ADAPTERS = { SG: sg, GB: gb };
+const results = [];
+for (const code of ONLY) {
+  const run = ADAPTERS[code];
+  if (!run) { console.error(`${code}: no adapter, nothing written`); continue; }
+  const r = await run();
+  results.push(r);
+  fs.writeFileSync(path.join(OUT, `req-${code}.json`), JSON.stringify({
+    built_at: new Date().toISOString(), country: code, source: r.source,
+    note: 'Requirement records extracted from posting text. A posting with no record here cannot be ranked.',
+    postings: r.records,
+  }));
+  console.log(`${code}: ${r.rows.length} feed rows, ${r.records.length} with readable requirements`);
+}
+
+let existing = { countries: {} };
+try { existing = JSON.parse(fs.readFileSync(path.join(OUT, 'profile.json'), 'utf8')); } catch {}
+const profile = { built_at: new Date().toISOString(), vocabulary_version: vocab.version, min_sample: 15, countries: { ...(existing.countries || {}) } };
+for (const r of results) {
+  const n = r.records.length;
+  if (!n) { profile.countries[r.code] = { total: r.rows.length, described: 0, items: {}, years: {}, specialties: {} }; continue; }
+  const items = {};
+  for (const rec of r.records) for (const id of rec.items) items[id] = (items[id] || 0) + 1;
+  const years = {};
+  for (const rec of r.records) { const k = rec.years === null ? 'unstated' : String(rec.years); years[k] = (years[k] || 0) + 1; }
+  const specialties = {};
+  for (const rec of r.records) {
+    const s = (specialties[rec.spec] ||= { total: 0, items: {} });
+    s.total++;
+    for (const id of rec.items) s.items[id] = (s.items[id] || 0) + 1;
+  }
+  profile.countries[r.code] = { total: r.rows.length, described: n, source: r.source, items, years, specialties };
+}
+fs.writeFileSync(path.join(OUT, 'profile.json'), JSON.stringify(profile, null, 1));
+for (const [c, v] of Object.entries(profile.countries)) console.log(' ', c, 'described', v.described, '/', v.total);
