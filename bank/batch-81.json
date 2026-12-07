@@ -27,7 +27,31 @@
   "gulf": 28,
   "nclex": 0
  },
- "cases": [],
+ "cases": [
+  {
+   "case_id": "gulf-case-008",
+   "title": "High ileostomy output and a sodium deficit",
+   "case_stem": "A man with a new ileostomy has a bag that fills with liquid output. He says he feels dizzy when he stands up, his mouth is dry, and he has lost three kilograms.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Temperature 37.2 C | Mouth dry | Dizzy on standing | Weight down 3 kg"
+    },
+    {
+     "type": "assessment",
+     "title": "Stoma and abdomen",
+     "content": "Ileostomy pink and moist | Bag filling with liquid output | Abdomen soft with no tenderness | Wound dry"
+    },
+    {
+     "type": "results",
+     "title": "Blood results and plan",
+     "content": "Sodium low | Creatinine raised | Dietitian review requested"
+    }
+   ],
+   "situation": "ileostomy_high_output"
+  }
+ ],
  "items": [
   {
    "track": "gulf",

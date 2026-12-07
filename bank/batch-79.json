@@ -27,7 +27,31 @@
   "gulf": 27,
   "nclex": 0
  },
- "cases": [],
+ "cases": [
+  {
+   "case_id": "gulf-case-006",
+   "title": "New confusion after a hip replacement",
+   "case_stem": "An older woman is two days after a hip replacement. Yesterday she was alert and orientated. Today she is disorientated, restless and seeing things that are not there. She has taken little fluid, she is in pain, and her bladder is not emptying.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Heart rate 96/min | Temperature 37.9 C | Haemoglobin 9.8 g/dL | Sodium raised | Bowels not open since the operation"
+    },
+    {
+     "type": "assessment",
+     "title": "Wound and bladder",
+     "content": "Hip wound dry with no redness | Bladder not emptying, urine retained | Possible urinary infection"
+    },
+    {
+     "type": "notes",
+     "title": "Change from yesterday",
+     "content": "Yesterday alert and orientated | Today disorientated with hallucinations and restlessness | Daughter at the bedside"
+    }
+   ],
+   "situation": "postoperative_delirium"
+  }
+ ],
  "items": [
   {
    "track": "gulf",

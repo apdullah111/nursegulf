@@ -27,7 +27,31 @@
   "gulf": 28,
   "nclex": 0
  },
- "cases": [],
+ "cases": [
+  {
+   "case_id": "gulf-case-007",
+   "title": "Dehydration in a child with diarrhoea",
+   "case_stem": "A child with diarrhoea is admitted. His eyes are sunken, a skin pinch is slow to go back and his hands are cold and mottled. His weight today is 11 kg; a recent weight was 12 kg.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations on admission",
+     "content": "Temperature 38.1 C | Capillary refill four seconds | Hands cold and mottled | Pulse rising | Weight 11 kg today, 12 kg recently"
+    },
+    {
+     "type": "assessment",
+     "title": "Examination",
+     "content": "Eyes sunken | Skin pinch slow to return | Abdomen soft with increased bowel sounds"
+    },
+    {
+     "type": "results",
+     "title": "Investigations and care",
+     "content": "Sodium 133 mEq/L | Stool sample not yet sent | Mother asking about his feeding"
+    }
+   ],
+   "situation": "paediatric_dehydration"
+  }
+ ],
  "items": [
   {
    "track": "gulf",

@@ -27,7 +27,31 @@
   "gulf": 27,
   "nclex": 0
  },
- "cases": [],
+ "cases": [
+  {
+   "case_id": "gulf-case-005",
+   "title": "Bleeding after birth from a soft uterus",
+   "case_stem": "A woman on the postnatal ward is bleeding heavily after giving birth. The pad and sheet under her are soaked with clots, and the fundus feels soft, sits high and is displaced to the right. Her perineum is intact. She has an oxytocin infusion running and a urinary catheter in place.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Heart rate 122/min | Respiratory rate 22/min | Temperature 36.9 C | Blood pressure falling | Skin cool and clammy"
+    },
+    {
+     "type": "assessment",
+     "title": "Fundus, perineum and blood loss",
+     "content": "Fundus soft, sitting high and displaced to the right | Perineum intact with no tears | Pad and sheet soaked with clots | Haemoglobin 8.1 g/dL, down from 11.2 g/dL"
+    },
+    {
+     "type": "orders",
+     "title": "Treatment in place",
+     "content": "Oxytocin infusion running | Urinary catheter in place, urine blood stained | Urine output 30 mL in the last hour | Obstetric team to be called"
+    }
+   ],
+   "situation": "postpartum_hemorrhage"
+  }
+ ],
  "items": [
   {
    "track": "gulf",
