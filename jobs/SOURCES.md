@@ -149,3 +149,4 @@ No login, no cookie, no browser needed. 94 requisitions, 13 nursing. Each row ca
 - Dr Sulaiman Al Habib UAE portal (careers.drsulaimanalhabib.ae): the host presents a TLS certificate that is not valid for it; the browser refuses to load the page. Blocked at the network layer, not by a bot wall. The Saudi Habib group site (hmg.com) answers with a WAF "Request Rejected" page instead.
 - Saudi German: career.saudigermanhealth.com is only a brochure site; its "Search Jobs" link points at aa303.taleo.net/careersection/sgh_external/jobsearch.ftl, and that host has no DNS record. The careers route is dead, not merely blocked.
 - Hamad Medical Corporation (hamad.qa): no response to a plain fetch; not yet tried in the browser.
+- Hamad (Qatar), checked in the browser 2026-12-07: www.hamad.qa/EN/Pages/Careers.aspx is a 404, and careers.hamad.qa does not resolve. Their vacancy route is not on the main domain; next step is to find it from their homepage menu in the browser.
