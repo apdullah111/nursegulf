@@ -60,13 +60,18 @@ def nhs(limit=900):
                 p=get(c['url'],timeout=25)
                 pm=re.search(r'posted">\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
                 c['posted']=d(parse_uk(pm.group(1))) if pm else None
+                sm=re.search(r'([£][0-9][0-9,.]{4,}\s*(?:to|-|–)\s*[£]?[0-9][0-9,.]{4,}[^<]{0,30})',p)
+                if sm:
+                    sal=money(sm.group(1))
+                    if sal and sal[3]:
+                        c['salary']={'min':sal[0],'max':sal[1],'currency':sal[2],'period':sal[3],'estimated':False}
                 return c
             except Exception:
                 time.sleep(1)
         c['posted']=None
         return c
     out=[]
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         for c in ex.map(det,cards):
             out.append(c)
             if len(out)>=limit: break
@@ -96,7 +101,7 @@ def hse(limit=900):
         except Exception: c['posted']=None
         return c
     out=[]
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         for c in ex.map(det,links):
             out.append(c)
             if len(out)>=limit: break
@@ -358,6 +363,60 @@ NOTES={'SA':WAFNOTE or 'KFSHRC nursing postings listed (its page shows an apply-
  'CH':'No reachable Swiss health vacancy feed yet; EURES would cover it once cracked.',
  'EG':'Egypt MOH site did not resolve; no reachable official nursing feed found yet.'}
 
+
+LEVEL_ENTRY=re.compile(r'\b(staff nurse|registered nurse|\brn\b|\blpn\b|\bcna\b|nurse|practice nurse|community nurse|newly.?qualified|new grad|nursing assistant|healthcare assistant|midwi)', re.I)
+LEVEL_ADV=re.compile(r'(charge nurse|head nurse|sister|clinical nurse specialist|nurse practitioner|nurse educator|nurse manager|team lead|senior nurse|icu|intensive care|theatre|operating room|\ber\b|a&e|emergency|renal|dialysis|oncology|paediatric|pediatric|nicu|cardiac|critical care)', re.I)
+LEVEL_SPEC=re.compile(r'(director of nursing|chief nurse|nursing director|director|manager|consultant|head of)', re.I)
+
+def level_of(title):
+    t=title or ''
+    if LEVEL_SPEC.search(t): return 'specialist'
+    if LEVEL_ADV.search(t): return 'advanced'
+    if LEVEL_ENTRY.search(t): return 'entry'
+    return 'specialist'
+
+PERIODS=[('hour',('per hour','/hour','hourly','an hour','p.h')),('month',('per month','/month','monthly','a month','p.m')),('year',('per annum','per year','/year','annually','a year','p.a'))]
+
+def period_of(text):
+    tl=(text or '').lower()
+    for p,keys in PERIODS:
+        for k in keys:
+            if k in tl: return p
+    return None
+
+def money(text):
+    if not text: return None
+    t=text.replace('\u00a0',' ')
+    cur={'£':'GBP','$':'USD','€':'EUR'}
+    def num(x):
+        x=x.replace(',','')
+        try: return float(x)
+        except: return None
+    m=re.search(r'([£$€])\s?([0-9][0-9,\.]{2,})\s*(?:-|–|to|and)\s*([£$€])?\s?([0-9][0-9,\.]{2,})', t, re.I)
+    if m:
+        a=num(m.group(2)); b=num(m.group(4))
+        if a and b:
+            return (a,b,cur.get(m.group(1),'USD'),period_of(t))
+    m1=re.search(r'([£$€])\s?([0-9][0-9,\.]{2,})', t)
+    if m1:
+        a=num(m1.group(2))
+        if a: return (a,a,cur.get(m1.group(1),'USD'),period_of(t))
+    return None
+
+def norm_salary(sal):
+    if not sal: return None
+    v=(sal.get('min',0)+ (sal.get('max') or sal.get('min',0)))/2.0
+    p=sal.get('period')
+    if p=='hour': return v*2080
+    if p=='month': return v*12
+    return v
+
+BENCH={}
+try:
+    BENCH=json.load(open('/downloads/nursegulf/benchmarks.json'))
+except Exception:
+    BENCH={}
+
 def emit(rows):
     seen=set(); ded=[]
     today=datetime.date.today().isoformat()
@@ -374,7 +433,35 @@ def emit(rows):
         js.sort(key=lambda r:r['posted'] or '',reverse=True)
         for r in js:
             r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{hashlib.md5(r['url'].encode('utf8')).hexdigest()[:10]}"
-        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector')} for r in js]}
+        for r in js:
+            r['level']=level_of(r.get('title'))
+        try:
+            SAL=json.load(open('/downloads/nursegulf/salaries.json'))
+        except Exception:
+            SAL={}
+        for r in rows:
+            if not r.get('salary') and SAL.get(r.get('url')):
+                r['salary']=SAL[r['url']]
+        stated={}
+        for r in rows:
+            sal=r.get('salary')
+            if sal: stated.setdefault((r['country'],level_of(r.get('title'))),[]).append(sal)
+        def salary_for(r):
+            sal=r.get('salary')
+            if sal: return sal
+            lvl=level_of(r.get('title'))
+            pool=stated.get((r['country'],lvl)) or []
+            if len(pool)>=2:
+                lo=min(p['min'] for p in pool); hi=max((p.get('max') or p['min']) for p in pool)
+                cur=pool[0]['currency']; per=pool[0]['period']
+                if len({p['currency'] for p in pool})==1 and len({p['period'] for p in pool})==1 and hi>lo:
+                    return {'min':lo,'max':hi,'currency':cur,'period':per,'estimated':True}
+            b=BENCH.get(r['country'],{}).get(lvl) or BENCH.get(r['country'],{}).get('any')
+            if b: return {'min':b['min'],'max':b['max'],'currency':b['currency'],'period':b['period'],'estimated':True}
+            return None
+        for r in js:
+            r['salary']=salary_for(r)
+        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
