@@ -74,3 +74,21 @@ removed. The ventilator is an object with settings, not a new subsystem.
 - No fabricated clinical credentials anywhere, including placeholder fields.
 - The nurse in charge is a character inside the simulation and appears nowhere outside it.
 - Nothing that looks like a control may be inert.
+
+## How this gets tested before anyone calls it finished
+
+The deadline is 10am and it is for something tested hard, not something that compiles.
+
+Three conditions, because they are the conditions the users are in:
+
+1. **360 px wide, on a phone.** Not 1280 in a headless browser. A suite that passes at
+   desktop width is not evidence about a phone.
+2. **Throttled.** 4x CPU throttle and a slow connection. Report the p95 frame time, not
+   the median, because the median hides the frames that stutter. Watch that number every
+   time geometry is added.
+3. **One finger.** Real pointer sequences, drag from and to real targets, including the
+   drags that should fail. Mouse events are not evidence.
+
+Nothing is called finished until it has been run that way and every failure is either
+fixed or written down with a reason. Failures that are written down go in the report, not
+in a comment nobody reads.
