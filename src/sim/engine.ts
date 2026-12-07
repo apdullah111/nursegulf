@@ -99,6 +99,17 @@ export class Sim {
   pumps: Record<string, Pump> = {};
   log: LogEntry[] = [];
   alarms: Alarm[] = [];
+
+  /* ---- monitor controls -------------------------------------------------
+     Limits are the nurse's, not the scenario's: they start at the scenario's
+     targets and the nurse can move them, and an alarm fires at the value that
+     was actually set. Silence silences and then re-arms by itself. NIBP is a
+     real cycle: it takes thirty seconds and then reports what it measured. */
+  limits: { mapLo: number; spo2Lo: number; hrHi: number; rrHi: number };
+  silencedUntil = 0;
+  private nibpDoneAt = 0;
+  private nibpStartedAt = 0;
+  lastNibp: { sbp: number; dbp: number; at: number } | null = null;
   fluidMl = 0;
   /** last computed vitals, so the reflex terms read them without recursing */
   v!: Vitals;
@@ -116,6 +127,12 @@ export class Sim {
   speed = 1;
 
   constructor(scenario: Scenario) {
+    this.limits = {
+      mapLo: scenario.targets.map,
+      spo2Lo: scenario.targets.spo2,
+      hrHi: scenario.targets.hrMax,
+      rrHi: 30,
+    };
     this.scenario = scenario;
     this.st = { ...scenario.initial };
     for (const d of DRUGS) {
@@ -287,6 +304,12 @@ export class Sim {
       if (this.bagMl <= 0.5) { this.bagMl = 0; this.infusionMlH = 0; this.push('act', 'Bag empty'); }
     }
 
+    // ---- NIBP: a cycle finishes and reports what it measured -------------
+    if (this.nibpStartedAt && this.t >= this.nibpDoneAt && (!this.lastNibp || this.lastNibp.at < this.nibpStartedAt)) {
+      this.lastNibp = { sbp: Math.round(this.v.sbp), dbp: Math.round(this.v.dbp), at: this.t };
+      this.push('note', 'NIBP ' + this.lastNibp.sbp + '/' + this.lastNibp.dbp + ' mmHg');
+    }
+
     // ---- slow drifts ------------------------------------------------------
     const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
     s.lactate = clamp(s.lactate - clearance * dm, 0.4, 15);
@@ -308,21 +331,49 @@ export class Sim {
     }
   }
 
+  /** move a limit; the alarm that follows uses the new value immediately */
+  setLimit(id: 'mapLo' | 'spo2Lo' | 'hrHi' | 'rrHi', value: number) {
+    const before = this.limits[id];
+    if (before === value) return;
+    this.limits[id] = value;
+    const label = id === 'mapLo' ? 'MAP low limit' : id === 'spo2Lo' ? 'SpO₂ low limit' : id === 'hrHi' ? 'Rate high limit' : 'Respiratory rate high limit';
+    this.push('act', label + ' set to ' + value);
+  }
+
+  /** silence the alarm sound for a while; it re-arms on its own */
+  silenceAlarms(seconds = 120) {
+    this.silencedUntil = this.t + seconds;
+    this.push('act', 'Alarms silenced for ' + Math.round(seconds) + ' s');
+  }
+
+  get silenced() { return this.t < this.silencedUntil; }
+
+  /** start a blood pressure measurement; it reports when the cycle finishes */
+  startNibp() {
+    if (this.nibpStartedAt && this.t < this.nibpDoneAt) return false;
+    this.nibpStartedAt = this.t;
+    this.nibpDoneAt = this.t + 30;
+    this.push('act', 'NIBP cycling');
+    return true;
+  }
+
+  get nibpRunning() { return this.nibpStartedAt > 0 && this.t < this.nibpDoneAt; }
+
   private checkAlarms() {
     const v = this.v;
-    const g = this.scenario.targets;
+    const g = this.limits;
     const list: Alarm[] = [];
-    if (v.map < g.map - 6) list.push({ id: 'map', text: 'MAP low', tone: 'danger', since: this.t });
-    else if (v.map < g.map) list.push({ id: 'map', text: 'MAP below target', tone: 'warn', since: this.t });
-    if (v.spo2 < g.spo2 - 4) list.push({ id: 'spo2', text: 'SpO₂ low', tone: 'danger', since: this.t });
-    else if (v.spo2 < g.spo2) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
-    if (v.hr > g.hrMax) list.push({ id: 'hr', text: 'Tachycardia', tone: 'warn', since: this.t });
-    if (v.rr > 30) list.push({ id: 'rr', text: 'Tachypnoea', tone: 'warn', since: this.t });
+    if (v.map < g.mapLo - 6) list.push({ id: 'map', text: 'MAP low', tone: 'danger', since: this.t });
+    else if (v.map < g.mapLo) list.push({ id: 'map', text: 'MAP below target', tone: 'warn', since: this.t });
+    if (v.spo2 < g.spo2Lo - 4) list.push({ id: 'spo2', text: 'SpO₂ low', tone: 'danger', since: this.t });
+    else if (v.spo2 < g.spo2Lo) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
+    if (v.hr > g.hrHi) list.push({ id: 'hr', text: 'Tachycardia', tone: 'warn', since: this.t });
+    if (v.rr > g.rrHi) list.push({ id: 'rr', text: 'Tachypnoea', tone: 'warn', since: this.t });
     const key = list.map((a) => a.id + a.tone).join(',');
     if (key !== this.lastAlarmKey) {
       for (const a of list) {
         const said = this.alarmSaid.get(a.id) ?? -999;
-        if (this.t - said > 45) {
+        if (!this.silenced && this.t - said > 45) {
           this.alarmSaid.set(a.id, this.t);
           this.push('alarm', a.text + ' — ' + (a.tone === 'danger' ? 'high priority' : 'advisory'));
         }
