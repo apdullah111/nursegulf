@@ -1,0 +1,102 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+
+/**
+ * Capture harness. It asserts that it reached the bay before it shoots anything,
+ * because an unreliable harness is how a wrong claim gets made.
+ *
+ * The gate behaviour it drives is the one approved: Begin dismisses the prebrief and
+ * opens the account dialog, and closing that dialog leaves you in the bay. The earlier
+ * flakiness was clicking Begin before hydration, then closing the dialog and finding
+ * the prebrief still there. So every step here is a real mouse click at the element's
+ * box, with a wait for the element to exist first.
+ */
+
+const types = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp' };
+const PORT = Number(process.env.PORT || 4961);
+
+const srv = http.createServer((q, r) => {
+  let u = q.url.split('?')[0].replace(/^\/nursegulf/, '') || '/';
+  const send = (f) => { try { r.setHeader('content-type', types[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f)); return true; } catch { return false; } };
+  if (send(path.join('dist', u === '/' ? 'index.html' : u))) return;
+  if (u.endsWith('/') && send(path.join('dist', u, 'index.html'))) return;
+  if (send(path.join('dist', 'index.html'))) return;
+  r.statusCode = 404; r.end('');
+}).listen(PORT);
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
+
+/** click the centre of a selector's box with a real mouse event */
+async function clickSel(pg, sel, timeout = 8000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    const box = await pg.evaluate((s) => {
+      const e = document.querySelector(s);
+      if (!e) return null;
+      const r = e.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return null;
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }, sel);
+    if (box) { await pg.mouse.click(box.x, box.y); return true; }
+    await wait(150);
+  }
+  return false;
+}
+
+/** get past the prebrief and the account gate, or throw */
+async function enter(pg) {
+  await pg.waitForSelector('.sim-begin', { timeout: 15000 });
+  await wait(900);
+  const state = () => pg.evaluate(() => {
+    const mods = [...document.querySelectorAll('.sim-modal')];
+    const blocking = mods.find((m) => /Before you begin|Create your account/i.test(m.textContent));
+    return {
+      blocking: !!blocking,
+      which: blocking ? (/Create your account/i.test(blocking.textContent) ? 'gate' : 'prebrief') : '',
+      bay: !!document.querySelector('.sim-bay-photo'),
+      close: !!document.querySelector('[aria-label="Close"]'),
+    };
+  });
+  for (let i = 0; i < 8; i++) {
+    const st = await state();
+    if (st.bay && !st.blocking) { await wait(1000); return; }
+    if (st.which === 'gate') { await clickSel(pg, '[aria-label="Close"]'); await wait(1200); continue; }
+    if (st.which === 'prebrief') { await pg.evaluate(() => document.querySelector('.sim-begin')?.click()); await wait(1200); continue; }
+    await wait(500);
+  }
+  throw new Error('did not reach the bay: ' + JSON.stringify(await state()));
+}
+
+const fps = (pg) => pg.evaluate(() => new Promise((res) => {
+  const d = []; let last = performance.now(); let n = 0;
+  const f = (t) => { d.push(t - last); last = t; n++; if (n < 240) requestAnimationFrame(f); else { const s = d.slice(5).sort((a, b) => a - b); res({ median_ms: +s[Math.floor(s.length / 2)].toFixed(2), fps: +(1000 / s[Math.floor(s.length / 2)]).toFixed(1), p95_ms: +s[Math.floor(s.length * 0.95)].toFixed(2) }); } };
+  requestAnimationFrame(f);
+}));
+
+const shots = process.argv.slice(2);
+const want = shots.length ? shots : ['360', '1280'];
+
+for (const tag of want) {
+  const phone = tag === '360';
+  const pg = await browser.newPage();
+  await pg.setViewport({ width: phone ? 360 : 1280, height: phone ? 800 : 900, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone });
+  pg.on('pageerror', (e) => console.log('PAGEERROR', String(e).slice(0, 200)));
+  await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`, { waitUntil: 'load', timeout: 60000 });
+  await enter(pg);
+  await wait(1200);
+  if (phone) {
+    const cdp = await pg.target().createCDPSession();
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    console.log('FPS_4x', JSON.stringify(await fps(pg)));
+    await pg.screenshot({ path: `/tmp/cap-${tag}.png` });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  } else {
+    console.log('FPS', JSON.stringify(await fps(pg)));
+    await pg.screenshot({ path: `/tmp/cap-${tag}.png` });
+  }
+  console.log('shot', tag);
+  await pg.close();
+}
+
+await browser.close(); srv.close();

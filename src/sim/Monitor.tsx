@@ -6,12 +6,9 @@ import React, { useEffect, useRef } from 'react';
    follow perfusion. */
 
 const ECG = (ph: number) => {
+  // lead II: P, then QRS with a real Q and S, then T. Narrow enough to read as a spike.
   const g = (c: number, w: number, a: number) => a * Math.exp(-((ph - c) * (ph - c)) / (2 * w * w));
-  let v = g(0.16, 0.022, 0.13) + g(0.55, 0.05, 0.26);
-  if (ph > 0.26 && ph < 0.3) v -= 0.16 * Math.exp(-((ph - 0.28) ** 2) / 0.00008);
-  if (ph > 0.29 && ph < 0.33) v += 1.0 * Math.exp(-((ph - 0.31) ** 2) / 0.00006);
-  if (ph > 0.33 && ph < 0.37) v -= 0.22 * Math.exp(-((ph - 0.35) ** 2) / 0.00012);
-  return v;
+  return g(0.13, 0.016, 0.11) - g(0.245, 0.008, 0.10) + g(0.262, 0.007, 1.0) - g(0.285, 0.010, 0.22) + g(0.55, 0.042, 0.20);
 };
 
 const PLETH = (ph: number) => {
@@ -51,7 +48,7 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
     ];
     const buf: Record<string, number[]> = { ecg: [], pleth: [], resp: [] };
     let phase = 0, respPhase = 0, acc = 0;
-    const rate = 46;
+    const rate = 120;
 
     const draw = (v: any, dt: number) => {
       const hr = v.hr || 80, rr = v.rr || 14, perf = v.perfusion || 1;
@@ -71,7 +68,7 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
           if (respPhase >= 1) respPhase -= 1;
         }
       }
-      const cap = Math.max(80, Math.round(w * 1.4));
+      const cap = Math.max(240, Math.round(w * 3));
       for (const k of Object.keys(buf)) if (buf[k].length > cap) buf[k].splice(0, buf[k].length - cap);
 
       ctx.clearRect(0, 0, w, h);
@@ -102,7 +99,7 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
       put('hr', String(Math.round(hr)));
       put('spo2', String(Math.round(v.spo2)));
       put('map', String(Math.round(v.map)));
-      put('bp', 'NIBP ' + Math.round(v.sbp) + '/' + Math.round(v.dbp));
+      put('bp', Math.round(v.sbp) + '/' + Math.round(v.dbp));
       put('rr', String(Math.round(v.rr)));
       put('temp', v.temp.toFixed(1));
       put('lac', v.lactate.toFixed(1));
@@ -124,8 +121,8 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
           <div className="sim-mon-nums">
             <div className="nm hr"><span ref={(e) => { num.current.hr = e; }}>--</span><i>HR</i></div>
             <div className="nm spo2"><span ref={(e) => { num.current.spo2 = e; }}>--</span><i>SpO₂</i></div>
-            <div className="nm map"><span ref={(e) => { num.current.map = e; }}>--</span><i>MAP</i>
-              <b ref={(e) => { num.current.bp = e; }}>--/--</b></div>
+            <div className="nm map"><span ref={(e) => { num.current.map = e; }}>--</span><i>MAP</i></div>
+            <div className="nm nibp"><b ref={(e) => { num.current.bp = e; }}>--/--</b><i>NIBP</i></div>
             <div className="nm rr"><span ref={(e) => { num.current.rr = e; }}>--</span><i>RR</i></div>
             <div className="nm temp"><span ref={(e) => { num.current.temp = e; }}>--</span><i>°C</i></div>
             <div className="nm lac"><span ref={(e) => { num.current.lac = e; }}>--</span><i>Lactate</i></div>

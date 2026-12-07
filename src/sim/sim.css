@@ -61,9 +61,9 @@
 .sim-mon{position:absolute; right:2%; top:3%; width:min(40%, 240px); z-index:3}
 .sim-mon-bezel{border-radius:10px; background:linear-gradient(180deg,#1a2a31,#0d171c); border:1px solid rgba(180,220,230,.18); box-shadow:0 18px 40px -18px #000, inset 0 1px 0 rgba(255,255,255,.07)}
 .sim-mon-bar{display:flex; justify-content:space-between; padding:4px 8px; font-size:9px; letter-spacing:.12em; color:#7fa4ae; font-weight:700}
-.sim-mon-screen{position:relative; aspect-ratio:10/11; border-radius:0 0 9px 9px; background:radial-gradient(120% 100% at 50% 0%,#04191c,#020c0e); overflow:hidden; display:flex; flex-direction:column}
+.sim-mon-screen{position:relative; aspect-ratio:10/12; border-radius:0 0 9px 9px; background:radial-gradient(120% 100% at 50% 0%,#04191c,#020c0e); overflow:hidden; display:flex; flex-direction:column}
 .sim-mon-screen canvas{position:relative; flex:1 1 auto; width:100%; min-height:0}
-.sim-mon-nums{position:relative; flex:0 0 42%; pointer-events:none; padding:2px 6px 5px; display:grid; grid-template-columns:1fr 1fr; gap:1px 4px; align-content:center; border-top:1px solid rgba(110,231,183,.16)}
+.sim-mon-nums{position:relative; flex:0 0 46%; pointer-events:none; padding:2px 6px 5px; display:grid; grid-template-columns:1fr 1fr; gap:1px 4px; align-content:center; border-top:1px solid rgba(110,231,183,.16)}
 .sim-mon-nums .nm{display:flex; align-items:baseline; gap:3px; font-variant-numeric:tabular-nums}
 
 .sim-mon-nums .nm span{font-size:clamp(13px,3.6vw,19px); font-weight:800; line-height:1; color:#d8f7ef; text-shadow:0 0 12px rgba(45,212,191,.55)}
@@ -289,14 +289,13 @@
 .sim-mon{right:1.5%; top:1.6%; width:41%; max-width:225px; min-width:0}
 .sim-mon-bar{padding:3px 6px; font-size:8px; letter-spacing:.08em}
 .sim-mon-bar span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.sim-mon-nums{padding:2px 5px 4px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:3px}
+.sim-mon-nums{padding:2px 5px 4px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:5px; row-gap:1px}
 .sim-mon-nums .nm{min-width:0; overflow:hidden}
 .sim-mon-nums .nm i, .sim-mon-nums .nm b{white-space:nowrap}
 .sim-mon-nums .nm span{font-size:clamp(11px,3vw,15px)}
 .sim-mon-nums .nm i{font-size:6.5px; letter-spacing:.02em}
 .sim-mon-nums .nm b{font-size:7px; letter-spacing:0}
-.sim-mon-nums .map b{font-size:6.5px; letter-spacing:-.01em}
-.sim-mon-nums .map{grid-column:auto}
+
 .sim-mon-nums .map{gap:2px}
 /* pump: a compact module at the bed edge, not a box on the chest */
 .sim-pump{right:1.5%; bottom:1.6%; width:42%; max-width:185px; padding:0}
@@ -311,4 +310,27 @@
   .sim-shelf, .sim-log, .sim-foot, .sim-head{ width:100%; max-width:760px; margin-inline:auto; }
   .sim-mon{ width:44%; max-width:210px; }
   .sim-pump{ width:46%; max-width:200px; }
+}
+
+
+/* the pump is a module on the bed rail, not a box on the patient */
+.sim-dock{ position:relative; display:flex; justify-content:flex-end; padding:8px 2px 0; }
+.sim-dock .sim-pump{ position:static; right:auto; bottom:auto; width:min(64%,240px); }
+
+/* On a wide screen the bay sits beside the cupboard, not above it with empty field around it.
+   The width the page already has becomes a panel beside the bed. */
+@media (min-width: 900px){
+  .sim-page{
+    display:grid;
+    grid-template-columns:minmax(0, 560px) minmax(340px, 1fr);
+    column-gap:24px; align-items:start;
+    max-width:1180px; margin-inline:auto;
+  }
+  .sim-head{grid-column:1 / -1; width:100%; max-width:none}
+  .sim-stage{grid-column:1; grid-row:2; width:100%; max-width:none; margin:0; height:min(62vh, 560px)}
+  .sim-dock{grid-column:1; grid-row:3; padding-top:10px}
+  .sim-shelf{grid-column:2; grid-row:2 / span 2; width:100%; max-width:none; margin:0}
+  .sim-log{grid-column:2; grid-row:4; width:100%; max-width:none; margin:0}
+  .sim-foot{grid-column:1 / -1; width:100%; max-width:none}
+  .sim-cats{flex-wrap:wrap; overflow:visible}
 }

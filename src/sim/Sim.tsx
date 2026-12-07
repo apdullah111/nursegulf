@@ -203,28 +203,6 @@ export function SimPage() {
 
         <Monitor register={register} alarmRef={alarmRef} />
 
-        <div className={'sim-pump' + (pumpDrug ? ' loaded' : '') + (running ? ' running' : '')} ref={pumpRef}>
-          <div className="sim-pump-top">
-            <span className="sim-pump-ch">A</span>
-            <span className="sim-pump-name">{loaded ? loaded.name : 'Channel A'}</span>
-            <span className={'sim-pump-led' + (running ? ' on' : '')} />
-          </div>
-          <div className="sim-pump-body">
-            {loaded ? (
-              <>
-                <div className="sim-pump-rate">
-                  <button onClick={() => nudge(-loaded.pumpStep)} aria-label="Decrease rate">−</button>
-                  <span>{loaded.unit === 'mcg/kg/min' ? rate.toFixed(2) : rate.toFixed(1)}<i>{loaded.unit}</i></span>
-                  <button onClick={() => nudge(loaded.pumpStep)} aria-label="Increase rate">+</button>
-                </div>
-                <button className={'sim-pump-go' + (running ? ' stop' : '')} onClick={toggleRun}>{running ? 'Stop' : 'Start'}</button>
-              </>
-            ) : (
-              <p className="sim-pump-hint">Drag a drug here</p>
-            )}
-          </div>
-        </div>
-
         <div className="sim-tools">
           <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
             Guide
@@ -289,6 +267,31 @@ export function SimPage() {
             </p>
           </div>
         )}
+      </div>
+
+      <div className="sim-dock">
+        <div className={'sim-pump' + (pumpDrug ? ' loaded' : '') + (running ? ' running' : '')} ref={pumpRef}>
+          <div className="sim-pump-top">
+            <span className="sim-pump-ch">A</span>
+            <span className="sim-pump-name">{loaded ? loaded.name : 'Channel A'}</span>
+            <span className={'sim-pump-led' + (running ? ' on' : '')} />
+          </div>
+          <div className="sim-pump-body">
+            {loaded ? (
+              <>
+                <div className="sim-pump-rate">
+                  <button onClick={() => nudge(-loaded.pumpStep)} aria-label="Decrease rate">−</button>
+                  <span>{loaded.unit === 'mcg/kg/min' ? rate.toFixed(2) : rate.toFixed(1)}<i>{loaded.unit}</i></span>
+                  <button onClick={() => nudge(loaded.pumpStep)} aria-label="Increase rate">+</button>
+                </div>
+                <button className={'sim-pump-go' + (running ? ' stop' : '')} onClick={toggleRun}>{running ? 'Stop' : 'Start'}</button>
+              </>
+            ) : (
+              <p className="sim-pump-hint">Drag a drug here</p>
+            )}
+          </div>
+        </div>
+
       </div>
 
       <div className="sim-shelf">
