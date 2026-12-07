@@ -1,0 +1,880 @@
+{
+ "batch_id": "batch-88",
+ "generated_at": "2026-12-07T16:39:37+02:00",
+ "title": "NurseBank batch 88",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 2,
+   "management_of_care": 4,
+   "pharm": 9,
+   "physiological_adaptation": 8,
+   "psychosocial": 1,
+   "risk_potential": 5
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 29
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_storage_teaching",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a client about storing insulin?",
+   "options": [
+    "Keep unopened pens in the refrigerator and never freeze them",
+    "Store all insulin in the freezer for long life",
+    "Keep the supply in the glove compartment of the car",
+    "Leave the pen in direct sunlight so it flows easily"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Insulin that is frozen or overheated loses its effect, so unopened supplies are kept cool and never frozen.",
+   "explanations_wrong": [
+    "Freezing damages insulin permanently.",
+    "A hot car destroys the insulin's activity.",
+    "Sunlight degrades insulin and makes it unreliable."
+   ],
+   "key_point": "Insulin: refrigerate unopened, never freeze, keep out of heat.",
+   "id": "nclex-1364"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_constipation_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has started regular oral morphine. What should the nurse anticipate?",
+   "options": [
+    "A prescribed bowel medicine, because opioids slow the bowel",
+    "No bowel change, because morphine does not affect it",
+    "Diarrhoea that needs a medicine to stop it",
+    "That the bowel will speed up over time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Opioids slow bowel motility, so constipation is expected and prevented with a prescribed laxative rather than waited for.",
+   "explanations_wrong": [
+    "Constipation is a predictable effect of opioids.",
+    "Diarrhoea is not the expected effect.",
+    "Tolerance to the slowing of the bowel does not develop."
+   ],
+   "key_point": "Opioids: expect constipation, prevent it.",
+   "id": "nclex-1365"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotic_allergy_documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client reports a rash after penicillin as a child. What should the nurse do?",
+   "options": [
+    "Record the allergy with the reaction described and check every new prescription against it",
+    "Record the allergy without the reaction so it is quicker",
+    "Ignore it because it was many years ago",
+    "Give a test dose of penicillin to see whether it still happens"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Recording the specific reaction and checking each prescription prevents a repeat exposure, and the detail matters for the choice of alternative.",
+   "explanations_wrong": [
+    "The reaction detail is what guides the choice of a safe alternative.",
+    "An old reaction can still be real and dangerous.",
+    "A test dose outside a controlled setting is unsafe."
+   ],
+   "key_point": "Allergy: record the reaction, check every prescription.",
+   "id": "nclex-1366"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diuretic_electrolyte_monitoring",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client has started a loop diuretic. Which result should the nurse report before the next dose?",
+   "options": [
+    "A potassium of 2.9 mEq/L",
+    "A haemoglobin of 12.5 g/dL",
+    "A sodium of 139 mEq/L",
+    "A creatinine within the normal range"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Loop diuretics lower potassium, and a low level raises the risk of arrhythmia, so it is reported before more is given.",
+   "explanations_wrong": [
+    "A normal haemoglobin does not affect the decision.",
+    "A sodium of 139 mEq/L is normal.",
+    "A normal creatinine is reassuring rather than a concern."
+   ],
+   "key_point": "Loop diuretic: watch the potassium.",
+   "id": "nclex-1367"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antihypertensive_first_dose_dizziness",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's first dose of a new antihypertensive is due. What should the nurse do?",
+   "options": [
+    "Check the blood pressure before the dose and warn him to rise slowly afterwards",
+    "Give the dose and leave him to walk to the bathroom",
+    "Skip the blood pressure check because it is the first dose",
+    "Give the dose with a hot drink to help absorption"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A first dose can drop the pressure sharply, so the pressure is checked and he is warned to rise slowly to avoid a fall.",
+   "explanations_wrong": [
+    "Walking unaided after a first dose invites a faint.",
+    "The pressure check matters most with a first dose.",
+    "A hot drink can add to the drop in pressure."
+   ],
+   "key_point": "First antihypertensive dose: check the pressure, rise slowly.",
+   "id": "nclex-1368"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "vaccine_anaphylaxis_readiness",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "What should be ready before giving an immunisation in a clinic?",
+   "options": [
+    "The prescribed adrenaline and the equipment to manage anaphylaxis",
+    "A second dose of the vaccine in case the first is dropped",
+    "A sedative for a distressed client",
+    "A stretcher parked outside the room"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Anaphylaxis can follow any vaccine, so adrenaline and resuscitation equipment are ready before the dose is given.",
+   "explanations_wrong": [
+    "A spare vaccine does not treat a reaction.",
+    "A sedative has no role in managing anaphylaxis.",
+    "Equipment that is not in the room cannot be used in time."
+   ],
+   "key_point": "Vaccination: adrenaline and resuscitation equipment ready first.",
+   "id": "nclex-1369"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pneumothorax_signs",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client suddenly becomes breathless with chest pain and reduced breath sounds on one side. What should the nurse do?",
+   "options": [
+    "Sit him upright, give oxygen as prescribed and call for urgent review",
+    "Ask him to lie flat and rest",
+    "Give a cough suppressant and reassess in an hour",
+    "Record the findings for the next round"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sudden breathlessness with one sided chest pain and reduced breath sounds suggests a pneumothorax, which needs oxygen and urgent assessment.",
+   "explanations_wrong": [
+    "Lying flat makes breathing harder.",
+    "A cough suppressant does not treat a collapsed lung.",
+    "Recording without acting delays a time critical diagnosis."
+   ],
+   "key_point": "Sudden one sided chest pain with breathlessness: oxygen and urgent review.",
+   "id": "nclex-1370"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_late_phase",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client treated for anaphylaxis is now stable. Why does the nurse keep observing him?",
+   "options": [
+    "A second reaction can occur hours later without further exposure",
+    "Because the adrenaline takes a day to work",
+    "Because the observation is only for paperwork",
+    "Because the allergy may spread to other medicines"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A biphasic reaction can develop hours after the first has settled, so observation continues even when the client looks well.",
+   "explanations_wrong": [
+    "Adrenaline acts within minutes, not a day.",
+    "Observation is clinical, not administrative.",
+    "A new allergy to other medicines is not the reason for this observation."
+   ],
+   "key_point": "After anaphylaxis: watch for a second reaction hours later.",
+   "id": "nclex-1371"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "cushings_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which findings suggest excess cortisol in a client taking long term steroids?",
+   "options": [
+    "Weight gain around the trunk, thin skin and a raised blood glucose",
+    "Weight loss with thinning hair",
+    "Low blood pressure with dark skin folds",
+    "Muscle wasting with a slow pulse only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Central weight gain, thin fragile skin and raised glucose are the features of too much cortisol.",
+   "explanations_wrong": [
+    "Weight loss is not typical of excess cortisol.",
+    "Low blood pressure with pigmentation suggests adrenal insufficiency.",
+    "A slow pulse with wasting alone is not the picture."
+   ],
+   "key_point": "Excess steroid: central weight gain, thin skin, high glucose.",
+   "id": "nclex-1372"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "addisons_crisis",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client on long term steroids stops them suddenly and becomes weak, dizzy and low in blood pressure. What should the nurse suspect?",
+   "options": [
+    "An adrenal crisis from stopping the steroid",
+    "An allergic reaction to the steroid",
+    "A reaction to a new antibiotic only",
+    "A normal response to stopping treatment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Long term steroids suppress the adrenal glands, so stopping suddenly can cause an adrenal crisis with weakness, dizziness and low pressure.",
+   "explanations_wrong": [
+    "An allergic reaction does not fit the history of stopping the drug.",
+    "There is no new antibiotic in this history.",
+    "This is a dangerous response, not a normal one."
+   ],
+   "key_point": "Sudden stop of steroids: think adrenal crisis.",
+   "id": "nclex-1373"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "raised_icp_signs",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which change in a client with a head injury should be reported first?",
+   "options": [
+    "A falling level of consciousness with a widening pulse pressure",
+    "A headache that is relieved by analgesia",
+    "A temperature of 37.5 C",
+    "A request for a quieter room"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A falling level of consciousness with a widening pulse pressure suggests rising pressure inside the skull and needs immediate action.",
+   "explanations_wrong": [
+    "A headache that responds to analgesia is not the first warning sign.",
+    "A near normal temperature is not the priority finding.",
+    "A request for quiet is managed as comfort care."
+   ],
+   "key_point": "Head injury: falling consciousness and widening pulse pressure are urgent.",
+   "id": "nclex-1374"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pancreatitis_pain_position",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with acute pancreatitis is in severe pain. Which position is likely to be most comfortable?",
+   "options": [
+    "Lying curled on the side with the knees drawn up",
+    "Lying flat on the back with the legs straight",
+    "Sitting upright with the legs dangling",
+    "Lying face down with the head turned"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Curling on the side with the knees up reduces the tension on the abdomen and is the position clients often find eases the pain.",
+   "explanations_wrong": [
+    "Lying flat on the back increases the abdominal tension.",
+    "Sitting with the legs dangling does not relieve the pain.",
+    "Face down is uncomfortable and does not help."
+   ],
+   "key_point": "Pancreatitis: curled on the side, knees up.",
+   "id": "nclex-1375"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "blood_transfusion_double_check",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Two nurses are checking a unit of blood before transfusion. Which checks must they make?",
+   "options": [
+    "Client identity against the unit label, the blood group, the unit number and the expiry date",
+    "The colour of the unit and the size of the bag",
+    "That the client has eaten recently",
+    "That the unit has been at room temperature for a day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Identity against the label, group, unit number and expiry are the checks that prevent a wrong blood transfusion.",
+   "explanations_wrong": [
+    "Bag appearance is not a compatibility check.",
+    "Recent eating is not a requirement.",
+    "A unit left out for a day is not safe to use."
+   ],
+   "key_point": "Blood check: identity, group, unit number, expiry, by two nurses.",
+   "id": "nclex-1376"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "post_operative_ambulation_first",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is to walk for the first time after surgery. Which action protects him?",
+   "options": [
+    "Checking the blood pressure sitting and standing and walking with him and an aid",
+    "Letting him walk alone so he gains confidence",
+    "Asking him to stand quickly to test his balance",
+    "Keeping him in bed until he asks to walk"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A staged pressure check with an escort and an aid prevents the faint and fall that can follow bed rest.",
+   "explanations_wrong": [
+    "Walking alone on the first attempt risks a fall.",
+    "Standing quickly invites a faint.",
+    "Early walking is planned rather than left until he asks."
+   ],
+   "key_point": "First walk after surgery: check the pressure, walk with him and an aid.",
+   "id": "nclex-1377"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "medication_high_alert_double_check",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which medicines require an independent double check before administration in most settings?",
+   "options": [
+    "Intravenous insulin and intravenous heparin infusions",
+    "Oral paracetamol and a stool softener",
+    "A multivitamin and an iron tablet",
+    "An inhaled reliever and a nasal spray"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "High alert medicines such as intravenous insulin and heparin carry a high risk of serious harm if the dose is wrong, so they are independently double checked.",
+   "explanations_wrong": [
+    "Oral paracetamol and a stool softener are not high alert medicines.",
+    "A multivitamin and iron are not high alert medicines.",
+    "An inhaler and a nasal spray are not high alert medicines."
+   ],
+   "key_point": "High alert medicines: independent double check.",
+   "id": "nclex-1378"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "skin_assessment_admission",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse complete a skin assessment on admission?",
+   "options": [
+    "So any existing damage is recorded and a prevention plan can start at once",
+    "Because the admission paperwork requires a signature",
+    "Because the skin changes during the stay",
+    "So the family knows the nurse looked"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An admission assessment records what is already there and starts prevention, which also protects the client and the staff if damage develops later.",
+   "explanations_wrong": [
+    "The clinical reason comes before the paperwork.",
+    "Skin changes during the stay are exactly why the baseline matters.",
+    "Informing the family is not the purpose."
+   ],
+   "key_point": "Admission skin check: record the baseline, start prevention.",
+   "id": "nclex-1379"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "supervision_new_staff",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A newly qualified nurse is on her first shift. What should the nurse in charge do?",
+   "options": [
+    "Match her to clients within her competence and check in with her through the shift",
+    "Give her the most complex clients to build experience quickly",
+    "Leave her to manage alone so she learns",
+    "Assign her only to paperwork"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Matching the workload to competence with regular check ins keeps clients safe and supports the new nurse's development.",
+   "explanations_wrong": [
+    "The most complex clients on a first shift risks harm.",
+    "Leaving her alone removes the support she needs.",
+    "Paperwork only does not develop clinical competence."
+   ],
+   "key_point": "New staff: match workload to competence, check in.",
+   "id": "nclex-1380"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "bed_allocation_infection_risk",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which client should not be placed in a bay with a client who has a neutropenic low white cell count?",
+   "options": [
+    "A client with an active infection and a productive cough",
+    "A client recovering from a simple fracture",
+    "A client waiting for discharge teaching",
+    "A client who is mobilising independently"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A client with an active infection can transmit organisms to a client who has no defences, so they are separated.",
+   "explanations_wrong": [
+    "A recovering fracture is not an infection risk.",
+    "Discharge teaching carries no infection risk.",
+    "An independently mobilising client is not a risk in the same way."
+   ],
+   "key_point": "Protect the neutropenic client from anyone with an active infection.",
+   "id": "nclex-1381"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "record_retention_request",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client asks for a copy of his records. What should the nurse do?",
+   "options": [
+    "Explain the process for requesting records and refer him to the department that handles it",
+    "Refuse because records belong to the hospital",
+    "Hand him the original notes to copy",
+    "Tell him he must wait until after discharge to ask"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The client has a right of access through the proper process, so he is told how to request the copy and referred to the department that handles it.",
+   "explanations_wrong": [
+    "Refusing access is not correct.",
+    "Originals are not handed over.",
+    "There is no need to wait until after discharge."
+   ],
+   "key_point": "Record access: explain the process, refer to the right department.",
+   "id": "nclex-1382"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "family_presence_resuscitation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A family member wants to stay in the room during a resuscitation. What should the nurse do?",
+   "options": [
+    "Follow the unit's policy, and if it allows, assign someone to support the family member",
+    "Refuse because families always get in the way",
+    "Allow it without any preparation or support",
+    "Ask the family member to wait outside and not be told anything"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Where policy allows family presence, a staff member supports the family member so they are not left unsupported in a distressing situation.",
+   "explanations_wrong": [
+    "Refusing outright ignores the evidence that supported presence can help families.",
+    "Allowing it without support leaves them distressed and in the way.",
+    "Excluding them and telling them nothing adds to their distress."
+   ],
+   "key_point": "Family presence at resuscitation: follow policy, provide a support person.",
+   "id": "nclex-1383"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "anticoagulant_teaching_points",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which points belong in teaching a client who has started an anticoagulant? Select all that apply.",
+   "options": [
+    "Tell every clinician and dentist that you take it",
+    "Use a soft toothbrush and an electric razor",
+    "Report black stools, blood in the urine or a nosebleed that will not stop",
+    "Take aspirin for headaches without asking",
+    "Double the dose if one is missed",
+    "Stop the medicine before any dental work without advice"
+   ],
+   "explanation_correct": "Telling other clinicians, using soft items and reporting bleeding are the habits that keep an anticoagulant safe. Adding aspirin, doubling a missed dose and stopping before procedures without advice are all unsafe.",
+   "explanations_wrong": [
+    "Aspirin adds bleeding risk and is only taken after discussion.",
+    "A missed dose is not doubled, because that risks over-anticoagulation.",
+    "Stopping before a procedure is planned with the prescriber."
+   ],
+   "key_point": "Anticoagulant: tell clinicians, avoid trauma, report bleeding.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1384"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "dehydration_findings",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which findings suggest dehydration in an older adult? Select all that apply.",
+   "options": [
+    "Dry mouth with a furred tongue",
+    "Dark, scanty urine",
+    "A rising pulse with dizziness on standing",
+    "Warm dry skin with a bounding pulse",
+    "A urine output of 60 mL an hour",
+    "A stable weight"
+   ],
+   "explanation_correct": "Dry mucous membranes, dark scanty urine and a rising pulse with postural dizziness are the signs of a fluid deficit. A bounding pulse with warm dry skin and a normal hourly output do not fit.",
+   "explanations_wrong": [
+    "A bounding pulse with warm dry skin does not suggest a deficit.",
+    "An output of 60 mL an hour is normal and does not indicate dehydration.",
+    "A stable weight does not confirm hydration when the history suggests poor intake."
+   ],
+   "key_point": "Dehydration: dry mouth, dark scanty urine, postural dizziness.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1385"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "promoting_rest_in_hospital",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which actions help a client rest in hospital? Select all that apply.",
+   "options": [
+    "Clustering observations and care so the night is less broken",
+    "Reducing noise and dimming the lights at night",
+    "Making sure pain is controlled before sleep",
+    "Keeping the television on all night",
+    "Waking the client hourly for routine checks that are not needed",
+    "Giving a sedative to every client on the ward"
+   ],
+   "explanation_correct": "Clustering care, reducing noise and light and controlling pain are what allow sleep. Unnecessary waking, background noise and routine sedation do not.",
+   "explanations_wrong": [
+    "A television on all night disturbs sleep.",
+    "Unnecessary hourly waking breaks the sleep the client needs.",
+    "Sedation is not appropriate for every client."
+   ],
+   "key_point": "Rest: cluster care, keep it quiet and dim, control pain.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1386"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "post_operative_delirium_prevention",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which measures help prevent delirium in an older client after surgery? Select all that apply.",
+   "options": [
+    "Orienting him to the ward and the day and keeping his glasses and hearing aid within reach",
+    "Controlling pain and avoiding unnecessary sedation",
+    "Keeping him hydrated and helping him mobilise as able",
+    "Keeping the room dark and quiet all day so he sleeps",
+    "Restraining him at night to prevent climbing out of bed",
+    "Avoiding family visits to reduce stimulation"
+   ],
+   "explanation_correct": "Orientation with his senses aided, pain control, hydration and mobility are the measures that reduce delirium. Darkness all day, restraints and excluding family all make it worse.",
+   "explanations_wrong": [
+    "Darkness and quiet all day disturb the body clock and worsen disorientation.",
+    "Restraints increase agitation and injury.",
+    "Family presence helps orientation rather than harming it."
+   ],
+   "key_point": "Prevent delirium: orient, control pain, hydrate, mobilise, involve family.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1387"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "tablet_dose_calculation_digits",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A prescription asks for 0.125 mg of a medicine. The stock tablets are 62.5 micrograms each. The nurse gives ___ tablet or tablets.",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "explanation_correct": "0.125 mg is 125 micrograms, and dividing that by 62.5 micrograms per tablet gives two tablets.",
+   "explanations_wrong": [
+    "One tablet gives 62.5 micrograms, half the prescription.",
+    "Three tablets give 187.5 micrograms, more than prescribed.",
+    "Four tablets give 250 micrograms, double the prescription."
+   ],
+   "key_point": "Convert milligrams to micrograms before dividing by the stock strength.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1388"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anion_gap_free_acid_base",
+   "difficulty": "hard",
+   "item_type": "cloze",
+   "stem": "A client with vomiting for three days has a pH of 7.48, a bicarbonate of 33 mEq/L and a PaCO2 of 45 mmHg. The nurse recognises this as ___.",
+   "options": [
+    "Metabolic alkalosis with respiratory compensation",
+    "Metabolic acidosis with respiratory compensation",
+    "Respiratory alkalosis",
+    "Respiratory acidosis"
+   ],
+   "explanation_correct": "Vomiting loses acid and raises the bicarbonate and the pH, and the rising carbon dioxide shows the lungs compensating by hypoventilating.",
+   "explanations_wrong": [
+    "Metabolic acidosis shows a low bicarbonate and a low pH.",
+    "Respiratory alkalosis shows a low carbon dioxide with a high pH.",
+    "Respiratory acidosis shows a high carbon dioxide with a low pH."
+   ],
+   "key_point": "Vomiting: high bicarbonate and high pH means metabolic alkalosis.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1389"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "pressure_injury_early_signs",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A client has been lying in the same position for several hours. Findings: A reddened area over the sacrum that does not blanch | Skin over the sacrum feels firmer and warmer than the surrounding area | Mild pain reported over the sacrum | Skin over the heels is intact and warm | Temperature 37.1 C | Passing urine normally. Click to highlight the three findings that indicate pressure damage.",
+   "options": [
+    "A reddened area over the sacrum that does not blanch",
+    "Skin over the sacrum feels firmer and warmer than the surrounding area",
+    "Mild pain reported over the sacrum",
+    "Skin over the heels is intact and warm",
+    "Temperature 37.1 C",
+    "Passing urine normally"
+   ],
+   "explanation_correct": "Non-blanching redness with a firmer warmer area and pain over the sacrum is early pressure damage and needs immediate pressure relief. Intact warm heels, a normal temperature and normal urine output are not signs of damage.",
+   "explanations_wrong": [
+    "Intact warm heel skin does not indicate pressure damage.",
+    "A temperature of 37.1 C is normal.",
+    "Passing urine normally is unrelated to the skin findings."
+   ],
+   "key_point": "Early pressure damage: non-blanching red, painful, firm and warm.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1390"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "complication_timing_matrix",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "For each complication, decide whether it is most likely in the first 24 hours after surgery or later in the recovery. The matrix marks the complication that is most likely in the first 24 hours.",
+   "options": [
+    "Bleeding from the operation site",
+    "A chest infection from poor breathing and coughing",
+    "A wound infection",
+    "Airway obstruction from anaesthesia and sedation"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Bleeding and airway problems are the early complications, while chest and wound infections usually appear after the first day.",
+   "explanations_wrong": [
+    "A chest infection typically develops after the first day.",
+    "A wound infection usually appears several days after surgery.",
+    "A chest infection and a wound infection both appear after the first day rather than within it."
+   ],
+   "key_point": "Early: bleeding and airway. Later: chest and wound infection.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "First 24 hours",
+     "Later in recovery"
+    ],
+    "rows": [
+     {
+      "text": "Bleeding from the operation site",
+      "correct_column": "First 24 hours"
+     },
+     {
+      "text": "A chest infection from poor breathing and coughing",
+      "correct_column": "Later in recovery"
+     },
+     {
+      "text": "A wound infection",
+      "correct_column": "Later in recovery"
+     },
+     {
+      "text": "Airway obstruction from anaesthesia and sedation",
+      "correct_column": "First 24 hours"
+     }
+    ]
+   },
+   "id": "nclex-1391"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_toxicity_bowtie",
+   "difficulty": "hard",
+   "item_type": "bowtie",
+   "stem": "A client with cancer pain has been started on a higher dose of oral morphine. He is now drowsy with a respiratory rate of 7/min and pinpoint pupils. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two problems to anticipate.",
+   "options": [
+    "Stop the opioid and support his breathing",
+    "Give the prescribed naloxone",
+    "Respiratory rate and depth",
+    "Level of consciousness",
+    "Return of pain as the reversal wears off",
+    "Constipation from the opioid",
+    "Give the next scheduled opioid dose on time",
+    "Check his pupils once a shift",
+    "Anticipate that he will need a higher dose tomorrow"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "explanation_correct": "This is opioid toxicity. Stopping the drug and supporting breathing with naloxone are the actions, respiratory rate and consciousness are what to monitor, and the return of pain and constipation are what to anticipate as the reversal wears off.",
+   "explanations_wrong": [
+    "Giving the next opioid dose would deepen the toxicity.",
+    "Checking pupils once a shift is far too infrequent for this client.",
+    "A higher dose tomorrow is not the anticipated problem; the pain returning is."
+   ],
+   "key_point": "Opioid toxicity: stop the drug, support breathing, naloxone, watch breathing and consciousness.",
+   "interaction": {
+    "kind": "bowtie",
+    "buckets": [
+     "actions_to_take",
+     "parameters_to_monitor",
+     "potential_complications"
+    ],
+    "rows": [
+     {
+      "bucket": "actions_to_take",
+      "correct_indices": [
+       0,
+       1
+      ]
+     },
+     {
+      "bucket": "parameters_to_monitor",
+      "correct_indices": [
+       2,
+       3
+      ]
+     },
+     {
+      "bucket": "potential_complications",
+      "correct_indices": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "id": "nclex-1392"
+  }
+ ]
+}

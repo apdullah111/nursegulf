@@ -1,6 +1,6 @@
 {
  "batch_id": "batch-27",
- "generated_at": "2026-12-07T00:45:53+02:00",
+ "generated_at": "2026-12-07T17:04:33+02:00",
  "title": "NurseBank batch 27",
  "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
  "blueprints": {
@@ -29,30 +29,26 @@
  "cases": [
   {
    "case_id": "nclex-case-047",
-   "title": "Acute ischaemic stroke and thrombolysis",
-   "case_stem": "A 66-year-old man was last seen well at 0700. At 0830 his wife found him unable to speak clearly and with weakness of the right arm and leg. He takes ramipril for hypertension and has no history of bleeding. He arrives in the emergency department at 0850.",
+   "title": "Acute kidney injury with dangerous hyperkalaemia",
+   "case_stem": "A 70-year-old man has passed almost no urine for two days after a course of antibiotics for pneumonia. He is drowsy and his morning bloods show a potassium of 6.9 mEq/L with a rising creatinine.",
    "exhibits": [
     {
      "type": "vital_signs",
-     "title": "Vital signs on arrival",
-     "content": "Temperature 36.8 C | Heart rate 88/min, irregular | Respiratory rate 18/min | Blood pressure 186/104 mmHg | SpO2 96% on room air | Glucose 118 mg/dL"
+     "title": "Observations",
+     "content": "Heart rate 54/min | Blood pressure 148/86 mmHg | Respiratory rate 18/min | Temperature 36.9 C | SpO2 95% on room air | Drowsy but rousable"
     },
     {
      "type": "assessment",
-     "title": "Neurological assessment, 0900",
-     "content": "Right arm and leg strength 2/5 | Facial droop on the right | Speech slurred, follows simple commands | National Institutes of Health Stroke Scale 12 | Last known well 0700"
+     "title": "Assessment",
+     "content": "Urine output 60 mL in 24 hours | Mild ankle oedema | No recent diarrhoea or vomiting | Taking ramipril and spironolactone | ECG shows tall peaked T waves"
     },
     {
-     "type": "lab_results",
-     "title": "Laboratory results",
-     "content": "INR 1.0 | Platelets 240,000/mm3 | Glucose 118 mg/dL | Creatinine 1.0 mg/dL | CT head: no haemorrhage"
-    },
-    {
-     "type": "provider_orders",
-     "title": "Orders",
-     "content": "Thrombolytic therapy per stroke protocol if eligible | Blood pressure below 185/110 mmHg before treatment | Neurological checks every 15 minutes during and after infusion | No aspirin or heparin for 24 hours | CT repeated if neurological deterioration"
+     "type": "orders",
+     "title": "Orders and results",
+     "content": "Potassium 6.9 mEq/L | Creatinine 3.8 mg/dL from a baseline of 1.1 | Urea 96 mg/dL | Bicarbonate 17 mEq/L | Hold ramipril and spironolactone | Continuous cardiac monitoring | Treat the potassium as prescribed | Urgent renal review"
     }
-   ]
+   ],
+   "situation": "aki_hyperkalaemia"
   },
   {
    "case_id": "nclex-case-048",
@@ -79,7 +75,8 @@
      "title": "Nurse's note, 2040",
      "content": "Sister states the client stopped her antidepressant last year because she felt better. Client has not slept more than two hours a night for a week and has stopped eating. Handbag and phone secured with belongings."
     }
-   ]
+   ],
+   "situation": "suicidal_ideation"
   },
   {
    "case_id": "nclex-case-049",
@@ -106,30 +103,31 @@
      "title": "Nurse's note, 1130",
      "content": "Sudden onset of pleuritic chest pain and breathlessness while walking. Saturation fell from 96% to 88% on room air. Right calf noted to be swollen and tender on examination."
     }
-   ]
+   ],
+   "situation": "pulmonary_embolism"
   }
  ],
  "items": [
   {
    "track": "nclex",
    "section": "physiological_adaptation",
-   "topic": "ischaemic_stroke",
+   "topic": "aki_hyperkalaemia",
    "difficulty": "medium",
    "item_type": "case_study",
-   "stem": "A 66-year-old man has right-sided weakness and slurred speech that began between 0700 and 0830. Which findings are the priority cues?",
+   "stem": "Which findings show that this client has a dangerous potassium level?",
    "options": [
-    "Right-sided weakness, facial droop and slurred speech with a known last well time",
-    "A glucose of 118 mg/dL",
-    "An irregular pulse at 88/min",
-    "A blood pressure of 186/104 mmHg"
+    "Tall peaked T waves on the ECG with a pulse of 54/min",
+    "Mild ankle oedema with a pressure of 148/86 mmHg",
+    "A respiratory rate of 18/min with an SpO2 of 95%",
+    "Drowsiness with a temperature of 36.9 C"
    ],
-   "explanation_correct": "The focal deficits with a clear last-known-well time are what determine whether he is inside the treatment window, which is the decisive cue. The irregular pulse suggests atrial fibrillation as the cause, and the pressure and glucose matter for eligibility but are not the cues that define the stroke.",
+   "explanation_correct": "Peaked T waves with bradycardia are the ECG warning of hyperkalaemia and the finding that needs immediate attention.",
    "explanations_wrong": [
-    "An irregular pulse points to a likely source but does not by itself establish the timing of treatment.",
-    "The blood pressure matters for eligibility, and it is not the finding that identifies the stroke.",
-    "A glucose of 118 mg/dL is normal and rules out hypoglycaemia as the cause of the deficit."
+    "Ankle oedema and a raised pressure are not the potassium signs.",
+    "The respiratory rate and saturation do not indicate hyperkalaemia.",
+    "Drowsiness is non specific, and the temperature is normal."
    ],
-   "key_point": "Focal deficit plus a known onset time drives the stroke decision.",
+   "key_point": "Hyperkalaemia warning: peaked T waves with bradycardia.",
    "case_id": "nclex-case-047",
    "cj_step": "recognize cues",
    "correct_index": 0,
@@ -141,140 +139,140 @@
   {
    "track": "nclex",
    "section": "physiological_adaptation",
-   "topic": "ischaemic_stroke",
+   "topic": "aki_hyperkalaemia",
    "difficulty": "medium",
    "item_type": "case_study",
-   "stem": "The CT shows no haemorrhage, the glucose is normal and the last known well time was 0700. What does this combination mean at 0900?",
+   "stem": "He takes ramipril and spironolactone and has passed 60 mL of urine in a day. Why is the potassium so high?",
    "options": [
-    "A seizure with postictal weakness",
-    "An ischaemic stroke within the treatment window, with blood pressure control needed before thrombolysis",
-    "Hypoglycaemia that has now resolved",
-    "A haemorrhagic stroke that needs surgical review"
+    "The injured kidney cannot excrete potassium and both medicines reduce its removal further",
+    "The antibiotics have caused potassium to shift into the cells",
+    "His low urine output has concentrated the potassium in the bladder only",
+    "The high potassium is a lab error because he has oedema"
    ],
-   "explanation_correct": "A normal CT with focal deficits and a normal glucose at two hours from onset fits an ischaemic stroke inside the thrombolysis window, and the pressure of 186/104 mmHg must come below 185/110 before treatment. A haemorrhage would show on the CT, a postictal state would not fit the timing with a normal glucose, and hypoglycaemia has been excluded.",
+   "explanation_correct": "Failing excretion plus a medicine combination that spares potassium explains a level this high in acute kidney injury.",
    "explanations_wrong": [
-    "The CT shows no blood, so a haemorrhagic stroke is not the explanation.",
-    "A postictal deficit would not present this way with a normal glucose and a clear onset.",
-    "The glucose is normal, so hypoglycaemia is not causing the deficit."
+    "A shift into cells would lower the serum level, not raise it.",
+    "Concentration in the bladder does not raise the blood level.",
+    "Oedema does not make a potassium result invalid."
    ],
-   "key_point": "Normal CT plus focal deficit inside the window equals ischaemic stroke.",
+   "key_point": "AKI plus potassium sparing drugs: excretion fails and the level climbs.",
    "case_id": "nclex-case-047",
    "cj_step": "analyze cues",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0658"
   },
   {
    "track": "nclex",
    "section": "physiological_adaptation",
-   "topic": "ischaemic_stroke",
+   "topic": "aki_hyperkalaemia",
    "difficulty": "medium",
    "item_type": "case_study",
-   "stem": "Which problem is the priority in the next hour?",
+   "stem": "His potassium is 6.9 mEq/L with peaked T waves on the monitor. Which problem comes first in his care?",
    "options": [
-    "Risk of aspiration with oral intake",
-    "Difficulty communicating with his wife",
-    "Potential loss of brain tissue from an untreated ischaemic stroke",
-    "Risk of falls from the right-sided weakness"
+    "The risk of a dangerous heart rhythm from the potassium",
+    "The ankle oedema from fluid retention",
+    "His drowsiness and reduced urine output",
+    "The need to adjust his long term blood pressure medicines"
    ],
-   "explanation_correct": "Time is brain in ischaemic stroke, so eligibility assessment and treatment come before everything else. Fall risk, communication and aspiration are managed in parallel but do not carry the same urgency.",
+   "explanation_correct": "A potassium this high threatens the heart rhythm, so it is treated before the oedema and the long term medicine review.",
    "explanations_wrong": [
-    "Fall precautions are taken at once, and they do not delay reperfusion treatment.",
-    "Communication support matters and does not change the outcome the way time to treatment does.",
-    "Aspiration precautions are started immediately and are not the priority over reperfusion."
+    "Oedema is important but not immediately life threatening.",
+    "Reduced output is part of the same picture but the rhythm risk comes first.",
+    "Long term medicine changes can wait until he is stable."
    ],
-   "key_point": "In stroke, minutes of brain tissue are the priority.",
+   "key_point": "Hyperkalaemia priority: protect the heart rhythm first.",
    "case_id": "nclex-case-047",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0659"
   },
   {
    "track": "nclex",
    "section": "physiological_adaptation",
-   "topic": "ischaemic_stroke",
+   "topic": "aki_hyperkalaemia",
    "difficulty": "medium",
    "item_type": "case_study",
-   "stem": "Which set of actions is correct before the thrombolytic is started?",
+   "stem": "Which plan is correct for the next hour?",
    "options": [
-    "Start the infusion without treating the blood pressure",
-    "Give aspirin immediately to prevent further clot formation",
-    "Lower the blood pressure to below 185/110 as ordered, confirm no bleeding risk and complete the eligibility checklist",
-    "Wait for the family to arrive before starting treatment"
+    "Attach the cardiac monitor, give the prescribed treatments that protect the heart and lower the potassium, and recheck the level",
+    "Restrict all fluids and recheck the potassium in the morning",
+    "Give a potassium binder alone and repeat the bloods tomorrow",
+    "Encourage a high potassium diet to keep his levels steady"
    ],
-   "explanation_correct": "Blood pressure must be controlled to the protocol threshold, bleeding risk confirmed and the eligibility checklist completed before thrombolysis, because each of these prevents a catastrophic haemorrhage. Aspirin is withheld for 24 hours after thrombolysis, starting with a pressure of 186/104 mmHg is unsafe, and waiting for family wastes the window.",
+   "explanation_correct": "Monitoring plus the prescribed measures that stabilise the myocardium and shift or remove potassium, with a repeat level, is the correct plan.",
    "explanations_wrong": [
-    "Aspirin is withheld for 24 hours after a thrombolytic because of the bleeding risk.",
-    "Starting thrombolysis with a pressure above the threshold raises the risk of intracranial haemorrhage.",
-    "Waiting for the family to arrive uses up the treatment window and is not required for emergency treatment."
+    "Waiting until morning leaves a dangerous level untreated.",
+    "A binder alone is too slow for a level this high.",
+    "A high potassium diet would make it worse."
    ],
-   "key_point": "Before thrombolysis: pressure below threshold, no bleeding risk, checklist.",
+   "key_point": "Hyperkalaemia plan: monitor, treat as prescribed, recheck the level.",
    "case_id": "nclex-case-047",
    "cj_step": "generate solutions",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0660"
   },
   {
    "track": "nclex",
    "section": "physiological_adaptation",
-   "topic": "ischaemic_stroke",
+   "topic": "aki_hyperkalaemia",
    "difficulty": "medium",
    "item_type": "case_study",
-   "stem": "Thirty minutes into the infusion the client becomes more drowsy and the right arm strength falls from 2/5 to 0/5. Which action does the nurse take first?",
+   "stem": "The monitor now shows a widened QRS and his pulse is 44/min. What should the nurse do first?",
    "options": [
-    "Continuing the infusion and documenting the change",
-    "Reassuring the wife that fluctuation is expected",
-    "Giving the next scheduled antihypertensive",
-    "Stopping the infusion and calling the provider immediately"
+    "Give the prescribed treatment that stabilises the heart muscle and call for urgent help",
+    "Give the oral potassium binder and recheck in an hour",
+    "Start chest compressions because the pulse is slow",
+    "Record the rhythm and repeat the ECG in fifteen minutes"
    ],
-   "explanation_correct": "Deterioration during thrombolysis may mean an intracranial haemorrhage, so the infusion stops at once and the provider is called for urgent imaging. Continuing the drug, treating the pressure, or reassuring the family delays the scan that could save his life.",
+   "explanation_correct": "A widening QRS with bradycardia is the step before a dangerous arrhythmia, so the myocardial stabilising treatment is given and help called at once.",
    "explanations_wrong": [
-    "Continuing the infusion during a neurological deterioration risks extending a haemorrhage.",
-    "An antihypertensive does not address a possible bleed and delays the urgent CT.",
-    "Deterioration during thrombolysis is not an expected fluctuation and needs immediate action."
+    "A binder acts too slowly for an ECG that is already changing.",
+    "There is a pulse, so compressions are not the action here.",
+    "Waiting to repeat the ECG risks cardiac arrest."
    ],
-   "key_point": "Deterioration on thrombolysis: stop, call, image.",
+   "key_point": "Widening QRS with bradycardia: stabilise the myocardium and escalate now.",
    "case_id": "nclex-case-047",
    "cj_step": "take action",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0661"
   },
   {
    "track": "nclex",
    "section": "physiological_adaptation",
-   "topic": "ischaemic_stroke",
+   "topic": "aki_hyperkalaemia",
    "difficulty": "hard",
    "item_type": "case_study",
-   "stem": "The repeat CT shows no haemorrhage and the deficit improves to 3/5 in the right arm. The blood pressure is 158/88 mmHg. Which evaluation is correct?",
+   "stem": "Two hours later the potassium is 5.4 mEq/L, the QRS is narrow and his pulse is 72/min. Which evaluation is correct?",
    "options": [
-    "The blood pressure of 158/88 mmHg needs urgent reduction to normal",
-    "The deficit is improving without haemorrhage, so monitoring continues with pressure control and stroke precautions",
-    "The improvement means the stroke is over and monitoring can stop",
-    "Aspirin can be started immediately"
+    "The immediate danger is easing, but the potassium needs continued monitoring because it can rise again",
+    "He is cured and the monitoring can stop",
+    "The treatment failed because the potassium is still above normal",
+    "The narrow QRS means the kidney has recovered"
    ],
-   "explanation_correct": "Improvement without haemorrhage is the hoped-for outcome, and care continues with frequent neurological checks, pressure within the ordered range and aspiration and fall precautions. Stopping monitoring misses deterioration, dropping the pressure to normal can reduce perfusion to the injured brain, and aspirin waits for the protocol interval.",
+   "explanation_correct": "A falling potassium with a normal QRS shows the acute danger is easing, while the underlying injury still needs watching.",
    "explanations_wrong": [
-    "Stopping neurological monitoring after thrombolysis misses the deterioration that can still occur.",
-    "Lowering the pressure aggressively after stroke can reduce perfusion to the ischaemic brain.",
-    "Aspirin is held for 24 hours after thrombolysis to avoid adding to the bleeding risk."
+    "The level can rebound, so monitoring continues.",
+    "A potassium of 5.4 is improved but still needs treatment.",
+    "A narrow QRS shows the heart is safer, not that the kidney has recovered."
    ],
-   "key_point": "Improvement after thrombolysis: keep monitoring, keep pressure in range.",
+   "key_point": "Improving hyperkalaemia: watch for rebound even when the ECG normalises.",
    "case_id": "nclex-case-047",
    "cj_step": "evaluate outcomes",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0662"
   },

@@ -1,0 +1,829 @@
+{
+ "batch_id": "batch-97",
+ "generated_at": "2026-12-07T17:06:49+02:00",
+ "title": "NurseBank batch 97",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "health_promotion": 1,
+   "management_of_care": 3,
+   "pharm": 5,
+   "physiological_adaptation": 10,
+   "psychosocial": 2,
+   "risk_potential": 4,
+   "safety_infection_control": 2
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 27
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-064",
+   "situation": "anaphylaxis_bee_sting",
+   "title": "Anaphylaxis after a bee sting",
+   "case_stem": "A 34-year-old woman was stung by a bee in the garden 15 minutes ago. She now has swelling of the lips, a hoarse voice and widespread hives, and she says her throat feels tight.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Heart rate 128/min | Blood pressure 88/52 mmHg | Respiratory rate 28/min | SpO2 89% on room air | Temperature 36.9 C | Wheeze heard across both lungs"
+    },
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Swelling of the lips and tongue | Hoarse voice and a feeling of throat tightness | Widespread raised hives over the chest and arms | Restless and frightened | No known allergies recorded | Carries no adrenaline auto injector"
+    },
+    {
+     "type": "orders",
+     "title": "Orders and results",
+     "content": "Adrenaline by intramuscular injection as prescribed | High flow oxygen | Intravenous fluids as prescribed | Antihistamine and steroid as prescribed | Continuous monitoring | Prepare for airway support"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which findings show that this is anaphylaxis rather than a local reaction?",
+   "options": [
+    "Swelling of the lips and tongue with a hoarse voice and a falling blood pressure",
+    "Widespread raised hives over the chest and arms",
+    "A heart rate of 128/min with a temperature of 36.9 C",
+    "Restlessness and fear after the sting"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Airway swelling with a falling pressure and wheeze after a sting is anaphylaxis, which is far beyond a local skin reaction.",
+   "explanations_wrong": [
+    "Hives alone can occur in a local reaction and do not show the severity.",
+    "A fast pulse with a normal temperature is supportive but not the defining sign.",
+    "Fear is understandable but does not distinguish the two."
+   ],
+   "key_point": "Anaphylaxis: airway swelling plus a falling pressure after exposure.",
+   "case_id": "nclex-case-064",
+   "cj_step": "recognize cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1599"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which explanation fits the falling blood pressure and the wheeze?",
+   "options": [
+    "A widespread immune reaction has dilated the blood vessels and narrowed the airways",
+    "The sting has caused a local infection that is now spreading",
+    "She is hyperventilating because she is frightened of bees",
+    "Her blood pressure fell because she has been lying in the garden"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Anaphylaxis releases mediators that widen vessels throughout the body and constrict the airways, which explains both findings together.",
+   "explanations_wrong": [
+    "Infection would take hours or days and would bring a fever.",
+    "Hyperventilation does not cause lip and tongue swelling.",
+    "Lying down does not produce this combination of findings."
+   ],
+   "key_point": "Anaphylaxis: generalised vasodilation plus bronchoconstriction.",
+   "case_id": "nclex-case-064",
+   "cj_step": "analyze cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1600"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem should the nurse treat as the highest priority?",
+   "options": [
+    "The swelling that is narrowing her airway",
+    "The itch of the hives on her arms",
+    "Her fear of being stung again",
+    "The need to find out which insect caused it"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Airway swelling in anaphylaxis can close the airway within minutes, so it comes before skin comfort and later investigation.",
+   "explanations_wrong": [
+    "Hives are uncomfortable but do not threaten her life.",
+    "Fear is real but is not the immediate threat.",
+    "Identifying the insect matters for prevention after she is stable."
+   ],
+   "key_point": "Anaphylaxis priority: the airway.",
+   "case_id": "nclex-case-064",
+   "cj_step": "prioritize hypotheses",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1601"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which set of actions should the nurse plan for right now?",
+   "options": [
+    "Give the prescribed adrenaline, start oxygen, lie her flat with the legs raised and call for help",
+    "Give the antihistamine first and see whether the swelling settles",
+    "Sit her upright and give the steroid, then reassess in fifteen minutes",
+    "Take a full allergy history before any treatment is given"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Adrenaline is the treatment that reverses anaphylaxis, with oxygen, positioning to support the pressure and immediate help.",
+   "explanations_wrong": [
+    "An antihistamine does not reverse airway swelling or low pressure.",
+    "A steroid acts slowly and is not the first drug here.",
+    "A history can be taken once treatment has started."
+   ],
+   "key_point": "Anaphylaxis: adrenaline first, oxygen, lie flat with legs raised, call for help.",
+   "case_id": "nclex-case-064",
+   "cj_step": "generate solutions",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1602"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "After the first dose her voice is quieter and the wheeze is louder, with an SpO2 of 86%. What should the nurse do first?",
+   "options": [
+    "Call for urgent airway help and prepare for a repeat dose as prescribed",
+    "Give the antihistamine and reassess in ten minutes",
+    "Sit her fully upright and encourage slow breathing",
+    "Document the response and continue to monitor"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A quieter voice with a louder wheeze and falling saturation means the airway is worsening, so help is called and repeat treatment prepared.",
+   "explanations_wrong": [
+    "An antihistamine will not open a closing airway.",
+    "Sitting upright can worsen the low blood pressure in anaphylaxis.",
+    "Documenting without escalation risks losing the airway."
+   ],
+   "key_point": "Worsening airway in anaphylaxis: call for help, prepare repeat adrenaline.",
+   "case_id": "nclex-case-064",
+   "cj_step": "take action",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1603"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "anaphylaxis_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Two hours later her lips are normal, the wheeze has gone and her pressure is 118/72 mmHg. Which evaluation is correct?",
+   "options": [
+    "The reaction is controlled, but she needs observation because symptoms can return",
+    "She is fully recovered and can go home without advice",
+    "The reaction has failed to respond and more adrenaline is needed now",
+    "She needs no further teaching because the sting was accidental"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Settled airway and pressure show the reaction is controlled, and a second wave can occur, so observation and discharge advice both matter.",
+   "explanations_wrong": [
+    "Discharge needs advice about avoidance and an auto injector.",
+    "Her findings show a good response rather than failure.",
+    "Teaching about future risk is exactly what she needs."
+   ],
+   "key_point": "Anaphylaxis can recur after settling: observe and teach prevention.",
+   "case_id": "nclex-case-064",
+   "cj_step": "evaluate outcomes",
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1604"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "acuity_and_escalation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is caring for five clients and one of them has become suddenly short of breath. What should the nurse do first?",
+   "options": [
+    "Assess the breathless client and call for help if the findings are abnormal",
+    "Finish the medicine round for the other four clients first",
+    "Ask the assistant to assess the breathless client",
+    "Document the observation and continue with the planned care"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A sudden change in breathing takes priority over routine tasks, and help is called when the assessment shows a problem.",
+   "explanations_wrong": [
+    "Finishing the round delays care for the client who is deteriorating.",
+    "Assessment is not delegated to an assistant.",
+    "Documenting without acting leaves the client unassessed."
+   ],
+   "key_point": "Sudden breathlessness outranks the routine round: assess and escalate.",
+   "id": "nclex-1605"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "discharge_against_advice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client wants to leave hospital before his treatment is finished. Which action is correct?",
+   "options": [
+    "Explain the risks, make sure he understands them and follow the policy for leaving against advice",
+    "Lock the ward doors so he cannot leave",
+    "Tell him he will be arrested if he goes",
+    "Refuse to give him his belongings until he agrees to stay"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A client with capacity may leave, and the nurse's role is to explain the risk clearly, document it and follow policy.",
+   "explanations_wrong": [
+    "A client with capacity cannot be locked in.",
+    "Leaving hospital is not a criminal matter.",
+    "Withholding belongings is not lawful or ethical."
+   ],
+   "key_point": "Leaving against advice: explain the risk, document, follow policy.",
+   "id": "nclex-1606"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_mixing_order",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client needs a dose of rapid acting insulin and a dose of intermediate acting insulin in one syringe. Which action is correct?",
+   "options": [
+    "Draw up the rapid acting insulin first, then the intermediate acting one",
+    "Draw up the intermediate acting insulin first, then the rapid one",
+    "Draw them into two separate syringes and combine them in one",
+    "Shake the intermediate acting vial hard before drawing it up"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The clear rapid acting insulin is drawn up first so the cloudy longer acting insulin does not contaminate it in the vial.",
+   "explanations_wrong": [
+    "Drawing the cloudy insulin first risks transferring it into the clear vial.",
+    "Two syringes cannot be combined into one.",
+    "Cloudy insulin is rolled, not shaken, because shaking creates bubbles."
+   ],
+   "key_point": "Mixed insulin: clear first, then cloudy; roll, never shake.",
+   "id": "nclex-1607"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "morphine_bowel_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has been on regular morphine for three days and has not opened his bowels. What should the nurse do?",
+   "options": [
+    "Ask about his usual pattern and give the prescribed bowel care while encouraging fluids and movement",
+    "Withhold the morphine until he opens his bowels",
+    "Give a strong laxative without an order",
+    "Tell him constipation is not related to his medicine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Opioids slow the bowel, so constipation is expected and is managed with prescribed bowel care, fluids and activity rather than stopping analgesia.",
+   "explanations_wrong": [
+    "Withholding analgesia leaves his pain untreated.",
+    "Laxatives are given as prescribed.",
+    "Constipation is a well known effect of opioids."
+   ],
+   "key_point": "On opioids: expect constipation and manage it with prescribed bowel care.",
+   "id": "nclex-1608"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "heparin_antidote",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on a heparin infusion has a major bleed and the prescriber orders the reversal agent. The nurse expects to give:",
+   "options": [
+    "Protamine sulfate",
+    "Vitamin K",
+    "Flumazenil",
+    "Acetylcysteine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Protamine sulfate binds heparin and reverses its effect in a major bleed.",
+   "explanations_wrong": [
+    "Vitamin K reverses warfarin, not heparin.",
+    "Flumazenil reverses benzodiazepines.",
+    "Acetylcysteine is used after paracetamol overdose."
+   ],
+   "key_point": "Heparin reversal: protamine sulfate.",
+   "id": "nclex-1609"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "elderly_medication_review",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older client is taking nine medicines and reports dizziness on standing. Which action is most useful?",
+   "options": [
+    "Ask for a review of the medicines and check his blood pressure lying and standing",
+    "Tell him dizziness is a normal part of ageing",
+    "Add another medicine to treat the dizziness",
+    "Advise him to stay in bed until it settles"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Multiple medicines with postural dizziness call for a review and lying and standing pressures to find the cause rather than adding another drug.",
+   "explanations_wrong": [
+    "Dizziness on standing is not simply ageing and can lead to falls.",
+    "Adding a medicine without finding the cause adds risk.",
+    "Bed rest causes its own harm and hides the problem."
+   ],
+   "key_point": "Dizzy on standing with many medicines: review and check postural pressures.",
+   "id": "nclex-1610"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "oxygen_cylinder_ward",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on the ward is using an oxygen cylinder while waiting for a bed on another unit. Which action matters most?",
+   "options": [
+    "Secure the cylinder upright and keep it away from heat and flames",
+    "Lay the cylinder flat on the floor beside the bed",
+    "Store the spare cylinder in a locked cupboard with cleaning fluids",
+    "Leave the cylinder unsecured so it can be moved quickly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A cylinder is secured upright and kept away from heat, because a falling or heated cylinder is dangerous.",
+   "explanations_wrong": [
+    "A cylinder lying loose on the floor can fall and injure someone.",
+    "Cleaning fluids are flammable and are not stored with oxygen.",
+    "An unsecured cylinder is a hazard, not a convenience."
+   ],
+   "key_point": "Oxygen cylinders: upright, secured, away from heat and flames.",
+   "id": "nclex-1611"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypoxia_early_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding is the earliest sign that a client is becoming hypoxic?",
+   "options": [
+    "Restlessness and confusion",
+    "A blue tinge to the lips",
+    "A falling respiratory rate",
+    "A slow bounding pulse"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Restlessness and confusion appear early as the brain responds to falling oxygen, before visible cyanosis.",
+   "explanations_wrong": [
+    "Cyanosis is a late sign and is hard to see in darker skin.",
+    "A falling respiratory rate is a late and dangerous change.",
+    "A slow bounding pulse is not the early picture."
+   ],
+   "key_point": "Early hypoxia: restlessness and confusion, not cyanosis.",
+   "id": "nclex-1612"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "dvt_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is on bed rest after major surgery. Which action best lowers his risk of a deep vein thrombosis?",
+   "options": [
+    "Give the prescribed anticoagulant and encourage ankle exercises and early mobilisation",
+    "Massage his calves firmly twice a day",
+    "Keep his legs crossed to stay warm",
+    "Apply tight bandages to both legs without an order"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Anticoagulation as prescribed plus movement of the legs and early walking is what reduces clot formation after surgery.",
+   "explanations_wrong": [
+    "Firm calf massage can dislodge a clot.",
+    "Crossing the legs slows venous return.",
+    "Bandages without an order can reduce circulation."
+   ],
+   "key_point": "DVT prevention: prescribed anticoagulant, ankle exercises, early walking.",
+   "id": "nclex-1613"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "urinary_catheter_removal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with an indwelling catheter no longer needs it. Which action lowers his risk of infection?",
+   "options": [
+    "Remove it as soon as it is no longer needed and monitor his voiding afterwards",
+    "Keep it in until discharge so his skin stays dry",
+    "Irrigate the catheter daily with an antiseptic",
+    "Change the bag every day and leave the catheter in place"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The single most effective step is to remove a catheter that is no longer needed, then check that he can pass urine.",
+   "explanations_wrong": [
+    "Leaving it in place for convenience adds infection risk.",
+    "Routine antiseptic irrigation is not recommended.",
+    "Daily bag changes do not remove the risk of an indwelling catheter."
+   ],
+   "key_point": "Catheter care: remove it as soon as it is not needed.",
+   "id": "nclex-1614"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "surgical_scrub_prep",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is being prepared for theatre. Which action follows safe practice?",
+   "options": [
+    "Ask him to shower with the prescribed solution and remove his jewellery and nail polish",
+    "Shave the operation site with a razor the night before",
+    "Let him keep his wedding ring on during the operation",
+    "Apply make up so he feels better about the operation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A prescribed pre-operative wash with jewellery and nail polish removed is the safe preparation, since polish and jewellery hide circulation and carry infection risk.",
+   "explanations_wrong": [
+    "Shaving with a razor causes small cuts that raise infection risk; clipping is used.",
+    "Rings are removed because of swelling and diathermy risk.",
+    "Make up hides the colour changes used to assess circulation."
+   ],
+   "key_point": "Theatre prep: prescribed wash, no jewellery, no nail polish.",
+   "id": "nclex-1615"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_side_effects",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client is starting regular morphine for cancer pain. Which effects should the nurse teach him to expect and report? Select all that apply.",
+   "options": [
+    "Constipation is likely and bowel care will be needed",
+    "Drowsiness often settles after a few days",
+    "Nausea can occur at the start and can be treated",
+    "Report any new severe headache or confusion",
+    "The dose can be increased whenever he feels like it",
+    "Alcohol will help the medicine work better"
+   ],
+   "explanation_correct": "Constipation, early drowsiness and nausea are expected, and a new severe headache or confusion needs reporting.",
+   "explanations_wrong": [
+    "Dose changes are made by the prescriber.",
+    "Alcohol adds sedation and is not advised with opioids."
+   ],
+   "key_point": "Opioids: expect constipation, early drowsiness and nausea; report confusion.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1616"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hyperglycaemia_signs",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client with type 2 diabetes has a glucose of 340 mg/dL. Which findings fit hyperglycaemia? Select all that apply.",
+   "options": [
+    "Passing large volumes of urine",
+    "Feeling very thirsty",
+    "Blurred vision",
+    "Feeling tired and drowsy",
+    "Cold clammy skin and shakiness",
+    "A sudden intense hunger"
+   ],
+   "explanation_correct": "Large urine volumes, thirst, blurred vision and tiredness are the classic signs of a high glucose.",
+   "explanations_wrong": [
+    "Cold clammy skin and shakiness fit hypoglycaemia.",
+    "Sudden hunger fits a low glucose."
+   ],
+   "key_point": "Hyperglycaemia: polyuria, thirst, blurred vision, tiredness.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1617"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "documentation_rules",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A nurse is documenting care at the end of a shift. Which practices are correct? Select all that apply.",
+   "options": [
+    "Record the care given and the client's response",
+    "Record the time of each entry and sign it",
+    "Record facts rather than opinions about the client",
+    "Correct an error with a single line, the correction and the initials",
+    "Leave gaps and fill them in the next day from memory",
+    "Write that a colleague was careless in the notes"
+   ],
+   "explanation_correct": "Documentation records care and response, timed and signed, factual, with errors corrected properly.",
+   "explanations_wrong": [
+    "Filling gaps later from memory makes the record unreliable.",
+    "Opinions about colleagues do not belong in the record."
+   ],
+   "key_point": "Chart care and response, factual, timed, signed, correct errors properly.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1618"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "dietary_fibre_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client with constipation asks about diet. Which advice is sound? Select all that apply.",
+   "options": [
+    "Increase fibre gradually with fruit, vegetables and whole grains",
+    "Drink more fluid as the fibre increases",
+    "Keep moving with regular walking",
+    "Go to the toilet when the urge comes rather than holding on",
+    "Take a stimulant laxative every day forever",
+    "Cut out all fluids in the evening"
+   ],
+   "explanation_correct": "Fibre with fluid, activity and responding to the urge are the diet and habit measures that help constipation.",
+   "explanations_wrong": [
+    "Long term daily stimulant laxatives are not first line advice.",
+    "Reducing fluids makes stool harder."
+   ],
+   "key_point": "Constipation: fibre plus fluid, walking, and answer the urge.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1619"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "grief_children",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Parents ask how to help their six-year-old after the death of his grandmother. Which advice is sound? Select all that apply.",
+   "options": [
+    "Use clear words such as died rather than vague phrases",
+    "Reassure him that he did not cause the death",
+    "Answer his questions simply and repeat them when he asks again",
+    "Keep his usual routines as much as possible",
+    "Tell him the details of the funeral are secret",
+    "Say she has gone to sleep so he is not upset"
+   ],
+   "explanation_correct": "Clear language, reassurance that he is not to blame, simple repeated answers and steady routines help a young child grieve.",
+   "explanations_wrong": [
+    "Secrets about the funeral leave a child confused and excluded.",
+    "Saying she has gone to sleep can make him afraid of sleep."
+   ],
+   "key_point": "Children and grief: clear words, no blame, simple answers, routines.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1620"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "insulin_onset_peak",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client is given a rapid acting insulin at mealtime. The nurse watches most closely for hypoglycaemia:",
+   "options": [
+    "Within the hours that this insulin acts most strongly",
+    "Only at bedtime",
+    "Two days later",
+    "Only when he skips his evening walk"
+   ],
+   "explanation_correct": "Hypoglycaemia risk follows the time when the insulin is working hardest, which for a rapid acting insulin is within a few hours of the dose.",
+   "explanations_wrong": [
+    "Bedtime is not when this insulin peaks.",
+    "A rapid acting insulin does not act days later.",
+    "Missing a walk raises glucose rather than being the main risk moment."
+   ],
+   "key_point": "Watch for hypoglycaemia when the insulin is at its strongest.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1621"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "fall_risk_tool",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client scores high on the falls risk assessment. The most useful first action is to:",
+   "options": [
+    "Put the agreed falls precautions in place and review them each shift",
+    "Record the score and take no action until he falls",
+    "Restrict him to bed for the rest of the admission",
+    "Ask the family to stay with him at all times"
+   ],
+   "explanation_correct": "A high score is only useful if it changes care, so the precautions go in place and are reviewed.",
+   "explanations_wrong": [
+    "Recording without acting leaves the risk unmanaged.",
+    "Bed rest causes weakness and other harms.",
+    "Family presence can help but is not a substitute for the care plan."
+   ],
+   "key_point": "High falls score: apply the precautions and review them each shift.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1622"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "anticoagulant_teaching_highlights",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A client is starting apixaban. Observations: He checks with the pharmacist before taking ibuprofen. He keeps a list of his medicines in his wallet. He stops the apixaban when his leg feels better. He uses a soft toothbrush. He takes a double dose when he forgets one. He plays rugby at weekends. Which observations show correct understanding? Select all that apply.",
+   "options": [
+    "He checks with the pharmacist before taking ibuprofen",
+    "He keeps a list of his medicines in his wallet",
+    "He uses a soft toothbrush",
+    "He stops the apixaban when his leg feels better",
+    "He takes a double dose when he forgets one",
+    "He plays rugby at weekends"
+   ],
+   "explanation_correct": "Checking before taking an anti-inflammatory, carrying a medicine list and using a soft toothbrush are all safe habits on an anticoagulant.",
+   "explanations_wrong": [
+    "Stopping the drug on his own removes the protection it was prescribed for.",
+    "A double dose after a missed one is unsafe.",
+    "Contact sport carries a high bleeding risk on an anticoagulant."
+   ],
+   "key_point": "On an anticoagulant: check interactions, carry a list, soft toothbrush, no contact sport.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1623"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "delirium_nursing_highlights",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A nurse is caring for a client with delirium. Observations: The nurse keeps the room quiet and lit in the day. The nurse explains each step before doing it. The nurse asks the family to bring in familiar objects. The nurse moves him to a new room every night. The nurse argues with him about his beliefs. The nurse keeps him in bed with the curtains closed. Which observations are correct practice? Select all that apply.",
+   "options": [
+    "The nurse keeps the room quiet and lit in the day",
+    "The nurse explains each step before doing it",
+    "The nurse asks the family to bring in familiar objects",
+    "The nurse moves him to a new room every night",
+    "The nurse argues with him about his beliefs",
+    "The nurse keeps him in bed with the curtains closed"
+   ],
+   "explanation_correct": "Quiet daytime lighting, explaining each step and familiar objects all reduce disorientation in delirium.",
+   "explanations_wrong": [
+    "Frequent room changes add to disorientation.",
+    "Arguing with a deluded belief increases distress.",
+    "Curtains closed in the day removes the cues that help orientation."
+   ],
+   "key_point": "Delirium care: steady light, explain steps, familiar objects, no arguing.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1624"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "vte_findings_matrix",
+   "difficulty": "hard",
+   "item_type": "matrix",
+   "stem": "A client is day two after a total hip replacement. Decide how each finding should be handled.",
+   "options": [
+    "Sudden breathlessness with a pleuritic chest pain",
+    "Calf tenderness with new swelling on the operated side",
+    "Mild pain at the operation site that settles with analgesia"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Sudden breathlessness with pleuritic pain and a newly swollen tender calf both suggest a clot and are reported at once, while wound pain that responds to analgesia is expected.",
+   "explanations_wrong": [
+    "A newly tender swollen calf suggests a clot and is reported.",
+    "Wound pain that settles with analgesia is expected after surgery.",
+    "The breathlessness with pleuritic pain is the finding that cannot wait."
+   ],
+   "key_point": "After hip replacement: breathlessness or a swollen tender calf means report at once.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Report at once",
+     "Expected and keep monitoring"
+    ],
+    "rows": [
+     {
+      "text": "Sudden breathlessness with a pleuritic chest pain",
+      "correct_column": "Report at once"
+     },
+     {
+      "text": "Calf tenderness with new swelling on the operated side",
+      "correct_column": "Report at once"
+     },
+     {
+      "text": "Mild pain at the operation site that settles with analgesia",
+      "correct_column": "Expected and keep monitoring"
+     }
+    ]
+   },
+   "id": "nclex-1625"
+  }
+ ]
+}
