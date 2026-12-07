@@ -1200,10 +1200,13 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
   return (
     <>
       {chooser}
+      {/* The section name was repeated here and in the chooser directly above it, and the item type
+          was the raw field value ("mcq", "sata"), which reads as a database dump. The row now says
+          where you are in the set, how hard the item is, and what kind of item it is, in words. */}
       <div className="qhead">
         <div>
-          <span className="tag teal">{meta.name}</span>
-          <span className="note" style={{ marginLeft: 10 }}>{i + 1} of {set.length} · {q.itemType.replace(/_/g, ' ')} · {q.difficulty}</span>
+          <span className="qhead-n">Question {i + 1} of {set.length}</span>
+          <span className="tag level">{q.difficulty}</span>
         </div>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
       </div>

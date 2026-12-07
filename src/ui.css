@@ -555,3 +555,14 @@
   word-break: break-word;
 }
 .credit-link:hover { color: var(--c-accent-bright); }
+
+/* --------------------------------------------------------------- question head
+   One row: where you are, how hard it is, what kind it is. It used to repeat the
+   section name that the chooser above it already shows. */
+.qhead-n {
+  font: 650 var(--fs-small)/var(--lh-snug) var(--ff-body);
+  color: var(--c-ink-1);
+  margin-right: var(--sp-2);
+}
+.qhead .tag.level { text-transform: capitalize; }
+.qhead-type { margin-left: var(--sp-2); }
