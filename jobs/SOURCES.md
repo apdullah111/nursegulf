@@ -143,3 +143,9 @@ Elevatus career portal (careers.fakeeh.care) is client-rendered, but its backend
   GET https://dammam-core-api.elevatus.io/api/v1/jobs?category_uuid=&limit=100&page=0
   header Accept-Company: ff7c9da9-52bf-44dc-acb8-7034612863c9   (the portal's company id, not the account uuid)
 No login, no cookie, no browser needed. 94 requisitions, 13 nursing. Each row carries title, description HTML, requirements, posted_at, end_schedule_date, location.name.en, career_level, years_of_experience and salary (0/0 for every nursing row tonight, so salary stays null). Posting URLs are public per-tenant Elevatus pages (eblrxdmxa/joenjs/7hlr5v74r5/dsfhjeddah/dsfhmadinah.elevatus.io/jobs/<slug>-<id>), verified to render server-side.
+
+## Gulf browser recon results 2026-12-07 night (second pass)
+- Fakeeh Care: WORKING, shipped. See the Elevatus section above. 13 nursing requisitions.
+- Dr Sulaiman Al Habib UAE portal (careers.drsulaimanalhabib.ae): the host presents a TLS certificate that is not valid for it; the browser refuses to load the page. Blocked at the network layer, not by a bot wall. The Saudi Habib group site (hmg.com) answers with a WAF "Request Rejected" page instead.
+- Saudi German: career.saudigermanhealth.com is only a brochure site; its "Search Jobs" link points at aa303.taleo.net/careersection/sgh_external/jobsearch.ftl, and that host has no DNS record. The careers route is dead, not merely blocked.
+- Hamad Medical Corporation (hamad.qa): no response to a plain fetch; not yet tried in the browser.
