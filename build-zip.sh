@@ -7,6 +7,8 @@ npm run build:site
 cd dist
 rm -f /downloads/nursegulf-build.zip
 # data feeds belong to the deploy side, never to this zip: they are refreshed there every few hours
-zip -qr /downloads/nursegulf-build.zip . -x 'jobs/*' -x 'scholarships/*' -x 'courses/*' -x 'events/*' -x 'diplomas/*'
+# the feeds themselves belong to the deploy side, but the prerendered index.html beside them does
+# not: excluding the whole directory shipped /jobs/ with no page, which is how it came to serve JSON
+zip -qr /downloads/nursegulf-build.zip . -x 'jobs/*.json' -x 'scholarships/*.json' -x 'courses/*.json' -x 'events/*.json' -x 'diplomas/*.json'
 echo "wrote /downloads/nursegulf-build.zip"
 unzip -l /downloads/nursegulf-build.zip | tail -2

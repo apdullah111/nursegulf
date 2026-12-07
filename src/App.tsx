@@ -317,6 +317,30 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
   return <button className="signin-link" onClick={open}>Sign in</button>;
 }
 
+/* One route throwing must never take the header and the rest of the site with it. Without a
+   boundary, React unmounts the whole tree and leaves the flat page background, which is exactly
+   what a visitor reads as "the site is broken" with no way out. */
+class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
+  state = { error: null as any };
+  static getDerivedStateFromError(error: any) { return { error }; }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="card pad" role="alert">
+          <h3>This page could not load</h3>
+          <p className="sub">The rest of the site is fine. Reload the page, or pick another section from the menu.</p>
+          <button className="btn p" onClick={() => location.reload()}>Reload the page</button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+/* A boundary catches what its children throw, never what it throws itself: the route has to be a
+   component below the boundary, not a call the boundary makes in its own render. */
+const RouteBody = ({ render }: { render: () => any }) => render();
+
 export function App() {
   // the landing's counts are written into the HTML at build time: the first paint has them
   const [bank, setBank] = useState<Bank | null>(() => readInlineSummary());
@@ -682,7 +706,7 @@ export function App() {
             <SignInEntry />
           </div>
         </header>
-        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}>{body()}</Suspense>
+        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
           <p className="asset-credit">3D anatomy models: <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noreferrer">Human Reference Atlas</a>, CC BY 4.0</p>
         </main>
         <nav className="tabbar" aria-label="Main" ref={tabRef}>
