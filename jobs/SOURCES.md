@@ -137,3 +137,9 @@ All six named Gulf sources are client-rendered or blocked to a plain fetch tonig
 - SSMC (www.ssmc.ae/en/careers): page renders a title but no posting links; robots.txt 403s from this network. Needs a browser lease.
 - Hamad Medical Corporation (www.hamad.qa careers): nothing returned.
 - Aster UAE, KAAUH: postings exist only on Oracle hosts, which are WAF-blocked for candidates; no branded route found earlier.
+
+## Fakeeh Care (SA) wired 2026-12-07 night
+Elevatus career portal (careers.fakeeh.care) is client-rendered, but its backend answers directly:
+  GET https://dammam-core-api.elevatus.io/api/v1/jobs?category_uuid=&limit=100&page=0
+  header Accept-Company: ff7c9da9-52bf-44dc-acb8-7034612863c9   (the portal's company id, not the account uuid)
+No login, no cookie, no browser needed. 94 requisitions, 13 nursing. Each row carries title, description HTML, requirements, posted_at, end_schedule_date, location.name.en, career_level, years_of_experience and salary (0/0 for every nursing row tonight, so salary stays null). Posting URLs are public per-tenant Elevatus pages (eblrxdmxa/joenjs/7hlr5v74r5/dsfhjeddah/dsfhmadinah.elevatus.io/jobs/<slug>-<id>), verified to render server-side.

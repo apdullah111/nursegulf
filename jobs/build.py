@@ -345,6 +345,49 @@ def italy(limit=5000):
         page+=1
     return out
 
+# ---------------- Fakeeh Care (Saudi Arabia) - Elevatus career portal ----------------
+FAKEEH_COMPANY='ff7c9da9-52bf-44dc-acb8-7034612863c9'
+def fakeeh(limit=500):
+    out=[]
+    for page in range(0,10):
+        u=f'https://dammam-core-api.elevatus.io/api/v1/jobs?category_uuid=&limit=100&page={page}'
+        req=urllib.request.Request(u,headers={'Accept-Company':FAKEEH_COMPANY,'Accept':'application/json',
+            'Origin':'https://careers.fakeeh.care','Referer':'https://careers.fakeeh.care/','User-Agent':UA['User-Agent']})
+        try: d=json.loads(urllib.request.urlopen(req,timeout=30).read())
+        except Exception as e:
+            print('fakeeh fail',page,e,file=sys.stderr); break
+        js=((d.get('results') or {}).get('jobs')) or []
+        if not js: break
+        for j in js:
+            title=(j.get('title') or '').strip()
+            if not NURSE.search(title): continue
+            loc=(j.get('location') or {})
+            lname=((loc.get('name') or {}).get('en') if isinstance(loc.get('name'),dict) else '') or ''
+            city=lname.split('-')[-1].strip() if lname else ''
+            desc=strip((j.get('description') or '')+' '+(j.get('requirements') or ''))[:4000] or None
+            posted=None
+            try:
+                if j.get('posted_at'): posted=datetime.date.fromisoformat(str(j['posted_at'])[:10]).isoformat()
+            except Exception: posted=None
+            dl=None
+            try:
+                if j.get('end_schedule_date'): dl=datetime.date.fromisoformat(str(j['end_schedule_date'])[:10]).isoformat()
+            except Exception: dl=None
+            sal=j.get('salary') or {}
+            salary=None
+            try:
+                if sal.get('min') and sal.get('max') and float(sal['max'])>float(sal['min']):
+                    salary={'min':float(sal['min']),'max':float(sal['max']),'currency':'SAR','period':'month','estimated':False}
+            except Exception: salary=None
+            lv=(j.get('career_level') or [])
+            out.append(dict(title=title,employer='Fakeeh Care',city=city,url=j.get('url') or '',
+                posted=posted,deadline=dl,source='Fakeeh Care',sector='hospital',country='SA',
+                description=desc,salary=salary,min_years=(j.get('years_of_experience') or [None])[0]))
+            if len(out)>=limit: return out
+        if len(js)<100: break
+    return out
+
+
 def egypt(limit=5000):
     import os
     f='/downloads/nursegulf/egypt.json'
@@ -620,7 +663,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -679,7 +722,7 @@ def main():
 
     only=sys.argv[1:] 
     rows=[]
-    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,egypt,italy,hse,nhs]
+    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,fakeeh,egypt,italy,hse,nhs]
     # Oracle Recruiting Cloud tenants (nmc, aster, sidra, inova, parkview, providence, uchealth, fmol,
     # christ, mosaic, adena, hoag, cottage, goodsam, sask, ucm, texaschildrens, uwhealth, northbay,
     # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
