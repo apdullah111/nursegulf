@@ -204,3 +204,36 @@
   .nc-foot { height: 34px; }
   .nc-next { font-size: 13px; padding: 3px 14px; }
 }
+
+/* ---------- case study: exhibits behind tabs, never all forced open ---------- */
+.nc-case-hd { margin: 0 0 18px; }
+.nc-case-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; color: #0b4f86; }
+.nc-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid #b9c6d0; }
+.nc-tab {
+  background: #e8eef4;
+  border: 1px solid #b9c6d0;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  color: #123;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.nc-tab.on { background: #fff; font-weight: 700; position: relative; top: 1px; }
+.nc-exhibit {
+  border: 1px solid #b9c6d0;
+  border-top: 0;
+  background: #fbfcfd;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  white-space: pre-wrap;
+  max-height: 46vh;
+  overflow: auto;
+}
+@media (max-width: 700px) {
+  .nc-exhibit { max-height: 34vh; font-size: 13px; }
+  /* one scrollable strip, never a stack of half-tabs down the page */
+  .nc-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  .nc-tab { font-size: 12px; padding: 3px 9px; white-space: nowrap; flex: 0 0 auto; }
+}

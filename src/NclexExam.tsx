@@ -73,6 +73,7 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
   const [answers, setAnswers] = useState<Record<string, Answer>>(initial.answers || {});
   const [noAnswer, setNoAnswer] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
+  const [tab, setTab] = useState(0);
   const [left, setLeft] = useState(() => Math.max(0, initial.deadline - Date.now()));
   const deadline = useRef(initial.deadline);
 
@@ -113,6 +114,10 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
       <div className="nc"><div className="nc-main nc-empty">This attempt has no items.</div></div>
     );
   }
+
+  const kase = item.caseId ? bank.cases.find((c) => c.id === item.caseId) : null;
+  // a full-length attempt counts against the real ceiling; a short practice set counts its own items
+  const counterMax = items.length >= SPECS.nclex.minItems ? MAX_ITEMS : items.length;
 
   const pick = answers[item.id] ?? null;
   // the bank marks multiple-response items either by item type or by more than one correct index
@@ -157,13 +162,32 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
         <div className="nc-bar-right">
           <span className="nc-time" aria-label="Time remaining">{clock(left)}</span>
           <button className="nc-tool nc-tool-icon" aria-label="Help"><HelpMark /></button>
-          <span className="nc-count" aria-label="Item number">{index + 1} of {MAX_ITEMS}</span>
+          <span className="nc-count" aria-label="Item number">{index + 1} of {counterMax}</span>
         </div>
       </div>
 
       <div className="nc-body">
         <div className="nc-gutter">{caseChip && <span className="nc-case">{caseChip}</span>}</div>
         <div className="nc-main">
+          {kase && (
+            <div className="nc-case-hd">
+              <h2 className="nc-case-title">{kase.title}</h2>
+              {kase.exhibits.length > 0 && (
+                <div className="nc-tabs" role="tablist" aria-label="Exhibits">
+                  {kase.exhibits.map((ex, i) => (
+                    <button
+                      key={i}
+                      role="tab"
+                      aria-selected={i === tab}
+                      className={'nc-tab' + (i === tab ? ' on' : '')}
+                      onClick={() => setTab(i)}
+                    >{ex.label}</button>
+                  ))}
+                </div>
+              )}
+              {kase.exhibits[tab] && <div className="nc-exhibit">{kase.exhibits[tab].body}</div>}
+            </div>
+          )}
           <p className="nc-stem">{item.stem}</p>
           <ul className={multi ? 'nc-opts multi' : 'nc-opts'} role={multi ? 'group' : 'radiogroup'} aria-label="Answer choices">
             {item.options.map((opt, n) => {
