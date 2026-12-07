@@ -784,7 +784,7 @@ header.top{position:sticky;top:0;z-index:30;
 /* ---------- exam exit control ---------- */
 /* the account chip floats over whatever is on screen; during a timed exam it must not sit on top of
    the exit control, so it stands down and the header keeps the whole width for itself */
-body.exam-live .ng-user{display:none !important}
+body.exam-live .ng-auth-user{display:none !important}
 .ex-exit{border:1px solid var(--line);background:transparent;color:var(--ink-2);font:600 12px 'Inter Variable';padding:7px 11px;border-radius:var(--r-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .ex-exit:hover{color:var(--ink);border-color:var(--line-strong);background:var(--surface)}
 .ex-exit span{font-size:15px;line-height:1}

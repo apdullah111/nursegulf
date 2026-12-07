@@ -21,15 +21,15 @@ export function BgLayer({ variant = 'section' }: { variant?: 'hero' | 'section' 
       return;
     }
     (window as unknown as { __ngField?: unknown }).__ngField = handle;
-    document.documentElement.classList.add('ng-field-live');
+    document.documentElement.classList.add('ngfx-field-live');
     return () => {
-      document.documentElement.classList.remove('ng-field-live');
+      document.documentElement.classList.remove('ngfx-field-live');
       delete (window as unknown as { __ngField?: unknown }).__ngField;
       try { handle?.destroy?.(); } catch { /* nothing left to release */ }
     };
   }, [variant]);
 
-  return <div className="ng-field" ref={hostRef} aria-hidden />;
+  return <div className="ngfx-field" ref={hostRef} aria-hidden />;
 }
 
 export default BgLayer;
