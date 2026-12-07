@@ -422,6 +422,23 @@ try:
 except Exception:
     BENCH={}
 
+OCC_PATS=[('LEAD',r'\b(director|manager|chief|supervisor|administrator|head of|executive|president|vp|officer)\b'),
+ ('NP',r'\b(nurse practitioner|np|arnp|aprn|crna|anesthetist|anaesthetist|midwife|advanced practice)\b'),
+ ('LPN',r'\b(lpn|lvn|licensed practical|licensed vocational)\b'),
+ ('NA',r'\b(nursing assistant|nurse assistant|cna|patient care tech|patient care technician|pct|nurse aide|nursing aide|aides?|technician|tech|orderly|patient care assistant|pca|support worker|healthcare assistant|hca)\b'),
+ ('RN',r'\b(registered nurse|staff nurse|nurse resident|nurse extern|rn|infermier|nurse)\b')]
+def occupation_of(title):
+    t=(title or '').lower()
+    for k,p in OCC_PATS:
+        if re.search(p,t): return k
+    return 'OTHER'
+
+US_OCC={'RN':{'entry':(68940,97550),'advanced':(97550,137470)},
+ 'LPN':{'entry':(49740,64400),'advanced':(64400,83440)},
+ 'NA':{'entry':(33940,42260),'advanced':(42260,51980)},
+ 'NP':{'entry':(102190,134920),'advanced':(134920,224490)},
+ 'LEAD':{'entry':(73390,123860),'advanced':(123860,224340)}}
+
 def emit(rows):
     seen=set(); ded=[]
     today=datetime.date.today().isoformat()
@@ -455,6 +472,14 @@ def emit(rows):
             sal=r.get('salary')
             if sal: return sal
             lvl=level_of(r.get('title'))
+            occ=occupation_of(r.get('title'))
+            if r['country']=='US':
+                u=US_OCC.get(occ)
+                if not u: return None
+                band=u['entry'] if lvl=='entry' else u['advanced']
+                return {'min':band[0],'max':band[1],'currency':'USD','period':'year','estimated':True}
+            if occ!='RN':
+                if not (r['country']=='IE' and occ=='LEAD'): return None
             pool=stated.get((r['country'],lvl)) or []
             if len(pool)>=2:
                 lo=min(p['min'] for p in pool); hi=max((p.get('max') or p['min']) for p in pool)
@@ -476,6 +501,22 @@ def emit(rows):
             if i in seen_ids:
                 seen_ids[i]+=1; r['id']=f"{i}-{seen_ids[i]}"
             else: seen_ids[i]=1
+    viol=[]
+    for c in countries:
+        for r in c['jobs']:
+            if r['country']!='US': continue
+            sal=r.get('salary')
+            if not sal: continue
+            occ=occupation_of(r['title']); lvl=level_of(r['title'])
+            rn_med=US_OCC['RN']['advanced'][0]
+            if occ in ('NA','LPN','LEAD','OTHER') and (sal.get('max') or 0)>rn_med and occ!='LEAD':
+                viol.append(('above-RN-median',occ,lvl,r['title'][:60],sal))
+            u=US_OCC.get(occ)
+            if u and lvl=='entry' and (sal.get('max') or 0)>u['advanced'][1]:
+                viol.append(('entry-above-advanced',occ,lvl,r['title'][:60],sal))
+    if viol:
+        for v in viol[:20]: print('VIOLATION',v,file=sys.stderr)
+        raise SystemExit(f'{len(viol)} salary assertion violations')
     allids=[r['id'] for c in countries for r in c['jobs']]
     if len(allids)!=len(set(allids)):
         raise SystemExit('duplicate job ids in feed')
