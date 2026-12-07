@@ -54,7 +54,7 @@
   <p>Only the NurseGulf administrator, through the database console, and the authentication provider that stores it. Your account row is protected by row level security: another signed-in visitor cannot read your name, email or phone through the site, and neither can anyone who is not signed in.</p>
 
   <h2>Where it is stored</h2>
-  <p>In a managed Postgres database run by Supabase, in the European Union (Ireland, eu-west-1). Data is encrypted in transit. Email sign-in codes are switched off for now; if they are turned on, they will be sent from the NurseGulf mailbox.</p>
+  <p>In a managed Postgres database run by Supabase, in the European Union (Ireland, eu-west-1). Data is encrypted in transit. Verification codes are sent by hand from the NurseGulf mailbox (nursegulf@mailfence.com).</p>
 
   <h2>What stays on your device</h2>
   <p>A sign-in token is kept in your browser's local storage so the site can remember you. It holds no password. Signing out removes it. We do not use advertising cookies or third-party trackers.</p>
