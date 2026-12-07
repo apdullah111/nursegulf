@@ -854,9 +854,15 @@ function migrateLegacyHash() {
 function clipWords(text: string, budget: number): string {
   const t = (text || '').trim();
   if (t.length <= budget) return t;
-  const cut = t.slice(0, budget);
+  let cut = t.slice(0, budget);
   const space = cut.lastIndexOf(' ');
-  return (space > budget * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.\-]+$/, '') + '\u2026';
+  if (space > budget * 0.6) cut = cut.slice(0, space);
+  /* A word can be whole and still leave a thought hanging: "She lives alone and..." reads like a
+     sentence that ran out. Dropping a trailing function word costs three characters and makes the
+     summary read as deliberate. Two passes, because "one of the" ends in two of them. */
+  const FUNC = /(?:^|\s)(and|but|or|the|a|an|of|to|in|on|at|is|was|were|are|be|been|being|has|have|had|do|does|did|will|would|can|could|should|may|might|must|not|he|she|it|they|we|you|with|for|his|her|their|our|as|by|that|this|which|who|from|into|over|than|then|so|if|when|while|because|about|after|before|during|very|too|also|just|only|\d+)$/i;
+  for (let i = 0; i < 3; i++) cut = cut.replace(FUNC, '');
+  return cut.replace(/[\s,;:.\-]+$/, '') + '\u2026';
 }
 
 // ------------------------------------------------------------------ home
@@ -1286,10 +1292,16 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
             : 'Start';
           return (
             <div key={o.id} className="topic" style={{ cursor: 'default' }}>
-              <div className="top"><div className="ic"><IconClock /></div><span className="tag">{loading ? 'Loading items…' : splitInTwo(o)
-                ? `${n} items · two blocks of ${Math.ceil(n / 2)} · ${Math.round(o.minutes / 2)} min each`
+              {/* The badge says the size of the set, and nothing else. It used to carry the block
+                  structure too, which turned a badge into a sentence: it wrapped to two lines and
+                  spread into a full-width capsule sitting on top of the clock. A badge is a fact,
+                  a sentence goes in the body. */}
+              <div className="top"><div className="ic"><IconClock /></div><span className="tag">{loading ? 'Loading…'
                 : `${n} items · ${o.minutes} min`}</span></div>
               <div><h3>{o.title}</h3><p>{o.blurb}</p>
+                {!loading && splitInTwo(o) && (
+                  <p className="note">Two blocks of {Math.ceil(n / 2)}, {Math.round(o.minutes / 2)} minutes each.</p>
+                )}
                 {short && <p className="note">This set needs {n} items; the bank holds {pool.length}.</p>}
               </div>
               <button className="btn p" data-gate="" disabled={disabled} onClick={async () => {
