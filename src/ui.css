@@ -87,7 +87,8 @@
   padding: 3px 9px;
 }
 
-.ui-sec-note {
+.ui-sec-note,
+.sec-note {
   margin: calc(var(--sp-2) * -1) 0 var(--sp-3);
   max-width: 62ch;
   font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);

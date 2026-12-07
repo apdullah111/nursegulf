@@ -108,4 +108,4 @@
 /* page bottom padding now comes from --nav-h, measured from the real bar (style.css) */
 
 /* opaque on purpose: a blurred translucent header still shows text shapes where backdrop-filter is unsupported */
-.top { background: #080e0f; }
+header.top { background: #080e0f; }

@@ -897,16 +897,16 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
       </section>
 
       <section className="sec">
-        <h2>What the exam covers</h2>
-        <p className="sub">
+        <div className="sec-head"><h2>What the exam covers</h2></div>
+        <p className="sec-note">
           {track === 'gulf' ? 'Saudi Nursing Licensure Examination, by nursing area.' : 'NCLEX-RN 2026 test plan, by category.'}
         </p>
-        <div className="panel">
+        <div className="card pad">
           {sections.map((s) => {
             const n = counts.get(s.id) || 0;
             const shown = s.weight;
             return (
-              <div key={s.id} style={{ marginBottom: 16 }}>
+              <div key={s.id} className="brow">
                 <div className="meta">
                   <b>{s.name}</b>
                   <span>{s.range ? `${s.range[0]}–${s.range[1]}%` : `${s.weight}%`} · {n} items</span>
@@ -934,23 +934,21 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
       )}
 
       <section className="sec">
-        <div className="beyond">
-          <div className="card pad jobs-home">
-            <div className="jobs-home-ic"><IconBriefcase size={21} stroke={1.8} /></div>
-            <div className="jobs-home-copy">
-              <span className="tag teal">Jobs</span>
-              <h3>Nursing vacancies by country</h3>
-            </div>
-            <button className="btn s" onClick={() => go('jobs')}>Browse jobs <IconChevronRight size={16} /></button>
-          </div>
-          <div className="card pad jobs-home">
-            <div className="jobs-home-ic"><IconSchool size={21} stroke={1.8} /></div>
-            <div className="jobs-home-copy">
-              <span className="tag teal">Scholarships</span>
-              <h3>Scholarships and master's programmes</h3>
-            </div>
-            <button className="btn s" onClick={() => go('scholarships')}>Browse funding <IconChevronRight size={16} /></button>
-          </div>
+        <div className="grid-t">
+          {/* The two promo cards are the same card as the section cards below them,
+              because they are the same thing: a way into a section. The old version
+              was a card with a button inside it, sat directly above cards that are
+              themselves the button, which is two interaction models in one screen. */}
+          <button className="topic" onClick={() => go('jobs')}>
+            <div className="top"><div className="ic"><IconBriefcase size={20} stroke={1.8} /></div><span className="tag">Jobs</span></div>
+            <div><h3>Nursing vacancies by country</h3><p>Open postings from the boards the feed reads, grouped by the country they are in.</p></div>
+            <span className="topic-go">Browse jobs <IconChevronRight size={16} /></span>
+          </button>
+          <button className="topic" onClick={() => go('scholarships')}>
+            <div className="top"><div className="ic"><IconSchool size={20} stroke={1.8} /></div><span className="tag">Scholarships</span></div>
+            <div><h3>Scholarships and master&rsquo;s programmes</h3><p>Funding for a master&rsquo;s or a PhD, with what each one actually covers.</p></div>
+            <span className="topic-go">Browse funding <IconChevronRight size={16} /></span>
+          </button>
         </div>
       </section>
 
