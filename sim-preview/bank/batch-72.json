@@ -1,0 +1,661 @@
+{
+ "batch_id": "batch-72",
+ "generated_at": "2026-12-07T15:59:22+02:00",
+ "title": "NurseBank batch 72",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 2,
+   "management_of_care": 4,
+   "pharm": 4,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 24
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "illegible_order_clarification",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A prescription on the chart is unclear and could be read as two different doses. What should the nurse do?",
+   "options": [
+    "Contact the prescriber and have the order written clearly before giving anything",
+    "Choose the dose that looks more likely",
+    "Ask a colleague which dose she would give",
+    "Give the smaller of the two doses"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An ambiguous order is clarified with the prescriber, because guessing either way risks harm.",
+   "explanations_wrong": [
+    "Choosing a likely dose is guessing.",
+    "A colleague cannot interpret another prescriber's order.",
+    "The smaller dose may still be wrong."
+   ],
+   "key_point": "Unclear order: clarify before giving.",
+   "id": "nclex-1217"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "capacity_discharge_decision",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with a head injury wants to leave hospital but cannot explain his medicines or where he is. What should the nurse do?",
+   "options": [
+    "Treat this as a capacity concern and escalate to the team before he leaves",
+    "Let him leave, because adults can refuse care",
+    "Hide his clothes until he agrees to stay",
+    "Ask his friend to sign him out"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Without capacity to understand the decision, he cannot make an informed choice to leave, so the team must be involved.",
+   "explanations_wrong": [
+    "The right to refuse assumes the capacity to decide.",
+    "Hiding his clothes is not a lawful way to keep him.",
+    "A friend cannot make this decision for him."
+   ],
+   "key_point": "No capacity: escalate before any discharge.",
+   "id": "nclex-1218"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "family_request_to_withhold_diagnosis",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client's family asks the team not to tell him his diagnosis. What should the nurse do?",
+   "options": [
+    "Explore their concern and explain that information is shared with the client, then involve the team",
+    "Agree to keep it from him as the family asked",
+    "Tell the client immediately without discussing it",
+    "Ask the family to tell him in their own way and leave it there"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The client's own right to know guides the decision, and the team supports a conversation the family can be part of.",
+   "explanations_wrong": [
+    "Agreeing removes his right to information about himself.",
+    "Telling him abruptly without support can be harmful.",
+    "Leaving it entirely to the family may mean he is never told."
+   ],
+   "key_point": "Family request for secrecy: explain the client's right to know.",
+   "id": "nclex-1219"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "consent_for_student_involvement",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A student is going to carry out part of a client's care. What should the nurse confirm first?",
+   "options": [
+    "That the client knows a student is involved and has agreed",
+    "That the student has read the policy",
+    "That the client is asleep so he will not mind",
+    "That the student has practised on a model"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Clients are told when a student is involved and can decline, and the nurse confirms that agreement.",
+   "explanations_wrong": [
+    "Reading policy does not cover the client's agreement.",
+    "Care without his knowledge removes his choice.",
+    "Practice on a model does not replace consent."
+   ],
+   "key_point": "Student care: tell the client and confirm agreement.",
+   "id": "nclex-1220"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotic_iv_compatibility",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Two intravenous medicines are due at the same time through one line. What should the nurse check?",
+   "options": [
+    "Whether the two are compatible and whether the line needs flushing between them",
+    "Whether the bags are the same size",
+    "Whether both were prescribed by the same doctor",
+    "Whether the client has had either medicine before"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Incompatible drugs can form particles or inactivate each other, so compatibility and flushing are checked first.",
+   "explanations_wrong": [
+    "Bag size has no bearing on compatibility.",
+    "The prescriber is not the issue; the drugs are.",
+    "Previous exposure does not make them compatible."
+   ],
+   "key_point": "One line, two drugs: check compatibility and flush.",
+   "id": "nclex-1221"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "eye_drop_tip_contamination",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse keep an eye drop bottle from becoming contaminated?",
+   "options": [
+    "Avoid touching the tip against the eye, lashes or skin",
+    "Wipe the tip on the client's gown",
+    "Rinse the tip with tap water after each use",
+    "Keep the cap off so it is quick to use"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The tip must not touch any surface, because contact carries organisms back into the bottle.",
+   "explanations_wrong": [
+    "Wiping on a gown transfers organisms to the tip.",
+    "Tap water is not sterile and contaminates the bottle.",
+    "An open bottle collects organisms."
+   ],
+   "key_point": "Eye drops: never let the tip touch anything.",
+   "id": "nclex-1222"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "sulfonylurea_hypoglycaemia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a client starting a sulfonylurea?",
+   "options": [
+    "Take it with meals as prescribed and watch for shakiness or sweating",
+    "Take it on an empty stomach for a stronger effect",
+    "Skip a meal if his glucose is high",
+    "Stop the tablet when he feels well"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "This group of drugs lowers glucose and can cause hypoglycaemia, especially if a meal is missed.",
+   "explanations_wrong": [
+    "An empty stomach raises the risk of hypoglycaemia.",
+    "Skipping meals with this drug is dangerous.",
+    "Stopping treatment leaves the diabetes uncontrolled."
+   ],
+   "key_point": "Sulfonylurea: with meals, watch for low glucose.",
+   "id": "nclex-1223"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "beta_blocker_masking",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Why does the nurse teach a client with diabetes taking a beta blocker to check his glucose regularly?",
+   "options": [
+    "The drug can hide the early warning signs of low glucose",
+    "The drug raises the glucose and needs a larger insulin dose",
+    "The drug makes his glucose meter inaccurate",
+    "The drug removes the need for glucose checks"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A beta blocker blunts the tremor and fast heart rate that warn of hypoglycaemia, so he relies on readings.",
+   "explanations_wrong": [
+    "It does not act by raising glucose in this way.",
+    "Meters work normally with beta blockers.",
+    "Regular checks become more important, not less."
+   ],
+   "key_point": "Beta blocker plus diabetes: symptoms of low glucose may be hidden.",
+   "id": "nclex-1224"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "thermometer_probe_cover",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do between temperature readings with a shared electronic thermometer?",
+   "options": [
+    "Use a new probe cover and clean the device as the manufacturer directs",
+    "Wipe the probe on the sheet",
+    "Use one cover for the whole round",
+    "Rinse the probe in the sink"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A fresh cover with the prescribed cleaning stops organisms passing between clients.",
+   "explanations_wrong": [
+    "A sheet is not a cleaning method.",
+    "One cover for a round spreads organisms.",
+    "Rinsing does not disinfect the probe."
+   ],
+   "key_point": "Shared thermometer: new cover, clean as directed.",
+   "id": "nclex-1225"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "rings_and_wrist_watches",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse remove rings and wrist watches before clinical care?",
+   "options": [
+    "Organisms collect under them and the hands cannot be cleaned properly",
+    "They might get damaged by the soap",
+    "They are not allowed by the dress code",
+    "They make gloves feel uncomfortable"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Jewellery traps organisms and stops hand hygiene reaching the whole hand.",
+   "explanations_wrong": [
+    "Damage to jewellery is not the clinical reason.",
+    "The reason is infection risk, not appearance.",
+    "Comfort is not the reason for the rule."
+   ],
+   "key_point": "No rings or wrist watches for clinical care.",
+   "id": "nclex-1226"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "glucose_meter_cleaning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A blood glucose meter is shared between clients. What does the nurse do between uses?",
+   "options": [
+    "Clean it as the manufacturer directs and use a new lancet every time",
+    "Change the lancet but leave the meter uncleaned",
+    "Wipe the meter with water",
+    "Use the same lancet after wiping it"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Blood on the meter can carry infection, so it is cleaned as directed, with a new lancet for each client.",
+   "explanations_wrong": [
+    "Blood on the meter can reach the next client.",
+    "Water does not disinfect the meter between clients.",
+    "Reusing a lancet risks transmission."
+   ],
+   "key_point": "Shared meter: clean it, new lancet every time.",
+   "id": "nclex-1227"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "falls_risk_after_sedation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has had sedation for a procedure. What does the nurse do before letting him walk?",
+   "options": [
+    "Assess that he is fully awake and steady, then help him with a low bed and the call bell in reach",
+    "Let him walk to the toilet alone to test his balance",
+    "Keep him in bed until the next day",
+    "Give him a hot drink and let him go"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sedation leaves people unsteady, so he is assessed, helped and left with the bed low and the bell in reach.",
+   "explanations_wrong": [
+    "Testing his balance alone invites a fall.",
+    "A whole day in bed causes other problems.",
+    "A hot drink does not make walking safe."
+   ],
+   "key_point": "After sedation: assess, assist, bed low, bell in reach.",
+   "id": "nclex-1228"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "protein_intake_wound_healing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a healing pressure injury has a poor appetite. What does the nurse do?",
+   "options": [
+    "Offer small frequent meals with protein and refer to the dietitian",
+    "Tell him to eat less so the wound stays dry",
+    "Give only clear fluids until the wound heals",
+    "Wait until he asks for food"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Healing needs protein and energy, so small frequent protein rich meals with dietitian input support it.",
+   "explanations_wrong": [
+    "Less food slows healing further.",
+    "Clear fluids do not provide what healing needs.",
+    "Waiting risks continued poor intake."
+   ],
+   "key_point": "Wound healing: protein, small meals, dietitian.",
+   "id": "nclex-1229"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pressure_redistributing_mattress",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do for a client on a pressure redistributing mattress?",
+   "options": [
+    "Keep up the turning schedule and check the skin at each turn",
+    "Stop turning him because the mattress does the work",
+    "Place extra padding under him to raise him higher",
+    "Leave him flat all night to spread the weight"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A special mattress reduces pressure but does not replace turning and skin checks.",
+   "explanations_wrong": [
+    "No mattress removes the need to reposition.",
+    "Extra padding can create new pressure points.",
+    "One position all night still damages skin."
+   ],
+   "key_point": "Special mattress: still turn and check the skin.",
+   "id": "nclex-1230"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pneumonia_elderly_confusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older client with a new cough is confused and has a temperature of 37.9 C. What should the nurse do?",
+   "options": [
+    "Assess his breathing and oxygen saturation and report the change",
+    "Assume the confusion is his usual state",
+    "Give a sedative so he rests",
+    "Wait for the next routine observation round"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Older clients with pneumonia often show confusion and only a mild temperature, so breathing and saturation are checked at once.",
+   "explanations_wrong": [
+    "New confusion is a change, not his baseline.",
+    "Sedation masks the deterioration that needs spotting.",
+    "Waiting until the next round delays treatment."
+   ],
+   "key_point": "Older client, mild fever, new confusion: check breathing.",
+   "id": "nclex-1231"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "dialysis_cramps_hypotension",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client becomes hypotensive with muscle cramps towards the end of dialysis. What should the nurse do?",
+   "options": [
+    "Report it and follow the prescribed fluid and rate adjustment",
+    "Increase the fluid removal rate to finish sooner",
+    "Give a large drink of water during the session",
+    "Ignore it because cramps are expected on dialysis"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cramps with low blood pressure usually mean too much fluid is being removed too fast, which the team adjusts.",
+   "explanations_wrong": [
+    "A faster removal rate worsens both problems.",
+    "Drinking during the session interferes with the treatment.",
+    "Both findings need reporting, not acceptance."
+   ],
+   "key_point": "Dialysis cramps with low pressure: report and adjust.",
+   "id": "nclex-1232"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "transplant_rejection_signs",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client three weeks after a kidney transplant reports fever, reduced urine and tenderness over the graft. What should the nurse do?",
+   "options": [
+    "Report it at once as possible rejection and check the prescribed observations",
+    "Reassure him that this is expected at three weeks",
+    "Advise him to drink less to rest the kidney",
+    "Wait for his next clinic appointment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever, reduced output and graft tenderness suggest rejection or infection and need immediate review.",
+   "explanations_wrong": [
+    "These findings are not expected at three weeks.",
+    "Restricting fluid is unsafe with reduced output.",
+    "Waiting for a routine appointment risks the graft."
+   ],
+   "key_point": "Transplant: fever, less urine, graft tenderness means report now.",
+   "id": "nclex-1233"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "screen_time_child",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse advise a family about a young child's screen time?",
+   "options": [
+    "Limit screen time, keep screens out of the bedroom and make time for active play",
+    "Allow screens at every meal so the child eats",
+    "Use a screen to settle the child at bedtime",
+    "No limits are needed before school age"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Limits, screens out of the bedroom and active play protect sleep, attention and physical activity.",
+   "explanations_wrong": [
+    "Screens at meals reduce interaction and eating awareness.",
+    "Screens at bedtime delay sleep.",
+    "Habits form early and matter before school age."
+   ],
+   "key_point": "Screens: limit them, keep them out of the bedroom, play actively.",
+   "id": "nclex-1234"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "menstrual_hygiene_teaching",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a young person about menstrual hygiene?",
+   "options": [
+    "Change sanitary products regularly and wash the genital area with plain water",
+    "Use scented products to control odour",
+    "Wear the same product for a whole day",
+    "Douche inside the vagina after each period"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Regular changes and plain water keep the area clean without disturbing its natural balance.",
+   "explanations_wrong": [
+    "Scented products irritate the skin.",
+    "Wearing a product all day risks infection.",
+    "Douching disturbs the natural flora."
+   ],
+   "key_point": "Menstrual hygiene: change regularly, plain water, no scented products.",
+   "id": "nclex-1235"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "self_esteem_positive_feedback",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with low self esteem completes a small task he was avoiding. What is the best response?",
+   "options": [
+    "Name specifically what he did and how it helped",
+    "Tell him he is wonderful at everything",
+    "Point out the tasks he still has to do",
+    "Say nothing so he does not become dependent"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Specific praise that names the achievement is what builds genuine confidence.",
+   "explanations_wrong": [
+    "General praise does not connect to anything real.",
+    "Listing what is left undoes the achievement.",
+    "Silence loses a moment that could build him up."
+   ],
+   "key_point": "Confidence: specific praise for what he actually did.",
+   "id": "nclex-1236"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "preop_anxiety_support",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is very anxious the night before surgery. What should the nurse do?",
+   "options": [
+    "Ask what worries him most, correct misunderstandings and teach relaxation",
+    "Tell him not to worry because it is a routine operation",
+    "Give the prescribed sedative and leave him alone",
+    "Avoid the subject so he does not get more anxious"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Naming the specific worry lets the nurse correct misunderstandings and give him something to do with the anxiety.",
+   "explanations_wrong": [
+    "Saying it is routine dismisses his fear.",
+    "A sedative alone does not answer his worry.",
+    "Avoidance leaves him alone with it."
+   ],
+   "key_point": "Pre-operative anxiety: ask, correct, teach relaxation.",
+   "id": "nclex-1237"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "scalp_inspection_hair_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do while washing a bed bound client's hair?",
+   "options": [
+    "Inspect the scalp for redness, sores or infestation as she works",
+    "Skip the scalp check to save time",
+    "Use very hot water to clean the scalp",
+    "Comb roughly to remove any flakes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hair care is a chance to find scalp problems early, including redness, breaks in the skin or infestation.",
+   "explanations_wrong": [
+    "Skipping it misses a chance to find problems.",
+    "Hot water burns and dries the scalp.",
+    "Rough combing damages the scalp."
+   ],
+   "key_point": "Hair washing: inspect the scalp as you go.",
+   "id": "nclex-1238"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "mouth_care_after_vomiting",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse do for a client's mouth after he has vomited?",
+   "options": [
+    "Rinse with water or the prescribed solution, then clean the teeth gently",
+    "Scrub the teeth hard with a firm brush",
+    "Give a strong mouthwash with alcohol",
+    "Leave the mouth unwashed to avoid triggering vomiting"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vomit is acidic and softens the enamel, so rinsing and gentle cleaning protect the mouth.",
+   "explanations_wrong": [
+    "Hard brushing wears the softened enamel.",
+    "An alcohol wash stings and dries the mouth.",
+    "Leaving the mouth unwashed leaves the taste and the acid."
+   ],
+   "key_point": "After vomiting: rinse, then clean gently.",
+   "id": "nclex-1239"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "hair_combing_bedbound",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse comb a bed bound client's hair each morning?",
+   "options": [
+    "It keeps him comfortable and dignified and gives a chance to check the scalp",
+    "It stops the hair falling out",
+    "It is needed before any observation",
+    "It prevents headaches"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Grooming supports comfort and dignity and lets the nurse see the scalp.",
+   "explanations_wrong": [
+    "Combing does not prevent hair loss.",
+    "Observations do not depend on grooming.",
+    "Combing does not prevent headaches."
+   ],
+   "key_point": "Grooming: comfort, dignity and a scalp check.",
+   "id": "nclex-1240"
+  }
+ ]
+}

@@ -1,0 +1,836 @@
+{
+ "batch_id": "batch-80",
+ "generated_at": "2026-12-07T16:15:36+02:00",
+ "title": "NurseBank batch 80",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 13,
+   "fundamentals": 3,
+   "management": 1,
+   "maternal_child": 11
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 28,
+  "nclex": 0
+ },
+ "cases": [
+  {
+   "case_id": "gulf-case-007",
+   "title": "A toddler with vomiting and diarrhoea",
+   "case_stem": "A two-year-old boy is brought in by his mother with two days of vomiting and watery diarrhoea. He has been drinking little and his nappies have been drier than usual. He is drowsy but wakes when spoken to, and his mother says he has not passed urine since this morning.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Weight 11 kg (was 12 kg two weeks ago) | Heart rate 148/min | Respiratory rate 34/min | Blood pressure 84/50 mmHg | Temperature 38.1 C | Capillary refill 4 seconds"
+    },
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Sunken eyes with a dry mouth and no tears when crying | Skin pinch on the abdomen returns slowly | Cold hands and feet with mottled skin | Drowsy but rousable | Passing no urine since this morning | Abdomen soft, bowels sounds increased"
+    },
+    {
+     "type": "labs_orders",
+     "title": "Results and orders",
+     "content": "Sodium 133 mEq/L | Potassium 3.4 mEq/L | Bicarbonate 16 mEq/L | Orders: oral rehydration solution by nasogastric tube if not tolerating orally | Intravenous fluid bolus as prescribed | Strict fluid balance and hourly observations | Stool sample"
+    }
+   ],
+   "situation": "paediatric_dehydration"
+  }
+ ],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_dehydration_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which findings show this child is significantly dehydrated?",
+   "options": [
+    "Sunken eyes, a slow skin pinch, cold mottled hands and a capillary refill of four seconds",
+    "A temperature of 38.1 C with increased bowel sounds",
+    "A soft abdomen with a sodium of 133 mEq/L",
+    "A weight of 11 kg recorded on admission"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Sunken eyes, slow skin pinch, cold mottled extremities and delayed refill are the signs of reduced circulating volume in a child, and they are what guides the treatment.",
+   "explanations_wrong": [
+    "A temperature and active bowel sounds show the infection, not the degree of dehydration.",
+    "A soft abdomen is reassuring, and the sodium is at the low end of normal.",
+    "A single weight means little until it is compared with a recent weight."
+   ],
+   "key_point": "Child dehydration: eyes, skin pinch, cold mottled limbs, delayed refill.",
+   "case_id": "gulf-case-007",
+   "cj_step": "recognize cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1174"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_dehydration_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which calculation best estimates how much fluid this child has lost?",
+   "options": [
+    "About one kilogram of weight, which is roughly a litre of fluid",
+    "About four kilograms of weight, which is roughly four litres",
+    "No estimate can be made from weight",
+    "The loss equals his urine output since admission"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A kilogram of body weight is about a litre of fluid, so a fall from 12 kg to 11 kg suggests a loss of roughly a litre, which is a large deficit in a small child.",
+   "explanations_wrong": [
+    "Four kilograms would be a third of his body weight and is not supported by the weights recorded.",
+    "Weight change is the most useful estimate available.",
+    "Urine output alone does not show the deficit that has already built up."
+   ],
+   "key_point": "Weight loss in kilograms approximates fluid lost in litres.",
+   "case_id": "gulf-case-007",
+   "cj_step": "analyze cues",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1175"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_dehydration_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which problem is the priority for this child?",
+   "options": [
+    "Poor perfusion from the fluid deficit",
+    "The mild fever he has at the moment",
+    "The stool sample that has not yet been sent",
+    "The mother's worry about his feeding"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Cold mottled limbs, a delayed refill and a rising pulse mean the circulation is failing, which is what must be corrected first.",
+   "explanations_wrong": [
+    "The fever is treated, but it does not threaten him in the same way as the poor perfusion.",
+    "The stool sample is important but can follow the resuscitation.",
+    "The mother's concern is addressed once the child is being treated."
+   ],
+   "key_point": "Priority in paediatric dehydration: restore the circulation.",
+   "case_id": "gulf-case-007",
+   "cj_step": "prioritize hypotheses",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1176"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_dehydration_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which plan of care fits this child's dehydration?",
+   "options": [
+    "Give the prescribed fluid bolus, then rehydrate and reassess hourly with strict fluid balance",
+    "Give only small sips of water and review in the morning",
+    "Stop all oral intake for 24 hours to rest the bowel",
+    "Give a large volume of fruit juice to replace the losses"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A child with poor perfusion needs the prescribed bolus and then careful rehydration with hourly reassessment, because both under- and over-replacement are dangerous in children.",
+   "explanations_wrong": [
+    "Small sips of water do not correct a significant deficit and lack the electrolytes needed.",
+    "Withholding all intake for a day is unnecessary and prolongs the deficit.",
+    "Fruit juice has a high sugar load that can worsen diarrhoea."
+   ],
+   "key_point": "Paediatric rehydration: bolus as prescribed, then reassess hourly.",
+   "case_id": "gulf-case-007",
+   "cj_step": "generate solutions",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1177"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_dehydration_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which action should the nurse take first after the fluid bolus is prescribed?",
+   "options": [
+    "Weigh him, attach the fluid balance chart and give the bolus at the prescribed rate with close observation",
+    "Wait for the mother to agree before starting the fluid",
+    "Give the bolus as fast as the line allows",
+    "Record the bolus and reassess in four hours"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "An accurate weight, a fluid chart and the prescribed rate with observation are what make a paediatric bolus safe, because the margin between too little and too much is narrow.",
+   "explanations_wrong": [
+    "Consent for emergency treatment is not withheld while the child is shocked.",
+    "Running it as fast as possible risks fluid overload in a small child.",
+    "Four hours is far too long between assessments."
+   ],
+   "key_point": "Paediatric bolus: weight, prescribed rate, close observation.",
+   "case_id": "gulf-case-007",
+   "cj_step": "take action",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1178"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_dehydration_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Six hours later he is alert, has passed urine twice, his capillary refill is under two seconds and he is taking oral rehydration solution. Which evaluation is correct?",
+   "options": [
+    "The rehydration is working, and the oral solution can continue with the balance chart kept up",
+    "He is overhydrated and the fluid should stop",
+    "He can go home without any further advice on fluids",
+    "The urine output means the deficit has fully corrected"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Alertness, urine output and a normal capillary refill show the circulation has been restored, and oral rehydration continues while the balance is watched.",
+   "explanations_wrong": [
+    "These findings are those of adequate rehydration, not overload.",
+    "Advice on continuing fluids at home is part of a safe discharge.",
+    "Urine output shows perfusion is restored, not that the deficit is fully replaced."
+   ],
+   "key_point": "Rehydration working: alert, passing urine, refill normal, continue oral fluids.",
+   "case_id": "gulf-case-007",
+   "cj_step": "evaluate outcomes",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1179"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "opioid_overdose_naloxone",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is found drowsy with pinpoint pupils and a respiratory rate of 6/min after taking opioids. What should the nurse do first?",
+   "options": [
+    "Support the airway and breathing and give the prescribed naloxone",
+    "Give a stimulant drink and walk him around",
+    "Wait for the prescriber to review before doing anything",
+    "Give the next dose of his opioid analgesic"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A reduced level of consciousness with slow breathing and pinpoint pupils is opioid toxicity, so airway support and naloxone are the immediate actions.",
+   "explanations_wrong": [
+    "Stimulants and walking do not reverse opioid depression of breathing.",
+    "Waiting risks respiratory arrest.",
+    "More opioid deepens the toxicity."
+   ],
+   "key_point": "Opioid toxicity: support breathing and give naloxone.",
+   "id": "gulf-1180"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stoma_high_output_fluids",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a new ileostomy has a high output. What should the nurse watch for?",
+   "options": [
+    "Signs of dehydration and low sodium, with urine output and postural symptoms",
+    "Constipation from the reduced bowel length",
+    "A rise in potassium with a slow pulse",
+    "Weight gain from fluid retention"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A high ileostomy output loses water and sodium, so dehydration and low sodium are the risks to monitor.",
+   "explanations_wrong": [
+    "Constipation is not the risk with a high output ileostomy.",
+    "Sodium rather than potassium is lost in the largest amount.",
+    "The risk is weight loss from fluid, not gain."
+   ],
+   "key_point": "High ileostomy output: watch for dehydration and low sodium.",
+   "id": "gulf-1181"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pressure_injury_heels",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which measure protects the heels of a client who is on bed rest?",
+   "options": [
+    "Float the heels off the mattress with a pillow under the calves and check the skin each shift",
+    "Place a doughnut ring under each heel",
+    "Massage the heels firmly each shift",
+    "Keep the heels pressed on the mattress so they stay warm"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Floating the heels removes the pressure that causes damage, with regular skin checks to catch any change.",
+   "explanations_wrong": [
+    "Ring cushions concentrate pressure on the surrounding tissue.",
+    "Firm massage over a pressure area can cause further damage.",
+    "Sustained pressure on the mattress is what causes the injury."
+   ],
+   "key_point": "Heels: float them off the bed, check the skin.",
+   "id": "gulf-1182"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_exacerbation_position",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How should the nurse position a client who is breathless during a COPD exacerbation?",
+   "options": [
+    "Sitting upright, leaning forward with the arms supported",
+    "Flat on the back with the legs raised",
+    "Lying on the side with the head low",
+    "Sitting with the knees drawn up to the chest"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An upright leaning forward position with the arms supported lets the accessory muscles work and the diaphragm move, which eases the effort of breathing.",
+   "explanations_wrong": [
+    "Lying flat reduces the space for the diaphragm and worsens breathlessness.",
+    "A head-low position pushes the diaphragm up and makes breathing harder.",
+    "Knees to the chest restricts the movement of the diaphragm."
+   ],
+   "key_point": "Breathless client: sit upright, lean forward, arms supported.",
+   "id": "gulf-1183"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "blood_glucose_before_meal_insulin",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse check the capillary glucose before a mealtime insulin dose?",
+   "options": [
+    "Because the dose may need to change with the reading, and a low reading must be treated first",
+    "Because the reading is needed for the daily audit",
+    "Because insulin works better if the glucose is known",
+    "Because the reading replaces the need for the next meal"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The pre-meal reading is what the dose is matched against, and a low reading means treating the hypoglycaemia before any insulin.",
+   "explanations_wrong": [
+    "The clinical decision is the reason, not an audit.",
+    "Insulin does not work better for being measured; the dose is what changes.",
+    "The reading does not replace the meal."
+   ],
+   "key_point": "Pre-meal glucose: it decides the dose and flags hypoglycaemia.",
+   "id": "gulf-1184"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "wound_dressing_change_pain",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What should the nurse do to reduce pain when changing a painful wound dressing?",
+   "options": [
+    "Give the prescribed analgesia in good time before the dressing change",
+    "Change the dressing as quickly as possible without warning",
+    "Soak the dressing off after the analgesia has worn off",
+    "Ask the client to hold his breath during the change"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Timing the analgesia so it is working at the change is the measure that makes the procedure tolerable.",
+   "explanations_wrong": [
+    "Speed without preparation increases pain and distress.",
+    "Waiting for the analgesia to wear off makes it worse.",
+    "Breath holding does not relieve pain."
+   ],
+   "key_point": "Painful dressing: give analgesia in good time first.",
+   "id": "gulf-1185"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "catheter_removal_trial",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse encourage a client to pass urine normally soon after a catheter is removed?",
+   "options": [
+    "To confirm that the bladder is emptying and to avoid a further catheter",
+    "To measure the exact volume in the bladder",
+    "Because the catheter must be replaced within an hour",
+    "To prevent the bladder from shrinking permanently"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A trial without the catheter shows whether normal voiding has returned, which avoids an unnecessary re-catheterisation and its infection risk.",
+   "explanations_wrong": [
+    "The purpose is to confirm emptying rather than to measure precisely.",
+    "The catheter is only replaced if emptying fails.",
+    "The bladder does not shrink permanently within hours."
+   ],
+   "key_point": "After catheter removal: confirm the bladder empties.",
+   "id": "gulf-1186"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "anticoagulant_falls_risk",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client on an anticoagulant has had two falls this week. Which action matters most?",
+   "options": [
+    "Review the falls risk and remove the causes, because a fall on an anticoagulant can bleed seriously",
+    "Stop the anticoagulant without discussing it",
+    "Keep him in bed until the course finishes",
+    "Ask the family to stay with him at all times"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An anticoagulant turns a simple fall into a bleeding risk, so reducing the chance of falling addresses the danger at its source.",
+   "explanations_wrong": [
+    "Stopping the drug is a prescribing decision with its own risks.",
+    "Bed rest causes weakness and other complications.",
+    "Relying on the family does not remove the causes of the falls."
+   ],
+   "key_point": "Anticoagulant plus falls: reduce the falls risk.",
+   "id": "gulf-1187"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypothyroidism_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which findings suggest a client's hypothyroidism is not yet controlled?",
+   "options": [
+    "Tiredness, weight gain, constipation and feeling cold",
+    "Weight loss, palpitations and heat intolerance",
+    "Tremor with anxiety and diarrhoea",
+    "Increased appetite with a fast pulse"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The features of an underactive thyroid are slowing: tiredness, weight gain, constipation and intolerance of cold.",
+   "explanations_wrong": [
+    "Weight loss with palpitations suggests too much thyroid hormone, not too little.",
+    "Tremor and diarrhoea point to an overactive thyroid.",
+    "A fast pulse and increased appetite are not features of hypothyroidism."
+   ],
+   "key_point": "Hypothyroidism: slow, cold, constipated, weight gain.",
+   "id": "gulf-1188"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hyperthyroidism_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has lost weight despite a good appetite and feels hot and shaky. Which condition should the nurse suspect?",
+   "options": [
+    "An overactive thyroid",
+    "An underactive thyroid",
+    "Iron deficiency anaemia",
+    "A urinary infection"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Weight loss with a preserved appetite, heat intolerance and tremor are the features of an overactive thyroid.",
+   "explanations_wrong": [
+    "An underactive thyroid causes weight gain and feeling cold.",
+    "Anaemia causes tiredness and pallor, not heat intolerance and tremor.",
+    "A urinary infection does not produce this pattern."
+   ],
+   "key_point": "Overactive thyroid: weight loss with good appetite, heat, tremor.",
+   "id": "gulf-1189"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal_hypoglycaemia_risk",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which newborn is most at risk of low blood glucose in the first hours?",
+   "options": [
+    "A baby who is small for dates to a mother with diabetes",
+    "A baby born at term with a birth weight of 3.4 kg",
+    "A baby who fed well within the first hour",
+    "A baby whose mother had a normal glucose tolerance test"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Babies of mothers with diabetes and babies who are small for dates have limited stores and a high insulin drive, so their glucose falls in the first hours.",
+   "explanations_wrong": [
+    "A term baby of average weight with no other risk is at low risk.",
+    "Feeding well in the first hour protects against a low glucose.",
+    "A normal glucose tolerance test in the mother reduces the risk."
+   ],
+   "key_point": "Neonatal hypoglycaemia risk: infant of a diabetic mother, small for dates.",
+   "id": "gulf-1190"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breastfeeding_mastitis_continue",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A mother with mastitis asks whether she should stop breastfeeding. What does the nurse advise?",
+   "options": [
+    "Keep feeding on both sides, starting with the affected side, and take the prescribed antibiotic",
+    "Stop feeding from the affected side for a week",
+    "Stop all breastfeeding and use formula",
+    "Express and discard all her milk until the pain goes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Continued drainage of the breast is part of the treatment, and stopping feeds lets the milk stagnate and the infection worsen.",
+   "explanations_wrong": [
+    "Stopping the affected side allows the blockage to persist.",
+    "Stopping altogether reduces supply and does not treat the infection.",
+    "Discarding the milk removes the drainage that helps it heal."
+   ],
+   "key_point": "Mastitis: keep feeding, start on the affected side, take the antibiotic.",
+   "id": "gulf-1191"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "infant_feeding_cues",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a parent about recognising a baby's feeding cues?",
+   "options": [
+    "Rooting, hand to mouth and smacking lips come before crying, so feed at those signs",
+    "Wait until the baby cries loudly before offering a feed",
+    "Feed only on a strict four hourly schedule",
+    "Offer a dummy instead of a feed when the baby fusses"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Early cues such as rooting and hands to the mouth are the calmest point to start a feed, and crying is a late sign.",
+   "explanations_wrong": [
+    "Waiting for loud crying makes the feed harder for both of them.",
+    "A strict schedule ignores the baby's cues.",
+    "A dummy in place of a feed leaves the baby hungry."
+   ],
+   "key_point": "Feeding cues: root, hands to mouth, lips smacking, before crying.",
+   "id": "gulf-1192"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "urinalysis_blood_report",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's urine dipstick shows blood with no reported symptoms. What should the nurse do?",
+   "options": [
+    "Report the result and record it, because blood without symptoms still needs investigation",
+    "Ignore it because the client has no symptoms",
+    "Repeat the test until it is negative",
+    "Tell the client it is normal after exercise"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Blood in the urine without symptoms still needs review and investigation, so the result is reported and recorded.",
+   "explanations_wrong": [
+    "Absence of symptoms does not make the finding unimportant.",
+    "Repeating until negative hides a finding that needs review.",
+    "Explaining it away as exercise is not the nurse's judgement to make."
+   ],
+   "key_point": "Symptomless haematuria: report and record.",
+   "id": "gulf-1193"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "bed_rails_decision",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "When is raising a bed rail appropriate for a client?",
+   "options": [
+    "When the client agrees and it helps him move or turn safely, with the reason recorded",
+    "Whenever the ward is short of staff",
+    "As a routine for every client over 65",
+    "For a client who has asked for the rails to be left down"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rails used with the client's agreement for a clinical purpose are safe, and the reason is recorded so the decision can be reviewed.",
+   "explanations_wrong": [
+    "Rails used because of staffing levels restrict a client without a clinical reason.",
+    "Routine use by age is not justified.",
+    "A client who has asked for them down must be part of the decision."
+   ],
+   "key_point": "Bed rails: with agreement, for a clinical reason, recorded.",
+   "id": "gulf-1194"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "wound_swab_before_antibiotic",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's wound looks infected. Why does the nurse take a wound swab before the antibiotic is started?",
+   "options": [
+    "So the organism and its sensitivities are known before the antibiotic changes what grows",
+    "Because the swab is needed for the wound dressing order",
+    "To measure the size of the wound",
+    "Because the swab replaces the need for a dressing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A swab taken before the first dose identifies the organism and its sensitivities, which is what allows the antibiotic to be targeted.",
+   "explanations_wrong": [
+    "The dressing order does not depend on the swab.",
+    "Wound size is measured, not swabbed.",
+    "A swab does not replace wound care."
+   ],
+   "key_point": "Wound swab before antibiotics so the organism is identified.",
+   "id": "gulf-1195"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "handover_missed_observation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse notices that a client's observations were not recorded for the last four hours. What should she do?",
+   "options": [
+    "Take the observations now, assess the client and report the gap to the nurse in charge",
+    "Record made up values so the chart looks complete",
+    "Wait for the next scheduled round",
+    "Note it in the handover for the next shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Taking the observations, assessing the client and telling the charge nurse deals with the clinical risk and the gap in care at once.",
+   "explanations_wrong": [
+    "Inventing values is falsifying the record and dangerous.",
+    "Waiting for the next scheduled round adds to the gap in his care.",
+    "A handover note alone leaves the client unassessed now."
+   ],
+   "key_point": "Missed observations: assess now, report the gap.",
+   "id": "gulf-1196"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_hypothermia_signs",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A baby three hours after birth is being observed on the ward. Which findings suggest he is cold? Select all that apply.",
+   "options": [
+    "Cool skin with a temperature of 36.1 C",
+    "Lethargy and poor feeding",
+    "A slow, shallow breathing pattern with grunting",
+    "Pink warm hands and feet",
+    "A strong cry with active movements",
+    "A temperature of 37.2 C"
+   ],
+   "explanation_correct": "Cool skin, lethargy with poor feeding and slow grunting breathing are the signs of a cold newborn, who does not shiver but becomes quiet and unwell. Warm pink extremities with active movements and a normal temperature are reassuring.",
+   "explanations_wrong": [
+    "Pink warm hands and feet with a normal temperature do not indicate cold stress.",
+    "A strong cry with active movements does not suggest a cold baby.",
+    "A temperature of 37.2 C with warm skin is a normal finding in a newborn."
+   ],
+   "key_point": "Cold newborn: cool, lethargic, feeding poorly, grunting.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1197"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypoglycemia_causes_review",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client with diabetes has had two low glucose readings in one day. Which factors should the nurse review? Select all that apply.",
+   "options": [
+    "Whether the insulin dose matches what he is eating",
+    "Whether a dose was given and the meal then missed",
+    "Whether his kidney function has changed",
+    "The colour of his urine",
+    "The number of visitors he has had",
+    "The temperature of the room"
+   ],
+   "explanation_correct": "Dose against intake, a missed meal after a dose and a change in kidney function are the common causes of repeated hypoglycaemia in a treated client. Urine colour, visitors and room temperature do not explain it.",
+   "explanations_wrong": [
+    "Urine colour does not explain a low glucose reading.",
+    "The number of visitors has no effect on the glucose level.",
+    "Room temperature does not change the blood glucose."
+   ],
+   "key_point": "Repeated hypoglycaemia: check dose, meals and kidney function.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1198"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "insulin_units_calculation",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client's prescription is for 0.5 units of insulin per kilogram per day, and he weighs 80 kg. The nurse calculates a total daily dose of ___ units.",
+   "options": [
+    "40",
+    "20",
+    "80",
+    "16"
+   ],
+   "explanation_correct": "Half a unit for each of 80 kilograms gives 40 units for the day.",
+   "explanations_wrong": [
+    "20 units would be a quarter of a unit per kilogram.",
+    "80 units would be a whole unit per kilogram, double the prescription.",
+    "16 units would be 0.2 units per kilogram, well below the prescription."
+   ],
+   "key_point": "Units per kilogram times weight gives the daily total.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1199"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "preeclampsia_assessment",
+   "difficulty": "hard",
+   "item_type": "highlight",
+   "stem": "A woman at 36 weeks is admitted with a blood pressure of 158/104 mmHg. Findings: Severe headache that will not settle | Blurred vision | Pain under the right ribs | Blood pressure 158/104 mmHg | Ankle swelling | Fetal movements normal. Click to highlight the three findings that indicate severe pre-eclampsia.",
+   "options": [
+    "Severe headache that will not settle",
+    "Blurred vision",
+    "Pain under the right ribs",
+    "Blood pressure 158/104 mmHg",
+    "Ankle swelling",
+    "Fetal movements normal"
+   ],
+   "explanation_correct": "A persistent headache, visual disturbance and right upper quadrant pain are the features that mark pre-eclampsia as severe and needing urgent treatment. The blood pressure is raised but is one reading, ankle swelling is common in pregnancy, and normal fetal movements are reassuring.",
+   "explanations_wrong": [
+    "A single raised reading matters but does not by itself define severity.",
+    "Ankle swelling alone is common in late pregnancy.",
+    "Normal fetal movements are a reassuring finding."
+   ],
+   "key_point": "Severe pre-eclampsia: headache, visual change, right upper quadrant pain.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1200"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "post_operative_priority_matrix",
+   "difficulty": "hard",
+   "item_type": "matrix",
+   "stem": "Four clients are on a surgical ward. For each client, decide the response: see immediately, see within the hour, or routine review. The matrix marks the client who must be seen immediately.",
+   "options": [
+    "A client one day after surgery with a pulse of 128/min, cool skin and 30 mL of urine in three hours",
+    "A client whose wound dressing is soaked through with fresh blood",
+    "A client asking for stronger pain relief after physiotherapy",
+    "A client who wants to discuss his discharge date"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A rising pulse with cool skin and falling urine output, and a dressing soaked with fresh blood, both mean active deterioration and are seen at once, while pain relief is seen within the hour.",
+   "explanations_wrong": [
+    "A soaked dressing with fresh blood can mean ongoing bleeding and cannot wait.",
+    "Pain that is not controlled needs attention within the hour rather than later.",
+    "A discharge discussion can wait for a routine review."
+   ],
+   "key_point": "Surgical ward: bleeding and poor perfusion come before comfort and admin.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "See immediately",
+     "See within the hour",
+     "Routine review"
+    ],
+    "rows": [
+     {
+      "text": "A client one day after surgery with a pulse of 128/min, cool skin and 30 mL of urine in three hours",
+      "correct_column": "See immediately"
+     },
+     {
+      "text": "A client whose wound dressing is soaked through with fresh blood",
+      "correct_column": "See immediately"
+     },
+     {
+      "text": "A client asking for stronger pain relief after physiotherapy",
+      "correct_column": "See within the hour"
+     },
+     {
+      "text": "A client who wants to discuss his discharge date",
+      "correct_column": "Routine review"
+     }
+    ]
+   },
+   "id": "gulf-1201"
+  }
+ ]
+}

@@ -1,0 +1,791 @@
+{
+ "batch_id": "batch-54",
+ "generated_at": "2026-12-07T14:52:09+02:00",
+ "title": "NurseBank batch 54",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 2,
+   "health_promotion": 5,
+   "management_of_care": 6,
+   "pharm": 5,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 29
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "priority_chest_pain",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse receives handover on four clients. Which one should be assessed first?",
+   "options": [
+    "A client reporting new chest pressure with sweating",
+    "A client asking for a sleeping tablet",
+    "A client requesting help with a shower",
+    "A client whose routine dressing is due"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "New chest pressure with sweating suggests acute coronary syndrome and takes priority over routine requests.",
+   "explanations_wrong": [
+    "A sleeping tablet request can wait.",
+    "A shower is planned care, not an emergency.",
+    "A routine dressing change is not time critical."
+   ],
+   "key_point": "New chest pain with sweating: assess first.",
+   "id": "nclex-0927"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation_vitals",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which task is appropriate to delegate to an unlicensed assistive person?",
+   "options": [
+    "Measuring vital signs on a client who is stable after surgery",
+    "Interpreting a new abnormal heart rhythm",
+    "Teaching a client to use a glucometer",
+    "Deciding whether to call the provider about a change"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vital signs on a stable client are a routine, well-defined task, while interpretation and teaching require a nurse.",
+   "explanations_wrong": [
+    "Rhythm interpretation needs nursing knowledge.",
+    "Teaching requires assessment of learning needs.",
+    "The decision to escalate is a nursing judgement."
+   ],
+   "key_point": "Unlicensed staff: routine measurements on stable clients.",
+   "id": "nclex-0928"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "student_refusal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client says he does not want a student nurse involved in his care. What should the nurse do?",
+   "options": [
+    "Respect the request, thank him for telling you and arrange care by staff",
+    "Tell him students must practise on someone",
+    "Ask the student to continue without telling the client",
+    "Persuade him to change his mind before agreeing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A client can decline student involvement, and his choice is respected without pressure.",
+   "explanations_wrong": [
+    "Clients are not obliged to accept student care.",
+    "Care without the client's knowledge disregards his consent.",
+    "Persuasion until he agrees undermines a free choice."
+   ],
+   "key_point": "Student care: the client may decline.",
+   "id": "nclex-0929"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "high_alert_check",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two nurses verify a high-alert medication before administration. What is the purpose?",
+   "options": [
+    "To catch calculation and selection errors before the drug reaches the client",
+    "To share responsibility if something goes wrong",
+    "To speed up the medication round",
+    "To satisfy a documentation requirement only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An independent second check catches errors in dose, drug and rate that a single nurse might miss.",
+   "explanations_wrong": [
+    "The purpose is prevention, not shared blame.",
+    "A double check takes longer, not less.",
+    "The safety benefit is the reason, not the paperwork."
+   ],
+   "key_point": "High-alert drugs: independent double check.",
+   "id": "nclex-0930"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "unsafe_assignment",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse is assigned seven acutely ill clients with no aide. What should she do first?",
+   "options": [
+    "Report the assignment as unsafe and ask for help or reprioritisation",
+    "Accept it and work faster to cover the load",
+    "Document the concern and continue without telling anyone",
+    "Ask clients' families to help with care"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An unsafe assignment is escalated before care begins so staffing or the workload can be adjusted.",
+   "explanations_wrong": [
+    "Working faster does not make an unsafe load safe.",
+    "Documenting without escalating does not protect clients.",
+    "Families cannot provide nursing care."
+   ],
+   "key_point": "Unsafe assignment: escalate before starting.",
+   "id": "nclex-0931"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "error_disclosure",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse gives a client the wrong dose of a medicine. What should she do?",
+   "options": [
+    "Assess the client, notify the provider and report the error through the incident system",
+    "Wait to see whether the client has any symptoms",
+    "Record the correct dose in the chart instead",
+    "Tell only the nurse on the next shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Assessment and prompt notification protect the client, and the incident report allows the system to be reviewed.",
+   "explanations_wrong": [
+    "Waiting for symptoms delays treatment.",
+    "Changing the record is falsification.",
+    "Handover alone delays both the response and the report."
+   ],
+   "key_point": "Wrong dose: assess, notify, report.",
+   "id": "nclex-0932"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "acetaminophen_overdose",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is admitted after taking a large amount of acetaminophen. Which prescribed antidote does the nurse anticipate?",
+   "options": [
+    "Acetylcysteine",
+    "Naloxone",
+    "Flumazenil",
+    "Protamine sulfate"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acetylcysteine replenishes glutathione and protects the liver after acetaminophen overdose, and it works best when given early.",
+   "explanations_wrong": [
+    "Naloxone is the antidote for opioid overdose, not for this drug.",
+    "Flumazenil reverses benzodiazepines rather than acetaminophen.",
+    "Protamine sulfate reverses heparin and has no effect on this overdose."
+   ],
+   "key_point": "Acetaminophen overdose: acetylcysteine.",
+   "id": "nclex-0933"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "furosemide_potassium",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is receiving furosemide. Which laboratory value does the nurse monitor most closely?",
+   "options": [
+    "Potassium",
+    "Calcium",
+    "Platelet count",
+    "Haemoglobin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Loop diuretics increase potassium loss, and low potassium causes dysrhythmias and weakness.",
+   "explanations_wrong": [
+    "Calcium is less affected by loop diuretics.",
+    "The platelet count is not the key value here.",
+    "Haemoglobin is not directly affected."
+   ],
+   "key_point": "Furosemide: watch the potassium.",
+   "id": "nclex-0934"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "warfarin_antidote",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client on warfarin has a raised INR and active bleeding. Which prescribed agent does the nurse expect?",
+   "options": [
+    "Vitamin K",
+    "Protamine sulfate",
+    "Naloxone",
+    "Acetylcysteine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Vitamin K reverses warfarin, and clotting factors or plasma may also be given when bleeding is active.",
+   "explanations_wrong": [
+    "Protamine reverses heparin, not warfarin.",
+    "Naloxone is the antidote for opioid overdose, not for this drug.",
+    "Acetylcysteine is used for acetaminophen overdose, not for bleeding on warfarin."
+   ],
+   "key_point": "Warfarin bleeding: vitamin K.",
+   "id": "nclex-0935"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "inhaler_sequence",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client uses both a reliever and a preventer inhaler. Which does the nurse teach him to use first?",
+   "options": [
+    "The reliever inhaler, then the preventer",
+    "The preventer inhaler, then the reliever",
+    "Only the preventer when breathless",
+    "Both together in one breath"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Using the reliever first opens the airways so the preventer reaches the lungs, and the mouth is rinsed after the preventer.",
+   "explanations_wrong": [
+    "The preventer is less effective without open airways.",
+    "The preventer is not a reliever for breathlessness.",
+    "The two inhalers are used one after the other, not together."
+   ],
+   "key_point": "Reliever first, then preventer, then rinse.",
+   "id": "nclex-0936"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_before_meal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's prescribed rapid-acting insulin is due with a meal tray. What should the nurse do first?",
+   "options": [
+    "Check the blood glucose before giving the dose",
+    "Give the insulin and check the glucose afterwards",
+    "Hold the insulin until the client has eaten",
+    "Give the dose only if the client asks"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The glucose reading determines whether the prescribed dose is safe to give before the meal.",
+   "explanations_wrong": [
+    "Checking afterwards misses a low glucose that makes the dose unsafe.",
+    "Rapid-acting insulin is timed with the meal, not after it.",
+    "The dose is prescribed, not given on request."
+   ],
+   "key_point": "Mealtime insulin: check the glucose first.",
+   "id": "nclex-0937"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "fire_response",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A fire starts in a client's room. What is the nurse's first action?",
+   "options": [
+    "Remove clients in immediate danger from the area",
+    "Extinguish the fire before moving anyone",
+    "Open all windows to clear the smoke",
+    "Call the switchboard before doing anything else"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rescue comes first, then the alarm, containment and extinguishing, because clients who cannot move themselves are at greatest risk.",
+   "explanations_wrong": [
+    "Fighting the fire before rescuing clients endangers them.",
+    "Opening windows can feed the fire and spread smoke.",
+    "The alarm follows rescue in the response sequence."
+   ],
+   "key_point": "Fire: rescue first, then alarm, contain, extinguish.",
+   "id": "nclex-0938"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "post_fall_assessment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is found on the floor after a fall. What should the nurse do first?",
+   "options": [
+    "Assess for injury and check the level of consciousness before moving him",
+    "Help him up immediately and put him back to bed",
+    "Ask him why he got up without help",
+    "Document the fall and continue the round"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Assessment before movement prevents worsening a possible fracture or head injury.",
+   "explanations_wrong": [
+    "Moving a client before assessment can cause further injury.",
+    "Blaming the client does not address his condition.",
+    "Documentation comes after assessment and care."
+   ],
+   "key_point": "Post-fall: assess before moving.",
+   "id": "nclex-0939"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "equipment_check",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Before using a piece of electrical equipment at the bedside, what does the nurse check?",
+   "options": [
+    "That the cord and plug are undamaged and it has a current safety check",
+    "That the equipment is the newest model",
+    "That another client has used it without problems",
+    "That it is plugged into an extension lead"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Damaged cords and unchecked equipment cause electric shock and fire, so both are verified before use.",
+   "explanations_wrong": [
+    "The model does not determine safety.",
+    "Another client's use is not a safety check.",
+    "Extension leads increase the risk of overload and trips."
+   ],
+   "key_point": "Electrical equipment: check the cord and the safety check.",
+   "id": "nclex-0940"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pneumothorax",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client becomes acutely breathless after a central line insertion. Breath sounds are absent on the right. What should the nurse do first?",
+   "options": [
+    "Call for urgent help, sit the client up and prepare for chest decompression",
+    "Ask the client to cough and reassess in ten minutes",
+    "Give a nebulised bronchodilator and document the finding",
+    "Lay the client flat and apply oxygen by nasal cannula"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Sudden breathlessness with absent breath sounds after a central line suggests a pneumothorax, which needs immediate medical help and preparation for decompression.",
+   "explanations_wrong": [
+    "Coughing does not treat a pneumothorax and delays care.",
+    "A bronchodilator does not address the collapsed lung.",
+    "Lying flat worsens breathing in this situation."
+   ],
+   "key_point": "Absent breath sounds after a line: pneumothorax, get help.",
+   "id": "nclex-0941"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "icp_loc",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding is the earliest sign of increasing intracranial pressure?",
+   "options": [
+    "A change in the level of consciousness",
+    "A widened pulse pressure",
+    "Irregular breathing",
+    "A fixed dilated pupil"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A change in consciousness appears before the later signs of rising pressure, so it is the earliest indicator to act on.",
+   "explanations_wrong": [
+    "A widened pulse pressure appears later in the process.",
+    "Irregular breathing is a late sign.",
+    "A fixed dilated pupil is a late and ominous sign."
+   ],
+   "key_point": "Rising ICP: the level of consciousness changes first.",
+   "id": "nclex-0942"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "af_pulse",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client's pulse is irregular with a rate of 118/min. Which action does the nurse take?",
+   "options": [
+    "Count the apical rate for a full minute and report the irregularity",
+    "Record the radial rate taken over 15 seconds",
+    "Assume the irregularity is normal for the client's age",
+    "Ask the client to walk to see whether the rate settles"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An irregular tachycardia needs a full-minute apical count and reporting, because it may reflect atrial fibrillation with a rapid ventricular response.",
+   "explanations_wrong": [
+    "A 15-second radial count is inaccurate in an irregular rhythm.",
+    "A new irregularity is not a normal age-related finding.",
+    "Exercise increases the rate and does not assess the rhythm."
+   ],
+   "key_point": "Irregular pulse: full-minute apical count, report.",
+   "id": "nclex-0943"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "dash_diet",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with hypertension asks about diet. Which eating pattern does the nurse recommend?",
+   "options": [
+    "A diet rich in fruits, vegetables and low-fat dairy with reduced salt",
+    "A diet high in processed meats and canned soups",
+    "A diet of one large meal a day",
+    "A diet with added salt to improve taste"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A DASH-style pattern with less salt lowers blood pressure, while processed foods and added salt raise it.",
+   "explanations_wrong": [
+    "Processed meats and canned soups are high in sodium.",
+    "One large meal does not address the sodium and nutrient content.",
+    "Added salt raises the blood pressure."
+   ],
+   "key_point": "Hypertension: fruit, vegetables, low-fat dairy, less salt.",
+   "id": "nclex-0944"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "nicotine_replacement",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client wants to stop smoking. Which advice about nicotine replacement is correct?",
+   "options": [
+    "Use it as directed and do not smoke while using it",
+    "Use it only when the craving is unbearable",
+    "Combine it with continued smoking to reduce harm",
+    "Stop all replacement as soon as one day is smoke free"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Nicotine replacement reduces withdrawal when used as directed, and smoking while using it increases the nicotine dose dangerously.",
+   "explanations_wrong": [
+    "Consistent use controls withdrawal better than waiting for severe craving.",
+    "Smoking while using replacement risks nicotine toxicity.",
+    "Stopping after one day usually leads to relapse."
+   ],
+   "key_point": "Nicotine replacement: use as directed, do not smoke.",
+   "id": "nclex-0945"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "cardiac_rehab",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is recovering from a myocardial infarction. What is the purpose of cardiac rehabilitation?",
+   "options": [
+    "Supervised exercise, education and support to reduce further cardiac risk",
+    "Replacing the prescribed cardiac medicines",
+    "Keeping the client on bed rest for a year",
+    "Assessing whether the client can return to work only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rehabilitation improves fitness, confidence and risk factor control after a cardiac event.",
+   "explanations_wrong": [
+    "Rehabilitation supports rather than replaces medicines.",
+    "Bed rest for a year causes deconditioning.",
+    "Return to work is one part of a wider programme."
+   ],
+   "key_point": "Cardiac rehab: exercise, education, risk reduction.",
+   "id": "nclex-0946"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "family_hand_hygiene",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a family about hand hygiene when visiting?",
+   "options": [
+    "Clean hands on entering and leaving the room and before touching the client",
+    "Use hand gel only when the hands look dirty",
+    "Wear gloves instead of cleaning hands",
+    "Clean hands once at the start of the visit"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hand hygiene at entry, exit and before contact prevents organisms being carried in and out of the room.",
+   "explanations_wrong": [
+    "Visible dirt requires soap and water, but gel is still used when hands look clean.",
+    "Gloves do not replace hand hygiene.",
+    "One clean at the start does not cover contact during the visit."
+   ],
+   "key_point": "Visitors: clean hands on entering and leaving.",
+   "id": "nclex-0947"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "denture_care",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse care for a client's dentures?",
+   "options": [
+    "Remove and clean them after meals, and store them in a labelled container",
+    "Leave them in the mouth for the whole admission",
+    "Clean them with hot water to sterilise them",
+    "Store them wrapped in tissue on the bedside table"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Regular cleaning after meals and safe labelled storage maintain oral health and prevent loss.",
+   "explanations_wrong": [
+    "Dentures left in continuously cause stomatitis.",
+    "Hot water distorts the acrylic and warps the dentures.",
+    "Tissue-wrapped dentures are easily thrown away."
+   ],
+   "key_point": "Dentures: clean after meals, store labelled.",
+   "id": "nclex-0948"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "range_of_motion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse perform range of motion exercises for an immobile client?",
+   "options": [
+    "To maintain joint movement and reduce stiffness and contractures",
+    "To increase the client's blood glucose",
+    "To replace the need for repositioning",
+    "To test whether the client can walk"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Passive movement keeps joints mobile and reduces the stiffness and contractures that follow immobility.",
+   "explanations_wrong": [
+    "Exercise affects glucose differently and is not the purpose here.",
+    "Repositioning is still needed to protect the skin.",
+    "Range of motion does not assess walking ability."
+   ],
+   "key_point": "Immobility: range of motion keeps joints mobile.",
+   "id": "nclex-0949"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "side_lying_pressure",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse position a client to relieve pressure on the sacrum?",
+   "options": [
+    "Turn the client onto the side at an angle, with pillows supporting the body",
+    "Keep the client flat on the back with the head raised",
+    "Sit the client upright in bed for the whole shift",
+    "Place a rubber ring under the sacrum"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A supported side position moves pressure off the sacrum and heels, which is why regular turning matters.",
+   "explanations_wrong": [
+    "Lying on the back maintains sacral pressure.",
+    "Sitting loads the sacrum and ischial areas.",
+    "Ring cushions concentrate pressure on surrounding tissue."
+   ],
+   "key_point": "Relieve sacral pressure: supported side position.",
+   "id": "nclex-0950"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "preop_npo",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is scheduled for surgery in the morning. Which instruction does the nurse confirm?",
+   "options": [
+    "The prescribed fasting instructions and that the consent is signed",
+    "That the client has eaten a light breakfast",
+    "That the client has removed no jewellery",
+    "That the client will take all his usual medicines with water"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fasting status and a signed consent are confirmed before surgery, along with the identity check and removal of valuables.",
+   "explanations_wrong": [
+    "Eating before surgery risks aspiration.",
+    "Jewellery is removed to prevent injury and burns.",
+    "Some medicines are withheld before surgery as directed."
+   ],
+   "key_point": "Before surgery: fasting confirmed and consent signed.",
+   "id": "nclex-0951"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "postop_haemorrhage",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is two hours after surgery. Which finding needs immediate reporting?",
+   "options": [
+    "A dressing that is soaked with fresh blood with a rising pulse",
+    "Mild incisional pain relieved by analgesia",
+    "A temperature of 37.4 C",
+    "A dry intact dressing with stable vital signs"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fresh blood through the dressing with a rising pulse suggests active bleeding and needs urgent review.",
+   "explanations_wrong": [
+    "Relieved incisional pain is expected.",
+    "A near-normal temperature is not a warning sign here.",
+    "A dry dressing with stable observations is reassuring."
+   ],
+   "key_point": "Soaked dressing with rising pulse: report at once.",
+   "id": "nclex-0952"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "low_haemoglobin_preop",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client due for surgery has a haemoglobin of 7.8 g/dL. What should the nurse do?",
+   "options": [
+    "Report the result to the provider before the procedure",
+    "Proceed because the surgery is already scheduled",
+    "Give a dose of iron and continue",
+    "Record it and check it after surgery"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low haemoglobin affects anaesthetic risk and transfusion planning, so it is reported before the procedure.",
+   "explanations_wrong": [
+    "Proceeding without review risks an unsafe anaesthetic course.",
+    "Oral iron does not correct the level in time for surgery.",
+    "Checking only after surgery misses the chance to plan."
+   ],
+   "key_point": "Low haemoglobin before surgery: report it.",
+   "id": "nclex-0953"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client says he has been thinking about ending his life. What should the nurse do?",
+   "options": [
+    "Ask directly about suicidal thoughts and plans and stay with him while arranging safety measures",
+    "Change the subject so as not to encourage the idea",
+    "Promise to keep it confidential from the team",
+    "Leave him alone to think it through"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Direct questions do not increase risk, and asking about plans with supervision and escalation protects the client.",
+   "explanations_wrong": [
+    "Avoiding the topic leaves the risk unassessed.",
+    "Safety information must be shared with the treating team.",
+    "Leaving him alone removes the observation he needs."
+   ],
+   "key_point": "Suicidal ideation: ask directly, stay, escalate.",
+   "id": "nclex-0954"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "mania_stimulation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client in a manic phase is pacing and talking loudly. What should the nurse do?",
+   "options": [
+    "Reduce stimulation, use short sentences and set clear limits calmly",
+    "Join in the conversation to keep him engaged",
+    "Move him to a busy communal area",
+    "Speak loudly to be heard over him"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A calm, low-stimulus approach with brief, clear communication helps the client settle without confrontation.",
+   "explanations_wrong": [
+    "Long engagement increases agitation.",
+    "A busy communal area adds the stimulation he needs to avoid.",
+    "Raising the voice escalates the situation."
+   ],
+   "key_point": "Mania: reduce stimulation, short sentences, calm limits.",
+   "id": "nclex-0955"
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "batch_id": "batch-35",
+ "generated_at": "2026-12-07T00:54:03+02:00",
+ "title": "NurseBank batch 35",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 6,
+   "fundamentals": 2,
+   "maternal_child": 4
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 12,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "acid_base",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client has had three days of severe vomiting. The arterial blood gas shows pH 7.49, bicarbonate 34 mEq/L and PaCO2 44 mmHg, with a potassium of 3.0 mEq/L. The nurse recognises this as ___.",
+   "options": [
+    "Respiratory acidosis with metabolic compensation",
+    "Metabolic acidosis with respiratory compensation",
+    "Metabolic alkalosis with compensatory hypoventilation",
+    "Respiratory alkalosis"
+   ],
+   "explanation_correct": "Vomiting loses hydrogen and chloride, which raises the bicarbonate and the pH, and the rising carbon dioxide shows the lungs are compensating by hypoventilating, with hypokalaemia as the expected companion.",
+   "explanations_wrong": [
+    "Metabolic acidosis shows a low bicarbonate and a low pH, the opposite of these values.",
+    "Respiratory alkalosis shows a low carbon dioxide and a high pH with a normal bicarbonate.",
+    "Respiratory acidosis shows a high carbon dioxide with a low pH."
+   ],
+   "key_point": "Vomiting with high bicarbonate and high pH: metabolic alkalosis.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "gulf-0531"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "dosage_calculation",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A provider orders 1,000 mL of Ringer's lactate over 6 hours through tubing that delivers 20 drops per mL. The nurse sets the rate at ___ drops per minute.",
+   "options": [
+    "42",
+    "56",
+    "28",
+    "83"
+   ],
+   "explanation_correct": "1,000 mL over 360 minutes is 2.78 mL per minute, and multiplying by 20 drops per mL gives about 56 drops per minute.",
+   "explanations_wrong": [
+    "28 drops per minute would deliver about 500 mL over the 6 hours, half the order.",
+    "83 drops per minute would deliver about 1,500 mL, half as much again as ordered.",
+    "42 drops per minute would deliver about 750 mL, well short of the order."
+   ],
+   "key_point": "Volume divided by minutes, times the drop factor.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "gulf-0532"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypoglycemia",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client with diabetes is unresponsive with a capillary glucose of 42 mg/dL and has no intravenous access. The nurse should give ___.",
+   "options": [
+    "The usual dose of long-acting insulin",
+    "Oral glucose gel by mouth",
+    "Water with two spoons of sugar by mouth",
+    "Glucagon intramuscularly as prescribed"
+   ],
+   "explanation_correct": "An unresponsive client cannot swallow safely, so when there is no intravenous access the prescribed intramuscular glucagon is given while access and intravenous glucose are arranged.",
+   "explanations_wrong": [
+    "Oral gel cannot be given safely to an unresponsive client because of the risk of aspiration.",
+    "Insulin lowers the glucose further and can be fatal in hypoglycaemia.",
+    "Sugar water by mouth is unsafe in an unresponsive client for the same aspiration reason."
+   ],
+   "key_point": "Unresponsive hypoglycaemia: no oral fluids, give glucagon or IV glucose.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "gulf-0533"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_fluid_calculation",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A 10 kg child is ordered 60 mL/kg of maintenance fluid over 24 hours. The nurse sets the infusion at ___ mL per hour.",
+   "options": [
+    "15",
+    "60",
+    "25",
+    "40"
+   ],
+   "explanation_correct": "60 mL/kg for a 10 kg child is 600 mL in 24 hours, and dividing by 24 gives 25 mL per hour.",
+   "explanations_wrong": [
+    "15 mL per hour would deliver only 360 mL in 24 hours, well below the order.",
+    "40 mL per hour would deliver 960 mL, far more than the ordered volume.",
+    "60 mL per hour would deliver 1,440 mL, more than double the order."
+   ],
+   "key_point": "mL/kg total divided by 24 gives mL per hour.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "gulf-0534"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "preeclampsia",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A woman at 34 weeks gestation has a blood pressure of 162/108 mmHg, 3+ proteinuria, a severe headache and blurred vision. The nurse recognises this as ___.",
+   "options": [
+    "Mild gestational hypertension",
+    "Severe pre-eclampsia requiring urgent treatment",
+    "Normal blood pressure for late pregnancy",
+    "Chronic hypertension without proteinuria"
+   ],
+   "explanation_correct": "A pressure above 160/110 mmHg with heavy proteinuria plus headache and visual disturbance is severe pre-eclampsia, which needs urgent treatment because of the risk of eclampsia.",
+   "explanations_wrong": [
+    "Mild gestational hypertension does not reach this pressure and does not come with heavy proteinuria and visual symptoms.",
+    "Chronic hypertension alone does not explain the proteinuria or the visual symptoms.",
+    "A pressure of 162/108 mmHg is hypertensive at any stage of pregnancy."
+   ],
+   "key_point": "Severe pre-eclampsia: very high pressure, proteinuria, headache, visual change.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "gulf-0535"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pressure_injury_staging",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client has a pressure injury over the sacrum with full-thickness loss of skin and visible subcutaneous fat, but no exposed muscle, tendon or bone. The nurse documents this as stage ___.",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "explanation_correct": "Full-thickness loss with visible subcutaneous fat and no exposed deep structures is a stage 3 pressure injury.",
+   "explanations_wrong": [
+    "A stage 1 injury shows intact skin with non-blanching redness only.",
+    "A stage 2 injury involves partial-thickness loss of skin with a shallow open wound or blister.",
+    "A stage 4 pressure injury exposes muscle, tendon, cartilage or bone, which is not the case in this wound."
+   ],
+   "key_point": "Stage 3: full thickness with fat visible, no deep structures exposed.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "gulf-0536"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pneumonia_deterioration",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A 70-year-old man with pneumonia is on the ward. Findings: Respiratory rate 26/min with SpO2 90% on 2 L/min | Temperature 38.6 C | Confusion that is new since this morning | Blood pressure 124/76 mmHg | Heart rate 92/min | Chest clear at the bases. Click to highlight the three findings that require immediate follow-up.",
+   "options": [
+    "Respiratory rate 26/min with SpO2 90% on 2 L/min",
+    "Temperature 38.6 C",
+    "Confusion that is new since this morning",
+    "Blood pressure 124/76 mmHg",
+    "Heart rate 92/min",
+    "Chest clear at the bases"
+   ],
+   "explanation_correct": "Hypoxia with tachypnoea, fever and new confusion in a client with pneumonia signal deterioration and possible sepsis, so these three need escalation. A normal pressure, a normal heart rate and clear bases do not carry the same urgency.",
+   "explanations_wrong": [
+    "A pressure of 124/76 mmHg is within normal limits and does not indicate deterioration in this client.",
+    "A heart rate of 92/min is within normal limits and does not signal sepsis in this client with pneumonia.",
+    "Clear bases on auscultation are a reassuring finding rather than a warning."
+   ],
+   "key_point": "Pneumonia: hypoxia, fever and new confusion mean deterioration.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-0537"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postoperative_hypovolaemia",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A client is four hours after abdominal surgery. Findings: Heart rate 116/min | Blood pressure 98/58 mmHg | Urine output 20 mL in the past hour | Dressing dry and intact | Pain 4/10 relieved by the last dose | Alert and orientated. Click to highlight the three findings that suggest hypovolaemia.",
+   "options": [
+    "Heart rate 116/min",
+    "Blood pressure 98/58 mmHg",
+    "Urine output 20 mL in the past hour",
+    "Dressing dry and intact",
+    "Pain 4/10 relieved by the last dose",
+    "Alert and orientated"
+   ],
+   "explanation_correct": "Tachycardia, hypotension and oliguria together indicate reduced circulating volume after surgery, which needs assessment for hidden bleeding and fluid replacement. A dry dressing, controlled pain and normal orientation do not exclude hypovolaemia.",
+   "explanations_wrong": [
+    "A dry intact dressing is reassuring, although bleeding can still be hidden internally.",
+    "Pain that has been relieved by the prescribed dose does not indicate hypovolaemia after this surgery.",
+    "Normal orientation is reassuring, but older clients can lose it late in shock."
+   ],
+   "key_point": "Tachycardia, low pressure and oliguria after surgery mean volume loss.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-0538"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypoglycemia_signs",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A client with type 1 diabetes is being observed on the ward. Findings: Sweating with cool clammy skin | Tremor of both hands | Complaining of hunger and blurred vision | Blood glucose 148 mg/dL two hours ago | Passed urine normally this morning | Slept well last night. Click to highlight the three findings that suggest hypoglycaemia.",
+   "options": [
+    "Sweating with cool clammy skin",
+    "Tremor of both hands",
+    "Complaining of hunger and blurred vision",
+    "Blood glucose 148 mg/dL two hours ago",
+    "Passed urine normally this morning",
+    "Slept well last night"
+   ],
+   "explanation_correct": "Sweating with cool clammy skin, tremor and hunger with blurred vision are the adrenergic and neuroglycopenic signs of hypoglycaemia, and the glucose must be checked at once. A reading two hours old does not exclude a fall since then, and the other findings are unrelated.",
+   "explanations_wrong": [
+    "A glucose taken two hours ago does not reflect the level now, so it cannot rule out hypoglycaemia.",
+    "Passing urine normally is unrelated to the signs of hypoglycaemia.",
+    "Sleeping well the previous night is unrelated to the acute hypoglycaemic signs this client is showing."
+   ],
+   "key_point": "Hypoglycaemia: sweating, tremor, hunger, blurred vision.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-0539"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "fetal_distress",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A woman in labour is being monitored. Findings: Fetal heart baseline 175/min | Late decelerations after each contraction | Reduced variability over 30 minutes | Maternal blood pressure 118/74 mmHg | Maternal pulse 84/min | Contractions every 4 minutes lasting 45 seconds. Click to highlight the three findings that suggest fetal compromise.",
+   "options": [
+    "Fetal heart baseline 175/min",
+    "Late decelerations after each contraction",
+    "Reduced variability over 30 minutes",
+    "Maternal blood pressure 118/74 mmHg",
+    "Maternal pulse 84/min",
+    "Contractions every 4 minutes lasting 45 seconds"
+   ],
+   "explanation_correct": "A baseline above 160/min, late decelerations and reduced variability together indicate fetal compromise from reduced placental perfusion, which needs immediate action. The maternal observations and the contraction pattern are within normal limits.",
+   "explanations_wrong": [
+    "A maternal pressure of 118/74 mmHg is normal and is not a sign of fetal compromise in labour.",
+    "A maternal pulse of 84/min is a normal observation and does not suggest fetal compromise.",
+    "Contractions every 4 minutes lasting 45 seconds are within a normal labour pattern."
+   ],
+   "key_point": "Fetal compromise: tachycardia, late decelerations, reduced variability.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-0540"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_assessment",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A nurse assesses a baby six hours after birth. Findings: Respiratory rate 72/min with grunting | Nasal flaring and intercostal recession | Temperature 36.2 C | Heart rate 140/min | Weight 3.1 kg | Passing meconium. Click to highlight the three findings that need immediate review.",
+   "options": [
+    "Respiratory rate 72/min with grunting",
+    "Nasal flaring and intercostal recession",
+    "Temperature 36.2 C",
+    "Heart rate 140/min",
+    "Weight 3.1 kg",
+    "Passing meconium"
+   ],
+   "explanation_correct": "Tachypnoea with grunting, flaring and recession indicates respiratory distress, and a temperature of 36.2 C shows the baby is cold, which worsens distress, so all three need immediate review. The heart rate, weight and meconium are expected findings.",
+   "explanations_wrong": [
+    "A heart rate of 140/min is normal for a newborn and does not indicate distress at six hours of age.",
+    "A weight of 3.1 kg is within the normal range at birth and is not a sign of a problem.",
+    "Passing meconium in the first hours is an expected newborn finding."
+   ],
+   "key_point": "Newborn distress: grunting, flaring, recession, cold.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-0541"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "fall_risk",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A nurse assesses a client on admission. Findings: Fell twice at home in the past month | Takes a sedative at night | Needs help to stand from a chair | Walks with a stick | Blood pressure 126/78 mmHg | Oriented to time, place and person. Click to highlight the three findings that raise the fall risk.",
+   "options": [
+    "Fell twice at home in the past month",
+    "Takes a sedative at night",
+    "Needs help to stand from a chair",
+    "Walks with a stick",
+    "Blood pressure 126/78 mmHg",
+    "Oriented to time, place and person"
+   ],
+   "explanation_correct": "Previous falls, a sedative and needing help to stand are the three strongest fall risk factors here. Using a stick and normal pressure and orientation are not risk factors in themselves.",
+   "explanations_wrong": [
+    "Walking with a stick is an aid that may reduce risk rather than raise it.",
+    "A pressure of 126/78 mmHg is normal and is not a fall risk factor.",
+    "Being oriented to time, place and person reduces fall risk rather than increasing it."
+   ],
+   "key_point": "Fall risk: previous falls, sedatives, needing help to stand.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-0542"
+  }
+ ]
+}

@@ -1,0 +1,787 @@
+{
+ "batch_id": "batch-38",
+ "generated_at": "2026-12-07T14:32:13+02:00",
+ "title": "NurseBank batch 38",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 11,
+   "fundamentals": 6,
+   "management": 3,
+   "maternal_child": 9
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 29,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "asthma_severe",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 24-year-old woman with asthma is brought to the emergency department. She can speak only single words, her respiratory rate is 34/min and her peak flow is 35% of her best. What is the nurse's first action?",
+   "options": [
+    "Sit her upright, give oxygen and the prescribed nebulised bronchodilator",
+    "Lay her flat and give the nebulised bronchodilator",
+    "Wait for the arterial blood gas before giving any treatment",
+    "Give a prescribed sedative to reduce her work of breathing"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Speaking in single words with a peak flow at 35% of best is a severe attack, so the immediate action is upright positioning with oxygen and the prescribed nebulised bronchodilator, with escalation for further treatment.",
+   "explanations_wrong": [
+    "Lying her flat reduces lung expansion and increases the work of breathing in a severe attack.",
+    "Waiting for the blood gas delays the bronchodilator she needs within minutes.",
+    "A sedative suppresses the respiratory drive in a client who is already exhausted."
+   ],
+   "key_point": "Severe asthma: sit up, oxygen, nebulised bronchodilator at once.",
+   "id": "gulf-0563"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypertensive_emergency",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 58-year-old man has a blood pressure of 214/124 mmHg with a severe headache and blurred vision. He has missed his antihypertensives for four days. What should the nurse do first?",
+   "options": [
+    "Report the pressure and symptoms and prepare the prescribed IV antihypertensive",
+    "Give his usual oral antihypertensive and reassess in an hour",
+    "Recheck the pressure after an hour of rest",
+    "Advise him to restart his tablets tomorrow morning"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A pressure above 180/120 mmHg with headache and visual change is a hypertensive emergency, so the nurse reports at once and prepares controlled IV treatment while monitoring for complications.",
+   "explanations_wrong": [
+    "An oral dose from his usual prescription acts too slowly for a hypertensive emergency.",
+    "Rechecking the pressure in an hour leaves a client with visual symptoms untreated.",
+    "Restarting his tablets tomorrow does not treat the emergency in front of the nurse."
+   ],
+   "key_point": "Very high pressure with symptoms: report and treat with IV drugs.",
+   "id": "gulf-0564"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "dka_first_step",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 26-year-old man with type 1 diabetes is drowsy with a glucose of 486 mg/dL, pH 7.15 and a blood pressure of 96/58 mmHg. What is the priority?",
+   "options": [
+    "Starting the prescribed 0.9% sodium chloride bolus",
+    "Starting the insulin infusion before any fluid",
+    "Giving oral rehydration fluid while he is drowsy",
+    "Waiting for the potassium result before any treatment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "In ketoacidosis with hypotension the circulating volume is depleted, so fluid resuscitation comes first and the insulin infusion follows, with potassium checked before insulin is started.",
+   "explanations_wrong": [
+    "Insulin before fluid replacement worsens the hypotension by shifting fluid out of the circulation.",
+    "Oral fluids in a drowsy client risk aspiration and cannot correct the deficit.",
+    "Waiting for the potassium before any fluid delays resuscitation in a hypotensive client."
+   ],
+   "key_point": "DKA with low pressure: fluids first, then insulin.",
+   "id": "gulf-0565"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gi_bleed",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 62-year-old man vomits a large amount of fresh blood. His heart rate is 118/min and his blood pressure is 92/56 mmHg. Which action takes priority?",
+   "options": [
+    "Protecting the airway, securing IV access and preparing blood replacement",
+    "Giving an oral antacid and reassessing in 30 minutes",
+    "Sitting him up and encouraging him to drink water",
+    "Waiting for the endoscopy before starting any fluids"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A large haematemesis with tachycardia and hypotension threatens both the airway and the circulation, so airway protection, large-bore access and preparation for volume and blood replacement come together and first.",
+   "explanations_wrong": [
+    "An oral antacid does not stop the bleeding and delays resuscitation.",
+    "Sitting him up to drink water risks aspiration while he is vomiting blood.",
+    "Waiting for the endoscopy before fluids leaves him hypotensive."
+   ],
+   "key_point": "Haematemesis with shock: airway, access, blood.",
+   "id": "gulf-0566"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "urinary_retention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 70-year-old man has not passed urine for 10 hours. He is restless and reports severe lower abdominal pain, and a bladder scan shows 900 mL. What should the nurse do?",
+   "options": [
+    "Report the findings and prepare for catheterisation as prescribed",
+    "Encourage him to drink more fluids to flush the bladder",
+    "Apply a warm compress and reassess in two hours",
+    "Wait until the next shift to report the retention"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acute urinary retention with 900 mL and severe pain needs relief by catheterisation as prescribed, with the cause investigated, and the nurse reports and prepares rather than waiting.",
+   "explanations_wrong": [
+    "More oral fluids increase the distension and pain without relieving the retention.",
+    "A warm compress does not empty a bladder holding 900 mL.",
+    "Waiting until the next shift allows further distension and risks injury."
+   ],
+   "key_point": "Retention with pain: relieve it with a catheter, as prescribed.",
+   "id": "gulf-0567"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cellulitis_monitoring",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A 55-year-old woman is receiving IV antibiotics for cellulitis of the left leg. Which finding suggests the treatment is working?",
+   "options": [
+    "The area of redness has shrunk and her temperature has settled",
+    "The red area has spread to the knee overnight",
+    "Her temperature has risen to 38.9 C after 48 hours of treatment",
+    "Her white cell count has climbed since admission"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A shrinking area of erythema with a settling temperature shows the infection is responding, while spreading redness, a new fever and a rising white count would suggest it is not.",
+   "explanations_wrong": [
+    "A spreading red area indicates the infection is worsening rather than responding.",
+    "A new fever after 48 hours of treatment suggests the antibiotic is not effective.",
+    "A rising white cell count shows the infection is not controlled."
+   ],
+   "key_point": "Cellulitis responding: less redness, normal temperature.",
+   "id": "gulf-0568"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ckd_diet",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 60-year-old man with stage 4 chronic kidney disease asks about his diet. Which instruction is correct?",
+   "options": [
+    "Follow the prescribed limits on potassium, protein and sodium",
+    "Increase potassium-rich foods such as bananas and oranges",
+    "Eat a high-protein diet to protect the kidneys",
+    "Add salt freely to improve his appetite"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Advanced kidney disease needs limits on potassium, sodium and often protein, set by the dietitian, because the kidneys can no longer excrete potassium and the waste products of protein.",
+   "explanations_wrong": [
+    "Extra potassium risks hyperkalaemia, which can cause a fatal dysrhythmia.",
+    "A high-protein diet increases urea and the workload on failing kidneys.",
+    "Adding salt worsens fluid retention and blood pressure."
+   ],
+   "key_point": "Kidney disease: limit potassium, sodium and often protein.",
+   "id": "gulf-0569"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stroke_swallow",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 68-year-old man is 24 hours after a stroke and wants breakfast. He has facial weakness and a hoarse voice. What should the nurse do first?",
+   "options": [
+    "Keep him nil by mouth until his swallow has been assessed",
+    "Give him a soft diet and watch him while he eats",
+    "Give thin fluids through a straw to keep him hydrated",
+    "Encourage him to eat quickly before the food cools"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Facial weakness with a hoarse voice suggests dysphagia, so he stays nil by mouth until a swallow screen confirms it is safe, because aspiration can cause pneumonia.",
+   "explanations_wrong": [
+    "A soft diet before the swallow is assessed still risks aspiration.",
+    "Thin fluids through a straw increase aspiration risk in an unassessed swallow.",
+    "Eating quickly prevents safe chewing and swallowing and is not an assessment."
+   ],
+   "key_point": "Stroke with facial weakness: nil by mouth until the swallow is screened.",
+   "id": "gulf-0570"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypothyroidism_teaching",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 45-year-old woman is starting levothyroxine for hypothyroidism. Which instruction does the nurse give?",
+   "options": [
+    "Take it in the morning on an empty stomach and report palpitations or weight loss",
+    "Take it with breakfast to reduce stomach upset",
+    "Stop the tablets once her energy returns",
+    "Double the dose on days when she feels tired"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Levothyroxine is taken on an empty stomach in the morning for consistent absorption, and palpitations or weight loss suggest the dose is too high and must be reported.",
+   "explanations_wrong": [
+    "Taking it with breakfast reduces absorption and makes the level unpredictable.",
+    "Stopping when energy returns allows the hypothyroidism to return.",
+    "Doubling the dose can cause palpitations and atrial fibrillation."
+   ],
+   "key_point": "Levothyroxine: morning, empty stomach, report over-replacement signs.",
+   "id": "gulf-0571"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hip_fracture_pain",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 78-year-old woman with a fractured neck of femur is waiting for surgery and reports pain of 9/10. Which action is correct?",
+   "options": [
+    "Give the prescribed analgesia and reassess her pain and response",
+    "Withhold analgesia until the surgeon reviews her in the morning",
+    "Encourage her to stay still and distract herself from the pain",
+    "Wait for the next scheduled medication round before giving anything"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Unrelieved fracture pain raises the risk of delirium and complications, so the prescribed analgesia is given and its effect reassessed, with neurovascular checks alongside.",
+   "explanations_wrong": [
+    "Withholding analgesia causes avoidable distress and increases the risk of delirium.",
+    "Distraction does not treat severe fracture pain.",
+    "Waiting for the next round leaves her in severe pain for hours."
+   ],
+   "key_point": "Fracture pain: give the prescribed analgesia and reassess.",
+   "id": "gulf-0572"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "alcohol_withdrawal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 44-year-old man admitted for another reason stopped drinking two days ago. Which finding is the earliest sign of alcohol withdrawal?",
+   "options": [
+    "Tremor, sweating and a rising pulse",
+    "A generalised seizure",
+    "Vivid hallucinations of insects on the wall",
+    "Deep, settled sleep through the night"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Tremor, sweating, anxiety and tachycardia appear within the first day or two and are the early signs that allow treatment before seizures or delirium tremens develop.",
+   "explanations_wrong": [
+    "A seizure can occur later in withdrawal and is not the earliest sign.",
+    "Hallucinations usually appear after the early tremor and autonomic signs.",
+    "Deep sleep is not a feature; insomnia and agitation are."
+   ],
+   "key_point": "Withdrawal: tremor, sweating and tachycardia come first.",
+   "id": "gulf-0573"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "hyperemesis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 12 weeks gestation has vomited for four days and cannot keep fluids down. Which finding most urgently needs reporting?",
+   "options": [
+    "A heart rate of 112/min with dark, scanty urine",
+    "A craving for sour foods",
+    "Sleeping more than usual during the day",
+    "Mild nausea that settles after breakfast"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Tachycardia with concentrated scanty urine shows she is significantly dehydrated and needs intravenous fluids, with electrolytes checked for the hypokalaemia that prolonged vomiting causes.",
+   "explanations_wrong": [
+    "A food craving is unrelated to her fluid state.",
+    "Sleeping more is not the most urgent finding here.",
+    "Mild nausea that settles does not indicate dehydration."
+   ],
+   "key_point": "Hyperemesis: tachycardia and scanty dark urine mean dehydration.",
+   "id": "gulf-0574"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "cord_prolapse",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "During a vaginal examination after the membranes rupture, the midwife feels the umbilical cord in the vagina. What is the priority action?",
+   "options": [
+    "Call for help, raise the hips and relieve pressure on the cord",
+    "Sit her upright and wait for the next contraction",
+    "Push the cord back into the uterus with a gloved hand",
+    "Wait for the fetal heart to be checked before acting"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cord prolapse compromises fetal blood flow, so help is called, the hips are raised and pressure on the cord relieved while preparations for immediate delivery are made.",
+   "explanations_wrong": [
+    "Sitting her upright increases pressure on the cord and worsens fetal hypoxia.",
+    "Replacing the cord by hand can cause vasospasm and is not done.",
+    "Waiting for a heart check wastes the minutes that matter."
+   ],
+   "key_point": "Cord prolapse: call for help, hips up, relieve cord pressure.",
+   "id": "gulf-0575"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "shoulder_dystocia",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "After the head delivers the shoulders do not follow, and the baby's chin is retracted against the perineum. What should the midwife do?",
+   "options": [
+    "Call for help and use the manoeuvre that frees the anterior shoulder",
+    "Apply firm traction to the baby's head",
+    "Apply fundal pressure to push the baby out",
+    "Wait for the next contraction before doing anything"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Shoulder dystocia is an emergency: help is called, the manoeuvre to release the impacted anterior shoulder is used and fundal pressure is avoided while the team prepares for further measures.",
+   "explanations_wrong": [
+    "Strong traction on the head can injure the brachial plexus and does not free the shoulder.",
+    "Fundal pressure increases impaction and can cause uterine rupture.",
+    "Waiting for the next contraction without acting allows hypoxia to progress."
+   ],
+   "key_point": "Shoulder dystocia: call for help, free the shoulder, never push the fundus.",
+   "id": "gulf-0576"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "endometritis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is three days after a caesarean birth. Which finding suggests endometritis?",
+   "options": [
+    "Fever, uterine tenderness and offensive lochia",
+    "Lochia rubra that is decreasing each day",
+    "Afterpains that ease with the prescribed analgesia",
+    "A healed incision with no redness or discharge"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever with uterine tenderness and offensive lochia after birth indicates infection of the uterine lining, which needs cultures and antibiotics.",
+   "explanations_wrong": [
+    "Decreasing lochia rubra is an expected finding in the first days.",
+    "Afterpains that ease with analgesia are normal involution pain.",
+    "A healed incision without redness does not suggest a uterine infection."
+   ],
+   "key_point": "Postnatal fever with a tender uterus: endometritis.",
+   "id": "gulf-0577"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_dvt",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is five days after a vaginal birth and reports pain in the left calf. The calf is warm and swollen. Which action is correct?",
+   "options": [
+    "Report the findings and keep her leg still until it is assessed",
+    "Massage the calf to relieve the tightness",
+    "Encourage her to walk briskly to improve circulation",
+    "Apply heat and wrap the leg tightly with a bandage"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A warm swollen calf after birth suggests a deep vein thrombosis, so the nurse reports it and avoids massage or mobilisation that could dislodge a clot while anticoagulation is arranged.",
+   "explanations_wrong": [
+    "Massaging the calf can dislodge a thrombus and cause a pulmonary embolism.",
+    "Brisk walking increases the risk of embolisation before treatment.",
+    "Heat and tight wrapping do not treat the clot and can worsen swelling."
+   ],
+   "key_point": "Postnatal calf pain: report, do not massage.",
+   "id": "gulf-0578"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_hypoglycemia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A baby born to a mother with diabetes is jittery and feeds poorly at four hours of age. What should the nurse do?",
+   "options": [
+    "Check the blood glucose and feed the baby as the protocol directs",
+    "Give the baby water and reassess in an hour",
+    "Wrap the baby warmly and wait for the next feed",
+    "Give a sedative so the jitteriness settles"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Infants of diabetic mothers are at risk of hypoglycaemia, so jitteriness and poor feeding prompt a glucose check and early feeding per protocol, with intravenous glucose if the level is low.",
+   "explanations_wrong": [
+    "Water does not raise the glucose and delays treatment.",
+    "Wrapping and waiting allows hypoglycaemia to worsen and can cause seizures.",
+    "A sedative masks the signs and does not treat the low glucose."
+   ],
+   "key_point": "Jittery baby of a diabetic mother: check glucose, feed early.",
+   "id": "gulf-0579"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "neonatal_sepsis",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A baby is 36 hours old. Which cluster of findings most suggests neonatal sepsis?",
+   "options": [
+    "Temperature instability with poor feeding, lethargy and grunting",
+    "A brief startle when the door closes",
+    "Mild jaundice with good feeding and normal activity",
+    "Passing meconium in the first day of life"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Neonatal sepsis presents with non-specific signs: unstable temperature, poor feeding, lethargy and respiratory grunting, which need urgent cultures and antibiotics.",
+   "explanations_wrong": [
+    "A brief startle to noise is a normal reflex in a newborn.",
+    "Mild jaundice with good feeding needs monitoring rather than urgent cultures.",
+    "Meconium in the first day is an expected finding."
+   ],
+   "key_point": "Newborn sepsis: temperature instability, poor feeding, lethargy, grunting.",
+   "id": "gulf-0580"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "croup",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A three-year-old has a barking cough and a hoarse voice that is worse at night. He is not drooling and has no stridor at rest. What is the appropriate advice?",
+   "options": [
+    "Keep him calm and upright, and return if he develops stridor at rest",
+    "Examine his throat with a spatula to look for exudate",
+    "Give a cough suppressant so he can sleep through",
+    "Encourage him to cry and take deep breaths to clear the airway"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A barking cough with a hoarse voice and no stridor at rest fits mild croup, which is managed by keeping the child calm and upright, with return if stridor appears at rest or he struggles to breathe.",
+   "explanations_wrong": [
+    "Examining the throat with a spatula risks provoking obstruction.",
+    "A cough suppressant does not treat the airway swelling of croup.",
+    "Crying worsens the stridor and the obstruction."
+   ],
+   "key_point": "Croup: keep calm and upright; stridor at rest means return.",
+   "id": "gulf-0581"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "febrile_convulsion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A two-year-old is having a generalised seizure with a temperature of 39.2 C. What should the nurse do first?",
+   "options": [
+    "Protect him from injury and position him to keep the airway clear",
+    "Place a padded object between his teeth",
+    "Restrain his arms and legs to stop the movements",
+    "Give oral paracetamol during the seizure"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A febrile convulsion is managed by protecting the child from injury, positioning to keep the airway clear and timing the seizure, with antipyretics afterwards and assessment of the cause of the fever.",
+   "explanations_wrong": [
+    "An object in the mouth can break teeth and obstruct the airway.",
+    "Restraining the limbs during a seizure can cause injury.",
+    "Oral antipyretics during the seizure risk aspiration."
+   ],
+   "key_point": "Febrile seizure: protect, position, time it, nothing in the mouth.",
+   "id": "gulf-0582"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "hand_hygiene_moment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse is about to prepare an intravenous infusion. Which hand hygiene action is required?",
+   "options": [
+    "Cleaning the hands immediately before the aseptic task",
+    "Cleaning the hands only after the infusion is connected",
+    "Relying on gloves without cleaning the hands",
+    "Cleaning the hands once at the start of the shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Preparing an infusion is an aseptic task, so hand hygiene is performed immediately before it to prevent organisms entering the line or the fluid.",
+   "explanations_wrong": [
+    "Cleaning only afterwards leaves the aseptic procedure unprotected.",
+    "Gloves do not replace hand hygiene.",
+    "Cleaning at the start of the shift does not cover each aseptic task."
+   ],
+   "key_point": "Hand hygiene immediately before every aseptic task.",
+   "id": "gulf-0583"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pressure_injury_stage",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a blister over the heel with partial-thickness skin loss. How does the nurse document this?",
+   "options": [
+    "A stage 2 pressure injury",
+    "A stage 1 pressure injury",
+    "A stage 3 pressure injury",
+    "A stage 4 pressure injury"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Partial-thickness loss with a blister is a stage 2 pressure injury, which needs offloading and a dressing that supports healing.",
+   "explanations_wrong": [
+    "A stage 1 injury shows intact skin with non-blanching redness.",
+    "A stage 3 injury is full thickness with fat visible.",
+    "A stage 4 injury exposes muscle, tendon or bone."
+   ],
+   "key_point": "Blister or partial-thickness loss: stage 2.",
+   "id": "gulf-0584"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "tablet_calculation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The prescription is 750 mg and the stock tablets are 250 mg. How many tablets does the nurse give?",
+   "options": [
+    "3 tablets",
+    "1 tablet",
+    "2 tablets",
+    "4 tablets"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "750 mg divided by 250 mg per tablet is 3 tablets, which is checked against the prescription before administration.",
+   "explanations_wrong": [
+    "1 tablet would give only 250 mg, a third of the prescribed dose.",
+    "2 tablets would give 500 mg, short of the prescription.",
+    "4 tablets would give 1,000 mg, more than prescribed."
+   ],
+   "key_point": "Dose ordered divided by dose per tablet gives the number of tablets.",
+   "id": "gulf-0585"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "drip_rate",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An order is for 500 mL over 4 hours using tubing that delivers 20 drops per mL. What rate does the nurse set?",
+   "options": [
+    "About 42 drops per minute",
+    "About 21 drops per minute",
+    "About 63 drops per minute",
+    "About 84 drops per minute"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "500 mL over 240 minutes is 2.08 mL per minute, and multiplying by 20 gives about 42 drops per minute.",
+   "explanations_wrong": [
+    "21 drops per minute would deliver only about 250 mL over the four hours.",
+    "63 drops per minute would deliver about 750 mL, half as much again as ordered.",
+    "84 drops per minute would deliver about 1,000 mL, twice the order."
+   ],
+   "key_point": "mL per minute times the drop factor gives drops per minute.",
+   "id": "gulf-0586"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "temperature_route",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient has just drunk a hot cup of tea. Which action does the nurse take before measuring an oral temperature?",
+   "options": [
+    "Wait at least 15 minutes or use another route",
+    "Take the reading immediately and record it",
+    "Take the reading twice and average the two",
+    "Record the temperature from the previous shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A hot drink warms the mouth, so the nurse waits before an oral reading or uses another route, otherwise the result will be falsely high.",
+   "explanations_wrong": [
+    "An immediate oral reading records the drink's heat, not the body temperature.",
+    "Averaging two false readings gives another false reading.",
+    "Recording a previous value instead of measuring leaves the patient unmonitored."
+   ],
+   "key_point": "Hot drink: wait before an oral temperature.",
+   "id": "gulf-0587"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "refusal_documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient refuses his morning medication. How does the nurse document this?",
+   "options": [
+    "Record the refusal, the explanation given and that the prescriber was informed",
+    "Write that the dose was given so the chart looks complete",
+    "Leave the medication chart blank for that dose",
+    "Record only that the patient was uncooperative"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The record states that the medicine was refused, what the nurse explained, and that the prescriber was informed, so the decision and the follow-up are both visible.",
+   "explanations_wrong": [
+    "Writing that the dose was given when it was not is falsification.",
+    "A blank chart leaves no record of the refusal or the notification.",
+    "Describing the patient as uncooperative is opinion, not a record of the event."
+   ],
+   "key_point": "Refusal: document it, the explanation, and the prescriber notification.",
+   "id": "gulf-0588"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "prioritise_four",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is caring for four patients on a medical ward. Which one should be seen first?",
+   "options": [
+    "The patient who has become breathless with a respiratory rate of 30/min",
+    "The patient asking for an extra blanket",
+    "The patient asking about visiting hours",
+    "The patient whose dressing change is due in two hours"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "New breathlessness with tachypnoea signals a deteriorating patient and is assessed before routine requests.",
+   "explanations_wrong": [
+    "A request for a blanket can wait and does not indicate deterioration.",
+    "A question about visiting hours is not a clinical need.",
+    "A dressing due in two hours is planned care, not an emergency."
+   ],
+   "key_point": "New breathlessness comes before routine requests.",
+   "id": "gulf-0589"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation_lpn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is assigning care on a ward. Which task is appropriate to delegate to a licensed practical nurse?",
+   "options": [
+    "Administering scheduled oral analgesia to a stable patient",
+    "Assessing a patient who has developed new chest pain",
+    "Writing the care plan for a newly admitted complex patient",
+    "Deciding whether a patient's oxygen flow should be increased"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oral analgesia to a stable patient is a predictable task within the LPN's scope, while assessment and care planning stay with the registered nurse.",
+   "explanations_wrong": [
+    "New chest pain needs nursing judgement and stays with the registered nurse.",
+    "Care planning for a complex patient requires registered nurse judgement.",
+    "Deciding about oxygen flow is a clinical decision, not a delegated task."
+   ],
+   "key_point": "LPN: predictable tasks. RN: assessment and planning.",
+   "id": "gulf-0590"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "incident_report",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient receives a dose of insulin later than prescribed. What should the nurse do?",
+   "options": [
+    "Assess the patient, inform the prescriber and complete an incident report",
+    "Record the dose as given on time so the chart is accurate",
+    "Say nothing because the patient feels well afterwards",
+    "Mention the incident report in the clinical notes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A delayed dose is a medication error, so the nurse assesses the patient, informs the prescriber and files an incident report, while documenting the facts in the clinical record.",
+   "explanations_wrong": [
+    "Recording the dose as given on time hides the error and prevents learning from it.",
+    "Saying nothing leaves the prescriber unaware of a possible glucose problem.",
+    "Referring to the incident report in the clinical notes mixes a quality document with the record."
+   ],
+   "key_point": "Medication error: assess, inform, report, document facts.",
+   "id": "gulf-0591"
+  }
+ ]
+}

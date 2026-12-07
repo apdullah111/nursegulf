@@ -1,0 +1,1054 @@
+{
+ "batch_id": "batch-101",
+ "generated_at": "2026-12-07T17:11:46+02:00",
+ "title": "NurseBank batch 101",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 2,
+   "management_of_care": 6,
+   "pharm": 7,
+   "physiological_adaptation": 7,
+   "psychosocial": 2,
+   "risk_potential": 6,
+   "safety_infection_control": 4
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 37
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "discharge_planning_early",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is admitted with a new diagnosis of heart failure. Which action by the nurse best prepares him for going home?",
+   "options": [
+    "Start teaching about medicines and daily weights from the first day of the admission",
+    "Wait until the morning of discharge to begin any teaching",
+    "Give all the written information to his wife and let her explain it",
+    "Ask the community team to do all the teaching after discharge"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Teaching spread across the admission and repeated lets him absorb what he needs before he goes home.",
+   "explanations_wrong": [
+    "The last morning is too late for new information to be understood.",
+    "Handing the information to his wife leaves him unable to manage himself.",
+    "The community team supports discharge but does not replace the teaching here."
+   ],
+   "key_point": "Start discharge teaching on day one, not on the last morning.",
+   "id": "nclex-1718"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "two_identifiers",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is about to give a medicine to a client who is drowsy. Which action is correct?",
+   "options": [
+    "Check the identity band and ask the client to state his name and date of birth",
+    "Ask the client in the next bed whether this is the right person",
+    "Check the name on the medicine chart only",
+    "Assume it is the right client because the bed number matches"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Two identifiers checked against the band are what confirm identity before a medicine, even when the client is drowsy.",
+   "explanations_wrong": [
+    "Another client cannot confirm identity.",
+    "The chart alone does not confirm the person in the bed.",
+    "Bed numbers change and do not identify a person."
+   ],
+   "key_point": "Medicine rounds: two identifiers against the band, every time.",
+   "id": "nclex-1719"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "family_witnessing_resuscitation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A family member asks to stay in the room during resuscitation. What is the best response?",
+   "options": [
+    "Offer support and let him stay if it can be done safely and someone can be with him",
+    "Refuse because families are always in the way",
+    "Tell him to wait in the corridor and not to ask questions",
+    "Allow him in without explaining anything"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Family presence can be supported when there is space and a staff member to stay with them and explain what is happening.",
+   "explanations_wrong": [
+    "Refusing outright ignores a reasonable request that can be met safely.",
+    "Telling him not to ask questions removes the support he needs.",
+    "Letting him in with no explanation adds distress."
+   ],
+   "key_point": "Family presence at resuscitation: support it when it can be done safely.",
+   "id": "nclex-1720"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation_of_vital_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is deciding what to delegate to a nursing assistant. Which task is appropriate?",
+   "options": [
+    "Recording the weight of a client who can stand on the scales",
+    "Deciding whether a client's blood pressure needs reporting",
+    "Teaching a client how to check his own pulse",
+    "Assessing a client who says he feels faint"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Weighing a client who can stand is a routine measurement within the assistant's role.",
+   "explanations_wrong": [
+    "Deciding what to report needs nursing judgement.",
+    "Teaching is not delegated to the assistant.",
+    "Assessing a faint client needs the registered nurse."
+   ],
+   "key_point": "Delegate routine measurements, keep judgement, teaching and assessment.",
+   "id": "nclex-1721"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_site_rotation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has been injecting insulin into the same small area of his abdomen for months and has firm lumps there. What should the nurse teach him?",
+   "options": [
+    "Rotate sites within the same general area and avoid the lumps",
+    "Keep using the lumps because the skin is used to the needle",
+    "Move to injecting into a muscle instead",
+    "Stop rotating and use the arm only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Lumps from repeated use of one spot change absorption, so sites are rotated within an area and the lumps are avoided.",
+   "explanations_wrong": [
+    "Injecting into lumpy tissue gives unpredictable absorption.",
+    "Insulin is given into fat, not muscle.",
+    "Using only the arm limits the sites available and is not the answer."
+   ],
+   "key_point": "Rotate injection sites and avoid lumpy areas.",
+   "id": "nclex-1722"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotic_aminoglycoside_toxicity",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is receiving an aminoglycoside. Which new symptom should the nurse report at once?",
+   "options": [
+    "Ringing in the ears and difficulty hearing",
+    "A metallic taste in the mouth",
+    "Mild nausea after the dose",
+    "A dry mouth overnight"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Ringing and hearing change suggest damage to the eighth nerve, which is a known serious effect of aminoglycosides.",
+   "explanations_wrong": [
+    "A metallic taste is not the sign of the serious toxicity here.",
+    "Mild nausea is common and not the concern.",
+    "A dry mouth is not specific to this drug."
+   ],
+   "key_point": "Aminoglycosides: report ringing or hearing change immediately.",
+   "id": "nclex-1723"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diuretic_electrolyte_monitoring",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has been on a strong diuretic for a week. Which blood result should the nurse review most carefully?",
+   "options": [
+    "Potassium",
+    "Calcium",
+    "Albumin",
+    "Bilirubin"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Strong diuretics lower potassium, which affects the heart rhythm, so that result matters most.",
+   "explanations_wrong": [
+    "Calcium is not the main electrolyte lost with these diuretics.",
+    "Albumin is not the result affected most.",
+    "Bilirubin relates to the liver rather than the diuretic."
+   ],
+   "key_point": "On a strong diuretic, watch the potassium.",
+   "id": "nclex-1724"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "inhaler_preventer_vs_reliever",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has two inhalers, one for prevention and one for relief. How should the nurse explain them?",
+   "options": [
+    "The preventer is used regularly and the reliever when symptoms come on",
+    "Both inhalers are used only when breathless",
+    "The preventer is used only in an emergency",
+    "The reliever is used daily and the preventer as needed"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The preventer is taken regularly to control the disease and the reliever is used when symptoms appear.",
+   "explanations_wrong": [
+    "Using the preventer only when breathless loses its benefit.",
+    "The preventer is not an emergency medicine.",
+    "The two inhalers have been described the wrong way round."
+   ],
+   "key_point": "Preventer daily, reliever when symptoms come on.",
+   "id": "nclex-1725"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_naloxone_duration",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is given naloxone after an opioid overdose and wakes up. Why does the nurse keep monitoring him closely?",
+   "options": [
+    "Naloxone can wear off before the opioid does, so drowsiness can return",
+    "Naloxone causes a permanent change in his breathing pattern",
+    "The opioid has been completely removed from his body",
+    "He is at risk of a seizure from the naloxone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Naloxone is shorter acting than many opioids, so respiratory depression can come back when it wears off.",
+   "explanations_wrong": [
+    "Naloxone does not permanently change his breathing.",
+    "The opioid is still present and can act again.",
+    "Seizure is not the reason for the continued monitoring here."
+   ],
+   "key_point": "After naloxone, keep watching: it wears off before the opioid does.",
+   "id": "nclex-1726"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "suicide_precaution_observation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client on suicide precautions asks for privacy while he uses the bathroom. What should the nurse do?",
+   "options": [
+    "Keep him within sight at the distance the policy sets while giving as much privacy as is safe",
+    "Close the door and wait outside for five minutes",
+    "Let him use the bathroom alone because he asked politely",
+    "Refuse the bathroom until the psychiatrist reviews him"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Observation continues at the level the policy sets, because the bathroom is a high risk place for self harm.",
+   "explanations_wrong": [
+    "A closed door removes the observation that protects him.",
+    "Being alone in the bathroom is the risk that precautions exist to prevent.",
+    "Refusing the bathroom is not necessary and adds distress."
+   ],
+   "key_point": "Suicide precautions continue in the bathroom, at the policy distance.",
+   "id": "nclex-1727"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "falls_after_epidural",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has had an epidural and her legs are still numb. Which action matters most for her safety?",
+   "options": [
+    "Call for help and use a hoist for any transfer until she has full feeling and strength back",
+    "Let her walk with one nurse holding her arm",
+    "Encourage her to stand to test her legs",
+    "Leave the side rails down so she can get out easily"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Until feeling and strength return, transfers need help and a hoist, because numb legs cannot bear weight safely.",
+   "explanations_wrong": [
+    "Walking a numb client risks a fall and injury.",
+    "Testing her legs by standing is exactly how falls happen.",
+    "Rails down with numb legs invites a fall."
+   ],
+   "key_point": "Numb legs: hoist and help until full feeling returns.",
+   "id": "nclex-1728"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "oxygen_and_smoking",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on oxygen asks whether he can smoke outside the ward entrance. What should the nurse say?",
+   "options": [
+    "Smoking is not safe anywhere near oxygen equipment, so he needs a plan to stop and support to do it",
+    "Smoking outside is fine as long as he takes the cannula off",
+    "He can smoke in the bathroom with the fan on",
+    "He should cut down to two cigarettes a day and keep the oxygen on"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxygen soaks into clothing and bedding, so smoking anywhere near the equipment is a fire risk, and stopping is the safe advice with support.",
+   "explanations_wrong": [
+    "Oxygen remains on the clothing after the cannula comes off.",
+    "A bathroom with a fan is still a confined space with oxygen present.",
+    "Reducing cigarettes does not remove the fire risk."
+   ],
+   "key_point": "Oxygen plus smoking is a fire risk: no smoking near the equipment.",
+   "id": "nclex-1729"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "iv_site_check",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is checking an intravenous site. Which finding needs immediate action?",
+   "options": [
+    "Redness, swelling and pain spreading up the arm from the cannula",
+    "A small bruise at the site from insertion",
+    "Clear fluid leaking slightly at the hub",
+    "The dressing lifting at one corner"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Spreading redness, swelling and pain suggest infection or infiltration and the cannula needs review at once.",
+   "explanations_wrong": [
+    "A small bruise from insertion is a common finding.",
+    "A slight leak at the hub needs attention but not urgently in the same way.",
+    "A lifting dressing needs changing but is not the emergency here."
+   ],
+   "key_point": "IV site: spreading redness, swelling and pain means act at once.",
+   "id": "nclex-1730"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "shock_early_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding is the earliest sign that a client may be going into shock?",
+   "options": [
+    "Restlessness and a rising pulse with cool extremities",
+    "A fall in blood pressure with unresponsiveness",
+    "A strong bounding pulse with warm flushed skin",
+    "A temperature of 39 C with shivering"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Restlessness with a rising pulse and cool peripheries appears before the blood pressure falls.",
+   "explanations_wrong": [
+    "A fall in pressure with unresponsiveness is a late sign.",
+    "A bounding pulse with flushing fits a different picture.",
+    "A high temperature with shivering suggests infection rather than early shock."
+   ],
+   "key_point": "Early shock: restlessness, rising pulse, cool extremities.",
+   "id": "nclex-1731"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "raised_icp_positioning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a head injury has raised intracranial pressure. Which position should the nurse use?",
+   "options": [
+    "Head of bed raised with the head in line with the body",
+    "Flat on the back with the head turned to the side",
+    "Head down with the foot of the bed raised",
+    "Sitting fully upright with the neck flexed forward"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A raised head with the head in line improves venous drainage without compressing the neck.",
+   "explanations_wrong": [
+    "Lying flat raises the pressure inside the skull.",
+    "Head down position raises intracranial pressure further.",
+    "A flexed neck obstructs venous drainage."
+   ],
+   "key_point": "Raised ICP: head of bed up, head in line, no neck flexion.",
+   "id": "nclex-1732"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "urine_output_after_catheter",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has had an indwelling catheter removed six hours ago and has not passed urine. He says his bladder feels full. What should the nurse do?",
+   "options": [
+    "Check for a palpable bladder and report if he cannot pass urine",
+    "Wait until the morning to see whether he passes urine",
+    "Give him a diuretic to help him pass urine",
+    "Recatheterise him without an order"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A full bladder with no urine passed after removal needs checking and reporting so retention is dealt with.",
+   "explanations_wrong": [
+    "Waiting overnight allows painful retention and possible damage.",
+    "A diuretic does not relieve an obstructed bladder.",
+    "Recatheterising needs an order."
+   ],
+   "key_point": "No urine after catheter removal with a full bladder: check and report.",
+   "id": "nclex-1733"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "wound_dehiscence",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is day five after abdominal surgery and says something has given way with a sudden gush of pink fluid. What should the nurse do first?",
+   "options": [
+    "Lay him down with his knees bent, cover the wound with a sterile dressing and call for help",
+    "Sit him up to look at the wound more closely",
+    "Ask him to cough to test the wound",
+    "Change the dressing and document the finding"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A wound that has given way is managed by lying him down with knees bent to reduce tension, covering it with a sterile dressing and getting help at once.",
+   "explanations_wrong": [
+    "Sitting up increases tension on the wound.",
+    "Asking him to cough can worsen the dehiscence.",
+    "Changing the dressing alone delays escalation."
+   ],
+   "key_point": "Dehiscence: lie flat with knees bent, sterile cover, call for help.",
+   "id": "nclex-1734"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "hand_rub_versus_wash",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "When must a nurse wash with soap and water rather than use alcohol rub?",
+   "options": [
+    "After caring for a client with a spore forming infection such as Clostridioides difficile",
+    "Before touching a client's intact skin",
+    "After removing gloves when the hands are not visibly dirty",
+    "Before and after taking a blood pressure"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Alcohol does not remove spores, so soap and water is needed after contact with spore forming organisms.",
+   "explanations_wrong": [
+    "Alcohol rub is fine before touching intact skin.",
+    "Alcohol rub is appropriate when hands are not visibly soiled.",
+    "Routine observations do not require soap and water."
+   ],
+   "key_point": "Spore forming infections need soap and water, not alcohol rub.",
+   "id": "nclex-1735"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "pneumonia_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action best lowers a client's risk of hospital acquired pneumonia?",
+   "options": [
+    "Help him sit up, deep breathe and walk as soon as he is able",
+    "Keep him flat and resting to protect his airway",
+    "Give a prophylactic antibiotic without an order",
+    "Limit his fluid intake so he does not cough"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Upright positioning, deep breathing and early movement clear secretions and reduce the risk of pneumonia.",
+   "explanations_wrong": [
+    "Lying flat allows secretions to pool.",
+    "Antibiotics are given on prescription, not prophylactically by the nurse.",
+    "Fluid restriction thickens secretions."
+   ],
+   "key_point": "Prevent pneumonia: sit up, deep breathe, mobilise.",
+   "id": "nclex-1736"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "sterile_field_contamination",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is setting up a sterile field and a small amount of solution splashes onto it. What should the nurse do?",
+   "options": [
+    "Consider the field contaminated and start again with a new pack",
+    "Use the field quickly before anything else touches it",
+    "Wipe the wet patch with a swab and carry on",
+    "Blot the area with a sterile gauze and continue"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Once a sterile field is wet through it is contaminated and is replaced rather than patched up.",
+   "explanations_wrong": [
+    "Speed does not make a contaminated field safe.",
+    "Wiping does not restore sterility.",
+    "Blotting leaves the field contaminated."
+   ],
+   "key_point": "A wet sterile field is contaminated: start again.",
+   "id": "nclex-1737"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "positioning_and_pressure",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client cannot turn himself and is on a pressure redistributing mattress. Which action is correct?",
+   "options": [
+    "Reposition him on the schedule for his risk and check the skin each time",
+    "Leave him in one position because the mattress does the work",
+    "Rub the reddened areas to improve the circulation",
+    "Raise the head of the bed as high as possible for comfort"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Even on a special mattress, scheduled repositioning with skin checks is what prevents pressure injury.",
+   "explanations_wrong": [
+    "No mattress removes the need to reposition.",
+    "Rubbing reddened skin causes damage.",
+    "A high head of bed increases shear over the sacrum."
+   ],
+   "key_point": "Special mattress plus scheduled repositioning and skin checks.",
+   "id": "nclex-1738"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "mouth_care_stomatitis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client having chemotherapy has sore mouth ulcers. Which action is correct?",
+   "options": [
+    "Rinse with the prescribed solution and use a very soft brush",
+    "Use a firm brush to keep the mouth clean",
+    "Rinse with a strong alcohol based mouthwash",
+    "Avoid all mouth care until the ulcers heal"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gentle rinsing with the prescribed solution and a very soft brush keeps the mouth clean without more damage.",
+   "explanations_wrong": [
+    "A firm brush would cause bleeding and pain.",
+    "Alcohol based rinses sting and dry the mouth.",
+    "Avoiding mouth care allows infection and worse ulceration."
+   ],
+   "key_point": "Sore mouth: prescribed rinse, very soft brush, keep cleaning.",
+   "id": "nclex-1739"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "blood_pressure_home_measurement",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is learning to measure his blood pressure at home. Which advice is correct?",
+   "options": [
+    "Sit quietly for a few minutes first with the arm supported at heart level",
+    "Measure straight after climbing the stairs for a true reading",
+    "Measure only when you feel unwell",
+    "Use a cuff over a thick sleeve to save time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Resting first with the arm supported at heart level gives a reading that can be compared day to day.",
+   "explanations_wrong": [
+    "Measuring after stairs gives a falsely high reading.",
+    "Measuring only when unwell hides the trend.",
+    "A cuff over clothing gives an inaccurate reading."
+   ],
+   "key_point": "Home blood pressure: rest first, arm supported at heart level.",
+   "id": "nclex-1740"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "dental_health_advice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client asks how to keep his teeth healthy. Which advice is correct?",
+   "options": [
+    "Brush twice a day with fluoride toothpaste and limit sugary drinks",
+    "Brush once a week and use mouthwash instead",
+    "Chew sugary sweets to clean the teeth between meals",
+    "Skip dental visits unless the teeth hurt"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Brushing twice daily with fluoride and cutting sugary drinks are the measures that prevent decay.",
+   "explanations_wrong": [
+    "Brushing weekly is far too infrequent.",
+    "Sugar feeds the bacteria that cause decay.",
+    "Waiting for pain means decay has progressed."
+   ],
+   "key_point": "Teeth: brush twice daily with fluoride, limit sugar, see a dentist.",
+   "id": "nclex-1741"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "agitated_client_safety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is shouting and pacing after being told he cannot leave. What should the nurse do first?",
+   "options": [
+    "Keep a safe distance, speak calmly and ask what is upsetting him",
+    "Stand close and tell him to sit down",
+    "Call security straight away",
+    "Ignore him until he calms down"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A calm approach from a safe distance and an attempt to understand the concern is the first step in de-escalation.",
+   "explanations_wrong": [
+    "Standing close can feel threatening and escalate things.",
+    "Security is a later step if de-escalation fails.",
+    "Ignoring him leaves him escalating unwitnessed."
+   ],
+   "key_point": "Agitation: safe distance, calm voice, find the concern.",
+   "id": "nclex-1742"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety_breathing_technique",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is very anxious before a procedure. Which action is most useful?",
+   "options": [
+    "Teach slow breathing and stay with him while he uses it",
+    "Tell him to calm down and stop worrying",
+    "Leave him alone so he can collect himself",
+    "Give him a sedative without an order"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Slow breathing with the nurse present gives him something to do and reduces the physical signs of anxiety.",
+   "explanations_wrong": [
+    "Telling him to calm down rarely helps and can add pressure.",
+    "Leaving him alone removes support at the moment he needs it.",
+    "Sedation needs a prescription."
+   ],
+   "key_point": "Anxiety: teach slow breathing and stay with him.",
+   "id": "nclex-1743"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "urgent_vs_routine",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A nurse has several tasks. Which should be done first? Select all that apply.",
+   "options": [
+    "A client reporting new chest pain",
+    "A client whose oxygen saturation has fallen to 88%",
+    "A client who has just returned from theatre and is drowsy",
+    "A request for a cup of tea from a stable client",
+    "A client asking for help to find his glasses",
+    "A request to change a television channel"
+   ],
+   "explanation_correct": "New chest pain, a falling saturation and a drowsy client back from theatre are the priorities.",
+   "explanations_wrong": [
+    "A request for a cup of tea can wait until the urgent clients are seen.",
+    "Helping him find his glasses can wait for the same reason.",
+    "Changing the television channel can wait until the ward is settled."
+   ],
+   "key_point": "First: new chest pain, falling saturation, drowsy after theatre.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1744"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "anticoagulant_bleeding_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client is going home on an anticoagulant. Which instructions are correct? Select all that apply.",
+   "options": [
+    "Use an electric razor and a soft toothbrush",
+    "Report black stools, blood in the urine or a nosebleed that will not stop",
+    "Tell every clinician and dentist that you take an anticoagulant",
+    "Avoid contact sports",
+    "Take aspirin daily for headaches without asking",
+    "Stop the medicine when you feel well"
+   ],
+   "explanation_correct": "Soft toothbrush and electric razor, reporting bleeding, telling clinicians and avoiding contact sports are the safe habits.",
+   "explanations_wrong": [
+    "Aspirin adds bleeding risk and is checked with the prescriber first.",
+    "Stopping on his own removes the protection he needs."
+   ],
+   "key_point": "Anticoagulant at home: soft brush, report bleeding, tell clinicians, no contact sport.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1745"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pressure_injury_risk_factors",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which factors raise a client's risk of a pressure injury? Select all that apply.",
+   "options": [
+    "Being unable to move independently",
+    "Poor nutrition with low protein intake",
+    "Moisture from incontinence",
+    "Reduced sensation from nerve damage",
+    "Being able to walk to the bathroom",
+    "A body weight in the healthy range"
+   ],
+   "explanation_correct": "Immobility, poor nutrition, moisture and reduced sensation all raise the risk of pressure injury.",
+   "explanations_wrong": [
+    "Walking independently lowers the risk.",
+    "A healthy weight is not a risk factor."
+   ],
+   "key_point": "Pressure risk: immobility, poor nutrition, moisture, reduced sensation.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1746"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypoxia_causes",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which conditions can cause a low oxygen saturation? Select all that apply.",
+   "options": [
+    "Pneumonia with consolidation",
+    "A pulmonary embolism",
+    "An opioid overdose with slow breathing",
+    "Severe anaemia with a low haemoglobin",
+    "A broken wrist with a cast",
+    "A mild ankle sprain"
+   ],
+   "explanation_correct": "Pneumonia, a clot, opioid induced slow breathing and severe anaemia all reduce oxygen delivery and show as a low saturation.",
+   "explanations_wrong": [
+    "A broken wrist with a cast does not cause hypoxaemia.",
+    "An ankle sprain does not affect oxygenation."
+   ],
+   "key_point": "Low saturation: pneumonia, clot, opioid effect, severe anaemia.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1747"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "skin_care_incontinence",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client is incontinent of urine. Which actions protect the skin? Select all that apply.",
+   "options": [
+    "Clean and dry the skin after each episode",
+    "Use a barrier cream on the at risk areas",
+    "Offer help to the toilet at regular intervals",
+    "Use absorbent products that are changed promptly",
+    "Leave the skin damp so it does not get sore",
+    "Use soap and hot water and rub firmly"
+   ],
+   "explanation_correct": "Cleaning and drying, a barrier cream, regular toileting and prompt changes protect the skin from moisture damage.",
+   "explanations_wrong": [
+    "Damp skin breaks down more easily.",
+    "Hot water and firm rubbing damage the skin."
+   ],
+   "key_point": "Incontinence care: clean and dry, barrier cream, toileting, prompt changes.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-1748"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "first_sign_of_hypoglycaemia",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client with diabetes becomes shaky and sweaty with a glucose of 60 mg/dL. These signs are caused by:",
+   "options": [
+    "A low blood glucose",
+    "A high blood glucose",
+    "An infection",
+    "A potassium imbalance"
+   ],
+   "explanation_correct": "Shakiness and sweating with a low reading are the body's response to a low glucose.",
+   "explanations_wrong": [
+    "A high glucose causes thirst and passing urine.",
+    "Infection brings a fever, not this pattern.",
+    "Potassium imbalance does not give these signs."
+   ],
+   "key_point": "Shaky and sweaty with a low reading means hypoglycaemia.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1749"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotic_allergy_documentation",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client reports a rash after penicillin in the past. The most important action is to:",
+   "options": [
+    "Record the allergy clearly and tell the team before any related antibiotic is given",
+    "Wait to see whether the same thing happens again",
+    "Give the antibiotic and watch for a rash",
+    "Record it in the nursing notes only"
+   ],
+   "explanation_correct": "A reported reaction is documented in the allergy record and the team told, so a related drug is not given unknowingly.",
+   "explanations_wrong": [
+    "Waiting to see repeats a reaction that may be worse.",
+    "Giving the drug to see what happens is unsafe.",
+    "Notes alone do not alert everyone who prescribes."
+   ],
+   "key_point": "Reported reaction: record the allergy properly and tell the team.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1750"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "restraint_monitoring",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client is in restraints. The nurse should check circulation, position and needs at least:",
+   "options": [
+    "As often as the policy for that type of restraint requires",
+    "Once each shift",
+    "Twice a day",
+    "Only when the client asks"
+   ],
+   "explanation_correct": "Restraint checks happen at the frequency the policy sets, which is much more often than once a shift.",
+   "explanations_wrong": [
+    "Once a shift is far too infrequent for a restrained client.",
+    "Twice a day leaves the client unchecked for long periods.",
+    "Waiting for the client to ask leaves needs unmet."
+   ],
+   "key_point": "Restrained client: check at the policy frequency, not once a shift.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1751"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "documentation_highlights",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A nurse is writing in a client's record. Observations: The nurse records what was observed and done. The nurse writes that a colleague was lazy. The nurse records the time each entry was made. The nurse records the client's exact words in quotation marks. The nurse leaves a gap and fills it the next day. The nurse records a guess as though it were a finding. Which observations are correct practice? Select all that apply.",
+   "options": [
+    "The nurse records what was observed and done",
+    "The nurse records the time each entry was made",
+    "The nurse records the client's exact words in quotation marks",
+    "The nurse writes that a colleague was lazy",
+    "The nurse leaves a gap and fills it the next day",
+    "The nurse records a guess as though it were a finding"
+   ],
+   "explanation_correct": "Recording what was observed and done, timing entries and quoting the client accurately are correct documentation.",
+   "explanations_wrong": [
+    "Opinions about colleagues do not belong in the record.",
+    "Filling gaps the next day makes the record unreliable.",
+    "A guess recorded as fact misleads everyone who reads it."
+   ],
+   "key_point": "Document facts, times and exact words, never opinions or guesses.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1752"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "isolation_ppe_highlights",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A nurse is about to enter the room of a client on droplet precautions. Observations: The nurse cleans hands before putting on a mask. The nurse puts the mask over the nose and mouth. The nurse cleans hands again before touching the client. The nurse wears the mask around the neck after leaving. The nurse uses the same mask for the next client. The nurse removes the mask by the front surface and cleans hands. Which observations are correct practice? Select all that apply.",
+   "options": [
+    "The nurse cleans hands before putting on a mask",
+    "The nurse puts the mask over the nose and mouth",
+    "The nurse cleans hands again before touching the client",
+    "The nurse wears the mask around the neck after leaving",
+    "The nurse uses the same mask for the next client",
+    "The nurse removes the mask by the front surface and cleans hands"
+   ],
+   "explanation_correct": "Hand hygiene before the mask, covering the nose and mouth, hand hygiene before contact and removing the mask by the front are all correct.",
+   "explanations_wrong": [
+    "A mask worn around the neck is contaminated and useless.",
+    "A mask is not reused for another client.",
+    "Removing by the front surface with hand hygiene is the correct final step rather than an error."
+   ],
+   "key_point": "Droplet precautions: mask over nose and mouth, hand hygiene before contact, new mask each time.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1753"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "transfusion_reaction_matrix",
+   "difficulty": "hard",
+   "item_type": "matrix",
+   "stem": "A client is having a blood transfusion. Decide how each finding should be handled.",
+   "options": [
+    "Chills with a rise in temperature and lower back pain",
+    "A mild itch with no rash and stable observations",
+    "A temperature rise of 1 C with no other change"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Chills with fever and back pain and any temperature rise during a transfusion are treated as a reaction and stopped, while a mild itch without other change is watched.",
+   "explanations_wrong": [
+    "A mild itch alone with stable observations is monitored closely.",
+    "A temperature rise during a transfusion is treated as a reaction.",
+    "The chills with back pain are the clearest reason to stop."
+   ],
+   "key_point": "Transfusion: fever, chills or back pain means stop and report.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Stop the transfusion and report",
+     "Continue and keep monitoring"
+    ],
+    "rows": [
+     {
+      "text": "Chills with a rise in temperature and lower back pain",
+      "correct_column": "Stop the transfusion and report"
+     },
+     {
+      "text": "A mild itch with no rash and stable observations",
+      "correct_column": "Continue and keep monitoring"
+     },
+     {
+      "text": "A temperature rise of 1 C with no other change",
+      "correct_column": "Stop the transfusion and report"
+     }
+    ]
+   },
+   "id": "nclex-1754"
+  }
+ ]
+}

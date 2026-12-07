@@ -1,0 +1,661 @@
+{
+ "batch_id": "batch-69",
+ "generated_at": "2026-12-07T15:54:22+02:00",
+ "title": "NurseBank batch 69",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 2,
+   "management_of_care": 4,
+   "pharm": 4,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 24
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "second_victim_support",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse is involved in a serious medication error. What does the ward need to provide?",
+   "options": [
+    "Support for the nurse alongside the investigation, because she may be distressed and afraid",
+    "A period of suspension until the investigation ends",
+    "A warning that she must not discuss it with anyone",
+    "No support, because support could be seen as excusing the error"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A nurse involved in an error is often upset and isolated, and support helps her keep working safely while the facts are established.",
+   "explanations_wrong": [
+    "Suspension before the facts are known is not the response to every error.",
+    "Telling her not to speak prevents her getting help.",
+    "Supporting the nurse and examining the error are not in conflict."
+   ],
+   "key_point": "Error: investigate the facts and support the nurse.",
+   "id": "nclex-1145"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "teaching_with_interpreter",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse teach a client who needs an interpreter?",
+   "options": [
+    "Use a trained interpreter, speak to the client and check understanding with teach back",
+    "Ask a relative to interpret to save time",
+    "Speak loudly in the client's direction instead",
+    "Give written instructions in English only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A trained interpreter conveys the meaning accurately, and teach back shows whether the client understood.",
+   "explanations_wrong": [
+    "Relatives may edit the message and it breaches privacy.",
+    "Volume does not overcome a language difference.",
+    "Instructions he cannot read do not teach him anything."
+   ],
+   "key_point": "Language: trained interpreter, speak to the client, teach back.",
+   "id": "nclex-1146"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "family_witnessed_resuscitation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A family member asks to stay during a resuscitation attempt. What should the nurse do?",
+   "options": [
+    "Follow the unit's policy and, if it allows, assign someone to stay with the family member",
+    "Refuse because families always get in the way",
+    "Allow it without any staff support for the relative",
+    "Ask the relative to wait in the corridor and not say anything"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Policy decides, and where it allows a witness, a staff member supports the relative and keeps the area safe.",
+   "explanations_wrong": [
+    "Some units support witnessed resuscitation rather than refusing it.",
+    "An unsupported relative may faint or interfere.",
+    "Waiting without support leaves the family alone at the worst moment."
+   ],
+   "key_point": "Witnessed resuscitation: policy first, then a staff escort.",
+   "id": "nclex-1147"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "organ_donation_referral",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is the nurse's role when a dying client may be a potential organ donor?",
+   "options": [
+    "Follow policy and refer the possibility to the donation service, separate from the family's grief care",
+    "Raise donation with the family only after the death",
+    "Decide whether the client is suitable for donation",
+    "Avoid mentioning donation so the family are not upset"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The donation service makes the assessment, and referral happens alongside, not instead of, care for the family.",
+   "explanations_wrong": [
+    "Referral happens before death in most policies.",
+    "Suitability is the donation service's decision.",
+    "Avoiding the topic removes a choice families often value."
+   ],
+   "key_point": "Donation: refer to the service, keep supporting the family.",
+   "id": "nclex-1148"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "sertraline_onset",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting sertraline for depression asks when he will feel better. What does the nurse teach?",
+   "options": [
+    "The full effect can take several weeks, so keep taking it and report any distressing thoughts",
+    "It works within a day or two",
+    "It can be stopped as soon as he feels better",
+    "It should be taken only on days when he feels low"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Antidepressant effects build over weeks, and early in treatment the nurse watches for worsening mood or thoughts of harm.",
+   "explanations_wrong": [
+    "A day or two is too soon for the full effect.",
+    "Stopping early risks relapse and withdrawal.",
+    "It is taken daily, not only on bad days."
+   ],
+   "key_point": "Sertraline: weeks to work, take it daily, report distressing thoughts.",
+   "id": "nclex-1149"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "iv_to_oral_switch",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's antibiotic is changed from intravenous to oral because he is improving. What should the nurse check?",
+   "options": [
+    "That he can swallow and absorb the oral form before the route is changed",
+    "That the oral tablets cost less than the infusion",
+    "That the intravenous line is left in place in case",
+    "That the dose is doubled to make up for the change"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The oral route only works if he can swallow and his gut absorbs the drug, which is what the nurse confirms.",
+   "explanations_wrong": [
+    "Cost is not the clinical criterion.",
+    "A redundant line adds infection risk.",
+    "Doses are set by the prescriber, not adjusted by the nurse."
+   ],
+   "key_point": "Route change: confirm he can swallow and absorb.",
+   "id": "nclex-1150"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "calcium_supplement_timing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse teach a client to take a calcium supplement?",
+   "options": [
+    "With meals, and separated from iron tablets and levothyroxine",
+    "On an empty stomach with an iron tablet",
+    "At the same time as levothyroxine for convenience",
+    "Only at bedtime with an antacid"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Calcium is absorbed better with food, and it binds other medicines, so they are spaced apart.",
+   "explanations_wrong": [
+    "Iron and calcium taken together reduce absorption of both.",
+    "Calcium reduces levothyroxine absorption.",
+    "An antacid adds to the interference."
+   ],
+   "key_point": "Calcium: with meals, away from iron and levothyroxine.",
+   "id": "nclex-1151"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "heparin_platelet_monitoring",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Why does the nurse monitor the platelet count in a client receiving heparin?",
+   "options": [
+    "A falling count can signal a heparin induced reaction that needs the drug stopped",
+    "Heparin raises the platelet count, which needs watching",
+    "The count shows whether the dose is high enough",
+    "Platelets have no relation to heparin treatment"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A falling platelet count can be the first sign of a heparin induced immune reaction with clotting risk.",
+   "explanations_wrong": [
+    "Heparin does not raise the count in the way described.",
+    "The clotting tests guide the dose, not the platelet count.",
+    "The count is directly relevant to this treatment."
+   ],
+   "key_point": "Heparin: a falling platelet count needs review.",
+   "id": "nclex-1152"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "surgical_mask_fit",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse must wear a surgical mask for a procedure. What makes the mask effective?",
+   "options": [
+    "It covers the nose and mouth and is changed when damp or soiled",
+    "It is worn around the neck between tasks",
+    "It is worn only when the client is known to be infected",
+    "It is reused for the whole shift regardless of moisture"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A mask works only while it covers the nose and mouth and stays dry, because moisture lets organisms through.",
+   "explanations_wrong": [
+    "A mask round the neck protects nothing.",
+    "Standard precautions apply whatever the client's status.",
+    "A damp mask loses its barrier function."
+   ],
+   "key_point": "Masks: cover nose and mouth, change when damp.",
+   "id": "nclex-1153"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "commode_cleaning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse manage a commode between clients?",
+   "options": [
+    "Clean and dry it with the prescribed agent after each use and store it clean",
+    "Rinse it with water and store it wet",
+    "Keep one commode for the bay and clean it weekly",
+    "Leave it beside the bed until the next client needs it"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cleaning and drying after each use removes organisms and stops them multiplying in residual moisture.",
+   "explanations_wrong": [
+    "A water rinse leaves organisms behind.",
+    "Sharing without cleaning between clients spreads infection.",
+    "Leaving a soiled commode beside the bed exposes everyone nearby."
+   ],
+   "key_point": "Commode: clean and dry after each use.",
+   "id": "nclex-1154"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "pharmaceutical_waste_disposal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse dispose of a partly used bottle of oral morphine?",
+   "options": [
+    "Follow the policy for controlled drugs, with a witness and the correct waste stream",
+    "Pour it down the sink",
+    "Put it in the general waste bin",
+    "Return it to the cupboard for the next client"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Controlled drugs need a witnessed disposal recorded according to policy, and they never go into the sink or general waste.",
+   "explanations_wrong": [
+    "Sinks and drains are not an approved route.",
+    "General waste allows the drug to be misused.",
+    "A partly used bottle cannot be given to another client."
+   ],
+   "key_point": "Controlled drugs: witnessed disposal per policy.",
+   "id": "nclex-1155"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "malignant_wound_odour",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a fungating wound has a strong odour that distresses him. What should the nurse do?",
+   "options": [
+    "Use the prescribed dressing regimen, keep the area clean and offer to time care around visitors",
+    "Cover the wound with a thick dry dressing and ignore the smell",
+    "Wash the wound with a strong disinfectant each shift",
+    "Keep the room dark so he cannot see the wound"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The prescribed regimen and dignified timing reduce the odour and the distress it causes him.",
+   "explanations_wrong": [
+    "Ignoring it leaves him embarrassed and isolated.",
+    "Strong disinfectants damage healing tissue.",
+    "Darkness does not address the problem he raised."
+   ],
+   "key_point": "Odour: prescribed dressings and dignified timing.",
+   "id": "nclex-1156"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "urostomy_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a client with a new urostomy about the pouch?",
+   "options": [
+    "Empty it when it is about a third full and connect it to drainage at night",
+    "Empty it once a day in the morning",
+    "Keep it off at night to let the skin breathe",
+    "Use a pouch without a tap so it holds more"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Frequent emptying prevents the weight pulling on the seal, and night drainage keeps the skin dry while he sleeps.",
+   "explanations_wrong": [
+    "Once a day means a heavy pouch and leaks.",
+    "The stoma produces urine continuously.",
+    "A pouch without a tap cannot be emptied easily."
+   ],
+   "key_point": "Urostomy: empty often, night drainage bag.",
+   "id": "nclex-1157"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "delirium_sundowning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with delirium becomes more agitated every evening. What should the nurse do?",
+   "options": [
+    "Keep the evening calm and lit, orient him often and keep familiar items nearby",
+    "Turn the lights off early to encourage sleep",
+    "Keep him in bed from late afternoon",
+    "Ask for a sedative each evening in advance"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Worsening agitation in the evening responds to orienting cues, familiar objects and a calm, adequately lit environment.",
+   "explanations_wrong": [
+    "Darkness increases disorientation.",
+    "Staying in bed removes activity and worsens restlessness.",
+    "Routine sedation masks the problem and raises risk."
+   ],
+   "key_point": "Sundowning: calm, lit, orienting, familiar.",
+   "id": "nclex-1158"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "siadh_signs",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client has a low sodium with concentrated urine and is gaining weight. What does this suggest?",
+   "options": [
+    "Too much antidiuretic hormone, with fluid retention diluting the sodium",
+    "Diabetes insipidus with excessive urine loss",
+    "Dehydration from poor intake",
+    "A high sodium state from salt loading"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Excess antidiuretic hormone holds water, which dilutes the sodium and adds weight.",
+   "explanations_wrong": [
+    "Diabetes insipidus gives large dilute urine output.",
+    "Dehydration concentrates the urine but does not add weight.",
+    "The sodium here is low, not raised by salt loading."
+   ],
+   "key_point": "Low sodium, concentrated urine, weight gain: excess ADH.",
+   "id": "nclex-1159"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "diabetes_insipidus_urine",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client passes large volumes of very dilute urine and is constantly thirsty. What does this suggest?",
+   "options": [
+    "A lack of antidiuretic hormone with a water deficit",
+    "Excess antidiuretic hormone with water retention",
+    "Acute kidney injury with low output",
+    "A urinary infection with frequency"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Without antidiuretic hormone the kidneys cannot concentrate urine, so output is large and dilute and he becomes thirsty.",
+   "explanations_wrong": [
+    "Excess hormone concentrates urine and retains water.",
+    "Low output is the opposite of this picture.",
+    "Infection causes frequency with smaller volumes."
+   ],
+   "key_point": "Large dilute output with thirst: lack of ADH.",
+   "id": "nclex-1160"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "flail_chest",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with rib fractures has a segment of chest wall that moves opposite to the rest of the chest. What should the nurse do?",
+   "options": [
+    "Give oxygen as prescribed, support the area and report the paradoxical movement at once",
+    "Apply a firm bandage around the whole chest",
+    "Encourage him to take deep breaths without analgesia",
+    "Reassure him that this is expected with rib fractures"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Paradoxical movement means a flail segment, which impairs breathing and needs oxygen and urgent review.",
+   "explanations_wrong": [
+    "Circumferential bandaging restricts breathing further.",
+    "Deep breathing without analgesia will not be effective.",
+    "This is not an expected finding."
+   ],
+   "key_point": "Paradoxical chest movement: oxygen and urgent report.",
+   "id": "nclex-1161"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "child_obesity",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse advise a family about a child who is gaining weight too quickly?",
+   "options": [
+    "Change the whole family's habits, with more activity and fewer sweet drinks, rather than singling out the child",
+    "Put the child on a strict diet alone",
+    "Stop all snacks between meals immediately",
+    "Wait until the child is older to make changes"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Family-wide changes work better than restricting one child, and they protect his relationship with food.",
+   "explanations_wrong": [
+    "A strict diet for a child alone is hard to keep and can harm growth.",
+    "Removing all snacks is not sustainable.",
+    "Early habits are easier to change than later ones."
+   ],
+   "key_point": "Child weight: change the family's habits together.",
+   "id": "nclex-1162"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "menopause_symptoms",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman reports hot flushes and poor sleep at menopause. What should the nurse do?",
+   "options": [
+    "Discuss lifestyle measures and the treatment options she can review with her provider",
+    "Tell her the symptoms are all in her mind",
+    "Advise her to stop all exercise",
+    "Recommend a specific hormone dose to start"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Lifestyle measures help, and the decision about treatment belongs with her and her provider.",
+   "explanations_wrong": [
+    "Dismissing real symptoms damages trust.",
+    "Activity usually helps sleep and wellbeing.",
+    "Choosing a dose is not the nurse's decision."
+   ],
+   "key_point": "Menopause: lifestyle measures plus a discussion of options.",
+   "id": "nclex-1163"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "refeeding_risk",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with severe malnutrition from anorexia nervosa is starting to eat again. What does the nurse watch for?",
+   "options": [
+    "Weakness, confusion and fluid shifts as feeding begins, and report them",
+    "Weight gain that happens too slowly",
+    "An increase in appetite, which is the aim",
+    "A return of normal bowel sounds"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Refeeding can shift electrolytes and fluid quickly, so new weakness or confusion needs urgent review.",
+   "explanations_wrong": [
+    "Slow weight gain is expected early on.",
+    "Appetite return is a goal rather than a risk.",
+    "Bowel sounds returning is reassuring."
+   ],
+   "key_point": "Refeeding: watch for weakness and fluid shifts.",
+   "id": "nclex-1164"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "recovery_model_goals",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do to support a client's recovery from mental illness?",
+   "options": [
+    "Work towards goals the client sets himself, with the team supporting his choices",
+    "Set the goals for him so they are realistic",
+    "Focus only on taking medicines reliably",
+    "Decide his goals with his family and not with him"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Goals set by the client are what recovery is built on, with the team supporting rather than directing.",
+   "explanations_wrong": [
+    "Goals imposed on him are less likely to be followed.",
+    "Medicines are one part of recovery, not the whole of it.",
+    "Excluding him from the decision removes his ownership."
+   ],
+   "key_point": "Recovery: goals set by the client.",
+   "id": "nclex-1165"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "eye_patch_care",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse do after instilling drops and applying a prescribed eye pad?",
+   "options": [
+    "Tape the pad so the eye stays closed and check the skin and vision as directed",
+    "Leave the pad loose so air reaches the eye",
+    "Remove the pad every hour to look at the eye",
+    "Ask the client to open the eye under the pad"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A correctly taped pad keeps the eye closed and protected, with the skin and vision checked as directed.",
+   "explanations_wrong": [
+    "A loose pad does not keep the eye closed.",
+    "Frequent removal defeats the purpose of the pad.",
+    "Opening the eye under a pad rubs the lashes and the dressing."
+   ],
+   "key_point": "Eye pad: taped closed, skin and vision checked.",
+   "id": "nclex-1166"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "dressing_hemiplegia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse help a client with one sided weakness to dress?",
+   "options": [
+    "Dress the weak arm first and undress it last",
+    "Dress the strong arm first and undress it first",
+    "Dress both arms at the same time",
+    "Ask him to dress alone to build independence"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Putting the garment on the weak side first gives more control, and taking it off the strong side first does the same.",
+   "explanations_wrong": [
+    "Leading with the strong arm makes the sleeve harder to get on.",
+    "Doing both at once is awkward and slower.",
+    "Leaving him alone risks frustration and injury."
+   ],
+   "key_point": "Hemiplegia: dress the weak side first, undress it last.",
+   "id": "nclex-1167"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "bath_water_temperature",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse check the water temperature before a client's bath?",
+   "options": [
+    "A client with reduced sensation can be burned without noticing",
+    "Warm water makes the bath quicker",
+    "Cold water is always harmful",
+    "It makes the soap work better"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Reduced sensation, common in diabetes and after a stroke, means a client cannot feel water that is too hot.",
+   "explanations_wrong": [
+    "Speed is not the reason for the check.",
+    "Cold water is uncomfortable rather than dangerous.",
+    "Soap works whatever the temperature."
+   ],
+   "key_point": "Bath water: check the temperature, sensation may be reduced.",
+   "id": "nclex-1168"
+  }
+ ]
+}

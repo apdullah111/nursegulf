@@ -1,0 +1,1059 @@
+{
+ "batch_id": "batch-21",
+ "generated_at": "2026-12-07T00:23:41+02:00",
+ "title": "NurseBank batch 21",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 2,
+   "management_of_care": 6,
+   "pharm": 5,
+   "physiological_adaptation": 4,
+   "psychosocial": 3,
+   "risk_potential": 3,
+   "safety_infection_control": 4
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 30
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A charge nurse on a medical unit has an LPN, an unlicensed assistive personnel (UAP) and one float RN for the shift. Which tasks does the charge nurse assign to the UAP? Select all that apply.",
+   "options": [
+    "Obtaining a blood pressure on a client before a scheduled oral analgesic",
+    "Ambulating a client who is second day after an uncomplicated hernia repair",
+    "Teaching a client how to care for a new colostomy before discharge",
+    "Administering the 0900 dose of subcutaneous insulin to a client with diabetes",
+    "Measuring intake and output on a client with stable heart failure",
+    "Performing the initial assessment on a client just admitted from the emergency department"
+   ],
+   "explanation_correct": "UAP work is routine, has a predictable outcome and needs no nursing judgment, so vital signs on a stable client, intake and output measurement and ambulating a stable postoperative client all fit within the role. The nurse keeps assessment, medication administration and teaching because each requires nursing judgment or teaching that only licensed staff may perform.",
+   "explanations_wrong": [
+    "Teaching a client about colostomy care requires nursing judgment and evaluation of learning, so it stays with licensed staff and is never delegated to assistive personnel.",
+    "Insulin administration is a medication task that must be done by licensed staff under the state nurse practice act, not by assistive personnel.",
+    "An initial assessment is the RN's responsibility and cannot be delegated to assistive personnel, because it requires interpreting findings and setting the plan of care."
+   ],
+   "key_point": "Delegate only routine, predictable tasks with no nursing judgment.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "nclex-0501",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "prioritization",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A nurse is caring for four clients and receives handoff at 0700. Which clients does the nurse assess first? Select all that apply.",
+   "options": [
+    "A client who needs assistance to the bathroom and has an unsteady gait",
+    "A client with pneumonia who has become confused and agitated overnight",
+    "A client waiting for discharge instructions after an uncomplicated cystoscopy",
+    "A client with chronic back pain requesting the scheduled oral analgesic",
+    "A client with chest pain who is now diaphoretic and nauseated"
+   ],
+   "explanation_correct": "New diaphoresis with chest pain suggests myocardial ischaemia, and new confusion in a client with pneumonia suggests hypoxia or sepsis, so both need immediate assessment because they signal a life-threatening change. The other clients have needs that can wait or that another team member can meet without delay.",
+   "explanations_wrong": [
+    "Assistance to the bathroom can be provided by assistive personnel while the nurse assesses the unstable clients, so it does not require the nurse first.",
+    "Discharge teaching is important but not urgent, and delaying it for a few minutes does not harm this client.",
+    "Chronic back pain is expected and the analgesic is scheduled, so this request does not take priority over a client with signs of ischaemia."
+   ],
+   "key_point": "Assess first the client with a change that signals imminent harm.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    4
+   ],
+   "id": "nclex-0502",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "informed_consent",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client is scheduled for a cardiac catheterisation in one hour. The consent form is unsigned. Which nursing actions are appropriate? Select all that apply.",
+   "options": [
+    "Telling the client the consent must be signed before any pain medication can be given",
+    "Witnessing the signature after the client received IV midazolam five minutes ago",
+    "Asking the client to explain the procedure back in his own words",
+    "Explaining the risks and benefits of the procedure to the client yourself",
+    "Confirming that the provider discussed the risks, benefits and alternatives with the client"
+   ],
+   "explanation_correct": "The nurse's role in consent is to confirm that the provider gave the explanation, to verify that the client understands it and to witness the signature freely given. Explaining the procedure is the provider's responsibility, a client sedated with midazolam cannot give informed consent, and withholding analgesia to obtain a signature is coercion.",
+   "explanations_wrong": [
+    "Using pain relief as leverage to obtain a signature is coercive and does not produce valid consent.",
+    "A client who has just received midazolam is sedated and cannot give informed consent at that moment, so the signature must wait until the client is alert.",
+    "Explaining risks, benefits and alternatives belongs to the provider who will perform the procedure, not to the nurse."
+   ],
+   "key_point": "Nurse confirms and witnesses consent; provider explains it.",
+   "correct_index": 2,
+   "correct_indices": [
+    2,
+    4
+   ],
+   "id": "nclex-0503",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "scope_of_practice",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A nurse is assigning care to an LPN on a rehabilitation unit. Which tasks are appropriate for the LPN? Select all that apply.",
+   "options": [
+    "Reinforcing the teaching the RN gave about a new walker",
+    "Completing the admission assessment for a client transferred from the intensive care unit",
+    "Administering scheduled oral medications to a client with stable vital signs",
+    "Developing the plan of care for a client with a new spinal cord injury",
+    "Inserting an indwelling urinary catheter for a client with urinary retention"
+   ],
+   "explanation_correct": "LPN practice covers medications, treatments and procedures with a predictable outcome and reinforcement of teaching already given by the RN, which is why oral medications, catheter insertion and reinforcement fit. Admission assessment, care planning and initial teaching require RN judgment and stay with the RN.",
+   "explanations_wrong": [
+    "The admission assessment requires RN judgment, so a client transferring from intensive care must be assessed by the RN.",
+    "Developing the plan of care requires RN judgment and is not within LPN scope."
+   ],
+   "key_point": "LPN: predictable tasks and reinforcement; RN: assessment and planning.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    4
+   ],
+   "id": "nclex-0504",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "medication_error",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A nurse realises that a client received 10 mg of oxycodone instead of the prescribed 5 mg. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Assessing the client's respiratory rate, sedation level and oxygen saturation",
+    "Documenting in the chart that an incident report was filed",
+    "Notifying the provider of the error and the client's assessment findings",
+    "Completing an incident report through the facility reporting system",
+    "Waiting until the end of the shift to report the error to avoid disrupting care"
+   ],
+   "explanation_correct": "After a medication error the nurse assesses the client for harm, notifies the provider, documents the facts of the error and the client's response, and files an incident report through the quality system. The incident report itself is not mentioned in the medical record, and delaying the report leaves the client unmonitored for a respiratory depression risk.",
+   "explanations_wrong": [
+    "The incident report is a quality improvement document and referring to it in the medical record is not appropriate; the chart records the facts of the error and the assessment.",
+    "Waiting until the end of the shift delays assessment and treatment of a client who may develop respiratory depression, so the error is reported as soon as it is recognised."
+   ],
+   "key_point": "Assess, notify, document facts, file incident report separately.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    3
+   ],
+   "id": "nclex-0505",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "discharge_planning",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A 78-year-old client who lives alone is being discharged after a hip replacement. Which nursing actions support a safe discharge? Select all that apply.",
+   "options": [
+    "Deciding the client should move to a nursing home and telling the family at discharge",
+    "Requesting a social work referral to arrange transport and home equipment",
+    "Asking the client to demonstrate the prescribed exercises before discharge",
+    "Involving the client and family in planning the discharge from the first day of admission",
+    "Discharging the client without follow-up because the surgeon will see him in six weeks"
+   ],
+   "explanation_correct": "Safe discharge depends on the client and family shaping the plan, on teach-back to confirm the client can manage the exercises at home, and on coordination of transport and equipment. The nurse does not choose the discharge destination for the client, and a hip replacement client needs early follow-up and therapy, not a single visit in six weeks.",
+   "explanations_wrong": [
+    "Choosing a nursing home placement is the client's and family's decision with the care team; the nurse presents options rather than deciding.",
+    "Discharge without follow-up leaves a client who lives alone without support during the highest-risk weeks after surgery."
+   ],
+   "key_point": "Discharge planning starts at admission and is led by the client.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-0506",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "digoxin_toxicity",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client taking digoxin reports nausea and sees yellow halos around lights. The apical pulse is 48/min and irregular. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Withholding the next dose of digoxin",
+    "Encouraging the client to walk in the corridor to raise the heart rate",
+    "Obtaining a serum digoxin level and a potassium level as ordered",
+    "Giving the next dose because the client has taken digoxin for years",
+    "Applying continuous cardiac monitoring"
+   ],
+   "explanation_correct": "Nausea, visual halos and a slow irregular pulse point to digoxin toxicity, so the dose is held, levels of digoxin and potassium are checked because hypokalaemia worsens toxicity, and the client is monitored for dysrhythmias. Giving the drug worsens toxicity, and activity does not correct a bradycardia caused by drug effect.",
+   "explanations_wrong": [
+    "Walking will not raise a heart rate slowed by digoxin toxicity and may cause syncope in a client with a pulse of 48/min.",
+    "Giving another dose of digoxin to a client with signs of toxicity would deepen the bradycardia and dysrhythmia."
+   ],
+   "key_point": "Digoxin toxicity: hold, check levels, monitor the rhythm.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    4
+   ],
+   "id": "nclex-0507",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "anticoagulant_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client is starting warfarin after a pulmonary embolism. Which statements does the nurse include in discharge teaching? Select all that apply.",
+   "options": [
+    "Keep the intake of leafy green vegetables consistent from week to week",
+    "Report black stools, unusual bruising or bleeding gums to the provider",
+    "Use aspirin or ibuprofen for headaches without checking with the provider",
+    "Take an extra dose the next day if a dose is missed",
+    "Have the INR checked as scheduled and keep every appointment"
+   ],
+   "explanation_correct": "Warfarin effect depends on steady vitamin K intake, and the client must recognise bleeding and attend INR monitoring so the dose can be adjusted. Doubling up on a missed dose risks bleeding, and aspirin and NSAIDs add antiplatelet and gastric bleeding risk that must be cleared with the provider.",
+   "explanations_wrong": [
+    "Aspirin and ibuprofen increase bleeding risk on top of warfarin and should not be taken without the provider's agreement.",
+    "Taking a double dose after a missed one can cause dangerous over-anticoagulation; the client should take the missed dose only within the time frame the anticoagulation service advises."
+   ],
+   "key_point": "Warfarin: steady vitamin K, report bleeding, keep INR checks.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "nclex-0508",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "iv_potassium",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "stem": "A client with hypokalaemia has an order for IV potassium chloride. Which nursing actions are correct? Select all that apply.",
+   "options": [
+    "Diluting the potassium in the prescribed IV fluid before infusion",
+    "Infusing undiluted potassium through a peripheral line without a pump",
+    "Infusing the potassium through a pump at the prescribed rate",
+    "Verifying that the client has adequate urine output",
+    "Giving the potassium as a rapid IV push to correct the level quickly"
+   ],
+   "explanation_correct": "IV potassium must be diluted, given at a controlled rate through a pump and only after confirming renal function, because rapid or concentrated infusion causes fatal dysrhythmias and phlebitis. A push dose or an undiluted infusion without a pump is never acceptable.",
+   "explanations_wrong": [
+    "Undiluted potassium without a pump can infuse faster than the safe rate and cause venous injury and dysrhythmia.",
+    "Potassium is never given by IV push; it can cause cardiac arrest."
+   ],
+   "key_point": "IV potassium: dilute, pump, confirm urine output.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    3
+   ],
+   "id": "nclex-0509",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_administration",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client with type 1 diabetes is to receive 10 units of regular insulin and 20 units of NPH insulin in one syringe. Which actions are correct? Select all that apply.",
+   "options": [
+    "Drawing up the regular insulin before the NPH insulin",
+    "Drawing up the NPH insulin before the regular insulin",
+    "Shaking the NPH vial vigorously until it is frothy",
+    "Injecting air into the NPH vial first, then into the regular vial",
+    "Rolling the NPH vial between the palms to mix it"
+   ],
+   "explanation_correct": "Air goes into the cloudy vial first so the clear insulin is not contaminated, then regular is drawn first because it is clear and NPH last, and NPH is rolled gently to resuspend it. Drawing NPH first contaminates the regular vial, and shaking denatures the insulin.",
+   "explanations_wrong": [
+    "Drawing NPH first puts cloudy insulin into the regular vial and changes the dose of every subsequent draw from that vial.",
+    "Vigorous shaking denatures the insulin and creates bubbles that make an accurate dose impossible."
+   ],
+   "key_point": "Air into cloudy, draw clear first, roll NPH gently.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    3,
+    4
+   ],
+   "id": "nclex-0510",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_safety",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "One hour after receiving IV hydromorphone a client is difficult to arouse, with a respiratory rate of 8/min and SpO2 of 88% on room air. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Preparing to administer naloxone per protocol",
+    "Leaving the client to sleep because drowsiness is expected after an opioid",
+    "Administering the next scheduled dose of hydromorphone on time",
+    "Applying supplemental oxygen as ordered",
+    "Stimulating the client and repositioning the airway"
+   ],
+   "explanation_correct": "Sedation with a respiratory rate of 8/min and desaturation is opioid-induced respiratory depression, so the nurse stimulates the client, supports oxygenation, gives naloxone per protocol and notifies the provider. Giving more opioid deepens the depression, and letting the client sleep unmonitored risks respiratory arrest.",
+   "explanations_wrong": [
+    "Drowsiness is expected, but a rate of 8/min with desaturation is depression and requires immediate action rather than observation.",
+    "Giving more opioid to a client with respiratory depression can cause respiratory arrest."
+   ],
+   "key_point": "Opioid sedation plus slow breathing: stimulate, oxygen, naloxone.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    3,
+    4
+   ],
+   "id": "nclex-0511",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "heart_failure",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client with heart failure is seen in clinic. Which findings indicate worsening heart failure that the nurse reports to the provider? Select all that apply.",
+   "options": [
+    "New bibasilar crackles on auscultation",
+    "Weight gain of 2 kg over two days",
+    "Blood pressure 128/78 mmHg and heart rate 72/min",
+    "Urine output of 400 mL over the past eight hours after oral furosemide",
+    "Needing three pillows to sleep instead of one"
+   ],
+   "explanation_correct": "Rapid weight gain, new crackles and orthopnoea are signs of fluid overload from decompensated heart failure, and a diuretic response of 400 mL in eight hours is less than expected, suggesting congestion is not resolving. A normal blood pressure and heart rate do not exclude worsening failure.",
+   "explanations_wrong": [
+    "A blood pressure of 128/78 mmHg with a heart rate of 72/min is within normal limits and does not indicate decompensation on its own.",
+    "Producing 400 mL in eight hours after a diuretic is below the expected response, so it supports congestion rather than being a reassuring finding."
+   ],
+   "key_point": "Weight gain, crackles and orthopnoea signal decompensation.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "nclex-0512",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "copd_exacerbation",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client with an acute exacerbation of COPD has a respiratory rate of 30/min, SpO2 of 86% on room air and is using accessory muscles. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Applying oxygen to maintain saturation at 88% to 92%",
+    "Applying a non-rebreather mask at 15 L/min to reach 100% saturation",
+    "Administering a prescribed sedative to reduce the work of breathing",
+    "Positioning the client upright and leaning forward",
+    "Administering the prescribed short-acting bronchodilator"
+   ],
+   "explanation_correct": "In COPD the oxygen target is 88% to 92% because higher levels can worsen carbon dioxide retention, upright positioning improves ventilation, and the bronchodilator relieves bronchospasm. High-flow oxygen and sedation both risk suppressing the drive to breathe in a client retaining carbon dioxide.",
+   "explanations_wrong": [
+    "A non-rebreather at 15 L/min overshoots the target range and can cause carbon dioxide retention in a client with chronic hypercapnia.",
+    "Sedation blunts the respiratory drive in a client who is already tiring and can precipitate respiratory failure."
+   ],
+   "key_point": "COPD oxygen target 88% to 92%, not 100%.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    3,
+    4
+   ],
+   "id": "nclex-0513",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypovolemic_shock",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client is four hours after an emergency laparotomy for a ruptured spleen. Which findings suggest hypovolaemic shock? Select all that apply.",
+   "options": [
+    "Cool, clammy skin with delayed capillary refill",
+    "Heart rate of 124/min with a thready pulse",
+    "Blood pressure of 132/80 mmHg with warm dry skin",
+    "Urine output of 60 mL over the past hour",
+    "Urine output of 15 mL over the past hour"
+   ],
+   "explanation_correct": "Tachycardia with a thready pulse, oliguria below 30 mL/hour and cool clammy skin with delayed refill are the classic signs of inadequate perfusion from blood loss. Warm dry skin with a normal pressure and a good urine output do not fit shock and would be reassuring findings.",
+   "explanations_wrong": [
+    "A pressure of 132/80 mmHg with warm dry skin does not suggest hypovolaemia; blood pressure falls late in shock in young adults.",
+    "A urine output of 60 mL in an hour is adequate perfusion and points away from shock."
+   ],
+   "key_point": "Shock: tachycardia, oliguria, cool clammy skin.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "nclex-0514",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "increased_icp",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "stem": "A client admitted with a traumatic brain injury has been stable. Which findings does the nurse report immediately as possible increased intracranial pressure? Select all that apply.",
+   "options": [
+    "A drop in the Glasgow Coma Scale score from 14 to 10",
+    "Complaining of thirst and requesting more ice chips",
+    "A newly dilated pupil that does not react to light",
+    "Vomiting with a new severe headache",
+    "A temperature of 37.4 C with a heart rate of 78/min"
+   ],
+   "explanation_correct": "Falling consciousness, a fixed dilated pupil and new vomiting with headache are signs of rising intracranial pressure and possible herniation, which need immediate reporting. A low-grade temperature and thirst do not indicate herniation, though the temperature still warrants routine attention.",
+   "explanations_wrong": [
+    "Thirst is not a sign of increased intracranial pressure; it is more likely related to fluid restriction or mouth care needs.",
+    "A temperature of 37.4 C with a heart rate of 78/min does not indicate rising intracranial pressure; it is a near-normal finding."
+   ],
+   "key_point": "Falling GCS, fixed pupil, vomiting: report at once.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    3
+   ],
+   "id": "nclex-0515",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "fall_prevention",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client with new left-sided weakness after a stroke is at risk for falls. Which actions does the nurse include in the plan of care? Select all that apply.",
+   "options": [
+    "Placing the call light and personal items within reach of the strong side",
+    "Leaving the side rails down on both sides so the client can get out alone",
+    "Keeping the bed in the lowest position with the brakes locked",
+    "Applying non-skid footwear when the client is out of bed",
+    "Applying wrist restraints at night to prevent unassisted getting up"
+   ],
+   "explanation_correct": "A low locked bed, items within reach on the unaffected side and non-skid footwear reduce fall risk without restricting the client. Restraints increase injury and delirium risk and are not a fall precaution, and leaving both rails down invites an unassisted attempt by a client with hemiplegia.",
+   "explanations_wrong": [
+    "Both side rails down removes the reminder to call for help and allows a client with hemiplegia to attempt standing alone.",
+    "Restraints are not a fall prevention measure; they increase the risk of injury, pressure injury and delirium and require a provider order and monitoring."
+   ],
+   "key_point": "Fall prevention: low bed, reachable items, non-skid shoes.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    3
+   ],
+   "id": "nclex-0516",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "contact_precautions",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client has watery diarrhoea and is diagnosed with Clostridioides difficile infection. Which actions are correct? Select all that apply.",
+   "options": [
+    "Performing hand hygiene with soap and water after contact with the client",
+    "Placing the client in a private room with dedicated equipment",
+    "Sharing the blood pressure cuff with the client in the next bed",
+    "Using an alcohol-based hand rub alone after removing gloves",
+    "Wearing a gown and gloves for every entry into the room"
+   ],
+   "explanation_correct": "C. difficile spores survive alcohol, so soap and water is required, and contact precautions mean gown and gloves for each entry, a private room and dedicated equipment. Alcohol rub alone does not remove spores, and sharing equipment spreads them to other clients.",
+   "explanations_wrong": [
+    "Sharing a cuff between clients carries spores on the surface and spreads the infection.",
+    "Alcohol-based rub does not kill C. difficile spores, so it cannot replace soap and water after contact with this client."
+   ],
+   "key_point": "C. difficile: soap and water, gown and gloves, dedicated equipment.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "nclex-0517",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "transfusion_reaction",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "Ten minutes into a packed red cell transfusion a client reports chills and low back pain. The temperature has risen from 37.0 C to 38.6 C. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Flushing the existing IV tubing to clear the blood from the line",
+    "Stopping the transfusion immediately",
+    "Notifying the provider and the blood bank",
+    "Maintaining IV access with 0.9% sodium chloride through new tubing",
+    "Slowing the transfusion rate and reassessing in 15 minutes"
+   ],
+   "explanation_correct": "Fever with chills and back pain suggests an acute haemolytic reaction, so the transfusion stops at once, the line is kept patent with saline through new tubing, and the provider and blood bank are notified with the unit returned for investigation. Slowing the infusion continues the antigen exposure, and flushing the line pushes more of the incompatible blood into the client.",
+   "explanations_wrong": [
+    "Flushing the existing tubing delivers the remaining blood in the line to the client, adding to the reaction.",
+    "Slowing the rate keeps transfusing the incompatible unit and delays treatment of a reaction that can progress to shock."
+   ],
+   "key_point": "Suspected reaction: stop, saline via new tubing, notify.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-0518",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_safety",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A nurse is preparing medications for a group of clients on a busy unit. Which actions reduce the risk of a medication error? Select all that apply.",
+   "options": [
+    "Preparing all morning doses at once and carrying them on a tray to each room",
+    "Reading the medication label in the medication room instead of at the bedside",
+    "Leaving a client's tablets on the bedside table for the client to take later",
+    "Checking two client identifiers against the armband before administration",
+    "Performing an independent double check of a high-alert infusion with a second nurse"
+   ],
+   "explanation_correct": "Two identifiers and an independent double check for high-alert medications catch the errors that cause harm, and the label must be read at the bedside against the client's armband. Preparing doses for several clients at once and leaving medications unattended both remove the final check that prevents a wrong-client error.",
+   "explanations_wrong": [
+    "Preparing several clients' doses together makes it easy to carry a drug into the wrong room and removes the bedside verification step.",
+    "Reading the label away from the bedside breaks the final check against the client's armband and room number.",
+    "Leaving tablets at the bedside means the nurse does not see the client take them and cannot confirm the right client and dose."
+   ],
+   "key_point": "Verify at the bedside with two identifiers, double check high-alert drugs.",
+   "correct_index": 3,
+   "correct_indices": [
+    3,
+    4
+   ],
+   "id": "nclex-0519",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "preoperative_assessment",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client is scheduled for elective surgery in two hours. Which findings does the nurse report to the provider before the client goes to the operating room? Select all that apply.",
+   "options": [
+    "The consent form was signed after the surgeon's explanation",
+    "Blood glucose of 320 mg/dL in a client with diabetes",
+    "Temperature of 38.9 C and a new productive cough",
+    "The client has been NPO since midnight",
+    "Potassium of 2.8 mEq/L on this morning's chemistry"
+   ],
+   "explanation_correct": "Fever with a productive cough, a potassium of 2.8 mEq/L and a glucose of 320 mg/dL all raise anaesthetic and surgical risk and may postpone surgery, so the provider must know. A properly obtained consent and NPO status are expected preparation, not findings to report.",
+   "explanations_wrong": [
+    "A consent signed after the surgeon's explanation is the expected sequence and needs no reporting.",
+    "Being NPO since midnight is the required preparation for surgery and is not a concern."
+   ],
+   "key_point": "Report infection, low potassium, high glucose before surgery.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    4
+   ],
+   "id": "nclex-0520",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pressure_injury_risk",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A nurse is assessing a client's risk for pressure injury. Which findings increase the risk? Select all that apply.",
+   "options": [
+    "Serum albumin of 2.1 g/dL with poor oral intake",
+    "Body mass index of 24 with a balanced diet",
+    "Sensation intact in all extremities with the client turning independently",
+    "Urinary and faecal incontinence",
+    "Requiring full assistance to turn in bed after a stroke"
+   ],
+   "explanation_correct": "Immobility, moisture from incontinence and poor nutrition with a low albumin all reduce tissue tolerance and skin integrity, so each raises risk. Intact sensation with independent turning and a normal body mass index are protective factors, not risks.",
+   "explanations_wrong": [
+    "A body mass index of 24 with adequate intake supports skin integrity rather than increasing risk.",
+    "Intact sensation and independent turning relieve pressure and are protective, not a risk factor."
+   ],
+   "key_point": "Pressure risk: immobility, moisture, poor nutrition.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    3,
+    4
+   ],
+   "id": "nclex-0521",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "vte_prevention",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client is one day after a total hip replacement. Which actions prevent venous thromboembolism? Select all that apply.",
+   "options": [
+    "Assisting the client to ambulate as soon as the surgeon allows",
+    "Massaging the calf muscles to improve circulation",
+    "Applying sequential compression devices whenever the client is in bed",
+    "Keeping the client on bed rest for the first three days",
+    "Administering the prescribed prophylactic anticoagulant on schedule"
+   ],
+   "explanation_correct": "Early ambulation, compression devices and prescribed anticoagulation are the three measures that prevent clot formation after joint replacement. Calf massage can dislodge an existing thrombus, and prolonged bed rest promotes stasis.",
+   "explanations_wrong": [
+    "Massaging the calf can mobilise a forming thrombus and cause a pulmonary embolism.",
+    "Bed rest for several days increases venous stasis and is the opposite of what prevents thromboembolism after hip surgery."
+   ],
+   "key_point": "VTE prevention: ambulate, compress, anticoagulate.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    4
+   ],
+   "id": "nclex-0522",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicide_risk",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client admitted after an overdose tells the nurse, I don't see any point in going on. Which actions are correct? Select all that apply.",
+   "options": [
+    "Leaving the client alone to give him privacy to think",
+    "Asking the client directly whether he is thinking about killing himself",
+    "Removing belts, cords and sharp objects from the room",
+    "Promising the client that everything said will stay confidential",
+    "Staying with the client and arranging constant observation"
+   ],
+   "explanation_correct": "Direct questioning does not plant the idea and is the only reliable way to assess intent, and safety then requires continuous observation and removal of means. Promising confidentiality cannot be kept when the client is at risk, and leaving a client alone after a statement of hopelessness removes the protection he needs.",
+   "explanations_wrong": [
+    "Leaving the client alone after a statement about not wanting to go on removes the observation that keeps him safe.",
+    "Confidentiality has limits when the client is at risk of harming himself, and promising otherwise damages trust when the team must act."
+   ],
+   "key_point": "Ask directly, stay with the client, remove the means.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    4
+   ],
+   "id": "nclex-0523",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "delirium",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "An 82-year-old client admitted with a urinary tract infection has become restless and is seeing things that are not there. Which findings support delirium rather than dementia? Select all that apply.",
+   "options": [
+    "The confusion began over the past two days",
+    "The client is fully oriented in the morning and disoriented by evening",
+    "The client is more confused at night than in the morning",
+    "Memory loss has progressed slowly over the past five years",
+    "Attention wanders and the client cannot follow a conversation"
+   ],
+   "explanation_correct": "Delirium has an acute onset, fluctuating course and impaired attention, and it is often triggered by infection in an older adult. A gradual decline over years with stable orientation is the pattern of dementia.",
+   "explanations_wrong": [
+    "A client who is oriented in the morning and disoriented by evening shows fluctuation, which is a feature of delirium, not of stable dementia.",
+    "Memory loss progressing slowly over five years describes dementia, which has an insidious rather than an acute onset."
+   ],
+   "key_point": "Delirium: acute, fluctuating, inattentive.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    2,
+    4
+   ],
+   "id": "nclex-0524",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "alcohol_withdrawal",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "stem": "A client who stopped drinking heavily 24 hours ago is tremulous, sweating and reports seeing insects on the wall. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Monitoring withdrawal severity with the prescribed scale each shift",
+    "Administering prescribed thiamine and a benzodiazepine",
+    "Giving a prescribed stimulant to counteract the sedation",
+    "Applying four-point restraints to control the tremors",
+    "Implementing seizure precautions at the bedside"
+   ],
+   "explanation_correct": "Alcohol withdrawal can progress to seizures and delirium tremens, so severity scoring, seizure precautions, thiamine and a benzodiazepine are the core measures, along with a quiet, well-lit room and frequent reorientation. Restraints increase agitation and injury, and stimulants worsen withdrawal.",
+   "explanations_wrong": [
+    "Stimulants do not treat withdrawal and can worsen tachycardia, tremor and agitation.",
+    "Restraints in withdrawal increase agitation, injury and the risk of rhabdomyolysis, and they are not a treatment for tremors."
+   ],
+   "key_point": "Withdrawal: score severity, seizure precautions, thiamine and benzodiazepine.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "nclex-0525",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "dysphagia",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client is three days after a stroke and has been cleared for an oral diet. Which findings suggest aspiration during meals? Select all that apply.",
+   "options": [
+    "Finishing the whole meal without coughing",
+    "Pocketing food in the left cheek",
+    "Coughing during or right after swallowing liquids",
+    "Asking for more water between bites",
+    "A wet, gurgly voice after taking a sip"
+   ],
+   "explanation_correct": "Coughing with liquids, a wet voice and pocketing food are signs that the swallow is not clearing the airway and that aspiration may be occurring. Eating without coughing and asking for water do not suggest aspiration, though silent aspiration means the nurse also watches for fever and falling saturation.",
+   "explanations_wrong": [
+    "Finishing a meal without coughing is reassuring, although silent aspiration still requires watching for fever and desaturation.",
+    "Requesting water is not a sign of aspiration; it is a normal request during a meal."
+   ],
+   "key_point": "Coughing, wet voice, pocketing: suspect aspiration.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    4
+   ],
+   "id": "nclex-0526",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "indwelling_catheter_care",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client has an indwelling urinary catheter after prostate surgery. Which nursing actions prevent catheter-associated infection? Select all that apply.",
+   "options": [
+    "Performing meatal care with soap and water during daily hygiene",
+    "Keeping the drainage bag below the level of the bladder",
+    "Securing the tubing to the thigh to prevent pulling",
+    "Disconnecting the catheter from the bag to obtain a urine specimen",
+    "Irrigating the catheter routinely with an antibiotic solution"
+   ],
+   "explanation_correct": "Gravity drainage, securement and daily meatal hygiene keep urine flowing one way and protect the meatus. Breaking the closed system to take a specimen opens a route for bacteria, and routine antibiotic irrigation is not recommended because it selects resistant organisms.",
+   "explanations_wrong": [
+    "Disconnecting the tubing breaks the closed drainage system and lets bacteria enter the bladder.",
+    "Routine antibiotic irrigation is not recommended; it does not prevent infection and promotes resistant organisms."
+   ],
+   "key_point": "Keep the system closed, bag below the bladder, secure the tubing.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-0527",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "safe_transfer",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A client has left-sided weakness after a stroke and needs to move from bed to chair. Which actions are correct? Select all that apply.",
+   "options": [
+    "Applying a gait belt around the client's waist before the transfer",
+    "Standing on the client's left side and supporting the weak arm",
+    "Locking the wheelchair brakes and removing the armrest on that side",
+    "Having the client wear stockings without shoes for the transfer",
+    "Pulling the client up by the weak left arm"
+   ],
+   "explanation_correct": "A gait belt, standing on the weak side and preparing the chair make the transfer safe for a client who cannot bear weight reliably on one leg. Pulling on the weak arm risks shoulder injury and subluxation, and stockings without shoes slip on the floor.",
+   "explanations_wrong": [
+    "Stockings without shoes slide on the floor and cause falls during a transfer.",
+    "Pulling on the weak arm can dislocate or injure the affected shoulder, which is common after stroke."
+   ],
+   "key_point": "Transfer: gait belt, stand on the weak side, prepare the chair.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-0528",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "newborn_safety_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "A nurse is teaching new parents before discharge with their healthy term newborn. Which instructions does the nurse include? Select all that apply.",
+   "options": [
+    "Add rice cereal to the last bottle so the baby sleeps longer",
+    "Use a rear-facing car seat for every trip",
+    "Keep the cot free of pillows, quilts and soft toys",
+    "Place the baby on the side to prevent choking after feeds",
+    "Place the baby on the back for every sleep"
+   ],
+   "explanation_correct": "Back to sleep, a clear cot surface and a correctly used rear-facing car seat reduce the risk of sudden infant death and injury in a car. Cereal in a bottle is not recommended for a newborn, and side sleeping is unstable and unsafe.",
+   "explanations_wrong": [
+    "Cereal in a bottle is not recommended for a newborn; it adds no benefit and increases choking and overfeeding risk.",
+    "Side sleeping is unstable and the baby can roll into a prone position, so it is not a safe alternative to back sleeping."
+   ],
+   "key_point": "Back to sleep, clear cot, rear-facing seat.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    4
+   ],
+   "id": "nclex-0529",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "injury_prevention_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "stem": "Parents of a 15-month-old ask how to keep their child safe at home. Which instructions does the nurse give? Select all that apply.",
+   "options": [
+    "Teach the toddler to stay away from the stove",
+    "Store medicines and cleaning products in a locked cabinet",
+    "Install gates at the top and bottom of the stairs",
+    "Keep small objects and button batteries off the floor",
+    "Keep syrup of ipecac in the house for poisoning"
+   ],
+   "explanation_correct": "A toddler explores by mouth and cannot follow safety rules, so locks, gates and clearing small objects from the floor are the measures that work at this age. Teaching a 15-month-old to avoid a hazard does not work, and ipecac is no longer recommended for home use.",
+   "explanations_wrong": [
+    "A 15-month-old cannot reliably follow an instruction to stay away from the stove, so the hazard itself must be blocked.",
+    "Syrup of ipecac is no longer recommended for home use; poison control should be called instead."
+   ],
+   "key_point": "For toddlers, change the environment, not the child's behaviour.",
+   "correct_index": 1,
+   "correct_indices": [
+    1,
+    2,
+    3
+   ],
+   "id": "nclex-0530",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "scoring_alternatives": [
+    "partial_credit",
+    "all_or_nothing"
+   ]
+  }
+ ]
+}
