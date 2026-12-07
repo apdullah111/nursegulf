@@ -588,6 +588,8 @@
 }
 .sn-exit:hover{background:var(--sn-panel)}
 .sn-exit svg{opacity:.8}
+.sn-exit-long{display:inline}
+.sn-exit-short{display:none}
 /* on the charcoal header the exit control has to read as light, not dark-on-dark */
 .sn-hd .sn-exit { color:#fff; border-color:rgba(255,255,255,.55); }
 .sn-hd .sn-exit:hover { background:rgba(255,255,255,.14); }
@@ -602,6 +604,15 @@
   .sn-hd-clabel { display: none; }
   .sn-hd-digits { font-size: 14px; }
   .sn-finish { height: 24px; font-size: 11px; padding: 0 7px; }
-  .sn-exit { margin-left: 4px; padding: 5px 6px; }
-  .sn-exit span { display: none; }
+  .sn-exit { margin-left: 4px; padding: 5px 8px; min-height: 32px; min-width: 32px; }
+  /* the label stays. A bare glyph is a guess, and this is the only way out of an exam. */
+  .sn-exit-long { display: none; }
+  .sn-exit-short { display: inline; font-size: 11px; }
+}
+/* 380px is where the full label stops crowding the Finish button: at 360 "Exit exam" fits with
+   6px to spare, which is not enough headroom for a word that must never clip, so a phone gets
+   "Exit" and anything wider gets the desktop wording. */
+@media (min-width: 380px) and (max-width: 560px) {
+  .sn-exit-long { display: inline; }
+  .sn-exit-short { display: none; }
 }
