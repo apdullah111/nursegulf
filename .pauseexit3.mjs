@@ -30,16 +30,16 @@ const probeControl = (p, sel) => p.evaluate((sel) => {
 }, sel);
 
 const dialog = (p) => p.evaluate(() => {
-  const d = document.querySelector('.nc-overlay, .ex-overlay');
+  const d = document.querySelector('.nc-overlay, .ex-overlay, .sn-ov');
   if (!d) return null;
-  const r = d.querySelector('.nc-dlg, .ex-dialog')?.getBoundingClientRect();
-  return { text: d.innerText.replace(/\s+/g, ' ').slice(0, 200),
+  const r = d.querySelector('.nc-dlg, .ex-dialog, .sn-dlg')?.getBoundingClientRect();
+  return { text: d.innerText.replace(/\s+/g, ' ').slice(0, 600),
     buttons: [...d.querySelectorAll('button')].map((x) => ({ t: x.textContent.trim(), cls: x.className })),
     box: r ? { w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom) } : null,
     inView: r ? r.top >= -0.5 && r.bottom <= innerHeight + 0.5 : false };
 });
 const clickText = (p, t) => p.evaluate((t) => {
-  const b = [...document.querySelectorAll('.nc-overlay button, .ex-overlay button')].find((x) => x.textContent.trim() === t);
+  const b = [...document.querySelectorAll('.nc-overlay button, .ex-overlay button, .sn-ov button')].find((x) => x.textContent.trim() === t);
   if (!b) return false; const r = b.getBoundingClientRect();
   b.click(); return { x: Math.round(r.x), y: Math.round(r.y) };
 }, t);
@@ -97,7 +97,9 @@ for (const sc of scenarios) {
   if (!d) { await p.close(); continue; }
   ok(`${sc.name}: the confirm names what leaving keeps`, /saved|resume/i.test(d.text), d.text.slice(0, 120));
   ok(`${sc.name}: the confirm names what abandoning loses`, /not saved|cannot be resumed|nothing .* scored/i.test(d.text), '');
-  ok(`${sc.name}: the destructive choice is its own button`, d.buttons.some((x) => x.t === sc.danger && /danger/.test(x.cls)), JSON.stringify(d.buttons));
+  /* the SNLE dialog keeps its own styling on your ruling, so only the shells we built are asked
+     for the danger class; every shell has to name the destructive choice as its own button */
+  ok(`${sc.name}: the destructive choice is its own button`, d.buttons.some((x) => x.t === sc.danger && (sc.ctl === '.sn-exit' || /danger/.test(x.cls))), JSON.stringify(d.buttons));
   ok(`${sc.name}: the dialog fits 360x780`, d.inView && d.box.w <= 360, JSON.stringify(d.box));
   await p.screenshot({ path: `/downloads/exam-interface/leave-dialog-${sc.track}-${sc.kind}.png` });
 
