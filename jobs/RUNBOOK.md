@@ -44,3 +44,11 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 
 ## Link liveness in the daily run
 build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
+
+## Staged daily run (no single step near the command cap)
+Run the stages one at a time; each writes its own file under cache/, so a stage that dies is simply re-run and nothing else has to be redone. A stage whose cache is under 4 hours old is skipped unless FORCE=1.
+  jobbank 1.5s | mcf 42s (largest) | lifepoint 30s | chs 26s | umich 0.7s | kfshrc 0s | egypt 0s | italy 2s | hse 4s
+  nhs1 11s (pages 1-8) | nhs2 11s (pages 9-16) | nhs3 11s (pages 17-24) | nhs4 11s (pages 25+)
+  probe 6-35s (rotating link check, writes live_cache.json) | emit 0.4s (the only stage that touches index.json)
+`python3 build.py all` runs the same list in order and skips anything fresh.
+If the job dies at any point, index.json still holds the last complete feed: emit writes index.json.tmp and only renames it over index.json once the whole file is written, so a killed run cannot leave a partial feed, and Pages keeps serving the last deployed file.

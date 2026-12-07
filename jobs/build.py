@@ -28,9 +28,9 @@ def parse_uk(txt):
 def strip(t): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))).strip()
 
 # ---------------- NHS Jobs (UK) ----------------
-def nhs(limit=900):
+def nhs(limit=900,start=1,end=700):
     cards=[]; seen=set()
-    for page in range(1,700):
+    for page in range(start,end+1):
         x=None
         for attempt in range(5):
             try:
@@ -446,6 +446,8 @@ LIVE_CACHE='/downloads/nursegulf/live_cache.json'
 CHECK_ALL={'Michigan Medicine'}
 ROTATE=60
 DEAD=(404,410)
+# Domains behind a WAF answer 403/404 to crawlers while the posting is live: never drop on status alone there.
+WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net')
 
 def _probe(url):
     for method in ('HEAD','GET'):
@@ -459,9 +461,9 @@ def _probe(url):
             return None
     return None
 
-def verify_live(rows):
-    """Drop rows whose posting URL is gone. Small hard-404 sources are checked every
-    run; everything else is checked on a rotating slice so the daily volume stays low."""
+def probe_slice(rows):
+    """Probe posting URLs and record their status. Small hard-404 sources every run,
+    everything else on a rotating 1/25 slice keyed to the day of year."""
     import concurrent.futures as cf
     try: cache=json.load(open(LIVE_CACHE))
     except Exception: cache={}
@@ -478,28 +480,40 @@ def verify_live(rows):
         if r['source'] in CHECK_ALL: todo.append(u)
         elif (int(hashlib.md5(u.encode()).hexdigest(),16)%25)==(doy%25) and stale(u,3): todo.append(u)
     todo=list(dict.fromkeys(todo))[:ROTATE+len(CHECK_ALL)*200]
-    if not todo: return rows
+    if not todo: return cache
     t0=time.time(); res={}
     with cf.ThreadPoolExecutor(max_workers=6) as ex:
         futs={ex.submit(_probe,u):u for u in todo}
         for f in cf.as_completed(futs):
             res[futs[f]]=f.result()
             time.sleep(0.12)
-    dead=set()
+    dead=0
     for u,st in res.items():
         if st in DEAD:
             time.sleep(1.5)
             st2=_probe(u)
-            if st2 in DEAD: dead.add(u)
+            if st2 in DEAD: dead+=1
             else: st=st2 or st
         if st: cache[u]={'t':today.isoformat(),'s':st}
     try: json.dump(cache,open(LIVE_CACHE,'w'))
     except Exception: pass
-    print(f'liveness: probed {len(todo)} urls in {time.time()-t0:.0f}s, {len(dead)} dead',file=sys.stderr)
+    print(f'liveness: probed {len(todo)} urls in {time.time()-t0:.0f}s, {dead} dead',file=sys.stderr)
+    return cache
+
+def verify_live(rows,probe=False):
+    """Drop rows whose posting URL is known dead. Probing is its own stage so the daily
+    run never puts a long network sweep in the same step as the write."""
+    cache=probe_slice(rows) if probe else None
+    if cache is None:
+        try: cache=json.load(open(LIVE_CACHE))
+        except Exception: cache={}
+    dead={u for u,v in cache.items() if v.get('s') in DEAD and not any(h in u for h in WAF_HOSTS)}
+    dropped=[r for r in rows if (r.get('url') or '') in dead]
+    if dropped: print(f'liveness: dropping {len(dropped)} dead urls',file=sys.stderr)
     return [r for r in rows if (r.get('url') or '') not in dead]
 
-def emit(rows):
-    rows=verify_live(rows)
+def emit(rows,probe=False):
+    rows=verify_live(rows,probe=probe)
     seen=set(); ded=[]
     today=datetime.date.today().isoformat()
     for r in rows:
@@ -589,8 +603,57 @@ def emit(rows):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','egypt','italy','hse']
+NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
+
+def load_caches():
+    rows=[]
+    for n in STAGE_SOURCES+['nhs']:
+        p=os.path.join(CACHE,n+'.json')
+        if os.path.exists(p):
+            try: rows+=json.load(open(p))
+            except Exception: print('bad cache',n,file=sys.stderr)
+    for n in NHS_CHUNKS:
+        p=os.path.join(CACHE,n+'.json')
+        if os.path.exists(p):
+            try: rows+=json.load(open(p))
+            except Exception: print('bad cache',n,file=sys.stderr)
+    return rows
+
+def run_stage(name):
+    t0=time.time()
+    if name=='probe':
+        rows=load_caches(); probe_slice(rows)
+    elif name=='emit':
+        rows=load_caches(); emit(rows,probe=False)
+    elif name in NHS_CHUNKS:
+        p=os.path.join(CACHE,name+'.json')
+        if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<14400:
+            print(name,'fresh, skipped',file=sys.stderr); return
+        a,b=NHS_CHUNKS[name]; data=nhs(start=a,end=b)
+        json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
+        print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
+    elif name in STAGE_SOURCES:
+        p=os.path.join(CACHE,name+'.json')
+        if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<14400:
+            print(name,'fresh, skipped',file=sys.stderr); return
+        fn=globals()[name]; data=fn()
+        json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
+        print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
+    else:
+        raise SystemExit(f'unknown stage {name}')
+    print('stage',name,'ok',f'{time.time()-t0:.1f}s',file=sys.stderr)
+
+STAGES=STAGE_SOURCES+list(NHS_CHUNKS)+['probe','emit']
+
 def main():
     os.makedirs(CACHE,exist_ok=True)
+    args=[a for a in sys.argv[1:] if a]
+    if args and (args[0] in STAGES or args[0]=='all'):
+        names=STAGES if args[0]=='all' else args
+        for n in names: run_stage(n)
+        return
+
     only=sys.argv[1:] 
     rows=[]
     SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,egypt,italy,hse,nhs]
