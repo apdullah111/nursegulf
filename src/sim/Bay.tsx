@@ -31,32 +31,53 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
       <img className="sim-bay-photo sim-bay-breath" src={bayPhoto} alt="" aria-hidden="true" draggable={false} />
 
       <svg className="sim-svg" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
-        {/* IV pole: ours, not the photograph's, because the learner has to hang things on it */}
+        {/* IV pole: chrome, a hook crown, a base with castors. Ours, because the learner
+            has to hang things on it. */}
         <g className="sim-pole">
-          <rect x="3.2" y="27" width="0.55" height="71" rx="0.3" />
-          <path d="M3.5 27 h5.2 a0.9 0.9 0 0 1 0 1.8 h-5.2" />
-          <ellipse cx="3.47" cy="97.2" rx="3.2" ry="0.7" className="sim-pole-foot" />
+          <defs>
+            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#8fa3aa" />
+              <stop offset="0.35" stopColor="#eef6f8" />
+              <stop offset="0.6" stopColor="#c3d2d8" />
+              <stop offset="1" stopColor="#7f939b" />
+            </linearGradient>
+            <linearGradient id="fluid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#eaf6fb" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#cfe8f3" stopOpacity="0.98" />
+            </linearGradient>
+          </defs>
+          <rect x="3.05" y="9.5" width="0.5" height="88" rx="0.25" fill="url(#chrome)" />
+          {/* hook crown */}
+          <path d="M1.6 10.2 h3.4" stroke="#cfdde2" strokeWidth="0.4" fill="none" />
+          <path d="M2.1 10.2 v1.6 a1.1 1.1 0 0 0 2.2 0 v-1.6" stroke="#cfdde2" strokeWidth="0.32" fill="none" />
+          {/* base */}
+          <path d="M0.7 97.4 h5.2" stroke="#b9c8ce" strokeWidth="0.45" fill="none" />
+          <circle cx="1.0" cy="98.2" r="0.42" fill="#8b9ba2" />
+          <circle cx="6.0" cy="98.2" r="0.42" fill="#8b9ba2" />
         </g>
 
-        {/* the bag, when one is hung */}
+        {/* the bag, when one is hung: fluid, a drip chamber, and a port */}
         <g ref={bagRef} className={'sim-bag' + (bagAttached ? ' on' : '')}>
-          <rect x="6.4" y="29.2" width="6.6" height="11.4" rx="1.1" className="sim-bag-body" />
-          <rect x="6.4" y="29.2" width="6.6" height="4.4" rx="1.1" className="sim-bag-fluid" />
-          <path d="M9.7 40.6 v3.4" className="sim-bag-drop" />
+          <path d="M8.0 11.2 h1.6" stroke="#dbe9ee" strokeWidth="0.3" fill="none" />
+          <rect x="6.2" y="11.6" width="7.2" height="13.2" rx="1.4" className="sim-bag-body" />
+          <rect x="6.2" y="13.4" width="7.2" height="11.4" rx="1.3" fill="url(#fluid)" opacity="0.92" />
+          <rect x="7.0" y="12.1" width="1.0" height="11.6" rx="0.5" fill="#ffffff" opacity="0.35" />
+          {/* drip chamber */}
+          <rect x="9.2" y="25.2" width="1.3" height="3.0" rx="0.45" fill="#e8f4f9" opacity="0.9" />
+          <circle cx="9.85" cy="27.0" r="0.22" fill="#9fd3e6" className="sim-bag-drop" />
         </g>
 
         {/* where a bag goes */}
         <g ref={hookRef} className="sim-hook">
-          <circle cx="8.6" cy="27.9" r="1.9" />
+          <circle cx="9.8" cy="11.0" r="2.0" />
         </g>
 
-        {/* the line, from the bag down to the cannula in his hand */}
+        {/* the line: a tube from the drip chamber to the cannula, with a sag and a highlight */}
         {lineAttached && (
-          <path
-            className={'sim-line' + (flowing ? ' flowing' : '')}
-            d="M9.7 44 C 11 54, 17 68, 26.5 78.5"
-            fill="none"
-          />
+          <g className={'sim-line' + (flowing ? ' flowing' : '')}>
+            <path d="M9.85 28.4 C 10.6 42, 15.5 62, 26.5 78.5" fill="none" className="sim-line-core" />
+            <path d="M9.85 28.4 C 10.6 42, 15.5 62, 26.5 78.5" fill="none" className="sim-line-hi" />
+          </g>
         )}
 
         {/* the cannula hub on the back of his hand: where a line attaches */}

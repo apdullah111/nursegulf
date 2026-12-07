@@ -297,7 +297,7 @@ export function SimPage() {
       <div className="sim-shelf">
         <div className="sim-shelf-h">
           <b>The cupboard</b>
-          <span>{ITEMS.length} stocked · the full cabinet is the same in every case</span>
+          <span>{ITEMS.length} stocked · the same cabinet in every case</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search everything" aria-label="Search the cupboard" />
         </div>
         <div className="sim-cats" role="tablist">
@@ -325,7 +325,7 @@ export function SimPage() {
             );
           })}
           {!q && Array.from({ length: Math.min(3, Math.max(0, active.bays - items.length)) }).map((_, i) => (
-            <div key={'e' + i} className="sim-item empty" aria-hidden="true"><span className="sim-vial ghost" /></div>
+            null
           ))}
         </div>
       </div>
