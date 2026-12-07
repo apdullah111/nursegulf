@@ -170,9 +170,34 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/sim-preview/assets/index-CVLhbbnj.js"></script>
+  <script type="module" crossorigin src="/nursegulf/sim-preview/assets/index-CVbdZQU_.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/sim-preview/assets/index-C3yyaLQl.css">
-<script>/* preview only: land on the ICU simulator, no reload */(function(){var p=location.pathname.replace(/\/+$/,"");if(p==="/nursegulf/sim-preview"){history.replaceState(null,"","/nursegulf/sim-preview/sim/");}})();</script>
+<script>/* preview only: data comes from the live site, not a second copy */
+(function(){
+  var PRE='/nursegulf/sim-preview/', MAIN='/nursegulf/', DIRS=['bank', 'jobs', 'scholarships', 'cv', 'models'];
+  function rewrite(u){
+    if(typeof u!=='string') return u;
+    for(var i=0;i<DIRS.length;i++){
+      if(u.indexOf(PRE+DIRS[i])===0) return MAIN+u.slice(PRE.length);
+    }
+    return u;
+  }
+  var f=window.fetch;
+  if(!f) return;
+  window.fetch=function(input,init){
+    try{
+      if(typeof input==='string'){ input=rewrite(input); }
+      else if(input && input.url && rewrite(input.url)!==input.url){
+        input=new Request(rewrite(input.url), input);
+      }
+    }catch(e){}
+    return f.call(this,input,init);
+  };
+  window.__ngPreviewDataBase=MAIN;
+})();</script>
+<script>/* preview only: land on the ICU simulator, no reload */
+(function(){var p=location.pathname.replace(/\/+$/,"");
+if(p==="/nursegulf/sim-preview"){history.replaceState(null,"","/nursegulf/sim-preview/sim/");}})();</script>
 </head>
 <body>
 <div id="ng-intro" data-lang="en" role="note">
