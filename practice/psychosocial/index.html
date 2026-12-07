@@ -52,10 +52,149 @@
   else window.addEventListener('load', idle, { once: true });
 })();
 </script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-CFVs1CJ1.js"></script>
+<style id="ng-intro-css">
+/* ==========================================================================
+   NurseGulf opening screen  ·  ng-intro.css
+   Shown once per browser session on the site root only. Inlined into
+   index.html <head> by the build so it paints with no extra request.
+   Hidden by default: the inline head script adds .ng-intro-on to <html>.
+   ========================================================================== */
+#ng-intro{
+  --ngi-bg:#070d10;
+  --ngi-teal:#2dd4bf;
+  --ngi-deep:#139487;
+  --ngi-core:#f2fffd;
+  --ngi-size:clamp(17px,2.55vw,34px);
+  position:fixed; inset:0; z-index:2147483000;
+  display:none; overflow:hidden;
+  overscroll-behavior:contain;
+  background:var(--ngi-bg);
+  contain:layout paint style;
+  font-family:'Plus Jakarta Sans Variable','Inter Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+html.ng-intro-on #ng-intro{display:block}
+
+#ng-intro .ngi-bg{
+  position:absolute; inset:0;
+  background:radial-gradient(125% 92% at 50% 36%,#0b1a1e 0%,#081115 52%,#050a0c 100%);
+}
+#ng-intro .ngi-bg::after{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(72% 46% at 50% 102%,rgba(19,148,135,.13),transparent 72%);
+}
+
+/* the light a neon tube throws on the wall behind it */
+#ng-intro .ngi-spill{
+  position:absolute; left:50%; top:44%; width:min(1240px,132vw); height:min(600px,74vh);
+  transform:translate(-50%,-50%); pointer-events:none; opacity:0;
+  background:radial-gradient(closest-side,rgba(45,212,191,.19),rgba(19,148,135,.075) 54%,transparent 77%);
+}
+
+#ng-intro .ngi-stage{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:0 max(22px,6vw); text-align:center;
+}
+
+#ng-intro .ngi-sign{
+  margin:0; max-width:min(940px,92vw);
+  /* no orphan last line: at 320px the sentence needs four lines, and balance
+     keeps the last one from being a single word */
+  text-wrap:balance;
+  font-size:var(--ngi-size); line-height:1.5;
+  font-weight:700; letter-spacing:.012em;
+  color:var(--ngi-core); opacity:0; will-change:opacity;
+  text-shadow:
+    0 0 1px rgba(255,255,255,.85),
+    0 0 3px rgba(198,255,246,.5),
+    0 0 6px rgba(45,212,191,.95),
+    0 0 13px rgba(45,212,191,.92),
+    0 0 24px rgba(45,212,191,.9),
+    0 0 42px rgba(45,212,191,.6),
+    0 0 76px rgba(19,148,135,.55),
+    0 0 104px rgba(19,148,135,.3);
+}
+/* the name is the same weight so the dust mask matches the glyphs exactly;
+   it reads hotter because its glow is white-cored, not because it is bolder */
+#ng-intro .ngi-sign b{
+  font-weight:inherit; color:#fff;
+  text-shadow:
+    0 0 1px #fff,
+    0 0 5px #d9fff8,
+    0 0 12px #7ff5e0,
+    0 0 24px var(--ngi-teal),
+    0 0 46px rgba(45,212,191,.78),
+    0 0 92px rgba(19,148,135,.6);
+}
+
+
+#ng-intro .ngi-hint{
+  position:absolute; left:50%; transform:translateX(-50%);
+  bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));
+  font-size:11px; font-weight:600; letter-spacing:.26em; text-transform:uppercase;
+  color:rgba(220,238,242,.42); opacity:0; white-space:nowrap; pointer-events:none;
+}
+
+#ng-intro .ngi-bloom{
+  position:absolute; left:50%; top:44%; width:78vmax; height:78vmax;
+  transform:translate(-50%,-50%) scale(.55); border-radius:50%;
+  opacity:0; pointer-events:none;
+  background:radial-gradient(closest-side,rgba(180,255,244,.20),rgba(45,212,191,.10) 46%,transparent 73%);
+}
+
+#ng-intro .ngi-dust{position:absolute; left:0; top:0; pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  #ng-intro .ngi-dust,#ng-intro .ngi-bloom{display:none}
+}
+</style>
+<script id="ng-intro-boot">
+/* NurseGulf opening screen - the decision, made before first paint.
+   Shown only on a genuine first open of the site root: never on a deep link,
+   never on a reload (the session flag is set here, not after the animation),
+   never twice in one browser session. If anything here fails, the overlay
+   simply never appears and the site is untouched. */
+(function () {
+  try {
+    var seg = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
+    var isRoot = seg.length <= 1;
+    var isHome = !location.hash || location.hash === '#' || location.hash === '#/';
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
+    if (!isRoot || !isHome || seen) {
+      /* ours, not the builder's: take the overlay out of the DOM entirely rather than leaving it
+         hidden, so nothing later in the page can light it up and an exam route cannot inherit it */
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('ng-intro');
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      return;
+    }
+    try { sessionStorage.setItem('ng-intro-seen', '1'); } catch (e) {}
+    document.documentElement.className += ' ng-intro-on';
+  } catch (e) {}
+})();
+</script>
+<script defer src="/nursegulf/intro/ng-intro.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-Bodwerkp.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CrzT1RrY.css">
 </head>
-<body><div id="root"></div><script type="application/json" id="ng-bank-summary">{
+<body>
+<div id="ng-intro" data-lang="en" role="note">
+  <div class="ngi-bg"></div>
+  <div class="ngi-spill"></div>
+  <div class="ngi-stage">
+    <p class="ngi-sign">This website was designed by <b>Abdullah Hassan</b>, a nursing student at the Egyptian Chinese University.</p>
+  </div>
+  <canvas class="ngi-dust" aria-hidden="true"></canvas>
+  <div class="ngi-bloom" aria-hidden="true"></div>
+  <div class="ngi-hint">tap anywhere to skip</div>
+</div>
+<!-- /ng-intro -->
+<div id="root"></div><script type="application/json" id="ng-bank-summary">{
   "files": [
     "batch-01.json",
     "batch-02.json",
