@@ -316,6 +316,8 @@ def italy(limit=5000):
                 if smin and smax and float(smax)>float(smin):
                     sal={'min':float(smin),'max':float(smax),'currency':'EUR','period':'year','estimated':False}
             except Exception: sal=None
+            if not re.search(r'infermier|ostetric', tit, re.I) and fig:
+                tit=(tit+' - '+fig)[:180]
             out.append(dict(salary=sal,title=tit[:180],employer=(enti[0] if enti else 'Ente non indicato'),
                 city=(sedi[-1] if sedi else ''),posted=pd or None,deadline=dl or None,
                 url='https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id='+str(it.get('id')),
