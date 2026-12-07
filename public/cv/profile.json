@@ -1,0 +1,559 @@
+{
+ "built_at": "2026-12-07T21:22:41.483Z",
+ "vocabulary_version": 1,
+ "min_sample": 15,
+ "countries": {
+  "SG": {
+   "total": 2011,
+   "described": 1962,
+   "source": "MyCareersFuture API v2 (full description, minimumYearsExperience, skills)",
+   "items": {
+    "reg_snb_sg": 1491,
+    "edu_bsn": 27,
+    "edu_diploma": 488,
+    "edu_postbasic": 164,
+    "cert_infection": 791,
+    "sk_emr": 11,
+    "cl_mental": 80,
+    "cl_icu": 208,
+    "cl_cardiac": 61,
+    "cl_community": 230,
+    "sk_wound": 494,
+    "cert_iv": 143,
+    "sk_medication": 286,
+    "cl_theatre": 345,
+    "cl_ed": 154,
+    "cl_midwifery": 82,
+    "cl_primary": 53,
+    "cert_acls": 5,
+    "lang_english": 19,
+    "soft_shift": 239,
+    "cl_aged": 228,
+    "cl_dialysis": 95,
+    "sk_triage": 33,
+    "sk_ventilator": 35,
+    "cl_oncology": 36,
+    "cl_paeds": 28,
+    "cl_ortho": 16,
+    "cl_nicu": 10,
+    "cert_bls": 5
+   },
+   "years": {
+    "1": 685,
+    "2": 546,
+    "3": 283,
+    "4": 80,
+    "5": 152,
+    "6": 4,
+    "7": 1,
+    "8": 11,
+    "10": 9,
+    "unstated": 191
+   },
+   "specialties": {
+    "general": {
+     "total": 860,
+     "items": {
+      "reg_snb_sg": 690,
+      "edu_bsn": 20,
+      "edu_diploma": 180,
+      "edu_postbasic": 43,
+      "cert_infection": 412,
+      "sk_emr": 6,
+      "cl_icu": 32,
+      "cl_cardiac": 30,
+      "cl_community": 183,
+      "sk_wound": 265,
+      "sk_medication": 176,
+      "cert_iv": 54,
+      "cl_primary": 29,
+      "cert_acls": 3,
+      "lang_english": 12,
+      "cl_aged": 150,
+      "sk_triage": 11,
+      "cl_ed": 26,
+      "cl_dialysis": 17,
+      "soft_shift": 89,
+      "cl_theatre": 18,
+      "cl_oncology": 15,
+      "cl_mental": 7,
+      "cl_ortho": 6,
+      "cl_midwifery": 4,
+      "cl_nicu": 4,
+      "cl_paeds": 7,
+      "cert_bls": 3
+     }
+    },
+    "mental": {
+     "total": 73,
+     "items": {
+      "reg_snb_sg": 73,
+      "cert_infection": 48,
+      "edu_diploma": 73,
+      "edu_postbasic": 73,
+      "cl_mental": 73,
+      "soft_shift": 1
+     }
+    },
+    "periop_other": {
+     "total": 171,
+     "items": {
+      "reg_snb_sg": 107,
+      "cl_community": 30,
+      "sk_wound": 42,
+      "cert_infection": 59,
+      "edu_diploma": 64,
+      "cert_iv": 2,
+      "soft_shift": 21,
+      "edu_postbasic": 4,
+      "sk_triage": 6,
+      "cl_aged": 3,
+      "edu_bsn": 3,
+      "cl_theatre": 2,
+      "cl_icu": 6,
+      "cl_oncology": 2,
+      "cl_cardiac": 6,
+      "sk_emr": 1,
+      "sk_medication": 5,
+      "cl_ed": 3,
+      "cert_acls": 1
+     }
+    },
+    "primary": {
+     "total": 274,
+     "items": {
+      "reg_snb_sg": 159,
+      "cert_infection": 81,
+      "cert_iv": 66,
+      "sk_wound": 111,
+      "edu_diploma": 115,
+      "cl_theatre": 86,
+      "cl_primary": 22,
+      "lang_english": 7,
+      "cl_icu": 5,
+      "cl_ed": 4,
+      "sk_medication": 41,
+      "cl_aged": 27,
+      "edu_postbasic": 7,
+      "cl_community": 5,
+      "sk_triage": 12,
+      "soft_shift": 6,
+      "cl_ortho": 5,
+      "cl_oncology": 1,
+      "edu_bsn": 2,
+      "cl_cardiac": 3,
+      "sk_emr": 2,
+      "cert_acls": 1,
+      "cl_paeds": 1,
+      "cl_nicu": 1,
+      "cl_midwifery": 2
+     }
+    },
+    "theatre": {
+     "total": 137,
+     "items": {
+      "reg_snb_sg": 116,
+      "cl_theatre": 136,
+      "cert_infection": 23,
+      "edu_diploma": 11,
+      "cl_cardiac": 2,
+      "edu_postbasic": 6,
+      "soft_shift": 2,
+      "cert_iv": 4,
+      "cl_paeds": 1,
+      "sk_wound": 2,
+      "cl_ortho": 5,
+      "sk_emr": 1,
+      "edu_bsn": 1
+     }
+    },
+    "icu": {
+     "total": 151,
+     "items": {
+      "reg_snb_sg": 144,
+      "cert_infection": 106,
+      "cl_icu": 144,
+      "cl_ed": 100,
+      "cl_theatre": 100,
+      "cl_midwifery": 75,
+      "edu_diploma": 12,
+      "edu_postbasic": 3,
+      "sk_ventilator": 34,
+      "soft_shift": 39,
+      "sk_triage": 1,
+      "cert_iv": 3
+     }
+    },
+    "community": {
+     "total": 68,
+     "items": {
+      "reg_snb_sg": 67,
+      "sk_wound": 62,
+      "sk_medication": 58,
+      "soft_shift": 62,
+      "cert_infection": 6,
+      "cl_community": 4,
+      "cl_primary": 2,
+      "cl_cardiac": 1,
+      "sk_emr": 1,
+      "cl_aged": 3,
+      "edu_diploma": 3,
+      "edu_postbasic": 2,
+      "cert_iv": 1,
+      "cl_paeds": 1
+     }
+    },
+    "aged": {
+     "total": 81,
+     "items": {
+      "edu_postbasic": 24,
+      "cl_aged": 45,
+      "reg_snb_sg": 49,
+      "cert_infection": 9,
+      "sk_wound": 5,
+      "cl_community": 8,
+      "soft_shift": 6,
+      "edu_diploma": 4,
+      "sk_medication": 3,
+      "edu_bsn": 1,
+      "cl_cardiac": 1
+     }
+    },
+    "renal": {
+     "total": 78,
+     "items": {
+      "reg_snb_sg": 33,
+      "cert_infection": 15,
+      "cl_dialysis": 78,
+      "cl_cardiac": 18,
+      "edu_postbasic": 2,
+      "edu_diploma": 8,
+      "soft_shift": 2,
+      "sk_medication": 1,
+      "cert_bls": 1
+     }
+    },
+    "oncology": {
+     "total": 18,
+     "items": {
+      "cert_iv": 10,
+      "cl_oncology": 18,
+      "reg_snb_sg": 10,
+      "cert_infection": 10,
+      "edu_diploma": 1
+     }
+    },
+    "paeds": {
+     "total": 21,
+     "items": {
+      "reg_snb_sg": 21,
+      "cert_infection": 14,
+      "edu_diploma": 17,
+      "cl_paeds": 18,
+      "cert_iv": 2,
+      "sk_wound": 5,
+      "sk_triage": 1,
+      "sk_medication": 2,
+      "cl_theatre": 3,
+      "cl_nicu": 4,
+      "soft_shift": 4,
+      "cert_bls": 1,
+      "cl_icu": 1,
+      "sk_ventilator": 1
+     }
+    },
+    "ed": {
+     "total": 28,
+     "items": {
+      "reg_snb_sg": 20,
+      "cl_icu": 20,
+      "cl_ed": 21,
+      "cert_infection": 8,
+      "soft_shift": 7,
+      "sk_triage": 2,
+      "sk_wound": 2,
+      "cert_iv": 1
+     }
+    },
+    "maternity": {
+     "total": 2,
+     "items": {
+      "reg_snb_sg": 2,
+      "cl_midwifery": 1,
+      "cl_nicu": 1
+     }
+    }
+   }
+  },
+  "GB": {
+   "total": 613,
+   "described": 613,
+   "source": "NHS Jobs advert pages (fetched 613)",
+   "items": {
+    "cert_infection": 152,
+    "lang_english": 613,
+    "reg_nmc_uk": 501,
+    "cl_mental": 164,
+    "cl_midwifery": 103,
+    "cl_community": 143,
+    "cl_primary": 267,
+    "sk_wound": 157,
+    "soft_shift": 39,
+    "cert_iv": 127,
+    "sk_triage": 35,
+    "cl_oncology": 16,
+    "edu_postbasic": 28,
+    "cl_aged": 60,
+    "cert_bls": 26,
+    "cl_ed": 23,
+    "cl_cardiac": 11,
+    "sk_medication": 27,
+    "cl_icu": 19,
+    "cl_nicu": 12,
+    "edu_diploma": 10,
+    "cl_theatre": 22,
+    "cl_ortho": 23,
+    "reg_doh_ae": 14,
+    "cl_dialysis": 5,
+    "cl_paeds": 29,
+    "cert_pals": 6,
+    "cert_ils": 1,
+    "sk_ventilator": 7,
+    "edu_bsn": 1,
+    "sk_emr": 3,
+    "edu_masters": 1
+   },
+   "years": {
+    "1": 19,
+    "2": 43,
+    "3": 5,
+    "4": 3,
+    "5": 1,
+    "8": 1,
+    "19": 1,
+    "20": 1,
+    "unstated": 539
+   },
+   "specialties": {
+    "general": {
+     "total": 341,
+     "items": {
+      "cert_infection": 62,
+      "lang_english": 341,
+      "reg_nmc_uk": 266,
+      "sk_wound": 44,
+      "soft_shift": 25,
+      "cl_mental": 83,
+      "cl_community": 46,
+      "cl_primary": 117,
+      "cl_oncology": 7,
+      "edu_postbasic": 17,
+      "cl_aged": 46,
+      "cert_bls": 7,
+      "cert_iv": 36,
+      "cl_ed": 15,
+      "cl_cardiac": 7,
+      "cl_midwifery": 42,
+      "sk_medication": 19,
+      "sk_triage": 27,
+      "cl_icu": 10,
+      "cl_theatre": 8,
+      "cl_ortho": 19,
+      "reg_doh_ae": 4,
+      "cl_nicu": 3,
+      "cl_dialysis": 4,
+      "cert_pals": 1,
+      "cl_paeds": 15,
+      "cert_ils": 1,
+      "sk_ventilator": 5,
+      "edu_diploma": 7,
+      "edu_bsn": 1,
+      "sk_emr": 3,
+      "edu_masters": 1
+     }
+    },
+    "primary": {
+     "total": 143,
+     "items": {
+      "reg_nmc_uk": 128,
+      "cl_mental": 22,
+      "lang_english": 143,
+      "cert_infection": 73,
+      "cl_midwifery": 41,
+      "cl_community": 43,
+      "cl_primary": 119,
+      "sk_wound": 82,
+      "cert_iv": 69,
+      "sk_triage": 3,
+      "cert_bls": 14,
+      "edu_postbasic": 5,
+      "cl_aged": 8,
+      "cert_pals": 5,
+      "sk_medication": 1,
+      "cl_cardiac": 2,
+      "cl_paeds": 1,
+      "soft_shift": 2,
+      "edu_diploma": 1,
+      "reg_doh_ae": 2,
+      "cl_oncology": 5,
+      "cl_ed": 1,
+      "cl_theatre": 2,
+      "cl_ortho": 1
+     }
+    },
+    "community": {
+     "total": 58,
+     "items": {
+      "reg_nmc_uk": 49,
+      "cl_community": 47,
+      "cl_primary": 19,
+      "lang_english": 58,
+      "cl_mental": 28,
+      "cl_aged": 6,
+      "cert_bls": 2,
+      "cert_iv": 13,
+      "edu_diploma": 2,
+      "sk_wound": 24,
+      "cert_infection": 6,
+      "sk_medication": 4,
+      "cl_midwifery": 10,
+      "soft_shift": 4,
+      "cl_ed": 2,
+      "cl_paeds": 1,
+      "cl_nicu": 2,
+      "sk_triage": 2,
+      "edu_postbasic": 2,
+      "cl_oncology": 1
+     }
+    },
+    "mental": {
+     "total": 21,
+     "items": {
+      "reg_nmc_uk": 17,
+      "cl_mental": 21,
+      "lang_english": 21,
+      "cl_community": 3,
+      "cert_iv": 1,
+      "cl_midwifery": 3,
+      "edu_postbasic": 1,
+      "cert_infection": 1,
+      "cl_primary": 1,
+      "sk_medication": 1,
+      "soft_shift": 1
+     }
+    },
+    "paeds": {
+     "total": 19,
+     "items": {
+      "reg_nmc_uk": 15,
+      "cl_nicu": 5,
+      "lang_english": 19,
+      "cert_iv": 2,
+      "soft_shift": 1,
+      "cert_infection": 3,
+      "cl_mental": 5,
+      "cl_community": 3,
+      "cl_icu": 4,
+      "cl_paeds": 11,
+      "cl_primary": 4,
+      "sk_medication": 1,
+      "cl_dialysis": 1,
+      "cl_ortho": 2,
+      "sk_triage": 1,
+      "reg_doh_ae": 2,
+      "cl_midwifery": 1,
+      "sk_ventilator": 2,
+      "sk_wound": 2,
+      "cl_ed": 1,
+      "cl_theatre": 1,
+      "cl_oncology": 2,
+      "edu_postbasic": 1
+     }
+    },
+    "maternity": {
+     "total": 1,
+     "items": {
+      "reg_nmc_uk": 1,
+      "reg_doh_ae": 1,
+      "cl_midwifery": 1,
+      "lang_english": 1
+     }
+    },
+    "periop_other": {
+     "total": 12,
+     "items": {
+      "cl_midwifery": 1,
+      "cl_mental": 5,
+      "lang_english": 12,
+      "reg_nmc_uk": 9,
+      "cl_theatre": 1,
+      "cl_ortho": 1,
+      "cl_primary": 6,
+      "cert_infection": 5,
+      "sk_triage": 1,
+      "cert_iv": 5,
+      "sk_wound": 5,
+      "cert_bls": 1,
+      "cl_community": 1,
+      "edu_postbasic": 1
+     }
+    },
+    "theatre": {
+     "total": 12,
+     "items": {
+      "reg_nmc_uk": 10,
+      "lang_english": 12,
+      "soft_shift": 3,
+      "cert_bls": 2,
+      "cl_theatre": 10,
+      "cl_nicu": 2,
+      "cl_midwifery": 3,
+      "cert_infection": 2,
+      "cert_iv": 1,
+      "cl_cardiac": 1,
+      "sk_medication": 1,
+      "reg_doh_ae": 2,
+      "cl_paeds": 1,
+      "cl_icu": 1,
+      "cl_primary": 1
+     }
+    },
+    "ed": {
+     "total": 3,
+     "items": {
+      "reg_nmc_uk": 3,
+      "cl_icu": 2,
+      "cl_ed": 3,
+      "lang_english": 3,
+      "reg_doh_ae": 2,
+      "cl_cardiac": 1,
+      "soft_shift": 1
+     }
+    },
+    "icu": {
+     "total": 2,
+     "items": {
+      "reg_nmc_uk": 2,
+      "reg_doh_ae": 1,
+      "edu_postbasic": 1,
+      "cl_icu": 2,
+      "cl_ed": 1,
+      "lang_english": 2,
+      "cl_midwifery": 1,
+      "soft_shift": 1
+     }
+    },
+    "oncology": {
+     "total": 1,
+     "items": {
+      "reg_nmc_uk": 1,
+      "cl_oncology": 1,
+      "sk_triage": 1,
+      "lang_english": 1,
+      "soft_shift": 1
+     }
+    }
+   }
+  }
+ }
+}

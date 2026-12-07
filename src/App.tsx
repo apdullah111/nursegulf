@@ -1,7 +1,7 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
-  IconBriefcase, IconChartBar, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
+  IconBriefcase, IconChartBar, IconFileCheck, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots,
 } from '@tabler/icons-react';
@@ -14,6 +14,7 @@ const SnleExam = React.lazy(() => import('./SnleExam').then((m) => ({ default: m
 const NclexExam = React.lazy(() => import('./NclexExam'));
 const Review = React.lazy(() => import('./Review').then((m) => ({ default: m.Review })));
 const Jobs = React.lazy(() => import('./Jobs').then((m) => ({ default: m.Jobs })));
+const Cv = React.lazy(() => import('./Cv').then((m) => ({ default: m.Cv })));
 const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
 const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
 import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
@@ -81,8 +82,8 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
-const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'scholarships', 'pathways', 'courses', 'events', 'diplomas']);
-const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'scholarships', 'pathways', 'pathway']);
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'courses', 'events', 'diplomas']);
+const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway']);
 
 const dayKey = (ts: number) => {
   const d = new Date(ts);
@@ -267,6 +268,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
     title: 'Explore',
     items: [
       { key: 'jobs', label: 'Jobs', desc: 'Nursing vacancies in every country the feed covers', Icon: IconBriefcase },
+      { key: 'cv', label: 'CV check', desc: 'What your CV already proves, and what to add, read against the feed', Icon: IconFileCheck },
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
       ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free certificates, conferences and events', Icon: IconBook }] : []),
@@ -687,6 +689,8 @@ export function App() {
       }
       case 'jobs':
         return <Jobs />;
+      case 'cv':
+        return <Cv />;
       case 'scholarships':
         return <Scholarships />;
       case 'courses':
@@ -719,7 +723,7 @@ export function App() {
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
-              {([['mistakes', 'Mistakes'], ['progress', 'Progress'], ['jobs', 'Jobs'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+              {([['mistakes', 'Mistakes'], ['progress', 'Progress'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
