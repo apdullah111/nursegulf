@@ -7,6 +7,7 @@ import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
 import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
+import { World, type Place } from './objects';
 
 const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
 
@@ -22,8 +23,18 @@ export function SimPage() {
   const alarmRef = useRef<HTMLDivElement | null>(null);
 
   const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[] });
-  const [bagOn, setBagOn] = useState(false);
-  const [lineOn, setLineOn] = useState(false);
+  /* the bay is a world of objects with places; the page only draws where they are */
+  const worldRef = useRef<World | null>(null);
+  if (!worldRef.current) worldRef.current = new World(() => simRef.current);
+  const [places, setPlaces] = useState<Record<string, Place>>({ ...worldRef.current.places });
+  const bagOn = places.crystalloid === 'patient';
+  const lineOn = places.line === 'patient';
+  const put = (id: string, to: Place) => {
+    const w = worldRef.current!;
+    if (!w.move(id, to)) return false;
+    setPlaces({ ...w.places });
+    return true;
+  };
   const [pumpDrug, setPumpDrug] = useState<string | null>(null);
   const [rate, setRate] = useState(0);
   const [running, setRunning] = useState(false);
@@ -46,7 +57,9 @@ export function SimPage() {
   // a new patient every time the scenario changes
   useEffect(() => {
     simRef.current = new Engine(scenario);
-    setBagOn(false); setLineOn(false); setPumpDrug(null); setRunning(false); setRate(0);
+    worldRef.current!.clear();
+    setPlaces({ ...worldRef.current!.places });
+    setPumpDrug(null); setRunning(false); setRate(0);
     setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice() });
   }, [scenario]);
 
@@ -113,10 +126,9 @@ export function SimPage() {
     if (!s) return;
     if (item.kind === 'fluid') {
       if (over(hookRef, e.clientX, e.clientY, 90)) {
-        setBagOn(true);
-        // a hung bag runs at a rate, so taking it down stops it; wide open here
-        s.startFluid(15000, CRYSTALLOID.bagMl);
-        window.setTimeout(() => setLineOn(true), 700);
+        // placing the bag starts the infusion; the set follows it down
+        put('crystalloid', 'patient');
+        window.setTimeout(() => put('line', 'patient'), 700);
         say('Bag hung, pressure bag wide open: a litre in about four minutes. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
@@ -208,10 +220,9 @@ export function SimPage() {
           lineAttached={lineOn}
           flowing={running || bagOn}
           onBagClick={() => {
-            const s = simRef.current;
-            s?.stopFluid();
-            setBagOn(false);
-            setLineOn(false);
+            // taking the bag away undoes what placing it did, and the set comes with it
+            put('crystalloid', 'room');
+            put('line', 'room');
             say('Bag down, infusion stopped. The line comes with it.');
           }}
         />

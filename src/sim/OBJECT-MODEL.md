@@ -92,3 +92,25 @@ Three conditions, because they are the conditions the users are in:
 Nothing is called finished until it has been run that way and every failure is either
 fixed or written down with a reason. Failures that are written down go in the report, not
 in a comment nobody reads.
+
+## Where this stands
+
+Built: `objects.ts` - the registry (`OBJECTS`), the place model (`cupboard`, `room`,
+`patient`) and the `World` that owns which object is where. A move applies the leaving
+effect before the arriving one, so removal always undoes what placement did. The bag and
+the giving set are objects; the page draws from `world.at()` rather than its own booleans.
+
+Tested at engine level, no DOM: `sim-objects-test.mjs` (place hangs the bag and starts the
+infusion, take-down stops it and nothing is given afterwards, an unknown object is refused
+rather than snapped somewhere, a reset returns everything to the cupboard) and
+`sim-fluid-test.mjs` (a litre lifts MAP 11 and drops the rate 11 within five minutes,
+holds, then fades over the next half hour).
+
+Not yet objects: the pump and the drugs loaded into it, oxygen, the cannula and the
+devices still to come. Each is a definition in `OBJECTS` plus a call into `engine.ts`.
+
+Not verifiable in a headless capture yet: any click. The site's auth gate
+(`dist/auth/ng-auth.js`, GATE_EVERY_ACTION) intercepts every control until a verified
+session exists, so the drag and the bag take-down are tested against the engine and the
+world, not through the page. The first thing to run when the preview path is reachable is
+a real pointer sequence at 360 px: hang the bag, watch the run log, take it down.
