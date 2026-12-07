@@ -827,6 +827,16 @@
 
   /* ------------------------------------------------------------ interaction gate */
 
+  /* One switch for the whole account gate, and the only thing that decides it.
+     false (today): no gate at all. A signed-out visitor can do everything the site does - navigate,
+            switch track, practise, sit a mock, open and finish a case set, see the score and review.
+            An account is optional and only adds saving progress beyond the device; progress for a
+            signed-out visitor lives in this browser's local storage.
+     true:  the original gate - every interactive element prompts for an account before it works.
+     It waits on the custom domain and the email verification codes going live. Nothing else in the
+     file branches on it, so turning the gate back on is this one value. */
+  var GATE_EVERY_ACTION = false;
+
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick]';
   var OWN_UI = '.ng-root, .ng-user, .ng-menu, .ng-toast';
 
@@ -838,6 +848,8 @@
     var hit = target.closest(INTERACTIVE);
     if (!hit) return;
     if (hit.disabled) return;
+    /* gate off: nothing is intercepted, every click reaches the page */
+    if (!GATE_EVERY_ACTION) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
