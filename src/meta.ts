@@ -38,6 +38,10 @@ const PATHS: Record<string, Meta> = {
     title: 'Nursing scholarships and funding · NurseGulf',
     desc: "Nursing scholarships and funding from the site's own feed, with the country, the level and the deadline.",
   },
+  progress: {
+    title: 'Analytics: where you stand on the exam blueprint · NurseGulf',
+    desc: 'Readiness against the published exam blueprint, the areas costing you marks, and the honest limits of the number.',
+  },
   courses: {
     title: 'Nursing courses and continuing education · NurseGulf',
     desc: "Courses and continuing education for nurses, from the site's own feed.",

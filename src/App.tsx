@@ -21,6 +21,7 @@ import { probeSection } from './courses';
 import { Explanations, ItemView } from './ItemView';
 import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
 import { Bar, Counter, Tilt } from './motion';
+import { readStore, writeStore, type Mistake, type Store } from './progress';
 import { Heart, Ring } from './heart';
 import { HeroHelix } from './hero/HeroHelix';
 import { HeroStat } from './hero/HeroStat';
@@ -28,6 +29,7 @@ import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { Empty } from './Empty';
 import { Credits } from './Credits';
+import { Analytics } from './Analytics';
 
 /** the field lives in its own chunk so first paint never waits for it */
 const BgLayer = React.lazy(() => import('./bg/BgLayer'));
@@ -45,37 +47,11 @@ const Icon = ({ name, size = 20 }: { name: string; size?: number }) => {
 
 // ------------------------------------------------------------------ storage
 
-type Mistake = {
-  track: TrackId;
-  /** how many times it has been answered wrong or left blank */
-  wrong: number;
-  /** distinct calendar days it has been answered correctly since the last miss */
-  days: string[];
-  lastCorrectAt: number;
-  lastWrongAt: number;
-  firstAt: number;
-};
-
-type Store = {
-  track: TrackId;
-  answers: Record<string, { ok: boolean; at: number }>;
-  mocks: { at: number; score: number; total: number; secs: number; label: string; track: TrackId }[];
-  last?: { track: TrackId; section: string };
-  /** the mistakes collection, keyed by item id, across every attempt */
-  mistakes: Record<string, Mistake>;
-};
-const STORE_KEY = 'ng.store.v2';
+/* Saved progress is owned by ./progress: it holds the shape, the storage key and the source
+   the screens read from, so the day per-user sync lands only that file changes. */
 const EXAM_KEY = 'ng.exam.v2';
 const RESULT_KEY = 'ng.result.v2';
 
-const emptyStore: Store = { track: 'gulf', answers: {}, mocks: [], mistakes: {} };
-
-function readStore(): Store {
-  try { return { ...emptyStore, ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') }; } catch { return emptyStore; }
-}
-function writeStore(s: Store) {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch { /* ignore */ }
-}
 /** One convention for every count on the site: an item is counted once, case-study items included.
     Case sets are counted per item, never as one set, so the practice total and the mock page agree. */
 const trackTotal = (bank: Bank, track: TrackId) =>
@@ -243,7 +219,10 @@ const TABS: { key: string; label: string; Icon: any; aria: string }[] = [
   { key: 'learn', label: 'Study', Icon: IconNotes, aria: 'Study' },
   { key: 'practice', label: 'Practice', Icon: IconListCheck, aria: 'Practice' },
   { key: 'mock', label: 'Mock exam', Icon: IconClock, aria: 'Mock exam' },
-  { key: 'jobs', label: 'Jobs', Icon: IconBriefcase, aria: 'Jobs' },
+  /* Jobs gives up its slot to Analytics. The bar is six columns and the labels only fit at this
+     width; Jobs keeps a card and a button on the home page and its own row in the More sheet, so
+     it is one tap from the landing, while analytics is the surface a candidate returns to. */
+  { key: 'progress', label: 'Analytics', Icon: IconChartBar, aria: 'Analytics' },
 ];
 
 /** everything not in the bar, grouped. A new section is one entry here. */
@@ -251,7 +230,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
   {
     title: 'Your progress',
     items: [
-      { key: 'progress', label: 'Progress', desc: 'Accuracy, weak areas and every mock you have taken', Icon: IconChartBar },
+      { key: 'progress', label: 'Analytics', desc: 'Readiness on the blueprint, weak topics and every mock you have taken', Icon: IconChartBar },
       { key: 'mistakes', label: 'Mistakes', desc: 'Every item you have got wrong, ready to retry', Icon: IconRotate },
     ],
   },
@@ -674,7 +653,7 @@ export function App() {
       case 'mock':
         return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} />;
       case 'progress':
-        return <Progress bank={bank} store={store} go={go} />;
+        return <Analytics bank={bank} store={store} go={go} startExam={startExam} />;
       case 'mistakes':
         return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
       case 'pathways':
@@ -719,7 +698,7 @@ export function App() {
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
-              {([['mistakes', 'Mistakes'], ['progress', 'Progress'], ['jobs', 'Jobs'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
@@ -1134,7 +1113,7 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
         <p>{correctCount} of {set.length} right. A fresh set pulls items you have not seen before.</p>
         <div className="actions" style={{ justifyContent: 'center' }}>
           <button className="btn p" data-gate="" onClick={() => { setSet(pickItems(pool, 10)); setI(0); setGiven({}); setCorrectCount(0); }}>New set</button>
-          <button className="btn s" onClick={() => go('progress')}>View progress</button>
+          <button className="btn s" onClick={() => go('progress')}>See your analytics</button>
         </div>
       </div>
       </>
@@ -1390,79 +1369,6 @@ function Cases({ bank, track, go, startExam, pace }: any) {
   );
 }
 
-// ------------------------------------------------------------------ progress
-
-function Progress({ bank, store, go }: any) {
-  const attempted = Object.keys(store.answers).length;
-  const mistakeCount = Object.entries(store.mistakes || {}).filter(([id, m]: any) => {
-    const it = bank.items.find((i: Item) => i.id === id);
-    return it && it.track === store.track && (m.days || []).length < 2;
-  }).length;
-  if (attempted === 0 && store.mocks.length === 0) {
-    return (
-      <>
-        <h1 style={{ marginBottom: 18 }}>Progress</h1>
-        <button className="card pad mist-link" onClick={() => go('mistakes')}>
-          <span className="ic"><IconAlertTriangle size={20} /></span>
-          <span className="mist-link-copy">
-            <b>Mistakes</b>
-            <span>{mistakeCount ? `${mistakeCount} ${mistakeCount === 1 ? 'item' : 'items'} still to clear` : 'Nothing to clear right now'}</span>
-          </span>
-          <IconChevronRight size={18} />
-        </button>
-        <Empty
-          kind="data"
-          title="Nothing recorded yet"
-          body="Answer a few questions and your accuracy by section appears here, so you can see what to study next."
-          actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising</button>}
-        />
-      </>
-    );
-  }
-  const rows = SECTIONS.map((s) => {
-    const items = bank.items.filter((i: Item) => i.track === s.track && sectionMeta(s.track, i.section).id === s.id);
-    const done = items.filter((i: Item) => store.answers[i.id]);
-    const ok = done.filter((i: Item) => store.answers[i.id].ok).length;
-    return { s, n: items.length, done: done.length, ok };
-  }).filter((r) => r.done > 0);
-  const best = store.mocks.length ? Math.max(...store.mocks.map((m: any) => Math.round((m.score / m.total) * 100))) : null;
-  return (
-    <>
-      <h1 style={{ marginBottom: 8 }}>Progress</h1>
-      
-      <button className="card pad mist-link" onClick={() => go('mistakes')}>
-        <span className="ic"><IconAlertTriangle size={20} /></span>
-        <span className="mist-link-copy">
-          <b>Mistakes</b>
-          <span>{mistakeCount ? `${mistakeCount} ${mistakeCount === 1 ? 'item' : 'items'} still to clear` : 'Nothing to clear right now'}</span>
-        </span>
-        <IconChevronRight size={18} />
-      </button>
-      <div className="prog-top card pad sheet-in" style={{ marginBottom: 18 }}>
-        <Ring value={Math.round((Object.values(store.answers).filter((a: any) => a.ok).length / Math.max(1, attempted)) * 100)} label="accuracy" size={132} />
-        <div>
-          <h3>Where you stand</h3>
-        </div>
-      </div>
-      <div className="stats" style={{ marginBottom: 24 }}>
-        <div className="stat"><b><Counter value={attempted} /></b><span>items answered</span></div>
-        <div className="stat"><b><Counter value={store.mocks.length} /></b><span>mock exams</span></div>
-        <div className="stat"><b>{best === null ? '—' : <Counter value={best} suffix="%" />}</b><span>best mock</span></div>
-        <div className="stat"><b><Counter value={Object.values(store.answers).filter((a: any) => a.ok).length} /></b><span>answered right</span></div>
-      </div>
-      <div className="card pad">
-        <h3 style={{ marginBottom: 14 }}>By section</h3>
-        {rows.map((r) => (
-          <div key={r.s.id} style={{ marginBottom: 14 }}>
-            <div className="meta"><b>{r.s.name}</b><span>{r.ok}/{r.done} right</span></div>
-            <Bar pct={(r.ok / Math.max(1, r.done)) * 100} />
-          </div>
-        ))}
-      </div>
-    </>
-  );
-}
-
 // ------------------------------------------------------------------ mistakes
 
 function Mistakes({ bank, track, store, startExam, go }: any) {
@@ -1575,7 +1481,7 @@ function Results({ bank, result, go }: any) {
             Review every question
           </button>
           <button className="btn s" onClick={() => go('mistakes')}>Work on your mistakes</button>
-          <button className="btn s" onClick={() => go('progress')}>View progress</button>
+          <button className="btn s" onClick={() => go('progress')}>See your analytics</button>
         </div>
       </div>
       <Review items={items} answers={result.answers} title={honestTitle} />
