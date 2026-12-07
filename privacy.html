@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<title>Privacy note · NurseGulf</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    padding: 48px 20px 80px;
+    background: #070d10;
+    color: #e8f2f4;
+    font-family: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  a { color: #7fe3d6; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { margin: 0 0 30px; color: #93a7ab; font-size: 14px; }
+  h2 { font-size: 16px; margin: 30px 0 8px; }
+  p, li { font-size: 15px; color: #cfdde0; }
+  ul { padding-left: 20px; }
+  .card { margin-top: 34px; padding: 16px 18px; border: 1px solid rgba(220,238,242,.14); border-radius: 14px; background: rgba(220,238,242,.04); }
+  .back { display: inline-block; margin-bottom: 26px; font-size: 14px; color: #93a7ab; text-decoration: none; }
+  .back:hover { color: #e8f2f4; }
+  code { font-size: 13.5px; background: rgba(220,238,242,.08); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← NurseGulf</a>
+  <h1>Privacy note</h1>
+  <p class="sub">Last updated 7 December 2026. This is what an account on NurseGulf keeps, and nothing more.</p>
+
+  <h2>What we keep</h2>
+  <ul>
+    <li>Your <b>name</b>, so the site can greet you and so we know who you are.</li>
+    <li>Your <b>email address</b>, to sign you in and to contact you about your account.</li>
+    <li>Your <b>phone number</b>, as a second way to reach you about your account.</li>
+    <li>The <b>date you signed up</b> and the <b>last time you signed in</b>.</li>
+  </ul>
+  <p>Your password is never stored by NurseGulf. It is handled by our authentication provider, which keeps only a one-way hash of it and can never read it back.</p>
+
+  <h2>Why we keep it</h2>
+  <p>To run your account: create it, sign you in on your devices, and keep it secure. We do not use it for advertising and we do not build a profile of your study habits.</p>
+
+  <h2>Who can see it</h2>
+  <p>Only the NurseGulf administrator, through the database console, and the authentication provider that stores it. Your account row is protected by row level security: another signed-in visitor cannot read your name, email or phone through the site, and neither can anyone who is not signed in.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In a managed Postgres database run by Supabase, in the European Union (Ireland, eu-west-1). Data is encrypted in transit. Email sign-in codes are switched off for now; if they are turned on, they will be sent from the NurseGulf mailbox.</p>
+
+  <h2>What stays on your device</h2>
+  <p>A sign-in token is kept in your browser's local storage so the site can remember you. It holds no password. Signing out removes it. We do not use advertising cookies or third-party trackers.</p>
+
+  <h2>How long</h2>
+  <p>For as long as your account exists. If you ask us to delete your account, your name, email, phone and sign-in record are deleted from the database, and the account stops working.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask to see, correct or delete everything we hold about you by writing to <a href="mailto:nursegulf@mailfence.com">nursegulf@mailfence.com</a>. We answer from that address.</p>
+
+  <div class="card">
+    <p style="margin:0"><b>The short line shown at signup:</b> NurseGulf keeps my name, email and phone to run my account, and never sells or posts them. <a href="./privacy.html">Privacy note</a>.</p>
+  </div>
+</main>
+</body>
+</html>
