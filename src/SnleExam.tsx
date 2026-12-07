@@ -581,7 +581,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     const unanswered = blockItems.length - answeredInBlock;
     const flagged = flaggedInBlock;
     const yes = (label: string, onClick: () => void, glyph: 'tick' | 'cross') => (
-      <button className="sn-dlg-btn" onClick={onClick}>
+      <button className="sn-dlg-btn" type="button" onClick={onClick}>
         <span className="sn-dlg-glyph">{glyph === 'tick' ? <Tick /> : <Cross s={13} />}</span>
         {label}
       </button>
