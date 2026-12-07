@@ -1079,21 +1079,37 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
 
   const [set, setSet] = useState<Item[]>(() => pickItems(pool, 10));
   const [i, setI] = useState(0);
-  const [pick, setPick] = useState<Answer>(null);
-  const [checked, setChecked] = useState(false);
+  /** answer and checked state per item, so Previous brings the item back as it was left */
+  const [given, setGiven] = useState<Record<number, { pick: Answer; checked: boolean }>>({});
   const [correctCount, setCorrectCount] = useState(0);
   const [rule, setRule] = useState<SataRule>(() => getSataRule());
   const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
 
   useEffect(() => {
     setSet(pickItems(pool, 10));
-    setI(0); setPick(null); setChecked(false); setCorrectCount(0);
+    setI(0); setGiven({}); setCorrectCount(0);
   }, [pool]);
 
   useEffect(() => { if (set.length) markSeen([set[0].id]); }, [set]);
 
   const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
   const q = set[i];
+
+  // The section chooser lives on the practice page itself: without it the only way to practise one
+  // section was a "Practise this section" button buried on a Study page.
+  const chooser = (
+    <div className="practice-bar">
+      <label>
+        <span>Section</span>
+        <select value={sectionId} onChange={(e) => go('practice', e.target.value)} aria-label="Choose a practice section">
+          <option value="all">All sections</option>
+          {trackSections(track).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          {collection && <option value={sectionId}>{collection.name}</option>}
+        </select>
+      </label>
+      <span className="note">{pool.length} items available</span>
+    </div>
+  );
 
   if (!set.length) {
     return (
@@ -1111,33 +1127,49 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
 
   if (!q) {
     return (
+      <>
+      {chooser}
       <div className="card pad empty">
         <div className="ic"><IconCheck size={26} /></div>
         <h3>Set finished</h3>
         <p>{correctCount} of {set.length} right. A fresh set pulls items you have not seen before.</p>
         <div className="actions" style={{ justifyContent: 'center' }}>
-          <button className="btn p" data-gate="" onClick={() => { setSet(pickItems(pool, 10)); setI(0); setPick(null); setChecked(false); setCorrectCount(0); }}>New set</button>
+          <button className="btn p" data-gate="" onClick={() => { setSet(pickItems(pool, 10)); setI(0); setGiven({}); setCorrectCount(0); }}>New set</button>
           <button className="btn s" onClick={() => go('progress')}>View progress</button>
         </div>
       </div>
+      </>
     );
   }
 
+  const cur = given[i] || { pick: emptyAnswer(q), checked: false };
+  const pick = cur.pick;
+  const checked = cur.checked;
+  const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
+
   const check = () => {
     const ok = isCorrect(q, pick);
-    setChecked(true);
+    setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
     setCorrectCount((c) => c + (ok ? 1 : 0));
     setStore((s: Store) => ({ ...s, last: { track, section: sectionId }, answers: { ...s.answers, [q.id]: { ok, at: Date.now() } }, mistakes: trackAnswer(s.mistakes || {}, q, ok, Date.now()) }));
   };
 
   const advance = () => {
     const nx = i + 1;
-    setI(nx); setPick(emptyAnswer(set[nx] || q)); setChecked(false);
+    setI(nx);
     if (set[nx]) markSeen([set[nx].id]);
+  };
+
+  const back = () => {
+    const pv = i - 1;
+    if (pv < 0) return;
+    setI(pv);
+    if (set[pv]) markSeen([set[pv].id]);
   };
 
   return (
     <>
+      {chooser}
       <div className="qhead">
         <div>
           <span className="tag teal">{meta.name}</span>
@@ -1157,6 +1189,7 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
         {checked && q.itemType === 'sata' && <SataSummary item={q} answer={pick} rule={rule} />}
         {checked && <Explanations item={q} />}
         <div className="actions">
+          <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
             ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0))} onClick={check}>{pick === null ? 'Choose an answer' : 'Check answer'}</button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}

@@ -72,11 +72,13 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
           <h1>{country.name}{country.nameAr && <span className="jobs-ar">{country.nameAr}</span>}</h1>
           <p className="sub">
             {country.jobs.length
-              ? `${country.jobs.length} open ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}`
+              ? filtering
+                ? `${shown.length} of ${country.jobs.length} vacancies match`
+                : `${country.jobs.length} open ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}`
               : 'No open vacancies'}
           </p>
         </div>
-        <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{country.jobs.length}</span>
+        <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? shown.length : country.jobs.length}</span>
       </div>
 
       {country.jobs.length === 0 ? (

@@ -831,3 +831,10 @@ body.exam-live .ng-user{display:none !important}
 @media (prefers-reduced-motion: reduce) {
   .heart-canvas.heart-still canvas { animation: none; }
 }
+
+/* practice: the section chooser sits on the page itself, above the question */
+.practice-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:800px;margin:0 auto 10px}
+.practice-bar label{display:inline-flex;align-items:center;gap:8px;font:600 13px 'Inter Variable';color:var(--ink-2)}
+.practice-bar select{font:600 13px 'Inter Variable';padding:7px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);max-width:min(320px,62vw)}
+.practice-bar select:focus-visible{outline:2px solid var(--brand,#2f9e8f);outline-offset:1px}
+@media (max-width:560px){.practice-bar{gap:8px}.practice-bar label{width:100%}.practice-bar select{flex:1 1 auto}}
