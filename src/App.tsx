@@ -30,6 +30,7 @@ import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { Empty } from './Empty';
 import { Credits } from './Credits';
+import { SimPage } from './sim/Sim';
 import { Analytics } from './Analytics';
 
 /** the field lives in its own chunk so first paint never waits for it */
@@ -60,8 +61,8 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
-const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'courses', 'events', 'diplomas', 'credits']);
-const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits']);
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'courses', 'events', 'diplomas', 'credits', 'sim']);
+const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
 const dayKey = (ts: number) => {
   const d = new Date(ts);
@@ -239,6 +240,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
     title: 'Explore',
     items: [
       { key: 'jobs', label: 'Jobs', desc: 'Nursing vacancies in every country the feed covers', Icon: IconBriefcase },
+      { key: 'sim', label: 'ICU simulator', desc: 'A patient in a bed, a monitor that computes, and every drug on the shelf', Icon: IconHeartbeat },
       { key: 'cv', label: 'CV check', desc: 'What your CV already proves, and what to add, read against the feed', Icon: IconFileCheck },
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
@@ -676,6 +678,8 @@ export function App() {
         return <Courses part={route.name as 'courses' | 'events' | 'diplomas'} onPart={(p) => go(p)} />;
       case 'credits':
         return <Credits />;
+      case 'sim':
+        return <SimPage />;
       case 'results':
         return <Results bank={bank} result={result} go={go} />;
       default:

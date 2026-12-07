@@ -1,0 +1,383 @@
+/* ==========================================================================
+   ICU simulator · engine.ts
+
+   The patient is a state machine, not a script. It holds volume status,
+   vascular tone, contractility, oxygenation and perfusion; every drug moves one
+   or more of those with its own onset, plateau and decay, and the monitor reads
+   the state. Nothing here knows which drug the learner "should" pick. That is
+   the point: any drug that moves the right variable in the right direction, at
+   the right time, helps this patient, whichever one it is.
+
+   The monitor is derived, never authored:
+     MAP  = CO x SVR + CVP
+     CO   = HR x SV / 1000
+     SV   = f(preload, contractility, afterload)      Frank-Starling, saturating
+     HR   = intrinsic rate + baroreflex error + hypoxic drive
+     PaCO2= 0.863 x VCO2 / alveolar ventilation       alveolar gas equation
+     PAO2 = FiO2 x (Patm - 47) - PaCO2 / 0.8
+     PaO2 = shunt equation, then SaO2 by the Severinghaus curve
+     SpO2 = SaO2 after the oximeter's own lag
+
+   Every constant a source can settle is in pharmacology.ts or scenario.ts with
+   its citation. The rest are physiology, and they are named.
+   ========================================================================== */
+
+import { Drug, DRUGS } from './pharmacology';
+import { Scenario } from './scenario';
+
+export type Vitals = {
+  hr: number; sbp: number; dbp: number; map: number;
+  spo2: number; rr: number; temp: number;
+  co: number; sv: number; svr: number; etco2: number;
+  lactate: number; perfusion: number; fio2: number; pao2: number; paco2: number; sao2: number;
+};
+
+export type Pump = {
+  drugId: string;
+  rate: number;          // label unit (mcg/min or mcg/kg/min)
+  running: boolean;
+  /** plasma concentration, in the same unit as rate; at steady state it equals rate */
+  c: number;
+  /** effect-site concentration */
+  ce: number;
+  startedAt: number | null;
+  totalGiven: number;    // label unit x minutes
+};
+
+export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string };
+export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number };
+
+/** The raw physiological state. Nothing here is a vital sign; vitals are computed. */
+export type Physio = {
+  vol: number;           // effective circulating volume, 1 = euvolemic for this patient
+  svr: number;           // systemic vascular resistance, mmHg·min/L, at the patient's own tone
+  contractility: number; // 1 = normal for this patient
+  hrSet: number;         // intrinsic SA-node rate before reflex
+  shunt: number;         // fraction of cardiac output bypassing ventilated lung
+  fio2: number;
+  vco2: number;          // mL/min of CO2 production
+  temp: number;
+  lactate: number;
+  leak: number;          // capillary leak, volume lost per minute (sepsis)
+  bleeding: number;      // volume lost per minute (haemorrhage)
+};
+
+const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+
+/** Deterministic noise, so a run can be replayed and tested. */
+export function rng(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => {
+    s ^= s << 13; s >>>= 0;
+    s ^= s >> 17;
+    s ^= s << 5; s >>>= 0;
+    return s / 4294967296;
+  };
+}
+
+/** Severinghaus: saturation from oxygen partial pressure. */
+export function satFromPo2(po2: number): number {
+  const p3 = po2 * po2 * po2;
+  return clamp(1 / (1 + 23400 / (p3 + 150 * po2)), 0, 1);
+}
+
+/** Inverse of the Severinghaus curve, by bisection. Oxygen content needs it. */
+export function po2FromSat(sat: number): number {
+  let lo = 5, hi = 600;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (satFromPo2(mid) < sat) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+export class Sim {
+  scenario: Scenario;
+  t = 0;
+  st: Physio;
+  pumps: Record<string, Pump> = {};
+  log: LogEntry[] = [];
+  alarms: Alarm[] = [];
+  fluidMl = 0;
+  /** last computed vitals, so the reflex terms read them without recursing */
+  v!: Vitals;
+  private rand = rng(0x5eed);
+  private spo2Lag = 0.97;
+  private pendingFluid: { ml: number; left: number }[] = [];
+  private fired = new Set<string>();
+  private lastAlarmKey = '';
+  private alarmSaid = new Map<string, number>();
+  paused = false;
+  speed = 1;
+
+  constructor(scenario: Scenario) {
+    this.scenario = scenario;
+    this.st = { ...scenario.initial };
+    for (const d of DRUGS) {
+      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0 };
+    }
+    /* Two passes: the first settles the respiratory and oxygenation state, the
+       second runs with the oximeter already tracking it. Seeding the lag with 0
+       makes the first pass look hypoxic and poisons everything downstream. */
+    this.spo2Lag = 0.95;
+    this.v = this.compute();
+    this.spo2Lag = this.v.sao2;
+    this.v = this.compute();
+    this.push('note', scenario.openingLine);
+  }
+
+  private push(kind: LogEntry['kind'], text: string) {
+    this.log.push({ t: this.t, kind, text });
+    if (this.log.length > 120) this.log.shift();
+  }
+
+  /** Effect-site fraction for one drug, 0..1, from its own PD curve. */
+  private effect(drug: Drug): number {
+    const p = this.pumps[drug.id];
+    const ce = Math.max(0, p.ce);
+    const e = Math.pow(ce, drug.pd.gamma) / (Math.pow(drug.pd.ec50, drug.pd.gamma) + Math.pow(ce, drug.pd.gamma));
+    return Number.isFinite(e) ? e : 0;
+  }
+
+  /** Weight-adjusted rate in mcg/min, because adrenaline is dosed per kg. */
+  private mcgMin(drug: Drug): number {
+    const p = this.pumps[drug.id];
+    return drug.unit === 'mcg/kg/min' ? p.rate * this.scenario.weightKg : p.rate;
+  }
+
+  private compute(): Vitals {
+    const s = this.st;
+
+    // ---- drug effects on the state -------------------------------------
+    let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
+    for (const d of DRUGS) {
+      const e = this.effect(d);
+      const p = this.pumps[d.id];
+      if (!p.c && !p.ce) continue;
+      for (const term of d.pd.svr) {
+        const et = Math.pow(Math.max(0, p.ce), term.gamma) /
+          (Math.pow(term.ec50, term.gamma) + Math.pow(Math.max(0, p.ce), term.gamma));
+        svrFactor += term.mag * (Number.isFinite(et) ? et : 0);
+      }
+      contractFactor += d.pd.contractility * e;
+      hrAdd += d.pd.hr * e;
+      shuntFactor *= 1 + d.pd.shunt * e;
+    }
+    const svr = Math.max(2.5, s.svr * svrFactor);
+
+    // ---- preload and stroke volume --------------------------------------
+    // Frank-Starling: saturating, so extra volume stops helping once full.
+    const preload = 1 - Math.exp(-1.6 * Math.max(0.05, s.vol));
+    // afterload costs stroke volume: a clamped circulation empties less well
+    const afterload = 1 / (1 + 0.035 * Math.max(0, svr - 9));
+    const sv = 72 * preload * (s.contractility * contractFactor) * afterload;
+
+    // ---- rate: intrinsic + baroreflex + hypoxic drive --------------------
+    const mapPrev = this.v ? this.v.map : 65;
+    const spo2Prev = this.v ? this.v.spo2 : 95;
+    /* The baroreflex is a feedback loop: rate sets pressure and pressure sets
+       rate. Iterating frame to frame makes that loop ring when stroke volume is
+       high, so it is solved algebraically instead:
+         map = ((A - g*map) * sv/1000) * svr + cvp   =>   map = (A*k + cvp)/(1 + g*k) */
+    const hypoxic = Math.max(0, 94 - spo2Prev) * 1.6;
+    const g = 1.15, cvp = 3, setPoint = 85;
+    const A = s.hrSet + hrAdd + hypoxic + g * setPoint;
+    const k = (sv * svr) / 1000;
+    let map = (A * k + cvp) / (1 + g * k);
+    let hr = A - g * map;
+    if (hr > 190) { hr = 190; map = (hr * sv / 1000) * svr + cvp; }
+    if (hr < 35) { hr = 35; map = (hr * sv / 1000) * svr + cvp; }
+    const co = Math.max(0.6, (hr * sv) / 1000);
+    void mapPrev;
+    // pulse pressure: a vasoconstricted circulation gives a narrower one
+    const pp = clamp(0.42 * map * Math.pow(svr / 9, 0.35), 18, 90);
+    const sbp = map + pp * 0.42;
+    const dbp = map - pp * 0.58;
+
+    // ---- breathing -------------------------------------------------------
+    const vco2 = s.vco2 * (1 + (s.temp - 37) * 0.13);
+    const acidDrive = Math.max(0, s.lactate - 1.5) * 0.26;
+    const co2Drive = Math.max(0, (this.v ? this.v.paco2 : 40) - 40) * 0.05;
+    const hypoxDrive = Math.max(0, 94 - spo2Prev) * 0.22;
+    const drive = clamp(1 + acidDrive + co2Drive + hypoxDrive, 0.25, 3.2);
+    const rr = clamp(14 * drive, 6, 44);
+    const vt = clamp(450 / (0.85 + 0.15 * drive), 120, 700);
+    const dead = 130 * (s.shunt > 0.15 ? 1.1 : 1);
+    const va = Math.max(0.35, (rr * Math.max(30, vt - dead)) / 1000); // L/min
+    const paco2 = clamp((0.863 * vco2) / va, 18, 95);
+
+    // ---- oxygenation ------------------------------------------------------
+    const pao2Alv = Math.max(20, s.fio2 * (760 - 47) - paco2 / 0.8);
+    const shunt = clamp(s.shunt * shuntFactor, 0, 0.6);
+    const hb = 11.5;
+    const cc = 1.34 * hb * satFromPo2(pao2Alv) + 0.003 * pao2Alv;
+    const cv = 1.34 * hb * 0.70 + 0.003 * 40;
+    const ca = (1 - shunt) * cc + shunt * cv;
+    const sao2 = clamp((ca - 0.003 * 40) / (1.34 * hb), 0.3, 0.995);
+    const pao2 = po2FromSat(sao2);
+
+    // the oximeter reads a 10-15 s average of a pulsatile signal
+    this.spo2Lag = lerp(this.spo2Lag, sao2, 0.035);
+    const noise = (this.rand() - 0.5) * 0.6;
+    const spo2 = clamp(this.spo2Lag * 100 + noise, 45, 100);
+
+    // ---- perfusion ---------------------------------------------------------
+    // pleth amplitude and lactate clearance follow flow, not pressure
+    const perfusion = clamp((co / 5.2) * (9 / Math.max(4, svr)), 0.12, 1.5);
+
+    return {
+      hr, sbp, dbp, map, spo2, rr, temp: s.temp,
+      co, sv, svr, etco2: paco2,
+      lactate: s.lactate, perfusion, fio2: s.fio2, pao2, paco2, sao2,
+    };
+  }
+
+  /** advance the model */
+  step(dtRaw: number) {
+    if (this.paused) return;
+    const dt = clamp(dtRaw * this.speed, 0, 0.25); // capped so a tab switch cannot explode it
+    this.t += dt;
+    const s = this.st;
+    const dm = dt / 60; // minutes
+
+    // ---- drug pharmacokinetics ------------------------------------------
+    for (const d of DRUGS) {
+      const p = this.pumps[d.id];
+      /* One effect-site compartment, lagging the rate with two time constants:
+         the label gives an onset and an offset, and they are not the same
+         number, so the model has to carry both. Concentration is kept in the
+         drug's own label unit (mcg/min, or mcg/kg/min for adrenaline), so EC50
+         is comparable and a steady state reads back as the rate set. */
+      const input = p.running ? p.rate : 0;
+      const tau = p.running ? d.pd.tauOn : d.pd.tauOff;
+      const k = Math.min(0.9, dm / tau);
+      p.ce += (input - p.ce) * k;
+      p.c = p.ce;
+      if (p.running) p.totalGiven += this.mcgMin(d) * dm;
+    }
+
+    // ---- volume ----------------------------------------------------------
+    s.vol -= (s.leak + s.bleeding) * dm;
+    for (const b of this.pendingFluid) {
+      const give = Math.min(b.left, 250 * dm); // 250 mL/min, a pressure bag
+      b.left -= give;
+      // one unit of vol is roughly 55 mL/kg of distributable volume, so 500 mL
+      // in an 80 kg adult is +0.11: helpful, partial, and not a fix on its own
+      s.vol += give / (this.scenario.weightKg * 40);
+      this.fluidMl += give;
+    }
+    this.pendingFluid = this.pendingFluid.filter((b) => b.left > 0.5);
+
+    // ---- slow drifts ------------------------------------------------------
+    const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
+    s.lactate = clamp(s.lactate - clearance * dm, 0.4, 15);
+    s.temp = lerp(s.temp, 37.4, 0.004 * dm);
+
+    this.lactateTrace.push({ t: this.t, v: s.lactate });
+    if (this.lactateTrace.length > 400) this.lactateTrace.shift();
+    this.v = this.compute();
+    this.checkAlarms();
+    this.fireTimeline();
+  }
+
+  private fireTimeline() {
+    for (const ev of this.scenario.timeline) {
+      if (this.fired.has(ev.id) || this.t < ev.at) continue;
+      this.fired.add(ev.id);
+      if (ev.apply) ev.apply(this.st, this);
+      this.push('event', ev.text);
+    }
+  }
+
+  private checkAlarms() {
+    const v = this.v;
+    const g = this.scenario.targets;
+    const list: Alarm[] = [];
+    if (v.map < g.map - 6) list.push({ id: 'map', text: 'MAP low', tone: 'danger', since: this.t });
+    else if (v.map < g.map) list.push({ id: 'map', text: 'MAP below target', tone: 'warn', since: this.t });
+    if (v.spo2 < g.spo2 - 4) list.push({ id: 'spo2', text: 'SpO₂ low', tone: 'danger', since: this.t });
+    else if (v.spo2 < g.spo2) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
+    if (v.hr > g.hrMax) list.push({ id: 'hr', text: 'Tachycardia', tone: 'warn', since: this.t });
+    if (v.rr > 30) list.push({ id: 'rr', text: 'Tachypnoea', tone: 'warn', since: this.t });
+    const key = list.map((a) => a.id + a.tone).join(',');
+    if (key !== this.lastAlarmKey) {
+      for (const a of list) {
+        const said = this.alarmSaid.get(a.id) ?? -999;
+        if (this.t - said > 45) {
+          this.alarmSaid.set(a.id, this.t);
+          this.push('alarm', a.text + ' — ' + (a.tone === 'danger' ? 'high priority' : 'advisory'));
+        }
+      }
+      this.lastAlarmKey = key;
+    }
+    this.alarms = list.map((a) => {
+      const prev = this.alarms.find((x) => x.id === a.id);
+      return { ...a, since: prev ? prev.since : this.t };
+    });
+  }
+
+  // ---- actions -----------------------------------------------------------
+  startPump(drugId: string, rate: number) {
+    const d = DRUGS.find((x) => x.id === drugId);
+    if (!d) return;
+    const p = this.pumps[drugId];
+    p.rate = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
+    p.running = true;
+    p.startedAt = this.t;
+    this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate));
+  }
+
+  setRate(drugId: string, rate: number) {
+    const d = DRUGS.find((x) => x.id === drugId);
+    if (!d) return;
+    const p = this.pumps[drugId];
+    const next = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
+    if (Math.abs(next - p.rate) < 1e-9) return;
+    p.rate = next;
+    this.push('act', d.name + (p.running ? ' titrated to ' : ' set to ') + this.rateLabel(d, next));
+  }
+
+  stopPump(drugId: string) {
+    const d = DRUGS.find((x) => x.id === drugId);
+    if (!d) return;
+    const p = this.pumps[drugId];
+    if (!p.running) return;
+    p.running = false;
+    this.push('act', d.name + ' stopped');
+  }
+
+  giveFluid(ml: number) {
+    this.pendingFluid.push({ ml, left: ml });
+    this.push('act', 'Crystalloid ' + ml + ' mL running');
+  }
+
+  rateLabel(d: Drug, r: number) {
+    return d.unit === 'mcg/kg/min' ? r.toFixed(2) + ' mcg/kg/min' : r.toFixed(1) + ' mcg/min';
+  }
+
+  private lactateTrace: { t: number; v: number }[] = [];
+  private lactateTrend() {
+    const now = this.lactateTrace[this.lactateTrace.length - 1];
+    const past = this.lactateTrace.find((x) => now && now.t - x.t <= 45);
+    if (!now || !past || now.t - past.t < 10) return 0;
+    return now.v - past.v;
+  }
+
+  /** How the patient is doing, judged from the state, not from what was done. */
+  verdict() {
+    const v = this.v;
+    const g = this.scenario.targets;
+    const mapOk = v.map >= g.map;
+    const oxOk = v.spo2 >= g.spo2;
+    const perfOk = v.lactate < 2.4;
+    const lactateRising = this.lactateTrend() > 0.015;
+    if (mapOk && oxOk && perfOk) return { key: 'stable', text: 'Perfusing — pressure, oxygen and lactate all going the right way', tone: 'ok' as const };
+    if (mapOk && oxOk && lactateRising) return { key: 'cosmetic', text: 'Numbers look better, lactate still climbing — the fix is not reaching the tissue', tone: 'danger' as const };
+    if (mapOk && oxOk) return { key: 'improving', text: 'Pressure and oxygen up, lactate still clearing', tone: 'warn' as const };
+    if (!mapOk && !oxOk) return { key: 'critical', text: 'Not perfusing', tone: 'danger' as const };
+    return { key: 'partial', text: mapOk ? 'Pressure up, oxygen still low' : 'Oxygen up, pressure still low', tone: 'warn' as const };
+  }
+}
+
+export { clamp };
