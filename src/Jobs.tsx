@@ -89,7 +89,7 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
           body={`No board the feed reads has a nursing vacancy in ${country.name} right now. That is the current state of the feed, not a filter hiding anything.`}
           actions={
             withJobsCount > 0
-              ? <button className="btn s" onClick={onShowWithJobs}>Show countries with jobs</button>
+              ? <button className="btn s" onClick={onShowWithJobs}>Show countries with listings</button>
               : undefined
           }
         />

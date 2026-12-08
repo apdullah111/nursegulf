@@ -385,8 +385,8 @@
   function keyIdField() {
     return field({
       id: 'ng-keyid', name: 'keyid', label: 'Key ID (optional)', type: 'text',
-      autocomplete: 'off', placeholder: 'If you were given one',
-      hint: 'Optional. Put it here only if NurseGulf gave you one.'
+      autocomplete: 'off', placeholder: 'Paste your activation code',
+      hint: 'Key ID - the activation code from your email. Leave it empty if you do not have one.'
     });
   }
 
