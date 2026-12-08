@@ -211,7 +211,7 @@ function Backdrop({ motion, quiet = false, scene = false }: { motion?: boolean; 
 
 // ------------------------------------------------------------------ app
 
-type Route = { name: string; arg?: string };
+type Route = { name: string; arg?: string; item?: string };
 
 /**
  * The bottom bar is data: five destinations plus More. Adding a section later is a change to
@@ -522,9 +522,12 @@ export function App() {
   const [itemsError, setItemsError] = useState<string | null>(null);
   const [retryTick, setRetryTick] = useState(0);
   const practiceSection = route.name === 'practice' ? (route.arg || 'all') : null;
+  /* A question named by id can belong to any section, and a section load only fetches its own
+     groups, so a deep link asks for the whole bank rather than failing to find an item that exists. */
+  const practiceItem = route.name === 'practice' && route.item ? route.item : null;
   /* store.track, not the `track` const: that one is declared further down the component, so reading
      it here is a temporal-dead-zone throw that takes the whole route down. */
-  const want = practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
+  const want = practiceItem ? 'all' : practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
   useEffect(() => {
     if (!needsItems || !bank || itemsLoading) return;
     if (loadedFor === want && (bank.items.length || want !== 'all')) return;
@@ -764,7 +767,7 @@ export function App() {
             />
           );
         }
-        return <Practice bank={bank} track={track} sectionId={route.arg || 'all'} store={store} setStore={setStore} go={go} />;
+        return <Practice bank={bank} track={track} sectionId={route.arg || 'all'} itemId={practiceItem} loading={itemsLoading} store={store} setStore={setStore} go={go} />;
       case 'cases':
         return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
       case 'mock':
@@ -941,14 +944,25 @@ function parsePath(): Route {
   let p = location.pathname;
   if (root && p.startsWith(root)) p = p.slice(root.length);
   p = p.replace(/^\/+/, '').replace(/\/+$/, '');
-  const [name, arg] = p.split('/');
+  const [name, arg, third] = p.split('/');
   /* /study/ was never a route of this app, but it is the word in the nav and the one a visitor
      types or bookmarks. It used to fall through to the home page; it is Study. */
   const alias = name === 'study' ? 'learn' : name;
   if (alias && !ROUTE_NAMES.has(alias)) return { name: 'notfound', arg: p };
   /* /pathway/ carries its page in the next segment: a made-up one is not the hub, it is nothing */
   if (alias === 'pathway' && arg && !pathwayById(arg)) return { name: 'notfound', arg: p };
-  return { name: alias || 'home', arg: arg || undefined };
+  const route: Route = { name: alias || 'home', arg: arg || undefined };
+  /* One question, opened by id. Read here rather than inside the runner, because the address is the
+     thing people share: ?item=, ?id= and ?itemId= all mean the same thing, and /practice/item/<id>
+     is the same request written as a path. Accepting the three spellings is not politeness, it is
+     the difference between a link working and a link quietly opening a different question. */
+  if (route.name === 'practice') {
+    const asked = new URLSearchParams(location.search);
+    const id = asked.get('item') || asked.get('itemId') || asked.get('id');
+    if (id && id.trim()) route.item = id.trim();
+    else if (arg === 'item' && third) { route.item = third; route.arg = undefined; }
+  }
+  return route;
 }
 
 /**
@@ -1247,17 +1261,40 @@ function SataSummary({ item, answer, rule }: { item: Item; answer: Answer; rule:
   );
 }
 
-function Practice({ bank, track, sectionId, store, setStore, go }: any) {
+function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go }: any) {
   const collection = sectionId.startsWith('c:') ? COLLECTIONS.find((c) => c.id === sectionId.slice(2)) : null;
-  const forced = useMemo(() => ((import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null), []);
+  /* A question opened by id. This used to be read only when import.meta.env.DEV was true, so in a
+     production build the parameter was read and thrown away and the runner drew whatever it liked:
+     a tester could not tell a working id from an ignored one, because both put a valid question on
+     the screen. That is the failure this replaces. An id that does not resolve is now said out loud
+     below instead of being substituted, and nothing is filtered out of an explicitly named set - a
+     filter that silently drops the item somebody asked for is the same lie one layer down. */
+  const asked = useMemo(
+    () => (itemId ? String(itemId).split(',').map((s: string) => s.trim()).filter(Boolean) : null),
+    [itemId],
+  );
+  const askedItems = useMemo(
+    () => (asked ? asked.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) : null),
+    [asked, bank.items],
+  );
+  const askedMissing = useMemo(
+    () => (asked ? asked.filter((id: string) => !(askedItems || []).some((i: Item) => i.id === id)) : []),
+    [asked, askedItems],
+  );
+  /* The question decides the track. A shared link should open what it names, not whatever this
+     browser practised last. */
+  useEffect(() => {
+    const t = askedItems && askedItems.length ? (askedItems[0] as Item).track : null;
+    if (t && t !== track) setStore((s: any) => ({ ...s, track: t }));
+  }, [askedItems, track]);
   const pool = useMemo(() => {
-    if (forced) return forced.split(',').map((id) => bank.items.find((i: Item) => i.id === id.trim())).filter(Boolean).filter((i: Item) => i.track === track && (track !== 'gulf' || i.itemType === 'mcq'));
+    if (askedItems) return askedItems;
     if (collection) return bank.items.filter((i: Item) => i.track === track && !i.caseId && collection.match(i));
     if (sectionId === 'all') return bank.items.filter((i: Item) => i.track === track && !i.caseId);
     return itemsForSection(bank, track, sectionId);
-  }, [bank, track, sectionId]);
+  }, [bank, track, sectionId, askedItems, collection]);
 
-  const [set, setSet] = useState<Item[]>(() => pickItems(pool, 10));
+  const [set, setSet] = useState<Item[]>(() => (askedItems ? askedItems.slice(0, 10) : pickItems(pool, 10)));
   const [i, setI] = useState(0);
   /** answer and checked state per item, so Previous brings the item back as it was left */
   const [given, setGiven] = useState<Record<number, { pick: Answer; checked: boolean }>>({});
@@ -1266,7 +1303,7 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
   const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
 
   useEffect(() => {
-    setSet(pickItems(pool, 10));
+    setSet(askedItems ? askedItems.slice(0, 10) : pickItems(pool, 10));
     setI(0); setGiven({}); setCorrectCount(0);
   }, [pool]);
 
@@ -1294,6 +1331,27 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
       </span>
     </div>
   );
+
+  /* An id the bank does not have is answered here, by name, rather than with a different question.
+     While the bank is still arriving this says so instead of claiming the id does not exist. */
+  if (asked && askedMissing.length) {
+    /* The bank arrives asynchronously. Until it holds any items at all, "no such id" would be a
+       guess, so this says what it is doing rather than guessing wrong on the first paint. */
+    if (loading || !bank.items.length) {
+      return <div className="card pad empty"><p>Opening {asked.join(', ')}…</p></div>;
+    }
+    return (
+      <>
+        <button className="back" onClick={() => go('practice')}><IconArrowLeft size={16} /> Practice</button>
+        <Empty
+          kind="list"
+          title={askedMissing.length === 1 ? `No question with the id ${askedMissing[0]}` : `No questions with these ids: ${askedMissing.join(', ')}`}
+          body="Item ids look like nclex-0001. This address names an id the bank does not have, so it says that rather than opening a different question."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice')}>Open the practice index</button>}
+        />
+      </>
+    );
+  }
 
   if (!set.length) {
     return (
