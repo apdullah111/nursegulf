@@ -375,3 +375,51 @@ dental, marketing, HR and reception, so they do not enter the feed.
 This is Jordan's first real route: a named Jordanian employer, its own site, its
 own dates, no login, no captcha. Stage `saudihosp`, built 2026-12-08, held for the
 freeze.
+
+## Jordan, ATS sweep and employer sites (2026-12-08)
+
+The three ATS families that carry the rest of the feed were swept for a Jordan
+tenant. None has one:
+
+- **Elevatus.** Nursing jobs are plentiful across tenants (Dallah, DSFH Riyadh and
+  Madinah, HMC, QRF and others) but every one of them is Saudi or Qatari. The
+  Jordanian employers do not use it.
+- **SuccessFactors.** The tenants that answer with nursing requisitions are Dar Al
+  Shifa (already a source), Mediclinic and a long tail of European and Australian
+  health services. No Jordanian healthcare tenant surfaced.
+- **Teamtailor.** Taiba Hospital is already a source (Kuwait). The only Amman
+  listings on the platform belong to a veterinary staffing firm and an NGO country
+  representative, not to a hospital.
+
+Jordanian employers were then probed one by one. Results:
+
+- **Saudi Hospital, Amman** - own site, schema.org JobPosting data, 4 nursing rows.
+  Shipping (see the section above).
+- **Amman Hospital** (`ammanhospital.com/en/job-vacancies/`) answers with one
+  nursing vacancy, titled as published: "Nurse or nurse control infection
+  prevention". Not shipped: the listing has no per-posting URL (the whole board is
+  one page), no date, no description, and its apply action leaves the hospital's
+  site for a third-party form host. A row whose only address is a page of
+  vacancies and whose apply button is a rented form is not a card we can stand
+  behind, and it would break the "link opens the posting" rule.
+- **Istishari Hospital** (`istisharihospital.com/en/careers/`) answers, but its
+  careers page is an evergreen application invitation ("reviews applications on an
+  ongoing basis for positions including ... nursing staff"), not a vacancy list. No
+  rows.
+- **Ibn Al-Haytham Hospital** (`ihh.com.jo/Job/Index`) answers with two openings,
+  a respiratory technician and a nutrition technician, filed under a Nursing
+  heading. Neither is a nursing post. No rows.
+- **Abdali Hospital** (`abdalihospital.com/careers`) answers with one opening, a
+  case management officer. No nursing rows.
+- **Royal Hospital** (`royalhospital.jo`) answers, but its careers section is
+  application forms by category, with no vacancy list. No rows.
+- **King Hussein Cancer Center** (`jobs.khcc.jo`) is an Akhtaboot tenant and
+  currently serves only an Akhtaboot "scheduled maintenance" page with `noindex`.
+  A door that is shut today, not evidence of no nursing jobs; worth one re-check
+  later, since KHCC is the largest single nursing employer in the country.
+- **Hamaideh Hospital** (`hamaidehhospital.com.jo/en/vacancies/`) timed out on
+  every attempt from here. Unreachable from this box, recorded as such.
+
+Net for Jordan on 2026-12-08: one shipping source, Saudi Hospital Amman, 4 rows,
+plus one employer that answers with a vacancy we cannot turn into a card (Amman
+Hospital) and one door that is shut for maintenance (KHCC/Akhtaboot).
