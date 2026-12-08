@@ -18,6 +18,7 @@ import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
 import { notFoundDocument } from './not-found.mjs';
 import { build as buildDrugLibrary } from './drug-shell.mjs';
 import { injectCoursesTag } from './courses-inline.mjs';
+import { SIM_BOOT_CSS, SIM_BOOT_BODY } from './sim-boot.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
    nodes, so the last one built is kept here rather than duplicated. */
@@ -237,6 +238,33 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
  * A route with no entry in src/meta.ts stops the build here: the alternative is a new route
  * quietly shipping as another page's title again. */
 const shellWithTags = shell.replace('</head>', '  ' + siteTags() + '\n</head>');
+
+/* ---- /sim paints the bay from the document ----
+ *
+ * /sim is the one route whose first second is spent waiting: the entry chunk is 207 KB and nothing of
+ * ours runs until it lands. So that page's HTML carries the bay itself (scripts/sim-boot.mjs): the
+ * field, the trace and the line with their CSS inline in the head ahead of the app's stylesheet,
+ * and the markup as the first thing in the body. The app's own loading screen replaces it inside a
+ * single task when the bundle parses, at the same trace position, so no frame is painted with both.
+ *
+ * The stylesheet stops being render-blocking on this page alone, with a noscript copy so a visitor
+ * without JavaScript still gets a styled page. Both substitutions are asserted: if the shell ever
+ * stops carrying the stylesheet link or the empty root, the build fails here rather than shipping a
+ * page whose first frame is the landing copy again.
+ */
+function withSimBoot(html) {
+  const link = html.match(/<link rel="stylesheet" crossorigin href="([^"]+)">/);
+  if (!link) throw new Error('prerender: the shell has no stylesheet link, so /sim cannot paint from its HTML');
+  const css = link[1];
+  const styled =
+    SIM_BOOT_CSS +
+    '\n  <link rel="stylesheet" crossorigin href="' + css + '" media="print" onload="this.media=\'all\'" />' +
+    '\n  <noscript><link rel="stylesheet" crossorigin href="' + css + '" /></noscript>';
+  if (!html.includes('<body>')) throw new Error('prerender: the shell has no <body>, so /sim cannot paint from its HTML');
+  return html.replace(link[0], styled).replace('<body>', '<body>\n' + SIM_BOOT_BODY);
+}
+const shellSim = withSimBoot(shellWithTags);
+
 let appPages = 0;
 for (const rel of APP_PATHS || []) {
   const meta = appPathMeta(rel);
@@ -255,7 +283,8 @@ for (const rel of APP_PATHS || []) {
     '  <meta property="og:description" content="' + esc(meta.desc) + '" />',
     '  <meta property="og:url" content="' + canonical + '" />',
   ].join('\n');
-  const html = shellWithTags
+  const base = rel === 'sim' ? shellSim : shellWithTags;
+  const html = base
     .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(meta.title) + '</title>')
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, '<meta name="description" content="' + esc(meta.desc) + '" />')
     .replace('</head>', head + '\n</head>');
