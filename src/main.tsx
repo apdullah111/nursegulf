@@ -83,4 +83,10 @@ const theme = createTheme({
      named so nothing new has to invent a number. */
   spacing: { xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px', '2xl': '48px', '3xl': '64px', '4xl': '96px', '5xl': '128px' } as any,
 });
-createRoot(document.getElementById('root')!).render(<MantineProvider theme={theme} forceColorScheme="dark"><App /></MantineProvider>);
+const __root = createRoot(document.getElementById('root')!);
+__root.render(<MantineProvider theme={theme} forceColorScheme="dark"><App /></MantineProvider>);
+/* The document's own bootstrap (inline in index.html) has to know that the app really mounted, not
+   merely that #root has children: the prerendered HTML fills #root before any script runs, so a
+   child count cannot tell a working page from a dead one. This is the one signal that means "the
+   entry ran and rendered", and the bootstrap disarms on it. */
+requestAnimationFrame(() => { try { document.documentElement.setAttribute('data-ng-app', 'ready'); } catch { /* the marker is a nicety */ } });
