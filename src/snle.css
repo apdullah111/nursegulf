@@ -34,13 +34,15 @@
 /* ---------- header ---------- */
 .sn-hd {
   flex: 0 0 auto;
-  height: 45px;
+  /* with viewport-fit=cover the shell reaches the top of the screen, so the header has to grow by
+     the top inset and put its own charcoal behind the status bar */
+  height: calc(45px + env(safe-area-inset-top, 0px));
   background: var(--charcoal);
   color: #fff;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 0 10px;
+  padding: env(safe-area-inset-top, 0px) 10px 0;
 }
 .sn-hd-left { min-width: 150px; font-size: 14px; line-height: 1.3; }
 .sn-hd-line b { font-weight: 700; }
@@ -312,7 +314,7 @@
 /* ---------- alerts ---------- */
 .sn-alert {
   position: absolute;
-  top: 68px;
+  top: calc(68px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;
@@ -362,7 +364,7 @@
 /* ---------- section review ---------- */
 .sn-review {
   position: absolute;
-  top: 64px; /* header 45 + strip 19 */
+  top: calc(64px + env(safe-area-inset-top, 0px)); /* header 45 + strip 19 */
   left: 0;
   right: 0;
   bottom: 0;
@@ -555,7 +557,7 @@
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 820px) {
-  .sn-hd { height: 52px; gap: 8px; padding: 0 8px; }
+  .sn-hd { height: calc(52px + env(safe-area-inset-top, 0px)); gap: 8px; padding: env(safe-area-inset-top, 0px) 8px 0; }
   .sn-hd-left { min-width: 0; font-size: 12px; }
   .sn-hd-clabel { font-size: 11px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
   .sn-hd-digits { font-size: 15px; }
@@ -601,18 +603,19 @@
   .sn-intro, .sn-break, .sn-end { margin: 0 14px; font-size: 15px; }
   .sn-table { font-size: 13px; }
   .sn-table th, .sn-table td { padding: 5px 7px; }
-  .sn-review { top: 72px; left: 0; right: 0; bottom: 0; }
-  .sn-review-hd { height: 30px; font-size: 14px; }
+  .sn-review { top: calc(72px + env(safe-area-inset-top, 0px)); left: 0; right: 0; bottom: 0; }
+  .sn-review-hd { height: 48px; font-size: 14px; }
+  .sn-circ { width: 44px; height: 44px; }
   .sn-filter { flex-wrap: nowrap; gap: 8px; padding: 8px 10px; }
   .sn-filter-left { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 10px; flex: 1 1 auto; }
   .sn-filter-h { display: none; }
   .sn-filter label { font-size: 11.5px; gap: 5px; }
   .sn-filter input { width: 13px; height: 13px; }
-  .sn-clear { width: 54px; height: 30px; font-size: 12px; }
+  .sn-clear { width: 54px; height: 44px; font-size: 12px; }
   .sn-grid { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; padding: 10px; }
-  .sn-q.tile { height: 28px; font-size: 12px; }
+  .sn-q.tile { height: 44px; font-size: 12px; }
   .sn-dlg { width: auto; min-width: 0; max-width: none; margin: 0 14px; }
-  .sn-alert { top: 76px; font-size: 12px; max-width: 90vw; }
+  .sn-alert { top: calc(76px + env(safe-area-inset-top, 0px)); font-size: 12px; max-width: 90vw; }
   .sn-break-times { flex-direction: column; gap: 10px; }
 }
 
@@ -636,7 +639,8 @@
   .sn-hd { gap: 6px; padding: 0 6px; }
   .sn-hd-left { flex: 0 0 auto; font-size: 11px; line-height: 1.15; white-space: nowrap; }
   .sn-hd-mid { flex: 0 0 auto; }
-  .sn-clockbtn { padding: 2px 0; gap: 5px; }
+  /* the timer is a control too: it switches between section time and total time */
+  .sn-clockbtn { height: 44px; padding: 0; gap: 5px; }
   .sn-hd-clabel { display: none; }
   .sn-hd-digits { font-size: 14px; }
   .sn-finish { height: 44px; font-size: 11px; padding: 0 7px; }

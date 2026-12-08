@@ -32,7 +32,7 @@ button{font-family:inherit}
    instead of past it. clip, not hidden, because hidden would make a scroll container and unstick the
    header. */
 /* header.top, not .top: the card row inside a topic card is also .top, and the bare selector was painting every one of those rows with the header background and making them sticky. */
-header.top{position:sticky;top:0;z-index:30;
+header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);
   /* solid, not translucent: nothing scrolling under the header can read through the logo or the toggles */
   background:#080e0f;border-bottom:1px solid var(--line);box-shadow:0 16px 36px -24px rgba(0,0,0,.95)}
 .top-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
