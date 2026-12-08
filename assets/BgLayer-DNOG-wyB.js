@@ -1,4 +1,4 @@
-import{r as M,j as ge}from"./index-Cb1f53TJ.js";const oe="ng-bg-style",pe=`
+import{r as M,j as ge}from"./index-DoGHjN78.js";const oe="ng-bg-style",pe=`
 [data-ng-bg]{
   position:fixed; inset:0; z-index:0; pointer-events:none;
   background:transparent; overflow:hidden; contain:strict;
