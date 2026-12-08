@@ -1,0 +1,910 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://nursegulf.local/schema/icu-drug.schema.json",
+ "title": "NurseGulf ICU drug record",
+ "description": "One drug. Top-level keys are the engine contract read by src/sim/pharmacology.ts. The education block is read only by the library page. Both live in one record so they cannot drift.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "inn",
+  "klass",
+  "route",
+  "unit",
+  "strength",
+  "colour",
+  "why",
+  "simulation",
+  "group",
+  "aliases",
+  "education",
+  "sources",
+  "meta",
+  "tier"
+ ],
+ "additionalProperties": true,
+ "properties": {
+  "id": {
+   "$ref": "#/$defs/slug"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 2
+  },
+  "inn": {
+   "type": "string",
+   "minLength": 2
+  },
+  "klass": {
+   "type": "string",
+   "minLength": 8,
+   "description": "One line, carries the mechanism, not only a category word."
+  },
+  "route": {
+   "type": "string",
+   "minLength": 4
+  },
+  "unit": {
+   "enum": [
+    "mcg/min",
+    "mcg/kg/min",
+    "mg",
+    "units/min",
+    "units/hour",
+    "units/kg/hour",
+    "ng/kg/min",
+    "mg/hour",
+    "mcg/kg/hour",
+    "mg/kg/hour",
+    "mg/kg",
+    "mEq/hour",
+    "g/hour",
+    "mg/min",
+    "g/kg",
+    "mL/hour",
+    "mEq",
+    "g",
+    "units/kg",
+    "mL",
+    "mcg/kg/day",
+    "mcg",
+    "units",
+    "mmol",
+    "L"
+   ],
+   "description": "A plain \"units\" is for a drug dosed in international units without a weight or time denominator, such as a subcutaneous insulin dose."
+  },
+  "strength": {
+   "type": "string",
+   "description": "The diluted presentation the pump runs, as printed on the label."
+  },
+  "start": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/doseRange"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "absent or null only when the labelling publishes no dose; meta/doseNote then carries the reason and R18 enforces it"
+  },
+  "maintenance": {
+   "$ref": "#/$defs/doseRange"
+  },
+  "bolus": {
+   "$ref": "#/$defs/doseRange"
+  },
+  "kinetics": {
+   "type": "object",
+   "required": [
+    "onset",
+    "offset",
+    "halfLife",
+    "steadyState",
+    "cite"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "onset": {
+     "type": "string",
+     "minLength": 4
+    },
+    "offset": {
+     "type": "string",
+     "minLength": 4
+    },
+    "halfLife": {
+     "type": "string",
+     "minLength": 4
+    },
+    "steadyState": {
+     "type": "string",
+     "minLength": 4
+    },
+    "cite": {
+     "$ref": "#/$defs/sourceId"
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/sourceId"
+     }
+    }
+   }
+  },
+  "mechanism": {
+   "type": "object",
+   "required": [
+    "text",
+    "cite"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 10
+    },
+    "cite": {
+     "$ref": "#/$defs/sourceId"
+    }
+   }
+  },
+  "watch": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "cite"
+    ],
+    "additionalProperties": true,
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 8
+     },
+     "cite": {
+      "$ref": "#/$defs/sourceId"
+     }
+    }
+   }
+  },
+  "pumpRange": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "only for a record that runs on a pump channel; a bolus (push) record has no pumpRange at all"
+  },
+  "pumpRangeBasis": {
+   "type": "string",
+   "minLength": 10
+  },
+  "pumpStep": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "pumpStepBasis": {
+   "type": "string",
+   "minLength": 10
+  },
+  "adjustMin": {
+   "type": "object",
+   "required": [
+    "minutes",
+    "cite"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "minutes": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "cite": {
+     "$ref": "#/$defs/sourceId"
+    },
+    "basis": {
+     "type": "string"
+    }
+   }
+  },
+  "colour": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Class colour from a named labelling system, or null when no convention could be verified. null means the card shows the class name."
+  },
+  "colourBasis": {
+   "type": "string",
+   "minLength": 10
+  },
+  "why": {
+   "type": "string",
+   "minLength": 10
+  },
+  "pd": {
+   "$ref": "#/$defs/pd"
+  },
+  "simulation": {
+   "type": "object",
+   "required": [
+    "modelled"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "modelled": {
+     "type": "boolean"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "group": {
+   "type": "object",
+   "required": [
+    "id",
+    "name"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "id": {
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "order": {
+     "type": "integer"
+    }
+   }
+  },
+  "aliases": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "education": {
+   "$ref": "#/$defs/education"
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/source"
+   }
+  },
+  "meta": {
+   "$ref": "#/$defs/meta"
+  },
+  "classId": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Syringe-label class from the labelling standard the simulator's CLASSES table cites (user-applied syringe label colours). Copied from that table, never chosen. null when the drug has no class there.",
+   "enum": [
+    "vasopressor",
+    "induction",
+    "benzo",
+    "opioid",
+    "opioid-antagonist",
+    "relaxant",
+    "anticholinergic",
+    "antiemetic",
+    "anticoagulant",
+    "misc",
+    "high-risk",
+    "fluid",
+    "device",
+    "benzo-antagonist",
+    "relaxant-reversal",
+    "hypotensive",
+    "local-anaesthetic",
+    "heparin",
+    "protamine",
+    "heparinised-saline",
+    null
+   ]
+  },
+  "tier": {
+   "type": "string",
+   "enum": [
+    "deep",
+    "rate",
+    "thin"
+   ],
+   "description": "deep = full record with kinetics and pd; rate = dose plus rate ceiling, no kinetics/pd; thin = dose and warning only, no kinetics/pd"
+  },
+  "rateCeiling": {
+   "type": "object",
+   "required": [
+    "text",
+    "cite"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "cite": {
+     "type": "string"
+    }
+   },
+   "description": "the labelled ceiling on how fast the drug may go in, with its source. Required for a rate-tier record; optional on a deep record where the label states a ceiling in words, because the engine needs it to object when someone sets a rate above it. Absent means the label states no ceiling: checker rule R19 fails a record whose cited quotes state one and whose field is missing."
+  },
+  "doseNote": {
+   "type": "string",
+   "description": "required when start is absent: what the labelling does say about dose, and the fact that it publishes none"
+  },
+  "pdBasis": {
+   "type": "string",
+   "minLength": 20,
+   "description": "required when pd is absent: why the drug carries no effect curve"
+  },
+  "doseLabel": {
+   "type": "string",
+   "description": "what the start field is, when 'starting dose' would mislead: an intubating dose is not a starting dose"
+  },
+  "bolusUnit": {
+   "type": "string",
+   "description": "unit of the bolus when it differs from the infusion unit, e.g. a 50 to 100 mg push on a drug whose infusion runs in mg/min. Without it the page would print the push in the infusion's unit. Checker rule R20 fails a rate-unit record whose bolus has no bolusUnit.",
+   "enum": [
+    "mcg/min",
+    "mcg/kg/min",
+    "mg",
+    "units/min",
+    "units/hour",
+    "units/kg/hour",
+    "ng/kg/min",
+    "mg/hour",
+    "mcg/kg/hour",
+    "mg/kg/hour",
+    "mg/kg",
+    "mEq/hour",
+    "g/hour",
+    "mg/min",
+    "g/kg",
+    "mL/hour",
+    "mEq",
+    "g",
+    "units/kg",
+    "mL",
+    "mcg/kg/day",
+    "mcg"
+   ]
+  },
+  "doseCeiling": {
+   "type": "object",
+   "required": [
+    "text",
+    "cite"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "cite": {
+     "type": "string"
+    }
+   },
+   "description": "the labelled maximum dose stated in words, with its source, kept separate from rateCeiling because a maximum dose and a maximum rate are different facts. Optional: absent means the label states no maximum dose, and R21 enforces that absence is never silent."
+  },
+  "keyHarm": {
+   "type": "object",
+   "required": [
+    "text",
+    "cite"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 10
+    },
+    "cite": {
+     "type": "string"
+    }
+   },
+   "description": "the one thing that would hurt a patient if it were done wrong, in a sentence a new graduate can act on, with the source that supports it. Optional; the page prints it as a callout when present.",
+   "keyHarmNote": {
+    "type": "string",
+    "minLength": 10,
+    "description": "why this record carries no keyHarm callout: the label has several warnings and no single dominant danger, or the danger is not one a callout can carry. The page prints it where the callout would be, so an absent callout reads as a judgement rather than an omission."
+   }
+  },
+  "guidelineDose": {
+   "type": "object",
+   "description": "A dosing recommendation from a named house guideline, kept out of every label field.",
+   "required": [
+    "society",
+    "year",
+    "document",
+    "recommendation",
+    "cite",
+    "retrieved"
+   ],
+   "properties": {
+    "society": {
+     "type": "string"
+    },
+    "year": {
+     "type": [
+      "integer",
+      "string"
+     ]
+    },
+    "document": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "recommendation": {
+     "type": "string"
+    },
+    "cite": {
+     "type": "string"
+    },
+    "retrieved": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "description": "A drug is givable either by pump or by push, or the labelling publishes no dose at all and the record says so. One of the three must be present: a record may not be silent about how the drug is given.",
+   "anyOf": [
+    {
+     "required": [
+      "maintenance"
+     ]
+    },
+    {
+     "required": [
+      "start"
+     ]
+    },
+    {
+     "required": [
+      "bolus"
+     ]
+    },
+    {
+     "required": [
+      "doseNote"
+     ]
+    }
+   ]
+  },
+  {
+   "description": "A deep record must carry an effect curve, or a deep record of an unmodelled drug must say why it has none.",
+   "if": {
+    "required": [
+     "tier"
+    ],
+    "properties": {
+     "tier": {
+      "const": "deep"
+     }
+    }
+   },
+   "then": {
+    "anyOf": [
+     {
+      "required": [
+       "pd"
+      ]
+     },
+     {
+      "required": [
+       "pdBasis"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "$defs": {
+  "slug": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$",
+   "maxLength": 48
+  },
+  "sourceId": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "doseRange": {
+   "type": "object",
+   "required": [
+    "lo",
+    "hi",
+    "cite"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "lo": {
+     "type": "number",
+     "minimum": 0
+    },
+    "hi": {
+     "type": "number",
+     "minimum": 0
+    },
+    "cite": {
+     "$ref": "#/$defs/sourceId"
+    },
+    "basis": {
+     "type": "string"
+    }
+   }
+  },
+  "pd": {
+   "type": "object",
+   "required": [
+    "svr",
+    "contractility",
+    "hr",
+    "shunt",
+    "ec50",
+    "gamma",
+    "tauOn",
+    "tauOff",
+    "fitted"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "svr": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "mag",
+       "ec50",
+       "gamma"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "mag": {
+        "type": "number"
+       },
+       "ec50": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "gamma": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "description": "resistance terms; an empty array is the honest value for a drug whose label describes no direct vascular effect (etomidate at induction doses)"
+    },
+    "contractility": {
+     "type": "number",
+     "description": "Fractional effect on stroke volume: 1.0 would be +100 percent, 0.0 is no change, 0.10 is +10 percent, -0.20 is -20 percent. The engine initialises its contractFactor at 1 and adds pd.contractility times the effect, so 0.0 is neutral."
+    },
+    "hr": {
+     "type": "number"
+    },
+    "shunt": {
+     "type": "number"
+    },
+    "ec50": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "gamma": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "tauOn": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "tauOff": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "fitted": {
+     "type": "string",
+     "minLength": 10
+    },
+    "sedation": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "preload": {
+     "type": "number"
+    },
+    "contractilityPending": {
+     "type": "string",
+     "minLength": 10
+    }
+   }
+  },
+  "educationItem": {
+   "type": "object",
+   "required": [
+    "text",
+    "sources"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 4
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/sourceId"
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "provenance": {
+     "enum": [
+      "cited",
+      "derived",
+      "model"
+     ]
+    }
+   },
+   "allOf": [
+    {
+     "description": "An item with no source must say so in a note. This is how an unsourced field is left empty on purpose.",
+     "if": {
+      "properties": {
+       "sources": {
+        "maxItems": 0
+       }
+      },
+      "required": [
+       "sources"
+      ]
+     },
+     "then": {
+      "required": [
+       "note"
+      ]
+     }
+    }
+   ]
+  },
+  "educationSection": {
+   "type": "object",
+   "required": [
+    "label",
+    "items"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/educationItem"
+     }
+    }
+   }
+  },
+  "education": {
+   "type": "object",
+   "required": [
+    "generic_name",
+    "brand_names",
+    "drug_class",
+    "indications",
+    "mechanism_of_action",
+    "effects_of_increasing_dose",
+    "effects_of_decreasing_dose",
+    "effects_of_abrupt_discontinuation",
+    "adverse_effects",
+    "toxicity_and_overdose",
+    "vital_signs_to_monitor",
+    "nursing_interventions",
+    "laboratory_monitoring",
+    "interactions_and_warnings"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "generic_name": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "brand_names": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "drug_class": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "indications": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "mechanism_of_action": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "effects_of_increasing_dose": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "effects_of_decreasing_dose": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "effects_of_abrupt_discontinuation": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "adverse_effects": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "toxicity_and_overdose": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "vital_signs_to_monitor": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "nursing_interventions": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "laboratory_monitoring": {
+     "$ref": "#/$defs/educationSection"
+    },
+    "interactions_and_warnings": {
+     "$ref": "#/$defs/educationSection"
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "title",
+    "publisher",
+    "accessed"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/sourceId"
+    },
+    "type": {
+     "enum": [
+      "regulatory-label",
+      "smpc",
+      "guideline",
+      "standard",
+      "model"
+     ]
+    },
+    "title": {
+     "type": "string",
+     "minLength": 4
+    },
+    "publisher": {
+     "type": "string",
+     "minLength": 2
+    },
+    "url": {
+     "type": "string"
+    },
+    "document_date": {
+     "type": "string"
+    },
+    "accessed": {
+     "type": "string"
+    },
+    "locator": {
+     "type": "string"
+    },
+    "quote": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "description": "Only a model source may omit a URL.",
+     "if": {
+      "properties": {
+       "type": {
+        "not": {
+         "const": "model"
+        }
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "url",
+       "locator"
+      ]
+     }
+    }
+   ]
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "schema_version",
+    "record_version",
+    "scope",
+    "status",
+    "last_reviewed",
+    "clinical_review",
+    "disclaimer"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "schema_version": {
+     "type": "string"
+    },
+    "record_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "scope": {
+     "enum": [
+      "adult-icu"
+     ]
+    },
+    "status": {
+     "enum": [
+      "draft-clinical-review-pending",
+      "clinically-reviewed",
+      "superseded"
+     ]
+    },
+    "last_reviewed": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Date of the last human clinical review. Null until a clinician has actually reviewed the record."
+    },
+    "clinical_review": {
+     "type": "string",
+     "minLength": 10
+    },
+    "disclaimer": {
+     "type": "string",
+     "minLength": 40
+    },
+    "open_questions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "built_on": {
+     "type": "string",
+     "description": "Date the record was built from its cited labelling. Not a review."
+    }
+   }
+  }
+ }
+}

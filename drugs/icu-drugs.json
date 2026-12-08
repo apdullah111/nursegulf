@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "scope": "adult-icu",
   "generated_by": "build_dataset.py from records/*.json",
-  "count": 126,
+  "count": 138,
   "drugs": [
     {
       "id": "angiotensin-ii",
@@ -2736,6 +2736,17 @@
           "accessed": "2026-12-08",
           "locator": "pd block",
           "quote": "No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated onset and offset."
+        },
+        {
+          "id": "epi-gl1",
+          "type": "guideline",
+          "title": "Adult Cardiac Arrest Algorithm, 2020 American Heart Association Guidelines for CPR and ECC",
+          "publisher": "American Heart Association",
+          "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/Algorithms/AlgorithmACLS_CA_200402.pdf",
+          "document_date": "2020",
+          "accessed": "2026-12-08",
+          "locator": "Adult Cardiac Arrest Algorithm, drug box",
+          "quote": "Epinephrine IV/IO dose: 1 mg every 3-5 minutes"
         }
       ],
       "meta": {
@@ -2753,7 +2764,7 @@
         "last_reviewed": null,
         "reading_depth": {
           "education_sections": 14,
-          "cited_sources": 26
+          "cited_sources": 27
         },
         "tier_note": null
       },
@@ -2762,6 +2773,15 @@
       "keyHarm": {
         "text": "Overdose shows as pulmonary oedema and arrhythmias, with an alpha blocker named for the oedema and a beta blocker for the rhythm.",
         "cite": "epi-10"
+      },
+      "guidelineDose": {
+        "society": "American Heart Association",
+        "year": "2020",
+        "document": "Adult Cardiac Arrest Algorithm, 2020 American Heart Association Guidelines for CPR and ECC",
+        "version": "2020 guidelines, algorithm",
+        "recommendation": "In cardiac arrest, epinephrine 1 mg intravenously or intraosseously every 3 to 5 minutes.",
+        "cite": "epi-gl1",
+        "retrieved": "2026-12-08"
       }
     },
     {
@@ -5039,6 +5059,17 @@
           "accessed": "2026-12-08",
           "locator": "drug census report, noradrenaline pressure arm",
           "quote": "noradrenaline 8 mcg/min MAP +10 and HR -5; at 20 mcg/min MAP +14 and HR -10, against control drift of MAP -1, HR +7, RR +6 in the same five minutes."
+        },
+        {
+          "id": "nor-gl1",
+          "type": "guideline",
+          "title": "International Guidelines for Management of Sepsis and Septic Shock",
+          "publisher": "Surviving Sepsis Campaign",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/",
+          "document_date": "2021",
+          "accessed": "2026-12-08",
+          "locator": "Vasoactive agents, Recommendation 37",
+          "quote": "For adults with septic shock, we recommend using norepinephrine as the first-line agent over other vasopressors."
         }
       ],
       "meta": {
@@ -5059,7 +5090,7 @@
         "last_reviewed": null,
         "reading_depth": {
           "education_sections": 14,
-          "cited_sources": 35
+          "cited_sources": 36
         },
         "tier_note": null
       },
@@ -5068,6 +5099,15 @@
       "keyHarm": {
         "text": "Extravasation is the local danger and it has an antidote: the ischaemic area is infiltrated with phentolamine.",
         "cite": "us-label-5.1"
+      },
+      "guidelineDose": {
+        "society": "Surviving Sepsis Campaign",
+        "year": "2021",
+        "document": "International Guidelines for Management of Sepsis and Septic Shock",
+        "version": "2021",
+        "recommendation": "For adults with septic shock, norepinephrine is recommended as the first-line vasopressor over other vasopressors (strong recommendation, high-quality evidence for dopamine as the comparator).",
+        "cite": "nor-gl1",
+        "retrieved": "2026-12-08"
       }
     },
     {
@@ -17829,6 +17869,17 @@
           "accessed": "2026-12-08",
           "locator": "Contraindications",
           "quote": "Cardiogenic shock; Marked sinus bradycardia; Second- or third-degree atrio-ventricular (AV) block unless a functioning pacemaker is available; Known hypersensitivity to any of the components of amiodarone, including iodine"
+        },
+        {
+          "id": "ami-gl1",
+          "type": "guideline",
+          "title": "Adult Cardiac Arrest Algorithm, 2020 American Heart Association Guidelines for CPR and ECC",
+          "publisher": "American Heart Association",
+          "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/Algorithms/AlgorithmACLS_CA_200402.pdf",
+          "document_date": "2020",
+          "accessed": "2026-12-08",
+          "locator": "Adult Cardiac Arrest Algorithm, drug box",
+          "quote": "Amiodarone IV/IO dose: First dose: 300 mg bolus. Second dose: 150 mg."
         }
       ],
       "meta": {
@@ -17848,7 +17899,7 @@
         "last_reviewed": null,
         "reading_depth": {
           "education_sections": 14,
-          "cited_sources": 8
+          "cited_sources": 9
         }
       },
       "rateCeiling": {
@@ -17858,6 +17909,15 @@
       "keyHarm": {
         "text": "The blood pressure falls first, and the label's answer is to slow the infusion and support the circulation rather than to stop the drug.",
         "cite": "ami-5"
+      },
+      "guidelineDose": {
+        "society": "American Heart Association",
+        "year": "2020",
+        "document": "Adult Cardiac Arrest Algorithm, 2020 American Heart Association Guidelines for CPR and ECC",
+        "version": "2020 guidelines, algorithm",
+        "recommendation": "In refractory ventricular fibrillation or pulseless ventricular tachycardia, amiodarone 300 mg first dose, then 150 mg as the second dose.",
+        "cite": "ami-gl1",
+        "retrieved": "2026-12-08"
       }
     },
     {
@@ -20133,6 +20193,350 @@
       "keyHarm": {
         "text": "The dangerous end is cardiac: bradycardia, heart block and cardiac arrest are the labelled events.",
         "cite": "met-5"
+      }
+    },
+    {
+      "id": "verapamil",
+      "name": "Verapamil",
+      "inn": "verapamil hydrochloride",
+      "tier": "deep",
+      "klass": "Non-dihydropyridine calcium channel blocker",
+      "route": "Slow intravenous injection under continuous ECG and blood pressure monitoring",
+      "unit": "mg",
+      "strength": "Verapamil hydrochloride injection, USP, 2.5 mg/mL",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The rate-control drug that is pushed slowly with the patient on the monitor: 5 to 10 mg over at least 2 minutes, 10 mg more after 30 minutes if the first dose did not work, and at least 3 minutes a dose in an older patient. Its contraindications are the rhythms and pressures it would make worse.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no calcium-channel state."
+      },
+      "group": {
+        "id": "E",
+        "name": "Cardiac drugs and antiarrhythmics",
+        "order": 5
+      },
+      "aliases": [
+        "Isoptin",
+        "Calan",
+        "verapamil hydrochloride injection"
+      ],
+      "start": {
+        "lo": 5,
+        "hi": 10,
+        "cite": "ver-2",
+        "basis": "5 to 10 mg, which is 0.075 to 0.15 mg/kg, as a slow intravenous bolus over at least 2 minutes. A second 10 mg may be given 30 minutes after the first if the response is inadequate, and an older patient gets the dose over at least 3 minutes."
+      },
+      "rateCeiling": {
+        "text": "The label sets no maximum rate: it sets a minimum injection time, at least 2 minutes for each dose and at least 3 minutes in an older patient, with continuous ECG and blood pressure monitoring throughout.",
+        "cite": "ver-1"
+      },
+      "doseCeiling": {
+        "text": "The label sets no maximum dose: its adult doses are 5 to 10 mg initially and 10 mg as a repeat at 30 minutes, and it states that the optimal interval for further doses has not been determined.",
+        "cite": "ver-3"
+      },
+      "keyHarm": {
+        "text": "It is contraindicated in severe hypotension or cardiogenic shock, second or third degree AV block, sick sinus syndrome and severe heart failure, because it slows conduction and drops the pressure further.",
+        "cite": "ver-5"
+      },
+      "kinetics": {
+        "onset": "The label describes the effect as rate-related slowing of AV conduction, without giving a time to onset.",
+        "offset": "Not stated as a time in the sections cited.",
+        "halfLife": "A terminal elimination half-life of 2 to 5 hours, after a distribution phase of about 4 minutes.",
+        "steadyState": "Not stated in the sections cited.",
+        "cite": "ver-8",
+        "sources": [
+          "ver-7",
+          "ver-8"
+        ]
+      },
+      "pdBasis": "The label relates the effect to slowed AV conduction and a prolonged refractory period rather than to a plasma level, and publishes no coefficient this record could carry as a curve.",
+      "mechanism": {
+        "text": "Verapamil inhibits calcium ion influx through slow channels into conductile and contractile myocardial cells and vascular smooth muscle cells, which slows AV conduction and prolongs the effective refractory period within the AV node in a rate-related manner.",
+        "cite": "ver-6"
+      },
+      "watch": [
+        {
+          "text": "Push it over at least 2 minutes, and at least 3 minutes in an older patient, with the ECG and blood pressure on the monitor.",
+          "cite": "ver-1"
+        },
+        {
+          "text": "Do not give it in severe hypotension or cardiogenic shock, second or third degree AV block, sick sinus syndrome, or severe heart failure.",
+          "cite": "ver-5"
+        },
+        {
+          "text": "Wait 30 minutes before the repeat 10 mg, and treat the interval after that as undetermined.",
+          "cite": "ver-3"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Verapamil hydrochloride, a calcium channel blocker given intravenously.",
+              "sources": [
+                "ver-2"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Isoptin and Calan are brand names this drug is sold under.",
+              "sources": [
+                "ver-2"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A non-dihydropyridine calcium channel blocker.",
+              "sources": [
+                "ver-6"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Intravenous rate control of a supraventricular tachyarrhythmia, at 5 to 10 mg over at least 2 minutes, with a 10 mg repeat at 30 minutes if needed.",
+              "sources": [
+                "ver-2",
+                "ver-3"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Verapamil inhibits calcium ion influx through slow channels into conductile and contractile myocardial cells and vascular smooth muscle cells, which slows AV conduction and prolongs the effective refractory period within the AV node in a rate-related manner.",
+              "sources": [
+                "ver-6",
+                "ver-7"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The repeat dose is 10 mg, and the label says the optimal interval for further doses has not been determined and should be individualised.",
+              "sources": [
+                "ver-3"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The lowest adult dose the label gives is 5 mg, or 0.075 mg/kg.",
+              "sources": [
+                "ver-2"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The label's sections cited here describe no withdrawal effect for the intravenous form.",
+              "sources": [
+                "ver-2"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harms carried here are the states it is contraindicated in: hypotension, cardiogenic shock, AV block, sick sinus syndrome and severe heart failure.",
+              "sources": [
+                "ver-5"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "Bradyarrhythmia and hypotension are the effects its own contraindications warn about.",
+              "sources": [
+                "ver-5"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Continuous ECG and blood pressure, which the label requires during the injection.",
+              "sources": [
+                "ver-1"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Put the patient on the monitor, push over at least 2 minutes, and hold the repeat until 30 minutes have passed.",
+              "sources": [
+                "ver-1",
+                "ver-3"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "The sections cited here set no laboratory schedule.",
+              "sources": [
+                "ver-2"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "The contraindications carried here are hypotension, shock, AV block, sick sinus syndrome and severe heart failure.",
+              "sources": [
+                "ver-5"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ver-1",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, administration",
+          "quote": "SHOULD BE GIVEN AS A SLOW INTRAVENOUS INJECTION OVER AT LEAST A TWO-MINUTE PERIOD OF TIME UNDER CONTINUOUS ELECTROCARDIOGRAPHIC (ECG) AND BLOOD PRESSURE MONITORING."
+        },
+        {
+          "id": "ver-2",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, adult initial dose",
+          "quote": "5 to 10 mg (0.075 to 0.15 mg/kg body weight) given as an intravenous bolus over at least 2 minutes."
+        },
+        {
+          "id": "ver-3",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, adult repeat dose",
+          "quote": "10 mg (0.15 mg/kg body weight) 30 minutes after the first dose if the initial response is not adequate."
+        },
+        {
+          "id": "ver-4",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, older patients",
+          "quote": "The dose should be administered over at least 3 minutes to minimize the risk of untoward drug effects."
+        },
+        {
+          "id": "ver-5",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications",
+          "quote": "Verapamil hydrochloride injection is contraindicated in: 1. Severe hypotension or cardiogenic shock. 2. Second- or third-degree AV block (except in patients with a functioning artificial ventricular pacemaker). 3. Sick sinus syndrome (except in patients with a functioning artificial ventricular pacemaker)."
+        },
+        {
+          "id": "ver-6",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, mechanism of action",
+          "quote": "Verapamil inhibits the calcium ion (and possibly sodium ion) influx through slow channels into conductile and contractile myocardial cells and vascular smooth muscle cells."
+        },
+        {
+          "id": "ver-7",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, AV conduction",
+          "quote": "By inhibiting this influx, verapamil slows AV conduction and prolongs the effective refractory period within the AV node in a rate-related manner."
+        },
+        {
+          "id": "ver-8",
+          "type": "regulatory-label",
+          "title": "Verapamil Hydrochloride Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc",
+          "document_date": "2026-07-09",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, elimination",
+          "quote": "verapamil is eliminated bi-exponentially, with a rapid early distribution phase (half-life about 4 minutes) and a slower terminal elimination phase (half-life 2 to 5 hours)."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Hospira, 9 July 2026).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label states no time to onset, so the field says that rather than printing one.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 8
+        }
       }
     },
     {
@@ -25986,6 +26390,17 @@
           "accessed": "2026-12-08",
           "locator": "Pharmacokinetics 12.3, time course of action",
           "quote": "After subcutaneous administration of a single 12 unit dose (approximately 0.15 units/kg) to patients with type 1 diabetes, the median peak serum level occurred at approximately 2 hours (range:"
+        },
+        {
+          "id": "ir-gl1",
+          "type": "guideline",
+          "title": "International Guidelines for Management of Sepsis and Septic Shock",
+          "publisher": "Surviving Sepsis Campaign",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/",
+          "document_date": "2021",
+          "accessed": "2026-12-08",
+          "locator": "Glucose control, Recommendation 69",
+          "quote": "For adults with sepsis or septic shock, we recommend initiating insulin therapy at a glucose level of \\u2265 180 mg/dL (10 mmol/L)"
         }
       ],
       "meta": {
@@ -26005,7 +26420,7 @@
         "last_reviewed": null,
         "reading_depth": {
           "education_sections": 14,
-          "cited_sources": 8
+          "cited_sources": 9
         }
       },
       "keyHarm": {
@@ -26040,6 +26455,15 @@
         "sources": [
           "ir-18"
         ]
+      },
+      "guidelineDose": {
+        "society": "Surviving Sepsis Campaign",
+        "year": "2021",
+        "document": "International Guidelines for Management of Sepsis and Septic Shock",
+        "version": "2021",
+        "recommendation": "Insulin therapy is recommended at a glucose of 180 mg/dL or more, with a typical target of 144 to 180 mg/dL once it is started (strong recommendation, moderate-quality evidence).",
+        "cite": "ir-gl1",
+        "retrieved": "2026-12-08"
       }
     },
     {
@@ -38272,6 +38696,1941 @@
       }
     },
     {
+      "id": "domperidone",
+      "name": "Domperidone",
+      "inn": "domperidone",
+      "tier": "deep",
+      "klass": "Prokinetic and antiemetic (peripheral dopamine antagonist)",
+      "route": "Oral (tablets or suspension); no intravenous form is licensed",
+      "unit": "mg",
+      "strength": "Domperidone 10 mg tablets",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The prokinetic that does not cross into the brain, which is why it is used where metoclopramide's extrapyramidal effects are a worry. It is also the one on this shelf whose licence is built around the QT interval: 10 mg up to three times a day, 30 mg a day at most, and a week of treatment unless a specialist says otherwise.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no gastric emptying state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Motilium",
+        "domperidone maleate"
+      ],
+      "start": {
+        "lo": 10,
+        "hi": 10,
+        "cite": "dom-1",
+        "basis": "10 mg up to three times a day, 30 mg a day at most, and usually no longer than a week. There is no intravenous form: the licensed routes are oral."
+      },
+      "doseCeiling": {
+        "text": "A maximum dose of 30 mg per day.",
+        "cite": "dom-1"
+      },
+      "keyHarm": {
+        "text": "It lengthens the QT interval, and the SmPC records an increased risk of serious ventricular arrhythmias or sudden cardiac death at daily doses above 30 mg, in patients over 60, and with other QT-prolonging drugs or CYP3A4 inhibitors.",
+        "cite": "dom-7"
+      },
+      "kinetics": {
+        "onset": "Not stated as a time in the sections cited.",
+        "offset": "Not stated as a time in the sections cited.",
+        "halfLife": "Not stated in the sections cited.",
+        "steadyState": "Not stated in the sections cited.",
+        "cite": "dom-1",
+        "sources": [
+          "dom-1"
+        ]
+      },
+      "pdBasis": "The SmPC reports a thorough QT study with a maximal QTc difference of 3.4 msec at 80 mg a day, and publishes no exposure-response coefficient for nausea, so this record carries the labelled dose and no curve.",
+      "mechanism": {
+        "text": "Domperidone is a dopamine antagonist with anti-emetic properties that does not readily cross the blood-brain barrier, so its effect is predominantly peripheral.",
+        "cite": "dom-6"
+      },
+      "watch": [
+        {
+          "text": "30 mg a day is the ceiling, and the risk rises above it: the SmPC ties the arrhythmia risk to daily doses greater than 30 mg.",
+          "cite": "dom-7"
+        },
+        {
+          "text": "Do not give it with a potent CYP3A4 inhibitor, or to a patient with a prolonged QTc, significant electrolyte disturbance, or heart failure.",
+          "cite": "dom-3"
+        },
+        {
+          "text": "Keep the course to about a week unless a specialist extends it.",
+          "cite": "dom-2"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Domperidone, a prokinetic and antiemetic taken by mouth.",
+              "sources": [
+                "dom-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Motilium is a brand name this drug is sold under.",
+              "sources": [
+                "dom-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A dopamine antagonist antiemetic that works mainly outside the brain.",
+              "sources": [
+                "dom-6"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Relief of the symptoms of nausea and vomiting, at 10 mg up to three times a day.",
+              "sources": [
+                "dom-1"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Domperidone is a dopamine antagonist with anti-emetic properties that does not readily cross the blood-brain barrier, so its effect is predominantly peripheral.",
+              "sources": [
+                "dom-6"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "There is no higher dose: 30 mg a day is the maximum, and above it the arrhythmia risk rises.",
+              "sources": [
+                "dom-1",
+                "dom-7"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The SmPC gives 10 mg per dose as the adult dose; it states no lower adult dose in the sections cited.",
+              "sources": [
+                "dom-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "Treatment is limited to about a week, and the SmPC describes no withdrawal effect.",
+              "sources": [
+                "dom-2"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "Serious ventricular arrhythmias and sudden cardiac death, with the risk higher over 60 years, above 30 mg a day, and with QT-prolonging drugs or CYP3A4 inhibitors.",
+              "sources": [
+                "dom-7"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "QT prolongation is the effect to watch for; the SmPC records very rare cases of torsades de pointes.",
+              "sources": [
+                "dom-3"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "The ECG in a patient with cardiac disease or electrolyte disturbance, and the electrolytes themselves.",
+              "sources": [
+                "dom-3"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Check the medication chart for a potent CYP3A4 inhibitor or another QT-prolonging drug before giving it, and keep the daily total at 30 mg or below.",
+              "sources": [
+                "dom-4",
+                "dom-1"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Potassium and magnesium, because significant electrolyte disturbance is a contraindication.",
+              "sources": [
+                "dom-3"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "Potent CYP3A4 inhibitors are contraindicated with it, regardless of their own QT effects.",
+              "sources": [
+                "dom-4"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "dom-1",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.2, Posology, adults",
+          "quote": "One 10mg tablet up to three times per day with a maximum dose of 30 mg per day."
+        },
+        {
+          "id": "dom-2",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.2, Posology, duration",
+          "quote": "Usually, the maximum treatment duration should not exceed one week."
+        },
+        {
+          "id": "dom-3",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.3, contraindications, cardiac conduction",
+          "quote": "In patients who have known existing prolongation of cardiac conduction intervals, particularly QTc, patients with significant electrolyte disturbances or underlying cardiac diseases such as congestive heart failure (see section 4.4)"
+        },
+        {
+          "id": "dom-4",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.3, contraindications, CYP3A4 inhibitors",
+          "quote": "Co-administration with potent CYP3A4 inhibitors (regardless of their QT prolonging effects) (see section 4.5)"
+        },
+        {
+          "id": "dom-5",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.3, contraindications, phaeochromocytoma",
+          "quote": "Confirmed or suspected pheochromocytoma due to the risk of severe hypertension episodes"
+        },
+        {
+          "id": "dom-6",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 5.1, mechanism of action",
+          "quote": "Domperidone is a dopamine antagonist with anti-emetic properties. Domperidone does not readily cross the blood-brain barrier."
+        },
+        {
+          "id": "dom-7",
+          "type": "regulatory-label",
+          "title": "Domperidone 10 mg orodispersible tablets - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Novumgen Limited, London",
+          "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+          "document_date": "2026-03-31",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.4, special warnings, cardiac risk",
+          "quote": "Epidemiological studies showed that domperidone was associated with an increased risk of serious ventricular arrhythmias or sudden cardiac death (see section 4.8). A higher risk was observed in patients older than 60 years, patients taking daily doses greater than 30 mg, and patients concurrently taking QT-prolonging drugs or CYP3A4 inhibitors."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current UK SmPC (Novumgen, revised 31 March 2026).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The SmPC states no half-life in the sections read, so the field says so rather than carrying a figure from another source.",
+          "There is no intravenous domperidone; the record covers the oral form only.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 7
+        }
+      }
+    },
+    {
+      "id": "esomeprazole",
+      "name": "Esomeprazole",
+      "inn": "esomeprazole sodium",
+      "tier": "deep",
+      "klass": "Proton pump inhibitor",
+      "route": "Intravenous injection over at least 3 minutes, or infusion over 10 to 30 minutes; continuous infusion for the rebleeding regimen",
+      "unit": "mg",
+      "strength": "Esomeprazole sodium for injection, 40 mg single-dose vial",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The one PPI in this library whose label carries an intensive-care rhythm rather than a once-daily dose: 80 mg over 30 minutes then 8 mg an hour for 72 hours, for reducing rebleeding of gastric and duodenal ulcers. That is the number a nurse has to get right, and the label states it.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no gastric acid state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Nexium",
+        "esomeprazole sodium for injection"
+      ],
+      "start": {
+        "lo": 80,
+        "hi": 80,
+        "cite": "eso-1",
+        "basis": "80 mg by intravenous infusion over 30 minutes, then a continuous infusion of 8 mg an hour for 72 hours, which is the label's regimen for reducing rebleeding of gastric and duodenal ulcers. For reflux disease with erosive oesophagitis the labelled dose is 20 or 40 mg once daily for up to 10 days."
+      },
+      "rateCeiling": {
+        "text": "The label sets no maximum rate: it fixes a regimen, 80 mg over 30 minutes then 8 mg an hour for 72 hours, and for the once-daily dose a minimum of 3 minutes by injection or 10 to 30 minutes by infusion.",
+        "cite": "eso-1"
+      },
+      "keyHarm": {
+        "text": "Hypersensitivity to substituted benzimidazoles or to any component of the formulation, and it must not be given with a rilpivirine-containing product.",
+        "cite": "eso-3"
+      },
+      "kinetics": {
+        "onset": "Not stated as a time in the sections cited.",
+        "offset": "Not stated in the sections cited.",
+        "halfLife": "A geometric mean terminal half-life of 1.1 hours at 20 mg and 1.4 hours at 40 mg once daily, from the label's own table.",
+        "steadyState": "Not stated in the sections cited.",
+        "cite": "eso-6",
+        "sources": [
+          "eso-6"
+        ]
+      },
+      "pdBasis": "The label reports the percentage of the day that intragastric pH stays above 4 at 20 mg and 40 mg, and no exposure-response coefficient, so this record carries the labelled rates and no curve.",
+      "mechanism": {
+        "text": "Esomeprazole suppresses gastric acid secretion by specific inhibition of the H+/K+ ATPase enzyme system at the secretory surface of the gastric parietal cell, blocking the final step of acid production irrespective of the stimulus.",
+        "cite": "eso-5"
+      },
+      "watch": [
+        {
+          "text": "In the rebleeding regimen the rate is the drug: 80 mg over 30 minutes, then 8 mg an hour for the full 72 hours.",
+          "cite": "eso-1"
+        },
+        {
+          "text": "Never give it with a rilpivirine-containing product.",
+          "cite": "eso-4"
+        },
+        {
+          "text": "Ask about hypersensitivity to substituted benzimidazoles before the first dose.",
+          "cite": "eso-3"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Esomeprazole sodium, a proton pump inhibitor given intravenously.",
+              "sources": [
+                "eso-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Nexium is a brand name this injection is sold under.",
+              "sources": [
+                "eso-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A proton pump inhibitor, a substituted benzimidazole.",
+              "sources": [
+                "eso-5"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Risk reduction of rebleeding of gastric or duodenal ulcers at 80 mg then 8 mg an hour for 72 hours, and reflux disease with erosive oesophagitis at 20 or 40 mg once daily.",
+              "sources": [
+                "eso-1",
+                "eso-2"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Esomeprazole suppresses gastric acid secretion by specific inhibition of the H+/K+ ATPase enzyme system at the secretory surface of the gastric parietal cell, blocking the final step of acid production irrespective of the stimulus.",
+              "sources": [
+                "eso-5"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The dose rises to the 80 mg loading infusion only for the rebleeding indication.",
+              "sources": [
+                "eso-1",
+                "eso-2"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label's lowest intravenous adult dose is 20 mg once daily, for reflux disease.",
+              "sources": [
+                "eso-2"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The rebleeding regimen runs a fixed 72 hours; the label describes no withdrawal effect on stopping.",
+              "sources": [
+                "eso-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harm carried here is hypersensitivity to substituted benzimidazoles or to a component of the formulation.",
+              "sources": [
+                "eso-3"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "The sections cited here give no overdose picture.",
+              "sources": [
+                "eso-3"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Observations for a hypersensitivity reaction, and the bleeding the regimen is given for.",
+              "sources": [
+                "eso-3",
+                "eso-1"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Run the 80 mg load over 30 minutes, then set the continuous infusion at 8 mg an hour for 72 hours, and check the chart for rilpivirine.",
+              "sources": [
+                "eso-1",
+                "eso-4"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Haemoglobin and the signs of ongoing bleeding, which is what the regimen is judged against.",
+              "sources": [
+                "eso-1"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "Rilpivirine-containing products are contraindicated with any PPI.",
+              "sources": [
+                "eso-4"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "eso-1",
+          "type": "regulatory-label",
+          "title": "Esomeprazole Sodium for Injection (prescribing information)",
+          "publisher": "Slate Run Pharmaceuticals, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+          "document_date": "2026-06-22",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.2, risk reduction of rebleeding",
+          "quote": "The recommended adult dosage is 80 mg administered as an intravenous infusion over 30 minutes, followed by a continuous infusion of 8 mg/hour for a total treatment duration of 72 hours"
+        },
+        {
+          "id": "eso-2",
+          "type": "regulatory-label",
+          "title": "Esomeprazole Sodium for Injection (prescribing information)",
+          "publisher": "Slate Run Pharmaceuticals, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+          "document_date": "2026-06-22",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.1, GERD with erosive oesophagitis",
+          "quote": "The recommended adult dosage is either 20 mg or 40 mg once daily by intravenous injection (no less than 3 minutes) or intravenous infusion (10 minutes to 30 minutes) for up to 10 days"
+        },
+        {
+          "id": "eso-3",
+          "type": "regulatory-label",
+          "title": "Esomeprazole Sodium for Injection (prescribing information)",
+          "publisher": "Slate Run Pharmaceuticals, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+          "document_date": "2026-06-22",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, hypersensitivity",
+          "quote": "Esomeprazole sodium for injection is contraindicated in patients with known hypersensitivity to substituted benzimidazoles or to any component of the formulation."
+        },
+        {
+          "id": "eso-4",
+          "type": "regulatory-label",
+          "title": "Esomeprazole Sodium for Injection (prescribing information)",
+          "publisher": "Slate Run Pharmaceuticals, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+          "document_date": "2026-06-22",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, rilpivirine",
+          "quote": "Proton pump inhibitors (PPIs), including esomeprazole sodium for injection, are contraindicated in patients receiving rilpivirine-containing products"
+        },
+        {
+          "id": "eso-5",
+          "type": "regulatory-label",
+          "title": "Esomeprazole Sodium for Injection (prescribing information)",
+          "publisher": "Slate Run Pharmaceuticals, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+          "document_date": "2026-06-22",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.1, mechanism of action",
+          "quote": "Esomeprazole belongs to a class of antisecretory compounds, the substituted benzimidazoles, that suppress gastric acid secretion by specific inhibition of the H+/K+ ATPase enzyme system at the secretory surface of the gastric parietal cell. Esomeprazole is protonated and converted in the acidic compartment of the parietal cell forming the active inhibitor, the achiral sulphenamide. Because this enzyme system is regarded as the acid (proton) pump within the gastric mucosa, esomeprazole has been characterized as a gastric acid-pump inhibitor, in that it blocks the final step of acid production. This effect is dose-related and leads to inhibition of both basal and stimulated acid secretion irrespective of the stimulus."
+        },
+        {
+          "id": "eso-6",
+          "type": "regulatory-label",
+          "title": "Esomeprazole Sodium for Injection (prescribing information)",
+          "publisher": "Slate Run Pharmaceuticals, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+          "document_date": "2026-06-22",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.3, Table 8, half-life at 20 mg and 40 mg",
+          "quote": "t ½ (h) 1.1 (0.9:1.2) 1.4 (1.3:1.5)"
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Slate Run Pharmaceuticals, 22 June 2026).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label publishes no stress ulcer prophylaxis dose for esomeprazole; the regimen carried here is the labelled rebleeding one.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 6
+        }
+      }
+    },
+    {
+      "id": "famotidine",
+      "name": "Famotidine",
+      "inn": "famotidine",
+      "tier": "deep",
+      "klass": "Histamine H2-receptor antagonist",
+      "route": "Intravenous injection",
+      "unit": "mg",
+      "strength": "Famotidine injection, 10 mg/mL single-dose and multi-dose vials",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The H2 blocker kept for the patient who cannot take a PPI, or as the second choice for stress ulcer prophylaxis. The intravenous label is a single line: 20 mg every 12 hours. Its own text says the parenteral regimen for reflux disease has never been established, which is worth knowing before reading a dose into it.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no gastric acid state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Pepcid",
+        "famotidine injection"
+      ],
+      "start": {
+        "lo": 20,
+        "hi": 20,
+        "cite": "fam-1",
+        "basis": "20 mg intravenously every 12 hours, which is the label's only adult intravenous dose. It gives no parenteral regimen for reflux disease."
+      },
+      "keyHarm": {
+        "text": "Hypersensitivity to any component, with cross-sensitivity inside the class: it must not be given to a patient who has reacted to another H2-receptor antagonist.",
+        "cite": "fam-3"
+      },
+      "kinetics": {
+        "onset": "The maximum effect after an intravenous dose is reached within 30 minutes.",
+        "offset": "A single 10 or 20 mg intravenous dose inhibits nocturnal secretion for 10 to 12 hours.",
+        "halfLife": "An elimination half-life of 2.5 to 3.5 hours.",
+        "steadyState": "Not stated in the sections cited.",
+        "cite": "fam-7",
+        "sources": [
+          "fam-5",
+          "fam-6",
+          "fam-7"
+        ]
+      },
+      "pdBasis": "The label reports the duration of acid inhibition by dose and no exposure-response coefficient, so this record carries the labelled dose and no curve.",
+      "mechanism": {
+        "text": "Famotidine is a competitive inhibitor of histamine H2-receptors, and its clinically important effect is inhibition of gastric secretion, suppressing both acid concentration and volume.",
+        "cite": "fam-4"
+      },
+      "watch": [
+        {
+          "text": "Ask about a reaction to any H2-receptor antagonist, not only to famotidine: the label warns of cross-sensitivity within the class.",
+          "cite": "fam-3"
+        },
+        {
+          "text": "Do not read a reflux dose into the intravenous label: the parenteral regimen for GERD has not been established.",
+          "cite": "fam-2"
+        },
+        {
+          "text": "The effect after an intravenous dose peaks within 30 minutes and lasts about 10 to 12 hours, which is the 12-hour interval.",
+          "cite": "fam-6"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Famotidine, a histamine H2-receptor antagonist given intravenously.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Pepcid is a brand name this drug is sold under.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A histamine H2-receptor antagonist.",
+              "sources": [
+                "fam-4"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "The intravenous label gives one adult dose, 20 mg every 12 hours, for hospitalised patients with hypersecretory conditions or intractable ulcers, or who cannot take oral medication.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Famotidine is a competitive inhibitor of histamine H2-receptors, and its clinically important effect is inhibition of gastric secretion, suppressing both acid concentration and volume.",
+              "sources": [
+                "fam-4"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The label's intravenous adult dose is fixed at 20 mg every 12 hours; it gives no higher parenteral dose.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label gives no lower adult intravenous dose.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The label's sections cited here describe no withdrawal effect.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harm carried here is hypersensitivity, including cross-sensitivity to other H2-receptor antagonists.",
+              "sources": [
+                "fam-3"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "The sections cited here give no overdose picture.",
+              "sources": [
+                "fam-3"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Observations for a hypersensitivity reaction after the dose.",
+              "sources": [
+                "fam-3"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Give 20 mg intravenously every 12 hours, and check the allergy history for any H2 blocker.",
+              "sources": [
+                "fam-1",
+                "fam-3"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "The sections cited here set no laboratory schedule.",
+              "sources": [
+                "fam-1"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "The warning carried here is class cross-sensitivity; the interaction section is not carried in this record.",
+              "sources": [
+                "fam-3"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "fam-1",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, adult dosage",
+          "quote": "The recommended dosage for Famotidine Injection in adult patients is 20 mg intravenously q 12 h."
+        },
+        {
+          "id": "fam-2",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, GERD",
+          "quote": "The doses and regimen for parenteral administration in patients with GERD have not been established."
+        },
+        {
+          "id": "fam-3",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications",
+          "quote": "Hypersensitivity to any component of these products. Cross sensitivity in this class of compounds has been observed. Therefore, Famotidine Injection should not be administered to patients with a history of hypersensitivity to other H 2 -receptor antagonists."
+        },
+        {
+          "id": "fam-4",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, GI effects",
+          "quote": "Famotidine is a competitive inhibitor of histamine H 2 -receptors. The primary clinically important pharmacologic activity of famotidine is inhibition of gastric secretion."
+        },
+        {
+          "id": "fam-5",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, onset after intravenous administration",
+          "quote": "After intravenous administration, the maximum effect was achieved within 30 minutes."
+        },
+        {
+          "id": "fam-6",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, duration",
+          "quote": "Single intravenous doses of 10 and 20 mg inhibited nocturnal secretion for a period of 10 to 12 hours."
+        },
+        {
+          "id": "fam-7",
+          "type": "regulatory-label",
+          "title": "Famotidine Injection, USP (prescribing information)",
+          "publisher": "Sagent Pharmaceuticals",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c4fe4e4-9ef2-4bc9-9016-e30ed9a5c958",
+          "document_date": "2024-12-06",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, elimination",
+          "quote": "Famotidine has an elimination half-life of 2.5 to 3.5 hours."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Sagent Pharmaceuticals, 6 December 2024).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label publishes no stress ulcer prophylaxis indication; the record carries its single adult intravenous dose and says so.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 7
+        }
+      }
+    },
+    {
+      "id": "lactulose",
+      "name": "Lactulose",
+      "inn": "lactulose",
+      "tier": "deep",
+      "klass": "Osmotic laxative and colonic acidifier",
+      "route": "Oral solution; also given rectally in some protocols",
+      "unit": "mL",
+      "strength": "Lactulose solution, USP, 10 g per 15 mL",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The hepatic encephalopathy drug: it acidifies the colon so ammonia stays there as ammonium and leaves in the stool. The label gives the maintenance dose and the hourly doses used to induce rapid laxation, and it is honest that improvement may take 24 to 48 hours.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no ammonia or bowel state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Enulose",
+        "Duphalac",
+        "lactulose solution"
+      ],
+      "start": {
+        "lo": 30,
+        "hi": 45,
+        "cite": "lac-1",
+        "basis": "30 to 45 mL, which is 20 to 30 g of lactulose, three or four times a day, adjusted every day or two to produce two or three soft stools daily. For rapid laxation in portal-systemic encephalopathy the label allows hourly doses of 30 to 45 mL."
+      },
+      "keyHarm": {
+        "text": "It contains galactose, so it is contraindicated in a patient who must keep to a low galactose diet.",
+        "cite": "lac-5"
+      },
+      "kinetics": {
+        "onset": "Improvement may occur within 24 hours, but the label warns it may not begin before 48 hours, or later.",
+        "offset": "Not stated in the sections cited.",
+        "halfLife": "Not stated in the sections cited: the label describes no plasma half-life.",
+        "steadyState": "Not stated in the sections cited.",
+        "cite": "lac-4",
+        "sources": [
+          "lac-4",
+          "lac-7"
+        ]
+      },
+      "pdBasis": "The label relates the fall in blood ammonia to colonic acidification rather than to a plasma concentration, and publishes no coefficient this record could carry as a curve.",
+      "mechanism": {
+        "text": "Bacterial degradation of lactulose in the colon acidifies the colonic contents, which keeps ammonia there as the ammonium ion and prevents its absorption.",
+        "cite": "lac-6"
+      },
+      "watch": [
+        {
+          "text": "Titrate to two or three soft stools a day, adjusting every day or two rather than every dose.",
+          "cite": "lac-2"
+        },
+        {
+          "text": "Expect a slow start in encephalopathy: improvement may not begin before 48 hours.",
+          "cite": "lac-4"
+        },
+        {
+          "text": "Do not give it to a patient on a low galactose diet.",
+          "cite": "lac-5"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Lactulose, a synthetic disaccharide taken by mouth.",
+              "sources": [
+                "lac-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Enulose and Duphalac are brand names this solution is sold under.",
+              "sources": [
+                "lac-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "An osmotic laxative and colonic acidifier.",
+              "sources": [
+                "lac-6"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Portal-systemic encephalopathy and constipation, at 30 to 45 mL three or four times a day, titrated to stool frequency.",
+              "sources": [
+                "lac-1",
+                "lac-2"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Bacterial degradation of lactulose in the colon acidifies the colonic contents, which keeps ammonia there as the ammonium ion and prevents its absorption.",
+              "sources": [
+                "lac-6"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "Hourly 30 to 45 mL doses are used to induce rapid laxation in the initial phase of encephalopathy, then reduced once the effect is achieved.",
+              "sources": [
+                "lac-3"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "After rapid laxation the dose is reduced to the recommended daily dose.",
+              "sources": [
+                "lac-3"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "Continuous long-term therapy is what prevents recurrence of encephalopathy, so stopping invites it back.",
+              "sources": [
+                "lac-3"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harm carried here is the galactose content, which rules it out in a low galactose diet.",
+              "sources": [
+                "lac-5"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "The sections cited here give no overdose picture; the label's guide is stool frequency.",
+              "sources": [
+                "lac-2"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Stool frequency and the patient's mental state in encephalopathy.",
+              "sources": [
+                "lac-2",
+                "lac-4"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Give 30 to 45 mL three or four times a day, titrate to two or three soft stools, and tell the family the effect may take a day or two.",
+              "sources": [
+                "lac-1",
+                "lac-4"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Blood ammonia and the clinical grade of encephalopathy, which is what the drug is given to change.",
+              "sources": [
+                "lac-6"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "The contraindication carried here is a low galactose diet.",
+              "sources": [
+                "lac-5"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "lac-1",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, adult oral dosage",
+          "quote": "The usual adult, oral dosage is 2 to 3 tablespoonfuls (30 to 45 ml, containing 20 g to 30 g of lactulose) three or four times daily."
+        },
+        {
+          "id": "lac-2",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, titration",
+          "quote": "The dosage may be adjusted every day or two to produce 2 or 3 soft stools daily."
+        },
+        {
+          "id": "lac-3",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, rapid laxation",
+          "quote": "Hourly doses of 30 to 45 ml of Lactulose may be used to induce the rapid laxation indicated in the initial phase of the therapy of portal-systemic encephalopathy."
+        },
+        {
+          "id": "lac-4",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, time to improvement",
+          "quote": "Improvement in the patient's condition may occur within 24 hours but may not begin before 48 hours or even later."
+        },
+        {
+          "id": "lac-5",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, galactose",
+          "quote": "Since lactulose solution contains galactose (less than 1.6 g/15 mL), it is contraindicated in patients who require a low galactose diet."
+        },
+        {
+          "id": "lac-6",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, ammonia trapping",
+          "quote": "Bacterial degradation of lactulose in the colon acidifies the colonic contents. This acidification of colonic contents results in the retention of ammonia in the colon as the ammonium ion. Since the colonic contents are then more acid than the blood, ammonia can be expected to migrate from the blood into the colon to form the ammonium ion. The acid colonic contents convert NH 3 to the ammonium ion (NH 4 )+, trapping it and preventing its absorption."
+        },
+        {
+          "id": "lac-7",
+          "type": "regulatory-label",
+          "title": "Lactulose Solution, USP (prescribing information)",
+          "publisher": "Actavis Pharma, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c42c5c-d19e-4130-aa08-a8bbd47d3e5b",
+          "document_date": "2022-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, absorption",
+          "quote": "Experimental data indicate that lactulose is poorly absorbed."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Actavis Pharma, 1 June 2022).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label states no plasma half-life for lactulose, so the field says so.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 7
+        }
+      }
+    },
+    {
+      "id": "metoclopramide",
+      "name": "Metoclopramide",
+      "inn": "metoclopramide hydrochloride",
+      "tier": "deep",
+      "klass": "Prokinetic and antiemetic (dopamine antagonist)",
+      "route": "Intravenous injection over 1 to 2 minutes, or intramuscular",
+      "unit": "mg",
+      "strength": "Metoclopramide injection, USP, 5 mg/mL single-dose vials",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The prokinetic used for gastroparesis and for nausea when a 5-HT3 blocker is not the right tool. Its own label says the mode of action is unclear, and its contraindications are the ones that matter at the bedside: an obstructed or bleeding gut, and a phaeochromocytoma.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no gastric emptying state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Reglan",
+        "Maxolon",
+        "metoclopramide injection"
+      ],
+      "start": {
+        "lo": 10,
+        "hi": 10,
+        "cite": "met-1",
+        "basis": "10 mg given slowly by the intravenous route over 1 to 2 minutes, which is the label's intravenous dose for diabetic gastric stasis. Up to 10 days of injection may be needed before oral therapy is started."
+      },
+      "rateCeiling": {
+        "text": "The label sets no maximum rate: it directs that the 10 mg dose be given slowly by the intravenous route over 1 to 2 minutes.",
+        "cite": "met-1"
+      },
+      "keyHarm": {
+        "text": "It must not be used where stimulating motility could be dangerous: gastrointestinal haemorrhage, mechanical obstruction or perforation. In phaeochromocytoma it can cause a hypertensive crisis.",
+        "cite": "met-2"
+      },
+      "kinetics": {
+        "onset": "Not stated as a time in the sections cited.",
+        "offset": "Not stated as a time in the sections cited.",
+        "halfLife": "An average elimination half-life of 5 to 6 hours with normal renal function, longer as creatinine clearance falls.",
+        "steadyState": "Not stated in the sections cited.",
+        "cite": "met-5",
+        "sources": [
+          "met-5",
+          "met-6"
+        ]
+      },
+      "pdBasis": "The label reports the rise in lower oesophageal sphincter pressure against dose, with no exposure-response coefficient, so this record carries the labelled dose and no curve.",
+      "mechanism": {
+        "text": "Metoclopramide stimulates motility of the upper gastrointestinal tract without stimulating gastric, biliary or pancreatic secretions. Its mode of action is unclear; it appears to sensitise tissues to acetylcholine.",
+        "cite": "met-4"
+      },
+      "watch": [
+        {
+          "text": "Do not give it in gastrointestinal haemorrhage, mechanical obstruction or perforation.",
+          "cite": "met-2"
+        },
+        {
+          "text": "Do not give it in phaeochromocytoma: the label warns of a hypertensive crisis.",
+          "cite": "met-3"
+        },
+        {
+          "text": "Expect a longer half-life as creatinine clearance falls, so the interval matters in renal impairment.",
+          "cite": "met-6"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Metoclopramide hydrochloride, a prokinetic and antiemetic given intravenously.",
+              "sources": [
+                "met-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Reglan and Maxolon are brand names this drug is sold under.",
+              "sources": [
+                "met-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A prokinetic antiemetic that acts as a dopamine antagonist.",
+              "sources": [
+                "met-4"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Diabetic gastric stasis at 10 mg intravenously over 1 to 2 minutes, and prevention of nausea and vomiting with emetogenic chemotherapy by slow intravenous infusion.",
+              "sources": [
+                "met-1"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Metoclopramide stimulates motility of the upper gastrointestinal tract without stimulating gastric, biliary or pancreatic secretions. Its mode of action is unclear; it appears to sensitise tissues to acetylcholine.",
+              "sources": [
+                "met-4"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The label's intravenous dose is 10 mg; the sections cited give no higher single dose.",
+              "sources": [
+                "met-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label's sections cited here give no lower adult intravenous dose.",
+              "sources": [
+                "met-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "Injection is used for up to 10 days before oral therapy; the sections cited describe no withdrawal effect.",
+              "sources": [
+                "met-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harms carried here are the situations the contraindications name: a hypertensive crisis in phaeochromocytoma, and harm where motility stimulation is dangerous.",
+              "sources": [
+                "met-3",
+                "met-2"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "A hypertensive crisis is the acute harm the label names in phaeochromocytoma.",
+              "sources": [
+                "met-3"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Blood pressure, and the abdomen, in a patient who has had abdominal surgery or bleeding.",
+              "sources": [
+                "met-3",
+                "met-2"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Give 10 mg slowly over 1 to 2 minutes, and stop and reassess if the patient has an obstructed or bleeding gut.",
+              "sources": [
+                "met-1",
+                "met-2"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Renal function, because the half-life lengthens as creatinine clearance falls.",
+              "sources": [
+                "met-6"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "The warnings carried here are the motility contraindications and phaeochromocytoma.",
+              "sources": [
+                "met-2",
+                "met-3"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "met-1",
+          "type": "regulatory-label",
+          "title": "Metoclopramide Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146803a1-199d-4789-b128-e974bdd03322",
+          "document_date": "2026-05-20",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, diabetic gastric stasis",
+          "quote": "Doses of 10 mg may be administered slowly by the intravenous route over a 1 to 2 minute period."
+        },
+        {
+          "id": "met-2",
+          "type": "regulatory-label",
+          "title": "Metoclopramide Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146803a1-199d-4789-b128-e974bdd03322",
+          "document_date": "2026-05-20",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, motility",
+          "quote": "Metoclopramide should not be used whenever stimulation of gastrointestinal motility might be dangerous, e.g., in the presence of gastrointestinal hemorrhage, mechanical obstruction or perforation."
+        },
+        {
+          "id": "met-3",
+          "type": "regulatory-label",
+          "title": "Metoclopramide Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146803a1-199d-4789-b128-e974bdd03322",
+          "document_date": "2026-05-20",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, phaeochromocytoma",
+          "quote": "Metoclopramide is contraindicated in patients with pheochromocytoma because the drug may cause a hypertensive crisis"
+        },
+        {
+          "id": "met-4",
+          "type": "regulatory-label",
+          "title": "Metoclopramide Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146803a1-199d-4789-b128-e974bdd03322",
+          "document_date": "2026-05-20",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, motility",
+          "quote": "Metoclopramide stimulates motility of the upper gastrointestinal tract without stimulating gastric, biliary, or pancreatic secretions. Its mode of action is unclear."
+        },
+        {
+          "id": "met-5",
+          "type": "regulatory-label",
+          "title": "Metoclopramide Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146803a1-199d-4789-b128-e974bdd03322",
+          "document_date": "2026-05-20",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, elimination",
+          "quote": "The average elimination half-life in individuals with normal renal function is 5 to 6 hours."
+        },
+        {
+          "id": "met-6",
+          "type": "regulatory-label",
+          "title": "Metoclopramide Injection, USP (prescribing information)",
+          "publisher": "Hospira, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146803a1-199d-4789-b128-e974bdd03322",
+          "document_date": "2026-05-20",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology, renal impairment",
+          "quote": "a reduction in creatinine clearance was correlated with a reduction in plasma clearance, renal clearance, non-renal clearance, and increase in elimination half-life."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Hospira, 20 May 2026).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label states that its mode of action is unclear, so the record says that rather than explaining a mechanism the source does not give.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 6
+        }
+      }
+    },
+    {
+      "id": "omeprazole",
+      "name": "Omeprazole",
+      "inn": "omeprazole sodium",
+      "tier": "deep",
+      "klass": "Proton pump inhibitor",
+      "route": "Intravenous infusion or injection, as an alternative to oral therapy",
+      "unit": "mg",
+      "strength": "Omeprazole 40 mg powder for solution for infusion",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The PPI that is usually given orally on the ward and intravenously only when the oral route is not available. The SmPC says that plainly: 40 mg intravenously once daily where oral products are inappropriate, and 60 mg daily in Zollinger-Ellison syndrome. It carries no prophylaxis dose either.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no gastric acid state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Losec",
+        "omeprazole sodium for infusion"
+      ],
+      "start": {
+        "lo": 40,
+        "hi": 40,
+        "cite": "ome-1",
+        "basis": "40 mg intravenously once daily where oral products are inappropriate, which is the SmPC's own framing: the intravenous form is an alternative to oral therapy, not a separate indication. Zollinger-Ellison syndrome starts at 60 mg daily."
+      },
+      "keyHarm": {
+        "text": "Hypersensitivity to omeprazole or to any substituted benzimidazole, and it must not be given with nelfinavir.",
+        "cite": "ome-5"
+      },
+      "kinetics": {
+        "onset": "The SmPC states that a first 40 mg intravenous dose lowers intragastric acidity immediately, with a mean fall over 24 hours of about 90%.",
+        "offset": "Not stated in the sections cited.",
+        "halfLife": "Usually shorter than one hour, both after a single dose and on repeated once-daily dosing.",
+        "steadyState": "No accumulation during once-daily dosing; the SmPC states omeprazole is completely eliminated from plasma between doses.",
+        "cite": "ome-4",
+        "sources": [
+          "ome-7",
+          "ome-4"
+        ]
+      },
+      "pdBasis": "The SmPC relates acid suppression to the area under the plasma concentration-time curve rather than to a plasma level at a given time, and publishes no coefficient this record could carry as a curve.",
+      "mechanism": {
+        "text": "Omeprazole is a specific inhibitor of the acid pump in the parietal cell, concentrated and converted to its active form in the acidic canaliculi where it inhibits the H+,K+-ATPase.",
+        "cite": "ome-3"
+      },
+      "watch": [
+        {
+          "text": "Do not give it with nelfinavir: the SmPC contraindicates the combination.",
+          "cite": "ome-6"
+        },
+        {
+          "text": "Ask about hypersensitivity to omeprazole or any substituted benzimidazole before the first dose.",
+          "cite": "ome-5"
+        },
+        {
+          "text": "Check that the oral route is genuinely unavailable: the intravenous form is licensed as an alternative to oral therapy, not as a stronger one.",
+          "cite": "ome-1"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Omeprazole sodium, a proton pump inhibitor given intravenously.",
+              "sources": [
+                "ome-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Losec is a brand name this infusion is sold under.",
+              "sources": [
+                "ome-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A proton pump inhibitor, a substituted benzimidazole.",
+              "sources": [
+                "ome-3"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "As an alternative to oral therapy where oral products are inappropriate, at 40 mg once daily, and in Zollinger-Ellison syndrome at an initial 60 mg daily.",
+              "sources": [
+                "ome-1",
+                "ome-2"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Omeprazole is a specific inhibitor of the acid pump in the parietal cell, concentrated and converted to its active form in the acidic canaliculi where it inhibits the H+,K+-ATPase.",
+              "sources": [
+                "ome-3"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "Above 60 mg daily the SmPC says the dose should be divided and given twice daily, adjusted individually.",
+              "sources": [
+                "ome-2"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The SmPC gives no intravenous dose below 40 mg once daily for the alternative-to-oral use.",
+              "sources": [
+                "ome-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The SmPC's sections cited here describe no withdrawal effect; the drug is given until oral therapy is possible.",
+              "sources": [
+                "ome-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harm carried here is hypersensitivity to omeprazole or to a substituted benzimidazole.",
+              "sources": [
+                "ome-5"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "The sections cited here give no overdose picture; the contraindication is the hypersensitivity.",
+              "sources": [
+                "ome-5"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Observations for a hypersensitivity reaction during the infusion.",
+              "sources": [
+                "ome-5"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Confirm the oral route is unavailable, check the chart for nelfinavir, and give 40 mg once daily.",
+              "sources": [
+                "ome-1",
+                "ome-6"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "The sections cited here set no laboratory schedule for the intravenous form.",
+              "sources": [
+                "ome-1"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "Nelfinavir is the contraindicated combination the SmPC names in its contraindication section.",
+              "sources": [
+                "ome-6"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ome-1",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.2, Posology, adults, alternative to oral therapy",
+          "quote": "In patients where the use of oral medicinal products is inappropriate, Omeprazole IV 40 mg once daily is recommended."
+        },
+        {
+          "id": "ome-2",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.2, Posology, adults, Zollinger-Ellison syndrome",
+          "quote": "In patients with Zollinger-Ellison Syndrome the recommended initial dose of Omeprazole given intravenously is 60 mg daily."
+        },
+        {
+          "id": "ome-3",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 5.1, mechanism of action",
+          "quote": "It is a specific inhibitor of the acid pump in the parietal cell."
+        },
+        {
+          "id": "ome-4",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 5.2, elimination",
+          "quote": "The plasma elimination half-life of omeprazole is usually shorter than one hour both after single and repeated once-daily dosing."
+        },
+        {
+          "id": "ome-5",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.3, contraindications",
+          "quote": "Hypersensitivity to the active substance, substituted benzimidazoles or to any of the excipients listed in section 6.1."
+        },
+        {
+          "id": "ome-6",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 4.3, contraindications",
+          "quote": "Omeprazole like other proton pump inhibitors (PPIs) should not be used concomitantly with nelfinavir (see section 4.5)."
+        },
+        {
+          "id": "ome-7",
+          "type": "regulatory-label",
+          "title": "Omeprazole 40 mg, powder for solution for infusion - Summary of Product Characteristics (UK SmPC)",
+          "publisher": "Mylan (Viatris), Potters Bar, United Kingdom",
+          "url": "https://www.medicines.org.uk/emc/product/4402/smpc",
+          "document_date": "2023-03-30",
+          "accessed": "2026-12-08",
+          "locator": "Section 5.1, effect on gastric acid secretion",
+          "quote": "a first dose of 40 mg intravenously is recommended. This results in an immediate decrease in intragastric acidity and a mean decrease over 24 hours of approximately 90%"
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current UK SmPC (Mylan, revised 30 March 2023).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The SmPC publishes no stress ulcer prophylaxis dose for the intravenous form, and the record does not print one.",
+          "This record is sourced from the UK SmPC rather than a US label because no US intravenous omeprazole label was found in the openFDA set.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 7
+        }
+      }
+    },
+    {
       "id": "ondansetron",
       "name": "Ondansetron",
       "inn": "ondansetron hydrochloride",
@@ -38660,6 +41019,652 @@
         "reading_depth": {
           "education_sections": 14,
           "cited_sources": 12
+        }
+      }
+    },
+    {
+      "id": "pantoprazole",
+      "name": "Pantoprazole",
+      "inn": "pantoprazole sodium",
+      "tier": "deep",
+      "klass": "Proton pump inhibitor",
+      "route": "Intravenous injection over at least 2 minutes, or intravenous infusion over 15 minutes",
+      "unit": "mg",
+      "strength": "Pantoprazole sodium for injection, 40 mg single-dose vial",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The intravenous PPI most units use for stress ulcer prophylaxis, and the label does not carry that indication: its intravenous doses are 40 mg once daily for reflux disease and 80 mg every 12 hours for hypersecretion. The record prints the labelled doses and says plainly where prophylaxis sits, rather than inventing a prophylaxis dose the label never wrote.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no gastric acid state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "Protonix",
+        "pantoprazole sodium for injection"
+      ],
+      "start": {
+        "lo": 40,
+        "hi": 40,
+        "cite": "pan-1",
+        "basis": "40 mg once daily by intravenous injection over at least 2 minutes, or by infusion over 15 minutes, for up to 10 days. That is the label's dose for reflux disease with a history of erosive oesophagitis. The label publishes no stress ulcer prophylaxis dose, and this record does not print one."
+      },
+      "rateCeiling": {
+        "text": "The injection is given over at least 2 minutes, or the dose is infused over 15 minutes. The label sets no separate maximum rate beyond those two routes.",
+        "cite": "pan-1"
+      },
+      "keyHarm": {
+        "text": "Anaphylaxis and other serious hypersensitivity reactions to the formulation or any substituted benzimidazole, and it must not be given with a rilpivirine-containing product.",
+        "cite": "pan-4"
+      },
+      "kinetics": {
+        "onset": "Antisecretory activity begins within 15 to 30 minutes of the intravenous dose.",
+        "offset": "The label states no offset time; it reports that the antisecretory effect lasts longer than 24 hours for all doses tested.",
+        "halfLife": "A terminal elimination half-life of approximately one hour, and the drug does not accumulate with multiple daily dosing.",
+        "steadyState": "No accumulation with multiple daily dosing.",
+        "cite": "pan-8",
+        "sources": [
+          "pan-7",
+          "pan-8"
+        ]
+      },
+      "pdBasis": "The label reports the fall in pentagastrin-stimulated acid output against dose, with no exposure-response coefficient, so this record carries the labelled dose and no curve.",
+      "mechanism": {
+        "text": "Pantoprazole suppresses the final step in gastric acid production by covalently binding to the (H+, K+)-ATPase enzyme system at the secretory surface of the gastric parietal cell, which inhibits both basal and stimulated acid secretion irrespective of the stimulus.",
+        "cite": "pan-6"
+      },
+      "watch": [
+        {
+          "text": "Never give it with a rilpivirine-containing product: the label contraindicates the combination.",
+          "cite": "pan-5"
+        },
+        {
+          "text": "Watch for anaphylaxis, angioedema, bronchospasm and acute tubulointerstitial nephritis, which the label lists among the hypersensitivity reactions.",
+          "cite": "pan-4"
+        },
+        {
+          "text": "Stop it as soon as the patient can take oral treatment, and switch within 10 days of starting the intravenous form.",
+          "cite": "pan-3"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Pantoprazole sodium, a proton pump inhibitor given intravenously.",
+              "sources": [
+                "pan-1"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Protonix is a brand name this injection is sold under.",
+              "sources": [
+                "pan-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A proton pump inhibitor.",
+              "sources": [
+                "pan-6"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "The intravenous label covers reflux disease with a history of erosive oesophagitis at 40 mg once daily, and pathological hypersecretory conditions at 80 mg every 12 hours. Stress ulcer prophylaxis is not a labelled indication, and the label publishes no dose for it.",
+              "sources": [
+                "pan-1",
+                "pan-2"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "Pantoprazole suppresses the final step in gastric acid production by covalently binding to the (H+, K+)-ATPase enzyme system at the secretory surface of the gastric parietal cell, which inhibits both basal and stimulated acid secretion irrespective of the stimulus.",
+              "sources": [
+                "pan-6"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The dose rises from 40 mg once daily to 80 mg every 12 hours only for hypersecretory conditions.",
+              "sources": [
+                "pan-1",
+                "pan-2"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label gives no dose below 40 mg once daily for the intravenous product.",
+              "sources": [
+                "pan-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The label directs that it be stopped as soon as oral treatment is possible, with the switch made within 10 days.",
+              "sources": [
+                "pan-3"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harms carried here are the hypersensitivity reactions the contraindication names: anaphylaxis, angioedema, bronchospasm, acute tubulointerstitial nephritis and urticaria.",
+              "sources": [
+                "pan-4"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "Anaphylaxis and anaphylactic shock are the acute picture the label warns of.",
+              "sources": [
+                "pan-4"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Observations for a hypersensitivity reaction during and after the dose, and the clinical response of the condition being treated.",
+              "sources": [
+                "pan-4"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Give 40 mg over at least 2 minutes by injection or over 15 minutes by infusion, check the medication list for rilpivirine, and plan the switch to oral therapy.",
+              "sources": [
+                "pan-1",
+                "pan-5"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Renal function where tubulointerstitial nephritis is suspected, which is the reaction the label lists.",
+              "sources": [
+                "pan-4"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "Rilpivirine-containing products are contraindicated with any PPI, pantoprazole included.",
+              "sources": [
+                "pan-5"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "pan-1",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.1, GERD with a history of erosive oesophagitis",
+          "quote": "The recommended adult dosage of pantoprazole sodium for injection is 40 mg once daily by intravenous injection (over at least 2 minutes) or intravenous infusion (for 15 minutes) for up to 10 days"
+        },
+        {
+          "id": "pan-2",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.2, hypersecretory conditions",
+          "quote": "Pathological Hypersecretion Conditions, Including ZE Syndrome The recommended adult dosage is 80 mg every 12 hours by intravenous injection (over at least 2 minutes) or intravenous infusion (for 15 minutes)"
+        },
+        {
+          "id": "pan-3",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.1, duration",
+          "quote": "Discontinue as soon as the patient is able to receive oral treatment. Switch to an appropriate oral medication within 10 days of starting pantoprazole sodium for injection"
+        },
+        {
+          "id": "pan-4",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, hypersensitivity",
+          "quote": "Pantoprazole sodium is contraindicated in patients with known hypersensitivity reactions including anaphylaxis to the formulation or any substituted benzimidazole."
+        },
+        {
+          "id": "pan-5",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, rilpivirine",
+          "quote": "Proton pump inhibitors (PPIs), including pantoprazole sodium, are contraindicated in patients receiving rilpivirine-containing products"
+        },
+        {
+          "id": "pan-6",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.1, mechanism of action",
+          "quote": "Pantoprazole is a PPI that suppresses the final step in gastric acid production by covalently binding to the (H + , K + )-ATPase enzyme system at the secretory surface of the gastric parietal cell. This effect leads to inhibition of both basal and stimulated gastric acid secretion irrespective of the stimulus."
+        },
+        {
+          "id": "pan-7",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.2, onset",
+          "quote": "Pantoprazole sodium for injection had an onset of antisecretory activity within 15 to 30 minutes of administration"
+        },
+        {
+          "id": "pan-8",
+          "type": "regulatory-label",
+          "title": "Pantoprazole Sodium for Injection (prescribing information)",
+          "publisher": "Meitheal Pharmaceuticals, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf",
+          "document_date": "2025-06-27",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.3, elimination",
+          "quote": "declines biexponentially with a terminal elimination half-life of approximately one hour"
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Meitheal Pharmaceuticals, 27 June 2025).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label publishes no stress ulcer prophylaxis dose. The record carries the labelled doses and says so rather than printing a prophylaxis number.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 8
+        }
+      }
+    },
+    {
+      "id": "polyethylene-glycol",
+      "name": "Polyethylene glycol 3350 with electrolytes",
+      "inn": "polyethylene glycol 3350",
+      "tier": "deep",
+      "klass": "Osmotic laxative (bowel-cleansing solution)",
+      "route": "Oral solution, drunk at a fixed rate",
+      "unit": "L",
+      "strength": "GoLYTELY for oral solution, 4 litre jug",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The bowel-cleansing solution rather than the stool softener: four litres drunk at 8 ounces every ten minutes, and the label's contraindication list is the abdomen you must not do this to, an obstruction, a perforation, a toxic megacolon, a retained stomach or an ileus.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no bowel state."
+      },
+      "group": {
+        "id": "L",
+        "name": "Gastrointestinal and stress ulcer prophylaxis",
+        "order": 12
+      },
+      "aliases": [
+        "GoLYTELY",
+        "PEG-3350 with electrolytes",
+        "PEG"
+      ],
+      "start": {
+        "lo": 4,
+        "hi": 4,
+        "cite": "peg-1",
+        "basis": "The label's adult regimen is the full 4 litre jug, drunk at 8 ounces every 10 minutes until the solution is gone. The rate is the dose: the volume is fixed and the clock sets it."
+      },
+      "rateCeiling": {
+        "text": "The label sets no maximum rate beyond the regimen itself: 8 ounces every 10 minutes until the 4 litres are gone.",
+        "cite": "peg-1"
+      },
+      "keyHarm": {
+        "text": "It must not be given where the bowel is obstructed, perforated, toxic or paralysed: the label contraindicates it in obstruction, perforation, toxic colitis or megacolon, gastric retention and ileus.",
+        "cite": "peg-2"
+      },
+      "kinetics": {
+        "onset": "The bowel is usually cleansed within four hours.",
+        "offset": "Not stated in the sections cited.",
+        "halfLife": "Not assessed: the label states the pharmacokinetics of PEG 3350 after GoLYTELY were not measured.",
+        "steadyState": "Not applicable: a single cleansing course.",
+        "cite": "peg-5",
+        "sources": [
+          "peg-4",
+          "peg-5"
+        ]
+      },
+      "pdBasis": "The label describes the osmotic effect and the four-hour cleansing, with no exposure-response coefficient, so this record carries the regimen and no curve.",
+      "mechanism": {
+        "text": "The primary mode of action is thought to be the osmotic effect of polyethylene glycol 3350, which holds water in the colon and produces a watery stool.",
+        "cite": "peg-3"
+      },
+      "watch": [
+        {
+          "text": "Check the abdomen before starting: obstruction, perforation, toxic megacolon, gastric retention and ileus are all contraindications.",
+          "cite": "peg-2"
+        },
+        {
+          "text": "Keep to the stated rate of 8 ounces every 10 minutes; the regimen is the volume and the clock.",
+          "cite": "peg-1"
+        },
+        {
+          "text": "Expect cleansing within about four hours, and no oral medicine within an hour before or during it.",
+          "cite": "peg-4"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Polyethylene glycol 3350 with electrolytes, an osmotic bowel-cleansing solution.",
+              "sources": [
+                "peg-3"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "GoLYTELY is the brand this record is written from.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "An osmotic laxative given as a bowel-cleansing solution.",
+              "sources": [
+                "peg-3"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Bowel cleansing before colonoscopy, as a 4 litre solution drunk at 8 ounces every 10 minutes.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "The primary mode of action is thought to be the osmotic effect of polyethylene glycol 3350, which holds water in the colon and produces a watery stool.",
+              "sources": [
+                "peg-3"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The regimen is a fixed 4 litres; the label's variable is the rate, not the volume.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label's sections cited here give no reduced adult regimen.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "Stopping early leaves the bowel unprepared; the label describes no withdrawal effect.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harms carried here are the conditions it must not be given in: obstruction, perforation, toxic colitis, gastric retention and ileus.",
+              "sources": [
+                "peg-2"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "The label's sections cited here give no overdose picture; the contraindications are the safety line.",
+              "sources": [
+                "peg-2"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "The abdomen, stool output and the patient's ability to drink the volume.",
+              "sources": [
+                "peg-2",
+                "peg-4"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Serve it chilled, keep the patient to 8 ounces every 10 minutes, and stop if the abdomen distends or the patient vomits.",
+              "sources": [
+                "peg-1",
+                "peg-2"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Electrolytes, because the solution is given in litres and the label corrects abnormalities before treatment.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "Do not give oral medicines within an hour before or during the regimen, and no other laxative with it.",
+              "sources": [
+                "peg-1"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "peg-1",
+          "type": "regulatory-label",
+          "title": "GoLYTELY (polyethylene glycol 3350 and electrolytes for oral solution)",
+          "publisher": "Braintree Laboratories, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57d22b0b-1ae0-4203-babc-f3bac17bd1c9",
+          "document_date": "2026-10-08",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.2, adult dosing regimen",
+          "quote": "Drink reconstituted solution at a rate of 8 ounces every 10 minutes"
+        },
+        {
+          "id": "peg-2",
+          "type": "regulatory-label",
+          "title": "GoLYTELY (polyethylene glycol 3350 and electrolytes for oral solution)",
+          "publisher": "Braintree Laboratories, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57d22b0b-1ae0-4203-babc-f3bac17bd1c9",
+          "document_date": "2026-10-08",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications, obstruction and ileus",
+          "quote": "GoLYTELY is contraindicated in the following conditions: Gastrointestinal (GI) obstruction [see Warnings and Precautions ( 5.6 )] Bowel perforation [see Warnings and Precautions ( 5.6 )] Toxic colitis or toxic megacolon Gastric retention"
+        },
+        {
+          "id": "peg-3",
+          "type": "regulatory-label",
+          "title": "GoLYTELY (polyethylene glycol 3350 and electrolytes for oral solution)",
+          "publisher": "Braintree Laboratories, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57d22b0b-1ae0-4203-babc-f3bac17bd1c9",
+          "document_date": "2026-10-08",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.1, mechanism of action",
+          "quote": "The primary mode of action is thought to be through the osmotic effect of polyethylene glycol 3350 which causes water to be retained in the colon and produces a watery stool."
+        },
+        {
+          "id": "peg-4",
+          "type": "regulatory-label",
+          "title": "GoLYTELY (polyethylene glycol 3350 and electrolytes for oral solution)",
+          "publisher": "Braintree Laboratories, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57d22b0b-1ae0-4203-babc-f3bac17bd1c9",
+          "document_date": "2026-10-08",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.2, pharmacodynamics",
+          "quote": "GoLYTELY induces as diarrhea which rapidly cleanses the bowel, usually within four hours."
+        },
+        {
+          "id": "peg-5",
+          "type": "regulatory-label",
+          "title": "GoLYTELY (polyethylene glycol 3350 and electrolytes for oral solution)",
+          "publisher": "Braintree Laboratories, Inc.",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57d22b0b-1ae0-4203-babc-f3bac17bd1c9",
+          "document_date": "2026-10-08",
+          "accessed": "2026-12-08",
+          "locator": "Clinical Pharmacology 12.3, pharmacokinetics",
+          "quote": "The pharmacokinetics of PEG3350 following administration of GoLYTELY were not assessed. Available pharmacokinetic information for oral PEG3350 suggests that it is poorly absorbed."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": null,
+        "clinical_review": "Not yet reviewed by a clinician. Every dose and warning traces to a cited section of the current US prescribing information (Braintree Laboratories, 8 October 2026).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label states that PEG 3350 pharmacokinetics were not assessed after this solution, so the kinetics fields say so.",
+          "This is the bowel-cleansing solution, not the 17 g stool softener sold under a similar name.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 5
         }
       }
     },
@@ -39242,6 +42247,293 @@
       }
     },
     {
+      "id": "dextrose-5",
+      "name": "Dextrose 5%",
+      "inn": "dextrose",
+      "tier": "thin",
+      "klass": "Carbohydrate solution (diluent and fluid)",
+      "route": "Intravenous infusion; peripheral use is generally acceptable at this concentration",
+      "unit": "mL",
+      "strength": "Dextrose Injection 5%, USP",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The other bag on the pole: 5% dextrose, which is the diluent for most infusions and the fluid given when a patient needs water rather than salt. The label's two rules are that it must not run through the same set as blood, and that it is contraindicated in significant hyperglycaemia.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled as a drug; the simulator carries fluids separately."
+      },
+      "group": {
+        "id": "M",
+        "name": "Electrolytes and renal support",
+        "order": 13
+      },
+      "aliases": [
+        "D5W",
+        "5% dextrose",
+        "dextrose 5% in water"
+      ],
+      "doseNote": "The label publishes no adult volume for the 5% solution, so no dose is printed.",
+      "keyHarm": {
+        "text": "It must not run through the same administration set as blood products, because of the risk of pseudoagglutination or haemolysis, and it is contraindicated in clinically significant hyperglycaemia.",
+        "cite": "d5w-2"
+      },
+      "kinetics": {
+        "onset": "Not stated in the labelling.",
+        "offset": "Not stated in the labelling.",
+        "halfLife": "Not stated in the labelling.",
+        "steadyState": "Not stated in the labelling.",
+        "cite": "d5w-1",
+        "sources": [
+          "d5w-1"
+        ]
+      },
+      "pdBasis": "The label publishes no exposure-response relationship for the 5% solution, so this record carries no curve.",
+      "mechanism": {
+        "text": "The label states no mechanism of action: the solution is dextrose in water for injection, given as fluid and carbohydrate.",
+        "cite": "d5w-4"
+      },
+      "watch": [
+        {
+          "text": "Never run it through the same set as blood products: the label warns of pseudoagglutination or haemolysis.",
+          "cite": "d5w-2"
+        },
+        {
+          "text": "Do not give it in clinically significant hyperglycaemia, or to a patient hypersensitive to dextrose.",
+          "cite": "d5w-3"
+        },
+        {
+          "text": "Above 5% dextrose, or at an osmolarity of about 900 mOsm/L, the label asks for a central vein.",
+          "cite": "d5w-1"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Dextrose 5%, a carbohydrate solution given intravenously.",
+              "sources": [
+                "d5w-4"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "D5W is the name it is known by at the bedside.",
+              "sources": [
+                "d5w-4"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "A carbohydrate solution used as fluid and as a diluent.",
+              "sources": [
+                "d5w-4"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Intravenous fluid and carbohydrate, and the diluent for other medicines, with the volume left to the clinical situation.",
+              "sources": [
+                "d5w-1"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "The label states no mechanism of action: the solution is dextrose in water for injection, given as fluid and carbohydrate.",
+              "sources": [
+                "d5w-4"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "Above 5% dextrose, or at about 900 mOsm/L, the label asks for a central vein rather than a peripheral one.",
+              "sources": [
+                "d5w-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label sets no lower volume in the sections cited.",
+              "sources": [
+                "d5w-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The label's sections cited here describe no effect of stopping the infusion.",
+              "sources": [
+                "d5w-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "Hyperglycaemia and hypersensitivity to dextrose are the two conditions the label contraindicates it in.",
+              "sources": [
+                "d5w-3"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "Clinically significant hyperglycaemia is the state the label names.",
+              "sources": [
+                "d5w-3"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Blood glucose, and the vein the infusion runs into.",
+              "sources": [
+                "d5w-3",
+                "d5w-1"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Use a separate set for blood products, check the glucose before a large volume, and use a central vein if the concentration is above 5%.",
+              "sources": [
+                "d5w-2",
+                "d5w-3",
+                "d5w-1"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Blood glucose, which is what the contraindication is about.",
+              "sources": [
+                "d5w-3"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "The warnings carried here are blood-product incompatibility and hyperglycaemia.",
+              "sources": [
+                "d5w-2",
+                "d5w-3"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "d5w-1",
+          "type": "regulatory-label",
+          "title": "Dextrose Injection 5% (prescribing information)",
+          "publisher": "Baxter Healthcare Corporation",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bfb32b2-d034-4219-a055-3448f0c424f7",
+          "document_date": "2025-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.1, route",
+          "quote": "Peripheral administration of 5% dextrose is generally acceptable, however, consider central vein when administering more than 5% dextrose or with an osmolarity of at least 900 mOsm/L or when there is peripheral vein irritation, phlebitis, and/or associated pain"
+        },
+        {
+          "id": "d5w-2",
+          "type": "regulatory-label",
+          "title": "Dextrose Injection 5% (prescribing information)",
+          "publisher": "Baxter Healthcare Corporation",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bfb32b2-d034-4219-a055-3448f0c424f7",
+          "document_date": "2025-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration 2.1, blood products",
+          "quote": "Do not administer Dextrose Injection simultaneously with blood products through the same administration set because of the possibility of pseudoagglutination or hemolysis."
+        },
+        {
+          "id": "d5w-3",
+          "type": "regulatory-label",
+          "title": "Dextrose Injection 5% (prescribing information)",
+          "publisher": "Baxter Healthcare Corporation",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bfb32b2-d034-4219-a055-3448f0c424f7",
+          "document_date": "2025-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications",
+          "quote": "The use of Dextrose Injection is contraindicated in patients with: • Clinically significant hyperglycemia [see Warnings and Precautions (5.1) ]. • Known hypersensitivity to dextrose"
+        },
+        {
+          "id": "d5w-4",
+          "type": "regulatory-label",
+          "title": "Dextrose Injection 5% (prescribing information)",
+          "publisher": "Baxter Healthcare Corporation",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bfb32b2-d034-4219-a055-3448f0c424f7",
+          "document_date": "2025-06-01",
+          "accessed": "2026-12-08",
+          "locator": "Description",
+          "quote": "Dextrose Injection, 5% USP is a clear, sterile, non-pyrogenic solution of Dextrose, USP in Water for Injection in a polyvinylchloride flexible plastic container for intravenous administration"
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": "Dose and warning record. It carries the labelled dose where the labelling gives one, the mechanism as far as the labelling states it, what happens as the dose goes up or down, and the warnings that matter at the bedside. It does not carry kinetics, a plotted dose-response curve, or a full adverse-reaction profile.",
+        "clinical_review": "Not yet reviewed by a clinician. Every statement traces to a cited section of the current US prescribing information (Baxter Healthcare, 1 June 2025).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label publishes no adult volume for the 5% solution, so the record prints none.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 4
+        }
+      }
+    },
+    {
       "id": "hypertonic-saline-3",
       "name": "Hypertonic Saline 3%",
       "inn": "sodium chloride",
@@ -39541,6 +42833,17 @@
           "accessed": "2026-12-08",
           "locator": "Precautions, air embolism",
           "quote": "General Do not connect flexible plastic containers in series in order to avoid air embolism due to possible residual air contained in the primary container."
+        },
+        {
+          "id": "hs3-gl1",
+          "type": "guideline",
+          "title": "Emergency Neurological Life Support Pharmacotherapy Protocol",
+          "publisher": "Neurocritical Care Society",
+          "url": "https://www.neurocriticalcare.org/Portals/0/ENLS%205.0/ENLS%205.0%20Protocol%20-%20Pharm.pdf",
+          "document_date": "2020",
+          "accessed": "2026-12-08",
+          "locator": "Hyperosmolar Therapy, concentration and dose table",
+          "quote": "For emergent use, HTS concentrations greater than 3.0% should be given through a central line, and dosing varies based on concentration: 3% - 5 ml/kg - 5-20 min"
         }
       ],
       "meta": {
@@ -39561,7 +42864,7 @@
         "last_reviewed": null,
         "reading_depth": {
           "education_sections": 14,
-          "cited_sources": 9
+          "cited_sources": 10
         }
       },
       "keyHarm": {
@@ -39585,7 +42888,16 @@
           "text": "The label's precautions are about how the container and the line are handled: do not connect containers in series, do not pressurise a flexible container to speed the flow, and do not use a vented set with the vent open, because each can cause an air embolism.",
           "cite": "s3-8"
         }
-      ]
+      ],
+      "guidelineDose": {
+        "society": "Neurocritical Care Society",
+        "year": "2020",
+        "document": "Emergency Neurological Life Support Pharmacotherapy Protocol",
+        "version": "version 5.0",
+        "recommendation": "For emergent use, hypertonic saline concentrations greater than 3.0% should be given through a central line, and the protocol's table doses 3% saline at 5 mL/kg over 5 to 20 minutes.",
+        "cite": "hs3-gl1",
+        "retrieved": "2026-12-08"
+      }
     },
     {
       "id": "magnesium-sulfate",
@@ -40588,6 +43900,586 @@
       "keyHarm": {
         "text": "Overload shows as fluid and solute overloading: dilution of serum electrolyte concentrations, overhydration, congested states or pulmonary oedema.",
         "cite": "sb-4"
+      }
+    },
+    {
+      "id": "sodium-chloride",
+      "name": "Sodium chloride 0.9%",
+      "inn": "sodium chloride",
+      "tier": "thin",
+      "klass": "Isotonic crystalloid (sodium and water replacement)",
+      "route": "Intravenous infusion",
+      "unit": "mL",
+      "strength": "0.9% Sodium Chloride Injection, USP, 900 mg per 100 mL",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The fluid everything else is diluted in. Its label is the shortest in this library: the dose depends on the patient, additives must be checked with a pharmacist, and the contraindication section says none known. The record says that rather than manufacturing a dose or a warning.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled as a drug; the simulator carries fluids separately."
+      },
+      "group": {
+        "id": "M",
+        "name": "Electrolytes and renal support",
+        "order": 13
+      },
+      "aliases": [
+        "normal saline",
+        "0.9% NaCl",
+        "saline"
+      ],
+      "doseNote": "The label publishes no fixed dose. It states only that the dose depends on the age, weight and clinical condition of the patient.",
+      "keyHarm": {
+        "text": "The label's own warning is about what is put in the bag: additives may be incompatible, and a pharmacist should be asked before any is added.",
+        "cite": "nacl-2"
+      },
+      "kinetics": {
+        "onset": "Not stated in the labelling.",
+        "offset": "Not stated in the labelling.",
+        "halfLife": "Not stated in the labelling.",
+        "steadyState": "Not stated in the labelling.",
+        "cite": "nacl-1",
+        "sources": [
+          "nacl-1"
+        ]
+      },
+      "pdBasis": "The label publishes no exposure-response relationship, so this record carries no curve.",
+      "mechanism": {
+        "text": "The label states no mechanism of action: the solution is sodium chloride in water for injection, given to replace water and sodium.",
+        "cite": "nacl-4"
+      },
+      "watch": [
+        {
+          "text": "Ask a pharmacist before adding anything to the bag: the label warns additives may be incompatible.",
+          "cite": "nacl-2"
+        },
+        {
+          "text": "Inspect the bag for particulate matter and discoloration before use, as the label directs.",
+          "cite": "nacl-2"
+        },
+        {
+          "text": "The label lists no contraindication at all.",
+          "cite": "nacl-3"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Sodium chloride 0.9%, an isotonic crystalloid given intravenously.",
+              "sources": [
+                "nacl-4"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Normal saline is the name it is known by at the bedside.",
+              "sources": [
+                "nacl-4"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "An isotonic crystalloid, sodium chloride in water for injection.",
+              "sources": [
+                "nacl-4"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Intravenous fluid and sodium replacement, at a dose the label leaves to the patient's age, weight and clinical condition.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "The label states no mechanism of action: the solution is sodium chloride in water for injection, given to replace water and sodium.",
+              "sources": [
+                "nacl-4"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "The label sets no upper volume; the dose follows the clinical condition.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label sets no lower volume either.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The label's sections cited here describe no effect of stopping an infusion.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The label's sections cited here carry no adverse-reaction list; the warning it does give is about incompatible additives.",
+              "sources": [
+                "nacl-2"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "The sections cited here give no overdose picture.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "The clinical condition the volume is being given for, which is what the label's dose turns on.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Check the bag for particulate matter, and clear any additive with a pharmacist first.",
+              "sources": [
+                "nacl-2"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "The sections cited here set no laboratory schedule.",
+              "sources": [
+                "nacl-1"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "Additive incompatibility is the warning the label gives.",
+              "sources": [
+                "nacl-2"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "nacl-1",
+          "type": "regulatory-label",
+          "title": "0.9% Sodium Chloride Injection, USP (prescribing information)",
+          "publisher": "Fresenius Kabi USA, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+          "document_date": "2024-01-04",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration",
+          "quote": "The dose is dependent upon the age, weight and clinical condition of the patient."
+        },
+        {
+          "id": "nacl-2",
+          "type": "regulatory-label",
+          "title": "0.9% Sodium Chloride Injection, USP (prescribing information)",
+          "publisher": "Fresenius Kabi USA, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+          "document_date": "2024-01-04",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, additives",
+          "quote": "Additives may be incompatible. Consult with pharmacist, if available."
+        },
+        {
+          "id": "nacl-3",
+          "type": "regulatory-label",
+          "title": "0.9% Sodium Chloride Injection, USP (prescribing information)",
+          "publisher": "Fresenius Kabi USA, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+          "document_date": "2024-01-04",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications",
+          "quote": "CONTRAINDICATIONS None known."
+        },
+        {
+          "id": "nacl-4",
+          "type": "regulatory-label",
+          "title": "0.9% Sodium Chloride Injection, USP (prescribing information)",
+          "publisher": "Fresenius Kabi USA, LLC",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+          "document_date": "2024-01-04",
+          "accessed": "2026-12-08",
+          "locator": "Description",
+          "quote": "0.9% Sodium Chloride Injection, USP solution is sterile and nonpyrogenic. It is a parenteral solution containing sodium chloride in water for injection intended for intravenous administration."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": "Dose and warning record. It carries the labelled dose where the labelling gives one, the mechanism as far as the labelling states it, what happens as the dose goes up or down, and the warnings that matter at the bedside. It does not carry kinetics, a plotted dose-response curve, or a full adverse-reaction profile.",
+        "clinical_review": "Not yet reviewed by a clinician. Every statement traces to a cited section of the current US prescribing information (Fresenius Kabi, 4 January 2024).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label publishes no dose, no half-life and no mechanism, and the record says so in each field rather than filling them from another product.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 4
+        }
+      }
+    },
+    {
+      "id": "sodium-phosphates",
+      "name": "Sodium phosphates",
+      "inn": "sodium phosphate",
+      "tier": "thin",
+      "klass": "Phosphate replacement (electrolyte)",
+      "route": "Intravenous, only after dilution in a larger volume",
+      "unit": "mmol",
+      "strength": "Sodium phosphates injection, USP, 3 mmol phosphorus per mL",
+      "colour": null,
+      "colourBasis": "No per-drug artwork tint exists for this drug, and the record claims no class chip: classId stays empty rather than borrowing another class's colour.",
+      "classId": null,
+      "why": "The phosphate replacement that is almost always added to a bag rather than given neat: 3 mmol of phosphorus per mL, diluted, and titrated against serial sodium, phosphorus and calcium levels. The label gives no fixed dose, and it contraindicates it where phosphorus is already high or calcium low.",
+      "simulation": {
+        "modelled": false,
+        "note": "Not modelled. The simulator carries no phosphate compartment."
+      },
+      "group": {
+        "id": "M",
+        "name": "Electrolytes and renal support",
+        "order": 13
+      },
+      "aliases": [
+        "phosphate replacement",
+        "sodium phosphate injection"
+      ],
+      "doseNote": "The label publishes no fixed dose: it states the dose depends on the individual patient, guided by serum sodium, phosphorus and calcium levels.",
+      "keyHarm": {
+        "text": "It is contraindicated where phosphorus is already high or calcium low, and in hypernatraemia, because the solution is concentrated sodium phosphate.",
+        "cite": "phos-4"
+      },
+      "kinetics": {
+        "onset": "Not stated in the labelling.",
+        "offset": "Not stated in the labelling.",
+        "halfLife": "Not stated as a plasma half-life: the label states that intravenously infused phosphate not taken up by tissues is excreted almost entirely in the urine.",
+        "steadyState": "Not stated in the labelling.",
+        "cite": "phos-2",
+        "sources": [
+          "phos-2"
+        ]
+      },
+      "pdBasis": "The label guides the dose by serum levels rather than by an exposure-response coefficient, so this record carries the monitoring rule and no curve.",
+      "mechanism": {
+        "text": "The label states no receptor mechanism: the solution is a mixture of monobasic and dibasic sodium phosphate that replaces phosphate, and the dose is titrated against the serum level.",
+        "cite": "phos-5"
+      },
+      "watch": [
+        {
+          "text": "Dilute it in a larger volume before it goes in: the label says it is given only after dilution.",
+          "cite": "phos-1"
+        },
+        {
+          "text": "Follow serum sodium, phosphorus and calcium, which the label uses to guide the dose.",
+          "cite": "phos-2"
+        },
+        {
+          "text": "Do not give it where phosphorus may already be high, calcium low, or the patient hypernatraemic.",
+          "cite": "phos-4"
+        }
+      ],
+      "education": {
+        "generic_name": {
+          "label": "Generic name",
+          "items": [
+            {
+              "text": "Sodium phosphates, a concentrated phosphate replacement for intravenous use.",
+              "sources": [
+                "phos-5"
+              ]
+            }
+          ]
+        },
+        "brand_names": {
+          "label": "Brand names (examples, not a stock list)",
+          "items": [
+            {
+              "text": "Sodium phosphates injection is the name on this label.",
+              "sources": [
+                "phos-1"
+              ]
+            }
+          ]
+        },
+        "drug_class": {
+          "label": "Drug class",
+          "items": [
+            {
+              "text": "An electrolyte replacement, phosphate.",
+              "sources": [
+                "phos-5"
+              ]
+            }
+          ]
+        },
+        "indications": {
+          "label": "Indications",
+          "items": [
+            {
+              "text": "Phosphate replacement by the intravenous route, diluted and dosed to the individual patient's serum levels, and added to total parenteral nutrition at 12 to 15 mmol of phosphorus per litre.",
+              "sources": [
+                "phos-1",
+                "phos-3"
+              ]
+            }
+          ]
+        },
+        "mechanism_of_action": {
+          "label": "Mechanism of action",
+          "items": [
+            {
+              "text": "The label states no receptor mechanism: the solution is a mixture of monobasic and dibasic sodium phosphate that replaces phosphate, and the dose is titrated against the serum level.",
+              "sources": [
+                "phos-5"
+              ]
+            }
+          ]
+        },
+        "effects_of_increasing_dose": {
+          "label": "Effect of increasing the dose",
+          "items": [
+            {
+              "text": "There is no ceiling in the sections cited: the dose is titrated to serum phosphorus, and the contraindications guard the upper end.",
+              "sources": [
+                "phos-2",
+                "phos-4"
+              ]
+            }
+          ]
+        },
+        "effects_of_decreasing_dose": {
+          "label": "Effect of decreasing the dose",
+          "items": [
+            {
+              "text": "The label gives no minimum; the dose follows the serum level.",
+              "sources": [
+                "phos-2"
+              ]
+            }
+          ]
+        },
+        "effects_of_abrupt_discontinuation": {
+          "label": "Effect of stopping the drug",
+          "items": [
+            {
+              "text": "The label's sections cited here describe no withdrawal effect.",
+              "sources": [
+                "phos-1"
+              ]
+            }
+          ]
+        },
+        "adverse_effects": {
+          "label": "Adverse effects",
+          "items": [
+            {
+              "text": "The harms carried here are the states it is contraindicated in: high phosphorus, low calcium and hypernatraemia.",
+              "sources": [
+                "phos-4"
+              ]
+            }
+          ]
+        },
+        "toxicity_and_overdose": {
+          "label": "Signs of toxicity and overdose",
+          "items": [
+            {
+              "text": "A rising serum phosphorus or a falling calcium is the sign the label's contraindications point at.",
+              "sources": [
+                "phos-4"
+              ]
+            }
+          ]
+        },
+        "vital_signs_to_monitor": {
+          "label": "Vital signs to monitor",
+          "items": [
+            {
+              "text": "Serum sodium, phosphorus and calcium, which the label names as the guide to dosage.",
+              "sources": [
+                "phos-2"
+              ]
+            }
+          ]
+        },
+        "nursing_interventions": {
+          "label": "Nursing interventions",
+          "items": [
+            {
+              "text": "Dilute the dose in a larger volume, add it to the bag rather than pushing it, and book the follow-up electrolytes.",
+              "sources": [
+                "phos-1",
+                "phos-2"
+              ]
+            }
+          ]
+        },
+        "laboratory_monitoring": {
+          "label": "Laboratory monitoring",
+          "items": [
+            {
+              "text": "Sodium, phosphorus and calcium, which the label uses to set and stop the dose.",
+              "sources": [
+                "phos-2"
+              ]
+            }
+          ]
+        },
+        "interactions_and_warnings": {
+          "label": "Drug interactions and warnings",
+          "items": [
+            {
+              "text": "The contraindications carried here are high phosphorus, low calcium and hypernatraemia.",
+              "sources": [
+                "phos-4"
+              ]
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "phos-1",
+          "type": "regulatory-label",
+          "title": "Sodium Phosphates Injection, USP (prescribing information)",
+          "publisher": "Caplin Steriles Limited",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46de992b-5fc8-4dad-8d95-77938decb67e",
+          "document_date": "2026-03-10",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration",
+          "quote": "Sodium phosphates injection, 3 mM P/mL is administered intravenously only after dilution and thorough mixing in a larger volume of fluid. The dose and rate of administration are dependent upon the individual needs of the patient."
+        },
+        {
+          "id": "phos-2",
+          "type": "regulatory-label",
+          "title": "Sodium Phosphates Injection, USP (prescribing information)",
+          "publisher": "Caplin Steriles Limited",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46de992b-5fc8-4dad-8d95-77938decb67e",
+          "document_date": "2026-03-10",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, monitoring",
+          "quote": "Serum sodium, phosphorus and calcium levels should be monitored as a guide to dosage."
+        },
+        {
+          "id": "phos-3",
+          "type": "regulatory-label",
+          "title": "Sodium Phosphates Injection, USP (prescribing information)",
+          "publisher": "Caplin Steriles Limited",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46de992b-5fc8-4dad-8d95-77938decb67e",
+          "document_date": "2026-03-10",
+          "accessed": "2026-12-08",
+          "locator": "Dosage and Administration, TPN",
+          "quote": "approximately 12 to 15 mM of phosphorus (equivalent to 372 to 465 mg elemental phosphorus) per liter bottle of TPN solution containing 250 g dextrose is usually adequate to maintain normal serum phosphorus"
+        },
+        {
+          "id": "phos-4",
+          "type": "regulatory-label",
+          "title": "Sodium Phosphates Injection, USP (prescribing information)",
+          "publisher": "Caplin Steriles Limited",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46de992b-5fc8-4dad-8d95-77938decb67e",
+          "document_date": "2026-03-10",
+          "accessed": "2026-12-08",
+          "locator": "Contraindications",
+          "quote": "Sodium phosphate is contraindicated in diseases where high phosphorus or low calcium levels may be encountered, and in patients with hypernatremia."
+        },
+        {
+          "id": "phos-5",
+          "type": "regulatory-label",
+          "title": "Sodium Phosphates Injection, USP (prescribing information)",
+          "publisher": "Caplin Steriles Limited",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46de992b-5fc8-4dad-8d95-77938decb67e",
+          "document_date": "2026-03-10",
+          "accessed": "2026-12-08",
+          "locator": "Description",
+          "quote": "a sterile, nonpyrogenic, concentrated solution containing a mixture of monobasic sodium phosphate and dibasic sodium phosphate in water for injection. The solution is administered after dilution by the intravenous route as an electrolyte replenisher."
+        }
+      ],
+      "meta": {
+        "schema_version": "1.0.0",
+        "record_version": 1,
+        "scope": "adult-icu",
+        "status": "draft-clinical-review-pending",
+        "built_on": "2026-12-08",
+        "last_reviewed": null,
+        "tier_note": "Dose and warning record. It carries the labelled dose where the labelling gives one, the mechanism as far as the labelling states it, what happens as the dose goes up or down, and the warnings that matter at the bedside. It does not carry kinetics, a plotted dose-response curve, or a full adverse-reaction profile.",
+        "clinical_review": "Not yet reviewed by a clinician. Every statement traces to a cited section of the current US prescribing information (Caplin Steriles, 10 March 2026).",
+        "disclaimer": "Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order.",
+        "open_questions": [
+          "The label publishes no fixed dose and no plasma half-life, so the record prints neither.",
+          "This is sodium phosphate. Potassium phosphates is a separate product with its own potassium limit, and the two are not interchangeable in a patient with a potassium problem.",
+          "Gulf stocking is not verified. The labelling makes no claim about availability."
+        ],
+        "reading_depth": {
+          "education_sections": 14,
+          "cited_sources": 5
+        }
       }
     },
     {
