@@ -441,9 +441,33 @@ export function App() {
     if (!moreOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMoreOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+    /* The sheet is a dialog, so it behaves like one for a keyboard: focus moves into it when it
+       opens, Tab and Shift+Tab stay inside it, Escape closes it, and focus goes back to the control
+       that opened it. Without this, Tab walked into the page behind the sheet and the person who
+       opened it with the keyboard was left at the top of the document when it closed. */
+    const opener = document.activeElement as HTMLElement | null;
+    const sheet = document.querySelector('.more-sheet') as HTMLElement | null;
+    const focusables = () => sheet
+      ? Array.from(sheet.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+          .filter((el) => !(el as HTMLButtonElement).disabled && el.offsetParent !== null)
+      : [];
+    const first = focusables()[0];
+    if (first) first.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMoreOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const list = focusables();
+      if (!list.length) return;
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === list.length - 1)) { e.preventDefault(); list[0].focus(); }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey, true);
+      if (opener && document.contains(opener)) opener.focus();
+    };
   }, [moreOpen]);
 
   /* Development-only switches. A production URL must not be able to swap in fixture items or
