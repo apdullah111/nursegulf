@@ -110,4 +110,36 @@ A grid item carried by two pages:
 5. Run the gates: `node scripts/check-bank-explanations.mjs`, `node scripts/check-reasons.mjs`,
    `node scripts/bank-counts.mjs`. A batch that fails a gate does not ship.
 6. Re-count the section shares afterwards. Adding to a section already at its ceiling pushes it out
-   of band; see [`snle-growth-targets.md`](snle-growth-targets.md) for the Adult ceiling rule.
+   of band; [`snle-growth-targets.md`](snle-growth-targets.md) holds the current shares and what each
+   section can absorb before it leaves its band.
+## Auditing a bulk edit
+
+A bulk edit over many items raises two questions. These two commands answer them; both run from the
+repository root against `public/bank`. Run the first one after any edit that touches a `source` block.
+
+**Did every non-free item keep its flag?** Prints the sourced-item count and names any item whose
+licence is non-free but whose `noncommercial` is not `true`.
+
+```sh
+node -e "const fs=require('fs'),d='public/bank',idx=JSON.parse(fs.readFileSync(d+'/index.json','utf8'));let n=0,bad=[];for(const f of idx.files){if(f==='_fixtures.json')continue;for(const i of JSON.parse(fs.readFileSync(d+'/'+f,'utf8')).items||[]){if(!i.source)continue;n++;if(/BY-NC|NC-ND|NC-SA|NonCommercial/i.test(i.source.licence||'')&&i.source.noncommercial!==true)bad.push(i.id)}}console.log(n+' sourced items; non-free without the flag: '+bad.length+(bad.length?' '+bad.join(' '):''))"
+```
+
+A pass is `non-free without the flag: 0`. The regex reads the licence string, so it only catches the
+licences it names; an item whose licence field is missing or written another way needs the second
+check as well, and a public-domain determination always outranks a family match.
+
+**Did any grounds change that should not have?** Hash each item's `grounds` before the edit and again
+after; `diff` names the ids whose text moved.
+
+```sh
+node -e "const fs=require('fs'),c=require('crypto'),d='public/bank',idx=JSON.parse(fs.readFileSync(d+'/index.json','utf8')),out=[];for(const f of idx.files){if(f==='_fixtures.json')continue;for(const i of JSON.parse(fs.readFileSync(d+'/'+f,'utf8')).items||[]){if(i.source&&i.source.grounds)out.push(i.id+'\t'+c.createHash('sha256').update(i.source.grounds).digest('hex').slice(0,16))}}out.sort();fs.writeFileSync(process.argv[1],out.join('\n')+'\n');console.log(out.length+' grounds hashed to '+process.argv[1])" /tmp/grounds-before.txt
+# make the edit
+node -e "const fs=require('fs'),c=require('crypto'),d='public/bank',idx=JSON.parse(fs.readFileSync(d+'/index.json','utf8')),out=[];for(const f of idx.files){if(f==='_fixtures.json')continue;for(const i of JSON.parse(fs.readFileSync(d+'/'+f,'utf8')).items||[]){if(i.source&&i.source.grounds)out.push(i.id+'\t'+c.createHash('sha256').update(i.source.grounds).digest('hex').slice(0,16))}}out.sort();fs.writeFileSync(process.argv[1],out.join('\n')+'\n');console.log(out.length+' grounds hashed to '+process.argv[1])" /tmp/grounds-after.txt
+diff /tmp/grounds-before.txt /tmp/grounds-after.txt
+```
+
+Read the diff against the edit you meant to make: every id in it should be one you touched, and every
+id you touched should be in it. An empty diff after an edit that was supposed to change grounds means
+the edit did not land. This check catches a changed sentence and a lost sentence; it cannot tell you
+whether the new sentence is still a paraphrase rather than a copy, which is the judgement the licence
+rules ask for.

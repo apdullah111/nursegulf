@@ -977,7 +977,3 @@ body.exam-live .ng-auth-user{display:none !important}
 .doc-more dd{margin:0;color:var(--ink-2)}
 .doc-more a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
 @media(prefers-reduced-motion:reduce){.doc-btn{transition:none}.doc-btn.is-go::after{animation:none;width:100%}}
-
-/* ---------- credits: sources grouped by the domain they came from ---------- */
-.credit-src { margin: 0; }
-.credit-host { font: 600 var(--fs-meta)/1.2 var(--ff-body); color: var(--ink-3); margin: var(--sp-5) 0 var(--sp-2); letter-spacing: .02em; }
