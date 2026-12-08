@@ -70,6 +70,73 @@ for (const c of bank.collections || []) {
   }
 }
 
+
+/* ------------------------------------------------------------------ the advertised widths
+   The card's srcset comes from src/generated/photo-widths.ts, written by scripts/photo-widths.mjs
+   from the files on disk. The fault this guards: the srcset used to list 320, 640, 960 and 1280 for
+   every photograph whether or not the file existed, so a phone at DPR 3 picked the 1280 candidate,
+   got a 404 and showed a broken image.
+
+   The assertion is equality, not containment. A subset would pass today and would silently drop a
+   960 somebody uploaded tomorrow; an extra entry is a file that is not there. So for each
+   photograph the advertised list must be exactly the set of widths that exist on disk. */
+const MAP = 'src/generated/photo-widths.ts';
+if (!fs.existsSync(MAP)) {
+  failures.push(`${MAP} is missing - run node scripts/photo-widths.mjs before this check`);
+} else {
+  const text = fs.readFileSync(MAP, 'utf8');
+  const start = text.indexOf('= {');
+  const end = text.lastIndexOf('}');
+  let advertised = null;
+  try {
+    advertised = JSON.parse(text.slice(start + 2, end + 1).replace(/,(\s*[}\]])/g, '$1'));
+  } catch (err) {
+    failures.push(`${MAP} is not readable as a map: ${err.message}`);
+  }
+  if (advertised) {
+    for (const rel of checked) {
+      if (!advertised[rel]) failures.push(`${rel}: referenced by the bank but the width map has no entry for it`);
+    }
+    for (const [rel, offers] of Object.entries(advertised)) {
+      const base = path.join(DIR, rel);
+      if (!fs.existsSync(base)) {
+        failures.push(`${rel}: advertised in the width map but not on disk`);
+        continue;
+      }
+      const baseWidth = widthOf(base);
+      const onDisk = new Set([baseWidth]);
+      for (const target of [320, 640, 960, 1280]) {
+        const sibling = rel.replace(/\.webp$/, `-${target}.webp`);
+        const full = path.join(DIR, sibling);
+        if (!fs.existsSync(full)) continue;
+        const real = widthOf(full);
+        if (real && real <= baseWidth + 8) onDisk.add(real);
+      }
+      for (const [w, file] of offers) {
+        const full = path.join(DIR, file);
+        if (!fs.existsSync(full)) {
+          failures.push(`${rel}: srcset advertises ${file} at ${w}w but that file is not on disk`);
+          continue;
+        }
+        const real = widthOf(full);
+        if (real && Math.abs(real - w) > 8) {
+          failures.push(`${rel}: srcset advertises ${file} at ${w}w but it is ${real} wide`);
+        }
+        if (w > baseWidth + 8) {
+          failures.push(`${rel}: srcset advertises ${w}w from a ${baseWidth}-wide base - that is an upscale`);
+        }
+      }
+      const adv = new Set(offers.map(([w]) => w));
+      const missing = [...onDisk].filter((w) => !adv.has(w));
+      const extra = [...adv].filter((w) => !onDisk.has(w));
+      if (missing.length) {
+        failures.push(`${rel}: ${missing.join(', ')}w exist${missing.length === 1 ? 's' : ''} on disk but the srcset does not offer ${missing.length === 1 ? 'it' : 'them'}`);
+      }
+      if (extra.length) failures.push(`${rel}: srcset offers ${extra.join(', ')}w, which no file on disk carries`);
+    }
+  }
+}
+
 console.log(`interview-photos: ${checked.size} photograph(s) referenced, ${present} present at their base path`);
 if (failures.length) {
   console.error(`\ninterview-photos: FAILED - ${failures.length} problem(s):`);

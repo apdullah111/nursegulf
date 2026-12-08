@@ -12,6 +12,7 @@
  */
 
 import { shuffleCollection } from './interview-shuffle.mjs';
+import { PHOTO_WIDTHS_BY_PHOTO } from './generated/photo-widths';
 
 export type Source = { label: string; url?: string | null };
 
@@ -127,13 +128,23 @@ export async function loadBank(): Promise<BankState> {
     so the same photograph reads identically wherever it appears. Widths are pre-generated. */
 export const PHOTO_WIDTHS = [320, 640, 960, 1280];
 
+/* Which of those widths a given photograph can honestly offer, read from the files themselves by
+   scripts/photo-widths.mjs. The srcset used to be built from PHOTO_WIDTHS alone, so every card
+   advertised a 1280 candidate whether or not one existed: a phone at DPR 3 picked it, got a 404,
+   and showed a broken image. A list in the source is a claim; this map is the disk. */
+
 export const photoHref = (c: Collection, width = 0): string =>
   c.photo
     ? BASE + 'interview/' + String(c.photo).replace(/^\.?\//, '').replace(/\.webp$/, width ? `-${width}.webp` : '.webp')
     : '';
 
-export const photoSrcSet = (c: Collection): string =>
-  c.photo ? PHOTO_WIDTHS.map((w) => `${photoHref(c, w)} ${w}w`).join(', ') : '';
+export const photoSrcSet = (c: Collection): string => {
+  if (!c.photo) return '';
+  const rel = String(c.photo).replace(/^\.?\//, '');
+  const offers = PHOTO_WIDTHS_BY_PHOTO[rel];
+  if (!offers || !offers.length) return '';
+  return offers.map(([w, file]) => `${BASE}interview/${file} ${w}w`).join(', ');
+};
 
 export const hostOf = (url?: string | null): string =>
   url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
