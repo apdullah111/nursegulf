@@ -719,14 +719,14 @@ export function App() {
               <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
             </button>
             <nav className="nav-d" aria-label="Main">
-              {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam']] as [string, string][]).map(([k, n]) => (
+              {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['sim', 'ICU simulator']] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={route.name === k ? 'on' : ''} onClick={() => go(k)}>{n}</button>
               ))}
               {/* The secondary items need about 1100 px to sit beside the track switch and Sign in.
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
-              {([['sim', 'ICU simulator'], ['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>

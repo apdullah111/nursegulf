@@ -690,17 +690,16 @@ header.top{position:sticky;top:0;z-index:30;
 }
 /* nav must never overflow once the extra sections are in it */
 .nav-d .nav-more{display:none}
-@media (max-width:1460px){
-  /* Measured on the live build at eight widths, not guessed: the row's children need about 1334
-     (logo 123, nav 893, track switch 187, Sign in 49, plus 42 of gaps and 40 of padding) and the
-     container is capped at 1180, so between roughly 1250 and 1440 Sign in sat past the right edge -
-     111px over at 1250, 96 at 1280, 53 at 1366, 16 at 1440 - and the track switch was clipped
-     mid-word. The fold point was 1220, set when the row was shorter; it moves to 1460, which is the
-     first width the row actually fits in. Below it the secondary items live in the More sheet,
-     which is the same control the phone uses. */
-  .nav-d .nav-2{display:none}
-  .nav-d .nav-more{display:inline-flex;align-items:center}
-}
+/* Measured at eight widths against both bounds, not guessed. The row's children need about 1334
+   against a container capped at 1180, so between roughly 1250 and 1440 Sign in sat past the right
+   edge - 111px over at 1250, 96 at 1280, 53 at 1366, 16 at 1440 - with the track switch clipped
+   mid-word, and the More control was not rendered at any of them. Moving the fold point alone was
+   not enough: at 1500 and 1920 the flat row still ended 146px past the container's right edge,
+   because the row is wider than the cap however wide the window gets. So the secondary items live
+   in the More sheet at every width above the phone, the row keeps five destinations plus More, and
+   every one of those destinations is still in the DOM for a crawler. */
+.nav-d .nav-2{display:none}
+.nav-d .nav-more{display:inline-flex;align-items:center}
 @media (max-width:400px){
   /* 320-wide phones: the wordmark and the switch cannot both sit at full size, and the switch was
      running 11px past the edge. The mark stays, the word goes, the switch tightens. */
