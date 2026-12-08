@@ -380,6 +380,27 @@ NET_HARD = {'dns_failure', 'connection_refused', 'timeout', 'tls_error', 'unreac
 # being unreachable from the checker's network is a fact about the checker, not about the
 # record: the site root is probed once, and if it fails the same way the record is UNKNOWN.
 NET_AMBIGUOUS = {'timeout', 'unreachable', 'network_error', 'connection_reset'}
+# A timeout or a 5xx is the one place the safety property does not hold: a server error on
+# two separate readings removes a record, because a page that answers with a server error is
+# not a page a nurse can use. It is bounded by an extra confirmation read at the moment of
+# removal, so a transient blip at a healthy host cannot line up twice by coincidence, and by
+# an archive entry that carries the status class and every reading behind the removal
+# (owner, 2026-12-08).
+UNSTABLE_REASONS = {'timeout', 'unreachable', 'network_error', 'connection_reset',
+                    'dns_failure', 'connection_refused', 'tls_error',
+                    'http_500', 'http_501', 'http_505'}
+
+
+def status_class(reason):
+    """What kind of failure removed the record, for the archive."""
+    if reason.startswith('http_5'):
+        return 'server_error_5xx'
+    if reason in ('timeout', 'unreachable', 'network_error', 'connection_reset'):
+        return 'network_timeout'
+    if reason in ('dns_failure', 'connection_refused', 'tls_error'):
+        return 'network_unreachable'
+    return 'http_status'
+
 _root_probe = {}
 _root_lock = threading.Lock()
 
@@ -841,7 +862,7 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
         todo = [r for r in todo if int((st['records'].get(key_of(r)) or {}).get('strikes') or 0)]
     summary = {'checked': 0, 'alive': 0, 'dead': 0, 'removed': 0, 'flagged': 0,
                'unknown': 0, 'strikes': 0, 'unchecked': 0, 'by_feed': {}, 'errors': 0,
-               'removals': [], 'flags': []}
+               'removals': [], 'flags': [], 'confirmed_alive': 0}
     for f in feeds:
         summary['by_feed'][f] = {'checked': 0, 'alive': 0, 'dead': 0, 'removed': 0,
                                  'flagged': 0, 'unknown': 0}
@@ -895,6 +916,10 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
             e = {'url': rec['url'], 'strikes': 0}
         e.update({'last_check': today, 'verdict': v.kind, 'reason': v.reason,
                   'status': v.status, 'final_url': v.final_url})
+        # Keep the last few readings: a removal has to be able to say what it stood on.
+        _h = e.get('readings') or []
+        _h.append({'at': today, 'verdict': v.kind, 'reason': v.reason, 'status': v.status})
+        e['readings'] = _h[-5:]
         bf = summary['by_feed'][rec['feed']]
         summary['checked'] += 1
         bf['checked'] += 1
@@ -927,8 +952,20 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                 summary['strikes'] += 1
                 st['records'][k] = e
                 continue
+            extra = None
+            if v.reason in UNSTABLE_REASONS and not dry_run:
+                extra = check_record(rec['feed'], rec)
+                if extra.kind != DEAD:
+                    summary['confirmed_alive'] += 1
+                    st['records'][k] = e
+                    continue
+            readings = list(e.get('readings') or [])
+            if extra is not None:
+                readings.append({'at': today, 'verdict': extra.kind,
+                                 'reason': extra.reason, 'status': extra.status})
             entry = {'feed': rec['feed'], 'id': rec['id'], 'title': rec['title'],
                      'url': rec['url'], 'failure_type': v.reason,
+                     'status_class': status_class(v.reason), 'readings': readings,
                      'http_status': v.status, 'final_url': v.final_url,
                      'detail': v.detail, 'strikes': e['strikes'],
                      'removed_at': today, 'record': rec['raw']}

@@ -47,6 +47,18 @@ Two rules do most of the work of keeping a good record on the site:
   whose title we cannot find is `unknown` too, because the usual cause is JavaScript, not
   closure.
 
+One exception, and it is worth stating plainly because it is the one place the safety
+property does not hold. A timeout, an unreachable host, a DNS failure, a refused connection,
+or a 500, 501 or 505 is dead-eligible: a page that answers with a server error on two
+separate readings is not a page a nurse can use, and calling it unknown forever would leave
+broken rows on the site. It is bounded three ways. The readings must be consecutive, from two
+different passes. At the moment a record would be removed on one of those reasons the checker
+makes one extra confirmation read of the same URL and removes only if that read fails the
+same way, so a transient blip at a healthy host cannot line up twice by coincidence. And the
+archive entry for that removal carries the status class and every reading behind it, not just
+a date, so a posting that vanished during a bad hour at its host says exactly why and comes
+back with `--restore`.
+
 Hosts that answer 404 to a script while the posting is live (`WAF_HOSTS` in the code:
 `jobs.lifepointhealth.net`, `jobs.chs.net`) can never produce a `dead` verdict from a status
 code; only what the page says can. A host whose root fails the same way as the record reads
