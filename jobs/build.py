@@ -714,11 +714,58 @@ def emit(rows,probe=False):
     allids=[r['id'] for c in countries for r in c['jobs']]
     if len(allids)!=len(set(allids)):
         raise SystemExit('duplicate job ids in feed')
-    doc={'generated_at':datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),'countries':countries}
-    tmp='/downloads/nursegulf/index.json.tmp'
-    open(tmp,'w').write(json.dumps(doc,ensure_ascii=False,indent=1))
-    os.replace(tmp,'/downloads/nursegulf/index.json')
-    print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),file=sys.stderr)
+    now=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    base='/downloads/nursegulf'
+    os.makedirs(os.path.join(base,'countries'),exist_ok=True)
+    os.makedirs(os.path.join(base,'desc'),exist_ok=True)
+    def summarise(t,n=180):
+        t=re.sub(r'\s+',' ',(t or '')).strip()
+        if len(t)<=n: return t
+        cut=t[:n]; p=max(cut.rfind('. '),cut.rfind('; '),cut.rfind(', '))
+        return (cut[:p+1] if p>n*0.55 else cut.rsplit(' ',1)[0])+'\u2026'
+    desc_out={}
+    for c in countries:
+        d={}
+        for r in c['jobs']:
+            full=r.pop('description',None)
+            sm=summarise(full)
+            if sm: r['summary']=sm
+            if isinstance(r.get('skills'),list): r['skills']=r['skills'][:4]
+            for k in ('deadline','min_years','skills','employment_type','summary'):
+                if r.get(k) in (None,'',[],{}): r.pop(k,None)
+            if full: d[r['id']]=full
+        if d: desc_out[c['code']]=d
+    def wjson(path,obj):
+        tmp=path+'.tmp'
+        with open(tmp,'w',encoding='utf8') as f: f.write(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
+        os.replace(tmp,path)
+    import gzip as _gz
+    def gzsize(p):
+        return len(_gz.compress(open(p,'rb').read(),6))
+    doc={'generated_at':now,'countries':countries}
+    wjson(os.path.join(base,'index.json'),doc)
+    man={'generated_at':now,'total':sum(c['count'] for c in countries),'countries':[]}
+    for c in countries:
+        if not c['count']: continue
+        cf=f"countries/{c['code']}.json"
+        wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'jobs':c['jobs']})
+        e={'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'file':cf}
+        if c['code'] in desc_out:
+            dd=desc_out[c['code']]; ids=[r['id'] for r in c['jobs'] if r['id'] in dd]
+            CH=250; parts=[]; biggest=0
+            for i in range(0,len(ids),CH):
+                chunk={k:dd[k] for k in ids[i:i+CH]}
+                df=f"desc/{c['code']}-{i//CH+1}.json"
+                wjson(os.path.join(base,df),chunk)
+                parts.append(df); biggest=max(biggest,gzsize(os.path.join(base,df)))
+            e['desc_parts']=parts; e['desc_chunk']=CH; e['desc_gz_kb']=round(biggest/1024)
+        e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
+        man['countries'].append(e)
+    wjson(os.path.join(base,'manifest.json'),man)
+    idx=os.path.join(base,'index.json')
+    print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),
+          'index_gz_kb',round(gzsize(idx)/1024),'raw_mb',round(os.path.getsize(idx)/1048576,2),file=sys.stderr)
+    print('manifest_gz_kb',round(gzsize(os.path.join(base,'manifest.json'))/1024),file=sys.stderr)
     return doc
 
 import os,time

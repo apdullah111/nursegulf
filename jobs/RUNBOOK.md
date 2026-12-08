@@ -57,3 +57,10 @@ If the job dies at any point, index.json still holds the last complete feed: emi
 - Every stage runs inside its own try/except: a failing source prints `stage <name> FAILED ...` and the remaining stages still run; the failed stage keeps its previous cache.
 - KFSHRC reads `kfshrc.json` and now filters rows whose apply-by date has passed inside the stage. A file older than 7 days raises instead of returning zero rows, so a stale scrape can never silently empty Saudi Arabia.
 - MyCareersFuture returned HTTP 504 twice on the 2026-12-08 05:00 run; Singapore served its last good cache (2,051 rows) unchanged.
+
+## Feed payload (2026-12-08, split for phone load)
+- `jobs/index.json` is the list payload only: 2.74 MB raw, 357 KB gzipped, 5,431 rows. Fields per job: id, title, employer, city, country, url, posted, source, sector, level, salary, plus optional summary (plain text, 180 chars max), deadline, min_years, skills (4 max), employment_type. It no longer carries `description`.
+- `jobs/manifest.json` (under 1 KB gzipped): generated_at, total, and per country code, name, name_ar, count, file, file_gz_kb, desc_parts, desc_chunk, desc_gz_kb.
+- `jobs/countries/<CC>.json`: one country's jobs, same job objects. Gzipped: SA 2 KB, GB 46 KB, US 90 KB, SG 214 KB, IT 4 KB, rest 1 KB or less.
+- `jobs/desc/<CC>-<n>.json`: full description text keyed by job id, 250 entries per part in list order, so part = floor(position / 250) + 1. Largest part 264 KB gzipped (GB), SG parts 74 KB. Fetch one part only when a card is opened.
+- Rule: full description text never goes back into index.json. Summaries are trimmed from the same text at emit time.
