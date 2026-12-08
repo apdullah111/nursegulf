@@ -301,9 +301,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   /* where this item can go, and nowhere else: a wrong destination that is visible is a
      question, a wrong destination that is absent is a design */
   const destsFor = (it: any): { key: string; label: string }[] => {
-    if (it.drugId) return [{ key: 'pumpA', label: 'Channel A' }, { key: 'pumpB', label: 'Channel B' }];
+    /* a bag is not a drug: the fluid items carry a drugId too, and asking that question first
+       offered "Channel A" for a litre of crystalloid, which is not a thing a pump channel takes */
     if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand' }];
     if (it.kind === 'fluid') return [{ key: 'hook', label: 'Hang it on the hook' }];
+    if (it.drugId) return [{ key: 'pumpA', label: 'Channel A' }, { key: 'pumpB', label: 'Channel B' }];
     return [];
   };
   const verbFor = (it: any): string => (it.drugId ? 'Give' : it.id === 'cannula' ? 'Site' : it.kind === 'fluid' ? 'Hang' : 'Use');
