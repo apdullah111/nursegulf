@@ -669,3 +669,14 @@
 /* the defibrillator: the shock button is only live when there is a charge and a shockable rhythm */
 .sim-defib{border-color:rgba(255,120,120,.45)}
 .sim-defib .sim-vent-go:disabled{opacity:.45; cursor:not-allowed}
+
+/* Two channels, side by side on the rail. Each is the same instrument with its own drug,
+   its own rate and its own Start, because a sedated patient on a pressor needs both running
+   at once and one channel would make the second drug borrow the first one's rate. */
+.sim-dock .sim-pump{width:min(48%,240px)}
+.sim-pump-body{flex-wrap:wrap}
+.sim-pump-go{padding:7px 9px}
+.sim-pump-src{flex:1 1 100%; font-size:8.5px; letter-spacing:.02em; color:#6f9aa4;
+  text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sim-pump-src:hover{color:#9fc6cf; text-decoration:underline}
+@media (max-width:520px){ .sim-pump-rate button{width:26px; height:26px} }
