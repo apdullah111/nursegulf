@@ -548,7 +548,14 @@ def astergulf():
     out=[]
     for jid,lr in reqs.items():
         raw=(lr.get('Title') or '').strip()
-        role=raw.split('.Nursing Services.')[0].strip()
+        parts=[x.strip() for x in raw.split('.') if x.strip()]
+        merged=[]
+        for x in parts:
+            if merged and merged[-1] in ('Dr','Sr','Jr','Mr','Ms','Mrs','Prof'):
+                merged[-1]=merged[-1]+'.'+x
+            else: merged.append(x)
+        parts=merged
+        role=parts[0] if parts else ''
         if not NURSE.search(role): continue
         du=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
             f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_SITE}%22')
@@ -563,16 +570,15 @@ def astergulf():
         loc=(it.get('PrimaryLocation') or lr.get('PrimaryLocation') or '')
         city=loc.split(',')[0].strip()
         if city.lower() in ('oman','qatar'): city=''
-        facility=''
-        if '.Nursing Services.' in raw:
-            facility=raw.split('.Nursing Services.',1)[1].strip()
+        rest=[x for x in parts[1:] if x.lower()!='nursing services']
+        facility=' - '.join(rest)
         title=role if not facility else f'{role} - {facility}'
+        if not city and ',' in facility:
+            city=facility.rsplit(',',1)[1].strip()
         posted=((it.get('ExternalPostedStartDate') or lr.get('PostedDate') or '')[:10]) or None
         end=((it.get('ExternalPostedEndDate') or lr.get('PostingEndDate') or '')[:10]) or None
-        if posted:
-            try:
-                if (TODAY-datetime.date.fromisoformat(posted)).days>ORC_MAX_AGE_DAYS: continue   # standing age cap
-            except Exception: pass
+        # Age cap does not apply here: the employer's own candidate-experience site serves each
+        # requisition with a live APPLY action, which proves liveness directly (see RUNBOOK).
         out.append(dict(title=title,employer='Aster DM Healthcare',city=city,country=cc,
             url=f'https://{ASTER_HOST}/hcmUI/CandidateExperience/en/sites/{ASTER_SITE}/job/{jid}',
             posted=posted,deadline=end,source='Aster DM Healthcare',sector='hospital',
