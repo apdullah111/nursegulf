@@ -523,3 +523,19 @@ re-read on every build, so a posting that closes drops out at the next build rat
 Ten random rows were re-read through the API's own job record: 10 of 10 returned the same title and
 a status of Open or Re-open. The job pages themselves are JavaScript, which is why a server-side read
 of the URL shows no title; the API record is the source of truth for these rows.
+
+## Zulekha and Thumbay, merged 8 December 2026
+Three postings read by the sub-areas agent and re-fetched here: Zulekha Hospital, Registered Nurse
+OBG Ward and Registered Nurse Labour Room; Thumbay Hospital, Staff Nurse. All three pages name the job.
+City is blank on all three on purpose: Zulekha's pages carry both their Dubai and their Sharjah
+hospital in the page furniture without saying which site the vacancy is at, and Thumbay's show Ajman
+and Dubai the same way. A nurse reading "Sharjah" on a job that is in Dubai has been misled by us, so
+the honest value is the blank one. Posted is blank on all three as well - see the rule below.
+
+## A value that looks like data and is actually the clock, 8 December 2026
+Thumbay's posting pages render a posted date, and it is today's date on every posting: a script
+printing now() rather than a posting date. Taking it would have put three "posted today" rows into
+the feed that were nothing of the sort, and it would have looked like the freshest thing in the
+section. This is a different shape of the same problem as the soft-404 rule above: the page has a
+field, the field has a value, and the value is not about the vacancy. A date is only a posting date
+when the source's own record says it is one.
