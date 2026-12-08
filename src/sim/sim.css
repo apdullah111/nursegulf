@@ -129,6 +129,7 @@
 .sim-shelf-h input{margin-left:auto; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink); font:inherit; font-size:var(--fs-meta); padding:6px 12px; min-width:130px}
 /* the category row is the control a hurried thumb reaches for most, so each tab is a 44 px
    target; the row scrolls, and a fade appears only on the side that still has more */
+.sim-shelf:not(.open) .sim-cats-wrap{display:none}
 .sim-cats-wrap{position:relative; width:100%; min-width:0; overflow:hidden; flex:0 0 auto}
 /* the drawer is a flex column and the list is the only thing allowed to give up height:
    everything above it was being squeezed, which is what cut the tab row in half and what
