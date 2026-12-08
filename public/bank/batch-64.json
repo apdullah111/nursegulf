@@ -233,7 +233,11 @@
     0
    ],
    "explanation_correct": "Clear regular insulin is drawn first so that cloudy insulin does not contaminate the vial and alter the dose.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Drawing the cloudy insulin first contaminates the clear vial.",
+    "3": "The order is not arbitrary and must be followed.",
+    "2": "Air is injected into both vials before either is drawn."
+   },
    "key_point": "Mixed insulin: air into both, draw the clear one first.",
    "id": "nclex-1032"
   },
@@ -307,7 +311,11 @@
     1
    ],
    "explanation_correct": "An upright secured cylinder cannot fall and damage the valve, and keeping it from heat prevents pressure rises.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "A loose cylinder can fall and the valve can shear off.",
+    "2": "A flat cylinder with the valve open can discharge.",
+    "0": "Heat raises the cylinder pressure."
+   },
    "key_point": "Cylinders: upright, secured, away from heat.",
    "id": "nclex-1035"
   },

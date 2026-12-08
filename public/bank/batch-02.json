@@ -511,7 +511,11 @@
     "Add a second fall risk assessment form to the chart"
    ],
    "explanation_correct": "Quality improvement uses data to find patterns, tests a change on a small scale and measures whether it worked before spreading it.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Blame does not address system causes and discourages reporting.",
+    "3": "Adding paperwork without a plan to test and measure is not improvement.",
+    "1": "Waiting for the quarterly report loses the chance to prevent further falls."
+   },
    "key_point": "Quality improvement: find the pattern, test a change, measure it.",
    "correct_index": 2,
    "correct_indices": [
@@ -611,7 +615,11 @@
     "Restrain him to prevent injury"
    ],
    "explanation_correct": "These are signs of alcohol withdrawal with visual hallucinations. Benzodiazepines treat the withdrawal and lower the risk of seizures and delirium tremens, along with a calm, low-stimulus environment.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "Restraints increase agitation and injury risk and do not treat withdrawal.",
+    "0": "Arguing about the hallucination increases distress; the priority is treatment.",
+    "2": "Waiting allows progression to seizures and delirium tremens."
+   },
    "key_point": "Alcohol withdrawal with hallucinations: benzodiazepine and a calm environment.",
    "correct_index": 1,
    "correct_indices": [
@@ -1205,7 +1213,11 @@
     "Blood glucose and potassium"
    ],
    "explanation_correct": "Unfractionated heparin is titrated to the activated partial thromboplastin time, and platelets are watched for heparin-induced thrombocytopenia.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "The INR monitors warfarin, not unfractionated heparin, so it does not measure this infusion.",
+    "3": "Glucose and potassium are not the parameters for heparin therapy.",
+    "1": "Renal values are relevant to some drugs but not the standard heparin monitoring."
+   },
    "key_point": "Heparin: aPTT and platelets.",
    "correct_index": 2,
    "correct_indices": [

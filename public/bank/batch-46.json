@@ -99,7 +99,11 @@
     1
    ],
    "explanation_correct": "Large weight gains between sessions mean fluid overload, which strains the heart and makes dialysis removal unsafe, so it is reported and limits reinforced.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "Extra fluid worsens overload before dialysis.",
+    "0": "Removing large volumes quickly causes hypotension and cramps.",
+    "2": "More fluid increases the risk of pulmonary oedema."
+   },
    "key_point": "Dialysis: a big weight gain means report and reinforce limits.",
    "id": "gulf-0801"
   },
@@ -745,7 +749,11 @@
     0
    ],
    "explanation_correct": "A near miss is reported so the system weakness that nearly caused harm is corrected before a patient is hurt.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "Silence loses the chance to fix the process.",
+    "1": "A near miss with no administration is not recorded as an error in the patient's notes.",
+    "2": "Informal discussion does not reach the reporting system."
+   },
    "key_point": "Near miss: report it so the system is fixed.",
    "id": "gulf-0826"
   },

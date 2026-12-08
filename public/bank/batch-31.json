@@ -233,7 +233,11 @@
     "The shift succeeded because the unit was quiet"
    ],
    "explanation_correct": "Matching acuity to competence, escalating early and supporting the novice produced a safe shift, and recording what worked helps the next shift. The unit was not quiet, the new nurse still needs support, and a stable client does not need transfer for its own sake.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "The shift was busy with four admissions and a deteriorating client, so it was not quiet.",
+    "0": "A nurse in her second week still needs support even after one safe shift.",
+    "2": "Transfer is decided on clinical need, and this client stabilised on the unit."
+   },
    "key_point": "Record what worked so the next shift can repeat it.",
    "case_id": "nclex-case-059",
    "cj_step": "evaluate outcomes",

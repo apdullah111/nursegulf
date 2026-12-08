@@ -589,7 +589,11 @@
     1
    ],
    "explanation_correct": "Pain is assessed first because it may signal a change, and the rest is then sequenced by urgency.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "The admission can wait a few minutes for the pain assessment.",
+    "2": "The medicines due can follow the assessment of the patient in pain.",
+    "3": "The admission assessment cannot be delegated to the assistant."
+   },
    "key_point": "Assess pain first, then sequence the rest.",
    "id": "nclex-0371"
   },

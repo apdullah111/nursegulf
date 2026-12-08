@@ -151,7 +151,11 @@
     3
    ],
    "explanation_correct": "A silent chest with a falling respiratory rate means air movement is so poor that wheezing cannot be heard, which is a pre-arrest sign.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "This is deterioration, not recovery.",
+    "1": "A silent chest does not mean the airways have opened.",
+    "2": "A cough suppressant does not address the obstruction."
+   },
    "key_point": "Silent chest in asthma: life-threatening, get help now.",
    "id": "gulf-0833"
   },
@@ -329,7 +333,11 @@
     2
    ],
    "explanation_correct": "Loop diuretics increase potassium loss, and low potassium causes weakness, cramps and dysrhythmias, so the level is checked and reported.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Loop diuretics lower rather than raise the potassium.",
+    "3": "Sodium loss rather than excess is the diuretic effect.",
+    "0": "Calcium is not the electrolyte most affected by loop diuretics."
+   },
    "key_point": "Loop diuretics: watch for low potassium with weakness and dysrhythmia.",
    "id": "gulf-0840"
   },

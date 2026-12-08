@@ -310,7 +310,11 @@
     0
    ],
    "explanation_correct": "Gown, mask, eye protection and gloves last keeps the gloves uncontaminated until the moment of contact.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Gloves put on first are contaminated while the rest is applied.",
+    "2": "A gown over gloves makes the process awkward and contaminates the gloves.",
+    "3": "Eye protection first does not follow the sequence."
+   },
    "key_point": "PPE on: gown, mask, eye protection, gloves.",
    "id": "nclex-0913"
   },
@@ -384,7 +388,11 @@
     2
    ],
    "explanation_correct": "Diuretics increase potassium loss, and low potassium causes weakness, cramps and dysrhythmias.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Diuretics lower rather than raise the potassium.",
+    "1": "High calcium causes constipation and confusion rather than cramps.",
+    "3": "Sodium loss rather than excess is the diuretic effect."
+   },
    "key_point": "Diuretic with weakness and cramps: think low potassium.",
    "id": "nclex-0916"
   },

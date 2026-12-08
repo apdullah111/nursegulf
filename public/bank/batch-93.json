@@ -524,7 +524,11 @@
     "Below the normal range"
    ],
    "explanation_correct": "In SIADH there is excess water retention, which dilutes the serum sodium and lowers it below the normal range.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "A high sodium fits water loss, which is the opposite pattern.",
+    "0": "Sodium falls in SIADH rather than staying normal.",
+    "1": "Untreated SIADH keeps the sodium low rather than rising."
+   },
    "key_point": "SIADH: water retention dilutes sodium, so expect hyponatraemia.",
    "correct_index": 3,
    "correct_indices": [
@@ -572,7 +576,11 @@
     "Implementation"
    ],
    "explanation_correct": "Writing outcomes and choosing interventions is planning, which follows assessment and guides what is then carried out.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Assessment is gathering data, not setting outcomes.",
+    "3": "Implementation is carrying out the plan.",
+    "0": "Evaluation is judging whether the outcomes were met."
+   },
    "key_point": "Outcomes and interventions are written in the planning step.",
    "correct_index": 2,
    "correct_indices": [
@@ -624,7 +632,10 @@
     "The nurse secures the tubing to the thigh"
    ],
    "explanation_correct": "A gloved hand that touches a non-sterile surface, such as a bed rail, and any contact with the sterile field are breaks in technique.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "Keeping the catheter off the sterile drape protects the field rather than breaking it.",
+    "3": "Securing the tubing to the thigh keeps it from pulling and is correct care."
+   },
    "key_point": "Sterile technique breaks: touching non-sterile surfaces and brushing the field.",
    "correct_index": 0,
    "correct_indices": [

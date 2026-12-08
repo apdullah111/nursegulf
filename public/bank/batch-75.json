@@ -333,7 +333,11 @@
     1
    ],
    "explanation_correct": "Resting when the baby rests and accepting help protects her recovery and her mood.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Housework can wait; rest cannot.",
+    "2": "Watching all night leaves her without sleep.",
+    "3": "Sedatives need medical advice, especially when breastfeeding."
+   },
    "key_point": "After birth: sleep when the baby sleeps and accept help.",
    "id": "gulf-1039"
   },
@@ -655,7 +659,11 @@
     "Balanced"
    ],
    "explanation_correct": "Intake of 2,500 mL against output of 900 plus 300 mL, which is 1,200 mL, leaves 1,300 mL retained, so the balance is positive by that amount.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "This figure ignores the drain output, which must be counted as loss.",
+    "1": "A negative balance would mean output exceeded intake, which is not the case here.",
+    "3": "The two sides are not equal, so the balance is not neutral."
+   },
    "key_point": "Balance: intake minus all output, drains included.",
    "correct_index": 0,
    "correct_indices": [

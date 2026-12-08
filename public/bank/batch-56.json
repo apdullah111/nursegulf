@@ -103,7 +103,11 @@
     1
    ],
    "explanation_correct": "An unsafe order is clarified and, if unresolved, escalated through the chain of command before anything is given.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "A signature does not make an unsafe order safe.",
+    "2": "Changing an order without authority is not permitted.",
+    "0": "Passing it to a colleague does not remove the risk."
+   },
    "key_point": "Unsafe order: clarify, then escalate.",
    "id": "nclex-0806"
   },
@@ -593,7 +597,11 @@
     3
    ],
    "explanation_correct": "Deep breathing, coughing and movement re-expand the lungs and clear secretions after anaesthesia.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Bed rest allows secretions to pool.",
+    "1": "Suppressing the cough retains secretions.",
+    "2": "Fluid restriction thickens secretions."
+   },
    "key_point": "After surgery: deep breathe, cough, mobilise.",
    "id": "nclex-0825"
   },

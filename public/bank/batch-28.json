@@ -392,7 +392,11 @@
     "Telling him he must be confident or she cannot go home"
    ],
    "explanation_correct": "Acknowledging the fear, adding supervised practice and bringing the home team in builds competence and a safety net. Threatening the discharge, taking over completely or making false assurances leaves the caregiver unsupported and the client at risk.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "Threatening to cancel the discharge uses fear instead of teaching and does not build skill.",
+    "0": "Taking over the task removes the practice the husband needs to become competent.",
+    "2": "Suctioning can cause harm if done incorrectly, so a false assurance undermines trust."
+   },
    "key_point": "Build caregiver confidence with practice and support.",
    "case_id": "nclex-case-051",
    "cj_step": "take action",
@@ -444,7 +448,11 @@
     "Both clients take NovoRapid 8 units"
    ],
    "explanation_correct": "A glucose of 96 mg/dL in a client who has not eaten, now with extra insulin on board, is the finding that can lead to hypoglycaemia, so it drives the immediate assessment. The shared drug and dose, the similar names and the fatigue explain how the error happened rather than what needs action now.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "The shared drug and dose explain the mix-up but are not the finding that needs action.",
+    "2": "Similar names are a contributing cause and are addressed after the client is safe.",
+    "1": "Fatigue is a system factor and does not change what the client needs in the next minutes."
+   },
    "key_point": "After a wrong-client error, assess the client who received the drug.",
    "case_id": "nclex-case-052",
    "cj_step": "recognize cues",

@@ -180,7 +180,11 @@
    ],
    "correct_index": 2,
    "explanation_correct": "Checking the bladder and hydration while orientating her gently treats the likely cause and keeps her safe, and the team needs to know now.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Waiting allows the cause to continue and the confusion to deepen.",
+    "3": "Isolating her removes the orientation she needs.",
+    "0": "Excluding family removes a source of reassurance."
+   },
    "key_point": "New confusion: check bladder and fluids, orientate, report now.",
    "case_id": "gulf-case-006",
    "cj_step": "take action",
@@ -495,7 +499,11 @@
     0
    ],
    "explanation_correct": "Vitamin C aids absorption, and dark stools are expected; severe constipation is reported so it can be managed.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "Milk reduces iron absorption and should not be taken with the tablet.",
+    "1": "Iron is continued through the pregnancy once started.",
+    "3": "Doubling doses is not advised without the team's agreement."
+   },
    "key_point": "Antenatal iron: vitamin C, expect dark stools, finish the course.",
    "id": "gulf-1163"
   },

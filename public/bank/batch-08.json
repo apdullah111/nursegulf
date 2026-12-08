@@ -1060,7 +1060,11 @@
     1
    ],
    "explanation_correct": "Two identifiers checked against the order and the band confirm the right patient before any intervention.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "A single identifier is not sufficient; two identifiers are needed to confirm the right patient.",
+    "2": "Using the bed number to identify the patient is unsafe because bed numbers change.",
+    "0": "The position of the chart on the desk does not identify the patient."
+   },
    "key_point": "Two identifiers, checked against the order.",
    "id": "gulf-0240"
   },

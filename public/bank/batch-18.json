@@ -1008,7 +1008,11 @@
     3
    ],
    "explanation_correct": "A complete chart records every intake and output source so the balance is meaningful.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Intravenous fluids are only part of the intake on a fluid balance chart.",
+    "2": "Urine output is only part of the output and is not the whole fluid balance chart.",
+    "0": "Oral intake is only part of the intake; intravenous fluids and other sources also count."
+   },
    "key_point": "Fluid chart: every input and output.",
    "id": "gulf-0488"
   },

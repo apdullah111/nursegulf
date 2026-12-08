@@ -129,7 +129,11 @@
     0
    ],
    "explanation_correct": "A late entry with the actual time and a signature keeps the record accurate and honest.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Backdating an entry misrepresents the record.",
+    "3": "Omitting it loses clinical information.",
+    "2": "Another nurse cannot record an observation she did not take."
+   },
    "key_point": "Missed entry: late entry, real time, signed.",
    "id": "nclex-0832"
   },

@@ -47,7 +47,11 @@
     1
    ],
    "explanation_correct": "In COPD the hypoxic drive can be blunted, so the target is a saturation of 88% to 92%, which corrects hypoxia while avoiding carbon dioxide retention.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "A saturation of 98% to 100% risks hypercapnia in a CO2 retainer.",
+    "0": "Withholding oxygen leaves a hypoxic patient untreated.",
+    "2": "A target used only in sleep ignores his current hypoxia."
+   },
    "key_point": "COPD oxygen target: 88% to 92% saturation.",
    "id": "gulf-0592"
   },
@@ -797,7 +801,11 @@
     0
    ],
    "explanation_correct": "A dose that looks unsafe must be clarified before administration, and if the prescriber will not resolve it, the nurse escalates through the chain of command rather than giving it.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Giving a clearly unsafe dose is not excused by a signature.",
+    "3": "Changing a prescription without authority is not permitted.",
+    "2": "Passing the dose to a colleague does not remove the risk."
+   },
    "key_point": "Unsafe order: clarify, then escalate; never just give it.",
    "id": "gulf-0621"
   }
