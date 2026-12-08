@@ -7,6 +7,7 @@ import {
   eligibleLabel, fmtDate, fmtStamp, fundingLabel, levelLabel, loadScholarships, stated, usableIn,
 } from './scholarships';
 import { Empty } from './Empty';
+import { LinkCheck } from './LinkCheck';
 
 /** the collector's three types, each with its own words; an unknown type renders no tag at all */
 const TYPE_LABEL: Record<string, string> = {
@@ -311,6 +312,7 @@ export function Scholarships() {
 
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}${sweepByAgent ? ' · not the daily sweep' : ''}` : 'No timestamp in the file'}</span>
+        <LinkCheck feed="scholarships" one="entry" many="entries" />
         <span>
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians

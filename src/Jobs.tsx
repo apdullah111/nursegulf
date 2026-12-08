@@ -8,6 +8,8 @@ import {
   loadCountryRows,
 } from './jobs';
 import { Empty } from './Empty';
+import { LinkCheck } from './LinkCheck';
+import { cardCheckLabel } from './linkhealth';
 
 const STALE_HOURS = 36;
 
@@ -48,7 +50,7 @@ function reportHref(job: Job): string {
     `title: ${job.title}`,
     `employer: ${job.employer}`,
     `url: ${job.url}`,
-    job.last_checked ? `last checked: ${job.last_checked}` : 'last checked: not recorded',
+    job.last_checked ? `last checked: ${job.last_checked}` : 'last checked: not yet checked',
   ].join('\n');
   return `mailto:nursegulf@mailfence.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -66,7 +68,7 @@ function JobRow({ job }: { job: Job }) {
         <div className="job-tags">
           {job.salary && <span className="tag pay">{fmtSalary(job.salary)}</span>}
           <span className="tag">{job.posted ? `Posted ${fmtDate(job.posted)}` : 'No posted date in the feed'}</span>
-          {job.last_checked && <span className="tag">Checked {checkedAgo(job.last_checked)}</span>}
+          <span className="tag">{cardCheckLabel(job.last_checked, checkedAgo)}</span>
           {job.source && <span className="tag">{job.source}</span>}
           {job.sector && <span className="tag">{job.sector}</span>}
         </div>
@@ -358,6 +360,7 @@ export function Jobs() {
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the feed'}</span>
         <span>{total} open {total === 1 ? 'vacancy' : 'vacancies'} across {withJobs.length} countries with listings</span>
+        <LinkCheck feed="jobs" one="posting" many="postings" />
       </div>
 
       {age !== null && age > STALE_HOURS && (
