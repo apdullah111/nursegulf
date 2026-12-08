@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T13:31:31+00:00",
- "probe_at": "2026-12-08T13:31:31+00:00",
+ "generated_at": "2026-12-08T13:34:42+00:00",
+ "probe_at": "2026-12-08T13:34:42+00:00",
  "policy": {
   "recheck_hours": 5,
   "confirm_sweeps": 2,
@@ -8,7 +8,8 @@
   "changed": "removed at once, restored when the new version survives a sweep"
  },
  "counts": {
-  "ok": 62
+  "ok": 64,
+  "link": 2
  },
  "documents": [
   {
@@ -28,7 +29,7 @@
    "bytes": 505726,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -43,7 +44,8 @@
    "filename": "SCFHS-scope-of-nursing-and-midwifery-practice-in-saudi-arabia.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-doc-725c98",
@@ -62,7 +64,7 @@
    "bytes": 414495,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -77,7 +79,8 @@
    "filename": "SCFHS-classification-fee-schedule-ar.pdf",
    "line": null,
    "title_ar": "التصنيف",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-doc-dd4c03",
@@ -96,7 +99,7 @@
    "bytes": 154747,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -111,7 +114,8 @@
    "filename": "SCFHS-service-guidance-map-ar.pdf",
    "line": null,
    "title_ar": "الخريطة الإرشادية",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-doc-ce2885",
@@ -130,7 +134,7 @@
    "bytes": 320411,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -145,7 +149,8 @@
    "filename": "SCFHS-service-guidance-map-ar-2.pdf",
    "line": null,
    "title_ar": "الخريطة الإرشادية",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-doc-45b8ba",
@@ -164,7 +169,7 @@
    "bytes": 445635,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -179,7 +184,8 @@
    "filename": "SCFHS-classification-registration-procedure-ar.pdf",
    "line": null,
    "title_ar": "الدليل الإجرائي لتقديم طلبات التصنيف والتسجيل",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-doc-f59ff2",
@@ -198,7 +204,7 @@
    "bytes": 1328309,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -213,7 +219,8 @@
    "filename": "SCFHS-classification-registration-rules-ar.pdf",
    "line": null,
    "title_ar": "القواعد التنفيذية للائحة العامة للتصنيف والتسجيل المهني",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-customer-reference-kit-for-scfhs-en-curren-8ab173",
@@ -232,7 +239,7 @@
    "bytes": 365992,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -247,7 +254,8 @@
    "filename": "DataFlow-customer-reference-kit-for-scfhs-en-current-contract.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-frequently-asked-questions-faqs-for-scfhs-bbc16d",
@@ -266,7 +274,7 @@
    "bytes": 158024,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -281,7 +289,8 @@
    "filename": "DataFlow-frequently-asked-questions-faqs-for-scfhs-applications.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-letter-of-authorization-8bcdb2",
@@ -300,7 +309,7 @@
    "bytes": 122131,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -315,7 +324,8 @@
    "filename": "DataFlow-letter-of-authorization.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-international-test-scheduling-form-bf0a2e",
@@ -334,7 +344,7 @@
    "bytes": 399378,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -349,7 +359,8 @@
    "filename": "Prometric-international-test-scheduling-form.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-important-test-day-checklist-ea3dbd",
@@ -368,7 +379,7 @@
    "bytes": 144288,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -383,7 +394,8 @@
    "filename": "Prometric-important-test-day-checklist.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-saudi-commission-for-health-specialties-sc-936acd",
@@ -402,7 +414,7 @@
    "bytes": 139343,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:26+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -417,7 +429,8 @@
    "filename": "Prometric-saudi-commission-for-health-specialties-scfhs-frequently-ask.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-saudi-commission-for-health-specialties-ex-c19159",
@@ -436,7 +449,7 @@
    "bytes": 78885,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -451,7 +464,8 @@
    "filename": "Prometric-saudi-commission-for-health-specialties-exams-minimum-qualif.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-saudi-nursing-licensure-examination-snle-e-68d3f3",
@@ -470,7 +484,7 @@
    "bytes": 320804,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -485,7 +499,8 @@
    "filename": "SCFHS-saudi-nursing-licensure-examination-snle-examination-content.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-saudi-nursing-licensure-examination-snle-e-ada256",
@@ -504,7 +519,7 @@
    "bytes": 282099,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -519,7 +534,8 @@
    "filename": "SCFHS-saudi-nursing-licensure-examination-snle-examination-content-2.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "snle-clinical-or-practical-experience-form-for-c6878c",
@@ -538,7 +554,7 @@
    "bytes": 1501677,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -553,7 +569,8 @@
    "filename": "SCFHS-clinical-or-practical-experience-form-for-the-matching-syste.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-breakdown-of-international-nursing-educati-20b912",
@@ -572,7 +589,7 @@
    "bytes": 333331,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -587,7 +604,8 @@
    "filename": "CA-BRN-breakdown-of-international-nursing-educational-program.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-ca-rn-licensure-qualifications-for-graduat-cdce5b",
@@ -606,7 +624,7 @@
    "bytes": 388574,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -621,7 +639,8 @@
    "filename": "CA-BRN-ca-rn-licensure-qualifications-for-graduates-of-internationa.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-certification-of-exemption-identification-e69739",
@@ -640,7 +659,7 @@
    "bytes": 747335,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -655,7 +674,8 @@
    "filename": "NY-SED-certification-of-exemption-identification-and-reporting-chil.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-continental-testing-services-cts-online-ap-f2f854",
@@ -674,7 +694,7 @@
    "bytes": 194279,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -689,7 +709,8 @@
    "filename": "Illinois-IDFPR-continental-testing-services-cts-online-application-instruct.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-examination-application-fees-and-instructi-e05bb5",
@@ -708,7 +729,7 @@
    "bytes": 1258067,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -723,7 +744,8 @@
    "filename": "CA-BRN-examination-application-fees-and-instructions.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-general-nursing-program-overview-questionn-b762a1",
@@ -742,7 +764,7 @@
    "bytes": 493194,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -757,7 +779,8 @@
    "filename": "CA-BRN-general-nursing-program-overview-questionnaire-and-component.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-instruction-sheet-registered-nurse-examina-9d4e4b",
@@ -776,7 +799,7 @@
    "bytes": 569937,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -791,7 +814,8 @@
    "filename": "Illinois-IDFPR-instruction-sheet-registered-nurse-examination-endorsement-r.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-international-diploma-verification-form-dd6291",
@@ -810,7 +834,7 @@
    "bytes": 88968,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:32+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -825,7 +849,8 @@
    "filename": "CA-BRN-international-diploma-verification-form.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-international-license-verification-form-299d36",
@@ -844,7 +869,7 @@
    "bytes": 88960,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -859,7 +884,8 @@
    "filename": "CA-BRN-international-license-verification-form.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-licensure-information-for-applicants-educa-e1bdf8",
@@ -878,7 +904,7 @@
    "bytes": 195353,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -893,7 +919,8 @@
    "filename": "Florida-BON-licensure-information-for-applicants-educated-outside-the-us.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nurse-form-2-certification-of-professional-929792",
@@ -912,7 +939,7 @@
    "bytes": 760924,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -927,7 +954,8 @@
    "filename": "NY-SED-nurse-form-2-certification-of-professional-education.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nurse-form-2f-certification-of-foreign-edu-df9678",
@@ -946,7 +974,7 @@
    "bytes": 674713,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -961,7 +989,8 @@
    "filename": "NY-SED-nurse-form-2f-certification-of-foreign-education.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nurse-form-3-verification-of-other-profess-6b596b",
@@ -980,7 +1009,7 @@
    "bytes": 757860,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -995,7 +1024,8 @@
    "filename": "NY-SED-nurse-form-3-verification-of-other-professional-licensure-ce.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nurse-form-3f-verification-of-foreign-prof-1ca6b4",
@@ -1014,7 +1044,7 @@
    "bytes": 681328,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1029,7 +1059,8 @@
    "filename": "NY-SED-nurse-form-3f-verification-of-foreign-professional-licensure.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nurse-form-5cs-certification-of-supervisio-719498",
@@ -1048,7 +1079,7 @@
    "bytes": 730744,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1063,7 +1094,8 @@
    "filename": "NY-SED-nurse-form-5cs-certification-of-supervision-for-limited-perm.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nursing-examination-application-f586c6",
@@ -1082,7 +1114,7 @@
    "bytes": 3755083,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1097,7 +1129,8 @@
    "filename": "Florida-BON-nursing-examination-application.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-online-rn-initial-exam-application-instruc-c724a2",
@@ -1116,7 +1149,7 @@
    "bytes": 1328728,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1131,7 +1164,8 @@
    "filename": "CA-BRN-online-rn-initial-exam-application-instructions.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-rn-applicant-checklist-b90674",
@@ -1150,7 +1184,7 @@
    "bytes": 109601,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1165,7 +1199,8 @@
    "filename": "NY-SED-rn-applicant-checklist.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-rn-exam-sample-app-be38fb",
@@ -1184,7 +1219,7 @@
    "bytes": 1515613,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1199,7 +1234,8 @@
    "filename": "Ohio-BON-rn-exam-sample-app.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-social-security-number-affidavit-9c1c2a",
@@ -1218,7 +1254,7 @@
    "bytes": 183718,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:39+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1233,7 +1269,8 @@
    "filename": "Illinois-IDFPR-social-security-number-affidavit.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-2026-nclex-examination-candidate-bulletin-ee50f3",
@@ -1252,7 +1289,7 @@
    "bytes": 5405033,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1268,6 +1305,7 @@
    "line": null,
    "title_ar": null,
    "unverified_since": null,
+   "section": "forms",
    "also_at": [
     "https://ncsbn.org/public-files/NCLEX_Examination_Candidate_Bulletin_April_2026.pdf"
    ]
@@ -1289,7 +1327,7 @@
    "bytes": 1248303,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1304,7 +1342,8 @@
    "filename": "NCSBN-2026-nclex-rn-test-plan.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-international-pearson-professional-center-d81b92",
@@ -1323,7 +1362,7 @@
    "bytes": 144679,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1338,7 +1377,8 @@
    "filename": "NCSBN-international-pearson-professional-center-sites-and-addresse.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-international-pearson-professional-center-e8a92a",
@@ -1357,7 +1397,7 @@
    "bytes": 141849,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": true,
@@ -1372,7 +1412,8 @@
    "filename": "NCSBN-international-pearson-professional-center-sites-and-addresse-2.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-international-pearson-professional-center-0ae26d",
@@ -1391,7 +1432,7 @@
    "bytes": 140695,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": true,
@@ -1406,7 +1447,8 @@
    "filename": "NCSBN-international-pearson-professional-center-sites-and-addresse-3.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-international-pearson-professional-center-3f3f8c",
@@ -1425,7 +1467,7 @@
    "bytes": 141575,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": true,
@@ -1440,7 +1482,8 @@
    "filename": "NCSBN-international-pearson-professional-center-sites-and-addresse-4.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-nclex-rn-test-plan-19456c",
@@ -1459,7 +1502,7 @@
    "bytes": 577080,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": true,
@@ -1474,7 +1517,8 @@
    "filename": "NCSBN-nclex-rn-test-plan.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-national-council-licensure-exam-nclex-educ-9eb737",
@@ -1493,7 +1537,7 @@
    "bytes": 2083897,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1508,7 +1552,8 @@
    "filename": "NCSBN-national-council-licensure-exam-nclex-education-codes.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-the-pathway-to-practice-585579",
@@ -1527,7 +1572,7 @@
    "bytes": 284771,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1542,7 +1587,8 @@
    "filename": "NCSBN-the-pathway-to-practice.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "nclex-application-for-permanent-employment-certi-cc6068",
@@ -1561,7 +1607,7 @@
    "bytes": 563395,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1576,7 +1622,8 @@
    "filename": "US-DOL-application-for-permanent-employment-certification-form-eta.pdf",
    "line": null,
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "sa-scfhs-trainee-leave",
@@ -1595,7 +1642,7 @@
    "bytes": 498492,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:29:46+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1610,7 +1657,8 @@
    "filename": "SCFHS-trainee-leave-application-form.pdf",
    "line": "A break in training, requested by the trainee and signed by the training supervisor.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "sa-scfhs-defer-withdraw",
@@ -1629,7 +1677,7 @@
    "bytes": 235464,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1644,7 +1692,8 @@
    "filename": "SCFHS-defer-interrupt-withdraw-form.pdf",
    "line": "Asks SCFHS to defer, interrupt or end a training place.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "sa-scfhs-classification-change",
@@ -1663,7 +1712,7 @@
    "bytes": 312129,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1678,7 +1727,8 @@
    "filename": "SCFHS-classification-change-form.pdf",
    "line": "Moves a practitioner from one nursing classification to another, for example technician to specialist.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "sa-scfhs-exam-arrangements",
@@ -1697,7 +1747,7 @@
    "bytes": 158903,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1712,7 +1762,8 @@
    "filename": "SCFHS-exam-special-arrangements-form.pdf",
    "line": "Requests extra time, a separate room or another adjustment for an exam.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "sa-scfhs-training-centre-transfer",
@@ -1731,7 +1782,7 @@
    "bytes": 1315096,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1746,7 +1797,8 @@
    "filename": "SCFHS-training-centre-transfer-form.pdf",
    "line": "A transfer from one training centre or training group to another.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "eg-nosi-form-1",
@@ -1765,7 +1817,7 @@
    "bytes": 755518,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1780,7 +1832,8 @@
    "filename": "NOSI-form-1-insure-one-person.pdf",
    "line": "The employer enrols one employee in social insurance.",
    "title_ar": "نموذج رقم 1 - طلب اشتراك مؤمن عليه",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "eg-nosi-form-2",
@@ -1799,7 +1852,7 @@
    "bytes": 343378,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1814,7 +1867,8 @@
    "filename": "NOSI-form-2-establishment-subscription.pdf",
    "line": "A workplace opens an insurance file, or corrects the names and wages on it.",
    "title_ar": "نموذج رقم 2 - طلب اشتراك منشأة أو إخطار تعديل بيانات المؤمن عليهم وأجورهم",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "eg-nosi-form-6",
@@ -1833,7 +1887,7 @@
    "bytes": 555428,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1848,7 +1902,8 @@
    "filename": "NOSI-form-6-end-of-insurance.pdf",
    "line": "Filed when an employee leaves, so the insurance record closes.",
    "title_ar": "نموذج 6 - إخطار بإنتهاء مؤمن عليه",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "eg-nosi-form-44-leave",
@@ -1867,7 +1922,7 @@
    "bytes": 92705,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:30:20+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1882,7 +1937,8 @@
    "filename": "NOSI-form-44-buy-back-leave.pdf",
    "line": "Pays to count an unpaid leave period towards the pension.",
    "title_ar": "نموذج رقم 44 - شراء مدة إجازة",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "eg-nosi-abroad-income",
@@ -1901,7 +1957,7 @@
    "bytes": 68069,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1916,7 +1972,8 @@
    "filename": "NOSI-change-contribution-band-working-abroad.pdf",
    "line": "Keeps a nurse working in the Gulf contributing to the Egyptian pension at the right band.",
    "title_ar": "طلب تعديل فئة دخل الاشتراك لمصري يعمل فى الخارج",
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "us-irs-w4",
@@ -1935,7 +1992,7 @@
    "bytes": 208845,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1950,7 +2007,8 @@
    "filename": "IRS-form-W-4-2026.pdf",
    "line": "The form every new employee hands to payroll on the first day.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "ae-dha-licensing-manual",
@@ -1969,7 +2027,7 @@
    "bytes": 1089148,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -1984,7 +2042,8 @@
    "filename": "DHA-manual-for-licensing-healthcare-professionals-v1.4.pdf",
    "line": "The rulebook Dubai licenses nurses under: qualification, experience and the documents required.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "ae-dha-sheryan-guide",
@@ -2003,7 +2062,7 @@
    "bytes": 2280784,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:20+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -2018,7 +2077,8 @@
    "filename": "DHA-Sheryan-professional-registration-guide.pdf",
    "line": "What each Sheryan screen asks for when you register and activate a Dubai licence.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "ae-mohap-pqr",
@@ -2037,7 +2097,7 @@
    "bytes": 1709108,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:28+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -2052,7 +2112,8 @@
    "filename": "MOHAP-unified-professional-qualification-requirements-v2.pdf",
    "line": "The degree and experience each nursing title needs before MOHAP will license it.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "ae-mohap-nursing-renewal",
@@ -2071,7 +2132,7 @@
    "bytes": 356178,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:28+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -2086,7 +2147,8 @@
    "filename": "MOHAP-renewal-of-nursing-licences.pdf",
    "line": "The renewal route for registered nurses, assistant nurses and technicians, including instant renewal.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
   },
   {
    "id": "us-ien-resource-manual-fffcb0",
@@ -2105,7 +2167,7 @@
    "bytes": 1269778,
    "content_type": "application/pdf",
    "first_seen": "2026-12-08T13:30:28+00:00",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "previous_sha256": null,
    "status": "ok",
    "superseded": false,
@@ -2120,7 +2182,148 @@
    "filename": "NCSBN-ien-resource-manual.pdf",
    "line": "The NCSBN guide for nurses educated outside the US: the licence path, credentials evaluation and English requirements.",
    "title_ar": null,
-   "unverified_since": null
+   "unverified_since": null,
+   "section": "forms"
+  },
+  {
+   "id": "eg-zu-nursing-graduate-guide",
+   "pathway": "nclex",
+   "step": 1,
+   "step_title": "",
+   "group": null,
+   "group_idx": null,
+   "group_source": null,
+   "title": "Faculty of Nursing graduate guide 2017",
+   "title_page": null,
+   "format": "pdf-read",
+   "url": "http://www.fadmin.zu.edu.eg/UpFiles/Articles/1790_85_154_AR_20171224192333_480.pdf",
+   "publishing_page": "published by the Faculty of Nursing, Zagazig University, on its own faculty site",
+   "sha256": "2d7adc66c85be3d4180d7afd8146b85f04a9b568e78a826f33da1b37f8a6cd99",
+   "bytes": 801934,
+   "content_type": "application/pdf",
+   "first_seen": "2026-12-08T13:34:08+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
+   "previous_sha256": null,
+   "status": "ok",
+   "superseded": false,
+   "edition": null,
+   "tls": null,
+   "download": "files/2d7adc66c85be3d4.pdf",
+   "note": "",
+   "country": "Egypt",
+   "purpose": "academic",
+   "authority": "Zagazig University, Faculty of Nursing",
+   "version": "2017",
+   "filename": "Zagazig-nursing-graduate-guide-2017.pdf",
+   "line": "The faculty own graduate guide: the departments, the clinical training and the papers a graduate collects.",
+   "title_ar": null,
+   "unverified_since": null,
+   "section": "guides"
+  },
+  {
+   "id": "in-delhi-metro-step-free-access",
+   "pathway": "nclex",
+   "step": 6,
+   "step_title": "",
+   "group": null,
+   "group_idx": null,
+   "group_source": null,
+   "title": "Delhi Metro step-free access: lifts and gates station by station",
+   "title_page": null,
+   "format": "pdf-read",
+   "url": "https://delhimetrorail.com/otherdocuments/Divyangjan%20Website-6-03-21.pdf",
+   "publishing_page": "published by Delhi Metro Rail Corporation for accessible travel",
+   "sha256": "60aca5e560f3eede66cd573ca7ba264808fdd1386669592a531abf66d940f7ba",
+   "bytes": 296526,
+   "content_type": "application/pdf",
+   "first_seen": "2026-12-08T13:34:08+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
+   "previous_sha256": null,
+   "status": "ok",
+   "superseded": false,
+   "edition": null,
+   "tls": null,
+   "download": "files/60aca5e560f3eede.pdf",
+   "note": "",
+   "country": "India",
+   "purpose": "travel",
+   "authority": "Delhi Metro Rail Corporation",
+   "version": "6 March 2021",
+   "filename": "Delhi-Metro-step-free-access-2021.pdf",
+   "line": "Station by station, the gate or lift that gives step-free access, for a wheelchair or a bad leg on exam day.",
+   "title_ar": null,
+   "unverified_since": null,
+   "section": "guides"
+  },
+  {
+   "id": "us-tx-bon-cbc-fp",
+   "pathway": "nclex",
+   "step": 1,
+   "step_title": "",
+   "group": null,
+   "group_idx": null,
+   "group_source": null,
+   "title": "Criminal background check and fingerprint form (no SSN)",
+   "title_page": null,
+   "format": "link",
+   "url": "https://www.bon.texas.gov/pdfs/forms_pdfs/applications_pdfs/CBCFPNOSSN.pdf",
+   "publishing_page": "published by the Texas Board of Nursing in its application forms list",
+   "sha256": null,
+   "bytes": null,
+   "content_type": null,
+   "first_seen": "2026-12-08",
+   "last_verified": "2026-12-08",
+   "previous_sha256": null,
+   "status": "link",
+   "superseded": false,
+   "edition": null,
+   "tls": null,
+   "download": null,
+   "note": "",
+   "country": "United States",
+   "purpose": "licensure",
+   "authority": "Texas Board of Nursing",
+   "version": "Not read: the publisher refuses automated checks",
+   "filename": null,
+   "line": "The Texas Board form for the background check and fingerprints when the applicant has no US social security number.",
+   "title_ar": null,
+   "unverified_since": null,
+   "section": "forms"
+  },
+  {
+   "id": "us-uscis-g-1055",
+   "pathway": "nclex",
+   "step": 1,
+   "step_title": "",
+   "group": null,
+   "group_idx": null,
+   "group_source": null,
+   "title": "USCIS fee schedule (Form G-1055)",
+   "title_page": null,
+   "format": "link",
+   "url": "https://www.uscis.gov/sites/default/files/document/forms/g-1055.pdf",
+   "publishing_page": "published on uscis.gov as the fee schedule for every form it lists",
+   "sha256": null,
+   "bytes": null,
+   "content_type": null,
+   "first_seen": "2026-12-08",
+   "last_verified": "2026-12-08",
+   "previous_sha256": null,
+   "status": "link",
+   "superseded": false,
+   "edition": null,
+   "tls": null,
+   "download": null,
+   "note": "",
+   "country": "United States",
+   "purpose": "immigration",
+   "authority": "US Citizenship and Immigration Services",
+   "version": "Not read: the publisher refuses automated checks",
+   "filename": null,
+   "line": "Every USCIS form and its fee, the table the visa steps are priced against.",
+   "title_ar": null,
+   "unverified_since": null,
+   "section": "forms"
   }
  ],
  "pages": [
@@ -3465,7 +3668,7 @@
    "summary": "Penalty ladder: written warning, cancellation of the result, suspension from six months to three years, permanent disqualification.",
    "url": "https://scfhs.org.sa/en/Mumares/SPLE/DATES",
    "source": "SCFHS",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": "08/12/2026",
    "state": "ok"
   },
@@ -3478,7 +3681,7 @@
    "summary": "Agencies producing fake reports: permanent block on practice, legal action, no good-standing certificates, no report transfers.",
    "url": "https://dataflowgroup.com/fake-dataflow-reports/",
    "source": "DataFlow Group",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3491,7 +3694,7 @@
    "summary": "Warning about websites and typing centres pretending to represent the DataFlow Group or a regulator. All applications to DataFlow for every regulator are online.",
    "url": "https://dataflowgroup.com/news/public-service-announcement-for-all-applicants-to-the-dataflow-group/",
    "source": "DataFlow Group",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3504,7 +3707,7 @@
    "summary": "Every genuine DataFlow report carries a Qryptal QR code that employers and regulators scan to confirm it is authentic.",
    "url": "https://dataflowgroup.com/check-a-report/",
    "source": "DataFlow Group",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3517,7 +3720,7 @@
    "summary": "Ethics breaches can lead to professional assessment, suspension, or revocation of active membership.",
    "url": "https://scfhs.org.sa/en/news/%E2%80%9Cscfhs%E2%80%9D-breaches-professional-ethics-subject-healthcare-practitioners-regulatory-measures",
    "source": "SCFHS",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": "08/12/2026",
    "state": "ok"
   },
@@ -3530,7 +3733,7 @@
    "summary": "Stated as rules rather than warnings: classification cannot be executed on the academic record alone, and the DataFlow final report must be attached rather than promised later.",
    "url": "https://scfhs.org.sa/en/mumaris-faq",
    "source": "SCFHS",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": "08/12/2026",
    "state": "ok"
   },
@@ -3569,7 +3772,7 @@
    "summary": "The registration page carries a maintenance notice for 12-13 December 2026. Expect scheduling and registration to be unavailable in that window.",
    "url": "https://www.nclex.com/registration.page",
    "source": "NCLEX / Pearson VUE",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3595,7 +3798,7 @@
    "summary": "TruMerit notice of the ELP exams and score requirements set by HRSA, and which of them it accepts.",
    "url": "https://www.trumerit.org/updated-english-language-proficiency-elp-exams-and-score-requirements-by-the-health-resources-and-services-administration-hrsa/",
    "source": "TruMerit",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3634,7 +3837,7 @@
    "summary": "The Virginia Board of Nursing states it is not currently accepting requests for approval to provide English language proficiency examinations or international nursing education credential evaluations.",
    "url": "https://www.dhp.virginia.gov/Boards/Nursing/ApplicantResources/InternationalApplicants/",
    "source": "Virginia Board of Nursing",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3647,7 +3850,7 @@
    "summary": "Under House Bill 975 (2024) the application cannot be approved until electronic fingerprinting is completed.",
    "url": "https://floridasnursing.gov/nurse-rn-lpn/",
    "source": "Florida Board of Nursing",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3660,7 +3863,7 @@
    "summary": "CGFNS statement on fraud in nurse credentialing and what it does about it.",
    "url": "https://www.trumerit.org/cgfns-international-reaffirms-its-commitment-to-combatting-fraud-in-nurse-credentialing/",
    "source": "TruMerit / CGFNS",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3673,7 +3876,7 @@
    "summary": "How CGFNS detects and prevents fraudulent credentials.",
    "url": "https://www.cgfns.org/credentials-fraud-detection-and-prevention/",
    "source": "CGFNS",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   },
@@ -3699,7 +3902,7 @@
    "summary": "Hard copy in person, Sunday to Thursday 09:30-12:30, cash in Egyptian pounds, no courier. Relevant if you sit the NCLEX at an Indian centre.",
    "url": "https://www.eoicairo.gov.in/page/general-instructions/",
    "source": "Embassy of India, Cairo",
-   "last_verified": "2026-12-08T13:31:31+00:00",
+   "last_verified": "2026-12-08T13:34:42+00:00",
    "publisher_updated": null,
    "state": "ok"
   }

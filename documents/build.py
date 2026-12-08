@@ -437,6 +437,9 @@ def stage_emit():
                            before=before, after=after))
 
     for d in cat['documents']:
+        # a link-only row has no bytes on this site by design; it is appended after this loop
+        if d.get('link_only'):
+            continue
         u = d['url']
         s = st['documents'].setdefault(u, {})
         r = probe.get('documents', {}).get(u) or {}
@@ -552,6 +555,26 @@ def stage_emit():
             authority=d.get('authority'), version=d.get('version'),
             filename=d.get('filename'), line=d.get('line'), title_ar=d.get('title_ar'),
             unverified_since=(s.get('blocked_at') if s.get('fail_count', 0) >= UNVERIFIED_AFTER else None),
+            section=d.get('section') or 'forms',
+        ))
+
+    # Link-only rows: a document the publisher will not let a script read. There is no copy here,
+    # so there is no size, no hash and no verification claim; the row says where the file opens and
+    # the card carries that instead of a download that would fail. These are not counted as verified.
+    for d in cat['documents']:
+        if not d.get('link_only'):
+            continue
+        entries.append(dict(
+            id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
+            group=d.get('group'), group_idx=d.get('group_idx'), group_source=d.get('group_source'),
+            title=d['title'], title_page=d.get('title_page'), format='link', url=d['url'],
+            publishing_page=d.get('publishing_page'), sha256=None, bytes=None, content_type=None,
+            first_seen=today(), last_verified=today(), previous_sha256=None, status='link',
+            superseded=bool(d.get('superseded')), edition=d.get('edition'), tls=None,
+            download=None, note=d.get('note') or '', country=d.get('country'),
+            purpose=d.get('purpose'), authority=d.get('authority'), version=d.get('version'),
+            filename=None, line=d.get('line'), title_ar=d.get('title_ar'), unverified_since=None,
+            section=d.get('section') or 'forms',
         ))
 
     # notices: verify the page they sit on where the host lets us
@@ -605,7 +628,7 @@ def stage_emit():
     # the headline numbers must account for every document. A status with no term in the line would
     # silently drop a document from the arithmetic, and a dropped document reads exactly like a fine one.
     accounted = sum(counts.get(k, 0) for k in
-                    ('ok', 'unverified', 'changed', 'missing', 'retired', 'pending'))
+                    ('ok', 'unverified', 'changed', 'missing', 'retired', 'pending', 'link'))
     if accounted != len(entries):
         raise SystemExit(f'counts do not add up: {accounted} rows against {len(entries)} documents '
                          f'({counts})')
