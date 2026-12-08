@@ -351,8 +351,12 @@ Routes that answer:
 - Vivantes (karriere.vivantes.de/jobs/page/N/): 44 listing pages read in three threads. 134 rows.
 - Uniklinik Koeln (jobs-uk-koeln.onlyfy.jobs): the onlyfy ATS, `?page=N`. 50 rows.
 
-207 rows after dropping Ausbildung, Praktikum and Bundesfreiwilligendienst at merge time (DE_NOT_JOB): a
-training place is not a nursing vacancy, and one shipped row of it would mislead every reader who tapped it.
+201 rows after dropping Ausbildung, Praktikum, Bundesfreiwilligendienst and Auszubildende at merge time
+(DE_NOT_JOB): a training place is not a nursing vacancy, and one shipped row of it would mislead every
+reader who tapped it. The filter first read only "ausbildung" and six Koeln adverts titled "Auszubildende
+als Pflegefachfrau/Pflegefachassistent" walked through it - the two words differ by three letters and the
+rows shipped for a day (207 -> 201 on 2026-12-08, found by sampling three links, not by a check). Any future
+exclusion list should be read against real titles, not against the word you expect to see.
 
 Doors we could not open, and what each looked like:
 - Bundesagentur Jobsuche API: 403.
