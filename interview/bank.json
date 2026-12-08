@@ -6396,6 +6396,661 @@
       "finding": "Facts from the ministry page.",
       "notes": [],
       "rank": 8
+    },
+    {
+      "kind": "general",
+      "name": "Licensing by country",
+      "city": "",
+      "rank": 0,
+      "logo": null,
+      "listed": null,
+      "note": null,
+      "hiring": null,
+      "notes": [],
+      "country": "",
+      "id": "licensing",
+      "items": [],
+      "reported": [
+        {
+          "title": "Saudi Arabia",
+          "questions": [
+            {
+              "text": "What is the role of the Saudi Commission for Health Specialties (SCFHS)?",
+              "answer": "It regulates the health professions in Saudi Arabia: it classifies practitioners and registers them, sets the requirements for each specialty, runs the licensure examinations, and oversees professional development and training accreditation. Classification and registration are its two core services, and no one practises in the Kingdom without them.",
+              "classification": "document",
+              "source": {
+                "label": "Saudi Commission for Health Specialties, Practitioner and Professional Classification and Registration Requirements; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://scfhs.org.sa/en/practitioner"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور الهيئة السعودية للتخصصات الصحية؟"
+            },
+            {
+              "text": "What is the difference between professional classification and professional registration?",
+              "answer": "Classification is the first step: the Commission studies and authenticates your qualifications and experience, evaluates you professionally and grants you a professional degree, and it can be applied for from outside the Kingdom. Registration comes after it, records your details in the Commission's database so you can practise, requires lawful residence in Saudi Arabia, and is valid for two years before it needs renewing.",
+              "classification": "document",
+              "source": {
+                "label": "Saudi Commission for Health Specialties, Mumaris FAQ, what is the difference between registration, classification, qualification study and certificate recognition; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://scfhs.org.sa/en/mumaris-faq"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين التصنيف المهني والتسجيل المهني؟"
+            },
+            {
+              "text": "What is the DataFlow verification process?",
+              "answer": "It is primary source verification by a third party: you submit your qualifications, experience letters and licences, and DataFlow sends them to the institution that issued them to confirm they are genuine, then issues a verification report that the regulator or employer accepts. In the Gulf it is the route used for healthcare licensing in the UAE, Qatar, Bahrain, Oman and Saudi Arabia, and it is done before classification, so a delay there delays everything after it.",
+              "classification": "document",
+              "source": {
+                "label": "DataFlow Group, primary source verification, home page and healthcare licensing in the Gulf; read 9 Dec 2026 (company site, no reuse terms stated)",
+                "url": "https://dataflowgroup.com/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي عملية التحقق من المصدر الأساسي عبر DataFlow؟"
+            },
+            {
+              "text": "What is the Saudi Prometric examination?",
+              "answer": "For nursing it is the Saudi Nursing Licensure Examination, the SNLE, delivered by computer through Prometric test centres. It is in two parts of 100 questions with 120 minutes for each part, a 30-minute break between them, four options per question and up to 10% pilot questions that do not count, and you sit it only after classification gives you an eligibility number.",
+              "classification": "document",
+              "source": {
+                "label": "Saudi Commission for Health Specialties, Saudi Nursing Licensure Examination (SNLE) Applicant Guide 2024, exam structure; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://scfhs.org.sa/sites/default/files/2024-10/SNLE%20Applicant%20Guide%202024.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو اختبار بروميتريك السعودي؟"
+            },
+            {
+              "text": "What documents are required for nursing registration?",
+              "answer": "The qualification itself with its verification, the Ministry of Education equalisation for a health qualification obtained outside the Kingdom, an official description of the training or the subjects passed that shows the clinical training, your professional registration certificate with its verification letter, experience letters, an employment letter issued within three months of applying that names your specialty and start date, and a medical report if you are over 65. Prepare the clinical training description early, because it is the document candidates most often have to request from their school.",
+              "classification": "document",
+              "source": {
+                "label": "Saudi Commission for Health Specialties, Professional classification requirements, documents submitted for classification; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://scfhs.org.sa/en/professional-classification-requirements"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما المستندات المطلوبة لتسجيل التمريض؟"
+            },
+            {
+              "text": "What do you know about the Saudi healthcare system?",
+              "answer": "It is a national system in which the Ministry of Health is the responsible ministry, and care is delivered by many entities and institutions that are meant to complement each other rather than by the ministry alone. The direction since Vision 2030 is the modern healthcare model, which shifts the balance from purely curative work towards prevention and health promotion, puts the individual rather than the facility at the centre, and relies on digital and virtual tools and a stronger primary care level. It is organised into twenty health clusters and runs on six integrated care systems with forty-two initiatives, so a nurse working in Saudi Arabia is usually employed inside one of those clusters rather than in a single stand-alone hospital.",
+              "classification": "document",
+              "source": {
+                "label": "Ministry of Health, Saudi Arabia, Healthcare System page, with the Definition of the Modern Healthcare Model page for the 20 health clusters, the six care systems and the 42 initiatives; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.moh.gov.sa/en/Ministry/About/Healthcare-System/Pages/default.aspx"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ماذا تعرف عن النظام الصحي في المملكة العربية السعودية؟"
+            }
+          ]
+        },
+        {
+          "title": "Qatar",
+          "questions": [
+            {
+              "text": "What is the role of the Department of Healthcare Professions (DHP)?",
+              "answer": "It is the body inside Qatar's Ministry of Public Health that registers and licenses healthcare practitioners, evaluates foreign qualifications, sets the scope of practice for each title, runs the qualifying examinations, and handles fitness to practice. A nurse cannot work in Qatar on a foreign licence; the DHP has to evaluate and license you first.",
+              "classification": "document",
+              "source": {
+                "label": "Department of Healthcare Professions, Ministry of Public Health, Qatar, Guidelines for Nurses, registration and evaluation requirements and Table 1 eligibility; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور إدارة المهن الصحية في قطر؟"
+            },
+            {
+              "text": "What is the licensing process for international nurses in Qatar?",
+              "answer": "You apply for evaluation through the DHP's online system with your passport, QID or national ID, photograph, CV, certificates with transcripts, experience letters and your primary source verification report. The employer representative reviews and submits it, the registration section checks the verification result, and if it is positive you are approved for the qualifying examination and then licensed, with a certificate of good standing required at the licensing stage. A preliminary evaluation is valid for six months, so time the exam against it.",
+              "classification": "document",
+              "source": {
+                "label": "Department of Healthcare Professions, Ministry of Public Health, Qatar, Guidelines for Nurses, registration and evaluation requirements and Table 1 eligibility; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي عملية الترخيص للممرضين الدوليين في قطر؟"
+            },
+            {
+              "text": "What is primary source verification?",
+              "answer": "It is the check that your certificates and experience letters are genuine, done by contacting the institution that issued them, usually through a verification company such as DataFlow. In Qatar the verification report replaces attestation by the authorities, so the certificates do not need attesting separately, and the report is reviewed during evaluation; misleading information in it is treated as a disciplinary matter.",
+              "classification": "document",
+              "source": {
+                "label": "Department of Healthcare Professions, Ministry of Public Health, Qatar, Guidelines for Nurses, registration and evaluation requirements and Table 1 eligibility; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو التحقق من المصدر الأساسي؟"
+            },
+            {
+              "text": "What are the professional requirements for nursing practice in Qatar?",
+              "answer": "For a registered general nurse the DHP asks for a four-year bachelor's degree in nursing, or a three-year diploma after twelve years of schooling, or an associate degree provided you are licensed as a registered general nurse in your country of origin or graduation. On top of the qualification it requires two years of clinical experience after registration and licensing for bachelor and diploma holders, three years for associate degree holders, and passing the Prometric qualifying examination.",
+              "classification": "document",
+              "source": {
+                "label": "Department of Healthcare Professions, Ministry of Public Health, Qatar, Guidelines for Nurses, registration and evaluation requirements and Table 1 eligibility; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي المتطلبات المهنية لممارسة التمريض في قطر؟"
+            }
+          ]
+        },
+        {
+          "title": "United Arab Emirates",
+          "questions": [
+            {
+              "text": "What is the difference between DHA, DOH, and MOHAP?",
+              "answer": "MOHAP is the federal ministry: it runs the federal health system, sets national policy and provides regulatory and oversight services for the sector as a whole. Below it, each emirate has an authority that shapes the regulatory framework for its own health system, inspects against it and enforces standards: the Department of Health in Abu Dhabi, the Dubai Health Authority in Dubai, and the Sharjah Health Authority in Sharjah. Which of them licenses and regulates a nurse therefore depends on the emirate where they work, not on the federal ministry.",
+              "classification": "document",
+              "source": {
+                "label": "UAE Government official portal, Health regulatory authorities, updated 10 November 2026; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://u.ae/en/information-and-services/health-and-fitness/Policy-and-governance/health-authorities"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين هيئة الصحة بدبي ودائرة الصحة – أبوظبي ووزارة الصحة ووقاية المجتمع؟"
+            },
+            {
+              "text": "What is the UAE healthcare professional licensing process?",
+              "answer": "It runs in three steps on the Sheryan portal: a free self-assessment against the qualification requirements for your title, then Get Registered, which needs a positive primary source verification result from Dataflow and, where the title requires it, the Prometric computer-based test, the two of which can run in parallel. DHA reviews eligibility and issues a registration certificate, an oral assessment follows for the specialties that need one, and the licence itself is activated by the hiring facility through its own Sheryan account, with your consent, once you hold a valid labour card and malpractice cover. Registration is valid for one year and you cannot practise until it has been activated into a licence.",
+              "classification": "document",
+              "source": {
+                "label": "Dubai Health Authority, Manual for Licensing Healthcare Professionals, code DHA/HRS/HLD/MA-2 version 1.3, issued 18 July 2025, sections 5.6, 10.11, 10.12, 11.1-11.4 and Chapter Six prerequisites; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.dha.gov.ae/uploads/082025/Manual%20For%20Licensing%20Healthcare%20Professionals-Final%20(1)2025859775.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي إجراءات ترخيص المهنيين الصحيين في دولة الإمارات؟"
+            },
+            {
+              "text": "What is the role of DataFlow?",
+              "answer": "DataFlow is the verification company DHA delegates primary source verification to, so it confirms your qualification, experience letters, licences and good standing certificate directly with the bodies that issued them instead of accepting copies. Its report comes back positive, unable to verify or as a discrepancy, and a registration application will not be processed until the result is positive; an unable-to-verify finding can be appealed twice and a discrepancy once. A new report takes about fifteen working days from payment, the report itself has no expiry, and reports already issued under another UAE authority can be transferred to DHA for a fee.",
+              "classification": "document",
+              "source": {
+                "label": "Dubai Health Authority, Sheryan frequently asked questions, Primary Source Verification section, which names Dataflow as the verification company and gives its timeframes and report validity, with the outcome and appeal rules from Dubai Health Authority, Manual for Licensing Healthcare Professionals, code DHA/HRS/HLD/MA-2 version 1.3, issued 18 July 2025 section 6.1-6.3; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://services.dha.gov.ae/sheryan/wps/portal/home/faq"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": "Same subject as Q183 (DataFlow verification process, Saudi group) and Q189 (primary source verification, Qatar group); kept as its own item because the stem asks what DataFlow is for, and it is answered on the DHA page rather than a Saudi or Qatari one.",
+              "arabic": "ما هو دور DataFlow؟"
+            },
+            {
+              "text": "What is the difference between eligibility and an active professional license?",
+              "answer": "Registration, which is what the eligibility letter records, means DHA has accepted that you meet the requirements for your title and has entered you in the Dubai Medical Registry; it is valid for one year and lets a facility hire you, but it does not let you practise. The licence is that registration activated through a facility's Sheryan account, and activation can run for one, two or three years with continuing education and malpractice insurance obligations attached. If the registration is never activated within its year it lapses, and a fresh application is needed to come back.",
+              "classification": "document",
+              "source": {
+                "label": "Dubai Health Authority, Manual for Licensing Healthcare Professionals, code DHA/HRS/HLD/MA-2 version 1.3, issued 18 July 2025, sections 5.2, 10.12, 11.1-11.4 and 12.2; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.dha.gov.ae/uploads/082025/Manual%20For%20Licensing%20Healthcare%20Professionals-Final%20(1)2025859775.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين الأهلية والترخيص المهني الفعّال؟"
+            }
+          ]
+        },
+        {
+          "title": "Oman",
+          "questions": [
+            {
+              "text": "What are the professional registration requirements for nurses in Oman?",
+              "answer": "A private health establishment applies for you through the Ministry of Health portal, and the file has to include a DataFlow report, the Pearson VUE test, your higher secondary certificate, the nursing mark sheet, your nursing degree, your registration from the nursing council in your country and an experience certificate, which must show at least four years for a diploma holder and three for a bachelor's. The licence is then issued and renewed through the same portal, and cancelling or changing it also runs through the Ministry.",
+              "classification": "document",
+              "source": {
+                "label": "Ministry of Health, Oman, Directorate General of Private Health Establishments, Licensing and Assessing Nursing Categories Department, Standard Operation Procedures, 3rd edition, November 2025; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.moh.gov.om/media/q2ffin5e/sop-of-licensing-and-assessing-nursing-categories_-1.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي متطلبات التسجيل المهني للممرضين في عُمان؟"
+            },
+            {
+              "text": "What is the role of the Ministry of Health?",
+              "answer": "It regulates health care in Oman as well as providing it: its Directorate General of Private Health Establishments licenses private hospitals and clinics and licenses the staff who work in them, including nursing, through the licensing and assessing nursing categories department. It also runs the public hospitals and sets the standards the private sector is inspected against.",
+              "classification": "document",
+              "source": {
+                "label": "Ministry of Health, Oman, Directorate General of Private Health Establishments, Licensing and Assessing Nursing Categories Department, Standard Operation Procedures, 3rd edition, November 2025; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.moh.gov.om/media/q2ffin5e/sop-of-licensing-and-assessing-nursing-categories_-1.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور وزارة الصحة؟"
+            },
+            {
+              "text": "What documents are required for international nursing recruitment?",
+              "answer": "For Oman: a letter from the facility requesting your entry, a CV, the DataFlow verification report, the Pearson VUE test result, your higher secondary school certificate, your nursing mark sheet, your nursing degree, your registration from the nursing council, and experience certificates showing at least four years for a diploma and three for a bachelor's. Keep the mark sheet and the school certificate with the degree, because they are the two people forget until the file is rejected.",
+              "classification": "document",
+              "source": {
+                "label": "Ministry of Health, Oman, Directorate General of Private Health Establishments, Licensing and Assessing Nursing Categories Department, Standard Operation Procedures, 3rd edition, November 2025; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.moh.gov.om/media/q2ffin5e/sop-of-licensing-and-assessing-nursing-categories_-1.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما المستندات المطلوبة للتوظيف التمريضي الدولي؟"
+            }
+          ]
+        },
+        {
+          "title": "Germany",
+          "questions": [
+            {
+              "text": "What is the German nursing recognition process?",
+              "answer": "You apply to the competent authority in the federal state where you intend to work, submitting your qualification, transcripts, proof of the practical training and your language certificate. The authority compares your qualification with the German reference profession, nursing specialist, and decides whether it is equivalent; where it finds substantial differences you are offered a compensation measure, either an adaptation course or an aptitude test, and the procedure ends with a written decision, the Anerkennungsbescheid, which is legally binding.",
+              "classification": "document",
+              "source": {
+                "label": "anerkennung-in-deutschland.de, the Federal Government information portal on the recognition of foreign professional qualifications, glossary, Anerkennungsbescheid and Anpassungslehrgang; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي عملية الاعتراف بالتمريض في ألمانيا؟"
+            },
+            {
+              "text": "What is the difference between Anerkennung and Berufserlaubnis?",
+              "answer": "Anerkennung is the recognition decision itself: the authority states that your foreign qualification is equivalent, and the decision, the Anerkennungsbescheid, is legally binding and may carry the permission to work in the profession, which in nursing is the permission to use the professional title. The Berufserlaubnis is a different instrument: the federal portal describes it as a time-limited permission with conditions attached, and describes it for the healing professions where a full Approbation exists, such as medicine, pharmacy, veterinary medicine, dentistry and psychotherapy.",
+              "classification": "document",
+              "source": {
+                "label": "anerkennung-in-deutschland.de, the Federal Government information portal on the recognition of foreign professional qualifications, glossary, Anerkennungsbescheid and Anpassungslehrgang; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين الاعتراف وتصريح الممارسة؟"
+            },
+            {
+              "text": "What German language level is generally required for nursing recognition?",
+              "answer": "Level B2 is the level the recognition authorities ask for: the Stuttgart authority lists an original certificate of German at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, among the documents for recognition in the nursing professions. Expect the certificate to be checked as part of the file rather than accepted later, and expect the interview at the employer to be in German.",
+              "classification": "document",
+              "source": {
+                "label": "Regierungspräsidium Stuttgart, Recognition of foreign educational qualifications, nursing professions, documents including the B2 language certificate; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما مستوى اللغة الألمانية المطلوب عادة للاعتراف بالتمريض؟"
+            },
+            {
+              "text": "What is the role of the competent recognition authority?",
+              "answer": "It is the state authority that runs the procedure: it receives the application, checks the documents, assesses equivalence with the German reference profession, decides whether a compensation measure is needed, and issues the binding decision. In Baden-Württemberg that is the Regierungspräsidium Stuttgart, and because recognition is a state matter, the authority you deal with is the one for the state where you will work.",
+              "classification": "document",
+              "source": {
+                "label": "Regierungspräsidium Stuttgart, Recognition of foreign educational qualifications, nursing professions, documents including the B2 language certificate; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور الجهة المختصة بالاعتراف؟"
+            },
+            {
+              "text": "What is the adaptation course (Anpassungslehrgang)?",
+              "answer": "It is a compensation measure for a regulated profession: instead of repeating the whole qualification, you learn and are assessed on what the authority found missing, and successful completion compensates the substantial differences so you can be fully recognised. It is the alternative to the aptitude test, and which of the two you are offered, and whether you may choose, depends on the authority and the state.",
+              "classification": "document",
+              "source": {
+                "label": "anerkennung-in-deutschland.de, the Federal Government information portal on the recognition of foreign professional qualifications, glossary, Anerkennungsbescheid and Anpassungslehrgang; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو كورس التكيف (Anpassungslehrgang)؟"
+            }
+          ]
+        },
+        {
+          "title": "United States",
+          "questions": [
+            {
+              "text": "What is NCLEX-RN?",
+              "answer": "It is the National Council Licensure Examination for registered nurses, the licensure exam that measures whether a candidate can practise safely at entry level, built from test plans that set the content and the clinical judgement it tests. It is the same exam across US jurisdictions, and passing it is one of the requirements a state board uses before it grants a licence, alongside the qualification and the background checks.",
+              "classification": "document",
+              "source": {
+                "label": "NCSBN, NCLEX, the premier nurse licensure exam, and the 2023 and 2026 test plans; read 9 Dec 2026 (regulator body site, no reuse terms stated)",
+                "url": "https://www.ncsbn.org/nclex.page"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو اختبار NCLEX-RN؟"
+            },
+            {
+              "text": "What is the role of the State Board of Nursing?",
+              "answer": "It is the governmental agency in each state or territory that regulates nursing practice there: it sets the standards for safe practice, issues the licence, renews it, and takes action where a nurse's practice falls below the standard. The boards were established over a hundred years ago for exactly that public protection role, and each one operates under its own state's law.",
+              "classification": "document",
+              "source": {
+                "label": "NCSBN, About U.S. Nursing Regulatory Bodies; read 9 Dec 2026 (regulator body site, no reuse terms stated)",
+                "url": "https://www.ncsbn.org/nursing-regulation/about-nursing-regulatory-bodies.page"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور مجلس التمريض في الولاية؟"
+            },
+            {
+              "text": "What is the difference between RN licensure and hospital credentialing?",
+              "answer": "Licensure is the state board granting you permission to practise nursing at all; credentialing is the hospital's own process of checking your licence, qualifications, experience and background before it lets you work in its facility and take up a particular role. The licence travels with you across employers in that state, the credential belongs to the employer and has to be repeated at each one.",
+              "classification": "general",
+              "source": null,
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين ترخيص الممرض المسجل واعتماده في المستشفى؟"
+            },
+            {
+              "text": "What is the Nurse Practice Act?",
+              "answer": "It is the state law that establishes the board of nursing and defines the scope of nursing practice in that state. The board then writes administrative rules under it, which must stay consistent with the act and go through public review, and once enacted those rules have the full force of law, which is why the scope of practice differs between states.",
+              "classification": "document",
+              "source": {
+                "label": "NCSBN, Nurse Practice Act Toolkit, all states and territories legislated a nurse practice act; read 9 Dec 2026 (regulator body site, no reuse terms stated)",
+                "url": "https://www.ncsbn.org/policy-gov/npa-toolkit.page"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو قانون ممارسة التمريض؟"
+            },
+            {
+              "text": "What is the difference between BLS and ACLS?",
+              "answer": "BLS is the basic set of life-saving procedures for a sudden cardiac arrest: recognising it, calling for help, high-quality compressions, rescue breathing and defibrillation with an AED. ACLS builds on it for the deteriorating or arrested patient with advanced skills, including rhythm interpretation, airway management, intravenous drugs and team leadership in a resuscitation.",
+              "classification": "document",
+              "source": {
+                "label": "American Red Cross, ACLS/ALS versus BLS, what is the difference; read 9 Dec 2026 (training organisation page, no reuse terms stated)",
+                "url": "https://www.redcross.org/take-a-class/resources/articles/difference-between-acls-and-bls"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين BLS وACLS؟"
+            },
+            {
+              "text": "What is the importance of continuing nursing education?",
+              "answer": "It is how a licence stays valid and a nurse stays current: boards require a set number of continuing education hours or credits at each renewal, and the requirement exists because practice changes and a qualification earned years ago is not evidence of competence now. Beyond the licence, it is what keeps a nurse employable in a specialty, because units credential on current certification.",
+              "classification": "general",
+              "source": null,
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما أهمية التعليم التمريضي المستمر؟"
+            },
+            {
+              "text": "What is the role of the Joint Commission?",
+              "answer": "It is an independent, not-for-profit organisation that sets standards for healthcare quality and patient safety and then evaluates hospitals and other providers against them, granting accreditation or certification and the Gold Seal of Approval when they comply. It is an accreditor of organisations, not a licensing body for individuals, so it never issues a nurse's licence; the state board does that, and accreditation is the separate judgement on the hospital where the nurse works. Its international arm, Joint Commission International, applies the same approach to organisations outside the United States, and its published standards and patient safety goals are what surveyors actually measure during a visit.",
+              "classification": "document",
+              "source": {
+                "label": "Joint Commission, About Us page (served here in its Joint Commission International edition), mission, vision and accreditation description; read 9 Dec 2026 (accreditor site, no reuse terms stated)",
+                "url": "https://www.jointcommission.org/en/about-us"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور اللجنة المشتركة (Joint Commission)؟"
+            }
+          ]
+        },
+        {
+          "title": "Singapore",
+          "questions": [
+            {
+              "text": "What is the role of the Singapore Nursing Board?",
+              "answer": "It is the regulator for nursing and midwifery in Singapore: it keeps the register and the roll, decides who may be registered or enrolled, runs the licensure examinations for foreign-trained nurses, and issues the practising certificate without which nursing cannot lawfully be practised. It works under the Nurses and Midwives Act 1999.",
+              "classification": "document",
+              "source": {
+                "label": "Singapore Nursing Board, Foreign trained nurses and midwives, eligibility; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.snb.gov.sg/for-professionals/becoming-a-nurse-or-midwife/apply-for-registration-enrolment/foreign-trained-nurses-midwives/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور مجلس التمريض السنغافوري؟"
+            },
+            {
+              "text": "What are the registration requirements for foreign-trained nurses?",
+              "answer": "You need an offer of employment from an eligible healthcare institution with inpatient services before the Board will even consider the application, and the hospital's HR makes the approach and submits it for you. On top of that you need a pre-registration programme the Board assesses as equivalent to Singapore's, registration in the country where you trained, a current practising licence there, and relevant clinical practice within the past five years, and foreign-trained nurses also sit the licensure examination.",
+              "classification": "document",
+              "source": {
+                "label": "Singapore Nursing Board, SNB licensure examinations; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.snb.gov.sg/for-professionals/becoming-a-nurse-or-midwife/apply-for-registration-enrolment/snb-licensure-examinations/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي متطلبات التسجيل للممرضين المدربين خارج سنغافورة؟"
+            },
+            {
+              "text": "What is the difference between registration and practicing certification?",
+              "answer": "Registration or enrolment puts you on the Board's register or roll; the practising certificate is the annual licence that lets you actually practise, and under the Nurses and Midwives Act it is an offence to practise without a valid one. Registration is the qualification, the certificate is the permission, and it has to be renewed each year, with a return-to-nursing programme required after five years out of practice.",
+              "classification": "document",
+              "source": {
+                "label": "Singapore Nursing Board, applying for renewal of practising certificate, Nurses and Midwives Act 1999; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.snb.gov.sg/for-professionals/for-nurses-and-midwives/applying-for-renewal-of-practising-certificate/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين التسجيل وشهادة الممارسة؟"
+            }
+          ]
+        },
+        {
+          "title": "England",
+          "questions": [
+            {
+              "text": "What is the role of the Nursing and Midwifery Council (NMC)?",
+              "answer": "It is the regulator of nurses, midwives and nursing associates in the UK: it keeps the register of everyone allowed to practise under those titles, sets the standards they must meet, decides who may join from overseas, and investigates concerns about fitness to practise. A person who is not on its register cannot work as a nurse in the UK, whatever licence they hold elsewhere.",
+              "classification": "document",
+              "source": {
+                "label": "Nursing and Midwifery Council, register as a nurse or midwife if you trained outside the UK; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور مجلس التمريض والقبالة في بريطانيا؟"
+            },
+            {
+              "text": "What is the NMC Code?",
+              "answer": "It is the set of professional standards every nurse, midwife and nursing associate on the register must uphold, built on four themes: prioritise people, practise effectively, preserve safety, and promote professionalism and trust. Each theme is a series of statements about what good practice looks like, and it applies off duty as well, which is why social media and public behaviour are covered by it.",
+              "classification": "document",
+              "source": {
+                "label": "Nursing and Midwifery Council, The Code, professional standards of practice and behaviour; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.nmc.org.uk/standards/code/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو مدونة السلوك المهني للمجلس؟"
+            },
+            {
+              "text": "What is the OSCE examination?",
+              "answer": "It is part two of the NMC's Test of Competence, a practical exam that tests clinical and communication skills in a simulated setting. It is sat at one of the approved providers, alongside the computer-based test, and you can take the two parts in either order but must pass both before you can be registered.",
+              "classification": "document",
+              "source": {
+                "label": "Nursing and Midwifery Council, NMC OSCE, Test of Competence 2021; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.nmc.org.uk/registration/joining-the-register/toc/toc-nursing-and-midwifery/osce/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو اختبار OSCE؟"
+            },
+            {
+              "text": "What are the NMC registration requirements for internationally educated nurses?",
+              "answer": "You need a qualification that meets the NMC's standards, the Test of Competence, evidence of English language ability to the level it sets, and satisfactory health and character declarations, with an identity check as part of the application. The NMC publishes a personalised checklist of the evidence it will ask you for, and it is worth running before you start, because the English evidence and the qualification transcript are where applications stall.",
+              "classification": "document",
+              "source": {
+                "label": "Nursing and Midwifery Council, register as a nurse or midwife if you trained outside the UK; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي متطلبات التسجيل في المجلس للممرضين المدربين خارج بريطانيا؟"
+            },
+            {
+              "text": "What are the NHS core values?",
+              "answer": "The NHS Constitution sets six values: working together for patients, respect and dignity, commitment to quality of care, compassion, improving lives, and everyone counts. They are used in recruitment and appraisal, so an interview answer should name one and give an example of it in your own practice rather than recite the list.",
+              "classification": "document",
+              "source": {
+                "label": "Department of Health and Social Care, the NHS Constitution for England, the NHS values; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.gov.uk/government/publications/the-nhs-constitution-for-england/the-nhs-constitution-for-england"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي القيم الأساسية لهيئة الصحة البريطانية؟"
+            },
+            {
+              "text": "What is the role of the Care Quality Commission (CQC)?",
+              "answer": "It is the independent regulator of health and adult social care in England: it registers providers, monitors and inspects the quality and safety of the care they give, rates services, and can take enforcement action where care falls short. It regulates the organisation, not the individual nurse, whose registration is the NMC's business.",
+              "classification": "document",
+              "source": {
+                "label": "Care Quality Commission, About us; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.cqc.org.uk/about-us"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور هيئة جودة الرعاية؟"
+            }
+          ]
+        },
+        {
+          "title": "Canada",
+          "questions": [
+            {
+              "text": "What is the role of the provincial nursing regulatory bodies?",
+              "answer": "Nursing regulation in Canada is a provincial responsibility: each province and territory has its own regulator with the legislated mandate to license nurses who practise there, set the standards and handle complaints. That is why a licence from one province does not automatically let you work in another, and why the application route differs by province.",
+              "classification": "document",
+              "source": {
+                "label": "National Nursing Assessment Service, Provincial Resources, nursing regulation is a provincial responsibility; read 9 Dec 2026 (assessment service site, no reuse terms stated)",
+                "url": "https://www.nnas.ca/provincial-resources/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور الهيئات التنظيمية الإقليمية للتمريض في كندا؟"
+            },
+            {
+              "text": "What is the NCLEX-RN requirement in Canadian provinces?",
+              "answer": "The NCLEX-RN is the entry-to-practice examination for registered nurse applicants, administered by Pearson, and a provincial regulator such as Ontario's College of Nurses requires you to pass it before you can be registered as an RN there. The examination tests the competencies expected at the start of practice in that jurisdiction, so the pass standard and the registration route around it are the regulator's, not a national body's.",
+              "classification": "document",
+              "source": {
+                "label": "College of Nurses of Ontario, About NCLEX-RN, registered nurse examinations; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.cno.org/become-a-nurse/examinations/registered-nurse-examinations/about-nclex-rn"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو شرط اختبار NCLEX-RN في المقاطعات الكندية؟"
+            },
+            {
+              "text": "What is the National Nursing Assessment Service (NNAS)?",
+              "answer": "It is the service that assesses the credentials of internationally educated nurses before a provincial regulator will consider them: you open an application, submit your documents and it produces the assessment the regulator uses. It describes itself as the first step towards becoming a nurse in Canada, and it can credential an RN and an LPN application at the same time through its expedited service.",
+              "classification": "document",
+              "source": {
+                "label": "National Nursing Assessment Service, home page, an internationally educated nurse's first step towards becoming a nurse in Canada; read 9 Dec 2026 (assessment service site, no reuse terms stated)",
+                "url": "https://www.nnas.ca/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي خدمة تقييم التمريض الوطنية؟"
+            },
+            {
+              "text": "What is the difference between RN and RPN?",
+              "answer": "They are different professions with different education and scope: Canada has registered nurses, licensed practical nurses, who are called registered practical nurses in Ontario, and registered psychiatric nurses, who are regulated in some provinces only. In Ontario both RNs and RPNs sit in the same general registration class, and the difference shows in their entry-level education and in what they are prepared to do, with nurse practitioners in a separate extended class that can diagnose, prescribe and order tests.",
+              "classification": "document",
+              "source": {
+                "label": "College of Nurses of Ontario, Classes of Registration; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://cno.org/become-a-nurse/classes-of-registration/classes-of-registration"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما الفرق بين الممرض المسجل والممرض العملي المسجل؟"
+            },
+            {
+              "text": "What is the role of continuing competence programs?",
+              "answer": "They are the regulator's requirement that a nurse keeps up competence after registration, not just before it: in Ontario the Quality Assurance programme requires nurses to reflect on their practice, identify gaps and take action to fill them, and to declare each year at renewal that they have done it. It exists because the Regulated Health Professions Act requires every health regulator in the province to run one.",
+              "classification": "document",
+              "source": {
+                "label": "College of Nurses of Ontario, Quality Assurance; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://www.cno.org/quality-assurance/quality-assurance"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور برامج الكفاءة المستمرة؟"
+            }
+          ]
+        },
+        {
+          "title": "Jordan",
+          "questions": [
+            {
+              "text": "What are the Jordanian nursing registration requirements?",
+              "answer": "Registration and licensing are two different steps: you register with the nurses' and midwives' syndicate and pass the licensure examination set by the Jordanian Nursing Council, and only then does the licensing directorate at the Ministry of Health issue the licence, because practising without one is prohibited. The application to that directorate carries a certified copy of your secondary school certificate in the scientific stream, a certified copy of your nursing or midwifery qualification from a recognised university or institute, a letter from the syndicate confirming registration and payment of the annual subscription, a letter from the Council confirming you passed its exam, a copy of your identity document and a criminal record certificate. A specialist or senior specialist title adds the Council's specialisation certificate and technical classification, and the licence is renewed every five years.",
+              "classification": "document",
+              "source": {
+                "label": "Jordan, Bylaw No. 36 of 2019 on licensing the practice of nursing and midwifery, articles 3 to 5 and 8, Official Gazette No. 5572 p. 2529, still in force; read 9 Dec 2026 at a legislation archive that reproduces the Gazette text (no reuse terms stated)",
+                "url": "https://jordanianlaw.com/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9/%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9-%D9%85%D9%87%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D8%B1%D9%8A%D8%B6-%D9%88%D8%A7%D9%84%D9%82%D8%A8%D8%A7/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي متطلبات التسجيل التمريضي في الأردن؟"
+            },
+            {
+              "text": "What is the role of the Jordanian Nursing Council?",
+              "answer": "It is a statutory council created by its own law with its headquarters in Amman, and its stated aim is to strengthen nursing in the kingdom by regulating the profession and developing it scientifically and practically. The law gives it the strategy for the profession, the education policy and its priorities, the standards for practice, proposals for legislation on practice, the criteria for continuing education and the certification of specialisation, and the approval of courses and the setting of examinations. In practice that means it runs the licensure examination and the professional classification that a licence depends on, while the licence itself is issued by the Ministry of Health.",
+              "classification": "document",
+              "source": {
+                "label": "Jordanian Nursing Council Law, articles 3, 4 and 6, English text published by the Jordanian Nursing Council, with the Council's own service list of licensure examinations and professional classification; read 9 Dec 2026 (regulator site, no reuse terms stated)",
+                "url": "https://jnc.gov.jo/EBV4.0/Root_Storage/EN/JNC_law.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور المجلس التمريضي الأردني؟"
+            },
+            {
+              "text": "What are the professional requirements for foreign nurses?",
+              "answer": "A non-Jordanian comes in on a temporary permit rather than the standard licence: the Minister of Health may grant a permit to practise for one year once the syndicate writes approving it and the nurse has passed the examination the Council sets. The substantive requirements do not change, so the qualification must come from a recognised university or institute, the syndicate registration and fee letter must be produced, and the criminal record certificate is still needed. Because the permit is granted for one year, staying in practice depends on renewing it, and the route to it runs through the Council's exam rather than around it.",
+              "classification": "document",
+              "source": {
+                "label": "Jordan, Bylaw No. 36 of 2019 on licensing the practice of nursing and midwifery, article 3(b) with articles 4 and 5, Official Gazette No. 5572 p. 2529; read 9 Dec 2026 at a legislation archive that reproduces the Gazette text (no reuse terms stated)",
+                "url": "https://jordanianlaw.com/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9/%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9-%D9%85%D9%87%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D8%B1%D9%8A%D8%B6-%D9%88%D8%A7%D9%84%D9%82%D8%A8%D8%A7/"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي المتطلبات المهنية للممرضين غير الأردنيين؟"
+            }
+          ]
+        },
+        {
+          "title": "Bahrain",
+          "questions": [
+            {
+              "text": "What is the role of the National Health Regulatory Authority (NHRA)?",
+              "answer": "It is the regulator that licenses healthcare professionals and health facilities in Bahrain: it evaluates qualifications and experience, assigns each person a professional title through credentialing, verifies documents at source, runs the licensure examination, and handles renewal and fitness to practise. Nothing clinical is licensed in Bahrain without it, and its requirements are published as the nursing professionals qualification requirements.",
+              "classification": "document",
+              "source": {
+                "label": "National Health Regulatory Authority, Bahrain, Nursing Professionals Qualification Requirements, version 2.2, October 2022; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.nhra.bh/Departments/HCP/Application%20Licensing%20Procedure/MediaHandler/GenericHandler/documents/departments/HCP/Applications/Nursing%20Professional%20Qualification%20Requirements%202020%20)(october2022%20)%20-%20UD%20NOV%2022.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هو دور الهيئة الوطنية لتنظيم المهن والخدمات الصحية في البحرين؟"
+            },
+            {
+              "text": "What is the Bahrain nursing licensing process?",
+              "answer": "Your documents are verified at primary source, your qualification is evaluated against NHRA's criteria, your experience and your certificate of good standing are checked, and then you sit the Bahrain Nursing Licensure Examination, which every nursing applicant must pass. The result is valid for five years and you have four attempts, which must fall within three years of the first one, and only Bahraini or GCC nationals holding a valid GCC licence are exempt from the examination.",
+              "classification": "document",
+              "source": {
+                "label": "National Health Regulatory Authority, Bahrain, Nursing Professionals Qualification Requirements, version 2.2, October 2022; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.nhra.bh/Departments/HCP/Application%20Licensing%20Procedure/MediaHandler/GenericHandler/documents/departments/HCP/Applications/Nursing%20Professional%20Qualification%20Requirements%202020%20)(october2022%20)%20-%20UD%20NOV%2022.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي عملية الترخيص التمريضي في البحرين؟"
+            },
+            {
+              "text": "What are the requirements for professional registration?",
+              "answer": "A qualification issued by an institution recognised in your home country and meeting national nursing education standards, with honorary, correspondence and online distance qualifications excluded; clinical experience relevant to the title applied for; a valid licence in your home country or country of last employment; a certificate of good standing no older than six months from the regulator of your last employment; and primary source verification of all of it. For any required licensed experience, a continuous recent six months within the last three years is mandatory.",
+              "classification": "document",
+              "source": {
+                "label": "National Health Regulatory Authority, Bahrain, Nursing Professionals Qualification Requirements, version 2.2, October 2022; read 9 Dec 2026 (government site, no reuse terms stated)",
+                "url": "https://www.nhra.bh/Departments/HCP/Application%20Licensing%20Procedure/MediaHandler/GenericHandler/documents/departments/HCP/Applications/Nursing%20Professional%20Qualification%20Requirements%202020%20)(october2022%20)%20-%20UD%20NOV%2022.pdf"
+              },
+              "verified_at": "2026-12-09",
+              "overlap": null,
+              "arabic": "ما هي متطلبات التسجيل المهني؟"
+            }
+          ]
+        }
+      ],
+      "reported_title": "Licensing by country",
+      "finding": "The licensing questions candidates ask before an interview abroad, grouped by country, each answered from the regulator's own document with the page it came from and the date it was read."
     }
   ]
 }
