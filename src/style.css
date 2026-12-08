@@ -690,10 +690,14 @@ header.top{position:sticky;top:0;z-index:30;
 }
 /* nav must never overflow once the extra sections are in it */
 .nav-d .nav-more{display:none}
-@media (max-width:1220px){
-  /* measured: with every item in the row, Sign in ends at 1070 against a 1024 client, so the row
-     needed 1100. The CV check item adds about 90, so the row now needs roughly 1190 and the fold
-     point moves with it. Below this the secondary items live in the More sheet. */
+@media (max-width:1460px){
+  /* Measured on the live build at eight widths, not guessed: the row's children need about 1334
+     (logo 123, nav 893, track switch 187, Sign in 49, plus 42 of gaps and 40 of padding) and the
+     container is capped at 1180, so between roughly 1250 and 1440 Sign in sat past the right edge -
+     111px over at 1250, 96 at 1280, 53 at 1366, 16 at 1440 - and the track switch was clipped
+     mid-word. The fold point was 1220, set when the row was shorter; it moves to 1460, which is the
+     first width the row actually fits in. Below it the secondary items live in the More sheet,
+     which is the same control the phone uses. */
   .nav-d .nav-2{display:none}
   .nav-d .nav-more{display:inline-flex;align-items:center}
 }
