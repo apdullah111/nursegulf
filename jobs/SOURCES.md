@@ -410,3 +410,22 @@ Every emit prints one line per country with rows, distinct employers and the lar
 to see whether a new city adds employers or only more rows from the same ones: 5,000 rows from nine employers
 is worth less to a nurse than 500 from ninety. Baseline at 2026-12-08: GB 759 rows / 347 employers, US 2,449 /
 many, DE 207 / 3, SA 27 / 3. Germany is the case to watch - it has the thinnest employer base in the feed.
+
+## Saudi Arabia - the fact on the country row (2026-12-08)
+
+Nurses need SCFHS professional classification and must pass the Saudi Nursing Licensure Examination (SNLE)
+before they can practise. Sources: scfhs.org.sa/en/requirements (classification and registration
+requirements) and the SCFHS SNLE applicant guide 2024 (scfhs.org.sa, PDF): computer-based, two blocks of
+100 questions, pass mark 500 on a 200-800 scale, eligibility a recognised BSN or equivalent.
+Not verified: which classification category a diploma-level nurse receives, and whether an employer can
+hire before classification completes. Both are worth checking before the note is ever expanded.
+
+## UAE - the fact on the country row (2026-12-08)
+
+Nurses are licensed per emirate: DHA in Dubai, DoH in Abu Dhabi, MOHAP in the northern emirates (Sharjah
+Health Authority also signs the joint requirements). Each runs primary source verification through DataFlow
+and its own licensing exam. Sources: doh.gov.ae/en/pqr (joint Unified Healthcare Professional Qualification
+Requirements), dha.gov.ae (Sheryan registration, DataFlow PSV, DHA computer-based assessment), MOHAP health
+professional evaluation (mohap.gov.ae), DoH exams scheduled through Pearson VUE (pearsonvue.com/us/en/doh).
+Not verified: exam exemptions per authority, and whether one emirate's licence transfers to another. A reader
+who takes a Dubai job on an Abu Dhabi licence is the case that matters, and the note does not claim it works.
