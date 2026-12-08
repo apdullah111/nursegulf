@@ -35,6 +35,8 @@
   function get(k) { try { return Number(sessionStorage.getItem(k) || 0); } catch (_) { return 0; } }
   function set(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (_) {} }
   function fallback() {
+    var up = document.getElementById('ng-entry-updating');
+    if (up && up.parentNode) up.parentNode.removeChild(up);
     if (document.getElementById('ng-entry-fail')) return;
     var box = document.createElement('div');
     box.id = 'ng-entry-fail';
@@ -47,6 +49,26 @@
     var a = document.getElementById('ng-entry-fail-reload');
     if (a) a.href = location.pathname + '?v=' + Date.now();
   }
+  /* A reload is not instant: on a slow connection the new entry takes seconds to arrive, and for
+     that whole window the visitor is looking at a finished page that ignores taps. Say something
+     small the moment the failure is known, so the wait reads as work. The full overlay stays for
+     the case where the second load fails too. */
+  function updating() {
+    if (document.getElementById('ng-entry-updating')) return;
+    var host = document.body || document.documentElement;
+    if (!host) return;
+    var bar = document.createElement('div');
+    bar.id = 'ng-entry-updating';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.setAttribute('style', 'position:fixed;top:0;left:0;right:0;height:2px;z-index:2147483646;background:rgba(45,212,191,.35);overflow:hidden;pointer-events:none');
+    var inner = document.createElement('div');
+    inner.setAttribute('style', 'width:40%;height:100%;background:#2dd4bf;animation:ng-entry-updating-run 1.1s ease-in-out infinite');
+    bar.appendChild(inner);
+    var st = document.createElement('style');
+    st.textContent = '@keyframes ng-entry-updating-run{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}';
+    document.head.appendChild(st);
+    host.appendChild(bar);
+  }
   window.addEventListener('error', function (e) {
     var t = e.target;
     if (!t || t.tagName !== 'SCRIPT' || !/assets\/index-/.test(t.src || '')) return;
@@ -57,7 +79,12 @@
     if (tries >= 1 || now - last < 10000) { fallback(); return; }
     set(TRIES, tries + 1);
     set(KEY, now);
-    location.replace(location.pathname + '?v=' + now + location.hash);
+    updating();
+    /* a short timer rather than requestAnimationFrame: rAF does not fire while a tab is hidden, and
+       the reload must not wait for the page to be looked at. Sixty milliseconds is enough for the
+       indicator to paint at least once before the navigation starts. */
+    var go = function () { location.replace(location.pathname + '?v=' + now + location.hash); };
+    setTimeout(go, 60);
   }, true);
   /* a page that got its entry and ran for fifteen seconds was fine, so the next publish in this tab
      gets its own single reload */
