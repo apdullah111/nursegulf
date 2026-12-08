@@ -216,6 +216,7 @@ Jordan is **not a documented zero**. Nothing in this file says Jordan has no nur
 Qatar is not a documented zero: no Qatari board that lists postings has been read, so there is nothing to call empty.
 
 ### Unreachable or not readable from here
+- **Hamad Medical Corporation, browser attempt on iRecruitment (2026-12-08)** - ebusiness.hamad.qa opened in the cloud browser lands on `OA_HTML/AppsLocalLogin.jsp`, an Oracle EBS login form (user name, password, Register Here). No vacancy list is reachable without an account, and there is no public search page to share. That is a login wall, not an empty country.
 - **Hamad Medical Corporation** - hamad.qa/EN/Join-Us/HR/Pages/Home.aspx and the Nursing "Professional Opportunities" page answer (web_fetch, 2026-12-08) but carry recruitment text only, no vacancy list. The actual vacancies sit in their Oracle EBS iRecruitment application at ebusiness.hamad.qa. Routes tried there: `OA.jsp?OAFunc=IRC_VIS_VAC_STARTPAGE` returns "Function not available to this responsibility", `jtfSearchJob.jsp` returns 403, `IRC_VIS_VAC_DISPLAY` comes back empty. The "Apply Online" link on hamad.qa is a WebForm postback, so there is no stable public URL to a vacancy list. Not readable from here; this is not evidence that HMC has no nursing vacancies.
 - **Sidra Medicine** - sidra.org/careers, /join-us, /careers-at-sidra and /working-at-sidra all return 404 (2026-12-08). The careers route is on some other path and has not been found yet.
 - **Al Ahli Hospital** - al-ahli.com/careers returns 404 (2026-12-08).
