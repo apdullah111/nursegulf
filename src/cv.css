@@ -28,6 +28,12 @@
   --cv-ease:cubic-bezier(.22,1,.36,1);
   --cv-fast:.5s;
 }
+/* The CV page is the only page whose text is long enough to hit this: main.wrap is a flex item
+   of .app (column flex) and sizes to its content, so the verdict card's widest line (393px at a
+   360px window) made the whole main 433px wide and .app{overflow-x:clip} cut the right 73px off
+   every line. Pinning the width makes the card lay out at the window width instead. Scoped to the
+   main that holds the CV so no other page's layout changes. */
+.app>main:has(> .cv){width:100%}
 .cv{display:flex;flex-direction:column;gap:22px;min-width:0}
 .cv-head{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .cv-head h1{font-size:clamp(var(--fs-page),5vw,var(--fs-page-l))}

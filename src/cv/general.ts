@@ -306,7 +306,9 @@ const SHORT: Record<string, string> = {
 function headlineFor(checks: GeneralCheck[], p: ParsedCV): string {
   // The fallback already ends in the noun, so it cannot take a possessive: building the sentence
   // from a label plus "CV" produced "This CV's CV passes 3 of 15 checks" on every nameless CV.
-  const subject = p.identity.name ? `${p.identity.name.split(' ')[0]}'s CV` : 'This CV';
+  // Neutral when there is no name we are confident about: "Your CV" never invents one, where a
+  // possessive built from whatever the top line said produced "Registered's CV".
+  const subject = p.identity.name ? `${p.identity.name.split(' ')[0]}'s CV` : 'Your CV';
   const failed = checks
     .filter((c) => !c.ok)
     .sort((a, b) => WEIGHT[b.severity] - WEIGHT[a.severity]);

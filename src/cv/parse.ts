@@ -94,6 +94,12 @@ const HEADINGS: { key: string; re: RegExp }[] = [
 
 // Arabic alternatives sit outside the \b group: JavaScript's \b is ASCII-only, so no boundary
 // ever falls beside an Arabic letter and an Arabic job title inside the group never matched.
+/** Words that sit in a CV's top lines and are never somebody's name: a role, a credential, a
+ *  speciality, a place, or a section heading. Without this, "Registered Nurse" as the first line
+ *  was read as a person called Registered, and the headline said "Registered's CV". */
+const NOT_A_NAME =
+  /\b(registered|nurse|nursing|staff|clinical|senior|junior|charge|head|midwife|doctor|physician|technician|student|intern|trainee|specialist|consultant|coordinator|supervisor|manager|officer|practitioner|educator|instructor|assistant|director|curriculum|vitae|resume|profile|summary|objective|experience|education|skills?|languages?|certificates?|licen[cs]es?|references?|contact|personal|details|medical|surgical|emergency|theatre|intensive|critical|paediatric|pediatric|renal|oncology|mental|health|care|ward|unit|hospital|university|college|institute|ministry|council|board|department|cairo|alexandria|giza|egypt|saudi|qatar|dubai|riyadh|jeddah|doha|kuwait|ممرض|ممرضة|تمريض|مسجل|مسجلة|خبرة|الخبرة|التعليم|المهارات|الملف|السيرة|هاتف|البريد|جامعة|مستشفى|قسم|وحدة|الرعاية|الطوارئ|اللغات|الشهادات)\b/i;
+
 const TITLE_RE = /\b(staff nurse|registered nurse|nurse|rn\b|rgn\b|midwife|charge nurse|head nurse|nurse manager|clinical instructor|nurse educator|practitioner|intern|trainee|supervisor|coordinator|specialist)\b|ممرض|ممرضة|رئيسة تمريض|فني تمريض/i;
 
 const TOKEN = new RegExp(
@@ -286,6 +292,8 @@ export function parseCV(raw: string): ParsedCV {
     // field lines, contact lines, links and anything with a number in it are not a name
     if (/[@\d:\\/|,()\[\]+]|http|www\./i.test(l)) return false;
     if (/curriculum|resume|vitae|سيرة/i.test(l)) return false;
+    // a role, a credential or a place is not a person
+    if (NOT_A_NAME.test(l)) return false;
     if (HEADINGS.some((h) => h.re.test(l))) return false;
     // Title Case Latin, two to four words, and no proficiency tail ("Arabic - native" is a language line)
     if (/^\p{Lu}/u.test(l) && /^\p{L}[\p{Ll}'’.]*(?:\s+\p{L}[\p{Ll}'’.]*){1,3}$/u.test(l) &&
