@@ -816,6 +816,6 @@
 
 /* A refusal a learner can miss is not a refusal. The toast marks the tap; this holds the
    blocking reason until the condition that caused it clears. */
-.sim-blocker{position:fixed; left:12px; right:12px; top:64px; z-index:60; background:rgba(64,26,16,.96); border:1px solid rgba(255,168,120,.55); color:#ffdcc6; padding:10px 14px; border-radius:14px; font-size:var(--fs-meta); display:flex; flex-direction:column; gap:2px}
+.sim-blocker{position:static; margin-top:8px; background:rgba(64,26,16,.96); border:1px solid rgba(255,168,120,.55); color:#ffdcc6; padding:10px 14px; border-radius:14px; font-size:var(--fs-meta); display:flex; flex-direction:column; gap:2px}
 .sim-blocker b{font-weight:600}
 .sim-blocker span{opacity:.72; font-size:var(--fs-meta)}

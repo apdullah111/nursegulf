@@ -587,6 +587,12 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             ))}
           </div>
           {(() => { const w = snap.alarms.find((a: any) => a.why); return w ? <p className="sim-alarm-why">{w.why}</p> : null; })()}
+          {blocker && (
+            <div className="sim-blocker" role="status" aria-live="polite">
+              <b>{blocker.text}</b>
+              <span>This stays here until it is sorted.</span>
+            </div>
+          )}
         </div>
       )}
 
@@ -644,12 +650,6 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           </div>
         )}
 
-        {blocker && (
-          <div className="sim-blocker" role="status" aria-live="polite">
-            <b>{blocker.text}</b>
-            <span>This stays here until it is sorted.</span>
-          </div>
-        )}
         {toast && <div className="sim-toast">{toast}</div>}
 
         {guide && (
