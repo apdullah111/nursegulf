@@ -410,3 +410,18 @@
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.45), 0 2px 5px rgba(0,0,0,.35)}
 .sim-vial.big.form-cannula::before{left:5px; top:38px; width:32px; height:3px}
 .sim-vial.big.form-cannula::after{left:28px; top:8px; width:10px; height:22px}
+
+/* The prebrief on a phone: a scrolling body, and the way in pinned under it. */
+.sim-modal-in.sim-mcard{max-height:calc(100dvh - 2*var(--sp-4)); padding:0; display:flex; flex-direction:column; overflow:hidden}
+.sim-mscroll{overflow:auto; -webkit-overflow-scrolling:touch; padding:var(--sp-5) var(--sp-5) var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-3)}
+.sim-mscroll .sim-chart{margin:0}
+.sim-mfoot{flex:0 0 auto; padding:var(--sp-3) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom, 0px));
+  border-top:1px solid var(--c-line-strong); background:linear-gradient(180deg, rgba(7,15,19,.7), #070f13)}
+.sim-mfoot .sim-begin{min-height:52px}
+.sim-more{margin:0; border-top:1px solid var(--c-line); padding-top:var(--sp-2)}
+.sim-more>summary{cursor:pointer; list-style:none; color:var(--c-ink-2); font-size:var(--fs-small); font-weight:700; padding:6px 0; display:flex; align-items:center; gap:6px}
+.sim-more>summary::-webkit-details-marker{display:none}
+.sim-more>summary::before{content:'▸'; opacity:.7; font-size:.9em}
+.sim-more[open]>summary::before{content:'▾'}
+.sim-more[open]>summary{margin-bottom:var(--sp-2)}
+.sim-more .sim-objs{margin-bottom:0}

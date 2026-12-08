@@ -550,38 +550,54 @@ export function SimPage() {
         </div>
       )}
 
-      {prebrief && (
+      {/* On the body, like the drop sheet: an ancestor of this page carries a transform, and a
+          fixed overlay inside a transformed box is laid out against that box, not the screen,
+          which put the card and its button below the fold on a phone. */}
+      {prebrief && typeof document !== 'undefined' && createPortal(
         <div className="sim-modal">
-          <div className="sim-modal-in">
-            <span className="sim-eyebrow">Before you begin</span>
-            <h2>{scenario.title}</h2>
-            <p className="sim-lead">{scenario.presentation}</p>
-            <dl className="sim-chart">
-              {scenario.chart.map((c) => (<React.Fragment key={c.label}><dt>{c.label}</dt><dd>{c.value}</dd></React.Fragment>))}
-            </dl>
-            <div className="sim-contract">
-              <b>This is a simulated patient.</b>
-              <p>Nothing you do here can harm anyone, and there is no penalty for trying something that turns out wrong.
-                The numbers on the monitor are computed from a physiological model, and every drug on the shelf carries
-                its dose and its source. When you are ready, hang the fluid, load the pump, and watch what the patient does.</p>
-              <p>There is sound: a pulse tone that follows the saturation, and alarms in two priorities. It starts
-                when you turn it on in the header, because no browser will make noise until you ask it to.</p>
-              <p>{FICTION_NOTICE}</p>
+          {/* The way in has to be on the first screen of a phone. So the card is a
+              scrolling body with the button pinned under it: the clinical picture is
+              the first thing read, the briefing sits behind a disclosure, and Begin
+              is always reachable without a scroll. */}
+          <div className="sim-modal-in sim-mcard">
+            <div className="sim-mscroll">
+              <span className="sim-eyebrow">Before you begin</span>
+              <h2>{scenario.title}</h2>
+              <p className="sim-lead">{scenario.presentation}</p>
+              <dl className="sim-chart">
+                {scenario.chart.map((c) => (<React.Fragment key={c.label}><dt>{c.label}</dt><dd>{c.value}</dd></React.Fragment>))}
+              </dl>
+              <details className="sim-more">
+                <summary>What you are walking into</summary>
+                <div className="sim-contract">
+                  <b>This is a simulated patient.</b>
+                  <p>Nothing you do here can harm anyone, and there is no penalty for trying something that turns out wrong.
+                    The numbers on the monitor are computed from a physiological model, and every drug on the shelf carries
+                    its dose and its source. When you are ready, hang the fluid, load the pump, and watch what the patient does.</p>
+                  <p>There is sound: a pulse tone that follows the saturation, and alarms in two priorities. It starts
+                    when you turn it on in the header, because no browser will make noise until you ask it to.</p>
+                  <p>{FICTION_NOTICE}</p>
+                </div>
+                <ul className="sim-objs">
+                  <li>Recognise a patient who is not perfusing, and say what is wrong with them.</li>
+                  <li>Choose from the whole cupboard, not from a shortlist.</li>
+                  <li>Watch an effect begin, plateau and wear off, and act again when it does.</li>
+                </ul>
+                <p className="sim-sup">Supervised and maintained by Shaimaa · built to the INACSL Healthcare Simulation Standards of Best Practice (2021): prebriefing, simulation design, facilitation, debriefing · every number and every drug in this section carries its source.</p>
+              </details>
             </div>
-            <ul className="sim-objs">
-              <li>Recognise a patient who is not perfusing, and say what is wrong with them.</li>
-              <li>Choose from the whole cupboard, not from a shortlist.</li>
-              <li>Watch an effect begin, plateau and wear off, and act again when it does.</li>
-            </ul>
-            <button className="sim-begin" onClick={() => setPrebrief(false)}>Begin</button>
-            <p className="sim-sup">Supervised and maintained by Shaimaa · built to the INACSL Healthcare Simulation Standards of Best Practice (2021): prebriefing, simulation design, facilitation, debriefing · every number and every drug in this section carries its source.</p>
+            <div className="sim-mfoot">
+              <button className="sim-begin" onClick={() => setPrebrief(false)}>Begin</button>
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {debrief && (
+      {debrief && typeof document !== 'undefined' && createPortal(
         <div className="sim-modal">
-          <div className="sim-modal-in">
+          <div className="sim-modal-in sim-mcard">
+            <div className="sim-mscroll">
             <span className="sim-eyebrow">Debrief</span>
             <h2>What happened, against what should have</h2>
             <p className="sim-lead">Run lasted {Math.floor(snap.t / 60)} min {Math.floor(snap.t % 60)} s.
@@ -598,9 +614,13 @@ export function SimPage() {
                 ? 'You called her with the numbers and the ask, so the deterioration had someone coming to it. That is the part of escalation that is hard to practise alone.'
                 : 'You never called her. In the bay that means the deterioration had nobody coming to help with it, however good your own next move was.'}</p>
             </div>
-            <button className="sim-begin" onClick={() => setDebrief(false)}>Back to the patient</button>
+            </div>
+            <div className="sim-mfoot">
+              <button className="sim-begin" onClick={() => setDebrief(false)}>Back to the patient</button>
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
