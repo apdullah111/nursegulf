@@ -765,16 +765,16 @@
    "topic": "antihypertensive_timing_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each finding in a client started on a new antihypertensive, decide whether it is expected or should be reported. The matrix marks the finding that should be reported.",
+   "stem": "For each finding in a client started on a new antihypertensive, decide whether it is expected or should be reported. The matrix marks the finding that must be reported at once and needs the medicine stopped.",
    "options": [
     "Dizziness when standing up quickly in the first days",
     "A dry cough that has developed over two weeks",
     "Swelling of the lips and tongue",
     "A mild headache in the first few days"
    ],
-   "correct_index": 0,
-   "explanation_correct": "Postural dizziness and a mild early headache are expected as the pressure adjusts, while a new persistent cough and any swelling of the lips or tongue are reported.",
-   "key_point": "Report a new cough or any lip swelling on an antihypertensive.",
+   "correct_index": 2,
+   "explanation_correct": "Postural dizziness and a mild early headache are expected as the pressure adjusts, and a new persistent cough is reported at review without stopping the drug. Swelling of the lips and tongue is angioedema: it threatens the airway, the medicine is stopped at once and the prescriber is told immediately, which is why it is the one finding the matrix marks.",
+   "key_point": "Report a new cough at review, but lip or tongue swelling is angioedema: it threatens the airway, so the medicine is stopped and the prescriber told at once.",
    "interaction": {
     "kind": "matrix",
     "columns": [
