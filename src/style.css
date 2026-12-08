@@ -179,7 +179,7 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .chip.on{background:linear-gradient(180deg,rgba(45,212,191,.22),rgba(45,212,191,.1));border-color:rgba(45,212,191,.5);color:var(--ink)}
 .qcard{max-width:800px;margin:0 auto}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--fs-small);color:var(--ink-2);margin-bottom:14px}
-.qtext{font-size:clamp(19px,3.3vw,25px);font-weight:700;line-height:1.35;letter-spacing:-.02em;margin:20px 0 22px}
+.qtext{font-size:clamp(var(--fs-read-min),3.3vw,var(--fs-read));font-weight:700;line-height:1.35;letter-spacing:-.02em;margin:20px 0 22px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;min-height:58px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--r-4);font:400 var(--fs-lead)/1.5 'Inter Variable';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
 .opt:hover:not([disabled]){border-color:var(--line-strong);background:rgba(255,255,255,.05)}
@@ -309,7 +309,7 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:800px;margin:0 auto 12px;flex-wrap:wrap}
 
 /* ---------- item view (product skin) ---------- */
-.iv-app .iv-stem{font-size:clamp(17px,2.6vw,20px);font-weight:600;line-height:1.5;letter-spacing:-.01em;margin:0 0 14px;color:var(--ink)}
+.iv-app .iv-stem{font-size:clamp(var(--fs-read-min),2.6vw,var(--fs-read));font-weight:600;line-height:1.5;letter-spacing:-.01em;margin:0 0 14px;color:var(--ink)}
 .iv-app .iv-instr{display:flex;gap:8px;font-size:var(--fs-small);color:var(--teal);margin:0 0 12px;line-height:1.5}
 .iv-app .iv-arrow{flex:none;font-size:var(--fs-micro);line-height:1.8}
 .iv-app .iv-opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}

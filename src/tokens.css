@@ -86,6 +86,16 @@
   --fs-lead:   16px;   /* lede paragraphs, card titles on wide screens */
   --fs-card:   17px;   /* card and row titles */
   --fs-sec:    20px;   /* section heading, phone */
+
+  /* The reading step. A long question a student reads is neither a heading nor
+     body copy, and 19-25px is the size it needs: small enough to hold a
+     300-word stem on a phone, large enough to read on a desktop. It is the one
+     step that moves with the viewport, so it is written as the two ends of its
+     clamp rather than as a single size. Nothing else uses it. */
+  --fs-read-min: 19px;  /* the stem at 360 */
+  --fs-read:     22px;  /* the stem at desktop: 25 was measured on a long stem at
+                           1280 and pushed it to a fourth line, which starts to
+                           read as a headline rather than as text */
   --fs-page:   30px;   /* page title, phone */
   --fs-page-l: 36px;   /* page title, desktop */
   --fs-display: 52px;  /* hero only, already shipped and approved */
