@@ -505,12 +505,27 @@ export class Sim {
 
   get nibpRunning() { return this.nibpStartedAt > 0 && this.t < this.nibpDoneAt; }
 
+  /** MAP alarm state, with hysteresis: on below 65 held for 8 s, off at 67. The pair is this
+      simulation's choice, not a published monitoring standard, and the guide says so. */
+  private mapAlarmOn = false;
+  private mapBelowSince = -1;
+
   private checkAlarms() {
     const v = this.v;
     const g = this.limits;
     const list: Alarm[] = [];
-    if (v.map < g.mapLo - 6) list.push({ id: 'map', text: 'MAP below target', tone: 'danger', since: this.t });
-    else if (v.map < g.mapLo) list.push({ id: 'map', text: 'MAP below target', tone: 'warn', since: this.t });
+    /* The alarm means "below target", so it fires 2 mmHg under the target and stops the
+       moment the target is reached - the way a nurse sets it. Hysteresis only keeps it from
+       chattering: it fires after 8 s continuously below 63 and clears at 65, so a two-second
+       dip does not fire it and the dose that reaches target does silence it. */
+    const mapFire = g.mapLo - 2;
+    if (v.map < mapFire) { if (this.mapBelowSince < 0) this.mapBelowSince = this.t; }
+    else this.mapBelowSince = -1;
+    if (!this.mapAlarmOn && this.mapBelowSince >= 0 && this.t - this.mapBelowSince >= 8) this.mapAlarmOn = true;
+    if (this.mapAlarmOn && v.map >= g.mapLo) this.mapAlarmOn = false;
+    if (this.mapAlarmOn) {
+      list.push({ id: 'map', text: 'MAP below target', tone: v.map < g.mapLo - 6 ? 'danger' : 'warn', since: this.t });
+    }
     if (v.spo2 < g.spo2Lo - 4) list.push({ id: 'spo2', text: 'SpO₂ low', tone: 'danger', since: this.t });
     else if (v.spo2 < g.spo2Lo) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
     if (v.hr > g.hrHi) list.push({ id: 'hr', text: 'Tachycardia', tone: 'warn', since: this.t });

@@ -85,7 +85,14 @@ export type PD = {
 
 /** Every unit a pump can run, as the label writes it. Bolus doses stay mg-only: a push in
     units would need its own conversion and nothing has asked for one yet. */
-export type DoseUnit = 'mcg/min' | 'mcg/kg/min' | 'mg' | 'units/min' | 'units/hour' | 'units/kg/hour' | 'ng/kg/min';
+export type DoseUnit =
+  | 'mcg/min' | 'mcg/kg/min' | 'mg'
+  | 'units/min' | 'units/hour' | 'units/kg/hour'
+  | 'ng/kg/min'
+  /* the sedatives: dexmedetomidine mcg/kg/hour, midazolam and lorazepam mg/hour,
+     thiopental mg/kg/hour. Expressing these in mcg/kg/min would put the conversion on
+     the nurse at the pump, which is the arithmetic this closed list exists to prevent. */
+  | 'mg/hour' | 'mcg/kg/hour' | 'mg/kg/hour';
 
 export const UNIT_LABEL: Record<DoseUnit, string> = {
   'mcg/min': 'mcg/min',
@@ -95,6 +102,9 @@ export const UNIT_LABEL: Record<DoseUnit, string> = {
   'units/hour': 'units/hour',
   'units/kg/hour': 'units/kg/hour',
   'ng/kg/min': 'ng/kg/min',
+  'mg/hour': 'mg/hour',
+  'mcg/kg/hour': 'mcg/kg/hour',
+  'mg/kg/hour': 'mg/kg/hour',
 };
 
 /** how many decimals a rate is shown with, so a 0.01 units/min vasopressin rate is not
@@ -107,6 +117,24 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'units/hour': 1,
   'units/kg/hour': 2,
   'ng/kg/min': 0,
+  'mg/hour': 2,
+  'mcg/kg/hour': 2,
+  'mg/kg/hour': 2,
+};
+
+/** A sensible default pump step per unit, for a record that does not set its own: 1 mg/hour
+    is fine for midazolam and useless for dexmedetomidine at 0.2 mcg/kg/hour. */
+export const UNIT_STEP: Record<DoseUnit, number> = {
+  'mcg/min': 0.5,
+  'mcg/kg/min': 0.01,
+  mg: 0.5,
+  'units/min': 0.01,
+  'units/hour': 0.5,
+  'units/kg/hour': 0.01,
+  'ng/kg/min': 5,
+  'mg/hour': 0.5,
+  'mcg/kg/hour': 0.05,
+  'mg/kg/hour': 0.05,
 };
 
 /** The dose per minute in the label's own unit. This is what the effect model reads, so a
@@ -122,7 +150,11 @@ export function perMinute(unit: DoseUnit, rate: number, weightKg: number): numbe
     case 'units/hour':
       return rate / 60;
     case 'units/kg/hour':
+    case 'mcg/kg/hour':
+    case 'mg/kg/hour':
       return (rate * weightKg) / 60;
+    case 'mg/hour':
+      return rate / 60;
     case 'mg':
       return rate;
   }

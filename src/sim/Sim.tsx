@@ -153,9 +153,20 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return () => { live = false; };
   }, []);
   const [debrief, setDebrief] = useState(false);
+  /* How the run ended. A scenario that never ends is a room you can leave by the door
+     whenever you like; these two are the only exits that mean anything clinically. */
+  const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
+  const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
+  const stableForRef = useRef(0);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  /* A refusal that only exists for 2.6 s is a refusal a learner can miss. The toast still
+     marks the moment of the tap; this holds the blocking reason until the condition that
+     caused it is gone, so a student who taps and then looks at the monitor still finds out
+     why nothing happened. */
+  const [blocker, setBlocker] = useState<{ key: string; text: string } | null>(null);
+  const refuse = (key: string, m: string) => { say(m); setBlocker({ key, text: m }); };
   const [speed, setSpeed] = useState(1);
   /* the alarm limits are two 44 px steppers each; inline in the strip they were 18 px, so they
      live behind one 44 px control instead of being aimed at */
@@ -224,6 +235,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     simRef.current = new Engine(scenario);
     declineRef.current = scenario.decline === 'sepsis' ? septicDecline(scenario.weightKg) : null;
     arrestedAtRef.current = null;
+    outcomeRef.current = null; setOutcome(null); stableForRef.current = 0;
     givenRef.current = 0;
     arrestGivenRef.current = 0;
     arrestAdequacyRef.current = 1;
@@ -259,6 +271,21 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           arrestedAtRef.current = s.t;
           arrestGivenRef.current = s.fluidMl;
           arrestAdequacyRef.current = declineRef.current ? declineRef.current.adequacy(s) : 1;
+        }
+        /* the two endings. Lost: two minutes in VF without a rhythm restored. Stabilised:
+           pressure, oxygen and lactate all at target and held there for ninety seconds. */
+        if (!outcomeRef.current) {
+          const tg = scenario.targets;
+          if (s.v.rhythm === 'vf' && s.st.arrest > 120) {
+            outcomeRef.current = { kind: 'lost', at: s.t };
+            setOutcome(outcomeRef.current); setDebrief(true);
+          } else if (s.v.rhythm !== 'vf' && s.v.map >= tg.map && s.v.spo2 >= tg.spo2 && s.v.lactate < 2.4) {
+            stableForRef.current += dt;
+            if (stableForRef.current >= 90) {
+              outcomeRef.current = { kind: 'stabilised', at: s.t };
+              setOutcome(outcomeRef.current); setDebrief(true);
+            }
+          } else stableForRef.current = 0;
         }
         s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
@@ -402,7 +429,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const s = simRef.current;
     if (!s) return;
     if (item.drugId && byId(item.drugId)?.bolus) {
-      if (!cannulaOn) { say('No access. Site a cannula before a push.'); return; }
+      if (!cannulaOn) { refuse('access', 'No access. Site a cannula before a push.'); return; }
       if (s.pushBolus(item.drugId, 0.5)) {
         say(item.name + ' 0.5 mg IV. Watch the rate, and watch the pressure behind it.');
         if (item.drugId === 'atropine') atropineRef.current.push({ t: s.t, dose: 0.5, hr: s.v?.hr ?? 0, map: s.v?.map ?? 0 });
@@ -412,21 +439,22 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     if (item.id === 'cannula') {
       if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
+        setBlocker(null);
         say('Cannula sited in the back of the hand. Access is in.');
-      } else say('Site the cannula in the back of the hand.');
+      } else refuse('access', 'Site the cannula in the back of the hand.');
       return;
     }
     if (item.id === 'givingset') {
-      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
+      if (!cannulaOn) { refuse('access', 'No access. Site a cannula first.'); return; }
       say('The giving set comes with the bag: hang the bag and it runs down to the cannula.');
       return;
     }
     if (item.kind === 'fluid') {
       if (zone === 'hook' || over(hookRef, x, y, 90)) {
-        if (!cannulaOn) { say('No access. Site a cannula before you hang the bag.'); return; }
+        if (!cannulaOn) { refuse('access', 'No access. Site a cannula before you hang the bag.'); return; }
         // placing the bag starts the infusion; the set follows it down
-        if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
-        window.setTimeout(() => put('line', 'patient'), 700);
+        if (!put('crystalloid', 'patient')) { refuse('access', 'No access. Site a cannula before you hang the bag.'); return; }
+        window.setTimeout(() => { put('line', 'patient'); setBlocker(null); }, 700);
         say('Bag hung, pressure bag wide open: 500 mL in about two minutes through a 20 G. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
@@ -436,8 +464,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         zone === 'pumpA' ? 'A' : zone === 'pumpB' ? 'B'
         : over(pumpRefA, x, y, 90) ? 'A' : over(pumpRefB, x, y, 90) ? 'B' : null;
       if (!ch) { say('Drop it on a channel of the pump.'); return; }
-      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
-      if (!lineOn) { say('No line. Hang a bag so the giving set reaches the cannula.'); return; }
+      if (!cannulaOn) { refuse('access', 'No access. Site a cannula first.'); return; }
+      if (!lineOn) { refuse('line', 'No line. Hang a bag so the giving set reaches the cannula.'); return; }
       const occupant = drugIn(ch);
       if (occupant) {
         const held = DRUGS.find((x) => x.id === occupant)!;
@@ -447,6 +475,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
       if (!put(drug.id, pumpPlace(ch))) { say('Channel ' + ch + ' is in use. Nothing was replaced.'); return; }
       setPump(ch, { rate: drug.start.lo, running: false });
+      setBlocker(null);
       say(drug.name + ' on channel ' + ch + '. Set the rate, then start it.');
       return;
     }
@@ -579,6 +608,12 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             ))}
           </div>
           {(() => { const w = snap.alarms.find((a: any) => a.why); return w ? <p className="sim-alarm-why">{w.why}</p> : null; })()}
+          {blocker && (
+            <div className="sim-blocker" role="status" aria-live="polite">
+              <b>{blocker.text}</b>
+              <span>This stays here until it is sorted.</span>
+            </div>
+          )}
         </div>
       )}
 
@@ -656,6 +691,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-guide-foot">
               The guide is a reference, not a checklist. Any drug that moves the right variable helps this patient,
               whichever one it is — and a drug that moves the wrong one will hurt them.
+              The MAP alarm sounds when the pressure has been below 63 for eight seconds and clears at 65,
+              the target. The pair is this simulation's setting, not a published monitoring standard.
             </p>
           </div>
         )}
@@ -666,8 +703,18 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           const drugId = drugIn(ch);
           const d = drugId ? DRUGS.find((x) => x.id === drugId)! : null;
           const ui = pumpUi[ch];
+          /* the armed drug, if the card the student tapped is one that runs on a pump */
+          const armedDrug = sel ? (ITEMS.find((i) => i.id === sel && i.drugId) || null) : null;
           return (
-            <div key={ch} className={'sim-pump' + (d ? ' loaded' : '') + (ui.running ? ' running' : '')}
+            <div key={ch} className={'sim-pump' + (d ? ' loaded' : '') + (ui.running ? ' running' : '') + (armedDrug && !d ? ' target' : '')}
+              onClick={() => {
+                /* an armed drug plus a tap on the channel is the same action as dropping it
+                   there: a student who taps the card and then the channel should not have to
+                   discover that only the drag works */
+                if (!armedDrug || d) return;
+                dropOn(armedDrug.id, ch === 'A' ? 'pumpA' : 'pumpB', 0, 0);
+                setSel(null);
+              }}
               ref={(el) => { if (ch === 'A') pumpRefA.current = el; else pumpRefB.current = el; }}>
               <div className="sim-pump-top">
                 <span className="sim-pump-ch">{ch}</span>
@@ -705,7 +752,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
                   </>
                 ) : (
-                  <p className="sim-pump-hint">Nothing infusing</p>
+                  <p className="sim-pump-hint">{armedDrug ? 'Tap to load ' + armedDrug.name : 'Nothing infusing'}</p>
                 )}
               </div>
             </div>
@@ -1189,6 +1236,13 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <div className="sim-mscroll">
             <span className="sim-eyebrow">Debrief</span>
             <h2>What happened, against what should have</h2>
+            {outcome && (
+              <p className={'sim-lead sim-outcome ' + outcome.kind}>
+                {outcome.kind === 'lost'
+                  ? 'The patient was lost at ' + fmtDuration(outcome.at) + '. The rhythm was not restored.'
+                  : 'Stabilised at ' + fmtDuration(outcome.at) + ' and handed over: pressure, oxygen and lactate all at target and holding.'}
+              </p>
+            )}
             <p className="sim-lead">Run lasted {fmtDuration(snap.t)}.
               Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
             <ol className="sim-debrief">

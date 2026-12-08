@@ -694,7 +694,7 @@
   padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em;
   border:1px solid rgba(255,190,120,.45); background:rgba(255,170,90,.12); color:#ffd9a8;
 }
-.sim-alarm.high{border-color:rgba(255,120,120,.6); background:rgba(255,90,90,.16); color:#ffc9c9}
+.sim-alarm.high, .sim-alarm.danger{border-color:rgba(255,120,120,.6); background:rgba(255,90,90,.16); color:#ffc9c9}
 .sim-alarm-why{margin:0; font-size:11px; line-height:1.45; color:#e7c9a8}
 .sim-vent-circuit{
   padding:5px 10px; border-radius:8px; cursor:pointer; font:inherit; font-size:11px;
@@ -813,3 +813,26 @@
 .sim-loading-spin{width:28px; height:28px; border-radius:50%; border:2px solid rgba(120,200,225,.25); border-top-color:var(--c-accent-line); animation:sim-spin .9s linear infinite}
 @keyframes sim-spin{to{transform:rotate(360deg)}}
 .sim-empty{margin:0; padding:10px 2px; font-size:var(--fs-meta); color:var(--c-ink-3); line-height:1.45}
+
+/* A refusal a learner can miss is not a refusal. The toast marks the tap; this holds the
+   blocking reason until the condition that caused it clears. */
+.sim-blocker{position:static; margin-top:8px; background:rgba(64,26,16,.96); border:1px solid rgba(255,168,120,.55); color:#ffdcc6; padding:10px 14px; border-radius:14px; font-size:var(--fs-meta); display:flex; flex-direction:column; gap:2px}
+.sim-blocker b{font-weight:600}
+.sim-blocker span{opacity:.72; font-size:var(--fs-meta)}
+
+/* an armed drug makes the channels look like what they are: targets */
+.sim-pump.target{outline:2px dashed rgba(143,242,226,.55); outline-offset:3px}
+.sim-pump.target .sim-pump-hint{color:#8ff2e2}
+
+/* Closed means not there. The cards used to stay in the layout behind the dock, so a drag
+   that started where a card sits landed on whatever chrome happened to be on top. display:none
+   takes them out of hit testing entirely. */
+.sim-shelf:not(.open) .sim-items,
+.sim-shelf:not(.open) .sim-cats,
+.sim-shelf:not(.open) .sim-cab-vitals{display:none}
+
+/* the outcome is the loudest line in the debrief, because it is the answer to the only
+   question a student asks at the end: did they live */
+.sim-outcome{font-weight:700}
+.sim-outcome.lost{color:#ffc9c9}
+.sim-outcome.stabilised{color:#a7f3d0}
