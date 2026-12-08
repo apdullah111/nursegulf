@@ -151,6 +151,16 @@ export class Sim {
   private nibpStartedAt = 0;
   lastNibp: { sbp: number; dbp: number; at: number } | null = null;
   fluidMl = 0;
+  /* ---- circulatory death -------------------------------------------------
+     VF is not the only way a patient dies. This one loses the circulation with an organised
+     rhythm still on the monitor: the pressure falls until nothing is being perfused and there
+     is no rhythm change to announce it. Without a state for that the case could not end at all
+     - a student could watch the patient die while the simulator went on asking for the next
+     action. Ninety seconds below a MAP of 20 is the threshold: long enough that a transient
+     trough does not kill, short enough that a patient who is not being perfused is not left
+     running. It is model behaviour with no citation implied; the VF ending keeps its own rule. */
+  circulatoryDeathAt: number | null = null;
+  private lowOutputFor = 0;
   /* ---- the ventilator ---------------------------------------------------
      A device, like the pumps: settings the nurse sets, and the physiology reads them.
      FiO2 drives alveolar oxygen (already modelled), PEEP recruits collapsed lung and
@@ -561,20 +571,32 @@ export class Sim {
        insult and from the catecholamine load, clearance from perfusion. Production is
        accelerated glycolysis and regional hypoperfusion; the catecholamine term is why a
        vasopressor can hold the pressure while the lactate keeps climbing. */
-    const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
+    /* Clearance turns positive at a perfusion a treated patient can actually reach: the gate
+       used to be 0.55, which needed a MAP of about 62 before any lactate cleared at all, so the
+       number could not fall in the very state the treatment was aiming for. */
+    const clearance = clamp((this.v.perfusion - 0.40) * 0.90, -0.05, 0.30);
     /* A pump that is loaded but not running is not delivering anything. Reading `rate` alone
        counted the label's starting rate as if it were in the line: a noradrenaline syringe set
        up at 8 mcg/min and left stopped added the catecholamine term to lactate production and
        to sympathetic tone from the first second of the scenario. */
     const noradR = this.infusing('noradrenaline');
     const adrR = this.infusing('adrenaline');
-    const productionPerMin = 0.16 * this.sepsisLoad + 0.078 * clamp(noradR, 0, 2) + 0.096 * clamp(adrR, 0, 2);
+    /* The catecholamine terms are deliberately small: a patient who is being treated properly
+       must be able to clear more than the drug adds, or the marker rises while the treatment
+       works, which teaches a learner to distrust the one number everybody uses. Model
+       behaviour, no citation implied. */
+    const productionPerMin = 0.16 * this.sepsisLoad + 0.02 * clamp(noradR, 0, 2) + 0.03 * clamp(adrR, 0, 2);
     s.lactate = clamp(s.lactate + (productionPerMin - clearance) * dm, 0.4, 15);
     s.temp = lerp(s.temp, 37.4, 0.004 * dm);
 
     this.lactateTrace.push({ t: this.t, v: s.lactate });
     if (this.lactateTrace.length > 400) this.lactateTrace.shift();
     this.v = this.compute();
+    if (this.v.rhythm !== 'vf') {
+      if (this.v.map < 20) this.lowOutputFor += dt;
+      else this.lowOutputFor = 0;
+      if (this.circulatoryDeathAt === null && this.lowOutputFor >= 90) this.circulatoryDeathAt = this.t;
+    }
     if (this.t - this.lastSampleAt >= 5) {
       this.lastSampleAt = this.t;
       this.trace.push({

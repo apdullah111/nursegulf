@@ -1,27 +1,18 @@
 import puppeteer from 'puppeteer-core';
-import http from 'http'; import fs from 'fs'; import path from 'path';
-const DIR=process.argv[2]||'dist';
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
-const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const buf=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(buf);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(4999);
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const b=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(b);return true}catch{return false}};if(send(path.join('dist',u==='/'?'index.html':u)))return;if(send(path.join('dist','index.html')))return;r.statusCode=404;r.end('')}).listen(5101);
 const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-const pg=await b.newPage();
-await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
-await pg.goto('http://localhost:4999/nursegulf/sim/',{waitUntil:'load'});
-await pg.waitForSelector('.sim-begin');
-await (await pg.$('.sim-begin')).tap();
-await wait(1400);
-const cats=await pg.evaluate(()=>[...document.querySelectorAll('.sim-cats button')].map(b=>b.textContent.trim()));
-console.log('CATS', JSON.stringify(cats));
-for (const c of cats){
-  const h=await pg.evaluateHandle((t)=>[...document.querySelectorAll('.sim-cats button')].find(b=>b.textContent.trim().startsWith(t)),c);
-  const el=h.asElement(); if(!el){ console.log('no cat',c); continue; }
-  await el.tap(); await wait(600);
-  const info=await pg.evaluate(()=>{
-    const it=[...document.querySelectorAll('.sim-items button')].map(b=>b.textContent.trim().slice(0,28));
-    const dr=document.querySelector('.sim-shelf');
-    return {n:it.length, names:it.slice(0,8), drawer: dr?dr.className:'-', h: dr?Math.round(dr.getBoundingClientRect().height):0};
-  });
-  console.log(c,'=>',JSON.stringify(info));
-}
-await b.close(); srv.close();
+const pg=await b.newPage(); await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://127.0.0.1:5101/nursegulf/sim/',{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await (await pg.$('.sim-begin')).tap(); await wait(1500);
+if(!(await pg.evaluate(()=>document.querySelector('.sim-shelf')?.classList.contains('open')))){ await (await pg.$('.sim-cabtab')).tap(); await wait(800); }
+await pg.evaluate(()=>{const last=[...document.querySelectorAll('.sim-cell')].pop(); last.scrollIntoView({block:'center'});}); await wait(700);
+const geo=await pg.evaluate(()=>{const last=[...document.querySelectorAll('.sim-cell')].pop(); const btn=document.querySelector('.sim-examine');
+  const lr=last.getBoundingClientRect(), br=btn.getBoundingClientRect();
+  const overlap=!(lr.bottom<br.top||lr.top>br.bottom||lr.right<br.left||lr.left>br.right);
+  return {lastRow:{top:Math.round(lr.top),bottom:Math.round(lr.bottom),txt:last.textContent.trim().slice(0,40)}, button:{top:Math.round(br.top),bottom:Math.round(br.bottom)}, overlap}});
+console.log('GEOM', JSON.stringify(geo));
+await pg.screenshot({path:'/downloads/shelf-bottom.png'});
+await b.close(); srv.close(); process.exit(0);
