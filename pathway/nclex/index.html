@@ -62,7 +62,32 @@
       setTimeout(function () {
         var again = new MouseEvent(e.type === 'submit' ? 'click' : e.type, { bubbles: true, cancelable: true, view: window });
         again.__ngReplay = true;
-        hit.dispatchEvent(again);
+        /* The page re-renders while the bundle loads (the chip and the gate both
+           render on boot), so the node we held can be gone by now and a dispatch
+           into it is a click nobody hears. Find the control that now stands in
+           its place before replaying; if there is none, a held click on a gated
+           control can only mean "ask them to sign in", so open the gate. */
+        var target = hit;
+        if (!target.isConnected) {
+          var label = String((hit.getAttribute && (hit.getAttribute('aria-label') || hit.textContent)) || '').trim().slice(0, 40);
+          var tag = hit.tagName ? hit.tagName.toLowerCase() : '';
+          var found = null;
+          if (tag && label) {
+            var candidates = document.querySelectorAll(tag);
+            for (var i = 0; i < candidates.length; i++) {
+              var c = candidates[i];
+              if (!c.isConnected) continue;
+              var cl = String((c.getAttribute && (c.getAttribute('aria-label') || c.textContent)) || '').trim().slice(0, 40);
+              if (cl === label) { found = c; break; }
+            }
+          }
+          target = found;
+        }
+        if (target && target.isConnected) {
+          target.dispatchEvent(again);
+        } else if (window.NurseGulfAuth && window.NurseGulfAuth.open) {
+          try { window.NurseGulfAuth.open(); } catch (err) { /* the gate stays closed, as before */ }
+        }
       }, 0);
     });
   };
@@ -198,7 +223,7 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-CPwTlV8g.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-Cmfa6IAn.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-B7jWfiwK.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/pathway/nclex/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
