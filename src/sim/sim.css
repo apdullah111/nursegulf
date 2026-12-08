@@ -694,7 +694,7 @@
   padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em;
   border:1px solid rgba(255,190,120,.45); background:rgba(255,170,90,.12); color:#ffd9a8;
 }
-.sim-alarm.high{border-color:rgba(255,120,120,.6); background:rgba(255,90,90,.16); color:#ffc9c9}
+.sim-alarm.high, .sim-alarm.danger{border-color:rgba(255,120,120,.6); background:rgba(255,90,90,.16); color:#ffc9c9}
 .sim-alarm-why{margin:0; font-size:11px; line-height:1.45; color:#e7c9a8}
 .sim-vent-circuit{
   padding:5px 10px; border-radius:8px; cursor:pointer; font:inherit; font-size:11px;
@@ -823,3 +823,10 @@
 /* an armed drug makes the channels look like what they are: targets */
 .sim-pump.target{outline:2px dashed rgba(143,242,226,.55); outline-offset:3px}
 .sim-pump.target .sim-pump-hint{color:#8ff2e2}
+
+/* Closed means not there. The cards used to stay in the layout behind the dock, so a drag
+   that started where a card sits landed on whatever chrome happened to be on top. display:none
+   takes them out of hit testing entirely. */
+.sim-shelf:not(.open) .sim-items,
+.sim-shelf:not(.open) .sim-cats,
+.sim-shelf:not(.open) .sim-cab-vitals{display:none}
