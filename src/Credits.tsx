@@ -7,6 +7,10 @@
    licence is that. The alternative - a credit line under every page - is what
    the site had, and it is exactly what he asked not to have.
 
+   The only way in is the footer (SiteFooter.tsx), on every page. A licence
+   line that must be reproduced word for word goes in `line`, and it is written
+   exactly as the licence states it, symbol included.
+
    Nothing on this page is decoration. Each entry names the thing, who made it,
    what licence it is under, and where it came from.
    ========================================================================== */
@@ -18,16 +22,20 @@ type Entry = {
   href: string;
   linkText: string;
   note?: string;
+  /* The attribution line the licence requires, written exactly as the licence
+     states it. Not a summary of the licence: the words and the symbols. */
+  line?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
     what: '3D anatomy models',
-    who: 'Human Reference Atlas, CCF 3D Reference Object Library',
-    licence: 'CC BY 4.0',
-    href: 'https://github.com/hubmapconsortium/ccf-3d-reference-object-library',
-    linkText: 'github.com/hubmapconsortium',
-    note: 'The heart on the landing page and the specimen pieces are built from these meshes, unmodified apart from colour and lighting.',
+    who: 'BodyParts3D, The Database Center for Life Science',
+    licence: 'CC Attribution 4.0 International',
+    href: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html',
+    linkText: 'dbarchive.biosciencedbc.jp/bodyparts3d',
+    line: 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International',
+    note: 'The heart on the landing page, and the kidney, lung and vessel pieces in the study sections, are built from these meshes. The geometry is as published; the colour, material and lighting were made here.',
   },
   {
     what: 'Typefaces',
@@ -64,6 +72,7 @@ export function Credits() {
             <p className="credit-what">{e.what}</p>
             <h2 className="credit-who">{e.who}</h2>
             <p className="credit-licence">{e.licence}</p>
+            {e.line && <p className="credit-line">{e.line}</p>}
             {e.note && <p className="credit-note">{e.note}</p>}
             <a className="credit-link" href={e.href} target="_blank" rel="noopener noreferrer">
               {e.linkText}

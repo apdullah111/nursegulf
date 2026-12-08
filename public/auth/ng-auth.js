@@ -1077,7 +1077,10 @@
   var GATE_EVERY_ACTION = true;
 
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
-  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast';
+  /* The footer is not the gate's business. The privacy note and the credits page are the two
+     things a visitor has to be able to open without an account - the licence on the 3D models
+     requires the credit to be reachable - and they are the only interactive things down there. */
+  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast, .foot';
 
   function gate(e) {
     if (state.replay) return;

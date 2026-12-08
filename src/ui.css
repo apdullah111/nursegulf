@@ -545,6 +545,19 @@
   font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);
   color: var(--c-ink-2);
 }
+/* The line a licence requires, word for word, with its own symbols. Set apart
+   from the note so it can never be read as a summary of it, and never broken
+   up: it is the string a licence reviewer looks for. */
+.credit-line {
+  margin: var(--sp-2) 0 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 2px solid var(--c-accent-line);
+  border-radius: 0 var(--r-2) var(--r-2) 0;
+  background: var(--c-surface);
+  font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink);
+  overflow-wrap: anywhere;
+}
 .credit-link {
   margin-top: var(--sp-1);
   justify-self: start;

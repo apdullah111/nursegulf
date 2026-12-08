@@ -30,6 +30,7 @@ import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { Empty } from './Empty';
 import { Credits } from './Credits';
+import { SiteFooter } from './SiteFooter';
 import { SimPage } from './sim/Sim';
 import { Analytics } from './Analytics';
 
@@ -720,6 +721,7 @@ export function App() {
         </header>
         <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
         </main>
+        <SiteFooter />
         <nav className="tabbar" aria-label="Main" ref={tabRef}>
           {TABS.map((t) => (
             <button
