@@ -437,12 +437,14 @@ def egypt(limit=5000):
     return out[:limit]
 
 def kfshrc(limit=5000):
-    import os,time
+    import os,time,datetime
     f='/downloads/nursegulf/kfshrc.json'
-    if not os.path.exists(f): return []
-    if time.time()-os.path.getmtime(f)>86400: return []
+    if not os.path.exists(f): raise RuntimeError('kfshrc.json missing')
+    if time.time()-os.path.getmtime(f)>7*86400: raise RuntimeError('kfshrc.json older than 7 days; refresh the KFSHRC scrape')
+    today=datetime.date.today().isoformat()
     out=[]
     for r in json.load(open(f)):
+        if r.get('deadline') and r['deadline']<today: continue
         out.append(dict(title=r['title'],employer=r['employer'],city=r['city'],url=r['url'],
             posted=None,deadline=r.get('deadline'),source='KFSHRC',sector='hospital',country='SA'))
     return out
@@ -775,7 +777,9 @@ def main():
     args=[a for a in sys.argv[1:] if a]
     if args and (args[0] in STAGES or args[0]=='all'):
         names=STAGES if args[0]=='all' else args
-        for n in names: run_stage(n)
+        for n in names:
+            try: run_stage(n)
+            except Exception as e: print('stage',n,'FAILED',type(e).__name__,str(e)[:120],file=sys.stderr)
         return
 
     only=sys.argv[1:] 

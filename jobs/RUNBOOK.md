@@ -52,3 +52,8 @@ Run the stages one at a time; each writes its own file under cache/, so a stage 
   probe 6-35s (rotating link check, writes live_cache.json) | emit 0.4s (the only stage that touches index.json)
 `python3 build.py all` runs the same list in order and skips anything fresh.
 If the job dies at any point, index.json still holds the last complete feed: emit writes index.json.tmp and only renames it over index.json once the whole file is written, so a killed run cannot leave a partial feed, and Pages keeps serving the last deployed file.
+
+## Stage notes (2026-12-08)
+- Every stage runs inside its own try/except: a failing source prints `stage <name> FAILED ...` and the remaining stages still run; the failed stage keeps its previous cache.
+- KFSHRC reads `kfshrc.json` and now filters rows whose apply-by date has passed inside the stage. A file older than 7 days raises instead of returning zero rows, so a stale scrape can never silently empty Saudi Arabia.
+- MyCareersFuture returned HTTP 504 twice on the 2026-12-08 05:00 run; Singapore served its last good cache (2,051 rows) unchanged.
