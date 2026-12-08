@@ -11,8 +11,9 @@
  */
 import fs from 'fs';
 import { ROUTES } from './routes.mjs';
+import { SITE_URL } from './site.mjs';
 
-const BASE = 'https://apdullah111.github.io/nursegulf/';
+const BASE = SITE_URL;
 
 const today = new Date().toISOString().slice(0, 10);
 const body = ROUTES.map((r) => {

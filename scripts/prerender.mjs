@@ -8,8 +8,9 @@
 import fs from 'fs';
 import path from 'path';
 import { ROUTES } from './routes.mjs';
+import { SITE_URL, ORG_ID, WEBSITE_ID } from './site.mjs';
 
-const BASE = '/nursegulf/'; // the one string that changes with a custom domain (see vite.config.ts)
+const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
 /* The bank's counts travel inside the page: the landing then paints on the first frame instead of
    waiting for a fetch. Same JSON file the app would have asked for, copied at build time. */
@@ -42,6 +43,33 @@ if (JSON.stringify(manifest) !== JSON.stringify(actual)) {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/* Metadata only: nothing here changes a pixel. The absolute address comes from scripts/site.mjs, so
+   a domain move is one edit. No sameAs, address, telephone, email, foundingDate, aggregateRating,
+   review, SearchAction, Course or LearningResource, and no price claim: the site cannot fill those
+   truthfully yet, and a rich result built on a guess is worse than none. */
+const siteTags = () =>
+  [
+    '<link rel="apple-touch-icon" href="' + SITE_URL + 'apple-touch-icon.png" />',
+    '<link rel="icon" type="image/png" sizes="192x192" href="' + SITE_URL + 'logo-192.png" />',
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="NurseGulf" />',
+    '<meta property="og:image" content="' + SITE_URL + 'og-image-1200x630.jpg" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<meta name="twitter:image" content="' + SITE_URL + 'og-image-1200x630.jpg" />',
+  ].join('\n  ');
+
+const pageTags = (meta, canonical) =>
+  [
+    siteTags(),
+    '<meta property="og:title" content="' + esc(meta.title) + '" />',
+    '<meta property="og:description" content="' + esc(meta.desc) + '" />',
+    '<meta property="og:url" content="' + canonical + '" />',
+    '<meta name="twitter:title" content="' + esc(meta.title) + '" />',
+    '<meta name="twitter:description" content="' + esc(meta.desc) + '" />',
+  ].join('\n  ');
+
 // the titles live in src/meta.ts, but that module is not part of the SSR bundle's exports here;
 // keep the small table in one place by reading it out of the client bundle is worse than a copy,
 // so the copy is checked: the prerenderer fails loudly if a route has no entry.
@@ -54,7 +82,7 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
   const meta = META[id];
   if (!meta) throw new Error(`prerender: no title for route ${id} in scripts/route-meta.json`);
 
-  const canonical = rel ? `${BASE}${rel}/` : BASE;
+  const canonical = rel ? `${SITE_URL}${rel}/` : SITE_URL;
   let html = shell
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`)
@@ -71,19 +99,33 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
      type whose required fields are missing would be worse than shipping none. */
   const graph = rel === ''
     ? [
-        { '@type': 'WebSite', name: 'NurseGulf', url: BASE, inLanguage: 'en' },
-        { '@type': 'Organization', name: 'NurseGulf', url: BASE, logo: `${BASE}favicon.svg` },
+        {
+          '@type': 'Organization',
+          '@id': ORG_ID,
+          name: 'NurseGulf',
+          url: SITE_URL,
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}logo-512.png`, width: 512, height: 512 },
+        },
+        {
+          '@type': 'WebSite',
+          '@id': WEBSITE_ID,
+          name: 'NurseGulf Practice',
+          url: SITE_URL,
+          publisher: { '@id': ORG_ID },
+          inLanguage: 'en',
+        },
       ]
     : [
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
-            { '@type': 'ListItem', position: 2, name: 'Pathways', item: `${BASE}pathways/` },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Pathways', item: `${SITE_URL}pathways/` },
             { '@type': 'ListItem', position: 3, name: meta.title.replace(/ · NurseGulf$/, ''), item: canonical },
           ],
         },
       ];
+  html = html.replace('</head>', '  ' + pageTags(meta, canonical) + '\n</head>');
   const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   html = html.replace('</head>', `  <script type="application/ld+json">${jsonld}</script>\n</head>`);
 
@@ -96,16 +138,17 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
 /* The routes the app renders on the client get the shell as their own index.html. Without these a
    reload, a bookmark, a shared link or a home-screen icon is a 404: the page works when you click
    into it and fails the moment you come back to it. */
+const shellWithTags = shell.replace('</head>', '  ' + siteTags() + '\n</head>');
 let appPages = 0;
 for (const rel of APP_PATHS || []) {
   const dir = path.join(DIST, rel);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), shell);
+  fs.writeFileSync(path.join(dir, 'index.html'), shellWithTags);
   appPages++;
 }
 
 // GitHub Pages serves 404.html for a path with no file. It has to be the app shell, or a deep
 // link that arrives before the prerendered files exist would show Pages' own 404.
-fs.writeFileSync(path.join(DIST, '404.html'), shell);
+fs.writeFileSync(path.join(DIST, '404.html'), shellWithTags);
 
 console.log(`prerender: ${written} page(s) written, ${appPages} app route page(s), 404.html copied`);
