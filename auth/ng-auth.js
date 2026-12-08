@@ -1040,8 +1040,11 @@
      moves a person between pages, links out, the footer, and the jobs board's
      country grid. What asks is the thing that needs an account to work at all -
      a question option, a timed mock that has to be resumed, a form, a code to
-     redeem. A wall in front of the reading loses the reader. */
-  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid';
+     redeem. A wall in front of the reading loses the reader. The jobs list goes with the
+     country grid: a vacancy whose requisitions only open behind a sign-up is a section that
+     does not work for the nurse reading it. Nothing in the list writes to an account - its
+     only write-shaped control is the dead-link report, which is a mailto link. */
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list';
 
 
   function gate(e) {
