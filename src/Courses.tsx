@@ -161,8 +161,8 @@ const WHAT: Record<Part, string> = {
 };
 
 const SUBS: Record<Part, string> = {
-  courses: 'Free nursing courses, in every country the file covers. The certificate comes from the provider, and it is free wherever the row says so.',
-  diplomas: 'Free accredited nursing diplomas, in every country the file covers.',
+  courses: 'Courses from accredited US nursing education providers, in English. The certificate comes from the provider and is free wherever the row says so; much of the catalogue behind these rows is paid.',
+  diplomas: 'Free accredited nursing diplomas. The certificate comes from the provider.',
   events: 'Nursing conferences and events, in person and online.',
 };
 
