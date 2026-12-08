@@ -210,3 +210,24 @@ Jordan is **not a documented zero**. Nothing in this file says Jordan has no nur
 - akhtaboot.com when its maintenance ends (it is the route most Jordanian private hospitals use, so it also reopens KHCC and others).
 - Amman private hospitals with their own reachable sites: Al Khalidi, Specialty, Al Essra, Istiklal, Arab Medical Center.
 - Any Jordanian Ministry of Health / civil-service nursing recruitment page, if it is published openly.
+
+## Qatar, status 2026-12-08 (probes, nothing readable yet)
+
+Qatar is not a documented zero: no Qatari board that lists postings has been read, so there is nothing to call empty.
+
+### Unreachable or not readable from here
+- **Hamad Medical Corporation** - hamad.qa/EN/Join-Us/HR/Pages/Home.aspx and the Nursing "Professional Opportunities" page answer (web_fetch, 2026-12-08) but carry recruitment text only, no vacancy list. The actual vacancies sit in their Oracle EBS iRecruitment application at ebusiness.hamad.qa. Routes tried there: `OA.jsp?OAFunc=IRC_VIS_VAC_STARTPAGE` returns "Function not available to this responsibility", `jtfSearchJob.jsp` returns 403, `IRC_VIS_VAC_DISPLAY` comes back empty. The "Apply Online" link on hamad.qa is a WebForm postback, so there is no stable public URL to a vacancy list. Not readable from here; this is not evidence that HMC has no nursing vacancies.
+- **Sidra Medicine** - sidra.org/careers, /join-us, /careers-at-sidra and /working-at-sidra all return 404 (2026-12-08). The careers route is on some other path and has not been found yet.
+- **Al Ahli Hospital** - al-ahli.com/careers returns 404 (2026-12-08).
+- **The View Hospital** - theviewhospital.qa/careers fails to fetch (2026-12-08).
+
+### Next routes for Qatar
+The HMC iRecruitment search page opened from a real browser session (the nurse-facing "Apply Online" flow, which may yield a shareable vacancy URL), Sidra's actual careers host, the Qatari public health sector jobs route, and private hospitals that run their own ATS.
+
+## Oman, status 2026-12-08 (a real nursing vacancy we can see but cannot automate)
+
+- **Badr Al Samaa Hospitals** - https://www.badralsamaahospitals.com/careers answers through our fetch route and in the cloud browser (2026-12-08), and robots.txt is `Disallow:` with no paths listed, so everything is allowed. The page lists six openings, one of them nursing: "Staff Nurses", diploma or bachelor's degree in nursing, 2+ years in ward, ICU, OT, dialysis or OPD, at nine Oman locations (Al Khuwair, Ruwi, Al Khoud, Barka, Nizwa, Sur, Sohar, Falaj Al Qabail, Salalah). There is no posted date, no page per posting and no application email; the page carries an enquiry form and phone numbers, and its job images are dated 2019, so the list may be evergreen.
+- Why no row ships from it today: the host answers **403 to our builder on every route a script can take** (www and apex, browser-like headers, urllib and curl alike) because of a Cloudflare managed challenge. The crawler gets through, the builder does not, and robots.txt itself is only readable through the crawler for the same reason. A daily source needs a fetch the builder can make on every run, so there is no `badr` stage. A hand-copied row would be a line in the feed that no run can re-verify and that carries no posted date.
+- Next route: either a decision to ship one manually verified Oman row marked as such, or an Omani employer whose vacancy list our builder can fetch.
+
+Oman is therefore still not a documented zero. It has one nursing vacancy on record from a page read today, and no automated route yet.
