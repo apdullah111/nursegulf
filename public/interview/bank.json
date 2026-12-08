@@ -745,19 +745,7 @@
               "text": "Patient right"
             },
             {
-              "text": "Patient assessment"
-            },
-            {
               "text": "Documentation (N. Notes - N. Care Plane)"
-            },
-            {
-              "text": "International patient safety goals"
-            },
-            {
-              "text": "Glasgow coma scale (GCS)"
-            },
-            {
-              "text": "Vital signs"
             },
             {
               "text": "Patient connections care"
@@ -766,13 +754,7 @@
               "text": "Care For Bedridden patient"
             },
             {
-              "text": "ECG"
-            },
-            {
               "text": "Ryle feeding & N. management"
-            },
-            {
-              "text": "Blood Transfusion"
             },
             {
               "text": "Sampling (urine - sputum)"
@@ -784,25 +766,7 @@
               "text": "TPN- PT. Monitoring"
             },
             {
-              "text": "ABG procedure & values"
-            },
-            {
-              "text": "Allergy test"
-            },
-            {
-              "text": "Extravasation"
-            },
-            {
-              "text": "Pre & post-operative care"
-            },
-            {
               "text": "High alert drugs - 10 rights of medications"
-            },
-            {
-              "text": "IV IG"
-            },
-            {
-              "text": "Albumin infusion"
             },
             {
               "text": "Chest tube care & complication"
@@ -818,15 +782,6 @@
             },
             {
               "text": "Tracheostomy care"
-            },
-            {
-              "text": "Fall risk assessment"
-            },
-            {
-              "text": "Gastrostomy care"
-            },
-            {
-              "text": "Colostomy care"
             },
             {
               "text": "DVT N. Management"
@@ -1403,6 +1358,965 @@
               "verified_at": "2026-12-09",
               "overlap": null
             }
+          ]
+        },
+        {
+          "title": "Cardiac ICU and cardiology questions",
+          "questions": [
+              {
+                "text": "What is myocardial infarction?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Death of heart muscle from a sudden loss of blood supply, usually when an atherosclerotic plaque ruptures and a thrombus blocks a coronary artery. The diagnosis is made on the history, the ECG changes and the troponin, and the treatment is to restore flow as fast as possible.",
+                "rationale": "It separates the mechanism from the symptoms, which is what the next questions build on.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u062c\u0644\u0637\u0629 \u0627\u0644\u0642\u0644\u0628 (\u0627\u062d\u062a\u0634\u0627\u0621 \u0639\u0636\u0644\u0629 \u0627\u0644\u0642\u0644\u0628)\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the common signs and symptoms of acute MI?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Central crushing chest pain that may radiate to the arm, jaw or back, lasting more than twenty minutes and not relieved by rest; sweating, nausea and vomiting, breathlessness, and a sense of impending doom. In women, older patients and people with diabetes it can present as breathlessness, fatigue, indigestion or confusion without classic pain, which is why the ECG is done on the presentation and not on the story alone.",
+                "rationale": "The atypical presentations are the point: they are the ones that get sent home.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a \u0648\u0627\u0644\u0623\u0639\u0631\u0627\u0636 \u0627\u0644\u0634\u0627\u0626\u0639\u0629 \u0644\u0644\u062c\u0644\u0637\u0629 \u0627\u0644\u062d\u0627\u062f\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the difference between STEMI and NSTEMI?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "A STEMI shows ST elevation in two contiguous leads, which usually means a complete occlusion, and it needs immediate reperfusion by primary PCI or thrombolysis. An NSTEMI shows ST depression, T wave inversion or a normal ECG with a raised troponin, which means partial occlusion, and it is managed with medication and an early invasive strategy rather than immediate lysis.",
+                "rationale": "The difference is the treatment, not the label, and the interviewer is testing that.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 STEMI \u0648NSTEMI\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you recognize an abnormal ECG?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Work through the same list: rate, rhythm, P waves and their relation to the QRS, the PR interval, the width of the QRS, the axis, then ST elevation or depression, T wave changes and the QT. Compare with a previous tracing, and treat the patient rather than the paper: a rhythm that looks alarming on a monitor may be artefact, and a patient who looks unwell is abnormal whatever the trace says.",
+                "rationale": "It tests a system rather than pattern-spotting.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062a\u0639\u0631\u0641 \u0639\u0644\u0649 \u062a\u062e\u0637\u064a\u0637 \u0642\u0644\u0628 \u063a\u064a\u0631 \u0637\u0628\u064a\u0639\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the characteristics of ventricular tachycardia?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "A wide-complex tachycardia, usually regular, at a rate above about 120, with no clear relationship between P waves and QRS. A run of more than thirty seconds, or one that causes hypotension, chest pain or a reduced conscious level, is sustained and needs immediate treatment, cardioversion if there is a pulse and defibrillation if there is not.",
+                "rationale": "The distinction that matters is whether there is a pulse and whether the patient is stable.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u062e\u0635\u0627\u0626\u0635 \u062a\u0633\u0631\u0639 \u0627\u0644\u0642\u0644\u0628 \u0627\u0644\u0628\u0637\u064a\u0646\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is ventricular fibrillation?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Chaotic electrical activity in the ventricles with no coordinated contraction, so there is no cardiac output. On the monitor it is a disorganised wavy line, the patient is unresponsive with no pulse, and the treatment is immediate defibrillation with continuous compressions.",
+                "rationale": "It is the rhythm the whole arrest algorithm is built around.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u0631\u062c\u0641\u0627\u0646 \u0627\u0644\u0628\u0637\u064a\u0646\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is atrial fibrillation?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "An irregularly irregular rhythm with no clear P waves, caused by chaotic atrial activity. The heart rate can be fast, normal or slow, and the risks are a fast ventricular rate, heart failure and stroke from atrial thrombus, so the treatment is rate or rhythm control plus an assessment for anticoagulation.",
+                "rationale": "The stroke risk is the part candidates forget.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u0631\u062c\u0641\u0627\u0646 \u0627\u0644\u0623\u0630\u064a\u0646\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the difference between SVT and VT?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "SVT is a narrow-complex tachycardia, usually regular, with QRS under 120 milliseconds, and a stable patient can often be converted with vagal manoeuvres or adenosine. VT is wide-complex, comes from the ventricle, and is more likely in a patient with structural heart disease; an unstable patient with either needs synchronised cardioversion, and a pulseless VT is defibrillated.",
+                "rationale": "The width of the complex and the stability of the patient decide the treatment.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 SVT \u0648VT\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the indications for temporary pacemaker insertion?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Symptomatic bradycardia that does not respond to atropine, complete heart block, high-grade second-degree block, sick sinus syndrome with symptoms, and prophylaxis before surgery in a patient with a conduction defect. It is also used to override a tachyarrhythmia and, in some protocols, after an inferior infarct with heart block.",
+                "rationale": "It tests whether you know pacing is for symptomatic or high-risk block, not for any slow rate.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u062f\u0648\u0627\u0639\u064a \u062a\u0631\u0643\u064a\u0628 \u0645\u0646\u0638\u0645 \u0636\u0631\u0628\u0627\u062a \u0627\u0644\u0642\u0644\u0628 \u0627\u0644\u0645\u0624\u0642\u062a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the nursing care for a patient with a pacemaker?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Monitor the rhythm and the rate, keep the insertion site and the limb still as the policy requires, and watch for the signs of failure to capture or to sense. Check the blood pressure and the perfusion, record the pacing mode and the settings set by the team, keep the patient away from strong magnetic fields, and make sure the wound is checked before discharge.",
+                "rationale": "It is the observations and the recognition of failure that a ward nurse owns.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0631\u0639\u0627\u064a\u0629 \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0644\u0645\u0631\u064a\u0636 \u0645\u0646\u0638\u0645 \u0636\u0631\u0628\u0627\u062a \u0627\u0644\u0642\u0644\u0628\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is cardiac output?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "The volume of blood the heart pumps in a minute: the stroke volume multiplied by the heart rate, normally about 4 to 8 litres a minute. It falls when the stroke volume falls (poor contractility, low filling, high afterload) or when the rate is too fast or too slow to fill.",
+                "rationale": "It is the number behind every perfusion question.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u0646\u062a\u0627\u062c \u0627\u0644\u0642\u0644\u0628\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is ejection fraction?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "The percentage of the blood in the left ventricle that is ejected with each beat, normally about 55 to 70%. A reduced ejection fraction means a weak pump, and it is the measurement that classifies heart failure and decides much of the treatment.",
+                "rationale": "It is how the team describes the pump, so a nurse should know what the number means.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u0643\u0633\u0631 \u0627\u0644\u0642\u0630\u0641\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of heart failure?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Breathlessness on exertion and lying flat, orthopnoea, paroxysmal nocturnal dyspnoea, fatigue, a raised jugular venous pressure, bibasal crackles, pitting oedema, weight gain over days, and a third heart sound. In a decompensation the patient is tachycardic, may be hypoxic and may be confused.",
+                "rationale": "The daily weight and the orthopnoea are what a nurse can catch before the crisis.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0641\u0634\u0644 \u0627\u0644\u0642\u0644\u0628\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is cardiogenic shock?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "A state in which the heart cannot pump enough to perfuse the organs, usually after a large infarct: hypotension, cold clammy peripheries, oliguria, confusion, a raised venous pressure and pulmonary congestion. The treatment is oxygen, careful fluid only if the filling is low, inotropes or vasopressors, and urgent revascularisation of the cause.",
+                "rationale": "It is the shock where fluid can make things worse, which is the judgement being tested.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0635\u062f\u0645\u0629 \u0627\u0644\u0642\u0644\u0628\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing interventions for acute pulmonary edema?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sit the patient upright, give oxygen to target and consider non-invasive ventilation, and give the diuretic, nitrate and morphine the team prescribes. Monitor the respiratory rate, the saturation, the blood pressure and the urine output closely, insert a catheter if one is needed to measure the response, and watch for the blood pressure falling as the diuresis takes effect.",
+                "rationale": "Position and oxygen first, then the drugs, then the measurement of whether they worked.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u062a\u062f\u062e\u0644\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0641\u064a \u0627\u0644\u0648\u0630\u0645\u0629 \u0627\u0644\u0631\u0626\u0648\u064a\u0629 \u0627\u0644\u062d\u0627\u062f\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of cardiac tamponade?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Falling blood pressure with a rising venous pressure, muffled heart sounds, tachycardia, pulseless electrical activity on the monitor, and a narrowing pulse pressure with pulsus paradoxus. It follows penetrating trauma, cardiac surgery or a pericardial effusion, and the treatment is immediate drainage, not fluid alone.",
+                "rationale": "It is the obstructive shock a nurse can recognise from the three signs and a falling pressure.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0627\u0646\u062f\u062d\u0627\u0633 \u0627\u0644\u0642\u0644\u0628\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the purpose of an intra-aortic balloon pump?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "It inflates in diastole to improve coronary perfusion and deflates in systole to reduce afterload, so it increases cardiac output and reduces the work of the heart. It is used as a bridge in cardiogenic shock or before high-risk surgery, and the nurse watches the timing, the limb perfusion and the balloon position.",
+                "rationale": "It tests whether you know it is a bridge and what it does in each phase of the cycle.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u063a\u0631\u0636 \u0645\u0646 \u0628\u0627\u0644\u0648\u0646 \u0627\u0644\u0623\u0648\u0631\u0637\u0649 \u0627\u0644\u0645\u0636\u0627\u062f \u0644\u0644\u0646\u0628\u0636\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is ECMO?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Extracorporeal membrane oxygenation: blood is taken out of the body, oxygenated outside it and returned, so the lungs, the heart or both can rest. It is used in severe respiratory or cardiac failure that has not responded to conventional treatment, and it needs a specialist team, anticoagulation and continuous observation.",
+                "rationale": "It is the ceiling of organ support, and the answer should say what it replaces.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u062c\u0647\u0627\u0632 ECMO\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the difference between VA-ECMO and VV-ECMO?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "VV-ECMO takes blood from a vein and returns it to a vein, so it supports oxygenation only, and it is used in isolated respiratory failure. VA-ECMO takes blood from a vein and returns it to an artery, so it supports both oxygenation and the circulation, and it is used in cardiac failure or combined failure.",
+                "rationale": "The letters are the anatomy, and the anatomy is the answer.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 VA-ECMO \u0648VV-ECMO\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing responsibilities for a patient receiving ECMO?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Watch the circuit and the pressures continuously, check the cannula sites for bleeding, keep the anticoagulation within the range the team sets, and monitor the patient's own gas exchange, perfusion and organ function. Keep the patient sedated as the protocol requires, prevent pressure injury and infection, and never clamp or disconnect the circuit: call the perfusion team for any alarm or change.",
+                "rationale": "The circuit is the patient's circulation, so the rule is that nobody improvises with it.",
+                "arabic": "\u0645\u0627 \u0645\u0633\u0624\u0648\u0644\u064a\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636 \u0644\u0645\u0631\u064a\u0636 \u0639\u0644\u0649 ECMO\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the complications of coronary angiography?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Bleeding or haematoma at the access site, a pseudoaneurysm or arteriovenous fistula, retroperitoneal bleeding with a femoral approach, contrast-induced kidney injury, an allergic reaction to contrast, arrhythmia, and, rarely, dissection or stroke. The nurse's part is watching the site, the limb and the urine output.",
+                "rationale": "It tests whether you watch the access site and the kidneys, which are the two that show up on the ward.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0645\u0636\u0627\u0639\u0641\u0627\u062a \u0642\u0633\u0637\u0631\u0629 \u0627\u0644\u0642\u0644\u0628 \u0627\u0644\u062a\u0634\u062e\u064a\u0635\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing responsibilities after cardiac catheterization?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Check the access site and the distal pulses, colour, warmth, sensation and movement of the limb every fifteen minutes for the first hour and then on the schedule, and keep the limb still for the time the policy sets. Monitor the blood pressure, the heart rate and the rhythm, push fluids as prescribed to clear the contrast, watch the urine output, and report any bleeding, expanding haematoma, back pain or a cold pale limb at once.",
+                "rationale": "The back pain and the cold limb are the two findings that must not wait.",
+                "arabic": "\u0645\u0627 \u0645\u0633\u0624\u0648\u0644\u064a\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636 \u0628\u0639\u062f \u0642\u0633\u0637\u0631\u0629 \u0627\u0644\u0642\u0644\u0628\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of poor peripheral perfusion?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Cool, pale or mottled skin, a capillary refill longer than three seconds, weak or absent peripheral pulses, reduced urine output, a falling blood pressure, rising lactate and confusion. The knees and the fingers are where the mottling appears first.",
+                "rationale": "It is the bedside assessment that shows shock before the blood pressure does.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0636\u0639\u0641 \u0627\u0644\u062a\u0631\u0648\u064a\u0629 \u0627\u0644\u0637\u0631\u0641\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the purpose of troponin testing?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Troponin is released when heart muscle is damaged, so a rise with a compatible history and ECG supports a myocardial infarction, and a serial change over hours shows the damage evolving. A single normal value early does not exclude an infarct, and troponin also rises in other causes of strain such as pulmonary embolism, sepsis and renal failure.",
+                "rationale": "The serial change and the false positives are what the question is testing.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u063a\u0631\u0636 \u0645\u0646 \u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u062a\u0631\u0648\u0628\u0648\u0646\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you assess hemodynamic instability?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Put the numbers together: blood pressure and mean arterial pressure, heart rate and rhythm, the trend in both, capillary refill and mottling, urine output, the conscious level and the lactate. Add the filling pressures and the cardiac output where they are measured, and decide whether the problem is the pump, the volume or the vessels.",
+                "rationale": "It is a synthesis question, and the answer should show the order you think in.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u0642\u064a\u0651\u0645 \u0639\u062f\u0645 \u0627\u0644\u0627\u0633\u062a\u0642\u0631\u0627\u0631 \u0627\u0644\u062f\u0645\u0648\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              }
+            
+          ]
+        },
+        {
+          "title": "Emergency and trauma questions",
+          "questions": [
+              {
+                "text": "What is triage?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sorting patients by how urgently they need care rather than by when they arrived, using a primary survey and the unit's triage scale. The aim is to find the ones who will die without immediate treatment, get them seen first, and reassess everyone who waits because a triage category can change.",
+                "rationale": "It is the one skill the whole emergency department is organised around.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u0641\u0631\u0632 (Triage)\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the principles of the ABCDE assessment?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Airway, breathing, circulation, disability and exposure, in that order, and you treat each problem before you move to the next. It is repeated after every intervention and whenever the patient changes, because a patient who was stable two minutes ago may not be now.",
+                "rationale": "The order and the reassessment are the two things being tested.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0645\u0628\u0627\u062f\u0626 \u062a\u0642\u064a\u064a\u0645 ABCDE\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you manage a patient with severe trauma?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Primary survey with cervical spine control and immediate control of external bleeding, then oxygen, two large-bore lines, fluids titrated to a palpable pulse rather than to a normal blood pressure, and prevention of hypothermia. Then the secondary survey head to toe with a log roll, and transfer to definitive care, usually surgery, without delay.",
+                "rationale": "Permissive hypotension and warmth are the parts that separate a good answer.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u0645\u0631\u064a\u0636 \u0627\u0644\u0631\u0636\u062d \u0627\u0644\u0634\u062f\u064a\u062f\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the first interventions for an unconscious patient?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Check for a response and call for help, open the airway with a head tilt and chin lift unless trauma is suspected, and look, listen and feel for breathing. If breathing, put them in the recovery position, give oxygen, attach the monitor, check the glucose, and never leave them alone while you find the cause.",
+                "rationale": "Airway and glucose are the two reversible causes a nurse can act on first.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0623\u0648\u0644\u0649 \u0627\u0644\u062a\u062f\u062e\u0644\u0627\u062a \u0644\u0645\u0631\u064a\u0636 \u0641\u0627\u0642\u062f \u0627\u0644\u0648\u0639\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you manage an anaphylactic reaction?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Stop the trigger, call for help, and give adrenaline intramuscularly into the outer thigh at once, 0.5 mg of 1 in 1000 for an adult, repeated after five minutes if there is no improvement. Lay the patient flat with the legs raised, give high-flow oxygen, start a fluid bolus, monitor continuously, and add antihistamine and steroid only after adrenaline.",
+                "rationale": "Adrenaline first and intramuscular is the answer; everything else is second line.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u062a\u0641\u0627\u0639\u0644 \u0627\u0644\u062a\u0623\u0642 (Anaphylaxis)\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the initial interventions for stroke?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Note the exact time the symptoms started or the patient was last seen well, because it decides the treatment. Airway and oxygen if needed, check and correct the glucose, keep the patient nil by mouth, do not lower the blood pressure unless it is very high, and get an urgent CT to separate a clot from a bleed before any aspirin.",
+                "rationale": "The time of onset and the CT come before any drug.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u062a\u062f\u062e\u0644\u0627\u062a \u0627\u0644\u0623\u0648\u0644\u064a\u0629 \u0644\u0644\u0633\u0643\u062a\u0629 \u0627\u0644\u062f\u0645\u0627\u063a\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the difference between ischemic and hemorrhagic stroke?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "An ischaemic stroke is a blocked vessel and accounts for most strokes; a haemorrhagic stroke is a bleed into or around the brain. The CT scan separates them, and the treatments are opposite: clot-busting and thrombectomy for the first, blood pressure control and reversal of anticoagulation for the second.",
+                "rationale": "It is why nobody gives aspirin before the scan.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 \u0627\u0644\u0633\u0643\u062a\u0629 \u0627\u0644\u0625\u0642\u0641\u0627\u0631\u064a\u0629 \u0648\u0627\u0644\u0646\u0632\u0641\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of hypoglycemia?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sweating, tremor, palpitations, hunger and pallor from the adrenaline response, then confusion, irritability, slurred speech, drowsiness, seizures and coma as the brain is starved of glucose. A glucose below 70 mg/dL is low, and a patient with diabetes who is confused is hypoglycaemic until the meter says otherwise.",
+                "rationale": "The behavioural change is often the first sign anyone notices.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0646\u0642\u0635 \u0633\u0643\u0631 \u0627\u0644\u062f\u0645\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you manage severe hypoglycemia?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "If the patient can swallow, give fast-acting oral carbohydrate and recheck in ten to fifteen minutes. If they cannot, give intravenous glucose (25 to 50 ml of 50% dextrose, or 150 to 200 ml of 10%), or glucagon intramuscularly if there is no access, then recheck, give longer-acting carbohydrate once they are awake, and look for why it happened.",
+                "rationale": "The route follows whether the airway is safe.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u0646\u0642\u0635 \u0627\u0644\u0633\u0643\u0631 \u0627\u0644\u0634\u062f\u064a\u062f\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of diabetic ketoacidosis?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Polyuria, thirst and dehydration, nausea, vomiting and abdominal pain, deep sighing Kussmaul breathing, acetone on the breath, drowsiness and a high glucose with ketones in the blood or urine. The biochemistry shows a metabolic acidosis with a low bicarbonate, and the patient is often young and has been unwell for days.",
+                "rationale": "The breathing and the abdominal pain are what get mistaken for something else.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0627\u0644\u062d\u0645\u0627\u0636 \u0627\u0644\u0643\u064a\u062a\u0648\u0646\u064a \u0627\u0644\u0633\u0643\u0631\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the initial management of DKA?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Airway and oxygen if needed, IV access, and isotonic saline to restore the circulation before the insulin. Then a fixed-rate insulin infusion, potassium replacement once the level is known and below the ceiling the protocol sets, hourly glucose and ketone checks, and treatment of the precipitant, usually infection or missed insulin.",
+                "rationale": "Fluid before insulin and potassium in the first hour are the two classic errors.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u062a\u062f\u0628\u064a\u0631 \u0627\u0644\u0623\u0648\u0644\u064a \u0644\u0644\u062d\u0645\u0627\u0636 \u0627\u0644\u0643\u064a\u062a\u0648\u0646\u064a \u0627\u0644\u0633\u0643\u0631\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you assess burn injuries?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Assess the airway first for soot, hoarseness or stridor, then the extent of the burn as a percentage of body surface, the depth, and whether there is a circumferential burn that threatens the limb or the chest. Add the age, any inhalation injury, and other trauma, because those change the prognosis more than the percentage does.",
+                "rationale": "The airway and the depth matter more than the number.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u0642\u064a\u0651\u0645 \u0625\u0635\u0627\u0628\u0627\u062a \u0627\u0644\u062d\u0631\u0648\u0642\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the Rule of Nines?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "An adult estimate of burn surface: each arm 9%, the head 9%, the front of the trunk 18%, the back 18%, each leg 18%, and the perineum 1%. It is used with the patient's palm, about 1%, for small or patchy burns, and it is adjusted for children, whose heads are proportionally larger.",
+                "rationale": "It is used to calculate fluids, so an error in it becomes an error in resuscitation.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u062a\u0633\u0639\u0627\u062a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of internal bleeding?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Tachycardia, falling blood pressure, cold clammy skin, a rising respiratory rate, restlessness or confusion, thirst, and a falling haemoglobin with a falling urine output. In the abdomen there is distension, tenderness and guarding; in the chest, dullness and reduced breath sounds; and a long bone fracture can hide a litre or more.",
+                "rationale": "Tachycardia comes before the blood pressure falls, and that is the point.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0627\u0644\u0646\u0632\u0641 \u0627\u0644\u062f\u0627\u062e\u0644\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you manage a patient with seizures?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Protect the patient from injury, do not restrain them or put anything in the mouth, note the time and what the movements involved, give oxygen, and turn them into the recovery position once it stops. If it lasts more than five minutes or repeats without recovery, it is status epilepticus and needs a benzodiazepine and the medical team at once.",
+                "rationale": "Timing the seizure is the nursing action that changes the treatment.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u0645\u0631\u064a\u0636\u0627\u064b \u064a\u0639\u0627\u0646\u064a \u0645\u0646 \u0627\u0644\u062a\u0634\u0646\u062c\u0627\u062a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of tension pneumothorax?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sudden severe breathlessness and chest pain, absent breath sounds and hyper-resonance on one side, distended neck veins, falling blood pressure, and the trachea deviated away from the affected side. It is a clinical diagnosis and needs immediate needle decompression, not a chest X-ray first.",
+                "rationale": "The instruction is that the treatment comes before the film.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0627\u0633\u062a\u0631\u0648\u0627\u062d \u0627\u0644\u0635\u062f\u0631 \u0627\u0644\u0636\u0627\u063a\u0637\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the management of severe asthma?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sit the patient up, give oxygen to a target of 94 to 98%, and back-to-back nebulised salbutamol with ipratropium. Add systemic steroids early, consider intravenous magnesium, monitor the saturation, the rate and the peak flow, and call for senior help if the patient tires, stops speaking in sentences or the carbon dioxide starts to rise.",
+                "rationale": "A silent chest and exhaustion are the signs of a patient about to arrest.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u062a\u062f\u0628\u064a\u0631 \u0627\u0644\u0631\u0628\u0648 \u0627\u0644\u0634\u062f\u064a\u062f\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you recognize pulmonary embolism?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sudden breathlessness with pleuritic chest pain, tachycardia, hypoxia, and sometimes haemoptysis, syncope or a swollen painful leg. The risk factors are surgery, immobility, cancer, pregnancy, the contraceptive pill and previous clot, and a patient who is unstable with a raised right heart strain needs treatment before the scan.",
+                "rationale": "The leg and the risk factors are the clues candidates miss.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062a\u0639\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0627\u0646\u0633\u062f\u0627\u062f \u0627\u0644\u0631\u0626\u0648\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the management of anaphylactic shock?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Adrenaline intramuscularly first, into the outer thigh, repeated every five minutes as needed, with the trigger removed, the patient flat with the legs raised, high-flow oxygen and a rapid fluid bolus. Monitor continuously and call for the arrest team, because the airway can close within minutes.",
+                "rationale": "Same answer as the anaphylaxis question: adrenaline, intramuscular, immediately.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u062a\u062f\u0628\u064a\u0631 \u0627\u0644\u0635\u062f\u0645\u0629 \u0627\u0644\u062a\u062d\u0633\u0633\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you manage a patient with severe chest pain?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "ABCDE first, then oxygen if hypoxic, continuous monitoring, IV access and a 12-lead ECG within ten minutes of arrival, with a troponin. Give aspirin and the analgesia the protocol sets, treat the arrhythmia if there is one, and call for urgent cardiology; if the pain is tearing and the blood pressures differ between arms, think dissection and do not anticoagulate.",
+                "rationale": "The ten-minute ECG is the standard, and dissection is the trap.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u0645\u0631\u064a\u0636\u0627\u064b \u0628\u0623\u0644\u0645 \u0635\u062f\u0631 \u0634\u062f\u064a\u062f\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              }
+            
+          ]
+        },
+        {
+          "title": "Medication safety and pharmacology questions",
+          "questions": [
+              {
+                "text": "What are high-alert medications?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Medicines that cause serious harm when used wrongly even when the error is small: insulin, heparin and anticoagulants, concentrated potassium, opioids, chemotherapy, sedatives and concentrated electrolytes. They are stored and labelled separately, and checked independently by a second nurse before they are given.",
+                "rationale": "It is the list behind every double-check policy.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0623\u062f\u0648\u064a\u0629 \u0639\u0627\u0644\u064a\u0629 \u0627\u0644\u062e\u0637\u0648\u0631\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the difference between side effects and adverse drug reactions?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "A side effect is a known, predictable, usually dose-related effect of the drug that is not the one wanted, such as constipation with morphine. An adverse drug reaction is any harmful and unintended response at a normal dose, and it can be unpredictable and serious, such as anaphylaxis or a severe skin reaction.",
+                "rationale": "Every side effect is not an adverse reaction, but every harmful unexpected response is.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 \u0627\u0644\u0622\u062b\u0627\u0631 \u0627\u0644\u062c\u0627\u0646\u0628\u064a\u0629 \u0648\u0627\u0644\u062a\u0641\u0627\u0639\u0644\u0627\u062a \u0627\u0644\u062f\u0648\u0627\u0626\u064a\u0629 \u0627\u0644\u0636\u0627\u0631\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What should you do after a medication error?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Assess the patient first and take the observations, call the doctor and treat as directed, and stay with the patient. Then document the facts, the drug, the dose, the route, the time and what you did, complete the incident report as the policy requires, keep the packaging and the giving set, and tell the patient and family as the policy directs.",
+                "rationale": "Patient first, honesty second, paperwork third, and never concealment.",
+                "arabic": "\u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644 \u0628\u0639\u062f \u062d\u062f\u0648\u062b \u062e\u0637\u0623 \u062f\u0648\u0627\u0626\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing considerations for insulin administration?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Confirm the type and the dose with a second nurse, use the right device and the right syringe or pen for that concentration, give it at the time the type requires in relation to food, and rotate injection sites. Monitor the glucose, watch for hypoglycaemia, never abbreviate units, never share a pen, and store it as the label requires.",
+                "rationale": "Wrong insulin and wrong concentration are the two errors that kill.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0627\u0639\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0644\u0625\u0639\u0637\u0627\u0621 \u0627\u0644\u0623\u0646\u0633\u0648\u0644\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing considerations for heparin?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "It is a high-alert drug: weight-based dosing with an independent double check, given by infusion pump through its own line, with the aPTT or anti-Xa checked at the intervals the protocol sets. Watch for bleeding, check the platelet count for heparin-induced thrombocytopenia, avoid intramuscular injections, and keep protamine available.",
+                "rationale": "The monitoring interval and the platelet count are the nursing core.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0627\u0639\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0644\u0644\u0647\u064a\u0628\u0627\u0631\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the difference between heparin and enoxaparin?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Unfractionated heparin is given intravenously or subcutaneously, has a short half-life, is monitored with the aPTT and is fully reversed by protamine. Enoxaparin is a low molecular weight heparin given subcutaneously at a fixed weight-based dose, has a longer and more predictable action, needs no routine monitoring, and is only partly reversed, with dose reduction in renal impairment.",
+                "rationale": "Predictability and reversibility are the practical difference.",
+                "arabic": "\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 \u0627\u0644\u0647\u064a\u0628\u0627\u0631\u064a\u0646 \u0648\u0627\u0644\u0625\u064a\u0646\u0648\u0643\u0633\u0627\u0628\u0627\u0631\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the signs of bleeding in anticoagulated patients?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Bruising and haematoma, bleeding gums or nose, blood in the urine or stool, vomiting blood, prolonged bleeding from a puncture site, and a falling haemoglobin. A headache, confusion or a new back pain is a bleed until proven otherwise, and a falling blood pressure with tachycardia is the late sign.",
+                "rationale": "The headache is the one that must be escalated immediately.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0639\u0644\u0627\u0645\u0627\u062a \u0627\u0644\u0646\u0632\u0641 \u0641\u064a \u0627\u0644\u0645\u0631\u064a\u0636 \u0627\u0644\u0630\u064a \u064a\u062a\u0646\u0627\u0648\u0644 \u0645\u0636\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u062e\u062b\u0631\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the antidote for heparin?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Protamine sulphate, given slowly and in a dose based on how much heparin was given and how long ago. It reverses unfractionated heparin fully and low molecular weight heparin only partly, and it can itself cause hypotension and an allergic reaction.",
+                "rationale": "It tests the specific antidote and that it is not a full reversal for LMWH.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0645\u0636\u0627\u062f \u0627\u0644\u0647\u064a\u0628\u0627\u0631\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the antidote for warfarin?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Vitamin K, given intravenously or orally depending on the urgency, and for major bleeding a prothrombin complex concentrate or fresh frozen plasma to replace the clotting factors at once. The INR is repeated to confirm the reversal worked.",
+                "rationale": "It tests that vitamin K alone is too slow for a major bleed.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0645\u0636\u0627\u062f \u0627\u0644\u0648\u0627\u0631\u0641\u0627\u0631\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing considerations for potassium chloride?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "It is a high-alert drug: dilute it, give it by pump at the maximum rate the policy sets, never as a bolus, and check the renal function and the urine output first. Use a cardiac monitor for anything above the routine replacement rate, watch the infusion site for phlebitis, and confirm the serum level before giving a second dose.",
+                "rationale": "The rate and the monitor are the safety net.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0627\u0639\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0644\u0643\u0644\u0648\u0631\u064a\u062f \u0627\u0644\u0628\u0648\u062a\u0627\u0633\u064a\u0648\u0645\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "Why should potassium chloride never be administered as an IV push?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "A rapid bolus raises the serum potassium faster than the heart can tolerate and causes fatal arrhythmia and cardiac arrest. It must be diluted and infused at a controlled rate, with monitoring, which is why concentrated potassium is stored separately and checked by two nurses.",
+                "rationale": "It is the clearest example of a rate that is part of the prescription.",
+                "arabic": "\u0644\u0645\u0627\u0630\u0627 \u0644\u0627 \u064a\u062c\u0648\u0632 \u0625\u0639\u0637\u0627\u0621 \u0643\u0644\u0648\u0631\u064a\u062f \u0627\u0644\u0628\u0648\u062a\u0627\u0633\u064a\u0648\u0645 \u062f\u0641\u0639\u0629 \u0648\u0631\u064a\u062f\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing considerations for morphine?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "It is a controlled drug: check and record it with a second nurse, and give it as prescribed. Monitor the respiratory rate, the sedation score, the blood pressure and the pain score, because respiratory depression and hypotension are the dangers, and keep naloxone available. Watch for nausea, itching, constipation and urinary retention, and withhold and report if the rate falls below the threshold the policy sets.",
+                "rationale": "The sedation score and the respiratory rate, not just the pain score.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0627\u0639\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0644\u0644\u0645\u0648\u0631\u0641\u064a\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the antidote for opioid overdose?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Naloxone, given intravenously, intramuscularly or intranasally, and repeated because its action is shorter than most opioids. The aim is to restore adequate breathing, not full wakefulness, and the patient must be monitored afterwards for renarcotisation.",
+                "rationale": "The repeat dose and the monitoring afterwards are the point.",
+                "arabic": "\u0645\u0627 \u0647\u0648 \u0645\u0636\u0627\u062f \u062c\u0631\u0639\u0629 \u0627\u0644\u0623\u0641\u064a\u0648\u0646\u064a\u0627\u062a \u0627\u0644\u0632\u0627\u0626\u062f\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the nursing considerations for furosemide?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Give the intravenous dose slowly, at the rate the label sets, because a rapid push can cause ototoxicity and hypotension. Monitor the blood pressure, the urine output, the weight, the potassium and the renal function, give it in the morning where possible, and watch for dehydration and for a patient who cannot reach the toilet in time.",
+                "rationale": "The potassium and the rate of the push are the two examinable points.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0627\u0644\u0627\u0639\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629 \u0644\u0644\u0641\u0648\u0631\u0648\u0633\u064a\u0645\u064a\u062f\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What are the complications of rapid IV medication administration?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Hypotension and arrhythmia from a rate the circulation cannot tolerate, extravasation and tissue damage, phlebitis, an anaphylactic reaction that is worse for the speed, and fluid overload in a patient who cannot take the volume. Some drugs have a specific ceiling rate, such as phenytoin and potassium, and that ceiling is part of the prescription.",
+                "rationale": "It asks for the general risk and the specific examples.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0645\u0636\u0627\u0639\u0641\u0627\u062a \u0625\u0639\u0637\u0627\u0621 \u0627\u0644\u0623\u062f\u0648\u064a\u0629 \u0627\u0644\u0648\u0631\u064a\u062f\u064a\u0629 \u0628\u0633\u0631\u0639\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you calculate an IV infusion rate?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "For a pump, divide the volume in millilitres by the time in hours to get millilitres per hour. For a gravity drip, multiply the volume by the drop factor and divide by the time in minutes to get drops per minute, and check the result against what the prescription asks for before you set it.",
+                "rationale": "The formula plus the habit of checking the answer.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062d\u0633\u0628 \u0645\u0639\u062f\u0644 \u0627\u0644\u062a\u0633\u0631\u064a\u0628 \u0627\u0644\u0648\u0631\u064a\u062f\u064a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you calculate a weight-based medication dose?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Convert the weight to the unit the order uses, multiply the dose per kilogram by the weight, then check the result against the maximum dose for that drug and patient. Have a second nurse check the calculation for anything high alert, and check the concentration on the vial before you draw it up.",
+                "rationale": "It is the check against the maximum that catches most errors.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062d\u0633\u0628 \u062c\u0631\u0639\u0629 \u062f\u0648\u0627\u0621 \u0639\u0644\u0649 \u0623\u0633\u0627\u0633 \u0627\u0644\u0648\u0632\u0646\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is medication reconciliation?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Comparing the medicines the patient is actually taking with the new prescriptions at admission, transfer and discharge, so that nothing is dropped, duplicated or given at the wrong dose. It starts with the best possible medication history from the patient, the family, the pharmacy and the previous notes.",
+                "rationale": "It is the process that prevents the omission error, which is the commonest one.",
+                "arabic": "\u0645\u0627 \u0647\u064a \u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0623\u062f\u0648\u064a\u0629 (Medication Reconciliation)\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "How do you manage a patient with a suspected allergic reaction?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Stop the drug or the trigger and keep the line patent with saline through new tubing. Assess ABCDE, call for help, and treat by severity: an antihistamine for a mild rash, and adrenaline intramuscularly at once for any airway, breathing or circulation involvement. Record the reaction and the drug in the allergy record so nobody gives it again.",
+                "rationale": "Stopping the drug and recording the allergy are the nursing actions.",
+                "arabic": "\u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u0645\u0631\u064a\u0636\u0627\u064b \u064a\u0634\u062a\u0628\u0647 \u0641\u064a \u062a\u0641\u0627\u0639\u0644 \u062a\u062d\u0633\u0633\u064a \u0644\u062f\u064a\u0647\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "What is the importance of independent double-checking?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Two nurses check separately, each doing the calculation and the identification themselves, and then compare, so that one error is not confirmed by the other. It is used for high-alert drugs, blood and blood products, chemotherapy and paediatric doses, and it is the last barrier before the patient.",
+                "rationale": "The word is independent: a glance at someone else's work is not a double check.",
+                "arabic": "\u0645\u0627 \u0623\u0647\u0645\u064a\u0629 \u0627\u0644\u062a\u062d\u0642\u0642 \u0627\u0644\u0645\u0632\u062f\u0648\u062c \u0627\u0644\u0645\u0633\u062a\u0642\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              }
+            
+          ]
+        },
+        {
+          "title": "Clinical scenario questions",
+          "questions": [
+              {
+                "text": "A patient suddenly becomes unconscious. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Call for help and start the ABCDE: check the response, open the airway, and look, listen and feel for breathing while someone brings the monitor, the oxygen and the emergency trolley. If there is no normal breathing, start compressions and attach the defibrillator; if there is, give oxygen, check the glucose, put them in the recovery position and never leave them.",
+                "rationale": "It is the first scenario question, and it tests whether the order is automatic.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0641\u0642\u062f \u0627\u0644\u0648\u0639\u064a \u0641\u062c\u0623\u0629. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops severe shortness of breath. What are your immediate interventions?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Sit them upright, give oxygen to the target and call for help, then assess what kind of breathlessness it is: the rate, the saturation, the breath sounds, the effort, the venous pressure and the history. Prepare for the treatment that fits, whether that is nebulisers, non-invasive ventilation, diuresis or drainage, and stay with the patient while it is given.",
+                "rationale": "Position and oxygen first, then the assessment that decides which treatment.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u064a\u0639\u0627\u0646\u064a \u0645\u0646 \u0636\u064a\u0642 \u0646\u0641\u0633 \u0634\u062f\u064a\u062f. \u0645\u0627 \u0647\u064a \u062a\u062f\u062e\u0644\u0627\u062a\u0643 \u0627\u0644\u0641\u0648\u0631\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient has an oxygen saturation of 82%. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Check that the probe is on properly and the trace is real before you act on the number, then look at the patient: the rate, the effort, the colour, the conscious level and the breath sounds. Give oxygen, sit them up, call for help, and treat the cause; a saturation that low with a normal-looking patient is usually artefact, and with a struggling patient it is an emergency.",
+                "rationale": "Checking the probe first is what a good nurse does and what candidates forget.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0646\u0633\u0628\u0629 \u062a\u0634\u0628\u0639\u0647 82%. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops chest pain during your shift. What is your priority?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Treat it as cardiac until proven otherwise: stop what they are doing, sit them up, give oxygen if hypoxic, attach the monitor, take a full set of observations and get a 12-lead ECG and a troponin. Give the aspirin and analgesia per protocol, stay with the patient, and call the doctor immediately if the ECG is abnormal or the pain does not settle.",
+                "rationale": "The ECG within ten minutes is the priority, and the monitor is what catches the arrest.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u064a\u0634\u0643\u0648 \u0645\u0646 \u0623\u0644\u0645 \u0635\u062f\u0631 \u0623\u062b\u0646\u0627\u0621 \u0646\u0648\u0628\u062a\u0643. \u0645\u0627 \u0623\u0648\u0644\u0648\u064a\u062a\u0643\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient suddenly develops hypotension. What will you assess?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Look at the patient before the number: the conscious level, the skin temperature and colour, the capillary refill, the pulse volume, the respiratory rate and the urine output. Then check for bleeding, sepsis, anaphylaxis, a cardiac cause and a drug cause, look at the trend rather than one reading, and escalate while you are still assessing.",
+                "rationale": "The trend and the cause, not just the pressure.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0627\u0646\u062e\u0641\u0636 \u0636\u063a\u0637\u0647 \u0641\u062c\u0623\u0629. \u0645\u0627\u0630\u0627 \u062a\u0642\u064a\u0651\u0645\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops ventricular fibrillation. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Start chest compressions immediately, call the arrest team, and defibrillate as soon as the pads are on, following the algorithm's shocks and adrenaline. Continue compressions with minimal interruption, and look for the reversible causes, because the rhythm will not hold until the cause is treated.",
+                "rationale": "Compressions before anything else, and the shock as soon as it is ready.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0623\u0635\u064a\u0628 \u0628\u0627\u0644\u0631\u062c\u0641\u0627\u0646 \u0627\u0644\u0628\u0637\u064a\u0646\u064a. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops a seizure. What are your nursing interventions?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Protect the head and clear the area, do not restrain or put anything in the mouth, note the time and the character of the movements, and give oxygen. Turn them into the recovery position when it stops, check the glucose and the observations, document what you saw, and call for help if it lasts beyond five minutes or repeats.",
+                "rationale": "Safety, timing, oxygen, then documentation.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0623\u0635\u064a\u0628 \u0628\u062a\u0634\u0646\u062c. \u0645\u0627 \u0647\u064a \u062a\u062f\u062e\u0644\u0627\u062a\u0643 \u0627\u0644\u062a\u0645\u0631\u064a\u0636\u064a\u0629\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops signs of sepsis. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Recognise it early with the observations and the screening tool, and escalate at once, because the treatment is time-critical. Take cultures and lactate as ordered, give the broad-spectrum antibiotics and the fluids within the hour the bundle requires, and monitor the urine output, the pressure and the conscious level.",
+                "rationale": "The hour matters: antibiotics and fluids are the intervention.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0638\u0647\u0631\u062a \u0639\u0644\u064a\u0647 \u0639\u0644\u0627\u0645\u0627\u062a \u0627\u0644\u0625\u0646\u062a\u0627\u0646. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops an allergic reaction after medication administration. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Stop the infusion and keep the line with saline through new tubing, then assess the severity. For a mild rash, give the antihistamine as prescribed and monitor; for any airway, breathing or circulation involvement, give adrenaline intramuscularly at once and call for help. Document the drug and the reaction in the allergy record.",
+                "rationale": "Severity decides the drug, and adrenaline is not withheld for a mild-looking reaction that is progressing.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0638\u0647\u0631 \u0639\u0644\u064a\u0647 \u062a\u0641\u0627\u0639\u0644 \u062a\u062d\u0633\u0633\u064a \u0628\u0639\u062f \u0625\u0639\u0637\u0627\u0621 \u062f\u0648\u0627\u0621. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "You discover that the wrong medication was administered. What are your actions?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Tell the doctor and your senior nurse at once and assess the patient, taking the observations and watching for the effect of that particular drug. Document exactly what happened, complete the incident report, keep the packaging and the record, and be honest with the patient and the family as the policy directs.",
+                "rationale": "The patient and the honesty come before any fear about the report.",
+                "arabic": "\u0627\u0643\u062a\u0634\u0641\u062a \u0623\u0646\u0643 \u0623\u0639\u0637\u064a\u062a \u062f\u0648\u0627\u0621\u064b \u062e\u0627\u0637\u0626\u0627\u064b. \u0645\u0627 \u0647\u064a \u0625\u062c\u0631\u0627\u0621\u0627\u062a\u0643\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient's family refuses a prescribed treatment. How will you respond?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Listen to the reason without arguing, and explain what the treatment is for and what happens without it, in words they can use. Tell the doctor so the conversation happens with the person who can answer the clinical questions, document the refusal and the discussion, and keep caring for the patient without a change in attitude.",
+                "rationale": "It tests respect for autonomy plus the escalation and the documentation.",
+                "arabic": "\u0631\u0641\u0636\u062a \u0623\u0633\u0631\u0629 \u0627\u0644\u0645\u0631\u064a\u0636 \u0639\u0644\u0627\u062c\u0627\u064b \u0645\u0648\u0635\u0648\u0641\u0627\u064b. \u0643\u064a\u0641 \u062a\u062a\u0635\u0631\u0641\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "You notice that a colleague is not following infection-control procedures. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Speak to them directly and privately at the time, in a way that assumes they may not have noticed, and offer the hand rub or the equipment. If it continues or the risk is serious, escalate it to the nurse in charge, because patient safety comes before the discomfort of the conversation.",
+                "rationale": "Direct, private, then escalate: the order is the answer.",
+                "arabic": "\u0644\u0627\u062d\u0638\u062a \u0623\u0646 \u0632\u0645\u064a\u0644\u0627\u064b \u0644\u0627 \u064a\u0644\u062a\u0632\u0645 \u0628\u0625\u062c\u0631\u0627\u0621\u0627\u062a \u0645\u0643\u0627\u0641\u062d\u0629 \u0627\u0644\u0639\u062f\u0648\u0649. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "You have three patients requiring immediate attention. How will you prioritize?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Assess all three quickly against the ABCDE and treat the one whose airway, breathing or circulation is failing first, not the one who is calling loudest. Call for help and delegate what can be delegated, reassess the ones who are waiting, and document the decisions and the times.",
+                "rationale": "Triage by physiology, and get help rather than trying to do all three alone.",
+                "arabic": "\u0644\u062f\u064a\u0643 \u062b\u0644\u0627\u062b\u0629 \u0645\u0631\u0636\u0649 \u064a\u062d\u062a\u0627\u062c\u0648\u0646 \u0627\u0647\u062a\u0645\u0627\u0645\u0627\u064b \u0641\u0648\u0631\u064a\u0627\u064b. \u0643\u064a\u0641 \u062a\u062d\u062f\u062f \u0627\u0644\u0623\u0648\u0644\u0648\u064a\u0627\u062a\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A ventilated patient suddenly becomes desaturated. What will you assess first?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Check the patient and the circuit: the chest movement, the breath sounds, the airway for secretions or a displaced tube, and the ventilator for a high pressure alarm, a disconnection or a change in the settings. Suction if there are secretions, give oxygen manually with a bag if needed, and call for help, then look for a pneumothorax or a pulmonary embolism.",
+                "rationale": "Displacement, obstruction, pneumothorax, equipment, stacked breaths: run the list in that order.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0639\u0644\u0649 \u062c\u0647\u0627\u0632 \u0627\u0644\u062a\u0646\u0641\u0633 \u0627\u0644\u0635\u0646\u0627\u0639\u064a \u0627\u0646\u062e\u0641\u0636 \u062a\u0634\u0628\u0639\u0647 \u0641\u062c\u0623\u0629. \u0645\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u0642\u064a\u0651\u0645\u0647\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops sudden cardiac arrest. Describe your response step by step.",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Shout for help and check the response, open the airway and check breathing for no more than ten seconds, then call the arrest team and start compressions at 100 to 120 a minute with a depth of 5 to 6 cm. Attach the defibrillator as soon as it arrives, shock if it advises, and continue the cycle of compressions and rhythm checks, with adrenaline and amiodarone as the algorithm directs, until the team arrives or there is a return of circulation.",
+                "rationale": "It is the one answer that must be in the right order and without hesitation.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0623\u0635\u064a\u0628 \u0628\u0633\u0643\u062a\u0629 \u0642\u0644\u0628\u064a\u0629 \u0645\u0641\u0627\u062c\u0626\u0629. \u0635\u0641 \u0627\u0633\u062a\u062c\u0627\u0628\u062a\u0643 \u062e\u0637\u0648\u0629 \u0628\u062e\u0637\u0648\u0629.",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient has a blood glucose level of 45 mg/dL. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Treat it: if the patient can swallow, give 15 to 20 g of fast-acting carbohydrate and recheck in fifteen minutes, repeating until the glucose is above the target. If they cannot swallow or are unconscious, give intravenous glucose or intramuscular glucagon, then a longer-acting carbohydrate and a meal, and find out why it dropped.",
+                "rationale": "Treat first, then recheck, then find the cause.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0633\u0643\u0631 \u0644\u062f\u064a\u0647 45 \u0645\u0644\u063a\u0645/\u062f\u0644. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient develops severe bleeding after surgery. What are your priorities?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Call for help and apply direct pressure to the wound, then assess the ABCDE and the signs of shock: the pulse, the pressure, the skin, the urine output and the conscious level. Start the fluid resuscitation as ordered, prepare for theatre, keep the patient warm, and send the bloods including a crossmatch.",
+                "rationale": "Pressure first, then the shock assessment and the escalation.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629 \u0628\u0639\u062f \u0627\u0644\u062c\u0631\u0627\u062d\u0629. \u0645\u0627 \u0623\u0648\u0644\u0648\u064a\u0627\u062a\u0643\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient refuses medication. How will you manage the situation?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Find out why: they may be in pain, nauseated, afraid of a side effect, or they may not understand what the medicine is for. Explain it, involve the doctor if the reason is clinical, and document the refusal and the advice given; never force or conceal it in food, and never record it as given.",
+                "rationale": "The reason and the documentation, and never a false record.",
+                "arabic": "\u0645\u0631\u064a\u0636 \u064a\u0631\u0641\u0636 \u062a\u0646\u0627\u0648\u0644 \u0627\u0644\u062f\u0648\u0627\u0621. \u0643\u064a\u0641 \u062a\u062f\u064a\u0631 \u0627\u0644\u0645\u0648\u0642\u0641\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "A patient falls while you are responsible for the unit. What will you do?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Do not move them: check for a response, assess the airway, breathing and circulation, and look for injury, especially to the head, the hip and the spine. Call for help and the doctor, take the observations including the glucose, keep them warm, and document the fall, the findings and the times. Then complete the incident report and review what caused it.",
+                "rationale": "Not moving the patient and the post-fall observations are the two priorities.",
+                "arabic": "\u0633\u0642\u0637 \u0645\u0631\u064a\u0636 \u0623\u062b\u0646\u0627\u0621 \u0645\u0633\u0624\u0648\u0644\u064a\u062a\u0643 \u0639\u0646 \u0627\u0644\u0642\u0633\u0645. \u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              },
+              {
+                "text": "You receive an incomplete handover. How do you ensure patient safety?",
+                "classification": "Expected",
+                "source": null,
+                "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+                "answer": "Ask the questions that matter before the handover ends: the diagnosis, the allergies, the medicines, the lines and devices, the outstanding results and what to watch for. Then go and assess the patient yourself against the notes, and read the chart for what is missing; where something is still unknown, record that it is unknown and follow it up rather than assuming.",
+                "rationale": "Assessing the patient is what closes an incomplete handover.",
+                "arabic": "\u062a\u0633\u0644\u0645\u062a \u062a\u0633\u0644\u064a\u0645 \u0639\u0645\u0644 \u0646\u0627\u0642\u0635\u0627\u064b. \u0643\u064a\u0641 \u062a\u0636\u0645\u0646 \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0631\u064a\u0636\u061f",
+                "verified_at": "2026-12-09",
+                "overlap": null
+              }
+            
           ]
         }
       ],
@@ -3322,7 +4236,7 @@
             },
             {
               "text": "What are the precautions for infusing Tricdil and Norepinephrine?",
-              "answer": "Both go through a central line on a dedicated lumen with an infusion pump, and both need the blood pressure monitored closely, continuously where an arterial line is in place. Nitroglycerin is titrated to pain and blood pressure, causes headache and hypotension, and needs non-absorbing tubing because it binds to ordinary PVC; it must not be given with a phosphodiesterase inhibitor such as sildenafil. Noradrenaline is titrated to a mean arterial pressure target, and the site and the peripheries are checked for extravasation and ischaemia."
+              "answer": "Both run on a dedicated infusion pump with the blood pressure monitored closely, continuously where an arterial line is in place. Nitroglycerin does not need a central line; a large peripheral cannula is routine. Noradrenaline is ideally given centrally, and where a central line is not yet in place a large peripheral vein is used for a short period with the site checked for extravasation. Nitroglycerin is titrated to pain and blood pressure, causes headache and hypotension, and needs non-absorbing tubing because it binds to ordinary PVC; it must not be given with a phosphodiesterase inhibitor such as sildenafil. Noradrenaline is titrated to a mean arterial pressure target, and the site and the peripheries are checked for extravasation and ischaemia."
             },
             {
               "text": "How do you monitor a patient on Lasix?",
@@ -3354,7 +4268,7 @@
             },
             {
               "text": "What are the Normal Ranges for vital signs and critical labs?",
-              "answer": "Vital signs: respiratory rate 12 to 20, pulse 60 to 100, blood pressure around 120/80, saturation 94 to 98% on air, temperature 36.0 to 37.5C. Critical laboratory values that need a call rather than a note: potassium below 2.5 or above 6.5, sodium below 120 or above 160, glucose below 2.5 or above 25, platelets below 50, a raised lactate, and an INR above 5 on warfarin. Use your own hospital's critical list, because the thresholds are set locally."
+              "answer": "Vital signs: respiratory rate 12 to 20, pulse 60 to 100, blood pressure around 120/80, saturation 95 to 100% on air, temperature 36.0 to 37.5C. Critical laboratory values that need a call rather than a note: potassium below 2.5 or above 6.5, sodium below 120 or above 160, glucose below 2.5 or above 25, platelets below 50, a raised lactate, and an INR above 5 on warfarin. Use your own hospital's critical list, because the thresholds are set locally."
             },
             {
               "text": "How do you use the ISBAR tool?",
