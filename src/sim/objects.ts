@@ -60,8 +60,9 @@ export const OBJECTS: ObjectDef[] = [
     requires: ['cannula'],
     place: (s, at) => {
       if (at !== 'patient') return;
-      /* Pressure bag wide open: a litre in about four minutes. Gravity through the
-         same set would be about a litre an hour, which is a different decision. The rate is
+      /* Pressure bag wide open: 500 mL in about two minutes through a 20 G, which is what the
+         engine empties it in (2:05). Gravity through the same set would be about a litre an
+         hour, which is a different decision. The rate is
          the bag's rate THROUGH THE CANNULA THAT IS IN: a narrower gauge resists flow as the
          fourth power of its radius, so the same pressure bag runs slower through a 22 G. */
       s.startFluid(15000 * flowFactor(cannulaGauge()), CRYSTALLOID.bagMl);

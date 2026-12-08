@@ -382,7 +382,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         // placing the bag starts the infusion; the set follows it down
         if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
         window.setTimeout(() => put('line', 'patient'), 700);
-        say('Bag hung, pressure bag wide open: a litre in about four minutes. The giving set follows down to the cannula.');
+        say('Bag hung, pressure bag wide open: 500 mL in about two minutes through a 20 G. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
     }
