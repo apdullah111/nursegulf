@@ -1,0 +1,389 @@
+{
+ "collections": [
+  {
+   "id": "new-mowasat-hospital",
+   "items": [
+    {
+     "id": "mowa-a1",
+     "origin": "generic",
+     "prompt": "A patient on the ward looks unwell and you are not sure why. What is the first structured thing you do?",
+     "options": [
+      "Wait for the next set of routine observations",
+      "Assess and treat in ABCDE order, dealing with a life-threatening problem before moving to the next letter",
+      "Ask the doctor to come and assess from the beginning",
+      "Send for a chest X-ray first"
+     ],
+     "correct": 1,
+     "why": "The ABCDE approach is the same for every deteriorating patient, and its rule is that a life-threatening problem is treated before the next part of the assessment begins. Routine observations on a timetable are not a substitute for looking at the patient now.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): assess and treat in ABCDE order and treat life-threatening problems before moving on; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a2",
+     "origin": "generic",
+     "prompt": "How long should the first rapid look, listen and feel at the bedside take?",
+     "options": [
+      "About 30 seconds",
+      "About five minutes",
+      "As long as it takes to complete the paperwork",
+      "Until the doctor arrives"
+     ],
+     "correct": 0,
+     "why": "The first rapid assessment is about thirty seconds of looking, listening and feeling, and it is usually enough to tell you whether this patient is critically ill and needs urgent help. A longer, detailed examination comes after that first judgement.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): the first rapid look, listen and feel takes about 30 seconds and often shows the patient is critically ill; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a3",
+     "origin": "generic",
+     "prompt": "A patient answers your question in three or four short phrases and then stops for breath. What does that tell you?",
+     "options": [
+      "That he is anxious about being in hospital",
+      "That he may have a breathing problem, so breathing is assessed properly",
+      "That he is hard of hearing",
+      "That his pain is poorly controlled"
+     ],
+     "correct": 1,
+     "why": "Speaking only in short sentences is a recognised sign of a breathing problem, because the patient cannot spare the breath for a longer answer. It moves breathing up the assessment rather than being put down to anxiety.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): a patient who speaks only in short sentences may have a breathing problem; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a4",
+     "origin": "generic",
+     "prompt": "A patient with a swollen tongue and noisy breathing has blue lips. What does the cyanosis tell you about the timing?",
+     "options": [
+      "It is an early warning sign that gives you plenty of time",
+      "It is a late sign of airway obstruction, so the airway is already critically compromised",
+      "It means the oxygen mask is too tight",
+      "It is unrelated to the airway"
+     ],
+     "correct": 1,
+     "why": "Central cyanosis appears late in airway obstruction, which means the situation has already been dangerous for some time. Waiting for cyanosis before acting is waiting too long.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): central cyanosis is a late sign of airway obstruction; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a5",
+     "origin": "generic",
+     "prompt": "You are giving high-concentration oxygen to a critically ill patient through a mask with a reservoir bag. What flow do you set, and why?",
+     "options": [
+      "Two litres, to keep the mask comfortable",
+      "About fifteen litres a minute, so the reservoir does not collapse during inspiration",
+      "Whatever the previous shift set",
+      "Five litres, because higher flows dry the airway"
+     ],
+     "correct": 1,
+     "why": "A reservoir mask needs a flow high enough, usually around fifteen litres a minute, to keep the bag from collapsing when the patient breathes in. A low flow through that mask defeats the point of the reservoir.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): high-concentration oxygen through a mask with a reservoir at usually 15 L/min so the reservoir does not collapse; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a6",
+     "origin": "generic",
+     "prompt": "You need to hand a deteriorating patient over to the doctor by phone. Which structure does the guidance recommend?",
+     "options": [
+      "A free account of everything that has happened today",
+      "SBAR or RSVP, so the situation, background, assessment and recommendation are all there",
+      "Only the latest observation set",
+      "A message asking the doctor to come and see for themselves"
+     ],
+     "correct": 1,
+     "why": "SBAR, or RSVP, is recommended because it forces the four things the receiver needs into the call. An unstructured account loses the recommendation, which is the part that gets the patient seen.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): communicate using SBAR or RSVP; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a7",
+     "origin": "generic",
+     "prompt": "You have just given a treatment for a life-threatening problem. When do you reassess?",
+     "options": [
+      "Immediately, within seconds, and keep repeating until something changes",
+      "After a short wait, because treatments take a few minutes to work",
+      "At the next scheduled observation round",
+      "Only when the doctor asks for new observations"
+     ],
+     "correct": 1,
+     "why": "Treatments take a few minutes to act, so the guidance is to wait a short while and then reassess rather than to keep repeating the observation second by second. The reassessment is what tells you whether to move on or escalate.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): it can take a few minutes for treatments to work, so wait a short while before reassessing; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/abcde-approach"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a8",
+     "origin": "generic",
+     "prompt": "In a cardiac arrest with a non-shockable rhythm, when is adrenaline given?",
+     "options": [
+      "As soon as possible",
+      "Only after three rounds of compressions",
+      "After the first defibrillation attempt",
+      "Never, in a non-shockable rhythm"
+     ],
+     "correct": 0,
+     "why": "In a non-shockable rhythm there is no shock to give, so adrenaline is given as soon as possible. In a shockable rhythm it comes after the third shock instead, which is the distinction to keep straight.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, Adult advanced life support guidelines (2021): adrenaline as soon as possible when the rhythm is non-shockable, and after three defibrillation attempts when it is shockable; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a9",
+     "origin": "generic",
+     "prompt": "A colleague wants to pass a tracheal tube during a resuscitation. What does the guidance say about who should intubate?",
+     "options": [
+      "Anyone on the team, because the situation is an emergency",
+      "Only rescuers with a high success rate, taken as over 95% within two attempts",
+      "Whoever is nearest the head of the bed",
+      "Only the most senior doctor present, regardless of skill"
+     ],
+     "correct": 1,
+     "why": "Airway management moves stepwise from basic techniques, and tracheal intubation is reserved for rescuers with a high success rate, defined as over 95% within two attempts. An emergency is exactly the wrong moment to attempt a skill you do not reliably have.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, Adult advanced life support guidelines (2021): start with basic airway techniques and reserve tracheal intubation for rescuers with over 95% success within two attempts; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a10",
+     "origin": "generic",
+     "prompt": "During chest compressions a colleague wants to stop to use ultrasound. What is the guidance?",
+     "options": [
+      "Stop compressions for as long as the scan takes",
+      "Minimise interruptions, and use ultrasound only by a skilled operator without interrupting compressions",
+      "Abandon the scan entirely",
+      "Stop compressions for a minute to get a clear picture"
+     ],
+     "correct": 1,
+     "why": "Point-of-care ultrasound has a recognised role in peri-arrest care, but only with a skilled operator and without interrupting compressions. Every interruption costs perfusion, and perfusion is the thing that matters.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, Adult advanced life support guidelines (2021): POCUS needs a skilled operator and interruptions to chest compression must be minimised; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a11",
+     "origin": "generic",
+     "prompt": "A visitor collapses in the corridor. How do you confirm cardiac arrest?",
+     "options": [
+      "By checking the pupils",
+      "An unresponsive person with absent or abnormal breathing",
+      "By waiting for a pulse to return",
+      "By asking whether they can hear you, and if not, starting rescue breaths only"
+     ],
+     "correct": 1,
+     "why": "Cardiac arrest is recognised in an unresponsive person who is not breathing normally, and occasional gasps count as abnormal. Recognition is the first link in the chain, because nothing else starts until it is made.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, Adult basic life support guidelines (2021): cardiac arrest is recognised in any unresponsive person with absent or abnormal breathing; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-basic-life-support-guidelines"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a12",
+     "origin": "generic",
+     "prompt": "An adult who has been unwell is breathing normally but is drowsy and cannot hold their own airway. What do you do?",
+     "options": [
+      "Start chest compressions",
+      "Put them in the recovery position and keep the airway monitored",
+      "Sit them upright in a chair",
+      "Give oxygen and leave them to sleep"
+     ],
+     "correct": 1,
+     "why": "The recovery position is for someone whose conscious level is reduced and who does not meet the criteria for starting CPR. Compressions on a patient who is breathing normally would do harm, and leaving them supine risks the airway.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, Adult basic life support guidelines (2021): use the recovery position only if the conscious level is reduced and the criteria for starting CPR are not met; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-basic-life-support-guidelines"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a13",
+     "origin": "generic",
+     "prompt": "A man with crushing chest pain and ST elevation on the ECG has no known allergies. What drug do you expect to be given first, and how much?",
+     "options": [
+      "A single 300 mg loading dose of aspirin",
+      "A single 75 mg dose of aspirin",
+      "Intravenous morphine before anything else",
+      "A beta blocker before aspirin"
+     ],
+     "correct": 0,
+     "why": "A single loading dose of 300 mg aspirin is offered as soon as possible in acute STEMI unless there is clear evidence of allergy. It is the earliest drug in the pathway and it is not held back for something else.",
+     "source": {
+      "kind": "document",
+      "label": "NICE NG185 Acute coronary syndromes (2020, updated 2023), Recommendations: a single 300 mg loading dose of aspirin as soon as possible in acute STEMI unless clearly allergic; read 9 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only)",
+      "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a14",
+     "origin": "generic",
+     "prompt": "A patient with STEMI is two hours from a hospital that can do primary PCI. What does the guidance allow?",
+     "options": [
+      "Transfer for primary PCI regardless of the delay",
+      "Fibrinolysis if primary PCI cannot be delivered within 120 minutes of when fibrinolysis could have been given",
+      "No reperfusion treatment until arrival",
+      "Wait for the troponin result before any treatment"
+     ],
+     "correct": 1,
+     "why": "Where primary PCI cannot be delivered within 120 minutes, fibrinolysis is the recommended alternative for a STEMI presenting within 12 hours. Time to reperfusion is what the decision turns on, not the preference for the catheter laboratory.",
+     "source": {
+      "kind": "document",
+      "label": "NICE NG185 Acute coronary syndromes (2020, updated 2023), Recommendations: fibrinolysis for STEMI presenting within 12 hours if primary PCI cannot be delivered within 120 minutes; read 9 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only)",
+      "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a15",
+     "origin": "generic",
+     "prompt": "You are about to put on gloves to care for a patient. What do the gloves change about hand hygiene?",
+     "options": [
+      "Nothing, gloves do not replace hand hygiene",
+      "They replace the need to clean your hands before and after",
+      "They only matter if the patient has an infection",
+      "They replace hand hygiene if you change them between patients"
+     ],
+     "correct": 0,
+     "why": "Gloves are there to protect both of you from blood and body fluids, but they do not replace cleaning your hands. Hands are cleaned before and after the gloves, which is where most of the compliance failures happen.",
+     "source": {
+      "kind": "document",
+      "label": "World Health Organization, Infection prevention and control: hand hygiene, which states that gloves do not replace proper hand hygiene; read 9 Dec 2026 (World Health Organization copyright)",
+      "url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a16",
+     "origin": "generic",
+     "prompt": "A patient asks how common it is to pick up an infection in hospital. What is the figure WHO gives for acute-care hospitals in high-income countries?",
+     "options": [
+      "About seven in every hundred patients",
+      "About one in every thousand",
+      "About half of all patients",
+      "Nobody measures it"
+     ],
+     "correct": 0,
+     "why": "WHO puts it at about seven patients in every hundred in high-income countries acquiring at least one healthcare-associated infection during their stay. Hand hygiene at the right moment is the single measure that most of those infections turn on.",
+     "source": {
+      "kind": "document",
+      "label": "World Health Organization, Infection prevention and control: hand hygiene, which gives seven patients in every hundred in high-income acute-care hospitals acquiring a healthcare-associated infection; read 9 Dec 2026 (World Health Organization copyright)",
+      "url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a17",
+     "origin": "generic",
+     "prompt": "Ten minutes into a blood transfusion the patient has rigors and back pain. What is your first action?",
+     "options": [
+      "Stop the transfusion and keep the line open with saline",
+      "Slow the transfusion and reassess",
+      "Give paracetamol and continue",
+      "Finish the unit and report it in the morning"
+     ],
+     "correct": 0,
+     "why": "A suspected acute transfusion reaction means stopping the transfusion at once and keeping venous access with saline. Continuing at any rate keeps delivering the cause while you investigate it.",
+     "source": {
+      "kind": "document",
+      "label": "British Society for Haematology, guideline on the investigation and management of acute transfusion reactions (2012): the transfusion is stopped and venous access maintained; read 9 Dec 2026 (no reuse terms stated)",
+      "url": "https://b-s-h.org.uk/media/5153/atr-final-version-to-pdf.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a18",
+     "origin": "generic",
+     "prompt": "A patient becomes hypotensive and wheezy minutes after an intravenous antibiotic, with facial swelling. What is the first drug and route?",
+     "options": [
+      "Intramuscular adrenaline into the anterolateral thigh",
+      "Oral antihistamine",
+      "Nebulised salbutamol alone",
+      "Intravenous steroid alone"
+     ],
+     "correct": 0,
+     "why": "Adrenaline by intramuscular injection into the anterolateral thigh is the first treatment for anaphylaxis. Antihistamines, bronchodilators and steroids come after it and do not reverse the collapse.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, emergency treatment of anaphylaxis: guidelines for healthcare providers (May 2021), intramuscular adrenaline into the anterolateral thigh as first-line treatment; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021%5F0.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a19",
+     "origin": "generic",
+     "prompt": "A patient who has been in bed for a week has a dark, non-blanching area over one heel. What is the nursing action that addresses the cause?",
+     "options": [
+      "Massage the area to improve circulation",
+      "Offload the heel completely and document the site",
+      "Apply a warm compress",
+      "Leave it exposed and reassess tomorrow"
+     ],
+     "correct": 1,
+     "why": "The cause is pressure, so the treatment is to take the pressure off and to record what you found so the next shift keeps doing it. Massaging an injured area adds friction to tissue that is already damaged.",
+     "source": {
+      "kind": "document",
+      "label": "NPIAP/EPUAP/PPPIA Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline, 3rd edition (2019), heel pressure injuries; read 9 Dec 2026 (all rights reserved, reproduction needs written permission)",
+      "url": "https://gneaupp.info/wp-content/uploads/2024/02/cpg2019edition-digital-nov2023version.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "mowa-a20",
+     "origin": "generic",
+     "prompt": "You finish a dressing change at 15:40 and the ward becomes busy. When does the record get written?",
+     "options": [
+      "At the end of the shift with the rest of the notes",
+      "Now or as soon as possible, and if it is written later the record says so",
+      "The next morning before the ward round",
+      "Only if the wound looks infected"
+     ],
+     "correct": 1,
+     "why": "Records are completed at the time or as soon as possible afterwards, and a late entry has to say that it was written late. A note reconstructed hours later is not a record of the care that was given.",
+     "source": {
+      "kind": "document",
+      "label": "Nursing and Midwifery Council Code, section 10.1: complete records at the time or as soon as possible after an event, recording if the notes are written some time after the event; read 9 Dec 2026 (NMC terms and conditions section 6: NMC owns the copyright in the information on its websites, and section 6.3 allows its standards and guidance to be reproduced with NMC credited and a link, without altering the meaning)",
+      "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
+     },
+     "basis": "hospital"
+    }
+   ]
+  }
+ ]
+}

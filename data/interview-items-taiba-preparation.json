@@ -1,0 +1,389 @@
+{
+ "collections": [
+  {
+   "id": "taiba-hospital",
+   "items": [
+    {
+     "id": "taiba-a1",
+     "origin": "generic",
+     "prompt": "A patient booked for a morning day-surgery list has taken his insulin and has been fasting since midnight. He arrives sweaty and confused with a capillary glucose of 2.8 mmol/L. What do you do?",
+     "options": [
+      "Send him to theatre as planned, because the surgeon is waiting",
+      "Give 15-20g of rapid-acting carbohydrate, recheck the glucose and tell the theatre team he is not fit to proceed",
+      "Give his next insulin dose and a glass of water",
+      "Record it and reassess after the list finishes"
+     ],
+     "correct": 1,
+     "why": "Hypoglycaemia is treated first and the list waits. Fifteen to twenty grams of rapid-acting carbohydrate for a patient who can swallow, a recheck, and the theatre team told why the order has changed.",
+     "source": {
+      "kind": "document",
+      "label": "JBDS 01 The hospital management of hypoglycaemia in adults with diabetes mellitus (January 2023): 15-20g of rapid-acting carbohydrate in a person who is conscious and able to swallow, and intravenous glucose when they are not; read 8 Dec 2026 (CC BY-NC 4.0)",
+      "url": "https://www.diabetes.org.uk/sites/default/files/2023-03/JBDS%2001%20Hypo%20Guideline%20with%20qr%20code.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a2",
+     "origin": "generic",
+     "prompt": "During induction a patient develops a rash, wheeze and a systolic pressure of 70. What is the first drug and route?",
+     "options": [
+      "Intramuscular adrenaline into the anterolateral thigh",
+      "Intravenous antihistamine",
+      "Nebulised salbutamol",
+      "Oral steroid"
+     ],
+     "correct": 0,
+     "why": "Adrenaline by the intramuscular route into the anterolateral thigh is the first treatment in anaphylaxis and is repeated if there is no improvement. The other drugs are adjuncts and do not restore the airway or the blood pressure.",
+     "source": {
+      "kind": "document",
+      "label": "Resuscitation Council UK, emergency treatment of anaphylaxis: guidelines for healthcare providers (May 2021), intramuscular adrenaline into the anterolateral thigh as first-line treatment; read 8 Dec 2026 (Resuscitation Council UK copyright)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021%5F0.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a3",
+     "origin": "generic",
+     "prompt": "In recovery, fifteen minutes into a red cell transfusion, the patient has rigors and back pain. What is the first action?",
+     "options": [
+      "Stop the transfusion and keep the line open with saline",
+      "Slow the rate and continue",
+      "Give pethidine for the rigors and carry on",
+      "Finish the unit and report it afterwards"
+     ],
+     "correct": 0,
+     "why": "A suspected acute reaction means stopping the transfusion immediately and keeping venous access with saline so the patient can be treated and the reaction investigated. Continuing at any rate keeps giving the cause.",
+     "source": {
+      "kind": "document",
+      "label": "British Society for Haematology, guideline on the investigation and management of acute transfusion reactions (2012), the transfusion is stopped and venous access maintained; read 8 Dec 2026 (no reuse terms stated)",
+      "url": "https://b-s-h.org.uk/media/5153/atr-final-version-to-pdf.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a4",
+     "origin": "generic",
+     "prompt": "You are about to site a cannula for a day-surgery patient. When do you clean your hands?",
+     "options": [
+      "Immediately before the procedure, as the clean or aseptic moment",
+      "Only after the procedure",
+      "On entering the theatre suite",
+      "Only if the patient looks unwell"
+     ],
+     "correct": 0,
+     "why": "The moment that protects the patient from organisms you are about to introduce is the one before a clean or aseptic procedure. Cannulation is exactly that kind of procedure.",
+     "source": {
+      "kind": "document",
+      "label": "GAHAR Handbook for Hospital Standards 2025, IPC.04 hand hygiene, whose policy must be built on the WHO five moments, read with the WHO hand hygiene guidance; read 8 Dec 2026 (no reuse terms stated)",
+      "url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a5",
+     "origin": "generic",
+     "prompt": "A frail patient has been on a theatre table for three hours. What are you doing about pressure injury in the recovery area?",
+     "options": [
+      "Nothing, because the table was padded",
+      "Checking the heels and sacrum, offloading the heels and documenting what you find",
+      "Rubbing the heels to restore the circulation",
+      "Waiting for the ward to assess the skin"
+     ],
+     "correct": 1,
+     "why": "Pressure injury starts in the theatre and shows in recovery. The heels and sacrum are checked, the heels are offloaded, and the finding is documented so the ward continues it.",
+     "source": {
+      "kind": "document",
+      "label": "NPIAP/EPUAP/PPPIA Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline, 3rd edition (2019), heel pressure injuries; read 8 Dec 2026 (all rights reserved, reproduction needs written permission)",
+      "url": "https://gneaupp.info/wp-content/uploads/2024/02/cpg2019edition-digital-nov2023version.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a6",
+     "origin": "generic",
+     "prompt": "A patient going home the same day after knee arthroscopy asks why he needs injections for his legs when he is walking. What do you tell him?",
+     "options": [
+      "He does not need anything because he is going home",
+      "Orthopaedic surgery carries a high clot risk and prophylaxis is prescribed on that risk, not on symptoms",
+      "They are only for pain",
+      "He can decide for himself whether to use them"
+     ],
+     "correct": 1,
+     "why": "Venous thromboembolism risk follows the surgery, not the discharge destination, and prophylaxis is prescribed on that risk. The patient needs to know why before he decides how he will manage at home.",
+     "source": {
+      "kind": "document",
+      "label": "StatPearls, Deep Venous Thrombosis Prophylaxis (CC BY-NC-ND 4.0): VTE risk is high in major orthopaedic surgery such as hip and knee replacement, so prophylaxis is routine",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534865/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a7",
+     "origin": "generic",
+     "prompt": "A patient is readmitted on day three after abdominal surgery with a temperature of 38.6, a cough and shallow breathing. What is the most likely cause at this point?",
+     "options": [
+      "Wound infection",
+      "Atelectasis or pneumonia",
+      "A urinary infection",
+      "A drug reaction"
+     ],
+     "correct": 1,
+     "why": "Post-operative fever is read by the day it appears, and at day three the pulmonary causes lead. Wound and urinary causes belong to a different point on that timetable.",
+     "source": {
+      "kind": "document",
+      "label": "StatPearls, Postoperative Fever (CC BY-NC-ND 4.0): the causes are read by post-operative day, with unresolved atelectasis and pneumonia the day-three causes",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482299/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a8",
+     "origin": "generic",
+     "prompt": "You are the recovery nurse and the patient's respiratory rate has climbed from 14 to 28 with new confusion. What do you do?",
+     "options": [
+      "Document it and hand over at the end of the shift",
+      "Escalate now on the track-and-trigger system and stay with the patient",
+      "Give the prescribed analgesia and reassess",
+      "Ask the family whether this is normal for him"
+     ],
+     "correct": 1,
+     "why": "A rising respiratory rate with new confusion is the pattern escalation exists for. It is acted on when it is seen, not handed over as a trend.",
+     "source": {
+      "kind": "document",
+      "label": "NICE CG50 Acutely ill adults in hospital: recognising and responding to deterioration (2007), the observation set and the escalation response; read 8 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only)",
+      "url": "https://www.nice.org.uk/guidance/cg50"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a9",
+     "origin": "generic",
+     "prompt": "A post-operative patient has a temperature of 39, a pulse of 120 and a systolic pressure of 88. Blood cultures are requested. What is the order?",
+     "options": [
+      "Antibiotics first, cultures later",
+      "Cultures taken, then antibiotics within the hour",
+      "Wait for the culture result before any antibiotic",
+      "Fluids only, and reassess in four hours"
+     ],
+     "correct": 1,
+     "why": "Cultures are drawn before antibiotics so the organism can be identified, but antibiotics are not delayed for them and belong within the hour. Waiting for a result in a hypotensive patient is the wrong order.",
+     "source": {
+      "kind": "document",
+      "label": "Bacterial Sepsis, StatPearls (CC BY-NC-ND 4.0): at least two blood cultures are taken before antibiotics, antimicrobial therapy is recommended within one hour",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537054/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a10",
+     "origin": "generic",
+     "prompt": "A patient two hours after cardiac surgery is hypotensive with distended neck veins and muffled heart sounds. What is your reading of that?",
+     "options": [
+      "Fluid overload",
+      "Cardiac tamponade, escalated immediately",
+      "Pain",
+      "A normal post-operative pattern"
+     ],
+     "correct": 1,
+     "why": "Distended neck veins with hypotension and muffled heart sounds is the pattern of tamponade, a mechanical emergency. The response is immediate escalation, not a fluid challenge and a wait.",
+     "source": {
+      "kind": "document",
+      "label": "StatPearls, Cardiac Tamponade (CC BY-NC-ND 4.0): jugular venous distension with hypotension and muffled heart sounds, pulsus paradoxus over 10 mmHg supports the diagnosis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK431090/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a11",
+     "origin": "generic",
+     "prompt": "On the second day after cardiac surgery the monitor shows a new irregular rhythm at 130. What is the most likely cause?",
+     "options": [
+      "Post-operative atrial fibrillation, the commonest arrhythmia after cardiac surgery",
+      "A faulty lead",
+      "Sinus tachycardia from pain",
+      "Ventricular tachycardia"
+     ],
+     "correct": 0,
+     "why": "Atrial fibrillation is the most common complication of cardiac surgery and typically appears in the first days. It is confirmed on a trace and treated, not dismissed as an artefact.",
+     "source": {
+      "kind": "document",
+      "label": "Frontiers in Cardiovascular Medicine review of post-operative atrial fibrillation (CC BY 4.0): AF is the most common complication of cardiac surgery",
+      "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2023.1156626/full"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a12",
+     "origin": "generic",
+     "prompt": "A patient six weeks after sternotomy wants to lift a heavy bag and push himself up from the chair with his arms. What do you advise?",
+     "options": [
+      "It is fine now that the wound has healed",
+      "Follow the sternal precautions he was given: no heavy lifting and no pushing up through the arms until the team clears him",
+      "He should test it to see whether it hurts",
+      "Only avoid lifting on the days he feels tired"
+     ],
+     "correct": 1,
+     "why": "Sternal precautions limit load through the arms and chest while the bone heals. Testing the limit is how a sternum comes apart, and the clearance to stop them comes from the surgical team.",
+     "source": {
+      "kind": "document",
+      "label": "UW Medicine patient education, movement recommendations and precautions after thoracic surgery with a sternal incision; read 8 Dec 2026 (hospital patient information, no reuse terms stated)",
+      "url": "https://healthonline.washington.edu/sites/default/files/record_pdfs/Movement-Recommendations-Precautions-Thoracic-Surgery-Sternal-Incision_01-2024_a11y.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a13",
+     "origin": "generic",
+     "prompt": "A patient returns from the catheter lab after sheath removal. What are you watching for in the first hours?",
+     "options": [
+      "Nothing in particular once the dressing is on",
+      "Bleeding or haematoma at the access site, with the bed rest the protocol requires",
+      "Only the blood pressure",
+      "Only the pain score"
+     ],
+     "correct": 1,
+     "why": "The access site is the risk after sheath removal, so it is inspected for bleeding and haematoma while the patient keeps the bed rest the protocol sets. A dressing hides exactly what you need to see.",
+     "source": {
+      "kind": "document",
+      "label": "Departmental clinical policy and procedure, cardiac sheath removal in the cardiac intervention unit and CCU (hospital policy document, no reuse terms stated): bed rest after removal with the access site observed for bleeding and haematoma",
+      "url": "https://www.ppno.ca/wp-content/uploads/2023/04/Cardiac-Sheath-Removal-in-the-Cardiac-Intervention-Unit-and-CCU-1.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a14",
+     "origin": "generic",
+     "prompt": "A transplant patient's tacrolimus level is due. What does the level actually measure, and why does the timing matter?",
+     "options": [
+      "A random level that can be drawn at any time",
+      "A whole-blood trough concentration, which has to be drawn at the right time to be compared with the target range",
+      "A measure of kidney function",
+      "A check that the patient is taking the tablets"
+     ],
+     "correct": 1,
+     "why": "Tacrolimus is monitored by whole-blood trough concentration against a target range, so the sample timing is part of the test. A level drawn at the wrong time cannot be read against the range.",
+     "source": {
+      "kind": "document",
+      "label": "StatPearls, Tacrolimus (CC BY-NC-ND 4.0): tacrolimus needs therapeutic drug monitoring of whole-blood trough concentrations, with doses kept inside a target range",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544318/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a15",
+     "origin": "generic",
+     "prompt": "A patient four hours after a kidney transplant has a urine output of 25 mL in the last hour. What do you do?",
+     "options": [
+      "Nothing, because output varies",
+      "Report it, because output below 40 mL an hour is investigated",
+      "Give a diuretic as prescribed without telling anyone",
+      "Restrict his fluids"
+     ],
+     "correct": 1,
+     "why": "A fall below 40 mL an hour after transplant is a finding to report and investigate, since it can be the first sign of a problem with the graft. Waiting for the next set of observations loses time.",
+     "source": {
+      "kind": "document",
+      "label": "Edinburgh Renal Unit transplant handbook, post-op and fluids (renal unit handbook, no reuse terms stated): urine output falling below 40 mL an hour is investigated",
+      "url": "https://edren.org/ren/handbook/transplant-handbook/post-op-and-fluids/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a16",
+     "origin": "generic",
+     "prompt": "A patient two years after bariatric surgery is pale and tired. Which deficiency should you expect?",
+     "options": [
+      "Iron",
+      "Vitamin C",
+      "Calcium only",
+      "Sodium"
+     ],
+     "correct": 0,
+     "why": "Iron deficiency is common after bariatric surgery, affecting roughly a third to a half of patients within two years, and it fits the picture of tiredness and pallor. It is looked for rather than assumed.",
+     "source": {
+      "kind": "document",
+      "label": "Nutritional deficiencies before and after bariatric surgery, review (CC BY 4.0): iron deficiency occurs in 33 to 49% of patients within two years of surgery",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10977614/"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a17",
+     "origin": "generic",
+     "prompt": "A transplant patient rings the ward on day ten with a temperature of 38.2 and no other symptoms. How should that be treated?",
+     "options": [
+      "As a minor complaint to be reviewed at the next clinic",
+      "As a possible first sign of infection, seen and assessed the same day",
+      "As a reaction to the immunosuppressants that needs no review",
+      "As dehydration to be managed with fluids at home"
+     ],
+     "correct": 1,
+     "why": "In an immunosuppressed patient fever is often the first and sometimes the only sign of infection, so it is assessed the same day. Waiting for other symptoms is how a treatable infection is missed.",
+     "source": {
+      "kind": "document",
+      "label": "UCSF Hospital Handbook, approach to the potentially infected solid organ transplant recipient (clinical handbook, no reuse terms stated): fever is often the first sign of infection",
+      "url": "https://hospitalhandbook.ucsf.edu/19-approach-potentially-infected-solid-organ-transplant-recipient/19-approach-potentially-infected"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a18",
+     "origin": "generic",
+     "prompt": "A patient with advanced dementia is agitated after surgery and cannot say whether she is in pain. What is your first step?",
+     "options": [
+      "Assume the agitation is her dementia",
+      "Use a structured observational pain assessment and look for a cause",
+      "Ask for a sedative",
+      "Wait until she can tell you"
+     ],
+     "correct": 1,
+     "why": "People who cannot report pain still feel it, and behaviour change is a common sign. A structured observational tool plus a search for the cause comes before anything is put down to the dementia.",
+     "source": {
+      "kind": "document",
+      "label": "NICE NG97 Dementia: assessment, management and support for people living with dementia and their carers (2018, updated 2023), pain assessment for people who cannot self-report; read 8 Dec 2026 (NICE copyright, all rights reserved)",
+      "url": "https://www.nice.org.uk/guidance/ng97"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a19",
+     "origin": "generic",
+     "prompt": "You finish a dressing change at 14:20 and the ward gets busy. When do you write it up?",
+     "options": [
+      "At the end of the shift with the other notes",
+      "Now, or as soon as possible, recording if it is written later",
+      "The next morning, before the ward round",
+      "Only if the wound looks infected"
+     ],
+     "correct": 1,
+     "why": "Records are completed at the time or as soon as possible afterwards, and if they are written late the record says so. A note reconstructed hours later is not a record of the care.",
+     "source": {
+      "kind": "document",
+      "label": "Nursing and Midwifery Council Code, section 10.1: complete records at the time or as soon as possible after an event, recording if the notes are written some time after the event; read 8 Dec 2026 (NMC terms and conditions section 6: NMC owns the copyright in the information on its websites, and section 6.3 allows its standards and guidance to be reproduced with NMC credited and a link, without altering the meaning)",
+      "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
+     },
+     "basis": "hospital"
+    },
+    {
+     "id": "taiba-a20",
+     "origin": "generic",
+     "prompt": "A patient scheduled for a day-case procedure says, calmly and clearly, that he has changed his mind and does not want it. What is your position?",
+     "options": [
+      "The team has prepared for it, so the procedure should go ahead",
+      "Respect the refusal, confirm he has the information, record it and cancel the list slot",
+      "Ask his wife to sign for it instead",
+      "Tell him to think about it in the waiting area and proceed if he stays"
+     ],
+     "correct": 1,
+     "why": "A competent adult can refuse, and that right holds even after the list is planned. Confirming the decision is informed, documenting it and standing the list down is the correct response.",
+     "source": {
+      "kind": "document",
+      "label": "Saudi MOH Patients' Bill of Rights and Responsibilities, section 7, refusal of treatment; read 8 Dec 2026 (no reuse terms stated)",
+      "url": "https://www.moh.gov.sa/en/HealthAwareness/EducationalContent/HealthTips/Documents/Patient-Bill-of-Rights-and-Responsibilities.pdf"
+     },
+     "basis": "hospital"
+    }
+   ]
+  }
+ ]
+}

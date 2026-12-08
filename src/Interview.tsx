@@ -337,7 +337,7 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
   useEffect(() => {
     const asked = (c.reported || []).reduce((t, g) => t + (g.questions || []).filter((q) => String(q?.text || '').trim()).length, 0);
     const answered = (c.reported || []).reduce((t, g) => t + (g.questions || []).filter((q) => String(q?.answer || '').trim()).length, 0);
-    setInterviewDescription(c.id, itemsOf(c).length + asked, answered);
+    setInterviewDescription(c.id, itemsOf(c).length + asked, answered, asked > 0);
   }, [c]);
   /* A photograph is used only when the file on disk is wide enough to fill the slot without
      stretching. Below that the page is type only, with no hero and no strip. */

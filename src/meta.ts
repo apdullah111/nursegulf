@@ -156,8 +156,16 @@ const answerClause = (answers: number, questions: number) => {
   return `, with a model answer under ${answers} of them`;
 };
 
-export function fillInterviewDesc(desc: string, questions: number, answers: number): string {
+/* A set written for the interview is not a set a candidate was reported as being asked, so the head
+   says preparation and never that the hospital asks it. */
+const preparationDesc = (desc: string, questions: number, answers: number) => {
+  const name = (/^What (.+?) asks nurses at interview/.exec(desc) || [])[1] || '';
+  return `Preparation questions for nurses interviewing at ${name}: ${questions} questions${answers >= questions ? ', each with a model answer' : ''}.`;
+};
+
+export function fillInterviewDesc(desc: string, questions: number, answers: number, reported = true): string {
   if (!desc.includes('{questions}')) return desc;
+  if (!reported && questions) return preparationDesc(desc, questions, answers);
   if (!questions) {
     return desc
       .replace(/\{answers\}/g, '')
@@ -175,12 +183,12 @@ export function fillInterviewDesc(desc: string, questions: number, answers: numb
 
 /** Called by the interview page once its collection is in hand, so the head a visitor ends up with
  *  carries the same numbers the page renders. */
-export function setInterviewDescription(id: string, questions: number, answers: number) {
+export function setInterviewDescription(id: string, questions: number, answers: number, reported = true) {
   if (typeof document === 'undefined') return;
   const meta = EXACT_META[`interview/${id}`];
   if (!meta || !meta.desc.includes('{questions}')) return;
   const el = document.querySelector('meta[name="description"]');
-  if (el) el.setAttribute('content', fillInterviewDesc(meta.desc, questions, answers));
+  if (el) el.setAttribute('content', fillInterviewDesc(meta.desc, questions, answers, reported));
 }
 
 export function appPathMeta(path: string): Meta | null {

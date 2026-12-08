@@ -156,11 +156,20 @@ const answerClause = (answers, questions) => {
   if (answers >= questions) return ', with a model answer under each question';
   return `, with a model answer under ${answers} of them`;
 };
+/* A set written for the interview is not a set a candidate was reported as being asked, so the head
+   says preparation and never that the hospital asks it. The only collections whose questions were
+   reported are the ones with a reported block; everything else is preparation. */
+const preparationDesc = (desc, questions, answers) => {
+  const name = (/^What (.+?) asks nurses at interview/.exec(desc) || [])[1] || '';
+  return `Preparation questions for nurses interviewing at ${name}: ${questions} questions${answers >= questions ? ', each with a model answer' : ''}.`;
+};
+
 const descFor = (id, desc) => {
   if (!desc.includes('{questions}')) return desc;
   const m = /^interview\/(.+)$/.exec(id);
   const c = m ? (INTERVIEW_BANK.collections || []).find((x) => x.id === m[1]) : null;
   const n = c ? countedQuestions(c) : 0;
+  if (c && !(c.reported || []).length && (c.items || []).length && n) return preparationDesc(desc, n, (c.items || []).filter((q) => String(q?.answer || q?.why || '').trim()).length);
   if (!n) {
     /* A page whose collection is not in the bank yet, or has nothing to count, still needs a sentence
        that reads. Dropping the tokens can leave a colon with nothing after it, so the colon goes too. */
