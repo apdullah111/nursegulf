@@ -13,6 +13,12 @@
  *   --count   after prerender, the source lines actually present in each collection's built page
  *             equal the number the bank says should be there: one per item, plus the hiring line
  *             when the hiring block carries a source, plus one per report that carries a source.
+ *             A hospital page is the exception, and it is an assertion rather than a skip: the
+ *             owner's rule is that provenance stays in the data and in the credits ledger, never on
+ *             the reading surface, so a hospital page must print no source line at all and this
+ *             check fails if one appears. The general set still prints its lines and is still
+ *             counted against the bank, which is what keeps a renderer that prints nothing from
+ *             passing quietly at zero everywhere.
  *             This is the check that covers the whole class, because it does not care why a line is
  *             missing - a wrong field shape, a template branch, an item dropped on the way out. It
  *             reads the served HTML, not the data that produced it.
@@ -111,6 +117,14 @@ export function countProblems(bank, distDir) {
     }
     const html = fs.readFileSync(file, 'utf8');
     const got = (html.match(SRC_LINE) || []).length;
+    /* A hospital page prints no source line. Zero is the assertion here, not an exemption: this is
+       the line that fails if a source line comes back, whether from the renderer or from a hand
+       edit. Rows still carry what the bank declares, so the printout says what was suppressed. */
+    if (c.kind === 'hospital') {
+      rows.push({ id: c.id, ...want, expectZero: true, got });
+      if (got !== 0) problems.push(`${c.id}: ${got} source line(s) on a hospital page, which prints none (provenance stays in the data)`);
+      continue;
+    }
     rows.push({ id: c.id, ...want, got });
     if (want.total === 0) {
       /* A roster-only collection has no questions and no hiring source to cite, so its page has
@@ -138,7 +152,9 @@ function loadBank(file = BANK) {
 
 function printRows(rows) {
   for (const r of rows) {
-    console.log(`  ${r.id.padEnd(14)} items ${String(r.all).padStart(3)}${r.sourceless ? ` (${r.sourceless} with no line)` : ''} + hiring ${r.hiring} + reports ${r.reports} = ${String(r.total).padStart(3)}  |  on the page ${String(r.got).padStart(3)}  ${r.got === r.total ? 'ok' : 'MISMATCH'}`);
+    const ok = r.expectZero ? r.got === 0 : r.got === r.total;
+    const shown = r.expectZero ? `${String(r.got).padStart(3)}  ${ok ? 'ok' : 'MISMATCH'} (hospital: prints none, bank declares ${r.total})` : `${String(r.got).padStart(3)}  ${ok ? 'ok' : 'MISMATCH'}`;
+    console.log(`  ${r.id.padEnd(14)} items ${String(r.all).padStart(3)}${r.sourceless ? ` (${r.sourceless} with no line)` : ''} + hiring ${r.hiring} + reports ${r.reports} = ${String(r.total).padStart(3)}  |  on the page ${shown}`);
   }
 }
 
@@ -320,6 +336,19 @@ function selfTest() {
   fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), page(2));
   if (countProblems(mixed, tmp).problems.length) ok += 1;
   else console.error('self-test FAILED: the count check accepts a line printed for a placeholder source');
+  /* A hospital page prints no source line, and the count has to refuse one that appears. This is
+     the case that fails if the renderer starts printing again, or if somebody puts a line back by
+     hand. It is the assertion the owner's rule rests on, so it lives in the build's self-test. */
+  const hosp = { collections: [{ id: 'h', kind: 'hospital', photos: [{ src: 'photos/h.webp' }], items: [{ id: 'a', source: { label: 'x', url: 'https://example.test/a' } }], hiring: { lines: ['a'], source: { label: 'y', url: 'https://example.test/b' } } }] };
+  fs.mkdirSync(path.join(tmp, 'interview', 'h'), { recursive: true });
+  fs.writeFileSync(path.join(tmp, 'interview', 'h', 'index.html'), page(0));
+  if (countProblems(hosp, tmp).problems.length) {
+    console.error('self-test FAILED: the count check rejects a hospital page that prints no source line');
+    process.exit(1);
+  }
+  fs.writeFileSync(path.join(tmp, 'interview', 'h', 'index.html'), page(2));
+  if (countProblems(hosp, tmp).problems.length) ok += 1;
+  else console.error('self-test FAILED: the count check accepts source lines on a hospital page');
   fs.rmSync(tmp, { recursive: true, force: true });
 
 
@@ -353,8 +382,8 @@ function selfTest() {
   const unresolvedCase = cited('Some code (terms unresolved: the document text carried no copyright line when read); read 8 Dec 2026');
   if (licenceFamily(licenceOf(unresolvedCase.collections[0].items[0].source)).name === 'terms unresolved') ok += 1;
   else console.error('self-test FAILED: an unresolved label that names the missing copyright line is read as rights reserved');
-  if (ok !== cases.length + 4 + licenceBad.length + 1) {
-    console.error(`self-test: ${ok} of ${cases.length + 4 + licenceBad.length + 1} bad cases rejected`);
+  if (ok !== cases.length + 5 + licenceBad.length + 1) {
+    console.error(`self-test: ${ok} of ${cases.length + 5 + licenceBad.length + 1} bad cases rejected`);
     process.exit(1);
   }
   console.log(`self-test: the three checks reject all ${ok} kinds of bad data they are built to catch, and an item with no source is counted rather than failed`);
@@ -412,7 +441,7 @@ if (arg === '--self-test') {
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
   }
-  console.log(`interview source lines: every collection's page carries one line per item, hiring source and sourced report`);
+  console.log(`interview source lines: hospital pages print none, and every other collection's page carries one line per item, hiring source and sourced report`);
 } else {
   console.error('usage: check-interview-sources.mjs --shape | --count | --licence | --self-test');
   process.exit(2);

@@ -133,7 +133,7 @@ const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
 
 /* ------------------------------------------------------------------ read */
 
-const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
+const QuestionCard = ({ item, index, sources = true }: { item: Item; index: number; sources?: boolean }) => (
   <article className="iv-q">
     <h3 className="iv-prompt">
       <span className="iv-qn">{index + 1}</span>
@@ -142,8 +142,8 @@ const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
     <p className="iv-answer">{answerOf(item)}</p>
     {item.why ? <p className="iv-why">{item.why}</p> : null}
     {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
-    <SourceLine source={item.source} />
-    {!item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
+    {sources ? <SourceLine source={item.source} /> : null}
+    {sources && !item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
   </article>
 );
 
@@ -178,6 +178,10 @@ const ReportedQuestions = ({ c }: { c: Collection }) => {
 const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefined }) => {
   const accounts = accountItems(c);
   const generic = genericItems(c);
+  /* A hospital page prints no source line, and no line about where the page came from. Provenance
+     stays in the bank and in the credits ledger; a reader on a hospital page is there for the
+     questions, not for our reading list. The general set keeps its lines. */
+  const cite = c.kind !== 'hospital';
   /* A note arrives either as a string or as {text, source}. Both render; anything with no
      text is dropped, so an empty value can never leave a heading standing over a blank
      paragraph - and the fallback line below is chosen from what actually rendered. */
@@ -194,7 +198,7 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
           <ul className="iv-route">
             {(c.hiring.lines || []).map((line) => <li key={line}>{line}</li>)}
           </ul>
-          <SourceLine source={c.hiring.source} />
+          {cite ? <SourceLine source={c.hiring.source} /> : null}
         </section>
       ) : null}
 
@@ -207,10 +211,10 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
           {reports.map((r) => (
             <div className="iv-report" key={r.text}>
               <p>{r.text}</p>
-              <SourceLine source={r.source} />
+              {cite ? <SourceLine source={r.source} /> : null}
             </div>
           ))}
-          {accounts.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
+          {accounts.map((item, i) => <QuestionCard item={item} index={i} key={item.id} sources={cite} />)}
         </section>
       ) : null}
 
@@ -226,7 +230,7 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
           {c.kind === 'hospital' ? (
             <p className="iv-tagline">General clinical preparation that applies to any hospital.</p>
           ) : null}
-          {generic.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
+          {generic.map((item, i) => <QuestionCard item={item} index={i} key={item.id} sources={cite} />)}
         </section>
       ) : null}
     </>
