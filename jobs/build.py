@@ -1956,6 +1956,9 @@ def emit(rows,probe=False):
             if rel not in written:
                 try: os.remove(os.path.join(base,rel))
                 except OSError: pass
+    # the page reads its check line from here: the manifest is already loaded for the picker, so
+    # the counts cost no extra download, and they are the same numbers index.json carries.
+    man['link_check']=doc['link_check']
     wjson(os.path.join(base,'manifest.json'),man)
     idx=os.path.join(base,'index.json')
     print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),
