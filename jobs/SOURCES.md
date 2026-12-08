@@ -174,7 +174,7 @@ BAHRAIN - WORKING: American Mission Hospital, https://www.amh.org.bh/careers. Se
 Bahrain, other routes: bsh.com.bh resolves to an Outlook Web Access login (mail server, not a careers site); kmh.bh and kuh.bh do not resolve; health.gov.bh/en/vacancies is a 404; csc.gov.bh does not resolve; alkindihospital.com/en/careers renders a "Join Our Team" page with no vacancy list and no ATS.
 LEBANON - WORKING: LAU Medical Center - Rizk Hospital, https://www.laumcrh.com/careers/current-job-listings. Server-rendered: date, title, a More link and a per-posting Apply link with its own id (https://www.laumcrh.com/careers/apply?id=NNNN). Four nursing vacancies on 2026-12-08: ICU, Medical Surgical, NICU/PICU, Emergency Room, all dated 2026-10-06. ICU, NICU/PICU and ER share one More page, so their description text is that page's.
 Lebanon, other routes: aubmc.org.lb/careers and cmc.com.lb/careers are 404.
-JORDAN - blocked: khcc.jo/en/careers redirects to maintenance.akhtaboot.com and renders nothing; istisharihospital.com/careers is 68 KB with no postings in the HTML. Next route: akhtaboot.com itself once its maintenance ends, or a browser read of Istishari's job widget.
+JORDAN - not a zero, unreachable from here. Read the dedicated section at the end of this file: every Jordanian route tried on 2026-12-08 either failed to answer, failed to resolve, or led to a board that is down. Nothing in this file says Jordan has no nursing vacancies.
 KUWAIT - nothing reachable: alseefhospital.com is a parked GoDaddy domain; royalehayat.com/careers is 2.9 KB with no links; taibahospital.com/careers is 404; mowasat.com is an unrelated Iranian site; sih.com.kw, kimskuwaithospital.com and hadiclinic.com do not resolve or do not answer; csc.gov.kw links to portal2.csc.gov.kw which times out from outside Kuwait (the official civil-service route, IP-restricted); moh.gov.kw does not answer. Next route: a Kuwaiti job board or an aggregator, or a browser read of individual private hospitals that are still reachable.
 
 ## Kuwait, working routes (2026-12-08, later pass)
@@ -188,8 +188,21 @@ STILL DEAD IN KUWAIT: Royale Hayat careers 2.9 KB with no content; Al Salam 114-
 DAR AL SHIFA - SHIPPING: SAP SuccessFactors. The career site's XML view returns every open requisition with id, title, job function and full description: https://career2.successfactors.eu/career?company=daralshifa&career_ns=job_listing_summary&navBarLevel=JOB_SEARCH&resultType=XML (31 requisitions, 12 nursing on 2026-12-08). Per-posting link: https://career2.successfactors.eu/career?company=daralshifa&career_ns=job_listing&career_job_req_id=<ReqId>, verified in a browser (Staff Nurse - Critical Care, 1485, renders with the Apply button and the full description). The posting page shows a posted date (27/04/2026 for 1485) but the XML does not carry it and the detail page renders it in JavaScript only, so the feed ships those rows without a posted date rather than guessing one.
 TAIBA HOSPITAL - SHIPPING: Teamtailor site at https://careers.taibahospital.com/jobs, server-rendered. Card markup: anchor href to /jobs/<id>-<slug>, title in a span title attribute, department in the following span. Posting pages are server-rendered with a prose description block. Two nursing openings on 2026-12-08 (Registered Nurse, Inflammatory Bowel Disease Specialized Nurse), location Sabah Al Salem taken from the posting page.
 
-## Jordan, probes 2026-12-08 06:14
-akhtaboot.com is still down: every URL including /robots.txt redirects to maintenance.akhtaboot.com, and KHCC's careers link lands there. That is Jordan's main board, so KHCC is blocked behind the outage.
-Istishari Hospital's careers page (istisharihospital.com/careers) does publish a "current job openings" link, but it points at http://188.247.88.50/volt/public/frmAvailablePositionsList.aspx, an ASP.NET app on a bare IP that times out from outside Jordan. Not usable from here.
-jordan-hospital.com/careers answers 401 (authentication required). albashirhospital.com and rch.jo do not resolve.
-Next routes for Jordan: a browser read of khcc.jo's own site for a jobs path that does not go through akhtaboot, the private hospitals with reachable sites, and akhtaboot when the maintenance ends.
+## Jordan, status 2026-12-08 (two kinds of entry)
+
+Jordan is **not a documented zero**. Nothing in this file says Jordan has no nursing vacancies. What we know is that on 2026-12-08 we could not read any Jordanian board from our network. Two kinds of entry are recorded separately below, and a row only ever comes from a page actually fetched.
+
+### Documented zero (a board answered, and had nothing nursing on it)
+- None yet. No Jordanian board has been read end to end, so there is no documented zero for Jordan to report.
+
+### Unreachable from here (not empty)
+- **akhtaboot.com** - Jordan's main job board. Route tried: plain fetch of the site and of /robots.txt, then the cloud browser, 2026-12-08. Every URL redirects to maintenance.akhtaboot.com, the vendor's maintenance page. Unreachable from here.
+- **King Hussein Cancer Center (KHCC)** - khcc.jo/en/careers-at-khcc answers (web_fetch, 2026-12-08) but it is a recruitment blurb only; its "click here" apply link goes to jobs.khcc.jo/en/jordan. Route tried: cloud browser follow of that link, 2026-12-08. Result: redirects to maintenance.akhtaboot.com. KHCC's vacancies sit behind the same outage. Unreachable from here.
+- **Istishari Hospital** - istisharihospital.com/careers answers and publishes a "current job openings" link, but the link is http://188.247.88.50/volt/public/frmAvailablePositionsList.aspx, an ASP.NET app on a bare IP. Route tried: plain fetch, 2026-12-08. Result: connection timeout from our network. Unreachable from here.
+- **Jordan Hospital** - www.jordan-hospital.com/careers. Route tried: plain fetch returned 401; then the cloud browser, 2026-12-08. Result: the URL serves the hospital homepage (SPA fallback) and no careers, jobs or vacancies link exists anywhere in the site's navigation. No public vacancy board was found on the site, so there was nothing to read. That is not evidence of zero vacancies.
+- **albashirhospital.com, rch.jo** - do not resolve in DNS from our network, 2026-12-08. Unreachable from here.
+
+### Routes still open for Jordan
+- akhtaboot.com when its maintenance ends (it is the route most Jordanian private hospitals use, so it also reopens KHCC and others).
+- Amman private hospitals with their own reachable sites: Al Khalidi, Specialty, Al Essra, Istiklal, Arab Medical Center.
+- Any Jordanian Ministry of Health / civil-service nursing recruitment page, if it is published openly.
