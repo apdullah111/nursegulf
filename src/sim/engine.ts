@@ -34,6 +34,8 @@ export type Vitals = {
   peak: number; plateau: number;
   /** the rhythm the monitor is showing: organised, or fibrillating */
   rhythm: 'sinus' | 'vf';
+  /** depth of sedation, 0 awake and 1 with no respiratory drive of its own */
+  sedation: number;
 };
 
 export type Pump = {
@@ -229,11 +231,13 @@ export class Sim {
         peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
         plateau: this.vent.on && this.vent.circuit ? this.vent.peep + 15 : 0,
         rhythm: 'vf',
+        sedation: clamp(DRUGS.reduce((acc, d) => acc + (d.pd.sedation || 0) * this.effect(d), 0), 0, 1),
       };
     }
 
     // ---- drug effects on the state -------------------------------------
     let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
+    let sedFactor = 0, preloadDrag = 0;
     for (const d of DRUGS) {
       const e = this.effect(d);
       const p = this.pumps[d.id];
@@ -246,6 +250,8 @@ export class Sim {
       contractFactor += d.pd.contractility * e;
       hrAdd += d.pd.hr * e;
       shuntFactor *= 1 + d.pd.shunt * e;
+      sedFactor += (d.pd.sedation || 0) * e;
+      preloadDrag += (d.pd.preload || 0) * e;
     }
     const svr = Math.max(2.5, s.svr * svrFactor);
 
@@ -262,7 +268,7 @@ export class Sim {
        Modelled, not sourced: 0.035 L of preload lost per cmH2O above 5. The number is
        chosen so the effect is visible and reversible, and it carries no citation. */
     const peepDrag = this.vent.on && this.vent.circuit ? 0.035 * Math.max(0, this.vent.peep - 5) : 0;
-    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol - peepDrag));
+    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol - peepDrag - preloadDrag));
     // afterload costs stroke volume: a clamped circulation empties less well
     const afterload = 1 / (1 + 0.035 * Math.max(0, svr - 9));
     const sv = 109.6 * preload * (s.contractility * contractFactor) * afterload;
@@ -294,7 +300,8 @@ export class Sim {
     const acidDrive = Math.max(0, s.lactate - 1.5) * 0.26;
     const co2Drive = Math.max(0, (this.v ? this.v.paco2 : 40) - 40) * 0.05;
     const hypoxDrive = Math.max(0, 94 - spo2Prev) * 0.22;
-    const drive = clamp(1 + acidDrive + co2Drive + hypoxDrive, 0.25, 3.2);
+    const sedation = clamp(sedFactor, 0, 1);
+    const drive = clamp((1 + acidDrive + co2Drive + hypoxDrive) * (1 - 0.85 * sedation), 0.05, 3.2);
     /* Volume control takes the rate and the volume away from the patient's own drive;
        pressure support leaves the drive in charge and only holds the airway open. */
     /* A circuit that has come apart is not a display state: no pressure reaches the
@@ -365,6 +372,7 @@ export class Sim {
       co, sv, svr, etco2: paco2,
       peak, plateau,
       rhythm: s.rhythm,
+      sedation,
       lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
     };
   }
