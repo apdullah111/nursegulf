@@ -13,6 +13,8 @@ import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
 import { appBlock, BLOCK_ROUTES } from './app-blocks.mjs';
 import { sectionBlock } from './section-blocks.mjs';
 import { pageBlock } from './page-blocks.mjs';
+import { inlineSummaryTag } from './bank-inline.mjs';
+import { notFoundDocument } from './not-found.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
    nodes, so the last one built is kept here rather than duplicated. */
@@ -21,10 +23,12 @@ let SITE_GRAPH_OUT = null;
 const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
 /* The bank's counts travel inside the page: the landing then paints on the first frame instead of
-   waiting for a fetch. Same JSON file the app would have asked for, copied at build time. */
+   waiting for a fetch. Only the keys something reads travel with them - scripts/bank-inline.mjs
+   says which and why. The whole manifest was 78,817 bytes on every page, 57,424 of them a topic
+   list no component reads before a session starts. */
 const summaryPath = path.join(DIST, 'bank', 'index.json');
 const summaryTag = fs.existsSync(summaryPath)
-  ? `<script type="application/json" id="ng-bank-summary">${fs.readFileSync(summaryPath, 'utf8').replace(/</g, '\\u003c')}</script>`
+  ? inlineSummaryTag(JSON.parse(fs.readFileSync(summaryPath, 'utf8')))
   : '';
 const shell = fs
   .readFileSync(path.join(DIST, 'index.html'), 'utf8')
@@ -240,7 +244,13 @@ for (const rel of APP_PATHS || []) {
     ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
     : html;
   const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
-  const block = license || (appRouteBlock && appRouteBlock(rel)) || appBlock(rel) || sectionBlock(rel, SECTION_FACTS) || pageBlock(rel, PAGE_FACTS);
+  /* The licence line is a condition of the CC BY anatomy models, so it is never dropped and it never
+     stands in for the page's block: it goes in front of it. It used to be the whole answer for
+     /credits/, which meant scripts/page-blocks.mjs wrote that page's block and the build threw it
+     away - the page served the licence sentence alone, 149 characters of it, exactly at the guard's
+     floor. A block nobody can see is not a block. */
+  const pageB = pageBlock(rel, PAGE_FACTS, { heading: !license });
+  const block = license ? license + pageB : (appRouteBlock && appRouteBlock(rel)) || appBlock(rel) || sectionBlock(rel, SECTION_FACTS) || pageB;
   const injected = block ? block + FOUNDER : FOUNDER;
   const out = htmlWithGraph.replace('<div id="root"></div>', '<div id="root">' + injected + '</div>');
   const dir = path.join(DIST, rel);
@@ -251,7 +261,12 @@ for (const rel of APP_PATHS || []) {
 
 // GitHub Pages serves 404.html for a path with no file. It has to be the app shell, or a deep
 // link that arrives before the prerendered files exist would show Pages' own 404.
-fs.writeFileSync(path.join(DIST, '404.html'), shellWithTags);
+/* The 404 document was a copy of the shell, so it carried the landing page's title: a person who
+   mistyped a URL got a tab that said the site's name, and a crawler got two pages claiming one
+   title. It gets its own, and noindex, so a soft 404 can never be indexed. Everything else about it
+   is unchanged: it is still the app shell, because a deep link that arrives before its page exists
+   has to boot the app rather than show the host's own error. */
+fs.writeFileSync(path.join(DIST, '404.html'), notFoundDocument(shellWithTags));
 
 /* A route that is in the sitemap and produced an empty #root is the defect this whole step exists to
    prevent: a crawler gets nothing and the sitemap told it the page was worth visiting. Fail loudly. */

@@ -43,14 +43,20 @@ function creditsBlock(f) {
 const WRITERS = { cv: cvBlock, sim: simBlock, credits: creditsBlock };
 const TITLES = { cv: 'CV checker', sim: 'ICU simulator', credits: 'Credits' };
 
-/** The block for one app route, or '' when this module does not write one for it. */
-export function pageBlock(rel, facts) {
+/**
+ * The block for one app route, or '' when this module does not write one for it.
+ *
+ * opts.heading false drops the <h1>: /credits/ already has one in the licence line that has to come
+ * first, and two headings on one page is the sort of thing that only shows up in the served HTML.
+ */
+export function pageBlock(rel, facts, opts = {}) {
   const key = String(rel || '');
   const write = WRITERS[key];
   if (!write) return '';
   const body = write((facts || {})[key]);
   if (!body) return '';
-  return `<div class="wrap" style="padding:24px 0"><h1>${esc(TITLES[key])}</h1><p>${esc(body)}</p></div>`;
+  const head = opts.heading === false ? '' : `<h1>${esc(TITLES[key])}</h1>`;
+  return `<div class="wrap" style="padding:24px 0">${head}<p>${esc(body)}</p></div>`;
 }
 
 export const PAGE_BLOCK_ROUTES = Object.keys(WRITERS);
