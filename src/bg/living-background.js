@@ -313,7 +313,7 @@ const VARIANTS = {
      headings and in the gutters on the content pages, without becoming texture behind
      body copy. The home hero keeps `section` at the values that were approved. */
   sectionDeep: {
-    density: 11.0,
+    density: 10.5,
     calm: 1.0,
     thick: 1.05,
     ceil: 0.24,
