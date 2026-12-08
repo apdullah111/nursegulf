@@ -538,7 +538,11 @@ export function App() {
     setItemsLoading(true);
     setItemsError(null);
     const job = want === 'all'
-      ? loadBankFirstPass(store.track).then((full) => {
+      /* An id is a name the whole bank answers to. The first-pass pool decides what a session
+         draws, which is a different question, so a deep link loads the bank and resolves against
+         all of it. Loading the pool here narrowed the address space to whatever happened to be in
+         it, and every id outside it opened the not-found card. */
+      ? (practiceItem ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
           setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
           setLoadedFor('all');
           /* the rest of the bank arrives after the first question is readable, not before it:
