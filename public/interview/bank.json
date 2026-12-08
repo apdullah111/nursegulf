@@ -2750,13 +2750,13 @@
           "origin": "account",
           "prompt": "A patient arrives with sudden weakness on one side and slurred speech. Which statement is correct?",
           "options": [
-            "Imaging comes first, because clot-busting treatment is for ischaemic stroke and is dangerous in haemorrhage",
-            "Thrombolysis is safe in every stroke once the patient has been assessed by the stroke team on arrival",
-            "Stroke care starts after the 24-hour observation period, once the scans have been reported and reviewed",
-            "The type of stroke does not change the treatment, because the same clot-busting drug is used for all of them"
+            "Arrange urgent brain imaging before any clot-busting treatment",
+            "Thrombolysis is safe in any stroke the stroke team has seen",
+            "Stroke care starts after a day of observation, once the scan is reported",
+            "The type of stroke does not change treatment, since one drug suits all"
           ],
           "correct": 0,
-          "why": "Ischaemic and haemorrhagic stroke look the same at the bedside and are treated in opposite ways, so imaging decides the path. Time still matters: the assessment and the scan are done urgently, not after a day of observation.",
+          "why": "Clot-busting treatment is for ischaemic stroke and is dangerous in haemorrhage, and the two look the same at the bedside, so imaging decides the path. Time still matters: the assessment and the scan are done urgently, not after a day of observation.",
           "source": {
             "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
             "url": "https://t.me/nursingrecruitmentchannel/11496"
@@ -2876,13 +2876,13 @@
           "origin": "generic",
           "prompt": "After coronary artery bypass, the chest drain drains 250 mL in one hour. What do you do?",
           "options": [
-            "Record the volume in the notes and continue with the routine hourly observations as charted",
-            "Escalate immediately: more than about 100 mL an hour is the trigger for suspected post-operative bleeding",
-            "Milk the drain to keep it patent, then record the volume in the notes at the end of the hour",
-            "Slow the intravenous infusion down and reassess the drain output again in about an hour's time"
+            "Record the volume and continue the hourly observations",
+            "Escalate to the surgical team now for suspected bleeding",
+            "Milk the drain, then record the volume at the end of the hour",
+            "Slow the infusion and reassess the drain output in an hour"
           ],
           "correct": 1,
-          "why": "Drain output is a vital sign after cardiac surgery. Significant loss means surgical review, and blood products are prepared while it happens.",
+          "why": "More than about 100 mL an hour is the trigger for suspected post-operative bleeding. Drain output is a vital sign after cardiac surgery: significant loss means surgical review, and blood products are prepared while it happens.",
           "source": {
             "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
             "url": null
@@ -2966,13 +2966,13 @@
           "origin": "generic",
           "prompt": "A liver transplant patient on day four has a rising temperature, tachycardia and rising liver enzymes. What do you do?",
           "options": [
-            "Observe the temperature overnight, repeat the bloods in the morning and review the results with the transplant team today",
-            "Escalate at once: infection and graft dysfunction present this way, and this patient cannot mount a normal response on immunosuppression",
-            "Give paracetamol for the temperature, reassess the patient in four hours and repeat the bloods tomorrow morning as well",
-            "Repeat the bloods tomorrow morning, review the results at the ward round and continue the routine observations as charted"
+            "Observe the temperature overnight and repeat the bloods in the morning",
+            "Escalate to the transplant team now, without waiting for the repeat bloods",
+            "Give paracetamol, reassess the patient in four hours and repeat the bloods",
+            "Repeat the bloods tomorrow morning and review them at the ward round"
           ],
           "correct": 1,
-          "why": "Immunosuppressed transplant patients show infection late and deteriorate quickly. Trends in enzymes plus fever are an escalation.",
+          "why": "Infection and graft dysfunction present this way, and an immunosuppressed patient cannot mount a normal response, so they show infection late and deteriorate quickly. Trends in enzymes plus fever are an escalation.",
           "source": {
             "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
             "url": null
@@ -3002,13 +3002,13 @@
           "origin": "generic",
           "prompt": "A kidney transplant patient's urine output falls sharply over two hours. What is the priority?",
           "options": [
-            "Give a prescribed diuretic, record the output on the fluid chart and reassess the patient again in an hour's time today",
-            "Assess the patient, check the catheter and the fluid balance, and escalate: falling output may mean obstruction, a leak or rejection",
-            "Restrict fluids to 500 mL a day, record the output on the fluid chart and review it at the next ward round tomorrow morning",
-            "Wait for the morning ward round, report the falling output to the transplant team and record it clearly on the fluid chart"
+            "Give a prescribed diuretic and record the output now",
+            "Check that the urinary catheter is not blocked, before anything else",
+            "Restrict fluids to 500 mL a day and review the output tomorrow",
+            "Wait for the ward round and report the falling output then"
           ],
           "correct": 1,
-          "why": "A new kidney's output is the earliest signal of trouble. Catheter patency, fluid status and surgical review come before anything else.",
+          "why": "Falling output may mean obstruction, a leak or rejection, and a new kidney's output is the earliest signal of trouble. Catheter patency comes first, then fluid status and surgical review.",
           "source": {
             "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
             "url": null
@@ -3075,7 +3075,7 @@
           "prompt": "Which deficiency is a long-term risk after bariatric surgery, and why?",
           "options": [
             "Iron and vitamin B12, because the anatomy that absorbs them has been bypassed or reduced, which is why supplementation is lifelong",
-            "Calcium only, because it is the main mineral absorbed in the stomach and it needs supplementing for life afterwards",
+            "Calcium only, because it is the one nutrient the operation affects and everything else is absorbed normally afterwards",
             "Vitamin C, because the diet after this kind of surgery is low in fruit and vegetables for the first year afterwards",
             "None, because a normal diet provides everything once the stomach has healed and the patient is eating well again at home"
           ],
@@ -3218,13 +3218,13 @@
           "origin": "generic",
           "prompt": "A patient two days after abdominal surgery has pain out of proportion to the wound and a tense abdomen. What do you do?",
           "options": [
-            "Give prescribed analgesia and wait to see whether the pain settles over the course of the next hour",
-            "Escalate immediately: disproportionate pain with a tense abdomen suggests bleeding, a leak or ischaemia",
-            "Mobilise the patient gently, reassess the abdomen in an hour and record the findings in the notes",
-            "Change the dressing, check the wound carefully and record exactly what you find in the notes"
+            "Give prescribed analgesia and wait for the pain to settle",
+            "Escalate to the surgical team immediately",
+            "Mobilise gently and reassess the abdomen in an hour",
+            "Change the dressing and look at the wound"
           ],
           "correct": 1,
-          "why": "Pain that does not match the expected post-operative course is a signal, and the abdomen that is tense tells you which way it is going.",
+          "why": "Disproportionate pain with a tense abdomen suggests bleeding, a leak or ischaemia. Pain that does not match the expected post-operative course is a signal, and the tense abdomen tells you which way it is going.",
           "source": {
             "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
             "url": null
@@ -3272,13 +3272,13 @@
           "origin": "generic",
           "prompt": "An early-warning score crosses the trigger threshold. What does the standard require?",
           "options": [
-            "Record it and repeat the full set of observations in an hour to see whether it was simply a one-off reading or a real change",
-            "Act on it: reassess, intervene within your scope, and escalate to the doctor by the hospital's defined route within the response time",
-            "Tell the family that the score has gone up and that the team is already aware of it, and reassure them while they wait for the round",
-            "Wait for the next ward round, raise the score with the medical team then and keep a very close eye on the patient meanwhile"
+            "Record it and repeat the observations in an hour to see if it was one-off",
+            "Escalate by the hospital's defined route within the response time set for that score",
+            "Tell the family the score has gone up and reassure them while they wait",
+            "Wait for the next ward round and raise the score with the team then"
           ],
           "correct": 1,
-          "why": "The score exists to force an action and a response time. A score recorded without escalation is the failure the standard is written against.",
+          "why": "Reassess and intervene within your scope at the same time, to the doctor, by the route the hospital defines. The score exists to force an action and a response time, and a score recorded without escalation is the failure the standard is written against.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, GSR.10 recognition and response to clinical deterioration; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -3389,7 +3389,7 @@
             "On admission only, when the wristband is printed and fitted",
             "Before every medicine, blood product, procedure, specimen and handover",
             "Before surgery only, when the theatre team check the notes",
-            "When the patient looks unfamiliar to you or seems confused"
+            "Only when the patient looks unfamiliar or cannot state their own name"
           ],
           "correct": 1,
           "why": "Identification is repeated at every decision point because the risk is not admission, it is the third day when everyone thinks they know the patient.",
@@ -3403,15 +3403,15 @@
         {
           "id": "daf-40",
           "origin": "generic",
-          "prompt": "Which hand hygiene moment is most often missed?",
+          "prompt": "You straighten a patient's bed sheets and adjust the drip stand without touching the patient. Which hand hygiene moment have you just entered?",
           "options": [
-            "Before an aseptic task, such as dressing a line",
+            "No moment at all, the patient was not touched",
             "After contact with the patient's surroundings",
-            "Before touching the patient",
-            "After any exposure to blood or another body fluid"
+            "Before an aseptic task, for the drip stand",
+            "After touching the patient's skin"
           ],
           "correct": 1,
-          "why": "Surroundings are the forgotten moment, and they are how organisms travel between patients on the same pair of hands.",
+          "why": "Contact with the surroundings counts as a moment even when the patient is never touched: the bed, the stand and the sheets are how organisms travel between patients on the same pair of hands.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -3424,13 +3424,13 @@
           "origin": "generic",
           "prompt": "A patient signs a consent form for a procedure different from the one on the theatre list. What do you do?",
           "options": [
-            "Proceed, because the signature on the form exists and that is what the theatre checklist asks you to confirm",
-            "Stop and escalate: the consent must match the procedure, be given by the right person and be understood",
-            "Ask the patient to sign the form again in front of you and then continue with the theatre list as planned",
-            "Change the theatre list so that it matches the form the patient has signed, and carry on with the case"
+            "Proceed, because the signature on the form exists",
+            "Stop and escalate to the theatre team",
+            "Ask the patient to sign the form again and carry on",
+            "Change the list to match the form"
           ],
           "correct": 1,
-          "why": "A signature that does not match the procedure is not consent. The mismatch is resolved before the patient enters theatre.",
+          "why": "The consent must match the procedure, be given by the right person and be understood. A signature that does not match the procedure is not consent, and the mismatch is resolved before the patient enters theatre.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -3557,13 +3557,13 @@
           "origin": "generic",
           "prompt": "A patient does not speak Arabic or English. What does the standard require for consent and teaching?",
           "options": [
-            "A relative who speaks the language translates for the patient at the bedside during the consent conversation",
-            "A qualified interpreter, with the conversation documented, because consent and teaching must be understood",
-            "Written material in their own language, given to them to read before they sign the consent form",
-            "Sign language, if the patient uses it, with a member of staff who signs fluently and can explain"
+            "A relative who speaks the language translates for them",
+            "A qualified interpreter, with the conversation documented",
+            "Written material in their own language to read before signing",
+            "Sign language for every patient who does not speak Arabic or English"
           ],
           "correct": 1,
-          "why": "Using a child or relative as interpreter undermines consent and confidentiality. Qualified interpretation, documented, is the standard.",
+          "why": "Consent and teaching must be understood, so the interpretation is qualified and the conversation is documented. Using a child or relative as interpreter undermines consent and confidentiality.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
