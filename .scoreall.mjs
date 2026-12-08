@@ -24,6 +24,13 @@ const run=async(id,pick)=>{
   await p.evaluate((pick)=>{
     const sel=document.querySelector('.nc .iv-select');
     if(sel){ sel.value=String(pick[0]); sel.dispatchEvent(new Event('change',{bubbles:true})); return; }
+    if(document.querySelector('.nc .iv-matrix')){
+      document.querySelectorAll('.nc .iv-matrix tbody tr').forEach((tr,i)=>{
+        const inputs=tr.querySelectorAll('.iv-cell input');
+        if(inputs[pick[i]]) inputs[pick[i]].click();
+      });
+      return;
+    }
     const rows=[...document.querySelectorAll('.nc-opt')];
     pick.forEach(i=>rows[i]&&rows[i].click());
   },pick);
@@ -45,6 +52,7 @@ const cases=[
   ['sata one right and two wrong, floored to zero','nclex-0501',[0,2,3],0],
   ['case_study screen answered correctly','nclex-0002',[1],1],
   ['case_study screen answered wrongly','nclex-0002',[0],0],
+  ['matrix whose rows name the correct column','nclex-1328',[0,1,1,0],1],
 ];
 for(const [label,id,pick,want] of cases){
   const r=await run(id,pick);

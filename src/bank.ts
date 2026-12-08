@@ -406,9 +406,21 @@ export function matrixColumns(item: Item): string[] {
 export function matrixRows(item: Item): { label: string; correct: number }[] {
   const rows = item.interaction?.rows;
   if (Array.isArray(rows) && rows.length) {
+    /* A row may name its correct column instead of numbering it ("Registered nurse" rather than
+       0). Number("Registered nurse") is NaN, and NaN never equals the column a candidate picked,
+       so those items could never be scored correct however the candidate answered. Resolve a name
+       against the table's own columns; a number passes through untouched. */
+    const cols = matrixColumns(item);
+    const columnOf = (v: any) => {
+      const n = Number(v);
+      if (Number.isFinite(n)) return n;
+      const name = str(v).trim().toLowerCase();
+      const at = name ? cols.findIndex((c) => c.trim().toLowerCase() === name) : -1;
+      return at >= 0 ? at : NaN;
+    };
     return rows.map((r: any, i: number) => ({
       label: str(r?.label ?? r?.text ?? r?.statement ?? r),
-      correct: Number(r?.correct ?? r?.correct_column ?? r?.correct_index ?? r?.answer ?? item.interaction?.correct?.[i] ?? 0),
+      correct: columnOf(r?.correct ?? r?.correct_column ?? r?.correct_index ?? r?.answer ?? item.interaction?.correct?.[i] ?? 0),
     }));
   }
   const correct = arr(item.interaction?.correct ?? item.interaction?.correct_indices).map((n: any) => Number(n));

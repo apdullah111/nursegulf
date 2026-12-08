@@ -72,3 +72,13 @@ appeared, and scoring was only ever read by hand. This suite answers an mcq righ
 multiple-response item three ways (all correct, two of three above the half mark, one right and two
 wrong floored to zero), and a case_study screen right and wrong, finishing each attempt and reading
 the score the app recorded. Run: `node .scoreall.mjs` (starts its own dev server on :5182).
+
+### .banksweep.mjs — can every item in the bank score at all? (whole bank, no browser)
+
+Builds the answer the interface would produce for the correct choice on every item and asks whether
+that answer scores, mirroring the app's own accessors rather than re-reading the JSON by eye. It
+found 30 matrix items whose rows name the correct column ("Registered nurse") instead of numbering
+it; Number("Registered nurse") is NaN, NaN never equals the column a candidate picked, and those
+items could never be scored correct. After matrixRows learned to resolve a name against the table's
+own columns, the sweep reports 0. Run: `node .banksweep.mjs`. It also lists cloze items with no
+blank marker in the stem (21), which is a copy defect, not a scoring one.
