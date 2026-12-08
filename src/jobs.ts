@@ -250,10 +250,35 @@ export const byClosingSoonest = (a: Job, b: Job) =>
  * share title, employer and city become one card carrying every requisition, so no URL is lost
  * and the count of vacancies stays the board's own number.
  */
+/** The advert's own identity, with the search terms a board appends stripped off. Two URLs that
+    differ only in a query parameter the search added are one posting, not two. */
+const canonicalKey = (j: Job): string => {
+  try {
+    const u = new URL(j.url);
+    const jn = u.searchParams.get('in_jnCounter');
+    if (jn) return `jn:${jn}`;
+    u.search = '';
+    return u.toString().replace(/\/+$/, '');
+  } catch {
+    return j.url.split('?')[0].replace(/\/+$/, '');
+  }
+};
+
 export function groupRequisitions(jobs: Job[]): Job[] {
   const order: string[] = [];
   const groups = new Map<string, Job[]>();
+  /* First pass: one row per advert. A board that appends its search term to the link produced a
+     row per keyword for the same requisition; those collapse here, keeping the shortest link. */
+  const byAdvert = new Map<string, Job>();
+  const advertOrder: string[] = [];
   for (const j of jobs) {
+    const k = canonicalKey(j);
+    const seen = byAdvert.get(k);
+    if (!seen) { byAdvert.set(k, j); advertOrder.push(k); }
+    else if (j.url.length < seen.url.length) byAdvert.set(k, j);
+  }
+  const unique = advertOrder.map((k) => byAdvert.get(k) as Job);
+  for (const j of unique) {
     const key = `${j.title.toLowerCase()}|${j.employer.toLowerCase()}|${(j.city || '').toLowerCase()}`;
     const g = groups.get(key);
     if (g) g.push(j); else { groups.set(key, [j]); order.push(key); }
