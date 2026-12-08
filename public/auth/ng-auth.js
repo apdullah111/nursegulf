@@ -56,6 +56,7 @@
     busy: false,
     pending: null,        /* the element whose click opened the dialog */
     replay: false,
+    offer: false,         /* the dialog was opened by the free-items limit */
     resendAt: 0
   };
 
@@ -445,8 +446,12 @@
 
     if (state.view === 'signup') {
       ui.title.textContent = 'Create your account';
-      ui.sub.textContent = 'Free, and it takes a minute. We send a ' + CODE_LEN +
-        '-digit code by hand, so it can take a few hours; your account is saved meanwhile.';
+      /* Opened because the free items ran out: say what an account buys, at the
+         moment the person has just felt the product work. */
+      ui.sub.textContent = state.offer
+        ? 'That is the ten free items. An account keeps the answers you just gave, and your progress follows you to another device.'
+        : 'Free, and it takes a minute. We send a ' + CODE_LEN +
+          '-digit code by hand, so it can take a few hours; your account is saved meanwhile.';
       ui.body.appendChild(signupForm());
     } else if (state.view === 'signin') {
       ui.title.textContent = 'Welcome back';
@@ -812,8 +817,9 @@
     }
   }
 
-  function openDialog(view) {
+  function openDialog(view, opts) {
     state.view = view || 'signup';
+    state.offer = !!(opts && opts.offer);
     ui.overlay.hidden = false;
     render();
     requestAnimationFrame(function () { ui.overlay.setAttribute('data-open', 'true'); });
@@ -1116,20 +1122,50 @@
 
   /* ------------------------------------------------------------ interaction gate */
 
-  /* One switch for the whole account gate, and the only thing that decides it.
-     true:  every interactive element asks for an account, and an account only
-            counts once its emailed code has been entered. Someone who has
-            signed up but is still waiting can browse; the moment they try to
-            do something, the dialog opens on the code step and says why.
-     false: no gate at all, which is how the site shipped while accounts were
-            optional. */
-  var GATE_EVERY_ACTION = true;
+  /* The gate is not a wall before the product any more. A visitor who has not
+     signed in can browse the whole site and answer the first ten items; the
+     account is asked for where the account is what makes the thing work - the
+     mock exam, which cannot persist without one, and practice once the ten free
+     items are used. The prompt says what an account buys at the moment the
+     person has just felt the product work. */
+  var GATE_ON = true;
+  var FREE_ITEMS = 10;
 
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
-  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast';
+  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast, .ng-free';
+
+  /* Where the visitor is, from the hash route or from the real path the app
+     writes when it turns a fragment into a page. Both forms are live. */
+  function routeName() {
+    var raw = '';
+    try { raw = String(location.hash || '').replace(/^#\/?/, ''); } catch (e) { raw = ''; }
+    if (!raw) {
+      try { raw = String(location.pathname || '').replace(/^.*?\/nursegulf\//, ''); } catch (e) { raw = ''; }
+    }
+    raw = raw.replace(/\/+$/, '').toLowerCase();
+    return raw.split('/')[0] || '';
+  }
+
+  /* The allowance is the answers this browser has recorded, which is exactly
+     what an account would have kept for them. */
+  function freeUsed() {
+    var s = readLocalStore();
+    return s && s.answers ? Object.keys(s.answers).length : 0;
+  }
+
+  function allowanceLeft() { return Math.max(0, FREE_ITEMS - freeUsed()); }
+
+  function gatedHere() {
+    if (state.session && state.verified) return false;
+    var r = routeName();
+    if (r === 'mock') return true;
+    if (r === 'practice') return allowanceLeft() === 0;
+    return false;
+  }
 
   function gate(e) {
     if (state.replay) return;
+    if (!GATE_ON) return;
     if (state.session && state.verified) return;
     var target = e.target;
     if (!target || !target.closest) return;
@@ -1137,8 +1173,7 @@
     var hit = target.closest(INTERACTIVE);
     if (!hit) return;
     if (hit.disabled) return;
-    /* gate off: nothing is intercepted, every click reaches the page */
-    if (!GATE_EVERY_ACTION) return;
+    if (!gatedHere()) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
@@ -1149,16 +1184,80 @@
       openDialog('code');
       return;
     }
-    openDialog('signup');
+    openDialog('signup', { offer: routeName() === 'practice' });
   }
 
   document.addEventListener('click', gate, true);
   document.addEventListener('submit', gate, true);
   document.addEventListener('auxclick', gate, true);
 
+  /* ------------------------------------------------------- free allowance */
+
+  /* The counter has to be on screen before the tenth item, not after it, so the
+     limit reads as a limit rather than a surprise. */
+  var freeBadge = null;
+  var freeSaid = '';
+
+  function paintAllowance() {
+    /* Someone who has signed up and is waiting for the hand-sent code needs a
+       way back into the code step from anywhere, not only from a gated click. */
+    var waiting = !!(state.session && !state.verified);
+    var show = waiting || (!(state.session && state.verified) && routeName() === 'practice');
+    if (!show) {
+      if (freeBadge) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
+      return;
+    }
+    var left = allowanceLeft();
+    var spent = left === 0;
+    if (!freeBadge) {
+      freeBadge = h('button', { class: 'ng-free ng-root', type: 'button' });
+      /* Corner, not centre: the practice card is centred and a pill across the
+         middle of it covers the very line it is counting. */
+      var low = (window.innerWidth || 0) < 760;
+      freeBadge.style.cssText = 'position:fixed;left:14px;bottom:' + (low ? 70 : 14) + 'px;z-index:60;' +
+        'border:1px solid rgba(45,212,191,.45);background:rgba(7,13,16,.92);color:#e7fffb;' +
+        'font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.01em;padding:8px 12px;border-radius:999px;' +
+        'box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer';
+      freeBadge.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (state.session && !state.verified) { openDialog('code'); return; }
+        openDialog('signup', { offer: allowanceLeft() === 0 });
+      });
+      document.body.appendChild(freeBadge);
+    }
+    var said = waiting
+      ? 'Finish setting up - enter your code'
+      : spent
+        ? 'Free items used - create an account'
+        : left + ' of ' + FREE_ITEMS + ' free items left';
+    if (said !== freeSaid) {
+      freeSaid = said;
+      freeBadge.textContent = said;
+      freeBadge.style.borderColor = spent ? 'rgba(251,191,36,.65)' : 'rgba(45,212,191,.45)';
+    }
+    if (spent) promptOnce();
+  }
+
+  /* At ten the offer appears once, by itself. Not on every later render. */
+  function promptOnce() {
+    if (state.session) return;
+    try {
+      if (sessionStorage.getItem('ng.free.prompted')) return;
+      sessionStorage.setItem('ng.free.prompted', '1');
+    } catch (e) { return; }
+    openDialog('signup', { offer: true });
+  }
+
+  window.addEventListener('ng:progress', paintAllowance);
+  window.addEventListener('storage', paintAllowance);
+  window.addEventListener('hashchange', function () { setTimeout(paintAllowance, 80); });
+  window.addEventListener('popstate', function () { setTimeout(paintAllowance, 80); });
+  setInterval(paintAllowance, 1200);
+
   /* ---------------------------------------------------------------- boot */
 
   buildUI();
+  paintAllowance();
 
   client.auth.onAuthStateChange(function (event, session) {
     var wasSignedIn = !!state.session;
@@ -1195,13 +1294,10 @@
 
   /* The site opens on its landing pages. A link that drops someone straight
      into a section is entering something, so the gate fires there. */
+  /* A link straight into the mock exam is entering something that needs an
+     account. Everything else on the site is open now. */
   function deepLink() {
-    try {
-      /* The app routes in the hash, so the landing pages are the empty hash and
-         the home route. Anything else is a link into a section. */
-      var hash = (location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '').trim();
-      return hash !== '' && hash !== 'home';
-    } catch (e) { return false; }
+    try { return routeName() === 'mock' && !(state.session && state.verified); } catch (e) { return false; }
   }
 
   window.addEventListener('hashchange', function () {
