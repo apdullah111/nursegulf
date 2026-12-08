@@ -12,6 +12,10 @@
 //     format's own option count plus five points, not a flat quarter. A flat quarter would
 //     fail a healthy four-option format every build, which is how a check gets switched off.
 //
+// A shuffle that ran is not a shuffle that worked. An id-seeded draw is uniform on average but
+// not per format: 32 cloze items that had already been shuffled still put 31 of 62 keys first,
+// which is why this check fails the build rather than printing a report someone has to notice.
+//
 // The counter this replaces only looked at single-answer items, so all 57 highlights and all
 // 15 bowties were invisible to it: the report was green because it could not see the format.
 // The first version of this script then read camelCase fields against snake_case bank files,

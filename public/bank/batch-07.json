@@ -349,21 +349,21 @@
    "item_type": "cloze",
    "stem": "The order is for 4 mg of a medication. The vial contains 10 mg in 2 mL. The nurse should draw up ___ mL.",
    "options": [
-    "0.8",
-    "2",
+    "1.2",
     "0.4",
-    "1.2"
+    "0.8",
+    "2"
    ],
    "explanation_correct": "4 mg divided by 10 mg per 2 mL equals 0.4, and 0.4 x 2 mL gives 0.8 mL.",
    "explanations_wrong": {
-    "1": "2 mL would deliver the whole 10 mg in the vial, more than double the ordered 4 mg.",
-    "2": "0.4 mL of a 10 mg in 2 mL vial delivers only 2 mg, well short of the 4 mg ordered.",
-    "3": "1.2 mL would deliver 6 mg, half as much again as the ordered dose."
+    "0": "1.2 mL would deliver 6 mg, half as much again as the ordered dose.",
+    "1": "0.4 mL of a 10 mg in 2 mL vial delivers only 2 mg, well short of the 4 mg ordered.",
+    "3": "2 mL would deliver the whole 10 mg in the vial, more than double the ordered 4 mg."
    },
    "key_point": "Dose ordered divided by dose on hand, times volume.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0109"
   },
@@ -375,21 +375,21 @@
    "item_type": "cloze",
    "stem": "A patient is on bed rest and cannot turn independently. To protect the skin over the sacrum, the nurse should reposition the patient at least every ___ hours.",
    "options": [
-    "8",
     "6",
-    "10",
-    "2"
+    "2",
+    "8",
+    "10"
    ],
    "explanation_correct": "Turning about every two hours, or more often if the skin shows pressure damage, is the standard measure to prevent pressure injury.",
    "explanations_wrong": {
-    "0": "Eight hours without turning is unsafe for a patient who cannot turn independently.",
-    "1": "Six hours in one position allows prolonged ischaemia over the sacrum.",
-    "2": "Ten hours without turning would almost certainly cause tissue damage over the sacrum."
+    "0": "Six hours in one position allows prolonged ischaemia over the sacrum.",
+    "2": "Eight hours without turning is unsafe for a patient who cannot turn independently.",
+    "3": "Ten hours without turning would almost certainly cause tissue damage over the sacrum."
    },
    "key_point": "Immobile patients: turn about every two hours.",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0110"
   },

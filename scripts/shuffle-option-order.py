@@ -57,6 +57,9 @@ def plain_number(text):
     m = re.fullmatch(r'\s*\$?([0-9]+(?:\.[0-9]+)?)\s*([a-zA-Z%/]+)?\s*', text or '')
     return (float(m.group(1)), (m.group(2) or '').lower()) if m else None
 
+CLASSIFY_RX = re.compile(r'\b(stage|stages|grade|grades|class|classes|level|levels|category|categories|type|types|priority|rank|order)\b', re.I)
+QUANTITY_RX = re.compile(r'\b(how many|how much|what dose|what volume|dose|dosage|volume|tablets?|ml|millilitres?|milliliters?|drops?|mg|micrograms?|units?)\b', re.I)
+
 def sequence_kind(it):
     opts = [o or '' for o in it.get('options') or []]
     if len(opts) < 2: return None
@@ -68,8 +71,16 @@ def sequence_kind(it):
             # none of the three guards fires; otherwise leave the item alone and count it.
             blob = ' '.join([it.get('stem') or ''] + opts)
             vals = sorted(v for v, _ in nums)
+            # A consecutive run of integers is a sequence only when the stem asks the candidate
+            # to place something in order. "1, 2, 3, 4 tablets" against a dose the candidate has
+            # to work out is a set of quantities, not positions, and holding every such list was
+            # a blanket excuse on arithmetic. Stage, grade, class, level, category, type and
+            # priority are the words that make the order itself the thing being asked for.
+            asks_quantity = bool(QUANTITY_RX.search(it.get('stem') or ''))
+            asks_classification = bool(CLASSIFY_RX.search(it.get('stem') or ''))
             consecutive = (len(vals) <= 5 and all(float(v).is_integer() for v in vals)
-                           and all(vals[i + 1] - vals[i] == 1 for i in range(len(vals) - 1)))
+                           and all(vals[i + 1] - vals[i] == 1 for i in range(len(vals) - 1))
+                           and not (asks_quantity and not asks_classification))
             ordinal = any(re.search(r'\b(first|second|third|fourth|fifth|sixth|stage|grade|class|level|phase|step)\b', o, re.I) for o in opts)
             roman = any(re.fullmatch(r'\s*[ivxIVX]+\s*', o) for o in opts)
             if not (STAGE_RX.search(blob) or ordinal or roman or consecutive):

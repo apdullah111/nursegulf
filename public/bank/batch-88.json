@@ -661,21 +661,21 @@
    "item_type": "cloze",
    "stem": "A prescription asks for 0.125 mg of a medicine. The stock tablets are 62.5 micrograms each. The nurse gives ___ tablet or tablets.",
    "options": [
-    "2",
-    "1",
     "3",
+    "1",
+    "2",
     "4"
    ],
    "explanation_correct": "0.125 mg is 125 micrograms, and dividing that by 62.5 micrograms per tablet gives two tablets.",
    "explanations_wrong": {
+    "0": "Three tablets give 187.5 micrograms, more than prescribed.",
     "1": "One tablet gives 62.5 micrograms, half the prescription.",
-    "2": "Three tablets give 187.5 micrograms, more than prescribed.",
     "3": "Four tablets give 250 micrograms, double the prescription."
    },
    "key_point": "Convert milligrams to micrograms before dividing by the stock strength.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1388"
   },
@@ -687,21 +687,21 @@
    "item_type": "cloze",
    "stem": "A client with vomiting for three days has a pH of 7.48, a bicarbonate of 33 mEq/L and a PaCO2 of 45 mmHg. The nurse recognises this as ___.",
    "options": [
+    "Respiratory alkalosis",
     "Respiratory acidosis",
     "Metabolic alkalosis with respiratory compensation",
-    "Metabolic acidosis with respiratory compensation",
-    "Respiratory alkalosis"
+    "Metabolic acidosis with respiratory compensation"
    ],
    "explanation_correct": "Vomiting loses acid and raises the bicarbonate and the pH, and the rising carbon dioxide shows the lungs compensating by hypoventilating.",
    "explanations_wrong": {
-    "0": "Respiratory acidosis shows a high carbon dioxide with a low pH.",
-    "2": "Metabolic acidosis shows a low bicarbonate and a low pH.",
-    "3": "Respiratory alkalosis shows a low carbon dioxide with a high pH."
+    "0": "Respiratory alkalosis shows a low carbon dioxide with a high pH.",
+    "1": "Respiratory acidosis shows a high carbon dioxide with a low pH.",
+    "3": "Metabolic acidosis shows a low bicarbonate and a low pH."
    },
    "key_point": "Vomiting: high bicarbonate and high pH means metabolic alkalosis.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-1389"
   },

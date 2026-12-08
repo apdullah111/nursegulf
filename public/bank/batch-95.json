@@ -777,21 +777,21 @@
    "item_type": "cloze",
    "stem": "When a nurse cannot reach the prescriber about a deteriorating client, the next step is to:",
    "options": [
-    "Ask the client's family to call the doctor",
     "Escalate up the chain of command until someone responds",
+    "Ask the client's family to call the doctor",
     "Wait until the next scheduled round",
     "Record the concern and take no further action"
    ],
    "explanation_correct": "Escalating up the chain of command is the expected route when the prescriber cannot be reached about a deterioration.",
    "explanations_wrong": {
-    "0": "Asking the family to chase the doctor shifts a clinical duty to them.",
+    "1": "Asking the family to chase the doctor shifts a clinical duty to them.",
     "2": "Waiting until the round delays care for a deteriorating client.",
     "3": "Recording without action leaves the client unmanaged."
    },
    "key_point": "Cannot reach the prescriber: escalate up the chain of command.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-1568"
   },
@@ -804,20 +804,20 @@
    "stem": "A client the night before surgery is pacing and asking the same questions repeatedly. The nurse recognises this behaviour as:",
    "options": [
     "A reason to cancel the operation",
-    "Manipulative behaviour that should be ignored",
     "A sign of delirium that needs urgent review",
-    "Anxiety that needs information and reassurance"
+    "Anxiety that needs information and reassurance",
+    "Manipulative behaviour that should be ignored"
    ],
    "explanation_correct": "Repeated questions before an operation usually express anxiety, and clear information with reassurance addresses it.",
    "explanations_wrong": {
     "0": "Anxiety is not a reason to cancel surgery.",
-    "1": "Ignoring him leaves the anxiety unaddressed.",
-    "2": "There is no acute confusion or fluctuation here."
+    "1": "There is no acute confusion or fluctuation here.",
+    "3": "Ignoring him leaves the anxiety unaddressed."
    },
    "key_point": "Repeated questions before surgery usually mean anxiety: inform and reassure.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-1569"
   },

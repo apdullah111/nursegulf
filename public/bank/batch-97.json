@@ -678,21 +678,21 @@
    "item_type": "cloze",
    "stem": "A client scores high on the falls risk assessment. The most useful first action is to:",
    "options": [
-    "Restrict him to bed for the rest of the admission",
+    "Put the agreed falls precautions in place and review them each shift",
     "Record the score and take no action until he falls",
-    "Ask the family to stay with him at all times",
-    "Put the agreed falls precautions in place and review them each shift"
+    "Restrict him to bed for the rest of the admission",
+    "Ask the family to stay with him at all times"
    ],
    "explanation_correct": "A high score is only useful if it changes care, so the precautions go in place and are reviewed.",
    "explanations_wrong": {
-    "0": "Bed rest causes weakness and other harms.",
     "1": "Recording without acting leaves the risk unmanaged.",
-    "2": "Family presence can help but is not a substitute for the care plan."
+    "2": "Bed rest causes weakness and other harms.",
+    "3": "Family presence can help but is not a substitute for the care plan."
    },
    "key_point": "High falls score: apply the precautions and review them each shift.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-1622"
   },

@@ -731,21 +731,21 @@
    "item_type": "cloze",
    "stem": "A well hydrated client with clear pale yellow urine most likely has:",
    "options": [
-    "A normal fluid balance",
     "A urinary infection",
+    "A high glucose level",
     "A kidney stone",
-    "A high glucose level"
+    "A normal fluid balance"
    ],
    "explanation_correct": "Clear pale yellow urine with good volume is the appearance of normal hydration.",
    "explanations_wrong": {
-    "1": "Infection usually brings cloudy or offensive urine.",
-    "2": "A stone does not change the colour in this way.",
-    "3": "A high glucose does not turn urine this colour."
+    "0": "Infection usually brings cloudy or offensive urine.",
+    "1": "A high glucose does not turn urine this colour.",
+    "2": "A stone does not change the colour in this way."
    },
    "key_point": "Clear pale urine with good volume means normal hydration.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1652"
   },
@@ -757,16 +757,16 @@
    "item_type": "cloze",
    "stem": "A client on warfarin is taught to keep his intake steady. The vitamin that affects warfarin is vitamin:",
    "options": [
-    "C",
+    "D",
     "K",
-    "B12",
-    "D"
+    "C",
+    "B12"
    ],
    "explanation_correct": "Vitamin K is the one that affects clotting and interacts with warfarin, so intake is kept steady rather than stopped.",
    "explanations_wrong": {
-    "0": "Vitamin C does not affect warfarin clotting.",
-    "2": "Vitamin B12 is not the interacting vitamin.",
-    "3": "Vitamin D is not the interacting vitamin."
+    "0": "Vitamin D is not the interacting vitamin.",
+    "2": "Vitamin C does not affect warfarin clotting.",
+    "3": "Vitamin B12 is not the interacting vitamin."
    },
    "key_point": "Warfarin interacts with vitamin K, so keep greens steady.",
    "correct_index": 1,

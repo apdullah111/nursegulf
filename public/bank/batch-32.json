@@ -41,21 +41,21 @@
    "item_type": "cloze",
    "stem": "A client with severe COPD has an arterial blood gas showing pH 7.28, PaCO2 58 mmHg and bicarbonate 26 mEq/L. The nurse recognises this as ___.",
    "options": [
-    "Acute respiratory acidosis",
-    "Metabolic acidosis with respiratory compensation",
     "Acute respiratory alkalosis",
-    "Metabolic alkalosis with respiratory compensation"
+    "Metabolic alkalosis with respiratory compensation",
+    "Acute respiratory acidosis",
+    "Metabolic acidosis with respiratory compensation"
    ],
    "explanation_correct": "A pH below 7.35 with a raised carbon dioxide and a bicarbonate that has not yet risen is acute respiratory acidosis from hypoventilation, which is the pattern in an exacerbation of COPD.",
    "explanations_wrong": {
-    "1": "A metabolic acidosis would show a low bicarbonate as the primary change, not a bicarbonate of 26 mEq/L.",
-    "2": "Respiratory alkalosis lowers the carbon dioxide and raises the pH above 7.45.",
-    "3": "Metabolic alkalosis raises the bicarbonate and the pH, which is the opposite of these values."
+    "0": "Respiratory alkalosis lowers the carbon dioxide and raises the pH above 7.45.",
+    "1": "Metabolic alkalosis raises the bicarbonate and the pH, which is the opposite of these values.",
+    "3": "A metabolic acidosis would show a low bicarbonate as the primary change, not a bicarbonate of 26 mEq/L."
    },
    "key_point": "Low pH with high CO2 and normal bicarbonate: acute respiratory acidosis.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0741"
   },
@@ -67,21 +67,21 @@
    "item_type": "cloze",
    "stem": "A provider orders 1,000 mL of 0.9% sodium chloride to infuse over 8 hours through tubing that delivers 15 drops per mL. The nurse sets the rate at ___ drops per minute.",
    "options": [
-    "42",
     "31",
+    "63",
     "21",
-    "63"
+    "42"
    ],
    "explanation_correct": "1,000 mL divided by 480 minutes is 2.08 mL per minute, and multiplying by 15 drops per mL gives 31 drops per minute, which is the rate to set.",
    "explanations_wrong": {
-    "0": "42 drops per minute would deliver about 1,344 mL and overload the client.",
+    "1": "63 drops per minute would deliver about 2,016 mL, double the prescribed volume.",
     "2": "21 drops per minute would deliver about 672 mL over the 8 hours, well short of the order.",
-    "3": "63 drops per minute would deliver about 2,016 mL, double the prescribed volume."
+    "3": "42 drops per minute would deliver about 1,344 mL and overload the client."
    },
    "key_point": "mL per hour divided by 60, times the drop factor, gives drops per minute.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0742"
   },
@@ -93,21 +93,21 @@
    "item_type": "cloze",
    "stem": "Before starting a unit of packed red cells the nurse must have the product and the client's identification checked ___.",
    "options": [
-    "By the nurse alone using the order sheet",
     "At the nurses' station before going to the room",
-    "At the bedside with a second qualified person",
-    "By the client reading the unit label"
+    "By the nurse alone using the order sheet",
+    "By the client reading the unit label",
+    "At the bedside with a second qualified person"
    ],
    "explanation_correct": "Blood products are checked at the bedside against two client identifiers with a second qualified person, because this is the last control before an incompatible unit is transfused.",
    "explanations_wrong": {
-    "0": "A single-person check removes the independent verification that catches a wrong unit.",
-    "1": "Checking at the desk before entering the room breaks the link between the product and the client in the bed.",
-    "3": "A client cannot verify the unit number, blood group and expiry on the label."
+    "0": "Checking at the desk before entering the room breaks the link between the product and the client in the bed.",
+    "1": "A single-person check removes the independent verification that catches a wrong unit.",
+    "2": "A client cannot verify the unit number, blood group and expiry on the label."
    },
    "key_point": "Blood: two people, two identifiers, at the bedside.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0743"
   },
@@ -121,19 +121,19 @@
    "options": [
     "Sodium polystyrene sulfonate by mouth",
     "Sodium bicarbonate",
-    "Insulin with glucose",
-    "IV calcium gluconate"
+    "IV calcium gluconate",
+    "Insulin with glucose"
    ],
    "explanation_correct": "Calcium gluconate is given first because it stabilises the myocardium against the effect of a high potassium within minutes, while the other treatments shift or remove potassium over a longer period.",
    "explanations_wrong": {
     "0": "Sodium polystyrene removes potassium through the bowel over hours and does not protect the heart now.",
     "1": "Sodium bicarbonate is used in selected cases and does not act fast enough to protect a myocardium with a widened QRS.",
-    "2": "Insulin with glucose shifts potassium into cells and is given alongside calcium, not before it when the QRS is wide."
+    "3": "Insulin with glucose shifts potassium into cells and is given alongside calcium, not before it when the QRS is wide."
    },
    "key_point": "Hyperkalaemia with ECG changes: calcium first, then shift and remove.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0744"
   },
@@ -145,21 +145,21 @@
    "item_type": "cloze",
    "stem": "A client with dysphagia from a recent stroke is starting a meal. The nurse should position the client ___.",
    "options": [
-    "Upright at about 90 degrees with the head slightly forward",
     "Flat on the back with the chin extended",
-    "Reclined at 30 degrees with the head turned to the left",
-    "Sitting upright with the head tilted back"
+    "Upright at about 90 degrees with the head slightly forward",
+    "Sitting upright with the head tilted back",
+    "Reclined at 30 degrees with the head turned to the left"
    ],
    "explanation_correct": "An upright position at about 90 degrees with the head slightly forward closes the airway and lets gravity help the swallow, which is the safest position for a client with dysphagia.",
    "explanations_wrong": {
-    "1": "Lying flat with the chin extended opens the airway to food and is the least safe position.",
-    "2": "Reclining at 30 degrees lets food pool in the pharynx and increases aspiration risk.",
-    "3": "Tilting the head back opens the airway and removes the protection the chin tuck provides."
+    "0": "Lying flat with the chin extended opens the airway to food and is the least safe position.",
+    "2": "Tilting the head back opens the airway and removes the protection the chin tuck provides.",
+    "3": "Reclining at 30 degrees lets food pool in the pharynx and increases aspiration risk."
    },
    "key_point": "Dysphagia: upright, chin slightly down, never head back.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0745"
   },

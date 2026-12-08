@@ -518,21 +518,21 @@
    "item_type": "cloze",
    "stem": "A client with SIADH has concentrated urine, a low serum osmolality and no oedema. The nurse expects the serum sodium to be:",
    "options": [
-    "Above the normal range",
-    "Below the normal range",
     "Rising steadily without treatment",
-    "Within the normal range and stable"
+    "Within the normal range and stable",
+    "Below the normal range",
+    "Above the normal range"
    ],
    "explanation_correct": "In SIADH there is excess water retention, which dilutes the serum sodium and lowers it below the normal range.",
    "explanations_wrong": {
-    "0": "A high sodium fits water loss, which is the opposite pattern.",
-    "2": "Untreated SIADH keeps the sodium low rather than rising.",
-    "3": "Sodium falls in SIADH rather than staying normal."
+    "0": "Untreated SIADH keeps the sodium low rather than rising.",
+    "1": "Sodium falls in SIADH rather than staying normal.",
+    "3": "A high sodium fits water loss, which is the opposite pattern."
    },
    "key_point": "SIADH: water retention dilutes sodium, so expect hyponatraemia.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-1508"
   },
@@ -544,21 +544,21 @@
    "item_type": "cloze",
    "stem": "The nurse writes measurable client outcomes and selects interventions to reach them. This work belongs to which step of the nursing process?",
    "options": [
-    "Planning",
     "Evaluation",
-    "Implementation",
-    "Assessment"
+    "Planning",
+    "Assessment",
+    "Implementation"
    ],
    "explanation_correct": "Writing outcomes and choosing interventions is planning, which follows assessment and guides what is then carried out.",
    "explanations_wrong": {
-    "1": "Evaluation is judging whether the outcomes were met.",
-    "2": "Implementation is carrying out the plan.",
-    "3": "Assessment is gathering data, not setting outcomes."
+    "0": "Evaluation is judging whether the outcomes were met.",
+    "2": "Assessment is gathering data, not setting outcomes.",
+    "3": "Implementation is carrying out the plan."
    },
    "key_point": "Outcomes and interventions are written in the planning step.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1510"
   },

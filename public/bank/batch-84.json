@@ -515,21 +515,21 @@
    "item_type": "cloze",
    "stem": "A prescription asks for 0.5 g of a medicine. The stock tablets are 250 mg each. The nurse gives ___ tablet or tablets.",
    "options": [
-    "2",
-    "1",
     "4",
-    "3"
+    "2",
+    "3",
+    "1"
    ],
    "explanation_correct": "0.5 g is 500 mg, and 500 mg divided by 250 mg per tablet is two tablets.",
    "explanations_wrong": {
-    "1": "One tablet gives 250 mg, half the prescription.",
-    "2": "Four tablets give 1 g, double the prescription.",
-    "3": "Three tablets give 750 mg, more than prescribed."
+    "0": "Four tablets give 1 g, double the prescription.",
+    "2": "Three tablets give 750 mg, more than prescribed.",
+    "3": "One tablet gives 250 mg, half the prescription."
    },
    "key_point": "Convert grams to milligrams before dividing.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "gulf-1298"
   },

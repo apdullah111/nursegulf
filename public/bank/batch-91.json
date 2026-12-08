@@ -685,16 +685,16 @@
    "item_type": "cloze",
    "stem": "A prescription asks for 0.75 mg of a medicine. The stock tablets are 0.25 mg each. The nurse gives ___ tablet or tablets.",
    "options": [
-    "4",
-    "2",
     "1.5",
+    "2",
+    "4",
     "3"
    ],
    "explanation_correct": "0.75 mg divided by 0.25 mg per tablet is three tablets.",
    "explanations_wrong": {
-    "0": "Four tablets give 1 mg, more than prescribed.",
+    "0": "One and a half tablets give 0.375 mg, half the prescription.",
     "1": "Two tablets give 0.5 mg, short of the prescription.",
-    "2": "One and a half tablets give 0.375 mg, half the prescription."
+    "2": "Four tablets give 1 mg, more than prescribed."
    },
    "key_point": "Divide the prescribed dose by the stock strength.",
    "correct_index": 3,
@@ -711,21 +711,21 @@
    "item_type": "cloze",
    "stem": "A cylinder contains 1,000 litres of oxygen and the client is using 5 litres per minute. The cylinder will last ___ hours.",
    "options": [
-    "2",
-    "10",
+    "5",
     "3.3",
-    "5"
+    "10",
+    "2"
    ],
    "explanation_correct": "1,000 litres divided by 5 litres a minute gives 200 minutes, which is about 3.3 hours.",
    "explanations_wrong": {
-    "0": "2 hours would need about 8.3 litres a minute.",
-    "1": "10 hours would need about 1.7 litres a minute.",
-    "3": "5 hours would need about 3.3 litres a minute."
+    "0": "5 hours would need about 3.3 litres a minute.",
+    "2": "10 hours would need about 1.7 litres a minute.",
+    "3": "2 hours would need about 8.3 litres a minute."
    },
    "key_point": "Cylinder duration: litres in the cylinder divided by the flow, then convert to hours.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-1474"
   },

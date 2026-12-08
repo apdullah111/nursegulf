@@ -881,16 +881,16 @@
    "item_type": "cloze",
    "stem": "A prescription asks for 0.25 mg of a medicine. The stock tablets are 125 micrograms each. The nurse should give ___ tablet or tablets.",
    "options": [
-    "1",
     "0.5",
+    "4",
     "2",
-    "4"
+    "1"
    ],
    "explanation_correct": "0.25 mg is 250 micrograms, and dividing that by 125 micrograms per tablet gives two tablets.",
    "explanations_wrong": {
-    "0": "One tablet gives only 125 micrograms, half the prescribed dose.",
-    "1": "Half a tablet gives 62.5 micrograms, a quarter of the dose.",
-    "3": "Four tablets would give 500 micrograms, double the prescription."
+    "0": "Half a tablet gives 62.5 micrograms, a quarter of the dose.",
+    "1": "Four tablets would give 500 micrograms, double the prescription.",
+    "3": "One tablet gives only 125 micrograms, half the prescribed dose."
    },
    "key_point": "Convert milligrams to micrograms before dividing by the stock strength.",
    "correct_index": 2,
