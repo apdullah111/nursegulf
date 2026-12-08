@@ -125,7 +125,7 @@ const APP: Record<string, Meta> = {
   },
   interview: {
     title: 'Hospital interview questions, with the answer explained · NurseGulf',
-    desc: 'What each hospital asks at interview, by hospital and country: the questions with the reasoning behind the right answer, the official hiring route, and where every item came from.',
+    desc: 'Interview practice by hospital: one set per hospital and the general sets that apply anywhere.',
   },
   documents: {
     title: 'Official forms and documents by country · NurseGulf',

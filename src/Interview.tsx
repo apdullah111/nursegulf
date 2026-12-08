@@ -497,8 +497,8 @@ export const Interview = ({
         <span className="iv-kicker">Interview bank</span>
         <h1>What each hospital asks at interview</h1>
         <p className="iv-lede">
-          The questions each hospital asks at interview, one set per hospital, and the general sets
-          that apply anywhere.
+          Interview practice by hospital, one set per hospital, and the general sets that apply
+          anywhere.
         </p>
       </header>
 
