@@ -2,12 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, hostOf } from './interview';
-import { HospitalTile, PhotoStrip } from './photos';
-
-const BASEURL = (import.meta as any).env?.BASE_URL || '/';
-const pageHref = (c: Collection) => BASEURL + 'interview/' + c.id + '/';
-const photoOf = (c: Collection) => (c.photo ? { small: photoHref(c, 320), large: photoHref(c, 640), alt: 'Photograph of ' + c.name } : null);
+import { Bank, BankState, Collection, Item, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, hostOf } from './interview';
 import './interview.css';
 
 /**
@@ -52,14 +47,14 @@ const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
     ? `${n} questions · general, not one hospital's`
     : [c.city, n ? `${n} questions` : 'Hiring route'].filter(Boolean).join(' · ');
   return (
-    <HospitalTile wide={c.kind === 'general'}
-      href={pageHref(c)}
-      name={c.name}
-      meta={meta}
-      photo={photoOf(c)}
-      logo={c.logo ? logoHref(c) : undefined}
-      onClick={(e) => { if (!e.metaKey && !e.ctrlKey && e.button === 0) { e.preventDefault(); go('interview', c.id); } }}
-    />
+    <button className="iv-card" onClick={() => go('interview', c.id)}>
+      <Tile c={c} />
+      <span className="iv-card-txt">
+        <span className="iv-name">{c.name}</span>
+        <span className="iv-meta">{meta}</span>
+      </span>
+      <IconChevronRight size={17} stroke={2} className="iv-card-go" />
+    </button>
   );
 };
 
@@ -217,6 +212,27 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
         <IconArrowLeft size={16} stroke={2} /> All hospitals
       </button>
 
+      {c.photo ? (
+        <figure className="iv-photo">
+          <img
+            src={photoHref(c)}
+            srcSet={photoSrcSet(c)}
+            sizes="(min-width: 1080px) 900px, (min-width: 720px) 660px, 100vw"
+            width={1200}
+            height={1500}
+            alt={`${c.name}`}
+            loading="eager"
+            decoding="async"
+          />
+          {c.photo_source ? (
+            <figcaption>
+              Photo from{' '}
+              <a href={c.photo_source} target="_blank" rel="noopener noreferrer">{hostOf(c.photo_source)}</a>
+            </figcaption>
+          ) : null}
+        </figure>
+      ) : null}
+
       <header className="iv-hero">
         <Tile c={c} big />
         <div className="iv-hero-txt">
@@ -241,11 +257,11 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
       ) : null}
 
       {n ? (
-        <div className="sec-tabs iv-tabs" role="tablist" aria-label="How to use this set">
+        <div className="iv-switch" role="tablist" aria-label="How to use this set">
           <button
             role="tab"
             aria-selected={tab === 'read'}
-            className={tab === 'read' ? 'on' : ''}
+            className={'iv-switch-btn' + (tab === 'read' ? ' on' : '')}
             onClick={() => go('interview', c.id, 'read')}
           >
             <IconBook size={16} stroke={1.9} /> Read
@@ -253,29 +269,13 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
           <button
             role="tab"
             aria-selected={tab === 'test'}
-            className={tab === 'test' ? 'on' : ''}
+            className={'iv-switch-btn' + (tab === 'test' ? ' on' : '')}
             onClick={() => go('interview', c.id, 'test')}
           >
-            <IconTarget size={16} stroke={1.9} /> Test yourself <b>{n}</b>
+            <IconTarget size={16} stroke={1.9} /> Test yourself
           </button>
         </div>
       ) : null}
-
-      {c.photo ? (
-        <div className="iv-photo-strip">
-          <PhotoStrip
-            photos={photoOf(c) ? [photoOf(c)!] : []}
-            name={c.name}
-            credit={c.photo_source ? (
-              <p className="iv-credit">
-                Photo from{' '}
-                <a href={c.photo_source} target="_blank" rel="noopener noreferrer">{hostOf(c.photo_source)}</a>
-              </p>
-            ) : null}
-          />
-        </div>
-      ) : null}
-
 
       {tab === 'test' && n ? <Test c={c} go={go} /> : <Read c={c} />}
     </div>
@@ -357,7 +357,7 @@ export const Interview = ({
 
       {general.length ? (
         <section className="iv-country">
-          <div className="ui-grid">
+          <div className="iv-grid">
             {general.map((c) => <Card c={c} go={go} key={c.id} />)}
           </div>
         </section>
@@ -366,7 +366,7 @@ export const Interview = ({
       {countries.map((country) => (
         <section className="iv-country" key={country}>
           <h2 className="iv-country-name">{country}</h2>
-          <div className="ui-grid">
+          <div className="iv-grid">
             {hospitals.filter((c) => (c.country || 'Other') === country).map((c) => <Card c={c} go={go} key={c.id} />)}
           </div>
         </section>
