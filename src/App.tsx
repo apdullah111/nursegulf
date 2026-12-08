@@ -23,9 +23,12 @@ const Books = React.lazy(() => import('./Books').then((m) => ({ default: m.Books
 const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
 const Documents = React.lazy(() => import('./Documents').then((m) => ({ default: m.Documents })));
 const Interview = React.lazy(() => import('./Interview').then((m) => ({ default: m.Interview })));
-import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
+const PathwayRoute = React.lazy(() => import('./PathwayRoute'));
+import { NotFound } from './NotFound';
+export { NotFound };
 import { probeSection } from './courses';
-import { Explanations, ItemView } from './ItemView';
+const ItemView = React.lazy(() => import('./ItemView').then((m) => ({ default: m.ItemView })));
+const Explanations = React.lazy(() => import('./ItemView').then((m) => ({ default: m.Explanations })));
 import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
 import { Bar, Counter, Tilt } from './motion';
 import { readStore, writeStore, type Mistake, type Store } from './progress';
@@ -38,7 +41,7 @@ import { Empty } from './Empty';
 import { Credits } from './Credits';
 import { SiteFooter } from './SiteFooter';
 import { SimPage } from './sim/Sim';
-import { Analytics } from './Analytics';
+const Analytics = React.lazy(() => import('./Analytics').then((m) => ({ default: m.Analytics })));
 
 /** the field lives in its own chunk so first paint never waits for it */
 const BgLayer = React.lazy(() => import('./bg/BgLayer'));
@@ -891,11 +894,9 @@ export function App() {
       case 'mistakes':
         return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
       case 'pathways':
-        return <PathwaysHub go={go} />;
-      case 'pathway': {
-        const pw = pathwayById(route.arg);
-        return pw ? <PathwayPage page={pw} go={go} /> : <PathwaysHub go={go} />;
-      }
+        return <PathwayRoute go={go} />;
+      case 'pathway':
+        return <PathwayRoute arg={route.arg} go={go} />;
       case 'jobs':
         return <Jobs />;
       case 'documents':
@@ -1105,8 +1106,9 @@ function parsePath(): Route {
      types or bookmarks. It used to fall through to the home page; it is Study. */
   const alias = name === 'study' ? 'learn' : name;
   if (alias && !ROUTE_NAMES.has(alias)) return { name: 'notfound', arg: p };
-  /* /pathway/ carries its page in the next segment: a made-up one is not the hub, it is nothing */
-  if (alias === 'pathway' && arg && !pathwayById(arg)) return { name: 'notfound', arg: p };
+  /* /pathway/ carries its page in the next segment: a made-up one is not the hub, it is nothing.
+     Whether the id is real is answered where the pathway pages are loaded, so the shell does not
+     have to carry the index to ask the question; an unknown id renders the same not-found page. */
   const route: Route = { name: alias || 'home', arg: arg || undefined };
   /* One question, opened by id. Read here rather than inside the runner, because the address is the
      thing people share: ?item=, ?id= and ?itemId= all mean the same thing, and /practice/item/<id>
@@ -1165,23 +1167,6 @@ function clipWords(text: string, budget: number): string {
 
 /** What a visitor gets at an address that is not a page. The host already answers with a 404, so
     this only has to say so plainly and offer the three ways back into the site. */
-export function NotFound({ path, go }: { path: string; go: (name: string, arg?: string) => void }) {
-  return (
-    <section className="sec">
-      <div className="sec-head"><h1>Page not found</h1></div>
-      <p className="sub">
-        There is nothing at <b>/{path.replace(/\/+$/, '')}</b>. The address may be mistyped, or the
-        page may have moved.
-      </p>
-      <div className="actions">
-        <button className="btn p" onClick={() => go('home')}>Home</button>
-        <button className="btn s" onClick={() => go('practice')}>Practise questions</button>
-        <button className="btn s" onClick={() => go('pathways')}>Pathways</button>
-      </div>
-    </section>
-  );
-}
-
 // ------------------------------------------------------------------ home
 
 export function Home({ bank, track, setTrack, go, counts, store }: any) {

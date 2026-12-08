@@ -706,6 +706,10 @@ export class Sim {
       below target when the case opens */
   private mapAlarmFired = false;
 
+  /* The evaluation the next frame would run anyway, exposed so the first paint can show the
+     alarms the patient arrives with instead of an empty bar for one frame. */
+  syncAlarms() { this.checkAlarms(); }
+
   private checkAlarms() {
     const v = this.v;
     const g = this.limits;

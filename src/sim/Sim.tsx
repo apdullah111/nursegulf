@@ -181,6 +181,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number; why?: 'rhythm' | 'circulation' }>(null);
   const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number; why?: 'rhythm' | 'circulation' }>(null);
   const stableForRef = useRef(0);
+  /* a run counter: bumping it re-runs the cold-start effect below, which is the same path a
+     first load takes. A restart that resets some state by hand and forgets the rest is worse
+     than no restart, so the reset reuses the one path already known to produce a fresh case. */
+  const [run, setRun] = useState(0);
   /* The teaching point is watching a number move while you do something, and at 360 the dock
      and the monitor are never on screen together. This pins the same three values, and the
      count of live alarms as a number only - a second set of chips would be a second alarm row
@@ -196,9 +200,33 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
      marks the moment of the tap; this holds the blocking reason until the condition that
      caused it is gone, so a student who taps and then looks at the monitor still finds out
      why nothing happened. */
+  /* Restart in place. The clock, the engine, the channels, the decline and the outcome are all
+     rebuilt by the cold-start effect; what is left is the bedside furniture the student moved
+     while playing: the vent, the defibrillator, a drawer hold, the bedside panel, the escalation
+     call, the gauge, the selection and the atropine history. The cupboard stays as they left it,
+     because that is where their drugs are. The speed goes back to 1x: a restart is a fresh
+   run, and the clock, the button and this comment have to agree on that. */
+  const restartRun = () => {
+    setDebrief(false);
+    setHold(null);
+    setExam(false);
+    setDefibUi({ joules: 150, charged: false, cpr: false });
+    setVentUi({ on: false, mode: 'VC', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true });
+    setCall({ open: false, stage: 'ask', picked: null, done: false, line: '', asks: 0 });
+    setGauge(20);
+    setSel(null);
+    setBlocker(null);
+    setFlashVital(null);
+    atropineRef.current = [];
+    setSpeed(1);
+    setRun((n) => n + 1);
+  };
   const [blocker, setBlocker] = useState<{ key: string; text: string } | null>(null);
   const refuse = (key: string, m: string) => { say(m); setBlocker({ key, text: m }); };
   const [speed, setSpeed] = useState(1);
+  /* the engine is rebuilt on a restart or a scenario change, so the speed has to be handed
+     to the new instance as well as pushed when the student presses a button */
+  const speedRef = useRef(speed); speedRef.current = speed;
   /* the alarm limits are two 44 px steppers each; inline in the strip they were 18 px, so they
      live behind one 44 px control instead of being aimed at */
   const [limOpen, setLimOpen] = useState(false);
@@ -276,6 +304,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // a new patient every time the scenario changes
   useEffect(() => {
     simRef.current = new Engine(scenario);
+    /* The engine starts at 1x. Without this the button keeps whatever it was highlighting
+       while the new instance runs at 1x, so the control lies and pressing the highlighted
+       button changes nothing. */
+    simRef.current.speed = speedRef.current;
+    /* The four alarms this patient arrives with are written to the log on the first frame.
+       Evaluating them here means the count and the log agree from the first paint instead of
+       reading "0 alarms" over a log that already lists four. */
+    simRef.current.syncAlarms();
     declineRef.current = scenario.decline === 'sepsis' ? septicDecline(scenario.weightKg) : null;
     arrestedAtRef.current = null;
     outcomeRef.current = null; setOutcome(null); stableForRef.current = 0;
@@ -285,8 +321,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     worldRef.current!.clear();
     setPlaces({ ...worldRef.current!.places });
     setPumpUi({ A: { rate: 0, running: false }, B: { rate: 0, running: false } });
-    setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl, limits: simRef.current.limits, silenced: simRef.current.silenced, nibpRunning: simRef.current.nibpRunning });
-  }, [scenario]);
+    setSnap({ t: 0, v: simRef.current.v, alarms: simRef.current.alarms.slice(), verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl, limits: simRef.current.limits, silenced: simRef.current.silenced, nibpRunning: simRef.current.nibpRunning });
+  }, [scenario, run]);
 
   useEffect(() => { if (simRef.current) simRef.current.speed = speed; }, [speed]);
   useEffect(() => {
@@ -1441,7 +1477,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             </div>
             </div>
             <div className="sim-mfoot">
-              <button className="sim-begin" onClick={() => setDebrief(false)}>Back to the patient</button>
+              <button className="sim-begin sim-back" onClick={() => setDebrief(false)}>Back to the patient</button>
+              <button className="sim-begin sim-again" onClick={restartRun}>Run it again</button>
             </div>
           </div>
         </div>,

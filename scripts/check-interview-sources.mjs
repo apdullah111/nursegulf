@@ -182,12 +182,15 @@ const LICENCE_FAMILIES = [
   ['cc by', /cc\s*by/i, true],
   ['cc0 or public domain', /(cc0|public domain)/i, true],
   ['open government licence', /open government licen[cs]e/i, true],
-  ['rights reserved', /(all rights|\u00a9|copyright)/i, true],
   ['no terms stated', /(no reuse terms|terms not stated|licence statement not captured|not captured in the copy read)/i, true],
   /* A document whose terms could not be read is recorded as unresolved. That is a state a person
      put there on purpose after opening the document, and it is not the same as no terms stated -
-     letting the two collapse into each other is how a broken extractor writes a claim. */
+     letting the two collapse into each other is how a broken extractor writes a claim. It is tested
+     before rights reserved because the sentence that records it names the thing that was missing
+     ("the document text carried no copyright line when read"), and a pattern reaching that word
+     first would report a state nobody established. */
   ['terms unresolved', /(terms unresolved|terms could not be read)/i, true],
+  ['rights reserved', /(all rights|\u00a9|copyright)/i, true],
 ];
 
 export function licenceFamily(text) {
@@ -344,8 +347,14 @@ function selfTest() {
   for (const [name, bank] of licenceGood) {
     if (licenceProblems(bank).problems.length) console.error(`self-test FAILED: the licence check rejects a bank where ${name}`);
   }
-  if (ok !== cases.length + 4 + licenceBad.length) {
-    console.error(`self-test: ${ok} of ${cases.length + 4 + licenceBad.length} bad cases rejected`);
+  /* An item left unresolved on purpose records why in a sentence that can contain the word
+     "copyright". The families are tested in order, so that sentence must still be read as
+     unresolved rather than as a licence anybody established. */
+  const unresolvedCase = cited('Some code (terms unresolved: the document text carried no copyright line when read); read 8 Dec 2026');
+  if (licenceFamily(licenceOf(unresolvedCase.collections[0].items[0].source)).name === 'terms unresolved') ok += 1;
+  else console.error('self-test FAILED: an unresolved label that names the missing copyright line is read as rights reserved');
+  if (ok !== cases.length + 4 + licenceBad.length + 1) {
+    console.error(`self-test: ${ok} of ${cases.length + 4 + licenceBad.length + 1} bad cases rejected`);
     process.exit(1);
   }
   console.log(`self-test: the three checks reject all ${ok} kinds of bad data they are built to catch, and an item with no source is counted rather than failed`);

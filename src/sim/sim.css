@@ -659,6 +659,11 @@
 .sim-mfoot{flex:0 0 auto; padding:var(--sp-3) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom, 0px));
   border-top:1px solid var(--c-line-strong); background:linear-gradient(180deg, rgba(7,15,19,.7), #070f13)}
 .sim-mfoot .sim-begin{min-height:52px}
+/* Two buttons on the end screen, and only one of them should look like the answer to "what do I
+   do now". Running it again is that answer; sitting with the patient stays available without
+   competing with it. Both keep a 52 px target. */
+.sim-mfoot .sim-back{background:transparent; border:1px solid var(--c-line-strong); color:var(--c-ink-2); font-weight:700}
+.sim-mfoot .sim-again{margin-top:var(--sp-2)}
 .sim-more{margin:0; border-top:1px solid var(--c-line); padding-top:var(--sp-2)}
 .sim-more>summary{cursor:pointer; list-style:none; color:var(--c-ink-2); font-size:var(--fs-small); font-weight:700; padding:6px 0; display:flex; align-items:center; gap:6px}
 .sim-more>summary::-webkit-details-marker{display:none}

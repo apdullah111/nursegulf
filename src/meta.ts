@@ -10,7 +10,6 @@
  * appPathMeta() through the SSR bundle and refuses to write a page whose route has no entry, so a
  * new route cannot ship as another page's title.
  */
-import { pathwayById } from './pathways';
 import { SECTIONS } from './taxonomy';
 /* The prerenderer's own table, imported rather than copied: every route that has a title and a
    description there is a route the shell can name after hydration, and a route added to that file
@@ -190,8 +189,11 @@ export function metaOf(route: { name: string; arg?: string }): Meta {
   if (route.name === 'notfound') return NOT_FOUND;
   if (route.name === 'pathways') return PATHS.hub;
   if (route.name === 'pathway') {
-    const p = pathwayById(route.arg);
-    if (p && PATHS[p.id]) return PATHS[p.id];
+    /* pathwayById only ever matches an exact id (pathways.tsx: PATHWAY_PAGES.find(p => p.id === id)),
+       so looking the id up in PATHS directly gives the same answer and keeps the pathway pages out
+       of the entry chunk, where they were riding along only to be searched by id. */
+    const p = route.arg ? PATHS[route.arg] : undefined;
+    if (p) return p;
   }
   const app = appPathMeta(route.arg ? route.name + '/' + route.arg : route.name);
   if (app) return app;
