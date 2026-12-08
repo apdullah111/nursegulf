@@ -280,6 +280,34 @@
   .hc-bar { margin: 12px 0 12px; }
 }
 
+/* A phone is one column and the hero is taller than the screen: at 390x844 the lead paragraph
+   ended at 823 with the fixed tab bar starting at 785, so the bar cut through the middle of its
+   last line - the first sentence a visitor reads, sliced. The heart is the biggest thing above the
+   copy and the easiest to give height back, so on short screens it gives it back and the copy sits
+   whole above the bar. Nothing below the hero changes. */
+@media (max-width: 600px) and (max-height: 900px) {
+  .hero { gap: 14px; }
+  .hero > .heart-stage { max-width: 250px; --heart-fill: 0.7; }
+}
+
+/* Shorter than that - a 667px phone - and even a 250px heart leaves no room: the paragraph would
+   start inside the band the tab bar covers, so its first line is hidden instead of its last. Here
+   the heart gives back most of its height and the headline steps down, which keeps the whole
+   sentence above the bar rather than losing either end of it. */
+@media (max-width: 600px) and (max-height: 740px) {
+  .hero { gap: 10px; }
+  .hero > .heart-stage { max-width: 176px; --heart-fill: 0.6; }
+  .hero h1 { font-size: 30px; margin: 12px 0 10px; }
+}
+
+/* A 568-640px-tall phone cannot hold a heart, a four-line headline and a four-line paragraph
+   above the tab bar at any size worth looking at, so this tier gives the heart back its space. */
+@media (max-width: 600px) and (max-height: 660px) {
+  .hero { gap: 8px; }
+  .hero > .heart-stage { max-width: 120px; --heart-fill: 0.55; }
+  .hero h1 { font-size: 26px; margin: 10px 0 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-helix canvas,
   .hero-helix.helix-still canvas { animation: none; }

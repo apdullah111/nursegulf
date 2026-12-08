@@ -282,6 +282,28 @@ main.wrap,.ui-head{min-width:0}
   .more-btn,.nav-more,.signin-link{min-height:44px}
   .more-btn,.nav-more{display:inline-flex;align-items:center;justify-content:center}
 }
+
+/* The header row is the thing a thumb reaches for most, and above 919px none of it is 44: the logo
+   is 32 tall, the nav items 34, the track switch 30, Sign in 31. Growing the boxes themselves would
+   make the header taller and push the page down, so each control keeps its drawn size and carries a
+   centred pseudo-element that only exists to be hit - the extra area is invisible and moves nothing.
+   `max(100%, 44px)` leaves the wide controls (the logo at desktop, "Documents") exactly as they are
+   and only tops up what is under 44. */
+header.top .logo,
+header.top .nav-d button,
+header.top .track-switch button,
+header.top .signin-link,
+header.top .nav-more,
+header.top .more-btn {position:relative}
+header.top .logo::after,
+header.top .nav-d button::after,
+header.top .track-switch button::after,
+header.top .signin-link::after,
+header.top .nav-more::after,
+header.top .more-btn::after {
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100%,44px);height:max(100%,44px);background:none;pointer-events:auto;
+}
 .hero-signin{margin:14px 0 0;font:500 var(--fs-small) 'Inter Variable';color:var(--ink-3)}
 .hero-signin .signin-link{margin-left:2px;padding:2px 2px;font-size:var(--fs-small);color:var(--teal);border-bottom:1px solid rgba(45,212,191,.35);min-height:24px;display:inline-flex;align-items:center}
 
