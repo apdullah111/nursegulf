@@ -11,6 +11,11 @@
  *   3. no key names a correct option: the correct answer can never appear in the wrong list
  *   4. every value is a non-empty string, and no reason is listed under two options
  *   5. every distractor carries a reason, except for the named exception below
+ *   6. an item that has distractors carries reasons at all. This one is here because it happened: a
+ *      re-key dropped every reason on 97 items and this file still reported "failing 0", because an
+ *      item with an empty reason map was skipped as if it had nothing to check. 291 reasons went
+ *      missing behind a green light. A whole item's worth of reasons is the loudest failure there
+ *      is, and it now counts as one.
  *
  * A green light that cannot go red is worse than no check at all, and this file learned that the
  * hard way: it used to read the array, so when the shape changed it skipped every item and printed
@@ -50,10 +55,15 @@ function inspect(raw, file) {
     failures.push({ file, id, rule: 'array-shape', detail: 'explanations_wrong is an array; it must be keyed by option index' });
     return { scored: true, carrying: true, failures };
   }
-  if (!w || typeof w !== 'object') return { scored: true, carrying: false, failures };
+  const distractors = options.map((_, i) => i).filter((i) => !correct.includes(i));
+  if (!w || typeof w !== 'object' || !Object.keys(w).length) {
+    if (distractors.length && !PARTIAL_OK.has(id)) {
+      failures.push({ file, id, rule: 'missing-all', detail: `no wrong-option reasons at all for ${distractors.length} distractor(s)` });
+    }
+    return { scored: true, carrying: false, failures };
+  }
 
   const keys = Object.keys(w);
-  if (!keys.length) return { scored: true, carrying: false, failures };
 
   const seen = new Map();
   for (const k of keys) {
@@ -76,7 +86,6 @@ function inspect(raw, file) {
     } else seen.set(t, k);
   }
 
-  const distractors = options.map((_, i) => i).filter((i) => !correct.includes(i));
   if (keys.length !== distractors.length && !PARTIAL_OK.has(id)) {
     failures.push({ file, id, rule: 'count', detail: `${keys.length} reason(s) for ${distractors.length} distractor(s)` });
   }
@@ -85,6 +94,8 @@ function inspect(raw, file) {
 
 /* The fixture is the point. Each case must produce the rule it is built to break. If any case comes
    back clean, the checker is no longer reading what it claims to read, and the run fails. */
+let SELF_TEST_COUNT = 0;
+
 function selfTest() {
   const base = {
     id: 'fixture', item_type: 'mcq',
@@ -98,12 +109,15 @@ function selfTest() {
     ['an empty reason', { ...base, explanations_wrong: { '1': 'a', '2': '   ', '3': 'c' } }, 'empty'],
     ['the old positional array', { ...base, explanations_wrong: ['a', 'b', 'c'] }, 'array-shape'],
     ['a reason missing from a distractor', { ...base, explanations_wrong: { '1': 'a', '2': 'b' } }, 'count'],
+    ['an item whose reasons are all gone', { ...base, explanations_wrong: {} }, 'missing-all'],
+    ['an item with no explanations_wrong field at all', { ...base }, 'missing-all'],
   ];
   const missed = [];
   for (const [what, item, rule] of cases) {
     const got = inspect(item, 'fixture.json').failures.map((f) => f.rule);
     if (!got.includes(rule)) missed.push(`${what} (expected ${rule}, got ${got.join(',') || 'nothing'})`);
   }
+  SELF_TEST_COUNT = cases.length;
   return missed;
 }
 
@@ -163,7 +177,7 @@ if (asJson) {
   console.log(JSON.stringify({ dir, items, scored, withReasons, selfTest: 'passed', failures: failures.length, byRule, sample: failures.slice(0, 20) }, null, 2));
 } else {
   console.log(`check-reasons: ${dir}`);
-  console.log(`  self-test: the checker rejects all ${6} kinds of bad data it is built to catch`);
+  console.log(`  self-test: the checker rejects all ${SELF_TEST_COUNT} kinds of bad data it is built to catch`);
   console.log(`  items ${items}, scored ${scored}, carrying reasons ${withReasons}`);
   console.log(`  failing ${failures.length}${failures.length ? ` (${Object.entries(byRule).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}`);
   failures.slice(0, 20).forEach((x) => console.log(`    ${x.file} ${x.id}: ${x.rule} - ${x.detail}`));
