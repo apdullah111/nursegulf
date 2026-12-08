@@ -851,6 +851,11 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
   const spec = SPECS[track as TrackId];
   const sections = trackSections(track);
   const total = trackTotal(bank, track);
+  /* Two counts, both the bank's own: every item in the track, and the standalone items a practice
+     set can draw. The difference is the items that only exist inside a case set, and it is named
+     here rather than left for a visitor to notice that the dial and the practice page disagree. */
+  const standaloneTotal = typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : total;
+  const caseTotal = Math.max(0, total - standaloneTotal);
   const last = store.last;
   return (
     <>
@@ -878,10 +883,10 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
             instead of one small object floating in a void */}
         <HeroStat
           value={total}
-          label="Practice items"
+          label="Items in the bank"
           caption={track === 'gulf'
-            ? 'Across four nursing areas, with an explanation for every option.'
-            : 'Across nine NCLEX categories, with an explanation for every option.'}
+            ? `Across four nursing areas${caseTotal ? `, including ${caseTotal} case-study items` : ''}, with an explanation for every option.`
+            : `Across nine NCLEX categories${caseTotal ? `, including ${caseTotal} case-study items` : ''}, with an explanation for every option.`}
         />
         <div className="hero-cards">
           <Tilt className="card pad glow preview" max={7}>
@@ -1117,7 +1122,11 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
           {collection && <option value={sectionId}>{collection.name}</option>}
         </select>
       </label>
-      <span className="note">{pool.length} items available</span>
+      <span className="note">
+        {sectionId === 'all'
+          ? `${typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : pool.length} standalone items available`
+          : `${pool.length} items available`}
+      </span>
     </div>
   );
 
