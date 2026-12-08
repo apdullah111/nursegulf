@@ -532,10 +532,14 @@ export function App() {
   /* store.track, not the `track` const: that one is declared further down the component, so reading
      it here is a temporal-dead-zone throw that takes the whole route down. */
   const want = practiceItem ? 'all' : practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
+  /* What the loaded pool is loaded FOR: the track is part of the key. Without it, switching track
+     kept the previous track's pool and every picker for the new track read an empty set, which the
+     screen can only report as a batch that did not arrive. */
+  const loadKey = `${store.track}|${want}`;
   useEffect(() => {
     if (!needsItems || !bank || itemsLoading) return;
-    if (loadedFor === want && (bank.items.length || want !== 'all')) return;
-    if (want === 'all' && loadedFor === 'all' && bank.items.length) return;
+    if (loadedFor === loadKey && (bank.items.length || want !== 'all')) return;
+    if (want === 'all' && loadedFor === loadKey && bank.items.length) return;
     setItemsLoading(true);
     setItemsError(null);
     const job = want === 'all'
@@ -545,7 +549,7 @@ export function App() {
          it, and every id outside it opened the not-found card. */
       ? (practiceItem ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
           setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
-          setLoadedFor('all');
+          setLoadedFor(loadKey);
           /* the rest of the bank arrives after the first question is readable, not before it:
              a mixed session only needs a pool, and nobody should wait on twelve groups to see
              question one. Kept off the critical path, and a failure here changes nothing. */
@@ -561,7 +565,7 @@ export function App() {
             part.cases.forEach((c) => { if (!cases.some((x: any) => x.id === c.id)) cases.push(c); });
             return { ...prev, items: [...byId.values()], cases, errors: [...(prev.errors || []), ...(part.errors || [])] };
           });
-          setLoadedFor(want);
+          setLoadedFor(loadKey);
           /* part.errors, not bank.errors: `bank` here is the value from before this load, so a
              section that just failed would read as clean. */
           const errs = (part.errors || []).filter((x: string) => /section|group/i.test(x));
@@ -572,7 +576,7 @@ export function App() {
     job
       .catch((e) => setItemsError(String(e?.message || e)))
       .finally(() => setItemsLoading(false));
-  }, [needsItems, bank, itemsLoading, fixtures, want, practiceSection, loadedFor, retryTick]);
+  }, [needsItems, bank, itemsLoading, fixtures, want, loadKey, practiceSection, loadedFor, retryTick]);
 
   /* the rationale streams in after the questions, and the screen that shows it has to re-render
      when it lands rather than waiting for the next click */
