@@ -1708,26 +1708,27 @@ def verify_live(rows,probe=False):
 def emit(rows,probe=False):
     global CHECKED
     CHECKED={}
-    _lh=None
-    if os.environ.get('LINKHEALTH_STATE'):
-        try: _lh=json.load(open(os.environ['LINKHEALTH_STATE'])).get('records') or {}
-        except Exception: _lh=None
+    # The checker is the only writer of a real reading. Several copies of its state can exist on
+    # this box (the repo's own, and one under /downloads from an older layout), so take whichever
+    # holds the most job readings: a stale copy must never make a checked feed look unchecked.
+    _best={}
+    _paths=[os.environ.get('LINKHEALTH_STATE'),
+            os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'linkhealth','state.json'),
+            '/tmp/ng/repo/linkhealth/state.json',
+            '/downloads/linkhealth/state.json']
+    for _c in _paths:
+        if not _c: continue
+        try: _r=json.load(open(_c)).get('records') or {}
+        except Exception: continue
+        _n=sum(1 for k in _r if k.startswith('jobs:'))
+        if _n>sum(1 for k in _best if k.startswith('jobs:')): _best=_r
     try:
-        if _lh: raise StopIteration
-        # the checker owns the readings, so ask it rather than guessing at its file
         sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         import linkhealth.check as _lhc
-        _lh=_lhc.state().get('records') or {}
-    except StopIteration:
-        pass
-    except Exception:
-        for _c in (os.environ.get('LINKHEALTH_STATE'),
-                   os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'linkhealth','state.json'),
-                   '/tmp/ng/repo/linkhealth/state.json'):
-            try:
-                _lh=json.load(open(_c)).get('records') or {}
-                if _lh: break
-            except Exception: continue
+        _r=_lhc.state().get('records') or {}
+        if sum(1 for k in _r if k.startswith('jobs:'))>sum(1 for k in _best if k.startswith('jobs:')): _best=_r
+    except Exception: pass
+    _lh=_best
     CHECKED={v['url']:v.get('last_check') for k,v in (_lh or {}).items() if k.startswith('jobs:') and v.get('url')}
     print('last_checked: %d rows carry a real reading'%len(CHECKED),file=sys.stderr)
     _rb=[r for r in rows if robots_skipped(r.get('url'))]

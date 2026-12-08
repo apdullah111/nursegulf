@@ -600,3 +600,10 @@ Both were read by linkhealth/check.py, which fetches robots.txt before every req
 path. A row we are not allowed to verify has no place in a feed that promises verification. Feed
 6,038 -> 6,025 as a consequence, and no country is left without a source: Saudi Arabia keeps four
 employers (Fakeeh, KFSHRC, HMG, JHAH), the UAE keeps six, and Lebanon's other rows are unaffected.
+
+## Which copy of the link-health state the build reads, 8 December 2026
+Two copies of linkhealth/state.json exist on the build box: the repo's own, which the checker writes,
+and one under /downloads left by an older layout. The build now takes whichever holds the most job
+readings instead of the first that opens, so a stale copy cannot make a checked feed look unchecked.
+A row shows "Checked <date>" only where it carries a real reading; with none it shows no date at all
+rather than an implied one.
