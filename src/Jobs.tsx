@@ -88,6 +88,8 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
         <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? shown.length : country.jobs.length}</span>
       </div>
 
+      {country.note && <p className="jobs-note">{country.note}</p>}
+
       {country.jobs.length === 0 ? (
         <Empty
           kind="place"

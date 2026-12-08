@@ -37,7 +37,8 @@ export type Country = {
   code: string;
   name: string;
   nameAr: string;
-  /** the feed's own explanation when a country has no vacancies; shown verbatim, never invented */
+  /** the feed's own short line about the route, shown verbatim above the country's list and only
+      when the feed publishes one; never invented, never a second sentence of methodology */
   note: string;
   jobs: Job[];
 };
@@ -259,6 +260,7 @@ export async function loadManifest(): Promise<JobsState> {
     nameAr: String(c.name_ar || ''),
     count: Number(c.count || 0),
     file: String(c.file || `countries/${c.code}.json`),
+    note: str(c.note),
     jobs: [],
     descParts: c.desc_parts || [],
     descChunk: Number(c.desc_chunk || 0),
