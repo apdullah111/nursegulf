@@ -123,14 +123,20 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
         {/* the line: a tube from the drip chamber to the cannula, with a sag and a highlight */}
         {lineAttached && (
           <g className={'sim-line' + (flowing ? ' flowing' : '')}>
-            <path d="M5.2 36.4 C 7.4 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-core" />
-            <path d="M5.2 36.4 C 7.4 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-hi" />
+            <path d="M5.2 36.4 C 6.6 50, 12.6 88, 19 103.4" fill="none" className="sim-line-core" />
+            <path d="M5.2 36.4 C 6.6 50, 12.6 88, 19 103.4" fill="none" className="sim-line-hi" />
           </g>
         )}
 
         {/* where a cannula goes, and the hub once one is in: where a line attaches */}
         <g ref={hubRef} className={'sim-hub' + (cannulaIn ? ' in' : '') + (lineAttached ? ' on' : '')}>
-          <circle cx="26.5" cy="78.5" r="2.1" />
+          <circle cx="19" cy="104" r="2.4" className="sim-hub-ring" />
+          <path d="M16.9 104 h1.2 M20.4 104 h1.2 M19 101.9 v1.2 M19 104.9 v1.2" className="sim-hub-cross" />
+          {/* once a cannula is in, the hub and the dressing are there, not an empty ring */}
+          <g className="sim-hub-in">
+            <rect x="17.9" y="102.7" width="2.2" height="2.6" rx="0.4" />
+            <path d="M19 105.3 q-1.6 1.4-3.2 3.0" className="sim-hub-tape" />
+          </g>
         </g>
       </svg>
     </div>

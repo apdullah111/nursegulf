@@ -69,7 +69,7 @@ export const CLASSES: ClassCode[] = [
     'Miscellaneous medicines — Black text on white background. Oxytocin.'),
   cls('high-risk', 'High-risk', 'Red text on white', '#f4f2ec', '#c0201a',
     'High-risk miscellaneous medicines — Red text on white background. Potassium chloride, insulin.'),
-  cls('fluid', 'Fluid', 'Not a syringe label', '#8fb8c8', '#0b1a1f',
+  cls('fluid', 'Fluid', 'No class colour', '#8fb8c8', '#0b1a1f',
     'Fluids are covered by the separate national labelling standard for injectable medicines, fluids and lines, not by the syringe label colours above.'),
   cls('device', 'Device', 'No class colour', '#9aa8ac', '#0b1a1f',
     'Devices carry no class colour under this standard.'),
