@@ -5,7 +5,7 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
-import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSection, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
    the shared parts, not the exam shells and the three feed pages. */
@@ -511,14 +511,38 @@ export function App() {
   // the shell with no items behind it.
   const needsItems = !COUNT_ONLY.has(route.name) || !!exam;
   const [itemsLoading, setItemsLoading] = useState(false);
+  /* What the items in memory actually cover: 'all', or one section of one track. Without this a
+     section's items would look like the whole bank and a later All sections view would answer from
+     a twelfth of it. */
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const practiceSection = route.name === 'practice' ? (route.arg || 'all') : null;
+  /* store.track, not the `track` const: that one is declared further down the component, so reading
+     it here is a temporal-dead-zone throw that takes the whole route down. */
+  const want = practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
   useEffect(() => {
-    if (!needsItems || !bank || bank.items.length || itemsLoading) return;
+    if (!needsItems || !bank || itemsLoading) return;
+    if (loadedFor === want && (bank.items.length || want !== 'all')) return;
+    if (want === 'all' && loadedFor === 'all' && bank.items.length) return;
     setItemsLoading(true);
-    loadBank({ fixtures })
-      .then((full) => { setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary }); })
-      .catch((e) => setError(String(e?.message || e)))
-      .finally(() => setItemsLoading(false));
-  }, [needsItems, bank, itemsLoading, fixtures]);
+    const job = want === 'all'
+      ? loadBank({ fixtures }).then((full) => {
+          setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
+          setLoadedFor('all');
+        })
+      /* A section loads only its own groups. Items already in memory are kept: opening a second
+         section should not throw the first one away, and All sections still asks for everything. */
+      : loadBankSection(store.track, practiceSection as string).then((part) => {
+          setBank((prev: any) => {
+            const byId = new Map(prev.items.map((i: any) => [i.id, i]));
+            part.items.forEach((i) => byId.set(i.id, i));
+            const cases = [...prev.cases];
+            part.cases.forEach((c) => { if (!cases.some((x: any) => x.id === c.id)) cases.push(c); });
+            return { ...prev, items: [...byId.values()], cases, errors: [...(prev.errors || []), ...(part.errors || [])] };
+          });
+          setLoadedFor(want);
+        });
+    job.catch((e) => setError(String(e?.message || e))).finally(() => setItemsLoading(false));
+  }, [needsItems, bank, itemsLoading, fixtures, want, practiceSection, loadedFor]);
 
   /* the rationale streams in after the questions, and the screen that shows it has to re-render
      when it lands rather than waiting for the next click */
