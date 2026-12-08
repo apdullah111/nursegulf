@@ -56,6 +56,7 @@ export type Physio = {
   contractility: number; // 1 = normal for this patient
   hrSet: number;         // intrinsic SA-node rate before reflex
   shunt: number;         // fraction of cardiac output bypassing ventilated lung
+  secretions: number;    // 0..1, what has collected in the tube and the larger airways
   fio2: number;
   vco2: number;          // mL/min of CO2 production
   temp: number;
@@ -311,7 +312,9 @@ export class Sim {
        plateau, which is what separates an airway problem from a lung problem. */
     const compliance = clamp(58 - 70 * shunt - Math.max(0, s.vol - 1) * 10, 10, 90);
     const plateau = this.vent.on && !disconnected ? this.vent.peep + vt / compliance : 0;
-    const peak = this.vent.on && !disconnected ? plateau + 6 * (vt / 450) : 0;
+    /* Secretions add resistance and nothing else: they raise the peak while the plateau
+       stays where it was, which is exactly the split the alarm teaches. */
+    const peak = this.vent.on && !disconnected ? plateau + 6 * (vt / 450) + 14 * s.secretions : 0;
 
     return {
       hr, sbp, dbp, map, spo2, rr, temp: s.temp,
@@ -345,6 +348,10 @@ export class Sim {
       p.c = p.ce;
       if (p.running) p.totalGiven += this.mcgMin(d) * dm;
     }
+
+    /* What collects in the tube: slow, and the reason a peak pressure creeps up on a
+       patient who has not changed otherwise. */
+    s.secretions = Math.min(1, s.secretions + 0.15 * dm);
 
     // ---- volume ----------------------------------------------------------
     s.vol -= (s.leak + s.bleeding) * dm;
@@ -541,6 +548,14 @@ export class Sim {
     if (patch.rate !== undefined && patch.rate !== before.rate) this.push('act', 'Rate set to ' + v.rate + '/min');
     if (patch.circuit === false && before.circuit) this.push('event', 'The circuit has come apart at the patient end');
     if (patch.circuit === true && !before.circuit) this.push('event', 'Circuit reconnected');
+  }
+
+  /** Suction: the mechanical fix for the airway branch of a high peak pressure. */
+  suction() {
+    const had = this.st.secretions;
+    this.st.secretions = 0.05;
+    if (had < 0.12) this.push('act', 'Suctioned: the tube was clear, and suctioning a clear tube costs a little oxygen');
+    else this.push('act', 'Tube suctioned - thick secretions came up, and the peak pressure comes down');
   }
 
   startFluid(mlH: number, bagMl = 1000) {

@@ -36,7 +36,7 @@ export type Scenario = {
 };
 
 const base: Physio = {
-  vol: 1, svr: 9, contractility: 1, hrSet: 75, shunt: 0.05,
+  vol: 1, svr: 9, contractility: 1, hrSet: 75, shunt: 0.05, secretions: 0.1,
   fio2: 0.21, vco2: 200, temp: 37, lactate: 1.0, leak: 0, bleeding: 0,
 };
 

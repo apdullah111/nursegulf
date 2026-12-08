@@ -640,7 +640,11 @@
 .sim-vent-hint{margin:8px 0 0; font-size:11.5px; line-height:1.45; color:#8fb6c2}
 
 /* --- alarms, visible and explained -------------------------------------------- */
-.sim-alarms{margin:10px 0 0; display:grid; gap:6px}
+@media(max-width:700px){.sim-alarms{top:86px}}
+/* An alarm that scrolls away is not an alarm: the learner works at the ventilator, which
+   sits below this strip, so the strip has to follow them down the page. */
+.sim-alarms{position:sticky; top:78px; z-index:9; margin:10px 0 0; display:grid; gap:6px;
+  padding:6px 8px; border-radius:10px; background:rgba(11,17,24,.94); box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .sim-alarms-row{display:flex; flex-wrap:wrap; gap:6px}
 .sim-alarm{
   padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em;

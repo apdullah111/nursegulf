@@ -535,6 +535,12 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   {vent.circuit ? 'Disconnect at the patient end' : 'Reconnect'}
                 </button>
               </div>
+              {/* the airway branch needs a hand action, not a script: what collects in the
+                  tube is cleared by suctioning it */}
+              <div className="sim-vent-row">
+                <span>Airway</span>
+                <button className="sim-vent-circuit sim-vent-suction" onClick={() => simRef.current?.suction()}>Suction the tube</button>
+              </div>
               <p className="sim-vent-note">
                 {vent.mode === 'VC'
                   ? 'Volume control: the set rate and volume take over the patient\'s own breathing. Plateau is measured with a half-second pause.'
