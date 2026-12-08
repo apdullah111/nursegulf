@@ -3,20 +3,21 @@
  *
  * The URL list is not written here. It comes from scripts/routes.mjs, the same list the prerender
  * step consumes, so the sitemap can only ever contain pages that exist as real HTML with their own
- * title and description. Pages the app renders on the client (practice, mock, learn, mistakes,
- * progress, exam, cases, diplomas, cv, credits) are shell copies and are deliberately absent: a
- * sitemap that lists a page whose HTML is the home page teaches a crawler the site is thin.
+ * title and description.
  *
- * scripts/prerender.mjs fails the build if routes.mjs and PRERENDER_ROUTES drift apart.
+ * This comment used to say that every client-rendered page was deliberately absent. That was true
+ * until patches 3 to 5 gave those pages real text in their served HTML; they are listed now, and the
+ * ones that are still absent are named in EXCLUDED_FROM_SITEMAP with a reason. scripts/coverage.mjs
+ * enforces that both ways round: a served page that is in neither place fails the build.
  */
 import fs from 'fs';
-import { ROUTES, APP_ROUTES_WITH_BLOCKS, EXTRA_ROUTES } from './routes.mjs';
+import { SITEMAP_ROUTES } from './routes.mjs';
 import { SITE_URL } from './site.mjs';
 
 const BASE = SITE_URL;
 
 const today = new Date().toISOString().slice(0, 10);
-const all = [...ROUTES, ...APP_ROUTES_WITH_BLOCKS, ...EXTRA_ROUTES];
+const all = SITEMAP_ROUTES;
 const body = all.map((r) => {
   const loc = r.path ? `${BASE}${r.path}/` : BASE;
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`;

@@ -623,6 +623,22 @@ export function App() {
     }
   };
 
+  /* A section id belongs to exactly one track (taxonomy SECTIONS), and a URL carries the section but
+     never the track. Without this, a visitor who arrived on /learn/pharmacology/ or
+     /practice/basic_care/ with the other track stored was shown "No study sheet for this section
+     yet" until they found the track switch, and the same page with the matching track stored shows
+     the whole section. A search result lands on a URL, not on a session, so the URL has to be enough:
+     the section decides the track, and the switch stays a visible control rather than a prerequisite
+     for content. setStore directly, not setTrack, because setTrack also rewrites the URL and the URL
+     is already the thing that asked for this. */
+  const routeSectionTrack = route.name === 'practice' || route.name === 'learn'
+    ? SECTIONS.find((s) => s.id === route.arg)?.track
+    : undefined;
+  useEffect(() => {
+    if (!routeSectionTrack) return;
+    setStore((s) => (s.track === routeSectionTrack ? s : { ...s, track: routeSectionTrack }));
+  }, [routeSectionTrack]);
+
   if (error) {
     return (
       <>
@@ -898,6 +914,15 @@ const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
 /** The URL a route is served at. Home is the base itself, so the site's root is the home page. */
 function pathFor(name: string, arg?: string) {
   if (name === 'home') return BASE;
+  /* /practice/ and /practice/all/ are the same screen: route.arg defaults to 'all' in the loader and
+     again in the screen, so the section id 'all' and no section id render identically. Only
+     /practice/ exists as a file. The app used to push /practice/all/ from four buttons and from the
+     stored "last section" state, so the product handed people a URL the host answers with its 404
+     page - it looked fine on a hard reload because 404.html is the app shell, while every crawler,
+     link preview and uptime monitor saw a 404 on a URL we were asking Google to trust.
+     The fix belongs here and not at the call sites: two of the seven callers pass a section id out
+     of state, so they can produce 'all' without ever naming it. */
+  if (name === 'practice' && (!arg || arg === 'all')) return `${BASE}practice/`;
   // The trailing slash is the form a static host serves from a directory, and the form the
   // prerendered files and the canonical links use, so the app pushes exactly that.
   return `${BASE}${name}${arg ? '/' + arg : ''}/`;

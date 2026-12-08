@@ -27,7 +27,7 @@ type Entry = {
   line?: string;
 };
 
-const ENTRIES: Entry[] = [
+export const ENTRIES: Entry[] = [
   {
     what: '3D anatomy models',
     who: 'BodyParts3D, The Database Center for Life Science',
