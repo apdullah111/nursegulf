@@ -1016,9 +1016,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         {/* with the drawer over the bay the monitor is behind it, so the numbers travel with
             the drawer and stay live: the same values, not a copy of a snapshot */}
         <div className="sim-cab-vitals" aria-label="Live monitor values">
+          {/* the same order as the strip in the dock, MAP first: a student glancing between the
+              two should re-read the number, not re-find it */}
+          <span><b ref={(e) => { vitalEls.current.map = e; }}>--</b>MAP</span>
           <span><b ref={(e) => { vitalEls.current.hr = e; }}>--</b>HR</span>
           <span><b ref={(e) => { vitalEls.current.spo2 = e; }}>--</b>SpO₂</span>
-          <span><b ref={(e) => { vitalEls.current.map = e; }}>--</b>MAP</span>
           <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
         </div>
         <div className="sim-shelf-h">
