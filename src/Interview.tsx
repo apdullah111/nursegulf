@@ -68,6 +68,7 @@ const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
     </h3>
     <p className="iv-answer">{answerOf(item)}</p>
     {item.why ? <p className="iv-why">{item.why}</p> : null}
+    {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
     {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
   </article>
 );
@@ -193,6 +194,7 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
         <div className={ok ? 'iv-feedback is-ok' : 'iv-feedback is-no'} aria-live="polite">
           <p className="iv-verdict">{ok ? 'Correct' : `Not quite. The answer is: ${answerOf(item)}`}</p>
           {item.why ? <p className="iv-why">{item.why}</p> : null}
+          {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
           {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
           <button className="btn s" onClick={next}>{at + 1 >= items.length ? 'See the result' : 'Next question'}</button>
         </div>

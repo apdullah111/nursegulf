@@ -75,6 +75,7 @@
   background:var(--c-accent-soft);color:var(--c-accent-ink);font:700 var(--fs-micro)/1 var(--ff-body)}
 .iv-answer{margin:9px 0 0 32px;font:600 var(--fs-small)/1.55 var(--ff-body);color:var(--c-accent-ink)}
 .iv-why{margin:7px 0 0 32px;font:400 var(--fs-small)/1.65 var(--ff-body);color:var(--ink-2);max-width:72ch}
+.iv-grounds{margin:6px 0 0 32px;font:400 var(--fs-micro)/1.55 var(--ff-body);color:var(--ink-3);max-width:72ch}
 .iv-src{margin:8px 0 0 32px;font:500 var(--fs-micro)/1.4 var(--ff-body);color:var(--ink-3)}
 .iv-src a{color:var(--ink-3);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
 .iv-src a:hover{color:var(--c-accent-ink)}
@@ -101,7 +102,7 @@
 .iv-feedback.is-ok{border-color:var(--c-ok-line);background:var(--c-ok-soft)}
 .iv-feedback.is-no{border-color:var(--c-danger-line);background:var(--c-danger-soft)}
 .iv-verdict{margin:0;font:650 var(--fs-small)/1.5 var(--ff-head);color:var(--ink)}
-.iv-feedback .iv-why,.iv-feedback .iv-src{margin-left:0}
+.iv-feedback .iv-why,.iv-feedback .iv-grounds,.iv-feedback .iv-src{margin-left:0}
 .iv-feedback .btn{margin-top:var(--sp-3)}
 .iv-result{padding:var(--sp-6) 0;text-align:center}
 .iv-score{margin:0;font:800 var(--fs-display)/1 var(--ff-head);color:var(--c-accent-ink);letter-spacing:var(--ls-head)}
@@ -113,5 +114,5 @@
   .iv-tile img{max-height:38px}
   .iv-tile.is-lg{width:76px;height:64px}
   .iv-tile.is-lg img{max-height:46px}
-  .iv-answer,.iv-why,.iv-src{margin-left:0}
+  .iv-answer,.iv-why,.iv-grounds,.iv-src{margin-left:0}
 }

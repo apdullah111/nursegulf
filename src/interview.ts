@@ -22,6 +22,10 @@ export type Item = {
   /** the model answer, for an item with no options: study mode only */
   answer?: string;
   why?: string;
+  /** Where the source carries part of the answer and the rest is the item's own judgment, this
+   *  says which part is which. Read mode shows it under the reasoning, so a reader is never left
+   *  to assume the document says more than it does. */
+  judgment?: string;
   source?: Source;
 };
 
