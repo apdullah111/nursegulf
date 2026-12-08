@@ -440,10 +440,15 @@
 
     function done(ok, reason, message) {
       if (ok) {
-        readEntitlement().then(refreshMenuItem);
         if (silent) toast(message);
+        /* read the row back before reporting success, so isLifetime() and the
+           granted date are true the moment the caller sees the result */
+        return readEntitlement().then(function () {
+          refreshMenuItem();
+          return { ok: ok, reason: reason, message: message };
+        });
       }
-      return { ok: ok, reason: reason, message: message };
+      return Promise.resolve({ ok: ok, reason: reason, message: message });
     }
 
     if (!v || v === 'NG-') return Promise.resolve(done(false, 'empty', ''));
@@ -460,8 +465,24 @@
     }
     if (!session()) {
       remember(v, true);
-      return Promise.resolve(done(false, 'pending',
-        'Saved. Your Key ID will be applied as soon as you are signed in.'));
+      /* Two states look the same from here: nobody is signed in, or the
+         account exists and is still waiting for its email code. Say the right
+         one, in the site's own words, so a doctor is never told to sign in
+         when they are already in. */
+      var liveSession = null;
+      try {
+        liveSession = c.auth && typeof c.auth.getSession === 'function'
+          ? c.auth.getSession() : null;
+      } catch (e) { liveSession = null; }
+      return Promise.resolve(liveSession).then(function (res) {
+        var live = res && res.data && res.data.session;
+        return done(false, 'pending', live
+          ? 'Saved. Your Key ID will be applied once you have entered the code we sent you.'
+          : 'Saved. Your Key ID will be applied as soon as you are signed in.');
+      }, function () {
+        return done(false, 'pending',
+          'Saved. Your Key ID will be applied as soon as you are signed in.');
+      });
     }
 
     return c.rpc('redeem_code', { p_code: v }).then(function (res) {
@@ -497,7 +518,7 @@
         return {
           ok: true,
           plan: 'lifetime',
-          granted_at: (state.ent && state.ent.granted_at) || new Date().toISOString(),
+          granted_at: (state.ent && state.ent.granted_at) || null,
           reason: r.reason,
           message: r.message
         };

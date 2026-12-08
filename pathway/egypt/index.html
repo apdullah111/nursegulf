@@ -39,6 +39,36 @@
   };
   if (document.readyState === 'complete') idle();
   else window.addEventListener('load', idle, { once: true });
+
+  /* The bundle is not downloaded for a signed-out visitor, so on the first click
+     there is no gate in the page yet and the click would go through ungated -
+     the gate was correct and simply never armed. This interceptor is the small
+     thing that is always there: it holds the first click, fetches the bundle,
+     and replays that click once the real gate is in place. The replay carries
+     __ngReplay so this listener ignores it and the gate sees it normally. */
+  var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
+  var hold = function (e) {
+    if (window.NurseGulfAuth) return;          /* the real gate is armed and owns clicks */
+    if (e.__ngReplay) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast')) return;
+    var hit = t.closest(INTERACTIVE);
+    if (!hit || hit.disabled) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    window.__ngLoadAuth().then(function () {
+      setTimeout(function () {
+        var again = new MouseEvent(e.type === 'submit' ? 'click' : e.type, { bubbles: true, cancelable: true, view: window });
+        again.__ngReplay = true;
+        hit.dispatchEvent(again);
+      }, 0);
+    });
+  };
+  document.addEventListener('click', hold, true);
+  document.addEventListener('submit', hold, true);
+  document.addEventListener('auxclick', hold, true);
 })();
 </script>
 <style id="ng-intro-css">
