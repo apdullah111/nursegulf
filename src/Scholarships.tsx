@@ -304,13 +304,13 @@ export function Scholarships() {
 
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the file'}</span>
-        <span>
+        <span className="sweep-line">
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
           {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 30 days</>}
         </span>
-        <span>
+        <span className="sweep-line">
           {matchedStage.openToStudents} open to students · {matchedStage.needsDegree} need a completed degree ·{' '}
           {matchedStage.noStatedMinimum} the page does not state a minimum
           {matchedStage.stageUnchecked > 0 && <> · {matchedStage.stageUnchecked} not checked</>}
