@@ -257,7 +257,15 @@ header.top{position:sticky;top:0;z-index:30;
 .signin-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:var(--r-1)}
 /* the way in has to exist at phone width: this used to be display:none below 919px, so a
    signed-out visitor on a phone had no account affordance anywhere. The tabs give way first. */
-@media (max-width:919px){ .signin-link{display:inline-flex;align-items:center;margin-left:6px;padding:7px 6px;font-size:12px;min-height:34px} }
+@media (max-width:919px){ .signin-link{display:inline-flex;align-items:center;margin-left:6px;padding:7px 6px;font-size:12px;min-height:44px} }
+/* Phone widths: the two things a visitor actually reaches for are Sign in and More, and both were
+   under the 44px tap guidance (34px measured). The box keeps its look - the type, the padding and
+   the baseline do not move - it just gets a taller hit area, because his audience is on cheap
+   Androids and a thumb is not a mouse. Desktop is untouched: a pointer does not need 44px. */
+@media (max-width:919px){
+  .more-btn,.nav-more,.signin-link{min-height:44px}
+  .more-btn,.nav-more{display:inline-flex;align-items:center;justify-content:center}
+}
 .hero-signin{margin:14px 0 0;font:500 13px 'Inter Variable';color:var(--ink-3)}
 .hero-signin .signin-link{margin-left:2px;padding:2px 2px;font-size:13px;color:var(--teal);border-bottom:1px solid rgba(45,212,191,.35);min-height:24px;display:inline-flex;align-items:center}
 
