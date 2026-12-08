@@ -36,6 +36,9 @@ export type Vitals = {
   rhythm: 'sinus' | 'vf';
   /** depth of sedation, 0 awake and 1 with no respiratory drive of its own */
   sedation: number;
+  /** the last cuff reading, carried on the vitals so a draw function can print it without
+      reaching back into the engine mid-frame */
+  nibp?: { sbp: number; dbp: number; at: number } | null;
 };
 
 export type Pump = {

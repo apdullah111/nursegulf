@@ -132,7 +132,7 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mcg/min': 1,
   'mcg/kg/min': 2,
   mg: 1,
-  'mg/kg': 2,
+  
   'units/min': 2,
   'units/hour': 1,
   'units/kg/hour': 2,
@@ -140,6 +140,7 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mg/hour': 2,
   'mcg/kg/hour': 2,
   'mg/kg/hour': 2,
+  'mg/kg': 2,
 };
 
 /** A sensible default pump step per unit, for a record that does not set its own: 1 mg/hour
@@ -148,6 +149,7 @@ export const UNIT_STEP: Record<DoseUnit, number> = {
   'mcg/min': 0.5,
   'mcg/kg/min': 0.01,
   mg: 0.5,
+  'mg/kg': 0.05,
   'units/min': 0.01,
   'units/hour': 0.5,
   'units/kg/hour': 0.01,

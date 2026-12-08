@@ -7,7 +7,6 @@ import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
 import { gaugeOf, setCannulaGauge } from './gauges';
 import { byId } from './pharmacology';
-import SimLoading from './SimLoading';
 import bayPhoto from './bay-photo-room.webp';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
