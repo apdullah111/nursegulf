@@ -99,13 +99,11 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
             <span className="ph-city">{meta}</span>
           </span>
         </>
-      ) : (
-        <span className="ph-shot ph-shot--text">
-          <span className="ph-nophoto">No photograph</span>
-          <span className="ph-name">{c.name}</span>
-          <span className="ph-city">{meta}</span>
-        </span>
-      )}
+      ) : null}
+      {/* No plate, no "No photograph" line and no fallback: a hospital is published only when its
+          record names its own exterior cover (isPublished), so a card without one cannot reach this
+          component. 0044's printed plate and 0045 were dead the moment that rule landed and are
+          removed rather than left unreachable; the plate markup is in history at 09066bb5. */}
     </button>
   );
 };

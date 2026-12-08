@@ -78,12 +78,6 @@
     repeating-linear-gradient(135deg, rgba(45, 212, 191, .075) 0 1px, transparent 1px 9px),
     linear-gradient(160deg, var(--c-surface-2), var(--c-surface));
 }
-.ph-nophoto {
-  font: 700 10px/1.2 var(--ff-body);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #2dd4bf;
-}
 .ph-shot--text .ph-name {
   font: 750 clamp(19px, 1.1vw + 12px, 26px)/1.14 var(--ff-head);
   letter-spacing: -.02em;
