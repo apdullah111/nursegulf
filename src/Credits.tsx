@@ -54,6 +54,76 @@ export const ENTRIES: Entry[] = [
   },
 ];
 
+/* The hospital photographs and logos on the interview pages are the hospitals' own published
+   images, not stock. No credit line sits on those pages, so the attribution lives here with the
+   rest of it: one entry per hospital, naming the image and where it came from. */
+const HOSPITAL_IMAGES: Entry[] = [
+  {
+    what: 'Hospital photograph and logo',
+    who: 'Aswan Heart Centre — Magdi Yacoub Foundation',
+    licence: 'Published by the hospital',
+    href: 'https://myf-egypt.org/uploads/MainSlider/8newbannerdesktop.jpg',
+    linkText: 'myf-egypt.org',
+    note: 'The photograph and the logo on the Magdi Yacoub interview page are from the foundation\u2019s own site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'Al Nas Hospital',
+    licence: 'Published by the hospital',
+    href: 'https://alnas-hospital.com/storage/1131/01M5CQ3YHAZBFXWKNF1KSXX82H.jpg',
+    linkText: 'alnas-hospital.com',
+    note: 'The photograph and the logo on the Al Nas interview page are from the hospital\u2019s own site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'Saudi German Hospital — Cairo',
+    licence: 'Published by the hospital',
+    href: 'https://sgheg.com/images/about/Cairo-min_result.webp',
+    linkText: 'sgheg.com',
+    note: 'The photograph and the logo on the Saudi German interview page are from the hospital group\u2019s own site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'Dar Al Fouad Hospital',
+    licence: 'Published by the hospital',
+    href: 'https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2024/02/DSC_3077-1-scaled.jpg',
+    linkText: 'daralfouadnasrcity.alameda-hc.com',
+    note: 'The photograph and the logo on the Dar Al Fouad interview page are from the hospital\u2019s own site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'Cleopatra Hospital — Heliopolis',
+    licence: 'Published by the hospital group',
+    href: 'https://cleopatrahospitals.com/media/qcxjlaq4/chg-irp-fy2025.pdf',
+    linkText: 'cleopatrahospitals.com',
+    note: 'The photograph on the Cleopatra interview page is from the group\u2019s published annual report, and the logo from its site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'King Faisal Specialist Hospital & Research Centre',
+    licence: 'Published by the hospital',
+    href: 'https://www.kfshrc.edu.sa/-/media/kfsh-media-team/doubles-robotic-surgeries.jpeg',
+    linkText: 'kfshrc.edu.sa',
+    note: 'The photograph and the logo on the KFSH&RC page are from the hospital\u2019s own site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'King Fahad Medical City',
+    licence: 'Published by the hospital',
+    href: 'https://www.kfmc.med.sa/EN/HomeSlider/12.jpg',
+    linkText: 'kfmc.med.sa',
+    note: 'The photograph and the logo on the King Fahad Medical City page are from the hospital\u2019s own site.',
+  },
+  {
+    what: 'Hospital photograph and logo',
+    who: 'As-Salam International Hospital',
+    licence: 'Published by the hospital',
+    href: 'https://assalammaadi.alameda-hc.com/wp-content/uploads/sites/11/2024/03/760.jpg',
+    linkText: 'assalammaadi.alameda-hc.com',
+    note: 'The photograph and the logo on the As-Salam interview page are from the hospital\u2019s own site.',
+  },
+];
+
 export function Credits() {
   return (
     <>
@@ -73,6 +143,21 @@ export function Credits() {
             <h2 className="credit-who">{e.who}</h2>
             <p className="credit-licence">{e.licence}</p>
             {e.line && <p className="credit-line">{e.line}</p>}
+            {e.note && <p className="credit-note">{e.note}</p>}
+            <a className="credit-link" href={e.href} target="_blank" rel="noopener noreferrer">
+              {e.linkText}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="credit-sec">Hospital images on the interview pages</h2>
+      <ul className="credit-list">
+        {HOSPITAL_IMAGES.map((e) => (
+          <li key={e.who} className="ui-card credit">
+            <p className="credit-what">{e.what}</p>
+            <h3 className="credit-who">{e.who}</h3>
+            <p className="credit-licence">{e.licence}</p>
             {e.note && <p className="credit-note">{e.note}</p>}
             <a className="credit-link" href={e.href} target="_blank" rel="noopener noreferrer">
               {e.linkText}

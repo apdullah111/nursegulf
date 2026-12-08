@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, hostOf } from './interview';
+import { Bank, BankState, Collection, Item, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet } from './interview';
 import './interview.css';
 
 /**
@@ -224,12 +224,6 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
             loading="eager"
             decoding="async"
           />
-          {c.photo_source ? (
-            <figcaption>
-              Photo from{' '}
-              <a href={c.photo_source} target="_blank" rel="noopener noreferrer">{hostOf(c.photo_source)}</a>
-            </figcaption>
-          ) : null}
         </figure>
       ) : null}
 
@@ -248,12 +242,6 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
         <a className="iv-badge" href={c.listed.url} target="_blank" rel="noopener noreferrer">
           {c.listed.label}
         </a>
-      ) : null}
-      {c.logo_source ? (
-        <p className="iv-credit">
-          Logo from{' '}
-          <a href={c.logo_source} target="_blank" rel="noopener noreferrer">{hostOf(c.logo_source)}</a>
-        </p>
       ) : null}
 
       {n ? (

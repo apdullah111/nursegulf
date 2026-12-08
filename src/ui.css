@@ -516,6 +516,12 @@
   display: grid;
   gap: var(--sp-3);
 }
+.credit-sec {
+  margin: var(--sp-6) 0 0;
+  font: 700 var(--fs-sec)/1.2 var(--ff-head);
+  color: var(--c-ink);
+  letter-spacing: var(--ls-head);
+}
 .credit {
   display: grid;
   gap: var(--sp-1);
