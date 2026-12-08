@@ -836,3 +836,10 @@
 .sim-outcome{font-weight:700}
 .sim-outcome.lost{color:#ffc9c9}
 .sim-outcome.stabilised{color:#a7f3d0}
+
+/* the site is the decision; it gets the weight */
+.sim-dest-primary{border-color:rgba(143,242,226,.6); font-weight:600}
+
+.sim-did{margin:6px 0 0; padding-left:18px; font-size:var(--fs-meta); line-height:1.6}
+.sim-did span{opacity:.7; margin-right:6px}
+.sim-missed{margin-top:8px; color:#ffd9c2}

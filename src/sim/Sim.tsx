@@ -397,7 +397,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const destsFor = (it: any): { key: string; label: string }[] => {
     /* a bag is not a drug: the fluid items carry a drugId too, and asking that question first
        offered "Channel A" for a litre of crystalloid, which is not a thing a pump channel takes */
-    if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand' }];
+    if (it.id === 'cannula') return [{ key: 'hand', label: 'Site in the back of the hand' }];
     if (it.kind === 'fluid') return [{ key: 'hook', label: 'Hang it on the hook' }];
     if (it.drugId && byId(it.drugId)?.bolus) return [{ key: 'push', label: 'IV push' }];
     if (it.drugId) return [{ key: 'pumpA', label: 'Channel A' }, { key: 'pumpB', label: 'Channel B' }];
@@ -1044,8 +1044,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                         drawer's viewport is 162, so inline it pushed the destination off the
                         screen at the moment it was needed. It sits in the same row as the
                         destination so that the scroll which reveals one reveals the other. */}
-                    {/* the gauge is chosen before the site, and the choice is not cosmetic:
-                        the bag runs at the rate this cannula allows */}
+                    {/* the site is the decision, so it is first; the gauge is the detail and
+                        comes after it. Two independent testers stalled here when the site sat
+                        fourth, behind two gauges and a colour-code sheet. */}
+                    {destsFor(it).map((d) => (
+                      <button key={d.key} className={'sim-dest' + (d.key === 'hand' ? ' sim-dest-primary' : '')} onClick={() => { dropOn(it.id, d.key, 0, 0); setSel(null); }}>
+                        {d.label}
+                      </button>
+                    ))}
                     {it.id === 'cannula' && ([20, 22] as number[]).map((g) => (
                       <button
                         key={g}
@@ -1057,11 +1063,6 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                     {it.id === 'cannula' && (
                       <button className="sim-dest sim-gc-open" onClick={() => setGcSheet(true)}>Gauge colour code</button>
                     )}
-                    {destsFor(it).map((d) => (
-                      <button key={d.key} className="sim-dest" onClick={() => { dropOn(it.id, d.key, 0, 0); setSel(null); }}>
-                        {d.label}
-                      </button>
-                    ))}
                   </div>
                 )}
 
@@ -1243,8 +1244,32 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   : 'Stabilised at ' + fmtDuration(outcome.at) + ' and handed over: pressure, oxygen and lactate all at target and holding.'}
               </p>
             )}
-            <p className="sim-lead">Run lasted {fmtDuration(snap.t)}.
+            <p className="sim-lead">Run lasted {fmtDuration(outcome ? outcome.at : snap.t)}.
               Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
+            {(() => {
+              const acts = (simRef.current?.log || []).filter((l: any) => l.kind === 'act');
+              const did = new Set(acts.map((l: any) => l.text.split(' ')[0].toLowerCase()));
+              const missing: string[] = [];
+              if (!did.has('cannula')) missing.push('you never sited access');
+              if (!acts.some((l: any) => /bag hung|fluid/i.test(l.text))) missing.push('you never gave fluid');
+              if (!acts.some((l: any) => /channel [ab]/i.test(l.text))) missing.push('you never loaded a drug onto a channel');
+              if (!call.done) missing.push('you never called ' + SUPERVISOR.name);
+              return (
+                <div className="sim-contract">
+                  <b>What you did</b>
+                  {acts.length === 0 ? (
+                    <p>Nothing. No action was recorded in {fmtDuration(outcome ? outcome.at : snap.t)}.</p>
+                  ) : (
+                    <ul className="sim-did">
+                      {acts.map((l: any, i: number) => (
+                        <li key={i}><span>{fmtDuration(l.t)}</span> {l.text}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {missing.length > 0 && <p className="sim-missed">And what you never did: {missing.join('; ')}.</p>}
+                </div>
+              );
+            })()}
             <ol className="sim-debrief">
               {steps.map((s, i) => (
                 <li key={i}><b>{s.step}</b><p>{s.why}</p></li>

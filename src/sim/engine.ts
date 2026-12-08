@@ -509,6 +509,9 @@ export class Sim {
       simulation's choice, not a published monitoring standard, and the guide says so. */
   private mapAlarmOn = false;
   private mapBelowSince = -1;
+  /** the hold guards a re-fire after a clear; it must not silence a patient who is already
+      below target when the case opens */
+  private mapAlarmFired = false;
 
   private checkAlarms() {
     const v = this.v;
@@ -521,7 +524,10 @@ export class Sim {
     const mapFire = g.mapLo - 2;
     if (v.map < mapFire) { if (this.mapBelowSince < 0) this.mapBelowSince = this.t; }
     else this.mapBelowSince = -1;
-    if (!this.mapAlarmOn && this.mapBelowSince >= 0 && this.t - this.mapBelowSince >= 8) this.mapAlarmOn = true;
+    if (!this.mapAlarmOn && this.mapBelowSince >= 0 && (!this.mapAlarmFired || this.t - this.mapBelowSince >= 8)) {
+      this.mapAlarmOn = true;
+      this.mapAlarmFired = true;
+    }
     if (this.mapAlarmOn && v.map >= g.mapLo) this.mapAlarmOn = false;
     if (this.mapAlarmOn) {
       list.push({ id: 'map', text: 'MAP below target', tone: v.map < g.mapLo - 6 ? 'danger' : 'warn', since: this.t });
