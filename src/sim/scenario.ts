@@ -97,10 +97,16 @@ export const SEPTIC: Scenario = {
        pressure eventually stops being able to carry the organs. These are the case's own
        numbers, not a cue, and the engine's existing arrest rule (MAP under 25 for 20 s) is
        what ends it. */
-    { id: 'fail1', at: 90, text: 'The pressure is falling again, and this time it does not come back.', apply: (s) => { s.svr = 6.6; s.leak = 0.012; } },
-    { id: 'fail2', at: 160, text: 'Cool and mottled to the knees. The circulation is losing.', apply: (s) => { s.contractility = 0.75; s.svr = 5.8; } },
-    { id: 'fail3', at: 230, text: 'The trace is narrowing. This is the end of the compensation.', apply: (s) => { s.svr = 4.6; s.leak = 0.02; } },
-    { id: 'fail4', at: 290, text: 'The pressure no longer holds between beats.', apply: (s) => { s.contractility = 0.62; s.svr = 4.0; } },
+    /* These four used to set the tone outright, which made the collapse a script: a correctly
+       resuscitated patient still got svr 4.0 at 290 s, because the timeline wrote it. Tone is
+       the decline process's to move (deterioration.ts): it falls while the patient is
+       under-resuscitated and recovers once the weight-based target is in, so what the nurse
+       does decides it. These events now carry only the pathology that fluid cannot undo - the
+       leak, the failing myocardium, the lung. */
+    { id: 'fail1', at: 90, text: 'The pressure is falling again, and this time it does not come back.', apply: (s) => { s.leak = 0.012; } },
+    { id: 'fail2', at: 160, text: 'Cool and mottled to the knees. The circulation is losing.', apply: (s) => { s.contractility = 0.75; } },
+    { id: 'fail3', at: 230, text: 'The trace is narrowing. This is the end of the compensation.', apply: (s) => { s.leak = 0.02; } },
+    { id: 'fail4', at: 290, text: 'The pressure no longer holds between beats.', apply: (s) => { s.contractility = 0.62; } },
   ],
   guide: [
     { step: 'Look at the whole picture, not one number', why: 'Pressure, oxygen, lactate and urine together say whether tissue is being perfused. A normal pressure with a rising lactate is not a rescued patient.' },

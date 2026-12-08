@@ -326,7 +326,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             /* the other way to be lost: an organised rhythm and no circulation to go with it */
             outcomeRef.current = { kind: 'lost', at: s.circulatoryDeathAt, why: 'circulation' };
             setOutcome(outcomeRef.current); setDebrief(true);
-          } else if (s.v.rhythm !== 'vf' && s.v.map >= tg.map && s.v.spo2 >= tg.spo2 && s.v.lactate < 2.4) {
+          /* Judged on the numbers the monitor shows, not the raw ones behind them. The oximeter
+             carries noise and a 20 s lag, so its raw value sits either side of 92 while the
+             screen reads 92 - measured at a steady 91.8 to 92.5 with a quarter of the samples
+             under the target. A student who holds 92 on the screen could never hold the ending
+             for ninety seconds, and the thing deciding the outcome was the noise, not the
+             patient. Rounded to what is displayed, the target means what it says. */
+          } else if (s.v.rhythm !== 'vf' && Math.round(s.v.map) >= tg.map && Math.round(s.v.spo2) >= tg.spo2
+                     && Number(s.st.lactate.toFixed(1)) <= 2.4) {
             stableForRef.current += dt;
             if (stableForRef.current >= 90) {
               outcomeRef.current = { kind: 'stabilised', at: s.t };
