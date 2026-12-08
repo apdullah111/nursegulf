@@ -11,6 +11,9 @@ name: forms recheck
 #     sweeps;
 #   * a run that changed nothing and is not stale commits nothing, so the history has no chatter;
 #   * if the build fails, the step fails and nothing is committed;
+#   * the page's CSS exists twice, as BASE_CSS in forms/build.py and inlined in the index.html that is
+#     served, and the second is checked against the first before anything is committed, so a stylesheet
+#     edit that never reached the served page cannot be committed as if it had;
 #   * the commit message names what changed, taken from forms/log.jsonl, and says plainly when the
 #     commit is only a re-date.
 
@@ -56,6 +59,12 @@ jobs:
 
       - name: re-check the publishers and rebuild the page
         run: python3 forms/build.py all
+
+      # build.py rewrites index.html from BASE_CSS, so this reads back what the build just wrote.
+      # It fails when the served copy of the stylesheet is not the one in the source: the page is
+      # then styled by a block no one is editing, which no other check on this page would notice.
+      - name: the served page carries the stylesheet the build holds
+        run: python3 forms/ci.py twocopy
 
       - name: did anything a reader would notice change
         id: diff
