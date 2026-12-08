@@ -86,7 +86,7 @@ Top level is an OBJECT, and has been since the first published file (commit 0d64
                    "file":"countries/SA.json", "file_gz_kb":2,
                    "desc_parts":["desc/SA-1.json"], "desc_chunk":250, "desc_gz_kb":9 }, ... ] }
 ```
-Every code in the coverage appears. A country with nothing open still appears, with `count: 0` and no `file` key (it also has a `countries/<CC>.json` with an empty `jobs` array, so a client that fetches by code gets an empty list rather than a 404). `desc_parts` is absent when the country has no description text.
+Every code in the coverage appears. A country with nothing open still appears, with `count: 0` and its own `file`, whose `countries/<CC>.json` carries an empty `jobs` array rather than a 404: a client reads one shape for all nineteen and never has to infer a filename from a code. `desc_parts` is absent when the country has no description text.
 
 ### 3. `jobs/countries/<CC>.json` - one country's list
 ```

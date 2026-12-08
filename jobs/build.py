@@ -1465,7 +1465,9 @@ def emit(rows,probe=False):
         # one of them is a bug.
         wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'jobs':c['jobs']})
         if not c['count']:
-            man['countries'].append({'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':0})
+            # The file key goes on the zero entries too (owner, 2026-12-08): the client
+            # reads one shape instead of inferring a filename from a code.
+            man['countries'].append({'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':0,'file':cf})
             empty_files.add(cf)
             if prev_counts.get(c['code'],0)>0:
                 print(f'country_zero {c["code"]} {prev_counts[c["code"]]} -> 0',file=sys.stderr)
