@@ -109,11 +109,3 @@
 
 /* opaque on purpose: a blurred translucent header still shows text shapes where backdrop-filter is unsupported */
 header.top { background: #080e0f; }
-
-/* A phone reads a question, not the decoration. The twinkle field and the heart's sparks are
-   reduced to a handful at phone widths and keep their full count on a desktop, where the design is
-   actually seen and the main thread is not the bottleneck. display:none stops the animation. */
-@media (max-width: 640px) {
-  .hs-ring i { display: none; }
-  .heart-sparks i { display: none; }
-}
