@@ -1267,6 +1267,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                     </ul>
                   )}
                   {missing.length > 0 && <p className="sim-missed">And what you never did: {missing.join('; ')}.</p>}
+                  {outcome?.kind === 'lost' && acts.some((l: any) => /noradrenaline|adrenaline|vasopressin/i.test(l.text))
+                    && declineRef.current && (simRef.current?.fluidMl || 0) < declineRef.current.targetMl * 0.9 && (
+                    <p className="sim-missed">
+                      You supported the pressure without filling the circulation: a vasopressor ran while
+                      {' '}{Math.round(simRef.current?.fluidMl || 0)} mL of the {declineRef.current.targetMl} mL this
+                      patient's weight calls for had gone in. A vasopressor holds the number for a few minutes and
+                      then loses, because there is nothing in the tank to squeeze.
+                    </p>
+                  )}
                 </div>
               );
             })()}

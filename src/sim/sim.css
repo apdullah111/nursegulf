@@ -843,3 +843,7 @@
 .sim-did{margin:6px 0 0; padding-left:18px; font-size:var(--fs-meta); line-height:1.6}
 .sim-did span{opacity:.7; margin-right:6px}
 .sim-missed{margin-top:8px; color:#ffd9c2}
+
+/* Leave the bay is sticky; without a ground of its own it reads as an overlay on whatever
+   scrolls under it */
+.sim-leave{background:rgba(10,20,26,.94); backdrop-filter:blur(6px)}
