@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+const B = 'https://apdullah111.github.io/nursegulf';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const pg = await b.newPage();
+await pg.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+await pg.evaluateOnNewDocument(() => localStorage.setItem('ng.store.v2', JSON.stringify({ track: 'gulf', answers: {}, mocks: [], mistakes: {} })));
+const errs = []; pg.on('pageerror', e => errs.push(e.message));
+await pg.goto(B + '/mock/?cb=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 40000 });
+await new Promise(r => setTimeout(r, 4000));
+const t = await pg.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+console.log('has Quick mock: ' + /quick mock/i.test(t));
+console.log('has Half mock: ' + /half mock/i.test(t));
+console.log('has Full simulation: ' + /full simulation/i.test(t));
+console.log('has Case study set: ' + /case study set/i.test(t));
+console.log('excerpt: ' + t.slice(0, 420));
+console.log('errors: ' + (errs.join(' | ') || 'none'));
+await pg.screenshot({ path: '/downloads/gulf-mock-after-blueprint.png', fullPage: false });
+await b.close();

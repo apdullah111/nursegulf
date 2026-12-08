@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer-core';
+const B='https://apdullah111.github.io/nursegulf';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
+const ctx=await b.createBrowserContext(); const p=await ctx.newPage();
+await p.setViewport({width:1280,height:900});
+await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+await p.evaluateOnNewDocument(()=>{
+  window.__s=[]; const t0=Date.now();
+  const tick=()=>{ const st=document.querySelector('.ngi-stage');
+    window.__s.push({ms:Date.now()-t0, gone:!st, op:st?getComputedStyle(st).opacity:null, stagePE:st?getComputedStyle(st).pointerEvents:null, wrapPE:st&&st.parentElement?getComputedStyle(st.parentElement).pointerEvents:null});
+    if(window.__s.length<80) setTimeout(tick,150);
+  };
+  setTimeout(tick,100);
+});
+await p.goto(B+'/?cb=il2'+Math.random(),{waitUntil:'domcontentloaded',timeout:25000});
+await new Promise(r=>setTimeout(r,9000));
+const s=await p.evaluate(()=>window.__s);
+const fade=s.find(x=>x.op&&parseFloat(x.op)<0.999&&parseFloat(x.op)>0);
+const firstNone=s.find(x=>x.stagePE==='none');
+const goneFirst=s.find(x=>x.gone);
+console.log(JSON.stringify({n:s.length, firstFade:fade, firstPointerNone:firstNone, firstGone:goneFirst, sample:s.slice(0,3)},null,0));
+await b.close();

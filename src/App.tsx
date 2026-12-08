@@ -17,6 +17,7 @@ const Review = React.lazy(() => import('./Review').then((m) => ({ default: m.Rev
 const Jobs = React.lazy(() => import('./Jobs').then((m) => ({ default: m.Jobs })));
 const Cv = React.lazy(() => import('./Cv').then((m) => ({ default: m.Cv })));
 const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
+const Books = React.lazy(() => import('./Books').then((m) => ({ default: m.Books })));
 const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
 import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
 import { probeSection } from './courses';
@@ -246,6 +247,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
       { key: 'cv', label: 'CV check', desc: 'What your CV already proves, and what to add, read against the feed', Icon: IconFileCheck },
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
+      { key: 'books', label: 'Books', desc: 'Complete nursing textbooks, free to download, with the licence on every card', Icon: IconBook },
       ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free courses, certificates, conferences and events', Icon: IconBook }] : []),
     ],
   },
@@ -793,6 +795,8 @@ export function App() {
         return <Cv />;
       case 'scholarships':
         return <Scholarships />;
+      case 'books':
+        return <Books />;
       case 'courses':
       case 'events':
       case 'diplomas':
@@ -833,7 +837,7 @@ export function App() {
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
-              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['books', 'Books'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
@@ -941,7 +945,7 @@ function pathFor(name: string, arg?: string) {
    like the site working. */
 const ROUTE_NAMES = new Set([
   'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
-  'jobs', 'cv', 'scholarships', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam',
+  'jobs', 'cv', 'scholarships', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam',
 ]);
 
 function parsePath(): Route {

@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const B='https://apdullah111.github.io/nursegulf';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+const errs=[]; pg.on('pageerror',e=>errs.push(e.message));
+await pg.goto(B+'/courses/?cb='+Date.now(),{waitUntil:'domcontentloaded',timeout:40000});
+await new Promise(r=>setTimeout(r,4500));
+const t=await pg.evaluate(()=>document.body.innerText.replace(/\s+/g,' '));
+console.log('subline present: '+/Free nursing courses, in every country the file covers/.test(t));
+console.log('old subline present: '+/Free certified nursing courses/.test(t));
+console.log('provider sentence: '+/The certificate comes from the provider/.test(t));
+console.log('row count in page: '+(t.match(/(\d+)\s+(?:courses|results)/i)||[])[0]);
+console.log('unverified row wording: '+/Certificate terms not stated/.test(t));
+console.log('excerpt: '+t.slice(0,300));
+console.log('errors: '+(errs.join(' | ')||'none'));
+await pg.screenshot({path:'/downloads/courses-120.png'});
+await b.close();

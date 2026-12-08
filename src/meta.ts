@@ -62,6 +62,10 @@ const PATHS: Record<string, Meta> = {
  *  prerender.tsx) plus the two state routes that only exist in a live session. A path not in here
  *  and not a section route returns null, and the build refuses to write it. */
 const APP: Record<string, Meta> = {
+  books: {
+    title: 'Nursing textbooks, free to download · NurseGulf',
+    desc: 'Complete nursing textbooks with the licence stated on every card, free to download and open to anyone.',
+  },
   practice: {
     title: 'Practice questions with a rationale for every option · NurseGulf',
     desc: 'Practise in sets of ten across the SCFHS and NCLEX-RN content areas, with an explanation for every option and your misses kept in one place.',

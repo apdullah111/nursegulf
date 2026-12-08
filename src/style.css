@@ -669,7 +669,12 @@ main.wrap,.ui-head{min-width:0}
 .fund-badge.partial{background:rgba(245,183,97,.14);color:#f7c98a;border:1px solid rgba(245,183,97,.45)}
 .fund-badge.none{background:transparent;color:var(--ink-3);border:1px dashed var(--line-strong)}
 .sch-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.sec-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-3);background:var(--surface);border:1px solid var(--line);margin:16px 0 0}
+.sec-tabs{display:flex;max-width:100%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:4px;padding:4px;border-radius:var(--r-3);background:var(--surface);border:1px solid var(--line);margin:16px 0 0}
+.sec-tabs::-webkit-scrollbar{display:none}
+/* inline-flex made the strip shrink-wrap its chips, so its min-content was the sum of them and it
+   dictated the column width at 320. As a scroll container every chip stays reachable and the strip
+   can no longer be wider than its parent. */
+.sec-tabs button{flex:none;scroll-snap-align:start}
 .sec-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border-radius:var(--r-2);border:0;background:none;color:var(--ink-2);font:600 var(--fs-small) 'Inter Variable';cursor:pointer;transition:background .18s,color .18s}
 .sec-tabs button:hover{color:var(--ink)}
 .sec-tabs button.on{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}

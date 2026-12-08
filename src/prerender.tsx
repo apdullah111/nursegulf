@@ -177,7 +177,7 @@ export const APP_PATHS: string[] = [
      with a page of its own: a path that exists only as a client-side route gets the host's 404 on a
      direct GET, which is what a shared link and a crawler see. */
   'practice/all',
-  'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim',
+  'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim', 'books',
   ...SECTIONS.map((s) => `practice/${s.id}`),
   ...SECTIONS.map((s) => `learn/${s.id}`),
 ];

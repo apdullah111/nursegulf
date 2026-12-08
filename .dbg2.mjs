@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
+const pg=await b.newPage();
+await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:2});
+await pg.goto('https://apdullah111.github.io/nursegulf/practice/?cb='+Date.now(),{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,2000));
+console.log((await pg.evaluate(()=>document.body.innerText)).slice(0,500).replace(/\n/g,' | '));
+console.log('opts', await pg.evaluate(()=>document.querySelectorAll('[role=radio],button').length));
+const ids=await pg.evaluate(()=>{const raw=localStorage.getItem('ng.store.v2');return raw?raw.slice(0,300):'empty';});
+console.log('store', ids);
+await b.close();

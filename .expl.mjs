@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pg = await b.newPage();
+await pg.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+await pg.evaluateOnNewDocument(() => { localStorage.setItem('ng.store.v2', JSON.stringify({ track: 'gulf', answers: {}, mocks: [], mistakes: {} })); });
+await pg.goto('https://apdullah111.github.io/nursegulf/practice/adult/?cb=' + Date.now(), { waitUntil: 'networkidle2', timeout: 60000 });
+await sleep(3000);
+const before = await pg.evaluate(() => [...document.querySelectorAll('button')].map((x) => x.textContent.trim().slice(0, 28)).filter(Boolean).slice(0, 12));
+console.log('buttons: ' + JSON.stringify(before));
+const clicked = await pg.evaluate(() => { const btns = [...document.querySelectorAll('button')].filter((x) => /^\d\./.test(x.textContent.trim())); if (btns[0]) { btns[0].click(); return btns[0].textContent.trim().slice(0, 30); } return null; });
+await sleep(2500);
+const after = await pg.evaluate(() => { const t = document.body.innerText; const i = t.search(/Why this is right|Why|Because|Rationale|reason/i); return { clickedLen: t.length, excerpt: i >= 0 ? t.slice(Math.max(0,i-60), i + 320).replace(/\n+/g, ' | ') : t.slice(-400).replace(/\n+/g, ' | ') }; });
+console.log('click=' + JSON.stringify(clicked));
+console.log('after=' + JSON.stringify(after).slice(0, 600));
+await pg.screenshot({ path: '/downloads/live-review-explanation-360.png' });
+await b.close();

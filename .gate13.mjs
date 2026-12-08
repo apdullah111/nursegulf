@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pg = await b.newPage();
+await pg.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+await pg.goto('https://apdullah111.github.io/nursegulf/sim/?cb=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 40000 });
+await pg.waitForSelector('.sim-give', { timeout: 20000 });
+console.log('entry: ' + await pg.evaluate(() => [...document.querySelectorAll('script[src*="index-"]')].map((s) => s.src.split('/').pop()).join(',')));
+const begin = await pg.evaluateHandle(() => [...document.querySelectorAll('button')].find((x) => /^Begin$/i.test(x.textContent.trim())));
+await begin.asElement().click();
+await sleep(4000);
+const chips = await pg.evaluate(() => [...document.querySelectorAll('.sim-alarm')].map((e) => ({ t: e.textContent.trim().slice(0, 20), cls: e.className, color: getComputedStyle(e).color })));
+const map = await pg.evaluate(() => document.body.textContent.match(/(\d+)\s*MAP/)?.[1] || (document.querySelector('[class*="mon"]')?.textContent.match(/(\d+)MAP/) || [])[1] || '');
+console.log('GATE1 chips: ' + JSON.stringify(chips));
+console.log('GATE1 MAP: ' + map);
+await pg.screenshot({ path: '/downloads/sim55-gate1-map.png' });
+const open = await pg.evaluateHandle(() => [...document.querySelectorAll('button, [role=button]')].find((x) => /cupboard/i.test(x.textContent)));
+if (open && open.asElement()) { await open.asElement().click(); await sleep(1200); }
+const dest = await pg.evaluate(() => [...document.querySelectorAll('[class*="dest"], [class*="site"], [class*="route"]')].map((e) => ({ cls: String(e.className).slice(0, 34), t: e.textContent.trim().slice(0, 40), w: Math.round(e.getBoundingClientRect().width) })).slice(0, 10));
+console.log('GATE3 dest: ' + JSON.stringify(dest));
+await pg.screenshot({ path: '/downloads/sim55-gate3-cannula.png' });
+await b.close();

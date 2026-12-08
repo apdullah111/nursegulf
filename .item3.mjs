@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';
+const B = 'https://apdullah111.github.io/nursegulf';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pg = await b.newPage();
+await pg.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+await pg.evaluateOnNewDocument(() => localStorage.setItem('ng.store.v2', JSON.stringify({ track: 'nclex', answers: {}, mocks: [], mistakes: {} })));
+await pg.goto(B + '/practice/?item=nclex-0001&cb=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 40000 });
+await sleep(4000);
+const vis = await pg.evaluate(() => {
+  const root = document.getElementById('root');
+  return { rootText: (root ? root.innerText : '').replace(/\s+/g, ' ').slice(0, 200), h1: document.querySelector('h1')?.textContent.trim() || '', hasOpts: document.querySelectorAll('label.iv-opt').length };
+});
+console.log('VISIBLE ' + JSON.stringify(vis));
+await pg.screenshot({ path: '/downloads/live-item-deeplink.png' });
+const pg2 = await b.newPage();
+await pg2.setViewport({ width: 390, height: 844, isMobile: true });
+await pg2.goto(B + '/scholarships/?cb=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 40000 });
+await sleep(3500);
+console.log('SCHOLAR ' + JSON.stringify(await pg2.evaluate(() => (document.getElementById('root')?.innerText || '').replace(/\s+/g, ' ').match(/\d+ entries[^|]{0,120}/)?.[0] || 'no count line')));
+await b.close();
