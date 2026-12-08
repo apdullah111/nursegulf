@@ -528,8 +528,57 @@ def orc1(): return orc(ORC_TENANTS[0][0])
 def orc2(): return orc(ORC_TENANTS[1][0])
 def orc3(): return orc(ORC_TENANTS[2][0])
 
+
+# ---------------- American Mission Hospital (Bahrain) ----------------
+# Server-rendered careers page: vacancies are plain <li><p> titles, one page, apply by email.
+AMH_URL='https://www.amh.org.bh/careers'
+AMH_REQ='Minimum of 5 years experience; worked for reputable organizations; all candidates must be locally available; selected candidates will only be contacted. Submit CV to hr@amh.org.bh.'
+def amh():
+    s=get(AMH_URL)
+    if 'hr@amh.org.bh' not in s: raise RuntimeError('AMH careers page no longer shows the application route')
+    items=[html.unescape(re.sub(r'\s+',' ',t)).strip() for t in re.findall(r'<li[^>]*>\s*<p[^>]*>([^<]{3,120})</p>',s)]
+    out=[]
+    for t in items:
+        if not NURSE.search(t): continue
+        out.append(dict(title=t,employer='American Mission Hospital',city="A'ali / Manama",country='BH',
+            url=AMH_URL,posted=None,deadline=None,source='AMH',sector='hospital',
+            description=f"{t} at King Hamad American Mission Hospital, A'ali and Manama. {AMH_REQ}",min_years=5))
+    return out
+
+
+# ---------------- LAU Medical Center - Rizk Hospital (Lebanon) ----------------
+# Server-rendered listing: date, title, More link, per-posting Apply link with its own id.
+LAU_URL='https://www.laumcrh.com/careers/current-job-listings'
+def laumc():
+    s=get(LAU_URL)
+    blocks=s.split('listingItemLI')[1:]
+    out=[]; desc_cache={}
+    for b in blocks:
+        dt=re.search(r'date-display-single">([^<]+)<',b)
+        t=re.search(r'titleCareers"><a href="([^"]+)"[^>]*>([^<]+)<',b)
+        ap=re.search(r'apply\?id=(\d+)',b)
+        if not t or not ap: continue
+        title=html.unescape(t.group(2)).strip()
+        if not NURSE.search(title): continue
+        posted=None
+        if dt:
+            try:
+                d0=datetime.datetime.strptime(dt.group(1).strip(),'%A, %B %d, %Y').date()
+                posted=d0.isoformat()
+            except Exception: posted=None
+        path=t.group(1)
+        if path not in desc_cache:
+            try:
+                desc_cache[path]=_orc_text(re.sub(r'(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>',' ',get('https://www.laumcrh.com'+path)))[:4000]
+            except Exception: desc_cache[path]=''
+        out.append(dict(title=title,employer='LAU Medical Center - Rizk Hospital',city='Beirut',country='LB',
+            url=f'https://www.laumcrh.com/careers/apply?id={ap.group(1)}',posted=posted,deadline=None,
+            source='LAU MC',sector='hospital',description=desc_cache.get(path) or None))
+        time.sleep(0.2)
+    return out
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
- ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
+ ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('LB','Lebanon','لبنان'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا')]
 CODES={c[0] for c in COUNTRIES}
@@ -722,15 +771,18 @@ def emit(rows,probe=False):
             if h0 not in ORC_VERIFIED: continue
         dl=r.get('deadline')
         if dl and dl<today: continue
-        k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
+        k1=(r['url'],re.sub(r'[^a-z0-9]+',' ',r['title'].lower()).strip()); k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
         if k1 in seen or k2 in seen: continue
         seen.add(k1); seen.add(k2); ded.append(r)
     countries=[]
     for code,name,ar in COUNTRIES:
         js=[r for r in ded if r['country']==code]
         js.sort(key=lambda r:r['posted'] or '',reverse=True)
+        from collections import Counter as _C
+        _uc=_C(r['url'] for r in js)
         for r in js:
-            r['id']=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{hashlib.md5(r['url'].encode('utf8')).hexdigest()[:10]}"
+            _b=f"{code.lower()}-{re.sub(r'[^a-z0-9]+','-',r['source'].lower())[:12].strip('-')}-{hashlib.md5(r['url'].encode('utf8')).hexdigest()[:10]}"
+            r['id']=_b if _uc[r['url']]==1 else _b+'-'+hashlib.md5(r['title'].lower().strip().encode('utf8')).hexdigest()[:6]
         for r in js:
             r['level']=level_of(r.get('title'))
         try:
@@ -860,7 +912,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','laumc','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -877,11 +929,12 @@ def load_caches():
         for r in part:
             u=r.get('url')
             if not u: continue
-            if u not in seen:
-                seen[u]=r; order.append(u)
-            elif _richness(r)>_richness(seen[u]):
-                seen[u]=r
-    return [seen[u] for u in order]
+            k=(u,re.sub(r'[^a-z0-9]+',' ',str(r.get('title','')).lower()).strip())
+            if k not in seen:
+                seen[k]=r; order.append(k)
+            elif _richness(r)>_richness(seen[k]):
+                seen[k]=r
+    return [seen[k] for k in order]
 
 def run_stage(name):
     t0=time.time()
