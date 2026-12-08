@@ -193,7 +193,8 @@ TAIBA HOSPITAL - SHIPPING: Teamtailor site at https://careers.taibahospital.com/
 Jordan is **not a documented zero**. Nothing in this file says Jordan has no nursing vacancies. What we know is that on 2026-12-08 we could not read any Jordanian board from our network. Two kinds of entry are recorded separately below, and a row only ever comes from a page actually fetched.
 
 ### Documented zero (a board answered, and had nothing nursing on it)
-- None yet. No Jordanian board has been read end to end, so there is no documented zero for Jordan to report.
+- **Specialty Hospital (Amman)** - https://www.specialty-hospital.com/ar/careers answers (web_fetch, 2026-12-08). The page is titled "وظائف" (jobs) and carries an "apply now" form only: no vacancy titles, no postings, nothing nursing or otherwise to read. So the board publishes no listings at all; this is not a statement that the hospital has no vacancies.
+- No Jordanian board that actually lists postings has been read end to end yet, so there is no documented zero of the kind "answered, listed jobs, none nursing" for Jordan.
 
 ### Unreachable from here (not empty)
 - **akhtaboot.com** - Jordan's main job board. Route tried: plain fetch of the site and of /robots.txt, then the cloud browser, 2026-12-08. Every URL redirects to maintenance.akhtaboot.com, the vendor's maintenance page. Unreachable from here.
@@ -201,6 +202,9 @@ Jordan is **not a documented zero**. Nothing in this file says Jordan has no nur
 - **Istishari Hospital** - istisharihospital.com/careers answers and publishes a "current job openings" link, but the link is http://188.247.88.50/volt/public/frmAvailablePositionsList.aspx, an ASP.NET app on a bare IP. Route tried: plain fetch, 2026-12-08. Result: connection timeout from our network. Unreachable from here.
 - **Jordan Hospital** - www.jordan-hospital.com/careers. Route tried: plain fetch returned 401; then the cloud browser, 2026-12-08. Result: the URL serves the hospital homepage (SPA fallback) and no careers, jobs or vacancies link exists anywhere in the site's navigation. No public vacancy board was found on the site, so there was nothing to read. That is not evidence of zero vacancies.
 - **albashirhospital.com, rch.jo** - do not resolve in DNS from our network, 2026-12-08. Unreachable from here.
+- **khalidihospital.com, alessrahospital.com** - fetch fails with a crawler error at the homepage and at /careers (2026-12-08); nothing readable came back, so we cannot say what they list.
+- **amc.jo (Arab Medical Center)** - /careers fetch times out (2026-12-08). Unreachable from here.
+- **specialty-hospital.com** - /careers and /jobs return 404; the real path is /ar/careers, recorded above.
 
 ### Routes still open for Jordan
 - akhtaboot.com when its maintenance ends (it is the route most Jordanian private hospitals use, so it also reopens KHCC and others).
