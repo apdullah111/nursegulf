@@ -1,0 +1,44 @@
+/**
+ * How much text a served page carries inside #root, for the guards that refuse to publish a thin page.
+ *
+ * Why this is its own module: the two guards in scripts/prerender.mjs that ask this question used to
+ * answer it two different ways, and one of them had quietly stopped being a test of anything.
+ *
+ *   * The empty-#root guard (over BLOCK_ROUTES) stripped the inline scripts and the tags, and asked
+ *     whether anything was left. That was true when a page with no block served an empty #root. Then
+ *     the founder footer went into #root on every app route, so #root is never empty: the guard could
+ *     not fire, its "serve an empty #root" message could not print, and a route whose block silently
+ *     came back '' shipped with a footer and nothing else while the guard reported nothing.
+ *   * The thin-content guard (over APP_ROUTES_WITH_CONTENT) stripped the scripts and the footer as
+ *     well, which is the right question: what does this page say that a crawler would read as the
+ *     page's own content?
+ *
+ * One function, the second question, both guards. The footer is stripped because it is the same
+ * sentence on every page and it is not content; the inline scripts are stripped because the shell
+ * carries a JSON summary before </body> and a naive read picks it up as text.
+ */
+
+/** 149 is the shortest block that is genuinely a page's own content: /credits/ at 149 characters.
+ *  It was lowered from 206 to 149 on that page, because a floor set above a real page fails a
+ *  deploy over prose rather than over a defect.
+ *
+ *  What this measures and what it does not: length is a proxy for "this page has content of its own",
+ *  not the thing itself, and a proxy calibrated to today's shortest page is a proxy fitted to the
+ *  answer. A page that arrives with 149 characters of filler will pass. When that happens the honest
+ *  response is to look at the page, not to raise the floor again. */
+export const MIN_CONTENT_TEXT = 149;
+
+/** The text inside #root with the inline scripts, the footer and the tags removed. '' when the page
+ *  serves nothing of its own, which is what both guards are asking about. */
+export function rootOwnText(html) {
+  const s = String(html || '');
+  const at = s.indexOf('<div id="root">');
+  if (at < 0) return '';
+  const after = s.slice(at + '<div id="root">'.length).split('</body>')[0];
+  return after
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}

@@ -51,3 +51,10 @@ jobs:
       # red run people learn to ignore.
       - name: every link the served site carries has a page
         run: node scripts/check-links.mjs --live --crawl-only
+      # The two guards that decide whether a page is thin, and whether every served page is in the
+      # sitemap or excluded with a reason, both run only inside a build. These prove they can fail,
+      # on a synthetic tree, in milliseconds - so neither can rot into a check that always passes.
+      - name: prove the coverage and content guards can fail
+        run: |
+          node scripts/coverage-test.mjs
+          node scripts/page-text-test.mjs

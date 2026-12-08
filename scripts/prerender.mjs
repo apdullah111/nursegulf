@@ -14,6 +14,7 @@ import { appBlock, BLOCK_ROUTES } from './app-blocks.mjs';
 import { sectionBlock } from './section-blocks.mjs';
 import { pageBlock } from './page-blocks.mjs';
 import { inlineSummaryTag } from './bank-inline.mjs';
+import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
 import { notFoundDocument } from './not-found.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
@@ -276,15 +277,16 @@ fs.writeFileSync(path.join(DIST, '404.html'), notFoundDocument(shellWithTags));
 
 /* A route that is in the sitemap and produced an empty #root is the defect this whole step exists to
    prevent: a crawler gets nothing and the sitemap told it the page was worth visiting. Fail loudly. */
+/* rootOwnText strips the footer as well as the inline scripts, which is the difference between a
+   guard and a decoration: every app route carries the founder footer inside #root, so the old
+   question - "is there anything in #root at all" - was always yes and this loop could not fire. It
+   now fires on a route whose block came back '' from every source, which is a page that serves a
+   footer and nothing else. scripts/page-text-test.mjs holds the shape that made the old one useless. */
 const empty = [];
 for (const id of BLOCK_ROUTES) {
   const file = path.join(DIST, id, 'index.html');
   const served = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  /* Text inside #root, with the inline scripts removed: the shell carries a JSON summary script
-     before </body>, and a naive first-</div> match either stops too early or reads that script. */
-  const after = served.slice(served.indexOf('<div id="root">') + '<div id="root">'.length).split('</body>')[0];
-  const root = after.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!root) empty.push(id);
+  if (!rootOwnText(served)) empty.push(id);
 }
 if (empty.length) {
   console.error('prerender: FAILED - these routes are in the sitemap but serve an empty #root: ' + empty.join(', '));
@@ -296,26 +298,14 @@ if (empty.length) {
    the shell is never empty any more, which means "non-empty" stopped being a test of anything. For
    the routes listed for their rendered content, count the page's own text with the footer and the
    inline scripts removed, and refuse to publish a sitemap entry for a page that does not have it. */
-/* 149 is the length of the shortest block that is genuinely a page's own content: /credits/ at 149
-   characters. It was lowered from 206 to 149 on that page, because a floor set above a real page
-   fails a deploy over prose rather than over a defect.
-
-   What this measures and what it does not: length is a proxy for "this page has content of its own",
-   not the thing itself, and a proxy calibrated to today's shortest page is a proxy fitted to the
-   answer. A page that arrives with 149 characters of filler will pass. When that happens the honest
-   response is to look at the page, not to raise the floor again. */
-const MIN_CONTENT_TEXT = 149;
+/* The floor and the reading are in scripts/page-text.mjs, with the reasoning that belongs to them:
+   149 is /credits/ measured, a proxy fitted to today's shortest page, and the honest response to a
+   thin page that passes is to look at the page rather than raise the floor. */
 const thin = [];
 for (const r of APP_ROUTES_WITH_CONTENT) {
   const file = path.join(DIST, r.path, 'index.html');
   const served = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  const after = served.slice(served.indexOf('<div id="root">') + '<div id="root">'.length).split('</body>')[0];
-  const own = after
-    .replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<footer[\s\S]*?<\/footer>/g, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const own = rootOwnText(served);
   if (own.length < MIN_CONTENT_TEXT) thin.push(r.id + ' (' + own.length + ' chars of its own text)');
 }
 if (thin.length) {
