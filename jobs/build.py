@@ -1457,14 +1457,19 @@ def emit(rows,probe=False):
     except Exception:
         prev_counts={}
     man={'generated_at':now,'total':sum(c['count'] for c in countries),'countries':[]}
+    empty_files=set()
     for c in countries:
+        cf=f"countries/{c['code']}.json"
+        # Every code in the coverage gets a file, empty jobs array and all (owner,
+        # 2026-12-08): a 404 and an empty country look identical to a client, and only
+        # one of them is a bug.
+        wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'jobs':c['jobs']})
         if not c['count']:
             man['countries'].append({'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':0})
+            empty_files.add(cf)
             if prev_counts.get(c['code'],0)>0:
                 print(f'country_zero {c["code"]} {prev_counts[c["code"]]} -> 0',file=sys.stderr)
             continue
-        cf=f"countries/{c['code']}.json"
-        wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'jobs':c['jobs']})
         e={'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'file':cf}
         if c['code'] in desc_out:
             dd=desc_out[c['code']]; ids=[r['id'] for r in c['jobs'] if r['id'] in dd]
@@ -1478,7 +1483,7 @@ def emit(rows,probe=False):
         e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
         man['countries'].append(e)
     # a country that dropped to zero must not keep serving its old file
-    written={e['file'] for e in man['countries'] if e.get('file')}|{p for e in man['countries'] for p in e.get('desc_parts',[])}
+    written={e['file'] for e in man['countries'] if e.get('file')}|empty_files|{p for e in man['countries'] for p in e.get('desc_parts',[])}
     for sub in ('countries','desc'):
         for fn in os.listdir(os.path.join(base,sub)):
             rel=f'{sub}/{fn}'
