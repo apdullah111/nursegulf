@@ -42,18 +42,7 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
 
-## Link health (2026-12-08): linkhealth/check.py owns it now
-The `liveness` stage runs `linkhealth/check.py` over the jobs feed, and `emit` drops the rows
-it has removed (linkhealth/removed.json). Two consecutive dead readings remove a row; a 403,
-a 429, a WAF 404, a timeout that the host root shares, or a checker error never does. The
-checker also reads the page, so a requisition that redirects to the careers homepage or whose
-page says the position is filled is caught, which a status code cannot see. The other three
-feeds (courses, events, scholarships) run the same checker; see linkhealth/README.md.
-
-The old rotating `probe` stage still records statuses into live_cache.json but no longer drops
-anything on its own: a single 404 is not a verdict.
-
-## Link liveness in the daily run (superseded by the section above, kept for history)
+## Link liveness in the daily run
 build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
 
 ## Staged daily run (no single step near the command cap)
@@ -71,7 +60,7 @@ If the job dies at any point, index.json still holds the last complete feed: emi
 
 ## Feed payload (2026-12-08, split for phone load)
 - `jobs/index.json` is the list payload only: 2.74 MB raw, 357 KB gzipped, 5,431 rows. Fields per job: id, title, employer, city, country, url, posted, source, sector, level, salary, plus optional summary (plain text, 180 chars max), deadline, min_years, skills (4 max), employment_type. It no longer carries `description`.
-- `jobs/manifest.json` (under 1 KB gzipped): generated_at, total, and per country code, name, name_ar, count, file, file_gz_kb, desc_parts, desc_chunk, desc_gz_kb.
+- `jobs/manifest.json` (under 1 KB gzipped): generated_at, total, and per country code, name, count, file, file_gz_kb, desc_parts, desc_chunk, desc_gz_kb.
 - `jobs/countries/<CC>.json`: one country's jobs, same job objects. Gzipped: SA 2 KB, GB 46 KB, US 90 KB, SG 214 KB, IT 4 KB, rest 1 KB or less.
 - `jobs/desc/<CC>-<n>.json`: full description text keyed by job id, 250 entries per part in list order, so part = floor(position / 250) + 1. Largest part 264 KB gzipped (GB), SG parts 74 KB. Fetch one part only when a card is opened.
 - Rule: full description text never goes back into index.json. Summaries are trimmed from the same text at emit time.
@@ -84,7 +73,7 @@ Everything is published under `jobs/` in the repo. Shapes below are the contract
 Top level is an OBJECT, and has been since the first published file (commit 0d645b6, 2026-12-06T22:16Z):
 ```
 { "generated_at": "2026-12-08T03:23:43+00:00",
-  "countries": [ { "code":"SA", "name":"Saudi Arabia", "name_ar":"السعودية", "count":27, "jobs":[ <job>, ... ] }, ... ] }
+  "countries": [ { "code":"SA", "name":"Saudi Arabia", "count":27, "jobs":[ <job>, ... ] }, ... ] }
 ```
 - `countries` always has all 18 entries in this fixed order: SA, AE, QA, KW, OM, JO, BH, GB, IE, CA, AU, US, DE, CH, SG, EG, IN, IT. A country with no jobs is `count: 0, jobs: []`.
 - Jobs inside a country are sorted by `posted` descending.
@@ -93,15 +82,17 @@ Top level is an OBJECT, and has been since the first published file (commit 0d64
 ### 2. `jobs/manifest.json` - 501 bytes, for the country picker
 ```
 { "generated_at": "...", "total": 5431,
-  "countries": [ { "code":"SA", "name":"...", "name_ar":"...", "count":27,
+  "countries": [ { "code":"SA", "name":"...", "count":27,
                    "file":"countries/SA.json", "file_gz_kb":2,
                    "desc_parts":["desc/SA-1.json"], "desc_chunk":250, "desc_gz_kb":9 }, ... ] }
 ```
 Every code in the coverage appears. A country with nothing open still appears, with `count: 0` and its own `file`, whose `countries/<CC>.json` carries an empty `jobs` array rather than a 404: a client reads one shape for all nineteen and never has to infer a filename from a code. `desc_parts` is absent when the country has no description text.
 
+Every country entry and every country file carries `name` only. There is no `name_ar`: the site is English throughout (owner, 2026-12-08), and the client appends the Arabic name beside the English one whenever the field is present, so the field is gone rather than emptied.
+
 ### 3. `jobs/countries/<CC>.json` - one country's list
 ```
-{ "generated_at": "...", "code":"SA", "name":"...", "name_ar":"...", "count":27, "jobs":[ <job>, ... ] }
+{ "generated_at": "...", "code":"SA", "name":"...", "count":27, "jobs":[ <job>, ... ] }
 ```
 Same job objects and same order as that country inside index.json. Every one of the nineteen codes has a file, including the four with nothing open, whose files carry an empty `jobs` array: a 404 and an empty country look identical to a client, and only one of them is a bug. The nineteen files together are 740 B larger raw than index.json (the per-file wrapper, plus gzip compressing nineteen responses worse than one), with no row duplicated.
 
@@ -214,3 +205,15 @@ half stays in the jobs agent's `~/.ssh/` and is never copied, printed or regener
 the public half is lost, recover it with `ssh-keygen -y -f <private key>` rather than
 making a new pair. A key that is present but lacks write access fails the same way as a
 missing one, so after any re-add, test with `git ls-remote` before trusting a push.
+
+### When a source returns rows and we keep none
+
+Print it. `source_scope <stage> <CC> fetched=N kept=0 in_scope=yes|no` for every country a stage saw and shipped nothing for, and `source_empty <stage>` when a stage keeps nothing at all. A scope filter is a policy decision and a missing-description check is a data assumption; either one can turn 154 live vacancies into a country count of zero that reads like a quiet market. Aster India on 2026-12-08 is the worked example.
+
+### The link-health handover (2026-12-08)
+
+The old liveness stage dropped a row on one GET-confirmed 404 and kept its own dead list in `liveness.json`. The checker in `linkhealth/` replaced it and keeps its own state, so the first build after the merge brought 68 rows back: 67 Michigan Medicine postings and one New Mowasat, all of them rows the old rule had removed. They were not resurrected by accident in the data; the new path simply had no verdict for them.
+
+Handled the way any record is handled, not by an exception: the 68 were seeded with one strike from that day's reading, then the checker re-read them as a `--only-strikes` pass. All 68 read dead again on the second reading and came off through the normal two-strike path. One other record carrying a strike read unknown and stayed. Nothing leaves the feed on a single reading, and nothing was carried over from the old list as if it were a verdict.
+
+`linkhealth/state.json` in this directory is the state the next pass starts from. If it is ever lost, the next pass re-reads everything from scratch and a row can take two fresh readings before it comes off; no row is removed on one.

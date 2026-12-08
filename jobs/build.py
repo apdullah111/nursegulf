@@ -824,6 +824,200 @@ def asterin():
     return list(out.values())
 
 
+# ---------------- Germany: employer routes (opened 2026-12-08) ----------------
+# Three independent German routes with three different shapes, kept separate on purpose: a
+# German hospital publishes dates, contract type and language requirements its own way, so
+# each adapter reads its own source's published data rather than a Gulf pattern bent to fit.
+# The federal board is closed to us (Bundesagentur Jobsuche API 403), Helios answers 403,
+# Asklepios is a JavaScript shell and MHH's SuccessFactors list is not in its HTML, so Germany
+# is employer-sourced: Charite and Vivantes in Berlin, Uniklinik Koeln on the onlyfy ATS.
+# Language requirement comes from the advert's own wording and ships inside the description;
+# it is never inferred from the country.
+DE_UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) NurseGulf/1.0 (+https://apdullah111.github.io/nursegulf/)'}
+DE_NURSE=re.compile(r'(pflegefach|krankenpfleg|pflegefachperson|pflegekraft|pflegefachassistenz|gesundheits- und krankenpfleg|pflegeexperte|pflegedienst)',re.I)
+# An apprenticeship, an internship or a voluntary year is a training place, not a vacancy
+# a qualified nurse can apply for, so those stay out of the feed.
+DE_NOT_JOB=re.compile(r'(ausbildung|praktik|bundesfreiwillig)',re.I)
+DE_LANG=re.compile(r'[^.\n]{0,90}(?:Deutschkenntnis\w*|Deutsch|Sprachniveau|Sprachkenntnis\w*|\bB2\b|\bC1\b)[^.\n]{0,90}',re.I)
+
+def _de_get(u):
+    return urllib.request.urlopen(urllib.request.Request(u,headers=DE_UA),timeout=25).read().decode('utf-8','replace')
+
+def _de_ld(s):
+    out=[]
+    for b in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',s,re.S):
+        try: d=json.loads(b)
+        except Exception: continue
+        for it in (d if isinstance(d,list) else [d]):
+            if isinstance(it,dict) and it.get('@type')=='JobPosting': out.append(it)
+    return out
+
+def _de_text(s):
+    s=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+    t=re.sub(r'<[^>]+>','\n',s)
+    lines=[re.sub(r'\s+',' ',html.unescape(x)).strip() for x in t.split('\n')]
+    return '\n'.join(x for x in lines if x)
+
+def _de_place(j):
+    loc=j.get('jobLocation') or {}
+    if isinstance(loc,list): loc=loc[0] if loc else {}
+    addr=(loc or {}).get('address') or {}
+    return (addr.get('addressLocality') or '').strip()
+
+DE_BODY_MARK=('Ihre Aufgaben','Das erwartet Sie','Ihr Profil','Wir bieten','Ihre Aufgabe',
+               'Stellenbeschreibung','Aufgaben und Verantwortung','Das sind Ihre Aufgaben')
+def _de_body(text,title):
+    """The advert's own text, not the site chrome. German hospital pages put the posting after a
+    content marker or under the title; everything before it is navigation, which is why a naive
+    slice returned menu items instead of the job."""
+    for mk in DE_BODY_MARK:
+        i=text.find(mk)
+        if i>0: return text[i:i+4000]
+    i=text.rfind(title)
+    if i>=0: return text[i:i+4000]
+    return text[:4000]
+
+def _de_row(source,employer,title,city,url,posted,deadline,text,employment=None):
+    text=re.sub(r'[ \t]+',' ',text or '').strip()
+    return dict(title=title,employer=employer,city=city,country='DE',url=url,posted=posted,
+                deadline=deadline,source=source,sector='hospital',employment_type=employment,
+                description=text[:4000])
+
+def charite_de():
+    """Charite, Berlin: a Pflege filter that paginates on a query parameter, and a JobPosting
+    block on every detail page that carries title, posting date, apply-by date and Berlin."""
+    ids={}
+    for page in range(1,9):
+        u='https://karriere.charite.de/stellenangebote?tx_kesearch_pi1%5Bfilter_9%5D=Pflege-__Funktionsdienst'
+        if page>1: u+=f'&tx_kesearch_pi1%5Bpage%5D={page}'
+        s=_de_get(u); new=0
+        for href,jid in re.findall(r'<a[^>]*href="(/stellenangebote/detail/(\d+))"',s):
+            if jid in ids: continue
+            ids[jid]='https://karriere.charite.de'+href; new+=1
+        if not new: break
+        time.sleep(0.4)
+    out=[]
+    for jid,url in ids.items():
+        try: s=_de_get(url)
+        except Exception: continue
+        js=_de_ld(s)
+        if not js: continue
+        j=js[0]; title=strip(html.unescape(j.get('title') or ''))
+        if not DE_NURSE.search(title) or DE_NOT_JOB.search(title): continue
+        desc=re.sub(r'<[^>]+>',' ',j.get('description') or '')
+        posted=(j.get('datePosted') or '')[:10] or None
+        end=(j.get('validThrough') or '')[:10] or None
+        out.append(_de_row('Charite Berlin','Charite - Universitaetsmedizin Berlin',title,_de_place(j) or 'Berlin',
+            url,posted,end,html.unescape(desc),j.get('employmentType')))
+        time.sleep(0.35)
+    print('charite_de rows',len(out),file=sys.stderr)
+    return out
+
+def vivantes_de(pages=None):
+    """Vivantes, Berlin: the public listing paginates (/jobs/page/N/), and the site's own
+    filter is a POST form, so selection is on the advert's title, which is what a nurse reads.
+    Three requests at a time to this one host, about two a second, which is the limit we keep."""
+    import concurrent.futures as cf
+    def page_items(page):
+        u=f'https://karriere.vivantes.de/jobs/page/{page}/' if page>1 else 'https://karriere.vivantes.de/jobs/'
+        try: s=_de_get(u)
+        except Exception: return []
+        return [(h,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))).strip())
+                for h,t in re.findall(r'<a class="teaser-headerlink"[^>]*href="(/stellenangebote/detail/[^"]+)"[^>]*>(.*?)</a>',s,re.S)]
+    pages={}
+    with cf.ThreadPoolExecutor(max_workers=3) as ex:
+        for items in ex.map(page_items, list(pages) if pages else range(1,46)):
+            for h,t in items: pages.setdefault(h,t)
+    part=os.path.join(CACHE,'de_vivantes_partial.json')
+    done={}
+    if os.path.exists(part):
+        try: done={r['url']:r for r in json.load(open(part))}
+        except Exception: done={}
+    out=list(done.values())
+    def work(item):
+        href,title=item
+        url='https://karriere.vivantes.de'+href
+        try: s=_de_get(url)
+        except Exception: return None
+        js=_de_ld(s); j=js[0] if js else {}
+        posted=(j.get('datePosted') or '')[:10] or None
+        end=(j.get('validThrough') or '')[:10] or None
+        text=_de_text(s)
+        a=text.find('TYPO3SEARCH'); 
+        body=_de_body(text,title)
+        return _de_row('Vivantes Berlin','Vivantes - Netzwerk fuer Gesundheit',strip(title),
+                       _de_place(j) or 'Berlin',url,posted,end,body,j.get('employmentType'))
+    todo=[(h,t) for h,t in pages.items() if DE_NURSE.search(t) and not DE_NOT_JOB.search(t)
+          and ('https://karriere.vivantes.de'+h) not in done]
+    with cf.ThreadPoolExecutor(max_workers=3) as ex:
+        for r in ex.map(work,todo):
+            if r: out.append(r)
+    json.dump(out,open(part,'w'))
+    print('vivantes_de rows',len(out),file=sys.stderr)
+    return out
+
+def onlyfy_de():
+    """Uniklinik Koeln, Cologne, on the onlyfy ATS: paginated listing, one page per advert,
+    no JobPosting block, so the page's own text is the record."""
+    import concurrent.futures as cf
+    def page_items(page):
+        u='https://jobs-uk-koeln.onlyfy.jobs/en'+(f'?page={page}' if page>1 else '')
+        try: s=_de_get(u)
+        except Exception: return []
+        return [(h,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))).split('|')[0].strip())
+                for h,t in re.findall(r'href="(/en/job/[^"]+)"[^>]*>(.*?)</a>',s,re.S)]
+    pages={}
+    with cf.ThreadPoolExecutor(max_workers=3) as ex:
+        for items in ex.map(page_items, range(1,20)):
+            for h,t in items: pages.setdefault(h,t)
+    part=os.path.join(CACHE,'de_onlyfy_partial.json')
+    done={}
+    if os.path.exists(part):
+        try: done={r['url']:r for r in json.load(open(part))}
+        except Exception: done={}
+    out=list(done.values())
+    def work(item):
+        href,title=item
+        url='https://jobs-uk-koeln.onlyfy.jobs'+href
+        try: s=_de_get(url)
+        except Exception: return None
+        text=_de_text(s)
+        body=_de_body(text,title)
+        return _de_row('Uniklinik Koeln','Universitaetsklinikum Koeln',strip(title),'Koeln',
+                       url,None,None,body)
+    todo=[(h,t) for h,t in pages.items() if DE_NURSE.search(t) and not DE_NOT_JOB.search(t)
+          and ('https://jobs-uk-koeln.onlyfy.jobs'+h) not in done]
+    with cf.ThreadPoolExecutor(max_workers=3) as ex:
+        for r in ex.map(work,todo):
+            if r: out.append(r)
+    json.dump(out,open(part,'w'))
+    print('onlyfy_de rows',len(out),file=sys.stderr)
+    return out
+
+def germany():
+    """Three routes, deduped on each advert's own identity (Charite Kennziffer in the URL,
+    Vivantes slug, onlyfy job id), never on the title."""
+    out=[]; seen=set()
+    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de)):
+        p=os.path.join(CACHE,'de_'+name+'.json')
+        part=None
+        if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<21600:
+            try: part=json.load(open(p)); print(f'germany source {name} from cache rows {len(part)}',file=sys.stderr)
+            except Exception: part=None
+        if part is None:
+            try: part=fn()
+            except Exception as e:
+                print(f'germany source {name} failed: {type(e).__name__}: {e}',file=sys.stderr)
+                continue
+            json.dump(part,open(p,'w'))
+        for r in part:
+            if r['url'] in seen: continue
+            if DE_NOT_JOB.search(r['title']): continue   # training places are not vacancies
+            seen.add(r['url']); out.append(r)
+    print('germany rows',len(out),'from',len({r['source'] for r in out}),'sources',file=sys.stderr)
+    return out
+
+
 # ---------------- American Mission Hospital (Bahrain) ----------------
 # Server-rendered careers page: vacancies are plain <li><p> titles, one page, apply by email.
 AMH_URL='https://www.amh.org.bh/careers'
@@ -1557,7 +1751,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
