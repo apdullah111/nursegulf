@@ -1,0 +1,123 @@
+name: scholarships refresh
+
+# The scholarships page shows a deadline only if that deadline is written on the page the entry
+# cites. This job is what keeps that true: every day it re-reads each entry's cited page and
+# answers one question per entry - is the sentence the entry quotes still there, and is the date
+# still in it. It never invents a date, never advances one by a year, and never looks for a new
+# one; it only confirms or withdraws what is already on the card.
+#
+# Rules it keeps:
+#   * it stages scholarships/index.json and nothing else, whatever else looks dirty in the tree;
+#   * a site that refuses an automated request (403/406/429) is not evidence the deadline moved:
+#     that entry keeps its state and its old "Page checked" date;
+#   * a sweep that reaches almost nothing commits nothing and fails, so a bad network day cannot
+#     look like a fresh feed;
+#   * it also writes the same file to the source branch, because the build copies public/ over
+#     the served tree. Without that step a rebuild would put the old feed back, which is exactly
+#     how the served file and the build drifted apart on 7-8 December.
+
+on:
+  schedule:
+    # 02:00 UTC. Egypt is UTC+2 in winter and UTC+3 under summer time, so this lands at 04:00
+    # local in winter and 05:00 in summer: the feed is always fresh before 5 a.m. Cairo.
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scholarships-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: re-check every entry against the page it cites
+        run: python3 scholarships/refresh.py | tee /tmp/sweep.txt
+
+      - name: refuse a sweep that reached almost nothing
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          s = json.load(open('scholarships/index.json'))['sweep']
+          print(s)
+          read = s['verified'] + s['no_date']
+          if read < 12:
+              sys.exit('%d of %d entries could be read on this sweep; nothing committed.' % (read, s['entries']))
+          EOF
+
+      - name: commit main when a reader would see a difference
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "nursegulf scholarships bot"
+          git config user.email "scholarships-bot@users.noreply.github.com"
+          git add scholarships/index.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No entry changed state; nothing committed."
+            exit 0
+          fi
+          python3 - > /tmp/msg.txt <<'EOF'
+          import json
+          s = json.load(open('scholarships/index.json'))['sweep']
+          print('scholarships: daily re-check, %d verified, %d with no date, %d blocked, %d unreachable'
+                % (s['verified'], s['no_date'], s['blocked'], s['unreachable']))
+          print('')
+          print('Sweep at %s. Only entries whose state or check date moved are in this diff.' % s['at'])
+          EOF
+          cat /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Attempt $attempt did not push; retrying."
+            sleep $((attempt * 10))
+          done
+          echo "Could not push after three attempts." >&2
+          exit 1
+
+      - name: keep the build's copy in step
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin source:refs/remotes/origin/source
+          rm -rf /tmp/source && git worktree add --detach /tmp/source origin/source
+          cp scholarships/index.json /tmp/source/public/scholarships/index.json
+          cd /tmp/source
+          git config user.name "nursegulf scholarships bot"
+          git config user.email "scholarships-bot@users.noreply.github.com"
+          git add public/scholarships/index.json
+          if git diff --cached --quiet; then
+            echo "The source branch already carries this feed."
+            exit 0
+          fi
+          git commit -m "scholarships: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+          git push origin HEAD:source
+
+      - name: does the served file carry this sweep yet
+        run: |
+          want=$(python3 -c "import json;print(json.load(open('scholarships/index.json'))['sweep']['at'])")
+          echo "committed sweep: $want"
+          for i in $(seq 1 10); do
+            got=$(curl -fsS "https://apdullah111.github.io/nursegulf/scholarships/index.json?cb=$RANDOM" | python3 -c "import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))" || true)
+            echo "served sweep:    ${got:-<none>}"
+            [ "$got" = "$want" ] && { echo "The served feed carries this sweep."; exit 0; }
+            sleep 30
+          done
+          echo "::warning::The served feed does not carry this sweep yet. Pages can lag; check the live JSON before believing the deploy."

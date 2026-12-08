@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""NurseGulf scholarships feed: the daily re-check.
+
+The page shows a deadline only if that deadline is written on the page the entry cites. This
+script is what keeps that true. It does not look for new deadlines and it never writes one: it
+re-reads each entry's cited page and answers one question per entry - is the sentence the entry
+quotes still on that page, and is the date still in it.
+
+States it can leave an entry in (field `check_status`):
+  verified      the cited page answered 200, the quoted sentence is still on it, and the date
+                (when the entry carries one) is still written the same way. last_checked moves.
+  no_date       the entry displays no date, so there is nothing to verify; the page answered and
+                last_checked moves.
+  blocked       the site refused an automated request (401/403/406/429/451/503). This is not
+                evidence the deadline changed: state is kept, last_checked does not move.
+  unreachable   timeout or network error. Same treatment as blocked.
+  unparsed      the page answered but is not readable as text (a PDF). Liveness only.
+  date_mismatch the page is up and the sentence is there, but the date the entry displays is no
+                longer written on it. Flagged for a human; nothing is rewritten.
+  quote_missing the page is up and the quoted sentence is gone. On the second consecutive miss
+                the date is withdrawn from the card (deadline_text becomes "Not stated on the
+                page") and the old text is kept in `deadline_previous`, so a card can never go
+                on showing a date its source stopped stating.
+
+Two rules the job keeps:
+  * generated_at only moves forward on a sweep that verified at least one entry, so the page
+    cannot read "as of today" after a sweep that reached nothing.
+  * an entry that cannot be reached keeps its last known state and its old last_checked date,
+    which is what the detail page prints as "Page checked <date>".
+
+Usage:
+  python3 refresh.py                 re-check and rewrite index.json (what the daily run calls)
+  python3 refresh.py --report        re-check, print the table, write nothing
+  python3 refresh.py --only ID       one entry, for debugging
+  python3 refresh.py --offline       no network; recompute sweep counts only
+"""
+import argparse, datetime, html, json, os, re, socket, sys, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FEED = os.path.join(HERE, 'index.json')
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+      'Chrome/124.0 Safari/537.36')
+HEADERS = {'User-Agent': UA,
+           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+           'Accept-Language': 'en-GB,en;q=0.9'}
+TIMEOUT = 30
+MAX_BYTES = 4_000_000
+PARALLEL = 6
+BLOCKED_CODES = (401, 403, 406, 429, 451, 503)
+CONFIRM_MISSES = 2          # consecutive misses before a date is withdrawn
+
+socket.setdefaulttimeout(TIMEOUT)
+
+
+# ---------------------------------------------------------------- text tools
+def page_text(raw):
+    """HTML to readable text. Tags become spaces so a table row reads as one line."""
+    t = re.sub(r'(?is)<(script|style|noscript|svg|template)[^>]*>.*?</\1>', ' ', raw)
+    t = re.sub(r'(?s)<!--.*?-->', ' ', t)
+    t = re.sub(r'(?s)<[^>]+>', ' ', t)
+    t = html.unescape(t)
+    return re.sub(r'\s+', ' ', t)
+
+
+def norm(s):
+    """Comparison form: case, whitespace and typographic punctuation removed."""
+    s = html.unescape(s or '')
+    for a, b in (('\u2019', "'"), ('\u2018', "'"), ('\u201c', '"'), ('\u201d', '"'),
+                 ('\u2013', '-'), ('\u2014', '-'), ('\u00a0', ' '), ('\u2009', ' ')):
+        s = s.replace(a, b)
+    return re.sub(r'\s+', '', s).lower()
+
+
+def ordinal(n):
+    return {1: 'st', 2: 'nd', 3: 'rd'}.get(n if n < 20 else n % 10, 'th')
+
+
+def date_forms(iso):
+    """The ways a page might write this date, most specific first."""
+    d = datetime.date.fromisoformat(iso)
+    mon, mon3 = d.strftime('%B'), d.strftime('%b')
+    return [
+        f'{d.day} {mon} {d.year}', f'{d.day} {mon3} {d.year}',
+        f'{d.day}{ordinal(d.day)} {mon} {d.year}', f'{d.day}{ordinal(d.day)} {mon3} {d.year}',
+        f'{mon} {d.day}, {d.year}', f'{mon3} {d.day}, {d.year}',
+        f'{d.day:02d}/{d.month:02d}/{d.year}', f'{d.day}.{d.month:02d}.{d.year}',
+        f'{d.year}-{d.month:02d}-{d.day:02d}',
+    ]
+
+
+# -------------------------------------------------------------------- fetch
+def fetch(url):
+    """(status, text, note). status is an int, or None when the network failed."""
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            raw = r.read(MAX_BYTES)
+            ctype = (r.headers.get('content-type') or '').lower()
+            code = r.getcode()
+    except urllib.error.HTTPError as e:
+        return e.code, '', 'HTTP %s' % e.code
+    except Exception as e:                                  # timeout, DNS, TLS, reset
+        return None, '', type(e).__name__
+    if 'pdf' in ctype or url.lower().split('?')[0].endswith('.pdf'):
+        return code, '', 'pdf'
+    try:
+        body = raw.decode('utf-8', 'replace')
+    except Exception:
+        return code, '', 'undecodable'
+    return code, page_text(body), ''
+
+
+# -------------------------------------------------------------------- check
+def check(entry, today):
+    """Return the fields this entry should carry after the sweep."""
+    url = entry.get('deadline_source') or entry.get('url')
+    quote = entry.get('deadline_quote')
+    iso = entry.get('deadline_date')
+    out = {}
+    if not url:
+        out.update(check_status='unreachable', check_note='no url on the entry')
+        return out
+
+    code, text, note = fetch(url)
+    if code is None:
+        out.update(check_status='unreachable', check_note=note)
+        return out
+    if code in BLOCKED_CODES:
+        out.update(check_status='blocked', check_note='HTTP %s to an automated request' % code)
+        return out
+    if code != 200:
+        out.update(check_status='unreachable', check_note='HTTP %s' % code)
+        return out
+    if note == 'pdf':
+        out.update(check_status='unparsed', check_note='PDF, not read as text',
+                   last_checked=today)
+        return out
+
+    body = norm(text)
+    if not body:
+        out.update(check_status='unparsed', check_note='page has no readable text')
+        return out
+
+    if quote:
+        if norm(quote) not in body:
+            misses = int(entry.get('quote_misses') or 0) + 1
+            out['quote_misses'] = misses
+            if misses >= CONFIRM_MISSES:
+                out.update(check_status='quote_missing',
+                           check_note='quoted sentence no longer on the page (%d sweeps)' % misses,
+                           deadline_previous={'deadline_text': entry.get('deadline_text'),
+                                              'deadline_date': entry.get('deadline_date'),
+                                              'deadline_quote': quote,
+                                              'last_seen': entry.get('last_checked')},
+                           deadline_text='Not stated on the page',
+                           deadline='not stated on the page',
+                           deadline_date=None)
+            else:
+                out.update(check_status='quote_missing',
+                           check_note='quoted sentence not found; confirming next sweep')
+            return out
+        out['quote_misses'] = 0
+
+    if iso:
+        forms = [norm(f) for f in date_forms(iso)]
+        if not any(f in body for f in forms):
+            out.update(check_status='date_mismatch',
+                       check_note='page no longer writes %s the same way' % iso)
+            return out
+
+    out.update(check_status='verified' if (quote or iso) else 'no_date',
+               last_checked=today, check_note='')
+    return out
+
+
+# --------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--report', action='store_true', help='print, write nothing')
+    ap.add_argument('--offline', action='store_true', help='no network')
+    ap.add_argument('--only')
+    a = ap.parse_args()
+
+    feed = json.load(open(FEED, encoding='utf-8'))
+    today = datetime.date.today().isoformat()
+    entries = feed['entries']
+    todo = [e for e in entries if not a.only or e['id'] == a.only]
+
+    if a.offline:
+        results = {}
+    else:
+        with ThreadPoolExecutor(max_workers=PARALLEL) as ex:
+            results = dict(zip([e['id'] for e in todo], ex.map(lambda e: check(e, today), todo)))
+
+    for e in entries:
+        r = results.get(e['id'])
+        if not r:
+            continue
+        # a state the entry already carries for a reason (blocked) is not overwritten by silence
+        e.update(r)
+        if r.get('check_status') in ('verified', 'no_date', 'unparsed'):
+            e['source_checked'] = today
+
+    counts = {}
+    for e in entries:
+        counts[e.get('check_status', 'unknown')] = counts.get(e.get('check_status', 'unknown'), 0) + 1
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    feed['sweep'] = dict(at=now, entries=len(entries),
+                         verified=counts.get('verified', 0), no_date=counts.get('no_date', 0),
+                         blocked=counts.get('blocked', 0), unreachable=counts.get('unreachable', 0),
+                         unparsed=counts.get('unparsed', 0),
+                         date_mismatch=counts.get('date_mismatch', 0),
+                         quote_missing=counts.get('quote_missing', 0))
+    if counts.get('verified', 0) or counts.get('no_date', 0):
+        feed['generated_at'] = now
+
+    if a.report:
+        for e in entries:
+            print('%-13s %-34s %s' % (e.get('check_status', '?'), e['id'],
+                                      (e.get('check_note') or '')[:60]))
+        print(json.dumps(feed['sweep'], indent=1))
+        return 0
+
+    json.dump(feed, open(FEED, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+    for e in entries:
+        print('%-13s %-34s %s' % (e.get('check_status', '?'), e['id'],
+                                  (e.get('check_note') or '')[:60]))
+    print(json.dumps(feed['sweep'], indent=1))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

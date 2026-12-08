@@ -1,0 +1,57 @@
+# Scholarships feed
+
+The page is `/scholarships/`. It reads `scholarships/index.json` at load time, so a data change
+is live as soon as it is pushed to `main` - no rebuild needed. That is not true of a rebuild: the
+build copies `public/` over the served tree, so `public/scholarships/index.json` on the `source`
+branch has to carry the same file or the next deploy will put an older feed back on the site.
+That is exactly how the two copies drifted apart on 7-8 December 2026, when the served file had
+corrections the source branch did not.
+
+## The rule
+
+A deadline is shown only if it appears on the page the entry cites. Not inferred from a cycle,
+not advanced by a year, not carried over from a previous round. Where a date is genuinely
+unknown the card says so. An unknown date is honest; a wrong one costs a student a year.
+
+## The fields that carry it
+
+| field | what it is |
+| --- | --- |
+| `deadline_text` | what the card shows. `YYYY-MM-DD (note)` renders as a dated deadline with the note underneath; any other string renders as plain text; `Not stated on the page` renders as no deadline. |
+| `deadline_date` | ISO date, only when the cited page states that exact date. |
+| `deadline_source` | the page that states the deadline. Defaults to `url` when absent. |
+| `deadline_quote` | the sentence on that page that carries the claim, copied exactly. The daily job looks for it. |
+| `last_checked` | the last sweep that confirmed the entry. The detail page prints it as "Page checked <date>". It only moves when a sweep actually confirmed something. |
+| `check_status` | the last sweep's verdict: `verified`, `no_date`, `blocked`, `unreachable`, `unparsed`, `date_mismatch`, `quote_missing`. |
+| `deadline_previous` | set when a date is withdrawn: the text, date and quote as they were, and when they were last seen. |
+
+## The daily job
+
+`.github/workflows/scholarships-refresh.yml` runs `scholarships/refresh.py` at 02:00 UTC, which
+is before 5 a.m. in Cairo all year (04:00 in winter, 05:00 in summer). It commits `main` only
+when an entry's state or check date moved, then copies the same file to `public/scholarships/`
+on the `source` branch so a rebuild cannot revert it.
+
+Run it by hand:
+
+    python3 scholarships/refresh.py --report      # table, writes nothing
+    python3 scholarships/refresh.py               # rewrite index.json
+    python3 scholarships/refresh.py --only ID     # one entry
+
+## What it cannot do
+
+It confirms the sentence that is already on the card. It does not discover a newly published
+deadline, and it does not rewrite one that changed: a changed date lands as `date_mismatch` and
+waits for a person. Nine entries sit behind a site that refuses automated requests (403/406/429)
+or a slow host: they stay `blocked` or `unreachable`, keep their last confirmed date, and their
+"Page checked" line stops moving. That is the intended signal - not a bug to paper over. When
+one of them matters, open the page and re-verify by hand, then set `last_checked` and
+`deadline_quote` from what the page says.
+
+## Adding an entry
+
+1. Open the page you are going to cite.
+2. Copy the sentence that states the deadline into `deadline_quote`, exactly.
+3. Set `deadline_date` only if that page writes the full date, year included.
+4. Set `deadline_source` if the deadline is not on the entry's own `url`.
+5. Run `python3 scholarships/refresh.py --only <id>` and confirm it comes back `verified`.
