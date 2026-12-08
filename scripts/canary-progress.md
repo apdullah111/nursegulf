@@ -63,17 +63,25 @@ await api.client.from('progress').upsert({ user_id: uid, data: { track: 'gulf', 
 Then read the row back and confirm the marker is gone. If it is not, say so: a
 canary that leaves its marker behind is worse than no canary.
 
-A client cannot delete the row: `progress` has a select and an upsert policy but
-no delete policy, so an attempt returns "permission denied for table progress".
-Resetting the row to an empty store is the cleanup that is available without
-widening the table's permissions. What is left behind is an empty store on a
-test account that no count includes. If a real delete is wanted, it needs a
-`for delete using (auth.uid() = user_id)` policy, which is a decision about the
-table, not about the canary.
+A client can delete the row: `0003_own_row_deletes.sql` adds a
+`for delete using (auth.uid() = user_id)` policy, and a delete as the canary
+removed the row on 2026-12-08. This paragraph used to say the opposite, from the
+state of the table before 0003. Resetting the row to an empty store is still the
+gentler cleanup, because it leaves the account as it was rather than as a
+first-time user.
 
 ## What it does not cover
 
 It proves the write path from the browser to the row. It does not prove the
 merge back down to a second device, which is the other half of the same feature
-and is covered by the harness test `t3.mjs`. It also does not run in the build;
-it needs a signed-in browser, so it runs here, once a day, not on every commit.
+and is covered by nothing in this repository. This paragraph used to name a
+harness test `t3.mjs`, which exists on no branch: it was never committed, so the
+half of the feature a nurse would notice first has had no automated check at all.
+
+The merge was done by hand on 2026-12-08 and works: a marker written as the
+verified canary in one browser profile arrived in a second, clean profile after
+signing in there, and the app reloaded once to show it. Doing that by hand once
+is why this file now says plainly that nothing repeats it.
+
+It also does not run in the build; it needs a signed-in browser, so it runs here,
+not on every commit.

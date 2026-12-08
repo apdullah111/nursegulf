@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+/* Every link the app can produce has a page behind it.
+
+   The instance that started this: /practice/all/ is linked from "Answer your first ten" on
+   /progress/ and "Start practising" on /mistakes/, and it 404s on the host. It renders in-session,
+   so every manual test passes; a reload, a bookmark or a shared link dies. The build has no file
+   for it, and nothing compared the two lists.
+
+   So this compares them. The targets are:
+     * every route the router knows, from scripts/routes.mjs (the same list the sitemap is built
+       from, so this cannot drift from the build without the build noticing too);
+     * every internal href in the served HTML, found by crawling the pages, which is how a route
+       added in code and forgotten in prerender gets caught.
+
+   Two failure modes, both hard:
+     * the path has no page at all (a 404, or no file in the tree);
+     * the path answers 200 with the 404 document. Hosts that rewrite unknown paths to the app
+       shell do this, and a status code alone cannot tell it from a real page. The 404 document is
+       read once and compared by body, so a 200 that is the fallback is named as what it is.
+
+   Usage:
+     node scripts/check-links.mjs --dir /path/to/served-tree
+     node scripts/check-links.mjs --live
+     node scripts/check-links.mjs --live https://apdullah111.github.io/nursegulf/
+
+   The served tree is what the deploy verifier already audits with scripts/audit-served.mjs; this
+   reads the same tree the same way rather than a second time through a different lens. */
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { ROUTES, APP_ROUTES_WITH_BLOCKS, EXTRA_ROUTES } from './routes.mjs';
+
+const args = process.argv.slice(2);
+const dirAt = args.indexOf('--dir');
+const liveAt = args.indexOf('--live');
+const DIR = dirAt >= 0 ? args[dirAt + 1] : null;
+const LIVE = liveAt >= 0 ? (args[liveAt + 1] && !args[liveAt + 1].startsWith('--') ? args[liveAt + 1] : 'https://apdullah111.github.io/nursegulf/') : null;
+const BASE = '/nursegulf/';
+const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
+
+if (!DIR && !LIVE) {
+  console.error('check-links: pass --dir <served tree> or --live [baseUrl]');
+  process.exit(2);
+}
+if (DIR && !existsSync(DIR)) {
+  console.error(`check-links: no such directory ${DIR}`);
+  process.exit(2);
+}
+
+const hard = [];
+const soft = [];
+const hardFail = (what, detail) => hard.push({ what, detail });
+const softNote = (what, detail) => soft.push({ what, detail });
+
+const treeIdentity = () => {
+  const git = (...a) => {
+    try { return execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
+    catch { return ''; }
+  };
+  const hash = git('rev-parse', '--short', 'HEAD');
+  if (!hash) return 'not a git tree';
+  return `${git('rev-parse', '--abbrev-ref', 'HEAD')} @ ${hash}${git('status', '--porcelain', '--untracked-files=no') ? ', dirty' : ', clean'}`;
+};
+
+/* ---------------------------------------------------------------- the targets */
+
+/* A route list entry becomes the path it is served at. '' is the landing page. */
+const routePath = (p) => (p ? BASE + p + '/' : BASE);
+
+const targets = new Map(); // path -> where it came from
+const add = (path, from) => {
+  if (!targets.has(path)) targets.set(path, from);
+};
+for (const r of [...ROUTES, ...APP_ROUTES_WITH_BLOCKS, ...EXTRA_ROUTES]) add(routePath(r.path), 'routes.mjs');
+
+/* Every internal href in the served HTML. Same-origin absolute links, root-relative links and
+   plain relative ones; anything with a scheme, a mailto, a tel or a fragment is somebody else's. */
+const INTERNAL = (html) => {
+  const out = new Set();
+  for (const m of html.matchAll(/href="([^"]+)"/g)) {
+    let href = m[1].trim();
+    if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
+    if (/^https?:\/\//i.test(href)) {
+      const u = new URL(href);
+      if (!u.pathname.startsWith(BASE)) continue;
+      href = u.pathname;
+    }
+    if (href.startsWith('/')) {
+      if (!href.startsWith(BASE)) continue;
+      href = href.slice(BASE.length);
+    }
+    if (!/\/$/.test(href) && !/\.html?$/.test(href)) continue; // an asset, which audit-served owns
+    const clean = href.split('#')[0].split('?')[0];
+    if (!clean || clean === '404.html') continue;
+    out.add(clean === '' ? BASE : BASE + clean);
+  }
+  return out;
+};
+
+/* ------------------------------------------------------------------- fetching */
+
+const normalise = (html) => html.replace(/\s+/g, ' ').trim();
+
+async function fetchText(url) {
+  const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
+  const body = await res.text();
+  return { status: res.status, body };
+}
+
+let notFoundBody = null; // the served 404 document, so a 200 that is really the fallback is named
+
+if (DIR) {
+  const p = join(DIR, '404.html');
+  if (existsSync(p)) notFoundBody = normalise(readFileSync(p, 'utf8'));
+} else {
+  try {
+    const r = await fetchText(new URL('404.html', LIVE).href);
+    if (r.status === 200) notFoundBody = normalise(r.body);
+  } catch { /* no 404 document to compare against; the status check still runs */ }
+}
+
+const seen = new Set();
+async function checkLive(path) {
+  const url = new URL(path, LIVE).href;
+  if (seen.has(url)) return;
+  seen.add(url);
+  let r;
+  try {
+    r = await fetchText(url);
+  } catch (e) {
+    hardFail('link unreachable', `${url}: ${e.message}`);
+    return;
+  }
+  if (r.status === 404 || r.status === 410) {
+    hardFail('link has no page', `${url}: status ${r.status} (linked from ${targets.get(path)})`);
+    return;
+  }
+  if (r.status !== 200) {
+    hardFail('link does not answer 200', `${url}: status ${r.status}`);
+    return;
+  }
+  if (notFoundBody && normalise(r.body) === notFoundBody) {
+    hardFail('link answers 200 with the 404 page', `${url}: the body is the served 404 document, so a reload or a shared link lands on nothing (linked from ${targets.get(path)})`);
+    return;
+  }
+  for (const found of INTERNAL(r.body)) {
+    if (!targets.has(found)) add(found, url);
+  }
+}
+
+function fileFor(dir, path) {
+  const rel = path === BASE ? '' : path.slice(BASE.length);
+  const abs = join(dir, rel);
+  if (rel === '' || rel.endsWith('/')) return join(abs, 'index.html');
+  return abs;
+}
+
+function checkDir(path) {
+  const file = fileFor(DIR, path);
+  if (!existsSync(file)) {
+    hardFail('link has no file', `${path} (linked from ${targets.get(path)}): no ${file}`);
+    return;
+  }
+  if (notFoundBody && normalise(readFileSync(file, 'utf8')) === notFoundBody) {
+    hardFail('page is the 404 document', `${path}: identical to 404.html, so the link lands on nothing`);
+    return;
+  }
+  for (const found of INTERNAL(readFileSync(file, 'utf8'))) {
+    if (!targets.has(found)) add(found, path);
+  }
+}
+
+/* ---------------------------------------------------------------- the crawl
+   Breadth-first over the target set, because crawling a page adds targets. Bounded, so a page
+   that links to itself forever cannot turn this into a loop. */
+const MAX = 400;
+const queue = [...targets.keys()];
+const done = new Set();
+while (queue.length && done.size < MAX) {
+  const path = queue.shift();
+  if (done.has(path)) continue;
+  done.add(path);
+  const before = targets.size;
+  if (DIR) checkDir(path);
+  else await checkLive(path);
+  if (targets.size > before) {
+    for (const p of targets.keys()) if (!done.has(p) && !queue.includes(p)) queue.push(p);
+  }
+}
+
+/* ------------------------------------------------------------------ the report */
+
+const where = DIR ? DIR : LIVE;
+console.log(`check-links: ${where} (${treeIdentity()})`);
+console.log(`checked ${done.size} path(s): ${targets.size} known, ${hard.length} failing`);
+if (hard.length) {
+  console.error('');
+  for (const f of hard) console.error(`  [${f.what}] ${f.detail}`);
+}
+if (soft.length) {
+  console.log('');
+  for (const s of soft) console.log(`  note: [${s.what}] ${s.detail}`);
+}
+if (hard.length) {
+  console.error(`\ncheck-links: FAILED - ${hard.length} link(s) with no page behind them.`);
+  process.exit(1);
+}
+console.log('\ncheck-links: ok - every route the router knows and every internal link answers with its own page.');

@@ -133,7 +133,7 @@ for (const r of results) console.log(`${r.ok ? 'ok  ' : 'FAIL'}  ${r.name}  (${r
 console.log(`\nprogress write, unverified account: ${progressNote}`);
 console.log(`\nLeft behind: two logins, ${A.email} and ${B.email}. Their profile and progress rows are deleted.`);
 console.log('Remove the logins in the dashboard with:');
-console.log(`  delete from auth.users where email like 'canary-rls-%@nursegulf.test';`);
+console.log(`  delete from auth.users where email like 'canary-rls%@nursegulf.test';`);
 
 if (failed.length) {
   console.error(`\nrls-neighbour-test: FAILED - ${failed.length} of ${results.length} probes. The privacy page is making a claim the database does not keep.`);
