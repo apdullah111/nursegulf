@@ -17,7 +17,7 @@ different fact.
 
 ## The source block
 
-Exactly this shape, all seven fields, no free-form prose in place of a field:
+Exactly this shape, all six fields, no free-form prose in place of a field:
 
 ```json
 "source": {
