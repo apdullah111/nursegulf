@@ -129,6 +129,9 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
           <h4>Who can apply</h4>
           {stated(entry.eligibility) ? <p>{entry.eligibility}</p> : <p className="sch-dash">{DASH}</p>}
           {entry.stageQuote && <p className="sch-dead-note">The page states: {entry.stageQuote}</p>}
+          {!entry.stageQuote && entry.stageState === 'none_stated' && (
+            <p className="sch-dead-note">No minimum stated on the page.</p>
+          )}
         </div>
         <div className="sch-fact wide sch-elig-card">
           <h4>Egyptian-applicant check</h4>
@@ -161,7 +164,13 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
             More on the official site <IconExternalLink size={15} stroke={2} />
           </a>
         )}
-        {entry.lastChecked && <span className="sch-checked">Page checked {fmtDate(entry.lastChecked)}</span>}
+        {entry.lastChecked && (
+          <span className="sch-checked">
+            {entry.stale
+              ? `Page not re-read since ${fmtDate(entry.lastChecked)}${entry.checkNote ? ': ' + entry.checkNote : ''}`
+              : `Page checked ${fmtDate(entry.lastChecked)}`}
+          </span>
+        )}
       </div>
     </section>
   );
@@ -299,6 +308,7 @@ export function Scholarships() {
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
+          {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 30 days</>}
         </span>
         <span>
           {matchedStage.openToStudents} open to students · {matchedStage.needsDegree} need a completed degree ·{' '}

@@ -18,6 +18,16 @@ export type Level = 'masters' | 'phd';
 /** the collector's type field: funder-run schemes, university master's and university PhD awards */
 export type EntryType = 'scholarship_scheme' | 'masters_programme' | 'phd_programme' | '';
 
+/** how old a page read is before the entry goes back on the check list */
+export const STALE_DAYS = 30;
+
+/** days since a page was read, or null when the entry carries no date */
+export const ageDays = (iso: string): number | null => {
+  const t = Date.parse(iso || '');
+  if (!Number.isFinite(t)) return null;
+  return Math.floor((Date.now() - t) / 86_400_000);
+};
+
 export type Entry = {
   id: string;
   type: EntryType;
@@ -48,6 +58,8 @@ export type Entry = {
       unparsed, date_mismatch or quote_missing. A blocked or unreadable page keeps its last
       confirmed date and stops moving its "Page checked" line, and the count line says how many. */
   checkStatus: string;
+  /** why the last sweep left the page as it was: a blocked host, a PDF, no readable text */
+  checkNote: string;
   /** the requirement sentence the entry's own page states, word for word, and the page it came
       from. A stage is never inferred from the degree level, a cycle or a previous round. */
   stage: string;
@@ -56,6 +68,8 @@ export type Entry = {
   /** stated: the page states a minimum and stageQuote carries it. none_stated: the page was read
       and states no minimum. unverified: the page could not be read this time. */
   stageState: string;
+  /** the page has not been re-read in STALE_DAYS, so the card says when and why */
+  stale: boolean;
 };
 
 export type Deadline =
@@ -201,6 +215,8 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       url,
       sourceChecked: str(e?.source_checked),
       checkStatus: str(e?.check_status),
+      checkNote: str(e?.check_note),
+      stale: (ageDays(str(e?.last_checked)) ?? 0) > STALE_DAYS,
       stage: str(e?.stage),
       stageQuote: str(e?.stage_quote),
       stageSource: str(e?.stage_source),
@@ -251,6 +267,8 @@ export const counts = (entries: Entry[]) => ({
   needsDegree: entries.filter((e) => ['bachelor', 'master', 'registration', 'experience', 'phd_admission'].includes(e.stage)).length,
   noStatedMinimum: entries.filter((e) => e.stageState === 'none_stated').length,
   stageUnchecked: entries.filter((e) => e.stageState === 'unverified').length,
+  /** entries whose page has not been re-read in STALE_DAYS */
+  stale: entries.filter((e) => e.stale).length,
 });
 
 /** how many of one funding group he can actually use, versus the true file count */

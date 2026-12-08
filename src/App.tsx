@@ -246,7 +246,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
       { key: 'cv', label: 'CV check', desc: 'What your CV already proves, and what to add, read against the feed', Icon: IconFileCheck },
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
-      ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free certificates, conferences and events', Icon: IconBook }] : []),
+      ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free courses, certificates, conferences and events', Icon: IconBook }] : []),
     ],
   },
   {
