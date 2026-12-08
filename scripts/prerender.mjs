@@ -7,6 +7,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { ROUTES } from './routes.mjs';
 
 const BASE = '/nursegulf/'; // the one string that changes with a custom domain (see vite.config.ts)
 const DIST = 'dist';
@@ -25,6 +26,19 @@ const summary = fs.existsSync(path.join(DIST, 'bank', 'index.json'))
   ? JSON.parse(fs.readFileSync(path.join(DIST, 'bank', 'index.json'), 'utf8'))
   : null;
 const { renderRoute, PRERENDER_ROUTES, APP_PATHS } = mod;
+
+/* scripts/routes.mjs is what the sitemap is built from, and it has to be the same list as this
+   prerender's. If they drift apart the build stops here, because the alternative is a sitemap that
+   lists a page whose HTML is the app shell, or a prerendered page no sitemap mentions. */
+const manifest = ROUTES.map((r) => ({ id: r.id, path: r.path }));
+const actual = PRERENDER_ROUTES.map((r) => ({ id: r.id, path: r.path }));
+if (JSON.stringify(manifest) !== JSON.stringify(actual)) {
+  throw new Error(
+    'prerender: scripts/routes.mjs and PRERENDER_ROUTES disagree\n' +
+      `  routes.mjs: ${JSON.stringify(manifest)}\n` +
+      `  prerender:  ${JSON.stringify(actual)}`
+  );
+}
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
