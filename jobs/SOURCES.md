@@ -455,3 +455,24 @@ Mouwasat (SA) and Sultan Qaboos (OM): each failed twice at a slow rate, so both 
 blocked at their end, not as an employer with no vacancies. An empty country must never be read as
 a country without jobs.
 Files: jobs/inbound/{seha,mediclinic,bsh}.json, merged by the gulfinbound stage.
+
+## Health New Zealand - Te Whatu Ora, added 8 December 2026
+jobs.tewhatuora.govt.nz is a PeopleScout/Springboard jobtools portal. The results list is filled by
+JavaScript: the search page returns 200 with the full navigation and template placeholders, and a
+POST to jncustomsearch.searchAction returns 200 with a zero-byte body. The page's own data source
+answers a plain GET, though: /jobtools/jn_search_xml.pr_get_jobad_search_filters?in_organid=19739
+&in_skills=nurse&in_maxrows=2000 returns JSON with every matching vacancy - title, hiring arm,
+district, posted date, closing date and the posting's own path. One request per build, no browser.
+326 vacancies match "nurse"; 224 survive the nursing-title filter and the apply-by date, from 19
+hiring arms (the Te Whatu Ora districts) across 35 districts. Posted dates run 2026-06-25 to
+2026-12-08, and every row carries one. Sampled rows were re-fetched and each page names its job.
+The board's own href contains a raw space in its ordering parameter, so it is percent-encoded on
+the way into the feed; a link with a space in it does not open on a phone.
+
+## Reading rule, from the hospital-photography work, 8 December 2026
+A 200 with the full navigation around it is not a page. A vacancy URL that returns 200 with the
+employer's menu, a search box and "this position is no longer accepting applications" is a dead
+posting that every status-code check will call live. So a row is verified by its body naming the
+job, and where the page offers an apply control, by that control being present. The same shape
+cuts the other way: a listing page that renders with navigation and no postings (Bahrain
+Specialist Hospital) is a listing that does not publish, not an employer with no vacancies.
