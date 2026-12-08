@@ -36,6 +36,7 @@ import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { ROUTES, APP_ROUTES_WITH_BLOCKS, EXTRA_ROUTES } from './routes.mjs';
 
 const args = process.argv.slice(2);
@@ -46,6 +47,14 @@ const LIVE = liveAt >= 0 ? (args[liveAt + 1] && !args[liveAt + 1].startsWith('--
 const CRAWL_ONLY = args.includes('--crawl-only');
 const BASE = '/nursegulf/';
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
+
+/* A link check is a claim about a moment. Without the moment in its own output it reads as a claim
+   about now, and a reader cannot tell a run that found the site healthy from a run that found it
+   broken an hour before somebody fixed it. So every run prints when it ran, and what it ran
+   against: the tree for a build, and for the host the identity of the bytes the host actually
+   served, which is the only thing the live mode can honestly name. */
+const startedAt = new Date();
+const sha256 = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 16);
 
 if (!DIR && !LIVE) {
   console.error('check-links: pass --dir <served tree> or --live [baseUrl]');
@@ -158,7 +167,12 @@ async function fetchText(url, attempt = 1) {
       return fetchText(url, 2);
     }
     const body = await res.text();
-    return { status: res.status, body };
+    return {
+      status: res.status,
+      body,
+      lastModified: res.headers.get('last-modified'),
+      etag: res.headers.get('etag'),
+    };
   } catch (e) {
     if (attempt === 1) {
       await sleep(2000);
@@ -251,10 +265,42 @@ while (queue.length && done.size < MAX) {
   }
 }
 
+/* ------------------------------------------------------- what this run ran against
+   The tree identity below is the local checkout, and in live mode that is not what was checked:
+   the host serves a build of some commit that may be newer than the one on disk. That gap is how a
+   green run and a red run can both be honest an hour apart. So the live mode records the bytes it
+   got: the status, the validator the host sent, and a hash of the body. Anyone can ask the host the
+   same question later and see whether they are looking at the same site. */
+let served = null;
+if (LIVE) {
+  try {
+    const r = await fetchText(new URL(BASE, LIVE).href);
+    served = {
+      url: new URL(BASE, LIVE).href,
+      status: r.status,
+      lastModified: r.lastModified || 'no last-modified',
+      etag: r.etag || 'no etag',
+      bytes: Buffer.byteLength(r.body, 'utf8'),
+      sha256: sha256(r.body),
+    };
+  } catch (e) {
+    served = { url: new URL(BASE, LIVE).href, error: e.message };
+  }
+} else {
+  const p = join(DIR, '404.html');
+  served = existsSync(p)
+    ? { dir: DIR, notFoundDocument: sha256(readFileSync(p)), files: readdirSync(DIR).length }
+    : { dir: DIR, notFoundDocument: 'no 404.html', files: readdirSync(DIR).length };
+}
+
 /* ------------------------------------------------------------------ the report */
 
 const where = DIR ? DIR : LIVE;
-console.log(`check-links: ${where} (${treeIdentity()})`);
+console.log(`check-links: ${where} at ${startedAt.toISOString()} (local ${startedAt.toString().replace(/ GMT.*$/, '')})`);
+console.log(`  this checkout: ${treeIdentity()}`);
+if (served.error) console.log(`  what it ran against: ${served.url} - could not read it: ${served.error}`);
+else if (served.url) console.log(`  what it ran against: ${served.url} ${served.status}, last-modified ${served.lastModified}, etag ${served.etag}, ${served.bytes} bytes, sha256 ${served.sha256} of the body served`);
+else console.log(`  what it ran against: ${served.dir}, ${served.files} entries at the top, 404 document sha256 ${served.notFoundDocument}`);
 console.log(`checked ${done.size} path(s): ${targets.size} known, ${hard.length} failing`);
 if (smallest.path !== null) console.log(`smallest page: ${smallest.path} with ${smallest.chars} character(s) of text`);
 if (hard.length) {
