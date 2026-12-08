@@ -109,3 +109,10 @@
 
 /* opaque on purpose: a blurred translucent header still shows text shapes where backdrop-filter is unsupported */
 header.top { background: #080e0f; }
+/* a still of the hero's first frame, under the canvas, gone once the canvas paints */
+.heart-poster {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; pointer-events: none;
+  opacity: 1; transition: opacity .45s ease;
+}
+.heart-poster.is-gone { opacity: 0; }

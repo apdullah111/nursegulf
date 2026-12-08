@@ -129,6 +129,7 @@ __M('ng:module-start');
 
 export function Heart3D({ onReady }: { onReady?: () => void }) {
   const host = useRef<HTMLDivElement | null>(null);
+  const posterRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     const el = host.current;
@@ -392,7 +393,7 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
       U_PULSE.value = vent;
       if (!(window as any).__ngFirstDraw) { (window as any).__ngFirstDraw = 1; __M('ng:first-render-start'); }
       renderer.render(scene, camera);
-      if (!(window as any).__ngFirstRenderDone) { (window as any).__ngFirstRenderDone = 1; __M('ng:first-render-done'); requestAnimationFrame(() => __M('ng:first-frame-painted')); }
+      if (!(window as any).__ngFirstRenderDone) { (window as any).__ngFirstRenderDone = 1; __M('ng:first-render-done'); requestAnimationFrame(() => { __M('ng:first-frame-painted'); posterRef.current?.classList.add('is-gone'); }); }
       state.frames += 1;
       state.draws = renderer.info.render.calls;
     }
@@ -460,5 +461,19 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     };
   }, []);
 
-  return <div ref={host} className="heart-canvas" aria-hidden />;
+  /* Until the model's first frame lands the hero is a held breath: the glow, the
+     eyebrow and the headline, with an empty stage where the heart should be. This
+     is a still of that first frame, drawn under the canvas and faded out the moment
+     the canvas paints, so the hero assembles instead of appearing. */
+  return (
+    <div ref={host} className="heart-canvas" aria-hidden>
+      <img
+        ref={posterRef}
+        className="heart-poster"
+        src={((import.meta as any).env?.BASE_URL || '/') + 'models/heart-poster.webp'}
+        alt=""
+        decoding="async"
+      />
+    </div>
+  );
 }
