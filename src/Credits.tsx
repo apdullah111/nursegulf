@@ -16,6 +16,7 @@
    ========================================================================== */
 
 import ASSETS from '../public/credits/assets.json';
+import BANK from '../public/interview/bank.json';
 
 type Entry = {
   what: string;
@@ -103,6 +104,35 @@ for (const row of IMAGES) {
   else BY_HOST.push({ host: row.host, rows: [row] });
 }
 
+/* Every document the interview pages state a fact from. The pages themselves carry no source line,
+   by the owner's rule, so this is where a reader can check a claim: the document, its terms, where
+   to read it, and the sets it stands behind. Read from the bank at build time, so a document that
+   arrives with a new set appears here without a second edit. */
+type Cited = { label: string; url: string; licence: string; sets: string[] };
+const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved)/i;
+const licenceOf = (label: string): string => {
+  for (const g of label.match(/\(([^()]*)\)/g) || []) if (TERMS.test(g)) return g.slice(1, -1);
+  const loose = label.match(/(duplication or distribution prohibited|no reproduction|no reuse terms stated|terms not stated|all rights (?:owned and )?reserved|cc\s*by[^,;)]*|cc0|public domain)/i);
+  return loose ? loose[0] : 'terms not recorded';
+};
+const CITED: Cited[] = (() => {
+  const map = new Map<string, Cited>();
+  const add = (s: any, setName: string) => {
+    if (!s || typeof s.label !== 'string' || !s.label.trim()) return;
+    const key = `${s.url || ''}|${s.label}`;
+    const row = map.get(key) || { label: s.label, url: typeof s.url === 'string' ? s.url : '', licence: licenceOf(s.label), sets: [] };
+    if (!row.sets.includes(setName)) row.sets.push(setName);
+    map.set(key, row);
+  };
+  for (const c of ((BANK as any).collections || [])) {
+    const setName = String(c.name || c.id);
+    for (const it of c.items || []) add(it.source, setName);
+    if (c.hiring) add(c.hiring.source, setName);
+    for (const n of c.notes || []) add(n && n.source, setName);
+  }
+  return [...map.values()].sort((a, b) => a.label.localeCompare(b.label));
+})();
+
 export function Credits() {
   return (
     <>
@@ -148,6 +178,28 @@ export function Credits() {
           </ul>
         </section>
       ))}
+
+      <h2 className="credit-sec">Documents cited on the interview pages</h2>
+      <p className="ui-note">
+        The interview pages carry no source line, so this is where every document behind them is
+        named: its terms, where to read it, and the sets it stands behind. It is built from the bank,
+        so a document that arrives with a new set appears here with it.
+      </p>
+      <ul className="credit-list">
+        {CITED.map((d) => (
+          <li key={d.label + d.url} className="ui-card credit">
+            <p className="credit-what">Document</p>
+            <h4 className="credit-who">{d.label}</h4>
+            <p className="credit-licence">{d.licence}</p>
+            <p className="credit-note">Cited by: {d.sets.join(', ')}</p>
+            {d.url ? (
+              <a className="credit-link" href={d.url} target="_blank" rel="noopener noreferrer">
+                {d.url.replace(/^https?:\/\//, '').split('/')[0]}
+              </a>
+            ) : null}
+          </li>
+        ))}
+      </ul>
 
       <p className="ui-note">
         The question bank, the pathway pages, the illustrations and the figures on the empty states
