@@ -19,7 +19,9 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 # ---- the dials, all of them here -------------------------------------------
 WIDTHS = [320, 640, 960, 1280]   # what the page asks for, widest last
-MAX_UPSCALE = 2.0                # past this, refuse the width instead of stretching
+MAX_UPSCALE = 1.5                # past this, refuse the width instead of stretching
+# 1.5, not 2: a 960 built from 500 pixels looks soft at 100% however clean the pipeline
+# is, and a page that gives a small source 320 and 640 and nothing more looks deliberate.
 # Off by default, and this is the dial that mattered: on a sunset, grey-world read the
 # warm light as a cast and pulled it out, so the sky went from orange to pink. A colour
 # cast is part of the photograph; only turn this on for a source that is genuinely wrong.
