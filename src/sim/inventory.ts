@@ -20,7 +20,7 @@
    check. The written name is the primary identifier.
    ========================================================================== */
 
-import { Cite, NE_LABEL, EPI_LABEL, SSC_2021, NORADRENALINE, ADRENALINE, CRYSTALLOID } from './pharmacology';
+import { Cite, NE_LABEL, EPI_LABEL, SSC_2021, NORADRENALINE, ADRENALINE, CRYSTALLOID, PROPOFOL } from './pharmacology';
 
 export const LABEL_STANDARD = {
   org: 'Australian Commission on Safety and Quality in Health Care',
@@ -106,6 +106,11 @@ export const ITEMS: ShelfItem[] = [
     use: 'Vasopressor · second line, or added to noradrenaline', drugId: 'adrenaline',
   },
   {
+    id: 'propofol', kind: 'drug', name: 'Propofol', generic: 'propofol',
+    strength: '10 mg/mL (1% emulsion)', form: 'ampoule', classId: 'induction',
+    use: 'Sedation · for a ventilated patient who is fighting the tube', drugId: 'propofol',
+  },
+  {
     id: 'crystalloid', kind: 'fluid', name: 'Balanced crystalloid', generic: 'sodium chloride 0.9% or balanced',
     strength: '500 mL', form: 'IV bag', classId: 'fluid',
     use: 'Volume · at least 30 mL/kg in septic shock', drugId: 'crystalloid',
@@ -145,4 +150,4 @@ export const CATEGORIES: Category[] = [
 
 export const itemsIn = (cat: Category) => ITEMS.filter((i) => cat.classIds.includes(i.classId));
 
-export const sources = { NE_LABEL, EPI_LABEL, SSC_2021, CRYSTALLOID, NORADRENALINE, ADRENALINE, LABEL_STANDARD };
+export const sources = { NE_LABEL, EPI_LABEL, SSC_2021, CRYSTALLOID, NORADRENALINE, ADRENALINE, PROPOFOL, LABEL_STANDARD };
