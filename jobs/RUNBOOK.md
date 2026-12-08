@@ -153,3 +153,37 @@ Consumer rule for listing-page rows: the link is the board, not the vacancy. Sho
 A source our builder cannot fetch is acceptable only when a fetchable source corroborates the same posting. If the only way a row got into the feed is a human or a crawler reading a page that no run can re-check, it does not go in. When the same vacancy also appears on a board our builder can read, the fetchable board supplies the row and the unfetchable page is only a note in SOURCES.md.
 
 A host that answers 403 to a script, a captcha interstitial, a login wall or a postback-only search is a door we could not open. That is never evidence that the employer has no vacancies, and it is never a reason to hand-copy a row.
+
+## Link liveness (added 2026-12-08)
+
+Every row's URL is checked before it ships, and only a definite answer kills a row.
+
+**A HEAD 404 is not proof of death.** Four LAU Medical Center postings answered 404 to
+HEAD and 200 to GET with a browser referer on 2026-12-08. Any HEAD 404 or 410 is
+confirmed with a GET before the row is called dead; that difference was 68 dead rows
+instead of 72, and the four rows it saved were real vacancies. Check the instrument
+before trusting the reading.
+
+**What counts as dead and what does not.** Dead is 404 or 410, GET-confirmed. A 403,
+429, 5xx, timeout or connection error is unknown, and an unknown URL keeps its row with
+the URL exactly as the source gave it. Hosts behind a WAF answer 404 for live postings,
+so a 404 there is unknown too. Never repair, guess or reconstruct a URL: a link that
+lands on the wrong ward is worse than no listing.
+
+**Cadence.** A full sweep once a week; on other days only rows that are new or whose
+title or dates changed, plus a rotating tenth of the rest, so every URL is checked at
+least weekly without any site seeing us every morning. Requests to one host are spaced
+half a second apart, which matters more than the global worker count. The stage is
+resumable: status and date are stored per URL in `liveness.json`.
+
+**One row per URL.** A page that lists eight specialties is one opportunity, not eight.
+Where a source publishes a single careers page with no per-posting URLs, the feed
+carries one row for that page.
+
+**Judge the fetch, not the count.** A source that comes back shorter is accepted, because
+a page that returned with its expected structure is telling the truth; a source whose
+fetch fails raises and its previous cache is kept. The old 60-percent ratio could not
+tell a broken fetch from a genuine collapse and kept 67 Michigan Medicine rows that no
+longer existed. Every count change still prints `source_delta <source> <before> -> <after>`
+in the run log, because a source quietly emptying itself is exactly what that line exists
+to catch.

@@ -463,3 +463,32 @@ a half minutes later. If a deploy ever runs without the exclusions the feed
 disappears the same way. Keep the exclusions in the deploy config, and after any
 deploy fetch the served `jobs/index.json` and compare its sha256 and row count with
 the build's, rather than trusting the build log.
+
+## Liveness sweep of the whole feed (2026-12-08)
+
+Every URL in the feed was checked: 5,577 unique URLs, 4,081 alive, 68 dead, 1,388 unknown
+on the first pass. Only three sources had dead rows.
+
+- **Michigan Medicine, 67 rows.** Their careers site 404s on every one of those URLs. They
+  are stale cache rows: the umich cache held 70 rows and 67 no longer existed on the site.
+  They survived because the old 60-percent rule treated a source that genuinely published
+  fewer postings the same as a failed fetch. The rule is now: judge the fetch, not the
+  count. A scrape that returns its page with the expected structure is accepted even when
+  shorter; a scrape that fails raises and the previous cache stands. The count change still
+  prints a `source_delta` line in the run log so a source quietly emptying itself is
+  visible.
+- **New Mowasat, 1 row, Staff Nurse.** This is the source's own broken link, not a stale
+  row: their careers page still lists Staff Nurse today and the page it links to returns
+  404. The row is dropped rather than repaired, because a guessed URL is worse than no
+  listing.
+- **LAU Medical Center, 4 rows.** Not dead: they answer 404 to a HEAD request and 200 to a
+  GET with a referer. This is why every HEAD 404 is confirmed with a GET before a row is
+  called dead.
+
+Unknown and kept: Lifepoint Health 1,373 (a WAF answering 403 to everything), Wuzzuf 6,
+Job Bank Canada 5, Forasna 4. A 403, 429, 5xx or timeout never removes a row.
+
+**American Mission Hospital, Bahrain.** Their careers page lists eight nursing specialties
+and publishes no per-posting URLs, so the feed carries one row for that page rather than
+eight rows that all lead to the same place. The surviving row is titled with the first
+specialty the page lists.

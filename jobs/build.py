@@ -1149,15 +1149,123 @@ def probe_slice(rows):
     print(f'liveness: probed {len(todo)} urls in {time.time()-t0:.0f}s, {dead} dead',file=sys.stderr)
     return cache
 
+LIVENESS='/downloads/nursegulf/liveness.json'
+def _live_probe(u):
+    """HEAD first, then GET. A HEAD 404 is not proof: four LAU rows answer 404 to HEAD
+    and 200 to GET, so a HEAD 404 is always confirmed with a GET before it counts."""
+    for method in ('HEAD','GET'):
+        try:
+            req=urllib.request.Request(u,method=method,headers=UA)
+            with urllib.request.urlopen(req,timeout=12) as r: return r.status
+        except urllib.error.HTTPError as e:
+            if method=='HEAD' and e.code in (400,403,405,429,501): continue
+            if method=='HEAD' and e.code in DEAD: continue
+            return e.code
+        except Exception:
+            if method=='HEAD': continue
+            return None
+    return None
+
+def _live_class(u,s):
+    if s is None: return 'unknown'
+    if s in DEAD:
+        if s==404 and any(h in u for h in WAF_HOSTS): return 'unknown'
+        return 'dead'
+    if s in (403,429) or (isinstance(s,int) and s>=500): return 'unknown'
+    if isinstance(s,int) and 200<=s<400: return 'alive'
+    return 'unknown'
+
+def liveness(budget=None,workers=10):
+    """Keep the feed's URLs honest without hammering anyone.
+
+    Cadence (owner, 2026-12-08): a full sweep once a week; on other days only rows that
+    are new or whose title/dates changed, plus a rotating tenth of the rest, so every URL
+    is checked at least weekly but no site sees us every morning. At most two requests a
+    second to any one host: the per-host limit matters more than the global one.
+
+    Only a GET-confirmed 404/410 is dead. 403, 429, 5xx, timeouts and connection errors
+    are unknown and the row stays.
+    """
+    import concurrent.futures as cf, threading
+    budget=float(budget or os.environ.get('LIVE_BUDGET','600'))
+    try: feed=json.load(open('/downloads/nursegulf/index.json'))
+    except Exception: feed=None
+    if not feed: raise RuntimeError('liveness: no feed to sweep')
+    rows={}
+    for c in feed['countries']:
+        for j in c['jobs']:
+            u=j.get('url')
+            if u and u not in rows: rows[u]=hashlib.md5(f"{j.get('title')}|{j.get('posted')}|{j.get('deadline')}".encode()).hexdigest()[:12]
+    urls=list(rows)
+    try: res=json.load(open(LIVENESS))
+    except Exception: res={}
+    today=datetime.date.today(); doy=today.timetuple().tm_yday
+    week_old=today-datetime.timedelta(days=7)
+    def due(u):
+        e=res.get(u)
+        if not e: return True
+        if e.get('h')!=rows[u]: return True
+        t=e.get('t')
+        if not t: return True
+        try: td=datetime.date.fromisoformat(t)
+        except Exception: return True
+        if td<=week_old: return True
+        if (int(hashlib.md5(u.encode()).hexdigest(),16)%10)==(doy%10): return True
+        return False
+    todo=[u for u in urls if due(u)]
+    host_last={}; hl=threading.Lock()
+    def gate(u):
+        h=re.sub(r'^https?://([^/]+).*',r'\1',u)
+        while True:
+            with hl:
+                now=time.time(); last=host_last.get(h,0)
+                if now-last>=0.5:
+                    host_last[h]=now; return
+                wait=0.5-(now-last)
+            time.sleep(min(wait,0.5))
+    t0=time.time(); done=0
+    def work(u):
+        gate(u)
+        s=_live_probe(u)
+        if _live_class(u,s)=='dead':
+            time.sleep(1.5); gate(u); s2=_live_probe(u)
+            if s2 is not None: s=s2
+        return u,s
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs={ex.submit(work,u):u for u in todo}
+        for f in cf.as_completed(futs):
+            try: u,s=f.result()
+            except Exception: continue
+            res[u]={'t':today.isoformat(),'s':s,'c':_live_class(u,s),'h':rows.get(u)}
+            done+=1
+            if done%200==0: json.dump(res,open(LIVENESS,'w'))
+            if time.time()-t0>budget:
+                for x in futs: x.cancel()
+                break
+    json.dump(res,open(LIVENESS,'w'))
+    from collections import Counter
+    print(f'liveness: {len(urls)} urls in feed, {len(todo)} due, swept {done} in {time.time()-t0:.0f}s',file=sys.stderr)
+    cc=Counter(res[u].get('c') for u in urls if u in res)
+    print(f'liveness_status {dict(cc)}')
+    print(f'liveness_remaining {len([u for u in todo if u not in res or res[u].get("t")!=today.isoformat()])}')
+    return res
+
+def dead_urls():
+    try: res=json.load(open(LIVENESS))
+    except Exception: return set()
+    return {u for u,v in res.items() if v.get('c')=='dead' and not any(h in u for h in WAF_HOSTS)}
+
 def verify_live(rows,probe=False):
-    """Drop rows whose posting URL is known dead. Probing is its own stage so the daily
-    run never puts a long network sweep in the same step as the write."""
+    """Drop rows whose posting URL is confirmed dead. The liveness stage sweeps every
+    URL in the feed (GET-confirmed 404/410 only); 403, 429 and timeouts are unknown and
+    keep the row. The old rotating probe and gone-list still apply as a second net."""
     cache=probe_slice(rows) if probe else None
     if cache is None:
         try: cache=json.load(open(LIVE_CACHE))
         except Exception: cache={}
     gone=load_gone()
     dead={u for u,v in cache.items() if v.get('s') in DEAD and not any(h in u for h in WAF_HOSTS)}
+    dead|=dead_urls()
     dead|=set(gone)
     dropped=[r for r in rows if (r.get('url') or '') in dead]
     if dropped:
@@ -1168,7 +1276,7 @@ def verify_live(rows,probe=False):
 
 def emit(rows,probe=False):
     rows=verify_live(rows,probe=probe)
-    seen=set(); ded=[]
+    seen=set(); ded=[]; url_seen=set(); dup_url_dropped=[]
     today=datetime.date.today().isoformat()
     for r in rows:
         u0=r.get('url') or ''
@@ -1179,7 +1287,11 @@ def emit(rows,probe=False):
         if dl and dl<today: continue
         k1=(r['url'],re.sub(r'[^a-z0-9]+',' ',r['title'].lower()).strip()); k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
         if k1 in seen or k2 in seen: continue
-        seen.add(k1); seen.add(k2); ded.append(r)
+        if r['url'] in url_seen:
+            # One row per URL: a page that lists eight specialties is one opportunity, not eight.
+            dup_url_dropped.append((r['source'],r['title']))
+            continue
+        seen.add(k1); seen.add(k2); url_seen.add(r['url']); ded.append(r)
     countries=[]
     for code,name,ar in COUNTRIES:
         js=[r for r in ded if r['country']==code]
@@ -1346,6 +1458,8 @@ def run_stage(name):
     t0=time.time()
     if name=='probe':
         rows=load_caches(); probe_slice(rows)
+    elif name=='liveness':
+        liveness()
     elif name=='emit':
         rows=load_caches(); emit(rows,probe=False)
     elif name in NHS_CHUNKS:
@@ -1360,13 +1474,18 @@ def run_stage(name):
         if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<14400:
             print(name,'fresh, skipped',file=sys.stderr); return
         fn=globals()[name]; data=fn()
+        prev=None
+        try: prev=json.load(open(os.path.join(CACHE,name+'.json')))
+        except Exception: prev=None
+        if prev is not None and len(prev)!=len(data):
+            print(f'source_delta {name} {len(prev)} -> {len(data)}',file=sys.stderr)
         json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
         print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
     else:
         raise SystemExit(f'unknown stage {name}')
     print('stage',name,'ok',f'{time.time()-t0:.1f}s',file=sys.stderr)
 
-STAGES=STAGE_SOURCES+list(NHS_CHUNKS)+['probe','emit']
+STAGES=STAGE_SOURCES+list(NHS_CHUNKS)+['probe','liveness','emit']
 
 def main():
     os.makedirs(CACHE,exist_ok=True)
@@ -1404,11 +1523,15 @@ def main():
                 prev=None
                 try: prev=json.load(open(cf))
                 except Exception: prev=None
-                if prev and len(prev)>=20 and len(fresh)<0.6*len(prev):
-                    print(fn.__name__,'SHORT',len(fresh),'vs cached',len(prev),'-> keeping cache',file=sys.stderr)
-                    data=prev
-                else:
-                    data=fresh; json.dump(fresh,open(cf,'w'))
+                # Judge the fetch, not the count (owner, 2026-12-08). A scrape that
+                # returned its page with the expected structure is telling the truth even
+                # when the list is shorter; a scrape that failed raises and the stale cache
+                # is kept. The old 60-percent ratio could not tell those apart and kept 67
+                # Michigan Medicine rows that no longer existed. The before/after line stays
+                # because it is the only way a source quietly emptying itself gets noticed.
+                if prev is not None and len(prev)!=len(fresh):
+                    print(f'source_delta {fn.__name__} {len(prev)} -> {len(fresh)}',file=sys.stderr)
+                data=fresh; json.dump(fresh,open(cf,'w'))
                 print(fn.__name__,len(data),file=sys.stderr)
             except Exception as e:
                 print(fn.__name__,'FAILED',e,file=sys.stderr)
