@@ -4,6 +4,7 @@ import './sim.css';
 import { Sim as Engine } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
+import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
 import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
@@ -468,7 +469,8 @@ export function SimPage() {
               <button key={it.id} className={'sim-item' + (sel === it.id ? ' on' : '')}
                 onPointerDown={(e) => startDrag(e, it.id)} onFocus={() => setSel(it.id)}>
                 <span className={'sim-vial form-' + it.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: cls.fill, ['--ink' as any]: cls.ink }}>
-                  <i className={'band' + (cls.stripes ? ' stripes' : '') + (cls.reversedBar ? ' rev' : '')} />
+                  {!hasArt(it.form) && <i className={'band' + (cls.stripes ? ' stripes' : '') + (cls.reversedBar ? ' rev' : '')} />}
+                  <ItemArt form={it.form} fill={cls.name === 'No class colour' ? null : cls.fill} ink={cls.ink} stripes={cls.stripes} rev={cls.reversedBar} ml={mlOf(it.strength)} />
                 </span>
                 <span className="sim-item-t">
                   <b>{it.name}</b>
@@ -517,7 +519,8 @@ export function SimPage() {
         <div className="sim-card">
           <div className="sim-card-h">
             <span className={'sim-vial big form-' + selItem.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: classById(selItem.classId).fill, ['--ink' as any]: classById(selItem.classId).ink }}>
-              <i className={'band' + (classById(selItem.classId).stripes ? ' stripes' : '') + (classById(selItem.classId).reversedBar ? ' rev' : '')} />
+              {!hasArt(selItem.form) && <i className={'band' + (classById(selItem.classId).stripes ? ' stripes' : '') + (classById(selItem.classId).reversedBar ? ' rev' : '')} />}
+              <ItemArt form={selItem.form} fill={classById(selItem.classId).name === 'No class colour' ? null : classById(selItem.classId).fill} ink={classById(selItem.classId).ink} stripes={classById(selItem.classId).stripes} rev={classById(selItem.classId).reversedBar} ml={mlOf(selItem.strength)} />
             </span>
             <div>
               <b>{selItem.name}</b>
@@ -563,7 +566,8 @@ export function SimPage() {
       {loading && (
         <div className="sim-ghost" style={{ left: drag!.x, top: drag!.y }} aria-hidden="true">
           <span className={'sim-vial big form-' + loading.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: classById(loading.classId).fill, ['--ink' as any]: classById(loading.classId).ink }}>
-            <i className={'band' + (classById(loading.classId).stripes ? ' stripes' : '')} />
+            {!hasArt(loading.form) && <i className={'band' + (classById(loading.classId).stripes ? ' stripes' : '')} />}
+            <ItemArt form={loading.form} fill={classById(loading.classId).name === 'No class colour' ? null : classById(loading.classId).fill} ink={classById(loading.classId).ink} stripes={classById(loading.classId).stripes} rev={classById(loading.classId).reversedBar} ml={mlOf(loading.strength)} />
           </span>
         </div>
       )}

@@ -139,6 +139,9 @@
 .sim-vial.form-IV-bag .band{height:82%; background:linear-gradient(180deg,rgba(207,230,238,.55),rgba(159,195,206,.35)); border:1px solid rgba(207,230,238,.6); box-shadow:none}
 .sim-vial.form-giving-set .band,.sim-vial.form-cannula .band{background:linear-gradient(180deg,#9fb9c4,#5d7d88)}
 .sim-vial.ghost{opacity:.3}
+/* the drawn object fills the same 26x38 box the plain container used, so nothing
+   on the shelf moves when the art changes */
+.sim-vial svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 
 /* ------------------------------------------------------------- item card */
 .sim-card{border:1px solid var(--c-accent-line); border-radius:var(--r-4); background:var(--c-bg-2); padding:var(--sp-3); display:flex; flex-direction:column; gap:var(--sp-2)}
