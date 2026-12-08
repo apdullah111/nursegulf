@@ -367,7 +367,7 @@
    The container takes no pointer events; only the zones do, so a drag passes over it. */
 .sim-sheet{position:fixed; left:0; right:0; bottom:0; z-index:120; padding:10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
   display:flex; flex-direction:column; gap:8px; pointer-events:none;
-  background:linear-gradient(to top, rgba(5,13,17,.98) 40%, rgba(5,13,17,.86));
+  background:linear-gradient(to top, #050d11 38%, rgba(5,13,17,.995));
   border-top:1px solid rgba(122,200,220,.3); box-shadow:0 -10px 30px rgba(0,0,0,.45)}
 .sim-sheet-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; color:#e6f7fb; font-size:var(--fs-meta)}
 .sim-sheet-h b{font-size:var(--fs-small)}
