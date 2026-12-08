@@ -1,4 +1,4 @@
-import{h as u,r as c,j as e,e as h}from"./index-DbLmGxYl.js";import{I as m}from"./IconSearch-vWAjRzLb.js";/**
+import{h as u,r as c,j as e,e as h}from"./index-BIEmKUeT.js";import{I as m}from"./IconSearch-bip40thy.js";/**
  * @license @tabler/icons-react v3.55.0 - MIT
  *
  * This source code is licensed under the MIT license.
