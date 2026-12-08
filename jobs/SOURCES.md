@@ -314,3 +314,18 @@ Probed from the builder (urllib, Chrome UA, 12-25s timeouts):
 - **istiklalhospital.com** - answers (117 KB) with no careers or vacancies link in its markup.
 
 Net for Jordan: still zero rows, and every route is either unreachable from here, publishes no nursing list, or sits on the akhtaboot platform that filters our egress address. Jordan is not a documented zero; it is a country we cannot read yet.
+
+## ATS sweep for Jordan and Lebanon, 2026-12-08 06:57
+
+Method: instead of guessing employers, query the ATS platforms by location and keyword. Results:
+
+- **Jordan** - the Oracle tenant that surfaced with a Jordan location filter (`fa-emmq-saasfaprod1`, site CX) returns zero nurse or nursing requisitions, and `ekum.fa.em2` site CX_2019 returns zero as well. So no Jordanian nursing requisition was found on the Oracle platform today. Elevatus, SuccessFactors and Teamtailor were not swept for Jordan yet.
+- **Lebanon** - already covered by AUBMC (Oracle, shipping) and LAU (its own site, shipping).
+
+## American Hospital Dubai (UAE) - BUILT, HELD 2026-12-08 06:58
+
+- Found by the same sweep: `fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com` site CX_1, an Oracle candidate-experience tenant titled "American Hospital".
+- 27 requisitions match the nurse/nursing keywords; filtering on the role leaves **15** nursing posts, all Dubai, posted 2026-10-20 to 2026-12-06, each with a real description (1,500 to 4,500 characters from the detail API). "HR Business Partner - Nursing" is dropped: it is an HR role with nursing in its name.
+- Public posting verified in the cloud browser: https://fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5230 renders the full JOB DESCRIPTION with no login. Host added to `ORC_VERIFIED`.
+- Built and emitted locally only: feed would go 5,565 to 5,580, UAE 87 to 102, 351 KB gzipped. **Not pushed**, per the freeze on feed files. Stage name `ahd`.
+- Also surfaced and not built: `eftr.fa.em2.oraclecloud.com` site CX_1 is Health Shield Medical Center (Abu Dhabi) with 10 nursing requisitions but an empty description field on the sample checked, so it would need the browser-verified empty-summary route if it is wanted.
