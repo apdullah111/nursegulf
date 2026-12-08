@@ -38,6 +38,12 @@ for (const vp of [{w:360,h:800,n:'360'},{w:1280,h:900,n:'1280'}]) {
   // --- cannula, through the drop sheet
   await pg.evaluate(()=>{const t=[...document.querySelectorAll('.sim-cats button')].find(x=>/Lines and access/i.test(x.textContent)); t.scrollIntoView({block:'center'}); t.click();});
   await wait(600);
+  // on a phone the cupboard is a drawer inside the bay: open it before reaching in
+  if (vp.n < 900) {
+    const opened = await pg.evaluate(()=>{const e=document.querySelector('.sim-cabtab'); if(!e) return false; e.click(); return true;});
+    await wait(500);
+    console.log('drawer', opened, JSON.stringify(await pg.evaluate(()=>document.querySelector('.sim-shelf').className)));
+  }
   console.log(vp.n,'ITEMS', JSON.stringify(await pg.evaluate(()=>({sel:[...document.querySelectorAll('.sim-cats button')].filter(x=>x.getAttribute('aria-selected')==='true').map(x=>x.textContent.trim()), items:[...document.querySelectorAll('.sim-items .sim-item')].map(x=>x.querySelector('b')?.textContent)}))));
   let tile = await tileByText(pg,/cannula/); console.log(vp.n,'TILE', JSON.stringify(tile));
   await pg.mouse.move(tile.x,tile.y); await pg.mouse.down(); await wait(350);
@@ -74,6 +80,8 @@ for (const vp of [{w:360,h:800,n:'360'},{w:1280,h:900,n:'1280'}]) {
   await pg.evaluate(()=>window.scrollTo(0,0)); await wait(600);
   await pg.screenshot({path:`/tmp/bag-${vp.n}.png`});
   /* take it down with one press on the bag, which is now on the left of the pole */
+  // on a phone the drawer covers the bed: close it before reaching for the bag
+  if (vp.n < 900) { await pg.evaluate(()=>{const t=document.querySelector('.sim-cabtab'); if(t && document.querySelector('.sim-shelf').classList.contains('open')) t.click();}); await wait(500); }
   const bagBox = await center(pg,'.sim-bag.on');
   if(!bagBox) throw new Error('bag vanished before take-down');
   await pg.mouse.click(bagBox.x, bagBox.y); await wait(900);
