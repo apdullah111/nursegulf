@@ -64,3 +64,11 @@ score: its answer is a set of picked segments, and `isCorrect` had no case for i
 through to the single-number branch and every attempt came back a miss. Presentation and scoring
 are two different things and only one of them shows on screen.
 Run: `node .scoree2e.mjs` (starts its own dev server on :5181).
+
+### .scoreall.mjs — the scoring paths the render suites never touched (7 checks)
+
+Before this, no suite asserted a recorded score for any item type: the render suites proved an item
+appeared, and scoring was only ever read by hand. This suite answers an mcq right and wrong, a
+multiple-response item three ways (all correct, two of three above the half mark, one right and two
+wrong floored to zero), and a case_study screen right and wrong, finishing each attempt and reading
+the score the app recorded. Run: `node .scoreall.mjs` (starts its own dev server on :5182).
