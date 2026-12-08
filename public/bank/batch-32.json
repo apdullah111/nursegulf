@@ -229,7 +229,7 @@
    "topic": "informed_consent",
    "difficulty": "medium",
    "item_type": "highlight",
-   "stem": "A nurse reviews the chart before a client has a colonoscopy. Notes read: Surgeon explained the risks and benefits yesterday | Client asked two questions which were answered | Interpreter present and documented | Consent form is unsigned | Client has not been told about the alternatives | Appointment is booked for 0900. Click to highlight the three items that must be resolved before the procedure.",
+   "stem": "A nurse reviews the chart before a client has a colonoscopy. Notes read: Surgeon explained the risks and benefits yesterday | Client asked two questions which were answered | Interpreter present and documented | Consent form is unsigned | Client has not been told about the alternatives | Appointment is booked for 0900. Click to highlight the two items that must be resolved before the procedure.",
    "options": [
     "Appointment is booked for 0900",
     "Surgeon explained the risks and benefits yesterday",
@@ -238,7 +238,7 @@
     "Client has not been told about the alternatives",
     "Client asked two questions which were answered"
    ],
-   "explanation_correct": "An unsigned form, a missing discussion of alternatives and an undocumented interpreter are the gaps that leave consent incomplete, because informed consent requires all three elements to be in place before the procedure.",
+   "explanation_correct": "An unsigned consent form and a client who has not been told about the alternatives are the two gaps that leave consent incomplete, because informed consent requires the discussion and the signed form before the procedure.",
    "explanations_wrong": {
     "1": "The surgeon's explanation of risks and benefits is documented and meets that part of the requirement.",
     "2": "A documented interpreter shows the discussion was accessible to the client.",
