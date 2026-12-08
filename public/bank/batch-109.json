@@ -523,33 +523,30 @@
    "track": "gulf",
    "section": "fundamentals",
    "topic": "pharmacology",
-   "difficulty": "easy",
+   "difficulty": "medium",
    "item_type": "mcq",
-   "stem": "A client is admitted after taking a large amount of acetaminophen. Which antidote does the nurse anticipate?",
+   "stem": "A client who takes warfarin for atrial fibrillation is admitted with a large spontaneous bruise and an INR of 7.9. Which prescribed agent does the nurse anticipate will reverse the warfarin?",
    "options": [
-    "Acetylcysteine",
-    "Vitamin K",
     "Naloxone",
+    "Acetylcysteine",
+    "Vitamin K (phytomenadione)",
     "Protamine sulfate"
    ],
-   "correct_index": 0,
-   "correct_indices": [
-    0
-   ],
-   "explanation_correct": "Acetylcysteine is the antidote for acetaminophen overdose, where hepatotoxicity is the main danger.",
+   "correct_index": 2,
+   "explanation_correct": "Vitamin K is the reversal agent for warfarin, so the INR falls once it is given.",
    "explanations_wrong": {
-    "1": "Vitamin K reverses warfarin.",
-    "2": "Naloxone is the antidote for opioid overdose.",
-    "3": "Protamine sulfate reverses heparin."
+    "0": "Naloxone reverses opioid effects and has no effect on warfarin.",
+    "1": "Acetylcysteine is the antidote for paracetamol overdose, not for warfarin.",
+    "3": "Protamine reverses heparin, not warfarin."
    },
-   "key_point": "Acetaminophen overdose is treated with acetylcysteine.",
+   "key_point": "Vitamin K reverses warfarin; protamine reverses heparin.",
    "source": {
-    "title": "10.6 Nonopioid Analgesics - Nursing Pharmacology 2e (Open RN)",
-    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-6-non-opioid-analgesics",
-    "section": "Acetaminophen - overdose antidote",
+    "title": "Nursing Pharmacology 2e, 6.12 Blood Coagulation Modifiers (Open RN / WisTech Open, Chippewa Valley Technical College)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "6.12 Blood Coagulation Modifiers, warfarin patient education",
     "licence": "CC BY 4.0",
-    "grounds": "If overdose occurs, the antidote is acetylcysteine.",
-    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+    "grounds": "The reversal agent for warfarin is vitamin K.",
+    "adaptation": "Item written for this bank from the cited fact; the options and the scenario are not from the source."
    }
   },
   {

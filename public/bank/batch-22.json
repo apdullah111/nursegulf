@@ -29,7 +29,7 @@
  },
  "totals": {
   "gulf": 0,
-  "nclex": 30
+  "nclex": 29
  },
  "cases": [],
  "items": [
@@ -232,42 +232,6 @@
     2
    ],
    "id": "nclex-0536",
-   "scoring": "partial_credit",
-   "scoring_method": "plus_minus",
-   "scoring_alternatives": [
-    "partial_credit",
-    "all_or_nothing"
-   ]
-  },
-  {
-   "track": "nclex",
-   "section": "pharm",
-   "topic": "heparin_infusion",
-   "difficulty": "hard",
-   "item_type": "sata",
-   "stem": "A client is receiving a continuous heparin infusion. The aPTT is 108 seconds, well above the therapeutic range, and the client has new gum bleeding. Which actions does the nurse take? Select all that apply.",
-   "options": [
-    "Administering vitamin K as an antidote",
-    "Assessing for other bleeding such as haematuria and melaena",
-    "Checking the platelet count for a falling trend",
-    "Notifying the provider with the aPTT result and the bleeding",
-    "Increasing the infusion rate to keep the line patent",
-    "Holding the infusion per the heparin protocol"
-   ],
-   "explanation_correct": "A supratherapeutic aPTT with new bleeding means the infusion is held under protocol, the provider is told, and the nurse looks for hidden bleeding and heparin-induced thrombocytopenia. Increasing the rate adds to the anticoagulation, and vitamin K reverses warfarin, not heparin.",
-   "explanations_wrong": {
-    "0": "Vitamin K reverses warfarin; the antidote for heparin is protamine, which the provider would order.",
-    "4": "Raising the rate of a heparin infusion in a client who is already over-anticoagulated increases the risk of major bleeding."
-   },
-   "key_point": "High aPTT plus bleeding: hold heparin, assess, notify.",
-   "correct_index": 3,
-   "correct_indices": [
-    1,
-    2,
-    3,
-    5
-   ],
-   "id": "nclex-0537",
    "scoring": "partial_credit",
    "scoring_method": "plus_minus",
    "scoring_alternatives": [

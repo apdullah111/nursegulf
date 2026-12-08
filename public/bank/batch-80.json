@@ -24,7 +24,7 @@
   "nclex": {}
  },
  "totals": {
-  "gulf": 28,
+  "gulf": 27,
   "nclex": 0
  },
  "cases": [
@@ -782,55 +782,6 @@
     4
    ],
    "id": "gulf-1200"
-  },
-  {
-   "track": "gulf",
-   "section": "adult",
-   "topic": "post_operative_priority_matrix",
-   "difficulty": "hard",
-   "item_type": "matrix",
-   "stem": "Four clients are on a surgical ward. For each client, decide the response: see immediately, see within the hour, or routine review. The matrix marks the client who must be seen immediately.",
-   "options": [
-    "A client one day after surgery with a pulse of 128/min, cool skin and 30 mL of urine in three hours",
-    "A client whose wound dressing is soaked through with fresh blood",
-    "A client asking for stronger pain relief after physiotherapy",
-    "A client who wants to discuss his discharge date"
-   ],
-   "correct_index": 0,
-   "explanation_correct": "A rising pulse with cool skin and falling urine output, and a dressing soaked with fresh blood, both mean active deterioration and are seen at once, while pain relief is seen within the hour.",
-   "key_point": "Surgical ward: bleeding and poor perfusion come before comfort and admin.",
-   "interaction": {
-    "kind": "matrix",
-    "columns": [
-     "See immediately",
-     "See within the hour",
-     "Routine review"
-    ],
-    "rows": [
-     {
-      "text": "A client one day after surgery with a pulse of 128/min, cool skin and 30 mL of urine in three hours",
-      "correct_column": "See immediately"
-     },
-     {
-      "text": "A client whose wound dressing is soaked through with fresh blood",
-      "correct_column": "See immediately"
-     },
-     {
-      "text": "A client asking for stronger pain relief after physiotherapy",
-      "correct_column": "See within the hour"
-     },
-     {
-      "text": "A client who wants to discuss his discharge date",
-      "correct_column": "Routine review"
-     }
-    ]
-   },
-   "id": "gulf-1201",
-   "row_notes": [
-    "A soaked dressing with fresh blood can mean ongoing bleeding and cannot wait.",
-    "Pain that is not controlled needs attention within the hour rather than later.",
-    "A discharge discussion can wait for a routine review."
-   ]
   }
  ]
 }

@@ -29,7 +29,7 @@
  },
  "totals": {
   "gulf": 0,
-  "nclex": 30
+  "nclex": 29
  },
  "cases": [],
  "items": [
@@ -334,40 +334,6 @@
     4
    ],
    "id": "nclex-0509",
-   "scoring": "partial_credit",
-   "scoring_method": "plus_minus",
-   "scoring_alternatives": [
-    "partial_credit",
-    "all_or_nothing"
-   ]
-  },
-  {
-   "track": "nclex",
-   "section": "pharm",
-   "topic": "insulin_administration",
-   "difficulty": "medium",
-   "item_type": "sata",
-   "stem": "A client with type 1 diabetes is to receive 10 units of regular insulin and 20 units of NPH insulin in one syringe. Which actions are correct? Select all that apply.",
-   "options": [
-    "Shaking the NPH vial vigorously until it is frothy",
-    "Injecting air into the NPH vial first, then into the regular vial",
-    "Drawing up the NPH insulin before the regular insulin",
-    "Drawing up the regular insulin before the NPH insulin",
-    "Rolling the NPH vial between the palms to mix it"
-   ],
-   "explanation_correct": "Air goes into the cloudy vial first so the clear insulin is not contaminated, then regular is drawn first because it is clear and NPH last, and NPH is rolled gently to resuspend it. Drawing NPH first contaminates the regular vial, and shaking denatures the insulin.",
-   "explanations_wrong": {
-    "0": "Vigorous shaking denatures the insulin and creates bubbles that make an accurate dose impossible.",
-    "2": "Drawing NPH first puts cloudy insulin into the regular vial and changes the dose of every subsequent draw from that vial."
-   },
-   "key_point": "Air into cloudy, draw clear first, roll NPH gently.",
-   "correct_index": 3,
-   "correct_indices": [
-    1,
-    3,
-    4
-   ],
-   "id": "nclex-0510",
    "scoring": "partial_credit",
    "scoring_method": "plus_minus",
    "scoring_alternatives": [

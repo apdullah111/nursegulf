@@ -29,36 +29,10 @@
  },
  "totals": {
   "gulf": 0,
-  "nclex": 35
+  "nclex": 32
  },
  "cases": [],
  "items": [
-  {
-   "track": "nclex",
-   "section": "pharm",
-   "topic": "metformin_held_before_contrast",
-   "difficulty": "hard",
-   "item_type": "mcq",
-   "stem": "A client taking metformin is scheduled for a scan with intravenous contrast. What should the nurse expect?",
-   "options": [
-    "The scan cannot be done while the client takes metformin",
-    "The dose will be doubled to protect the kidneys",
-    "The metformin will be held around the scan as the prescriber directs and the kidney function checked",
-    "The metformin will be continued without any change"
-   ],
-   "correct_index": 2,
-   "correct_indices": [
-    2
-   ],
-   "explanation_correct": "Contrast can affect kidney function, and metformin is held around the procedure as directed so the risk of a rare but serious reaction is avoided.",
-   "explanations_wrong": {
-    "0": "The scan can go ahead with the medicine managed around it.",
-    "1": "Doubling the dose has no protective effect.",
-    "3": "Continuing metformin without review is not the recommended approach."
-   },
-   "key_point": "Metformin with contrast: hold as directed, check kidney function.",
-   "id": "nclex-1295"
-  },
   {
    "track": "nclex",
    "section": "pharm",
@@ -322,32 +296,6 @@
   {
    "track": "nclex",
    "section": "risk_potential",
-   "topic": "post_operative_hemorrhage_signs",
-   "difficulty": "medium",
-   "item_type": "mcq",
-   "stem": "A client is two hours after surgery. Which finding should the nurse report first?",
-   "options": [
-    "A temperature of 37.4 C",
-    "A dressing that is soaked with fresh blood and a rising pulse",
-    "A request for a drink of water",
-    "Pain at the wound site scored 5 out of 10"
-   ],
-   "correct_index": 1,
-   "correct_indices": [
-    1
-   ],
-   "explanation_correct": "Fresh blood soaking the dressing with a rising pulse suggests active bleeding and is reported at once.",
-   "explanations_wrong": {
-    "0": "A near normal temperature does not indicate active bleeding.",
-    "2": "A request for a drink is managed within the postoperative plan.",
-    "3": "Pain is treated but is not the sign of bleeding."
-   },
-   "key_point": "After surgery: soaked dressing and rising pulse mean report bleeding.",
-   "id": "nclex-1306"
-  },
-  {
-   "track": "nclex",
-   "section": "risk_potential",
    "topic": "pressure_injury_nutrition",
    "difficulty": "medium",
    "item_type": "mcq",
@@ -370,32 +318,6 @@
    },
    "key_point": "Pressure injury healing: protein, energy, fluids, dietitian review.",
    "id": "nclex-1307"
-  },
-  {
-   "track": "nclex",
-   "section": "risk_potential",
-   "topic": "urinary_retention_after_surgery",
-   "difficulty": "medium",
-   "item_type": "mcq",
-   "stem": "A client has not passed urine for eight hours after surgery and is restless. What should the nurse do?",
-   "options": [
-    "Assess the bladder, report the finding and use the measures allowed to help him void",
-    "Restrict fluids until he passes urine",
-    "Record it and reassess in the morning",
-    "Press firmly on the lower abdomen"
-   ],
-   "correct_index": 0,
-   "correct_indices": [
-    0
-   ],
-   "explanation_correct": "Retention is painful and can damage the bladder, so it is assessed, reported and relieved with the measures available.",
-   "explanations_wrong": {
-    "1": "Restricting fluids worsens the problem without helping him void.",
-    "2": "Waiting until morning allows over-distension.",
-    "3": "Firm pressure on a full bladder risks injury."
-   },
-   "key_point": "No urine after surgery with restlessness: assess and report retention.",
-   "id": "nclex-1308"
   },
   {
    "track": "nclex",
