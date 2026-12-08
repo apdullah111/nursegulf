@@ -28,8 +28,23 @@ the loader will read the change as a regression the first time Start feels slow.
   link. When rationale should be fetched (a student wants it right after answering, not before) is a
   separate decision and is NOT part of this change.
 
+## Confirmed by source read (this replaces the original item 1)
+- src/bank.ts:189 loadBankSummary() reads only bank/index.json (comment at :150).
+- src/App.tsx:455 the app sets `bank` from loadBankSummary().
+- src/App.tsx:606-607 picker = trackSections(track) from taxonomy + sectionCounts(bank, track) on that manifest.
+- src/App.tsx:492 loadBank() separately; :1315 `bank.items.length ? bank : await loadBank()`.
+=> The picker is ALREADY metadata-driven. No picker change is needed; item 1 is dropped.
+=> Per-section counts are not rendered in the UI (only "All sections": 1,260 on gulf, matches index.json
+   standalone.gulf), so a twelve-row rendered comparison is impossible by construction.
+
+## Separate defect found while confirming (not part of this change)
+Switching track with a section selected calls go('practice', <old track's section id>), which does not
+exist on the new track: the practice view renders "No items in this section yet / This section is waiting
+for its first batch" and the picker is not rendered in that state, so there is no way back except nav.
+Fallback to All sections on track change would fix it. Measured: gulf 'management' -> NCLEX-RN.
+
 ## Change set (approved direction: option 2)
-1. Picker metadata from bank/index.json (counts.gulf, counts.nclex, topics, totals) instead of the flattened item array, so the picker renders before any group is fetched.
+1. (dropped - picker already reads the manifest; see above)
 2. preloadBank() -> per-track, per-section entry point, memoised per section, resolving only the groups covering the chosen section. Keep `bundled` for the all-groups path only if something still needs it.
 3. Split the error path: a failed bank chunk -> "a chunk failed, retry"; chunkFailureScreen()/reload-once stays for genuine stale deploys (vite:preloadError on a route).
 4. Independent defect, same file: any single chunk failure kills the whole practice page because one rejection poisons the shared promise.
