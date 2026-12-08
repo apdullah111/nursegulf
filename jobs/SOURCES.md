@@ -150,3 +150,10 @@ No login, no cookie, no browser needed. 94 requisitions, 13 nursing. Each row ca
 - Saudi German: career.saudigermanhealth.com is only a brochure site; its "Search Jobs" link points at aa303.taleo.net/careersection/sgh_external/jobsearch.ftl, and that host has no DNS record. The careers route is dead, not merely blocked.
 - Hamad Medical Corporation (hamad.qa): no response to a plain fetch; not yet tried in the browser.
 - Hamad (Qatar), checked in the browser 2026-12-07: www.hamad.qa/EN/Pages/Careers.aspx is a 404, and careers.hamad.qa does not resolve. Their vacancy route is not on the main domain; next step is to find it from their homepage menu in the browser.
+
+## Gone-link rule 2026-12-08
+A site sweep at 03:55 found 27 Lifepoint postings returning HTTP 410 Gone. Rule now in build.py:
+- gone.json is a permanent list of URLs confirmed gone (url -> date, status). verify_live() unions it into the dead set, so a gone id is never emitted again on any later run, even if a source keeps handing it back.
+- A 410 is trusted on every host, including the WAF-fronted ones. A 404 is trusted only on domains that answer honestly (careers.umich.edu, jobs.nhs.uk, inpa.gov.it, jobbank.gc.ca, mycareersfuture.gov.sg); jobs.lifepointhealth.net and jobs.chs.net never drop on 404 or 403, because they return those for live postings.
+- Timeouts, 429, 503 and blocked responses never drop a row. Unverifiable is not dead.
+- The 27 sweep URLs were seeded into gone.json with their observation date. From this machine they answer 403 (the WAF blocks this network), which is exactly why the sweep's 410 observation is the record rather than a live probe.

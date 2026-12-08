@@ -506,6 +506,7 @@ LIVE_CACHE='/downloads/nursegulf/live_cache.json'
 CHECK_ALL={'Michigan Medicine'}
 ROTATE=60
 DEAD=(404,410)
+GONE='/downloads/nursegulf/gone.json'  # urls confirmed gone for good; never emitted again
 # Domains behind a WAF answer 403/404 to crawlers while the posting is live: never drop on status alone there.
 WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net')
 
@@ -520,6 +521,14 @@ def _probe(url):
         except Exception:
             return None
     return None
+
+def load_gone():
+    try: return json.load(open(GONE))
+    except Exception: return {}
+
+def save_gone(g):
+    try: json.dump(g,open(GONE,'w'),indent=1)
+    except Exception: pass
 
 def probe_slice(rows):
     """Probe posting URLs and record their status. Small hard-404 sources every run,
@@ -548,6 +557,7 @@ def probe_slice(rows):
             res[futs[f]]=f.result()
             time.sleep(0.12)
     dead=0
+    gone=load_gone(); newgone=0
     for u,st in res.items():
         if st in DEAD:
             time.sleep(1.5)
@@ -555,6 +565,12 @@ def probe_slice(rows):
             if st2 in DEAD: dead+=1
             else: st=st2 or st
         if st: cache[u]={'t':today.isoformat(),'s':st}
+        # 410 is the server saying the posting is gone for good: trust it on any host.
+        # 404 counts only where the domain answers honestly (WAF hosts 404 live postings).
+        if st==410 or (st==404 and not any(h in u for h in WAF_HOSTS)):
+            if u not in gone:
+                gone[u]={'date':today.isoformat(),'status':st}; newgone+=1
+    if newgone: save_gone(gone)
     try: json.dump(cache,open(LIVE_CACHE,'w'))
     except Exception: pass
     print(f'liveness: probed {len(todo)} urls in {time.time()-t0:.0f}s, {dead} dead',file=sys.stderr)
@@ -567,9 +583,14 @@ def verify_live(rows,probe=False):
     if cache is None:
         try: cache=json.load(open(LIVE_CACHE))
         except Exception: cache={}
+    gone=load_gone()
     dead={u for u,v in cache.items() if v.get('s') in DEAD and not any(h in u for h in WAF_HOSTS)}
+    dead|=set(gone)
     dropped=[r for r in rows if (r.get('url') or '') in dead]
-    if dropped: print(f'liveness: dropping {len(dropped)} dead urls',file=sys.stderr)
+    if dropped:
+        bysrc={}
+        for r in dropped: bysrc[r.get('source','?')]=bysrc.get(r.get('source','?'),0)+1
+        print(f'liveness: dropping {len(dropped)} dead urls {bysrc}',file=sys.stderr)
     return [r for r in rows if (r.get('url') or '') not in dead]
 
 def emit(rows,probe=False):
