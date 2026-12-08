@@ -44,6 +44,10 @@ export type Entry = {
   deadline: Deadline;
   url: string;
   sourceChecked: string;
+  /** the last daily sweep's verdict for this entry: verified, no_date, blocked, unreachable,
+      unparsed, date_mismatch or quote_missing. A blocked or unreadable page keeps its last
+      confirmed date and stops moving its "Page checked" line, and the count line says how many. */
+  checkStatus: string;
 };
 
 export type Deadline =
@@ -185,6 +189,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       deadline: parseDeadline(str(e?.deadline_text) || str(e?.deadline), str(e?.deadline_date)),
       url,
       sourceChecked: str(e?.source_checked),
+      checkStatus: str(e?.check_status),
     });
   }
   return { feed: { generatedAt: str(raw?.generated_at) || null, entries }, skipped };
@@ -223,6 +228,8 @@ export const counts = (entries: Entry[]) => ({
   conditional: entries.filter((e) => e.eligible === 'conditional').length,
   blocked: entries.filter((e) => e.eligible === 'no').length,
   usable: entries.filter((e) => e.eligible !== 'no').length,
+  /** entries whose cited page could not be re-read on the last sweep */
+  unverified: entries.filter((e) => e.checkStatus === 'blocked' || e.checkStatus === 'unreachable' || e.checkStatus === 'unparsed').length,
 });
 
 /** how many of one funding group he can actually use, versus the true file count */

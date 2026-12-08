@@ -296,6 +296,7 @@ export function Scholarships() {
         <span>
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to you ·{' '}
           {matchedCounts.conditional} need a conditions check · {matchedCounts.blocked} not open to you
+          {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
         </span>
       </div>
 
