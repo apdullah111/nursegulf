@@ -88,11 +88,6 @@ const KIND_LABEL: Record<string, string> = {
   interior: 'Interior photograph',
 };
 
-/* A Wikimedia page is a repository whatever the record's source_type says: the record is the
-   roster's and it types those rows news, which is the nearest of its four values and not true. The
-   page says what the host is, and the roster is free to retype the row without this changing. */
-const isRepository = (host: string): boolean => /(^|\.)wikimedia\.org$|(^|\.)wikipedia\.org$/.test(host);
-
 const hostOf = (url?: string | null): string =>
   url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
 
@@ -144,9 +139,7 @@ export function Credits() {
               <li key={a.hospital + a.kind} className="ui-card credit">
                 <p className="credit-what">{KIND_LABEL[a.kind || ''] || 'Image'}</p>
                 <h4 className="credit-who">{a.hospital}</h4>
-                <p className="credit-licence">
-                  {isRepository(g.host) ? 'a media repository' : TYPE_LABEL[a.source_type || ''] || 'a published source'}
-                </p>
+                <p className="credit-licence">{TYPE_LABEL[a.source_type || ''] || 'a published source'}</p>
                 <a className="credit-link" href={a.source_url as string} target="_blank" rel="noopener noreferrer">
                   {g.host}
                 </a>
