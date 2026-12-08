@@ -259,7 +259,7 @@
 .sim-log-h{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700; margin-bottom:4px}
 .sim-log .l{display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:10px; align-items:baseline; font-size:var(--fs-small); line-height:1.45; color:var(--c-ink-2)}
 .sim-log .l b{font-variant-numeric:tabular-nums; font-weight:600; font-size:var(--fs-meta); color:var(--c-ink-3); text-align:left}
-.sim-log .l span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sim-log .l span{min-width:0; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2}
 .sim-log .l.alarm b{color:var(--c-danger-ink)}
 .sim-log .l.event b{color:var(--c-warn-ink)}
 .sim-log .l.act b{color:var(--c-accent-ink)}
@@ -744,3 +744,23 @@
 .sim-sup a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; margin:-10px 0; border:1px solid var(--c-line); border-radius:var(--r-pill); text-decoration:none}
 .sim-vent button{min-width:44px}
 .sim-mcard a[href]{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; margin:-8px 0; border:1px solid var(--c-line); border-radius:var(--r-pill); text-decoration:none}
+
+/* --- the cupboard has a verb ---------------------------------------------------------
+   A card was a button that selected itself and did nothing visible, and the only way to give
+   a drug was to find a small grip and drag it to a zone that appeared mid-drag. Each card now
+   carries the verb, and pressing it opens only the places that item can actually go. */
+.sim-cell{display:flex; flex-direction:column; gap:6px}
+.sim-cell-foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.sim-give{min-height:44px; padding:0 16px; border-radius:var(--r-pill); border:1px solid var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink); font:inherit; font-size:var(--fs-meta); font-weight:700; cursor:pointer}
+.sim-dests{display:flex; flex-wrap:wrap; gap:6px}
+.sim-dest{min-height:44px; padding:0 14px; border-radius:var(--r-pill); border:1px dashed var(--c-accent-line); background:none; color:var(--c-ink); font:inherit; font-size:var(--fs-meta); font-weight:600; cursor:pointer}
+.sim-dest:hover{border-style:solid; background:var(--c-accent-soft)}
+
+/* the number a drug moves, emphasised for a moment when the rate changes */
+@keyframes simEmph{0%{box-shadow:0 0 0 0 rgba(122,200,220,.55)} 55%{box-shadow:0 0 0 7px rgba(122,200,220,0)} 100%{box-shadow:0 0 0 0 rgba(122,200,220,0)}}
+.sim-page[data-emph="map"] .nm.map,
+.sim-page[data-emph="hr"] .nm.hr,
+.sim-page[data-emph="spo2"] .nm.spo2{animation:simEmph 2.6s ease-out 1; border-radius:10px}
+.sim-page[data-emph="map"] .nm.map span,
+.sim-page[data-emph="hr"] .nm.hr span,
+.sim-page[data-emph="spo2"] .nm.spo2 span{color:#eaf9ff}

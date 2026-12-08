@@ -106,6 +106,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   /* the alarm limits are two 44 px steppers each; inline in the strip they were 18 px, so they
      live behind one 44 px control instead of being aimed at */
   const [limOpen, setLimOpen] = useState(false);
+  /* when a rate changes, the number it moves is the thing the eye should land on: a learner
+     who watches for ten seconds and sees nothing concludes the drug did nothing */
+  const [flashVital, setFlashVital] = useState<string | null>(null);
+  const flashTimer = useRef<number | null>(null);
+  const flashOn = (k: string) => {
+    setFlashVital(k);
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlashVital(null), 2600);
+  };
   /* the tab row scrolls: a fade on a side means there is more that way, and the active tab is
      never left half off the edge */
   const catRow = useRef<HTMLDivElement | null>(null);
@@ -278,6 +287,25 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
   };
 
+  /* where this item can go, and nowhere else: a wrong destination that is visible is a
+     question, a wrong destination that is absent is a design */
+  const destsFor = (it: any): { key: string; label: string }[] => {
+    if (it.drugId) return [{ key: 'pumpA', label: 'Channel A' }, { key: 'pumpB', label: 'Channel B' }];
+    if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand' }];
+    if (it.kind === 'fluid') return [{ key: 'hook', label: 'Hang it on the hook' }];
+    return [];
+  };
+  const verbFor = (it: any): string => (it.drugId ? 'Give' : it.id === 'cannula' ? 'Site' : it.kind === 'fluid' ? 'Hang' : 'Use');
+
+  /* which number a drug moves, read off its own effect table rather than assumed */
+  const vitalFor = (id: string): string => {
+    const d: any = DRUGS.find((x: any) => x.id === id) || {};
+    const keys = Object.keys(d.effects || d.effect || {}).join(' ').toLowerCase();
+    if (/spo2|fio2|oxygen|rr|resp/.test(keys)) return 'spo2';
+    if (/(^|\s)(hr|chrono)/.test(keys) && !/svr|map|contract/.test(keys)) return 'hr';
+    return 'map';
+  };
+
   const endDrag = (e: React.PointerEvent) => {
     const d = drag;
     setDrag(null);
@@ -340,7 +368,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const drugId = drugIn(ch);
     if (!s || !drugId) return;
     if (pumpUi[ch].running) { s.stopPump(drugId); setPump(ch, { running: false }); }
-    else { s.startPump(drugId, pumpUi[ch].rate); setPump(ch, { running: true }); }
+    else { s.startPump(drugId, pumpUi[ch].rate); setPump(ch, { running: true }); flashOn(vitalFor(drugId)); }
   };
 
   /* off the pump means off: the infusion stops and the drug goes back to the cupboard, which
@@ -361,6 +389,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     if (!s || !drugId) return;
     setPump(ch, { rate: next });
     s.setRate(drugId, next);
+    flashOn(vitalFor(drugId));
   };
 
   const nudge = (ch: PumpChannel, d: number) => {
@@ -411,7 +440,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   };
 
   return (
-    <div className="sim-page" onPointerMove={moveDrag} onPointerUp={endDrag}>
+    <div className="sim-page" data-emph={flashVital || undefined} onPointerMove={moveDrag} onPointerUp={endDrag}>
       {/* the site's bottom bar steps aside on this page, so the bay carries its own way out,
           and it is pinned: a way out must never depend on where the page is scrolled */}
       {onLeave && (
@@ -804,7 +833,6 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
         </div>
         <div className="sim-shelf-h">
-          <span>{ITEMS.length} stocked · the same cabinet in every case</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search everything" aria-label="Search the cupboard" />
         </div>
         <div className="sim-cats-wrap" data-fade={catFade}>
@@ -820,8 +848,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           {items.map((it) => {
             const cls = classById(it.classId);
             return (
-              <button key={it.id} className={'sim-item' + (sel === it.id ? ' on' : '')}
-                onFocus={() => setSel(it.id)}>
+              <div key={it.id} className="sim-cell">
+              <button className={'sim-item' + (sel === it.id ? ' on' : '')}
+                onClick={() => setSel(sel === it.id ? null : it.id)}>
                 {/* the grip is the drag handle: a thumb on it is a drag, a thumb on the
                     card is a scroll, and the browser is told which before it decides */}
                 <span className="sim-grip" aria-hidden="true" onPointerDown={(e) => startDrag(e, it.id)} />
@@ -835,6 +864,31 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                 </span>
                 <span className="sim-item-cls" style={{ background: cls.fill, color: cls.ink }}>{cls.name}</span>
               </button>
+              <div className="sim-cell-foot">
+                <button
+                  className="sim-give"
+                  aria-expanded={sel === it.id}
+                  onClick={(e) => {
+                    const cell = (e.currentTarget as HTMLElement).closest('.sim-cell');
+                    setSel(sel === it.id ? null : it.id);
+                    /* the destinations open under the card, so bring them into the drawer's
+                       own viewport: an option below the fold is an option that is not there */
+                    window.setTimeout(() => cell?.scrollIntoView({ block: 'nearest' }), 60);
+                  }}
+                >
+                  {verbFor(it)}
+                </button>
+                {sel === it.id && (
+                  <div className="sim-dests">
+                    {destsFor(it).map((d) => (
+                      <button key={d.key} className="sim-dest" onClick={() => { dropOn(it.id, d.key, 0, 0); setSel(null); }}>
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              </div>
             );
           })}
           {/* bays with nothing referenced yet stay visibly empty: the cabinet is the same
