@@ -304,7 +304,9 @@ const SHORT: Record<string, string> = {
 
 /** One sentence: what the page already is, then the two things worth fixing first. */
 function headlineFor(checks: GeneralCheck[], p: ParsedCV): string {
-  const who = p.identity.name ? p.identity.name.split(' ')[0] : 'This CV';
+  // The fallback already ends in the noun, so it cannot take a possessive: building the sentence
+  // from a label plus "CV" produced "This CV's CV passes 3 of 15 checks" on every nameless CV.
+  const subject = p.identity.name ? `${p.identity.name.split(' ')[0]}'s CV` : 'This CV';
   const failed = checks
     .filter((c) => !c.ok)
     .sort((a, b) => WEIGHT[b.severity] - WEIGHT[a.severity]);
@@ -312,13 +314,13 @@ function headlineFor(checks: GeneralCheck[], p: ParsedCV): string {
   const passed = checks.filter((c) => c.ok).map((c) => SHORT[c.id] || c.label.toLowerCase());
 
   if (!failed.length) {
-    return `${who}'s CV carries everything a reader looks for on a nursing page: ${passed.slice(0, 4).join(', ')}. There is nothing structural to fix.`;
+    return `${subject} carries everything a reader looks for on a nursing page: ${passed.slice(0, 4).join(', ')}. There is nothing structural to fix.`;
   }
   const fix = (serious.length ? serious : failed).slice(0, 2).map((c) => SHORT[c.id] || c.label.toLowerCase());
   if (!serious.length) {
-    return `${who}'s CV carries the structure a reader needs, and passes ${checks.length - failed.length} of ${checks.length} checks. What is left is polish: ${fix.join(' and ')}.`;
+    return `${subject} carries the structure a reader needs, and passes ${checks.length - failed.length} of ${checks.length} checks. What is left is polish: ${fix.join(' and ')}.`;
   }
-  return `${who}'s CV passes ${checks.length - failed.length} of ${checks.length} checks, and ${passed.length ? `does show ${passed.slice(0, 2).join(' and ')}` : 'does not yet show the basics'}. The two worth fixing first: ${fix.join(' and ')}.`;
+  return `${subject} passes ${checks.length - failed.length} of ${checks.length} checks, and ${passed.length ? `does show ${passed.slice(0, 2).join(' and ')}` : 'does not yet show the basics'}. The two worth fixing first: ${fix.join(' and ')}.`;
 }
 
 /** Skill and language labels, for a caller that wants the raw vocabulary names. */
