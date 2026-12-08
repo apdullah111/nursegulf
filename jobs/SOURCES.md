@@ -361,7 +361,9 @@ Doors we could not open, and what each looked like:
 - MHH Hannover: SuccessFactors tenant, unproven - no fetchable requisition list found.
 
 Language: none of the 207 adverts states a German level. The absence is the finding. The page carries one
-sentence, "Employers in Germany do not state a German level on their adverts. Ask before you apply.", and
+sentence, "The German adverts in this feed do not state a German level. Ask the employer before you apply.",
+and that sentence claims only what was measured - this feed's 207 adverts - not what every employer in the
+country does, and
 this paragraph is the detail behind it; the manifest also carries it as `source_note`, which nothing
 renders. Do not add "the usual requirement is B2" - no source states it, and the site carries no
 explanatory text for visitors beyond that sentence.
@@ -378,3 +380,24 @@ needs a browser-driven probe (read the rendered list, then find what feeds it) b
 writing. `karriere.muenchen-klinik.de` does not resolve.
 robots.txt: a named-bot block for SEO crawlers, and for `*` only /typo3/, /typo3conf/ and /typo3temp/ - the
 jobs pages are allowed.
+
+## Bundesagentur fuer Arbeit Jobboerse - checked 2026-12-08, NOT BUILT (its terms do not allow it)
+
+The national route: one source for the whole country instead of one city at a time.
+
+1. The API in front of it does not answer for us. `rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs`
+   answers HTTP 403 "No match found for request", with the community `X-API-Key` header and without it, and with
+   a browser user agent. Same 403 as the earlier probe.
+2. The public search page does answer. `www.arbeitsagentur.de/jobsuche/suche?was=Pflegefachkraft&wo=Deutschland`
+   returns 200 server-rendered, 25 postings a page, each with title, employer, Arbeitsort, Anstellungsart and a
+   publication line, and `jobsuche/jobdetail/<refnr>` opens the vacancy itself. The data is there and the shape
+   would suit the feed.
+3. The terms stop it. The Impressum says the content is freely accessible "zur Information", and that any use
+   "zu anderen Zwecken, insbesondere die Verwendung der Inhalte in eigenen Werken, das Vervielfaeltigen/Kopieren
+   oder das Verbreiten" needs the BA's prior express permission. The Nutzungsbedingungen separately forbid
+   using unauthorised programmatic interfaces to read portal content out "zum Zweck der Datensammlung und
+   -auswertung". Publishing these postings in our feed is the use both clauses describe.
+
+So we do not build it, and Germany keeps its three employer routes. robots.txt would have allowed the fetch
+(`Allow: /`), but robots governs crawling, not republication; the terms govern the republication.
+If the national route is wanted later: ask the BA for written permission, or use a board whose terms allow reuse.

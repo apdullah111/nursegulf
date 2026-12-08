@@ -1288,7 +1288,7 @@ COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates'
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا')]
 CODES={c[0] for c in COUNTRIES}
-PUBLISHED_NOTES={'DE':'Employers in Germany do not state a German level on their adverts. Ask before you apply.'}
+PUBLISHED_NOTES={'DE':'The German adverts in this feed do not state a German level. Ask the employer before you apply.'}
 PUBLISHED_SOURCE_NOTES={'DE':'Checked across all 207 German postings on this route on 2026-12-08 and none states a level. The federal employment agency board (Bundesagentur Jobsuche) answers 403 to us, so this list is employer-sourced: Charite and Vivantes in Berlin, Uniklinikum Koeln in Cologne.'}
 NOTES_IN=1
 LOWNOTE={'US','CA','SA','AE','QA','OM','BH','IN'}
