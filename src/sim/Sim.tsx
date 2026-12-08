@@ -186,6 +186,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
      count of live alarms as a number only - a second set of chips would be a second alarm row
      to reconcile, and one of them would eventually disagree. */
   const [monOut, setMonOut] = useState(false);
+  /* the bedside: what a nurse can find by looking, opened by touching the patient rather than
+     announced as a step. Nothing in the run requires it; everything in the run is easier with it. */
+  const [exam, setExam] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -683,6 +686,32 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         />
 
         <Monitor register={register} alarmRef={alarmRef} />
+
+        {/* the patient is the source of truth, so the patient is the control: this sits on the
+            bed, not in the toolbar, and the run is winnable without ever touching it */}
+        <button
+          className={'sim-examine' + (exam ? ' on' : '')}
+          onClick={() => setExam((v) => !v)}
+          aria-expanded={exam}
+          aria-label="Examine the patient"
+        >
+          Examine
+        </button>
+        {exam && (
+          <div className="sim-exam" role="region" aria-label="Bedside findings">
+            <div className="sim-exam-h"><b>At the bedside</b><button onClick={() => setExam(false)} aria-label="Close the bedside findings">&times;</button></div>
+            {(['capRefill', 'mentation', 'mottling', 'urine', 'chest', 'skin'] as const).map((k) => {
+              const f = simRef.current?.assess(k);
+              return f ? (
+                <div key={k} className="sim-exam-row">
+                  <span>{f.label}</span>
+                  <b>{f.value}</b>
+                </div>
+              ) : null;
+            })}
+            <p className="sim-exam-note">The monitor shows what is measured. This is what you can see.</p>
+          </div>
+        )}
 
 
         {call.open && (

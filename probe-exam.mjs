@@ -1,0 +1,23 @@
+import puppeteer from 'puppeteer-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+const DIR='dist';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const b=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(b);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(5090);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+for(const f of fs.readdirSync('dist/assets').filter(f=>f.startsWith('index-')&&f.endsWith('.js'))){const b=fs.readFileSync('dist/assets/'+f);console.log('ASSET',f,b.length,'sha256',crypto.createHash('sha256').update(b).digest('hex').slice(0,12))}
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://127.0.0.1:5090/nursegulf/sim/',{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await (await pg.$('.sim-begin')).tap(); await wait(1400);
+const ex=await pg.$('.sim-examine');
+console.log('EXAMINE PRESENT', !!ex, ex? JSON.stringify(await pg.evaluate(e=>{const r=e.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),label:e.textContent.trim()}},ex)):'');
+await pg.evaluate(()=>document.querySelector('.sim-examine').click()); await wait(600);
+console.log('PANEL', await pg.evaluate(()=>{const p=document.querySelector('.sim-exam'); return p? p.textContent.replace(/\s+/g,' ').slice(0,120):'none'}));
+const rows=async()=>pg.evaluate(()=>[...document.querySelectorAll('.sim-exam-row')].map(r=>r.textContent.replace(/\s+/g,' ').trim()));
+console.log('FINDINGS t0', JSON.stringify(await rows()));
+await pg.screenshot({path:'/tmp/exam-t0.png'});
+await pg.evaluate(()=>{[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='4×')?.click()});
+await wait(22000);
+console.log('FINDINGS later', JSON.stringify(await rows()));
+await pg.screenshot({path:'/tmp/exam-later.png'});
+await b.close(); srv.close(); process.exit(0);

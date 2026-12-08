@@ -872,3 +872,17 @@
 .sim-vstrip{position:static; display:flex; align-items:baseline; gap:14px; padding:8px 12px; background:rgba(8,16,20,.96); backdrop-filter:blur(8px); border-bottom:1px solid rgba(220,238,242,.14); font-size:var(--fs-meta); color:#dceef2}
 .sim-vstrip b{font-size:15px; font-weight:700; margin-right:3px}
 .sim-vstrip-alarms{margin-left:auto; opacity:.8}
+
+/* the bedside: on the bed, small, and never a step the run makes you take */
+.sim-examine{position:absolute; left:3%; bottom:4%; z-index:6; display:flex; align-items:center; gap:6px;
+  min-height:36px; padding:6px 12px; border-radius:var(--r-pill); cursor:pointer; font:inherit; font-size:var(--fs-meta); font-weight:700;
+  color:#dceef2; background:rgba(8,16,20,.82); border:1px solid rgba(160,205,220,.22); backdrop-filter:blur(6px)}
+.sim-examine:hover{border-color:var(--c-accent-line); color:var(--c-accent-ink)}
+.sim-exam{position:absolute; left:3%; right:3%; bottom:calc(4% + 46px); z-index:7; padding:10px 12px 8px;
+  border-radius:12px; background:rgba(8,16,20,.95); border:1px solid rgba(160,205,220,.18); backdrop-filter:blur(10px); color:#dceef2}
+.sim-exam-h{display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8fb0bb; margin-bottom:6px}
+.sim-exam-h button{background:none; border:0; color:#8fb0bb; font-size:16px; line-height:1; cursor:pointer; padding:0 2px}
+.sim-exam-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:4px 0; border-top:1px solid rgba(160,205,220,.10); font-size:var(--fs-meta)}
+.sim-exam-row span{color:#9fbcc6}
+.sim-exam-row b{font-weight:700; text-align:right}
+.sim-exam-note{margin:6px 0 0; font-size:10px; color:#7f9aa4}
