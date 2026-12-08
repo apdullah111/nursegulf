@@ -529,6 +529,60 @@ def orc2(): return orc(ORC_TENANTS[1][0])
 def orc3(): return orc(ORC_TENANTS[2][0])
 
 
+# ---------------- Jordan Jobs (jojobhub.com), Jordan ----------------
+# Next.js site; robots allows /jobs/* and /job/*, disallows query searches on q=. Posting data is in the RSC payload.
+JOJOB_CAT='https://jojobhub.com/en/jobs/healthcare-medical'
+def jojobhub(pages=6):
+    slugs=[]
+    for pg in range(1,pages+1):
+        u=JOJOB_CAT if pg==1 else f'{JOJOB_CAT}?page={pg}'
+        try: s=get(u)
+        except Exception as e:
+            print('jojobhub list fail',pg,type(e).__name__,file=sys.stderr); break
+        found=re.findall(r'href="(/en/job/[a-z0-9\-]+)"',s)
+        if not found: break
+        for h in found:
+            if h not in slugs: slugs.append(h)
+    if not slugs: raise RuntimeError('jojobhub category page returned no job links')
+    out=[]
+    for h in slugs:
+        if not re.search(r'(?i)nurs|midwif|تمريض', h): continue
+        url='https://jojobhub.com'+h
+        try: s=get(url)
+        except Exception as e:
+            print('jojobhub job fail',h,type(e).__name__,file=sys.stderr); continue
+        m=re.search(r'\{\\"id\\":\d+,\\"public_id\\".*?\\"platform_apply\\":(?:true|false)\}',s,re.S)
+        if not m:
+            print('jojobhub no payload',h,file=sys.stderr); continue
+        try: j=json.loads(m.group(0).replace('\\"','"'))
+        except Exception as e:
+            print('jojobhub bad payload',h,type(e).__name__,file=sys.stderr); continue
+        if (j.get('status') or '')!='published': continue
+        exp=(j.get('expires_at') or '')[:10]
+        if exp:
+            try:
+                if exp<TODAY.isoformat(): continue
+            except Exception: pass
+        title=strip(j.get('title_en') or j.get('title_ar') or '')
+        if not NURSE.search(title): continue
+        cid=str(j.get('company_id') or '')
+        employer=''
+        cm=re.search(r'\\"id\\":'+re.escape(cid)+r',\\"name_ar\\":\\"(.*?)\\",\\"name_en\\":\\"(.*?)\\"',s)
+        if cm: employer=strip(cm.group(2)) or strip(cm.group(1))
+        if not employer:
+            employer=strip(j.get('employer_name') or '')
+        if not employer or employer.lower() in ('undisclosed employer',):
+            # The board runs anonymous classifieds; a row needs a real employer, so this one does not ship.
+            continue
+        desc=strip(j.get('description_en') or j.get('description_ar') or '')[:4000] or None
+        posted=(j.get('published_at') or '')[:10] or None
+        out.append(dict(title=title,employer=employer,city=strip(j.get('city') or ''),
+            country='JO',url=url,posted=posted,deadline=exp or None,
+            source='Jordan Jobs',sector='hospital',description=desc))
+    print('jojobhub rows',len(out),file=sys.stderr)
+    return out
+
+
 # ---------------- American Hospital Dubai (UAE) ----------------
 # Oracle candidate-experience tenant found by sweeping the platform for nursing requisitions.
 AHD_HOST='fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com'; AHD_SITE='CX_1'
@@ -1188,7 +1242,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','jojobhub','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):

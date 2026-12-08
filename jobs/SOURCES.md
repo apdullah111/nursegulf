@@ -329,3 +329,27 @@ Method: instead of guessing employers, query the ATS platforms by location and k
 - Public posting verified in the cloud browser: https://fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5230 renders the full JOB DESCRIPTION with no login. Host added to `ORC_VERIFIED`.
 - Built and emitted locally only: feed would go 5,565 to 5,580, UAE 87 to 102, 351 KB gzipped. **Not pushed**, per the freeze on feed files. Stage name `ahd`.
 - Also surfaced and not built: `eftr.fa.em2.oraclecloud.com` site CX_1 is Health Shield Medical Center (Abu Dhabi) with 10 nursing requisitions but an empty description field on the sample checked, so it would need the browser-verified empty-summary route if it is wanted.
+
+## Jordan Jobs (jojobhub.com) - probed 2026-12-08, NO ROWS
+
+`https://jojobhub.com/en/jobs/healthcare-medical` answers from here and is a real
+Jordanian job board, server-rendered through a Next.js RSC payload. Its nursing
+list returned 16 postings, all with real titles (Staff Nurse, Registered Nurse -
+Cath Lab, ICU nurse, dialysis nurse), real dates, governorates in Arabic and
+English, and a working apply action on the employer-agnostic site.
+
+They cannot ship. On every one of the 16 postings the company record the payload
+points at is the board's own placeholder for an anonymous advertiser: its
+English name reads "Undisclosed Employer" and its Arabic name says the same.
+These are anonymous classified ads, not employer requisitions. A row without a
+real employer does not ship under our rules, so the stage now drops any posting
+whose employer is undisclosed or empty. It yields 0 rows today and will pick up
+any named-employer nursing ad the board posts later.
+
+One slug (`/en/job/nurse-jordan-7330-1`) returns a payload this parser cannot
+decode (JSONDecodeError); it is skipped, not counted.
+
+What this proves for Jordan: a Jordanian board does answer us, and Jordanian
+nursing demand is real and current. What it does not prove: any named employer
+hiring. Jordan stays at 0 rows, and the reason is now written down as
+"board answers, employers unpublished" - not as a country without nursing jobs.
