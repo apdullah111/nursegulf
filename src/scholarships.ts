@@ -77,10 +77,13 @@ export const FUNDING: { key: Funding; label: string; short: string }[] = [
 
 export const fundingLabel = (f: Funding) => FUNDING.find((x) => x.key === f)?.label || '';
 
+/* These labels answer one question: does the scheme admit an Egyptian applicant. They are not a
+   judgement about the person reading the page - the feed cannot know whether he holds a degree
+   yet - so they name the applicant group and never say "you". */
 export const ELIGIBLE: { key: Eligible; label: string }[] = [
-  { key: 'yes', label: 'Open to you' },
-  { key: 'conditional', label: 'Check the conditions' },
-  { key: 'no', label: 'Not open to you' },
+  { key: 'yes', label: 'Open to Egyptians' },
+  { key: 'conditional', label: 'Conditions apply' },
+  { key: 'no', label: 'Closed to Egyptians' },
 ];
 
 export const eligibleLabel = (e: Eligible) => ELIGIBLE.find((x) => x.key === e)?.label || '';

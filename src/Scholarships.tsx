@@ -294,8 +294,8 @@ export function Scholarships() {
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the file'}</span>
         <span>
-          {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to you ·{' '}
-          {matchedCounts.conditional} need a conditions check · {matchedCounts.blocked} not open to you
+          {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
+          {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
         </span>
       </div>
