@@ -77,7 +77,9 @@
     if (e.__ngReplay) return;
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast')) return;
+    /* the footer is not the gate's business: the privacy note and the credits page open
+       without an account, first click or not */
+    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast, .foot')) return;
     var hit = t.closest(INTERACTIVE);
     if (!hit || hit.disabled) return;
     if (!gateCouldMatter()) return;

@@ -825,3 +825,38 @@ body.exam-live .ng-auth-user{display:none !important}
 .practice-bar select{font:600 13px 'Inter Variable';padding:7px 10px;border-radius:var(--r-2);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);max-width:min(320px,62vw)}
 .practice-bar select:focus-visible{outline:2px solid var(--brand,#2f9e8f);outline-offset:1px}
 @media (max-width:560px){.practice-bar{gap:8px}.practice-bar label{width:100%}.practice-bar select{flex:1 1 auto}}
+
+/* ---------- site footer ---------- */
+/* The bottom of every page: the privacy note and the credits page, and nothing
+   else. One row at 1280, three stacked blocks at 360. No request of its own -
+   the mark is the header's gradient tile with an inline heartbeat - and every
+   value below is a token, so it reads as the end of the page rather than a
+   strip bolted onto it. */
+.app{display:flex;flex-direction:column}
+.app>main{flex:1 0 auto}
+.foot{margin-top:auto;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(220,238,242,.012),rgba(220,238,242,.05))}
+.foot-in{width:100%;max-width:var(--wrap);margin:0 auto;padding:var(--sp-6) var(--gutter);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4) var(--sp-5)}
+.foot-brand{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--h-md);
+  color:var(--ink);text-decoration:none;font-family:var(--ff-head);font-weight:800;
+  font-size:var(--fs-lead);letter-spacing:var(--ls-tight);border-radius:var(--r-3)}
+.foot-mark{width:28px;height:28px;border-radius:var(--r-1);display:grid;place-items:center;
+  color:#04100f;background:linear-gradient(140deg,#5eead4,#2dd4bf 45%,#0f766e);
+  box-shadow:0 6px 18px -10px rgba(45,212,191,.9)}
+.foot-name{transition:color var(--dur-2) var(--ease-soft)}
+.foot-brand:hover .foot-name{color:var(--c-accent-bright)}
+.foot-line{flex:1 1 260px;margin:0;color:var(--c-ink-3);font-size:var(--fs-small);line-height:var(--lh-snug)}
+.foot-links{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--h-md);
+  padding:0 var(--sp-4);border-radius:var(--r-3);border:1px solid var(--line);background:var(--surface);
+  color:var(--c-ink-2);font-size:var(--fs-small);font-weight:600;text-decoration:none;
+  transition:color var(--dur-2) var(--ease-soft),background var(--dur-2) var(--ease-soft),border-color var(--dur-2) var(--ease-soft)}
+.foot-links a:hover{color:var(--ink);background:var(--surface-2);border-color:var(--c-accent-line)}
+.foot-brand:focus-visible,.foot-links a:focus-visible{outline:none;box-shadow:var(--ring)}
+@media (max-width:639px){
+  .foot-in{padding:var(--sp-5) var(--gutter);gap:var(--sp-3)}
+  .foot-line{flex:1 1 100%;order:3}
+  .foot-links{width:100%;margin-left:0;order:4}
+  .foot-links a{flex:1 1 0}
+}

@@ -8,6 +8,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
+import { SiteFooter } from './SiteFooter';
 import { sectionCounts } from './bank';
 import { SECTIONS } from './taxonomy';
 
@@ -68,8 +69,17 @@ const FEED_PAGES: Record<string, string> = {
   events: 'Events',
 };
 
-/** Route id (the last path segment) to rendered markup. */
+/* The footer every page carries, rendered once at build time: a page served with scripts off still
+   reaches the privacy note and the credits page. The app renders the same component on load. */
+const FOOT = renderToStaticMarkup(<SiteFooter />);
+
+/** Route id (the last path segment) to rendered markup, with the footer every page carries. */
 export function renderRoute(id: string, summary?: any): string | null {
+  const body = routeBody(id, summary);
+  return body === null ? null : body + FOOT;
+}
+
+function routeBody(id: string, summary?: any): string | null {
   if (id === 'home') return home(summary);
   if (FEED_PAGES[id]) {
     return staticNav(id) + renderToStaticMarkup(

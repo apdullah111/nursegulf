@@ -30,6 +30,7 @@ import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { Empty } from './Empty';
 import { Credits } from './Credits';
+import { SiteFooter } from './SiteFooter';
 import { SimPage } from './sim/Sim';
 import { Analytics } from './Analytics';
 
@@ -741,7 +742,9 @@ export function App() {
         </main>
         {/* the simulator is a place, not a page: the bar would sit between the patient and
             his drugs on a phone, so it steps aside there. The sticky site header, and the
-            bay's own Leave control, are the way out. */}
+            bay's own Leave control, are the way out. The footer steps aside for the same
+            reason: the bay is the whole screen. */}
+        {route.name !== 'sim' && <SiteFooter />}
         <nav className={'tabbar' + (route.name === 'sim' ? ' is-off' : '')} aria-label="Main" ref={tabRef}>
           {TABS.map((t) => (
             <button
