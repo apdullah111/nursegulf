@@ -52,7 +52,7 @@
 
   var t0 = 0, last = 0, raf = 0, ended = false, built = false;
   var bgFade = -1;
-  var dust = null, safety = 0, hiddenAt = 0, painted = false, skipping = false;
+  var dust = null, safety = 0, safetyStarted = false, hiddenAt = 0, painted = false, skipping = false;
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function smooth(a, b, t) { var x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
@@ -450,7 +450,12 @@
   function onVis() {
     var now = performance.now();
     if (document.visibilityState === 'hidden') { hiddenAt = now; return; }
-    if (!painted) { t0 = now; last = now; }
+    if (!painted) {
+      t0 = now; last = now;
+      /* the safety net is measured from the same moment as the clock, so a slow first frame cannot
+         make it fire early and cut the arrival it is meant to be a backstop for */
+      if (!safetyStarted) { safetyStarted = true; window.clearTimeout(safety); safety = window.setTimeout(finish, END + 2500); }
+    }
     else if (hiddenAt) { t0 += now - hiddenAt; hiddenAt = 0; }
   }
 
@@ -464,11 +469,12 @@
 
   function begin() {
     if (ended) return;
-    /* the clock may already have been running since parse (see the head boot script): the acts
-       are wall clock, so whatever part of ARRIVE happened before this frame was on screen is
-       simply behind us rather than added to the visitor's wait */
-    t0 = (typeof window.__ngIntroAt === 'number' && window.__ngIntroAt > 0) ? Math.min(performance.now(), window.__ngIntroAt) : performance.now();
-    last = t0;
+    /* The clock starts at the first painted frame, not at parse. Starting it at parse spent the
+       arrival before it could be seen on a slow device: on a throttled phone the overlay was gone
+       by 2.2s of wall clock and the visitor met the site with no arrival at all. A clock that runs
+       before there is a frame to run it on measures the network, not the animation. */
+    t0 = 0;
+    last = 0;
     raf = window.requestAnimationFrame(frame);
   }
 
