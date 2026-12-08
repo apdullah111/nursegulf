@@ -785,3 +785,23 @@
 .sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 26px,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
 .sim-cats-wrap::after{width:44px; background:linear-gradient(270deg,rgba(3,10,13,.95) 0,rgba(3,10,13,.55) 45%,rgba(3,10,13,0) 100%)}
 .sim-cats-wrap::before{width:44px; background:linear-gradient(90deg,rgba(3,10,13,.95) 0,rgba(3,10,13,.55) 45%,rgba(3,10,13,0) 100%)}
+
+/* the cannula gauge table: the drawer's own ink and scale, the reference's own structure */
+.sim-gc{display:block; flex-basis:100%; margin-top:2px}
+.sim-gc-h{display:block; font-size:var(--fs-meta); font-weight:700; color:var(--c-ink)}
+.sim-gc-sub{display:block; font-size:10px; color:var(--c-ink-3); margin:1px 0 5px}
+.sim-gc table{border-collapse:collapse; width:100%}
+.sim-gc tr{border-top:1px solid var(--c-line)}
+.sim-gc tr:last-child{border-bottom:1px solid var(--c-line)}
+.sim-gc td{padding:2px 0; vertical-align:middle}
+.sim-gc-sw{width:28px}
+.sim-gc-sw > span:first-child{display:block; width:22px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.45)}
+.sim-gc th{text-align:left; font-size:var(--fs-meta); font-weight:700; padding:2px 8px 2px 0; width:42px; white-space:nowrap}
+.sim-gc-od{font-size:var(--fs-meta); color:var(--c-ink-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sim-gc-note{margin:5px 0 0; font-size:9.5px; line-height:1.45; color:var(--c-ink-3)}
+.sim-gc-note b{font-weight:600; color:var(--c-ink-2)}
+.sim-gc-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.sim-gc-open{min-height:44px; padding:0 14px; border-radius:var(--r-pill); border:1px solid var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink); font:inherit; font-size:var(--fs-meta); font-weight:700; cursor:pointer}
+.sim-gcwrap{max-width:340px}
+.sim-gcwrap .sim-link{margin-top:12px; min-height:44px}
+.sim-dest.sim-gc-open{border-style:solid; border-color:var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink)}

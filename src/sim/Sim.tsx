@@ -4,6 +4,7 @@ import './sim.css';
 import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
+import { gaugeOf } from './gauges';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
@@ -31,6 +32,34 @@ function fmtDuration(totalSeconds: number) {
   if (!restMinutes) return head + ' ' + part(seconds, 'second');
   if (!seconds) return head + ' ' + part(restMinutes, 'minute');
   return head + ' ' + part(restMinutes, 'minute') + ' ' + part(seconds, 'second');
+}
+
+/** the one reference in the cupboard: true outside the case, so it sits where the gauge is chosen */
+function GaugeCard() {
+  const rows: [number, string][] = [[14, '2.20'], [16, '1.70\u20131.78'], [18, '1.27\u20131.35'], [20, '1.04\u20131.12'], [22, '0.84\u20130.91'], [24, '0.66\u20130.74']];
+  return (
+    <div className="sim-gc">
+      <b className="sim-gc-h">Cannula gauge colour code</b>
+      <span className="sim-gc-sub">ISO 10555-5 colour, catheter outer diameter in mm</span>
+      <table>
+        <caption className="sim-gc-sr">Peripheral IV cannula gauge colour code with catheter outer diameter</caption>
+        <tbody>
+          {rows.map(([g, od]) => (
+            <tr key={g}>
+              <td className="sim-gc-sw">
+                <span style={{ background: gaugeOf(g).hex }} aria-hidden="true" />
+                <span className="sim-gc-sr">{gaugeOf(g).colour.toLowerCase()}</span>
+              </td>
+              <th scope="row">{g}G</th>
+              <td className="sim-gc-od">OD {od} mm</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="sim-gc-note"><b>OD ranges:</b> BD Insyte Autoguard BC; B.Braun Introcan Safety. 14G is B.Braun's figure alone.
+        <br /><b>Colours</b> are a screen rendering of the standard, not sampled from a manufacturer's ink. Match a device against the code, not against a screen.</p>
+    </div>
+  );
 }
 
 export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
@@ -97,6 +126,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
   const [guide, setGuide] = useState(false);
+  const [gcSheet, setGcSheet] = useState(false);
   const [prebrief, setPrebrief] = useState(true);
   const [debrief, setDebrief] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
@@ -898,6 +928,13 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                 </button>
                 {sel === it.id && (
                   <div className="sim-dests">
+                    {/* the reference opens as its own sheet: the table is 256 px tall and the
+                        drawer's viewport is 162, so inline it pushed the destination off the
+                        screen at the moment it was needed. It sits in the same row as the
+                        destination so that the scroll which reveals one reveals the other. */}
+                    {it.id === 'cannula' && (
+                      <button className="sim-dest sim-gc-open" onClick={() => setGcSheet(true)}>Gauge colour code</button>
+                    )}
                     {destsFor(it).map((d) => (
                       <button key={d.key} className="sim-dest" onClick={() => { dropOn(it.id, d.key, 0, 0); setSel(null); }}>
                         {d.label}
@@ -905,6 +942,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                     ))}
                   </div>
                 )}
+
               </div>
               </div>
             );
@@ -1056,6 +1094,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         </div>,
         document.body
       )}
+
+      {gcSheet && typeof document !== 'undefined' && createPortal(
+        <div className="sim-modal" onClick={() => setGcSheet(false)}>
+          <div className="sim-modal-in sim-gcwrap" onClick={(e) => e.stopPropagation()}>
+            <GaugeCard />
+            <button className="sim-link" onClick={() => setGcSheet(false)}>Close</button>
+          </div>
+        </div>, document.body)}
 
       {debrief && typeof document !== 'undefined' && createPortal(
         <div className="sim-modal">
