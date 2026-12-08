@@ -87,9 +87,13 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 
 /* ---------- type ---------- */
 .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:600 11px 'Inter Variable';letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:var(--r-pill)}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.16);animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(45,212,191,.14)}50%{box-shadow:0 0 0 7px rgba(45,212,191,.05)}}
-@media (prefers-reduced-motion: reduce){.eyebrow .dot{animation:none}}
+/* The breathing dot is a static dot plus one glow layer whose opacity and scale the compositor can
+   animate on its own. Animating box-shadow repainted a blurred shadow on the main thread every
+   frame; nothing about the look needs that. */
+.eyebrow .dot{position:relative;width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.16)}
+.eyebrow .dot::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(closest-side,rgba(45,212,191,.22),rgba(45,212,191,0) 72%);animation:pulse-glow 2.6s ease-in-out infinite;will-change:transform,opacity;pointer-events:none}
+@keyframes pulse-glow{0%,100%{transform:scale(.72);opacity:.75}50%{transform:scale(1.25);opacity:.28}}
+@media (prefers-reduced-motion: reduce){.eyebrow .dot::after{animation:none}}
 .lead{font-size:clamp(15px,2.1vw,18px);line-height:1.65;color:var(--ink-2);max-width:560px;margin:0}
 .sub{color:var(--ink-2);line-height:1.65;margin:0 0 20px;max-width:660px;font-size:15px}
 .note{font-size:13px;line-height:1.6;color:var(--ink-3);margin:10px 0 0}
