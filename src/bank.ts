@@ -440,6 +440,42 @@ export async function loadBankSection(track: TrackId, section: string): Promise<
   return bank;
 }
 
+/* A mixed session needs a pool to draw from, not the whole bank. One group per section of the
+   track is a fifth of the exam payload and still hundreds of items, and it is the difference
+   between a learner reading question one in three seconds and in eight. The rest streams in
+   after the first question is on screen; see preloadBank's caller. */
+export function firstPassGroups(track: TrackId): number[] {
+  const out = new Set<number>();
+  Object.entries(GROUP_OF_SECTION).forEach(([k, n]) => {
+    const [t] = k.split('|');
+    if (t === track) out.add(Number(n));
+  });
+  return [...out].sort((a, b) => a - b);
+}
+
+export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
+  const keys = Object.keys(bankModules).sort();
+  const wanted = firstPassGroups(track).map((n) => keys[n - 1]).filter(Boolean) as string[];
+  const results: { f: string; data?: any; error?: string }[] = [];
+  const mods = await Promise.all(wanted.map((k) => bankModules[k]().catch(() => null)));
+  mods.forEach((m, i) => {
+    if (m && (m as any).default) results.push(...((m as any).default as any[]));
+    else results.push({ f: wanted[i], error: 'Could not read this section\'s questions.' });
+  });
+  const bank = assembleBank(results);
+  try {
+    const summary = await loadBankSummary();
+    bank.counts = summary.counts;
+    bank.topics = summary.topics;
+    bank.types = summary.types;
+    bank.totals = summary.totals;
+    bank.standalone = summary.standalone;
+    bank.casesByTrack = summary.casesByTrack;
+    bank.summary = summary.summary;
+  } catch { /* the manifest is a nicety here, not a requirement */ }
+  return bank;
+}
+
 export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank> {
   if (bankCache.value && !opts.fixtures) return bankCache.value;
 

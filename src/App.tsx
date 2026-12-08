@@ -5,7 +5,7 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
-import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSection, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, readSeen, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, emptyAnswer, getSataRule, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
@@ -536,9 +536,13 @@ export function App() {
     setItemsLoading(true);
     setItemsError(null);
     const job = want === 'all'
-      ? loadBank({ fixtures }).then((full) => {
+      ? loadBankFirstPass(store.track).then((full) => {
           setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
           setLoadedFor('all');
+          /* the rest of the bank arrives after the first question is readable, not before it:
+             a mixed session only needs a pool, and nobody should wait on twelve groups to see
+             question one. Kept off the critical path, and a failure here changes nothing. */
+          window.setTimeout(() => { preloadBank().catch(() => {}); }, 6000);
         })
       /* A section loads only its own groups. Items already in memory are kept: opening a second
          section should not throw the first one away, and All sections still asks for everything. */
