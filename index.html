@@ -292,6 +292,24 @@ html.ng-intro-on #ng-intro{display:block}
        nothing (first paint is ~150ms in); on a 1.6 Mbps phone it is the two seconds between
        parse and the intro script being able to start. */
     try { window.__ngIntroAt = performance.now(); } catch (e) { window.__ngIntroAt = 0; }
+    /* The splash already means "any tap skips me", but until ng-intro.js runs (after the fonts,
+       ~2.5s in on a slow link) nothing is listening, so a tap in the first two seconds does
+       nothing and the page looks broken. This is the same meaning, available from parse. */
+    var ngSkip = function (e) {
+      try {
+        if (!document.documentElement.classList.contains('ng-intro-on')) return;
+        if (e && e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key || '')) return;
+        var el = document.getElementById('ng-intro');
+        window.__ngIntroSkipped = 1;
+        document.documentElement.classList.add('ng-intro-skipped');
+        if (el) el.style.display = 'none';
+        document.documentElement.classList.remove('ng-intro-on');
+      } catch (err) { /* never trap the page behind the overlay */ }
+    };
+    window.addEventListener('pointerdown', ngSkip, { capture: true, passive: true });
+    window.addEventListener('touchstart', ngSkip, { capture: true, passive: true });
+    window.addEventListener('wheel', ngSkip, { capture: true, passive: true });
+    window.addEventListener('keydown', ngSkip, true);
   } catch (e) {}
 })();
 </script>
