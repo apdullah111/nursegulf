@@ -24,7 +24,7 @@
   "nclex": {}
  },
  "totals": {
-  "gulf": 27,
+  "gulf": 26,
   "nclex": 0
  },
  "cases": [],
@@ -728,54 +728,6 @@
     3
    ],
    "id": "gulf-1254"
-  },
-  {
-   "track": "gulf",
-   "section": "management",
-   "topic": "delegation_boundaries_matrix",
-   "difficulty": "medium",
-   "item_type": "matrix",
-   "stem": "A registered nurse is working with a trained assistant. For each task, decide whether it can be delegated to the assistant or must stay with the nurse. The matrix marks the task that must stay with the nurse.",
-   "options": [
-    "Assessing a client who has become confused overnight",
-    "Deciding whether a client's pain relief is working",
-    "Helping a stable client with a shower",
-    "Recording the routine observations of stable clients"
-   ],
-   "correct_index": 0,
-   "explanation_correct": "Assessment and the judgement about whether treatment is working need the nurse, while personal care and routine measurement of stable clients fit the assistant's training.",
-   "key_point": "Assessment and evaluation stay with the nurse; routine care can be delegated.",
-   "interaction": {
-    "kind": "matrix",
-    "columns": [
-     "Must stay with the nurse",
-     "Can be delegated to the assistant"
-    ],
-    "rows": [
-     {
-      "text": "Assessing a client who has become confused overnight",
-      "correct_column": "Must stay with the nurse"
-     },
-     {
-      "text": "Deciding whether a client's pain relief is working",
-      "correct_column": "Must stay with the nurse"
-     },
-     {
-      "text": "Helping a stable client with a shower",
-      "correct_column": "Can be delegated to the assistant"
-     },
-     {
-      "text": "Recording the routine observations of stable clients",
-      "correct_column": "Can be delegated to the assistant"
-     }
-    ]
-   },
-   "id": "gulf-1255",
-   "row_notes": [
-    "Helping a stable client with a shower is within the assistant's role.",
-    "Recording routine observations of stable clients is within the assistant's role.",
-    "Deciding whether pain relief has worked needs the nurse's own assessment."
-   ]
   },
   {
    "track": "gulf",
