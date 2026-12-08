@@ -366,7 +366,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Royal Hospital",
@@ -475,14 +476,15 @@
     "line": null,
     "page_path": "/interview/kasr-al-ainy/",
     "what": "the hospital's facade and clock tower, seen from the street",
-    "decision": "used on the card: source is the image URL above, naming page recorded separately",
+    "decision": "used on the card: source is the image URL above, naming page recorded separately Exported 8 December 2026 at the largest honest 4:5 variant the 784x960 source allows: 720x900, with 640x800, 480x600 and 320x400 siblings, in /downloads/kasr-al-ainy/photos/.",
     "checked_at": "2026-12-08",
     "carries_image": true,
     "reason": null,
     "variant": null,
     "source_kind": null,
     "naming_page": "https://medicine.cu.edu.eg/med-hospital/",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Ain Shams University Hospitals (El Demerdash)",
@@ -629,7 +631,8 @@
     "variant": null,
     "source_kind": "hospital or operator site",
     "naming_page": "https://muscatprivatehospital.com/en/",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": true
   },
   {
     "hospital": "Doha Clinic Hospital",
@@ -838,7 +841,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://medicine.cu.edu.eg/hospitals/",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Kasr Al Ainy — Cairo University Hospitals",
@@ -858,7 +862,8 @@
     "reason": null,
     "variant": "logo_alt",
     "naming_page": "https://medicine.cu.edu.eg/hospitals/",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Ain Shams University Hospitals (El Demerdash)",
@@ -1606,7 +1611,8 @@
     "source_type": "hospital",
     "what": "the hospital mark",
     "decision": "Added 8 December 2026.",
-    "carries_image": true
+    "carries_image": true,
+    "people": false
   },
   {
     "hospital": "Hadi Clinic",
@@ -1620,7 +1626,8 @@
     "source_type": "hospital",
     "what": "the hospital mark",
     "decision": "Added 8 December 2026.",
-    "carries_image": true
+    "carries_image": true,
+    "people": false
   },
   {
     "hospital": "Kuwait Hospital",
@@ -1634,7 +1641,8 @@
     "source_type": "hospital",
     "what": "the hospital mark",
     "decision": "Added 8 December 2026.",
-    "carries_image": true
+    "carries_image": true,
+    "people": false
   },
   {
     "hospital": "Taiba Hospital",
@@ -1648,7 +1656,8 @@
     "source_type": "hospital",
     "what": "the hospital mark",
     "decision": "Added 8 December 2026.",
-    "carries_image": true
+    "carries_image": true,
+    "people": false
   },
   {
     "hospital": "New Mowasat Hospital",
@@ -1662,6 +1671,92 @@
     "source_type": "hospital",
     "what": "the New Mowasat Clinics building with its \"Now Open\" banner on the frontage",
     "decision": "Added 8 December 2026, from the hospital's own site.",
-    "carries_image": true
+    "carries_image": true,
+    "people": false
+  },
+  {
+    "hospital": "Taiba Hospital",
+    "collection": "taiba-hospital",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": "https://www.taibahospital.com/",
+    "image_url": "https://www.taibahospital.com/wp-content/uploads/2026/11/Taiba_Hospital_Banner_EN@1x-1-Topaz-Gigapixel-1.jpg",
+    "source_label": "Taiba Hospital, own site, home page banner",
+    "source_type": "hospital",
+    "what": "the hospital building, cropped from the hospital's own banner photograph, banner text cropped away",
+    "page_path": "/interview/taiba-hospital/",
+    "carries_image": true,
+    "people": false,
+    "reason": null,
+    "checked_at": "2026-12-08",
+    "decision": "Added 8 December 2026: the only image of the building on the hospital's own site is its home-page banner, 2000x807; the building was cropped to the right two-thirds at 4:5, 646x807, resized to 480x600."
+  },
+  {
+    "hospital": "Royale Hayat Hospital",
+    "collection": "royale-hayat-hospital",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": "https://royalehayat.com/",
+    "image_url": "https://royal-hayat.s3.eu-central-1.amazonaws.com/department/Department+Photos/Department+Photos/Anesthesia/1.JPG",
+    "source_label": "Royale Hayat Hospital, own site, department photographs",
+    "source_type": "hospital",
+    "what": "an anaesthetist at work beside a patient",
+    "page_path": "/interview/royale-hayat-hospital/",
+    "carries_image": true,
+    "people": true,
+    "reason": null,
+    "checked_at": "2026-12-08",
+    "decision": "Added 8 December 2026. The site is client-rendered: curl returns a 2.9 KB shell, so these were found in a browser at 1440 on the home page, loaded from the hospital's own image storage. Source 1280x720, cropped at 4:5 to 576x720, shipped at the largest honest 4:5 variant, 576x720, plus 320x400; a 640 is not possible from a 720-tall source."
+  },
+  {
+    "hospital": "Royale Hayat Hospital",
+    "collection": "royale-hayat-hospital",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": "https://royalehayat.com/",
+    "image_url": "https://royal-hayat.s3.eu-central-1.amazonaws.com/department/Department+Photos/Department+Photos/Obstetrics+%26+Gynecology/2.JPG",
+    "source_label": "Royale Hayat Hospital, own site, department photographs",
+    "source_type": "hospital",
+    "what": "a corridor inside the hospital, wood-panelled with a seating alcove",
+    "page_path": "/interview/royale-hayat-hospital/",
+    "carries_image": true,
+    "people": false,
+    "reason": null,
+    "checked_at": "2026-12-08",
+    "decision": "Added 8 December 2026. The site is client-rendered: curl returns a 2.9 KB shell, so these were found in a browser at 1440 on the home page, loaded from the hospital's own image storage. Source 1280x720, cropped at 4:5 to 576x720, shipped at the largest honest 4:5 variant, 576x720, plus 320x400; a 640 is not possible from a 720-tall source."
+  },
+  {
+    "hospital": "Royale Hayat Hospital",
+    "collection": "royale-hayat-hospital",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": "https://royalehayat.com/",
+    "image_url": "https://royal-hayat.s3.eu-central-1.amazonaws.com/department/Department+Photos/Department+Photos/General+%26+Laparoscopic+Surgery/1.JPG",
+    "source_label": "Royale Hayat Hospital, own site, department photographs",
+    "source_type": "hospital",
+    "what": "a surgical team at work in an operating theatre",
+    "page_path": "/interview/royale-hayat-hospital/",
+    "carries_image": true,
+    "people": true,
+    "reason": null,
+    "checked_at": "2026-12-08",
+    "decision": "Added 8 December 2026. The site is client-rendered: curl returns a 2.9 KB shell, so these were found in a browser at 1440 on the home page, loaded from the hospital's own image storage. Source 1280x720, cropped at 4:5 to 576x720, shipped at the largest honest 4:5 variant, 576x720, plus 320x400; a 640 is not possible from a 720-tall source."
+  },
+  {
+    "hospital": "Hadi Clinic",
+    "collection": "hadi-clinic",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": "https://www.hadiclinic.com.kw/",
+    "image_url": "https://www.hadiclinic.com.kw/public/assets/images/banners/1733399104.webp",
+    "source_label": "Hadi Clinic, own site, home page banner",
+    "source_type": "hospital",
+    "what": "the clinic building, with the Kuwaiti flag and the clinic's own flag bearing its mark in front of it",
+    "page_path": "/interview/hadi-clinic/",
+    "carries_image": true,
+    "people": false,
+    "reason": null,
+    "checked_at": "2026-12-08",
+    "decision": "Added 8 December 2026. The home-page banner was opened at full size and the flags in front of the building zoomed: the white flag carries the clinic's own mark with its name beneath it, matching the logo on the clinic's own site, which is the evidence the earlier hold asked for. The news photograph on the same site showing a US Army emergency clinic was rejected earlier and is recorded separately. Source 1920x1167, cropped at 4:5 to 933x1167, shipped 640x800 and 480x600."
   }
 ]

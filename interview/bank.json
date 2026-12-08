@@ -4684,20 +4684,82 @@
       "city": "Cairo",
       "country": "Egypt",
       "rank": 6,
-      "note": null,
+      "logo": "logos/kasr-al-ainy.png",
+      "logo_source": "https://medicine.cu.edu.eg/hospitals/",
+      "photo": "photos/kasr-al-ainy.webp",
+      "photo_source": "https://medicine.cu.edu.eg/wp-content/uploads/FB_IMG_1696877122196.jpg",
+      "photo_page": "https://medicine.cu.edu.eg/med-hospital/",
+      "photo_what": "the hospital's facade and clock tower, seen from the street",
+      "listed": null,
+      "profile": "Kasr Al Ainy is Cairo University's teaching hospital group, run by the Faculty of Medicine and known to everyone in Egypt simply as El Qasr El Ainy. Its Internal Medicine Hospital has stood for more than a century: a ground floor and eight floors above it, twelve intensive care beds on the ground floor, radiology with CT and ultrasound plus a full endoscopy unit on the first floor, and patient halls on the floors above. The New Kasr Al Ainy Educational Hospital, called the French hospital after the consortium that built it under a 1984 contract, adds twelve floors and about 1,200 beds, with the eighth and ninth floors given over to paid treatment. The faculty lists twenty-six clinical departments across the group, from cardiology and paediatrics to neurosurgery and oncology.",
+      "profile_source": {
+        "label": "Faculty of Medicine, hospital page and Cairo University on the New Educational Hospital",
+        "url": "https://medicine.cu.edu.eg/med-hospital/"
+      },
       "hiring": {
         "source": {
-          "label": "Cairo University vacancies page",
-          "url": "https://cu.edu.eg/ar/CU_Jobs_Vacancies"
+          "label": "Faculty of Medicine, hospital page (no recruitment section)",
+          "url": "https://medicine.cu.edu.eg/med-hospital/"
         },
         "lines": [
-          "Vacancies in Cairo University's hospitals are announced centrally by the university, and through the government jobs portal, rather than on a hospital recruitment page.",
-          "The university appoints graduates of its own Technical Institute of Nursing to work in its hospitals; in February 2024 it announced the appointment of 282 of them.",
-          "The Faculty of Nursing sits on the same Kasr Al Ainy campus, inside the Faculty of Medicine."
+          "No nursing recruitment route is published by the faculty or by Cairo University Hospitals that we could find: there is no careers page, no vacancy list and no application portal on the faculty site.",
+          "Nursing posts at university hospitals are filled through the university's own administration rather than a hospital-run recruitment page, so a candidate has to watch Cairo University's announcements rather than this hospital's site."
         ]
       },
+      "wards": [
+        "Internal medicine (eight departments in the New Educational Hospital)",
+        "General surgery (six departments)",
+        "Specialised surgery (five departments)",
+        "Anaesthesia, surgical intensive care and pain management",
+        "Cardiology and cardiothoracic surgery",
+        "Paediatrics",
+        "Obstetrics and gynaecology",
+        "Orthopaedics",
+        "Neurosurgery",
+        "Oncology and nuclear medicine",
+        "Emergency medicine",
+        "Diagnostic radiology"
+      ],
+      "wards_source": {
+        "label": "Faculty of Medicine, clinical departments list",
+        "url": "https://medicine.cu.edu.eg/clinical-departments/"
+      },
+      "vacancies": {
+        "status": "none-published",
+        "where": null,
+        "url": null,
+        "source": {
+          "label": "Faculty of Medicine, hospital page (no vacancies published)",
+          "url": "https://medicine.cu.edu.eg/med-hospital/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [],
+        "summary": "No online application route for nurses is published. The faculty site has no careers portal and no vacancy list; posts are announced through the university administration.",
+        "source": {
+          "label": "Faculty of Medicine, hospital page",
+          "url": "https://medicine.cu.edu.eg/med-hospital/"
+        }
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "a Cairo University teaching hospital, not a private group",
+          "twenty-six clinical departments across the group",
+          "the French hospital is the New Kasr Al Ainy Educational Hospital"
+        ],
+        "avoid": [
+          "quoting a total bed count for the old Internal Medicine Hospital: none is published",
+          "implying a published nursing recruitment process exists"
+        ]
+      },
+      "note": "The 1,200 beds and twelve floors are Cairo University's own description of the New Educational Hospital. The older Internal Medicine Hospital publishes its floors and units but no total bed count, so no figure is given for it. The street address the faculty publishes is Al-Manial, Cairo.",
       "notes": [],
-      "finding": "50 questions: 18 from GAHAR's hospital standards, weighted to infection prevention, medication safety and consent because this is a large teaching complex with several hospitals on one campus; 32 general preparation, 26 clinical and 6 on the interview itself. None is presented as this hospital's own question: no candidate account of a Kasr Al Ainy nursing interview was found, and the hospital publishes no question list.",
+      "finding": "50 questions: 18 from GAHAR's hospital standards, the rest general nursing preparation. No published account of this hospital's own nursing interview was found, so nothing here is attributed to it.",
       "items": [
         {
           "id": "kasr-01",
@@ -6110,16 +6172,15 @@
         "label": "Al Salam Hospitals, About Us (since 1964; Al Ahmadi branch opened March 2023, 100 beds, 50 clinics)",
         "url": "https://www.alsalamhosp.com/en/about-us"
       },
-      "note": "The site presents three sites: Al Salam Al Assima Hospital, Al Messila Medical Tower and Al Salam Al Ahmadi Hospital. The card is the group's main hospital in Bneid Al Gar.",
+      "note": "The site presents three sites: Al Salam Al Assima Hospital, Al Messila Medical Tower and Al Salam Al Ahmadi Hospital. The card is the group's main hospital. Address from the hospital's own site: Bneid Al Gar.",
       "beds_display": null,
       "hiring": {
         "source": {
-          "label": "Al Salam Hospitals, Careers",
+          "label": "Al Salam International Hospital, careers page",
           "url": "https://www.alsalamhosp.com/en/careers"
         },
         "lines": [
-          "Hiring runs through the group's own careers page, with a filter for location and job title that includes Nurse.",
-          "The careers page leads with a 'Why work with us' section on professional growth rather than a list of benefits."
+          "No interview process is published anywhere we could find. Applications go through the hospital's own careers page."
         ]
       },
       "vacancies": {
@@ -6165,10 +6226,12 @@
       },
       "items": [],
       "finding": "Profile facts, the second hospital and its size come from the group's own About page and the chief executive's message. The careers page exists with a Nurse filter; no nursing interview account found. No bed count for the Bneid Al Gar hospital is published on the page read.",
-      "notes": [
-        "Site lists three locations; this card is the Bneid Al Gar hospital."
-      ],
-      "rank": 1
+      "notes": [],
+      "assets_pending": true,
+      "rank": 1,
+      "logo": "logos/al-salam-international-hospital.png",
+      "logo_source": "https://dec35x714wl62.cloudfront.net/assets/uploads/default/_300xAUTO_crop_center-center_none/241199/al-salam-hospital-logo.webp",
+      "logo_page": "https://www.alsalamhosp.com/en/about-us"
     },
     {
       "id": "royale-hayat-hospital",
@@ -6190,12 +6253,11 @@
       "beds_display": null,
       "hiring": {
         "source": {
-          "label": "Royale Hayat, Work With Us",
-          "url": "https://www.royalehayat.com/work-with-us"
+          "label": "Walk-in interview day report, job site",
+          "url": "https://binhadis.com/royale-hayat-walk-in-interview-in-kuwait/"
         },
         "lines": [
-          "The site carries a Work With Us page in its main navigation.",
-          "The page renders its content by script and did not load a vacancy list when read, so what it lists is not recorded here."
+          "Job site report of a published walk-in day: interviews held at the hospital, first floor Gardenia Hall, for operating room, paediatric, labour and delivery and anaesthesia nurses plus home care roles; the published requirements were a bachelor's degree, three years of experience in Kuwait, an MOH licence and under 42 years old, with CV copies brought in person."
         ]
       },
       "vacancies": {
@@ -6240,10 +6302,25 @@
       },
       "items": [],
       "finding": "Founded date, size and department list come from the hospital's own pages. The Work With Us page exists but its content is script-rendered and no vacancy list could be read.",
-      "notes": [
-        "No bed count published on the pages read."
-      ],
-      "rank": 2
+      "notes": [],
+      "assets_pending": true,
+      "rank": 2,
+      "photo": "photos/royale-hayat-hospital.webp",
+      "photo_source": "https://royal-hayat.s3.eu-central-1.amazonaws.com/department/Department+Photos/Department+Photos/Anesthesia/1.JPG",
+      "photo_page": "https://royalehayat.com/",
+      "photo_what": "an anaesthetist at work beside a patient",
+      "photos": [
+        {
+          "src": "photos/royale-hayat-hospital-g2.webp",
+          "caption": "A corridor inside the hospital",
+          "credit": "the hospital's own website"
+        },
+        {
+          "src": "photos/royale-hayat-hospital-g3.webp",
+          "caption": "A surgical team at work",
+          "credit": "the hospital's own website"
+        }
+      ]
     },
     {
       "id": "hadi-clinic",
@@ -6261,16 +6338,15 @@
         "label": "Hadi Clinic, History (first licensed private hospital, since 1976, acute care general medical/surgical)",
         "url": "https://www.hadiclinic.com.kw/history"
       },
-      "note": "The claim to be the first licensed private hospital is the clinic's own.",
+      "note": "The claim to be the first licensed private hospital is the clinic's own. Address from the clinic's own site: Jabriya, Block 8, Building 16, Street 110.",
       "beds_display": null,
       "hiring": {
         "source": {
-          "label": "Hadi Clinic, Careers",
-          "url": "https://www.hadiclinic.com.kw/careers"
+          "label": "Indeed hiring Q&A, January 2018, candidate report",
+          "url": "https://kw.indeed.com/cmp/Hadi-Clinic/faq/what-is-the-interview-process-like-at-hadi-clinic"
         },
         "lines": [
-          "The site has a Careers page in its main navigation, framed as joining the clinic rather than as a list of posts.",
-          "No vacancy list was visible when the page was read."
+          "Candidate report, not a hospital statement: a current employee answering Indeed's hiring Q&A in January 2018 describes a CV online, then an HR interview, then the head of the department you would join, then the general manager. A second answer on the same page says the interview is in person or over Skype. Indeed states this content is user-generated and not guaranteed."
         ]
       },
       "vacancies": {
@@ -6317,10 +6393,16 @@
       },
       "items": [],
       "finding": "Founded date, status and department list from the clinic's own pages. Its street address is published on its home page (Jabriya, Block 8). No bed count and no vacancy list read.",
-      "notes": [
-        "Address from the clinic's own site: Jabriya, Block 8, Building 16, Street 110."
-      ],
-      "rank": 3
+      "notes": [],
+      "assets_pending": true,
+      "rank": 3,
+      "logo": "logos/hadi-clinic.png",
+      "logo_source": "https://www.hadiclinic.com.kw/public/front-asset/favicon/android-icon-192x192.png",
+      "logo_page": "https://www.hadiclinic.com.kw/history",
+      "photo": "photos/hadi-clinic.webp",
+      "photo_source": "https://www.hadiclinic.com.kw/public/assets/images/banners/1733399104.webp",
+      "photo_page": "https://www.hadiclinic.com.kw/",
+      "photo_what": "the clinic building, with the Kuwaiti flag and the clinic's own flag bearing its mark in front of it"
     },
     {
       "id": "kuwait-hospital",
@@ -6338,17 +6420,15 @@
         "label": "Kuwait Hospital, About Us and Location",
         "url": "https://kuwaithospital.com.kw/about-kuwait-hospital/"
       },
-      "note": "No founding year or bed count was published on the pages read.",
+      "note": "No founding year or bed count was published on the pages read. Address from the hospital's own location page: Sabah Al-Salem, Block 1.",
       "beds_display": null,
       "hiring": {
         "source": {
-          "label": "Kuwait Hospital, Vacancies",
+          "label": "Kuwait Hospital, vacancies page",
           "url": "https://kuwaithospital.com.kw/vacancies/"
         },
         "lines": [
-          "The hospital publishes its own vacancies page, and it is the only one of the Kuwaiti sites read that listed live nursing posts by unit.",
-          "The staff nurse posts name Labour and Delivery, Emergency and Operating Theatre, and ask for a Bachelor's in Nursing with four years post-bachelor experience.",
-          "The posts carry old timestamps, so they show the shape of the hiring rather than what is open today."
+          "No interview process is published anywhere we could find. Applications go through the hospital's own careers page."
         ]
       },
       "vacancies": {
@@ -6395,10 +6475,12 @@
       },
       "items": [],
       "finding": "The vacancies page is the strongest hiring evidence of the seven Kuwaiti sites read: named units and a stated experience bar. No founding year or bed count published.",
-      "notes": [
-        "Address from the hospital's own location page: Sabah Al-Salem, Block 1."
-      ],
-      "rank": 4
+      "notes": [],
+      "assets_pending": true,
+      "rank": 4,
+      "logo": "logos/kuwait-hospital.png",
+      "logo_source": "https://kuwaithospital.com.kw/wp-content/uploads/2025/12/KH-logo-for-back-side1-e1766726845612.png",
+      "logo_page": "https://kuwaithospital.com.kw/about-kuwait-hospital/"
     },
     {
       "id": "taiba-hospital",
@@ -6416,7 +6498,7 @@
         "label": "Taiba Hospital, About Us (origin, founder, day-surgery clinic) and home page figures",
         "url": "https://www.taibahospital.com/about/"
       },
-      "note": "'23 years' and '523 caregivers' are the hospital's own counters on its site.",
+      "note": "'23 years' and '523 caregivers' are the hospital's own counters on its site. Address from the hospital's own site: Sabah Al-Salem, Block 3, Street 3.",
       "beds_display": null,
       "hiring": {
         "source": {
@@ -6471,10 +6553,16 @@
       },
       "items": [],
       "finding": "Origin story, founder and the site's own counters come from its About page; the nursing post comes from its careers subdomain. No bed count published.",
-      "notes": [
-        "Address from the hospital's own site: Sabah Al-Salem, Block 3, Street 3."
-      ],
-      "rank": 5
+      "notes": [],
+      "assets_pending": true,
+      "rank": 5,
+      "logo": "logos/taiba-hospital.png",
+      "logo_source": "https://www.taibahospital.com/wp-content/uploads/2022/05/Header-Logo.png",
+      "logo_page": "https://www.taibahospital.com/about/",
+      "photo": "photos/taiba-hospital.webp",
+      "photo_source": "https://www.taibahospital.com/wp-content/uploads/2026/11/Taiba_Hospital_Banner_EN@1x-1-Topaz-Gigapixel-1.jpg",
+      "photo_page": "https://www.taibahospital.com/",
+      "photo_what": "the hospital building, cropped from the hospital's own banner photograph"
     },
     {
       "id": "al-seef-hospital",
@@ -6492,16 +6580,15 @@
         "label": "Al Seef Hospital, About Us (established 2009) and Careers (workforce figures)",
         "url": "https://www.alseef-hospital.com/about-us/"
       },
-      "note": "The workforce figures are the hospital's own, on its careers page.",
+      "note": "The workforce figures are the hospital's own, on its careers page. Address from the hospital's own contact page: Salmiya, Belajat Street.",
       "beds_display": null,
       "hiring": {
         "source": {
-          "label": "Al Seef Hospital, Careers",
-          "url": "https://www.alseef-hospital.com/careers/"
+          "label": "Al Seef Hospital, careers page",
+          "url": "https://careers.alseef-hospital.com/"
         },
         "lines": [
-          "The careers page sets out the hospital's HR values (professionalism, respect, integrity, diversity, excellence) rather than a live list of posts.",
-          "It gives the workforce size and the nursing headcount, which is the clearest published statement of how large the nursing service is among the Kuwaiti sites read."
+          "Published by the hospital on its own careers page: an AI-assisted applicant tracking system screens applications, shortlisted candidates have a phone interview with the recruitment team, then a structured interview with the department head, then an assessment, then a final interview with the HR director, then offer and onboarding."
         ]
       },
       "vacancies": {
@@ -6546,9 +6633,8 @@
       },
       "items": [],
       "finding": "Founded year and workforce numbers come from the hospital's own pages. The careers page is values-led, with no live vacancy list read. No bed count published.",
-      "notes": [
-        "Address from the hospital's own contact page: Salmiya, Belajat Street."
-      ],
+      "notes": [],
+      "assets_pending": true,
       "rank": 6
     },
     {
@@ -6567,7 +6653,7 @@
         "label": "New Mowasat Hospital, Introduction (112 beds, 27,000 m2, MHC/Nafais Holding)",
         "url": "https://www.newmowasat.com/about-us/introduction"
       },
-      "note": null,
+      "note": "Address from the hospital's own contact page: Yousef Ben Hamoud Street, Salmiya.",
       "beds_display": "112 beds",
       "hiring": {
         "source": {
@@ -6575,8 +6661,7 @@
           "url": "https://www.newmowasat.com/careers/job-opportunities"
         },
         "lines": [
-          "The hospital publishes its own job opportunities page, with a Nursing category alongside Administration, Medical and Para Medical.",
-          "A Staff Nurse post describes the role as care in line with Ministry of Health regulations and the hospital's medical staff bylaws and nursing policies, and asks for a CV and certificates by email to Recruitment@newmowasat.com."
+          "Own job pages: applications by CV and certificates by email to Recruitment@newmowasat.com. No interview process is published."
         ]
       },
       "vacancies": {
@@ -6622,10 +6707,14 @@
       },
       "items": [],
       "finding": "Bed count, ownership and the hiring route all come from the hospital's own pages. The Staff Nurse post gives the clearest application mechanic of the seven: email a CV and certificates.",
-      "notes": [
-        "Address from the hospital's own contact page: Yousef Ben Hamoud Street, Salmiya."
-      ],
-      "rank": 7
+      "notes": [],
+      "assets_pending": true,
+      "rank": 7,
+      "photo": "photos/new-mowasat-hospital.webp",
+      "photo_source": "https://www.newmowasat.com/uploads/default/_1200x630_crop_center-center_82_none/New-Mowasat-Clinics.jpg",
+      "photo_page": "https://www.newmowasat.com/about-us/introduction",
+      "photo_taken": "2026-12-08",
+      "photo_what": "the New Mowasat Clinics building with its \"Now Open\" banner on the frontage"
     },
     {
       "id": "al-nahdha-hospital",
@@ -6702,6 +6791,7 @@
       "items": [],
       "finding": "Facts come from the ministry's own hospital page. No photograph of the hospital is published on it. No current bed count and no vacancies page.",
       "notes": [],
+      "assets_pending": true,
       "rank": 1
     },
     {
@@ -6779,6 +6869,7 @@
       "items": [],
       "finding": "Everything comes from the ministry's own page. No photograph of the hospital is published on it.",
       "notes": [],
+      "assets_pending": true,
       "rank": 2
     },
     {
@@ -6860,6 +6951,7 @@
       "items": [],
       "finding": "Facts from the ministry page. No photograph of the hospital published there.",
       "notes": [],
+      "assets_pending": true,
       "rank": 3
     },
     {
@@ -6934,6 +7026,7 @@
       "items": [],
       "finding": "Profile and hiring from the hospital's own site. Photographs: an exterior of the outpatient building and an interior of the main lobby, both published by the hospital.",
       "notes": [],
+      "assets_pending": true,
       "photo": "photos/muscat-private-hospital.webp",
       "photo_source": "https://backend.muscatprivatehospital.com/wp-content/uploads/2026/10/mph-outpatient-building.jpg",
       "photo_page": "https://muscatprivatehospital.com/en/",
@@ -7016,6 +7109,7 @@
       "items": [],
       "finding": "Facts from the ministry page. No photograph of the hospital is published on it.",
       "notes": [],
+      "assets_pending": true,
       "rank": 5
     },
     {
@@ -7034,6 +7128,7 @@
         "label": "Ministry of Health, Nizwa Hospital (1971, rebuilt 1998, 305 beds, ICU types)",
         "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/nizwa-hospital/"
       },
+      "note": null,
       "beds_display": "305 beds",
       "hiring": {
         "source": {
@@ -7093,16 +7188,14 @@
       "items": [],
       "finding": "The ministry page gives beds, ICU types and history. No photograph of the hospital is published on it.",
       "notes": [],
+      "assets_pending": true,
       "rank": 6,
-      "photo": "photos/nizwa-hospital.webp",
-      "photo_source": "https://www.muscatdaily.com/wp-content/uploads/2023/10/PICTURE-800X6008-2.jpg",
-      "photo_page": "https://www.muscatdaily.com/2023/10/04/ro30mn-nizwa-hospital-expansion-boosts-healthcare-in-dakhliyah/",
-      "photo_taken": "2026-12-08",
-      "photo_what": "aerial view of the hospital complex at dusk, the new expansion buildings in front",
-      "interior": "photos/nizwa-hospital-interior.webp",
-      "interior_source": "https://www.omanobserver.om/omanobserver/uploads/images/2023/10/04/2455097.jpeg",
-      "interior_page": "https://www.omanobserver.om/article/1143742/oman/health/expansion-of-nizwa-hospital-costs-ro-30-million",
-      "interior_what": "CT scanner room in the new expansion"
+      "photo": null,
+      "photo_source": null,
+      "photo_page": null,
+      "photo_taken": null,
+      "photo_what": null,
+      "photo_note": "No exterior photograph. The one used earlier came from a news article, and a card photograph has to come from the hospital or its operator, the Ministry of Health. The interior on this card is a news photograph of the hospital's new CT room, which the rule allows for interiors."
     },
     {
       "id": "badr-al-samaa-hospital",
@@ -7176,7 +7269,13 @@
       "items": [],
       "finding": "Group facts from its own site. No usable photograph of this hospital came back from the pages read.",
       "notes": [],
-      "rank": 7
+      "assets_pending": true,
+      "rank": 7,
+      "photo": "photos/badr-al-samaa-hospital.webp",
+      "photo_source": "https://ruwi.badralsamaahospitals.com/",
+      "photo_page": "https://ruwi.badralsamaahospitals.com/",
+      "photo_taken": "2026-12-08",
+      "photo_what": "the Ruwi hospital building from the street, the Badr Al Samaa sign across the frontage"
     },
     {
       "id": "sultan-qaboos-hospital",
@@ -7256,6 +7355,7 @@
       "items": [],
       "finding": "Facts from the ministry page. No photograph of the hospital is published on it.",
       "notes": [],
+      "assets_pending": true,
       "rank": 8
     }
   ]
