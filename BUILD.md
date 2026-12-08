@@ -41,6 +41,20 @@ it. Two rules follow.
   `node scripts/bank-bundle.mjs` before it, or it will happily confirm a tree that no longer exists.
   That has already produced one green proof over stale data.
 
+### What a guard has to do
+
+A check that treats an absence as nothing to check is a check that cannot fail, and it is worse than
+no check because it is read as a pass. Four of these have been found in this repository in one day:
+a reason checker that read the old array shape and so skipped every item; a sitemap guard that
+started from its own list instead of the pages that exist; a `?item=` parameter honoured only in DEV;
+and the same reason checker skipping any item whose reason map was empty, which reported "failing 0"
+over 97 items that had lost all their reasons.
+
+So, for every guard here: it must be able to go red on the real data, and the way to know is a
+fixture that is deliberately broken and must be rejected on every run. `scripts/check-reasons.mjs`
+does this in `selfTest()`, which runs before it reads the bank and fails the whole run if any fixture
+passes. If you add a rule to a guard, add the fixture that proves the rule fires.
+
 ## Deploy artifact
 
     npm run zip

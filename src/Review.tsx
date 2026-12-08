@@ -197,6 +197,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
   const others = Object.keys(it.wrongExplanations)
     .map(Number)
     .filter((i) => !bad.includes(i))
+    .filter((i) => (it.wrongExplanations[i] || '').trim())
     .sort((x, y) => x - y);
 
   return (
@@ -262,7 +263,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
 
       {!ok && it.itemType !== 'matrix' && (
         <div className="rv-why">
-          {bad.length > 0 && (
+          {bad.some((i) => (it.wrongExplanations[i] || '').trim()) && (
             <section className="expl-block rv-wrong">
               <h4>{bad.length > 1 ? 'Why your choices are wrong' : 'Why your choice is wrong'}</h4>
               <ul>

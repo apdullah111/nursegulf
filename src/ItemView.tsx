@@ -527,7 +527,11 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
 
 /** Per-option explanations, used in practice feedback and the end-of-exam review. */
 export function Explanations({ item }: { item: Item }) {
-  const wrong = Object.keys(item.wrongExplanations).map(Number).sort((a, b) => a - b);
+  // A reason that is only whitespace is no reason: the block must not render a heading over nothing.
+  const wrong = Object.keys(item.wrongExplanations)
+    .map(Number)
+    .filter((i) => (item.wrongExplanations[i] || '').trim())
+    .sort((a, b) => a - b);
   const rowNotes = item.itemType === 'matrix' ? (item.rowNotes || []) : [];
   const kp = (item.keyPoint || '').trim();
   const dupKey = kp.length > 20 && item.explanationCorrect.toLowerCase().includes(kp.toLowerCase().slice(0, 40));
