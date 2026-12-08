@@ -135,6 +135,7 @@ export class Sim {
   /** until when a dose of adrenaline is still doing something, in sim seconds */
   private adrenalineUntil = 0;
   private amiodaroneGiven = false;
+  private amiodaroneDoses = 0;
   private lowMapFor = 0;   // minutes the pressure has been too low to perfuse
   private lowSatFor = 0;   // minutes the saturation has been too low
 
@@ -680,8 +681,15 @@ export class Sim {
     const s = this.st;
     if (s.rhythm !== 'vf') { this.push('note', 'Amiodarone in arrest is for a shockable rhythm that has not converted'); return false; }
     if (this.shocks < 3) { this.push('note', 'Not yet: amiodarone follows the third shock'); return false; }
-    if (this.amiodaroneGiven) { this.push('note', '300 mg has already gone in; the next dose is 150 mg after the fifth shock'); return false; }
+    if (this.amiodaroneGiven) {
+      if (this.shocks < 5) { this.push('note', '300 mg has already gone in; the next dose is 150 mg after the fifth shock'); return false; }
+      if (this.amiodaroneDoses >= 2) { this.push('note', 'Both amiodarone doses have been given: 300 mg and 150 mg'); return false; }
+      this.amiodaroneDoses = 2;
+      this.push('act', 'Amiodarone 150 mg IV — the second dose, after the fifth shock');
+      return true;
+    }
     this.amiodaroneGiven = true;
+    this.amiodaroneDoses = 1;
     this.push('act', 'Amiodarone 300 mg IV — for VF that has not converted after three shocks');
     return true;
   }
