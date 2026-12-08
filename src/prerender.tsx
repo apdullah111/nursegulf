@@ -41,6 +41,9 @@ function staticNav(current: string) {
       <span className="pw-snav-links">
         {link(`${BASE}pathways/`, 'Pathways', 'pathways')}
         {PATHWAY_PAGES.map((p) => link(`${BASE}pathway/${p.id}/`, LABELS[p.id] || p.id, p.id))}
+        {/* The official forms mirror is the thing a candidate needs next after a pathway page, so it
+            sits with its siblings in this row rather than only in the footer. */}
+        {link(`${BASE}forms/`, 'Official forms', 'forms')}
       </span>
     </nav>
   );

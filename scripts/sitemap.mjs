@@ -10,13 +10,13 @@
  * scripts/prerender.mjs fails the build if routes.mjs and PRERENDER_ROUTES drift apart.
  */
 import fs from 'fs';
-import { ROUTES, APP_ROUTES_WITH_BLOCKS } from './routes.mjs';
+import { ROUTES, APP_ROUTES_WITH_BLOCKS, EXTRA_ROUTES } from './routes.mjs';
 import { SITE_URL } from './site.mjs';
 
 const BASE = SITE_URL;
 
 const today = new Date().toISOString().slice(0, 10);
-const all = [...ROUTES, ...APP_ROUTES_WITH_BLOCKS];
+const all = [...ROUTES, ...APP_ROUTES_WITH_BLOCKS, ...EXTRA_ROUTES];
 const body = all.map((r) => {
   const loc = r.path ? `${BASE}${r.path}/` : BASE;
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`;
