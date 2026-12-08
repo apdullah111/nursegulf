@@ -343,14 +343,14 @@ export function Cv() {
                     <IconInfoCircle size={18} stroke={1.8} />
                     <p>
                       {ranking.unrankable
-                        ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo.name} carries readable requirements yet, so none of them can be ranked. That is a gap in the feed, not in your CV.`
+                        ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo.name} says what it requires in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
                         : `No postings in ${destInfo.name} are in the feed today.`}
                     </p>
                   </div>
                 )}
                 {top.length > 0 && ranking.unrankable > 0 && (
                   <p className="cv-h-sub cv-unranked">
-                    {ranking.unrankable} more postings in {destInfo.name} are left out because the feed carries no readable requirements for them.
+                    {ranking.unrankable} more postings in {destInfo.name} are left out because nothing readable says what they require.
                     {ranking.belowLevel > 0 ? ` Another ${ranking.belowLevel} are aide or assistant posts, below the qualification on this CV.` : ''}
                     {ranking.source ? ` Requirement text came from ${ranking.source}.` : ''}
                   </p>

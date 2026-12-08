@@ -2,18 +2,22 @@
 /**
  * Build the CV check's requirement data from the jobs feed.
  *
- * Reads public/jobs/index.json, fetches posting text from the sources that publish it, and writes:
+ * Reads public/jobs/index.json, reads posting text from the sources that publish it, and writes:
  *   public/cv/profile.json    per-country aggregate counts, for the "what employers ask for" lines
  *   public/cv/req-<CC>.json   one compact requirement record per posting, for the ranking
  *
  * A posting with no readable text produces no record, and a country with no records produces no
- * frequency claims and no ranking. Nothing is estimated to fill a gap.
+ * frequency claims and no ranking. Nothing is estimated to fill a gap, and no posting is ranked on
+ * its title alone.
  *
  * Run it after the feed is refreshed:
- *   node scripts/cv/build-profile.mjs --country SG,GB
+ *   node scripts/cv/build-profile.mjs
  *
  * Flags: --feed <path>  --out <dir>  --country <codes>  --budget <seconds>  --cache <dir>
  * The cache keeps fetched pages, so a second run only fetches what is new.
+ *
+ * Fetching other people's pages: three at a time, a delay between requests, one honest user agent
+ * that names this site, and everything kept in the cache so a rebuild does not ask again.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,8 +32,10 @@ const FEED = path.resolve(args.feed || path.join(ROOT, 'public/jobs/index.json')
 const OUT = path.resolve(args.out || path.join(ROOT, 'public/cv'));
 const CACHE = path.resolve(args.cache || path.join(ROOT, '.cache/cv'));
 const BUDGET_S = Number(args.budget || 900);
-const ONLY = args.country ? args.country.split(',') : ['SG', 'GB'];
+const ONLY = args.country ? args.country.split(',') : null;
 const UA = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' };
+const CRAWLER = { 'User-Agent': 'Mozilla/5.0 (compatible; NurseGulfBot/1.0; +https://apudullah111.github.io/nursegulf/)' };
+const POLITE_MS = 400;
 
 fs.mkdirSync(CACHE, { recursive: true });
 fs.mkdirSync(path.join(OUT, '..', 'cv'), { recursive: true });
@@ -50,10 +56,22 @@ const stripHtml = (s) => String(s || '')
   .replace(/\s+/g, ' ')
   .trim();
 
-async function getText(url, cacheKey) {
+/**
+ * The words a page actually says, with the furniture taken out. Menus, department lists and
+ * "other jobs at this hospital" rails are links, so anchor text goes before anything is read:
+ * without that step a hospital's department menu reads as that posting's requirements.
+ */
+function proseText(body) {
+  let s = String(body || '');
+  s = s.replace(/<(script|style|nav|header|footer|aside|form|select|noscript)[\s\S]*?<\/\1>/gi, ' ');
+  s = s.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, ' ');
+  return stripHtml(s);
+}
+
+async function getText(url, cacheKey, headers = UA) {
   const f = path.join(CACHE, cacheKey + '.txt');
   if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8');
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(25000) });
+  const r = await fetch(url, { headers, signal: AbortSignal.timeout(25000) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const body = await r.text();
   fs.writeFileSync(f, body);
@@ -61,6 +79,8 @@ async function getText(url, cacheKey) {
 }
 
 const itemsIn = (text) => ITEMS.filter((v) => REQUIREMENT_CATS.has(v.cat) && v.re.test(text)).map((v) => v.id);
+const hostOf = (u) => { try { return new URL(u).host; } catch { return ''; } };
+const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
 function yearsIn(text) {
   const pats = [
@@ -91,7 +111,7 @@ async function sg() {
       if (!r.ok) break;
       body = await r.text();
       fs.writeFileSync(f, body);
-      await new Promise((res) => setTimeout(res, 300));
+      await delay(300);
     }
     const res = JSON.parse(body).results || [];
     if (!res.length) break;
@@ -132,16 +152,123 @@ async function gb() {
   return { code: 'GB', rows, records, source: `NHS Jobs advert pages (fetched ${fetched})` };
 }
 
+/** The feed's own summary, for a posting whose page could not be read. Ranking only. */
+function summaryRecord(row) {
+  const summary = String(row.summary || '').trim();
+  if (summary.length < 40) return null;
+  const text = summary + ' ' + String(row.title || '');
+  const my = row.min_years === null || row.min_years === undefined || row.min_years === '' ? null : Number(row.min_years);
+  const yrs = Number.isFinite(my) ? my : yearsIn(text);
+  return {
+    id: row.id, title: row.title, spec: clusterOf(row.title), level: row.level || '',
+    years: Number.isFinite(yrs) ? yrs : null, items: itemsIn(text),
+  };
+}
+
+/**
+ * Gulf countries: read each posting's own page at build time, the way UK adverts are read.
+ * A page that returns a JavaScript shell says nothing, so that posting keeps only what the feed's
+ * summary says, and if that is not enough to check it against, it stays counted and unranked.
+ */
+/**
+ * Oracle Cloud recruiting sites draw their job pages in the browser, so the HTML says nothing.
+ * The same posting is served as JSON by the site's own public endpoint, which is what that page
+ * reads to fill itself in. One request per posting, and the link a student clicks is untouched.
+ */
+const ORACLE_URL = /^(https:\/\/[^/]+)\/hcmUI\/CandidateExperience\/en\/sites\/([^/]+)\/job\/(\d+)/;
+function oracleApi(url) {
+  const m = url.match(ORACLE_URL);
+  if (!m) return null;
+  const [, origin, site, id] = m;
+  return `${origin}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22${id}%22,siteNumber=${site}`;
+}
+
+async function gulf(code) {
+  const rows = rowsFor(code).filter((r) => r.url);
+  const records = [];
+  let read = 0;
+  let i = 0;
+  async function worker() {
+    while (i < rows.length && budgetLeft() > 6000) {
+      const row = rows[i++];
+      const api = oracleApi(row.url);
+      const key = (api ? 'oracle-' : 'gulf-') + row.id;
+      const f = path.join(CACHE, key + '.txt');
+      let body = null;
+      if (fs.existsSync(f)) body = fs.readFileSync(f, 'utf8');
+      else {
+        try {
+          const r = await fetch(api || row.url, { headers: CRAWLER, signal: AbortSignal.timeout(20000) });
+          if (r.ok) { body = await r.text(); fs.writeFileSync(f, body); }
+        } catch {}
+        await delay(POLITE_MS);
+      }
+      const my = row.min_years === null || row.min_years === undefined || row.min_years === '' ? null : Number(row.min_years);
+      let text = '';
+      if (body && api) {
+        try {
+          const item = JSON.parse(body).items?.[0] || {};
+          text = stripHtml([item.ExternalDescriptionStr, item.ExternalQualificationsStr, item.ShortDescriptionStr].filter(Boolean).join(' '));
+        } catch {}
+      } else if (body) {
+        text = proseText(body);
+      }
+      if (text.split(' ').length >= 150) {
+        read++;
+        const yrs = yearsIn(text);
+        records.push({
+          id: row.id, title: row.title, spec: clusterOf(row.title), level: row.level || '',
+          years: yrs !== null ? yrs : (Number.isFinite(my) ? my : null),
+          items: itemsIn(text),
+        });
+        continue;
+      }
+      const fallback = summaryRecord(row);
+      if (fallback) records.push(fallback);
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  const coverage = rows.length ? read / rows.length : 0;
+  return {
+    code, rows, records, fullText: coverage >= 0.8, read,
+    source: `each posting's own page, read at build time (${read} of ${rows.length} readable)`,
+    note: coverage >= 0.8
+      ? 'Requirement records read from the posting itself. A posting that could not be read has no record here and cannot be ranked.'
+      : 'Requirement records read from the posting\'s own page where the page could be read, and from the feed\'s truncated summary where it could not. Only a posting that states at least two requirements is ranked; the rest are counted and left out. No frequency claims are made for this country, because the readable postings are not a random sample.',
+  };
+}
+
+const GULF = new Set(['SA', 'AE', 'QA', 'KW', 'OM', 'JO', 'LB', 'BH']);
 const ADAPTERS = { SG: sg, GB: gb };
+for (const c of GULF) ADAPTERS[c] = () => gulf(c);
+
+/** countries whose records come from a posting read in full, and may therefore be counted */
+const FULL_TEXT = new Set(['SG', 'GB']);
 const results = [];
-for (const code of ONLY) {
+const ALL_COUNTRIES = (feed.countries || []).map((c) => c.code);
+const targets = ONLY || ALL_COUNTRIES;
+
+for (const code of targets) {
   const run = ADAPTERS[code];
-  if (!run) { console.error(`${code}: no adapter, nothing written`); continue; }
-  const r = await run();
+  let r;
+  if (run) r = await run();
+  else {
+    const rows = rowsFor(code);
+    const records = rows.map(summaryRecord).filter(Boolean);
+    if (!records.length) { console.error(`${code}: no readable posting text in the feed, nothing written`); continue; }
+    r = {
+      code, rows, records, fullText: false,
+      source: 'the feed\'s own summary field (about the first 180 characters of the posting)',
+    };
+  }
+  if (!r.records.length) { console.error(`${code}: nothing readable, nothing written`); continue; }
   results.push(r);
   fs.writeFileSync(path.join(OUT, `req-${code}.json`), JSON.stringify({
     built_at: new Date().toISOString(), country: code, source: r.source,
-    note: 'Requirement records extracted from posting text. A posting with no record here cannot be ranked.',
+    full_text: FULL_TEXT.has(code) || r.fullText === true,
+    note: r.note || (FULL_TEXT.has(code)
+      ? 'Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.'
+      : 'Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.'),
     postings: r.records,
   }));
   console.log(`${code}: ${r.rows.length} feed rows, ${r.records.length} with readable requirements`);
@@ -151,6 +278,11 @@ let existing = { countries: {} };
 try { existing = JSON.parse(fs.readFileSync(path.join(OUT, 'profile.json'), 'utf8')); } catch {}
 const profile = { built_at: new Date().toISOString(), vocabulary_version: vocab.version, min_sample: 15, countries: { ...(existing.countries || {}) } };
 for (const r of results) {
+  if (!FULL_TEXT.has(r.code) && r.fullText !== true) {
+    // A truncated summary would make every count an undercount, so it never reaches a percentage.
+    console.log(` ${r.code}: ${r.records.length} records for ranking only (no full-text count)`);
+    continue;
+  }
   const n = r.records.length;
   if (!n) { profile.countries[r.code] = { total: r.rows.length, described: 0, items: {}, years: {}, specialties: {} }; continue; }
   const items = {};
