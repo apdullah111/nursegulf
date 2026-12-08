@@ -40,20 +40,20 @@
    "item_type": "mcq",
    "stem": "Which task can be delegated to an assistive person for a client on falls precautions?",
    "options": [
+    "Changing the falls care plan",
     "Staying with the client while he sits in the chair",
-    "Deciding whether the client needs a bed alarm",
     "Assessing the client's gait and balance",
-    "Changing the falls care plan"
+    "Deciding whether the client needs a bed alarm"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Supervised presence is a defined task, while assessment and planning stay with the nurse.",
    "explanations_wrong": {
-    "1": "Deciding on an alarm needs nursing assessment.",
+    "0": "Care planning is not delegated.",
     "2": "Gait assessment is a nursing responsibility.",
-    "3": "Care planning is not delegated."
+    "3": "Deciding on an alarm needs nursing assessment."
    },
    "key_point": "Falls care: presence can be delegated, assessment cannot.",
    "id": "nclex-0903"
@@ -66,20 +66,20 @@
    "item_type": "mcq",
    "stem": "A nurse has medicines due and a client in severe pain. What should she do?",
    "options": [
-    "Assess the pain and give the prescribed analgesic, then continue the round",
-    "Finish all the medicines first",
     "Tell the client to wait for the next round",
-    "Ask an assistant to give the analgesic"
+    "Ask an assistant to give the analgesic",
+    "Assess the pain and give the prescribed analgesic, then continue the round",
+    "Finish all the medicines first"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Severe pain is a clinical priority, and the prescribed analgesic is given before the routine round continues.",
    "explanations_wrong": {
-    "1": "Finishing the round leaves severe pain untreated.",
-    "2": "Making him wait causes avoidable suffering.",
-    "3": "An assistant cannot give medicines."
+    "0": "Making him wait causes avoidable suffering.",
+    "1": "An assistant cannot give medicines.",
+    "3": "Finishing the round leaves severe pain untreated."
    },
    "key_point": "Severe pain outranks a routine round.",
    "id": "nclex-0904"
@@ -92,20 +92,20 @@
    "item_type": "mcq",
    "stem": "A client refuses a prescribed treatment. What should the nurse document?",
    "options": [
-    "The refusal, what was explained and who was informed",
+    "Nothing, to avoid a conflict",
     "That the treatment was given",
-    "Only that the client was difficult",
-    "Nothing, to avoid a conflict"
+    "The refusal, what was explained and who was informed",
+    "Only that the client was difficult"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Recording the refusal, the explanation and the notification shows the decision was informed and followed up.",
    "explanations_wrong": {
+    "0": "Omitting the refusal loses essential information.",
     "1": "Recording a treatment as given when it was not is falsification.",
-    "2": "Describing the client as difficult is judgemental and unhelpful.",
-    "3": "Omitting the refusal loses essential information."
+    "3": "Describing the client as difficult is judgemental and unhelpful."
    },
    "key_point": "Refusal: document it, the explanation and the notification.",
    "id": "nclex-0905"
@@ -118,20 +118,20 @@
    "item_type": "mcq",
    "stem": "A nurse disagrees with a provider's plan of care. What should she do?",
    "options": [
-    "Discuss the concern directly and escalate through the chain of command if it remains unresolved",
     "Ignore the plan and do what she thinks is best",
-    "Discuss it with other nurses only",
-    "Refuse to care for the client"
+    "Refuse to care for the client",
+    "Discuss the concern directly and escalate through the chain of command if it remains unresolved",
+    "Discuss it with other nurses only"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Direct discussion and escalation resolve disagreements safely, while the client continues to receive care.",
    "explanations_wrong": {
-    "1": "Acting outside the plan without authority is unsafe.",
-    "2": "Talking only to colleagues does not resolve the issue.",
-    "3": "Refusing care abandons the client."
+    "0": "Acting outside the plan without authority is unsafe.",
+    "1": "Refusing care abandons the client.",
+    "3": "Talking only to colleagues does not resolve the issue."
    },
    "key_point": "Disagreement: discuss, then escalate.",
    "id": "nclex-0906"
@@ -144,19 +144,19 @@
    "item_type": "mcq",
    "stem": "A ward's falls rate has risen. What is the most useful first step?",
    "options": [
-    "Review the incident data to find the pattern and the contributing factors",
-    "Add more forms to the documentation",
     "Tell staff to be more careful",
+    "Add more forms to the documentation",
+    "Review the incident data to find the pattern and the contributing factors",
     "Restrict all clients to bed rest"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Reviewing the data shows when, where and why falls occur, which is what guides an effective change.",
    "explanations_wrong": {
+    "0": "General advice does not change practice.",
     "1": "More forms do not address the cause.",
-    "2": "General advice does not change practice.",
     "3": "Bed rest increases weakness and risk."
    },
    "key_point": "Rising falls: look at the data first.",
@@ -170,20 +170,20 @@
    "item_type": "mcq",
    "stem": "A client on a broad spectrum antibiotic develops frequent watery stools. What should the nurse suspect?",
    "options": [
-    "Antibiotic-associated colitis and report it for testing",
-    "A normal response to the antibiotic",
+    "Dehydration from the underlying infection only",
     "Constipation from the antibiotic",
-    "Dehydration from the underlying infection only"
+    "Antibiotic-associated colitis and report it for testing",
+    "A normal response to the antibiotic"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Frequent watery stools on antibiotics suggest C. difficile infection, which needs testing and infection control measures.",
    "explanations_wrong": {
-    "1": "This is not a normal response and needs investigation.",
-    "2": "The stools are frequent and watery, not constipation.",
-    "3": "The pattern points to the antibiotic as the cause."
+    "0": "The pattern points to the antibiotic as the cause.",
+    "1": "The stools are frequent and watery, not constipation.",
+    "3": "This is not a normal response and needs investigation."
    },
    "key_point": "Watery stools on antibiotics: suspect C. difficile.",
    "id": "nclex-0908"
@@ -197,9 +197,9 @@
    "stem": "How does the nurse teach a client to take an NSAID for arthritis?",
    "options": [
     "With food or milk and report black stools or stomach pain",
-    "On an empty stomach for faster effect",
+    "With an extra dose if the pain persists",
     "Only when the pain is severe",
-    "With an extra dose if the pain persists"
+    "On an empty stomach for faster effect"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -207,9 +207,9 @@
    ],
    "explanation_correct": "Taking an NSAID with food reduces gastric irritation, and black stools or pain suggest bleeding that needs reporting.",
    "explanations_wrong": {
-    "1": "An empty stomach increases gastric irritation.",
+    "1": "Extra doses increase the risk of bleeding and other effects.",
     "2": "Regular dosing controls inflammation better than waiting for severe pain.",
-    "3": "Extra doses increase the risk of bleeding and other effects."
+    "3": "An empty stomach increases gastric irritation."
    },
    "key_point": "NSAID: with food, report black stools.",
    "id": "nclex-0909"
@@ -222,19 +222,19 @@
    "item_type": "mcq",
    "stem": "A client on an ACE inhibitor develops a persistent dry cough. What should the nurse do?",
    "options": [
-    "Report the cough so the prescription can be reviewed",
     "Tell the client to stop the drug himself",
     "Give a cough suppressant and continue",
+    "Report the cough so the prescription can be reviewed",
     "Increase the dose to settle the cough"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A dry cough is a recognised effect of ACE inhibitors, and reporting it allows an alternative to be considered.",
    "explanations_wrong": {
-    "1": "Stopping without advice is unsafe.",
-    "2": "Suppressing the cough does not address the cause.",
+    "0": "Stopping without advice is unsafe.",
+    "1": "Suppressing the cough does not address the cause.",
     "3": "Increasing the dose worsens the effect."
    },
    "key_point": "ACE inhibitor cough: report for review.",
@@ -248,20 +248,20 @@
    "item_type": "mcq",
    "stem": "A client with long-standing diabetes no longer notices the warning signs of hypoglycaemia. What should the nurse teach?",
    "options": [
-    "Check the glucose regularly, because symptoms may not warn him",
-    "Rely on how he feels to decide about treatment",
+    "Take extra insulin when he feels unwell",
     "Skip meals to avoid low glucose",
-    "Take extra insulin when he feels unwell"
+    "Rely on how he feels to decide about treatment",
+    "Check the glucose regularly, because symptoms may not warn him"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Reduced awareness means symptoms cannot be relied on, so regular glucose monitoring is essential.",
    "explanations_wrong": {
-    "1": "Symptoms are unreliable in this situation.",
-    "2": "Skipping meals increases the risk of hypoglycaemia.",
-    "3": "Extra insulin without a reading is dangerous."
+    "0": "Extra insulin without a reading is dangerous.",
+    "1": "Skipping meals increases the risk of hypoglycaemia.",
+    "2": "Symptoms are unreliable in this situation."
    },
    "key_point": "Reduced hypo awareness: monitor the glucose.",
    "id": "nclex-0911"
@@ -274,19 +274,19 @@
    "item_type": "mcq",
    "stem": "A client on warfarin asks about green vegetables. What should the nurse teach?",
    "options": [
-    "Keep the intake of vitamin K foods steady rather than avoiding them",
-    "Avoid all green vegetables completely",
     "Eat large amounts of greens every day",
+    "Avoid all green vegetables completely",
+    "Keep the intake of vitamin K foods steady rather than avoiding them",
     "Drink more alcohol with meals"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Consistent vitamin K intake keeps the INR stable, whereas sudden changes affect the anticoagulant effect.",
    "explanations_wrong": {
+    "0": "Large daily amounts can reduce the drug's effect.",
     "1": "Total avoidance makes the INR unstable and is unnecessary.",
-    "2": "Large daily amounts can reduce the drug's effect.",
     "3": "Alcohol affects anticoagulation and should be limited."
    },
    "key_point": "Warfarin: keep vitamin K intake steady.",
@@ -322,20 +322,20 @@
    "item_type": "mcq",
    "stem": "A client's bed alarm sounds. What should the nurse do?",
    "options": [
-    "Go to the client immediately and assess whether he is trying to get up",
-    "Silence the alarm from the desk",
     "Wait to see whether it sounds again",
-    "Ask another client to check"
+    "Go to the client immediately and assess whether he is trying to get up",
+    "Ask another client to check",
+    "Silence the alarm from the desk"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The alarm is a prompt to attend, because the client may be attempting to get up and at risk of falling.",
    "explanations_wrong": {
-    "1": "Silencing it remotely leaves the client unattended.",
-    "2": "Waiting risks a fall and leaves him unattended.",
-    "3": "Another client cannot be given this responsibility."
+    "0": "Waiting risks a fall and leaves him unattended.",
+    "2": "Another client cannot be given this responsibility.",
+    "3": "Silencing it remotely leaves the client unattended."
    },
    "key_point": "Bed alarm: attend immediately.",
    "id": "nclex-0914"
@@ -374,14 +374,14 @@
    "item_type": "mcq",
    "stem": "A client on a diuretic reports muscle weakness and cramps. Which electrolyte problem does the nurse suspect?",
    "options": [
-    "Hypokalaemia",
     "Hyperkalaemia",
     "Hypercalcaemia",
+    "Hypokalaemia",
     "Hypernatraemia"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Diuretics increase potassium loss, and low potassium causes weakness, cramps and dysrhythmias.",
    "explanations_wrong": {},
@@ -396,20 +396,20 @@
    "item_type": "mcq",
    "stem": "A client who cannot drink fluids has a raised sodium and is confused. What does this suggest?",
    "options": [
-    "Dehydration with a water deficit",
+    "Normal ageing changes",
     "Fluid overload with dilution",
     "A low sodium state",
-    "Normal ageing changes"
+    "Dehydration with a water deficit"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A water deficit concentrates the sodium, which causes thirst and confusion, and it needs careful fluid replacement.",
    "explanations_wrong": {
+    "0": "This is not a normal age-related finding.",
     "1": "Overload dilutes rather than raises the sodium.",
-    "2": "A raised sodium is the opposite of a low sodium state.",
-    "3": "This is not a normal age-related finding."
+    "2": "A raised sodium is the opposite of a low sodium state."
    },
    "key_point": "Raised sodium with confusion: water deficit.",
    "id": "nclex-0917"
@@ -422,20 +422,20 @@
    "item_type": "mcq",
    "stem": "A client with heart failure needs three pillows to sleep. What does this suggest?",
    "options": [
+    "A side effect of his analgesia",
     "Orthopnoea from pulmonary congestion when lying flat",
-    "A habit that needs no investigation",
     "Musculoskeletal neck pain",
-    "A side effect of his analgesia"
+    "A habit that needs no investigation"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Needing to sit up to breathe shows that lying flat causes fluid to congest the lungs, which needs reporting.",
    "explanations_wrong": {
-    "1": "Increasing pillow use is a clinical sign, not a habit.",
+    "0": "Analgesia does not cause orthopnoea.",
     "2": "Neck pain does not explain breathlessness on lying flat.",
-    "3": "Analgesia does not cause orthopnoea."
+    "3": "Increasing pillow use is a clinical sign, not a habit."
    },
    "key_point": "Sleeping propped up: orthopnoea, report it.",
    "id": "nclex-0918"
@@ -474,20 +474,20 @@
    "item_type": "mcq",
    "stem": "Why is influenza vaccination advised for an older adult with a chronic lung condition?",
    "options": [
+    "It cures chronic lung disease",
     "It reduces the risk of severe illness and complications from influenza",
-    "It prevents all respiratory infections",
     "It replaces the need for hand hygiene",
-    "It cures chronic lung disease"
+    "It prevents all respiratory infections"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Vaccination lowers the chance of severe influenza and its complications in people at higher risk.",
    "explanations_wrong": {
-    "1": "It does not prevent every respiratory infection.",
+    "0": "It does not cure chronic lung disease.",
     "2": "Hand hygiene is still needed to prevent other infections.",
-    "3": "It does not cure chronic lung disease."
+    "3": "It does not prevent every respiratory infection."
    },
    "key_point": "Chronic lung disease: influenza vaccination reduces severe illness.",
    "id": "nclex-0920"
@@ -500,20 +500,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse cover while giving a partial bed bath?",
    "options": [
-    "The areas not being washed, so the client stays warm and private",
-    "Only the feet",
     "Nothing, to save time",
-    "The face only"
+    "Only the feet",
+    "The face only",
+    "The areas not being washed, so the client stays warm and private"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Covering the untouched areas keeps the client warm and preserves dignity while each part is washed.",
    "explanations_wrong": {
+    "0": "Leaving the client uncovered causes chilling and loss of privacy.",
     "1": "Covering only the feet leaves the rest exposed.",
-    "2": "Leaving the client uncovered causes chilling and loss of privacy.",
-    "3": "The face is washed first and is not what remains covered."
+    "2": "The face is washed first and is not what remains covered."
    },
    "key_point": "Partial bath: expose only the part being washed.",
    "id": "nclex-0921"
@@ -526,18 +526,18 @@
    "item_type": "mcq",
    "stem": "How does the nurse give mouth care to an unconscious client?",
    "options": [
-    "On his side with suction ready and no fluid left in the mouth",
     "Flat on his back with a full glass of water",
+    "On his side with suction ready and no fluid left in the mouth",
     "Sitting upright and rinsing freely",
     "With a hard toothbrush and toothpaste only"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A side-lying position with suction available protects the airway, because he cannot swallow or clear his mouth.",
    "explanations_wrong": {
-    "1": "Lying flat risks aspiration if fluid runs into the airway.",
+    "0": "Lying flat risks aspiration if fluid runs into the airway.",
     "2": "An unconscious client cannot rinse and swallow safely.",
     "3": "A hard brush can injure the mouth and does not protect the airway."
    },
@@ -552,20 +552,20 @@
    "item_type": "mcq",
    "stem": "What is the best measure to protect the heels of a client confined to bed?",
    "options": [
-    "Float the heels off the mattress with a pillow under the calves",
+    "Keep the heels resting on a folded sheet",
     "Massage the heels firmly each shift",
     "Place a rubber ring under each heel",
-    "Keep the heels resting on a folded sheet"
+    "Float the heels off the mattress with a pillow under the calves"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Floating the heels removes pressure from the heel, which is a common site of pressure injury.",
    "explanations_wrong": {
+    "0": "A folded sheet still leaves pressure on the heel.",
     "1": "Firm massage over a bony point damages tissue.",
-    "2": "Ring devices concentrate pressure at the edges.",
-    "3": "A folded sheet still leaves pressure on the heel."
+    "2": "Ring devices concentrate pressure at the edges."
    },
    "key_point": "Heels: float them off the surface.",
    "id": "nclex-0923"
@@ -578,19 +578,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client who uses oxygen at home?",
    "options": [
+    "The oxygen can be used near a gas cooker",
     "No smoking or open flames in the room, and keep the tubing away from heat",
     "Smoking is acceptable if a window is open",
-    "The oxygen can be used near a gas cooker",
     "Vaseline on the nostrils is helpful with oxygen"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Oxygen supports combustion, so flames and smoking must be kept away, and oil-based products near the face are avoided.",
    "explanations_wrong": {
-    "1": "An open window does not remove the fire risk.",
-    "2": "A gas cooker is an ignition source.",
+    "0": "A gas cooker is an ignition source.",
+    "2": "An open window does not remove the fire risk.",
     "3": "Oil-based products with oxygen increase the fire risk."
    },
    "key_point": "Home oxygen: no flames, no smoking, no grease.",
@@ -604,20 +604,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client with diabetes about foot and nail care?",
    "options": [
-    "Cut the nails straight across and report any break in the skin",
-    "Cut the corners down to prevent ingrowing nails",
     "Soak the feet in hot water daily",
-    "Use a sharp blade to remove hard skin"
+    "Cut the nails straight across and report any break in the skin",
+    "Use a sharp blade to remove hard skin",
+    "Cut the corners down to prevent ingrowing nails"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Straight cutting and early reporting prevent injury and infection in feet with reduced sensation and healing.",
    "explanations_wrong": {
-    "1": "Cutting the corners can cause ingrowing nails and injury.",
-    "2": "Hot water can burn feet with reduced sensation.",
-    "3": "Blades cause injury and infection risk."
+    "0": "Hot water can burn feet with reduced sensation.",
+    "2": "Blades cause injury and infection risk.",
+    "3": "Cutting the corners can cause ingrowing nails and injury."
    },
    "key_point": "Diabetic feet: straight nails, report any break.",
    "id": "nclex-0925"
@@ -630,20 +630,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse apply a hot water bottle safely?",
    "options": [
-    "Wrap it and check the skin often, avoiding prolonged contact",
     "Apply it directly to bare skin",
-    "Fill it with boiling water to the top",
-    "Leave it in place overnight"
+    "Wrap it and check the skin often, avoiding prolonged contact",
+    "Leave it in place overnight",
+    "Fill it with boiling water to the top"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Wrapping the bottle and checking the skin prevents burns, especially where sensation is reduced.",
    "explanations_wrong": {
-    "1": "Direct contact can burn the skin.",
-    "2": "Boiling water increases the burn risk.",
-    "3": "Long application without checking causes burns."
+    "0": "Direct contact can burn the skin.",
+    "2": "Long application without checking causes burns.",
+    "3": "Boiling water increases the burn risk."
    },
    "key_point": "Heat: wrap it, check the skin, limit the time.",
    "id": "nclex-0926"

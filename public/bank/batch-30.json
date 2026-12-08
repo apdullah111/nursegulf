@@ -106,23 +106,23 @@
    "item_type": "case_study",
    "stem": "A man with a T6 spinal cord injury has a sudden pounding headache, a blood pressure of 178/104 mmHg and a heart rate of 52/min. Which cues are the priority?",
    "options": [
+    "Constipation for three days",
     "Severe hypertension with bradycardia and sweating above the injury level",
     "A heart rate of 52/min alone",
-    "Blurred vision",
-    "Constipation for three days"
+    "Blurred vision"
    ],
    "explanation_correct": "A sudden rise in pressure with bradycardia and sweating above the lesion is autonomic dysreflexia, which can cause a stroke or seizure and needs immediate action. Constipation is a likely trigger, the bradycardia is part of the reflex rather than the problem on its own, and blurred vision is a consequence of the pressure.",
    "explanations_wrong": {
-    "1": "Bradycardia in this context accompanies the reflex and is not the primary danger.",
-    "2": "Blurred vision follows the raised pressure and will resolve when it is treated.",
-    "3": "Constipation is a trigger to relieve, not the finding that defines the emergency."
+    "0": "Constipation is a trigger to relieve, not the finding that defines the emergency.",
+    "2": "Bradycardia in this context accompanies the reflex and is not the primary danger.",
+    "3": "Blurred vision follows the raised pressure and will resolve when it is treated."
    },
    "key_point": "Headache plus hypertension plus bradycardia in cord injury: dysreflexia.",
    "case_id": "nclex-case-056",
    "cj_step": "recognize cues",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0711"
   },
@@ -134,23 +134,23 @@
    "item_type": "case_study",
    "stem": "The bladder scan shows 600 mL and the catheter tubing is kinked under his leg. What does this mean?",
    "options": [
-    "The distension is expected with a long-term catheter",
-    "Bladder distension is the trigger for this episode and must be relieved at once",
+    "The bladder is not related to his symptoms",
     "The kinked tubing protects him from infection",
-    "The bladder is not related to his symptoms"
+    "Bladder distension is the trigger for this episode and must be relieved at once",
+    "The distension is expected with a long-term catheter"
    ],
    "explanation_correct": "Bladder distension is the commonest trigger of autonomic dysreflexia, and the kinked tubing explains why the bladder filled, so straightening the tubing and draining the bladder is the first intervention. The bladder is central to this episode, kinked tubing causes retention and infection risk, and 600 mL of retention is not an expected finding.",
    "explanations_wrong": {
-    "0": "Retention of 600 mL is abnormal even with a long-term catheter and needs relief.",
-    "2": "Kinked tubing prevents drainage, which causes the retention rather than protecting him.",
-    "3": "Bladder distension is the most common trigger of dysreflexia and cannot be separated from the symptoms."
+    "0": "Bladder distension is the most common trigger of dysreflexia and cannot be separated from the symptoms.",
+    "1": "Kinked tubing prevents drainage, which causes the retention rather than protecting him.",
+    "3": "Retention of 600 mL is abnormal even with a long-term catheter and needs relief."
    },
    "key_point": "Relieve the bladder first: it is the usual trigger.",
    "case_id": "nclex-case-056",
    "cj_step": "analyze cues",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0712"
   },
@@ -190,23 +190,23 @@
    "item_type": "case_study",
    "stem": "Which set of actions should the nurse take immediately?",
    "options": [
-    "Sit him upright, straighten and drain the catheter, check for constipation, and give the ordered nifedipine if the pressure stays high",
     "Catheterise him again without checking the existing tubing",
     "Wait for the provider to arrive before doing anything",
+    "Sit him upright, straighten and drain the catheter, check for constipation, and give the ordered nifedipine if the pressure stays high",
     "Lay him flat and give a prescribed analgesic for the headache"
    ],
    "explanation_correct": "Sitting upright lowers the pressure by postural means, relieving the bladder removes the trigger, constipation is checked next, and the ordered nifedipine is used when the pressure stays high. Lying flat worsens the pressure, a second catheter ignores the kinked tubing, and waiting allows the pressure to keep rising.",
    "explanations_wrong": {
-    "1": "Inserting another catheter without checking the existing one misses the simple cause and adds risk.",
-    "2": "Waiting for the provider leaves the pressure untreated when the nurse can act at once.",
+    "0": "Inserting another catheter without checking the existing one misses the simple cause and adds risk.",
+    "1": "Waiting for the provider leaves the pressure untreated when the nurse can act at once.",
     "3": "Lying flat raises the pressure further in a client who is already dangerously hypertensive."
    },
    "key_point": "Dysreflexia: sit up, relieve bladder, check bowel, then the drug.",
    "case_id": "nclex-case-056",
    "cj_step": "generate solutions",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0714"
   },
@@ -220,14 +220,14 @@
    "options": [
     "Following the bowel programme and reporting the episode with its trigger",
     "Giving the nifedipine now that the pressure has fallen",
-    "Leaving the bowel programme until the next routine day",
-    "Discharging him from monitoring because the episode has passed"
+    "Discharging him from monitoring because the episode has passed",
+    "Leaving the bowel programme until the next routine day"
    ],
    "explanation_correct": "With the pressure settling, the next step is to prevent a repeat by treating the constipation and documenting the episode with its trigger. Giving nifedipine at 132/78 mmHg would cause hypotension, and delaying the bowel programme invites another episode.",
    "explanations_wrong": {
     "1": "Nifedipine at 132/78 mmHg would drop the pressure too far and cause hypotension.",
-    "2": "Leaving constipation untreated keeps the trigger in place for another episode.",
-    "3": "The episode needs reporting and prevention, not discharge from monitoring."
+    "2": "The episode needs reporting and prevention, not discharge from monitoring.",
+    "3": "Leaving constipation untreated keeps the trigger in place for another episode."
    },
    "key_point": "After the episode: treat the trigger and report it.",
    "case_id": "nclex-case-056",
@@ -248,14 +248,14 @@
    "options": [
     "The episode resolved with trigger removal, and prevention now focuses on bladder and bowel routines",
     "He needs a permanent antihypertensive started today",
-    "The episode proves his injury level has changed",
-    "He is cured of dysreflexia for good"
+    "He is cured of dysreflexia for good",
+    "The episode proves his injury level has changed"
    ],
    "explanation_correct": "Resolution after removing the trigger means the acute event is over, and prevention depends on reliable bladder and bowel routines plus teaching him to recognise early symptoms. Dysreflexia recurs, a permanent antihypertensive is not indicated by one triggered episode, and the injury level is unchanged.",
    "explanations_wrong": {
     "1": "A standing antihypertensive is not indicated after one episode that resolved with trigger removal.",
-    "2": "One episode does not change the level of injury; it reflects a trigger below the lesion.",
-    "3": "Dysreflexia recurs whenever a trigger appears, so he needs prevention rather than a cure."
+    "2": "Dysreflexia recurs whenever a trigger appears, so he needs prevention rather than a cure.",
+    "3": "One episode does not change the level of injury; it reflects a trigger below the lesion."
    },
    "key_point": "Prevent recurrence with bladder and bowel routines and teaching.",
    "case_id": "nclex-case-056",
@@ -274,23 +274,23 @@
    "item_type": "case_study",
    "stem": "A man admitted after a head injury has fallen from a GCS of 15 to 10 in two hours. Which cues require immediate action?",
    "options": [
-    "A small frontal haematoma at the injury site",
     "A headache that he describes as increasing",
     "A falling GCS with a dilating unreactive right pupil",
-    "A respiratory rate of 12/min"
+    "A respiratory rate of 12/min",
+    "A small frontal haematoma at the injury site"
    ],
    "explanation_correct": "A falling level of consciousness with a fixed dilated pupil on one side indicates rising intracranial pressure with possible herniation, which needs immediate escalation. The haematoma is the injury itself, and while the respiratory rate and headache matter, the pupil and GCS change are the decisive cues.",
    "explanations_wrong": {
-    "0": "The haematoma describes the original injury and does not by itself show deterioration.",
-    "1": "Increasing headache is a warning and the pupil change with falling consciousness is the emergency.",
-    "3": "A respiratory rate of 12/min is a warning sign and less decisive than the pupil and GCS change."
+    "0": "Increasing headache is a warning and the pupil change with falling consciousness is the emergency.",
+    "2": "A respiratory rate of 12/min is a warning sign and less decisive than the pupil and GCS change.",
+    "3": "The haematoma describes the original injury and does not by itself show deterioration."
    },
    "key_point": "Falling GCS plus a fixed pupil: herniation is threatened.",
    "case_id": "nclex-case-057",
    "cj_step": "recognize cues",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0717"
   },
@@ -302,23 +302,23 @@
    "item_type": "case_study",
    "stem": "His heart rate has fallen from 72 to 56/min and his blood pressure has risen from 128/76 to 162/88 mmHg. What does this pattern mean?",
    "options": [
-    "Early hypovolaemic shock",
-    "Rising intracranial pressure with a Cushing response",
     "Pain from the original injury",
-    "A vasovagal response to vomiting"
+    "A vasovagal response to vomiting",
+    "Rising intracranial pressure with a Cushing response",
+    "Early hypovolaemic shock"
    ],
    "explanation_correct": "Bradycardia with rising systolic pressure alongside a falling GCS is the Cushing response to raised intracranial pressure, which precedes herniation. Pain does not produce this triad, a vasovagal response lowers rather than raises the pressure, and shock causes tachycardia with hypotension.",
    "explanations_wrong": {
-    "0": "Hypovolaemic shock gives tachycardia with hypotension, the opposite pattern.",
-    "2": "Pain raises the heart rate and does not cause bradycardia with hypertension.",
-    "3": "A vasovagal response produces bradycardia with low blood pressure, not a rising systolic pressure."
+    "0": "Pain raises the heart rate and does not cause bradycardia with hypertension.",
+    "1": "A vasovagal response produces bradycardia with low blood pressure, not a rising systolic pressure.",
+    "3": "Hypovolaemic shock gives tachycardia with hypotension, the opposite pattern."
    },
    "key_point": "Bradycardia plus hypertension plus falling GCS: Cushing response.",
    "case_id": "nclex-case-057",
    "cj_step": "analyze cues",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0718"
   },
@@ -330,23 +330,23 @@
    "item_type": "case_study",
    "stem": "Which problem should the nurse address first for this client whose GCS is falling after a head injury?",
    "options": [
-    "Risk of falls during transfer",
-    "Risk of herniation from rising intracranial pressure",
     "Pain at the injury site",
-    "Risk of aspiration after vomiting"
+    "Risk of aspiration after vomiting",
+    "Risk of herniation from rising intracranial pressure",
+    "Risk of falls during transfer"
    ],
    "explanation_correct": "Herniation is the outcome that kills within a short time, so immediate escalation and preparation for imaging and transfer come first. Aspiration precautions, analgesia and transfer safety are managed at the same time but are secondary to the pressure.",
    "explanations_wrong": {
-    "0": "Fall precautions apply during transfer and are not the priority problem.",
-    "2": "Analgesia matters and does not change the course of rising intracranial pressure.",
-    "3": "Aspiration precautions are taken at once and do not replace escalation for herniation."
+    "0": "Analgesia matters and does not change the course of rising intracranial pressure.",
+    "1": "Aspiration precautions are taken at once and do not replace escalation for herniation.",
+    "3": "Fall precautions apply during transfer and are not the priority problem."
    },
    "key_point": "Rising intracranial pressure outranks everything else here.",
    "case_id": "nclex-case-057",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0719"
   },
@@ -359,22 +359,22 @@
    "stem": "Which set of actions should the nurse take now?",
    "options": [
     "Lay him flat and give a prescribed opioid for the headache",
+    "Wait for the next scheduled observation to confirm the trend",
     "Call the provider and prepare for an urgent CT, keep the head of the bed at 30 degrees, maintain oxygenation and prepare for transfer",
-    "Give an IV fluid bolus to raise the blood pressure further",
-    "Wait for the next scheduled observation to confirm the trend"
+    "Give an IV fluid bolus to raise the blood pressure further"
    ],
    "explanation_correct": "Immediate escalation with a CT and neurosurgical transfer, head elevation, oxygenation and preparation are the response to a falling GCS with a fixed pupil. Lying flat raises intracranial pressure, waiting loses the minutes that matter, and a fluid bolus does not treat the cause.",
    "explanations_wrong": {
     "0": "Lying flat increases intracranial pressure and worsens the herniation risk.",
-    "2": "A fluid bolus does not treat raised intracranial pressure and may worsen cerebral oedema.",
-    "3": "Waiting for the next set of observations delays treatment in a client who is deteriorating now."
+    "1": "Waiting for the next set of observations delays treatment in a client who is deteriorating now.",
+    "3": "A fluid bolus does not treat raised intracranial pressure and may worsen cerebral oedema."
    },
    "key_point": "Deteriorating head injury: escalate, image, transfer.",
    "case_id": "nclex-case-057",
    "cj_step": "generate solutions",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0720"
   },
@@ -388,14 +388,14 @@
    "options": [
     "Positioning him to protect the airway and calling for immediate help",
     "Giving an antiemetic and rechecking the pupils in 15 minutes",
-    "Documenting the vomiting and continuing observations",
-    "Cleaning him up and continuing to wait for the transfer team"
+    "Cleaning him up and continuing to wait for the transfer team",
+    "Documenting the vomiting and continuing observations"
    ],
    "explanation_correct": "A falling respiratory rate with stridor and vomiting means the airway is at risk, so positioning, suction and immediate help come first. Cleaning and waiting, treating the nausea first, or documenting and continuing all leave an unprotected airway.",
    "explanations_wrong": {
     "1": "An antiemetic does not protect the airway and delays help in a client who is deteriorating.",
-    "2": "Documenting the vomiting without acting leaves an airway that is already at risk unprotected.",
-    "3": "Waiting for the transfer team leaves an airway that is already compromised unmanaged."
+    "2": "Waiting for the transfer team leaves an airway that is already compromised unmanaged.",
+    "3": "Documenting the vomiting without acting leaves an airway that is already at risk unprotected."
    },
    "key_point": "Airway first when consciousness and breathing deteriorate.",
    "case_id": "nclex-case-057",
@@ -414,23 +414,23 @@
    "item_type": "case_study",
    "stem": "After transfer and surgery his GCS is 14, pupils are equal and reactive and his pressure is 124/74 mmHg. Which evaluation is correct?",
    "options": [
-    "The earlier pupil change was an error in recording",
-    "He can return to the ward without further monitoring",
     "He has recovered and observations can stop",
-    "The deterioration was recognised and treated, and neurological observations continue at the set frequency"
+    "The deterioration was recognised and treated, and neurological observations continue at the set frequency",
+    "The earlier pupil change was an error in recording",
+    "He can return to the ward without further monitoring"
    ],
    "explanation_correct": "Improvement after surgery with equal pupils and a stable pressure shows the intervention worked, and observations continue because swelling can recur in the first days. Stopping observations, dismissing the earlier finding or removing monitoring all risk missing a second deterioration.",
    "explanations_wrong": {
-    "0": "The pupil change was real and drove the treatment that saved him.",
-    "1": "Monitoring is needed on the ward at the frequency the team sets.",
-    "2": "Observations continue after neurosurgery because swelling and deterioration can recur."
+    "0": "Observations continue after neurosurgery because swelling and deterioration can recur.",
+    "2": "The pupil change was real and drove the treatment that saved him.",
+    "3": "Monitoring is needed on the ward at the frequency the team sets."
    },
    "key_point": "After neurosurgery: keep observing for a second deterioration.",
    "case_id": "nclex-case-057",
    "cj_step": "evaluate outcomes",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0722"
   },
@@ -443,22 +443,22 @@
    "stem": "A 54-year-old woman on weekly methotrexate has mouth ulcers, a temperature of 38.4 C and a neutrophil count of 0.8 x 10^9/L. Which cues are the priority?",
    "options": [
     "A creatinine of 1.8 mg/dL",
-    "Fever with neutropenia and mucositis on methotrexate",
     "Joint pain from her rheumatoid arthritis",
+    "Fever with neutropenia and mucositis on methotrexate",
     "Recent antibiotics for a chest infection"
    ],
    "explanation_correct": "Fever with severe neutropenia and mucosal breakdown on methotrexate is neutropenic sepsis with drug toxicity, which needs immediate action. The joint pain is her underlying disease, and while the creatinine and the recent antibiotics are important contributors, they are not the cue that defines the emergency.",
    "explanations_wrong": {
     "0": "The raised creatinine is part of the toxicity picture and not the cue that defines the emergency.",
-    "2": "Joint pain is her chronic disease rather than the acute problem.",
+    "1": "Joint pain is her chronic disease rather than the acute problem.",
     "3": "Recent antibiotics matter as a possible cause of the fever and are secondary to the sepsis."
    },
    "key_point": "Methotrexate plus fever plus neutropenia equals emergency.",
    "case_id": "nclex-case-058",
    "cj_step": "recognize cues",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0723"
   },
@@ -470,23 +470,23 @@
    "item_type": "case_study",
    "stem": "Her creatinine has risen from 0.8 to 1.8 mg/dL and she has been taking ibuprofen. Why does this matter with methotrexate?",
    "options": [
-    "Methotrexate is cleared by the liver only, so the kidneys do not matter",
     "The creatinine rise is unrelated to her symptoms",
     "Reduced kidney function and NSAIDs both raise methotrexate levels and worsen toxicity",
+    "Methotrexate is cleared by the liver only, so the kidneys do not matter",
     "Ibuprofen protects the kidneys from methotrexate"
    ],
    "explanation_correct": "Methotrexate is cleared by the kidneys, so a fall in renal function raises the drug level, and NSAIDs reduce renal perfusion and compete for elimination, which is how toxicity develops. Ibuprofen does not protect the kidney here, the creatinine is central to the picture, and the drug is not cleared by the liver alone.",
    "explanations_wrong": {
-    "0": "Methotrexate is mainly cleared by the kidneys, so renal function is central to its safety.",
-    "1": "The rise in creatinine is directly related to the drug level and the toxicity.",
+    "0": "The rise in creatinine is directly related to the drug level and the toxicity.",
+    "2": "Methotrexate is mainly cleared by the kidneys, so renal function is central to its safety.",
     "3": "Ibuprofen reduces renal blood flow and adds to the risk rather than protecting the kidney."
    },
    "key_point": "Kidney function and NSAIDs both drive methotrexate toxicity.",
    "case_id": "nclex-case-058",
    "cj_step": "analyze cues",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0724"
   },
@@ -498,23 +498,23 @@
    "item_type": "case_study",
    "stem": "Which problem takes priority for this client with methotrexate toxicity and a low neutrophil count?",
    "options": [
-    "Joint pain from rheumatoid arthritis",
-    "Risk of overwhelming infection from neutropenia",
     "Deficient knowledge about methotrexate",
-    "Painful mouth ulcers"
+    "Painful mouth ulcers",
+    "Joint pain from rheumatoid arthritis",
+    "Risk of overwhelming infection from neutropenia"
    ],
    "explanation_correct": "A neutrophil count of 0.8 x 10^9/L with fever means her body cannot contain infection, so sepsis treatment comes first. Mouth care, teaching and pain control follow once the infection risk is being managed.",
    "explanations_wrong": {
-    "0": "Joint pain is her chronic problem and is not the immediate threat.",
-    "2": "Teaching about weekly dosing is important for the future and does not treat the sepsis now.",
-    "3": "Mouth ulcers are painful and are treated alongside the sepsis care, not ahead of it."
+    "0": "Teaching about weekly dosing is important for the future and does not treat the sepsis now.",
+    "1": "Mouth ulcers are painful and are treated alongside the sepsis care, not ahead of it.",
+    "2": "Joint pain is her chronic problem and is not the immediate threat."
    },
    "key_point": "Neutropenic sepsis comes before every other problem.",
    "case_id": "nclex-case-058",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0725"
   },
@@ -527,22 +527,22 @@
    "stem": "Which set of actions should the nurse take now for this client with neutropenic sepsis?",
    "options": [
     "Wait for the blood culture result before starting antibiotics",
-    "Give ibuprofen for the fever and mouth pain",
     "Hold methotrexate, take cultures, start the ordered antibiotics promptly and give folinic acid as ordered",
-    "Give the next weekly methotrexate dose as scheduled"
+    "Give the next weekly methotrexate dose as scheduled",
+    "Give ibuprofen for the fever and mouth pain"
    ],
    "explanation_correct": "Holding the drug, culturing, giving antibiotics within the hour and administering folinic acid to rescue the cells are the measures that treat toxicity and sepsis. Continuing methotrexate deepens the toxicity, ibuprofen is contraindicated here, and waiting for cultures delays antibiotics in neutropenic sepsis.",
    "explanations_wrong": {
     "0": "Waiting for culture results delays antibiotics that must be given within the hour in neutropenic sepsis.",
-    "1": "Ibuprofen is contraindicated with methotrexate and a raised creatinine and does not treat sepsis.",
-    "3": "Giving the next dose of methotrexate would deepen the marrow suppression."
+    "2": "Giving the next dose of methotrexate would deepen the marrow suppression.",
+    "3": "Ibuprofen is contraindicated with methotrexate and a raised creatinine and does not treat sepsis."
    },
    "key_point": "Hold the drug, culture, antibiotics fast, folinic acid.",
    "case_id": "nclex-case-058",
    "cj_step": "generate solutions",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0726"
   },
@@ -554,23 +554,23 @@
    "item_type": "case_study",
    "stem": "Twenty-four hours later her temperature is 37.6 C, neutrophils are 1.1 x 10^9/L and the mouth ulcers are still painful. Which action does the nurse take?",
    "options": [
-    "Using a strong alcohol mouthwash four times a day",
-    "Stopping the antibiotics because the temperature has settled",
     "Restarting methotrexate because the count has improved",
-    "Continuing the antibiotics as ordered and providing regular mouth care with analgesia"
+    "Using a strong alcohol mouthwash four times a day",
+    "Continuing the antibiotics as ordered and providing regular mouth care with analgesia",
+    "Stopping the antibiotics because the temperature has settled"
    ],
    "explanation_correct": "Improving counts with a settling temperature means the treatment is working, so antibiotics continue for the ordered course with mouth care and analgesia for comfort. Restarting methotrexate is a team decision after recovery, stopping antibiotics early risks relapse, and alcohol-based rinses burn ulcerated mucosa.",
    "explanations_wrong": {
-    "0": "Alcohol-based mouthwash is painful and damaging on ulcerated mucosa.",
-    "1": "Stopping antibiotics because the fever settled allows the infection to return.",
-    "2": "Restarting methotrexate is a specialist decision after recovery and not a nursing action now."
+    "0": "Restarting methotrexate is a specialist decision after recovery and not a nursing action now.",
+    "1": "Alcohol-based mouthwash is painful and damaging on ulcerated mucosa.",
+    "3": "Stopping antibiotics because the fever settled allows the infection to return."
    },
    "key_point": "Keep treating, keep the mouth clean and comfortable.",
    "case_id": "nclex-case-058",
    "cj_step": "take action",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0727"
   },
@@ -582,23 +582,23 @@
    "item_type": "case_study",
    "stem": "A week later her counts are normal, the creatinine is back to 0.9 mg/dL and the ulcers have healed. Which evaluation is correct?",
    "options": [
+    "The episode shows methotrexate should never be used again",
     "She recovered, and teaching must cover weekly dosing, avoiding NSAIDs and reporting fever early",
     "She can restart methotrexate at the same dose without review",
-    "The episode shows methotrexate should never be used again",
     "No teaching is needed because she has taken the drug for a year"
    ],
    "explanation_correct": "Recovery means the priority is preventing a repeat with clear teaching about weekly dosing, avoiding NSAIDs, and reporting fever or mouth ulcers at once, with the restart decided by the specialist. Restarting at the same dose without review repeats the risk, the drug is not necessarily contraindicated forever, and a year of use does not remove the need for teaching.",
    "explanations_wrong": {
-    "1": "Restarting at the same dose without review ignores the renal and NSAID factors that caused this.",
-    "2": "Methotrexate can often be restarted with adjustments once the client has recovered.",
+    "0": "Methotrexate can often be restarted with adjustments once the client has recovered.",
+    "2": "Restarting at the same dose without review ignores the renal and NSAID factors that caused this.",
     "3": "Long-standing use is exactly why the safety teaching needs to be refreshed."
    },
    "key_point": "After toxicity: teach weekly dosing, no NSAIDs, report fever early.",
    "case_id": "nclex-case-058",
    "cj_step": "evaluate outcomes",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0728"
   }

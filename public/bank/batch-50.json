@@ -37,20 +37,20 @@
    "item_type": "mcq",
    "stem": "A patient has returned from a cardiac catheterisation through the femoral artery. Which check is essential?",
    "options": [
-    "The puncture site and the distal pulses in the leg",
-    "The patient's hair and skin condition",
     "The colour of the urine in the bag only",
-    "The patient's appetite"
+    "The puncture site and the distal pulses in the leg",
+    "The patient's appetite",
+    "The patient's hair and skin condition"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Bleeding or haematoma at the arterial puncture and loss of the distal pulse are the complications that matter most in the hours after the procedure.",
    "explanations_wrong": {
-    "1": "Hair and skin condition is not the relevant check.",
-    "2": "Urine colour alone does not detect a vascular complication.",
-    "3": "Appetite does not reflect the puncture site."
+    "0": "Urine colour alone does not detect a vascular complication.",
+    "2": "Appetite does not reflect the puncture site.",
+    "3": "Hair and skin condition is not the relevant check."
    },
    "key_point": "After femoral catheterisation: check the site and distal pulses.",
    "id": "gulf-0917"
@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "A patient's chest pain comes on with exertion and settles within minutes of rest. What does this describe?",
    "options": [
-    "Stable angina with a predictable pattern",
     "An acute myocardial infarction",
     "Pericarditis",
-    "A pulmonary embolism"
+    "A pulmonary embolism",
+    "Stable angina with a predictable pattern"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Stable angina is predictable, provoked by exertion and relieved by rest or a nitrate, whereas infarction pain is prolonged and occurs at rest.",
    "explanations_wrong": {
-    "1": "Infarction pain usually lasts longer and does not settle with rest.",
-    "2": "Pericarditis pain is pleuritic and positional.",
-    "3": "Embolism causes sudden breathlessness and pleuritic pain."
+    "0": "Infarction pain usually lasts longer and does not settle with rest.",
+    "1": "Pericarditis pain is pleuritic and positional.",
+    "2": "Embolism causes sudden breathlessness and pleuritic pain."
    },
    "key_point": "Pain on exertion relieved by rest: stable angina.",
    "id": "gulf-0918"
@@ -89,19 +89,19 @@
    "item_type": "mcq",
    "stem": "A patient has had a femoral to popliteal bypass graft. Which finding must be reported?",
    "options": [
+    "Mild swelling of the ankle",
     "Loss of the foot pulse with a cold pale foot",
     "A warm pink foot with a palpable pulse",
-    "Mild swelling of the ankle",
     "A small bruise at the groin wound"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A cold pale foot without a pulse suggests the graft has occluded, which threatens the limb and needs immediate review.",
    "explanations_wrong": {
-    "1": "A warm pink foot with a pulse shows the graft is working.",
-    "2": "Mild ankle swelling is common after surgery.",
+    "0": "Mild ankle swelling is common after surgery.",
+    "2": "A warm pink foot with a pulse shows the graft is working.",
     "3": "A small groin bruise is an expected finding."
    },
    "key_point": "Bypass graft: cold pulseless foot means report now.",
@@ -115,20 +115,20 @@
    "item_type": "mcq",
    "stem": "A patient reports pain in a foot that has been amputated. What should the nurse do?",
    "options": [
-    "Acknowledge the pain as real and give the prescribed analgesia",
-    "Tell him the pain is imaginary",
     "Explain that pain is impossible after amputation",
-    "Withhold analgesia because there is no limb"
+    "Withhold analgesia because there is no limb",
+    "Tell him the pain is imaginary",
+    "Acknowledge the pain as real and give the prescribed analgesia"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Phantom pain is a real phenomenon after amputation and is treated with prescribed analgesia and other measures rather than dismissed.",
    "explanations_wrong": {
-    "1": "Dismissing the pain damages trust and leaves it untreated.",
-    "2": "Phantom pain is well recognised after amputation.",
-    "3": "Withholding analgesia causes avoidable suffering."
+    "0": "Phantom pain is well recognised after amputation.",
+    "1": "Withholding analgesia causes avoidable suffering.",
+    "2": "Dismissing the pain damages trust and leaves it untreated."
    },
    "key_point": "Phantom pain is real: acknowledge it and treat it.",
    "id": "gulf-0920"
@@ -141,20 +141,20 @@
    "item_type": "mcq",
    "stem": "A patient has a small scald on the forearm. What should the nurse do first?",
    "options": [
+    "Burst any blisters that form",
     "Cool the area with cool running water",
     "Apply ice directly to the burn",
-    "Apply butter or oil to the area",
-    "Burst any blisters that form"
+    "Apply butter or oil to the area"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Cool running water removes heat from the tissue and limits the depth of the burn, while ice and home remedies cause further damage.",
    "explanations_wrong": {
-    "1": "Ice causes vasoconstriction and can deepen the injury.",
-    "2": "Butter and oil trap heat and risk infection.",
-    "3": "Blisters protect the wound and should be left intact."
+    "0": "Blisters protect the wound and should be left intact.",
+    "2": "Ice causes vasoconstriction and can deepen the injury.",
+    "3": "Butter and oil trap heat and risk infection."
    },
    "key_point": "Burn: cool running water, no ice, leave blisters.",
    "id": "gulf-0921"
@@ -167,20 +167,20 @@
    "item_type": "mcq",
    "stem": "A patient who collapsed in the sun has a temperature of 41 C and is confused with dry skin. What should the nurse do first?",
    "options": [
-    "Begin rapid cooling and call for urgent help",
-    "Give a hot drink and cover him with blankets",
     "Give paracetamol and reassess in an hour",
-    "Encourage him to walk to a shaded area"
+    "Encourage him to walk to a shaded area",
+    "Give a hot drink and cover him with blankets",
+    "Begin rapid cooling and call for urgent help"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Heat stroke is a medical emergency needing rapid cooling and urgent support, because the temperature itself causes organ damage.",
    "explanations_wrong": {
-    "1": "Warming him worsens the hyperthermia.",
-    "2": "Paracetamol does not treat heat stroke and delays cooling.",
-    "3": "Walking increases heat production."
+    "0": "Paracetamol does not treat heat stroke and delays cooling.",
+    "1": "Walking increases heat production.",
+    "2": "Warming him worsens the hyperthermia."
    },
    "key_point": "Heat stroke: cool rapidly and get urgent help.",
    "id": "gulf-0922"
@@ -193,20 +193,20 @@
    "item_type": "mcq",
    "stem": "A patient has a nosebleed. How does the nurse manage it?",
    "options": [
-    "Sit him forward, pinch the soft part of the nose and ask him to breathe through his mouth",
-    "Tilt his head back and pack the nose with tissue",
+    "Ask him to blow his nose forcefully",
     "Lay him flat and apply ice to the forehead only",
-    "Ask him to blow his nose forcefully"
+    "Sit him forward, pinch the soft part of the nose and ask him to breathe through his mouth",
+    "Tilt his head back and pack the nose with tissue"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Sitting forward prevents blood running down the throat, and pinching the soft part applies pressure to the bleeding point.",
    "explanations_wrong": {
-    "1": "Tilting back causes blood to be swallowed and may cause vomiting.",
-    "2": "Lying flat does not control the bleeding point.",
-    "3": "Blowing forcefully dislodges the clot."
+    "0": "Blowing forcefully dislodges the clot.",
+    "1": "Lying flat does not control the bleeding point.",
+    "3": "Tilting back causes blood to be swallowed and may cause vomiting."
    },
    "key_point": "Nosebleed: sit forward, pinch the soft part.",
    "id": "gulf-0923"
@@ -220,9 +220,9 @@
    "stem": "A patient in the ward becomes unresponsive and is not breathing normally. What should the nurse do first?",
    "options": [
     "Call for help and start chest compressions",
-    "Check the blood glucose before acting",
     "Look for a pulse for a full minute first",
-    "Move him to the floor and wait for the team"
+    "Move him to the floor and wait for the team",
+    "Check the blood glucose before acting"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -230,9 +230,9 @@
    ],
    "explanation_correct": "An unresponsive patient who is not breathing normally needs immediate help and chest compressions, because delay reduces survival.",
    "explanations_wrong": {
-    "1": "Glucose checking delays the start of resuscitation.",
-    "2": "Prolonged pulse checks delay compressions.",
-    "3": "Waiting for the team without starting compressions wastes critical time."
+    "1": "Prolonged pulse checks delay compressions.",
+    "2": "Waiting for the team without starting compressions wastes critical time.",
+    "3": "Glucose checking delays the start of resuscitation."
    },
    "key_point": "Not breathing: call for help and start compressions.",
    "id": "gulf-0924"
@@ -245,19 +245,19 @@
    "item_type": "mcq",
    "stem": "A patient is choking but can still cough forcefully. What should the nurse do?",
    "options": [
-    "Encourage him to keep coughing while staying with him",
-    "Give abdominal thrusts immediately",
     "Give him water to wash the object down",
+    "Give abdominal thrusts immediately",
+    "Encourage him to keep coughing while staying with him",
     "Lay him flat and start compressions"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "An effective cough moves air and can clear the obstruction, so the patient is encouraged to cough while the nurse stays ready to intervene.",
    "explanations_wrong": {
+    "0": "Water risks worsening the obstruction.",
     "1": "Thrusts are used when the cough becomes ineffective.",
-    "2": "Water risks worsening the obstruction.",
     "3": "Compressions are for an unresponsive patient."
    },
    "key_point": "Effective cough: encourage coughing, stay with him.",
@@ -271,20 +271,20 @@
    "item_type": "mcq",
    "stem": "Which findings suggest hyperglycaemia in a patient with diabetes?",
    "options": [
-    "Polyuria, thirst and blurred vision",
     "Sweating, tremor and hunger",
     "Bradycardia with warm dry skin",
-    "Sudden pallor with a slow pulse"
+    "Sudden pallor with a slow pulse",
+    "Polyuria, thirst and blurred vision"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "High glucose causes osmotic diuresis with thirst, dehydration and blurred vision, unlike the adrenergic signs of hypoglycaemia.",
    "explanations_wrong": {
-    "1": "Sweating, tremor and hunger suggest hypoglycaemia.",
-    "2": "Bradycardia with warm dry skin does not fit hyperglycaemia.",
-    "3": "Pallor with a slow pulse suggests another cause."
+    "0": "Sweating, tremor and hunger suggest hypoglycaemia.",
+    "1": "Bradycardia with warm dry skin does not fit hyperglycaemia.",
+    "2": "Pallor with a slow pulse suggests another cause."
    },
    "key_point": "Hyperglycaemia: polyuria, thirst, blurred vision.",
    "id": "gulf-0926"
@@ -297,19 +297,19 @@
    "item_type": "mcq",
    "stem": "A patient's abdominal wound opens with the sutures intact and bowel visible. What should the nurse do first?",
    "options": [
-    "Cover the wound with a sterile dressing moistened with saline and call for urgent help",
     "Push the tissue back into the abdomen",
     "Ask the patient to walk to theatre",
+    "Cover the wound with a sterile dressing moistened with saline and call for urgent help",
     "Apply a tight binder over the wound"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Evisceration is a surgical emergency: the tissue is covered with a sterile moist dressing and urgent help is summoned without attempting to replace it.",
    "explanations_wrong": {
-    "1": "Pushing tissue back causes injury and infection.",
-    "2": "Walking is unsafe in this condition.",
+    "0": "Pushing tissue back causes injury and infection.",
+    "1": "Walking is unsafe in this condition.",
     "3": "A tight binder damages the exposed tissue."
    },
    "key_point": "Evisceration: sterile moist cover, urgent help, do not push it back.",
@@ -324,9 +324,9 @@
    "stem": "A woman in labour asks whether she can change position. Which response is correct?",
    "options": [
     "She can choose positions that feel comfortable, with monitoring as needed",
-    "She must stay on her back for all of labour",
     "She should stay completely still to avoid distress",
-    "She can only stand for the whole labour"
+    "She can only stand for the whole labour",
+    "She must stay on her back for all of labour"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -345,20 +345,20 @@
    "item_type": "mcq",
    "stem": "When should a newborn's first bath be given?",
    "options": [
-    "When the baby is stable and warm, in a warm room with the cord kept dry afterwards",
     "Immediately at birth in cold water",
-    "Only after the cord has separated",
-    "Before the first feed in every case"
+    "Before the first feed in every case",
+    "When the baby is stable and warm, in a warm room with the cord kept dry afterwards",
+    "Only after the cord has separated"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A first bath waits until the baby is stable and warm, because bathing too early causes heat loss and interferes with feeding and bonding.",
    "explanations_wrong": {
-    "1": "Cold water at birth causes rapid heat loss.",
-    "2": "Waiting for cord separation is unnecessary and delays hygiene.",
-    "3": "Bathing before the first feed can cause cooling and low glucose."
+    "0": "Cold water at birth causes rapid heat loss.",
+    "1": "Bathing before the first feed can cause cooling and low glucose.",
+    "3": "Waiting for cord separation is unnecessary and delays hygiene."
    },
    "key_point": "First bath: when stable and warm, keep the cord dry.",
    "id": "gulf-0929"
@@ -371,20 +371,20 @@
    "item_type": "mcq",
    "stem": "Why does the midwife perform a vaginal examination in labour?",
    "options": [
-    "To assess cervical dilatation and the position and station of the head",
-    "To check the baby's blood group",
     "To measure the mother's temperature",
-    "To decide the baby's feeding method"
+    "To decide the baby's feeding method",
+    "To check the baby's blood group",
+    "To assess cervical dilatation and the position and station of the head"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A vaginal examination assesses progress and the presenting part, which guides decisions about labour.",
    "explanations_wrong": {
-    "1": "Blood group is known from antenatal bloods.",
-    "2": "Temperature is measured another way.",
-    "3": "Feeding method is unrelated to this examination."
+    "0": "Temperature is measured another way.",
+    "1": "Feeding method is unrelated to this examination.",
+    "2": "Blood group is known from antenatal bloods."
    },
    "key_point": "Vaginal examination: dilatation, position, station.",
    "id": "gulf-0930"
@@ -397,20 +397,20 @@
    "item_type": "mcq",
    "stem": "What dental advice does the nurse give in pregnancy?",
    "options": [
-    "Keep up regular brushing and dental checks, and report gum bleeding",
     "Avoid all dental treatment until after birth",
+    "Have all teeth removed to prevent infection",
     "Stop brushing to prevent gum bleeding",
-    "Have all teeth removed to prevent infection"
+    "Keep up regular brushing and dental checks, and report gum bleeding"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Pregnancy changes the gums and makes them bleed more easily, so good hygiene and dental review protect the mother's oral health.",
    "explanations_wrong": {
-    "1": "Necessary dental treatment can be provided in pregnancy.",
-    "2": "Stopping brushing worsens gum disease.",
-    "3": "Removing teeth is not a preventive measure."
+    "0": "Necessary dental treatment can be provided in pregnancy.",
+    "1": "Removing teeth is not a preventive measure.",
+    "2": "Stopping brushing worsens gum disease."
    },
    "key_point": "Pregnancy: keep brushing, see the dentist, report gum bleeding.",
    "id": "gulf-0931"
@@ -423,20 +423,20 @@
    "item_type": "mcq",
    "stem": "A woman in labour has continuous back pain. Which measure helps?",
    "options": [
-    "Changing position, using counter-pressure and warmth on the back",
-    "Lying still on her back for the rest of labour",
     "Avoiding all movement until the pain settles",
-    "Holding her breath through every contraction"
+    "Lying still on her back for the rest of labour",
+    "Holding her breath through every contraction",
+    "Changing position, using counter-pressure and warmth on the back"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Back pain in labour responds to position changes, massage or counter-pressure and warmth, alongside prescribed analgesia.",
    "explanations_wrong": {
+    "0": "Stillness reduces coping and progress.",
     "1": "Lying on the back increases back pain and reduces progress.",
-    "2": "Stillness reduces coping and progress.",
-    "3": "Breath holding reduces oxygenation."
+    "2": "Breath holding reduces oxygenation."
    },
    "key_point": "Back labour: change position, counter-pressure, warmth.",
    "id": "gulf-0932"
@@ -449,19 +449,19 @@
    "item_type": "mcq",
    "stem": "A mother is worried that her baby brings up small amounts of milk after feeds. What does the nurse explain?",
    "options": [
-    "Small possets are common if the baby is gaining weight and feeding well",
-    "This always means a serious feeding problem",
     "She should stop feeding the baby so often",
+    "This always means a serious feeding problem",
+    "Small possets are common if the baby is gaining weight and feeding well",
     "She should give water instead of milk"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Possetting is normal when the baby is otherwise well and gaining weight, and winding and upright positioning afterwards help.",
    "explanations_wrong": {
+    "0": "Reducing feeds risks poor intake.",
     "1": "Weight gain and good feeding suggest it is not serious.",
-    "2": "Reducing feeds risks poor intake.",
     "3": "Water does not provide nutrition."
    },
    "key_point": "Small possets with good weight gain: normal.",
@@ -475,20 +475,20 @@
    "item_type": "mcq",
    "stem": "A breastfeeding mother who smokes asks for advice. What should the nurse say?",
    "options": [
-    "Stopping is best; if she cannot, she should not smoke near the baby and should feed before smoking",
     "Smoking is safe while breastfeeding so no change is needed",
-    "She should stop breastfeeding because of the smoking",
-    "She should smoke in the same room as the baby to keep him warm"
+    "Stopping is best; if she cannot, she should not smoke near the baby and should feed before smoking",
+    "She should smoke in the same room as the baby to keep him warm",
+    "She should stop breastfeeding because of the smoking"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Breastfeeding is still the best feeding choice, and reducing smoke exposure by not smoking indoors or near the baby protects him.",
    "explanations_wrong": {
-    "1": "Smoke exposure harms the baby even when breastfeeding.",
-    "2": "Stopping breastfeeding removes benefits without removing the smoke risk.",
-    "3": "Smoking near the baby increases respiratory illness risk."
+    "0": "Smoke exposure harms the baby even when breastfeeding.",
+    "2": "Smoking near the baby increases respiratory illness risk.",
+    "3": "Stopping breastfeeding removes benefits without removing the smoke risk."
    },
    "key_point": "Smoking: support stopping, never smoke near the baby.",
    "id": "gulf-0934"
@@ -501,20 +501,20 @@
    "item_type": "mcq",
    "stem": "A baby is discharged with mild jaundice. Which advice does the nurse give?",
    "options": [
-    "Keep feeding frequently and attend the arranged review for a bilirubin check",
-    "Stop breastfeeding until the jaundice clears",
     "Give extra water between feeds",
-    "Return only if the baby becomes very sleepy"
+    "Stop breastfeeding until the jaundice clears",
+    "Return only if the baby becomes very sleepy",
+    "Keep feeding frequently and attend the arranged review for a bilirubin check"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Frequent feeding helps bilirubin excretion and the arranged review detects any rise before it becomes dangerous.",
    "explanations_wrong": {
+    "0": "Water does not help and reduces milk intake.",
     "1": "Stopping feeds reduces intake and worsens jaundice.",
-    "2": "Water does not help and reduces milk intake.",
-    "3": "Waiting until the baby is very sleepy delays treatment."
+    "2": "Waiting until the baby is very sleepy delays treatment."
    },
    "key_point": "Jaundice at discharge: feed often, attend the review.",
    "id": "gulf-0935"
@@ -527,20 +527,20 @@
    "item_type": "mcq",
    "stem": "When can a woman return to exercise after an uncomplicated birth?",
    "options": [
-    "Gently as she feels able, building up gradually with review if there is pain",
+    "Never, to protect the pelvic floor",
     "Only after six months",
-    "Immediately with high-intensity training",
-    "Never, to protect the pelvic floor"
+    "Gently as she feels able, building up gradually with review if there is pain",
+    "Immediately with high-intensity training"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Gentle, gradual activity helps recovery, and pain or bleeding are reasons to slow down and seek review.",
    "explanations_wrong": {
+    "0": "Appropriate exercise strengthens rather than harms the pelvic floor.",
     "1": "Six months is an unnecessary delay for most women.",
-    "2": "High-intensity training too early can cause problems.",
-    "3": "Appropriate exercise strengthens rather than harms the pelvic floor."
+    "3": "High-intensity training too early can cause problems."
    },
    "key_point": "After birth: build activity up gradually.",
    "id": "gulf-0936"
@@ -553,19 +553,19 @@
    "item_type": "mcq",
    "stem": "A patient's wedding ring must be removed before surgery. What should the nurse do?",
    "options": [
+    "Give it to another patient to hold",
     "Record it and store it securely according to policy with the patient informed",
     "Keep it in her own pocket for safety",
-    "Give it to another patient to hold",
     "Leave it on because removing it is unkind"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Valuables are documented and stored securely per policy so they are not lost and the patient knows where they are.",
    "explanations_wrong": {
-    "1": "A pocket is not a secure record.",
-    "2": "Giving valuables to another patient risks loss.",
+    "0": "Giving valuables to another patient risks loss.",
+    "2": "A pocket is not a secure record.",
     "3": "Rings can cause injury or ischaemia during surgery."
    },
    "key_point": "Valuables: document, store securely, tell the patient.",
@@ -579,20 +579,20 @@
    "item_type": "mcq",
    "stem": "A patient is admitted with an existing pressure injury. What must the nurse document?",
    "options": [
+    "The patient's opinion of how it happened",
     "Its site, stage, size and appearance at admission",
-    "Only that a pressure injury is present",
     "That it developed during this admission",
-    "The patient's opinion of how it happened"
+    "Only that a pressure injury is present"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Recording the site, stage and size at admission shows the injury was present before this episode of care and guides treatment.",
    "explanations_wrong": {
-    "1": "Recording only its presence gives no baseline.",
+    "0": "The patient's opinion is not a wound assessment.",
     "2": "Recording it as new would be inaccurate.",
-    "3": "The patient's opinion is not a wound assessment."
+    "3": "Recording only its presence gives no baseline."
    },
    "key_point": "Admission: document any existing pressure injury in full.",
    "id": "gulf-0938"
@@ -605,19 +605,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse check before using a hoist to transfer a patient?",
    "options": [
-    "The sling is the correct type and size, undamaged and correctly attached",
     "That the patient has eaten recently",
     "That the hoist is the newest model",
+    "The sling is the correct type and size, undamaged and correctly attached",
     "That only one staff member is present"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A correct, undamaged and properly attached sling prevents falls and injury during the lift.",
    "explanations_wrong": {
-    "1": "Recent eating does not affect hoist safety.",
-    "2": "The model does not matter if the equipment is safe.",
+    "0": "Recent eating does not affect hoist safety.",
+    "1": "The model does not matter if the equipment is safe.",
     "3": "Two staff are usually needed for a hoist transfer."
    },
    "key_point": "Hoist: check sling type, size, condition and attachment.",
@@ -631,19 +631,19 @@
    "item_type": "mcq",
    "stem": "How soon should a urine dipstick be read after dipping?",
    "options": [
-    "At the time stated by the manufacturer for that test",
-    "After the sample has dried completely",
     "Whenever convenient during the shift",
+    "After the sample has dried completely",
+    "At the time stated by the manufacturer for that test",
     "After an hour to allow the colours to settle"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Each test pad has its own reading time, and reading too late gives false results.",
    "explanations_wrong": {
+    "0": "An hour is far too long for most pads.",
     "1": "A dried strip cannot be read reliably.",
-    "2": "An hour is far too long for most pads.",
     "3": "Delaying the reading changes the colours."
    },
    "key_point": "Dipstick: read each pad at its stated time.",
@@ -657,19 +657,19 @@
    "item_type": "mcq",
    "stem": "A patient has hip precautions after a hip replacement. How does the nurse help with a bedpan?",
    "options": [
-    "Maintain the precautions, keeping the hip from flexing beyond the allowed angle",
-    "Ask the patient to bend forward to lift onto the pan",
     "Let the patient twist to position the pan",
+    "Ask the patient to bend forward to lift onto the pan",
+    "Maintain the precautions, keeping the hip from flexing beyond the allowed angle",
     "Encourage the patient to stand and squat over the pan"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Hip precautions limit flexion, rotation and crossing the legs, so positioning must respect those limits to prevent dislocation.",
    "explanations_wrong": {
+    "0": "Twisting the hip risks dislocation.",
     "1": "Bending forward beyond the limit risks dislocation.",
-    "2": "Twisting the hip risks dislocation.",
     "3": "Squatting exceeds the flexion limit."
    },
    "key_point": "Hip precautions: no deep flexion, no twisting.",
@@ -683,14 +683,14 @@
    "item_type": "mcq",
    "stem": "A patient says his pain is not controlled and the prescriber has not reviewed him. What should the nurse do?",
    "options": [
-    "Reassess the pain and escalate the concern to the prescriber",
+    "Record that the pain is controlled",
     "Tell the patient he must wait until the morning",
     "Give a dose that was not prescribed",
-    "Record that the pain is controlled"
+    "Reassess the pain and escalate the concern to the prescriber"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Unrelieved pain is a clinical concern, so the nurse reassesses and escalates rather than leaving the patient to wait or acting outside the prescription.",
    "explanations_wrong": {},
@@ -706,9 +706,9 @@
    "stem": "A nurse realizes she gave a medicine at the wrong time. What should she do?",
    "options": [
     "Assess the patient, inform the prescriber and complete an incident report",
-    "Wait to see whether the patient has any effect",
     "Change the time on the chart to match the dose",
-    "Tell only the next shift at handover"
+    "Tell only the next shift at handover",
+    "Wait to see whether the patient has any effect"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -716,9 +716,9 @@
    ],
    "explanation_correct": "Prompt assessment, prescriber notification and an incident report protect the patient and allow the process to be reviewed.",
    "explanations_wrong": {
-    "1": "Waiting for an effect delays assessment.",
-    "2": "Altering the record is falsification.",
-    "3": "Handover alone delays the response and the reporting."
+    "1": "Altering the record is falsification.",
+    "2": "Handover alone delays the response and the reporting.",
+    "3": "Waiting for an effect delays assessment."
    },
    "key_point": "Wrong time: assess, inform, report.",
    "id": "gulf-0943"
@@ -732,9 +732,9 @@
    "stem": "A nurse has worked through her break for three shifts. What is the main concern?",
    "options": [
     "Fatigue raises the risk of error, so breaks must be taken and staffing escalated",
-    "She is showing good commitment and should continue",
     "Breaks are optional if the ward is busy",
-    "Fatigue improves accuracy over time"
+    "Fatigue improves accuracy over time",
+    "She is showing good commitment and should continue"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -742,9 +742,9 @@
    ],
    "explanation_correct": "Fatigue impairs judgement and increases errors, so breaks are part of safe practice and staffing gaps are escalated.",
    "explanations_wrong": {
-    "1": "Working without breaks is not a marker of good practice.",
-    "2": "Breaks are a safety requirement, not optional.",
-    "3": "Fatigue worsens rather than improves performance."
+    "1": "Breaks are a safety requirement, not optional.",
+    "2": "Fatigue worsens rather than improves performance.",
+    "3": "Working without breaks is not a marker of good practice."
    },
    "key_point": "Fatigue: take breaks, escalate staffing.",
    "id": "gulf-0944"

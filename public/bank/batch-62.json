@@ -41,14 +41,14 @@
    "item_type": "mcq",
    "stem": "A nurse on a medical ward has four clients. Which should she assess first?",
    "options": [
-    "A client who was given intravenous morphine twenty minutes ago and is now difficult to rouse",
     "A client asking for a second blanket",
+    "A client who wants help to walk to the bathroom",
     "A client whose intravenous fluid has finished",
-    "A client who wants help to walk to the bathroom"
+    "A client who was given intravenous morphine twenty minutes ago and is now difficult to rouse"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A falling level of consciousness after an opioid suggests over-sedation, which threatens the airway and needs immediate assessment.",
    "explanations_wrong": {},
@@ -64,9 +64,9 @@
    "stem": "When should discharge teaching for a client with a new stoma start?",
    "options": [
     "Early in the stay, in short sessions repeated over several days",
-    "In the last ten minutes before he leaves",
     "After he signs the discharge papers",
-    "Only by the stoma specialist after discharge"
+    "Only by the stoma specialist after discharge",
+    "In the last ten minutes before he leaves"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -85,20 +85,20 @@
    "item_type": "mcq",
    "stem": "A nurse is asked to work a fourth consecutive night shift and is very tired. What should she do?",
    "options": [
-    "Tell the charge nurse she is too tired to work safely and negotiate cover",
     "Work it and rely on caffeine to stay awake",
-    "Work it but double check every medicine",
-    "Ask a colleague to cover her medicines while she rests"
+    "Ask a colleague to cover her medicines while she rests",
+    "Tell the charge nurse she is too tired to work safely and negotiate cover",
+    "Work it but double check every medicine"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Fatigue impairs judgement, and saying so honestly is how safe care is protected.",
    "explanations_wrong": {
-    "1": "Caffeine does not restore judgement.",
-    "2": "Double checking does not remove the fatigue risk.",
-    "3": "Asking a colleague to cover breaks the accountability for her own clients."
+    "0": "Caffeine does not restore judgement.",
+    "1": "Asking a colleague to cover breaks the accountability for her own clients.",
+    "3": "Double checking does not remove the fatigue risk."
    },
    "key_point": "Too tired to be safe: say so.",
    "id": "nclex-0982"
@@ -113,8 +113,8 @@
    "options": [
     "Withhold the next dose and report the reaction promptly",
     "Give the next dose on time and observe",
-    "Tell the client to look straight ahead",
-    "Increase the dose to stop the vomiting"
+    "Increase the dose to stop the vomiting",
+    "Tell the client to look straight ahead"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -123,8 +123,8 @@
    "explanation_correct": "These are extrapyramidal effects, which need the drug withheld and reported so treatment can be changed.",
    "explanations_wrong": {
     "1": "Continuing the drug repeats the cause.",
-    "2": "Asking him to look ahead does not treat the reaction.",
-    "3": "A larger dose would worsen it."
+    "2": "A larger dose would worsen it.",
+    "3": "Asking him to look ahead does not treat the reaction."
    },
    "key_point": "Metoclopramide: neck stiffness and eye movements mean stop and report.",
    "id": "nclex-0983"
@@ -137,20 +137,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse give a morning dose of furosemide to a client with heart failure?",
    "options": [
-    "So the diuresis happens during the day and sleep is not broken",
     "Because it works faster in the morning",
     "Because it must be taken with breakfast",
-    "Because the evening dose is less effective"
+    "Because the evening dose is less effective",
+    "So the diuresis happens during the day and sleep is not broken"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Daytime diuresis reduces night-time waking and the risk of falling on the way to the toilet.",
    "explanations_wrong": {
-    "1": "The timing is about sleep and safety, not speed of action.",
-    "2": "It does not need to be taken with food.",
-    "3": "The evening dose still works and would cause night-time disturbance."
+    "0": "The timing is about sleep and safety, not speed of action.",
+    "1": "It does not need to be taken with food.",
+    "2": "The evening dose still works and would cause night-time disturbance."
    },
    "key_point": "Diuretics: give them in the morning.",
    "id": "nclex-0984"
@@ -163,20 +163,20 @@
    "item_type": "mcq",
    "stem": "Fluid soaks the edge of a sterile field during a dressing change. What should the nurse do?",
    "options": [
-    "Stop, and set up a new sterile field",
+    "Add more sterile drapes over the wet area",
     "Continue, because the centre is still dry",
     "Blot the wet area with a gauze and continue",
-    "Add more sterile drapes over the wet area"
+    "Stop, and set up a new sterile field"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Moisture draws organisms through the drape by capillary action, so the field is no longer sterile.",
    "explanations_wrong": {
+    "0": "Laying drapes over moisture keeps the contamination pathway.",
     "1": "Blotting does not restore sterility.",
-    "2": "The whole field is in contact with the wet edge.",
-    "3": "Laying drapes over moisture keeps the contamination pathway."
+    "2": "The whole field is in contact with the wet edge."
    },
    "key_point": "Wet sterile field: start again.",
    "id": "nclex-0985"
@@ -190,9 +190,9 @@
    "stem": "In what order does the nurse give morning care to four clients?",
    "options": [
     "From the cleanest procedure to the dirtiest, finishing with the client in isolation",
+    "Starting with the client in isolation to get it done",
     "From the nearest room to the furthest",
-    "In the order the requests were made",
-    "Starting with the client in isolation to get it done"
+    "In the order the requests were made"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -200,9 +200,9 @@
    ],
    "explanation_correct": "Working from clean to dirty reduces the chance of carrying organisms between clients.",
    "explanations_wrong": {
-    "1": "Room order has no bearing on infection risk.",
-    "2": "Request order ignores infection control.",
-    "3": "Starting with the isolated client risks carrying organisms onward."
+    "1": "Starting with the isolated client risks carrying organisms onward.",
+    "2": "Room order has no bearing on infection risk.",
+    "3": "Request order ignores infection control."
    },
    "key_point": "Care order: clean first, dirty last.",
    "id": "nclex-0986"
@@ -216,9 +216,9 @@
    "stem": "Four hours after surgery a client's dressing is saturated, his pulse is 122/min and his blood pressure has fallen from 128/76 to 96/58 mmHg. What should the nurse do first?",
    "options": [
     "Reinforce the dressing, check for bleeding under the client and call the provider",
-    "Change the dressing and record the amount",
     "Give the prescribed analgesic and reassess in an hour",
-    "Raise the head of the bed and encourage fluids by mouth"
+    "Raise the head of the bed and encourage fluids by mouth",
+    "Change the dressing and record the amount"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -226,9 +226,9 @@
    ],
    "explanation_correct": "Saturation with tachycardia and a falling blood pressure indicates bleeding, which needs pressure, a search for concealed loss and urgent reporting.",
    "explanations_wrong": {
-    "1": "Simply changing the dressing delays treatment.",
-    "2": "Analgesia does not address the loss and an hour is too long.",
-    "3": "Oral fluids are unsafe when he may need surgery."
+    "1": "Analgesia does not address the loss and an hour is too long.",
+    "2": "Oral fluids are unsafe when he may need surgery.",
+    "3": "Simply changing the dressing delays treatment."
    },
    "key_point": "Post-operative bleeding: reinforce, look for hidden loss, call.",
    "id": "nclex-0987"
@@ -241,19 +241,19 @@
    "item_type": "mcq",
    "stem": "A client has not passed urine for eight hours after surgery and reports lower abdominal pressure. What should the nurse do?",
    "options": [
-    "Assess the bladder and report so catheterisation can be considered",
-    "Tell him to drink more water and wait",
     "Press firmly on the lower abdomen to express urine",
+    "Tell him to drink more water and wait",
+    "Assess the bladder and report so catheterisation can be considered",
     "Record the intake and reassess at the end of the shift"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A full bladder that cannot empty needs assessment and a plan, because retention can damage the bladder and cause infection.",
    "explanations_wrong": {
+    "0": "Pressing on a full bladder can cause injury.",
     "1": "Waiting a whole shift risks harm.",
-    "2": "Pressing on a full bladder can cause injury.",
     "3": "More fluid worsens the distension."
    },
    "key_point": "Retention: assess the bladder and report.",
@@ -267,20 +267,20 @@
    "item_type": "mcq",
    "stem": "Which client has the highest risk of falling?",
    "options": [
-    "An older client on two antihypertensives who got up twice last night",
     "A client who had a mole removed this morning",
+    "A client with a fractured wrist waiting for discharge",
     "A client asking for help with a crossword",
-    "A client with a fractured wrist waiting for discharge"
+    "An older client on two antihypertensives who got up twice last night"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Low blood pressure from combined antihypertensives with night-time getting up makes dizziness and falls likely.",
    "explanations_wrong": {
-    "1": "A minor skin procedure does not raise the risk.",
-    "2": "Crossword help carries no risk.",
-    "3": "A wrist fracture alone is not the main risk factor here."
+    "0": "A minor skin procedure does not raise the risk.",
+    "1": "A wrist fracture alone is not the main risk factor here.",
+    "2": "Crossword help carries no risk."
    },
    "key_point": "Antihypertensives plus night-time getting up: high fall risk.",
    "id": "nclex-0989"
@@ -294,9 +294,9 @@
    "stem": "A central line becomes disconnected. What position does the nurse place the client in while help is summoned?",
    "options": [
     "Flat on the left side with the head down",
+    "Prone with the legs raised",
     "Sitting upright leaning forward",
-    "Flat on the right side with the head raised",
-    "Prone with the legs raised"
+    "Flat on the right side with the head raised"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -304,9 +304,9 @@
    ],
    "explanation_correct": "Left lateral head-down positioning traps air in the right ventricle away from the outflow tract while the line is clamped.",
    "explanations_wrong": {
-    "1": "Upright positioning favours air entering the circulation.",
-    "2": "Right side down does not trap the air as intended.",
-    "3": "Prone positioning does not protect the outflow tract."
+    "1": "Prone positioning does not protect the outflow tract.",
+    "2": "Upright positioning favours air entering the circulation.",
+    "3": "Right side down does not trap the air as intended."
    },
    "key_point": "Air embolism: clamp the line, left side, head down.",
    "id": "nclex-0990"
@@ -319,20 +319,20 @@
    "item_type": "mcq",
    "stem": "A client in diabetic ketoacidosis has a potassium of 5.8 mEq/L. What does the nurse expect?",
    "options": [
-    "Insulin and fluids first, with potassium checked as the glucose falls",
     "Potassium given at once because the total body store is low",
-    "No treatment, because the value is high",
-    "Insulin withheld until the potassium falls below normal"
+    "Insulin and fluids first, with potassium checked as the glucose falls",
+    "Insulin withheld until the potassium falls below normal",
+    "No treatment, because the value is high"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Insulin drives potassium into the cells, so the level falls quickly once treatment starts, which is why it is monitored.",
    "explanations_wrong": {
-    "1": "Adding potassium now would be unsafe at this level.",
-    "2": "Ignoring the value leaves the shift unanticipated.",
-    "3": "Withholding insulin delays the treatment he needs."
+    "0": "Adding potassium now would be unsafe at this level.",
+    "2": "Withholding insulin delays the treatment he needs.",
+    "3": "Ignoring the value leaves the shift unanticipated."
    },
    "key_point": "DKA: the potassium falls as insulin works, so monitor it.",
    "id": "nclex-0991"
@@ -345,14 +345,14 @@
    "item_type": "mcq",
    "stem": "Which findings fit a client with untreated hypothyroidism?",
    "options": [
-    "Weight gain, constipation, cold intolerance and slowed speech",
-    "Weight loss, diarrhoea and heat intolerance",
     "Tremor, sweating and a rapid pulse",
+    "Weight loss, diarrhoea and heat intolerance",
+    "Weight gain, constipation, cold intolerance and slowed speech",
     "Bulging eyes and a staring gaze"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A slow metabolism produces weight gain, constipation, cold intolerance and slowed thinking and speech.",
    "explanations_wrong": {},
@@ -393,20 +393,20 @@
    "item_type": "mcq",
    "stem": "A client admitted for surgery has a tremor, sweating and a pulse of 118/min two days after his last drink. What should the nurse do?",
    "options": [
-    "Report the findings and monitor him closely for withdrawal",
-    "Dismiss them as anxiety about the operation",
     "Give a sleeping tablet and dim the lights",
-    "Tell him to drink alcohol to settle the symptoms"
+    "Tell him to drink alcohol to settle the symptoms",
+    "Report the findings and monitor him closely for withdrawal",
+    "Dismiss them as anxiety about the operation"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "These are signs of alcohol withdrawal, which can progress to seizures, so reporting and close monitoring are needed.",
    "explanations_wrong": {
-    "1": "Anxiety does not explain the tremor and fast pulse together.",
-    "2": "Sedation without assessment risks missing deterioration.",
-    "3": "Advising alcohol is unsafe and outside nursing practice."
+    "0": "Sedation without assessment risks missing deterioration.",
+    "1": "Advising alcohol is unsafe and outside nursing practice.",
+    "3": "Anxiety does not explain the tremor and fast pulse together."
    },
    "key_point": "Withdrawal: report and monitor closely.",
    "id": "nclex-0994"
@@ -419,20 +419,20 @@
    "item_type": "mcq",
    "stem": "A client in hospital cannot sleep and asks for a sleeping tablet. What should the nurse try first?",
    "options": [
-    "A quiet environment, a warm drink and a consistent bedtime routine",
-    "A sedative from the ward stock",
     "A long nap in the afternoon to catch up",
-    "Lying in bed awake for the whole night"
+    "A quiet environment, a warm drink and a consistent bedtime routine",
+    "Lying in bed awake for the whole night",
+    "A sedative from the ward stock"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Non-drug measures come first for insomnia in hospital and often work once the environment and routine are addressed.",
    "explanations_wrong": {
-    "1": "Giving an unprescribed sedative is unsafe.",
-    "2": "Afternoon napping reduces night-time sleep.",
-    "3": "Staying in bed awake strengthens the association of bed with wakefulness."
+    "0": "Afternoon napping reduces night-time sleep.",
+    "2": "Staying in bed awake strengthens the association of bed with wakefulness.",
+    "3": "Giving an unprescribed sedative is unsafe."
    },
    "key_point": "Insomnia: sleep hygiene before drugs.",
    "id": "nclex-0995"
@@ -445,20 +445,20 @@
    "item_type": "mcq",
    "stem": "A young client with a new stoma says he will never look at himself again. What is the best response?",
    "options": [
-    "Acknowledge his distress and offer to involve the stoma specialist and a support group",
     "Reassure him that he looks fine",
-    "Tell him he should be grateful to be alive",
-    "Leave him alone until he accepts it"
+    "Acknowledge his distress and offer to involve the stoma specialist and a support group",
+    "Leave him alone until he accepts it",
+    "Tell him he should be grateful to be alive"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Naming his distress and bringing in specialist and peer support addresses the body image change directly.",
    "explanations_wrong": {
-    "1": "Quick reassurance dismisses what he has lost.",
-    "2": "Telling him to be grateful adds guilt.",
-    "3": "Leaving him alone lets the distress grow."
+    "0": "Quick reassurance dismisses what he has lost.",
+    "2": "Leaving him alone lets the distress grow.",
+    "3": "Telling him to be grateful adds guilt."
    },
    "key_point": "Body image change: acknowledge it and bring in support.",
    "id": "nclex-0996"
@@ -472,9 +472,9 @@
    "stem": "A client becomes loud and agitated in the day room. What should the nurse do first?",
    "options": [
     "Speak calmly, keep a safe distance and offer him a quieter space",
-    "Stand close and tell him to calm down",
     "Call security before speaking to him",
-    "Ignore him until he settles on his own"
+    "Ignore him until he settles on his own",
+    "Stand close and tell him to calm down"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -482,9 +482,9 @@
    ],
    "explanation_correct": "Calm speech, space and an offer of a quieter area lower the tension before behaviour escalates.",
    "explanations_wrong": {
-    "1": "Standing close increases threat.",
-    "2": "Security first escalates the situation.",
-    "3": "Ignoring him lets agitation build."
+    "1": "Security first escalates the situation.",
+    "2": "Ignoring him lets agitation build.",
+    "3": "Standing close increases threat."
    },
    "key_point": "Agitation: calm voice, space, a quieter place.",
    "id": "nclex-0997"
@@ -497,18 +497,18 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a woman about breast awareness?",
    "options": [
-    "Know how her breasts normally look and feel and report any change that persists",
     "Carry out a strict examination on the same day each month only",
+    "Know how her breasts normally look and feel and report any change that persists",
     "Have a mammogram every month",
     "Report only a lump, because other changes do not matter"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Knowing what is normal for her lets her notice a change early, whatever form it takes.",
    "explanations_wrong": {
-    "1": "Rigid single-day routines miss changes between times.",
+    "0": "Rigid single-day routines miss changes between times.",
     "2": "Monthly mammography is not a recommended schedule.",
     "3": "Skin and nipple changes also matter."
    },
@@ -523,20 +523,20 @@
    "item_type": "mcq",
    "stem": "Which screening does the nurse discuss with an average risk adult at the age when colorectal screening begins?",
    "options": [
+    "No screening until symptoms appear",
     "Stool testing or colonoscopy, according to the local programme",
-    "A chest radiograph every year",
     "A urine test every month",
-    "No screening until symptoms appear"
+    "A chest radiograph every year"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Screening before symptoms appear finds growths early, and the local programme sets the test and interval.",
    "explanations_wrong": {
-    "1": "A chest radiograph does not screen the bowel.",
+    "0": "Waiting for symptoms misses the point of screening.",
     "2": "A urine test does not detect colorectal growths.",
-    "3": "Waiting for symptoms misses the point of screening."
+    "3": "A chest radiograph does not screen the bowel."
    },
    "key_point": "Colorectal screening starts before symptoms, per the local programme.",
    "id": "nclex-0999"
@@ -549,20 +549,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach about sun protection for a client with fair skin?",
    "options": [
-    "Use a broad spectrum sunscreen, cover up and avoid the strongest midday sun",
-    "Use sunscreen only on the beach",
+    "Apply sunscreen once in the morning only",
     "Use a sunbed to build a protective tan",
-    "Apply sunscreen once in the morning only"
+    "Use sunscreen only on the beach",
+    "Use a broad spectrum sunscreen, cover up and avoid the strongest midday sun"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Sunscreen with covering up and avoiding peak hours lowers the skin damage that leads to cancer.",
    "explanations_wrong": {
-    "1": "Sunscreen needs reapplying through the day.",
-    "2": "A sunbed tan adds to the damage rather than protecting.",
-    "3": "Everyday exposure also causes damage."
+    "0": "Everyday exposure also causes damage.",
+    "1": "A sunbed tan adds to the damage rather than protecting.",
+    "2": "Sunscreen needs reapplying through the day."
    },
    "key_point": "Sun protection: sunscreen, cover up, avoid midday sun.",
    "id": "nclex-1000"

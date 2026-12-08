@@ -39,18 +39,18 @@
    "item_type": "mcq",
    "stem": "After a sterile procedure, how should the nurse remove the gloves?",
    "options": [
-    "Peel them off so the contaminated outer surface stays inside and clean the hands afterwards",
     "Pull them off by the fingers and drop them in the bin",
+    "Peel them off so the contaminated outer surface stays inside and clean the hands afterwards",
     "Wash the gloves and hang them to dry for reuse",
     "Remove them outside the room in the corridor"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Removing the gloves so the contaminated surface is contained, then cleaning the hands, is what stops the transfer of organisms.",
    "explanations_wrong": {
-    "1": "Pulling by the fingers contaminates the hands.",
+    "0": "Pulling by the fingers contaminates the hands.",
     "2": "Gloves are single use and are never washed for reuse.",
     "3": "Gloves are removed before leaving the clinical area."
    },
@@ -91,20 +91,20 @@
    "item_type": "mcq",
    "stem": "When removing protective equipment after caring for a client on precautions, what does the nurse do?",
    "options": [
-    "Remove the gloves and gown first, then the eye protection and mask, cleaning the hands at the right steps",
-    "Remove the mask first and then the gloves",
+    "Take the equipment home to wash it",
     "Remove everything at once and clean the hands at the end of the shift",
-    "Take the equipment home to wash it"
+    "Remove the gloves and gown first, then the eye protection and mask, cleaning the hands at the right steps",
+    "Remove the mask first and then the gloves"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The order of removal keeps the contaminated items from touching the face, with hand hygiene at the steps policy sets out.",
    "explanations_wrong": {
-    "1": "Removing the mask first risks contamination of the face.",
-    "2": "Cleaning hands only at the end of the shift leaves hours of exposure.",
-    "3": "Protective equipment is not taken home."
+    "0": "Protective equipment is not taken home.",
+    "1": "Cleaning hands only at the end of the shift leaves hours of exposure.",
+    "3": "Removing the mask first risks contamination of the face."
    },
    "key_point": "Doffing: gloves and gown first, mask last, hands cleaned at the steps.",
    "id": "nclex-1395"
@@ -117,20 +117,20 @@
    "item_type": "mcq",
    "stem": "Which client most needs a urinary catheter avoided if possible?",
    "options": [
-    "A client who can walk to the toilet with help and has no retention",
-    "A client with an open sacral wound and incontinence",
+    "A client with acute retention who cannot pass urine",
     "A client in the terminal phase who is uncomfortable when moved",
-    "A client with acute retention who cannot pass urine"
+    "A client who can walk to the toilet with help and has no retention",
+    "A client with an open sacral wound and incontinence"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A catheter adds an infection risk, so it is avoided when the client can void with help and has no retention.",
    "explanations_wrong": {
-    "1": "Incontinence with an open wound is a recognised reason for a catheter.",
-    "2": "Comfort at the end of life is a valid reason.",
-    "3": "Acute retention needs a catheter."
+    "0": "Acute retention needs a catheter.",
+    "1": "Comfort at the end of life is a valid reason.",
+    "3": "Incontinence with an open wound is a recognised reason for a catheter."
    },
    "key_point": "Avoid catheters when the client can void with help.",
    "id": "nclex-1396"
@@ -144,9 +144,9 @@
    "stem": "Why does the nurse check that a client's food tray is removed after a meal?",
    "options": [
     "Leftover food attracts pests and grows bacteria in a warm room",
+    "Because it takes up space on the table",
     "Because the tray belongs to the kitchen",
-    "Because the client may want it later",
-    "Because it takes up space on the table"
+    "Because the client may want it later"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -154,9 +154,9 @@
    ],
    "explanation_correct": "Removing leftovers prevents pests and the growth of bacteria that can cause infection, especially on a ward with vulnerable clients.",
    "explanations_wrong": {
-    "1": "The reason is infection control rather than ownership.",
-    "2": "Food kept at room temperature is not safe to eat later.",
-    "3": "Space is not the clinical reason."
+    "1": "Space is not the clinical reason.",
+    "2": "The reason is infection control rather than ownership.",
+    "3": "Food kept at room temperature is not safe to eat later."
    },
    "key_point": "Remove food trays promptly: pests and bacterial growth.",
    "id": "nclex-1397"
@@ -170,9 +170,9 @@
    "stem": "A client with a very low white cell count has visitors. What should the nurse advise?",
    "options": [
     "Anyone with a cold, cough, rash or recent infection should not visit",
-    "All visitors should wear a mask for the whole visit",
+    "The client should be in a room with other clients for company",
     "Visitors may come if they feel well, even with a cough",
-    "The client should be in a room with other clients for company"
+    "All visitors should wear a mask for the whole visit"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -180,9 +180,9 @@
    ],
    "explanation_correct": "Visitors who are unwell can bring organisms a client without defences cannot fight, so they are asked to stay away.",
    "explanations_wrong": {
-    "1": "A mask does not replace keeping unwell visitors away.",
+    "1": "Sharing a room with others increases exposure.",
     "2": "A cough means the visitor may be infectious.",
-    "3": "Sharing a room with others increases exposure."
+    "3": "A mask does not replace keeping unwell visitors away."
    },
    "key_point": "Low white count: no unwell visitors.",
    "id": "nclex-1398"
@@ -195,20 +195,20 @@
    "item_type": "mcq",
    "stem": "How should the nurse handle clean linen on the trolley?",
    "options": [
-    "Keep it covered and carry it against the uniform, not on the floor or against soiled items",
-    "Carry it against the uniform with the corner in the mouth for extra hands",
+    "Store it next to the soiled linen skip",
     "Place it on the floor while making the bed",
-    "Store it next to the soiled linen skip"
+    "Carry it against the uniform with the corner in the mouth for extra hands",
+    "Keep it covered and carry it against the uniform, not on the floor or against soiled items"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Clean linen is kept covered and away from the floor and soiled items so it stays clean until it is used.",
    "explanations_wrong": {
-    "1": "Holding linen in the mouth contaminates it.",
-    "2": "Linen on the floor is contaminated.",
-    "3": "Storing clean linen next to soiled linen risks contamination."
+    "0": "Storing clean linen next to soiled linen risks contamination.",
+    "1": "Linen on the floor is contaminated.",
+    "2": "Holding linen in the mouth contaminates it."
    },
    "key_point": "Clean linen: covered, off the floor, away from soiled items.",
    "id": "nclex-1399"
@@ -221,20 +221,20 @@
    "item_type": "mcq",
    "stem": "How should the nurse dispose of a dressing soaked with blood?",
    "options": [
-    "In the clinical waste bin according to the unit's policy for infectious waste",
+    "In the recycling bin",
     "In the general waste bin in the sluice",
-    "Down the toilet",
-    "In the recycling bin"
+    "In the clinical waste bin according to the unit's policy for infectious waste",
+    "Down the toilet"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Blood soaked dressings are clinical waste and are disposed of according to policy, which keeps staff and the environment safe.",
    "explanations_wrong": {
+    "0": "Recycling is never used for clinical waste.",
     "1": "General waste is not for blood soaked items.",
-    "2": "Dressings are not flushed down the toilet.",
-    "3": "Recycling is never used for clinical waste."
+    "3": "Dressings are not flushed down the toilet."
    },
    "key_point": "Blood soaked dressings: clinical waste per policy.",
    "id": "nclex-1400"
@@ -247,20 +247,20 @@
    "item_type": "mcq",
    "stem": "A parent asks how to help a child who is gaining weight too quickly. What does the nurse suggest?",
    "options": [
-    "Family meals with water instead of sweet drinks and more active play, without strict dieting",
     "Put the child on a strict diet alone",
-    "Stop all snacks without any replacement",
-    "Weigh the child daily and comment on the result"
+    "Weigh the child daily and comment on the result",
+    "Family meals with water instead of sweet drinks and more active play, without strict dieting",
+    "Stop all snacks without any replacement"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Changes the whole family makes together, with fewer sweet drinks and more activity, are what support a healthy weight without harming a growing child.",
    "explanations_wrong": {
-    "1": "Strict dieting alone can affect growth and set up disordered eating.",
-    "2": "Removing all snacks without alternatives is hard to sustain.",
-    "3": "Daily weighing with comments harms the child's body image."
+    "0": "Strict dieting alone can affect growth and set up disordered eating.",
+    "1": "Daily weighing with comments harms the child's body image.",
+    "3": "Removing all snacks without alternatives is hard to sustain."
    },
    "key_point": "Child weight: whole family changes, water instead of sweet drinks, active play.",
    "id": "nclex-1401"
@@ -273,20 +273,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse advise a woman in early pregnancy about supplements?",
    "options": [
-    "Take folic acid and vitamin D as advised, and avoid high dose vitamin A",
     "Take a high dose vitamin A supplement daily",
+    "Take iron only in the last week of pregnancy",
     "Take no supplements at all during pregnancy",
-    "Take iron only in the last week of pregnancy"
+    "Take folic acid and vitamin D as advised, and avoid high dose vitamin A"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Folic acid and vitamin D are recommended, while high dose vitamin A can harm the developing baby.",
    "explanations_wrong": {
-    "1": "High dose vitamin A can cause birth defects.",
-    "2": "Folic acid and vitamin D are recommended in pregnancy.",
-    "3": "Iron is taken when needed through pregnancy, not only at the end."
+    "0": "High dose vitamin A can cause birth defects.",
+    "1": "Iron is taken when needed through pregnancy, not only at the end.",
+    "2": "Folic acid and vitamin D are recommended in pregnancy."
    },
    "key_point": "Pregnancy: folic acid and vitamin D, avoid high dose vitamin A.",
    "id": "nclex-1402"
@@ -299,20 +299,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach parents about sun exposure for a baby?",
    "options": [
-    "Keep a baby under six months out of direct sun and use shade and clothing rather than sunscreen",
-    "Apply sunscreen to a newborn before going out",
+    "Keep the baby in direct sun for short periods each day",
     "Let the baby sunbathe to build vitamin D",
-    "Keep the baby in direct sun for short periods each day"
+    "Keep a baby under six months out of direct sun and use shade and clothing rather than sunscreen",
+    "Apply sunscreen to a newborn before going out"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Shade and clothing protect a young baby, whose skin is very sensitive and who should not be in direct sun.",
    "explanations_wrong": {
-    "1": "Sunscreen is not the first choice for a very young baby; shade and clothing are.",
-    "2": "Sunbathing a baby risks burns.",
-    "3": "Direct sun on a baby is not advised."
+    "0": "Direct sun on a baby is not advised.",
+    "1": "Sunbathing a baby risks burns.",
+    "3": "Sunscreen is not the first choice for a very young baby; shade and clothing are."
    },
    "key_point": "Babies: shade and clothing, no direct sun.",
    "id": "nclex-1403"
@@ -326,9 +326,9 @@
    "stem": "A parent asks why a newborn hearing test is offered before discharge. What does the nurse explain?",
    "options": [
     "Finding a hearing problem early lets support and language development start as soon as possible",
+    "The test is only for babies with a family history",
     "The test proves the baby will never have hearing problems",
-    "The test replaces the need for later checks",
-    "The test is only for babies with a family history"
+    "The test replaces the need for later checks"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -336,9 +336,9 @@
    ],
    "explanation_correct": "Early identification means support and language development can begin at the time it matters most, and later checks continue.",
    "explanations_wrong": {
-    "1": "The test detects problems present now, not future ones.",
-    "2": "Later checks are still needed.",
-    "3": "Screening is offered to all babies."
+    "1": "Screening is offered to all babies.",
+    "2": "The test detects problems present now, not future ones.",
+    "3": "Later checks are still needed."
    },
    "key_point": "Newborn hearing test: early identification supports language.",
    "id": "nclex-1404"
@@ -351,20 +351,20 @@
    "item_type": "mcq",
    "stem": "A client asks how to increase fibre in his diet. What does the nurse suggest?",
    "options": [
-    "Wholegrain bread and cereals, beans and lentils, with more fluid and a gradual increase",
-    "A sudden large increase in bran with no extra fluid",
     "Fibre supplements only, with no dietary change",
-    "Removing all fruit and vegetables from the diet"
+    "Removing all fruit and vegetables from the diet",
+    "Wholegrain bread and cereals, beans and lentils, with more fluid and a gradual increase",
+    "A sudden large increase in bran with no extra fluid"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Wholegrains, pulses and fruit with enough fluid increase fibre without the bloating a sudden change causes.",
    "explanations_wrong": {
-    "1": "A sudden increase without fluid causes bloating and constipation.",
-    "2": "Supplements alone do not replace a balanced diet.",
-    "3": "Fruit and vegetables are sources of fibre."
+    "0": "Supplements alone do not replace a balanced diet.",
+    "1": "Fruit and vegetables are sources of fibre.",
+    "3": "A sudden increase without fluid causes bloating and constipation."
    },
    "key_point": "Fibre: wholegrains and pulses, increase gradually with fluids.",
    "id": "nclex-1405"
@@ -378,9 +378,9 @@
    "stem": "A nurse has four tasks due at the same time. Which should she do first?",
    "options": [
     "Giving a scheduled intravenous antibiotic for a client with sepsis",
-    "Filing the discharge paperwork",
     "Restocking the dressing trolley",
-    "Making a routine telephone call to a relative"
+    "Making a routine telephone call to a relative",
+    "Filing the discharge paperwork"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -388,9 +388,9 @@
    ],
    "explanation_correct": "A time critical antibiotic for a client with sepsis comes before administrative and stock tasks.",
    "explanations_wrong": {
-    "1": "Paperwork can follow the clinical tasks.",
-    "2": "Restocking the trolley can wait until the clinical tasks are done.",
-    "3": "A routine call to a relative can wait until the clinical tasks are done."
+    "1": "Restocking the trolley can wait until the clinical tasks are done.",
+    "2": "A routine call to a relative can wait until the clinical tasks are done.",
+    "3": "Paperwork can follow the clinical tasks."
    },
    "key_point": "Prioritise time critical clinical tasks over administration.",
    "id": "nclex-1406"
@@ -403,20 +403,20 @@
    "item_type": "mcq",
    "stem": "A nurse is concerned that a colleague appears impaired during a shift. What should she do?",
    "options": [
-    "Report the concern to the nurse in charge immediately so clients are protected",
     "Say nothing because it is not her business",
-    "Take over the colleague's medicines quietly without telling anyone",
-    "Wait to see whether the colleague makes a mistake"
+    "Report the concern to the nurse in charge immediately so clients are protected",
+    "Wait to see whether the colleague makes a mistake",
+    "Take over the colleague's medicines quietly without telling anyone"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Reporting at once protects clients and gets the colleague the help they need, which is what the escalation process exists for.",
    "explanations_wrong": {
-    "1": "Silence leaves clients exposed.",
-    "2": "Quietly taking over does not address the risk to other clients.",
-    "3": "Waiting for a mistake risks harm."
+    "0": "Silence leaves clients exposed.",
+    "2": "Waiting for a mistake risks harm.",
+    "3": "Quietly taking over does not address the risk to other clients."
    },
    "key_point": "Impaired colleague: report immediately.",
    "id": "nclex-1407"
@@ -431,8 +431,8 @@
    "options": [
     "So goals are checked against the client's progress and the plan is updated as his needs change",
     "Because the care plan must be rewritten from scratch every shift",
-    "Because the doctor needs to sign it each day",
-    "Because it counts towards the ward audit"
+    "Because it counts towards the ward audit",
+    "Because the doctor needs to sign it each day"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -441,8 +441,8 @@
    "explanation_correct": "Reviewing the plan against progress keeps it current, which is what makes it useful for the next shift.",
    "explanations_wrong": {
     "1": "The plan is updated rather than rewritten.",
-    "2": "The plan is a nursing document.",
-    "3": "The clinical reason comes before the audit."
+    "2": "The clinical reason comes before the audit.",
+    "3": "The plan is a nursing document."
    },
    "key_point": "Care plan: review against progress each shift and update.",
    "id": "nclex-1408"
@@ -455,20 +455,20 @@
    "item_type": "mcq",
    "stem": "A nurse sees a colleague not following hand hygiene policy repeatedly. What should she do first?",
    "options": [
+    "Post about it on social media to raise awareness",
     "Speak to the colleague directly and, if it continues, report it through the proper channel",
     "Report it to the family of the client",
-    "Say nothing to avoid conflict",
-    "Post about it on social media to raise awareness"
+    "Say nothing to avoid conflict"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A direct conversation addresses the behaviour at once, and if it continues the proper channel protects clients and is fair to the colleague.",
    "explanations_wrong": {
-    "1": "Involving a family member breaches confidentiality and is not the process.",
-    "2": "Silence leaves clients at risk.",
-    "3": "Posting on social media breaches confidentiality and professionalism."
+    "0": "Posting on social media breaches confidentiality and professionalism.",
+    "2": "Involving a family member breaches confidentiality and is not the process.",
+    "3": "Silence leaves clients at risk."
    },
    "key_point": "Practice concern: speak directly, then report through the channel.",
    "id": "nclex-1409"
@@ -481,20 +481,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse inspect the skin while helping a client wash?",
    "options": [
-    "Personal care is the regular chance to spot redness, breaks and areas of pain early",
-    "Saving time on the next shift",
     "Checking the client's belongings",
-    "Deciding the client's discharge date"
+    "Deciding the client's discharge date",
+    "Saving time on the next shift",
+    "Personal care is the regular chance to spot redness, breaks and areas of pain early"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Personal care is a chance to inspect the skin and pick up changes early, which is why it is more than a task.",
    "explanations_wrong": {
-    "1": "Time saving is not the clinical purpose.",
-    "2": "Checking the client's belongings is not the focus of personal care.",
-    "3": "Discharge decisions need the team, not the bath."
+    "0": "Checking the client's belongings is not the focus of personal care.",
+    "1": "Discharge decisions need the team, not the bath.",
+    "2": "Time saving is not the clinical purpose."
    },
    "key_point": "Personal care: inspect the skin and ask about discomfort.",
    "id": "nclex-1410"
@@ -507,20 +507,20 @@
    "item_type": "mcq",
    "stem": "A client uses a urinal. What does the nurse do to keep the measurement accurate?",
    "options": [
-    "Empty and measure it at the same intervals, and record the volume and appearance",
-    "Estimate the volume by eye and record a guess",
+    "Add water to make it easier to see",
     "Leave it until the end of the shift to empty",
-    "Add water to make it easier to see"
+    "Empty and measure it at the same intervals, and record the volume and appearance",
+    "Estimate the volume by eye and record a guess"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Consistent emptying and measurement give a record that shows changes in output, and the appearance is noted at the same time.",
    "explanations_wrong": {
-    "1": "An estimate loses the detail needed to track output.",
-    "2": "Leaving it a shift loses the timing of any change.",
-    "3": "Adding water changes the measurement."
+    "0": "Adding water changes the measurement.",
+    "1": "Leaving it a shift loses the timing of any change.",
+    "3": "An estimate loses the detail needed to track output."
    },
    "key_point": "Urinal: measure at set intervals, record volume and appearance.",
    "id": "nclex-1411"
@@ -534,9 +534,9 @@
    "stem": "Which measure protects a client's heels during bed rest?",
    "options": [
     "Floating the heels off the mattress with a pillow under the calves",
+    "Resting the heels on a warm hot water bottle",
     "Placing a ring cushion under each heel",
-    "Rubbing the heels firmly each shift",
-    "Resting the heels on a warm hot water bottle"
+    "Rubbing the heels firmly each shift"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -544,9 +544,9 @@
    ],
    "explanation_correct": "Floating the heels removes the pressure that causes damage, with the skin checked regularly.",
    "explanations_wrong": {
-    "1": "A ring cushion concentrates pressure around the heel.",
-    "2": "Firm rubbing damages fragile tissue.",
-    "3": "A hot water bottle can burn skin with reduced sensation."
+    "1": "A hot water bottle can burn skin with reduced sensation.",
+    "2": "A ring cushion concentrates pressure around the heel.",
+    "3": "Firm rubbing damages fragile tissue."
    },
    "key_point": "Heels: float them off the mattress.",
    "id": "nclex-1412"
@@ -559,19 +559,19 @@
    "item_type": "mcq",
    "stem": "An older client says he drinks little because he does not want to get up at night. What should the nurse do?",
    "options": [
+    "Give a large volume of fluid all at once in the evening",
     "Explain why fluids matter, offer more during the day and help him to the toilet before bed",
     "Restrict fluids from the afternoon onwards",
-    "Give a large volume of fluid all at once in the evening",
     "Tell him he must drink three litres a day"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Daytime fluids with help to the toilet before bed meets his hydration needs without the night-time trips he dreads.",
    "explanations_wrong": {
-    "1": "Restricting fluids worsens the dehydration risk.",
-    "2": "A large evening volume causes the night-time trips he wants to avoid.",
+    "0": "A large evening volume causes the night-time trips he wants to avoid.",
+    "2": "Restricting fluids worsens the dehydration risk.",
     "3": "A fixed large target is not individualised and may be unsafe."
    },
    "key_point": "Reluctant drinker: fluids during the day, toilet before bed.",
@@ -585,20 +585,20 @@
    "item_type": "mcq",
    "stem": "A client with a new stoma says he will never feel normal again. What should the nurse do?",
    "options": [
-    "Acknowledge the feeling, allow him to express it and involve him gradually in his own care",
-    "Tell him he will get over it soon",
     "Change the subject to his medicines",
-    "Tell him other clients cope better"
+    "Tell him other clients cope better",
+    "Acknowledge the feeling, allow him to express it and involve him gradually in his own care",
+    "Tell him he will get over it soon"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Acknowledging the loss and involving him gradually in care supports adjustment without dismissing what he feels.",
    "explanations_wrong": {
-    "1": "Telling him to get over it dismisses the loss.",
-    "2": "Changing the subject closes the conversation.",
-    "3": "Comparing him to others adds shame."
+    "0": "Changing the subject closes the conversation.",
+    "1": "Comparing him to others adds shame.",
+    "3": "Telling him to get over it dismisses the loss."
    },
    "key_point": "New stoma: acknowledge the feeling, involve him gradually.",
    "id": "nclex-1414"
@@ -613,8 +613,8 @@
    "options": [
     "Arrange the visit according to his wishes and unit policy, and respect his beliefs",
     "Tell him it is not necessary",
-    "Discuss her own beliefs with him instead",
-    "Wait until the family raises it"
+    "Wait until the family raises it",
+    "Discuss her own beliefs with him instead"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -623,8 +623,8 @@
    "explanation_correct": "Arranging the visit he has asked for respects his beliefs and is part of holistic end of life care.",
    "explanations_wrong": {
     "1": "Dismissing the request ignores his needs.",
-    "2": "Sharing her own beliefs is not the same as meeting his.",
-    "3": "Waiting for the family ignores his own request."
+    "2": "Waiting for the family ignores his own request.",
+    "3": "Sharing her own beliefs is not the same as meeting his."
    },
    "key_point": "Spiritual request: arrange it as he wishes.",
    "id": "nclex-1415"
@@ -640,23 +640,23 @@
    "stem": "At which moments must the nurse clean her hands? Select all that apply.",
    "options": [
     "Before touching a client",
-    "Before a clean or aseptic procedure",
-    "After contact with a client's body fluids",
     "Only at the start and end of the shift",
     "Only when the hands look dirty",
+    "Before a clean or aseptic procedure",
+    "After contact with a client's body fluids",
     "After removing gloves that were worn for a procedure"
    ],
    "explanation_correct": "Before contact, before an aseptic procedure, after body fluid exposure and after removing gloves are all moments that require hand hygiene. Hands are cleaned at each moment, not only at the shift ends or when visibly dirty.",
    "explanations_wrong": {
-    "3": "Cleaning hands only at shift start and end misses every moment between.",
-    "4": "Hands are cleaned even when they look clean, at each of the moments above."
+    "1": "Cleaning hands only at shift start and end misses every moment between.",
+    "2": "Hands are cleaned even when they look clean, at each of the moments above."
    },
    "key_point": "Hand hygiene at every moment of care, gloves or not.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2,
+    3,
+    4,
     5
    ],
    "id": "nclex-1416"
@@ -671,25 +671,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions maintain sterility when changing a wound dressing? Select all that apply.",
    "options": [
-    "Cleaning hands and preparing a sterile field before opening the dressing pack",
-    "Using sterile forceps or gloves to handle the dressing and cleaning from clean to dirty",
-    "Keeping the sterile items above waist level and in view",
-    "Touching the inside of the dressing pack with bare hands",
     "Reaching across the sterile field with a used swab",
-    "Using the same gloves to clean the wound and then to touch the clean dressing"
+    "Cleaning hands and preparing a sterile field before opening the dressing pack",
+    "Using the same gloves to clean the wound and then to touch the clean dressing",
+    "Using sterile forceps or gloves to handle the dressing and cleaning from clean to dirty",
+    "Touching the inside of the dressing pack with bare hands",
+    "Keeping the sterile items above waist level and in view"
    ],
    "explanation_correct": "Hand hygiene and a prepared field, sterile handling with cleaning from clean to dirty, and keeping items above waist and in view all protect the field. Touching the pack inside, reaching over with a used swab and reusing gloves break sterility.",
    "explanations_wrong": {
-    "3": "Touching the inside of the pack with bare hands contaminates it.",
-    "4": "Reaching across the field with a used swab contaminates it.",
-    "5": "Used gloves contaminate the clean dressing."
+    "0": "Reaching across the field with a used swab contaminates it.",
+    "2": "Used gloves contaminate the clean dressing.",
+    "4": "Touching the inside of the pack with bare hands contaminates it."
    },
    "key_point": "Sterile technique: prepare, handle with sterile items, keep in view.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    3,
+    5
    ],
    "id": "nclex-1417"
   },
@@ -703,25 +703,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which measures reduce the spread of a respiratory infection at home? Select all that apply.",
    "options": [
-    "Covering the mouth and nose with a tissue when coughing and disposing of it",
-    "Cleaning hands after coughing or sneezing",
-    "Keeping shared surfaces clean and ventilating rooms",
-    "Sharing cups and cutlery with family members",
     "Coughing into the hands and continuing to prepare food",
-    "Keeping all windows closed all day"
+    "Sharing cups and cutlery with family members",
+    "Cleaning hands after coughing or sneezing",
+    "Keeping all windows closed all day",
+    "Covering the mouth and nose with a tissue when coughing and disposing of it",
+    "Keeping shared surfaces clean and ventilating rooms"
    ],
    "explanation_correct": "Tissues, hand hygiene, clean surfaces and ventilation reduce the spread of respiratory infection. Sharing items, coughing into hands and closed rooms all increase it.",
    "explanations_wrong": {
-    "3": "Sharing cups and cutlery spreads the infection.",
-    "4": "Coughing into the hands then handling food spreads it.",
-    "5": "Closed rooms concentrate the organisms in the air."
+    "0": "Coughing into the hands then handling food spreads it.",
+    "1": "Sharing cups and cutlery spreads the infection.",
+    "3": "Closed rooms concentrate the organisms in the air."
    },
    "key_point": "Respiratory infection: tissues, hand hygiene, clean surfaces, ventilation.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "id": "nclex-1418"
   },
@@ -735,25 +735,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which tasks can the nurse delegate to an assistive personnel? Select all that apply.",
    "options": [
+    "Assessing a client's new shortness of breath",
+    "Teaching a client how to use a new inhaler",
     "Measuring and recording routine observations of stable clients",
     "Helping a stable client with a shower",
     "Recording the amount of a meal eaten",
-    "Assessing a client's new shortness of breath",
-    "Deciding whether a wound looks infected",
-    "Teaching a client how to use a new inhaler"
+    "Deciding whether a wound looks infected"
    ],
    "explanation_correct": "Routine measurement, personal care and recording intake are within the assistive role, while assessment, wound evaluation and teaching need the nurse.",
    "explanations_wrong": {
-    "3": "Assessment of new breathlessness needs the nurse.",
-    "4": "Deciding whether a wound is infected needs nursing judgement.",
-    "5": "Teaching a new skill is a nursing responsibility."
+    "0": "Assessment of new breathlessness needs the nurse.",
+    "1": "Teaching a new skill is a nursing responsibility.",
+    "5": "Deciding whether a wound is infected needs nursing judgement."
    },
    "key_point": "Delegate routine tasks; keep assessment, judgement and teaching.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "id": "nclex-1419"
   },

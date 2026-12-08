@@ -37,20 +37,20 @@
    "item_type": "mcq",
    "stem": "A 52-year-old man with a blood pressure of 210/120 mmHg has a severe headache and blurred vision. What should the nurse do?",
    "options": [
-    "Report it immediately and start the prescribed treatment",
     "Give an oral analgesic and recheck in an hour",
     "Ask him to rest quietly until the next round",
-    "Arrange a routine appointment for the following week"
+    "Arrange a routine appointment for the following week",
+    "Report it immediately and start the prescribed treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A very high pressure with headache and blurred vision needs urgent treatment to prevent organ damage.",
    "explanations_wrong": {
-    "1": "Analgesia and an hour's delay risk a stroke or other damage.",
-    "2": "Resting does not lower a pressure this high.",
-    "3": "A routine appointment is far too late."
+    "0": "Analgesia and an hour's delay risk a stroke or other damage.",
+    "1": "Resting does not lower a pressure this high.",
+    "2": "A routine appointment is far too late."
    },
    "key_point": "Very high pressure with symptoms: treat urgently.",
    "id": "gulf-1028"
@@ -64,8 +64,8 @@
    "stem": "A 40-year-old woman reports a racing, irregular heartbeat that started an hour ago. What should the nurse do first?",
    "options": [
     "Record her pulse, blood pressure and an electrocardiogram as prescribed",
-    "Tell her to cut out coffee and come back if it happens again",
     "Give her a sedative to slow the heart",
+    "Tell her to cut out coffee and come back if it happens again",
     "Ask her to exercise to see whether it settles"
    ],
    "correct_index": 0,
@@ -74,8 +74,8 @@
    ],
    "explanation_correct": "An irregular fast rhythm needs observations and a tracing before anything is decided.",
    "explanations_wrong": {
-    "1": "Advice alone leaves an arrhythmia unassessed.",
-    "2": "Sedation without assessment is unsafe.",
+    "1": "Sedation without assessment is unsafe.",
+    "2": "Advice alone leaves an arrhythmia unassessed.",
     "3": "Exercise with an irregular rhythm is dangerous."
    },
    "key_point": "Palpitations: observations and a tracing first.",
@@ -115,20 +115,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse include in a written plan for a client with chronic obstructive pulmonary disease?",
    "options": [
+    "Instructions to double his inhaler doses when unwell",
     "Which medicines to take daily, what to do when breathless and when to seek urgent help",
     "Only the names of his inhalers",
-    "A list of foods he should avoid",
-    "Instructions to double his inhaler doses when unwell"
+    "A list of foods he should avoid"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A written plan links daily treatment to worsening symptoms and tells him when to seek help.",
    "explanations_wrong": {
-    "1": "Medicine names alone give him nothing to act on.",
-    "2": "Diet is not the core of a breathlessness plan.",
-    "3": "Doubling doses without advice is unsafe."
+    "0": "Doubling doses without advice is unsafe.",
+    "2": "Medicine names alone give him nothing to act on.",
+    "3": "Diet is not the core of a breathlessness plan."
    },
    "key_point": "COPD: a written plan with daily treatment and action points.",
    "id": "gulf-1031"
@@ -141,20 +141,20 @@
    "item_type": "mcq",
    "stem": "A 76-year-old man wakes four times a night to pass urine. What should the nurse do first?",
    "options": [
+    "Advise him to use a bottle in bed",
     "Ask about his evening fluids, medicines and whether the stream is poor",
-    "Restrict all fluids from midday",
     "Tell him this is a normal part of ageing",
-    "Advise him to use a bottle in bed"
+    "Restrict all fluids from midday"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Evening fluid intake, diuretic timing and prostatic symptoms all explain nocturia and each has a different answer.",
    "explanations_wrong": {
-    "1": "Stopping fluids from midday risks dehydration.",
+    "0": "A bottle manages the symptom without looking for the cause.",
     "2": "Frequent waking is common but still worth assessing.",
-    "3": "A bottle manages the symptom without looking for the cause."
+    "3": "Stopping fluids from midday risks dehydration."
    },
    "key_point": "Nocturia: ask about fluids, medicines and urinary symptoms.",
    "id": "gulf-1032"
@@ -167,20 +167,20 @@
    "item_type": "mcq",
    "stem": "A client on a statin reports aching in both thighs. What should the nurse do?",
    "options": [
+    "Suggest he stops the statin permanently without telling anyone",
     "Report it so his muscle symptoms and blood tests can be reviewed",
     "Tell him aching is normal and carry on",
-    "Advise him to double the dose to get it over with",
-    "Suggest he stops the statin permanently without telling anyone"
+    "Advise him to double the dose to get it over with"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Muscle aching on a statin can be the first sign of muscle damage and needs review with blood tests.",
    "explanations_wrong": {
-    "1": "Dismissing it risks a serious muscle reaction.",
-    "2": "A larger dose would worsen the problem.",
-    "3": "Stopping without advice leaves his cholesterol untreated."
+    "0": "Stopping without advice leaves his cholesterol untreated.",
+    "2": "Dismissing it risks a serious muscle reaction.",
+    "3": "A larger dose would worsen the problem."
    },
    "key_point": "Statin with muscle aching: report for review.",
    "id": "gulf-1033"
@@ -193,18 +193,18 @@
    "item_type": "mcq",
    "stem": "A client takes levothyroxine each morning. What does the nurse teach about other medicines?",
    "options": [
-    "Take it on an empty stomach and leave a gap before iron, calcium or antacids",
     "Take it with breakfast and an iron tablet",
+    "Take it on an empty stomach and leave a gap before iron, calcium or antacids",
     "Take it with an antacid to protect the stomach",
     "Take it only when he feels tired"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Iron, calcium and antacids reduce absorption, so the gap and the empty stomach keep the dose effective.",
    "explanations_wrong": {
-    "1": "Taken with iron and food, much of the dose is lost.",
+    "0": "Taken with iron and food, much of the dose is lost.",
     "2": "Antacids interfere with absorption.",
     "3": "It is taken daily, not only when tired."
    },
@@ -219,19 +219,19 @@
    "item_type": "mcq",
    "stem": "A man recovering from a heart attack asks when he can resume sexual activity. What should the nurse do?",
    "options": [
-    "Discuss it openly, say it is usually safe once he can manage moderate activity and suggest he checks with his provider",
     "Tell him he should never resume sexual activity",
     "Avoid the question because it is embarrassing",
+    "Discuss it openly, say it is usually safe once he can manage moderate activity and suggest he checks with his provider",
     "Tell him to stop all his cardiac medicines first"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Open discussion with the activity guide and provider review answers a common worry without unnecessary fear.",
    "explanations_wrong": {
-    "1": "A blanket ban is not supported by the recovery guidance.",
-    "2": "Avoidance leaves him anxious and uninformed.",
+    "0": "A blanket ban is not supported by the recovery guidance.",
+    "1": "Avoidance leaves him anxious and uninformed.",
     "3": "Stopping cardiac medicines is dangerous."
    },
    "key_point": "After a heart attack: discuss sexual activity openly and check with the provider.",
@@ -245,20 +245,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse advise a healthy pregnant woman about exercise?",
    "options": [
-    "Moderate activity such as walking and swimming is good, with rest when she needs it",
-    "She should stop all exercise until after the birth",
     "She should take up heavy weight training",
-    "Exercise should only be done in the last month"
+    "Exercise should only be done in the last month",
+    "She should stop all exercise until after the birth",
+    "Moderate activity such as walking and swimming is good, with rest when she needs it"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Moderate activity supports wellbeing in pregnancy, with the woman adjusting to how she feels.",
    "explanations_wrong": {
-    "1": "Stopping all activity loses the benefits and is unnecessary.",
-    "2": "Heavy weight training is not advised in an uncomplicated pregnancy.",
-    "3": "Activity is useful throughout, not only at the end."
+    "0": "Heavy weight training is not advised in an uncomplicated pregnancy.",
+    "1": "Activity is useful throughout, not only at the end.",
+    "2": "Stopping all activity loses the benefits and is unnecessary."
    },
    "key_point": "Pregnancy: moderate activity with rest as needed.",
    "id": "gulf-1036"
@@ -271,20 +271,20 @@
    "item_type": "mcq",
    "stem": "A woman in late pregnancy brings a written birth plan. What should the nurse do?",
    "options": [
-    "Discuss it with her, explain what can and cannot be guaranteed and record her preferences",
     "Tell her the plan will not be followed",
+    "Put it in her notes without reading it",
     "Agree to every item without discussion",
-    "Put it in her notes without reading it"
+    "Discuss it with her, explain what can and cannot be guaranteed and record her preferences"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Discussing the plan sets realistic expectations and records what matters to her.",
    "explanations_wrong": {
-    "1": "Dismissing it undermines her preparation.",
-    "2": "Promising everything sets her up for disappointment.",
-    "3": "Filing it unread loses her preferences."
+    "0": "Dismissing it undermines her preparation.",
+    "1": "Filing it unread loses her preferences.",
+    "2": "Promising everything sets her up for disappointment."
    },
    "key_point": "Birth plan: discuss it, be honest, record preferences.",
    "id": "gulf-1037"
@@ -297,20 +297,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a family about visitors after a birth?",
    "options": [
-    "Ask anyone unwell to stay away and make sure visitors clean their hands before holding the baby",
-    "All visitors are fine as long as they do not cough",
     "Visitors should not hold the baby for the first month",
-    "Hand cleaning is only needed after nappy changes"
+    "Ask anyone unwell to stay away and make sure visitors clean their hands before holding the baby",
+    "Hand cleaning is only needed after nappy changes",
+    "All visitors are fine as long as they do not cough"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Newborns are vulnerable, so unwell visitors stay away and hand hygiene protects the baby.",
    "explanations_wrong": {
-    "1": "Coughing is not the only way infection spreads.",
-    "2": "Holding the baby is good for the family when the visitor is well.",
-    "3": "Hands are cleaned before handling the baby as well."
+    "0": "Holding the baby is good for the family when the visitor is well.",
+    "2": "Hands are cleaned before handling the baby as well.",
+    "3": "Coughing is not the only way infection spreads."
    },
    "key_point": "Newborn visitors: no one unwell, hands cleaned before holding.",
    "id": "gulf-1038"
@@ -323,14 +323,14 @@
    "item_type": "mcq",
    "stem": "A mother three days after birth says she is exhausted. What does the nurse advise?",
    "options": [
-    "Sleep when the baby sleeps and accept help with housework",
     "Keep the house perfectly tidy before resting",
+    "Sleep when the baby sleeps and accept help with housework",
     "Stay awake to watch the baby all night",
     "Take a sleeping tablet each night"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Resting when the baby rests and accepting help protects her recovery and her mood.",
    "explanations_wrong": {},
@@ -345,19 +345,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse do to reduce a child's pain during an injection?",
    "options": [
-    "Hold the child securely, use a comforting position and give a distraction such as blowing bubbles",
-    "Ask the child to be brave and get it over with",
     "Give the injection while the child is asleep",
+    "Ask the child to be brave and get it over with",
+    "Hold the child securely, use a comforting position and give a distraction such as blowing bubbles",
     "Tell the child it will not hurt at all"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Secure holding, comfort and distraction reduce distress and make the experience easier for the child and parent.",
    "explanations_wrong": {
+    "0": "Injecting a sleeping child frightens them on waking.",
     "1": "Telling a child to be brave does not reduce the pain.",
-    "2": "Injecting a sleeping child frightens them on waking.",
     "3": "Saying it will not hurt breaks trust."
    },
    "key_point": "Child injection: hold securely, comfort, distract.",
@@ -371,19 +371,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a parent about introducing foods that commonly cause allergy?",
    "options": [
-    "Introduce them one at a time from around six months and watch for a reaction",
-    "Avoid all of them until the child is three years old",
     "Introduce several at once to save time",
+    "Avoid all of them until the child is three years old",
+    "Introduce them one at a time from around six months and watch for a reaction",
     "Give them only if the child already has eczema"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Early single food introduction with watching for reactions is the current approach, and delaying is no longer advised.",
    "explanations_wrong": {
+    "0": "Several at once makes any reaction impossible to attribute.",
     "1": "Delaying has not been shown to prevent allergy.",
-    "2": "Several at once makes any reaction impossible to attribute.",
     "3": "Eczema is a reason for advice, not a requirement."
    },
    "key_point": "Allergen foods: one at a time from around six months.",
@@ -397,19 +397,19 @@
    "item_type": "mcq",
    "stem": "Why does the nurse weigh a client on the same scale at the same time of day?",
    "options": [
-    "So that changes in weight reflect fluid and nutrition rather than the equipment",
-    "Because other scales are not allowed in hospital",
     "So the chart looks consistent",
+    "Because other scales are not allowed in hospital",
+    "So that changes in weight reflect fluid and nutrition rather than the equipment",
     "Because the same scale is faster to use"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Consistent conditions make small changes meaningful, which is what matters in fluid balance.",
    "explanations_wrong": {
+    "0": "Appearance of the chart is not the aim.",
     "1": "The reason is accuracy, not a rule about equipment.",
-    "2": "Appearance of the chart is not the aim.",
     "3": "Speed is not the reason for the practice."
    },
    "key_point": "Weigh on the same scale at the same time each day.",
@@ -423,20 +423,20 @@
    "item_type": "mcq",
    "stem": "A client's urine specific gravity is 1.030. What does this suggest to the nurse?",
    "options": [
+    "Normal urine with no significance",
     "Concentrated urine, which can mean a fluid deficit",
-    "Very dilute urine from too much fluid",
     "A urinary infection",
-    "Normal urine with no significance"
+    "Very dilute urine from too much fluid"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A high specific gravity means the urine is concentrated, which often follows a fluid deficit.",
    "explanations_wrong": {
-    "1": "Dilute urine gives a low specific gravity.",
+    "0": "This value is above the usual range and is worth acting on.",
     "2": "Infection is shown by other findings, not by gravity alone.",
-    "3": "This value is above the usual range and is worth acting on."
+    "3": "Dilute urine gives a low specific gravity."
    },
    "key_point": "High specific gravity: concentrated urine, think fluid deficit.",
    "id": "gulf-1043"
@@ -449,20 +449,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse check that the blood pressure cuff fits the client's arm?",
    "options": [
-    "A cuff that is too small gives a falsely high reading",
     "A cuff that is too small gives a falsely low reading",
     "The cuff size affects the pulse rate",
-    "The cuff size changes the temperature reading"
+    "The cuff size changes the temperature reading",
+    "A cuff that is too small gives a falsely high reading"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Cuff size affects the pressure transmitted to the artery, so a small cuff overestimates the pressure.",
    "explanations_wrong": {
-    "1": "The error goes the other way: a small cuff reads high.",
-    "2": "Pulse rate is counted separately.",
-    "3": "Cuff size does not affect temperature."
+    "0": "The error goes the other way: a small cuff reads high.",
+    "1": "Pulse rate is counted separately.",
+    "2": "Cuff size does not affect temperature."
    },
    "key_point": "Cuff too small reads high; size it to the arm.",
    "id": "gulf-1044"
@@ -476,9 +476,9 @@
    "stem": "Why does the nurse place the chest leads in the correct positions for an electrocardiogram?",
    "options": [
     "Wrong placement changes the tracing and can hide or mimic a problem",
+    "It reduces the amount of paper used",
     "It makes the machine run faster",
-    "It keeps the leads from falling off",
-    "It reduces the amount of paper used"
+    "It keeps the leads from falling off"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -486,9 +486,9 @@
    ],
    "explanation_correct": "Correct positions give a comparable tracing, and misplacement can produce changes that are not real.",
    "explanations_wrong": {
-    "1": "Speed of the machine is fixed.",
-    "2": "Adhesion is not the reason for correct placement.",
-    "3": "Paper use is not the reason for correct lead placement."
+    "1": "Paper use is not the reason for correct lead placement.",
+    "2": "Speed of the machine is fixed.",
+    "3": "Adhesion is not the reason for correct placement."
    },
    "key_point": "ECG: correct lead positions or the tracing misleads.",
    "id": "gulf-1045"
@@ -501,20 +501,20 @@
    "item_type": "mcq",
    "stem": "The nurse in charge finds the ward short of one nurse for the night shift. What is the most appropriate action?",
    "options": [
-    "Report the shortfall to the nurse manager and plan care around the staff available",
-    "Ask the nurses on duty to work through their break",
     "Accept the situation and hope the night is quiet",
-    "Move the most dependent clients to another ward without telling anyone"
+    "Report the shortfall to the nurse manager and plan care around the staff available",
+    "Move the most dependent clients to another ward without telling anyone",
+    "Ask the nurses on duty to work through their break"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The shortfall is a management concern, so it is escalated and care is reorganised to keep it safe.",
    "explanations_wrong": {
-    "1": "Skipping breaks adds fatigue and error risk without solving the gap.",
-    "2": "Hoping for a quiet night leaves safety to chance.",
-    "3": "Moving clients without informing anyone breaks continuity and consent."
+    "0": "Hoping for a quiet night leaves safety to chance.",
+    "2": "Moving clients without informing anyone breaks continuity and consent.",
+    "3": "Skipping breaks adds fatigue and error risk without solving the gap."
    },
    "key_point": "Staff shortfall: escalate and reorganise care.",
    "id": "gulf-1046"
@@ -527,20 +527,20 @@
    "item_type": "mcq",
    "stem": "At handover a nurse notices that two similar medicine names nearly led to a wrong dose. The error was caught before the client received it. What should the nurse do?",
    "options": [
-    "Report it through the incident system so the risk can be reviewed and reduced",
-    "Say nothing because the client was not harmed",
     "Mention it only to the colleague who nearly gave the dose",
-    "Wait to see whether the same thing happens again before reporting"
+    "Report it through the incident system so the risk can be reviewed and reduced",
+    "Wait to see whether the same thing happens again before reporting",
+    "Say nothing because the client was not harmed"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A near miss is the cheapest warning a ward gets, and reporting it lets the similar names and the checking process be reviewed before someone is harmed.",
    "explanations_wrong": {
-    "1": "No harm this time does not mean no risk next time, and silence keeps the hazard in place.",
-    "2": "Telling one colleague leaves the system unchanged for everyone else.",
-    "3": "Waiting for a repeat risks a client being harmed before anything is fixed."
+    "0": "Telling one colleague leaves the system unchanged for everyone else.",
+    "2": "Waiting for a repeat risks a client being harmed before anything is fixed.",
+    "3": "No harm this time does not mean no risk next time, and silence keeps the hazard in place."
    },
    "key_point": "Near miss: report it, because no harm now is not no risk.",
    "id": "gulf-1047"
@@ -556,24 +556,24 @@
    "stem": "A 68-year-old man is two days after an open abdominal operation. He has a productive cough, a temperature of 38.1 C and reduced air entry at both bases. Which nursing actions are appropriate? Select all that apply.",
    "options": [
     "Helping him sit upright and take deep breaths with supported coughing",
+    "Withholding fluids until the temperature settles",
     "Giving the prescribed analgesia so he can cough effectively",
     "Encouraging early mobilisation as tolerated",
     "Keeping him flat and asking him to breathe quietly",
-    "Withholding fluids until the temperature settles",
     "Restricting visitors to reduce the chance of infection"
    ],
    "explanation_correct": "Upright positioning with deep breathing and supported coughing, pain relief that allows coughing, and early mobilisation all clear secretions and re-expand the bases. Lying flat and breathing quietly lets secretions pool, and neither fluid restriction nor visitor restriction treats atelectasis.",
    "explanations_wrong": {
-    "3": "Lying flat and breathing quietly allows secretions to pool and the bases to collapse further.",
-    "4": "Restricting fluids thickens secretions and makes them harder to clear.",
+    "1": "Restricting fluids thickens secretions and makes them harder to clear.",
+    "4": "Lying flat and breathing quietly allows secretions to pool and the bases to collapse further.",
     "5": "Restricting visitors does not address collapsed lung tissue."
    },
    "key_point": "Atelectasis: upright, deep breathe, cough, analgesia, mobilise.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    3
    ],
    "id": "gulf-1048"
   },
@@ -589,23 +589,23 @@
    "options": [
     "Giving the prescribed calcium gluconate as ordered",
     "Preparing for insulin with glucose as prescribed",
-    "Obtaining an urgent electrocardiogram and attaching continuous monitoring",
-    "Encouraging a diet high in bananas and oranges",
     "Giving an oral potassium supplement",
-    "Delaying the provider notification until the next round"
+    "Obtaining an urgent electrocardiogram and attaching continuous monitoring",
+    "Delaying the provider notification until the next round",
+    "Encouraging a diet high in bananas and oranges"
    ],
    "explanation_correct": "Calcium protects the heart, insulin with glucose shifts potassium into the cells and monitoring detects arrhythmia, so all three are urgent. Potassium-rich food and supplements raise the level further, and delay is dangerous.",
    "explanations_wrong": {
-    "3": "Bananas and oranges are high in potassium and would worsen the level.",
-    "4": "A potassium supplement in hyperkalaemia could cause a fatal arrhythmia.",
-    "5": "Peaked T waves mean the heart is already affected, so waiting is unsafe."
+    "2": "A potassium supplement in hyperkalaemia could cause a fatal arrhythmia.",
+    "4": "Peaked T waves mean the heart is already affected, so waiting is unsafe.",
+    "5": "Bananas and oranges are high in potassium and would worsen the level."
    },
    "key_point": "Hyperkalaemia with ECG changes: calcium, insulin-glucose, monitor.",
    "correct_index": 0,
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "gulf-1049"
   },
@@ -619,25 +619,25 @@
    "scoring_method": "plus_minus",
    "stem": "A mother two days after birth says feeding is painful and the baby feeds for only a few minutes. Which observations should the nurse make? Select all that apply.",
    "options": [
-    "Whether the baby's mouth is wide with the lips flanged out",
-    "Whether the chin is touching the breast and the nose is clear",
     "Whether the mother hears swallowing during the feed",
     "Whether the mother is drinking enough water",
+    "Whether the room is quiet",
+    "Whether the chin is touching the breast and the nose is clear",
     "Whether the baby's nails have been cut",
-    "Whether the room is quiet"
+    "Whether the baby's mouth is wide with the lips flanged out"
    ],
    "explanation_correct": "Latch, chin position and audible swallowing show whether milk is transferring and whether the pain has a fixable cause. Her fluid intake and the baby's nails matter for other reasons but do not explain a painful shallow feed.",
    "explanations_wrong": {
-    "3": "Her water intake matters for her own wellbeing but does not explain a painful latch.",
-    "4": "Nail length is unrelated to how the baby attaches at the breast.",
-    "5": "The noise level of the room does not determine whether the latch works."
+    "1": "Her water intake matters for her own wellbeing but does not explain a painful latch.",
+    "2": "The noise level of the room does not determine whether the latch works.",
+    "4": "Nail length is unrelated to how the baby attaches at the breast."
    },
    "key_point": "Painful feeding: check latch, chin position and swallowing.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    5
    ],
    "id": "gulf-1050"
   },
@@ -650,8 +650,8 @@
    "stem": "A client has received 2,500 mL of intravenous fluid in 24 hours and has passed 900 mL of urine, with 300 mL of drain output. The nurse calculates the 24-hour balance as ___.",
    "options": [
     "Positive by 1,300 mL",
-    "Positive by 1,600 mL",
     "Negative by 1,300 mL",
+    "Positive by 1,600 mL",
     "Balanced"
    ],
    "explanation_correct": "Intake of 2,500 mL against output of 900 plus 300 mL, which is 1,200 mL, leaves 1,300 mL retained, so the balance is positive by that amount.",

@@ -121,23 +121,23 @@
    "item_type": "case_study",
    "stem": "An 82-year-old woman has become confused, with a temperature of 38.9 C, respiratory rate 26/min, blood pressure 88/52 mmHg and lactate 3.6 mmol/L. Which findings are the priority cues to report?",
    "options": [
-    "The suprapubic pain and cloudy urine",
     "The haemoglobin of 11.4 g/dL",
-    "The blood glucose of 268 mg/dL",
-    "New confusion with hypotension and a raised lactate"
+    "New confusion with hypotension and a raised lactate",
+    "The suprapubic pain and cloudy urine",
+    "The blood glucose of 268 mg/dL"
    ],
    "explanation_correct": "New confusion in an older adult, a systolic pressure of 88 mmHg and a lactate of 3.6 mmol/L together meet sepsis criteria and show hypoperfusion, which is what must be escalated at once for fluids and antibiotics. The urinary findings and glucose are relevant but do not carry the same immediate threat.",
    "explanations_wrong": {
-    "0": "Cloudy urine and suprapubic pain point to the source but are not the findings that show the client is deteriorating now.",
-    "1": "A haemoglobin of 11.4 g/dL is only mildly low and is not the priority in sepsis.",
-    "2": "A glucose of 268 mg/dL needs treatment but is not the cue that signals shock in this presentation."
+    "0": "A haemoglobin of 11.4 g/dL is only mildly low and is not the priority in sepsis.",
+    "2": "Cloudy urine and suprapubic pain point to the source but are not the findings that show the client is deteriorating now.",
+    "3": "A glucose of 268 mg/dL needs treatment but is not the cue that signals shock in this presentation."
    },
    "key_point": "Confusion plus hypotension plus high lactate equals sepsis.",
    "case_id": "nclex-case-041",
    "cj_step": "recognize cues",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0621"
   },
@@ -149,23 +149,23 @@
    "item_type": "case_study",
    "stem": "The client's lactate is 3.6 mmol/L, creatinine has risen from 0.9 to 1.9 mg/dL and blood pressure is 88/52 mmHg. Which explanation fits these findings?",
    "options": [
+    "A urinary tract infection confined to the bladder",
     "Chronic kidney disease that has been stable for years",
     "Dehydration from poor oral intake alone with normal perfusion",
-    "Sepsis with hypoperfusion causing acute kidney injury",
-    "A urinary tract infection confined to the bladder"
+    "Sepsis with hypoperfusion causing acute kidney injury"
    ],
    "explanation_correct": "The raised lactate shows tissue hypoperfusion, and the creatinine doubling from baseline within this illness is acute kidney injury from sepsis, not a stable chronic process. Poor intake alone does not produce a lactate of 3.6 mmol/L with hypotension, and a bladder-confined infection would not cause systemic signs.",
    "explanations_wrong": {
-    "0": "A creatinine that has doubled from a known baseline during an acute illness is acute, not stable chronic disease.",
-    "1": "Dehydration alone does not explain hypotension with a lactate of 3.6 mmol/L and new confusion.",
-    "3": "A bladder-confined infection does not cause hypotension, a raised lactate and confusion."
+    "0": "A bladder-confined infection does not cause hypotension, a raised lactate and confusion.",
+    "1": "A creatinine that has doubled from a known baseline during an acute illness is acute, not stable chronic disease.",
+    "2": "Dehydration alone does not explain hypotension with a lactate of 3.6 mmol/L and new confusion."
    },
    "key_point": "Rising creatinine plus high lactate in infection means septic hypoperfusion.",
    "case_id": "nclex-case-041",
    "cj_step": "analyze cues",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0622"
   },
@@ -177,23 +177,23 @@
    "item_type": "case_study",
    "stem": "Which problem should the nurse address first for this client?",
    "options": [
-    "Inadequate perfusion from sepsis",
     "Risk of hyperglycaemia",
-    "Impaired urinary elimination",
-    "Risk of falls related to confusion"
+    "Inadequate perfusion from sepsis",
+    "Risk of falls related to confusion",
+    "Impaired urinary elimination"
    ],
    "explanation_correct": "Hypoperfusion is the problem that will kill this client fastest, so restoring circulation with the ordered fluid bolus and antibiotics comes before the other problems. Hyperglycaemia, urinary elimination and fall risk all matter, but none is immediately life threatening.",
    "explanations_wrong": {
-    "1": "Hyperglycaemia needs treatment but will not cause death in the next hour the way shock will.",
-    "2": "Impaired urinary elimination is a consequence of the infection, not the immediate threat.",
-    "3": "Fall risk is real with confusion, but it is managed alongside treatment rather than instead of resuscitation."
+    "0": "Hyperglycaemia needs treatment but will not cause death in the next hour the way shock will.",
+    "2": "Fall risk is real with confusion, but it is managed alongside treatment rather than instead of resuscitation.",
+    "3": "Impaired urinary elimination is a consequence of the infection, not the immediate threat."
    },
    "key_point": "In sepsis, perfusion comes before every other problem.",
    "case_id": "nclex-case-041",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0623"
   },
@@ -207,21 +207,21 @@
    "options": [
     "Withhold antibiotics until the urine culture result is available",
     "Give oral fluids and reassess the blood pressure in an hour",
-    "Give the antibiotic first, then draw cultures when convenient",
-    "Start the ordered fluid bolus, draw cultures, then give the antibiotic"
+    "Start the ordered fluid bolus, draw cultures, then give the antibiotic",
+    "Give the antibiotic first, then draw cultures when convenient"
    ],
    "explanation_correct": "Sepsis care is fluids, cultures drawn before antibiotics when that does not delay them, then antibiotics quickly, with lactate repeated and urine output tracked. Giving antibiotics before cultures blunts the result, oral fluids cannot correct septic shock, and waiting for a culture delays treatment that saves lives.",
    "explanations_wrong": {
     "0": "Waiting for a culture result delays antibiotics by a day or more in a client who is hypotensive now.",
     "1": "Oral fluids cannot restore perfusion in septic shock and delay the ordered bolus.",
-    "2": "Drawing cultures after the antibiotic reduces the chance of identifying the organism."
+    "3": "Drawing cultures after the antibiotic reduces the chance of identifying the organism."
    },
    "key_point": "Sepsis: fluids, cultures then antibiotics, no delay.",
    "case_id": "nclex-case-041",
    "cj_step": "generate solutions",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0624"
   },
@@ -233,23 +233,23 @@
    "item_type": "case_study",
    "stem": "Thirty minutes after the fluid bolus begins the blood pressure is 84/50 mmHg, the client is more drowsy and the urine output is 10 mL in the past hour. Which action does the nurse take?",
    "options": [
-    "Continuing the same infusion and reassessing in two hours",
-    "Documenting the findings and waiting for the next round",
     "Giving the next dose of ceftriaxone early",
-    "Escalating to the provider immediately for further resuscitation"
+    "Escalating to the provider immediately for further resuscitation",
+    "Documenting the findings and waiting for the next round",
+    "Continuing the same infusion and reassessing in two hours"
    ],
    "explanation_correct": "A pressure that falls further despite fluids, with worsening drowsiness and oliguria, means the client is not responding and needs immediate escalation for vasopressors and further resuscitation. Waiting, or adjusting the antibiotic timing, does not treat the shock.",
    "explanations_wrong": {
-    "0": "Reassessing in two hours in a client who is deteriorating risks cardiac arrest.",
-    "1": "Documenting and waiting leaves the client in untreated shock.",
-    "2": "Giving the antibiotic early does not address the falling pressure and reduced perfusion."
+    "0": "Giving the antibiotic early does not address the falling pressure and reduced perfusion.",
+    "2": "Documenting and waiting leaves the client in untreated shock.",
+    "3": "Reassessing in two hours in a client who is deteriorating risks cardiac arrest."
    },
    "key_point": "No response to fluids in sepsis: escalate now.",
    "case_id": "nclex-case-041",
    "cj_step": "take action",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0625"
   },
@@ -261,16 +261,16 @@
    "item_type": "case_study",
    "stem": "Twelve hours later the client is alert and orientated, blood pressure is 118/68 mmHg, lactate is 1.4 mmol/L and urine output is 45 mL/hour. Which evaluation is correct?",
    "options": [
+    "The client has recovered and antibiotics can be stopped",
     "The fluid bolus should be repeated because the pressure is not yet normal",
-    "The lactate is irrelevant now that the pressure has improved",
     "The resuscitation is working, and monitoring continues while antibiotics are completed",
-    "The client has recovered and antibiotics can be stopped"
+    "The lactate is irrelevant now that the pressure has improved"
    ],
    "explanation_correct": "Returning mentation, a normal pressure, a clearing lactate and adequate urine output show the perfusion goal has been met, so the plan continues with antibiotics and monitoring. Stopping antibiotics early risks relapse, a normal pressure does not call for another bolus, and lactate remains a useful marker of resolution.",
    "explanations_wrong": {
-    "0": "A pressure of 118/68 mmHg is adequate, so repeating a bolus adds volume without an indication.",
-    "1": "Lactate clearance is one of the measures that confirms resuscitation is working.",
-    "3": "Stopping antibiotics after twelve hours of improvement allows the infection to return."
+    "0": "Stopping antibiotics after twelve hours of improvement allows the infection to return.",
+    "1": "A pressure of 118/68 mmHg is adequate, so repeating a bolus adds volume without an indication.",
+    "3": "Lactate clearance is one of the measures that confirms resuscitation is working."
    },
    "key_point": "Sepsis recovery: mentation, pressure, lactate clearance, urine output.",
    "case_id": "nclex-case-041",
@@ -289,23 +289,23 @@
    "item_type": "case_study",
    "stem": "A 74-year-old man taking warfarin for atrial fibrillation is admitted with black tarry stools and dizziness. Which cues are the priority to report?",
    "options": [
-    "Black tarry stools with dizziness and an INR of 6.2",
     "A blood pressure of 138/76 mmHg",
     "A heart rate of 84/min with an irregular rhythm",
+    "Black tarry stools with dizziness and an INR of 6.2",
     "A haemoglobin of 13.0 g/dL"
    ],
    "explanation_correct": "Melaena with dizziness in a client on warfarin points to a gastrointestinal bleed, and an INR of 6.2 confirms over-anticoagulation, which needs immediate reporting and reversal. The pressure, an irregular but normal-rate pulse and a normal haemoglobin do not carry the same urgency.",
    "explanations_wrong": {
-    "1": "A pressure of 138/76 mmHg is acceptable and not the priority finding here.",
-    "2": "An irregular pulse at 84/min is expected in atrial fibrillation and is not the urgent cue.",
+    "0": "A pressure of 138/76 mmHg is acceptable and not the priority finding here.",
+    "1": "An irregular pulse at 84/min is expected in atrial fibrillation and is not the urgent cue.",
     "3": "A haemoglobin of 13.0 g/dL is normal, although it may fall later with ongoing bleeding."
    },
    "key_point": "Melaena plus high INR: report and expect reversal.",
    "case_id": "nclex-case-042",
    "cj_step": "recognize cues",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0627"
   },
@@ -317,23 +317,23 @@
    "item_type": "case_study",
    "stem": "The client's haemoglobin has fallen from 13.0 to 8.4 g/dL, blood pressure is 96/58 mmHg and heart rate is 108/min. What is the most likely explanation?",
    "options": [
-    "Iron deficiency that has developed overnight",
     "Haemodilution from intravenous fluids alone",
-    "Ongoing gastrointestinal blood loss from over-anticoagulation",
-    "A haemolytic transfusion reaction"
+    "Iron deficiency that has developed overnight",
+    "A haemolytic transfusion reaction",
+    "Ongoing gastrointestinal blood loss from over-anticoagulation"
    ],
    "explanation_correct": "A haemoglobin that falls by 4.6 g/dL with tachycardia and hypotension in a client with melaena and an INR of 6.2 is ongoing blood loss, which needs transfusion and reversal. Dilution from fluids cannot explain a fall of this size on its own, no transfusion has been given, and iron deficiency does not develop overnight.",
    "explanations_wrong": {
-    "0": "Iron deficiency develops over weeks to months and cannot account for an overnight fall.",
-    "1": "Fluid administration dilutes the haemoglobin slightly, not by 4.6 g/dL within hours.",
-    "3": "No transfusion has been given, so a haemolytic reaction is not the explanation."
+    "0": "Fluid administration dilutes the haemoglobin slightly, not by 4.6 g/dL within hours.",
+    "1": "Iron deficiency develops over weeks to months and cannot account for an overnight fall.",
+    "2": "No transfusion has been given, so a haemolytic reaction is not the explanation."
    },
    "key_point": "Falling haemoglobin with tachycardia equals active bleeding.",
    "case_id": "nclex-case-042",
    "cj_step": "analyze cues",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0628"
   },
@@ -373,23 +373,23 @@
    "item_type": "case_study",
    "stem": "Which plan best manages this client right now?",
    "options": [
-    "Give protamine sulfate as the antidote to warfarin",
     "Continue warfarin and give an antacid for the dark stools",
     "Give the next warfarin dose and repeat the INR in 24 hours",
-    "Hold warfarin, give vitamin K and transfuse as ordered, and monitor for further bleeding"
+    "Hold warfarin, give vitamin K and transfuse as ordered, and monitor for further bleeding",
+    "Give protamine sulfate as the antidote to warfarin"
    ],
    "explanation_correct": "Warfarin is held, vitamin K reverses it, blood products are given as ordered and the client is monitored for ongoing loss, with pressure support as needed. Continuing warfarin worsens the bleed, and protamine reverses heparin, not warfarin.",
    "explanations_wrong": {
-    "0": "Protamine sulfate is the antidote for heparin; warfarin is reversed with vitamin K and clotting factors.",
-    "1": "Continuing warfarin with an INR of 6.2 and active bleeding allows the haemorrhage to continue.",
-    "2": "Giving another dose raises the INR further and is unsafe in a client who is bleeding."
+    "0": "Continuing warfarin with an INR of 6.2 and active bleeding allows the haemorrhage to continue.",
+    "1": "Giving another dose raises the INR further and is unsafe in a client who is bleeding.",
+    "3": "Protamine sulfate is the antidote for heparin; warfarin is reversed with vitamin K and clotting factors."
    },
    "key_point": "Warfarin bleed: hold, vitamin K, products, monitor.",
    "case_id": "nclex-case-042",
    "cj_step": "generate solutions",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0630"
   },
@@ -401,23 +401,23 @@
    "item_type": "case_study",
    "stem": "Two hours after vitamin K and one unit of packed red cells the client reports feeling light-headed on sitting up, and the blood pressure falls from 112/70 to 88/54 mmHg. Which action does the nurse take?",
    "options": [
-    "Recording the pressure and rechecking in an hour",
-    "Laying the client flat, checking for ongoing bleeding and calling the provider",
     "Giving the next unit of blood without telling the provider",
-    "Assisting the client to walk to the bathroom"
+    "Assisting the client to walk to the bathroom",
+    "Recording the pressure and rechecking in an hour",
+    "Laying the client flat, checking for ongoing bleeding and calling the provider"
    ],
    "explanation_correct": "A symptomatic drop in pressure after a bleed suggests continued loss or inadequate replacement, so the nurse lays the client flat, reassesses for bleeding and escalates. Walking a hypotensive client risks a fall, and any blood product needs an order and a check, not an independent decision.",
    "explanations_wrong": {
-    "0": "Waiting an hour in a symptomatic hypotensive client delays treatment of ongoing bleeding.",
-    "2": "Transfusing a unit without an order or a second check is unsafe and outside nursing authority.",
-    "3": "Walking a client whose pressure has just fallen risks syncope and a fall."
+    "0": "Transfusing a unit without an order or a second check is unsafe and outside nursing authority.",
+    "1": "Walking a client whose pressure has just fallen risks syncope and a fall.",
+    "2": "Waiting an hour in a symptomatic hypotensive client delays treatment of ongoing bleeding."
    },
    "key_point": "Symptomatic hypotension after a bleed: lay flat, reassess, escalate.",
    "case_id": "nclex-case-042",
    "cj_step": "take action",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0631"
   },
@@ -457,23 +457,23 @@
    "item_type": "case_study",
    "stem": "A woman who delivered vaginally two hours ago has a boggy uterus, has saturated a pad in 15 minutes and is pale and clammy. Which cues are most important?",
    "options": [
+    "A boggy uterus with heavy bleeding and signs of poor perfusion",
     "Lochia rubra of moderate amount",
-    "Her report of afterpains",
     "A temperature of 37.4 C",
-    "A boggy uterus with heavy bleeding and signs of poor perfusion"
+    "Her report of afterpains"
    ],
    "explanation_correct": "A boggy uterus with rapid pad saturation and pale clammy skin indicates postpartum haemorrhage from uterine atony with early shock, which needs immediate action. Afterpains, a near-normal temperature and moderate lochia rubra are expected after delivery.",
    "explanations_wrong": {
-    "0": "Moderate lochia rubra is normal; it is the saturation in 15 minutes that is abnormal.",
-    "1": "Afterpains are expected as the uterus contracts and are not a sign of haemorrhage.",
-    "2": "A temperature of 37.4 C is not a priority finding two hours after birth."
+    "1": "Moderate lochia rubra is normal; it is the saturation in 15 minutes that is abnormal.",
+    "2": "A temperature of 37.4 C is not a priority finding two hours after birth.",
+    "3": "Afterpains are expected as the uterus contracts and are not a sign of haemorrhage."
    },
    "key_point": "Boggy uterus plus rapid pad saturation equals postpartum haemorrhage.",
    "case_id": "nclex-case-043",
    "cj_step": "recognize cues",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0633"
   },
@@ -485,23 +485,23 @@
    "item_type": "case_study",
    "stem": "The client's heart rate is 124/min, blood pressure 86/54 mmHg and she is increasingly anxious. What do these findings show?",
    "options": [
-    "Hypovolaemic shock from ongoing blood loss",
-    "Anxiety that requires reassurance only",
     "Sepsis from chorioamnionitis",
-    "A normal response to the effort of labour"
+    "Hypovolaemic shock from ongoing blood loss",
+    "A normal response to the effort of labour",
+    "Anxiety that requires reassurance only"
    ],
    "explanation_correct": "Tachycardia, hypotension and anxiety after heavy bleeding are the classic early signs of hypovolaemic shock, and the anxiety is a response to falling cerebral perfusion. Labour effort does not produce a heart rate of 124 with a pressure of 86/54, and there are no signs of infection.",
    "explanations_wrong": {
-    "1": "Treating the anxiety as the problem misses the shock that is causing it.",
-    "2": "Sepsis would usually show fever, and the picture here is blood loss.",
-    "3": "The effort of labour raises the heart rate briefly but does not cause hypotension with clammy skin two hours later."
+    "0": "Sepsis would usually show fever, and the picture here is blood loss.",
+    "2": "The effort of labour raises the heart rate briefly but does not cause hypotension with clammy skin two hours later.",
+    "3": "Treating the anxiety as the problem misses the shock that is causing it."
    },
    "key_point": "Tachycardia and hypotension after birth mean blood loss until proven otherwise.",
    "case_id": "nclex-case-043",
    "cj_step": "analyze cues",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0634"
   },
@@ -513,23 +513,23 @@
    "item_type": "case_study",
    "stem": "Which problem is the priority for this client?",
    "options": [
-    "Acute pain from uterine contractions",
-    "Risk of infection from the delivery",
+    "Inadequate perfusion from postpartum haemorrhage",
     "Anxiety related to the new baby",
-    "Inadequate perfusion from postpartum haemorrhage"
+    "Acute pain from uterine contractions",
+    "Risk of infection from the delivery"
    ],
    "explanation_correct": "Perfusion is failing, so restoring circulating volume and stopping the bleeding come first. Pain, infection risk and anxiety are all real but follow once the client is no longer in shock.",
    "explanations_wrong": {
-    "0": "Pain management matters but does not correct the falling blood pressure.",
-    "1": "Infection prevention is important and is not the immediate threat in active haemorrhage.",
-    "2": "Anxiety will not be settled until the bleeding and perfusion are addressed."
+    "1": "Anxiety will not be settled until the bleeding and perfusion are addressed.",
+    "2": "Pain management matters but does not correct the falling blood pressure.",
+    "3": "Infection prevention is important and is not the immediate threat in active haemorrhage."
    },
    "key_point": "Stop the bleeding and restore volume first.",
    "case_id": "nclex-case-043",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0635"
   },
@@ -541,23 +541,23 @@
    "item_type": "case_study",
    "stem": "Which actions should the nurse take first?",
    "options": [
-    "Massage the fundus, give the ordered uterotonic and start the ordered fluid bolus",
-    "Wait for the provider to arrive before doing anything",
     "Place the client in a Trendelenburg position and give oral fluids",
-    "Give a prescribed analgesic and reassess in 30 minutes"
+    "Give a prescribed analgesic and reassess in 30 minutes",
+    "Wait for the provider to arrive before doing anything",
+    "Massage the fundus, give the ordered uterotonic and start the ordered fluid bolus"
    ],
    "explanation_correct": "Fundal massage, the ordered uterotonic and volume replacement are the immediate steps that stop the bleeding and support perfusion while the provider is called. An analgesic does nothing for the bleeding, waiting wastes the minutes that matter, and oral fluids cannot restore volume in shock.",
    "explanations_wrong": {
-    "1": "Waiting for the provider leaves the client bleeding when the nurse can begin massage and uterotonics.",
-    "2": "Oral fluids are useless in shock, and the position alone does not stop uterine bleeding.",
-    "3": "An analgesic does not treat haemorrhage and delays the measures that stop the bleeding."
+    "0": "Oral fluids are useless in shock, and the position alone does not stop uterine bleeding.",
+    "1": "An analgesic does not treat haemorrhage and delays the measures that stop the bleeding.",
+    "2": "Waiting for the provider leaves the client bleeding when the nurse can begin massage and uterotonics."
    },
    "key_point": "Atony: massage, uterotonic, fluids, call for help.",
    "case_id": "nclex-case-043",
    "cj_step": "generate solutions",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0636"
   },
@@ -569,16 +569,16 @@
    "item_type": "case_study",
    "stem": "After massage and the uterotonic the fundus remains soft and bleeding continues. The provider is at the bedside. Which action does the nurse take?",
    "options": [
+    "Documenting the events and waiting for the provider to give instructions",
     "Leaving to collect the next unit of blood without telling anyone",
-    "Stopping the fundal massage because it is uncomfortable",
     "Preparing for the next measures the provider orders while continuing to monitor vital signs and output",
-    "Documenting the events and waiting for the provider to give instructions"
+    "Stopping the fundal massage because it is uncomfortable"
    ],
    "explanation_correct": "When massage and a uterotonic fail, the nurse keeps massaging, monitors closely and prepares for the next step such as further drugs, blood products or a procedure. Stopping massage allows more bleeding, leaving the bedside abandons a client in shock, and passive waiting delays care.",
    "explanations_wrong": {
-    "0": "Leaving the bedside in an emergency without handing over leaves the client unmonitored.",
-    "1": "Stopping massage removes the measure that is helping the uterus contract.",
-    "3": "Waiting passively for instructions delays preparation that the nurse can start now."
+    "0": "Waiting passively for instructions delays preparation that the nurse can start now.",
+    "1": "Leaving the bedside in an emergency without handing over leaves the client unmonitored.",
+    "3": "Stopping massage removes the measure that is helping the uterus contract."
    },
    "key_point": "Failed atony treatment: keep massaging, monitor, prepare the next step.",
    "case_id": "nclex-case-043",
@@ -598,22 +598,22 @@
    "stem": "One hour later the fundus is firm at the umbilicus, bleeding has slowed, heart rate is 96/min and blood pressure is 106/66 mmHg. Which evaluation is correct?",
    "options": [
     "The heart rate of 96/min shows she is still in shock",
-    "The uterus is contracting and perfusion is improving, so monitoring continues for further bleeding",
+    "The client has fully recovered and fundal checks can stop",
     "Bleeding has stopped, so the uterotonic can be stopped",
-    "The client has fully recovered and fundal checks can stop"
+    "The uterus is contracting and perfusion is improving, so monitoring continues for further bleeding"
    ],
    "explanation_correct": "A firm fundus with slowing bleeding and improving vital signs shows the immediate crisis is resolving, but continued fundal checks and uterotonic therapy are still needed because atony can recur. Stopping checks or the drug too early allows a second haemorrhage.",
    "explanations_wrong": {
     "0": "A heart rate of 96/min with a pressure of 106/66 mmHg shows improvement rather than ongoing shock.",
-    "2": "Stopping the uterotonic early allows the uterus to relax and bleed again.",
-    "3": "Stopping fundal checks removes the way to detect recurrent atony, which is common in the hours after birth."
+    "1": "Stopping fundal checks removes the way to detect recurrent atony, which is common in the hours after birth.",
+    "2": "Stopping the uterotonic early allows the uterus to relax and bleed again."
    },
    "key_point": "Improving but keep checking: atony can return.",
    "case_id": "nclex-case-043",
    "cj_step": "evaluate outcomes",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0638"
   }

@@ -96,23 +96,23 @@
    "item_type": "case_study",
    "stem": "A 68-year-old man with chronic heart failure has a BNP of 1,450 pg/mL, creatinine 1.6 mg/dL, potassium 3.4 mEq/L and bilateral crackles. Which finding best explains his oxygen saturation of 88%?",
    "options": [
+    "A rising creatinine from reduced renal perfusion",
     "The withheld metoprolol dose",
     "Fluid backing up into the pulmonary circulation",
-    "A rising creatinine from reduced renal perfusion",
     "A low potassium level from loop diuretic use"
    ],
    "explanation_correct": "The low saturation comes from pulmonary congestion: raised filling pressures push fluid into the alveoli and impair gas exchange, which is also why the BNP is high and the crackles are bilateral.",
    "explanations_wrong": {
-    "0": "The withheld metoprolol dose does not cause hypoxia; the hypoxia comes from the heart failure itself.",
-    "2": "A rising creatinine reflects reduced renal perfusion, not impaired gas exchange in the lungs.",
+    "0": "A rising creatinine reflects reduced renal perfusion, not impaired gas exchange in the lungs.",
+    "1": "The withheld metoprolol dose does not cause hypoxia; the hypoxia comes from the heart failure itself.",
     "3": "Hypokalaemia causes weakness and dysrhythmia, not alveolar flooding."
    },
    "key_point": "Hypoxia in heart failure comes from pulmonary congestion.",
    "case_id": "nclex-case-001",
    "cj_step": "analyze cues",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0002"
   },
@@ -124,23 +124,23 @@
    "item_type": "case_study",
    "stem": "A 68-year-old man with acute decompensated heart failure has bilateral crackles, SpO2 88%, respiratory rate 28/min, blood pressure 158/92 mmHg and potassium 3.4 mEq/L. Which problem should the nurse address first?",
    "options": [
-    "Risk for decreased cardiac output",
     "Activity intolerance",
-    "Impaired gas exchange",
-    "Excess fluid volume"
+    "Excess fluid volume",
+    "Risk for decreased cardiac output",
+    "Impaired gas exchange"
    ],
    "explanation_correct": "Impaired gas exchange is the priority because it is causing hypoxaemia right now. Fluid volume excess is the underlying cause and is treated next, but airway and breathing come first.",
    "explanations_wrong": {
-    "0": "Decreased cardiac output is a risk, not the current physiological derangement causing hypoxia.",
-    "1": "Activity intolerance is addressed once oxygenation is stable, so it is not the priority finding in this patient.",
-    "3": "Excess fluid volume is the cause of the problem but not the most immediate threat to the patient."
+    "0": "Activity intolerance is addressed once oxygenation is stable, so it is not the priority finding in this patient.",
+    "1": "Excess fluid volume is the cause of the problem but not the most immediate threat to the patient.",
+    "2": "Decreased cardiac output is a risk, not the current physiological derangement causing hypoxia."
    },
    "key_point": "Airway and breathing outrank the underlying volume problem.",
    "case_id": "nclex-case-001",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0003"
   },
@@ -154,14 +154,14 @@
    "options": [
     "Strict intake and output",
     "Furosemide 40 mg IV now",
-    "Daily weights",
-    "Oxygen to keep SpO2 at or above 92%"
+    "Oxygen to keep SpO2 at or above 92%",
+    "Daily weights"
    ],
    "explanation_correct": "A loop diuretic given intravenously can drop the potassium further and worsen the existing hypokalaemia and dysrhythmia risk, so the nurse clarifies the order and asks about replacement before giving it.",
    "explanations_wrong": {
     "0": "Strict intake and output monitoring is safe and expected in heart failure, so it does not need questioning.",
-    "2": "Daily weights are safe and central to managing fluid balance.",
-    "3": "Oxygen to keep the saturation at or above 92% is appropriate and directly treats the hypoxia, so it is not an error."
+    "2": "Oxygen to keep the saturation at or above 92% is appropriate and directly treats the hypoxia, so it is not an error.",
+    "3": "Daily weights are safe and central to managing fluid balance."
    },
    "key_point": "Check potassium before giving IV furosemide; 3.4 is already low.",
    "case_id": "nclex-case-001",
@@ -180,23 +180,23 @@
    "item_type": "case_study",
    "stem": "A 68-year-old man with acute decompensated heart failure is breathless, sitting upright with SpO2 88% on room air and a respiratory rate of 28/min. Which action should the nurse take first?",
    "options": [
+    "Weigh the patient and document the result",
     "Raise the head of the bed and apply oxygen",
     "Give the prescribed intravenous furosemide",
-    "Obtain a set of blood cultures",
-    "Weigh the patient and document the result"
+    "Obtain a set of blood cultures"
    ],
    "explanation_correct": "Positioning upright reduces venous return and improves lung expansion, and oxygen corrects the hypoxaemia. These come before medication and investigation in a patient who is desaturating.",
    "explanations_wrong": {
-    "1": "The diuretic is indicated but takes time to act and does not correct hypoxia now.",
-    "2": "Blood cultures are not indicated and delay the response to hypoxia.",
-    "3": "Weighing the patient can wait until she is stable; it is not the action needed while she is breathless at 88%."
+    "0": "Weighing the patient can wait until she is stable; it is not the action needed while she is breathless at 88%.",
+    "2": "The diuretic is indicated but takes time to act and does not correct hypoxia now.",
+    "3": "Blood cultures are not indicated and delay the response to hypoxia."
    },
    "key_point": "Desaturation first: upright position and oxygen.",
    "case_id": "nclex-case-001",
    "cj_step": "take action",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0005"
   },
@@ -208,23 +208,23 @@
    "item_type": "case_study",
    "stem": "Twelve hours after treatment for acute decompensated heart failure begins, which finding best shows that therapy is working?",
    "options": [
-    "Urine output of 900 mL over eight hours with a 1.2 kg weight loss",
-    "A heart rate that has risen from 112 to 124/min",
     "Crackles that now reach the upper lung fields",
+    "A heart rate that has risen from 112 to 124/min",
+    "Urine output of 900 mL over eight hours with a 1.2 kg weight loss",
     "A potassium that has fallen from 3.4 to 2.9 mEq/L"
    ],
    "explanation_correct": "A good diuretic response shows as rising urine output with falling weight, which means the excess volume is being removed.",
    "explanations_wrong": {
+    "0": "Crackles reaching the upper lung fields mean more congestion, so therapy is not working.",
     "1": "A heart rate rising from 112 to 124/min suggests worsening compensation, not that therapy is working.",
-    "2": "Crackles reaching the upper lung fields mean more congestion, so therapy is not working.",
     "3": "A falling potassium is an adverse effect of treatment, not a sign of improvement."
    },
    "key_point": "Diuresis shows as more urine and less weight.",
    "case_id": "nclex-case-001",
    "cj_step": "evaluate outcomes",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0006"
   },
@@ -402,15 +402,15 @@
    "stem": "A patient is admitted with suspected pulmonary tuberculosis and a productive cough. Which precaution should the nurse initiate?",
    "options": [
     "Airborne precautions with a fit-tested N95 respirator and a negative-pressure room",
-    "Standard precautions with no additional measures",
     "Contact precautions with gloves and gown only",
-    "Droplet precautions with a surgical mask within one metre"
+    "Droplet precautions with a surgical mask within one metre",
+    "Standard precautions with no additional measures"
    ],
    "explanation_correct": "Tuberculosis spreads by airborne droplet nuclei that stay suspended, so it needs a negative-pressure room and an N95 respirator fitted to the nurse.",
    "explanations_wrong": {
-    "1": "Standard precautions alone do not protect against airborne transmission.",
-    "2": "Contact precautions address organisms spread by touch, not airborne nuclei.",
-    "3": "A surgical mask does not filter droplet nuclei and does not protect against tuberculosis."
+    "1": "Contact precautions address organisms spread by touch, not airborne nuclei.",
+    "2": "A surgical mask does not filter droplet nuclei and does not protect against tuberculosis.",
+    "3": "Standard precautions alone do not protect against airborne transmission."
    },
    "key_point": "Tuberculosis: airborne precautions, N95, negative pressure.",
    "correct_index": 0,
@@ -427,21 +427,21 @@
    "item_type": "mcq",
    "stem": "A nurse is caring for a patient with a draining wound who is on contact precautions. Which action best prevents transmission?",
    "options": [
-    "Wearing the same gloves for the patient and the next patient",
     "Removing gloves and gown before leaving the room and performing hand hygiene",
-    "Using alcohol rub on gloved hands between tasks",
-    "Wearing a gown only when the wound is touched"
+    "Wearing the same gloves for the patient and the next patient",
+    "Wearing a gown only when the wound is touched",
+    "Using alcohol rub on gloved hands between tasks"
    ],
    "explanation_correct": "Contact precautions depend on removing personal protective equipment inside the room and cleaning hands on the way out, so organisms are not carried to other patients.",
    "explanations_wrong": {
-    "0": "Sharing gloves between patients transmits organisms directly.",
-    "2": "Alcohol rub is not a substitute for hand hygiene after glove removal and does not clean gloves.",
-    "3": "The gown is worn for any contact with the patient or their environment, not only the wound."
+    "1": "Sharing gloves between patients transmits organisms directly.",
+    "2": "The gown is worn for any contact with the patient or their environment, not only the wound.",
+    "3": "Alcohol rub is not a substitute for hand hygiene after glove removal and does not clean gloves."
    },
    "key_point": "Remove equipment in the room, then clean hands at the door.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0012"
   },
@@ -453,21 +453,21 @@
    "item_type": "mcq",
    "stem": "A registered nurse is assigning care for four patients. Which task should the nurse delegate to the licensed practical nurse?",
    "options": [
-    "Reinforcing the use of an incentive spirometer with a stable postoperative patient",
     "Completing the initial assessment of a newly admitted patient",
-    "Developing the plan of care for a patient with new heart failure",
-    "Deciding whether a patient's breath sounds have changed"
+    "Reinforcing the use of an incentive spirometer with a stable postoperative patient",
+    "Deciding whether a patient's breath sounds have changed",
+    "Developing the plan of care for a patient with new heart failure"
    ],
    "explanation_correct": "Reinforcement of already taught technique in a stable patient is within practical nurse scope. Initial assessment, interpretation of new findings and care planning stay with the registered nurse.",
    "explanations_wrong": {
-    "1": "The initial assessment must be done by the registered nurse.",
-    "2": "Developing the plan of care is a registered nurse responsibility and cannot be delegated to the practical nurse.",
-    "3": "Interpreting a change in breath sounds requires registered nurse judgement."
+    "0": "The initial assessment must be done by the registered nurse.",
+    "2": "Interpreting a change in breath sounds requires registered nurse judgement.",
+    "3": "Developing the plan of care is a registered nurse responsibility and cannot be delegated to the practical nurse."
    },
    "key_point": "Delegate reinforcement and routine care, not assessment or care planning.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0013"
   },
@@ -480,20 +480,20 @@
    "stem": "A patient with capacity refuses a prescribed blood transfusion and becomes tearful. The provider says the transfusion is essential. What should the nurse do?",
    "options": [
     "Persuade the patient until he agrees to the transfusion",
-    "Give the transfusion because the provider considers it necessary",
     "Support the patient's decision and document the refusal and the discussion",
-    "Ask the family to sign consent on the patient's behalf"
+    "Ask the family to sign consent on the patient's behalf",
+    "Give the transfusion because the provider considers it necessary"
    ],
    "explanation_correct": "A competent adult can refuse any treatment, including one that is life sustaining. The nurse respects the decision, ensures understanding, documents it and informs the provider.",
    "explanations_wrong": {
     "0": "Persuasion that overrides a capable patient's choice is coercive.",
-    "1": "Giving the transfusion against a competent refusal is battery, whatever the provider considers necessary.",
-    "3": "Family members cannot consent on behalf of a competent adult who has refused the transfusion."
+    "2": "Family members cannot consent on behalf of a competent adult who has refused the transfusion.",
+    "3": "Giving the transfusion against a competent refusal is battery, whatever the provider considers necessary."
    },
    "key_point": "A competent adult's refusal is final; document and inform.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0014"
   },
@@ -505,17 +505,17 @@
    "item_type": "mcq",
    "stem": "A unit notices that falls have increased in the past month. Which action by the nurse manager best reflects a quality improvement approach?",
    "options": [
-    "Add a second fall risk assessment form to the chart",
-    "Wait for the quarterly report before taking any action",
     "Issue a warning letter to the staff who were on duty",
-    "Review the fall reports for patterns and test a change, then measure the effect"
+    "Wait for the quarterly report before taking any action",
+    "Review the fall reports for patterns and test a change, then measure the effect",
+    "Add a second fall risk assessment form to the chart"
    ],
    "explanation_correct": "Quality improvement uses data to find patterns, tests a change on a small scale and measures whether it worked before spreading it.",
    "explanations_wrong": {},
    "key_point": "Quality improvement: find the pattern, test a change, measure it.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0015"
   },
@@ -527,21 +527,21 @@
    "item_type": "mcq",
    "stem": "A woman is planning a pregnancy and asks what she can do to reduce the risk of neural tube defects. Which response should the nurse give?",
    "options": [
-    "Take a high-dose multivitamin once a week",
     "Start folic acid when the pregnancy test is positive",
     "Take 400 micrograms of folic acid daily starting before conception",
+    "Take a high-dose multivitamin once a week",
     "Increase dietary iron and calcium instead"
    ],
    "explanation_correct": "The neural tube closes in the first four weeks, often before pregnancy is recognised, so folic acid must be started before conception.",
    "explanations_wrong": {
-    "0": "A high-dose multivitamin once a week does not maintain the daily folate intake needed to prevent neural tube defects.",
-    "1": "Starting after a positive test is often too late for neural tube closure.",
+    "0": "Starting after a positive test is often too late for neural tube closure.",
+    "2": "A high-dose multivitamin once a week does not maintain the daily folate intake needed to prevent neural tube defects.",
     "3": "Iron and calcium are important but do not prevent neural tube defects."
    },
    "key_point": "Folic acid before conception, not after a positive test.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0016"
   },
@@ -553,21 +553,21 @@
    "item_type": "mcq",
    "stem": "A parent asks when the first dose of the measles, mumps and rubella vaccine is due for a healthy child. Which answer is correct?",
    "options": [
+    "At 4 to 6 years of age",
     "At birth, before discharge",
-    "At 12 to 15 months of age",
     "At 2 months of age",
-    "At 4 to 6 years of age"
+    "At 12 to 15 months of age"
    ],
    "explanation_correct": "The first measles, mumps and rubella dose is given at 12 to 15 months, when maternal antibody has waned, with a second dose at 4 to 6 years.",
    "explanations_wrong": {
-    "0": "The birth dose schedule covers hepatitis B, not this vaccine.",
-    "2": "At 2 months the schedule covers other antigens; maternal antibody would blunt this live vaccine.",
-    "3": "The 4 to 6 year visit is when the second MMR dose is due, not the first dose."
+    "0": "The 4 to 6 year visit is when the second MMR dose is due, not the first dose.",
+    "1": "The birth dose schedule covers hepatitis B, not this vaccine.",
+    "2": "At 2 months the schedule covers other antigens; maternal antibody would blunt this live vaccine."
    },
    "key_point": "First MMR at 12 to 15 months; second at 4 to 6 years.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0017"
   },
@@ -581,14 +581,14 @@
    "options": [
     "Begin screening now with either a stool-based test or colonoscopy",
     "Screen only if he develops a change in bowel habit",
-    "Have a colonoscopy every year from now on",
-    "Wait until age 60 because he has no risk factors"
+    "Wait until age 60 because he has no risk factors",
+    "Have a colonoscopy every year from now on"
    ],
    "explanation_correct": "Average-risk screening starts at 45, using either a stool-based test at the recommended interval or colonoscopy every ten years.",
    "explanations_wrong": {
     "1": "Screening is for people without symptoms; waiting for symptoms is diagnosis, not screening.",
-    "2": "Annual colonoscopy is not the recommended interval for average risk.",
-    "3": "45 is the current starting age for average risk, so waiting to 60 misses early disease."
+    "2": "45 is the current starting age for average risk, so waiting to 60 misses early disease.",
+    "3": "Annual colonoscopy is not the recommended interval for average risk."
    },
    "key_point": "Average-risk colorectal screening starts at 45.",
    "correct_index": 0,
@@ -605,10 +605,10 @@
    "item_type": "mcq",
    "stem": "Twelve hours after his last drink, a 48-year-old man has a tremor, sweating, a heart rate of 118/min and blood pressure of 162/96 mmHg. He is oriented and reports seeing insects on the wall. Which action should the nurse take first?",
    "options": [
-    "Restrain him to prevent injury",
-    "Give the prescribed benzodiazepine and reduce stimulation",
     "Tell him the insects are not real and redirect him",
-    "Encourage him to sleep it off and reassess in the morning"
+    "Give the prescribed benzodiazepine and reduce stimulation",
+    "Encourage him to sleep it off and reassess in the morning",
+    "Restrain him to prevent injury"
    ],
    "explanation_correct": "These are signs of alcohol withdrawal with visual hallucinations. Benzodiazepines treat the withdrawal and lower the risk of seizures and delirium tremens, along with a calm, low-stimulus environment.",
    "explanations_wrong": {},
@@ -627,21 +627,21 @@
    "item_type": "mcq",
    "stem": "A 30-year-old woman tells the nurse she has been thinking about killing herself and has saved pills. She agrees to talk. What should the nurse do first?",
    "options": [
+    "Leave her alone to document the conversation",
     "Promise to keep the plan confidential",
     "Tell her that thinking this way is selfish",
-    "Stay with her and arrange continuous observation while completing a risk assessment",
-    "Leave her alone to document the conversation"
+    "Stay with her and arrange continuous observation while completing a risk assessment"
    ],
    "explanation_correct": "Suicidal ideation with a plan and means is a psychiatric emergency. Continuous observation and a full risk assessment, with the means secured, come before anything else.",
    "explanations_wrong": {
-    "0": "Promising to keep the plan confidential is unsafe when the patient describes a suicide plan with saved pills.",
-    "1": "Judgemental responses end the conversation and increase risk.",
-    "3": "Leaving her alone with a plan and access to means is unsafe."
+    "0": "Leaving her alone with a plan and access to means is unsafe.",
+    "1": "Promising to keep the plan confidential is unsafe when the patient describes a suicide plan with saved pills.",
+    "2": "Judgemental responses end the conversation and increase risk."
    },
    "key_point": "Plan plus means equals emergency: stay, observe, assess, secure the means.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0020"
   },
@@ -653,21 +653,21 @@
    "item_type": "mcq",
    "stem": "An 80-year-old man in hospital becomes confused over one day, with fluctuating attention and visual hallucinations. He was oriented and independent at home last week. Which interpretation is correct?",
    "options": [
+    "A normal reaction to being in hospital",
     "Depression with psychotic features",
     "Delirium, which needs a search for an underlying cause such as infection or medication",
-    "A normal reaction to being in hospital",
     "Dementia, which is expected at his age"
    ],
    "explanation_correct": "Acute onset with fluctuating attention and hallucinations is delirium, a medical problem that needs a cause found and treated, not a normal part of ageing.",
    "explanations_wrong": {
-    "0": "Depression does not cause fluctuating attention and visual hallucinations.",
-    "2": "Acute confusion in an older adult is never a normal reaction and must be investigated.",
+    "0": "Acute confusion in an older adult is never a normal reaction and must be investigated.",
+    "1": "Depression does not cause fluctuating attention and visual hallucinations.",
     "3": "Dementia has an insidious course over months to years, not one day."
    },
    "key_point": "Acute fluctuating confusion is delirium: find the cause.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0021"
   },
@@ -679,21 +679,21 @@
    "item_type": "mcq",
    "stem": "A patient is immobile and at high risk for pressure injury. Which nursing action best prevents injury?",
    "options": [
-    "Reposition the patient at scheduled intervals and keep the skin clean and dry",
     "Keep the head of the bed raised above 45 degrees at all times",
     "Place a rubber ring under the sacrum",
-    "Massage the bony prominences firmly every shift"
+    "Massage the bony prominences firmly every shift",
+    "Reposition the patient at scheduled intervals and keep the skin clean and dry"
    ],
    "explanation_correct": "Pressure injury prevention rests on relieving pressure regularly, keeping skin clean and dry, and supporting nutrition, with a proper pressure-redistributing surface.",
    "explanations_wrong": {
-    "1": "A high head-of-bed angle increases shear over the sacrum and should be minimised.",
-    "2": "A rubber ring concentrates pressure on the surrounding tissue and is no longer recommended for pressure injury prevention.",
-    "3": "Massage over bony prominences damages tissue and is no longer recommended."
+    "0": "A high head-of-bed angle increases shear over the sacrum and should be minimised.",
+    "1": "A rubber ring concentrates pressure on the surrounding tissue and is no longer recommended for pressure injury prevention.",
+    "2": "Massage over bony prominences damages tissue and is no longer recommended."
    },
    "key_point": "Turn on schedule, keep skin dry, avoid shear and ring cushions.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0022"
   },
@@ -705,15 +705,15 @@
    "item_type": "mcq",
    "stem": "A patient who had a stroke has a new prescription for a soft diet and thickened fluids. He coughs during the first meal. What should the nurse do?",
    "options": [
-    "Continue the meal slowly and encourage larger sips",
     "Give water to clear his throat and continue",
+    "Continue the meal slowly and encourage larger sips",
     "Stop the meal, assess swallowing and report the coughing",
     "Document the coughing and continue with the next tray"
    ],
    "explanation_correct": "Coughing with eating suggests aspiration risk. The nurse stops feeding, assesses and reports so a swallow evaluation and a safer plan can be arranged.",
    "explanations_wrong": {
-    "0": "Continuing the meal and encouraging larger sips increases the aspiration risk after he has already coughed.",
-    "1": "Thin water is the hardest consistency to swallow and worsens the risk.",
+    "0": "Thin water is the hardest consistency to swallow and worsens the risk.",
+    "1": "Continuing the meal and encouraging larger sips increases the aspiration risk after he has already coughed.",
     "3": "Documenting the coughing and carrying on with the next tray risks aspiration pneumonia."
    },
    "key_point": "Coughing during a meal: stop, assess, report.",
@@ -731,21 +731,21 @@
    "item_type": "mcq",
    "stem": "A patient is prescribed insulin lispro before meals and insulin glargine at bedtime. He asks why the two are different. Which explanation is correct?",
    "options": [
-    "Glargine covers meals and lispro provides background insulin",
-    "Lispro acts quickly to cover the meal and glargine gives a steady background level",
     "Both insulins act at the same speed but have different names",
-    "Lispro is given only when the glucose is above 300 mg/dL"
+    "Glargine covers meals and lispro provides background insulin",
+    "Lispro is given only when the glucose is above 300 mg/dL",
+    "Lispro acts quickly to cover the meal and glargine gives a steady background level"
    ],
    "explanation_correct": "Lispro is a rapid-acting analogue given with meals to blunt postprandial rise; glargine is long acting and provides basal coverage over the day.",
    "explanations_wrong": {
-    "0": "The roles are the reverse: lispro covers meals and glargine provides the background insulin.",
-    "2": "Rapid-acting insulin is dosed for carbohydrate intake, not only for very high glucose.",
-    "3": "Lispro and glargine act at very different speeds, so they are not interchangeable despite both being insulin."
+    "0": "Rapid-acting insulin is dosed for carbohydrate intake, not only for very high glucose.",
+    "1": "The roles are the reverse: lispro covers meals and glargine provides the background insulin.",
+    "2": "Lispro and glargine act at very different speeds, so they are not interchangeable despite both being insulin."
    },
    "key_point": "Rapid-acting with meals, long-acting for basal needs.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0024"
   },
@@ -757,21 +757,21 @@
    "item_type": "mcq",
    "stem": "A patient taking warfarin has an INR of 6.5 and no bleeding. Which prescribed treatment should the nurse anticipate?",
    "options": [
-    "Giving protamine sulfate",
     "Withholding warfarin and giving oral vitamin K",
-    "Giving a dose of aspirin",
-    "Increasing the warfarin dose to stabilise the INR"
+    "Increasing the warfarin dose to stabilise the INR",
+    "Giving protamine sulfate",
+    "Giving a dose of aspirin"
    ],
    "explanation_correct": "An INR of 6.5 without bleeding is managed by holding warfarin and giving vitamin K, with closer monitoring; protamine reverses heparin, not warfarin.",
    "explanations_wrong": {
-    "0": "Protamine sulfate reverses heparin, not warfarin, so it would do nothing for this raised INR.",
-    "2": "Aspirin adds bleeding risk rather than reversing anticoagulation.",
-    "3": "Increasing the warfarin with an INR of 6.5 raises the INR further and increases the bleeding risk."
+    "1": "Increasing the warfarin with an INR of 6.5 raises the INR further and increases the bleeding risk.",
+    "2": "Protamine sulfate reverses heparin, not warfarin, so it would do nothing for this raised INR.",
+    "3": "Aspirin adds bleeding risk rather than reversing anticoagulation."
    },
    "key_point": "High INR on warfarin: hold and give vitamin K; protamine is for heparin.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0025"
   },
@@ -783,16 +783,16 @@
    "item_type": "mcq",
    "stem": "A nurse sustains a needlestick with a hollow-bore needle that was used on a patient with unknown viral status. What should the nurse do first?",
    "options": [
-    "Squeeze the site firmly until blood flows freely",
+    "Wait for the patient's test results before reporting",
     "Wash the site with soap and water and report the exposure immediately",
-    "Apply a tight dressing and finish the medication round",
-    "Wait for the patient's test results before reporting"
+    "Squeeze the site firmly until blood flows freely",
+    "Apply a tight dressing and finish the medication round"
    ],
    "explanation_correct": "Immediate washing and prompt reporting start the post-exposure pathway so source testing and prophylaxis, when indicated, can begin within the recommended window.",
    "explanations_wrong": {
-    "0": "Squeezing or milking the wound is not recommended and can damage tissue.",
-    "2": "Finishing the round first delays the time-sensitive exposure process.",
-    "3": "Waiting for results delays assessment and possible prophylaxis."
+    "0": "Waiting for results delays assessment and possible prophylaxis.",
+    "2": "Squeezing or milking the wound is not recommended and can damage tissue.",
+    "3": "Finishing the round first delays the time-sensitive exposure process."
    },
    "key_point": "Needlestick: wash, report at once, then source testing and prophylaxis.",
    "correct_index": 1,
@@ -809,21 +809,21 @@
    "item_type": "mcq",
    "stem": "While preparing a sterile field, a nurse notices that the cuff of her gown has touched the sterile drape. What should she do?",
    "options": [
+    "Consider the field contaminated and set up a new one",
     "Wipe the area with an alcohol swab and continue",
     "Continue because only the edge of the drape was touched",
-    "Move the sterile items to the other side of the drape",
-    "Consider the field contaminated and set up a new one"
+    "Move the sterile items to the other side of the drape"
    ],
    "explanation_correct": "Any contact between a non-sterile object and the sterile field breaks sterility, and the field must be replaced rather than patched.",
    "explanations_wrong": {
-    "0": "Wiping the area with alcohol cannot re-sterilise a contaminated drape, and the field is no longer sterile.",
-    "1": "Touching the edge with a non-sterile cuff contaminates the field, so the drape must be replaced.",
-    "2": "Moving the items to the other side does not restore sterility, because the whole field is contaminated."
+    "1": "Wiping the area with alcohol cannot re-sterilise a contaminated drape, and the field is no longer sterile.",
+    "2": "Touching the edge with a non-sterile cuff contaminates the field, so the drape must be replaced.",
+    "3": "Moving the items to the other side does not restore sterility, because the whole field is contaminated."
    },
    "key_point": "Sterile field touched by anything non-sterile is contaminated: start again.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0027"
   },
@@ -835,21 +835,21 @@
    "item_type": "mcq",
    "stem": "A nurse is about to give intravenous chemotherapy. Which protection is required?",
    "options": [
-    "Two pairs of chemotherapy gloves with an impermeable gown",
-    "One pair of examination gloves and a paper mask",
     "Standard gloves only, because the drug is in a closed system",
-    "A cloth gown and no eye protection"
+    "One pair of examination gloves and a paper mask",
+    "A cloth gown and no eye protection",
+    "Two pairs of chemotherapy gloves with an impermeable gown"
    ],
    "explanation_correct": "Cytotoxic drugs require tested chemotherapy gloves worn double, an impermeable gown and eye protection, because exposure occurs through spills, splashes and contaminated connections.",
    "explanations_wrong": {
+    "0": "Closed systems reduce but do not remove the need for protective equipment.",
     "1": "One pair of examination gloves and a paper mask are not tested against cytotoxic drugs and leave the nurse exposed.",
-    "2": "Closed systems reduce but do not remove the need for protective equipment.",
-    "3": "A cloth gown absorbs the cytotoxic drug and holds it against the skin, so it is not protective."
+    "2": "A cloth gown absorbs the cytotoxic drug and holds it against the skin, so it is not protective."
    },
    "key_point": "Cytotoxics: double chemotherapy gloves, impermeable gown, eye protection.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0028"
   },
@@ -861,21 +861,21 @@
    "item_type": "mcq",
    "stem": "A patient with a very low neutrophil count is admitted. Which instruction should the nurse give the family?",
    "options": [
-    "Bring home-cooked food from the family kitchen",
-    "Avoid hand hygiene to prevent skin drying",
     "Keep the room door open for air circulation",
-    "Bring no fresh flowers or plants into the room"
+    "Bring home-cooked food from the family kitchen",
+    "Bring no fresh flowers or plants into the room",
+    "Avoid hand hygiene to prevent skin drying"
    ],
    "explanation_correct": "Plants and flowers carry moulds and bacteria, and soil carries organisms that can infect a neutropenic patient. Visitors also need clean hands and should avoid crowds and illness.",
    "explanations_wrong": {
-    "0": "Home-cooked food carries a higher risk of food-borne organisms.",
-    "1": "Hand hygiene is the most important protection and is never avoided.",
-    "2": "An open door increases exposure to airborne organisms from the corridor."
+    "0": "An open door increases exposure to airborne organisms from the corridor.",
+    "1": "Home-cooked food carries a higher risk of food-borne organisms.",
+    "3": "Hand hygiene is the most important protection and is never avoided."
    },
    "key_point": "Neutropenic patient: no plants or flowers, clean hands, avoid crowds.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0029"
   },
@@ -887,21 +887,21 @@
    "item_type": "mcq",
    "stem": "A nurse is asked to obtain a wound culture from an open surgical wound. Which action produces the most useful specimen?",
    "options": [
-    "Swab the dried exudate at the wound edges",
-    "Irrigate the wound with saline and sample tissue from the wound bed",
     "Collect the specimen after the dressing has been off for an hour",
-    "Swab the wound after the prescribed antibiotic is given"
+    "Swab the wound after the prescribed antibiotic is given",
+    "Irrigate the wound with saline and sample tissue from the wound bed",
+    "Swab the dried exudate at the wound edges"
    ],
    "explanation_correct": "Cleansing removes surface colonisers, and tissue from the wound bed reflects the organisms causing infection rather than contaminants.",
    "explanations_wrong": {
-    "0": "Dry exudate at the edges grows colonising organisms, not the pathogen.",
-    "2": "Leaving the wound open before collecting allows contamination and makes the culture unreliable.",
-    "3": "Antibiotics reduce the yield and can make the culture falsely negative."
+    "0": "Leaving the wound open before collecting allows contamination and makes the culture unreliable.",
+    "1": "Antibiotics reduce the yield and can make the culture falsely negative.",
+    "3": "Dry exudate at the edges grows colonising organisms, not the pathogen."
    },
    "key_point": "Culture the cleaned wound bed, before antibiotics.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0030"
   },
@@ -913,15 +913,15 @@
    "item_type": "mcq",
    "stem": "A patient is scheduled for surgery in two hours. Which finding should the nurse report to the surgeon before the patient goes to theatre?",
    "options": [
-    "Blood pressure of 128/78 mmHg",
-    "Potassium of 6.1 mEq/L",
     "Temperature of 36.9 C",
+    "Potassium of 6.1 mEq/L",
+    "Blood pressure of 128/78 mmHg",
     "Haemoglobin of 12.4 g/dL"
    ],
    "explanation_correct": "A potassium of 6.1 mEq/L creates a serious dysrhythmia risk with anaesthesia and surgery and must be reported before the procedure.",
    "explanations_wrong": {
-    "0": "A blood pressure of 128/78 mmHg is acceptable before surgery and is not a finding to report.",
-    "2": "A temperature of 36.9 C is normal and is not a finding that needs reporting before surgery.",
+    "0": "A temperature of 36.9 C is normal and is not a finding that needs reporting before surgery.",
+    "2": "A blood pressure of 128/78 mmHg is acceptable before surgery and is not a finding to report.",
     "3": "A haemoglobin of 12.4 g/dL is within normal limits and does not need reporting before surgery."
    },
    "key_point": "Hyperkalaemia before surgery is a stop-and-report finding.",
@@ -939,21 +939,21 @@
    "item_type": "mcq",
    "stem": "Four hours after surgery, a patient has a blood pressure of 92/58 mmHg, heart rate of 118/min and 20 mL of urine in the last two hours. What should the nurse do?",
    "options": [
-    "Encourage oral fluids and ambulation",
     "Document the output and continue routine observations",
-    "Give the next scheduled opioid and reassess in an hour",
-    "Assess the surgical site and notify the provider of suspected hypovolaemia"
+    "Encourage oral fluids and ambulation",
+    "Assess the surgical site and notify the provider of suspected hypovolaemia",
+    "Give the next scheduled opioid and reassess in an hour"
    ],
    "explanation_correct": "Tachycardia, hypotension and oliguria after surgery suggest hypovolaemia, often from bleeding or third spacing. The nurse checks the wound and drains and reports promptly.",
    "explanations_wrong": {
-    "0": "Oral fluids cannot correct hypovolaemia quickly in a postoperative patient.",
-    "1": "Documenting the low output and continuing routine observations misses evolving shock after surgery.",
-    "2": "An opioid can worsen the hypotension and mask the deterioration in a patient passing only 20 mL of urine."
+    "0": "Documenting the low output and continuing routine observations misses evolving shock after surgery.",
+    "1": "Oral fluids cannot correct hypovolaemia quickly in a postoperative patient.",
+    "3": "An opioid can worsen the hypotension and mask the deterioration in a patient passing only 20 mL of urine."
    },
    "key_point": "Post-op tachycardia, low pressure and low urine output mean look for bleeding.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0032"
   },
@@ -965,21 +965,21 @@
    "item_type": "mcq",
    "stem": "A patient starting a new antihypertensive reports dizziness when standing. Which action best prevents a fall?",
    "options": [
-    "Restrict fluids so the blood pressure does not drop",
     "Keep the bed at its highest position for easier transfers",
     "Have the patient dangle the legs and rise slowly with help",
-    "Encourage the patient to walk unaided to build confidence"
+    "Encourage the patient to walk unaided to build confidence",
+    "Restrict fluids so the blood pressure does not drop"
    ],
    "explanation_correct": "Dangling and rising slowly allows the circulation to adjust and prevents orthostatic dizziness, with assistance available during the transfer.",
    "explanations_wrong": {
-    "0": "Restricting fluids worsens the orthostatic hypotension causing his dizziness and increases the fall risk.",
-    "1": "Keeping the bed at its highest position increases the injury from any fall in a patient who is dizzy on standing.",
-    "3": "Encouraging unaided walking while he is dizzy invites a fall rather than building his confidence."
+    "0": "Keeping the bed at its highest position increases the injury from any fall in a patient who is dizzy on standing.",
+    "2": "Encouraging unaided walking while he is dizzy invites a fall rather than building his confidence.",
+    "3": "Restricting fluids worsens the orthostatic hypotension causing his dizziness and increases the fall risk."
    },
    "key_point": "Dangle, rise slowly, assist: orthostatic dizziness prevention.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0033"
   },
@@ -991,21 +991,21 @@
    "item_type": "mcq",
    "stem": "A patient is on bed rest after a total knee replacement. Which measure best prevents venous thromboembolism?",
    "options": [
-    "Massage the calves firmly every shift",
     "Restrict fluids to reduce swelling",
-    "Apply sequential compression devices and encourage early mobilisation",
-    "Keep the knees flexed on a pillow at all times"
+    "Keep the knees flexed on a pillow at all times",
+    "Massage the calves firmly every shift",
+    "Apply sequential compression devices and encourage early mobilisation"
    ],
    "explanation_correct": "Mechanical compression plus early movement, along with prescribed anticoagulation, address venous stasis, which is the main cause of clot formation after joint surgery.",
    "explanations_wrong": {
-    "0": "Firm calf massage can dislodge an existing clot and is avoided after joint replacement surgery.",
-    "1": "Restricting fluids increases blood viscosity and the risk of venous thromboembolism after surgery.",
-    "3": "Keeping the knees flexed on a pillow impairs venous return and increases the clot risk."
+    "0": "Restricting fluids increases blood viscosity and the risk of venous thromboembolism after surgery.",
+    "1": "Keeping the knees flexed on a pillow impairs venous return and increases the clot risk.",
+    "2": "Firm calf massage can dislodge an existing clot and is avoided after joint replacement surgery."
    },
    "key_point": "Prevent clots with compression, movement and prescribed anticoagulation.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0034"
   },
@@ -1043,16 +1043,16 @@
    "item_type": "mcq",
    "stem": "Two nurses are discussing a patient's diagnosis in a lift full of visitors. What should the nurse do?",
    "options": [
+    "Lower the voice and continue the conversation",
     "Use the patient's room number instead of his name",
     "Continue because both nurses are involved in his care",
-    "Lower the voice and continue the conversation",
     "Stop the discussion and continue it in a private area"
    ],
    "explanation_correct": "Patient information is shared only with those who need it, in a place where it cannot be overheard. A lift is a public space.",
    "explanations_wrong": {
-    "0": "A room number still identifies the patient to those who know the unit.",
-    "1": "Being involved in his care does not permit discussing his diagnosis in a public lift.",
-    "2": "Lowering the voice does not make a lift full of visitors a private place to discuss a diagnosis."
+    "0": "Lowering the voice does not make a lift full of visitors a private place to discuss a diagnosis.",
+    "1": "A room number still identifies the patient to those who know the unit.",
+    "2": "Being involved in his care does not permit discussing his diagnosis in a public lift."
    },
    "key_point": "Discuss patients only where no one else can hear.",
    "correct_index": 3,
@@ -1069,21 +1069,21 @@
    "item_type": "mcq",
    "stem": "A nurse is handing over care at the end of a shift. Which approach best supports patient safety?",
    "options": [
-    "Use a structured handover covering the situation, background, assessment and recommendation",
+    "Hand over only the patients who had changes during the shift",
     "Send the handover in a message after the shift ends",
     "Give a brief summary of the tasks that remain undone",
-    "Hand over only the patients who had changes during the shift"
+    "Use a structured handover covering the situation, background, assessment and recommendation"
    ],
    "explanation_correct": "A structured handover with current status, background, assessment and clear recommendations reduces omissions and near misses at shift change.",
    "explanations_wrong": {
+    "0": "Every patient must be handed over, not only those who changed.",
     "1": "A message after the shift leaves the next nurse without context at the bedside.",
-    "2": "A task list alone omits the clinical picture and the risks, so it does not support a safe handover.",
-    "3": "Every patient must be handed over, not only those who changed."
+    "2": "A task list alone omits the clinical picture and the risks, so it does not support a safe handover."
    },
    "key_point": "Structured handover with recommendations prevents omissions.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0037"
   },
@@ -1095,21 +1095,21 @@
    "item_type": "mcq",
    "stem": "A charge nurse is assigning four patients to a licensed practical nurse. Which assignment is most appropriate?",
    "options": [
-    "A patient being admitted with an unclear diagnosis",
-    "A patient with new chest pain and an unstable rhythm",
     "A patient requiring a blood transfusion for the first time",
-    "A stable patient receiving oral antibiotics for pneumonia"
+    "A patient being admitted with an unclear diagnosis",
+    "A stable patient receiving oral antibiotics for pneumonia",
+    "A patient with new chest pain and an unstable rhythm"
    ],
    "explanation_correct": "A stable patient with a predictable course and oral therapy fits practical nurse scope. Unstable, undiagnosed and first-time high-risk procedures need a registered nurse.",
    "explanations_wrong": {
-    "0": "An unclear diagnosis needs the initial assessment and care planning of a registered nurse.",
-    "1": "New chest pain needs registered nurse assessment and monitoring.",
-    "2": "A first transfusion needs close registered nurse monitoring for a reaction."
+    "0": "A first transfusion needs close registered nurse monitoring for a reaction.",
+    "1": "An unclear diagnosis needs the initial assessment and care planning of a registered nurse.",
+    "3": "New chest pain needs registered nurse assessment and monitoring."
    },
    "key_point": "Assign stable predictable patients to the practical nurse.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0038"
   },
@@ -1121,21 +1121,21 @@
    "item_type": "mcq",
    "stem": "During a shortage, one ventilator is available and two patients need it. Which approach should guide the team's decision?",
    "options": [
-    "Apply the facility's written allocation criteria consistently to both patients",
-    "Give it to the patient who arrived first in every case",
     "Let each family decide between the two patients",
-    "Give it to the patient with the longest life expectancy"
+    "Give it to the patient with the longest life expectancy",
+    "Give it to the patient who arrived first in every case",
+    "Apply the facility's written allocation criteria consistently to both patients"
    ],
    "explanation_correct": "Scarce resource decisions follow an established, transparent policy applied equally, so decisions are consistent and not made on arbitrary grounds.",
    "explanations_wrong": {
-    "1": "Arrival order alone is not a clinical criterion and may be unjust.",
-    "2": "Letting each family decide between the two patients is not a fair or ethical way to allocate one ventilator.",
-    "3": "Life expectancy is only one factor and must come from the written criteria."
+    "0": "Letting each family decide between the two patients is not a fair or ethical way to allocate one ventilator.",
+    "1": "Life expectancy is only one factor and must come from the written criteria.",
+    "2": "Arrival order alone is not a clinical criterion and may be unjust."
    },
    "key_point": "Scarce resources: apply the written criteria consistently.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0039"
   },
@@ -1174,20 +1174,20 @@
    "stem": "During a vancomycin infusion, a patient develops flushing of the face and neck, itching and a mild drop in blood pressure. What should the nurse do first?",
    "options": [
     "Give an antihistamine and continue at the same rate",
-    "Increase the rate to finish the dose sooner",
     "Document the reaction and continue the infusion",
-    "Stop the infusion and notify the provider"
+    "Stop the infusion and notify the provider",
+    "Increase the rate to finish the dose sooner"
    ],
    "explanation_correct": "Flushing and itching during a rapid vancomycin infusion is an infusion-related reaction. The infusion is stopped, the provider informed, and the drug is usually restarted over a longer period.",
    "explanations_wrong": {
     "0": "An antihistamine alone does not address the infusion rate causing the flushing and itching during vancomycin.",
-    "1": "Speeding up the infusion delivers the vancomycin faster and makes the flushing reaction worse.",
-    "2": "Documenting the reaction and continuing the infusion at the same rate repeats the exposure."
+    "1": "Documenting the reaction and continuing the infusion at the same rate repeats the exposure.",
+    "3": "Speeding up the infusion delivers the vancomycin faster and makes the flushing reaction worse."
    },
    "key_point": "Vancomycin flushing: stop, report, then infuse more slowly.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0041"
   },
@@ -1199,17 +1199,17 @@
    "item_type": "mcq",
    "stem": "A patient is receiving a continuous heparin infusion. Which monitoring should the nurse expect?",
    "options": [
-    "Activated partial thromboplastin time and platelet count",
     "International normalised ratio and haematocrit",
-    "Blood glucose and potassium",
-    "Serum creatinine and urine specific gravity"
+    "Serum creatinine and urine specific gravity",
+    "Activated partial thromboplastin time and platelet count",
+    "Blood glucose and potassium"
    ],
    "explanation_correct": "Unfractionated heparin is titrated to the activated partial thromboplastin time, and platelets are watched for heparin-induced thrombocytopenia.",
    "explanations_wrong": {},
    "key_point": "Heparin: aPTT and platelets.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0042"
   },
@@ -1222,15 +1222,15 @@
    "stem": "A patient receiving intravenous morphine has a respiratory rate of 7/min and is difficult to rouse. What should the nurse do first?",
    "options": [
     "Stimulate the patient, support the airway and prepare naloxone",
-    "Encourage the patient to drink coffee",
+    "Give the next scheduled dose of morphine",
     "Document the sedation score and reassess in thirty minutes",
-    "Give the next scheduled dose of morphine"
+    "Encourage the patient to drink coffee"
    ],
    "explanation_correct": "Opioid-induced respiratory depression is an emergency: airway support and naloxone reverse it, with monitoring for re-sedation afterwards.",
    "explanations_wrong": {
-    "1": "Caffeine has no effect on opioid-induced respiratory depression.",
+    "1": "Giving the next morphine dose deepens the respiratory depression at a rate of 7/min.",
     "2": "Documenting the sedation score and reassessing in thirty minutes allows respiratory arrest to develop.",
-    "3": "Giving the next morphine dose deepens the respiratory depression at a rate of 7/min."
+    "3": "Caffeine has no effect on opioid-induced respiratory depression."
    },
    "key_point": "Opioid respiratory depression: airway, stimulate, naloxone.",
    "correct_index": 0,
@@ -1247,21 +1247,21 @@
    "item_type": "mcq",
    "stem": "A nurse is providing mouth care to an unconscious patient. Which action is correct?",
    "options": [
-    "Turn the head to the side, use small amounts of fluid and have suction ready",
+    "Use a firm toothbrush to scrub the tongue and gums",
     "Place the patient flat on the back with the mouth open",
-    "Use a large volume of water to rinse the mouth thoroughly",
-    "Use a firm toothbrush to scrub the tongue and gums"
+    "Turn the head to the side, use small amounts of fluid and have suction ready",
+    "Use a large volume of water to rinse the mouth thoroughly"
    ],
    "explanation_correct": "An unconscious patient cannot protect the airway, so the head is turned, fluid is limited and suction is available to prevent aspiration.",
    "explanations_wrong": {
+    "0": "A firm brush scrubs fragile oral mucosa and can cause bleeding in an unconscious patient.",
     "1": "A flat position increases aspiration risk in an unconscious patient during mouth care.",
-    "2": "Large volumes of water can be aspirated by an unconscious patient who cannot protect the airway.",
-    "3": "A firm brush scrubs fragile oral mucosa and can cause bleeding in an unconscious patient."
+    "3": "Large volumes of water can be aspirated by an unconscious patient who cannot protect the airway."
    },
    "key_point": "Unconscious mouth care: side-lying head, minimal fluid, suction ready.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0044"
   },
@@ -1273,21 +1273,21 @@
    "item_type": "mcq",
    "stem": "A patient with advanced dementia who cannot report pain grimaces, guards the abdomen and cries out during repositioning. What should the nurse do?",
    "options": [
-    "Assume the behaviour is part of the dementia",
-    "Wait for the patient to ask for pain relief",
     "Use a behavioural pain scale and give the prescribed analgesic",
+    "Wait for the patient to ask for pain relief",
+    "Assume the behaviour is part of the dementia",
     "Give a sedative instead of an analgesic"
    ],
    "explanation_correct": "Behaviour such as grimacing, guarding and vocalising is valid pain expression in a patient who cannot self-report; a behavioural tool guides treatment.",
    "explanations_wrong": {
-    "0": "Assuming the behaviour is part of the dementia leaves a treatable source of pain unaddressed.",
     "1": "Waiting for a verbal request leaves untreated the pain causing the grimacing and crying out on repositioning.",
+    "2": "Assuming the behaviour is part of the dementia leaves a treatable source of pain unaddressed.",
     "3": "A sedative does not treat pain and may mask the deterioration behind the grimacing and guarding."
    },
    "key_point": "Non-verbal pain: use a behavioural scale and treat.",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0045"
   },
@@ -1299,16 +1299,16 @@
    "item_type": "mcq",
    "stem": "A woman whose husband died two days ago sits silently and does not want to talk. What should the nurse do?",
    "options": [
-    "Tell her that crying will help her feel better",
+    "Suggest she take a sedative to cope with the loss",
     "Sit with her quietly and let her set the pace of the conversation",
     "Encourage her to talk about her feelings in detail",
-    "Suggest she take a sedative to cope with the loss"
+    "Tell her that crying will help her feel better"
    ],
    "explanation_correct": "Grief has no fixed timetable. Quiet presence and following the person's lead respect her way of coping without pressure.",
    "explanations_wrong": {
-    "0": "Telling someone how to grieve is prescriptive and unhelpful.",
+    "0": "Offering a sedative for grief two days after her husband died treats a normal response as an illness.",
     "2": "Pushing a newly bereaved woman to describe her feelings in detail can feel intrusive and shuts the conversation down.",
-    "3": "Offering a sedative for grief two days after her husband died treats a normal response as an illness."
+    "3": "Telling someone how to grieve is prescriptive and unhelpful."
    },
    "key_point": "Grief: be present, follow the person's lead.",
    "correct_index": 1,
@@ -1327,14 +1327,14 @@
    "options": [
     "Provide high-calorie finger foods and reduce environmental stimulation",
     "Restrict fluids until the behaviour settles",
-    "Seat the patient in the busy day room to encourage interaction",
-    "Engage in long discussions to redirect the energy"
+    "Engage in long discussions to redirect the energy",
+    "Seat the patient in the busy day room to encourage interaction"
    ],
    "explanation_correct": "In mania the priority is safety and nutrition: portable food the patient can eat while moving, a calm environment and brief, firm communication.",
    "explanations_wrong": {
     "1": "Restricting fluids in an agitated patient who has not eaten risks dehydration without settling the behaviour.",
-    "2": "A busy day room adds stimulation, which increases agitation and escalation in mania.",
-    "3": "Long discussions escalate rather than settle the behaviour of a patient with mania."
+    "2": "Long discussions escalate rather than settle the behaviour of a patient with mania.",
+    "3": "A busy day room adds stimulation, which increases agitation and escalation in mania."
    },
    "key_point": "Mania: finger foods, low stimulation, brief communication.",
    "correct_index": 0,
@@ -1351,21 +1351,21 @@
    "item_type": "mcq",
    "stem": "A 65-year-old woman asks how to reduce her risk of osteoporosis. Which advice should the nurse give?",
    "options": [
-    "Weight-bearing exercise with adequate calcium and vitamin D",
-    "Calcium supplements alone without exercise",
     "Bed rest to protect the bones from stress",
-    "A diet high in protein and low in dairy products"
+    "Calcium supplements alone without exercise",
+    "A diet high in protein and low in dairy products",
+    "Weight-bearing exercise with adequate calcium and vitamin D"
    ],
    "explanation_correct": "Bone density is maintained by regular weight-bearing activity plus adequate calcium and vitamin D, with screening and medication when indicated.",
    "explanations_wrong": {
+    "0": "Bed rest accelerates bone loss and increases fracture risk instead of protecting the bones.",
     "1": "Supplements without activity do not preserve bone mass as effectively.",
-    "2": "Bed rest accelerates bone loss and increases fracture risk instead of protecting the bones.",
-    "3": "A diet low in dairy removes a major calcium source and does not reduce osteoporosis risk."
+    "2": "A diet low in dairy removes a major calcium source and does not reduce osteoporosis risk."
    },
    "key_point": "Bone health: weight-bearing exercise plus calcium and vitamin D.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0048"
   },
@@ -1377,21 +1377,21 @@
    "item_type": "mcq",
    "stem": "A patient has a chest tube connected to a water-seal drainage system. Which finding should the nurse report immediately?",
    "options": [
-    "Drainage of 50 mL in the first hour",
     "Tidaling of the fluid with breathing",
-    "Continuous bubbling in the water-seal chamber",
-    "A dry suction control chamber"
+    "A dry suction control chamber",
+    "Drainage of 50 mL in the first hour",
+    "Continuous bubbling in the water-seal chamber"
    ],
    "explanation_correct": "Continuous bubbling in the water seal indicates an air leak in the system, which can mean a pneumothorax that is not resolving. Tidaling is normal.",
    "explanations_wrong": {
-    "0": "Moderate drainage in the first hour after insertion is expected.",
-    "1": "Tidaling with respiration shows the system is patent and working.",
-    "3": "The suction control chamber is set to the ordered level and is not a sign of a leak."
+    "0": "Tidaling with respiration shows the system is patent and working.",
+    "1": "The suction control chamber is set to the ordered level and is not a sign of a leak.",
+    "2": "Moderate drainage in the first hour after insertion is expected."
    },
    "key_point": "Bubbling in the water seal means an air leak: report it.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0049"
   },
@@ -1403,21 +1403,21 @@
    "item_type": "mcq",
    "stem": "A patient is receiving continuous enteral feeding through a nasogastric tube. Which action best reduces the risk of aspiration?",
    "options": [
+    "Keep the head of the bed elevated during the feeding and for at least 30 minutes afterwards",
     "Position the patient flat so the feed drains by gravity",
-    "Give the feed rapidly to shorten the time the patient is at risk",
     "Check the tube position only at the end of the shift",
-    "Keep the head of the bed elevated during the feeding and for at least 30 minutes afterwards"
+    "Give the feed rapidly to shorten the time the patient is at risk"
    ],
    "explanation_correct": "An upright position keeps the stomach above the airway and lets gravity assist emptying, which is the single most effective measure against aspiration during tube feeding.",
    "explanations_wrong": {
-    "0": "A flat position allows the feed to reflux into the pharynx and airway during enteral feeding.",
-    "1": "Giving the feed rapidly increases gastric distension and reflux and raises the aspiration risk.",
-    "2": "Tube position is verified before use and at the intervals policy requires, not once a shift."
+    "1": "A flat position allows the feed to reflux into the pharynx and airway during enteral feeding.",
+    "2": "Tube position is verified before use and at the intervals policy requires, not once a shift.",
+    "3": "Giving the feed rapidly increases gastric distension and reflux and raises the aspiration risk."
    },
    "key_point": "Tube feeding: head up during and after the feed.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0050"
   }

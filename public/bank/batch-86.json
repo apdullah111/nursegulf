@@ -41,20 +41,20 @@
    "item_type": "mcq",
    "stem": "A client taking metformin is scheduled for a scan with intravenous contrast. What should the nurse expect?",
    "options": [
-    "The metformin will be held around the scan as the prescriber directs and the kidney function checked",
-    "The metformin will be continued without any change",
+    "The scan cannot be done while the client takes metformin",
     "The dose will be doubled to protect the kidneys",
-    "The scan cannot be done while the client takes metformin"
+    "The metformin will be held around the scan as the prescriber directs and the kidney function checked",
+    "The metformin will be continued without any change"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Contrast can affect kidney function, and metformin is held around the procedure as directed so the risk of a rare but serious reaction is avoided.",
    "explanations_wrong": {
-    "1": "Continuing metformin without review is not the recommended approach.",
-    "2": "Doubling the dose has no protective effect.",
-    "3": "The scan can go ahead with the medicine managed around it."
+    "0": "The scan can go ahead with the medicine managed around it.",
+    "1": "Doubling the dose has no protective effect.",
+    "3": "Continuing metformin without review is not the recommended approach."
    },
    "key_point": "Metformin with contrast: hold as directed, check kidney function.",
    "id": "nclex-1295"
@@ -68,9 +68,9 @@
    "stem": "A client taking phenytoin reports unsteadiness and blurred vision. What should the nurse do?",
    "options": [
     "Report the symptoms and arrange a level check, since they suggest too much of the drug",
+    "Stop the drug permanently without telling anyone",
     "Reassure the client that these effects are expected",
-    "Increase the dose to control the symptoms",
-    "Stop the drug permanently without telling anyone"
+    "Increase the dose to control the symptoms"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -78,9 +78,9 @@
    ],
    "explanation_correct": "Unsteadiness and blurred vision are features of a raised phenytoin level, so a level is checked and the prescriber informed.",
    "explanations_wrong": {
-    "1": "These effects suggest toxicity and are not simply expected.",
-    "2": "Increasing the dose would make the toxicity worse.",
-    "3": "The drug is not stopped abruptly or changed without the prescriber."
+    "1": "The drug is not stopped abruptly or changed without the prescriber.",
+    "2": "These effects suggest toxicity and are not simply expected.",
+    "3": "Increasing the dose would make the toxicity worse."
    },
    "key_point": "Phenytoin: unsteadiness and blurred vision mean check the level.",
    "id": "nclex-1296"
@@ -93,20 +93,20 @@
    "item_type": "mcq",
    "stem": "A client is receiving an intravenous aminoglycoside. Which assessment does the nurse prioritise?",
    "options": [
-    "Asking about ringing in the ears and changes in hearing or balance",
-    "Counting the client's platelets each shift",
     "Checking the colour of the urine each void",
-    "Measuring the abdominal girth daily"
+    "Measuring the abdominal girth daily",
+    "Counting the client's platelets each shift",
+    "Asking about ringing in the ears and changes in hearing or balance"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Aminoglycosides can damage hearing and balance, so those symptoms are asked about and reported promptly.",
    "explanations_wrong": {
-    "1": "Platelets are not the specific concern for this drug class.",
-    "2": "Urine colour is not the monitoring that matters most here.",
-    "3": "Abdominal girth is unrelated to this treatment."
+    "0": "Urine colour is not the monitoring that matters most here.",
+    "1": "Abdominal girth is unrelated to this treatment.",
+    "2": "Platelets are not the specific concern for this drug class."
    },
    "key_point": "Aminoglycoside: ask about hearing, ringing and balance.",
    "id": "nclex-1297"
@@ -119,20 +119,20 @@
    "item_type": "mcq",
    "stem": "Which statement shows a client on an anticoagulant understands the safety advice?",
    "options": [
-    "I will use a soft toothbrush and tell my dentist before any treatment",
+    "I can use a razor blade to shave",
     "I can take aspirin for a headache whenever I need one",
     "I should stop the medicine if I get a bruise",
-    "I can use a razor blade to shave"
+    "I will use a soft toothbrush and tell my dentist before any treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Soft brushing and telling other clinicians about the anticoagulant are the habits that reduce bleeding risk.",
    "explanations_wrong": {
+    "0": "A razor blade invites bleeding and infection.",
     "1": "Aspirin adds bleeding risk and needs discussion first.",
-    "2": "Bruising is expected and is not a reason to stop.",
-    "3": "A razor blade invites bleeding and infection."
+    "2": "Bruising is expected and is not a reason to stop."
    },
    "key_point": "Anticoagulant: soft brush, tell clinicians, avoid extra bleeding risk.",
    "id": "nclex-1298"
@@ -146,9 +146,9 @@
    "stem": "Which action is correct when giving intravenous potassium?",
    "options": [
     "Give it diluted at the rate the prescription and policy allow, using a pump",
-    "Give it undiluted as a bolus to correct the level quickly",
+    "Give it only if the urine output is low",
     "Push it rapidly through a peripheral line",
-    "Give it only if the urine output is low"
+    "Give it undiluted as a bolus to correct the level quickly"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -156,9 +156,9 @@
    ],
    "explanation_correct": "Diluted potassium at a controlled rate through a pump is safe; a bolus of concentrated potassium can be fatal.",
    "explanations_wrong": {
-    "1": "Undiluted potassium as a bolus can cause a fatal arrhythmia.",
+    "1": "Adequate urine output is checked before giving potassium, not the reverse.",
     "2": "Rapid administration is dangerous whatever the line.",
-    "3": "Adequate urine output is checked before giving potassium, not the reverse."
+    "3": "Undiluted potassium as a bolus can cause a fatal arrhythmia."
    },
    "key_point": "IV potassium: dilute it, control the rate, use a pump.",
    "id": "nclex-1299"
@@ -171,20 +171,20 @@
    "item_type": "mcq",
    "stem": "A client in diabetic ketoacidosis has a glucose of 480 mg/dL and deep sighing breathing. Which order does the nurse question?",
    "options": [
-    "A large dose of subcutaneous insulin to be given before any fluid",
-    "Intravenous fluid replacement as prescribed",
     "A fixed rate insulin infusion with hourly glucose checks",
-    "Potassium monitoring with replacement as prescribed"
+    "Intravenous fluid replacement as prescribed",
+    "Potassium monitoring with replacement as prescribed",
+    "A large dose of subcutaneous insulin to be given before any fluid"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Fluid replacement comes first in ketoacidosis, and insulin is given as an infusion with monitoring, so a large subcutaneous dose before fluids is not the right approach.",
    "explanations_wrong": {
+    "0": "A fixed rate infusion with hourly checks is the standard approach.",
     "1": "Fluids are the first treatment in ketoacidosis.",
-    "2": "A fixed rate infusion with hourly checks is the standard approach.",
-    "3": "Potassium is monitored and replaced because insulin lowers it."
+    "2": "Potassium is monitored and replaced because insulin lowers it."
    },
    "key_point": "Ketoacidosis: fluids first, insulin by infusion, watch potassium.",
    "id": "nclex-1300"
@@ -197,19 +197,19 @@
    "item_type": "mcq",
    "stem": "A client with a new stroke has a weak swallow and is drowsy. How should the nurse position him?",
    "options": [
-    "On his side with the head slightly raised and suction available",
     "Flat on his back with the head low",
     "Sitting fully upright without support",
+    "On his side with the head slightly raised and suction available",
     "Face down with the head turned to one side"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A side lying position with the head slightly up protects the airway in a client who cannot swallow safely, with suction ready.",
    "explanations_wrong": {
-    "1": "A flat head-low position raises the risk of aspiration.",
-    "2": "Unsupported sitting is unstable in a drowsy client.",
+    "0": "A flat head-low position raises the risk of aspiration.",
+    "1": "Unsupported sitting is unstable in a drowsy client.",
     "3": "Face down obstructs the airway."
    },
    "key_point": "Weak swallow and drowsy: side lying, head slightly up, suction ready.",
@@ -223,19 +223,19 @@
    "item_type": "mcq",
    "stem": "Which finding in a client with pneumonia suggests early sepsis?",
    "options": [
-    "A rising respiratory rate with new confusion and a falling blood pressure",
-    "A cough productive of green sputum",
     "A temperature of 38.2 C with a normal pulse",
+    "A cough productive of green sputum",
+    "A rising respiratory rate with new confusion and a falling blood pressure",
     "Crackles at the right base"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A rising respiratory rate with new confusion and a falling pressure shows the body is failing to compensate, which is the picture of developing sepsis.",
    "explanations_wrong": {
+    "0": "A fever with a normal pulse alone does not show sepsis.",
     "1": "Sputum production is expected with pneumonia and is not the sepsis sign.",
-    "2": "A fever with a normal pulse alone does not show sepsis.",
     "3": "Crackles are the pneumonia finding rather than the sepsis finding."
    },
    "key_point": "Pneumonia: rising breathing rate, confusion, falling pressure means sepsis.",
@@ -249,20 +249,20 @@
    "item_type": "mcq",
    "stem": "A client has burns over a large area of the trunk and legs. What is the priority in the first hours?",
    "options": [
-    "Fluid replacement as prescribed with close monitoring of urine output",
     "Applying ice to the burned areas",
     "Giving oral fluids only until reviewed",
-    "Keeping the burns covered with a dry dressing only"
+    "Keeping the burns covered with a dry dressing only",
+    "Fluid replacement as prescribed with close monitoring of urine output"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Large burns cause major fluid shifts, so the prescribed fluid replacement with urine output monitoring is what maintains the circulation.",
    "explanations_wrong": {
-    "1": "Ice on a large burn causes further tissue damage and cooling.",
-    "2": "Oral fluids alone cannot match the losses.",
-    "3": "A dry dressing does not address the fluid loss."
+    "0": "Ice on a large burn causes further tissue damage and cooling.",
+    "1": "Oral fluids alone cannot match the losses.",
+    "2": "A dry dressing does not address the fluid loss."
    },
    "key_point": "Major burns: fluids and urine output come first.",
    "id": "nclex-1303"
@@ -275,20 +275,20 @@
    "item_type": "mcq",
    "stem": "A client with diabetes has a chest infection and a glucose of 320 mg/dL. What should the nurse do?",
    "options": [
-    "Report the glucose, check for ketones as policy requires and monitor more often",
     "Give the usual insulin and check again tomorrow",
+    "Encourage sweet drinks to keep his energy up",
     "Stop the insulin until the infection clears",
-    "Encourage sweet drinks to keep his energy up"
+    "Report the glucose, check for ketones as policy requires and monitor more often"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Infection raises the glucose, so it is reported, ketones are checked where policy requires and monitoring is increased to catch deterioration.",
    "explanations_wrong": {
-    "1": "Checking tomorrow misses a dangerous rise.",
-    "2": "Stopping insulin during infection risks ketoacidosis.",
-    "3": "Sweet drinks raise the glucose further."
+    "0": "Checking tomorrow misses a dangerous rise.",
+    "1": "Sweet drinks raise the glucose further.",
+    "2": "Stopping insulin during infection risks ketoacidosis."
    },
    "key_point": "Infection plus high glucose: report, check ketones, monitor closely.",
    "id": "nclex-1304"
@@ -303,8 +303,8 @@
    "options": [
     "Take it as prescribed in the morning with food and do not stop it suddenly",
     "Take it at bedtime on an empty stomach",
-    "Stop it as soon as the breathlessness improves",
-    "Take an extra dose whenever the breathing feels worse"
+    "Take an extra dose whenever the breathing feels worse",
+    "Stop it as soon as the breathlessness improves"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -313,8 +313,8 @@
    "explanation_correct": "A morning dose with food reduces stomach upset and sleep disturbance, and the course is not stopped abruptly.",
    "explanations_wrong": {
     "1": "A bedtime dose on an empty stomach disturbs sleep and irritates the stomach.",
-    "2": "Stopping suddenly can cause problems, especially after longer courses.",
-    "3": "Extra doses are not taken without advice."
+    "2": "Extra doses are not taken without advice.",
+    "3": "Stopping suddenly can cause problems, especially after longer courses."
    },
    "key_point": "Oral steroids: morning, with food, finish the course.",
    "id": "nclex-1305"
@@ -327,20 +327,20 @@
    "item_type": "mcq",
    "stem": "A client is two hours after surgery. Which finding should the nurse report first?",
    "options": [
-    "A dressing that is soaked with fresh blood and a rising pulse",
-    "Pain at the wound site scored 5 out of 10",
     "A temperature of 37.4 C",
-    "A request for a drink of water"
+    "A dressing that is soaked with fresh blood and a rising pulse",
+    "A request for a drink of water",
+    "Pain at the wound site scored 5 out of 10"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Fresh blood soaking the dressing with a rising pulse suggests active bleeding and is reported at once.",
    "explanations_wrong": {
-    "1": "Pain is treated but is not the sign of bleeding.",
-    "2": "A near normal temperature does not indicate active bleeding.",
-    "3": "A request for a drink is managed within the postoperative plan."
+    "0": "A near normal temperature does not indicate active bleeding.",
+    "2": "A request for a drink is managed within the postoperative plan.",
+    "3": "Pain is treated but is not the sign of bleeding."
    },
    "key_point": "After surgery: soaked dressing and rising pulse mean report bleeding.",
    "id": "nclex-1306"
@@ -353,20 +353,20 @@
    "item_type": "mcq",
    "stem": "Which dietary change best supports healing in a client with a pressure injury?",
    "options": [
-    "Adequate protein and energy with fluids, with a dietitian review",
-    "A low protein diet to reduce the workload on the kidneys",
     "A fluid restriction to keep the dressing dry",
-    "A diet of clear fluids only"
+    "A low protein diet to reduce the workload on the kidneys",
+    "A diet of clear fluids only",
+    "Adequate protein and energy with fluids, with a dietitian review"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Healing needs protein and energy, and a dietitian review makes sure the intake is enough for the tissue to repair.",
    "explanations_wrong": {
+    "0": "Fluid restriction does not help a pressure injury.",
     "1": "Low protein intake slows healing.",
-    "2": "Fluid restriction does not help a pressure injury.",
-    "3": "Clear fluids alone do not supply the protein and energy needed."
+    "2": "Clear fluids alone do not supply the protein and energy needed."
    },
    "key_point": "Pressure injury healing: protein, energy, fluids, dietitian review.",
    "id": "nclex-1307"
@@ -381,8 +381,8 @@
    "options": [
     "Assess the bladder, report the finding and use the measures allowed to help him void",
     "Restrict fluids until he passes urine",
-    "Press firmly on the lower abdomen",
-    "Record it and reassess in the morning"
+    "Record it and reassess in the morning",
+    "Press firmly on the lower abdomen"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -391,8 +391,8 @@
    "explanation_correct": "Retention is painful and can damage the bladder, so it is assessed, reported and relieved with the measures available.",
    "explanations_wrong": {
     "1": "Restricting fluids worsens the problem without helping him void.",
-    "2": "Firm pressure on a full bladder risks injury.",
-    "3": "Waiting until morning allows over-distension."
+    "2": "Waiting until morning allows over-distension.",
+    "3": "Firm pressure on a full bladder risks injury."
    },
    "key_point": "No urine after surgery with restlessness: assess and report retention.",
    "id": "nclex-1308"
@@ -405,20 +405,20 @@
    "item_type": "mcq",
    "stem": "A nurse is assigning care for four clients. Which client should the registered nurse assess first?",
    "options": [
+    "A client requesting a shower",
     "A client with a new onset of confusion and a rising respiratory rate",
-    "A client asking for pain relief for a headache",
     "A client waiting for discharge teaching",
-    "A client requesting a shower"
+    "A client asking for pain relief for a headache"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "New confusion with a rising respiratory rate is the earliest sign of deterioration, so that client is seen first.",
    "explanations_wrong": {
-    "1": "A headache needing analgesia is important but not urgent.",
+    "0": "A request for a shower can safely wait until the other clients are seen.",
     "2": "Discharge teaching can be scheduled.",
-    "3": "A request for a shower can safely wait until the other clients are seen."
+    "3": "A headache needing analgesia is important but not urgent."
    },
    "key_point": "Assign first to the client showing signs of deterioration.",
    "id": "nclex-1309"
@@ -431,20 +431,20 @@
    "item_type": "mcq",
    "stem": "A nurse realises she gave a client another client's medicine. What should she do first?",
    "options": [
-    "Assess the client and report the error at once so treatment can be given if needed",
-    "Wait to see whether the client has any effect",
     "Write it in the notes and tell the next shift",
-    "Remove the documentation so it cannot be traced"
+    "Remove the documentation so it cannot be traced",
+    "Wait to see whether the client has any effect",
+    "Assess the client and report the error at once so treatment can be given if needed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Assessing the client and reporting at once allows any harm to be detected and treated, which is the first duty after an error.",
    "explanations_wrong": {
-    "1": "Waiting for effects delays treatment.",
-    "2": "Telling the next shift leaves the client unwatched now.",
-    "3": "Altering the record is dishonest and dangerous."
+    "0": "Telling the next shift leaves the client unwatched now.",
+    "1": "Altering the record is dishonest and dangerous.",
+    "2": "Waiting for effects delays treatment."
    },
    "key_point": "Medicine error: assess the client, report at once.",
    "id": "nclex-1310"
@@ -458,9 +458,9 @@
    "stem": "Two clients call at the same time. One has new chest pain and the other needs help to the toilet. What should the nurse do?",
    "options": [
     "See the client with chest pain first and arrange help for the other client",
-    "Help the client to the toilet first because it is quick",
+    "Send an assistant to assess the chest pain",
     "Ask both to wait until the round is finished",
-    "Send an assistant to assess the chest pain"
+    "Help the client to the toilet first because it is quick"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -468,9 +468,9 @@
    ],
    "explanation_correct": "Chest pain may be cardiac ischaemia and is assessed first, while help is arranged for the other client so both needs are met.",
    "explanations_wrong": {
-    "1": "A quick task first delays assessment of a potentially life threatening symptom.",
+    "1": "Assessment of chest pain cannot be delegated to an assistant.",
     "2": "Waiting for the round is unsafe for chest pain.",
-    "3": "Assessment of chest pain cannot be delegated to an assistant."
+    "3": "A quick task first delays assessment of a potentially life threatening symptom."
    },
    "key_point": "Priority: the potentially life threatening symptom first.",
    "id": "nclex-1311"
@@ -509,20 +509,20 @@
    "item_type": "mcq",
    "stem": "Which instruction is essential for a client using oxygen at home?",
    "options": [
-    "No smoking or open flames near the oxygen and keep the tubing away from heat",
+    "Store the tubing next to the cooker for convenience",
     "Oxygen makes the air safer so smoking is allowed",
-    "The flow can be increased whenever he feels breathless",
-    "Store the tubing next to the cooker for convenience"
+    "No smoking or open flames near the oxygen and keep the tubing away from heat",
+    "The flow can be increased whenever he feels breathless"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Oxygen supports combustion, so removing flames, smoking and heat sources is the key safety measure.",
    "explanations_wrong": {
+    "0": "A cooker is a heat source and must be kept clear.",
     "1": "Oxygen makes a fire burn faster, not safer.",
-    "2": "Changing the flow without advice can be harmful.",
-    "3": "A cooker is a heat source and must be kept clear."
+    "3": "Changing the flow without advice can be harmful."
    },
    "key_point": "Home oxygen: no smoking, no flames, keep heat away.",
    "id": "nclex-1313"
@@ -535,20 +535,20 @@
    "item_type": "mcq",
    "stem": "A client is repeatedly trying to climb out of bed. Which action should the nurse take first?",
    "options": [
-    "Try the least restrictive measures such as a low bed, frequent checks and a bed alarm",
     "Apply wrist restraints immediately",
+    "Give a sedative without a prescription",
     "Ask the family to sit with him all night",
-    "Give a sedative without a prescription"
+    "Try the least restrictive measures such as a low bed, frequent checks and a bed alarm"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The least restrictive measures that address the reason for climbing out are tried first, because restraints carry their own risks.",
    "explanations_wrong": {
-    "1": "Restraints are used only after less restrictive measures fail and with the right authority.",
-    "2": "Relying on the family is not a care plan and may not be possible.",
-    "3": "Sedation without a prescription is unsafe."
+    "0": "Restraints are used only after less restrictive measures fail and with the right authority.",
+    "1": "Sedation without a prescription is unsafe.",
+    "2": "Relying on the family is not a care plan and may not be possible."
    },
    "key_point": "Climbing out of bed: least restrictive measures first.",
    "id": "nclex-1314"
@@ -561,20 +561,20 @@
    "item_type": "mcq",
    "stem": "An older client is eating very little at meals. What should the nurse do first?",
    "options": [
-    "Ask about appetite, preferences and any pain or difficulty with eating",
-    "Order a high calorie supplement without asking",
     "Arrange a feeding tube",
-    "Record the intake and wait for the dietitian"
+    "Ask about appetite, preferences and any pain or difficulty with eating",
+    "Record the intake and wait for the dietitian",
+    "Order a high calorie supplement without asking"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Understanding why he is not eating comes first, since pain, dental problems, constipation and low mood are all treatable causes.",
    "explanations_wrong": {
-    "1": "A supplement may help but the cause is assessed first.",
-    "2": "A feeding tube is a last resort.",
-    "3": "Waiting without acting leaves the cause unaddressed."
+    "0": "A feeding tube is a last resort.",
+    "2": "Waiting without acting leaves the cause unaddressed.",
+    "3": "A supplement may help but the cause is assessed first."
    },
    "key_point": "Poor intake: find the cause before adding supplements.",
    "id": "nclex-1315"
@@ -587,20 +587,20 @@
    "item_type": "mcq",
    "stem": "How often does a client who cannot care for himself need mouth care?",
    "options": [
-    "Regularly through the day, and more often if his mouth is dry",
-    "Once a day at the morning wash",
     "Twice a week",
-    "Only when he asks for it"
+    "Only when he asks for it",
+    "Once a day at the morning wash",
+    "Regularly through the day, and more often if his mouth is dry"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Frequent mouth care keeps the mouth comfortable and reduces the risk of infection in a client who cannot do it himself.",
    "explanations_wrong": {
-    "1": "Once a day is not enough for comfort and hygiene.",
-    "2": "Twice a week leaves the mouth uncomfortable and unclean.",
-    "3": "A dependent client may not be able to ask."
+    "0": "Twice a week leaves the mouth uncomfortable and unclean.",
+    "1": "A dependent client may not be able to ask.",
+    "2": "Once a day is not enough for comfort and hygiene."
    },
    "key_point": "Dependent client: mouth care regularly through the day.",
    "id": "nclex-1316"
@@ -613,19 +613,19 @@
    "item_type": "mcq",
    "stem": "A client who works outdoors asks how to protect his skin. What does the nurse advise?",
    "options": [
-    "Cover up, use shade in the middle of the day and apply a broad spectrum sunscreen to exposed skin",
-    "Use a sunscreen only on days that feel hot",
     "A single morning application lasts the whole working day",
+    "Use a sunscreen only on days that feel hot",
+    "Cover up, use shade in the middle of the day and apply a broad spectrum sunscreen to exposed skin",
     "A tan protects the skin from further damage"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Clothing, shade and repeated broad spectrum sunscreen are what reduce exposure, because ultraviolet light is present even on cool days.",
    "explanations_wrong": {
+    "0": "Sunscreen needs reapplying through a working day, especially after sweating.",
     "1": "Sun damage happens on cool days as well as hot ones.",
-    "2": "Sunscreen needs reapplying through a working day, especially after sweating.",
     "3": "A tan is itself evidence of skin damage and does not protect it."
    },
    "key_point": "Sun protection: cover up, seek shade, reapply sunscreen.",
@@ -640,9 +640,9 @@
    "stem": "A 52-year-old asks when he should start screening for colorectal cancer. What does the nurse say?",
    "options": [
     "Screening is recommended from around 45 to 50 for average risk adults, so he should discuss it now",
+    "Screening starts at 70 for everyone",
     "Screening starts only when symptoms appear",
-    "Screening is needed only if a relative has had it",
-    "Screening starts at 70 for everyone"
+    "Screening is needed only if a relative has had it"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -650,9 +650,9 @@
    ],
    "explanation_correct": "Average risk screening begins around 45 to 50, so a 52-year-old should be discussing the options with his clinician.",
    "explanations_wrong": {
-    "1": "Waiting for symptoms misses the point of screening.",
-    "2": "Family history raises the risk but does not decide whether screening happens.",
-    "3": "Seventy is well past the recommended starting age."
+    "1": "Seventy is well past the recommended starting age.",
+    "2": "Waiting for symptoms misses the point of screening.",
+    "3": "Family history raises the risk but does not decide whether screening happens."
    },
    "key_point": "Colorectal screening: average risk starts around 45 to 50.",
    "id": "nclex-1318"
@@ -665,20 +665,20 @@
    "item_type": "mcq",
    "stem": "Which finding best distinguishes delirium from dementia?",
    "options": [
-    "An acute change in attention and awareness over hours to days",
     "A gradual decline in memory over several years",
+    "A family history of dementia",
     "Difficulty finding words that has worsened slowly",
-    "A family history of dementia"
+    "An acute change in attention and awareness over hours to days"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Delirium develops quickly with a change in attention and awareness, while dementia declines gradually.",
    "explanations_wrong": {
-    "1": "A gradual decline over years is the dementia pattern.",
-    "2": "Slowly worsening word finding is a dementia pattern.",
-    "3": "Family history does not distinguish the two."
+    "0": "A gradual decline over years is the dementia pattern.",
+    "1": "Family history does not distinguish the two.",
+    "2": "Slowly worsening word finding is a dementia pattern."
    },
    "key_point": "Delirium is acute with altered attention; dementia is gradual.",
    "id": "nclex-1319"
@@ -691,20 +691,20 @@
    "item_type": "mcq",
    "stem": "A client admitted for surgery says he drinks heavily every day and stopped yesterday. What should the nurse do?",
    "options": [
-    "Report it and monitor for tremor, sweating, agitation and a rising pulse",
-    "Say nothing because it is not related to the surgery",
     "Tell him to stop drinking completely from now on",
-    "Give a sedative without a prescription to prevent problems"
+    "Say nothing because it is not related to the surgery",
+    "Give a sedative without a prescription to prevent problems",
+    "Report it and monitor for tremor, sweating, agitation and a rising pulse"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Abrupt stopping in a heavy drinker can cause withdrawal, which is monitored for and reported so it can be treated safely.",
    "explanations_wrong": {
+    "0": "Advice alone does not manage the risk of withdrawal now.",
     "1": "Withdrawal can be life threatening, so silence is unsafe.",
-    "2": "Advice alone does not manage the risk of withdrawal now.",
-    "3": "Sedation without a prescription is unsafe."
+    "2": "Sedation without a prescription is unsafe."
    },
    "key_point": "Heavy alcohol use: report and monitor for withdrawal.",
    "id": "nclex-1320"
@@ -719,25 +719,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions belong in medication reconciliation when a client is admitted? Select all that apply.",
    "options": [
-    "Asking what medicines he takes, including over the counter ones and supplements",
     "Checking the doses and frequencies against what he actually uses",
-    "Documenting any allergies and the reaction they caused",
     "Accepting the list from a relative without checking with the client",
     "Discarding his own medicines without recording them",
-    "Continuing the old list without comparison to the new prescriptions"
+    "Documenting any allergies and the reaction they caused",
+    "Continuing the old list without comparison to the new prescriptions",
+    "Asking what medicines he takes, including over the counter ones and supplements"
    ],
    "explanation_correct": "A full account of what he takes, the doses he actually uses and his allergies with the reactions prevents duplication and omission. A relative's list alone, unrecorded disposal and skipping the comparison all leave gaps.",
    "explanations_wrong": {
-    "3": "A relative's list may be incomplete or out of date and is checked with the client.",
-    "4": "Medicines are recorded and secured, not discarded without a record.",
-    "5": "The old list is compared with the new prescriptions, not carried over blindly."
+    "1": "A relative's list may be incomplete or out of date and is checked with the client.",
+    "2": "Medicines are recorded and secured, not discarded without a record.",
+    "4": "The old list is compared with the new prescriptions, not carried over blindly."
    },
    "key_point": "Reconciliation: what he takes, the real doses, allergies with reactions.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    5
    ],
    "id": "nclex-1321"
   },
@@ -751,25 +751,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions help prevent complications after abdominal surgery? Select all that apply.",
    "options": [
-    "Helping him sit up and cough with support",
-    "Encouraging early mobilisation as tolerated",
-    "Giving the prescribed analgesia so he can move and breathe deeply",
     "Keeping him flat and still for the first two days",
+    "Giving the prescribed analgesia so he can move and breathe deeply",
     "Restricting fluids until bowel sounds return",
-    "Leaving the compression stockings off so he is comfortable"
+    "Helping him sit up and cough with support",
+    "Leaving the compression stockings off so he is comfortable",
+    "Encouraging early mobilisation as tolerated"
    ],
    "explanation_correct": "Upright coughing, early mobilisation and analgesia that allows movement and deep breathing prevent chest and clot complications. Prolonged immobility, fluid restriction and leaving off compression all increase risk.",
    "explanations_wrong": {
-    "3": "Lying still for two days increases the risk of chest infection and clots.",
-    "4": "Fluids are given as prescribed, not restricted until bowel sounds return.",
-    "5": "Compression stockings are part of clot prevention."
+    "0": "Lying still for two days increases the risk of chest infection and clots.",
+    "2": "Fluids are given as prescribed, not restricted until bowel sounds return.",
+    "4": "Compression stockings are part of clot prevention."
    },
    "key_point": "After surgery: sit up and cough, mobilise early, control the pain.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
     1,
-    2
+    3,
+    5
    ],
    "id": "nclex-1322"
   },
@@ -783,25 +783,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which practices are correct when handling specimens? Select all that apply.",
    "options": [
+    "Storing a urine specimen at room temperature for a day",
+    "Sending a specimen in a container labelled in the office later",
+    "Sending a specimen without the request form",
     "Labelling the container at the bedside with the client's details",
     "Placing the specimen in the correct bag and sending it promptly",
-    "Using gloves when handling the specimen and cleaning hands afterwards",
-    "Sending a specimen in a container labelled in the office later",
-    "Storing a urine specimen at room temperature for a day",
-    "Sending a specimen without the request form"
+    "Using gloves when handling the specimen and cleaning hands afterwards"
    ],
    "explanation_correct": "Bedside labelling, correct packing and prompt sending with gloves and hand hygiene are the practices that give a valid result without spreading infection. Labelling later, prolonged storage at room temperature and a missing request form all cause problems.",
    "explanations_wrong": {
-    "3": "Labelling away from the bedside risks a wrong client result.",
-    "4": "Urine kept at room temperature for a day is not a valid sample.",
-    "5": "The request form is needed for the laboratory to process and report."
+    "0": "Urine kept at room temperature for a day is not a valid sample.",
+    "1": "Labelling away from the bedside risks a wrong client result.",
+    "2": "The request form is needed for the laboratory to process and report."
    },
    "key_point": "Specimens: label at the bedside, pack correctly, send promptly.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
-    2
+    3,
+    4,
+    5
    ],
    "id": "nclex-1323"
   },
@@ -815,25 +815,25 @@
    "scoring_method": "plus_minus",
    "stem": "A nurse disagrees with a prescription she believes is unsafe. What should she do? Select all that apply.",
    "options": [
-    "Clarify the concern directly with the prescriber",
+    "Give the medicine while making a note of the concern",
     "Escalate to the nurse in charge or the next level if the concern remains",
     "Document the concern, the discussion and the outcome",
-    "Give the medicine while making a note of the concern",
     "Alter the prescription herself to a safer dose",
+    "Clarify the concern directly with the prescriber",
     "Say nothing and let the next shift deal with it"
    ],
    "explanation_correct": "Clarifying with the prescriber, escalating if the concern remains and documenting the discussion are the steps that protect the client. Giving a medicine believed unsafe, altering a prescription and passing the problem on are all wrong.",
    "explanations_wrong": {
-    "3": "Giving a medicine she believes is unsafe exposes the client to harm.",
-    "4": "A nurse does not alter a prescription herself.",
+    "0": "Giving a medicine she believes is unsafe exposes the client to harm.",
+    "3": "A nurse does not alter a prescription herself.",
     "5": "Leaving it to the next shift leaves the client at risk now."
    },
    "key_point": "Unsafe prescription: clarify, escalate, document.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "id": "nclex-1324"
   },

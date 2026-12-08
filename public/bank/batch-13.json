@@ -101,23 +101,23 @@
    "item_type": "case_study",
    "stem": "Her blood pressure is 176/94 mmHg before alteplase is started. What does this mean for her treatment?",
    "options": [
-    "A rapid intravenous antihypertensive should be given now",
-    "The pressure must be lowered below 140/90 before treatment",
     "Treatment must be cancelled because the pressure is too high",
-    "The pressure is within the acceptable range, so treatment proceeds with close monitoring"
+    "The pressure is within the acceptable range, so treatment proceeds with close monitoring",
+    "A rapid intravenous antihypertensive should be given now",
+    "The pressure must be lowered below 140/90 before treatment"
    ],
    "explanation_correct": "Thrombolysis is withheld above 185/110 mmHg, so a pressure of 176/94 allows treatment to proceed while it is monitored every 15 minutes.",
    "explanations_wrong": {
-    "0": "A rapid drop in pressure can extend the infarct, so it is not the first action.",
-    "1": "Lowering the pressure aggressively before treatment risks dropping perfusion to the ischaemic brain.",
-    "2": "The threshold for withholding treatment is higher than this reading."
+    "0": "The threshold for withholding treatment is higher than this reading.",
+    "2": "A rapid drop in pressure can extend the infarct, so it is not the first action.",
+    "3": "Lowering the pressure aggressively before treatment risks dropping perfusion to the ischaemic brain."
    },
    "key_point": "Before thrombolysis keep the pressure under 185/110 and do not over-lower it.",
    "case_id": "nclex-case-006",
    "cj_step": "analyze cues",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0253"
   },
@@ -130,22 +130,22 @@
    "stem": "Which problem is the priority for this patient in the first hours after arrival?",
    "options": [
     "Impaired physical mobility related to weakness",
-    "Ineffective cerebral tissue perfusion related to arterial occlusion",
     "Anxiety related to hospital admission",
-    "Risk for impaired skin integrity related to bed rest"
+    "Risk for impaired skin integrity related to bed rest",
+    "Ineffective cerebral tissue perfusion related to arterial occlusion"
    ],
    "explanation_correct": "The occluded artery is starving brain tissue right now, so restoring and protecting perfusion outranks the consequences of immobility.",
    "explanations_wrong": {
     "0": "Weakness is a consequence of the perfusion problem and is addressed once perfusion is protected.",
-    "2": "Anxiety matters but does not threaten brain tissue the way the airway and perfusion do.",
-    "3": "Skin breakdown develops over days rather than in the first hours of this presentation."
+    "1": "Anxiety matters but does not threaten brain tissue the way the airway and perfusion do.",
+    "2": "Skin breakdown develops over days rather than in the first hours of this presentation."
    },
    "key_point": "In acute stroke the priority is cerebral perfusion.",
    "case_id": "nclex-case-006",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0254"
   },
@@ -157,23 +157,23 @@
    "item_type": "case_study",
    "stem": "Which prescribed order should the nurse question before alteplase is given?",
    "options": [
-    "Blood pressure every 15 minutes",
     "Computed tomography if she deteriorates",
     "Aspirin 325 mg chewed now",
+    "Blood pressure every 15 minutes",
     "Neurological checks every 15 minutes"
    ],
    "explanation_correct": "Antiplatelets and anticoagulants are withheld for 24 hours after thrombolysis because they add to bleeding risk, so the aspirin is queried.",
    "explanations_wrong": {
-    "0": "Frequent blood pressure checks are required during and after the infusion.",
-    "1": "Repeat imaging on deterioration is the correct response, so it is not the order to question.",
+    "0": "Repeat imaging on deterioration is the correct response, so it is not the order to question.",
+    "2": "Frequent blood pressure checks are required during and after the infusion.",
     "3": "Frequent neurological checks are required during and after the infusion."
    },
    "key_point": "No aspirin or heparin for 24 hours after alteplase.",
    "case_id": "nclex-case-006",
    "cj_step": "generate solutions",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0255"
   },
@@ -185,23 +185,23 @@
    "item_type": "case_study",
    "stem": "Halfway through the alteplase infusion she reports a severe headache and vomits. What should the nurse do first?",
    "options": [
-    "Lower the head of the bed and dim the lights",
     "Stop the infusion and report immediately",
     "Slow the infusion and continue to monitor",
+    "Lower the head of the bed and dim the lights",
     "Give a prescribed antiemetic and reassess"
    ],
    "explanation_correct": "A sudden severe headache with vomiting during thrombolysis suggests intracranial haemorrhage, so the infusion stops and the team is called for urgent imaging.",
    "explanations_wrong": {
-    "0": "Lowering the head of the bed does not address a possible intracranial haemorrhage.",
-    "2": "Slowing the infusion and continuing can enlarge a bleed during alteplase.",
+    "1": "Slowing the infusion and continuing can enlarge a bleed during alteplase.",
+    "2": "Lowering the head of the bed does not address a possible intracranial haemorrhage.",
     "3": "An antiemetic treats the symptom and delays the diagnosis of a possible haemorrhage."
    },
    "key_point": "Headache and vomiting during alteplase: stop and report.",
    "case_id": "nclex-case-006",
    "cj_step": "take action",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0256"
   },
@@ -214,15 +214,15 @@
    "stem": "Twenty-four hours later, which finding best shows that reperfusion has helped her?",
    "options": [
     "Her blood pressure is 150/88 mmHg",
-    "Her glucose is 140 mg/dL",
     "She is afebrile",
+    "Her glucose is 140 mg/dL",
     "She lifts her left arm against gravity"
    ],
    "explanation_correct": "Returning strength in the affected limb is a direct sign of improved cerebral function.",
    "explanations_wrong": {
     "0": "A blood pressure of 150/88 is acceptable but does not show neurological recovery.",
-    "1": "A glucose of 140 mg/dL shows glycaemic control, not neurological recovery.",
-    "2": "Being afebrile only shows she has no infection; it does not show the treatment is working."
+    "1": "Being afebrile only shows she has no infection; it does not show the treatment is working.",
+    "2": "A glucose of 140 mg/dL shows glycaemic control, not neurological recovery."
    },
    "key_point": "Stroke recovery is measured by neurological function, not vital signs.",
    "case_id": "nclex-case-006",
@@ -241,20 +241,20 @@
    "item_type": "mcq",
    "stem": "A patient with a T4 spinal cord injury suddenly has a blood pressure of 210/118 mmHg, a pounding headache and flushing above the injury. What should the nurse do first?",
    "options": [
-    "Lay the patient flat to improve perfusion",
-    "Give a prescribed analgesic and reassess",
     "Sit the patient upright and check for bladder distension",
-    "Apply a cool cloth and wait for the pressure to fall"
+    "Give a prescribed analgesic and reassess",
+    "Apply a cool cloth and wait for the pressure to fall",
+    "Lay the patient flat to improve perfusion"
    ],
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "explanation_correct": "This is autonomic dysreflexia, and sitting upright with removal of the trigger such as a distended bladder lowers the pressure while help is summoned.",
    "explanations_wrong": {
-    "0": "Laying the patient flat raises the blood pressure further in autonomic dysreflexia.",
     "1": "An analgesic does not remove the trigger, which in autonomic dysreflexia is usually a full bladder or bowel.",
-    "3": "A cool cloth and waiting risks a seizure or stroke while the pressure stays dangerously high."
+    "2": "A cool cloth and waiting risks a seizure or stroke while the pressure stays dangerously high.",
+    "3": "Laying the patient flat raises the blood pressure further in autonomic dysreflexia."
    },
    "key_point": "Autonomic dysreflexia: sit up, find the trigger.",
    "id": "nclex-0258"
@@ -267,19 +267,19 @@
    "item_type": "mcq",
    "stem": "Thirty minutes after a central line is inserted, a patient becomes breathless with absent breath sounds on the right and a tracheal shift to the left. What should the nurse do first?",
    "options": [
+    "Document the findings and continue monitoring",
     "Apply oxygen and report immediately for suspected tension pneumothorax",
     "Reposition the patient onto the right side",
-    "Document the findings and continue monitoring",
     "Give a prescribed nebuliser and reassess"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Absent breath sounds with tracheal shift after central line insertion indicates tension pneumothorax, which needs oxygen and urgent decompression.",
    "explanations_wrong": {
-    "1": "Positioning does not relieve the pressure in the pleural space.",
-    "2": "Documenting and continuing to monitor allows cardiovascular collapse from the tension pneumothorax.",
+    "0": "Documenting and continuing to monitor allows cardiovascular collapse from the tension pneumothorax.",
+    "2": "Positioning does not relieve the pressure in the pleural space.",
     "3": "A nebuliser does not treat the collapsed lung under tension."
    },
    "key_point": "Central line plus absent breath sounds and shift: tension pneumothorax.",
@@ -293,20 +293,20 @@
    "item_type": "mcq",
    "stem": "A patient crushed under a wall is rescued and has dark urine and a potassium of 6.2 mEq/L. Which order should the nurse expect?",
    "options": [
-    "Fluid restriction to prevent overload",
     "Bed rest with urine output checked daily",
-    "A potassium-sparing diuretic",
-    "Aggressive intravenous fluids to protect the kidneys"
+    "Aggressive intravenous fluids to protect the kidneys",
+    "Fluid restriction to prevent overload",
+    "A potassium-sparing diuretic"
    ],
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "explanation_correct": "Crush injury releases myoglobin and potassium, and generous fluids with monitoring limit acute kidney injury.",
    "explanations_wrong": {
-    "0": "Fluid restriction allows the pigment to obstruct the renal tubules after a crush injury.",
-    "1": "Daily urine checks are far too infrequent in rhabdomyolysis.",
-    "2": "A potassium-sparing diuretic raises the potassium further in crush injury."
+    "0": "Daily urine checks are far too infrequent in rhabdomyolysis.",
+    "2": "Fluid restriction allows the pigment to obstruct the renal tubules after a crush injury.",
+    "3": "A potassium-sparing diuretic raises the potassium further in crush injury."
    },
    "key_point": "Crush injury: fluids to flush myoglobin, watch potassium.",
    "id": "nclex-0260"
@@ -491,18 +491,18 @@
    "stem": "During a vancomycin infusion a patient develops flushing of the face and neck with itching. What should the nurse do first?",
    "options": [
     "Give a prescribed antihistamine and continue at the same rate",
-    "Increase the rate to finish the dose quickly",
     "Slow the infusion and report the reaction",
+    "Increase the rate to finish the dose quickly",
     "Stop the antibiotic permanently and document an allergy"
    ],
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "explanation_correct": "Flushing during a rapid vancomycin infusion is an infusion-rate reaction, and slowing the rate relieves it without abandoning a needed antibiotic.",
    "explanations_wrong": {
     "0": "An antihistamine and continuing at the same rate keeps provoking the reaction.",
-    "1": "Increasing the rate to finish the dose worsens the vancomycin reaction.",
+    "2": "Increasing the rate to finish the dose worsens the vancomycin reaction.",
     "3": "Permanent discontinuation is not required for a rate reaction."
    },
    "key_point": "Vancomycin flushing: slow the rate.",
@@ -516,20 +516,20 @@
    "item_type": "mcq",
    "stem": "A patient taking warfarin has an INR of 5.2 and no bleeding. What should the nurse do?",
    "options": [
-    "Give the dose as charted and recheck tomorrow",
-    "Withhold the dose and report the result",
+    "Give an extra dose to stabilise the level",
     "Encourage high-vitamin-K foods at once",
-    "Give an extra dose to stabilise the level"
+    "Give the dose as charted and recheck tomorrow",
+    "Withhold the dose and report the result"
    ],
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "explanation_correct": "An INR of 5.2 without bleeding calls for withholding the dose and reporting so the prescriber can adjust therapy.",
    "explanations_wrong": {
-    "0": "Giving the warfarin dose as charted increases the bleeding risk at an INR of 5.2.",
-    "2": "Diet changes are not an emergency treatment for a raised INR.",
-    "3": "An extra warfarin dose would raise the INR of 5.2 even higher."
+    "0": "An extra warfarin dose would raise the INR of 5.2 even higher.",
+    "1": "Diet changes are not an emergency treatment for a raised INR.",
+    "2": "Giving the warfarin dose as charted increases the bleeding risk at an INR of 5.2."
    },
    "key_point": "High INR without bleeding: hold and report.",
    "id": "nclex-0267"
@@ -542,20 +542,20 @@
    "item_type": "mcq",
    "stem": "A patient's intravenous line is infusing a vesicant and the site becomes swollen and painful. What should the nurse do first?",
    "options": [
-    "Stop the infusion and leave the cannula in place for aspiration",
-    "Flush the line briskly to clear the drug",
+    "Remove the cannula at once and apply a warm compress",
     "Slow the infusion and continue to observe",
-    "Remove the cannula at once and apply a warm compress"
+    "Flush the line briskly to clear the drug",
+    "Stop the infusion and leave the cannula in place for aspiration"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Stopping the infusion limits further tissue injury, and leaving the cannula in place allows the drug to be aspirated as prescribed.",
    "explanations_wrong": {
-    "1": "Flushing the line briskly pushes more vesicant into the tissue.",
-    "2": "Slowing the infusion and continuing worsens the extravasation.",
-    "3": "Removing the cannula before aspiration loses the route out for the drug."
+    "0": "Removing the cannula before aspiration loses the route out for the drug.",
+    "1": "Slowing the infusion and continuing worsens the extravasation.",
+    "2": "Flushing the line briskly pushes more vesicant into the tissue."
    },
    "key_point": "Extravasation: stop, keep the line, aspirate.",
    "id": "nclex-0268"
@@ -569,8 +569,8 @@
    "stem": "A nurse is preparing intravenous potassium chloride for a patient with hypokalaemia. Which action is correct?",
    "options": [
     "Dilute the dose and give it by controlled infusion",
-    "Add it to a blood transfusion",
     "Give it by rapid push over one minute",
+    "Add it to a blood transfusion",
     "Give it undiluted by slow intravenous push"
    ],
    "correct_index": 0,
@@ -579,8 +579,8 @@
    ],
    "explanation_correct": "Undiluted or rapid potassium can cause fatal arrhythmia, so it is diluted and infused at a controlled rate.",
    "explanations_wrong": {
-    "1": "Potassium must never be added to a blood transfusion because it causes haemolysis.",
-    "2": "A rapid push of intravenous potassium chloride can cause cardiac arrest and must never be given quickly.",
+    "1": "A rapid push of intravenous potassium chloride can cause cardiac arrest and must never be given quickly.",
+    "2": "Potassium must never be added to a blood transfusion because it causes haemolysis.",
     "3": "Giving potassium chloride undiluted by slow intravenous push is never acceptable."
    },
    "key_point": "Potassium chloride: dilute, infuse, never push.",
@@ -663,20 +663,20 @@
    "item_type": "mcq",
    "stem": "Which patient is most appropriate to assign to a practical nurse working under a registered nurse?",
    "options": [
-    "A stable patient two days after an uncomplicated cholecystectomy",
-    "A patient in the first hour after a thrombolytic infusion",
+    "A patient admitted with chest pain awaiting a cardiac catheterisation",
     "A patient with a new tracheostomy and frequent suctioning",
-    "A patient admitted with chest pain awaiting a cardiac catheterisation"
+    "A stable patient two days after an uncomplicated cholecystectomy",
+    "A patient in the first hour after a thrombolytic infusion"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A stable postoperative patient has predictable needs that fit the practical nurse's scope with registered nurse oversight.",
    "explanations_wrong": {
-    "1": "The first hour after thrombolysis needs close registered nurse assessment.",
-    "2": "A new tracheostomy with frequent suctioning needs advanced assessment.",
-    "3": "An undiagnosed chest pain patient may deteriorate at any moment."
+    "0": "An undiagnosed chest pain patient may deteriorate at any moment.",
+    "1": "A new tracheostomy with frequent suctioning needs advanced assessment.",
+    "3": "The first hour after thrombolysis needs close registered nurse assessment."
    },
    "key_point": "Assign by acuity and predictability, not by bed number.",
    "id": "nclex-0272"
@@ -691,18 +691,18 @@
    "options": [
     "Explain the risks and benefits of the operation in detail",
     "Decide whether the patient should have the operation",
-    "Sign as a witness in place of the surgeon",
-    "Verify the patient understands the procedure and that consent is voluntary"
+    "Verify the patient understands the procedure and that consent is voluntary",
+    "Sign as a witness in place of the surgeon"
    ],
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "explanation_correct": "The nurse confirms understanding, voluntariness and identity, while the surgeon is responsible for explaining risks and benefits.",
    "explanations_wrong": {
     "0": "Explaining the risks and benefits of surgery is the surgeon's duty, not the nurse's.",
     "1": "The decision to proceed belongs to the patient with the surgeon, not the nurse.",
-    "2": "A witness signature cannot replace the surgeon's role in consent."
+    "3": "A witness signature cannot replace the surgeon's role in consent."
    },
    "key_point": "Nurse verifies understanding; surgeon explains the procedure.",
    "id": "nclex-0273"
@@ -741,19 +741,19 @@
    "item_type": "mcq",
    "stem": "A patient's daughter demands that her father not be told his cancer diagnosis. What should the nurse do first?",
    "options": [
-    "Promise the daughter that he will not be told",
-    "Document the daughter's request and say nothing more",
     "Ask the patient what he wants to know and follow his wishes",
+    "Document the daughter's request and say nothing more",
+    "Promise the daughter that he will not be told",
     "Tell the patient immediately against the family's wishes"
    ],
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "explanation_correct": "The patient's own preference governs disclosure, so the nurse asks him what information he wants and honours that.",
    "explanations_wrong": {
-    "0": "A promise to withhold information may violate the patient's right to know.",
     "1": "Documenting the daughter's request without acting leaves the patient uninformed.",
+    "2": "A promise to withhold information may violate the patient's right to know.",
     "3": "Disclosure must follow the patient's wishes, not be forced by the daughter."
    },
    "key_point": "Ask the patient what he wants to know.",
@@ -769,18 +769,18 @@
    "options": [
     "Comment on the post to ask for details",
     "Share the post with other staff for a laugh",
-    "Ignore it because no name was used",
-    "Tell the colleague to remove the post and report it through the proper channel"
+    "Tell the colleague to remove the post and report it through the proper channel",
+    "Ignore it because no name was used"
    ],
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "explanation_correct": "Any identifiable patient detail shared publicly breaches confidentiality, and the post must come down and be reported.",
    "explanations_wrong": {
     "0": "Commenting on the post to ask for details spreads the breach further.",
     "1": "Sharing the post with other staff multiplies the disclosure.",
-    "2": "A description can identify a patient even when no name is used."
+    "3": "A description can identify a patient even when no name is used."
    },
    "key_point": "Patient details never go on social media.",
    "id": "nclex-0276"
@@ -793,20 +793,20 @@
    "item_type": "mcq",
    "stem": "What is the purpose of completing an incident report after a patient fall?",
    "options": [
-    "To punish the staff member involved",
     "To replace documentation in the patient record",
     "To record the facts for review and prevention of future harm",
-    "To provide evidence for the family's insurance claim"
+    "To provide evidence for the family's insurance claim",
+    "To punish the staff member involved"
    ],
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "explanation_correct": "Incident reports support system review and prevention, and they do not replace the clinical record.",
    "explanations_wrong": {
-    "0": "An incident report is not a disciplinary tool and is not used to punish the staff member involved.",
-    "1": "Clinical documentation in the record still has to be complete.",
-    "3": "The report is an internal quality document, not insurance evidence."
+    "0": "Clinical documentation in the record still has to be complete.",
+    "2": "The report is an internal quality document, not insurance evidence.",
+    "3": "An incident report is not a disciplinary tool and is not used to punish the staff member involved."
    },
    "key_point": "Incident reports improve systems, not assign blame.",
    "id": "nclex-0277"
@@ -819,19 +819,19 @@
    "item_type": "mcq",
    "stem": "A nurse is floated to a unit and is asked to care for patients requiring a skill she does not have. What should she do?",
    "options": [
-    "Tell the charge nurse and ask for an assignment within her competence",
-    "Ask a colleague to cover her patients while she tries",
     "Refuse to work the shift at all",
+    "Ask a colleague to cover her patients while she tries",
+    "Tell the charge nurse and ask for an assignment within her competence",
     "Accept the assignment to avoid conflict"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The nurse is accountable for practising within her competence and should raise the gap with the charge nurse for a safe assignment.",
    "explanations_wrong": {
+    "0": "Refusing to work the whole shift is a disproportionate response to the assignment.",
     "1": "Asking a colleague to cover her patients informally leaves accountability unclear.",
-    "2": "Refusing to work the whole shift is a disproportionate response to the assignment.",
     "3": "Accepting the assignment to avoid conflict puts patients at risk."
    },
    "key_point": "Unsafe assignment: speak up and ask for a safe one.",
@@ -845,10 +845,10 @@
    "item_type": "mcq",
    "stem": "An older patient living alone will need help with meals and transport after discharge. Which referral should the nurse make first?",
    "options": [
+    "Physiotherapy for a walking aid",
     "Dietary for a meal plan",
-    "Chaplaincy for emotional support",
     "Social work for home support and transport planning",
-    "Physiotherapy for a walking aid"
+    "Chaplaincy for emotional support"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -856,9 +856,9 @@
    ],
    "explanation_correct": "Social work arranges home support, transport and community resources, which are the identified needs.",
    "explanations_wrong": {
-    "0": "A dietitian's meal plan does not provide food or help at home.",
-    "1": "Chaplaincy offers emotional support but does not meet his practical needs.",
-    "3": "Physiotherapy addresses mobility, not meals and transport at home."
+    "0": "Physiotherapy addresses mobility, not meals and transport at home.",
+    "1": "A dietitian's meal plan does not provide food or help at home.",
+    "3": "Chaplaincy offers emotional support but does not meet his practical needs."
    },
    "key_point": "Practical home needs: social work.",
    "id": "nclex-0279"
@@ -871,10 +871,10 @@
    "item_type": "mcq",
    "stem": "Which measure best prevents falls in an older patient admitted with confusion?",
    "options": [
-    "Restrain the patient to the chair during the day",
-    "Keep the bed low with the call bell in reach and check the patient frequently",
     "Raise all four side rails at night",
-    "Leave the room dark so the patient sleeps"
+    "Keep the bed low with the call bell in reach and check the patient frequently",
+    "Leave the room dark so the patient sleeps",
+    "Restrain the patient to the chair during the day"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -882,9 +882,9 @@
    ],
    "explanation_correct": "A low bed, an accessible call bell and frequent checks address the risk without restraint or injury.",
    "explanations_wrong": {
-    "0": "Restraining the patient to the chair increases agitation and the risk of injury.",
-    "2": "Four raised side rails are a restraint and increase injury risk.",
-    "3": "Leaving the room dark increases disorientation and the risk of falling in an older patient with confusion."
+    "0": "Four raised side rails are a restraint and increase injury risk.",
+    "2": "Leaving the room dark increases disorientation and the risk of falling in an older patient with confusion.",
+    "3": "Restraining the patient to the chair increases agitation and the risk of injury."
    },
    "key_point": "Falls: low bed, call bell, frequent checks.",
    "id": "nclex-0280"
@@ -897,20 +897,20 @@
    "item_type": "mcq",
    "stem": "Which item should be at the bedside of a patient with a new seizure disorder?",
    "options": [
-    "Suction equipment and oxygen",
     "A padded tongue depressor",
+    "A tongue blade to place in the mouth",
     "A set of soft restraints",
-    "A tongue blade to place in the mouth"
+    "Suction equipment and oxygen"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Suction and oxygen support the airway after a seizure, whereas nothing is placed in the mouth during one.",
    "explanations_wrong": {
-    "1": "A padded tongue depressor is not placed in the mouth during a seizure.",
-    "2": "Soft restraints during a seizure cause injury and must not be used.",
-    "3": "Objects in the mouth can break teeth and obstruct the airway."
+    "0": "A padded tongue depressor is not placed in the mouth during a seizure.",
+    "1": "Objects in the mouth can break teeth and obstruct the airway.",
+    "2": "Soft restraints during a seizure cause injury and must not be used."
    },
    "key_point": "Seizure precautions: suction, oxygen, safe space.",
    "id": "nclex-0281"
@@ -924,19 +924,19 @@
    "stem": "A patient is receiving nasal oxygen. Which instruction is most important?",
    "options": [
     "Use alcohol rub on the face before the cannula",
+    "No smoking and no petroleum products near the oxygen",
     "Increase the flow rate whenever breathless",
-    "Keep the tubing under the bedsheets",
-    "No smoking and no petroleum products near the oxygen"
+    "Keep the tubing under the bedsheets"
    ],
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "explanation_correct": "Oxygen supports combustion, so flames and petroleum products are kept away.",
    "explanations_wrong": {
     "0": "Alcohol rub is flammable and must not be used near an oxygen source.",
-    "1": "Increasing the flow rate without an order is unsafe self-adjustment of oxygen.",
-    "2": "Keeping the tubing under the bedding can kink it and trap heat."
+    "2": "Increasing the flow rate without an order is unsafe self-adjustment of oxygen.",
+    "3": "Keeping the tubing under the bedding can kink it and trap heat."
    },
    "key_point": "Oxygen: no flames, no petroleum.",
    "id": "nclex-0282"
@@ -949,20 +949,20 @@
    "item_type": "mcq",
    "stem": "Why is medication reconciliation completed on admission?",
    "options": [
+    "To replace the prescriber's medication history",
     "To decide which medicines the patient will pay for",
     "To reduce the hospital pharmacy's stock",
-    "To compare the patient's home medicines with new orders and prevent duplication or error",
-    "To replace the prescriber's medication history"
+    "To compare the patient's home medicines with new orders and prevent duplication or error"
    ],
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "explanation_correct": "Reconciliation catches omissions, duplications and interactions between home medicines and new orders.",
    "explanations_wrong": {
-    "0": "Cost is not the clinical purpose of medication reconciliation; the aim is to prevent error and duplication.",
-    "1": "Medication reconciliation has nothing to do with reducing pharmacy stock.",
-    "3": "Reconciliation adds to the prescriber's history rather than replacing it."
+    "0": "Reconciliation adds to the prescriber's history rather than replacing it.",
+    "1": "Cost is not the clinical purpose of medication reconciliation; the aim is to prevent error and duplication.",
+    "2": "Medication reconciliation has nothing to do with reducing pharmacy stock."
    },
    "key_point": "Reconcile every medicine at every transition.",
    "id": "nclex-0283"
@@ -976,19 +976,19 @@
    "stem": "A nurse spills a cytotoxic drug on the floor. What should the nurse do first?",
    "options": [
     "Rinse the area with water only",
+    "Don protective equipment and use the spill kit according to policy",
     "Wipe it up with paper towels and continue",
-    "Leave it and call housekeeping",
-    "Don protective equipment and use the spill kit according to policy"
+    "Leave it and call housekeeping"
    ],
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "explanation_correct": "Cytotoxic spills need personal protective equipment and the designated spill kit to contain exposure.",
    "explanations_wrong": {
     "0": "Rinsing with water alone spreads the cytotoxic contamination rather than removing it safely.",
-    "1": "Paper towels do not contain a cytotoxic drug safely after a spill.",
-    "2": "Housekeeping is not trained for cytotoxic spills and must not be left to clear it."
+    "2": "Paper towels do not contain a cytotoxic drug safely after a spill.",
+    "3": "Housekeeping is not trained for cytotoxic spills and must not be left to clear it."
    },
    "key_point": "Cytotoxic spill: protect yourself, use the kit.",
    "id": "nclex-0284"
@@ -1001,20 +1001,20 @@
    "item_type": "mcq",
    "stem": "A patient is in soft wrist restraints. Which assessment is required at least every 15 minutes?",
    "options": [
-    "Urine specific gravity",
-    "Weight and fluid balance",
+    "Blood glucose",
     "Circulation, skin integrity and respiratory status",
-    "Blood glucose"
+    "Weight and fluid balance",
+    "Urine specific gravity"
    ],
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "explanation_correct": "Circulation, skin and breathing are checked frequently because restraints can impair perfusion and compromise the airway.",
    "explanations_wrong": {
-    "0": "Urine specific gravity does not assess the safety of soft wrist restraints.",
-    "1": "Weight and fluid balance are not part of the checks for a patient in restraints.",
-    "3": "Blood glucose is unrelated to the safety checks for soft wrist restraints."
+    "0": "Blood glucose is unrelated to the safety checks for soft wrist restraints.",
+    "2": "Weight and fluid balance are not part of the checks for a patient in restraints.",
+    "3": "Urine specific gravity does not assess the safety of soft wrist restraints."
    },
    "key_point": "Restraints: check circulation, skin and breathing often.",
    "id": "nclex-0285"
@@ -1028,19 +1028,19 @@
    "stem": "A patient is admitted with suspected pulmonary tuberculosis. Which precaution is correct?",
    "options": [
     "A private room with a surgical mask only",
-    "Contact precautions with gown and gloves only",
     "Standard precautions with no room change",
-    "A negative pressure room with an N95 respirator"
+    "A negative pressure room with an N95 respirator",
+    "Contact precautions with gown and gloves only"
    ],
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "explanation_correct": "Tuberculosis spreads by airborne particles, so a negative pressure room and an N95 respirator are required.",
    "explanations_wrong": {
     "0": "A surgical mask does not filter airborne particles for the wearer.",
-    "1": "Contact precautions with a gown do not address the airborne spread of tuberculosis.",
-    "2": "Standard precautions with no respirator are insufficient for suspected tuberculosis."
+    "1": "Standard precautions with no respirator are insufficient for suspected tuberculosis.",
+    "3": "Contact precautions with a gown do not address the airborne spread of tuberculosis."
    },
    "key_point": "Tuberculosis: negative pressure room and N95.",
    "id": "nclex-0286"
@@ -1053,20 +1053,20 @@
    "item_type": "mcq",
    "stem": "A patient admitted with heavy alcohol use has a heart rate of 118/min, tremor and sweating eight hours after the last drink. Which order should the nurse implement first?",
    "options": [
-    "Encourage caffeine to improve alertness",
-    "Give the prescribed benzodiazepine and thiamine",
     "Give a prescribed antipsychotic alone",
-    "Apply restraints until the tremor settles"
+    "Apply restraints until the tremor settles",
+    "Give the prescribed benzodiazepine and thiamine",
+    "Encourage caffeine to improve alertness"
    ],
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "explanation_correct": "Alcohol withdrawal with autonomic overactivity is treated with benzodiazepines, and thiamine is given to prevent Wernicke encephalopathy.",
    "explanations_wrong": {
-    "0": "Caffeine worsens the tremor and anxiety of alcohol withdrawal.",
-    "2": "An antipsychotic alone does not control withdrawal or seizure risk.",
-    "3": "Restraints increase agitation and the risk of injury in a patient in alcohol withdrawal."
+    "0": "An antipsychotic alone does not control withdrawal or seizure risk.",
+    "1": "Restraints increase agitation and the risk of injury in a patient in alcohol withdrawal.",
+    "3": "Caffeine worsens the tremor and anxiety of alcohol withdrawal."
    },
    "key_point": "Alcohol withdrawal: benzodiazepine plus thiamine.",
    "id": "nclex-0287"
@@ -1080,19 +1080,19 @@
    "stem": "An older patient becomes confused and inattentive over two days, with symptoms that fluctuate. Which finding points to delirium rather than dementia?",
    "options": [
     "A family history of dementia",
+    "Stable memory loss with preserved attention",
     "A gradual decline over several years",
-    "An acute onset with fluctuating attention",
-    "Stable memory loss with preserved attention"
+    "An acute onset with fluctuating attention"
    ],
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "explanation_correct": "Delirium develops acutely with fluctuating attention, whereas dementia declines gradually with attention usually preserved until late.",
    "explanations_wrong": {
     "0": "A family history of dementia is a risk factor, not a sign that separates delirium from dementia.",
-    "1": "A gradual decline over several years describes dementia rather than delirium.",
-    "3": "Stable memory loss with attention preserved is the dementia pattern, so it does not point to delirium."
+    "1": "Stable memory loss with attention preserved is the dementia pattern, so it does not point to delirium.",
+    "2": "A gradual decline over several years describes dementia rather than delirium."
    },
    "key_point": "Acute and fluctuating: delirium, look for the cause.",
    "id": "nclex-0288"
@@ -1105,20 +1105,20 @@
    "item_type": "mcq",
    "stem": "A patient with mania is pacing, talking loudly and approaching other patients. What should the nurse do first?",
    "options": [
-    "Guide the patient to a low-stimulation area and set clear limits",
-    "Restrict all fluids until the patient settles",
+    "Join the conversation to redirect the energy",
     "Ask the other patients to move away",
-    "Join the conversation to redirect the energy"
+    "Guide the patient to a low-stimulation area and set clear limits",
+    "Restrict all fluids until the patient settles"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Reducing stimulation with calm, clear limits protects the patient and others while the acute phase is managed.",
    "explanations_wrong": {
-    "1": "Restricting all fluids until he settles is unsafe and unrelated to the behaviour.",
-    "2": "Asking the other patients to move does not address the behaviour he is showing.",
-    "3": "Joining the conversation increases stimulation and reinforces the escalating behaviour."
+    "0": "Joining the conversation increases stimulation and reinforces the escalating behaviour.",
+    "1": "Asking the other patients to move does not address the behaviour he is showing.",
+    "3": "Restricting all fluids until he settles is unsafe and unrelated to the behaviour."
    },
    "key_point": "Mania: low stimulation and firm, calm limits.",
    "id": "nclex-0289"
@@ -1131,10 +1131,10 @@
    "item_type": "mcq",
    "stem": "A patient with anorexia nervosa has a potassium of 2.8 mEq/L and a BMI of 14. What is the priority concern?",
    "options": [
-    "Difficulty choosing foods from the menu",
     "Concern about body image in group therapy",
+    "Poor motivation to change eating habits",
     "Cardiac dysrhythmia from electrolyte imbalance and refeeding",
-    "Poor motivation to change eating habits"
+    "Difficulty choosing foods from the menu"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1142,9 +1142,9 @@
    ],
    "explanation_correct": "Severe malnutrition with hypokalaemia risks fatal arrhythmia and refeeding syndrome, which take priority over the psychological work.",
    "explanations_wrong": {
-    "0": "Difficulty choosing foods from a menu is a practical issue, not the priority here.",
-    "1": "Body image work comes after the medical stabilisation of a potassium of 2.4 mEq/L.",
-    "3": "Motivation is addressed once the patient is medically stable."
+    "0": "Body image work comes after the medical stabilisation of a potassium of 2.4 mEq/L.",
+    "1": "Motivation is addressed once the patient is medically stable.",
+    "3": "Difficulty choosing foods from a menu is a practical issue, not the priority here."
    },
    "key_point": "Anorexia with low potassium: the heart comes first.",
    "id": "nclex-0290"
@@ -1158,19 +1158,19 @@
    "stem": "A patient with schizophrenia says the voices are telling him to hurt his roommate. What should the nurse do first?",
    "options": [
     "Restrain the patient immediately",
+    "Ask what the voices are saying and move the patient to a safe area",
     "Tell the patient the voices are not real and leave",
-    "Ignore the comment because it is part of the illness",
-    "Ask what the voices are saying and move the patient to a safe area"
+    "Ignore the comment because it is part of the illness"
    ],
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "explanation_correct": "Command hallucinations need direct assessment of the command and immediate safety measures for the patient and others.",
    "explanations_wrong": {
     "0": "Restraining the patient immediately is not the first step before assessment.",
-    "1": "Telling the patient the voices are not real dismisses his experience without addressing the risk.",
-    "2": "Ignoring a threat to another person is unsafe and must be acted on."
+    "2": "Telling the patient the voices are not real dismisses his experience without addressing the risk.",
+    "3": "Ignoring a threat to another person is unsafe and must be acted on."
    },
    "key_point": "Command hallucinations: assess the command and secure safety.",
    "id": "nclex-0291"
@@ -1183,19 +1183,19 @@
    "item_type": "mcq",
    "stem": "Which position best relieves pressure over the sacrum for an immobile patient?",
    "options": [
-    "A 30-degree lateral position with pillows supporting the back",
-    "A semi-recumbent position at 60 degrees",
     "A flat supine position with the head raised",
+    "A semi-recumbent position at 60 degrees",
+    "A 30-degree lateral position with pillows supporting the back",
     "A 90-degree side-lying position directly on the hip"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The 30-degree tilt avoids direct pressure on the sacrum and trochanter while keeping the patient comfortable.",
    "explanations_wrong": {
+    "0": "A flat supine position puts pressure straight on the sacrum.",
     "1": "Sitting at 60 degrees increases shear over the sacrum rather than relieving it.",
-    "2": "A flat supine position puts pressure straight on the sacrum.",
     "3": "A full 90-degree side-lying position loads the trochanter directly."
    },
    "key_point": "Pressure relief: 30-degree tilt, pillows for support.",
@@ -1209,10 +1209,10 @@
    "item_type": "mcq",
    "stem": "How should the nurse provide oral care for an unconscious patient?",
    "options": [
-    "Swab the mouth with lemon and glycerine only",
     "Give small sips of water to rinse",
+    "Use a firm toothbrush with the patient supine",
     "Turn the patient to the side, use suction and inspect the mouth",
-    "Use a firm toothbrush with the patient supine"
+    "Swab the mouth with lemon and glycerine only"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1220,9 +1220,9 @@
    ],
    "explanation_correct": "Side-lying positioning with suction protects the airway while the mouth is cleaned and inspected.",
    "explanations_wrong": {
-    "0": "Lemon and glycerine do not clean the mouth and can harm tissue.",
-    "1": "Small sips of water risk aspiration in an unconscious patient.",
-    "3": "Using a firm toothbrush with the patient supine risks aspiration and injury to the gums."
+    "0": "Small sips of water risk aspiration in an unconscious patient.",
+    "1": "Using a firm toothbrush with the patient supine risks aspiration and injury to the gums.",
+    "3": "Lemon and glycerine do not clean the mouth and can harm tissue."
    },
    "key_point": "Unconscious oral care: side-lying, suction, inspect.",
    "id": "nclex-0293"
@@ -1235,20 +1235,20 @@
    "item_type": "mcq",
    "stem": "Which nursing action best promotes sleep in hospital?",
    "options": [
+    "Give a sedative to every patient at bedtime",
     "Cluster care and reduce noise and light at night",
     "Keep the television on for distraction",
-    "Wake the patient hourly to check on safety",
-    "Give a sedative to every patient at bedtime"
+    "Wake the patient hourly to check on safety"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Clustering care and cutting noise and light supports the patient's own sleep without medication.",
    "explanations_wrong": {
-    "1": "Keeping the television on adds light and noise that fragment sleep.",
-    "2": "Waking the patient hourly to check on safety fragments sleep and defeats the purpose.",
-    "3": "Giving a sedative to every patient at bedtime is not a routine measure and carries its own risks."
+    "0": "Giving a sedative to every patient at bedtime is not a routine measure and carries its own risks.",
+    "2": "Keeping the television on adds light and noise that fragment sleep.",
+    "3": "Waking the patient hourly to check on safety fragments sleep and defeats the purpose."
    },
    "key_point": "Sleep: cluster care, quiet and dark.",
    "id": "nclex-0294"
@@ -1261,20 +1261,20 @@
    "item_type": "mcq",
    "stem": "A patient reports constipation after three days in hospital. Which advice is best?",
    "options": [
-    "Avoid all activity until the bowels move",
     "Restrict fluids to reduce bloating",
-    "Increase fluids and fibre and walk as able",
-    "Take a laxative every night"
+    "Take a laxative every night",
+    "Avoid all activity until the bowels move",
+    "Increase fluids and fibre and walk as able"
    ],
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "explanation_correct": "Fluids, fibre and mobility address the cause of hospital constipation before laxatives are needed.",
    "explanations_wrong": {
-    "0": "Avoiding all activity slows the bowel further and worsens the constipation.",
-    "1": "Restricting fluids worsens constipation by hardening the stool further.",
-    "3": "A laxative every night without assessment causes dependence and does not treat the cause."
+    "0": "Restricting fluids worsens constipation by hardening the stool further.",
+    "1": "A laxative every night without assessment causes dependence and does not treat the cause.",
+    "2": "Avoiding all activity slows the bowel further and worsens the constipation."
    },
    "key_point": "Constipation: fluids, fibre, movement.",
    "id": "nclex-0295"
@@ -1287,10 +1287,10 @@
    "item_type": "mcq",
    "stem": "A patient with diabetes and peripheral neuropathy asks for a heating pad for cold feet. What should the nurse do?",
    "options": [
-    "Wrap the pad in a towel and leave it on overnight",
-    "Explain the burn risk and offer a warm blanket instead",
     "Apply the pad and check the skin in two hours",
-    "Apply the pad on the lowest setting"
+    "Explain the burn risk and offer a warm blanket instead",
+    "Apply the pad on the lowest setting",
+    "Wrap the pad in a towel and leave it on overnight"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -1298,9 +1298,9 @@
    ],
    "explanation_correct": "Reduced sensation means the patient cannot feel a burn developing, so an alternative warmth source is safer.",
    "explanations_wrong": {
-    "0": "Wrapping the pad in a towel and leaving it on overnight risks a serious burn.",
-    "2": "Two hours is long enough for a burn to develop on insensate skin.",
-    "3": "Even the lowest setting can burn skin with diabetic neuropathy and no sensation."
+    "0": "Two hours is long enough for a burn to develop on insensate skin.",
+    "2": "Even the lowest setting can burn skin with diabetic neuropathy and no sensation.",
+    "3": "Wrapping the pad in a towel and leaving it on overnight risks a serious burn."
    },
    "key_point": "Neuropathy: no heat applications, sensation is lost.",
    "id": "nclex-0296"
@@ -1313,10 +1313,10 @@
    "item_type": "mcq",
    "stem": "A 46-year-old man with no family history asks when he should start colorectal cancer screening. Which answer is correct?",
    "options": [
-    "Screening is only needed if symptoms appear",
     "Screening starts at 60 for everyone",
+    "Screening is not recommended for men",
     "Screening is recommended from age 45 for average-risk adults",
-    "Screening is not recommended for men"
+    "Screening is only needed if symptoms appear"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1324,9 +1324,9 @@
    ],
    "explanation_correct": "Average-risk screening begins at 45, because incidence rises from that age and early detection improves outcomes.",
    "explanations_wrong": {
-    "0": "Screening is for people without symptoms, not only when symptoms appear.",
-    "1": "Screening starts at 60 for everyone is wrong; it begins earlier for average-risk adults.",
-    "3": "Screening is recommended for both men and women, so saying it is not for men is wrong."
+    "0": "Screening starts at 60 for everyone is wrong; it begins earlier for average-risk adults.",
+    "1": "Screening is recommended for both men and women, so saying it is not for men is wrong.",
+    "3": "Screening is for people without symptoms, not only when symptoms appear."
    },
    "key_point": "Colorectal screening: start at 45 for average risk.",
    "id": "nclex-0297"
@@ -1339,20 +1339,20 @@
    "item_type": "mcq",
    "stem": "Which immunisation advice is correct for a healthy 70-year-old?",
    "options": [
+    "An annual influenza vaccine and the recommended older-adult vaccines",
     "No vaccines are needed after age 65",
-    "Only a tetanus booster every ten years",
     "Vaccines only if there is a chronic illness",
-    "An annual influenza vaccine and the recommended older-adult vaccines"
+    "Only a tetanus booster every ten years"
    ],
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "explanation_correct": "Annual influenza vaccination and the recommended older-adult schedule reduce serious illness in this age group.",
    "explanations_wrong": {
-    "0": "Older adults carry the highest risk from vaccine-preventable illness.",
-    "1": "Tetanus alone leaves influenza and other diseases uncovered.",
-    "2": "Vaccines are not only for people with a chronic illness; healthy older adults need them too."
+    "1": "Older adults carry the highest risk from vaccine-preventable illness.",
+    "2": "Vaccines are not only for people with a chronic illness; healthy older adults need them too.",
+    "3": "Tetanus alone leaves influenza and other diseases uncovered."
    },
    "key_point": "Older adults: annual influenza plus the recommended schedule.",
    "id": "nclex-0298"
@@ -1365,20 +1365,20 @@
    "item_type": "mcq",
    "stem": "A woman planning a pregnancy asks what she can do to reduce the risk of neural tube defects. Which advice is correct?",
    "options": [
-    "Avoid all dairy products",
-    "Take 400 micrograms of folic acid daily before conception",
     "Take a high dose of vitamin A daily",
-    "Start folic acid at the first antenatal visit"
+    "Start folic acid at the first antenatal visit",
+    "Avoid all dairy products",
+    "Take 400 micrograms of folic acid daily before conception"
    ],
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "explanation_correct": "Folic acid started before conception protects the neural tube, which closes in the first weeks of pregnancy.",
    "explanations_wrong": {
-    "0": "Avoiding all dairy has no protective effect against neural tube defects.",
-    "2": "A high daily dose of vitamin A can be teratogenic and is not advised when planning a pregnancy.",
-    "3": "Starting at the first visit is often too late for neural tube closure."
+    "0": "A high daily dose of vitamin A can be teratogenic and is not advised when planning a pregnancy.",
+    "1": "Starting at the first visit is often too late for neural tube closure.",
+    "2": "Avoiding all dairy has no protective effect against neural tube defects."
    },
    "key_point": "Folic acid before conception, not after.",
    "id": "nclex-0299"
@@ -1391,20 +1391,20 @@
    "item_type": "mcq",
    "stem": "A patient who smokes asks how to stop. Which approach is most effective?",
    "options": [
-    "Combine counselling with prescribed nicotine replacement",
     "Cut down to two cigarettes a day indefinitely",
     "Use willpower alone",
-    "Switch to a water pipe instead"
+    "Switch to a water pipe instead",
+    "Combine counselling with prescribed nicotine replacement"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Counselling plus pharmacotherapy gives the highest quit rates, and both together work better than either alone.",
    "explanations_wrong": {
-    "1": "Cutting down to two cigarettes a day rarely leads to quitting.",
-    "2": "Willpower alone has the lowest success rate of any smoking cessation method.",
-    "3": "Switching to a water pipe carries the same or greater risks than cigarettes."
+    "0": "Cutting down to two cigarettes a day rarely leads to quitting.",
+    "1": "Willpower alone has the lowest success rate of any smoking cessation method.",
+    "2": "Switching to a water pipe carries the same or greater risks than cigarettes."
    },
    "key_point": "Quitting: counselling plus medication works best.",
    "id": "nclex-0300"
@@ -1418,9 +1418,9 @@
    "stem": "Which advice best helps a postmenopausal woman reduce her risk of osteoporotic fracture?",
    "options": [
     "A high-protein diet alone",
-    "Bed rest to avoid falls",
+    "Avoiding all exercise to protect the bones",
     "Weight-bearing exercise with adequate calcium and vitamin D",
-    "Avoiding all exercise to protect the bones"
+    "Bed rest to avoid falls"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1429,8 +1429,8 @@
    "explanation_correct": "Weight-bearing exercise with adequate calcium and vitamin D maintains bone density and reduces falls.",
    "explanations_wrong": {
     "0": "A high-protein diet alone does not protect bone density after the menopause.",
-    "1": "Bed rest accelerates bone loss and increases rather than reduces fracture risk.",
-    "3": "Avoiding all exercise weakens bone and muscle and increases fracture risk."
+    "1": "Avoiding all exercise weakens bone and muscle and increases fracture risk.",
+    "3": "Bed rest accelerates bone loss and increases rather than reduces fracture risk."
    },
    "key_point": "Bone health: weight-bearing exercise, calcium, vitamin D.",
    "id": "nclex-0301"

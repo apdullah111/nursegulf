@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "A client's pain is not controlled but he says he does not want to make a fuss. What should the nurse do?",
    "options": [
-    "Explain that his pain matters, report it to the team and advocate for a review of the analgesia",
-    "Accept his silence and move on",
     "Tell him he must ask for more or nothing will change",
-    "Give a sedative instead"
+    "Explain that his pain matters, report it to the team and advocate for a review of the analgesia",
+    "Give a sedative instead",
+    "Accept his silence and move on"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The nurse speaks for the client's comfort, so the uncontrolled pain is reported and a review is requested.",
    "explanations_wrong": {
-    "1": "Accepting silence leaves him in preventable pain.",
-    "2": "Placing the burden on him ignores the nurse's advocacy role.",
-    "3": "Sedation does not treat the pain and hides the signs of it."
+    "0": "Placing the burden on him ignores the nurse's advocacy role.",
+    "2": "Sedation does not treat the pain and hides the signs of it.",
+    "3": "Accepting silence leaves him in preventable pain."
    },
    "key_point": "Uncontrolled pain: report it and advocate for review.",
    "id": "nclex-1450"
@@ -91,8 +91,8 @@
    "options": [
     "Tell the next shift clearly and record that it is outstanding and when it is due",
     "Say nothing and hope the next shift notices",
-    "Do it quickly without the equipment she needs",
-    "Record it as done so the chart is complete"
+    "Record it as done so the chart is complete",
+    "Do it quickly without the equipment she needs"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -101,8 +101,8 @@
    "explanation_correct": "An outstanding task is handed over clearly and recorded so it is done safely, rather than hidden or falsified.",
    "explanations_wrong": {
     "1": "Silence means the task may be missed.",
-    "2": "Doing it without the right equipment risks harm.",
-    "3": "Recording an undone task as done is falsifying the record."
+    "2": "Recording an undone task as done is falsifying the record.",
+    "3": "Doing it without the right equipment risks harm."
    },
    "key_point": "Missed task: hand it over clearly and record it as outstanding.",
    "id": "nclex-1451"
@@ -115,20 +115,20 @@
    "item_type": "mcq",
    "stem": "Two family members argue loudly at a client's bedside. What should the nurse do?",
    "options": [
-    "Calmly invite them to a private area, acknowledge the strain and agree visiting arrangements that help the client",
-    "Tell them to leave the hospital and not come back",
     "Ignore it because it is a family matter",
-    "Ask the client to choose which of them may visit"
+    "Ask the client to choose which of them may visit",
+    "Tell them to leave the hospital and not come back",
+    "Calmly invite them to a private area, acknowledge the strain and agree visiting arrangements that help the client"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Moving the conversation away from the bedside with an acknowledgement and agreed arrangements protects the client and addresses the conflict.",
    "explanations_wrong": {
-    "1": "Banning visitors is disproportionate and may harm the client.",
-    "2": "Ignoring it leaves the client distressed.",
-    "3": "Forcing the client to choose adds to his burden."
+    "0": "Ignoring it leaves the client distressed.",
+    "1": "Forcing the client to choose adds to his burden.",
+    "2": "Banning visitors is disproportionate and may harm the client."
    },
    "key_point": "Family conflict: move it away from the bedside and agree arrangements.",
    "id": "nclex-1452"
@@ -142,8 +142,8 @@
    "stem": "A client in the emergency department has waited eight hours for a bed. What should the nurse do?",
    "options": [
     "Keep assessing him, document the wait and escalate through the bed management process",
-    "Stop assessing him because he is not yet admitted",
     "Send him home without review",
+    "Stop assessing him because he is not yet admitted",
     "Leave him without food or fluids until a bed is free"
    ],
    "correct_index": 0,
@@ -152,8 +152,8 @@
    ],
    "explanation_correct": "Continued assessment with documentation and escalation protects a client who is waiting, because his condition can change.",
    "explanations_wrong": {
-    "1": "Assessment continues while he waits.",
-    "2": "Sending him home without review risks missing deterioration.",
+    "1": "Sending him home without review risks missing deterioration.",
+    "2": "Assessment continues while he waits.",
     "3": "Withholding food and fluids without a clinical reason is not acceptable."
    },
    "key_point": "Waiting for a bed: keep assessing, document, escalate.",
@@ -193,20 +193,20 @@
    "item_type": "mcq",
    "stem": "A client is started on furosemide. What does the nurse teach him?",
    "options": [
-    "Take it in the morning, expect to pass more urine and report dizziness or muscle weakness",
-    "Take it at bedtime so it works overnight",
+    "Take it with a potassium supplement without being asked to",
     "Stop it when the swelling goes down",
-    "Take it with a potassium supplement without being asked to"
+    "Take it in the morning, expect to pass more urine and report dizziness or muscle weakness",
+    "Take it at bedtime so it works overnight"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A morning dose keeps the diuresis in the day, and dizziness or weakness may signal a low pressure or a low potassium that needs review.",
    "explanations_wrong": {
-    "1": "A bedtime dose disturbs sleep and night safety.",
-    "2": "The medicine is continued as prescribed, not stopped when swelling improves.",
-    "3": "Potassium is taken only when it is prescribed."
+    "0": "Potassium is taken only when it is prescribed.",
+    "1": "The medicine is continued as prescribed, not stopped when swelling improves.",
+    "3": "A bedtime dose disturbs sleep and night safety."
    },
    "key_point": "Furosemide: morning dose, expect diuresis, report dizziness or weakness.",
    "id": "nclex-1455"
@@ -219,20 +219,20 @@
    "item_type": "mcq",
    "stem": "A client's intravenous antibiotic is changed to an oral form. What should the nurse check?",
    "options": [
-    "That he can take oral medicines and that the switch is prescribed with the same course length in mind",
-    "That the intravenous line is removed before the oral dose",
+    "That the oral form can be given with antacids",
     "That the oral dose is always the same number of milligrams",
-    "That the oral form can be given with antacids"
+    "That he can take oral medicines and that the switch is prescribed with the same course length in mind",
+    "That the intravenous line is removed before the oral dose"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "An oral switch needs a working gut and a prescribed equivalent course; the doses are not automatically interchangeable.",
    "explanations_wrong": {
-    "1": "The line can stay until it is no longer needed.",
-    "2": "Oral and intravenous doses are not always the same.",
-    "3": "Some antibiotics are affected by antacids and that must be checked."
+    "0": "Some antibiotics are affected by antacids and that must be checked.",
+    "1": "Oral and intravenous doses are not always the same.",
+    "3": "The line can stay until it is no longer needed."
    },
    "key_point": "IV to oral switch: check the gut works and the course is prescribed.",
    "id": "nclex-1456"
@@ -245,20 +245,20 @@
    "item_type": "mcq",
    "stem": "A client with diabetes is started on oral prednisolone. What should the nurse expect?",
    "options": [
-    "Higher blood glucose readings while he takes the steroid, with closer monitoring",
     "Lower blood glucose readings because steroids reduce glucose",
-    "No change in his glucose at all",
-    "That his insulin can be stopped while on the steroid"
+    "That his insulin can be stopped while on the steroid",
+    "Higher blood glucose readings while he takes the steroid, with closer monitoring",
+    "No change in his glucose at all"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Steroids raise the blood glucose, so readings are monitored more closely and the treatment adjusted with the team.",
    "explanations_wrong": {
-    "1": "Steroids raise rather than lower the glucose.",
-    "2": "A change is expected, so monitoring increases.",
-    "3": "Insulin is not stopped without the team's decision."
+    "0": "Steroids raise rather than lower the glucose.",
+    "1": "Insulin is not stopped without the team's decision.",
+    "3": "A change is expected, so monitoring increases."
    },
    "key_point": "Steroids raise glucose: monitor more closely.",
    "id": "nclex-1457"
@@ -272,9 +272,9 @@
    "stem": "A client with cancer pain is on a strong opioid but still has pain. What should the nurse do?",
    "options": [
     "Report the ongoing pain so the prescription can be reviewed, and offer the measures already prescribed",
-    "Tell him nothing more can be done",
+    "Wait for the next scheduled review in a week",
     "Give extra doses without a prescription",
-    "Wait for the next scheduled review in a week"
+    "Tell him nothing more can be done"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -282,9 +282,9 @@
    ],
    "explanation_correct": "Unrelieved pain is reported so the plan can be adjusted, which is part of good pain management.",
    "explanations_wrong": {
-    "1": "Saying nothing can be done is untrue and unkind.",
+    "1": "Waiting a week leaves the pain untreated.",
     "2": "Extra doses without a prescription are unsafe.",
-    "3": "Waiting a week leaves the pain untreated."
+    "3": "Saying nothing can be done is untrue and unkind."
    },
    "key_point": "Unrelieved cancer pain: report it for review.",
    "id": "nclex-1458"
@@ -297,20 +297,20 @@
    "item_type": "mcq",
    "stem": "How should the nurse instil prescribed eye drops for a client?",
    "options": [
-    "Pull the lower lid down, instil into the sac without touching the eye and ask the client to close gently",
-    "Place the drops directly on the centre of the cornea",
+    "Ask the client to squeeze his eyes shut hard afterwards",
     "Touch the dropper to the eyelid to steady it",
-    "Ask the client to squeeze his eyes shut hard afterwards"
+    "Pull the lower lid down, instil into the sac without touching the eye and ask the client to close gently",
+    "Place the drops directly on the centre of the cornea"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Into the lower sac without contact avoids injury and contamination, and gentle closure keeps the drop in place.",
    "explanations_wrong": {
-    "1": "Drops on the cornea are uncomfortable and cause a blink reflex.",
-    "2": "Touching the dropper contaminates it.",
-    "3": "Squeezing hard pushes the drop out."
+    "0": "Squeezing hard pushes the drop out.",
+    "1": "Touching the dropper contaminates it.",
+    "3": "Drops on the cornea are uncomfortable and cause a blink reflex."
    },
    "key_point": "Eye drops: lower sac, no contact, close gently.",
    "id": "nclex-1459"
@@ -323,20 +323,20 @@
    "item_type": "mcq",
    "stem": "What should the nurse check before giving a vaccine from the clinic refrigerator?",
    "options": [
-    "That the refrigerator has stayed within the required temperature range and the vaccine is in date",
     "That the vaccine is at room temperature for a day",
-    "That the vial has been used before without a problem",
-    "That the client has eaten before the injection"
+    "That the client has eaten before the injection",
+    "That the refrigerator has stayed within the required temperature range and the vaccine is in date",
+    "That the vial has been used before without a problem"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A vaccine that has been outside its temperature range may be ineffective, so the record is checked with the expiry date.",
    "explanations_wrong": {
-    "1": "A vaccine left at room temperature may be spoiled.",
-    "2": "Previous use does not prove this vial is sound.",
-    "3": "Eating before the injection is not required."
+    "0": "A vaccine left at room temperature may be spoiled.",
+    "1": "Eating before the injection is not required.",
+    "3": "Previous use does not prove this vial is sound."
    },
    "key_point": "Vaccines: check the cold chain record and the expiry.",
    "id": "nclex-1460"
@@ -349,19 +349,19 @@
    "item_type": "mcq",
    "stem": "A client has a temperature of 38.2 C on the first day after surgery. What should the nurse do?",
    "options": [
+    "Ignore it because fever is normal after surgery",
     "Assess the lungs, wound and lines and report, because atelectasis is a common early cause",
     "Assume it is a wound infection and request antibiotics",
-    "Ignore it because fever is normal after surgery",
     "Give a cold shower to bring it down"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "In the first day after surgery, breathing problems such as atelectasis are a common cause of fever, so the lungs, wound and lines are assessed and the finding reported.",
    "explanations_wrong": {
-    "1": "A wound infection usually appears later than the first day.",
-    "2": "A fever is assessed rather than ignored.",
+    "0": "A fever is assessed rather than ignored.",
+    "2": "A wound infection usually appears later than the first day.",
     "3": "A cold shower is uncomfortable and unsafe for a postoperative client."
    },
    "key_point": "Day one fever after surgery: check the lungs first.",
@@ -375,20 +375,20 @@
    "item_type": "mcq",
    "stem": "A client with an epidural for pain relief becomes hypotensive. What should the nurse do?",
    "options": [
-    "Report it, position him safely and give the prescribed fluid and vasopressor if ordered",
+    "Ignore it because epidurals always lower the pressure",
     "Ask him to walk to raise his blood pressure",
-    "Give a hot drink and reassess in an hour",
-    "Ignore it because epidurals always lower the pressure"
+    "Report it, position him safely and give the prescribed fluid and vasopressor if ordered",
+    "Give a hot drink and reassess in an hour"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Epidural analgesia can cause hypotension, which is treated with position, prescribed fluid and medication and reported to the team.",
    "explanations_wrong": {
+    "0": "Hypotension is a known effect that is treated, not ignored.",
     "1": "Walking with a low pressure risks a fall.",
-    "2": "A hot drink does not correct the pressure.",
-    "3": "Hypotension is a known effect that is treated, not ignored."
+    "3": "A hot drink does not correct the pressure."
    },
    "key_point": "Epidural hypotension: report, position, prescribed fluid.",
    "id": "nclex-1462"
@@ -402,8 +402,8 @@
    "stem": "A client has not passed urine for six hours after surgery. What should the nurse do?",
    "options": [
     "Assess the bladder, use the measures allowed and report so retention is confirmed and relieved",
-    "Give a large drink and wait until morning",
     "Press hard on the lower abdomen",
+    "Give a large drink and wait until morning",
     "Record no output and continue routine checks"
    ],
    "correct_index": 0,
@@ -412,8 +412,8 @@
    ],
    "explanation_correct": "Retention after surgery is common and painful, so the bladder is assessed and the finding reported so it can be relieved.",
    "explanations_wrong": {
-    "1": "Waiting allows over-distension.",
-    "2": "Hard pressure on a full bladder risks injury.",
+    "1": "Hard pressure on a full bladder risks injury.",
+    "2": "Waiting allows over-distension.",
     "3": "Recording without acting leaves the problem untreated."
    },
    "key_point": "No urine after surgery: assess the bladder and report.",
@@ -428,9 +428,9 @@
    "stem": "An older client has fallen twice since admission. Which action is most useful?",
    "options": [
     "Review the medicines that affect alertness and blood pressure with the prescriber",
+    "Raise the bed rails and leave them up day and night",
     "Ask the family to stay with him at all times",
-    "Keep him in bed for the rest of the admission",
-    "Raise the bed rails and leave them up day and night"
+    "Keep him in bed for the rest of the admission"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -438,9 +438,9 @@
    ],
    "explanation_correct": "A medication review addresses a common, correctable cause of falls, which is why it comes before restriction.",
    "explanations_wrong": {
-    "1": "Relying on the family is not a plan and may not be possible.",
-    "2": "Bed rest causes weakness and other complications.",
-    "3": "Rails used without review do not treat the cause and can be climbed."
+    "1": "Rails used without review do not treat the cause and can be climbed.",
+    "2": "Relying on the family is not a plan and may not be possible.",
+    "3": "Bed rest causes weakness and other complications."
    },
    "key_point": "Falls: review the medicines that affect alertness and pressure.",
    "id": "nclex-1464"
@@ -479,20 +479,20 @@
    "item_type": "mcq",
    "stem": "A client with a potassium of 6.9 mEq/L has a widened QRS on the monitor. What should the nurse do?",
    "options": [
-    "Report at once, attach continuous monitoring and prepare the prescribed treatment",
-    "Give a potassium supplement as charted",
+    "Recheck the level in the morning",
     "Encourage a high potassium diet",
-    "Recheck the level in the morning"
+    "Give a potassium supplement as charted",
+    "Report at once, attach continuous monitoring and prepare the prescribed treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A raised potassium with a widened QRS is a cardiac emergency, so it is reported at once with monitoring and the prescribed treatment.",
    "explanations_wrong": {
-    "1": "A potassium supplement would worsen the level.",
-    "2": "High potassium foods raise it further.",
-    "3": "Waiting until morning risks a fatal rhythm."
+    "0": "Waiting until morning risks a fatal rhythm.",
+    "1": "High potassium foods raise it further.",
+    "2": "A potassium supplement would worsen the level."
    },
    "key_point": "High potassium with ECG changes: report at once and monitor.",
    "id": "nclex-1466"
@@ -506,8 +506,8 @@
    "stem": "A client with COPD cannot clear his secretions. Which measure helps most?",
    "options": [
     "Encouraging fluids, upright positioning and a supported cough with the prescribed airway clearance",
-    "Lying flat and resting quietly",
     "Giving a cough suppressant",
+    "Lying flat and resting quietly",
     "Restricting fluids to dry the secretions"
    ],
    "correct_index": 0,
@@ -516,8 +516,8 @@
    ],
    "explanation_correct": "Fluids thin the secretions, upright positioning and a supported cough move them, and the prescribed clearance aids the rest.",
    "explanations_wrong": {
-    "1": "Lying flat lets secretions pool.",
-    "2": "A cough suppressant keeps the secretions in the airway.",
+    "1": "A cough suppressant keeps the secretions in the airway.",
+    "2": "Lying flat lets secretions pool.",
     "3": "Fluid restriction thickens the secretions."
    },
    "key_point": "Retained secretions: fluids, upright, supported cough.",
@@ -531,20 +531,20 @@
    "item_type": "mcq",
    "stem": "A client with advanced kidney disease asks about diet. Which advice fits?",
    "options": [
+    "Drink as much fluid as possible",
     "Limit potassium rich foods and follow the dietitian's advice on protein, salt and fluid",
     "Increase bananas and oranges for potassium",
-    "Add salt to improve the taste of food",
-    "Drink as much fluid as possible"
+    "Add salt to improve the taste of food"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "In advanced kidney disease, potassium, salt, protein and fluid are adjusted with the dietitian because the kidneys cannot regulate them.",
    "explanations_wrong": {
-    "1": "Bananas and oranges are high in potassium and can be dangerous.",
-    "2": "Extra salt raises the blood pressure and fluid retention.",
-    "3": "Large fluid volumes can overload a client who cannot excrete them."
+    "0": "Large fluid volumes can overload a client who cannot excrete them.",
+    "2": "Bananas and oranges are high in potassium and can be dangerous.",
+    "3": "Extra salt raises the blood pressure and fluid retention."
    },
    "key_point": "Kidney disease: limit potassium, follow dietitian advice.",
    "id": "nclex-1468"
@@ -559,25 +559,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which tasks may the nurse delegate to an assistive personnel? Select all that apply.",
    "options": [
-    "Recording a client's fluid intake and output",
     "Helping a stable client to walk to the bathroom",
     "Measuring the temperature of a stable client",
+    "Teaching a client about a new medicine",
+    "Recording a client's fluid intake and output",
     "Deciding whether a client's pain relief is working",
-    "Assessing a new wound",
-    "Teaching a client about a new medicine"
+    "Assessing a new wound"
    ],
    "explanation_correct": "Recording intake and output, assisting a stable client to walk and measuring a stable client's temperature are within the assistive role. Judging pain relief, assessing a wound and teaching need the nurse.",
    "explanations_wrong": {
-    "3": "Judging whether analgesia worked needs nursing assessment.",
-    "4": "Wound assessment requires nursing judgement.",
-    "5": "Teaching about medicines is a nursing responsibility."
+    "2": "Teaching about medicines is a nursing responsibility.",
+    "4": "Judging whether analgesia worked needs nursing assessment.",
+    "5": "Wound assessment requires nursing judgement."
    },
    "key_point": "Delegate routine tasks; keep assessment, evaluation and teaching.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "nclex-1469"
   },
@@ -591,25 +591,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which situations increase the risk of a medication error? Select all that apply.",
    "options": [
-    "Two clients with similar names in adjacent beds",
-    "A prescription written with an unclear dose",
-    "Interruptions while preparing medicines",
     "Checking the identification band before giving",
+    "Reading the label aloud with a second nurse",
+    "Interruptions while preparing medicines",
     "Using an independent double check for high alert drugs",
-    "Reading the label aloud with a second nurse"
+    "A prescription written with an unclear dose",
+    "Two clients with similar names in adjacent beds"
    ],
    "explanation_correct": "Similar names, unclear prescriptions and interruptions are the conditions that lead to errors, while identity checks, double checks and reading labels aloud are the defences against them.",
    "explanations_wrong": {
-    "3": "Checking the identification band before giving prevents rather than causes errors.",
-    "4": "An independent double check for high alert drugs is a protective practice.",
-    "5": "Reading the label aloud with a second nurse protects against error."
+    "0": "Checking the identification band before giving prevents rather than causes errors.",
+    "1": "Reading the label aloud with a second nurse protects against error.",
+    "3": "An independent double check for high alert drugs is a protective practice."
    },
    "key_point": "Error risk: look-alike names, unclear prescriptions, interruptions.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "id": "nclex-1470"
   },
@@ -623,25 +623,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which measures reduce the risk of chest complications after abdominal surgery? Select all that apply.",
    "options": [
-    "Sitting upright and taking deep breaths with supported coughing",
-    "Using the prescribed incentive spirometer regularly",
-    "Early mobilisation and adequate analgesia to allow deep breathing",
     "Lying flat and still for the first two days",
+    "Giving a cough suppressant for comfort",
+    "Early mobilisation and adequate analgesia to allow deep breathing",
+    "Sitting upright and taking deep breaths with supported coughing",
     "Withholding fluids until bowel sounds return",
-    "Giving a cough suppressant for comfort"
+    "Using the prescribed incentive spirometer regularly"
    ],
    "explanation_correct": "Upright deep breathing with supported coughing, the prescribed spirometer and early mobilisation with good analgesia all expand the lungs. Immobility, fluid restriction and cough suppression increase the risk.",
    "explanations_wrong": {
-    "3": "Lying still increases the risk of atelectasis and infection.",
-    "4": "Withholding fluids thickens secretions.",
-    "5": "A cough suppressant keeps secretions in the airway."
+    "0": "Lying still increases the risk of atelectasis and infection.",
+    "1": "A cough suppressant keeps secretions in the airway.",
+    "4": "Withholding fluids thickens secretions."
    },
    "key_point": "Chest prevention: upright, deep breathe, spirometer, mobilise, analgesia.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-1471"
   },
@@ -655,25 +655,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client in diabetic ketoacidosis is on a fixed rate insulin infusion. Which actions apply? Select all that apply.",
    "options": [
-    "Monitoring the glucose hourly as ordered and reporting the trend",
     "Checking the potassium and replacing it as prescribed",
-    "Recording strict fluid balance and watching the level of consciousness",
-    "Stopping the infusion as soon as the glucose reaches the target",
     "Giving subcutaneous insulin alongside without an order",
-    "Restricting fluids until the glucose settles"
+    "Stopping the infusion as soon as the glucose reaches the target",
+    "Monitoring the glucose hourly as ordered and reporting the trend",
+    "Restricting fluids until the glucose settles",
+    "Recording strict fluid balance and watching the level of consciousness"
    ],
    "explanation_correct": "Hourly glucose with the potassium replaced and fluid balance with neurological checks are the core of safe ketoacidosis care. The infusion continues until ketones clear, and fluids are given as prescribed.",
    "explanations_wrong": {
-    "3": "The infusion continues until the ketones have cleared, not just when the glucose reaches target.",
-    "4": "Subcutaneous insulin is given only when ordered, usually at the transition.",
-    "5": "Fluids are part of the treatment, not withheld."
+    "1": "Subcutaneous insulin is given only when ordered, usually at the transition.",
+    "2": "The infusion continues until the ketones have cleared, not just when the glucose reaches target.",
+    "4": "Fluids are part of the treatment, not withheld."
    },
    "key_point": "DKA: hourly glucose, potassium replacement, fluids and conscious level.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    5
    ],
    "id": "nclex-1472"
   },

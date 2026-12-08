@@ -61,23 +61,23 @@
    "item_type": "case_study",
    "stem": "Which findings show this client is losing too much fluid and sodium?",
    "options": [
-    "A high liquid output with a dry mouth, dizziness on standing and a fall in weight",
-    "A stoma that is pink and moist",
+    "A temperature of 37.2 C",
     "A soft abdomen with no tenderness",
-    "A temperature of 37.2 C"
+    "A high liquid output with a dry mouth, dizziness on standing and a fall in weight",
+    "A stoma that is pink and moist"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Large liquid losses from a new ileostomy with a dry mouth, postural dizziness and a three kilogram weight fall are the signs of a sodium and water deficit.",
    "explanations_wrong": {
-    "1": "A pink moist stoma is a healthy finding.",
-    "2": "A soft non-tender abdomen is reassuring.",
-    "3": "A normal temperature does not indicate fluid loss."
+    "0": "A normal temperature does not indicate fluid loss.",
+    "1": "A soft non-tender abdomen is reassuring.",
+    "3": "A pink moist stoma is a healthy finding."
    },
    "key_point": "High ileostomy output: watch weight, mouth, postural symptoms.",
    "case_id": "gulf-case-008",
    "cj_step": "recognize cues",
    "correct_indices": [
-    0
+    2
    ],
    "id": "gulf-1202"
   },
@@ -89,23 +89,23 @@
    "item_type": "case_study",
    "stem": "Which explanation best fits his low sodium and raised creatinine?",
    "options": [
+    "He is drinking too much water and diluting his sodium",
     "Sodium and water are lost in the stoma output faster than he is replacing them, so the kidneys are under-filled",
     "The stoma is not working and the bowel is obstructed",
-    "He is drinking too much water and diluting his sodium",
     "The creatinine rise is unrelated to his fluid state"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Losing sodium-rich fluid through a new ileostomy reduces the circulating volume, which raises the creatinine and lowers the sodium.",
    "explanations_wrong": {
-    "1": "A working stoma with liquid output is not obstructed.",
-    "2": "The picture is a deficit, not dilution from excess intake.",
+    "0": "The picture is a deficit, not dilution from excess intake.",
+    "2": "A working stoma with liquid output is not obstructed.",
     "3": "Creatinine rises with a falling circulating volume, so the two are linked."
    },
    "key_point": "Ileostomy losses: sodium and water deficit with a rising creatinine.",
    "case_id": "gulf-case-008",
    "cj_step": "analyze cues",
    "correct_indices": [
-    0
+    1
    ],
    "id": "gulf-1203"
   },
@@ -117,23 +117,23 @@
    "item_type": "case_study",
    "stem": "Which problem takes priority for this client right now?",
    "options": [
-    "The fluid and sodium deficit",
-    "His reluctance to look at the stoma",
     "The need for a dietitian review",
-    "The wound that is dry"
+    "The wound that is dry",
+    "His reluctance to look at the stoma",
+    "The fluid and sodium deficit"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "The deficit is already causing postural dizziness and a rising creatinine, so correcting it comes before the teaching needs.",
    "explanations_wrong": {
-    "1": "Reluctance to look at the stoma is important and is addressed once he is stable.",
-    "2": "A dietitian review is useful but is not the immediate priority.",
-    "3": "A dry clean wound needs no action and is not the priority."
+    "0": "A dietitian review is useful but is not the immediate priority.",
+    "1": "A dry clean wound needs no action and is not the priority.",
+    "2": "Reluctance to look at the stoma is important and is addressed once he is stable."
    },
    "key_point": "High output: correct the deficit first, then teach.",
    "case_id": "gulf-case-008",
    "cj_step": "prioritize hypotheses",
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1204"
   },
@@ -145,23 +145,23 @@
    "item_type": "case_study",
    "stem": "Which plan should the nurse put in place?",
    "options": [
-    "Encourage sodium containing fluids in small frequent amounts, chart the output and weigh him daily",
     "Restrict all fluids to reduce the stoma output",
     "Give large volumes of plain water to replace the losses",
-    "Empty the bag once a shift to reduce the disturbance"
+    "Empty the bag once a shift to reduce the disturbance",
+    "Encourage sodium containing fluids in small frequent amounts, chart the output and weigh him daily"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Replacing losses with sodium containing fluid in small amounts, with daily weight and a fluid chart, corrects the deficit without overloading him.",
    "explanations_wrong": {
-    "1": "Restricting fluids worsens the deficit.",
-    "2": "Plain water in large volumes does not replace the sodium and can worsen the low sodium.",
-    "3": "A bag that fills quickly needs emptying often to avoid leaks and skin damage."
+    "0": "Restricting fluids worsens the deficit.",
+    "1": "Plain water in large volumes does not replace the sodium and can worsen the low sodium.",
+    "2": "A bag that fills quickly needs emptying often to avoid leaks and skin damage."
    },
    "key_point": "Ileostomy output: sodium containing fluids, chart, daily weight.",
    "case_id": "gulf-case-008",
    "cj_step": "generate solutions",
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1205"
   },
@@ -201,23 +201,23 @@
    "item_type": "case_study",
    "stem": "Two days later his output is 700 mL a day, he is eating, his sodium is 137 mEq/L and he feels steady on standing. Which evaluation is correct?",
    "options": [
-    "The deficit has corrected, and he can move on to independent stoma care and diet advice",
-    "He is still losing too much fluid and needs more intravenous fluid",
     "The stoma output is too low and needs medicine to increase it",
-    "He can stop weighing himself once he goes home"
+    "He is still losing too much fluid and needs more intravenous fluid",
+    "He can stop weighing himself once he goes home",
+    "The deficit has corrected, and he can move on to independent stoma care and diet advice"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "A settling output with a normal sodium, good intake and no postural symptoms show the balance is restored, so the focus moves to independence and diet.",
    "explanations_wrong": {
+    "0": "An output of 700 mL is acceptable and does not need increasing.",
     "1": "The findings show correction, not ongoing loss.",
-    "2": "An output of 700 mL is acceptable and does not need increasing.",
-    "3": "Daily weight remains useful at home while he adjusts."
+    "2": "Daily weight remains useful at home while he adjusts."
    },
    "key_point": "Corrected output: normal sodium, steady standing, ready for independence.",
    "case_id": "gulf-case-008",
    "cj_step": "evaluate outcomes",
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1207"
   },
@@ -229,19 +229,19 @@
    "item_type": "mcq",
    "stem": "A client with crushing chest pain says he is allergic to aspirin. What should the nurse do?",
    "options": [
+    "Give a double dose of a different painkiller instead",
     "Tell the team at once and record the allergy clearly while the assessment continues",
     "Give the aspirin anyway because it is the standard treatment",
-    "Give a double dose of a different painkiller instead",
     "Wait to mention the allergy until the next ward round"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Aspirin is central to treating a heart attack, so the allergy must be known at once so an alternative plan can be made, and it is recorded so no one gives it by mistake.",
    "explanations_wrong": {
-    "1": "Substituting an analgesic does not replace the effect aspirin has in a heart attack.",
-    "2": "Giving a drug the client has told you he is allergic to can be fatal.",
+    "0": "Giving a drug the client has told you he is allergic to can be fatal.",
+    "2": "Substituting an analgesic does not replace the effect aspirin has in a heart attack.",
     "3": "Waiting risks a preventable reaction."
    },
    "key_point": "Chest pain with aspirin allergy: tell the team and record it.",
@@ -256,9 +256,9 @@
    "stem": "A client with severe COPD is losing weight. What does the nurse suggest?",
    "options": [
     "Small frequent meals of high energy foods, with a rest before eating",
+    "Eating while walking to save time",
     "Three large meals a day with long gaps between",
-    "A diet of clear fluids only",
-    "Eating while walking to save time"
+    "A diet of clear fluids only"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -266,9 +266,9 @@
    ],
    "explanation_correct": "Small high energy meals with a rest before eating suit a client whose breathing makes eating tiring and who fills quickly.",
    "explanations_wrong": {
-    "1": "Large meals distend the abdomen and make breathing harder.",
-    "2": "Clear fluids alone do not provide the energy needed.",
-    "3": "Eating while moving adds to the breathlessness."
+    "1": "Eating while moving adds to the breathlessness.",
+    "2": "Large meals distend the abdomen and make breathing harder.",
+    "3": "Clear fluids alone do not provide the energy needed."
    },
    "key_point": "COPD: small high energy meals, rest before eating.",
    "id": "gulf-1209"
@@ -307,20 +307,20 @@
    "item_type": "mcq",
    "stem": "A client has passed 100 mL of urine in the last six hours. What should the nurse do?",
    "options": [
-    "Report the low output and assess for causes such as a blocked catheter or dehydration",
-    "Record it and recheck in the morning",
+    "Encourage a large volume of water quickly",
     "Give a diuretic without a prescription",
-    "Encourage a large volume of water quickly"
+    "Record it and recheck in the morning",
+    "Report the low output and assess for causes such as a blocked catheter or dehydration"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Output below the expected rate needs reporting and a search for the cause, since a blocked catheter and a fluid deficit are both common and correctable.",
    "explanations_wrong": {
-    "1": "Waiting until morning allows a kidney injury to progress.",
-    "2": "A diuretic without a prescription is unsafe.",
-    "3": "A large volume taken quickly does not treat the cause."
+    "0": "A large volume taken quickly does not treat the cause.",
+    "1": "A diuretic without a prescription is unsafe.",
+    "2": "Waiting until morning allows a kidney injury to progress."
    },
    "key_point": "Low urine output: report and look for the cause.",
    "id": "gulf-1211"
@@ -333,20 +333,20 @@
    "item_type": "mcq",
    "stem": "Two nurses check a unit of blood at the bedside. What must they confirm?",
    "options": [
-    "The client's identity against the unit label, the blood group and the expiry date",
+    "That the unit has been warmed to body temperature",
     "The colour of the bag and the size of the unit",
     "That the client has eaten before the transfusion",
-    "That the unit has been warmed to body temperature"
+    "The client's identity against the unit label, the blood group and the expiry date"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Identity against the label, the group and the expiry are the checks that prevent a wrong-blood transfusion, and both nurses check independently.",
    "explanations_wrong": {
+    "0": "Units are not routinely warmed unless prescribed.",
     "1": "The colour of the bag is not a check of compatibility.",
-    "2": "Eating is not a requirement before a transfusion.",
-    "3": "Units are not routinely warmed unless prescribed."
+    "2": "Eating is not a requirement before a transfusion."
    },
    "key_point": "Blood check: identity, group, expiry, two nurses independently.",
    "id": "gulf-1212"
@@ -359,20 +359,20 @@
    "item_type": "mcq",
    "stem": "A client's potassium is 2.9 mEq/L. Which findings should the nurse expect?",
    "options": [
-    "Weakness, constipation and an irregular pulse",
     "Muscle twitching with a fast irregular pulse only",
-    "A slow pulse with raised blood pressure",
-    "No symptoms at any level"
+    "No symptoms at any level",
+    "Weakness, constipation and an irregular pulse",
+    "A slow pulse with raised blood pressure"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Low potassium causes muscle weakness, reduced bowel motility and rhythm disturbance, which is why the level and the rhythm are watched together.",
    "explanations_wrong": {
-    "1": "Twitching is more typical of a low calcium than a low potassium.",
-    "2": "A slow pulse is not the typical picture of hypokalaemia.",
-    "3": "Symptoms do occur and can include dangerous rhythm changes."
+    "0": "Twitching is more typical of a low calcium than a low potassium.",
+    "1": "Symptoms do occur and can include dangerous rhythm changes.",
+    "3": "A slow pulse is not the typical picture of hypokalaemia."
    },
    "key_point": "Hypokalaemia: weakness, constipation, arrhythmia.",
    "id": "gulf-1213"
@@ -385,19 +385,19 @@
    "item_type": "mcq",
    "stem": "A pregnant woman asks how long she should feed her baby only breast milk. What does the nurse advise?",
    "options": [
+    "Formula from birth and breast milk only at night",
     "Breast milk only for around the first six months, then continue alongside solid foods",
     "Breast milk only for the first two weeks",
-    "Formula from birth and breast milk only at night",
     "Water and breast milk only for the first year"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Exclusive breastfeeding for around six months, with continued breastfeeding alongside solids afterwards, is the advice that supports growth and protection from infection.",
    "explanations_wrong": {
-    "1": "Two weeks is far short of the recommended period.",
-    "2": "Formula from birth does not follow the advice for exclusive breastfeeding.",
+    "0": "Formula from birth does not follow the advice for exclusive breastfeeding.",
+    "2": "Two weeks is far short of the recommended period.",
     "3": "Water is not needed in the first months and displaces milk feeds."
    },
    "key_point": "Exclusive breastfeeding: around six months, then with solids.",
@@ -412,8 +412,8 @@
    "stem": "What does the nurse teach a parent about safe sleep for a newborn?",
    "options": [
     "On the back in a cot with a firm mattress, with no pillows or loose bedding",
-    "On the front so he does not choke",
     "On the side with a pillow for support",
+    "On the front so he does not choke",
     "In the parents' bed with soft bedding"
    ],
    "correct_index": 0,
@@ -422,8 +422,8 @@
    ],
    "explanation_correct": "Back sleeping on a firm surface without loose bedding reduces the risk of suffocation and is the safest position.",
    "explanations_wrong": {
-    "1": "Front sleeping is linked with a higher risk.",
-    "2": "Side sleeping is unstable and a pillow adds a suffocation risk.",
+    "1": "Side sleeping is unstable and a pillow adds a suffocation risk.",
+    "2": "Front sleeping is linked with a higher risk.",
     "3": "Soft bedding and sharing a bed with soft covers raise the risk."
    },
    "key_point": "Newborn sleep: on the back, firm mattress, nothing loose.",
@@ -437,20 +437,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse use a pain scale that fits the child's age?",
    "options": [
-    "Because a child's ability to describe pain changes with age and development",
+    "Because the scale replaces the need to observe behaviour",
     "Because the same scale cannot be used twice",
     "Because older children cannot use a number scale",
-    "Because the scale replaces the need to observe behaviour"
+    "Because a child's ability to describe pain changes with age and development"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A scale matched to the child's development gets the most reliable report, whether that is behaviour, faces or numbers.",
    "explanations_wrong": {
+    "0": "Observation and the scale work together.",
     "1": "A scale is used repeatedly to track change.",
-    "2": "Older children can use a number scale well.",
-    "3": "Observation and the scale work together."
+    "2": "Older children can use a number scale well."
    },
    "key_point": "Child pain: match the tool to age and development.",
    "id": "gulf-1216"
@@ -464,9 +464,9 @@
    "stem": "What is the nurse's role in obtaining informed consent for an operation?",
    "options": [
     "Confirm the client understands what was explained and that the form is signed by the right person",
-    "Explain the risks and benefits of the operation",
+    "Decide whether the client is able to consent",
     "Sign the form on the client's behalf",
-    "Decide whether the client is able to consent"
+    "Explain the risks and benefits of the operation"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -474,9 +474,9 @@
    ],
    "explanation_correct": "The nurse confirms understanding and that the right person signed, while the explanation of risks belongs to the person doing the operation.",
    "explanations_wrong": {
-    "1": "Explaining risks and benefits is the responsibility of the operator.",
+    "1": "Assessing capacity for consent is a medical and legal judgement.",
     "2": "The nurse does not sign for the client.",
-    "3": "Assessing capacity for consent is a medical and legal judgement."
+    "3": "Explaining risks and benefits is the responsibility of the operator."
    },
    "key_point": "Consent: the nurse confirms understanding and correct signature.",
    "id": "gulf-1217"
@@ -489,19 +489,19 @@
    "item_type": "mcq",
    "stem": "Why does the nurse use a hoist for a client who cannot weight bear?",
    "options": [
+    "It keeps the client's feet off the floor",
     "It moves the client without the manual lifting that injures staff and the client",
     "It is quicker than asking the client to stand",
-    "It keeps the client's feet off the floor",
     "It replaces the need to explain the move"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A hoist removes the manual force that damages backs and reduces the risk of dropping the client.",
    "explanations_wrong": {
-    "1": "The reason is safety, not speed.",
-    "2": "Keeping the feet up is a consequence, not the reason.",
+    "0": "Keeping the feet up is a consequence, not the reason.",
+    "2": "The reason is safety, not speed.",
     "3": "Explanation is still needed before the move."
    },
    "key_point": "Hoist: safer for the client and the staff.",
@@ -515,19 +515,19 @@
    "item_type": "mcq",
    "stem": "Why does the nurse in charge consider skill mix when planning a shift?",
    "options": [
-    "Because the needs of the clients must be matched to the skills of the staff on duty",
-    "Because the rota must be identical every week",
     "Because junior staff should not be counted",
+    "Because the rota must be identical every week",
+    "Because the needs of the clients must be matched to the skills of the staff on duty",
     "Because the numbers alone decide safe care"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Skill mix matters because a ward with complex clients needs the right abilities on duty, not only the right number of people.",
    "explanations_wrong": {
+    "0": "Junior staff are counted and supervised according to their competence.",
     "1": "Rotas change with the needs of the ward.",
-    "2": "Junior staff are counted and supervised according to their competence.",
     "3": "Numbers alone do not show whether the skills match the clients."
    },
    "key_point": "Shift planning: match client needs to staff skills.",
@@ -543,25 +543,25 @@
    "scoring_method": "plus_minus",
    "stem": "A man arrives with central chest pain radiating to his left arm, sweating and nauseated. Which actions should the nurse take? Select all that apply.",
    "options": [
-    "Attach continuous cardiac monitoring and record a twelve lead trace",
-    "Give the prescribed oxygen if his saturation is below the target",
-    "Give the prescribed aspirin and pain relief",
+    "Give a large drink of cold water to settle the nausea",
     "Obtain intravenous access and take bloods as ordered",
+    "Attach continuous cardiac monitoring and record a twelve lead trace",
     "Ask him to walk to the assessment room",
-    "Give a large drink of cold water to settle the nausea"
+    "Give the prescribed aspirin and pain relief",
+    "Give the prescribed oxygen if his saturation is below the target"
    ],
    "explanation_correct": "Monitoring with a twelve lead trace, oxygen when the saturation is low, the prescribed aspirin and analgesia, and intravenous access with bloods are the actions that start treatment and detect a rhythm change. Walking and a cold drink do not help and add risk.",
    "explanations_wrong": {
-    "4": "Walking a client with possible acute coronary syndrome increases the workload on the heart.",
-    "5": "A cold drink does not treat the nausea of a cardiac event."
+    "0": "A cold drink does not treat the nausea of a cardiac event.",
+    "3": "Walking a client with possible acute coronary syndrome increases the workload on the heart."
    },
    "key_point": "Chest pain: monitor, twelve lead, oxygen if low, aspirin, access.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
     2,
-    3
+    4,
+    5
    ],
    "id": "gulf-1220"
   },
@@ -575,25 +575,25 @@
    "scoring_method": "plus_minus",
    "stem": "A woman is going home two days after a normal birth. Which points belong in her discharge teaching? Select all that apply.",
    "options": [
-    "Report a fever, offensive vaginal loss or a wound that becomes red and painful",
-    "Report feeling persistently low in mood or unable to cope",
-    "Keep taking iron if prescribed and attend the follow-up appointment",
-    "Douche daily to keep the area clean",
     "Stop the prescribed iron as soon as the bleeding slows",
-    "Avoid all movement for two weeks"
+    "Report feeling persistently low in mood or unable to cope",
+    "Report a fever, offensive vaginal loss or a wound that becomes red and painful",
+    "Avoid all movement for two weeks",
+    "Keep taking iron if prescribed and attend the follow-up appointment",
+    "Douche daily to keep the area clean"
    ],
    "explanation_correct": "Infection signs, mood changes and continuing prescribed treatment with follow-up are the points that prevent and catch problems at home. Douching disturbs the normal flora, and immobility is not advised.",
    "explanations_wrong": {
-    "3": "Douching is not advised because it disturbs the normal vaginal flora.",
-    "4": "Iron is continued as prescribed rather than stopped when the bleeding slows.",
-    "5": "Gentle movement is encouraged; complete rest is not."
+    "0": "Iron is continued as prescribed rather than stopped when the bleeding slows.",
+    "3": "Gentle movement is encouraged; complete rest is not.",
+    "5": "Douching is not advised because it disturbs the normal vaginal flora."
    },
    "key_point": "After birth at home: report infection or low mood, continue treatment, follow up.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1221"
   },
@@ -607,25 +607,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions belong in the care of a client with an indwelling urinary catheter? Select all that apply.",
    "options": [
-    "Keeping the bag below the level of the bladder",
-    "Cleaning the meatus with water daily and after each bowel movement",
     "Emptying the bag regularly and recording the volume and appearance",
-    "Routinely clamping the catheter for several hours each shift",
+    "Keeping the bag below the level of the bladder",
+    "Disconnecting the bag to walk the client to the bathroom",
     "Changing the catheter every day as a precaution",
-    "Disconnecting the bag to walk the client to the bathroom"
+    "Cleaning the meatus with water daily and after each bowel movement",
+    "Routinely clamping the catheter for several hours each shift"
    ],
    "explanation_correct": "Below-bladder drainage, daily meatal cleaning, and regular emptying with a record of volume and appearance are the measures that prevent infection and blockage. Routine daily changes and clamping increase infection and retention, and disconnecting breaks the closed system.",
    "explanations_wrong": {
-    "3": "Clamping the catheter for hours causes retention and infection.",
-    "4": "Routine daily catheter changes increase infection and trauma.",
-    "5": "Disconnecting the bag opens the closed system to contamination."
+    "2": "Disconnecting the bag opens the closed system to contamination.",
+    "3": "Routine daily catheter changes increase infection and trauma.",
+    "5": "Clamping the catheter for hours causes retention and infection."
    },
    "key_point": "Catheter care: below the bladder, clean, empty and record.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
     0,
     1,
-    2
+    4
    ],
    "id": "gulf-1222"
   },
@@ -639,25 +639,25 @@
    "scoring_method": "plus_minus",
    "stem": "Before giving a prescribed digoxin dose, which checks should the nurse make? Select all that apply.",
    "options": [
-    "Counting the apical pulse for a full minute",
-    "Checking the potassium level",
     "Asking about nausea, visual change or confusion",
-    "Checking the client's blood group",
+    "Checking the potassium level",
+    "Checking his temperature",
+    "Counting the apical pulse for a full minute",
     "Asking whether he has eaten in the last hour",
-    "Checking his temperature"
+    "Checking the client's blood group"
    ],
    "explanation_correct": "The apical rate, the potassium and the symptoms of toxicity are the checks that decide whether a digoxin dose is safe to give, because a slow rate or a low potassium makes toxicity more likely.",
    "explanations_wrong": {
-    "3": "The blood group has no bearing on a digoxin dose.",
+    "2": "Temperature is not part of the pre-dose check.",
     "4": "Whether he has eaten does not decide a digoxin dose.",
-    "5": "Temperature is not part of the pre-dose check."
+    "5": "The blood group has no bearing on a digoxin dose."
    },
    "key_point": "Before digoxin: apical pulse, potassium, symptoms of toxicity.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "gulf-1223"
   },

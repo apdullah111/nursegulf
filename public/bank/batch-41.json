@@ -37,20 +37,20 @@
    "item_type": "mcq",
    "stem": "A patient with COPD is learning pursed-lip breathing. What is the purpose of the technique?",
    "options": [
-    "It keeps the small airways open longer and reduces air trapping",
     "It raises the respiratory rate so more oxygen reaches the blood",
     "It strengthens the diaphragm only during exercise",
-    "It removes carbon dioxide from the blood directly"
+    "It removes carbon dioxide from the blood directly",
+    "It keeps the small airways open longer and reduces air trapping"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Breathing out through pursed lips creates back pressure that holds the small airways open, which helps empty the lungs and eases breathlessness.",
    "explanations_wrong": {
-    "1": "Faster breathing increases air trapping and fatigue.",
-    "2": "The technique is used at rest and on exertion, not only in exercise.",
-    "3": "It improves lung emptying; it does not remove gas from the blood directly."
+    "0": "Faster breathing increases air trapping and fatigue.",
+    "1": "The technique is used at rest and on exertion, not only in exercise.",
+    "2": "It improves lung emptying; it does not remove gas from the blood directly."
    },
    "key_point": "Pursed lips: keep airways open, reduce air trapping.",
    "id": "gulf-0652"
@@ -65,8 +65,8 @@
    "options": [
     "Rinse the mouth and spit after each dose",
     "Use it only when breathless",
-    "Swallow the dose instead of inhaling it",
-    "Use it after the reliever inhaler every time"
+    "Use it after the reliever inhaler every time",
+    "Swallow the dose instead of inhaling it"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -75,8 +75,8 @@
    "explanation_correct": "Rinsing after an inhaled steroid removes drug deposited in the mouth, which prevents oral thrush and hoarseness.",
    "explanations_wrong": {
     "1": "A preventer is taken regularly, not only when symptoms appear.",
-    "2": "Swallowing the dose does not treat the airways.",
-    "3": "The reliever is used first when both are needed to open the airways."
+    "2": "The reliever is used first when both are needed to open the airways.",
+    "3": "Swallowing the dose does not treat the airways."
    },
    "key_point": "Inhaled steroid: rinse and spit afterwards.",
    "id": "gulf-0653"
@@ -89,19 +89,19 @@
    "item_type": "mcq",
    "stem": "A patient is starting alendronate for osteoporosis. Which instruction is correct?",
    "options": [
+    "Take it with a calcium supplement at the same time",
     "Take it with water on an empty stomach and stay upright for 30 minutes",
     "Take it with breakfast and lie down afterwards",
-    "Take it with a calcium supplement at the same time",
     "Take it only when the bones ache"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Alendronate is poorly absorbed with food and can irritate the oesophagus, so it is taken with water on an empty stomach and the patient stays upright.",
    "explanations_wrong": {
-    "1": "Taking it with food reduces absorption, and lying down risks oesophageal damage.",
-    "2": "Calcium taken at the same time reduces absorption of the drug.",
+    "0": "Calcium taken at the same time reduces absorption of the drug.",
+    "2": "Taking it with food reduces absorption, and lying down risks oesophageal damage.",
     "3": "It is a regular treatment, not a pain reliever."
    },
    "key_point": "Alendronate: empty stomach, water, upright for 30 minutes.",
@@ -116,9 +116,9 @@
    "stem": "A patient is starting ferrous sulphate for iron-deficiency anaemia. Which statement shows understanding?",
    "options": [
     "My stools may turn black, and I will take it with vitamin C",
-    "I should stop it as soon as I feel less tired",
     "I will take it with tea at breakfast",
-    "Black stools mean I am bleeding internally"
+    "Black stools mean I am bleeding internally",
+    "I should stop it as soon as I feel less tired"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -126,9 +126,9 @@
    ],
    "explanation_correct": "Iron turns the stool black and is better absorbed with vitamin C, and treatment continues for months after the haemoglobin corrects to refill the stores.",
    "explanations_wrong": {
-    "1": "Stopping early leaves the iron stores depleted again.",
-    "2": "Tea contains tannins that reduce how much iron is absorbed from the tablet.",
-    "3": "Black stools are an expected effect of iron, not evidence of bleeding."
+    "1": "Tea contains tannins that reduce how much iron is absorbed from the tablet.",
+    "2": "Black stools are an expected effect of iron, not evidence of bleeding.",
+    "3": "Stopping early leaves the iron stores depleted again."
    },
    "key_point": "Iron: black stools expected, take with vitamin C, complete the course.",
    "id": "gulf-0655"
@@ -141,20 +141,20 @@
    "item_type": "mcq",
    "stem": "A patient with sickle cell disease is admitted in a painful crisis. Which measures does the nurse expect?",
    "options": [
-    "Hydration, oxygen if hypoxic, and prompt analgesia",
     "Fluid restriction to reduce the pain",
-    "Cold compresses to the painful limbs",
-    "Withholding analgesia until the crisis settles"
+    "Withholding analgesia until the crisis settles",
+    "Hydration, oxygen if hypoxic, and prompt analgesia",
+    "Cold compresses to the painful limbs"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A vaso-occlusive crisis is treated with hydration to reduce sickling, oxygen if the saturation is low, and prompt analgesia, often with opioids.",
    "explanations_wrong": {
-    "1": "Fluid restriction increases blood viscosity and worsens sickling.",
-    "2": "Cold causes vasoconstriction and increases the pain.",
-    "3": "Delaying analgesia prolongs severe suffering without benefit."
+    "0": "Fluid restriction increases blood viscosity and worsens sickling.",
+    "1": "Delaying analgesia prolongs severe suffering without benefit.",
+    "3": "Cold causes vasoconstriction and increases the pain."
    },
    "key_point": "Sickle crisis: fluids, oxygen if hypoxic, prompt analgesia.",
    "id": "gulf-0656"
@@ -167,20 +167,20 @@
    "item_type": "mcq",
    "stem": "A patient receiving chemotherapy has a neutrophil count of 0.4. Which instruction is correct?",
    "options": [
-    "Avoid fresh flowers and report a temperature of 38 C at once",
     "Eat plenty of soft cheese and unwashed salad",
-    "Use a shared bathroom without extra cleaning",
-    "Wait until the next clinic visit to report a fever"
+    "Avoid fresh flowers and report a temperature of 38 C at once",
+    "Wait until the next clinic visit to report a fever",
+    "Use a shared bathroom without extra cleaning"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A very low neutrophil count means a fever can be the first sign of life-threatening infection, so it is reported immediately and sources of environmental organisms are avoided.",
    "explanations_wrong": {
-    "1": "Soft cheese and unwashed salad carry a high risk of infection.",
-    "2": "Shared facilities need cleaning to reduce exposure.",
-    "3": "Waiting for a clinic visit can allow sepsis to develop."
+    "0": "Soft cheese and unwashed salad carry a high risk of infection.",
+    "2": "Waiting for a clinic visit can allow sepsis to develop.",
+    "3": "Shared facilities need cleaning to reduce exposure."
    },
    "key_point": "Neutropenia: no fresh flowers, report fever immediately.",
    "id": "gulf-0657"
@@ -193,20 +193,20 @@
    "item_type": "mcq",
    "stem": "During an intravenous chemotherapy infusion the patient reports burning at the cannula site. What should the nurse do first?",
    "options": [
+    "Slow the infusion and continue to monitor",
     "Stop the infusion and leave the cannula in place while reporting",
     "Flush the cannula to check that it is still working",
-    "Remove the cannula at once and apply a warm pack",
-    "Slow the infusion and continue to monitor"
+    "Remove the cannula at once and apply a warm pack"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Burning at the site suggests extravasation, so the infusion is stopped, the cannula left in place so the drug can be aspirated or an antidote given, and the protocol followed.",
    "explanations_wrong": {
-    "1": "Flushing pushes more drug into the tissues.",
-    "2": "Removing the cannula may lose the route for aspiration and antidote.",
-    "3": "Continuing the infusion increases tissue damage."
+    "0": "Continuing the infusion increases tissue damage.",
+    "2": "Flushing pushes more drug into the tissues.",
+    "3": "Removing the cannula may lose the route for aspiration and antidote."
    },
    "key_point": "Extravasation: stop, leave the cannula, follow the protocol.",
    "id": "gulf-0658"
@@ -219,20 +219,20 @@
    "item_type": "mcq",
    "stem": "A patient is using patient-controlled analgesia after abdominal surgery. Which instruction is correct?",
    "options": [
-    "Only he presses the button, and no family member presses it for him",
     "A relative should press it for him while he sleeps",
     "He should press it repeatedly to stay ahead of the pain",
-    "He should wait until the pain reaches 10 out of 10 before pressing"
+    "He should wait until the pain reaches 10 out of 10 before pressing",
+    "Only he presses the button, and no family member presses it for him"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Patient-controlled analgesia is safe only when the patient who feels the pain controls the dose, because a relative pressing it for a sleeping patient can cause oversedation and respiratory depression.",
    "explanations_wrong": {
-    "1": "A relative pressing it for him can deliver opioid while he is unaware, which risks respiratory depression.",
-    "2": "The pump locks out repeated presses, so rapid pressing gives no extra relief but can add nausea and sedation.",
-    "3": "Waiting for severe pain makes it harder to control and delays recovery."
+    "0": "A relative pressing it for him can deliver opioid while he is unaware, which risks respiratory depression.",
+    "1": "The pump locks out repeated presses, so rapid pressing gives no extra relief but can add nausea and sedation.",
+    "2": "Waiting for severe pain makes it harder to control and delays recovery."
    },
    "key_point": "PCA: the patient presses the button, nobody else.",
    "id": "gulf-0659"
@@ -245,20 +245,20 @@
    "item_type": "mcq",
    "stem": "A patient is two days after bowel surgery. Which finding suggests a paralytic ileus?",
    "options": [
-    "Absent bowel sounds with abdominal distension and nausea",
-    "Passing flatus with a soft abdomen",
     "Bowel sounds in all four quadrants",
-    "Hunger an hour after a light diet"
+    "Absent bowel sounds with abdominal distension and nausea",
+    "Hunger an hour after a light diet",
+    "Passing flatus with a soft abdomen"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Absent bowel sounds with distension and nausea after abdominal surgery indicate ileus, so oral intake is withheld and the finding reported.",
    "explanations_wrong": {
-    "1": "Flatus with a soft abdomen suggests returning bowel function.",
-    "2": "Bowel sounds in all quadrants is a normal finding.",
-    "3": "Hunger without distension does not suggest ileus."
+    "0": "Bowel sounds in all quadrants is a normal finding.",
+    "2": "Hunger without distension does not suggest ileus.",
+    "3": "Flatus with a soft abdomen suggests returning bowel function."
    },
    "key_point": "Ileus: silent abdomen, distension, nausea; keep nil by mouth.",
    "id": "gulf-0660"
@@ -272,9 +272,9 @@
    "stem": "How does the nurse teach a patient to manage a colostomy pouch?",
    "options": [
     "Empty it when it is about one third full and change it on a regular schedule",
-    "Wait until the pouch is completely full to avoid waste",
     "Change the pouch several times a day regardless of need",
-    "Clean the stoma with alcohol at each change"
+    "Clean the stoma with alcohol at each change",
+    "Wait until the pouch is completely full to avoid waste"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -282,9 +282,9 @@
    ],
    "explanation_correct": "Emptying at about one third full prevents leakage and weight problems, and a regular change schedule protects the skin around the stoma.",
    "explanations_wrong": {
-    "1": "A full pouch becomes heavy and leaks, damaging the skin.",
-    "2": "Changing several times a day irritates the skin unnecessarily.",
-    "3": "Alcohol dries and damages the stoma and surrounding skin."
+    "1": "Changing several times a day irritates the skin unnecessarily.",
+    "2": "Alcohol dries and damages the stoma and surrounding skin.",
+    "3": "A full pouch becomes heavy and leaks, damaging the skin."
    },
    "key_point": "Colostomy: empty at one third, change on schedule, gentle cleaning.",
    "id": "gulf-0661"
@@ -297,20 +297,20 @@
    "item_type": "mcq",
    "stem": "A patient with an indwelling catheter has a temperature of 38.4 C and cloudy urine. What is the most important nursing action?",
    "options": [
+    "Clamp the catheter to reduce urine output",
     "Report the findings and review whether the catheter is still needed",
     "Routine change of the catheter bag without reporting",
-    "Give cranberry juice and reassess in 24 hours",
-    "Clamp the catheter to reduce urine output"
+    "Give cranberry juice and reassess in 24 hours"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Catheter-associated infection is treated by reporting, culturing as directed and removing the catheter as soon as it is no longer needed.",
    "explanations_wrong": {
-    "1": "Changing the bag alone does not treat infection.",
-    "2": "Cranberry juice does not treat a catheter-associated infection.",
-    "3": "Clamping the catheter retains infected urine."
+    "0": "Clamping the catheter retains infected urine.",
+    "2": "Changing the bag alone does not treat infection.",
+    "3": "Cranberry juice does not treat a catheter-associated infection."
    },
    "key_point": "Catheter infection: report and remove the catheter if not needed.",
    "id": "gulf-0662"
@@ -323,20 +323,20 @@
    "item_type": "mcq",
    "stem": "An older patient becomes acutely confused at night, with fluctuating attention and visual hallucinations. What does the nurse suspect?",
    "options": [
-    "Delirium from an underlying cause such as infection or medication",
     "Dementia that has been present for years",
-    "A normal reaction to being in hospital",
-    "A personality disorder"
+    "Delirium from an underlying cause such as infection or medication",
+    "A personality disorder",
+    "A normal reaction to being in hospital"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Acute onset with fluctuating attention and hallucinations is delirium, which needs a search for the cause, most often infection, pain, constipation or drugs.",
    "explanations_wrong": {
-    "1": "Dementia develops slowly over months or years.",
-    "2": "Acute confusion is not a normal part of admission and must be investigated.",
-    "3": "A personality disorder does not present as acute fluctuating confusion."
+    "0": "Dementia develops slowly over months or years.",
+    "2": "A personality disorder does not present as acute fluctuating confusion.",
+    "3": "Acute confusion is not a normal part of admission and must be investigated."
    },
    "key_point": "Acute fluctuating confusion: delirium, find the cause.",
    "id": "gulf-0663"
@@ -349,20 +349,20 @@
    "item_type": "mcq",
    "stem": "A woman at 35 weeks has a blood pressure of 152/98 mmHg. Which additional finding would confirm pre-eclampsia?",
    "options": [
-    "Protein in the urine with a severe headache",
-    "Swelling of the ankles after a long walk",
     "Mild nausea in the morning",
-    "A craving for salty food"
+    "Protein in the urine with a severe headache",
+    "A craving for salty food",
+    "Swelling of the ankles after a long walk"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Pre-eclampsia is raised blood pressure with proteinuria or other organ involvement, and a severe headache suggests severe disease needing urgent assessment.",
    "explanations_wrong": {
-    "1": "Mild ankle swelling alone is common in normal pregnancy.",
-    "2": "Morning nausea does not indicate pre-eclampsia.",
-    "3": "A food craving is unrelated to the diagnosis."
+    "0": "Morning nausea does not indicate pre-eclampsia.",
+    "2": "A food craving is unrelated to the diagnosis.",
+    "3": "Mild ankle swelling alone is common in normal pregnancy."
    },
    "key_point": "Pre-eclampsia: high pressure plus proteinuria or symptoms.",
    "id": "gulf-0664"
@@ -376,8 +376,8 @@
    "stem": "A woman is in the second stage of labour and has an urge to push. How does the nurse coach her?",
    "options": [
     "Breathe out and push with contractions, resting between them",
-    "Push continuously and hold her breath as long as possible",
     "Avoid pushing until the midwife arrives regardless of urge",
+    "Push continuously and hold her breath as long as possible",
     "Push with her chin tucked and her legs held together"
    ],
    "correct_index": 0,
@@ -386,8 +386,8 @@
    ],
    "explanation_correct": "Pushing with contractions and resting in between uses the urge effectively while maintaining fetal oxygenation.",
    "explanations_wrong": {
-    "1": "Prolonged breath holding reduces maternal and fetal oxygenation.",
-    "2": "Suppressing a strong urge can be difficult and does not help progress.",
+    "1": "Suppressing a strong urge can be difficult and does not help progress.",
+    "2": "Prolonged breath holding reduces maternal and fetal oxygenation.",
     "3": "The legs are flexed apart, not held together."
    },
    "key_point": "Second stage: push with contractions, rest between.",
@@ -402,9 +402,9 @@
    "stem": "Which finding indicates that the placenta has separated in the third stage of labour?",
    "options": [
     "A gush of blood with lengthening of the cord",
+    "The fundus rising above the umbilicus with a soft tone",
     "Contractions becoming less frequent",
-    "A sudden drop in the blood pressure",
-    "The fundus rising above the umbilicus with a soft tone"
+    "A sudden drop in the blood pressure"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -412,9 +412,9 @@
    ],
    "explanation_correct": "A small gush of blood with the cord lengthening and the uterus becoming firm and globular shows the placenta has separated and can be delivered.",
    "explanations_wrong": {
-    "1": "Less frequent contractions suggest the uterus is not contracting.",
-    "2": "A falling blood pressure may indicate haemorrhage, not separation.",
-    "3": "A rising soft fundus suggests atony rather than separation."
+    "1": "A rising soft fundus suggests atony rather than separation.",
+    "2": "Less frequent contractions suggest the uterus is not contracting.",
+    "3": "A falling blood pressure may indicate haemorrhage, not separation."
    },
    "key_point": "Third stage: gush of blood and a lengthening cord mean separation.",
    "id": "gulf-0666"
@@ -427,20 +427,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse advise a mother to care for the newborn's umbilical cord?",
    "options": [
-    "Keep it clean and dry, and fold the nappy below it",
-    "Apply alcohol and a tight dressing every feed",
     "Cover it with a waterproof plaster",
-    "Bathe the baby in a shared bath twice a day"
+    "Bathe the baby in a shared bath twice a day",
+    "Keep it clean and dry, and fold the nappy below it",
+    "Apply alcohol and a tight dressing every feed"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A clean, dry cord with the nappy folded down dries and separates naturally, and redness, discharge or a bad smell are reported.",
    "explanations_wrong": {
-    "1": "Routine alcohol and tight dressings delay separation and can irritate.",
-    "2": "A waterproof plaster traps moisture and encourages infection.",
-    "3": "Shared baths increase the risk of infection."
+    "0": "A waterproof plaster traps moisture and encourages infection.",
+    "1": "Shared baths increase the risk of infection.",
+    "3": "Routine alcohol and tight dressings delay separation and can irritate."
    },
    "key_point": "Cord: clean and dry, nappy folded below.",
    "id": "gulf-0667"
@@ -455,8 +455,8 @@
    "options": [
     "About eight to twelve times in 24 hours, following feeding cues",
     "Four times in 24 hours on a strict schedule",
-    "Only when the baby cries for more than ten minutes",
-    "Once every six hours with water in between"
+    "Once every six hours with water in between",
+    "Only when the baby cries for more than ten minutes"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -465,8 +465,8 @@
    "explanation_correct": "Newborns feed frequently, about eight to twelve times a day, and feeding on cues supports supply and weight gain.",
    "explanations_wrong": {
     "1": "Four feeds a day is too few for a newborn.",
-    "2": "Waiting for prolonged crying misses early cues and causes distress.",
-    "3": "Six-hourly feeds with water risk poor intake and jaundice."
+    "2": "Six-hourly feeds with water risk poor intake and jaundice.",
+    "3": "Waiting for prolonged crying misses early cues and causes distress."
    },
    "key_point": "Newborn: eight to twelve feeds in 24 hours on cues.",
    "id": "gulf-0668"
@@ -479,19 +479,19 @@
    "item_type": "mcq",
    "stem": "How does normal lochia change in the days after birth?",
    "options": [
+    "Bright red for two weeks with large clots",
     "Red for a few days, then brown-pink, then white or yellow",
     "White from the first hour, becoming red by day five",
-    "Bright red for two weeks with large clots",
     "Green with an offensive smell from day two"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Lochia rubra changes to serosa and then alba over two to six weeks, and a return to bright red bleeding or an offensive smell needs reporting.",
    "explanations_wrong": {
-    "1": "Lochia is red first and lightens later, not the reverse.",
-    "2": "Bright red bleeding with large clots after the first days suggests haemorrhage.",
+    "0": "Bright red bleeding with large clots after the first days suggests haemorrhage.",
+    "2": "Lochia is red first and lightens later, not the reverse.",
     "3": "Green offensive lochia suggests infection."
    },
    "key_point": "Lochia: red, then brown, then white.",
@@ -505,20 +505,20 @@
    "item_type": "mcq",
    "stem": "Three days after birth a woman is elated, has not slept and says the baby is in danger from the neighbours. What should the nurse do?",
    "options": [
+    "Leave her alone with the baby to encourage bonding",
     "Report at once and stay with her while urgent psychiatric assessment is arranged",
-    "Reassure the family that this is normal baby blues",
     "Advise her to rest and review her in a week",
-    "Leave her alone with the baby to encourage bonding"
+    "Reassure the family that this is normal baby blues"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Acute onset of elation, sleeplessness and persecutory beliefs soon after birth suggests puerperal psychosis, which is a psychiatric emergency with a risk of harm to mother and baby.",
    "explanations_wrong": {
-    "1": "Baby blues is mild and does not include delusions.",
+    "0": "Leaving her alone with the baby is unsafe.",
     "2": "A week's delay is dangerous in puerperal psychosis.",
-    "3": "Leaving her alone with the baby is unsafe."
+    "3": "Baby blues is mild and does not include delusions."
    },
    "key_point": "Postnatal psychosis: emergency, never leave mother and baby unobserved.",
    "id": "gulf-0670"
@@ -557,20 +557,20 @@
    "item_type": "mcq",
    "stem": "A woman asks about contraception six weeks after birth while fully breastfeeding. Which advice is correct?",
    "options": [
-    "Breastfeeding alone is not reliable contraception, so discuss a method",
     "Breastfeeding fully protects her from pregnancy",
     "She needs no contraception until her periods return",
-    "She should wait a year before considering any method"
+    "She should wait a year before considering any method",
+    "Breastfeeding alone is not reliable contraception, so discuss a method"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Ovulation can return before the first period, so a reliable method is discussed even during exclusive breastfeeding.",
    "explanations_wrong": {
-    "1": "Exclusive breastfeeding reduces but does not eliminate the risk.",
-    "2": "Ovulation can precede the first period, so waiting is unsafe.",
-    "3": "Methods suitable for breastfeeding are available much sooner."
+    "0": "Exclusive breastfeeding reduces but does not eliminate the risk.",
+    "1": "Ovulation can precede the first period, so waiting is unsafe.",
+    "2": "Methods suitable for breastfeeding are available much sooner."
    },
    "key_point": "Postpartum: breastfeeding is not reliable contraception.",
    "id": "gulf-0672"
@@ -583,20 +583,20 @@
    "item_type": "mcq",
    "stem": "A patient with atrial fibrillation has an apical rate of 112/min and a radial rate of 88/min. What does this mean?",
    "options": [
-    "A pulse deficit of 24 beats, which should be reported",
-    "An error in the measurement that can be ignored",
     "A normal finding in atrial fibrillation that needs no report",
-    "That the radial rate is the accurate one to record"
+    "That the radial rate is the accurate one to record",
+    "A pulse deficit of 24 beats, which should be reported",
+    "An error in the measurement that can be ignored"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A pulse deficit means some beats are too weak to produce a peripheral pulse, which reflects poor cardiac output and is reported with both rates.",
    "explanations_wrong": {
-    "1": "The difference is a real finding, not a measurement error.",
-    "2": "A deficit is significant and should be reported.",
-    "3": "Both rates are recorded because the difference is the finding."
+    "0": "A deficit is significant and should be reported.",
+    "1": "Both rates are recorded because the difference is the finding.",
+    "3": "The difference is a real finding, not a measurement error."
    },
    "key_point": "Pulse deficit: record apical and radial, report the difference.",
    "id": "gulf-0673"
@@ -609,19 +609,19 @@
    "item_type": "mcq",
    "stem": "Which measure protects a bed-bound patient's heels from pressure injury?",
    "options": [
+    "Massage the heels firmly each shift",
     "Float the heels with a pillow under the calves",
     "Place a ring cushion under each heel",
-    "Massage the heels firmly each shift",
     "Keep the heels resting on the mattress for stability"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Elevating the calves on a pillow lifts the heels clear of the mattress, which removes the pressure that causes heel injury.",
    "explanations_wrong": {
-    "1": "Ring cushions concentrate pressure on the surrounding tissue.",
-    "2": "Massaging reddened heels can damage fragile tissue further.",
+    "0": "Massaging reddened heels can damage fragile tissue further.",
+    "2": "Ring cushions concentrate pressure on the surrounding tissue.",
     "3": "Continuous contact with the mattress allows pressure injury to develop."
    },
    "key_point": "Heels: float them on a pillow under the calves.",
@@ -635,20 +635,20 @@
    "item_type": "mcq",
    "stem": "A patient cannot bear weight and needs to move from bed to chair. How does the nurse transfer him?",
    "options": [
-    "Use a hoist with two staff and explain each step first",
-    "Ask him to put his arms around her neck and lift",
     "Ask a colleague to lift him under the arms",
-    "Encourage him to slide across without help"
+    "Use a hoist with two staff and explain each step first",
+    "Encourage him to slide across without help",
+    "Ask him to put his arms around her neck and lift"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A hoist with adequate staff protects the patient from a fall and the nurse from back injury, and the patient is told what will happen.",
    "explanations_wrong": {
-    "1": "Holding the nurse's neck risks injury to both.",
-    "2": "Manual lifting under the arms risks injury to staff and patient.",
-    "3": "Sliding unaided risks a fall in a patient who cannot bear weight."
+    "0": "Manual lifting under the arms risks injury to staff and patient.",
+    "2": "Sliding unaided risks a fall in a patient who cannot bear weight.",
+    "3": "Holding the nurse's neck risks injury to both."
    },
    "key_point": "Non-weight-bearing transfer: hoist, two staff, explain first.",
    "id": "gulf-0675"
@@ -661,20 +661,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse complete a pressure injury risk assessment on admission?",
    "options": [
-    "To identify risk early so prevention can start from the first day",
     "To decide which patients need a special diet",
+    "To replace the need for skin inspection",
     "To document the patient's mobility for physiotherapy only",
-    "To replace the need for skin inspection"
+    "To identify risk early so prevention can start from the first day"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Risk assessment on admission identifies patients who need repositioning, support surfaces and skin care before damage occurs.",
    "explanations_wrong": {
-    "1": "Diet is assessed separately, though nutrition affects risk.",
-    "2": "It informs the whole care plan, not only physiotherapy.",
-    "3": "It does not replace inspecting the skin."
+    "0": "Diet is assessed separately, though nutrition affects risk.",
+    "1": "It does not replace inspecting the skin.",
+    "2": "It informs the whole care plan, not only physiotherapy."
    },
    "key_point": "Assess pressure risk on admission to start prevention early.",
    "id": "gulf-0676"
@@ -687,20 +687,20 @@
    "item_type": "mcq",
    "stem": "A patient is receiving oxygen by nasal cannula. Which safety instruction does the nurse give?",
    "options": [
-    "Keep the tubing away from any source of flame and do not smoke",
-    "Apply petroleum jelly inside the nostrils each shift",
     "Store spare cylinders lying flat in the bed space",
-    "Increase the flow yourself whenever you feel breathless"
+    "Apply petroleum jelly inside the nostrils each shift",
+    "Increase the flow yourself whenever you feel breathless",
+    "Keep the tubing away from any source of flame and do not smoke"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Oxygen enriches the air around the patient, so it is kept away from flames and smoking, and the flow is changed only as prescribed.",
    "explanations_wrong": {
+    "0": "Cylinders must be secured upright, not loose in the bed space.",
     "1": "Petroleum products with oxygen increase the risk of fire.",
-    "2": "Cylinders must be secured upright, not loose in the bed space.",
-    "3": "Changing the flow without an order can cause harm."
+    "2": "Changing the flow without an order can cause harm."
    },
    "key_point": "Oxygen: no flames or smoking, flow only as prescribed.",
    "id": "gulf-0677"
@@ -713,14 +713,14 @@
    "item_type": "mcq",
    "stem": "A patient has an approved restraint in place. What must the nurse do while it is used?",
    "options": [
-    "Check the circulation, offer fluids and toileting, and release regularly",
     "Tighten the restraint at each check to keep it secure",
     "Leave the patient alone to reduce stimulation",
-    "Remove the restraint only when the shift ends"
+    "Remove the restraint only when the shift ends",
+    "Check the circulation, offer fluids and toileting, and release regularly"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Restraints restrict movement, so circulation, hydration and toileting are checked at regular intervals and the restraint is released as often as possible for the shortest time needed.",
    "explanations_wrong": {},
@@ -737,8 +737,8 @@
    "options": [
     "Situation, background, assessment and a clear recommendation for this patient",
     "A long account of everything that happened during the shift",
-    "Only the diagnosis and the room number",
-    "The tasks that were not completed"
+    "The tasks that were not completed",
+    "Only the diagnosis and the room number"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -747,8 +747,8 @@
    "explanation_correct": "Structured handover with the situation, background, current assessment and what is needed next transfers the information that changes care.",
    "explanations_wrong": {
     "1": "An unstructured account loses the priorities.",
-    "2": "Diagnosis and room number omit the current state and the plan.",
-    "3": "Unfinished tasks alone omit the patient's condition."
+    "2": "Unfinished tasks alone omit the patient's condition.",
+    "3": "Diagnosis and room number omit the current state and the plan."
    },
    "key_point": "Handover: situation, background, assessment, recommendation.",
    "id": "gulf-0679"
@@ -761,19 +761,19 @@
    "item_type": "mcq",
    "stem": "A competent patient with a gangrenous foot refuses amputation. What should the nurse do?",
    "options": [
-    "Explore his reasons, confirm he understands the risks and document the refusal",
     "Persuade him until he agrees to the operation",
     "Ask the family to sign the consent instead",
+    "Explore his reasons, confirm he understands the risks and document the refusal",
     "Proceed with the operation because it is life saving"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A competent adult can refuse treatment, so the nurse explores the reasons, confirms the decision is informed and documents it, while continuing care and reporting to the team.",
    "explanations_wrong": {
-    "1": "Pressure until he agrees undermines an informed decision.",
-    "2": "A family member cannot consent for a competent adult.",
+    "0": "Pressure until he agrees undermines an informed decision.",
+    "1": "A family member cannot consent for a competent adult.",
     "3": "Operating without consent is unlawful."
    },
    "key_point": "Competent refusal: explore, confirm understanding, document.",
@@ -787,14 +787,14 @@
    "item_type": "mcq",
    "stem": "Two patients need a critical care bed and only one is free. Which one has the greater claim?",
    "options": [
-    "The patient whose condition is deteriorating and can be stabilised with critical care",
+    "The patient who is least likely to survive",
     "The patient who has been in hospital the longest",
     "The patient whose family has asked most often",
-    "The patient who is least likely to survive"
+    "The patient whose condition is deteriorating and can be stabilised with critical care"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Critical care beds go to patients who need the monitoring and treatment and can benefit from it, judged on clinical need rather than time or family pressure.",
    "explanations_wrong": {},

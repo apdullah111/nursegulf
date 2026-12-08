@@ -40,20 +40,20 @@
    "item_type": "mcq",
    "stem": "A registered nurse is assigning care for six medical-surgical clients to a practical nurse and two nursing assistants. Which client should the registered nurse keep rather than delegate to the practical nurse?",
    "options": [
-    "A client two hours after a liver biopsy who is reporting increasing abdominal pain",
     "A client on day four after a total knee replacement awaiting rehabilitation",
+    "A client requesting help with a shower before breakfast",
     "A client with a chronic wound needing a dressing change",
-    "A client requesting help with a shower before breakfast"
+    "A client two hours after a liver biopsy who is reporting increasing abdominal pain"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A client shortly after an invasive procedure with new abdominal pain needs the assessment and judgement of the registered nurse, because bleeding is possible.",
    "explanations_wrong": {
-    "1": "This client is stable and rehabilitation is routine care within the practical nurse's scope.",
-    "2": "A routine chronic wound dressing is a practical nurse task.",
-    "3": "Assisting a stable client with hygiene is a task for the assistant or practical nurse."
+    "0": "This client is stable and rehabilitation is routine care within the practical nurse's scope.",
+    "1": "Assisting a stable client with hygiene is a task for the assistant or practical nurse.",
+    "2": "A routine chronic wound dressing is a practical nurse task."
    },
    "key_point": "New or worsening pain after an invasive procedure stays with the registered nurse.",
    "id": "nclex-1491"
@@ -67,9 +67,9 @@
    "stem": "A man telephoning the unit says he is a client's son and asks whether his father had the biopsy this morning. The nurse has never met him. What is the best response?",
    "options": [
     "Ask him to hold while the nurse checks whether he is listed as a contact the client approved",
+    "Say the client is fine and end the call quickly",
     "Confirm that the biopsy was done because he says he is the son",
-    "Read the result from the chart so the family is not left waiting",
-    "Say the client is fine and end the call quickly"
+    "Read the result from the chart so the family is not left waiting"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -77,9 +77,9 @@
    ],
    "explanation_correct": "The nurse cannot confirm that the caller is who he says he is, so the answer depends on whether the client approved him as someone who may receive information.",
    "explanations_wrong": {
-    "1": "Even a vague reassurance confirms that the person is a client on the unit.",
-    "2": "Results are given to the client or an approved representative, not to an unverified caller.",
-    "3": "A claim of being a relative over the telephone does not verify identity."
+    "1": "A claim of being a relative over the telephone does not verify identity.",
+    "2": "Even a vague reassurance confirms that the person is a client on the unit.",
+    "3": "Results are given to the client or an approved representative, not to an unverified caller."
    },
    "key_point": "Unverified callers get no client information, not even confirmation of admission.",
    "id": "nclex-1492"
@@ -92,18 +92,18 @@
    "item_type": "mcq",
    "stem": "A nurse finds an unresponsive client on the floor beside the bed and helps return him safely. He has no injury. What documentation is correct?",
    "options": [
-    "Record the findings and care in the client's record, then file an incident report through the reporting system",
     "Write 'incident report completed' in the progress notes to show the event was handled",
+    "Record the findings and care in the client's record, then file an incident report through the reporting system",
     "Record nothing because the client was not injured",
     "Ask the client to sign a statement promising not to tell his family"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The clinical record holds the facts of what the nurse observed and did; the incident report is a separate risk-management document and is not mentioned in the chart.",
    "explanations_wrong": {
-    "1": "Referring to the report in the chart makes the chart a risk document and is not correct practice.",
+    "0": "Referring to the report in the chart makes the chart a risk document and is not correct practice.",
     "2": "A fall without injury is still documented, because the assessment after it matters.",
     "3": "Asking a client to keep an event from his family is not appropriate."
    },
@@ -119,9 +119,9 @@
    "stem": "A client is receiving a continuous heparin infusion. The morning aPTT is well above the therapeutic range and the client has new bruising at the puncture sites. What should the nurse do?",
    "options": [
     "Hold the infusion per the protocol and notify the prescriber with the result",
-    "Increase the rate slightly so the level falls faster",
     "Give the next bolus and recheck the level in six hours",
-    "Document the result and continue at the current rate"
+    "Document the result and continue at the current rate",
+    "Increase the rate slightly so the level falls faster"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -129,9 +129,9 @@
    ],
    "explanation_correct": "A result above the therapeutic range with new bruising points to excessive anticoagulation, so the infusion is held per protocol and the prescriber is told.",
    "explanations_wrong": {
-    "1": "Raising the rate would increase the anticoagulant effect.",
-    "2": "A bolus adds heparin when the level is already too high.",
-    "3": "Continuing unchanged ignores a result that carries bleeding risk."
+    "1": "A bolus adds heparin when the level is already too high.",
+    "2": "Continuing unchanged ignores a result that carries bleeding risk.",
+    "3": "Raising the rate would increase the anticoagulant effect."
    },
    "key_point": "Above-range aPTT with bleeding signs: hold per protocol and notify.",
    "id": "nclex-1494"
@@ -144,20 +144,20 @@
    "item_type": "mcq",
    "stem": "Before giving the morning digoxin dose the nurse finds an apical pulse of 52/min and regular. The client says he feels a little dizzy. What should the nurse do?",
    "options": [
-    "Withhold the dose and notify the prescriber",
+    "Give the dose with food to reduce the dizziness",
     "Give the dose and recheck the pulse in an hour",
     "Give half the dose because the pulse is only slightly low",
-    "Give the dose with food to reduce the dizziness"
+    "Withhold the dose and notify the prescriber"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A pulse this slow with dizziness is a reason to withhold digoxin and report it, because the drug slows conduction further.",
    "explanations_wrong": {
+    "0": "Food does not change the effect of digoxin on heart rate.",
     "1": "Giving the dose and checking later exposes the client to more bradycardia.",
-    "2": "Splitting a prescribed dose is not a nursing decision.",
-    "3": "Food does not change the effect of digoxin on heart rate."
+    "2": "Splitting a prescribed dose is not a nursing decision."
    },
    "key_point": "Digoxin: slow pulse plus symptoms means hold and notify.",
    "id": "nclex-1495"
@@ -170,20 +170,20 @@
    "item_type": "mcq",
    "stem": "Twenty minutes into a vancomycin infusion a client reports itching over the face and neck with flushing across the chest. Blood pressure is unchanged. What should the nurse do?",
    "options": [
+    "Document the flushing as a known effect and take no other action",
     "Stop the infusion, assess him and notify the prescriber about the reaction",
     "Continue the infusion and give an antihistamine at the next scheduled time",
-    "Increase the rate so the course finishes sooner",
-    "Document the flushing as a known effect and take no other action"
+    "Increase the rate so the course finishes sooner"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Flushing of the face and neck during a vancomycin infusion is the infusion reaction pattern, and the infusion is stopped while the client is assessed and the prescriber contacted.",
    "explanations_wrong": {
-    "1": "Continuing the infusion while the reaction is developing is unsafe.",
-    "2": "A faster rate worsens an infusion-rate reaction.",
-    "3": "Documenting alone leaves the reaction unmanaged."
+    "0": "Documenting alone leaves the reaction unmanaged.",
+    "2": "Continuing the infusion while the reaction is developing is unsafe.",
+    "3": "A faster rate worsens an infusion-rate reaction."
    },
    "key_point": "Vancomycin flushing: stop, assess, notify; the rate is the usual culprit.",
    "id": "nclex-1496"
@@ -196,20 +196,20 @@
    "item_type": "mcq",
    "stem": "An older client with new confusion keeps trying to climb out of bed to reach the bathroom. Which set of actions best lowers his fall risk?",
    "options": [
-    "Keep the bed low with the alarm on, put him near the nurses' station and schedule frequent toileting",
     "Raise the side rails on both sides and leave him alone to settle",
+    "Give a sedative so he sleeps through the night",
     "Ask the family to sit with him and stop checking on him so he can rest",
-    "Give a sedative so he sleeps through the night"
+    "Keep the bed low with the alarm on, put him near the nurses' station and schedule frequent toileting"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Falls in a confused client are reduced by a low bed, an alarm, visibility from the desk and proactive toileting, which addresses the reason he is climbing out.",
    "explanations_wrong": {
-    "1": "Full side rails are a restraint risk and do not prevent climbing.",
-    "2": "Withdrawing checks increases the chance that he gets up unwitnessed.",
-    "3": "Sedation raises delirium and fall risk rather than lowering it."
+    "0": "Full side rails are a restraint risk and do not prevent climbing.",
+    "1": "Sedation raises delirium and fall risk rather than lowering it.",
+    "2": "Withdrawing checks increases the chance that he gets up unwitnessed."
    },
    "key_point": "Confused client: low bed, alarm, visibility, scheduled toileting.",
    "id": "nclex-1497"
@@ -222,20 +222,20 @@
    "item_type": "mcq",
    "stem": "A client admitted after a suicide attempt is placed on one-to-one observation. Which action should the nurse take while setting up the room?",
    "options": [
-    "Remove cords, belts and sharps and check everything brought in before it stays",
-    "Let him keep his phone charger because he has been calm since admission",
     "Allow his brother to bring in a razor so he can shave",
-    "Leave the bathroom door closed so he has privacy"
+    "Leave the bathroom door closed so he has privacy",
+    "Let him keep his phone charger because he has been calm since admission",
+    "Remove cords, belts and sharps and check everything brought in before it stays"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A client at risk of self-harm needs an environment stripped of ligature and cutting items, and everything entering the room is checked first.",
    "explanations_wrong": {
-    "1": "A cord is a ligature risk, and calm behaviour early in admission does not remove the risk.",
-    "2": "A razor is a sharps risk and is not allowed.",
-    "3": "Closed doors prevent observation, which is the point of one-to-one care."
+    "0": "A razor is a sharps risk and is not allowed.",
+    "1": "Closed doors prevent observation, which is the point of one-to-one care.",
+    "2": "A cord is a ligature risk, and calm behaviour early in admission does not remove the risk."
    },
    "key_point": "Suicide precautions: no ligature or sharp items, and check everything brought in.",
    "id": "nclex-1498"
@@ -248,20 +248,20 @@
    "item_type": "mcq",
    "stem": "On the first day after an open abdominal operation a client has passed 15 mL of urine in each of the last three hours. Pulse is 112/min, blood pressure 104/68 mmHg and the dressing is dry. What should the nurse do first?",
    "options": [
-    "Check the dressing and abdominal contour, then report the output and vital signs to the prescriber",
-    "Give a bolus of intravenous fluid without contacting anyone",
     "Record the output as adequate and recheck in four hours",
-    "Encourage oral fluids and reassess after dinner"
+    "Give a bolus of intravenous fluid without contacting anyone",
+    "Encourage oral fluids and reassess after dinner",
+    "Check the dressing and abdominal contour, then report the output and vital signs to the prescriber"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Low hourly urine with tachycardia after abdominal surgery suggests a falling circulating volume, and concealed bleeding is checked before the prescriber is told.",
    "explanations_wrong": {
+    "0": "Fifteen millilitres an hour is not adequate output.",
     "1": "Fluid boluses are prescribed, not started by the nurse on judgement alone.",
-    "2": "Fifteen millilitres an hour is not adequate output.",
-    "3": "Oral fluids will not correct a volume problem and delay the report."
+    "2": "Oral fluids will not correct a volume problem and delay the report."
    },
    "key_point": "Oliguria with tachycardia after surgery: look for bleeding, then report.",
    "id": "nclex-1499"
@@ -274,20 +274,20 @@
    "item_type": "mcq",
    "stem": "A nurse sustains a needlestick while recapping a used needle. What should the nurse do first?",
    "options": [
-    "Wash the site with soap and water and report the exposure at once",
-    "Squeeze the site hard to make it bleed, then apply bleach",
     "Cover the site and finish the shift before reporting",
-    "Wait for the source client's blood results before reporting"
+    "Squeeze the site hard to make it bleed, then apply bleach",
+    "Wait for the source client's blood results before reporting",
+    "Wash the site with soap and water and report the exposure at once"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Immediate washing with soap and water and prompt reporting start the exposure process, which includes source testing and any prophylaxis that is indicated.",
    "explanations_wrong": {
+    "0": "Delaying the report delays assessment and any time-sensitive prophylaxis.",
     "1": "Squeezing and bleach are not recommended and can damage tissue.",
-    "2": "Delaying the report delays assessment and any time-sensitive prophylaxis.",
-    "3": "The report comes first so the source can be evaluated."
+    "2": "The report comes first so the source can be evaluated."
    },
    "key_point": "Needlestick: wash, report immediately, then source evaluation.",
    "id": "nclex-1500"
@@ -300,19 +300,19 @@
    "item_type": "mcq",
    "stem": "A client has a shallow open area over the sacrum with a red wound bed and intact surrounding skin. Which intervention matters most for healing?",
    "options": [
+    "Keep the area moist with a thick occlusive dressing changed weekly",
     "Reposition on a schedule and keep all pressure off the area",
     "Massage the reddened skin around the wound each shift",
-    "Keep the area moist with a thick occlusive dressing changed weekly",
     "Encourage him to sit up in the chair for long periods"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "This is a partial-thickness pressure injury, and relieving pressure is the intervention that lets it heal.",
    "explanations_wrong": {
-    "1": "Massaging reddened skin causes further damage.",
-    "2": "A dressing changed weekly does not address the pressure causing the injury.",
+    "0": "A dressing changed weekly does not address the pressure causing the injury.",
+    "2": "Massaging reddened skin causes further damage.",
     "3": "Long periods of sitting load the same area and worsen it."
    },
    "key_point": "Pressure injury care starts with offloading; never massage reddened skin.",
@@ -328,25 +328,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client has watery diarrhoea and a positive test for Clostridioides difficile. Which actions should the nurse include in care? Select all that apply.",
    "options": [
-    "Wash hands with soap and water after contact",
-    "Wear a gown and gloves for every room entry",
     "Use dedicated equipment such as a separate thermometer",
+    "Wash hands with soap and water after contact",
+    "Stop precautions as soon as the stools are formed",
+    "Wear a gown and gloves for every room entry",
     "Clean shared surfaces with a sporicidal agent",
-    "Rely on alcohol hand rub alone after care",
-    "Stop precautions as soon as the stools are formed"
+    "Rely on alcohol hand rub alone after care"
    ],
    "explanation_correct": "C. difficile spores survive alcohol rub, so soap and water, gown and gloves, dedicated equipment and a sporicidal cleaner are the measures that interrupt spread.",
    "explanations_wrong": {
-    "4": "Alcohol rub does not remove spores, so it is not sufficient alone.",
-    "5": "Precautions continue until the criteria set by policy are met, not simply when stools form."
+    "2": "Precautions continue until the criteria set by policy are met, not simply when stools form.",
+    "5": "Alcohol rub does not remove spores, so it is not sufficient alone."
    },
    "key_point": "C. difficile: soap and water, gown and gloves, dedicated gear, sporicidal cleaning.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
     0,
     1,
-    2,
-    3
+    3,
+    4
    ],
    "id": "nclex-1502"
   },
@@ -361,24 +361,24 @@
    "stem": "A client is starting warfarin after a pulmonary embolism. Which statements show correct understanding? Select all that apply.",
    "options": [
     "I will report black stools or unusual bruising right away",
-    "I will tell every clinician that I take warfarin before any procedure",
-    "I will keep my intake of green leafy vegetables about the same each week",
-    "I will keep appointments for blood tests that check how long my blood takes to clot",
     "I will take an extra dose when I forget one",
-    "I will take ibuprofen for headaches instead of paracetamol"
+    "I will keep my intake of green leafy vegetables about the same each week",
+    "I will take ibuprofen for headaches instead of paracetamol",
+    "I will tell every clinician that I take warfarin before any procedure",
+    "I will keep appointments for blood tests that check how long my blood takes to clot"
    ],
    "explanation_correct": "Warfarin teaching covers bleeding warning signs, telling clinicians, steady vitamin K intake and regular clotting tests.",
    "explanations_wrong": {
-    "4": "Doubling doses is unsafe and is not how a missed dose is managed.",
-    "5": "Ibuprofen adds bleeding risk and is not the preferred choice here."
+    "1": "Doubling doses is unsafe and is not how a missed dose is managed.",
+    "3": "Ibuprofen adds bleeding risk and is not the preferred choice here."
    },
    "key_point": "Warfarin: watch for bleeding, steady greens, keep clotting tests, no NSAIDs.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
     2,
-    3
+    4,
+    5
    ],
    "id": "nclex-1503"
   },
@@ -392,25 +392,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client with a new diagnosis of epilepsy is admitted. Which items belong in the plan of care? Select all that apply.",
    "options": [
-    "Keep the bed low with padded side rails and clear the area of hard objects",
-    "Place suction and oxygen equipment where they can be reached quickly",
+    "Hold the arms and legs still during the seizure",
     "Teach the family to time the seizure and not to restrain the limbs",
-    "Note the time the seizure starts and what the movements look like",
     "Insert a padded tongue blade at the start of a seizure",
-    "Hold the arms and legs still during the seizure"
+    "Place suction and oxygen equipment where they can be reached quickly",
+    "Note the time the seizure starts and what the movements look like",
+    "Keep the bed low with padded side rails and clear the area of hard objects"
    ],
    "explanation_correct": "Seizure safety is about protecting the client from injury, keeping airway equipment ready and recording an accurate description.",
    "explanations_wrong": {
-    "4": "Restraining the limbs can cause injury.",
-    "5": "Nothing is placed in the mouth during a seizure."
+    "0": "Nothing is placed in the mouth during a seizure.",
+    "2": "Restraining the limbs can cause injury."
    },
    "key_point": "Seizure care: protect, observe, time, and never restrain or put anything in the mouth.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
     1,
-    2,
-    3
+    3,
+    4,
+    5
    ],
    "id": "nclex-1504"
   },
@@ -424,25 +424,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client with heart failure has received intravenous fluids for two days. Which findings suggest fluid overload? Select all that apply.",
    "options": [
-    "Crackles at the lung bases",
+    "New shortness of breath when lying flat",
     "A weight gain of two kilograms in two days",
     "Neck veins that are distended when he sits up",
-    "New shortness of breath when lying flat",
+    "Urine output of 60 mL per hour",
     "Dry mucous membranes and a flat neck vein",
-    "Urine output of 60 mL per hour"
+    "Crackles at the lung bases"
    ],
    "explanation_correct": "Crackles, rapid weight gain, distended neck veins and orthopnoea are the signs of a fluid volume excess.",
    "explanations_wrong": {
-    "4": "Dry mucous membranes suggest the opposite problem.",
-    "5": "This output is normal and does not indicate overload."
+    "3": "This output is normal and does not indicate overload.",
+    "4": "Dry mucous membranes suggest the opposite problem."
    },
    "key_point": "Fluid overload: crackles, weight gain, distended neck veins, orthopnoea.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
     1,
     2,
-    3
+    5
    ],
    "id": "nclex-1505"
   },
@@ -456,25 +456,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client is going home after a myocardial infarction. Which instructions should the nurse include? Select all that apply.",
    "options": [
-    "Take nitroglycerin as prescribed and sit down before using it",
+    "Stop all activity for six weeks to protect the heart",
+    "Ask about sexual activity and work plans before resuming them",
+    "Skip the statin once the cholesterol result is normal",
     "Join a cardiac rehabilitation programme",
     "Call for help if chest pain lasts longer than a few minutes after rest and one dose",
-    "Ask about sexual activity and work plans before resuming them",
-    "Stop all activity for six weeks to protect the heart",
-    "Skip the statin once the cholesterol result is normal"
+    "Take nitroglycerin as prescribed and sit down before using it"
    ],
    "explanation_correct": "Discharge teaching after infarction covers nitroglycerin use, rehabilitation, when to seek help and how to return to normal activity safely.",
    "explanations_wrong": {
-    "4": "Complete rest is not advised; guided activity is part of recovery.",
-    "5": "The statin continues even when the cholesterol falls, because it is secondary prevention."
+    "0": "Complete rest is not advised; guided activity is part of recovery.",
+    "2": "The statin continues even when the cholesterol falls, because it is secondary prevention."
    },
    "key_point": "After infarction: nitroglycerin, rehab, know when to call, plan the return to activity.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
     1,
-    2,
-    3
+    3,
+    4,
+    5
    ],
    "id": "nclex-1506"
   },
@@ -488,25 +488,25 @@
    "scoring_method": "plus_minus",
    "stem": "A registered nurse is working with a nursing assistant. Which tasks can be delegated to the assistant? Select all that apply.",
    "options": [
-    "Measuring and recording a stable client's blood pressure",
-    "Helping a client walk to the bathroom",
     "Recording intake and output for a client who is stable",
-    "Reporting that a client has refused breakfast",
+    "Measuring and recording a stable client's blood pressure",
+    "Teaching a new client how to use an inhaler",
+    "Helping a client walk to the bathroom",
     "Deciding whether a client's chest pain needs a nitroglycerin dose",
-    "Teaching a new client how to use an inhaler"
+    "Reporting that a client has refused breakfast"
    ],
    "explanation_correct": "Assistants take on routine measurement, mobility and intake-output tasks, and they report changes; assessment, teaching and judgement stay with the nurse.",
    "explanations_wrong": {
-    "4": "Deciding on a medication for chest pain is nursing assessment and judgement.",
-    "5": "Teaching is not delegated to assistive staff."
+    "2": "Teaching is not delegated to assistive staff.",
+    "4": "Deciding on a medication for chest pain is nursing assessment and judgement."
    },
    "key_point": "Delegate routine tasks and reporting; keep assessment, teaching and judgement.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
     0,
     1,
-    2,
-    3
+    3,
+    5
    ],
    "id": "nclex-1507"
   },
@@ -518,17 +518,17 @@
    "item_type": "cloze",
    "stem": "A client with SIADH has concentrated urine, a low serum osmolality and no oedema. The nurse expects the serum sodium to be:",
    "options": [
-    "Below the normal range",
-    "Above the normal range",
     "Within the normal range and stable",
-    "Rising steadily without treatment"
+    "Rising steadily without treatment",
+    "Above the normal range",
+    "Below the normal range"
    ],
    "explanation_correct": "In SIADH there is excess water retention, which dilutes the serum sodium and lowers it below the normal range.",
    "explanations_wrong": {},
    "key_point": "SIADH: water retention dilutes sodium, so expect hyponatraemia.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1508"
   },
@@ -540,21 +540,21 @@
    "item_type": "cloze",
    "stem": "A client is admitted after taking a large amount of paracetamol. The nurse anticipates that the prescribed antidote will be:",
    "options": [
+    "Flumazenil",
     "Acetylcysteine",
     "Naloxone",
-    "Flumazenil",
     "Phytonadione"
    ],
    "explanation_correct": "Acetylcysteine replenishes glutathione and is the antidote used after a paracetamol overdose.",
    "explanations_wrong": {
-    "1": "Naloxone reverses opioids, not paracetamol.",
-    "2": "Flumazenil reverses benzodiazepines.",
+    "0": "Flumazenil reverses benzodiazepines.",
+    "2": "Naloxone reverses opioids, not paracetamol.",
     "3": "Phytonadione is vitamin K, used for warfarin effect."
    },
    "key_point": "Paracetamol overdose: acetylcysteine.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1509"
   },
@@ -566,17 +566,17 @@
    "item_type": "cloze",
    "stem": "The nurse writes measurable client outcomes and selects interventions to reach them. This work belongs to which step of the nursing process?",
    "options": [
-    "Planning",
+    "Evaluation",
     "Assessment",
-    "Implementation",
-    "Evaluation"
+    "Planning",
+    "Implementation"
    ],
    "explanation_correct": "Writing outcomes and choosing interventions is planning, which follows assessment and guides what is then carried out.",
    "explanations_wrong": {},
    "key_point": "Outcomes and interventions are written in the planning step.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1510"
   },

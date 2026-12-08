@@ -42,9 +42,9 @@
    "stem": "A newly qualified nurse is asked to care for a client with a central line. What should the supervising nurse do?",
    "options": [
     "Supervise the care directly and check the dressing and line handling",
-    "Assign the client to her and check at the end of the shift",
+    "Take the client herself and give her no explanation",
     "Tell her to ask another new nurse for advice",
-    "Take the client herself and give her no explanation"
+    "Assign the client to her and check at the end of the shift"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -52,9 +52,9 @@
    ],
    "explanation_correct": "A new nurse needs direct supervision with central line care, which carries a bloodstream infection risk if handled incorrectly.",
    "explanations_wrong": {
-    "1": "Checking only at the end of the shift leaves the client exposed.",
+    "1": "Removing the learning opportunity without explanation does not develop competence.",
     "2": "Another new nurse cannot provide the needed supervision.",
-    "3": "Removing the learning opportunity without explanation does not develop competence."
+    "3": "Checking only at the end of the shift leaves the client exposed."
    },
    "key_point": "New nurse, high-risk device: direct supervision.",
    "id": "nclex-0829"
@@ -68,8 +68,8 @@
    "stem": "At the start of the shift the nurse reviews four clients. Which one needs to be seen first?",
    "options": [
     "A client who is sweaty and confused with a glucose of 52 mg/dL",
-    "A client requesting a shower",
     "A client asking for discharge advice",
+    "A client requesting a shower",
     "A client whose dressing is due"
    ],
    "correct_index": 0,
@@ -78,8 +78,8 @@
    ],
    "explanation_correct": "Hypoglycaemia with confusion needs immediate treatment, because the brain is already affected.",
    "explanations_wrong": {
-    "1": "A request for a shower can wait until the urgent client is treated.",
-    "2": "Discharge advice is not urgent.",
+    "1": "Discharge advice is not urgent.",
+    "2": "A request for a shower can wait until the urgent client is treated.",
     "3": "A routine dressing is not time critical."
    },
    "key_point": "Confused and hypoglycaemic: treat first.",
@@ -93,19 +93,19 @@
    "item_type": "mcq",
    "stem": "A client's adult son asks for his father's test results. What should the nurse do?",
    "options": [
-    "Explain that information can only be shared with the client's permission",
-    "Give the results because he is family",
     "Read out only the normal results",
+    "Give the results because he is family",
+    "Explain that information can only be shared with the client's permission",
     "Ask another client's family whether they know him"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Confidentiality applies to family as well, so information is shared only with the client's consent.",
    "explanations_wrong": {
+    "0": "Normal results are still confidential.",
     "1": "Family relationship does not create a right to information.",
-    "2": "Normal results are still confidential.",
     "3": "Involving others breaches confidentiality further."
    },
    "key_point": "Family requests: only with the client's permission.",
@@ -121,8 +121,8 @@
    "options": [
     "Record it as a late entry with the time it was taken and sign it",
     "Record it as if it had been written at the time",
-    "Leave it out because the shift is over",
-    "Ask the next shift to write it"
+    "Ask the next shift to write it",
+    "Leave it out because the shift is over"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -142,9 +142,9 @@
    "stem": "A client who speaks little Arabic is being discharged with a new medicine. What should the nurse arrange?",
    "options": [
     "A trained interpreter for the discharge teaching and written information in his language",
-    "A relative to explain the medicine later",
+    "Discharge without teaching to save time",
     "Written instructions in Arabic without discussion",
-    "Discharge without teaching to save time"
+    "A relative to explain the medicine later"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -152,9 +152,9 @@
    ],
    "explanation_correct": "Understanding the medicine is essential for safety, so a trained interpreter supports the teaching alongside written material.",
    "explanations_wrong": {
-    "1": "A relative may not convey the information accurately.",
+    "1": "Skipping teaching leaves the client at risk of error.",
     "2": "Written information alone does not allow questions.",
-    "3": "Skipping teaching leaves the client at risk of error."
+    "3": "A relative may not convey the information accurately."
    },
    "key_point": "Language barrier: trained interpreter plus written information.",
    "id": "nclex-0833"
@@ -167,20 +167,20 @@
    "item_type": "mcq",
    "stem": "A client uses a nitroglycerin patch. Which instruction is correct?",
    "options": [
-    "Apply it to clean dry skin and rotate sites, avoiding heat sources",
-    "Apply the patch to the same spot each day",
     "Place a hot water bottle over the patch to help absorption",
-    "Cut the patch in half if the headache is severe"
+    "Apply the patch to the same spot each day",
+    "Cut the patch in half if the headache is severe",
+    "Apply it to clean dry skin and rotate sites, avoiding heat sources"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Rotating sites prevents skin irritation, and heat increases absorption unpredictably.",
    "explanations_wrong": {
+    "0": "The same site causes irritation and poor absorption.",
     "1": "Heat can cause a dangerous drop in blood pressure.",
-    "2": "The same site causes irritation and poor absorption.",
-    "3": "Patches are not cut; the prescription is reviewed instead."
+    "2": "Patches are not cut; the prescription is reviewed instead."
    },
    "key_point": "Nitroglycerin patch: rotate sites, no heat.",
    "id": "nclex-0834"
@@ -194,9 +194,9 @@
    "stem": "A client has vomited four times in a shift. What should the nurse assess before giving a prescribed antiemetic?",
    "options": [
     "Hydration status, electrolytes and the likely cause of the vomiting",
-    "Whether the client likes the taste of the medicine",
+    "Whether the client can walk to the bathroom",
     "Whether the family has brought food",
-    "Whether the client can walk to the bathroom"
+    "Whether the client likes the taste of the medicine"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -204,9 +204,9 @@
    ],
    "explanation_correct": "Repeated vomiting risks dehydration and electrolyte loss, so these are assessed alongside giving the prescribed antiemetic.",
    "explanations_wrong": {
-    "1": "Taste is not a clinical consideration here.",
+    "1": "Mobility does not guide antiemetic assessment.",
     "2": "Food brought by the family is not relevant to the assessment.",
-    "3": "Mobility does not guide antiemetic assessment."
+    "3": "Taste is not a clinical consideration here."
    },
    "key_point": "Vomiting: assess hydration and electrolytes.",
    "id": "nclex-0835"
@@ -220,8 +220,8 @@
    "stem": "A client on heparin develops bruising at the injection sites and blood in the urine. What should the nurse do?",
    "options": [
     "Report the findings and prepare to check the clotting studies",
-    "Continue the heparin and document the bruising",
     "Give an extra dose to keep the level steady",
+    "Continue the heparin and document the bruising",
     "Massage the bruised areas"
    ],
    "correct_index": 0,
@@ -230,8 +230,8 @@
    ],
    "explanation_correct": "Bleeding with haematuria suggests over-anticoagulation, so it is reported and clotting studies checked.",
    "explanations_wrong": {
-    "1": "Continuing without review risks serious bleeding.",
-    "2": "An extra dose worsens the bleeding.",
+    "1": "An extra dose worsens the bleeding.",
+    "2": "Continuing without review risks serious bleeding.",
     "3": "Massage increases bruising and tissue damage."
    },
    "key_point": "Heparin with bleeding: report and check clotting.",
@@ -245,18 +245,18 @@
    "item_type": "mcq",
    "stem": "Why are some antibiotics prescribed at evenly spaced intervals?",
    "options": [
-    "To keep a steady level of the drug in the body",
     "To reduce the number of tablets needed",
+    "To keep a steady level of the drug in the body",
     "To avoid the need for food restrictions",
     "To make the course shorter"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Even spacing maintains drug levels above the concentration needed to inhibit the organism.",
    "explanations_wrong": {
-    "1": "Spacing does not change the total number of doses.",
+    "0": "Spacing does not change the total number of doses.",
     "2": "Food restrictions are separate from timing.",
     "3": "The course length is set by the infection."
    },
@@ -271,20 +271,20 @@
    "item_type": "mcq",
    "stem": "What must the nurse do when labelling a specimen?",
    "options": [
-    "Label it at the bedside against the client's identity and the request",
-    "Label it in the laboratory to save time",
     "Label several specimens together at the desk",
-    "Use the bed number as the identifier"
+    "Label it in the laboratory to save time",
+    "Use the bed number as the identifier",
+    "Label it at the bedside against the client's identity and the request"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Bedside labelling against two identifiers prevents specimens being attributed to the wrong client.",
    "explanations_wrong": {
+    "0": "Labelling in batches risks mixing specimens.",
     "1": "Labelling away from the bedside invites error.",
-    "2": "Labelling in batches risks mixing specimens.",
-    "3": "Bed numbers are not identifiers."
+    "2": "Bed numbers are not identifiers."
    },
    "key_point": "Specimens: label at the bedside with two identifiers.",
    "id": "nclex-0838"
@@ -297,20 +297,20 @@
    "item_type": "mcq",
    "stem": "A client is restless and trying to climb out of bed. Which action does the nurse try first?",
    "options": [
-    "Stay with the client, reorient him and meet his needs such as toileting",
+    "Give a sedative without an order",
     "Apply restraints immediately",
-    "Raise all four side rails",
-    "Give a sedative without an order"
+    "Stay with the client, reorient him and meet his needs such as toileting",
+    "Raise all four side rails"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Less restrictive measures are tried first, and they often address the reason for restlessness.",
    "explanations_wrong": {
+    "0": "Sedation requires a prescribed order and is not the first measure.",
     "1": "Restraints are used only when other measures fail.",
-    "2": "Four raised rails increase injury risk if he climbs over.",
-    "3": "Sedation requires a prescribed order and is not the first measure."
+    "3": "Four raised rails increase injury risk if he climbs over."
    },
    "key_point": "Restlessness: supervision and meeting needs come first.",
    "id": "nclex-0839"
@@ -323,20 +323,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse leave a client's bed after giving care?",
    "options": [
-    "Low, braked, with the call bell within reach",
-    "High with the brakes off",
     "At hip height with the call bell on the floor",
-    "Low with the brakes off and the call bell on the locker"
+    "Low, braked, with the call bell within reach",
+    "Low with the brakes off and the call bell on the locker",
+    "High with the brakes off"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A low braked bed with a reachable call bell reduces the risk of falls and injury.",
    "explanations_wrong": {
-    "1": "A high bed with no brakes is a serious hazard.",
-    "2": "A call bell on the floor cannot be reached.",
-    "3": "No brakes allow the bed to move."
+    "0": "A call bell on the floor cannot be reached.",
+    "2": "No brakes allow the bed to move.",
+    "3": "A high bed with no brakes is a serious hazard."
    },
    "key_point": "Leave the bed low, braked, call bell in reach.",
    "id": "nclex-0840"
@@ -349,20 +349,20 @@
    "item_type": "mcq",
    "stem": "Which findings suggest pneumonia in an older client?",
    "options": [
-    "Fever, productive cough and increased respiratory rate",
     "Bradycardia with hypertension",
-    "Weight gain with ankle swelling",
-    "Polyuria with thirst"
+    "Fever, productive cough and increased respiratory rate",
+    "Polyuria with thirst",
+    "Weight gain with ankle swelling"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Fever, sputum production and tachypnoea reflect infection in the lung, though older clients may present with confusion alone.",
    "explanations_wrong": {
-    "1": "Bradycardia with hypertension is not typical.",
-    "2": "Oedema suggests fluid overload.",
-    "3": "Polyuria with thirst suggests hyperglycaemia."
+    "0": "Bradycardia with hypertension is not typical.",
+    "2": "Polyuria with thirst suggests hyperglycaemia.",
+    "3": "Oedema suggests fluid overload."
    },
    "key_point": "Pneumonia: fever, sputum, tachypnoea; confusion in older clients.",
    "id": "nclex-0841"
@@ -375,20 +375,20 @@
    "item_type": "mcq",
    "stem": "A client with heart failure wakes at night fighting for breath and is better sitting up. What does this describe?",
    "options": [
+    "A normal sleep pattern for his age",
     "Paroxysmal nocturnal dyspnoea from fluid redistribution when lying flat",
-    "A panic attack that needs sedation",
     "Asthma that only occurs at night",
-    "A normal sleep pattern for his age"
+    "A panic attack that needs sedation"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Lying flat redistributes fluid to the lungs, causing breathlessness at night, which is why the head of the bed is raised.",
    "explanations_wrong": {
-    "1": "Sedation would worsen the underlying problem.",
+    "0": "Waking breathless is not a normal age-related finding.",
     "2": "The pattern with heart failure points to fluid, not asthma.",
-    "3": "Waking breathless is not a normal age-related finding."
+    "3": "Sedation would worsen the underlying problem."
    },
    "key_point": "Night breathlessness relieved by sitting up: fluid in the lungs.",
    "id": "nclex-0842"
@@ -401,20 +401,20 @@
    "item_type": "mcq",
    "stem": "Which set of findings suggests that a client is having a stroke?",
    "options": [
-    "Sudden facial droop, arm weakness and slurred speech",
+    "Bilateral leg pain on walking",
     "Gradual weakness over several months",
-    "Tremor that improves with rest",
-    "Bilateral leg pain on walking"
+    "Sudden facial droop, arm weakness and slurred speech",
+    "Tremor that improves with rest"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Sudden focal neurological deficits indicate a stroke and need immediate assessment.",
    "explanations_wrong": {
+    "0": "Leg pain on walking suggests claudication.",
     "1": "Gradual weakness over months suggests another cause.",
-    "2": "Tremor at rest suggests a different condition.",
-    "3": "Leg pain on walking suggests claudication."
+    "3": "Tremor at rest suggests a different condition."
    },
    "key_point": "Sudden facial droop, arm weakness, slurred speech: stroke.",
    "id": "nclex-0843"
@@ -427,20 +427,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a family about hand washing for children?",
    "options": [
-    "Wash with soap and water after toileting and before eating",
     "Use hand gel only, as it is quicker",
     "Wash hands once a day",
-    "Wash only when the hands look dirty"
+    "Wash only when the hands look dirty",
+    "Wash with soap and water after toileting and before eating"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Soap and water after toileting and before eating reduces the spread of infection in children.",
    "explanations_wrong": {
-    "1": "Gel is useful but soap and water is preferred when hands are soiled.",
-    "2": "Washing once a day is not enough to prevent the spread of infection.",
-    "3": "Organisms are present without visible dirt."
+    "0": "Gel is useful but soap and water is preferred when hands are soiled.",
+    "1": "Washing once a day is not enough to prevent the spread of infection.",
+    "2": "Organisms are present without visible dirt."
    },
    "key_point": "Children: soap and water after toileting and before eating.",
    "id": "nclex-0844"
@@ -453,20 +453,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse advise parents to protect an infant from the sun?",
    "options": [
-    "Keep the infant in the shade with light clothing and a hat",
+    "Leave the infant in direct sun for short periods",
     "Apply sunscreen thickly to the whole body from birth",
     "Use a sunbed to build tolerance",
-    "Leave the infant in direct sun for short periods"
+    "Keep the infant in the shade with light clothing and a hat"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Shade, clothing and a hat protect an infant's thin skin without relying on sunscreen.",
    "explanations_wrong": {
+    "0": "Direct sun causes burning quickly.",
     "1": "Sunscreen is not the first choice for very young infants.",
-    "2": "Sunbeds are harmful at any age.",
-    "3": "Direct sun causes burning quickly."
+    "2": "Sunbeds are harmful at any age."
    },
    "key_point": "Infants: shade, clothing, hat.",
    "id": "nclex-0845"
@@ -479,20 +479,20 @@
    "item_type": "mcq",
    "stem": "Which activity best reduces falls in an older adult?",
    "options": [
-    "Regular balance and strength exercises such as tai chi",
-    "Staying seated for most of the day",
     "Walking only on carpeted floors",
-    "Avoiding all exercise to prevent injury"
+    "Regular balance and strength exercises such as tai chi",
+    "Avoiding all exercise to prevent injury",
+    "Staying seated for most of the day"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Balance and strength training improves stability and reduces falls, which is more effective than avoiding activity.",
    "explanations_wrong": {
-    "1": "Prolonged sitting causes weakness and increases risk.",
-    "2": "Limiting walking to carpet does not build balance.",
-    "3": "Avoiding exercise increases frailty and falls."
+    "0": "Limiting walking to carpet does not build balance.",
+    "2": "Avoiding exercise increases frailty and falls.",
+    "3": "Prolonged sitting causes weakness and increases risk."
    },
    "key_point": "Older adults: balance and strength exercise reduces falls.",
    "id": "nclex-0846"
@@ -505,20 +505,20 @@
    "item_type": "mcq",
    "stem": "How often does a dependent client need mouth care?",
    "options": [
+    "Only when the client asks",
     "Regularly through the day, and after meals",
-    "Once a day at the morning wash",
     "Twice a week",
-    "Only when the client asks"
+    "Once a day at the morning wash"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Frequent mouth care keeps a dependent client comfortable and prevents mucosal infection and dental problems.",
    "explanations_wrong": {
-    "1": "Once daily is not enough for a dependent client.",
+    "0": "Care is planned, not only given on request.",
     "2": "Twice weekly allows significant problems to develop.",
-    "3": "Care is planned, not only given on request."
+    "3": "Once daily is not enough for a dependent client."
    },
    "key_point": "Dependent client: mouth care regularly and after meals.",
    "id": "nclex-0847"
@@ -531,20 +531,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse avoid shaking linen when making a bed?",
    "options": [
-    "Shaking disperses organisms and dust into the air",
     "Shaking wrinkles the sheets",
-    "Shaking takes too long",
-    "Shaking damages the mattress"
+    "Shaking disperses organisms and dust into the air",
+    "Shaking damages the mattress",
+    "Shaking takes too long"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Shaking linen releases particles that can be inhaled or settle on surfaces, so linen is handled gently and bagged.",
    "explanations_wrong": {
-    "1": "Wrinkled sheets are not the reason linen is handled gently.",
-    "2": "Saving time is not the reason for handling linen this way.",
-    "3": "Mattress damage is not the concern."
+    "0": "Wrinkled sheets are not the reason linen is handled gently.",
+    "2": "Mattress damage is not the concern.",
+    "3": "Saving time is not the reason for handling linen this way."
    },
    "key_point": "Bed making: never shake linen.",
    "id": "nclex-0848"
@@ -557,20 +557,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse place a pillow between the knees of a client lying on his side?",
    "options": [
-    "To keep the hips aligned and reduce pressure between the knees",
+    "To make the bed easier to make",
     "To keep the client from rolling onto his back",
     "To raise the legs above the heart",
-    "To make the bed easier to make"
+    "To keep the hips aligned and reduce pressure between the knees"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A pillow between the knees keeps the spine and hips aligned and prevents the knees pressing together.",
    "explanations_wrong": {
+    "0": "Bed making is not the purpose.",
     "1": "The pillow does not stop the client rolling onto his back.",
-    "2": "The pillow does not raise the legs above the level of the heart.",
-    "3": "Bed making is not the purpose."
+    "2": "The pillow does not raise the legs above the level of the heart."
    },
    "key_point": "Side-lying: pillow between the knees.",
    "id": "nclex-0849"
@@ -584,9 +584,9 @@
    "stem": "Why is nail polish removed before surgery?",
    "options": [
     "So the nail beds can be observed for oxygenation and perfusion",
+    "To keep the theatre clean",
     "To prevent infection of the nail bed",
-    "Because polish interferes with the anaesthetic",
-    "To keep the theatre clean"
+    "Because polish interferes with the anaesthetic"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -594,9 +594,9 @@
    ],
    "explanation_correct": "Nail beds are used to assess colour and capillary refill, and polish hides those signs during anaesthesia.",
    "explanations_wrong": {
-    "1": "Infection prevention is not the main reason.",
-    "2": "Polish does not affect the anaesthetic.",
-    "3": "Theatre cleanliness is not the reason."
+    "1": "Theatre cleanliness is not the reason.",
+    "2": "Infection prevention is not the main reason.",
+    "3": "Polish does not affect the anaesthetic."
    },
    "key_point": "Before surgery: remove nail polish so nail beds can be assessed.",
    "id": "nclex-0850"
@@ -609,19 +609,19 @@
    "item_type": "mcq",
    "stem": "Why does the nurse check bowel sounds before advancing a client's diet after surgery?",
    "options": [
-    "Absent sounds suggest the bowel has not recovered and oral intake would be unsafe",
-    "Bowel sounds decide the client's fluid allowance",
     "It replaces the need to ask about flatus",
+    "Bowel sounds decide the client's fluid allowance",
+    "Absent sounds suggest the bowel has not recovered and oral intake would be unsafe",
     "It shows whether the client is in pain"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Returning bowel function is what allows oral intake, and absent sounds mean food would not be tolerated.",
    "explanations_wrong": {
+    "0": "Flatus and bowel actions are still assessed.",
     "1": "Fluid allowance is set by prescription.",
-    "2": "Flatus and bowel actions are still assessed.",
     "3": "Pain is assessed on its own and is not shown by bowel sounds."
    },
    "key_point": "Advance diet only when bowel function has returned.",
@@ -635,19 +635,19 @@
    "item_type": "mcq",
    "stem": "A client with depression has stopped attending to hygiene. What should the nurse do?",
    "options": [
+    "Tell him he must try harder",
     "Set small achievable goals with him and give praise for each step",
     "Do everything for him to reduce his effort",
-    "Tell him he must try harder",
     "Wait until he asks for help"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Small steps build a sense of achievement, which supports recovery better than demands or doing everything for him.",
    "explanations_wrong": {
-    "1": "Doing everything removes the chance to build confidence.",
-    "2": "Telling him to try harder adds pressure without support.",
+    "0": "Telling him to try harder adds pressure without support.",
+    "2": "Doing everything removes the chance to build confidence.",
     "3": "Waiting for him to ask leaves his hygiene needs unmet."
    },
    "key_point": "Depression: small achievable goals with praise.",
@@ -661,18 +661,18 @@
    "item_type": "mcq",
    "stem": "A client is shouting at other clients on the unit. What should the nurse do?",
    "options": [
-    "Speak calmly, set a clear limit and offer a quieter space",
     "Shout back so he understands",
+    "Speak calmly, set a clear limit and offer a quieter space",
     "Ignore the behaviour until it escalates",
     "Restrain him immediately"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Calm limit setting with an alternative reduces escalation and protects other clients.",
    "explanations_wrong": {
-    "1": "Shouting back escalates the situation.",
+    "0": "Shouting back escalates the situation.",
     "2": "Ignoring it allows harm to others.",
     "3": "Restraint is a last resort and is not the first response."
    },

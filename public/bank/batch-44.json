@@ -39,8 +39,8 @@
    "options": [
     "Sublingual glyceryl trinitrate",
     "Aspirin 300 mg chewed",
-    "Oxygen by mask",
-    "Paracetamol for pain"
+    "Paracetamol for pain",
+    "Oxygen by mask"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -49,8 +49,8 @@
    "explanation_correct": "Nitrates combined with sildenafil cause a severe drop in blood pressure, so the combination must be avoided and the prescriber informed.",
    "explanations_wrong": {
     "1": "Aspirin is part of the standard treatment for suspected infarction.",
-    "2": "Oxygen is safe and appropriate for a hypoxic patient.",
-    "3": "Paracetamol does not interact dangerously with sildenafil."
+    "2": "Paracetamol does not interact dangerously with sildenafil.",
+    "3": "Oxygen is safe and appropriate for a hypoxic patient."
    },
    "key_point": "Sildenafil within 24 hours: no nitrates.",
    "id": "gulf-0740"
@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "A patient with heart failure is on a fluid restriction. Which action helps him keep to it?",
    "options": [
-    "Spreading his allowance across the day and recording every drink",
     "Drinking it all in the morning to get it over with",
     "Counting only water and ignoring tea and soup",
-    "Sucking ice cubes without counting them"
+    "Sucking ice cubes without counting them",
+    "Spreading his allowance across the day and recording every drink"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A restriction works when the allowance is spread out and every fluid, including ice, soup and drinks, is measured and recorded.",
    "explanations_wrong": {
-    "1": "Drinking it all at once leaves him thirsty for the rest of the day.",
-    "2": "Tea and soup count as fluid and must be included.",
-    "3": "Ice melts into fluid and counts toward the allowance."
+    "0": "Drinking it all at once leaves him thirsty for the rest of the day.",
+    "1": "Tea and soup count as fluid and must be included.",
+    "2": "Ice melts into fluid and counts toward the allowance."
    },
    "key_point": "Fluid restriction: spread the allowance, count every fluid.",
    "id": "gulf-0741"
@@ -89,20 +89,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse teach a patient to use a peak flow meter?",
    "options": [
-    "Stand up, take a deep breath and blow out as hard and fast as possible, best of three",
+    "Take one reading and record the highest number seen",
     "Sit down and blow slowly and gently into the meter",
-    "Use it only when he feels unwell, once a month",
-    "Take one reading and record the highest number seen"
+    "Stand up, take a deep breath and blow out as hard and fast as possible, best of three",
+    "Use it only when he feels unwell, once a month"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Standing, a full inspiration and a maximal forced expiration give the reading, and the best of three attempts is recorded for comparison with his personal best.",
    "explanations_wrong": {
+    "0": "One reading is unreliable and is not the best of three.",
     "1": "Blowing slowly does not measure peak flow.",
-    "2": "Regular readings, not only when unwell, show the trend.",
-    "3": "One reading is unreliable and is not the best of three."
+    "3": "Regular readings, not only when unwell, show the trend."
    },
    "key_point": "Peak flow: stand, full breath, blast out, best of three.",
    "id": "gulf-0742"
@@ -115,18 +115,18 @@
    "item_type": "mcq",
    "stem": "A patient with severe COPD becomes breathless while dressing. Which advice helps?",
    "options": [
-    "Pace the activity, sit to dress and rest between steps",
     "Hold his breath while dressing to save energy",
+    "Pace the activity, sit to dress and rest between steps",
     "Do everything at once so he can rest afterwards",
     "Avoid all activity and stay in bed"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Pacing, sitting for tasks and resting between steps reduce oxygen demand so he can complete activities without severe breathlessness.",
    "explanations_wrong": {
-    "1": "Breath holding increases breathlessness and air trapping.",
+    "0": "Breath holding increases breathlessness and air trapping.",
     "2": "Doing everything at once causes exhaustion and distress.",
     "3": "Complete inactivity causes weakness and worsens function."
    },
@@ -143,8 +143,8 @@
    "options": [
     "Never stop the insulin and check the glucose and ketones more often",
     "Stop insulin until he can eat normally",
-    "Take a double dose of insulin to cover the illness",
-    "Drink only water and take no insulin"
+    "Drink only water and take no insulin",
+    "Take a double dose of insulin to cover the illness"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -153,8 +153,8 @@
    "explanation_correct": "Illness raises glucose even when the patient is not eating, so insulin continues, glucose and ketones are monitored and medical advice is sought if ketones rise.",
    "explanations_wrong": {
     "1": "Stopping insulin in type 1 diabetes risks ketoacidosis.",
-    "2": "Doubling the dose without monitoring risks hypoglycaemia.",
-    "3": "Water without insulin allows ketones to build up."
+    "2": "Water without insulin allows ketones to build up.",
+    "3": "Doubling the dose without monitoring risks hypoglycaemia."
    },
    "key_point": "Sick days: keep the insulin, monitor glucose and ketones.",
    "id": "gulf-0744"
@@ -167,20 +167,20 @@
    "item_type": "mcq",
    "stem": "A patient taking metformin is due to have a scan with contrast dye. What should the nurse check?",
    "options": [
-    "Whether the metformin should be paused around the procedure as directed",
     "That the dose is doubled before the scan",
+    "That the metformin is given with the contrast",
     "That the patient stops all fluids for the day",
-    "That the metformin is given with the contrast"
+    "Whether the metformin should be paused around the procedure as directed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Contrast can affect kidney function, and metformin may need to be paused and restarted after renal function is checked, following the local protocol.",
    "explanations_wrong": {
-    "1": "Doubling the dose increases the risk of lactic acidosis.",
-    "2": "Fluid restriction around contrast increases kidney risk.",
-    "3": "Taking metformin with contrast is not appropriate."
+    "0": "Doubling the dose increases the risk of lactic acidosis.",
+    "1": "Taking metformin with contrast is not appropriate.",
+    "2": "Fluid restriction around contrast increases kidney risk."
    },
    "key_point": "Metformin and contrast: check whether it should be paused.",
    "id": "gulf-0745"
@@ -195,8 +195,8 @@
    "options": [
     "Weight-bearing exercise, adequate calcium and vitamin D, and fall prevention at home",
     "Bed rest to protect the bones from breaking",
-    "High-impact jumping exercise every day",
-    "Avoiding all dairy products"
+    "Avoiding all dairy products",
+    "High-impact jumping exercise every day"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -205,8 +205,8 @@
    "explanation_correct": "Weight-bearing exercise, calcium and vitamin D support bone strength, and removing trip hazards reduces the falls that cause fractures.",
    "explanations_wrong": {
     "1": "Bed rest accelerates bone loss and weakens muscles.",
-    "2": "High-impact exercise increases fracture risk in fragile bones.",
-    "3": "Avoiding dairy reduces calcium intake."
+    "2": "Avoiding dairy reduces calcium intake.",
+    "3": "High-impact exercise increases fracture risk in fragile bones."
    },
    "key_point": "Osteoporosis: weight-bearing exercise, calcium and vitamin D, prevent falls.",
    "id": "gulf-0746"
@@ -219,20 +219,20 @@
    "item_type": "mcq",
    "stem": "A patient has a venous leg ulcer. Before applying compression bandaging, what must the nurse check?",
    "options": [
-    "That the arterial circulation is adequate, with palpable foot pulses",
-    "That the ulcer is completely dry",
+    "That the leg has been elevated for 24 hours",
     "That the patient can tolerate tight clothing",
-    "That the leg has been elevated for 24 hours"
+    "That the arterial circulation is adequate, with palpable foot pulses",
+    "That the ulcer is completely dry"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Compression is effective for venous ulcers but dangerous if arterial supply is poor, so pulses and ankle pressure are checked first.",
    "explanations_wrong": {
-    "1": "A dry ulcer is not the deciding factor for compression.",
-    "2": "Clothing tolerance does not indicate arterial supply.",
-    "3": "Prolonged elevation beforehand is not the safety check."
+    "0": "Prolonged elevation beforehand is not the safety check.",
+    "1": "Clothing tolerance does not indicate arterial supply.",
+    "3": "A dry ulcer is not the deciding factor for compression."
    },
    "key_point": "Compression: confirm arterial circulation first.",
    "id": "gulf-0747"
@@ -245,20 +245,20 @@
    "item_type": "mcq",
    "stem": "A patient with multiple sclerosis reports new leg weakness and blurred vision that has worsened over two days. What should the nurse do?",
    "options": [
-    "Report the change and help him avoid overheating and fatigue",
-    "Tell him these symptoms are permanent and untreatable",
     "Encourage vigorous exercise to rebuild strength",
-    "Give a hot bath to relax the muscles"
+    "Give a hot bath to relax the muscles",
+    "Report the change and help him avoid overheating and fatigue",
+    "Tell him these symptoms are permanent and untreatable"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "New or worsening neurological symptoms suggest a relapse, which needs medical review, and heat and fatigue can worsen symptoms in multiple sclerosis.",
    "explanations_wrong": {
-    "1": "Some relapse symptoms improve with treatment, so reassurance of permanence is wrong.",
-    "2": "Vigorous exercise during a relapse increases fatigue.",
-    "3": "Heat commonly worsens symptoms in multiple sclerosis."
+    "0": "Vigorous exercise during a relapse increases fatigue.",
+    "1": "Heat commonly worsens symptoms in multiple sclerosis.",
+    "3": "Some relapse symptoms improve with treatment, so reassurance of permanence is wrong."
    },
    "key_point": "MS: new symptoms mean report, avoid heat and fatigue.",
    "id": "gulf-0748"
@@ -271,14 +271,14 @@
    "item_type": "mcq",
    "stem": "Twelve hours after a thyroidectomy a patient reports tingling around the mouth and in the fingers. What should the nurse do?",
    "options": [
-    "Report at once and prepare for calcium levels and treatment",
+    "Massage his hands to relieve the tingling",
     "Reassure him that tingling is expected and needs no action",
     "Give a hot drink and reassess in the morning",
-    "Massage his hands to relieve the tingling"
+    "Report at once and prepare for calcium levels and treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Tingling and cramping after thyroid surgery suggest hypocalcaemia from parathyroid disturbance, which can progress to tetany and needs urgent calcium assessment.",
    "explanations_wrong": {},
@@ -293,20 +293,20 @@
    "item_type": "mcq",
    "stem": "Five days after surgery a patient's wound is red, warm and has purulent discharge, and his temperature is 38.3 C. What should the nurse do?",
    "options": [
-    "Report the findings and prepare for a wound swab as prescribed",
     "Apply a tight dressing and review in a week",
     "Reassure him that redness at this stage is normal",
-    "Remove the sutures without a prescription"
+    "Remove the sutures without a prescription",
+    "Report the findings and prepare for a wound swab as prescribed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Redness, warmth, purulent discharge and fever at day five indicate a surgical site infection, which needs assessment and a wound culture.",
    "explanations_wrong": {
-    "1": "A tight dressing hides the wound and does not treat infection.",
-    "2": "Spreading redness with pus and fever is not a normal finding.",
-    "3": "Removing sutures without an order can cause dehiscence."
+    "0": "A tight dressing hides the wound and does not treat infection.",
+    "1": "Spreading redness with pus and fever is not a normal finding.",
+    "2": "Removing sutures without an order can cause dehiscence."
    },
    "key_point": "Wound infection: report, swab as prescribed.",
    "id": "gulf-0750"
@@ -319,20 +319,20 @@
    "item_type": "mcq",
    "stem": "A patient with cancer pain has persistent pain controlled between episodes but severe spikes. Which approach is correct?",
    "options": [
+    "Encourage distraction instead of extra analgesia",
     "Give the prescribed breakthrough analgesic in addition to the regular doses",
-    "Increase the regular dose every time pain spikes",
     "Give the breakthrough analgesic only at the routine times",
-    "Encourage distraction instead of extra analgesia"
+    "Increase the regular dose every time pain spikes"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Regular analgesia controls background pain while a separate prescribed breakthrough dose covers episodes, and frequent breakthrough use prompts review of the regular regimen.",
    "explanations_wrong": {
-    "1": "Changing the regular dose without review is not the nurse's decision.",
+    "0": "Distraction alone does not treat severe cancer pain.",
     "2": "Routine timing does not treat a spike that happens between doses.",
-    "3": "Distraction alone does not treat severe cancer pain."
+    "3": "Changing the regular dose without review is not the nurse's decision."
    },
    "key_point": "Cancer pain: regular doses plus prescribed breakthrough doses.",
    "id": "gulf-0751"
@@ -371,19 +371,19 @@
    "item_type": "mcq",
    "stem": "The membranes are ruptured artificially. What does the nurse check and record?",
    "options": [
-    "The fetal heart rate and the colour of the fluid",
     "The woman's appetite and thirst",
     "The number of pads in the room",
+    "The fetal heart rate and the colour of the fluid",
     "The time of the next meal"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "After rupture the fetal heart is checked for decelerations and the fluid is inspected, because meconium staining or bleeding changes the plan.",
    "explanations_wrong": {
-    "1": "Appetite does not indicate fetal wellbeing.",
-    "2": "Pad numbers do not reflect the fluid's character.",
+    "0": "Appetite does not indicate fetal wellbeing.",
+    "1": "Pad numbers do not reflect the fluid's character.",
     "3": "Meal times are irrelevant to this check."
    },
    "key_point": "Rupture of membranes: check the fetal heart and the fluid.",
@@ -397,20 +397,20 @@
    "item_type": "mcq",
    "stem": "A woman's labour is complicated by thick meconium-stained liquor. What does the nurse do?",
    "options": [
-    "Report at once and prepare for closer fetal monitoring",
-    "Reassure her that this is a normal finding",
     "Stop monitoring because the fluid explains everything",
-    "Advise her to push harder to deliver quickly"
+    "Report at once and prepare for closer fetal monitoring",
+    "Advise her to push harder to deliver quickly",
+    "Reassure her that this is a normal finding"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Thick meconium suggests fetal distress and the risk of meconium aspiration, so it is reported and monitoring increased with preparation for paediatric support.",
    "explanations_wrong": {
-    "1": "Thick meconium is not normal and needs review.",
-    "2": "Monitoring becomes more important, not less.",
-    "3": "Pushing harder is not a treatment for fetal compromise."
+    "0": "Monitoring becomes more important, not less.",
+    "2": "Pushing harder is not a treatment for fetal compromise.",
+    "3": "Thick meconium is not normal and needs review."
    },
    "key_point": "Thick meconium: report and increase monitoring.",
    "id": "gulf-0754"
@@ -423,19 +423,19 @@
    "item_type": "mcq",
    "stem": "A mother is expressing breast milk for her preterm baby. Which advice is correct?",
    "options": [
-    "Label the container with the date and time and store it as the unit advises",
     "Keep expressed milk at room temperature for the whole day",
     "Store milk in an unlabelled bottle for later use",
+    "Label the container with the date and time and store it as the unit advises",
     "Thaw frozen milk in boiling water"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Labelling with date and time and following the unit's storage guidance keeps milk safe and ensures the oldest is used first.",
    "explanations_wrong": {
-    "1": "Milk left out all day is unsafe.",
-    "2": "Unlabelled milk cannot be safely identified.",
+    "0": "Milk left out all day is unsafe.",
+    "1": "Unlabelled milk cannot be safely identified.",
     "3": "Boiling water damages the milk's protective properties."
    },
    "key_point": "Expressed milk: label date and time, store as advised.",
@@ -449,20 +449,20 @@
    "item_type": "mcq",
    "stem": "On the third day after birth, where does the nurse expect to find the uterine fundus?",
    "options": [
-    "About three fingerbreadths below the umbilicus, firm and midline",
+    "Not palpable at all",
     "Level with the xiphisternum",
     "Above the umbilicus and soft",
-    "Not palpable at all"
+    "About three fingerbreadths below the umbilicus, firm and midline"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The uterus contracts down about a fingerbreadth a day after the first day, so by day three it is a few fingerbreadths below the umbilicus and firm.",
    "explanations_wrong": {
+    "0": "A fundus that cannot be felt may indicate a full bladder pushing it up.",
     "1": "A fundus at the xiphisternum would be abnormally high.",
-    "2": "A high soft fundus suggests atony or retained tissue.",
-    "3": "A fundus that cannot be felt may indicate a full bladder pushing it up."
+    "2": "A high soft fundus suggests atony or retained tissue."
    },
    "key_point": "Day three: fundus about three fingers below the umbilicus.",
    "id": "gulf-0756"
@@ -475,20 +475,20 @@
    "item_type": "mcq",
    "stem": "A baby has lost 11% of his birth weight by day four. What should the nurse do?",
    "options": [
-    "Assess feeding and urine output and report for review",
-    "Reassure the mother that any weight loss is normal",
+    "Stop breastfeeding and start formula without advice",
     "Advise giving water between feeds",
-    "Stop breastfeeding and start formula without advice"
+    "Reassure the mother that any weight loss is normal",
+    "Assess feeding and urine output and report for review"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Loss beyond about 10% needs assessment of feeding and output and medical review, because it may indicate inadequate intake or dehydration.",
    "explanations_wrong": {
-    "1": "Up to about 10% is common, but 11% needs review rather than reassurance alone.",
-    "2": "Water between feeds reduces milk intake and does not help.",
-    "3": "Changing feeding without assessment can undermine breastfeeding."
+    "0": "Changing feeding without assessment can undermine breastfeeding.",
+    "1": "Water between feeds reduces milk intake and does not help.",
+    "2": "Up to about 10% is common, but 11% needs review rather than reassurance alone."
    },
    "key_point": "Weight loss over 10%: assess feeding and report.",
    "id": "gulf-0757"
@@ -501,20 +501,20 @@
    "item_type": "mcq",
    "stem": "When is the newborn blood spot screening test usually taken?",
    "options": [
-    "Around day five of life",
-    "Within the first hour after birth",
     "At six weeks of age",
-    "Only if the baby looks unwell"
+    "Within the first hour after birth",
+    "Only if the baby looks unwell",
+    "Around day five of life"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The blood spot test is taken around day five, when feeding is established, so results reflect normal metabolism rather than the first hours after birth.",
    "explanations_wrong": {
+    "0": "Six weeks is too late for the screening window.",
     "1": "Testing in the first hour gives unreliable results.",
-    "2": "Six weeks is too late for the screening window.",
-    "3": "Screening is offered to all babies, not only those who appear unwell."
+    "2": "Screening is offered to all babies, not only those who appear unwell."
    },
    "key_point": "Newborn blood spot: around day five.",
    "id": "gulf-0758"
@@ -527,19 +527,19 @@
    "item_type": "mcq",
    "stem": "Which advice about pelvic floor exercises after birth is correct?",
    "options": [
+    "Practise only when the bladder is full",
     "Start gently as comfort allows and practise regularly through the day",
     "Wait six months before starting any exercises",
-    "Practise only when the bladder is full",
     "Hold the squeeze for as long as possible without rest"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Regular gentle pelvic floor exercises begun soon after birth strengthen the muscles and reduce incontinence.",
    "explanations_wrong": {
-    "1": "A long delay allows weakness to persist.",
-    "2": "Exercises are not done with a full bladder.",
+    "0": "Exercises are not done with a full bladder.",
+    "2": "A long delay allows weakness to persist.",
     "3": "Holding without rest causes fatigue; sets with rest are more effective."
    },
    "key_point": "Pelvic floor: start gently, practise regularly.",
@@ -553,20 +553,20 @@
    "item_type": "mcq",
    "stem": "A woman attends her first antenatal visit at eight weeks. Which action is part of the booking assessment?",
    "options": [
-    "Recording her blood pressure, weight and blood group with a full history",
-    "Waiting until 20 weeks to take any history",
+    "Giving her a date for induction",
     "Advising her to stop all exercise",
-    "Giving her a date for induction"
+    "Waiting until 20 weeks to take any history",
+    "Recording her blood pressure, weight and blood group with a full history"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The booking visit establishes baseline observations, blood group, history and risk factors that guide the rest of the pregnancy.",
    "explanations_wrong": {
-    "1": "Waiting to 20 weeks misses early risk assessment.",
-    "2": "Moderate exercise is encouraged in uncomplicated pregnancy.",
-    "3": "Induction dates are not set at booking."
+    "0": "Induction dates are not set at booking.",
+    "1": "Moderate exercise is encouraged in uncomplicated pregnancy.",
+    "2": "Waiting to 20 weeks misses early risk assessment."
    },
    "key_point": "Booking visit: baseline observations, bloods and full history.",
    "id": "gulf-0760"
@@ -579,19 +579,19 @@
    "item_type": "mcq",
    "stem": "Before giving a medicine or performing a procedure, how does the nurse confirm the patient's identity?",
    "options": [
+    "Asking the patient whether he is Mr Ahmed",
     "Using two identifiers such as full name and date of birth against the record",
     "Using the bed number and the diagnosis",
-    "Asking the patient whether he is Mr Ahmed",
     "Relying on the name board above the bed"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Two independent identifiers checked against the patient's own record prevent wrong-patient errors.",
    "explanations_wrong": {
-    "1": "Bed numbers change and do not identify a person.",
-    "2": "A yes or no answer to a leading question can be given by anyone.",
+    "0": "A yes or no answer to a leading question can be given by anyone.",
+    "2": "Bed numbers change and do not identify a person.",
     "3": "Name boards can be out of date or over the wrong bed."
    },
    "key_point": "Identity: two identifiers checked against the record.",
@@ -605,20 +605,20 @@
    "item_type": "mcq",
    "stem": "Which factor can make a pulse oximeter reading unreliable?",
    "options": [
-    "Poor peripheral perfusion with cold fingers and nail varnish",
     "A warm pink finger with a good pulse",
     "A reading taken while the patient rests quietly",
-    "A probe placed on a clean, dry finger"
+    "A probe placed on a clean, dry finger",
+    "Poor peripheral perfusion with cold fingers and nail varnish"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Poor perfusion, cold extremities and nail varnish interfere with light transmission, so the reading may not reflect the true saturation.",
    "explanations_wrong": {
-    "1": "Warm well-perfused fingers give reliable readings.",
-    "2": "Rest improves the reliability of the reading.",
-    "3": "A clean dry finger gives the best signal."
+    "0": "Warm well-perfused fingers give reliable readings.",
+    "1": "Rest improves the reliability of the reading.",
+    "2": "A clean dry finger gives the best signal."
    },
    "key_point": "Oximetry: poor perfusion and nail varnish distort the reading.",
    "id": "gulf-0762"
@@ -632,9 +632,9 @@
    "stem": "How does the nurse obtain an accurate capillary blood glucose reading?",
    "options": [
     "Wash the finger with soap and water, dry it and use the side of the fingertip",
-    "Use the fingertip pad after applying a drop of fruit juice",
     "Test through a wet finger with alcohol still on it",
-    "Use the thumb because it has the best blood supply"
+    "Use the thumb because it has the best blood supply",
+    "Use the fingertip pad after applying a drop of fruit juice"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -642,9 +642,9 @@
    ],
    "explanation_correct": "Washing and drying removes sugar residues, and the side of the fingertip is less painful and well supplied with blood.",
    "explanations_wrong": {
-    "1": "Sugar on the skin falsely raises the reading.",
-    "2": "Alcohol and moisture dilute the sample and alter the result.",
-    "3": "The thumb is not preferred and is more painful."
+    "1": "Alcohol and moisture dilute the sample and alter the result.",
+    "2": "The thumb is not preferred and is more painful.",
+    "3": "Sugar on the skin falsely raises the reading."
    },
    "key_point": "Glucose: wash, dry, side of the fingertip.",
    "id": "gulf-0763"
@@ -683,20 +683,20 @@
    "item_type": "mcq",
    "stem": "Which action does the nurse take when making an occupied bed?",
    "options": [
-    "Explain the procedure, raise the bed to a safe height and never leave the patient unattended",
-    "Lower the bed and leave the patient to fetch linen",
     "Ask the patient to stand unsupported while the sheets are changed",
-    "Shake the linen to remove dust near the patient"
+    "Explain the procedure, raise the bed to a safe height and never leave the patient unattended",
+    "Shake the linen to remove dust near the patient",
+    "Lower the bed and leave the patient to fetch linen"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Explaining first, working at a safe height and staying with the patient prevent falls and respect dignity.",
    "explanations_wrong": {
-    "1": "Leaving the patient alone on a raised bed risks a fall.",
-    "2": "Standing unsupported risks a fall in a dependent patient.",
-    "3": "Shaking linen spreads dust and organisms near the patient."
+    "0": "Standing unsupported risks a fall in a dependent patient.",
+    "2": "Shaking linen spreads dust and organisms near the patient.",
+    "3": "Leaving the patient alone on a raised bed risks a fall."
    },
    "key_point": "Occupied bed: explain, safe height, never leave the patient.",
    "id": "gulf-0765"
@@ -709,18 +709,18 @@
    "item_type": "mcq",
    "stem": "A patient asks the nurse what his scan results mean. What should the nurse do?",
    "options": [
-    "Acknowledge the question, find out what he has been told and arrange for the doctor to explain",
     "Give her own interpretation of the report",
+    "Acknowledge the question, find out what he has been told and arrange for the doctor to explain",
     "Tell him he does not need to know the results",
     "Say the results are not available and change the subject"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Explaining results is the responsibility of the clinician, so the nurse finds out what the patient understands and arranges a proper explanation without abandoning the question.",
    "explanations_wrong": {
-    "1": "Interpreting a report is outside the nurse's role and can mislead.",
+    "0": "Interpreting a report is outside the nurse's role and can mislead.",
     "2": "Dismissing the question denies the patient information he is entitled to.",
     "3": "Changing the subject leaves him anxious and uninformed."
    },
@@ -736,9 +736,9 @@
    "stem": "A nurse is asked to care for a patient whose needs are outside her competence. What should she do?",
    "options": [
     "Tell the person in charge, state what she can safely do and ask for support or reassignment",
-    "Accept the assignment and hope nothing goes wrong",
     "Ask an unqualified colleague to cover the tasks",
-    "Refuse to work the shift and go home"
+    "Refuse to work the shift and go home",
+    "Accept the assignment and hope nothing goes wrong"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -746,9 +746,9 @@
    ],
    "explanation_correct": "Recognising the limits of competence and escalating protects the patient, and the nurse states what she can do while help is arranged.",
    "explanations_wrong": {
-    "1": "Accepting care beyond competence puts the patient at risk.",
-    "2": "Delegating to someone less qualified increases the risk.",
-    "3": "Leaving the shift removes a nurse from the ward without resolving the gap."
+    "1": "Delegating to someone less qualified increases the risk.",
+    "2": "Leaving the shift removes a nurse from the ward without resolving the gap.",
+    "3": "Accepting care beyond competence puts the patient at risk."
    },
    "key_point": "Beyond competence: say so, ask for support, keep the patient safe.",
    "id": "gulf-0767"
@@ -762,9 +762,9 @@
    "stem": "After a serious medication error the ward team reviews what happened. What is the purpose of this review?",
    "options": [
     "To find the system failures behind the error and prevent recurrence",
-    "To decide which individual to discipline",
     "To record the error in the patient's notes only",
-    "To reassure the family that nothing went wrong"
+    "To reassure the family that nothing went wrong",
+    "To decide which individual to discipline"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -772,9 +772,9 @@
    ],
    "explanation_correct": "A root cause analysis looks at the system, such as staffing, storage and checking processes, so the same error is less likely to happen again.",
    "explanations_wrong": {
-    "1": "Blaming an individual does not correct the system that allowed the error.",
-    "2": "Documentation is necessary but is not the purpose of the review.",
-    "3": "Concealing the event from the family is not acceptable."
+    "1": "Documentation is necessary but is not the purpose of the review.",
+    "2": "Concealing the event from the family is not acceptable.",
+    "3": "Blaming an individual does not correct the system that allowed the error."
    },
    "key_point": "Root cause analysis: fix the system, not just the person.",
    "id": "gulf-0768"
