@@ -18,6 +18,9 @@
   #ng-poster.ng-poster-out{opacity:0}
   @media (prefers-reduced-motion: reduce){#ng-poster{transition:none}}
 </style>
+<noscript><style>#ng-poster{display:none}</style></noscript>
+<style>
+</style>
     <title>King Fahad Medical City interview questions for nurses · NurseGulf</title>
 <meta name="description" content="What King Fahad Medical City in Riyadh asks nurses: the official recruitment journey, what the process involves, and preparation for the questions, with sources for every item." />
 <script>
@@ -38,16 +41,33 @@
    moment the root has content and never fires again in that document. */
 (function () {
   var EMPTY_WAIT_MS = 45000;
-  var root = null, obs = null, timer = null, done = false, retried = false;
+  /* The poster is a wave field painted over the page, and the app is what fades it. If the
+     bundle never runs - blocked, 404 after a publish, a parse error - nothing fades it, and a
+     visitor gets a wave field with no page under it and no way out. The prerendered content is
+     already in the document and needs no script, so after this deadline the poster is dropped
+     and the page is let through. On a load that works the app sets data-ng-app long before
+     this fires and disarm() clears the timer, so the normal path is untouched. */
+  var POSTER_WAIT_MS = 12000;
+  var root = null, obs = null, timer = null, posterTimer = null, done = false, retried = false;
   function el() { if (!root) root = document.getElementById('root'); return root; }
   /* The prerendered HTML fills #root before any script runs, so a child count says nothing about
      whether the app is alive. The bundle sets data-ng-app on <html> once it has rendered; that, and
      only that, is "the app is running". */
   function mounted() { return document.documentElement.hasAttribute('data-ng-app'); }
+  /* Nothing above the content: the poster faded, the intro overlay taken out of the way. Used only
+     when the app has not signalled ready by the deadline, or when the entry script has failed. */
+  function failOpen() {
+    var p = document.getElementById('ng-poster');
+    if (p) p.classList.add('ng-poster-out');
+    var i = document.getElementById('ng-intro');
+    if (i && i.parentNode) i.parentNode.removeChild(i);
+    try { document.documentElement.classList.remove('ng-intro-on'); } catch (e) {}
+  }
   function disarm() {
     if (done) return;
     done = true;
     if (timer) { clearTimeout(timer); timer = null; }
+    if (posterTimer) { clearTimeout(posterTimer); posterTimer = null; }
     if (obs) { obs.disconnect(); obs = null; }
   }
   function entry() { return document.querySelector('script[type="module"][src*="assets/index-"]'); }
@@ -112,7 +132,8 @@
     if (mounted()) { disarm(); return; }
     obs = new MutationObserver(function () { if (mounted()) disarm(); });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ng-app'] });
-    timer = setTimeout(function () { if (!mounted()) screen(); }, EMPTY_WAIT_MS);
+    timer = setTimeout(function () { if (!mounted()) { failOpen(); screen(); } }, EMPTY_WAIT_MS);
+    posterTimer = setTimeout(function () { if (!mounted()) failOpen(); }, POSTER_WAIT_MS);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
   else watch();
@@ -436,7 +457,7 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-BIEmKUeT.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-BGAWiQAG.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-BP0Ykh7m.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/interview/kfmc/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />

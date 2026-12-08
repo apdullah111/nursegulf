@@ -18,6 +18,9 @@
   #ng-poster.ng-poster-out{opacity:0}
   @media (prefers-reduced-motion: reduce){#ng-poster{transition:none}}
 </style>
+<noscript><style>#ng-poster{display:none}</style></noscript>
+<style>
+</style>
     <title>Nursing events and exam sittings · NurseGulf</title>
 <meta name="description" content="Conferences, open days and exam sittings, from the site's own feed." />
 <script>
@@ -38,16 +41,33 @@
    moment the root has content and never fires again in that document. */
 (function () {
   var EMPTY_WAIT_MS = 45000;
-  var root = null, obs = null, timer = null, done = false, retried = false;
+  /* The poster is a wave field painted over the page, and the app is what fades it. If the
+     bundle never runs - blocked, 404 after a publish, a parse error - nothing fades it, and a
+     visitor gets a wave field with no page under it and no way out. The prerendered content is
+     already in the document and needs no script, so after this deadline the poster is dropped
+     and the page is let through. On a load that works the app sets data-ng-app long before
+     this fires and disarm() clears the timer, so the normal path is untouched. */
+  var POSTER_WAIT_MS = 12000;
+  var root = null, obs = null, timer = null, posterTimer = null, done = false, retried = false;
   function el() { if (!root) root = document.getElementById('root'); return root; }
   /* The prerendered HTML fills #root before any script runs, so a child count says nothing about
      whether the app is alive. The bundle sets data-ng-app on <html> once it has rendered; that, and
      only that, is "the app is running". */
   function mounted() { return document.documentElement.hasAttribute('data-ng-app'); }
+  /* Nothing above the content: the poster faded, the intro overlay taken out of the way. Used only
+     when the app has not signalled ready by the deadline, or when the entry script has failed. */
+  function failOpen() {
+    var p = document.getElementById('ng-poster');
+    if (p) p.classList.add('ng-poster-out');
+    var i = document.getElementById('ng-intro');
+    if (i && i.parentNode) i.parentNode.removeChild(i);
+    try { document.documentElement.classList.remove('ng-intro-on'); } catch (e) {}
+  }
   function disarm() {
     if (done) return;
     done = true;
     if (timer) { clearTimeout(timer); timer = null; }
+    if (posterTimer) { clearTimeout(posterTimer); posterTimer = null; }
     if (obs) { obs.disconnect(); obs = null; }
   }
   function entry() { return document.querySelector('script[type="module"][src*="assets/index-"]'); }
@@ -112,7 +132,8 @@
     if (mounted()) { disarm(); return; }
     obs = new MutationObserver(function () { if (mounted()) disarm(); });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ng-app'] });
-    timer = setTimeout(function () { if (!mounted()) screen(); }, EMPTY_WAIT_MS);
+    timer = setTimeout(function () { if (!mounted()) { failOpen(); screen(); } }, EMPTY_WAIT_MS);
+    posterTimer = setTimeout(function () { if (!mounted()) failOpen(); }, POSTER_WAIT_MS);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
   else watch();
@@ -436,7 +457,7 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-BIEmKUeT.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-BGAWiQAG.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-BP0Ykh7m.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/events/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
@@ -471,5 +492,5 @@ html.ng-intro-on #ng-intro{display:block}
   <div class="ngi-hint">tap anywhere to skip</div>
 </div>
 <!-- /ng-intro -->
-<div id="root"><nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="/nursegulf/">NurseGulf</a><span class="pw-snav-links"><a href="/nursegulf/pathways/">Pathways</a><a href="/nursegulf/pathway/egypt/">The Egyptian paperwork</a><a href="/nursegulf/pathway/snle/">Saudi SNLE</a><a href="/nursegulf/pathway/nclex/">US NCLEX-RN</a><a href="/nursegulf/pathway/india/">Sitting the NCLEX in India</a><a href="/nursegulf/forms/">Official forms</a></span></nav><main class="wrap"><section class="sec"><div class="sec-head"><h1>Events</h1></div></section></main><footer class="foot"><div class="foot-in"><a class="foot-brand" href="/nursegulf/"><span class="foot-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"></path><path d="M3 13h2l2 3l2 -6l1 3h3"></path></svg></span><span class="foot-name">NurseGulf</span></a><p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks. Progress stays on this device.</p><p class="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p><nav class="foot-links" aria-label="Site"><a href="/nursegulf/privacy.html">Privacy</a><a href="/nursegulf/credits/">Credits</a></nav></div></footer></div><script type="application/json" id="ng-bank-summary">{"counts":{"gulf":{"adult":638,"maternal_child":519,"fundamentals":338,"management":164},"nclex":{"physiological_adaptation":278,"pharm":280,"risk_potential":211,"safety_infection_control":221,"management_of_care":296,"health_promotion":146,"psychosocial":145,"basic_care":157}},"types":{"gulf":{"mcq":1498,"sata":71,"cloze":18,"highlight":18,"case_study":40,"matrix":14},"nclex":{"highlight":39,"case_study":202,"bowtie":15,"matrix":21,"cloze":44,"mcq":1220,"sata":193}},"totals":{"gulf":1659,"nclex":1734,"nclex_cases":35,"gulf_cases":8},"standalone":{"gulf":1619,"nclex":1524},"casesByTrack":{"nclex":{"count":35,"first":{"id":"nclex-case-001","screens":6}},"gulf":{"count":8,"first":{"id":"gulf-case-001","screens":4}}},"summary":{"items":3393,"cases":43,"files":24,"counted_from":"src/generated/bank (24 emitted group file(s))"}}</script></body>
+<div id="root"><nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="/nursegulf/">NurseGulf</a><span class="pw-snav-links"><a href="/nursegulf/pathways/">Pathways</a><a href="/nursegulf/pathway/egypt/">The Egyptian paperwork</a><a href="/nursegulf/pathway/snle/">Saudi SNLE</a><a href="/nursegulf/pathway/nclex/">US NCLEX-RN</a><a href="/nursegulf/pathway/india/">Sitting the NCLEX in India</a><a href="/nursegulf/forms/">Official forms</a></span></nav><div class="ui-head"><h1 class="ui-title">Events &amp; conferences</h1><p class="ui-lede">Nursing conferences and events, in person and online.</p></div><div class="sec-tabs" data-browse="true" role="tablist" aria-label="Courses, diplomas and events"><button role="tab" aria-selected="false" class="">Courses<b>67</b></button><button role="tab" aria-selected="false" class="">Diplomas</button><button role="tab" aria-selected="true" class="on">Events</button></div><div class="ui-empty"><span class="ui-empty-fig"><svg width="88" height="88" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ui-fig" aria-hidden="true" focusable="false"><rect x="13" y="9" width="22" height="32" rx="3"></rect><rect x="19" y="5" width="10" height="6" rx="2"></rect><path d="M18 17h12"></path><path d="M18 22h8"></path><rect x="18" y="27" width="12" height="7" rx="2" stroke-dasharray="3 3" fill="var(--c-accent)" fill-opacity=".14"></rect></svg></span><h2 class="ui-empty-title">No events yet</h2><div class="ui-empty-actions" data-browse="true"><button class="btn s"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-refresh"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg>Try again</button></div></div><footer class="foot"><div class="foot-in"><a class="foot-brand" href="/nursegulf/"><span class="foot-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"></path><path d="M3 13h2l2 3l2 -6l1 3h3"></path></svg></span><span class="foot-name">NurseGulf</span></a><p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks. Progress stays on this device.</p><p class="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p><nav class="foot-links" aria-label="Site"><a href="/nursegulf/privacy.html">Privacy</a><a href="/nursegulf/credits/">Credits</a></nav></div></footer></div><script type="application/json" id="ng-bank-summary">{"counts":{"gulf":{"adult":638,"maternal_child":519,"fundamentals":338,"management":164},"nclex":{"physiological_adaptation":278,"pharm":280,"risk_potential":211,"safety_infection_control":221,"management_of_care":296,"health_promotion":146,"psychosocial":145,"basic_care":157}},"types":{"gulf":{"mcq":1498,"sata":71,"cloze":18,"highlight":18,"case_study":40,"matrix":14},"nclex":{"highlight":39,"case_study":202,"bowtie":15,"matrix":21,"cloze":44,"mcq":1220,"sata":193}},"totals":{"gulf":1659,"nclex":1734,"nclex_cases":35,"gulf_cases":8},"standalone":{"gulf":1619,"nclex":1524},"casesByTrack":{"nclex":{"count":35,"first":{"id":"nclex-case-001","screens":6}},"gulf":{"count":8,"first":{"id":"gulf-case-001","screens":4}}},"summary":{"items":3393,"cases":43,"files":24,"counted_from":"src/generated/bank (24 emitted group file(s))"}}</script><script type="application/json" id="ng-courses-feed">{"events/index.json":{"__missing":true}}</script></body>
 </html>
