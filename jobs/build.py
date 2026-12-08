@@ -744,6 +744,47 @@ def amh():
 # ---------------- Muscat Private Hospital (Oman) ----------------
 # Server-rendered careers page: <li class="job-row"> with h3 title, p.job-summary and a job-meta list.
 MPH_URL='https://muscatprivatehospital.com/careers/'
+# ---------------- Saudi Hospital, Amman (Jordan) ----------------
+# Own careers site, server-rendered, each posting carries a schema.org JobPosting
+# block: title, description, datePosted, validThrough, employmentType and a named
+# hiringOrganization. That makes the employer name the hospital's own claim.
+SAUDI_HOSP_BASE='https://www.alsaudihospital.com'
+SAUDI_HOSP_LIST=SAUDI_HOSP_BASE+'/en/careers'
+def saudihosp(limit=40):
+    s=get(SAUDI_HOSP_LIST)
+    slugs=list(dict.fromkeys(re.findall(r'href="(/en/careers/[^"#?]+)"',s)))
+    if not slugs: raise RuntimeError('Saudi Hospital careers page listed no postings')
+    out=[]; today=datetime.date.today().isoformat()
+    for sl in slugs[:limit]:
+        url=SAUDI_HOSP_BASE+sl
+        try: page=get(url)
+        except Exception: continue
+        job=None
+        for m in re.finditer(r'(?s)<script type="application/ld\+json">(.*?)</script>',page):
+            try: j=json.loads(m.group(1))
+            except Exception: continue
+            if isinstance(j,dict) and j.get('@type')=='JobPosting': job=j; break
+        if not job: continue
+        title=strip(job.get('title') or '')
+        if not title or not NURSE.search(title): continue
+        if re.search(r'business partner|healthcare assistant|hca\b',title,re.I): continue
+        emp=strip(((job.get('hiringOrganization') or {}).get('name')) or '')
+        if not emp: continue
+        loc=(job.get('jobLocation') or {}).get('address') or {}
+        city=strip(loc.get('addressLocality') or '')
+        country=(loc.get('addressCountry') or 'JO')
+        if isinstance(country,dict): country=country.get('name') or 'JO'
+        country='JO' if str(country).upper().startswith('JO') else str(country).upper()[:2]
+        posted=(job.get('datePosted') or '')[:10] or None
+        dl=(job.get('validThrough') or '')[:10] or None
+        if dl and dl<today: continue
+        desc=strip(job.get('description') or '')
+        out.append(dict(title=title,employer=emp,city=city,country=country,url=url,posted=posted,
+            deadline=dl,source='Saudi Hospital',sector='hospital',listing_page=False,
+            employment_type=('Full time' if 'FULL' in str(job.get('employmentType') or '').upper() else None),
+            description=desc[:4000]))
+    return out
+
 def muscat():
     s=get(MPH_URL)
     if 'Current Openings' not in s or 'job-row' not in s: raise RuntimeError('Muscat Private Hospital careers page lost its openings block')
@@ -1242,7 +1283,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','jojobhub','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','jojobhub','saudihosp','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):

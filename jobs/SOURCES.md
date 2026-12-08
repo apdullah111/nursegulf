@@ -353,3 +353,25 @@ What this proves for Jordan: a Jordanian board does answer us, and Jordanian
 nursing demand is real and current. What it does not prove: any named employer
 hiring. Jordan stays at 0 rows, and the reason is now written down as
 "board answers, employers unpublished" - not as a country without nursing jobs.
+
+## Saudi Hospital, Amman (Jordan) - SHIPPING 4 rows
+
+`https://www.alsaudihospital.com/en/careers` is the hospital's own careers site and
+it answers from here. It lists 17 open vacancies; each posting page carries a
+schema.org `JobPosting` block with title, description, `datePosted`,
+`validThrough`, `employmentType` and `hiringOrganization` = "Saudi Hospital", plus
+`addressLocality` = Amman and `addressCountry` = JO. The employer name is the
+hospital's own claim in its own structured data, which is exactly the kind of
+named employer the row rules require.
+
+Nursing rows found (4): Cath Lab Head Nurse (posted 2026-12-02, apply before
+2027-01-01), ICU Nurse (2026-07-14, before 2027-01-01), Registered Midwife
+(2026-07-14, before 2027-01-02), Registered Nurse - Emergency Department
+(2026-07-14, no closing date published). Descriptions run 640-1,640 characters and
+ship as the source publishes them. Titles are kept bilingual where the source
+publishes them that way. The other 13 vacancies are physicians, technicians,
+dental, marketing, HR and reception, so they do not enter the feed.
+
+This is Jordan's first real route: a named Jordanian employer, its own site, its
+own dates, no login, no captcha. Stage `saudihosp`, built 2026-12-08, held for the
+freeze.
