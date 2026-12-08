@@ -962,15 +962,35 @@
       }
     }));
     ui.menu.hidden = false;
+    placeMenu(chip);
+    /* The activation row is appended to this menu by ng-redeem after it is
+       shown, so the panel grows after it has been placed: 111px at click time
+       and 145px with the row. The extra 34px used to land on top of the chip
+       the panel hangs from. Re-place it whenever its children change. */
+    if (typeof MutationObserver === 'function') {
+      if (ui.menuWatch) ui.menuWatch.disconnect();
+      ui.menuWatch = new MutationObserver(function () {
+        if (!ui.menu || ui.menu.hidden) return;
+        placeMenu(ui.chip && ui.chip.isConnected ? ui.chip : chip);
+      });
+      ui.menuWatch.observe(ui.menu, { childList: true });
+    }
+    chip.setAttribute('aria-expanded', 'true');
+  }
+
+  /* The panel is measured, not guessed at. A fixed box placed from an offset
+     that assumes a height lands off the screen on the phone it was not
+     measured on: at 800 tall the old code left the last row at y=836, under
+     the bottom edge, where a fixed element cannot be scrolled into reach.
+     So it is placed under the chip when there is room and above it when
+     there is not, then clamped into the visual viewport. It is called again
+     whenever the panel's contents change, so the height it is placed by is
+     the height it ends up with. */
+  function placeMenu(chip) {
+    if (!ui.menu) return;
     var rect = chip.getBoundingClientRect();
     var w = 214;
     var left = Math.min(Math.max(8, rect.right - w), window.innerWidth - w - 8);
-    /* The panel is measured, not guessed at. A fixed box placed from an offset
-       that assumes a height lands off the screen on the phone it was not
-       measured on: at 800 tall the old code left the last row at y=836, under
-       the bottom edge, where a fixed element cannot be scrolled into reach.
-       So it is placed under the chip when there is room and above it when
-       there is not, then clamped into the visual viewport. */
     var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     var gap = 8;
     ui.menu.style.maxHeight = Math.max(120, vh - gap * 2) + 'px';
@@ -981,10 +1001,10 @@
     top = Math.min(Math.max(gap, top), Math.max(gap, vh - mh - gap));
     ui.menu.style.left = left + 'px';
     ui.menu.style.top = top + 'px';
-    chip.setAttribute('aria-expanded', 'true');
   }
 
   function closeMenu() {
+    if (ui.menuWatch) { ui.menuWatch.disconnect(); ui.menuWatch = null; }
     if (ui.menu) ui.menu.hidden = true;
     if (ui.chip) ui.chip.setAttribute('aria-expanded', 'false');
   }

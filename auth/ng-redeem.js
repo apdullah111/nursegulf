@@ -187,7 +187,7 @@
     ui.body = h('div', { class: 'ngr-body' }, [ui.form, ui.done]);
 
     ui.title = h('h2', { id: 'ngr-title', text: 'Add your activation code' });
-    ui.sub = h('p', { text: 'Paste the activation code from your email. It is yours alone.' });
+    ui.sub = h('p', { text: 'Paste the activation code we send you by hand. It is yours alone.' });
 
     ui.card = h('div', {
       class: 'ng-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ngr-title',
@@ -255,7 +255,7 @@
     ui.form.hidden = false;
     ui.done.hidden = true;
     ui.title.textContent = 'Add your activation code';
-    ui.sub.textContent = 'Paste the activation code from your email. It is yours alone.';
+    ui.sub.textContent = 'Paste the activation code we send you by hand. It is yours alone.';
     showError('');
     busy(false);
     try { ui.input.focus({ preventScroll: true }); } catch (e) { ui.input.focus(); }
@@ -312,7 +312,7 @@
     if (state.busy) return;
     var v = norm(ui.input.value);
     if (!complete(v)) {
-      showError('That is not a full activation code yet. It reads NG-XXXX-XXXX, as it appears in the email.');
+      showError('That is not a full activation code yet. We send codes in the shape NG-XXXX-XXXX.');
       return;
     }
     var c = client();
@@ -477,7 +477,7 @@
     if (!v || v === 'NG-') return Promise.resolve(done(false, 'empty', ''));
     if (!complete(v)) {
       return Promise.resolve(done(false, 'malformed',
-        'That is not a full activation code. It reads NG-XXXX-XXXX, as it appears in the email.'));
+        'That is not a full activation code. We send codes in the shape NG-XXXX-XXXX.'));
     }
 
     var c = client();
