@@ -368,3 +368,13 @@ explanatory text for visitors beyond that sentence.
 
 All 207 rows probed with linkhealth on 2026-12-08: 205 alive, 2 unknown (onlyfy, inconclusive_no_title),
 kept per the unknown rule.
+
+## Munich Klinik - probed 2026-12-08, NOT BUILT (no server-rendered postings)
+
+`https://www.muenchen-klinik.de/jobs/pflege/stellenangebote/` answers 200 and is the JobFinder page, but
+its HTML carries navigation and no vacancies: no JobPosting ld+json, no detail slugs, no pagination, and no
+XHR or JSON endpoint in the network log apart from the site's own popup and consent-manager calls. The page
+needs a browser-driven probe (read the rendered list, then find what feeds it) before an adapter is worth
+writing. `karriere.muenchen-klinik.de` does not resolve.
+robots.txt: a named-bot block for SEO crawlers, and for `*` only /typo3/, /typo3conf/ and /typo3temp/ - the
+jobs pages are allowed.
