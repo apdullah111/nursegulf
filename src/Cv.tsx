@@ -208,9 +208,10 @@ export function Cv() {
               1px input opens a picker in Chrome, but several in-app webviews (WhatsApp, Facebook)
               drop a forwarded click while still honouring a tap that lands on the input itself.
               So the input is transparent, the full size of the drawn button, and sits on top of it,
-              and the drawing takes no pointer events. No accept filter either: a strict accept list
-              makes some Android pickers open empty or not at all, and extractFile refuses a file it
-              cannot read with a sentence. */}
+              and the drawing takes no pointer events. The accept list is documents only: with no
+              accept at all, Android's intent resolves to the media sheet and offers the camera,
+              which is the wrong picker for a page that reads CVs. It deliberately lists no image or
+              video type, and the input carries no capture attribute. */}
           <span className="cv-pick">
             <span className="btn s cv-pick-face" aria-hidden="true">
               <IconUpload size={16} stroke={2} />{busy ? 'Reading…' : 'Open a file'}
@@ -218,6 +219,7 @@ export function Cv() {
             <input
               className="cv-file-input"
               type="file"
+              accept=".pdf,.doc,.docx,.rtf,.txt,.md,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,text/plain,text/markdown,application/vnd.oasis.opendocument.text"
               disabled={busy}
               aria-label="Open a CV file"
               onChange={(e) => { const f = e.target.files?.[0]; e.currentTarget.value = ''; if (f) onFile(f); }}
