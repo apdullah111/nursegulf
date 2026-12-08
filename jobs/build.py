@@ -217,7 +217,6 @@ def orc(host,site,country,employer,limit=5000,url_tmpl=None):
     return out
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
-def aster(): return orc('hcdt.fa.us2.oraclecloud.com','CX','AE','Aster Hospitals')
 def lifepoint(): return orc('ibnjjb.fa.ocs.oraclecloud.com','CX_1001','US','Lifepoint Health',url_tmpl='https://jobs.lifepointhealth.net/job/x/x/{id}/')
 def providence(): return orc('evac.fa.us2.oraclecloud.com','CX_1001','US','Providence')
 def uchealth(): return orc('eswt.fa.us6.oraclecloud.com','CX_1001','US','UC Health')
@@ -670,6 +669,10 @@ def aubmc():
 # These requisitions carry no description text at all (API fields empty, public page shows title, category,
 # posting date, locations, schedule and Apply, no prose), so rows ship without a summary and say so in SOURCES.md.
 ASTER_HOST='hcdt.fa.us2.oraclecloud.com'; ASTER_SITE='CX'
+# Two Bangalore facilities publish no TownOrCity; their city comes from the employer's own
+# location record (LocationName "... Bangalore", address "Sahakara Nagar,Bangalore"), not from a
+# guess. Anything not listed here and without a town keeps an empty city rather than a made one.
+ASTER_IN_CITY={'aster rv hospital bangalore':'Bangalore','aster cmi hospital bangalore':'Bangalore'}
 ASTER_GULF_CC={'OM','QA'}
 def astergulf():
     reqs={}
@@ -681,7 +684,7 @@ def astergulf():
             if r.get('Id'): reqs[str(r['Id'])]=r
     if not reqs:
         raise RuntimeError('Aster tenant returned no requisitions at all - endpoint or site number changed')
-    out=[]
+    out=[]; nursing_by_cc={}; kept_by_cc={}
     for jid,lr in reqs.items():
         raw=(lr.get('Title') or '').strip()
         parts=[x.strip() for x in raw.split('.') if x.strip()]
@@ -693,6 +696,8 @@ def astergulf():
         parts=merged
         role=parts[0] if parts else ''
         if not NURSE.search(role): continue
+        _cc=(lr.get('PrimaryLocationCountry') or '').upper()
+        nursing_by_cc[_cc]=nursing_by_cc.get(_cc,0)+1
         du=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
             f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_SITE}%22')
         it={}
@@ -703,6 +708,7 @@ def astergulf():
             it={}
         cc=(it.get('PrimaryLocationCountry') or lr.get('PrimaryLocationCountry') or '').upper()
         if cc not in ASTER_GULF_CC: continue
+        kept_by_cc[cc]=kept_by_cc.get(cc,0)+1
         loc=(it.get('PrimaryLocation') or lr.get('PrimaryLocation') or '')
         city=loc.split(',')[0].strip()
         if city.lower() in ('oman','qatar'): city=''
@@ -720,8 +726,102 @@ def astergulf():
             posted=posted,deadline=end,source='Aster DM Healthcare',sector='hospital',
             employment_type=it.get('JobSchedule') or lr.get('JobSchedule') or None,
             description=None))
+    # A scope filter is a policy decision, not a fact about the market: say out loud which
+    # countries had nursing rows and were dropped, instead of letting them read as a zero
+    # (owner, 2026-12-08: 74 live Indian vacancies were hidden behind an empty country).
+    for _cc,_n in sorted(nursing_by_cc.items()):
+        _k=kept_by_cc.get(_cc,0)
+        if _k==0: print(f'source_scope astergulf {_cc} fetched={_n} kept=0 in_scope={"yes" if _cc in ASTER_GULF_CC else "no"}',file=sys.stderr)
     print('astergulf rows',len(out),file=sys.stderr)
     return out
+
+
+# ---------------- Aster DM Healthcare, India (opened 2026-12-08) ----------------
+# Same Oracle tenant as Aster Gulf and the same missing description text, so these rows ship
+# without a summary (SOURCES.md). Most of these requisitions publish PrimaryLocation as just
+# "India", so the city comes from the employer's own location record (workLocation[0].TownOrCity)
+# rather than from the posting string. Several requisitions are reposts of one opening at one
+# address (six Kannur Staff Nurse ids over four years), so rows collapse to the newest per
+# facility and role: one job, one card.
+def asterin():
+    import concurrent.futures as cf
+    reqs={}
+    for kw in ORC_KW:
+        u=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+           f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={ASTER_SITE},limit=200,keyword={kw},sortBy=POSTING_DATES_DESC')
+        j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
+        for r in ((j.get('items') or [{}])[0].get('requisitionList') or []):
+            if r.get('Id'): reqs[str(r['Id'])]=r
+    if not reqs:
+        raise RuntimeError('Aster tenant returned no requisitions at all - endpoint or site number changed')
+    cands={}; nursing_by_cc={}
+    for jid,lr in reqs.items():
+        raw=(lr.get('Title') or '').strip()
+        parts=[x.strip() for x in raw.split('.') if x.strip()]
+        merged=[]
+        for x in parts:
+            if merged and merged[-1] in ('Dr','Sr','Jr','Mr','Ms','Mrs','Prof'):
+                merged[-1]=merged[-1]+'.'+x
+            else: merged.append(x)
+        parts=merged
+        role=parts[0] if parts else ''
+        if not NURSE.search(role): continue
+        _cc=(lr.get('PrimaryLocationCountry') or '').upper()
+        nursing_by_cc[_cc]=nursing_by_cc.get(_cc,0)+1
+        if _cc!='IN': continue
+        cands[jid]=parts
+    def detail(jid):
+        du=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
+            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_SITE}%22')
+        try:
+            dj=_orc_json(urllib.parse.quote(du,safe=':/?=&;,%"'),tries=2)
+            return jid,((dj.get('items') or [{}])[0] or {})
+        except Exception:
+            return jid,{}
+    out={}; every=[]; kept=0; expired=0
+    with cf.ThreadPoolExecutor(max_workers=2) as ex:
+        futs=[]
+        for jid in cands:
+            futs.append(ex.submit(detail,jid)); time.sleep(0.45)
+        for f in futs:
+            jid,it=f.result()
+            cc=(it.get('PrimaryLocationCountry') or 'IN').upper()
+            if cc!='IN': continue
+            parts=cands[jid]; role=parts[0]
+            wl=(it.get('workLocation') or [{}])
+            wl=wl[0] if wl else {}
+            facility=(wl.get('LocationName') or '').strip()
+            city=(wl.get('TownOrCity') or '').strip()
+            if not city: city=ASTER_IN_CITY.get(facility.lower(),'')
+            rest=[x for x in parts[1:] if x.lower() not in ('nursing services','nursing')]
+            if facility:
+                # "Aster RV Hospital" in the title and "Aster RV Hospital Bangalore" in the
+                # location record are one place: keep the fuller name, do not print it twice.
+                merged=False
+                for i,x in enumerate(rest):
+                    if x.lower() in facility.lower() or facility.lower() in x.lower():
+                        rest[i]=x if len(x)>=len(facility) else facility; merged=True; break
+                if not merged: rest.append(facility)
+            title=' - '.join([role]+rest) if rest else role
+            posted=((it.get('ExternalPostedStartDate') or '')[:10]) or None
+            end=((it.get('ExternalPostedEndDate') or '')[:10]) or None
+            kept+=1
+            key=((facility or city).lower(),role.lower())
+            row=dict(title=title,employer='Aster DM Healthcare',city=city,country='IN',
+                url=f'https://{ASTER_HOST}/hcmUI/CandidateExperience/en/sites/{ASTER_SITE}/job/{jid}',
+                posted=posted,deadline=end,source='Aster DM Healthcare',sector='hospital',
+                employment_type=it.get('JobSchedule') or None,description=None)
+            every.append(row)
+            if end and end<TODAY.isoformat():
+                expired+=1
+                continue   # past its apply-by date: not a row a nurse can act on
+            prev=out.get(key)
+            if not prev or (posted or '')>(prev.get('posted') or ''): out[key]=row
+    for _cc,_n in sorted(nursing_by_cc.items()):
+        if _cc!='IN': print(f'source_scope asterin {_cc} fetched={_n} kept=0 in_scope=no',file=sys.stderr)
+    json.dump(every,open(os.path.join(CACHE,'asterin_detail.json'),'w'))  # audit trail: every requisition seen
+    print(f'asterin fetched={len(reqs)} nursing_in={nursing_by_cc.get("IN",0)} detailed={kept} expired={expired} rows={len(out)}',file=sys.stderr)
+    return list(out.values())
 
 
 # ---------------- American Mission Hospital (Bahrain) ----------------
@@ -1387,7 +1487,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
-        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page')} for r in js]}
+        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
@@ -1463,16 +1563,16 @@ def emit(rows,probe=False):
         # Every code in the coverage gets a file, empty jobs array and all (owner,
         # 2026-12-08): a 404 and an empty country look identical to a client, and only
         # one of them is a bug.
-        wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'jobs':c['jobs']})
+        wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'count':c['count'],'jobs':c['jobs']})
         if not c['count']:
             # The file key goes on the zero entries too (owner, 2026-12-08): the client
             # reads one shape instead of inferring a filename from a code.
-            man['countries'].append({'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':0,'file':cf})
+            man['countries'].append({'code':c['code'],'name':c['name'],'count':0,'file':cf})
             empty_files.add(cf)
             if prev_counts.get(c['code'],0)>0:
                 print(f'country_zero {c["code"]} {prev_counts[c["code"]]} -> 0',file=sys.stderr)
             continue
-        e={'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'file':cf}
+        e={'code':c['code'],'name':c['name'],'count':c['count'],'file':cf}
         if c['code'] in desc_out:
             dd=desc_out[c['code']]; ids=[r['id'] for r in c['jobs'] if r['id'] in dd]
             CH=250; parts=[]; biggest=0
@@ -1501,7 +1601,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -1539,6 +1639,8 @@ def run_stage(name):
             print(name,'fresh, skipped',file=sys.stderr); return
         a,b=NHS_CHUNKS[name]; data=nhs(start=a,end=b)
         json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
+        if not data:
+            print(f'source_empty {name} fetched_rows=0 kept=0 previous={len(prev) if prev else 0} - a source that returns rows and keeps none must not read as an empty market',file=sys.stderr)
         print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
     elif name in STAGE_SOURCES:
         p=os.path.join(CACHE,name+'.json')
@@ -1576,7 +1678,7 @@ def main():
     # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
     # they return is dropped at emit. Re-enable one only when it has a working branded URL.
     if os.environ.get('ORACLE'):
-        SOURCES += [nmc,aster,sidra,inova,parkview,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun]
+        SOURCES += [nmc,sidra,inova,parkview,providence,uchealth,fmol,christ,mosaic,adena,hoag,cottage,goodsam,sask,ucm,texaschildrens,uwhealth,northbay,kingman,ssmc,kaaun]
     for fn in SOURCES:
         if only and fn.__name__ not in only: 
             pass
