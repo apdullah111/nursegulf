@@ -25,7 +25,31 @@ export function inlineSummary(manifest) {
   return out;
 }
 
+/* A ceiling, because the saving this module made is invisible and one field can undo it. The tag is
+   896 bytes today. It was 78,817 before the key list, and the difference is the whole point of the
+   module: every one of the 49 pages carried that JSON. A field that grows with the bank - a per
+   section list, a per group index - would put it back without anyone noticing, because the page still
+   works and no check counts bytes. 4,096 leaves room for the counts to grow tenfold and still fails
+   long before the old size.
+   scripts/bank-inline-test.mjs measures the real manifest against this ceiling and inflates the
+   keys to prove the ceiling fires. */
+export const INLINE_TAG_CEILING = 4096;
+
 export function inlineSummaryTag(manifest) {
   const json = JSON.stringify(inlineSummary(manifest)).replace(/</g, '\\u003c');
-  return `<script type="application/json" id="ng-bank-summary">${json}</script>`;
+  const tag = `<script type="application/json" id="ng-bank-summary">${json}</script>`;
+  if (tag.length > INLINE_TAG_CEILING) {
+    const sizes = INLINE_KEYS.map((k) => [k, JSON.stringify((manifest || {})[k] ?? null).length])
+      .filter(([, n]) => n > 40)
+      .sort((a, b) => b[1] - a[1]);
+    throw new Error(
+      'bank-inline: the inline summary is ' + tag.length + ' bytes, over the ' + INLINE_TAG_CEILING +
+        '-byte ceiling, and it is copied into every served page.\n' +
+        '  keys by size: ' + sizes.map(([k, n]) => k + ' ' + n + 'B').join(', ') + '\n' +
+        '  Either the key that grew does not belong in every page (drop it from INLINE_KEYS, and the\n' +
+        '  screens that need it fetch the full manifest), or it does and the ceiling moves with a\n' +
+        '  measurement in this file saying why.'
+    );
+  }
+  return tag;
 }

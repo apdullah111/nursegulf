@@ -19,7 +19,6 @@ const dir = 'public/bank';
 const outDir = 'src/generated/bank';
 const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
 const files = (index.files || []).filter((f) => f !== '_fixtures.json');
-const GROUP = 10;
 const REVIEW_KEYS = ['explanation_correct', 'explanations_wrong', 'key_point', 'row_notes'];
 
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -44,7 +43,13 @@ let groups = 0;
 let examBytes = 0;
 let reviewBytes = 0;
 
-/* Group by what a screen asks for, not by input file. The old chunking took ten files at a time,
+/* One group per (track, section), and nothing about the count is typed in this file: the group set is
+   whatever keys the bank holds, so adding a section adds a group and adding items to a section grows
+   its group rather than the number of groups. (A `const GROUP = 10` sat here until 8 December, left
+   over from the old ten-files-at-a-time chunking and used by nothing; it read like a tuning knob and
+   was not one.)
+
+   Group by what a screen asks for, not by input file. The old chunking took ten files at a time,
    and because every input file mixes sections, each section ended up spread across seven to nine of
    the eleven groups: a per-section loader would have imported most of the bank to answer one
    section. Here every (track, section) becomes one group, so a section costs its own items and
