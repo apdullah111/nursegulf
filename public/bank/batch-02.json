@@ -253,15 +253,15 @@
     "Disseminated intravascular coagulation",
     "Give a 30 mL/kg crystalloid bolus",
     "Mean arterial pressure",
-    "Acute kidney injury"
+    "Organ failure involving the kidneys"
    ],
-   "explanation_correct": "This is septic shock. Cultures then prompt antibiotics and a weight-based fluid bolus treat the cause; mean arterial pressure and urine output track perfusion; acute kidney injury and disseminated intravascular coagulation are the complications to watch for.",
+   "explanation_correct": "This is septic shock. Cultures then prompt antibiotics and a weight-based fluid bolus treat the cause; mean arterial pressure and urine output track perfusion; organ failure involving the kidneys and disseminated intravascular coagulation are the complications to watch for.",
    "explanations_wrong": {
     "0": "Four-hourly temperature monitoring is too sparse for a patient in septic shock, whose response is judged on perfusion.",
     "3": "Treating only the temperature delays antibiotics in a time-critical presentation.",
     "4": "Anaphylaxis is a possible drug reaction, not the predictable complication of the illness that shapes monitoring."
    },
-   "key_point": "Septic shock: cultures and fluids now, watch MAP and urine output, expect AKI and DIC.",
+   "key_point": "Septic shock: cultures and fluids now, watch MAP and urine output, expect organ failure and DIC.",
    "correct_index": 1,
    "correct_indices": [
     1,
@@ -270,6 +270,26 @@
     6,
     7,
     8
+   ],
+   "sources": [
+    {
+     "title": "Medical-Surgical Nursing, section 23.3 Septic Shock (OpenStax)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock",
+     "section": "Septic shock: manifestations, monitoring and complications",
+     "licence": "CC BY 4.0",
+     "noncommercial": false,
+     "grounds": "The chapter says culture and sensitivity are obtained before broad-spectrum antibiotics, that a mean arterial pressure above 65 mmHg is the best indicator of cell perfusion, that hourly urine output of at least 30 mL indicates adequate kidney perfusion while a drop below 30 mL/hour means poor renal perfusion, and that sepsis carries a high risk of disseminated intravascular coagulation as microclots consume clotting factors.",
+     "adaptation": "Nothing is quoted. Checked by me, not by the build: those sentences read as described in the fetched page. This source carries the two monitoring parameters, mean arterial pressure and urine output, the DIC complication, and the culture-before-antibiotic order. The build does not fetch cited URLs, so the match is not machine-checked."
+    },
+    {
+     "title": "Selected Best Practices and Suggestions for Improvement, PSI 13: Postoperative Sepsis (AHRQ Quality Indicators Toolkit)",
+     "url": "https://www.ahrq.gov/sites/default/files/wysiwyg/professionals/systems/hospital/qitoolkit/combined/d4j_combo_psi13-sepsis-bestpractices.pdf",
+     "section": "Recommended Practice: Use a Sepsis Resuscitation Bundle",
+     "licence": "Public domain (US federal, AHRQ)",
+     "noncommercial": false,
+     "grounds": "The toolkit's three-hour sepsis resuscitation bundle lists measuring serum lactate, collecting blood cultures before the initial antibiotic, administering broad-spectrum antibiotics, and administering 30 mL/kg of crystalloid for hypotension or a lactate above 4 mmol/L.",
+     "adaptation": "Nothing is quoted. Checked by me, not by the build: the bundle list reads as described in the fetched document. This source carries the weight-based crystalloid bolus, which the OpenStax chapter does not give a figure for. The split between the two sources is: OpenStax for mean arterial pressure, urine output and DIC; AHRQ for the 30 mL/kg bolus. The build does not fetch cited URLs, so the match is not machine-checked."
+    }
    ],
    "id": "nclex-0007",
    "interaction": {
