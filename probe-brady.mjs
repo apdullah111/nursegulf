@@ -16,7 +16,7 @@ await wait(500);
 await (await pg.$('.sim-begin')).tap(); await wait(1200);
 const v = await pg.evaluate(()=>({hr:document.querySelector('.nm.hr span')?.textContent, map:document.querySelector('.nm.map span')?.textContent, alarms:(document.querySelector('.sim-alarms')?.textContent||'').slice(0,80), title:document.querySelector('.sim-scn h1')?.textContent}));
 console.log('VITALS', JSON.stringify(v));
-await pg.screenshot({path:'/tmp/b1-monitor.png'});
+await pg.screenshot({path:'/tmp/b1-monitor-now.png'});
 await (await pg.$('.sim-cabtab')).tap(); await wait(700);
 const chips = await pg.evaluate(()=>[...document.querySelectorAll('.sim-cats button')].map(b=>b.textContent.trim()));
 console.log('CHIPS', JSON.stringify(chips));
@@ -28,5 +28,5 @@ await pg.evaluate(()=>{const t=[...document.querySelectorAll('.sim-cats button')
 await wait(500);
 const empty = await pg.evaluate(()=>({empty:document.querySelector('.sim-empty')?.textContent?.trim(), cells:document.querySelectorAll('.sim-cell').length}));
 console.log('EMPTY SHELF', JSON.stringify(empty));
-await pg.screenshot({path:'/tmp/b2-shelf.png'});
+await pg.screenshot({path:'/tmp/b2-shelf-now.png'});
 await b.close(); srv.close();
