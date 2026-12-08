@@ -42,9 +42,9 @@
    "stem": "A colleague wants to photograph a client's wound for the teaching file. What should the nurse check first?",
    "options": [
     "That the client has agreed to the photograph and that the ward policy is followed",
+    "That the client's face is not in the picture",
     "That the camera belongs to the hospital",
-    "That the wound looks impressive enough to teach from",
-    "That the client's face is not in the picture"
+    "That the wound looks impressive enough to teach from"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -52,9 +52,9 @@
    ],
    "explanation_correct": "A clinical photograph is client information, so consent and policy come before the image is taken.",
    "explanations_wrong": {
-    "1": "Ownership of the camera does not settle consent.",
-    "2": "How the wound looks is irrelevant to permission.",
-    "3": "Avoiding the face does not remove the need for consent."
+    "1": "Avoiding the face does not remove the need for consent.",
+    "2": "Ownership of the camera does not settle consent.",
+    "3": "How the wound looks is irrelevant to permission."
    },
    "key_point": "Clinical photographs need consent and policy.",
    "id": "nclex-1121"
@@ -89,20 +89,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse do when preparing a client's body after death?",
    "options": [
-    "Follow policy and local custom, treat him with dignity and support the family",
     "Leave the body for the mortuary staff to prepare",
-    "Remove all his belongings before the family arrive",
-    "Discuss the death with other clients to prepare them"
+    "Discuss the death with other clients to prepare them",
+    "Follow policy and local custom, treat him with dignity and support the family",
+    "Remove all his belongings before the family arrive"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Care after death follows policy and the family's customs, with dignity kept throughout.",
    "explanations_wrong": {
-    "1": "Preparation is a nursing responsibility under policy.",
-    "2": "Belongings are handled with the family where possible.",
-    "3": "Discussing one client's death with others breaches confidentiality."
+    "0": "Preparation is a nursing responsibility under policy.",
+    "1": "Discussing one client's death with others breaches confidentiality.",
+    "3": "Belongings are handled with the family where possible."
    },
    "key_point": "After death: policy, dignity, family support.",
    "id": "nclex-1123"
@@ -115,20 +115,20 @@
    "item_type": "mcq",
    "stem": "The laboratory telephones a critically low potassium result at night. What should the nurse do?",
    "options": [
-    "Write the value, read it back, and escalate to the provider at once",
-    "Note it on the chart for the morning round",
+    "Wait for the result to appear on the computer",
     "Ask the laboratory to repeat it before telling anyone",
-    "Wait for the result to appear on the computer"
+    "Write the value, read it back, and escalate to the provider at once",
+    "Note it on the chart for the morning round"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A critical result needs read-back and immediate escalation, because a low potassium can cause a fatal dysrhythmia.",
    "explanations_wrong": {
-    "1": "The morning round is too late for a critical value.",
-    "2": "Waiting to tell anyone delays treatment.",
-    "3": "The paper system is not needed once the value is given."
+    "0": "The paper system is not needed once the value is given.",
+    "1": "Waiting to tell anyone delays treatment.",
+    "3": "The morning round is too late for a critical value."
    },
    "key_point": "Critical result: read back, escalate immediately.",
    "id": "nclex-1124"
@@ -141,20 +141,20 @@
    "item_type": "mcq",
    "stem": "A client forgets to take her combined oral contraceptive for two days. What does the nurse teach?",
    "options": [
-    "Follow the missed pill instructions in her pack and use extra protection as advised",
     "Double the dose for the rest of the pack",
-    "Stop the pack and wait for the next period",
-    "Nothing is needed because two days is too short to matter"
+    "Nothing is needed because two days is too short to matter",
+    "Follow the missed pill instructions in her pack and use extra protection as advised",
+    "Stop the pack and wait for the next period"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The pack instructions cover missed pills, and extra protection is used while the cover is in doubt.",
    "explanations_wrong": {
-    "1": "Doubling doses is not the recommended approach.",
-    "2": "Stopping the pack increases the risk further.",
-    "3": "Two missed pills do matter for cover."
+    "0": "Doubling doses is not the recommended approach.",
+    "1": "Two missed pills do matter for cover.",
+    "3": "Stopping the pack increases the risk further."
    },
    "key_point": "Missed pills: follow the pack instructions and add protection.",
    "id": "nclex-1125"
@@ -168,9 +168,9 @@
    "stem": "Why does the nurse teach a client to prime an insulin pen before each injection?",
    "options": [
     "It removes air from the needle so the full dose is delivered",
-    "It makes the needle sharper",
+    "It replaces the need to rotate sites",
     "It warms the insulin",
-    "It replaces the need to rotate sites"
+    "It makes the needle sharper"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -178,9 +178,9 @@
    ],
    "explanation_correct": "Priming clears air from the needle, so the dose he dials is the dose he receives.",
    "explanations_wrong": {
-    "1": "Priming does not sharpen the needle.",
+    "1": "Site rotation is still needed.",
     "2": "Warming is not what priming does.",
-    "3": "Site rotation is still needed."
+    "3": "Priming does not sharpen the needle."
    },
    "key_point": "Insulin pen: prime before each injection.",
    "id": "nclex-1126"
@@ -193,20 +193,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse teach a client to dispose of a used medicine patch?",
    "options": [
+    "Keep used patches in a drawer",
     "Fold it sticky side together and dispose of it as the pharmacy advises, away from children and pets",
-    "Flush it down the toilet",
     "Put it in the household recycling",
-    "Keep used patches in a drawer"
+    "Flush it down the toilet"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Folding the patch stops further absorption and safe disposal keeps the drug away from children and pets.",
    "explanations_wrong": {
-    "1": "Flushing is not the advised route for these patches.",
+    "0": "Keeping used patches allows accidental exposure.",
     "2": "Recycling exposes others to the drug.",
-    "3": "Keeping used patches allows accidental exposure."
+    "3": "Flushing is not the advised route for these patches."
    },
    "key_point": "Patches: fold, then dispose of as advised.",
    "id": "nclex-1127"
@@ -219,14 +219,14 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client taking an antibiotic that causes sun sensitivity?",
    "options": [
-    "Cover up and use sunscreen, and avoid strong midday sun",
-    "Sun exposure helps the antibiotic work",
     "Use a sunbed instead of natural sun",
-    "Sunscreen is only needed at the beach"
+    "Sunscreen is only needed at the beach",
+    "Cover up and use sunscreen, and avoid strong midday sun",
+    "Sun exposure helps the antibiotic work"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "These antibiotics make the skin burn more easily, so covering up and sunscreen prevent a reaction.",
    "explanations_wrong": {},
@@ -243,8 +243,8 @@
    "options": [
     "Tell the receiving department about the precautions and cover the trolley as policy directs",
     "Send him without telling the department",
-    "Remove the isolation sign so he is not upset",
-    "Delay the scan until he is out of isolation"
+    "Delay the scan until he is out of isolation",
+    "Remove the isolation sign so he is not upset"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -253,8 +253,8 @@
    "explanation_correct": "Telling the receiving department keeps staff and other clients protected and lets the trolley be handled correctly.",
    "explanations_wrong": {
     "1": "Unannounced arrival exposes staff who are unprepared.",
-    "2": "Removing the sign removes the protection it gives.",
-    "3": "Delaying a needed scan harms the client."
+    "2": "Delaying a needed scan harms the client.",
+    "3": "Removing the sign removes the protection it gives."
    },
    "key_point": "Isolated client transport: tell the department, follow policy.",
    "id": "nclex-1129"
@@ -267,20 +267,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse do with a shared stethoscope between clients?",
    "options": [
-    "Clean it with the prescribed wipe before each use",
     "Use it only on clients without infection",
-    "Wipe it at the end of the shift",
-    "Hang it around the neck between clients"
+    "Clean it with the prescribed wipe before each use",
+    "Hang it around the neck between clients",
+    "Wipe it at the end of the shift"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Shared equipment carries organisms between clients, so it is cleaned between each one.",
    "explanations_wrong": {
-    "1": "Knowing who is infected does not make the equipment safe.",
-    "2": "End of shift cleaning leaves every client in between exposed.",
-    "3": "Wearing it on the neck transfers organisms to clothing and hands."
+    "0": "Knowing who is infected does not make the equipment safe.",
+    "2": "Wearing it on the neck transfers organisms to clothing and hands.",
+    "3": "End of shift cleaning leaves every client in between exposed."
    },
    "key_point": "Shared equipment: clean between clients.",
    "id": "nclex-1130"
@@ -293,20 +293,20 @@
    "item_type": "mcq",
    "stem": "Which site does the nurse choose for an adult's routine intramuscular vaccination?",
    "options": [
-    "The deltoid muscle of the upper arm",
+    "The abdominal wall",
     "The buttock",
-    "The front of the thigh",
-    "The abdominal wall"
+    "The deltoid muscle of the upper arm",
+    "The front of the thigh"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The deltoid is the recommended site for most adult intramuscular vaccines.",
    "explanations_wrong": {
+    "0": "The abdomen is used for subcutaneous injections.",
     "1": "The buttock carries a risk of nerve injury and poorer response.",
-    "2": "The thigh is used for infants and small children.",
-    "3": "The abdomen is used for subcutaneous injections."
+    "3": "The thigh is used for infants and small children."
    },
    "key_point": "Adult IM vaccine: deltoid.",
    "id": "nclex-1131"
@@ -319,20 +319,20 @@
    "item_type": "mcq",
    "stem": "Six hours after surgery the nurse finds the wound site swollen, tense and oozing blood. What should the nurse do?",
    "options": [
-    "Apply pressure as prescribed, check the vital signs and report at once",
     "Remove the dressing and squeeze out the collection",
+    "Reassure him that swelling is normal at this stage",
     "Apply heat to the area to disperse it",
-    "Reassure him that swelling is normal at this stage"
+    "Apply pressure as prescribed, check the vital signs and report at once"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A tense swelling with oozing suggests a haematoma, which can hide significant blood loss and needs prompt review.",
    "explanations_wrong": {
-    "1": "Squeezing can worsen the bleeding.",
-    "2": "Heat increases the bleeding instead of settling it.",
-    "3": "This degree of swelling is not a normal finding."
+    "0": "Squeezing can worsen the bleeding.",
+    "1": "This degree of swelling is not a normal finding.",
+    "2": "Heat increases the bleeding instead of settling it."
    },
    "key_point": "Tense swollen wound with oozing: pressure, vitals, report.",
    "id": "nclex-1132"
@@ -345,20 +345,20 @@
    "item_type": "mcq",
    "stem": "A client receiving chemotherapy has a temperature of 38.1 C. What should the nurse do?",
    "options": [
-    "Report it immediately as a possible infection needing urgent treatment",
-    "Give paracetamol and reassess in four hours",
+    "Apply cool compresses and record the result",
     "Wait for the next scheduled blood test",
-    "Apply cool compresses and record the result"
+    "Report it immediately as a possible infection needing urgent treatment",
+    "Give paracetamol and reassess in four hours"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A neutropenic client can become septic quickly, so a fever is treated as an emergency.",
    "explanations_wrong": {
-    "1": "Analgesia and a delay hide a developing sepsis.",
-    "2": "Waiting for a routine test is too slow.",
-    "3": "Cooling does not address the infection."
+    "0": "Cooling does not address the infection.",
+    "1": "Waiting for a routine test is too slow.",
+    "3": "Analgesia and a delay hide a developing sepsis."
    },
    "key_point": "Chemotherapy and fever: report immediately.",
    "id": "nclex-1133"
@@ -372,9 +372,9 @@
    "stem": "What does the nurse teach a client who uses a wheelchair all day?",
    "options": [
     "Lift himself off the seat for a few seconds every fifteen minutes",
+    "Use a soft cushion and stay in one position",
     "Sit still to keep the skin from shearing",
-    "Lean forward once every four hours",
-    "Use a soft cushion and stay in one position"
+    "Lean forward once every four hours"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -382,9 +382,9 @@
    ],
    "explanation_correct": "Regular pressure relief restores blood flow to the sitting bones and prevents a pressure injury.",
    "explanations_wrong": {
-    "1": "Stillness keeps the same skin compressed.",
-    "2": "Four hours is far too long between reliefs.",
-    "3": "A cushion helps but does not replace pressure relief."
+    "1": "A cushion helps but does not replace pressure relief.",
+    "2": "Stillness keeps the same skin compressed.",
+    "3": "Four hours is far too long between reliefs."
    },
    "key_point": "Wheelchair: lift off the seat every fifteen minutes.",
    "id": "nclex-1134"
@@ -397,20 +397,20 @@
    "item_type": "mcq",
    "stem": "A young man has sudden severe testicular pain with nausea and a high riding testis. What should the nurse do?",
    "options": [
-    "Report it immediately for urgent surgical review",
     "Apply a warm compress and reassess in an hour",
     "Give an analgesic and send him home",
-    "Ask him to walk around to see if the pain eases"
+    "Ask him to walk around to see if the pain eases",
+    "Report it immediately for urgent surgical review"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Twisting of the cord cuts the blood supply, and the testis can be lost within hours.",
    "explanations_wrong": {
-    "1": "Warmth and delay risk losing the testis.",
-    "2": "Sending him home is dangerous.",
-    "3": "Walking does not test for this and wastes time."
+    "0": "Warmth and delay risk losing the testis.",
+    "1": "Sending him home is dangerous.",
+    "2": "Walking does not test for this and wastes time."
    },
    "key_point": "Sudden severe scrotal pain: urgent surgical review.",
    "id": "nclex-1135"
@@ -423,20 +423,20 @@
    "item_type": "mcq",
    "stem": "A client with a high spinal cord injury has a low blood pressure with a pulse of 48/min and warm dry skin. What does this suggest?",
    "options": [
-    "Neurogenic shock from loss of sympathetic tone",
     "Hypovolaemic shock from bleeding",
     "Septic shock from infection",
-    "Anaphylactic shock from a drug"
+    "Anaphylactic shock from a drug",
+    "Neurogenic shock from loss of sympathetic tone"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Loss of sympathetic tone after a cord injury causes low pressure with a slow pulse and warm skin.",
    "explanations_wrong": {
-    "1": "Bleeding gives a fast pulse and cool clammy skin.",
-    "2": "Sepsis usually brings fever and a fast pulse.",
-    "3": "Anaphylaxis brings hives, wheeze and a fast pulse."
+    "0": "Bleeding gives a fast pulse and cool clammy skin.",
+    "1": "Sepsis usually brings fever and a fast pulse.",
+    "2": "Anaphylaxis brings hives, wheeze and a fast pulse."
    },
    "key_point": "Cord injury with low pressure and slow pulse: neurogenic shock.",
    "id": "nclex-1136"
@@ -450,9 +450,9 @@
    "stem": "A client reports sudden severe eye pain with blurred vision and halos around lights. What should the nurse do?",
    "options": [
     "Report it immediately as an emergency needing urgent eye review",
-    "Apply a warm compress and reassess in the morning",
     "Give the prescribed analgesic and dim the lights",
-    "Reassure him that halos are a normal ageing change"
+    "Reassure him that halos are a normal ageing change",
+    "Apply a warm compress and reassess in the morning"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -460,9 +460,9 @@
    ],
    "explanation_correct": "These signs suggest acute angle closure glaucoma, which can cause permanent sight loss within hours.",
    "explanations_wrong": {
-    "1": "A warm compress and a delay risk his sight.",
-    "2": "Analgesia alone leaves the pressure untreated.",
-    "3": "Halos with severe pain are not a normal change."
+    "1": "Analgesia alone leaves the pressure untreated.",
+    "2": "Halos with severe pain are not a normal change.",
+    "3": "A warm compress and a delay risk his sight."
    },
    "key_point": "Sudden eye pain with halos: emergency review.",
    "id": "nclex-1137"
@@ -475,19 +475,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a woman who has received an invitation for breast screening?",
    "options": [
+    "Screening is only for women with a family history",
     "Attend the appointment her local programme offers, even without symptoms",
     "Attend only if she has found a lump",
-    "Screening is only for women with a family history",
     "A mammogram prevents breast cancer"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Screening finds changes before they can be felt, which is when treatment works best.",
    "explanations_wrong": {
-    "1": "Waiting for a lump misses the purpose of screening.",
-    "2": "Programmes invite women by age, not only those with a family history.",
+    "0": "Programmes invite women by age, not only those with a family history.",
+    "2": "Waiting for a lump misses the purpose of screening.",
     "3": "Screening finds cancer earlier rather than preventing it."
    },
    "key_point": "Breast screening: attend when invited.",
@@ -501,14 +501,14 @@
    "item_type": "mcq",
    "stem": "A client reports loud snoring and falling asleep during the day. What should the nurse do?",
    "options": [
-    "Suggest assessment for sleep apnoea and discuss the risks of untreated apnoea",
-    "Tell him to sleep more at weekends",
     "Reassure him that snoring is harmless",
+    "Tell him to sleep more at weekends",
+    "Suggest assessment for sleep apnoea and discuss the risks of untreated apnoea",
     "Advise him to sleep on his back"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Daytime sleepiness with loud snoring points to sleep apnoea, which affects the heart and driving safety if untreated.",
    "explanations_wrong": {},
@@ -523,20 +523,20 @@
    "item_type": "mcq",
    "stem": "A woman eight days after birth says she feels hopeless and cannot stop crying. What should the nurse do?",
    "options": [
-    "Take her seriously, ask about thoughts of harm and refer her for assessment",
-    "Reassure her that all new mothers feel like this",
     "Tell her to get more sleep and it will pass",
-    "Wait until her six week review to mention it"
+    "Take her seriously, ask about thoughts of harm and refer her for assessment",
+    "Wait until her six week review to mention it",
+    "Reassure her that all new mothers feel like this"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Persistent hopelessness with crying after birth needs assessment, and asking about harm is part of safe care.",
    "explanations_wrong": {
-    "1": "Dismissing it delays treatment.",
-    "2": "Sleep helps tiredness, not depression.",
-    "3": "Waiting weeks leaves her unsupported."
+    "0": "Sleep helps tiredness, not depression.",
+    "2": "Waiting weeks leaves her unsupported.",
+    "3": "Dismissing it delays treatment."
    },
    "key_point": "Postnatal hopelessness: assess, ask about harm, refer.",
    "id": "nclex-1140"
@@ -549,20 +549,20 @@
    "item_type": "mcq",
    "stem": "A client mentions he has lost his wages gambling again. What is the best response?",
    "options": [
-    "Explore how it is affecting him and offer referral to specialist support",
     "Tell him gambling is a waste of money",
-    "Change the subject to keep the mood light",
-    "Advise him to gamble only what he can afford"
+    "Advise him to gamble only what he can afford",
+    "Explore how it is affecting him and offer referral to specialist support",
+    "Change the subject to keep the mood light"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A non-judgemental exploration of the harm opens the way to support he may not know exists.",
    "explanations_wrong": {
-    "1": "A moral judgement closes the conversation.",
-    "2": "Avoiding the subject leaves the harm unaddressed.",
-    "3": "Advice to limit spending does not treat the problem."
+    "0": "A moral judgement closes the conversation.",
+    "1": "Advice to limit spending does not treat the problem.",
+    "3": "Avoiding the subject leaves the harm unaddressed."
    },
    "key_point": "Gambling harm: explore it and offer referral.",
    "id": "nclex-1141"
@@ -575,19 +575,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about a prescribed sitz bath?",
    "options": [
-    "Sit in comfortably warm water for the time advised and pat the area dry afterwards",
-    "Use water as hot as he can bear",
     "Stay in the bath for an hour at a time",
+    "Use water as hot as he can bear",
+    "Sit in comfortably warm water for the time advised and pat the area dry afterwards",
     "Add antiseptic to every bath without advice"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Warm water soothes and cleans the area, and drying gently prevents maceration and infection.",
    "explanations_wrong": {
+    "0": "Long soaking softens the skin excessively.",
     "1": "Very hot water burns and increases swelling.",
-    "2": "Long soaking softens the skin excessively.",
     "3": "Antiseptics are used only when prescribed."
    },
    "key_point": "Sitz bath: comfortably warm, then pat dry.",
@@ -601,20 +601,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about cleaning his ears?",
    "options": [
-    "Clean the outer ear only and never put objects into the canal",
+    "Syringe the ear at home whenever it feels blocked",
     "Use a cotton bud to remove wax each week",
-    "Insert a hair grip to clear the canal",
-    "Syringe the ear at home whenever it feels blocked"
+    "Clean the outer ear only and never put objects into the canal",
+    "Insert a hair grip to clear the canal"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "The canal cleans itself, and objects push wax deeper or damage the drum.",
    "explanations_wrong": {
+    "0": "Syringing at home is unsafe without assessment.",
     "1": "Cotton buds push wax deeper and can injure the canal.",
-    "2": "A hair grip can perforate the drum.",
-    "3": "Syringing at home is unsafe without assessment."
+    "3": "A hair grip can perforate the drum."
    },
    "key_point": "Ears: clean the outside only, nothing in the canal.",
    "id": "nclex-1143"
@@ -627,20 +627,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse change the linen under a client who cannot get out of bed?",
    "options": [
-    "Roll him to one side, change that half, then roll him to the other side and finish",
-    "Ask him to lift himself while she pulls the sheet quickly",
     "Pull the sheet from under him without moving him",
-    "Leave the bottom sheet until he can get up"
+    "Leave the bottom sheet until he can get up",
+    "Ask him to lift himself while she pulls the sheet quickly",
+    "Roll him to one side, change that half, then roll him to the other side and finish"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Rolling the client allows the linen to be changed without dragging him across the bed.",
    "explanations_wrong": {
-    "1": "Asking him to lift himself risks a fall or strain.",
-    "2": "Pulling without moving him causes shear and skin damage.",
-    "3": "Leaving wet or soiled linen risks skin breakdown."
+    "0": "Pulling without moving him causes shear and skin damage.",
+    "1": "Leaving wet or soiled linen risks skin breakdown.",
+    "2": "Asking him to lift himself risks a fall or strain."
    },
    "key_point": "Occupied bed: roll, change one half, roll back.",
    "id": "nclex-1144"

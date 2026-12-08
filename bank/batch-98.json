@@ -66,9 +66,9 @@
    "stem": "Which findings make pulmonary tuberculosis the likely diagnosis?",
    "options": [
     "Three weeks of cough with blood streaked sputum, night sweats and weight loss",
-    "A temperature of 37.9 C with a pulse of 96/min",
+    "Shared housing with a recent arrival from a high rate country",
     "An SpO2 of 95% on room air with a respiratory rate of 22/min",
-    "Shared housing with a recent arrival from a high rate country"
+    "A temperature of 37.9 C with a pulse of 96/min"
    ],
    "correct_index": 0,
    "explanation_correct": "A cough for weeks with blood streaked sputum, night sweats and weight loss is the classic presentation, and the history adds to the risk.",
@@ -89,23 +89,23 @@
    "item_type": "case_study",
    "stem": "Why does this client need airborne precautions rather than standard precautions alone?",
    "options": [
-    "The organisms travel in small droplets that stay suspended in the air and reach the deep lung",
+    "The precautions are only needed once the diagnosis is confirmed",
     "The infection is spread by direct contact with his skin",
     "The precautions protect him from infections carried by other clients",
-    "The precautions are only needed once the diagnosis is confirmed"
+    "The organisms travel in small droplets that stay suspended in the air and reach the deep lung"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Tuberculosis spreads through small airborne particles that remain suspended and are inhaled into the lung, which is why airborne precautions start before confirmation.",
    "explanations_wrong": {
+    "0": "Precautions start on suspicion, not on confirmation.",
     "1": "Contact spread is not how pulmonary tuberculosis passes between people.",
-    "2": "Airborne precautions protect others from him rather than the other way round.",
-    "3": "Precautions start on suspicion, not on confirmation."
+    "2": "Airborne precautions protect others from him rather than the other way round."
    },
    "key_point": "Suspected tuberculosis: airborne precautions start before confirmation.",
    "case_id": "nclex-case-065",
    "cj_step": "analyze cues",
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1627"
   },
@@ -117,19 +117,19 @@
    "item_type": "case_study",
    "stem": "Which problem should the nurse act on first?",
    "options": [
+    "His worry about how long he will be off work",
     "Preventing the infection from spreading to other clients and staff",
     "The weight he has lost over three weeks",
-    "His worry about how long he will be off work",
     "The need to arrange his follow up appointment"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "He has been in a shared bay, so stopping airborne spread is the immediate action that protects everyone on the ward.",
    "explanations_wrong": {},
    "key_point": "Suspected tuberculosis: contain the spread first.",
    "case_id": "nclex-case-065",
    "cj_step": "prioritize hypotheses",
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1628"
   },
@@ -141,23 +141,23 @@
    "item_type": "case_study",
    "stem": "Which actions belong in the plan for the next hour?",
    "options": [
-    "Move him to a negative pressure room, fit him with a surgical mask for transfer and start airborne precautions",
     "Leave him in the bay but close the curtains around his bed",
     "Give him a nebuliser in the shared bay to loosen the sputum",
+    "Move him to a negative pressure room, fit him with a surgical mask for transfer and start airborne precautions",
     "Wait for the sputum result before any precautions are started"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "A negative pressure room, a mask for the move and airborne precautions for staff are what stop transmission while the tests are pending.",
    "explanations_wrong": {
-    "1": "Curtains do not contain airborne particles.",
-    "2": "A nebuliser in a shared bay spreads particles widely.",
+    "0": "Curtains do not contain airborne particles.",
+    "1": "A nebuliser in a shared bay spreads particles widely.",
     "3": "Waiting for the result leaves others exposed."
    },
    "key_point": "Tuberculosis plan: negative pressure room, mask for transfer, airborne precautions.",
    "case_id": "nclex-case-065",
    "cj_step": "generate solutions",
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1629"
   },
@@ -169,15 +169,15 @@
    "item_type": "case_study",
    "stem": "He becomes breathless and pulls off his mask while being moved through the corridor. What should the nurse do first?",
    "options": [
-    "Stop, replace the mask and continue the move quickly with the fewest people in the corridor",
     "Continue the move and ask people in the corridor to step aside",
+    "Stop, replace the mask and continue the move quickly with the fewest people in the corridor",
     "Take him back to the bay and try again later",
     "Give oxygen by nasal cannula and continue without a mask"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "The mask is replaced at once and the move completed quickly with as few people exposed as possible.",
    "explanations_wrong": {
-    "1": "Continuing while he is unmasked exposes everyone in the corridor.",
+    "0": "Continuing while he is unmasked exposes everyone in the corridor.",
     "2": "Returning him to the shared bay defeats the purpose.",
     "3": "Nasal cannula oxygen does not contain his cough."
    },
@@ -185,7 +185,7 @@
    "case_id": "nclex-case-065",
    "cj_step": "take action",
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1630"
   },
@@ -197,23 +197,23 @@
    "item_type": "case_study",
    "stem": "A week later he is on treatment, his temperature is normal and three sputum results are negative. Which evaluation is correct?",
    "options": [
-    "He can come out of airborne precautions, but treatment continues for months and contact tracing goes on",
     "He is cured and can stop treatment now",
     "The negative results mean he never had tuberculosis",
+    "He can come out of airborne precautions, but treatment continues for months and contact tracing goes on",
     "He needs no further sputum tests at any point"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Negative smears on treatment allow the precautions to end, while the full course and contact tracing continue.",
    "explanations_wrong": {
-    "1": "A full course is needed even when he feels better.",
-    "2": "Negative results on treatment do not mean the diagnosis was wrong.",
+    "0": "A full course is needed even when he feels better.",
+    "1": "Negative results on treatment do not mean the diagnosis was wrong.",
     "3": "Sputum is checked again during treatment."
    },
    "key_point": "Precautions end with negative smears; treatment and tracing continue.",
    "case_id": "nclex-case-065",
    "cj_step": "evaluate outcomes",
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1631"
   },
@@ -226,9 +226,9 @@
    "stem": "A client who speaks little English needs to discuss his treatment. Which action is correct?",
    "options": [
     "Arrange a professional interpreter and speak to the client rather than to the interpreter",
-    "Ask his ten-year-old son to translate for him",
+    "Ask another client who speaks his language to help",
     "Use gestures and hope the main points are understood",
-    "Ask another client who speaks his language to help"
+    "Ask his ten-year-old son to translate for him"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -236,9 +236,9 @@
    ],
    "explanation_correct": "A professional interpreter protects accuracy and confidentiality, and the nurse speaks to the client directly.",
    "explanations_wrong": {
-    "1": "A child should not carry medical interpreting.",
+    "1": "Another client must not hear his private information.",
     "2": "Gestures risk serious misunderstanding of treatment.",
-    "3": "Another client must not hear his private information."
+    "3": "A child should not carry medical interpreting."
    },
    "key_point": "Use a professional interpreter and speak to the client.",
    "id": "nclex-1632"
@@ -251,20 +251,20 @@
    "item_type": "mcq",
    "stem": "A nurse has one available single room. Which client should get it?",
    "options": [
-    "A client with a suspected airborne infection who is coughing",
     "A client who wants quiet because he cannot sleep",
     "A client whose family asked for privacy",
-    "A client who is waiting for a routine test"
+    "A client who is waiting for a routine test",
+    "A client with a suspected airborne infection who is coughing"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A single room with the right ventilation is a clinical need for a suspected airborne infection, which outranks preferences for quiet or privacy.",
    "explanations_wrong": {
-    "1": "A quiet room is a comfort request, not a clinical need.",
-    "2": "Family privacy is a preference rather than a clinical requirement.",
-    "3": "A routine test does not need a single room."
+    "0": "A quiet room is a comfort request, not a clinical need.",
+    "1": "Family privacy is a preference rather than a clinical requirement.",
+    "2": "A routine test does not need a single room."
    },
    "key_point": "Single room goes to the clinical need: suspected airborne infection.",
    "id": "nclex-1633"
@@ -277,20 +277,20 @@
    "item_type": "mcq",
    "stem": "A nurse is giving a report to the next shift about a client who is stable but whose family is upset. Which content matters most?",
    "options": [
-    "The current clinical picture, what the family is upset about and what has been tried",
     "The full list of tasks completed during the shift",
     "The nurse's view of which family member is difficult",
-    "The client's employment history"
+    "The client's employment history",
+    "The current clinical picture, what the family is upset about and what has been tried"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The next nurse needs the clinical state, the concern and what has already been done to address it.",
    "explanations_wrong": {
-    "1": "A task list does not convey what the next nurse must handle.",
-    "2": "Personal views about relatives do not belong in a report.",
-    "3": "Employment history is in the record and is not the priority."
+    "0": "A task list does not convey what the next nurse must handle.",
+    "1": "Personal views about relatives do not belong in a report.",
+    "2": "Employment history is in the record and is not the priority."
    },
    "key_point": "Report the clinical picture, the concern and what has been tried.",
    "id": "nclex-1634"
@@ -303,20 +303,20 @@
    "item_type": "mcq",
    "stem": "A client is prescribed oral iron for anaemia. Which instruction is correct?",
    "options": [
-    "Take it with a source of vitamin C and expect dark stools",
+    "Stop it as soon as you feel less tired",
     "Take it with tea or coffee to improve absorption",
     "Take it on a full stomach to reduce nausea",
-    "Stop it as soon as you feel less tired"
+    "Take it with a source of vitamin C and expect dark stools"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Vitamin C improves absorption of oral iron, and dark stools are a harmless effect.",
    "explanations_wrong": {
+    "0": "Iron is continued until the stores are replaced, not until he feels better.",
     "1": "Tea and coffee reduce iron absorption.",
-    "2": "Iron is absorbed better on an empty stomach where it is tolerated.",
-    "3": "Iron is continued until the stores are replaced, not until he feels better."
+    "2": "Iron is absorbed better on an empty stomach where it is tolerated."
    },
    "key_point": "Oral iron: vitamin C helps, dark stools are expected, continue the course.",
    "id": "nclex-1635"
@@ -329,20 +329,20 @@
    "item_type": "mcq",
    "stem": "Before giving metoprolol the nurse finds a pulse of 50/min and the client says he feels dizzy. What should the nurse do?",
    "options": [
-    "Hold the dose and report the pulse and the dizziness",
+    "Give the dose and ask him to lie down afterwards",
     "Give the dose because beta blockers lower the pulse by design",
     "Give half the dose and recheck in an hour",
-    "Give the dose and ask him to lie down afterwards"
+    "Hold the dose and report the pulse and the dizziness"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A pulse this slow with symptoms needs the dose held and the prescriber told, because the drug slows the heart further.",
    "explanations_wrong": {
+    "0": "Lying down does not address the cause.",
     "1": "A pulse of 50 with dizziness is not a target effect.",
-    "2": "Splitting a prescribed dose is not a nursing decision.",
-    "3": "Lying down does not address the cause."
+    "2": "Splitting a prescribed dose is not a nursing decision."
    },
    "key_point": "Beta blocker with a slow pulse and dizziness: hold and report.",
    "id": "nclex-1636"
@@ -355,20 +355,20 @@
    "item_type": "mcq",
    "stem": "A client feels much better after three days of a ten day antibiotic course and asks about stopping. What should the nurse say?",
    "options": [
+    "Double the next dose to make up for the ones you would miss",
     "Finishing the course lowers the chance that the infection comes back resistant",
-    "You can stop now that the symptoms have gone",
     "Keep the remaining tablets in case you get ill again",
-    "Double the next dose to make up for the ones you would miss"
+    "You can stop now that the symptoms have gone"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Completing the prescribed course reduces relapse and resistance, and leftover antibiotics are never saved.",
    "explanations_wrong": {
-    "1": "Stopping early risks relapse and resistance.",
+    "0": "Doubling doses is unsafe and is not a substitute.",
     "2": "Leftover antibiotics are not kept for later use.",
-    "3": "Doubling doses is unsafe and is not a substitute."
+    "3": "Stopping early risks relapse and resistance."
    },
    "key_point": "Finish the antibiotic course; never save leftovers.",
    "id": "nclex-1637"
@@ -381,20 +381,20 @@
    "item_type": "mcq",
    "stem": "A confused client keeps climbing over the side rails. Which action is correct?",
    "options": [
-    "Lower the bed, keep the rails down as policy allows and use supervision and alarms",
-    "Raise all four side rails so he cannot get out",
     "Tie his wrists to the bed frame with a sheet",
-    "Ask the family to hold him down when he tries to get up"
+    "Lower the bed, keep the rails down as policy allows and use supervision and alarms",
+    "Ask the family to hold him down when he tries to get up",
+    "Raise all four side rails so he cannot get out"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A low bed with supervision and alarms addresses the climbing, while raising all four rails or tying him down are restraint and injury risks.",
    "explanations_wrong": {
-    "1": "Four raised rails are a restraint and a serious injury risk.",
-    "2": "Tying with a sheet is unsafe restraint and can cause injury.",
-    "3": "Family members should not physically hold a confused client."
+    "0": "Tying with a sheet is unsafe restraint and can cause injury.",
+    "2": "Family members should not physically hold a confused client.",
+    "3": "Four raised rails are a restraint and a serious injury risk."
    },
    "key_point": "Climbing over rails: low bed, rails down, supervision and alarms.",
    "id": "nclex-1638"
@@ -407,20 +407,20 @@
    "item_type": "mcq",
    "stem": "A labourer who has worked in the sun has a temperature of 39.5 C, a headache and heavy sweating. What should the nurse do first?",
    "options": [
-    "Move him to a cool place, remove excess clothing and start cooling while checking his observations",
-    "Give him a hot drink to replace the fluid lost",
+    "Give an antipyretic and send him back to work",
     "Tell him to rest in the sun and drink less water",
-    "Give an antipyretic and send him back to work"
+    "Give him a hot drink to replace the fluid lost",
+    "Move him to a cool place, remove excess clothing and start cooling while checking his observations"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Cooling starts immediately with the observations checked, because heat illness can progress quickly.",
    "explanations_wrong": {
-    "1": "A hot drink adds heat to a body that is already too hot.",
-    "2": "Resting in the sun keeps him hot.",
-    "3": "Sending him back to work after heat illness is unsafe."
+    "0": "Sending him back to work after heat illness is unsafe.",
+    "1": "Resting in the sun keeps him hot.",
+    "2": "A hot drink adds heat to a body that is already too hot."
    },
    "key_point": "Heat illness: cool first, then assess and rehydrate.",
    "id": "nclex-1639"
@@ -433,20 +433,20 @@
    "item_type": "mcq",
    "stem": "A client is day two after abdominal surgery with a low grade fever, a cough and reduced breath sounds at the bases. Which action is most useful?",
    "options": [
-    "Encourage deep breathing and coughing with the prescribed analgesia and mobilise him",
     "Keep him flat and resting to reduce the pain",
-    "Give a cough suppressant so he stops coughing",
-    "Restrict fluids until the fever settles"
+    "Restrict fluids until the fever settles",
+    "Encourage deep breathing and coughing with the prescribed analgesia and mobilise him",
+    "Give a cough suppressant so he stops coughing"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Deep breathing, effective coughing with pain controlled and early movement are what re-expand the bases after surgery.",
    "explanations_wrong": {
-    "1": "Lying flat keeps the bases collapsed.",
-    "2": "Suppressing the cough keeps secretions in place.",
-    "3": "Fluid restriction thickens secretions."
+    "0": "Lying flat keeps the bases collapsed.",
+    "1": "Fluid restriction thickens secretions.",
+    "3": "Suppressing the cough keeps secretions in place."
    },
    "key_point": "After surgery: deep breathe, cough with analgesia, mobilise.",
    "id": "nclex-1640"
@@ -459,20 +459,20 @@
    "item_type": "mcq",
    "stem": "A client has a temperature of 38.8 C, a pulse of 120/min, a blood pressure of 92/56 mmHg and warm flushed skin. Which cause is most likely?",
    "options": [
-    "Sepsis with vasodilation from infection",
     "Simple dehydration from poor intake",
-    "A cold environment causing heat loss",
-    "An allergic reaction to a medicine given yesterday"
+    "An allergic reaction to a medicine given yesterday",
+    "Sepsis with vasodilation from infection",
+    "A cold environment causing heat loss"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A fever with tachycardia, low pressure and warm flushed skin fits the vasodilation of sepsis rather than simple dehydration.",
    "explanations_wrong": {
-    "1": "Dehydration usually brings cool skin and a high urine concentration rather than flushing.",
-    "2": "A cold environment would give cool skin and a low temperature.",
-    "3": "A reaction from the previous day would not present this way now."
+    "0": "Dehydration usually brings cool skin and a high urine concentration rather than flushing.",
+    "1": "A reaction from the previous day would not present this way now.",
+    "3": "A cold environment would give cool skin and a low temperature."
    },
    "key_point": "Fever, tachycardia, low pressure, warm flushed skin: think sepsis.",
    "id": "nclex-1641"
@@ -485,20 +485,20 @@
    "item_type": "mcq",
    "stem": "A client has passed 120 mL of urine in the last six hours. What should the nurse do?",
    "options": [
-    "Report the low output and check for causes such as a blocked catheter or dehydration",
-    "Record it as normal because he is drinking",
+    "Restrict fluids to protect the kidneys",
     "Give a diuretic to increase the output",
-    "Restrict fluids to protect the kidneys"
+    "Record it as normal because he is drinking",
+    "Report the low output and check for causes such as a blocked catheter or dehydration"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Output this low needs a report and a check for obstruction or a fluid problem.",
    "explanations_wrong": {
-    "1": "120 mL over six hours is well below an adequate output.",
-    "2": "A diuretic would worsen a fluid deficit.",
-    "3": "Restricting fluids lowers the output further."
+    "0": "Restricting fluids lowers the output further.",
+    "1": "A diuretic would worsen a fluid deficit.",
+    "2": "120 mL over six hours is well below an adequate output."
    },
    "key_point": "Low urine output: report it and look for obstruction or dehydration.",
    "id": "nclex-1642"
@@ -513,8 +513,8 @@
    "options": [
     "Take the cultures before the antibiotics are started if that does not delay treatment",
     "Wait for the cultures to come back before giving antibiotics",
-    "Take the cultures from the existing intravenous line only",
-    "Give the antibiotics first and take cultures an hour later"
+    "Give the antibiotics first and take cultures an hour later",
+    "Take the cultures from the existing intravenous line only"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -523,8 +523,8 @@
    "explanation_correct": "Cultures taken before antibiotics give the best chance of identifying the organism, as long as treatment is not delayed.",
    "explanations_wrong": {
     "1": "Waiting for results delays antibiotics in sepsis.",
-    "2": "Cultures are taken from separate sites as well as any line.",
-    "3": "Antibiotics first reduce the chance of a positive culture."
+    "2": "Antibiotics first reduce the chance of a positive culture.",
+    "3": "Cultures are taken from separate sites as well as any line."
    },
    "key_point": "Sepsis: cultures before antibiotics if that does not delay treatment.",
    "id": "nclex-1643"
@@ -537,20 +537,20 @@
    "item_type": "mcq",
    "stem": "A client with dentures is unable to care for himself. Which action is correct?",
    "options": [
-    "Remove the dentures, clean them and store them in water while giving mouth care",
     "Leave the dentures in place all day and night",
+    "Store them wrapped in a tissue on the locker",
     "Clean them with hot water and leave them to dry",
-    "Store them wrapped in a tissue on the locker"
+    "Remove the dentures, clean them and store them in water while giving mouth care"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Dentures are removed for mouth care, cleaned and kept in water so they do not warp, and the mouth itself is cleaned.",
    "explanations_wrong": {
-    "1": "Leaving them in all the time causes sores and infection.",
-    "2": "Hot water warps dentures so they no longer fit.",
-    "3": "A tissue on a locker is how dentures are lost or broken."
+    "0": "Leaving them in all the time causes sores and infection.",
+    "1": "A tissue on a locker is how dentures are lost or broken.",
+    "2": "Hot water warps dentures so they no longer fit."
    },
    "key_point": "Dentures: remove, clean, store in water, and clean the mouth too.",
    "id": "nclex-1644"
@@ -563,20 +563,20 @@
    "item_type": "mcq",
    "stem": "A client asks how much alcohol is safe for him. Which response is best?",
    "options": [
-    "There is no completely safe level, and the advice depends on his health and medicines",
     "Two bottles of beer a day is fine for everyone",
+    "Alcohol only matters if you feel drunk",
     "Alcohol is safe as long as you do not drive",
-    "Alcohol only matters if you feel drunk"
+    "There is no completely safe level, and the advice depends on his health and medicines"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The honest answer is that no level is completely safe and the advice depends on his conditions and medicines.",
    "explanations_wrong": {
-    "1": "A fixed daily amount is not appropriate advice for everyone.",
-    "2": "Driving is a separate risk from health harm.",
-    "3": "Feeling drunk is not how harm is measured."
+    "0": "A fixed daily amount is not appropriate advice for everyone.",
+    "1": "Feeling drunk is not how harm is measured.",
+    "2": "Driving is a separate risk from health harm."
    },
    "key_point": "Alcohol: no completely safe level; advice depends on his health and medicines.",
    "id": "nclex-1645"
@@ -589,20 +589,20 @@
    "item_type": "mcq",
    "stem": "A client asks how to protect his skin in strong sun. Which advice is correct?",
    "options": [
-    "Use shade, cover up and apply sunscreen to exposed skin, reapplying through the day",
+    "Sunbeds are a safe way to get vitamin D",
     "Sunscreen once in the morning is enough for the whole day",
     "A tan protects the skin from damage",
-    "Sunbeds are a safe way to get vitamin D"
+    "Use shade, cover up and apply sunscreen to exposed skin, reapplying through the day"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Shade, clothing and reapplied sunscreen are what protect the skin, and a tan is itself a sign of damage.",
    "explanations_wrong": {
+    "0": "Sunbeds add to skin cancer risk.",
     "1": "Sunscreen wears off and needs reapplying.",
-    "2": "A tan does not protect against further damage.",
-    "3": "Sunbeds add to skin cancer risk."
+    "2": "A tan does not protect against further damage."
    },
    "key_point": "Sun protection: shade, cover up, reapply sunscreen.",
    "id": "nclex-1646"
@@ -617,25 +617,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client is starting a diuretic for heart failure. Which instructions are correct? Select all that apply.",
    "options": [
-    "Take it in the morning so you are not up all night",
     "Weigh yourself daily and report a fast gain",
-    "Report dizziness when you stand up",
     "Tell your doctor if you have muscle cramps or weakness",
+    "Take the dose at bedtime so it works overnight",
     "Stop the tablet when your ankles look normal",
-    "Take the dose at bedtime so it works overnight"
+    "Take it in the morning so you are not up all night",
+    "Report dizziness when you stand up"
    ],
    "explanation_correct": "Morning dosing, daily weights, reporting dizziness and reporting cramps all fit safe diuretic use.",
    "explanations_wrong": {
-    "4": "Stopping the tablet on his own is unsafe.",
-    "5": "Bedtime dosing means he is up all night passing urine."
+    "2": "Bedtime dosing means he is up all night passing urine.",
+    "3": "Stopping the tablet on his own is unsafe."
    },
    "key_point": "Diuretic: morning dose, daily weights, report dizziness and cramps.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
     0,
     1,
-    2,
-    3
+    4,
+    5
    ],
    "id": "nclex-1647"
   },
@@ -649,25 +649,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client is on droplet precautions. Which instructions should the nurse give visitors? Select all that apply.",
    "options": [
-    "Clean your hands before and after visiting",
-    "Wear a mask in the room if the desk asks you to",
-    "Check at the desk before going in",
     "Stay away if you have a cough or a fever yourself",
     "Sit on the bed and share his water jug",
+    "Wear a mask in the room if the desk asks you to",
+    "Clean your hands before and after visiting",
+    "Check at the desk before going in",
     "Bring other children in to cheer him up"
    ],
    "explanation_correct": "Hand hygiene, the mask the staff advise, checking in first and staying away when unwell are the right instructions for visitors.",
    "explanations_wrong": {
-    "4": "Sharing a water jug spreads infection.",
+    "1": "Sharing a water jug spreads infection.",
     "5": "Bringing children into a room with a droplet infection adds risk."
    },
    "key_point": "Droplet precautions: hand hygiene, mask as advised, check in, stay away if unwell.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
-    1,
     2,
-    3
+    3,
+    4
    ],
    "id": "nclex-1648"
   },
@@ -681,25 +681,25 @@
    "scoring_method": "plus_minus",
    "stem": "A nurse is taking over care at the start of a shift. Which information must be passed on clearly? Select all that apply.",
    "options": [
-    "Allergies and reactions",
-    "Isolation precautions in place",
+    "The nurse's personal view of the client",
     "Pending results that could change care",
     "The client's resuscitation status and any advance directive",
-    "The nurse's personal view of the client",
-    "The details of another client's argument with a relative"
+    "The details of another client's argument with a relative",
+    "Isolation precautions in place",
+    "Allergies and reactions"
    ],
    "explanation_correct": "Allergies, precautions, pending results and resuscitation status are all safety critical at handover.",
    "explanations_wrong": {
-    "4": "Personal views are not part of a clinical handover.",
-    "5": "Another client's private conflict does not belong in this handover."
+    "0": "Personal views are not part of a clinical handover.",
+    "3": "Another client's private conflict does not belong in this handover."
    },
    "key_point": "Handover must carry allergies, precautions, pending results and resuscitation status.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
     1,
     2,
-    3
+    4,
+    5
    ],
    "id": "nclex-1649"
   },
@@ -713,25 +713,25 @@
    "scoring_method": "plus_minus",
    "stem": "An older client has had vomiting and diarrhoea for two days. Which findings suggest dehydration? Select all that apply.",
    "options": [
-    "A pulse that rises when he sits up",
-    "Urine that is dark and small in volume",
-    "Dry mouth with reduced skin turgor",
-    "New confusion compared with yesterday",
+    "A pulse of 68/min lying and sitting",
     "Clear pale urine in large volumes",
-    "A pulse of 68/min lying and sitting"
+    "Urine that is dark and small in volume",
+    "A pulse that rises when he sits up",
+    "New confusion compared with yesterday",
+    "Dry mouth with reduced skin turgor"
    ],
    "explanation_correct": "Postural pulse rise, dark small volume urine, dry mouth, reduced turgor and new confusion all fit dehydration in an older adult.",
    "explanations_wrong": {
-    "4": "Clear pale urine in large volumes suggests good hydration.",
-    "5": "A steady pulse on sitting is not the dehydration pattern."
+    "0": "A steady pulse on sitting is not the dehydration pattern.",
+    "1": "Clear pale urine in large volumes suggests good hydration."
    },
    "key_point": "Older adult dehydration: postural pulse rise, dark urine, dry mouth, confusion.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
     2,
-    3
+    3,
+    4,
+    5
    ],
    "id": "nclex-1650"
   },
@@ -745,25 +745,25 @@
    "scoring_method": "plus_minus",
    "stem": "A woman caring for her husband with dementia says she cannot keep going. Which responses are useful? Select all that apply.",
    "options": [
-    "Ask what a typical day is like for her now",
-    "Offer information about respite care and support groups",
     "Ask whether anyone helps her with personal care",
     "Tell her that feeling exhausted is common and not a failure",
     "Tell her she should be grateful he is still at home",
-    "Suggest she just tries harder to cope"
+    "Offer information about respite care and support groups",
+    "Suggest she just tries harder to cope",
+    "Ask what a typical day is like for her now"
    ],
    "explanation_correct": "Exploring her day, offering practical support, asking about help and normalising her exhaustion all support a carer.",
    "explanations_wrong": {
-    "4": "Telling her to be grateful dismisses her exhaustion.",
-    "5": "Telling her to try harder adds blame without help."
+    "2": "Telling her to be grateful dismisses her exhaustion.",
+    "4": "Telling her to try harder adds blame without help."
    },
    "key_point": "Carer support: explore the day, offer respite, normalise exhaustion.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
     1,
-    2,
-    3
+    3,
+    5
    ],
    "id": "nclex-1651"
   },
@@ -775,21 +775,21 @@
    "item_type": "cloze",
    "stem": "A well hydrated client with clear pale yellow urine most likely has:",
    "options": [
-    "A normal fluid balance",
-    "A urinary infection",
     "A high glucose level",
-    "A kidney stone"
+    "A normal fluid balance",
+    "A kidney stone",
+    "A urinary infection"
    ],
    "explanation_correct": "Clear pale yellow urine with good volume is the appearance of normal hydration.",
    "explanations_wrong": {
-    "1": "Infection usually brings cloudy or offensive urine.",
-    "2": "A high glucose does not turn urine this colour.",
-    "3": "A stone does not change the colour in this way."
+    "0": "A high glucose does not turn urine this colour.",
+    "2": "A stone does not change the colour in this way.",
+    "3": "Infection usually brings cloudy or offensive urine."
    },
    "key_point": "Clear pale urine with good volume means normal hydration.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1652"
   },
@@ -801,17 +801,17 @@
    "item_type": "cloze",
    "stem": "A client on warfarin is taught to keep his intake steady. The vitamin that affects warfarin is vitamin:",
    "options": [
-    "K",
+    "D",
     "C",
-    "B12",
-    "D"
+    "K",
+    "B12"
    ],
    "explanation_correct": "Vitamin K is the one that affects clotting and interacts with warfarin, so intake is kept steady rather than stopped.",
    "explanations_wrong": {},
    "key_point": "Warfarin interacts with vitamin K, so keep greens steady.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1653"
   },

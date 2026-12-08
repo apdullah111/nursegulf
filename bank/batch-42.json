@@ -39,8 +39,8 @@
    "options": [
     "Sit down before using it, and call for help if the pain is not eased after three doses",
     "Use it while standing so the drug works faster",
-    "Use it only after the pain has lasted an hour",
-    "Take it with a glass of water to improve absorption"
+    "Take it with a glass of water to improve absorption",
+    "Use it only after the pain has lasted an hour"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -49,8 +49,8 @@
    "explanation_correct": "Nitrates lower the blood pressure quickly, so the patient sits down first, and pain that persists after three doses over about 15 minutes needs emergency assessment.",
    "explanations_wrong": {
     "1": "Standing increases the risk of fainting from the fall in blood pressure.",
-    "2": "Waiting an hour risks myocardial damage from unrelieved ischaemia.",
-    "3": "The spray is used under the tongue, not swallowed with water."
+    "2": "The spray is used under the tongue, not swallowed with water.",
+    "3": "Waiting an hour risks myocardial damage from unrelieved ischaemia."
    },
    "key_point": "GTN: sit down, up to three doses, then get help.",
    "id": "gulf-0682"
@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "A patient is one hour after a road traffic crash with a suspected pelvic fracture. Which findings suggest hypovolaemic shock?",
    "options": [
-    "A pulse of 124/min, cool clammy skin and falling blood pressure",
     "Warm dry skin with a full bounding pulse",
-    "A pulse of 68/min with pink warm extremities",
-    "A rise in blood pressure with a slow pulse"
+    "A rise in blood pressure with a slow pulse",
+    "A pulse of 124/min, cool clammy skin and falling blood pressure",
+    "A pulse of 68/min with pink warm extremities"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Tachycardia with cool clammy skin and falling pressure shows the body is compensating then failing because of blood loss, and it needs urgent replacement.",
    "explanations_wrong": {
-    "1": "Warm dry skin with a bounding pulse does not fit blood loss.",
-    "2": "A slow pulse with pink extremities suggests the patient is stable.",
-    "3": "Rising pressure with bradycardia suggests raised intracranial pressure, not haemorrhage."
+    "0": "Warm dry skin with a bounding pulse does not fit blood loss.",
+    "1": "Rising pressure with bradycardia suggests raised intracranial pressure, not haemorrhage.",
+    "3": "A slow pulse with pink extremities suggests the patient is stable."
    },
    "key_point": "Blood loss: fast pulse, cool clammy skin, falling pressure.",
    "id": "gulf-0683"
@@ -89,20 +89,20 @@
    "item_type": "mcq",
    "stem": "A patient describes a sudden severe headache that reached maximum intensity within seconds. What should the nurse do?",
    "options": [
-    "Report at once and keep him quiet with neurological observations",
     "Give a simple analgesic and reassess in four hours",
-    "Encourage him to walk to reduce the stiffness",
-    "Wait for the headache to settle before reporting"
+    "Report at once and keep him quiet with neurological observations",
+    "Wait for the headache to settle before reporting",
+    "Encourage him to walk to reduce the stiffness"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A thunderclap headache suggests a subarachnoid haemorrhage, which needs urgent assessment and close neurological observation rather than routine analgesia.",
    "explanations_wrong": {
-    "1": "A simple analgesic delays diagnosis of a serious bleed.",
-    "2": "Walking and activity may worsen a bleed.",
-    "3": "Waiting allows deterioration without monitoring."
+    "0": "A simple analgesic delays diagnosis of a serious bleed.",
+    "2": "Waiting allows deterioration without monitoring.",
+    "3": "Walking and activity may worsen a bleed."
    },
    "key_point": "Thunderclap headache: report at once, observe neurologically.",
    "id": "gulf-0684"
@@ -167,19 +167,19 @@
    "item_type": "mcq",
    "stem": "Which foot care advice does the nurse give a patient with diabetes?",
    "options": [
-    "Inspect the feet daily and wear well-fitting shoes, reporting any break in the skin",
-    "Soak the feet in hot water every evening",
     "Cut corns and calluses with a blade at home",
+    "Soak the feet in hot water every evening",
+    "Inspect the feet daily and wear well-fitting shoes, reporting any break in the skin",
     "Walk barefoot indoors to toughen the skin"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Reduced sensation means injuries go unnoticed, so daily inspection, protective footwear and early reporting prevent ulcers and amputation.",
    "explanations_wrong": {
+    "0": "Cutting corns at home risks injury and infection.",
     "1": "Hot water can burn skin that has reduced sensation.",
-    "2": "Cutting corns at home risks injury and infection.",
     "3": "Barefoot walking exposes the feet to injury."
    },
    "key_point": "Diabetic feet: inspect daily, protect, report skin breaks.",
@@ -193,20 +193,20 @@
    "item_type": "mcq",
    "stem": "A patient is learning to give insulin. Which instruction about injection sites is correct?",
    "options": [
-    "Rotate sites within the same area to keep absorption steady",
-    "Inject into the same spot every time for consistency",
     "Massage the site firmly after injecting",
-    "Use only the outer thigh for every dose"
+    "Use only the outer thigh for every dose",
+    "Rotate sites within the same area to keep absorption steady",
+    "Inject into the same spot every time for consistency"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Rotating within one area prevents fatty lumps that make absorption unpredictable, while keeping doses in a similar region keeps the effect consistent.",
    "explanations_wrong": {
-    "1": "Repeated use of one spot causes lipohypertrophy and erratic absorption.",
-    "2": "Massaging after injection alters absorption.",
-    "3": "Using only one site for all doses causes tissue changes."
+    "0": "Massaging after injection alters absorption.",
+    "1": "Using only one site for all doses causes tissue changes.",
+    "3": "Repeated use of one spot causes lipohypertrophy and erratic absorption."
    },
    "key_point": "Insulin: rotate within the same area, no massage.",
    "id": "gulf-0688"
@@ -219,20 +219,20 @@
    "item_type": "mcq",
    "stem": "A patient with a head injury develops a rising blood pressure, a slowing pulse and irregular breathing. What does this suggest?",
    "options": [
-    "Rising intracranial pressure needing immediate reporting",
     "A normal recovery pattern after head injury",
-    "Hypovolaemia from the injury",
-    "A urinary tract infection"
+    "A urinary tract infection",
+    "Rising intracranial pressure needing immediate reporting",
+    "Hypovolaemia from the injury"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "These are the signs of rising intracranial pressure, and they appear late, so they need immediate reporting with neurological observations and preparation for treatment.",
    "explanations_wrong": {
-    "1": "This pattern is not normal and signals deterioration.",
-    "2": "Hypovolaemia causes a fast pulse and low pressure, not a slow pulse with high pressure.",
-    "3": "An infection does not produce this pattern."
+    "0": "This pattern is not normal and signals deterioration.",
+    "1": "An infection does not produce this pattern.",
+    "3": "Hypovolaemia causes a fast pulse and low pressure, not a slow pulse with high pressure."
    },
    "key_point": "High pressure, slow pulse, irregular breathing: rising intracranial pressure.",
    "id": "gulf-0689"
@@ -245,20 +245,20 @@
    "item_type": "mcq",
    "stem": "Six hours after surgery a patient's drain contains 250 mL of fresh blood and the dressing is soaked. What should the nurse do?",
    "options": [
-    "Report at once and check the vital signs for signs of hypovolaemia",
-    "Reinforce the dressing and reassess in the morning",
     "Empty the drain and record the volume only",
-    "Remove the drain to stop the bleeding"
+    "Remove the drain to stop the bleeding",
+    "Reinforce the dressing and reassess in the morning",
+    "Report at once and check the vital signs for signs of hypovolaemia"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Fresh blood in the drain with a soaked dressing suggests active bleeding, so the nurse reports, monitors vital signs and prepares for fluid or blood replacement.",
    "explanations_wrong": {
-    "1": "Reinforcing and waiting allows continued bleeding.",
-    "2": "Recording without reporting misses a developing haemorrhage.",
-    "3": "Removing the drain does not stop the bleeding and loses monitoring."
+    "0": "Recording without reporting misses a developing haemorrhage.",
+    "1": "Removing the drain does not stop the bleeding and loses monitoring.",
+    "2": "Reinforcing and waiting allows continued bleeding."
    },
    "key_point": "Post-operative bleeding: report, check vital signs, prepare replacement.",
    "id": "gulf-0690"
@@ -297,18 +297,18 @@
    "item_type": "mcq",
    "stem": "A patient is recovering from acute diverticulitis. Which dietary advice is correct for the recovery phase?",
    "options": [
-    "Build up fibre gradually once the inflammation has settled",
     "Eat a high-fibre diet immediately during the acute attack",
+    "Build up fibre gradually once the inflammation has settled",
     "Avoid all fluids until the pain resolves",
     "Take regular laxatives for the rest of his life"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "During the acute phase the bowel is rested, and fibre is increased gradually afterwards to prevent recurrence.",
    "explanations_wrong": {
-    "1": "High fibre during acute inflammation increases pain and stool bulk.",
+    "0": "High fibre during acute inflammation increases pain and stool bulk.",
     "2": "Fluids are important; dehydration worsens constipation.",
     "3": "Long-term laxatives are not the treatment for diverticular disease."
    },
@@ -323,20 +323,20 @@
    "item_type": "mcq",
    "stem": "A patient with recurrent gout asks what he can change in his diet. Which advice is correct?",
    "options": [
-    "Reduce alcohol and purine-rich foods such as red meat and shellfish",
     "Increase sugary soft drinks to stay hydrated",
-    "Eat more liver and sardines for iron",
-    "Restrict fluids to water only at mealtimes"
+    "Restrict fluids to water only at mealtimes",
+    "Reduce alcohol and purine-rich foods such as red meat and shellfish",
+    "Eat more liver and sardines for iron"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Gout is caused by urate crystals, and reducing alcohol and purine-rich foods lowers urate production and the frequency of attacks.",
    "explanations_wrong": {
-    "1": "Sugary drinks raise urate and should be limited.",
-    "2": "Liver and sardines are high in purines and worsen gout.",
-    "3": "Restricting fluids reduces urate excretion."
+    "0": "Sugary drinks raise urate and should be limited.",
+    "1": "Restricting fluids reduces urate excretion.",
+    "3": "Liver and sardines are high in purines and worsen gout."
    },
    "key_point": "Gout: less alcohol, fewer purine-rich foods, stay hydrated.",
    "id": "gulf-0693"
@@ -350,9 +350,9 @@
    "stem": "A woman is planning a pregnancy and asks about folic acid. Which advice is correct?",
    "options": [
     "Start 400 micrograms daily before conception and continue through the first trimester",
+    "Take 5 grams daily from the second trimester",
     "Start it only after the pregnancy is confirmed at eight weeks",
-    "Take it only if there is a family history of spina bifida",
-    "Take 5 grams daily from the second trimester"
+    "Take it only if there is a family history of spina bifida"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -360,9 +360,9 @@
    ],
    "explanation_correct": "Folic acid taken before conception and in early pregnancy reduces the risk of neural tube defects, which form in the first weeks before many women know they are pregnant.",
    "explanations_wrong": {
-    "1": "Starting after confirmation misses the period when the neural tube forms.",
-    "2": "Supplementation is recommended for all women planning pregnancy, not only those with a family history.",
-    "3": "The dose and timing described are both wrong."
+    "1": "The dose and timing described are both wrong.",
+    "2": "Starting after confirmation misses the period when the neural tube forms.",
+    "3": "Supplementation is recommended for all women planning pregnancy, not only those with a family history."
    },
    "key_point": "Folic acid: 400 micrograms before conception and early pregnancy.",
    "id": "gulf-0694"
@@ -376,9 +376,9 @@
    "stem": "A woman at 28 weeks has a haemoglobin of 8.9 g/dL. Which action does the nurse expect?",
    "options": [
     "Iron supplementation with dietary advice and repeat blood tests",
-    "No action because anaemia is normal in pregnancy",
+    "Fluid restriction to concentrate the blood",
     "Immediate blood transfusion for all women with this level",
-    "Fluid restriction to concentrate the blood"
+    "No action because anaemia is normal in pregnancy"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -386,9 +386,9 @@
    ],
    "explanation_correct": "Iron-deficiency anaemia in pregnancy is treated with oral iron, dietary advice and follow-up testing, with transfusion reserved for severe or symptomatic cases.",
    "explanations_wrong": {
-    "1": "Untreated anaemia increases the risk of preterm birth and postpartum haemorrhage.",
+    "1": "Fluid restriction does not correct anaemia.",
     "2": "Transfusion is not routine at this level.",
-    "3": "Fluid restriction does not correct anaemia."
+    "3": "Untreated anaemia increases the risk of preterm birth and postpartum haemorrhage."
    },
    "key_point": "Pregnancy anaemia: iron, diet, recheck.",
    "id": "gulf-0695"
@@ -401,20 +401,20 @@
    "item_type": "mcq",
    "stem": "A woman in the first stage of labour has had no cervical change for four hours with strong contractions. What should the nurse do?",
    "options": [
+    "Give her a sedative to rest",
     "Report the lack of progress and continue monitoring mother and fetus",
-    "Tell her to push to speed up the labour",
     "Stop all monitoring until the next shift",
-    "Give her a sedative to rest"
+    "Tell her to push to speed up the labour"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A labour that is not progressing needs review for obstruction, position or contraction strength, so the finding is reported while monitoring continues.",
    "explanations_wrong": {
-    "1": "Pushing before full dilatation risks cervical injury.",
+    "0": "Sedation does not address poor progress and can mask problems.",
     "2": "Stopping monitoring misses fetal compromise.",
-    "3": "Sedation does not address poor progress and can mask problems."
+    "3": "Pushing before full dilatation risks cervical injury."
    },
    "key_point": "No progress in labour: report it, keep monitoring.",
    "id": "gulf-0696"
@@ -427,20 +427,20 @@
    "item_type": "mcq",
    "stem": "A baby is born by vacuum extraction. Which finding on the scalp must the nurse report?",
    "options": [
-    "A swelling that is increasing with a falling haemoglobin",
     "A small bruise that is fading over two days",
-    "A caput succedaneum crossing the suture lines",
-    "Moulding of the skull in the first day"
+    "A swelling that is increasing with a falling haemoglobin",
+    "Moulding of the skull in the first day",
+    "A caput succedaneum crossing the suture lines"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A growing swelling with falling haemoglobin suggests a subgaleal haemorrhage, which can be life threatening and needs urgent review.",
    "explanations_wrong": {
-    "1": "A fading bruise is an expected finding after instrumental birth.",
-    "2": "Caput succedaneum is common and crosses suture lines by definition.",
-    "3": "Moulding is a normal adaptation to labour."
+    "0": "A fading bruise is an expected finding after instrumental birth.",
+    "2": "Moulding is a normal adaptation to labour.",
+    "3": "Caput succedaneum is common and crosses suture lines by definition."
    },
    "key_point": "After vacuum birth: a growing scalp swelling means report it.",
    "id": "gulf-0697"
@@ -453,20 +453,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse estimate blood loss after birth accurately?",
    "options": [
-    "Weigh the used swabs and pads and record the running total",
     "Estimate the loss by looking at the bed linen",
+    "Ask the woman how much she thinks she has lost",
     "Count the number of pads used only",
-    "Ask the woman how much she thinks she has lost"
+    "Weigh the used swabs and pads and record the running total"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Weighing soaked swabs and pads gives a measurable estimate, which allows early recognition of postpartum haemorrhage.",
    "explanations_wrong": {
-    "1": "Visual estimation alone underestimates loss.",
-    "2": "Pad counts alone ignore how heavily each was soaked.",
-    "3": "The woman's own estimate is not a measurement."
+    "0": "Visual estimation alone underestimates loss.",
+    "1": "The woman's own estimate is not a measurement.",
+    "2": "Pad counts alone ignore how heavily each was soaked."
    },
    "key_point": "Blood loss: weigh the swabs and pads, keep a running total.",
    "id": "gulf-0698"
@@ -479,20 +479,20 @@
    "item_type": "mcq",
    "stem": "Why is vitamin K given to a newborn after birth?",
    "options": [
-    "To prevent vitamin K deficiency bleeding",
-    "To speed up the separation of the cord",
     "To raise the birth weight in the first week",
-    "To prevent jaundice in the first month"
+    "To prevent vitamin K deficiency bleeding",
+    "To prevent jaundice in the first month",
+    "To speed up the separation of the cord"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Newborns have low vitamin K stores and cannot yet make enough, so a single dose prevents serious bleeding in the first weeks of life.",
    "explanations_wrong": {
-    "1": "It has no effect on cord separation.",
-    "2": "It does not affect the baby's weight or growth in the first week.",
-    "3": "It does not prevent physiological jaundice."
+    "0": "It does not affect the baby's weight or growth in the first week.",
+    "2": "It does not prevent physiological jaundice.",
+    "3": "It has no effect on cord separation."
    },
    "key_point": "Vitamin K at birth: prevents deficiency bleeding.",
    "id": "gulf-0699"
@@ -505,20 +505,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse keep a newborn warm after birth?",
    "options": [
-    "Dry the baby, place skin to skin and cover the head",
-    "Bathe the baby immediately in cold water",
+    "Leave the baby unwrapped to check the colour",
     "Place the cot next to an open window",
-    "Leave the baby unwrapped to check the colour"
+    "Dry the baby, place skin to skin and cover the head",
+    "Bathe the baby immediately in cold water"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Drying, skin-to-skin contact and covering the head reduce heat loss, which matters because newborns lose heat quickly and cold stress causes hypoglycaemia.",
    "explanations_wrong": {
-    "1": "Cold water causes rapid heat loss.",
-    "2": "A draught increases heat loss.",
-    "3": "Leaving the baby uncovered to check colour increases cooling."
+    "0": "Leaving the baby uncovered to check colour increases cooling.",
+    "1": "A draught increases heat loss.",
+    "3": "Cold water causes rapid heat loss."
    },
    "key_point": "Newborn warmth: dry, skin to skin, cover the head.",
    "id": "gulf-0700"
@@ -531,20 +531,20 @@
    "item_type": "mcq",
    "stem": "A woman has perineal pain after an episiotomy. Which measure helps?",
    "options": [
-    "An ice pack in the first 24 hours, then warm baths as comfort allows",
     "A hot water bottle applied directly to the perineum",
-    "Sitting for long periods without moving",
-    "Avoiding all analgesia because of breastfeeding"
+    "Avoiding all analgesia because of breastfeeding",
+    "An ice pack in the first 24 hours, then warm baths as comfort allows",
+    "Sitting for long periods without moving"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Cold reduces swelling in the first day and warmth later improves comfort, with prescribed analgesia that is compatible with breastfeeding.",
    "explanations_wrong": {
-    "1": "Direct heat in the first day increases swelling and can burn.",
-    "2": "Prolonged sitting increases pressure and pain.",
-    "3": "Suitable analgesia is available and needed for comfort and mobility."
+    "0": "Direct heat in the first day increases swelling and can burn.",
+    "1": "Suitable analgesia is available and needed for comfort and mobility.",
+    "3": "Prolonged sitting increases pressure and pain."
    },
    "key_point": "Perineal pain: ice first, then warmth, with analgesia.",
    "id": "gulf-0701"
@@ -557,19 +557,19 @@
    "item_type": "mcq",
    "stem": "A woman expecting twins asks about her antenatal care. Which statement is correct?",
    "options": [
-    "She will need more frequent visits because preterm birth and anaemia are more likely",
-    "She can follow the same schedule as a single pregnancy",
     "Twins always deliver at term without extra monitoring",
+    "She can follow the same schedule as a single pregnancy",
+    "She will need more frequent visits because preterm birth and anaemia are more likely",
     "She should reduce her food intake to prevent large babies"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Multiple pregnancy carries higher risks of preterm birth, anaemia and growth problems, so antenatal follow-up is closer.",
    "explanations_wrong": {
+    "0": "Twins commonly deliver before term.",
     "1": "The same schedule misses the higher risks of a multiple pregnancy.",
-    "2": "Twins commonly deliver before term.",
     "3": "Adequate nutrition is important; restricting intake harms mother and babies."
    },
    "key_point": "Twins: closer antenatal follow-up for preterm birth and anaemia.",
@@ -583,20 +583,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse keep an accurate fluid balance record?",
    "options": [
-    "Record every oral, intravenous and drain output with times, and total it each shift",
     "Record only the intravenous fluids given",
     "Estimate the urine output at the end of the day",
-    "Record intake only when the patient asks"
+    "Record intake only when the patient asks",
+    "Record every oral, intravenous and drain output with times, and total it each shift"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Accurate balance means all intake and all output are measured and timed, so the running total shows a deficit or overload early.",
    "explanations_wrong": {
-    "1": "Intravenous fluid alone ignores oral intake and all output.",
-    "2": "Estimation at the end of the day is not a measurement.",
-    "3": "Recording on request misses most intake."
+    "0": "Intravenous fluid alone ignores oral intake and all output.",
+    "1": "Estimation at the end of the day is not a measurement.",
+    "2": "Recording on request misses most intake."
    },
    "key_point": "Fluid balance: measure all intake and output, total each shift.",
    "id": "gulf-0703"
@@ -611,8 +611,8 @@
    "options": [
     "Keep the head of the bed raised 30 to 45 degrees during and after the feed",
     "Lay the patient flat to help the feed flow",
-    "Give the feed as fast as possible to save time",
-    "Check the residual only once a day"
+    "Check the residual only once a day",
+    "Give the feed as fast as possible to save time"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -621,8 +621,8 @@
    "explanation_correct": "An upright position keeps the stomach above the level of the pharynx, which reduces regurgitation and aspiration during and after feeding.",
    "explanations_wrong": {
     "1": "A flat position allows reflux into the pharynx.",
-    "2": "A fast rate increases the risk of intolerance and aspiration.",
-    "3": "Daily residual checks are too infrequent to detect intolerance."
+    "2": "Daily residual checks are too infrequent to detect intolerance.",
+    "3": "A fast rate increases the risk of intolerance and aspiration."
    },
    "key_point": "Tube feeding: head up 30 to 45 degrees.",
    "id": "gulf-0704"
@@ -635,20 +635,20 @@
    "item_type": "mcq",
    "stem": "Which procedure requires an aseptic technique rather than a clean technique?",
    "options": [
-    "Inserting a peripheral intravenous cannula",
     "Washing a patient's back in bed",
-    "Emptying a urinary drainage bag",
-    "Making an occupied bed"
+    "Making an occupied bed",
+    "Inserting a peripheral intravenous cannula",
+    "Emptying a urinary drainage bag"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Inserting a cannula breaks the skin barrier and enters the circulation, so aseptic technique is required to prevent bloodstream infection.",
    "explanations_wrong": {
-    "1": "Washing intact skin needs clean technique, not aseptic.",
-    "2": "Emptying a drainage bag uses standard precautions and clean technique.",
-    "3": "Bed making does not involve a sterile field."
+    "0": "Washing intact skin needs clean technique, not aseptic.",
+    "1": "Bed making does not involve a sterile field.",
+    "3": "Emptying a drainage bag uses standard precautions and clean technique."
    },
    "key_point": "Breaching skin or a sterile cavity needs aseptic technique.",
    "id": "gulf-0705"
@@ -661,20 +661,20 @@
    "item_type": "mcq",
    "stem": "A patient is having his first mobilisation after surgery. What should the nurse do first?",
    "options": [
-    "Sit him on the edge of the bed and check for dizziness before standing",
-    "Stand him up quickly to save his energy",
+    "Ask him to walk to the bathroom alone",
     "Give him a hot drink and then walk him",
-    "Ask him to walk to the bathroom alone"
+    "Stand him up quickly to save his energy",
+    "Sit him on the edge of the bed and check for dizziness before standing"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Sitting up first allows the nurse to detect postural hypotension and dizziness before standing, which prevents a fall.",
    "explanations_wrong": {
-    "1": "Standing quickly increases the risk of fainting.",
-    "2": "A hot drink does not prevent postural hypotension and delays mobilisation.",
-    "3": "Walking alone on first mobilisation risks a fall."
+    "0": "Walking alone on first mobilisation risks a fall.",
+    "1": "A hot drink does not prevent postural hypotension and delays mobilisation.",
+    "2": "Standing quickly increases the risk of fainting."
    },
    "key_point": "First mobilisation: sit up, check for dizziness, then stand.",
    "id": "gulf-0706"
@@ -687,18 +687,18 @@
    "item_type": "mcq",
    "stem": "How does the nurse communicate with a patient who is hard of hearing?",
    "options": [
-    "Face him, speak clearly at a normal volume and reduce background noise",
     "Shout into his ear from behind",
+    "Face him, speak clearly at a normal volume and reduce background noise",
     "Write everything down and avoid speaking",
     "Speak quickly to cover the information in less time"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Facing the patient so he can see the mouth and expression, speaking clearly without shouting and reducing noise makes speech easier to follow.",
    "explanations_wrong": {
-    "1": "Shouting from behind distorts sound and startles the patient.",
+    "0": "Shouting from behind distorts sound and startles the patient.",
     "2": "Writing alone is unnecessary when speech can be made clearer.",
     "3": "Speaking quickly makes lip reading and comprehension harder."
    },
@@ -713,20 +713,20 @@
    "item_type": "mcq",
    "stem": "At the start of a night shift the nurse finds only two staff for a ward that needs four. What should she do first?",
    "options": [
+    "Ask the patients' families to help with care",
     "Report the shortfall to the nurse in charge and agree a plan for the highest risks",
     "Continue as normal and hope the shift is quiet",
-    "Send one nurse home because two is workable",
-    "Ask the patients' families to help with care"
+    "Send one nurse home because two is workable"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "An unsafe staffing level must be escalated so the person in charge can redeploy staff or adjust the workload, and the plan should target the highest-risk patients first.",
    "explanations_wrong": {
-    "1": "Reducing staff further makes the shift more unsafe.",
-    "2": "Ignoring the shortfall leaves patients at risk without a record of the concern.",
-    "3": "Families cannot provide nursing care."
+    "0": "Families cannot provide nursing care.",
+    "2": "Reducing staff further makes the shift more unsafe.",
+    "3": "Ignoring the shortfall leaves patients at risk without a record of the concern."
    },
    "key_point": "Unsafe staffing: escalate at once and plan around risk.",
    "id": "gulf-0708"
@@ -739,20 +739,20 @@
    "item_type": "mcq",
    "stem": "A nurse realizes she documented a dose in the wrong patient's record. What should she do?",
    "options": [
-    "Draw a single line through the error, write the correct entry, sign and date it",
-    "Erase the entry and rewrite the record",
     "Tear out the page and start again",
-    "Leave it, because correcting it draws attention"
+    "Draw a single line through the error, write the correct entry, sign and date it",
+    "Leave it, because correcting it draws attention",
+    "Erase the entry and rewrite the record"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Records are legal documents, so errors are corrected with a single line, the correct information, and a signature and date, which keeps the original visible.",
    "explanations_wrong": {
-    "1": "Erasing or using correction fluid hides what was written.",
-    "2": "Removing a page destroys the legal record.",
-    "3": "Leaving a known error in the record misleads anyone who reads it."
+    "0": "Removing a page destroys the legal record.",
+    "2": "Leaving a known error in the record misleads anyone who reads it.",
+    "3": "Erasing or using correction fluid hides what was written."
    },
    "key_point": "Record errors: single line, correct, sign, date.",
    "id": "gulf-0709"
@@ -765,20 +765,20 @@
    "item_type": "mcq",
    "stem": "A nurse is in a hospital lift with visitors and wants to discuss a patient with a colleague. What should she do?",
    "options": [
-    "Wait until they are in a private area before discussing the patient",
-    "Use the patient's initials so nobody can identify him",
+    "Discuss the case because the visitors are not from the ward",
     "Speak quietly and hope nobody listens",
-    "Discuss the case because the visitors are not from the ward"
+    "Use the patient's initials so nobody can identify him",
+    "Wait until they are in a private area before discussing the patient"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Patient information is confidential and should be discussed only where it cannot be overheard, because initials and quiet voices do not protect identity.",
    "explanations_wrong": {
-    "1": "Initials with clinical detail can still identify a patient.",
-    "2": "Speaking quietly in a lift does not protect confidentiality.",
-    "3": "Visitors may know the patient or repeat what they hear."
+    "0": "Visitors may know the patient or repeat what they hear.",
+    "1": "Speaking quietly in a lift does not protect confidentiality.",
+    "2": "Initials with clinical detail can still identify a patient."
    },
    "key_point": "Confidentiality: discuss patients only in private.",
    "id": "gulf-0710"

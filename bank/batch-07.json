@@ -124,23 +124,23 @@
    "item_type": "case_study",
    "stem": "A 78-year-old woman is confused after hip surgery with SpO2 92%, urinary retention and severe pain. Which problem should the nurse address first?",
    "options": [
-    "Acute pain",
-    "Impaired urinary elimination",
     "Acute confusion",
-    "Impaired gas exchange"
+    "Impaired gas exchange",
+    "Acute pain",
+    "Impaired urinary elimination"
    ],
    "explanation_correct": "Hypoxia is the most immediately life-threatening contributor and correcting it often settles the confusion. Retention and pain are addressed next.",
    "explanations_wrong": {
-    "0": "Acute pain matters but does not come before oxygenation in this patient.",
-    "1": "Urinary retention matters but follows the oxygenation problem in a patient at 92%.",
-    "2": "The confusion is the presentation, not the physiological priority."
+    "0": "The confusion is the presentation, not the physiological priority.",
+    "2": "Acute pain matters but does not come before oxygenation in this patient.",
+    "3": "Urinary retention matters but follows the oxygenation problem in a patient at 92%."
    },
    "key_point": "Hypoxia first, then bladder, then pain.",
    "case_id": "nclex-case-003",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0103"
   },
@@ -152,23 +152,23 @@
    "item_type": "case_study",
    "stem": "A 78-year-old woman is confused after hip surgery with SpO2 92%, a palpable bladder and a pain score of 7/10. Which plan of care should the nurse anticipate?",
    "options": [
-    "Oxygen, bladder scan with catheterisation if needed, analgesia and delirium precautions",
     "Physical restraints and a sedative at night",
+    "Bed rest with the room darkened until she settles",
     "Transfer to a dementia unit for assessment",
-    "Bed rest with the room darkened until she settles"
+    "Oxygen, bladder scan with catheterisation if needed, analgesia and delirium precautions"
    ],
    "explanation_correct": "Correcting the reversible causes and using non-pharmacological delirium measures is first-line care, with restraints avoided.",
    "explanations_wrong": {
-    "1": "Physical restraints and a sedative at night increase delirium and the risk of injury.",
-    "2": "Transfer to a dementia unit is inappropriate for an acute delirium with identifiable causes.",
-    "3": "Bed rest with the room darkened worsens her disorientation and confusion."
+    "0": "Physical restraints and a sedative at night increase delirium and the risk of injury.",
+    "1": "Bed rest with the room darkened worsens her disorientation and confusion.",
+    "2": "Transfer to a dementia unit is inappropriate for an acute delirium with identifiable causes."
    },
    "key_point": "Delirium: fix the cause, avoid restraints and sedation.",
    "case_id": "nclex-case-003",
    "cj_step": "generate solutions",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0104"
   },
@@ -208,23 +208,23 @@
    "item_type": "case_study",
    "stem": "Two days later, which finding best shows the delirium is resolving?",
    "options": [
-    "Her pain score falls from 7 to 4",
     "She knows where she is and can state the day",
+    "Her pain score falls from 7 to 4",
     "She sleeps through most of the day",
     "She no longer pulls at her intravenous line"
    ],
    "explanation_correct": "Returning orientation and attention is the core sign that delirium is resolving; quiet immobility can reflect worsening rather than improvement.",
    "explanations_wrong": {
-    "0": "Falling pain is helpful but does not demonstrate cognitive recovery.",
+    "1": "Falling pain is helpful but does not demonstrate cognitive recovery.",
     "2": "Sleeping all day can indicate worsening delirium or sedation.",
     "3": "Not pulling at the line may reflect reduced activity rather than clearer thinking."
    },
    "key_point": "Resolution of delirium shows as returning orientation and attention.",
    "case_id": "nclex-case-003",
    "cj_step": "evaluate outcomes",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0106"
   },
@@ -401,21 +401,21 @@
    "item_type": "mcq",
    "stem": "A nurse is preparing an injection. Which action prevents a sharps injury?",
    "options": [
-    "Activate the safety device and dispose of the needle in the sharps container at once",
+    "Recap the needle using two hands",
     "Carry the syringe in a pocket to the sharps bin",
     "Place the used needle on the trolley until the round is finished",
-    "Recap the needle using two hands"
+    "Activate the safety device and dispose of the needle in the sharps container at once"
    ],
    "explanation_correct": "Immediate disposal in a sharps container with the safety device engaged is the single most effective way to prevent needlestick injury.",
    "explanations_wrong": {
+    "0": "Two-handed recapping is the classic cause of needlestick injury.",
     "1": "Carrying a syringe in a pocket risks an injury to the nurse.",
-    "2": "Leaving the used needle on the trolley exposes others to a sharps injury.",
-    "3": "Two-handed recapping is the classic cause of needlestick injury."
+    "2": "Leaving the used needle on the trolley exposes others to a sharps injury."
    },
    "key_point": "Never recap; dispose immediately in the sharps bin.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0111"
   },
@@ -427,16 +427,16 @@
    "item_type": "mcq",
    "stem": "A patient with heart failure is learning self-management. Which instruction is most important?",
    "options": [
-    "Restrict all fluids to 500 mL a day",
+    "Stop the beta blocker if you feel tired",
     "Weigh yourself daily and report a gain of more than 1 kg in a day",
     "Take an extra diuretic whenever you feel puffy",
-    "Stop the beta blocker if you feel tired"
+    "Restrict all fluids to 500 mL a day"
    ],
    "explanation_correct": "Daily weights detect fluid retention before symptoms appear, and a rapid gain is reported so treatment can be adjusted.",
    "explanations_wrong": {
-    "0": "Restricting all fluids to 500 mL a day is not an individualised limit and can harm the kidneys.",
+    "0": "Stopping the beta blocker because you feel tired can worsen the heart failure.",
     "2": "Taking an extra diuretic whenever you feel puffy is self-adjusting a medicine that needs a prescription.",
-    "3": "Stopping the beta blocker because you feel tired can worsen the heart failure."
+    "3": "Restricting all fluids to 500 mL a day is not an individualised limit and can harm the kidneys."
    },
    "key_point": "Daily weights with a rapid gain reported.",
    "correct_index": 1,
@@ -453,15 +453,15 @@
    "item_type": "mcq",
    "stem": "A patient with COPD is taught pursed-lip breathing. What is the purpose of this technique?",
    "options": [
-    "It increases the respiratory rate",
-    "It slows expiration and prevents airway collapse",
     "It reduces the oxygen requirement to zero",
+    "It slows expiration and prevents airway collapse",
+    "It increases the respiratory rate",
     "It replaces the need for bronchodilators"
    ],
    "explanation_correct": "Pursed-lip breathing creates back pressure that keeps small airways open during expiration, reducing air trapping and breathlessness.",
    "explanations_wrong": {
-    "0": "Pursed-lip breathing slows the respiratory rate rather than increasing it.",
-    "2": "Oxygen requirement does not fall to zero; the technique reduces air trapping and breathlessness.",
+    "0": "Oxygen requirement does not fall to zero; the technique reduces air trapping and breathlessness.",
+    "2": "Pursed-lip breathing slows the respiratory rate rather than increasing it.",
     "3": "Pursed-lip breathing is an adjunct and does not replace the bronchodilators."
    },
    "key_point": "Pursed-lip breathing keeps airways open on expiration.",
@@ -479,16 +479,16 @@
    "item_type": "mcq",
    "stem": "A patient is going home on digoxin. Which instruction is most important?",
    "options": [
+    "Double the dose if you miss one",
     "Take the dose only when you feel breathless",
     "Take the dose with a calcium supplement",
-    "Double the dose if you miss one",
     "Count your pulse and call if it is below 60 or irregular, and report nausea or visual changes"
    ],
    "explanation_correct": "Digoxin has a narrow therapeutic range. A slow or irregular pulse, nausea and visual disturbance are early signs of toxicity and need reporting.",
    "explanations_wrong": {
-    "0": "Digoxin is taken on schedule rather than only when he feels breathless.",
-    "1": "Calcium is not routinely combined with digoxin and interactions vary.",
-    "2": "Doubling a missed digoxin dose risks toxicity because the drug has a narrow therapeutic range."
+    "0": "Doubling a missed digoxin dose risks toxicity because the drug has a narrow therapeutic range.",
+    "1": "Digoxin is taken on schedule rather than only when he feels breathless.",
+    "2": "Calcium is not routinely combined with digoxin and interactions vary."
    },
    "key_point": "Digoxin: pulse check, report bradycardia, nausea or visual change.",
    "correct_index": 3,
@@ -505,21 +505,21 @@
    "item_type": "mcq",
    "stem": "A patient must inject 10 units of regular insulin and 20 units of NPH in one syringe. Which action is correct?",
    "options": [
-    "Draw the two insulins in separate syringes always",
-    "Shake the NPH vial vigorously before drawing",
     "Draw the NPH first, then the regular insulin",
-    "Draw the regular insulin first, then the NPH"
+    "Draw the regular insulin first, then the NPH",
+    "Shake the NPH vial vigorously before drawing",
+    "Draw the two insulins in separate syringes always"
    ],
    "explanation_correct": "Clear insulin is drawn before cloudy insulin so the regular insulin is not contaminated with the longer-acting suspension.",
    "explanations_wrong": {
-    "0": "Drawing the two insulins in separate syringes is acceptable but does not answer how to mix them in one.",
-    "1": "Vigorous shaking denatures the insulin; it is rolled gently.",
-    "2": "Drawing the NPH first contaminates the regular insulin in the vial."
+    "0": "Drawing the NPH first contaminates the regular insulin in the vial.",
+    "2": "Vigorous shaking denatures the insulin; it is rolled gently.",
+    "3": "Drawing the two insulins in separate syringes is acceptable but does not answer how to mix them in one."
    },
    "key_point": "Clear before cloudy when mixing insulin.",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0115"
   },
@@ -531,16 +531,16 @@
    "item_type": "mcq",
    "stem": "A patient says he does not have a drinking problem even though his liver tests are abnormal. Which response is best?",
    "options": [
-    "Everyone with your tests is in denial.",
+    "Your tests prove that you are an alcoholic.",
     "You do not see it as a problem. What would need to change for you to consider it?",
     "You will have to stop drinking completely or you will die.",
-    "Your tests prove that you are an alcoholic."
+    "Everyone with your tests is in denial."
    ],
    "explanation_correct": "Reflecting the patient's view and asking an open question about what would change keeps the conversation open and avoids confrontation.",
    "explanations_wrong": {
-    "0": "Telling him everyone with his tests is in denial labels him and closes the discussion.",
+    "0": "Telling him his tests prove he is an alcoholic confronts him with a label and increases defensiveness.",
     "2": "Predicting death is frightening and unlikely to build trust.",
-    "3": "Telling him his tests prove he is an alcoholic confronts him with a label and increases defensiveness."
+    "3": "Telling him everyone with his tests is in denial labels him and closes the discussion."
    },
    "key_point": "Denial: reflect, do not confront.",
    "correct_index": 1,
@@ -557,21 +557,21 @@
    "item_type": "mcq",
    "stem": "A patient who smokes asks about stopping. Which approach is most effective?",
    "options": [
-    "Give written information alone",
     "Tell him that stopping now will not help after so many years",
-    "Combine behavioural support with prescribed nicotine replacement",
-    "Advise him to cut down gradually with no other help"
+    "Advise him to cut down gradually with no other help",
+    "Give written information alone",
+    "Combine behavioural support with prescribed nicotine replacement"
    ],
    "explanation_correct": "Combining behavioural counselling with pharmacotherapy roughly doubles quit rates compared with either alone.",
    "explanations_wrong": {
-    "0": "Written information alone is a weak intervention compared with brief advice and support.",
-    "1": "Telling him that stopping now will not help after years of smoking is untrue and discouraging.",
-    "3": "Cutting down without support rarely leads to sustained quitting."
+    "0": "Telling him that stopping now will not help after years of smoking is untrue and discouraging.",
+    "1": "Cutting down without support rarely leads to sustained quitting.",
+    "2": "Written information alone is a weak intervention compared with brief advice and support."
    },
    "key_point": "Smoking cessation: counselling plus medication.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0117"
   },
@@ -583,21 +583,21 @@
    "item_type": "mcq",
    "stem": "A nursing assistant tells the nurse that a patient seems more short of breath than earlier. What should the nurse do?",
    "options": [
+    "Tell the assistant to increase the oxygen flow",
     "Assess the patient herself and decide whether to escalate",
     "Ask the assistant to document it and check again in an hour",
-    "Wait for the next scheduled observation round",
-    "Tell the assistant to increase the oxygen flow"
+    "Wait for the next scheduled observation round"
    ],
    "explanation_correct": "The assistant can gather and report information, but assessment and clinical decisions stay with the registered nurse.",
    "explanations_wrong": {
-    "1": "Asking the assistant to document it and check again misses the deterioration he has noticed.",
-    "2": "Waiting for the next observation round delays recognition of respiratory compromise.",
-    "3": "Oxygen flow changes need an order, so the nursing assistant must not adjust it."
+    "0": "Oxygen flow changes need an order, so the nursing assistant must not adjust it.",
+    "2": "Asking the assistant to document it and check again misses the deterioration he has noticed.",
+    "3": "Waiting for the next observation round delays recognition of respiratory compromise."
    },
    "key_point": "UAP report; the nurse assesses and decides.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0118"
   },
@@ -609,21 +609,21 @@
    "item_type": "mcq",
    "stem": "Which task must be performed by a registered nurse rather than delegated?",
    "options": [
-    "Collecting a urine specimen from a catheter bag",
     "The initial assessment of a patient admitted with chest pain",
-    "Recording a blood pressure on a stable patient",
-    "Assisting a patient with a bed bath"
+    "Assisting a patient with a bed bath",
+    "Collecting a urine specimen from a catheter bag",
+    "Recording a blood pressure on a stable patient"
    ],
    "explanation_correct": "Initial assessment, clinical judgement and care planning are registered nurse responsibilities and cannot be delegated.",
    "explanations_wrong": {
-    "0": "Collecting a urine specimen from a catheter bag is a routine task that can be delegated.",
-    "2": "Recording a blood pressure on a stable patient can be delegated to an assistant.",
-    "3": "Assisting with a bed bath is routine care that can be delegated, so it does not require the registered nurse."
+    "1": "Assisting with a bed bath is routine care that can be delegated, so it does not require the registered nurse.",
+    "2": "Collecting a urine specimen from a catheter bag is a routine task that can be delegated.",
+    "3": "Recording a blood pressure on a stable patient can be delegated to an assistant."
    },
    "key_point": "Assessment stays with the registered nurse.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0119"
   },
@@ -635,15 +635,15 @@
    "item_type": "mcq",
    "stem": "A patient's employer calls asking about the patient's diagnosis. What should the nurse do?",
    "options": [
-    "Read the chart notes to the caller",
     "Confirm only whether the patient is admitted",
+    "Read the chart notes to the caller",
     "Give the diagnosis because the caller is the employer",
     "Decline to give information and confirm the patient's own consent before any disclosure"
    ],
    "explanation_correct": "Information is released only with the patient's authorisation or where the law requires it, so the nurse declines and checks consent.",
    "explanations_wrong": {
-    "0": "Reading the record to an unauthorised caller is a serious breach.",
-    "1": "Confirming whether the patient is admitted is itself a disclosure to the employer.",
+    "0": "Confirming whether the patient is admitted is itself a disclosure to the employer.",
+    "1": "Reading the record to an unauthorised caller is a serious breach.",
     "2": "The employer has no right to the diagnosis even though the caller says he is the employer."
    },
    "key_point": "No consent, no information, including whether the patient is there.",
@@ -661,21 +661,21 @@
    "item_type": "mcq",
    "stem": "A patient is asked to sign consent for a procedure and says he wants to think about it overnight. What should the nurse do?",
    "options": [
-    "Sign the form as a witness and proceed",
-    "Tell him that delaying will cancel the procedure permanently",
+    "Support his decision and let the provider know the consent is not yet signed",
     "Ask him to sign now so the list is not delayed",
-    "Support his decision and let the provider know the consent is not yet signed"
+    "Tell him that delaying will cancel the procedure permanently",
+    "Sign the form as a witness and proceed"
    ],
    "explanation_correct": "Consent must be voluntary. Supporting the patient's wish to think about it and informing the provider respects that right.",
    "explanations_wrong": {
-    "0": "Signing the form as a witness when the patient has not signed is meaningless.",
-    "1": "Threatening that the procedure will be cancelled is coercive and undermines valid consent.",
-    "2": "Asking him to sign now so the list is not delayed puts pressure on voluntary consent."
+    "1": "Asking him to sign now so the list is not delayed puts pressure on voluntary consent.",
+    "2": "Threatening that the procedure will be cancelled is coercive and undermines valid consent.",
+    "3": "Signing the form as a witness when the patient has not signed is meaningless."
    },
    "key_point": "Consent is voluntary: no pressure.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0121"
   },
@@ -687,21 +687,21 @@
    "item_type": "mcq",
    "stem": "A patient without capacity has a documented health care proxy. Who should make treatment decisions?",
    "options": [
-    "The provider, without discussion",
     "The nurse caring for the patient",
-    "The named health care proxy, following the patient's known wishes",
-    "Whichever family member arrives first"
+    "Whichever family member arrives first",
+    "The provider, without discussion",
+    "The named health care proxy, following the patient's known wishes"
    ],
    "explanation_correct": "A health care proxy has legal authority to decide according to the patient's values and previously expressed wishes.",
    "explanations_wrong": {
-    "0": "The provider recommends treatment but does not replace the documented health care proxy.",
-    "1": "The nurse caring for the patient does not make treatment decisions for someone without capacity.",
-    "3": "Whichever family member arrives first does not thereby gain decision-making authority."
+    "0": "The nurse caring for the patient does not make treatment decisions for someone without capacity.",
+    "1": "Whichever family member arrives first does not thereby gain decision-making authority.",
+    "2": "The provider recommends treatment but does not replace the documented health care proxy."
    },
    "key_point": "The named proxy decides, guided by the patient's wishes.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0122"
   },
@@ -713,16 +713,16 @@
    "item_type": "mcq",
    "stem": "A nurse notices that a colleague documented a dressing change that was not performed. What should the nurse do first?",
    "options": [
+    "Ignore it because it does not affect the patient",
     "Correct the record herself without telling anyone",
-    "Report it to the patient's family",
     "Speak with the colleague directly and, if the record is not corrected, escalate",
-    "Ignore it because it does not affect the patient"
+    "Report it to the patient's family"
    ],
    "explanation_correct": "A false record is a safety and integrity issue. The nurse addresses it directly first and escalates if it is not corrected through the proper channel.",
    "explanations_wrong": {
-    "0": "Correcting the record herself without telling anyone hides a false entry made by a colleague.",
-    "1": "The patient's family is not the route for a documentation concern about a colleague.",
-    "3": "A false entry affects care and is not a trivial matter to ignore."
+    "0": "A false entry affects care and is not a trivial matter to ignore.",
+    "1": "Correcting the record herself without telling anyone hides a false entry made by a colleague.",
+    "3": "The patient's family is not the route for a documentation concern about a colleague."
    },
    "key_point": "Raise it directly, then escalate if it is not corrected.",
    "correct_index": 2,
@@ -740,20 +740,20 @@
    "stem": "Four patients arrive at the emergency department at the same time. Which should be seen first?",
    "options": [
     "A patient with a sprained ankle and mild swelling",
+    "A patient requesting a repeat prescription",
     "A patient with a two-week history of back pain",
-    "A patient with a history of a heart transplant and a temperature of 38.2 C",
-    "A patient requesting a repeat prescription"
+    "A patient with a history of a heart transplant and a temperature of 38.2 C"
    ],
    "explanation_correct": "A transplant recipient with fever is immunosuppressed and may deteriorate rapidly from infection, so this is the highest priority.",
    "explanations_wrong": {
     "0": "A sprained ankle with mild swelling is a minor injury that can safely wait.",
-    "1": "Two weeks of back pain is not an emergency compared with acute presentations.",
-    "3": "A repeat prescription request is not an emergency and can wait behind acute presentations."
+    "1": "A repeat prescription request is not an emergency and can wait behind acute presentations.",
+    "2": "Two weeks of back pain is not an emergency compared with acute presentations."
    },
    "key_point": "Immunosuppressed plus fever is a high priority.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0124"
   },
@@ -765,21 +765,21 @@
    "item_type": "mcq",
    "stem": "A patient is being discharged with a new colostomy. Which finding shows the teaching was effective?",
    "options": [
-    "He says his wife will manage everything",
-    "He asks no questions at discharge",
     "He demonstrates changing the pouch and states when to call the stoma nurse",
-    "He nods when the nurse explains the procedure"
+    "He nods when the nurse explains the procedure",
+    "He says his wife will manage everything",
+    "He asks no questions at discharge"
    ],
    "explanation_correct": "Return demonstration plus knowing when to seek help shows the patient can manage at home.",
    "explanations_wrong": {
-    "0": "Nodding does not show that the patient can manage a new colostomy at home.",
-    "1": "No questions can mean the patient does not know what to ask.",
-    "3": "Handing all care to a spouse leaves the patient dependent and unprepared."
+    "1": "Handing all care to a spouse leaves the patient dependent and unprepared.",
+    "2": "Nodding does not show that the patient can manage a new colostomy at home.",
+    "3": "No questions can mean the patient does not know what to ask."
    },
    "key_point": "Teach-back and return demonstration show learning.",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0125"
   },
@@ -791,21 +791,21 @@
    "item_type": "mcq",
    "stem": "A nurse sees a colleague about to give a medication without checking the patient's identification band. What should the nurse do?",
    "options": [
-    "Say nothing because it is not her patient",
-    "Speak up immediately to prevent the error",
     "Document the concern in the nurse's notes",
-    "Report it after the shift ends"
+    "Report it after the shift ends",
+    "Say nothing because it is not her patient",
+    "Speak up immediately to prevent the error"
    ],
    "explanation_correct": "Preventing harm at the moment is the priority, and any staff member can stop an unsafe action.",
    "explanations_wrong": {
-    "0": "Saying nothing because it is not her patient allows a preventable medication error to reach the patient.",
-    "2": "The nurse's notes record patient care, not concerns about a colleague's practice.",
-    "3": "Reporting it after the shift ends is too late to prevent the medication error."
+    "0": "The nurse's notes record patient care, not concerns about a colleague's practice.",
+    "1": "Reporting it after the shift ends is too late to prevent the medication error.",
+    "2": "Saying nothing because it is not her patient allows a preventable medication error to reach the patient."
    },
    "key_point": "Speak up in the moment to stop an error.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0126"
   },
@@ -817,21 +817,21 @@
    "item_type": "mcq",
    "stem": "When should the nurse perform hand hygiene after removing gloves?",
    "options": [
-    "Only if the gloves were visibly soiled",
-    "Only if the patient has an infection",
     "Immediately after removing them, before touching anything else",
-    "Only at the end of the shift"
+    "Only if the patient has an infection",
+    "Only at the end of the shift",
+    "Only if the gloves were visibly soiled"
    ],
    "explanation_correct": "Gloves can have microscopic tears and contaminate hands on removal, so hand hygiene follows every glove removal.",
    "explanations_wrong": {
-    "0": "Visible soiling is not the only trigger; hand hygiene is performed after removing gloves every time.",
     "1": "Hand hygiene applies to every patient contact, not only to patients with a known infection.",
-    "3": "Hand hygiene at the end of the shift only leaves the nurse contaminating every patient in between."
+    "2": "Hand hygiene at the end of the shift only leaves the nurse contaminating every patient in between.",
+    "3": "Visible soiling is not the only trigger; hand hygiene is performed after removing gloves every time."
    },
    "key_point": "Clean hands after every glove removal.",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0127"
   },
@@ -843,15 +843,15 @@
    "item_type": "mcq",
    "stem": "Which sequence is correct when removing personal protective equipment after patient care?",
    "options": [
-    "Remove the gown, then the mask, then gloves",
-    "Remove gloves, then gown, then perform hand hygiene, then remove the mask",
     "Remove all items in any order and clean hands at the end",
+    "Remove gloves, then gown, then perform hand hygiene, then remove the mask",
+    "Remove the gown, then the mask, then gloves",
     "Remove the mask first, then gloves and gown"
    ],
    "explanation_correct": "Gloves and gown are the most contaminated and come off first, with hand hygiene before the mask is removed by its ties.",
    "explanations_wrong": {
-    "0": "Removing the mask before the gown and gloves spreads contamination.",
-    "2": "Order matters because the most contaminated items are removed first.",
+    "0": "Order matters because the most contaminated items are removed first.",
+    "2": "Removing the mask before the gown and gloves spreads contamination.",
     "3": "Removing the mask first contaminates the hands and face during PPE removal."
    },
    "key_point": "Doff: gloves, gown, hands, mask.",
@@ -869,15 +869,15 @@
    "item_type": "mcq",
    "stem": "A patient with suspected measles is in the emergency department. Which action is correct?",
    "options": [
-    "Keep the patient in the general bay with the curtain drawn",
     "Use contact precautions only",
+    "Keep the patient in the general bay with the curtain drawn",
     "Place the patient in an airborne infection isolation room with the door closed",
     "Place the patient in the waiting area with a surgical mask"
    ],
    "explanation_correct": "Measles spreads by airborne route and is highly contagious, so a negative-pressure room with the door closed is required, with staff wearing an N95.",
    "explanations_wrong": {
-    "0": "A curtain in a general bay does not contain airborne particles from measles.",
-    "1": "Contact precautions do not address the airborne spread of measles.",
+    "0": "Contact precautions do not address the airborne spread of measles.",
+    "1": "A curtain in a general bay does not contain airborne particles from measles.",
     "3": "A waiting area exposes other patients to a highly transmissible airborne infection."
    },
    "key_point": "Measles: airborne isolation, door closed, N95.",
@@ -895,21 +895,21 @@
    "item_type": "mcq",
    "stem": "A nurse is changing a dressing on a wound with a large amount of purulent drainage. Which action is correct?",
    "options": [
-    "Wear gloves only",
     "Rinse the wound with tap water from the sink",
-    "Leave the old dressing on the trolley during the change",
-    "Wear gloves and eye protection, and dispose of the dressing in the clinical waste"
+    "Wear gloves and eye protection, and dispose of the dressing in the clinical waste",
+    "Wear gloves only",
+    "Leave the old dressing on the trolley during the change"
    ],
    "explanation_correct": "Splash risk from purulent drainage requires eye protection, and contaminated waste is disposed of correctly.",
    "explanations_wrong": {
-    "0": "Gloves alone leave the eyes exposed to splashes of purulent drainage.",
-    "1": "Tap water from a sink is not a clean wound irrigation source.",
-    "2": "The old dressing belongs in clinical waste, not on the trolley during the change."
+    "0": "Tap water from a sink is not a clean wound irrigation source.",
+    "2": "Gloves alone leave the eyes exposed to splashes of purulent drainage.",
+    "3": "The old dressing belongs in clinical waste, not on the trolley during the change."
    },
    "key_point": "Splash risk: gloves plus eye protection, correct waste.",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-0130"
   },
@@ -921,21 +921,21 @@
    "item_type": "mcq",
    "stem": "A nurse has a needlestick from a patient with known hepatitis B and has not been vaccinated. What should happen next?",
    "options": [
-    "Report immediately for post-exposure assessment and possible immunoglobulin",
-    "Take a course of antibiotics as a precaution",
     "Assume the risk is low because the needle was small",
+    "Take a course of antibiotics as a precaution",
+    "Report immediately for post-exposure assessment and possible immunoglobulin",
     "Wait for symptoms before seeking help"
    ],
    "explanation_correct": "Unvaccinated exposure to hepatitis B needs urgent assessment and post-exposure prophylaxis with immunoglobulin and vaccination, which is time sensitive.",
    "explanations_wrong": {
+    "0": "Needle size does not determine the transmission risk of hepatitis B.",
     "1": "Antibiotics do not treat a viral exposure such as hepatitis B.",
-    "2": "Needle size does not determine the transmission risk of hepatitis B.",
     "3": "Symptoms of hepatitis B may take months to appear, and treatment after exposure is preventive."
    },
    "key_point": "Hepatitis B exposure: report at once for immunoglobulin and vaccine.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0131"
   },
@@ -947,21 +947,21 @@
    "item_type": "mcq",
    "stem": "A patient has had 90 mL of urine in the last six hours and a rising creatinine. What should the nurse do?",
    "options": [
-    "Document the output and reassess the next day",
-    "Restrict all fluids immediately",
+    "Give a prescribed diuretic to increase the output",
     "Report the oliguria and review fluid status, medications and perfusion",
-    "Give a prescribed diuretic to increase the output"
+    "Document the output and reassess the next day",
+    "Restrict all fluids immediately"
    ],
    "explanation_correct": "Oliguria with a rising creatinine suggests acute kidney injury and needs prompt review of volume status, nephrotoxic drugs and perfusion.",
    "explanations_wrong": {
-    "0": "Documenting the output and reassessing the next day allows the kidney injury to progress.",
-    "1": "Fluid restriction is not automatic and can worsen hypovolaemia.",
-    "3": "A diuretic does not treat the cause of the injury and may worsen the renal function."
+    "0": "A diuretic does not treat the cause of the injury and may worsen the renal function.",
+    "2": "Documenting the output and reassessing the next day allows the kidney injury to progress.",
+    "3": "Fluid restriction is not automatic and can worsen hypovolaemia."
    },
    "key_point": "Oliguria plus rising creatinine: report and review causes.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0132"
   },
@@ -973,21 +973,21 @@
    "item_type": "mcq",
    "stem": "A patient with diabetes is drowsy and cannot swallow, and the glucose is 44 mg/dL. What should the nurse do first?",
    "options": [
-    "Give intravenous dextrose as prescribed and recheck the glucose",
-    "Wait and recheck the glucose in 30 minutes",
     "Give the next scheduled insulin dose",
-    "Place oral glucose gel in the mouth"
+    "Wait and recheck the glucose in 30 minutes",
+    "Place oral glucose gel in the mouth",
+    "Give intravenous dextrose as prescribed and recheck the glucose"
    ],
    "explanation_correct": "A patient who cannot swallow safely needs parenteral glucose, usually intravenous dextrose or intramuscular glucagon, with a recheck after treatment.",
    "explanations_wrong": {
+    "0": "The next scheduled insulin dose would lower the glucose of 44 mg/dL further.",
     "1": "Waiting thirty minutes with a glucose of 44 mg/dL risks seizure and brain injury.",
-    "2": "The next scheduled insulin dose would lower the glucose of 44 mg/dL further.",
-    "3": "Oral glucose gel risks aspiration in a patient who is drowsy and cannot swallow."
+    "2": "Oral glucose gel risks aspiration in a patient who is drowsy and cannot swallow."
    },
    "key_point": "Cannot swallow: IV dextrose, then recheck.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0133"
   },
@@ -999,21 +999,21 @@
    "item_type": "mcq",
    "stem": "A patient reports a rash after penicillin as a child. What should the nurse do before giving a prescribed cephalosporin?",
    "options": [
-    "Confirm the reaction details and clarify the order with the prescriber",
-    "Record the allergy after the dose is given",
     "Give a half dose first to test the reaction",
-    "Give the drug because cephalosporins are unrelated to penicillin"
+    "Give the drug because cephalosporins are unrelated to penicillin",
+    "Confirm the reaction details and clarify the order with the prescriber",
+    "Record the allergy after the dose is given"
    ],
    "explanation_correct": "There is some cross-reactivity between penicillins and cephalosporins, and the nature of the previous reaction changes the risk, so the order is clarified first.",
    "explanations_wrong": {
-    "1": "The allergy is recorded before administration, not after the dose has been given.",
-    "2": "Giving a half dose as a test without an order is unsafe and does not replace a proper allergy assessment.",
-    "3": "Cross-reactivity is possible and the reaction history matters."
+    "0": "Giving a half dose as a test without an order is unsafe and does not replace a proper allergy assessment.",
+    "1": "Cross-reactivity is possible and the reaction history matters.",
+    "3": "The allergy is recorded before administration, not after the dose has been given."
    },
    "key_point": "Penicillin allergy plus cephalosporin: clarify before giving.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0134"
   },
@@ -1025,21 +1025,21 @@
    "item_type": "mcq",
    "stem": "A patient taking warfarin asks about a new over-the-counter pain reliever. Which response is best?",
    "options": [
-    "Avoid aspirin and ibuprofen and ask about paracetamol instead",
-    "Any pain reliever is safe with warfarin",
     "Take ibuprofen but double the warfarin dose",
-    "Take aspirin because it also thins the blood"
+    "Take aspirin because it also thins the blood",
+    "Avoid aspirin and ibuprofen and ask about paracetamol instead",
+    "Any pain reliever is safe with warfarin"
    ],
    "explanation_correct": "Non-steroidal anti-inflammatory drugs increase bleeding risk with warfarin and also affect the INR, so paracetamol is the usual first choice.",
    "explanations_wrong": {
-    "1": "Not every over-the-counter pain reliever is safe with warfarin; several increase the bleeding risk.",
-    "2": "Taking ibuprofen and doubling the warfarin dose without monitoring is dangerous.",
-    "3": "Aspirin adds antiplatelet effect and bleeding risk without an order."
+    "0": "Taking ibuprofen and doubling the warfarin dose without monitoring is dangerous.",
+    "1": "Aspirin adds antiplatelet effect and bleeding risk without an order.",
+    "3": "Not every over-the-counter pain reliever is safe with warfarin; several increase the bleeding risk."
    },
    "key_point": "Warfarin: avoid NSAIDs; paracetamol first.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0135"
   },
@@ -1051,21 +1051,21 @@
    "item_type": "mcq",
    "stem": "A patient on furosemide and digoxin reports leg cramps and palpitations. Which laboratory result should the nurse check first?",
    "options": [
-    "Potassium",
-    "Haemoglobin",
     "Urine culture",
-    "Thyroid function"
+    "Thyroid function",
+    "Haemoglobin",
+    "Potassium"
    ],
    "explanation_correct": "Loop diuretics cause potassium loss, and hypokalaemia both causes cramps and increases the risk of digoxin toxicity.",
    "explanations_wrong": {
-    "1": "Haemoglobin does not explain the cramps and palpitations of digoxin toxicity.",
-    "2": "A urine culture relates to infection, not to the electrolyte disturbance causing cramps and palpitations.",
-    "3": "Thyroid function is not the immediate concern with cramps and palpitations on digoxin."
+    "0": "A urine culture relates to infection, not to the electrolyte disturbance causing cramps and palpitations.",
+    "1": "Thyroid function is not the immediate concern with cramps and palpitations on digoxin.",
+    "2": "Haemoglobin does not explain the cramps and palpitations of digoxin toxicity."
    },
    "key_point": "Furosemide plus digoxin: check potassium.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0136"
   },
@@ -1077,21 +1077,21 @@
    "item_type": "mcq",
    "stem": "An older patient is prescribed an opioid and a benzodiazepine at bedtime. What should the nurse monitor most closely?",
    "options": [
-    "Urine specific gravity",
     "Blood glucose",
-    "Deep tendon reflexes",
-    "Sedation and respiratory rate"
+    "Urine specific gravity",
+    "Sedation and respiratory rate",
+    "Deep tendon reflexes"
    ],
    "explanation_correct": "The combination of an opioid and a benzodiazepine increases the risk of sedation and respiratory depression, especially in older adults.",
    "explanations_wrong": {
-    "0": "Urine specific gravity relates to hydration, not to the respiratory depression this combination risks.",
-    "1": "Blood glucose is not the main risk when an opioid and a benzodiazepine are prescribed together.",
-    "2": "Deep tendon reflexes are not the primary monitoring for an opioid with a benzodiazepine."
+    "0": "Blood glucose is not the main risk when an opioid and a benzodiazepine are prescribed together.",
+    "1": "Urine specific gravity relates to hydration, not to the respiratory depression this combination risks.",
+    "3": "Deep tendon reflexes are not the primary monitoring for an opioid with a benzodiazepine."
    },
    "key_point": "Opioid plus benzodiazepine: watch sedation and breathing.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0137"
   },
@@ -1103,21 +1103,21 @@
    "item_type": "mcq",
    "stem": "A patient is scheduled for surgery with general anaesthesia. Why is fasting required?",
    "options": [
-    "To reduce the risk of aspiration during anaesthesia",
     "To reduce the risk of wound infection",
+    "To lower the blood pressure before surgery",
     "To improve the effect of the anaesthetic",
-    "To lower the blood pressure before surgery"
+    "To reduce the risk of aspiration during anaesthesia"
    ],
    "explanation_correct": "Fasting reduces gastric volume so that regurgitated contents are less likely to enter the lungs when protective reflexes are lost.",
    "explanations_wrong": {
-    "1": "Fasting is not given to reduce the risk of wound infection after surgery.",
-    "2": "Fasting is not given to improve the effect of the anaesthetic.",
-    "3": "Fasting is required to prevent aspiration during anaesthesia, not to lower the blood pressure."
+    "0": "Fasting is not given to reduce the risk of wound infection after surgery.",
+    "1": "Fasting is required to prevent aspiration during anaesthesia, not to lower the blood pressure.",
+    "2": "Fasting is not given to improve the effect of the anaesthetic."
    },
    "key_point": "Fasting prevents aspiration under anaesthesia.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0138"
   },
@@ -1129,21 +1129,21 @@
    "item_type": "mcq",
    "stem": "Five days after abdominal surgery, a patient reports a sudden gush of fluid from the incision and the wound edges separate. What should the nurse do first?",
    "options": [
-    "Push the tissue back into the wound",
-    "Ask the patient to cough to check the depth",
+    "Cover the wound with a sterile saline dressing and report immediately",
     "Leave the wound open to the air and reassess",
-    "Cover the wound with a sterile saline dressing and report immediately"
+    "Ask the patient to cough to check the depth",
+    "Push the tissue back into the wound"
    ],
    "explanation_correct": "Dehiscence with a sudden fluid release may indicate evisceration. A sterile moist dressing protects the tissue while urgent surgical review is arranged.",
    "explanations_wrong": {
-    "0": "Pushing the tissue back into the wound causes injury and infection.",
-    "1": "Asking the patient to cough can worsen the evisceration by raising intra-abdominal pressure.",
-    "2": "Leaving the wound open to the air exposes the tissue and risks infection."
+    "1": "Leaving the wound open to the air exposes the tissue and risks infection.",
+    "2": "Asking the patient to cough can worsen the evisceration by raising intra-abdominal pressure.",
+    "3": "Pushing the tissue back into the wound causes injury and infection."
    },
    "key_point": "Dehiscence: sterile moist dressing, then urgent review.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0139"
   },
@@ -1155,16 +1155,16 @@
    "item_type": "mcq",
    "stem": "Which medication class most increases an older patient's risk of falling?",
    "options": [
-    "Topical emollients",
-    "Proton pump inhibitors",
     "Inhaled corticosteroids",
+    "Proton pump inhibitors",
+    "Topical emollients",
     "Benzodiazepines"
    ],
    "explanation_correct": "Benzodiazepines cause sedation, slowed reaction time and unsteadiness, which raise fall risk substantially in older adults.",
    "explanations_wrong": {
-    "0": "Topical emollients have no systemic effect and do not increase fall risk.",
+    "0": "Inhaled corticosteroids do not impair balance and are not the main fall risk.",
     "1": "Proton pump inhibitors do not cause sedation or unsteadiness.",
-    "2": "Inhaled corticosteroids do not impair balance and are not the main fall risk."
+    "2": "Topical emollients have no systemic effect and do not increase fall risk."
    },
    "key_point": "Sedatives, especially benzodiazepines, drive fall risk.",
    "correct_index": 3,
@@ -1181,15 +1181,15 @@
    "item_type": "mcq",
    "stem": "An older patient has stopped eating, sleeps poorly and says nothing matters anymore. Which action should the nurse take?",
    "options": [
-    "Wait for him to raise it himself",
     "Assume it is a normal part of ageing",
+    "Wait for him to raise it himself",
     "Encourage him to cheer up and socialise more",
     "Ask directly about mood and thoughts of self-harm and report the findings"
    ],
    "explanation_correct": "Persistent low mood, poor appetite and hopelessness suggest depression, and direct screening for suicidal thinking is part of safe assessment.",
    "explanations_wrong": {
-    "0": "Waiting for him to raise it himself leaves a treatable condition unrecognised.",
-    "1": "Assuming it is a normal part of ageing leaves his depression unrecognised and untreated.",
+    "0": "Assuming it is a normal part of ageing leaves his depression unrecognised and untreated.",
+    "1": "Waiting for him to raise it himself leaves a treatable condition unrecognised.",
     "2": "Encouraging him to cheer up and socialise does not treat the depression he is describing."
    },
    "key_point": "Screen directly for mood and self-harm.",
@@ -1207,21 +1207,21 @@
    "item_type": "mcq",
    "stem": "A patient with schizophrenia is pacing and muttering, saying the staff are poisoning his food. What should the nurse do first?",
    "options": [
+    "Tell him firmly that nobody is poisoning him",
     "Approach calmly, acknowledge his fear and offer packaged food he can open himself",
     "Leave him alone until he settles",
-    "Tell him firmly that nobody is poisoning him",
     "Restrain him for his own safety"
    ],
    "explanation_correct": "Acknowledging the feeling without arguing about the delusion, and offering a concrete way to reduce his fear, lowers agitation and builds trust.",
    "explanations_wrong": {
-    "1": "Leaving him alone increases his distress and his fear of the staff.",
-    "2": "Telling him firmly that nobody is poisoning him argues with the delusion and increases his agitation.",
+    "0": "Telling him firmly that nobody is poisoning him argues with the delusion and increases his agitation.",
+    "2": "Leaving him alone increases his distress and his fear of the staff.",
     "3": "Restraining him for his own safety would confirm his fear that staff mean him harm."
    },
    "key_point": "Do not argue with the delusion; reduce the fear.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0142"
   },
@@ -1260,15 +1260,15 @@
    "stem": "A patient is quiet in a therapeutic group and others are dominating. What should the nurse do?",
    "options": [
     "Call on him directly and insist he speak",
-    "Ignore the imbalance and let the group run",
     "End the group because it is not working",
+    "Ignore the imbalance and let the group run",
     "Invite him to share if he wishes without pressuring him"
    ],
    "explanation_correct": "An invitation respects the patient's choice while giving him an opening, which supports participation without pressure.",
    "explanations_wrong": {
     "0": "Calling on him directly and insisting he speak can increase his withdrawal from the group.",
-    "1": "Ignoring the imbalance leaves the quieter members unheard in the group.",
-    "2": "Ending the group punishes everyone for an issue the nurse can manage."
+    "1": "Ending the group punishes everyone for an issue the nurse can manage.",
+    "2": "Ignoring the imbalance leaves the quieter members unheard in the group."
    },
    "key_point": "Invite, do not pressure.",
    "correct_index": 3,
@@ -1287,19 +1287,19 @@
    "options": [
     "Keep the head of the bed raised at 60 degrees continuously",
     "Encourage sitting in a chair for long periods with knees bent",
-    "Place a pillow under the knees for comfort at all times",
-    "Position the legs in alignment and avoid prolonged high-Fowler position"
+    "Position the legs in alignment and avoid prolonged high-Fowler position",
+    "Place a pillow under the knees for comfort at all times"
    ],
    "explanation_correct": "Prolonged hip flexion shortens the flexor muscles. Alignment and avoiding sustained hip flexion prevent contracture.",
    "explanations_wrong": {
     "0": "Keeping the head of the bed at 60 degrees keeps the hips flexed and encourages contracture.",
     "1": "Long periods sitting in a chair with the knees bent maintains hip flexion.",
-    "2": "A pillow under the knees holds the hip flexed and causes contracture."
+    "3": "A pillow under the knees holds the hip flexed and causes contracture."
    },
    "key_point": "Prevent hip contracture: alignment, avoid sustained flexion.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0145"
   },
@@ -1311,21 +1311,21 @@
    "item_type": "mcq",
    "stem": "Which intervention is safest for a patient with dysphagia after a stroke?",
    "options": [
-    "Sit upright for meals and use the prescribed thickened fluids",
-    "Let the patient eat lying back in bed",
     "Offer a straw with every drink",
-    "Give thin fluids because they are easier to swallow"
+    "Give thin fluids because they are easier to swallow",
+    "Let the patient eat lying back in bed",
+    "Sit upright for meals and use the prescribed thickened fluids"
    ],
    "explanation_correct": "An upright position and the prescribed fluid consistency reduce the risk of aspiration, which is high after a stroke.",
    "explanations_wrong": {
-    "1": "Eating while lying back increases the aspiration risk after a stroke.",
-    "2": "A straw speeds up intake and increases the aspiration risk in dysphagia.",
-    "3": "Thin fluids are the hardest consistency to control and increase the aspiration risk."
+    "0": "A straw speeds up intake and increases the aspiration risk in dysphagia.",
+    "1": "Thin fluids are the hardest consistency to control and increase the aspiration risk.",
+    "2": "Eating while lying back increases the aspiration risk after a stroke."
    },
    "key_point": "Dysphagia: upright, prescribed consistency, no straws.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0146"
   },
@@ -1337,21 +1337,21 @@
    "item_type": "mcq",
    "stem": "Which action protects an older patient's skin during bathing?",
    "options": [
-    "Use lukewarm water and a gentle cleanser, and pat the skin dry",
     "Apply alcohol-based lotion after bathing",
+    "Use lukewarm water and a gentle cleanser, and pat the skin dry",
     "Bathe with strong soap several times a day",
     "Use hot water and scrub firmly to remove debris"
    ],
    "explanation_correct": "Older skin is thin and dry, so lukewarm water, a gentle cleanser and patting dry protect the skin barrier.",
    "explanations_wrong": {
-    "1": "Alcohol-based lotion dries the skin further after bathing in an older patient.",
+    "0": "Alcohol-based lotion dries the skin further after bathing in an older patient.",
     "2": "Strong soap several times a day increases dryness and irritation of ageing skin.",
     "3": "Hot water and firm scrubbing damage the skin barrier of an older patient."
    },
    "key_point": "Older skin: lukewarm, gentle, pat dry.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0147"
   },
@@ -1363,16 +1363,16 @@
    "item_type": "mcq",
    "stem": "Which vaccine is recommended during pregnancy to protect the newborn?",
    "options": [
-    "Varicella vaccine",
     "Measles, mumps and rubella vaccine",
+    "Live attenuated influenza vaccine",
     "Tetanus, diphtheria and pertussis vaccine in each pregnancy",
-    "Live attenuated influenza vaccine"
+    "Varicella vaccine"
    ],
    "explanation_correct": "Pertussis vaccination in pregnancy passes antibody to the newborn, who is too young to be vaccinated, and is recommended in each pregnancy.",
    "explanations_wrong": {
-    "0": "Varicella vaccine is a live vaccine and is avoided in pregnancy.",
-    "1": "Measles, mumps and rubella is a live vaccine and is avoided in pregnancy.",
-    "3": "Live attenuated influenza vaccine is not used in pregnancy; the inactivated form is."
+    "0": "Measles, mumps and rubella is a live vaccine and is avoided in pregnancy.",
+    "1": "Live attenuated influenza vaccine is not used in pregnancy; the inactivated form is.",
+    "3": "Varicella vaccine is a live vaccine and is avoided in pregnancy."
    },
    "key_point": "Pertussis vaccine in every pregnancy protects the newborn.",
    "correct_index": 2,
@@ -1389,21 +1389,21 @@
    "item_type": "mcq",
    "stem": "A parent asks how to manage a teething infant's discomfort. Which advice is correct?",
    "options": [
-    "Apply a numbing gel freely throughout the day",
     "Offer a chilled teething ring and gently massage the gums",
+    "Rub aspirin powder on the gums",
     "Give a bottle of sweetened juice at bedtime",
-    "Rub aspirin powder on the gums"
+    "Apply a numbing gel freely throughout the day"
    ],
    "explanation_correct": "A chilled ring and gum massage relieve teething discomfort safely, and systemic analgesics are used only as directed.",
    "explanations_wrong": {
-    "0": "Numbing gels are used sparingly and only as directed, not freely.",
+    "1": "Aspirin is never used in infants because of the risk of Reye syndrome.",
     "2": "A bottle of sweetened juice at bedtime causes dental decay in a teething infant.",
-    "3": "Aspirin is never used in infants because of the risk of Reye syndrome."
+    "3": "Numbing gels are used sparingly and only as directed, not freely."
    },
    "key_point": "Teething: chilled ring, gum massage, no aspirin.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0149"
   },
@@ -1415,16 +1415,16 @@
    "item_type": "mcq",
    "stem": "An older woman reports leaking urine when she coughs or sneezes. Which advice is most appropriate?",
    "options": [
-    "Restrict fluids to 500 mL a day",
     "Ask for a long-term indwelling catheter",
+    "Stop all caffeine and never drink before bed",
     "Pelvic floor exercises with a review for continence assessment",
-    "Stop all caffeine and never drink before bed"
+    "Restrict fluids to 500 mL a day"
    ],
    "explanation_correct": "Stress incontinence responds to pelvic floor training, with assessment to confirm the type and exclude other causes.",
    "explanations_wrong": {
-    "0": "Severe fluid restriction causes dehydration and concentrated urine.",
-    "1": "A long-term catheter carries infection and trauma risk and is not first-line.",
-    "3": "Reducing caffeine may help but is not the primary treatment."
+    "0": "A long-term catheter carries infection and trauma risk and is not first-line.",
+    "1": "Reducing caffeine may help but is not the primary treatment.",
+    "3": "Severe fluid restriction causes dehydration and concentrated urine."
    },
    "key_point": "Stress incontinence: pelvic floor training first.",
    "correct_index": 2,

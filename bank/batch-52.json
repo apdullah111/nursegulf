@@ -37,20 +37,20 @@
    "item_type": "mcq",
    "stem": "An older patient has a skin tear on the forearm. How does the nurse manage it?",
    "options": [
-    "Clean gently, realign the skin flap and cover with a suitable dressing",
-    "Clean with a strong antiseptic and leave it open",
     "Remove the skin flap with scissors",
-    "Apply a tight bandage to hold the flap down"
+    "Apply a tight bandage to hold the flap down",
+    "Clean with a strong antiseptic and leave it open",
+    "Clean gently, realign the skin flap and cover with a suitable dressing"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Skin tears heal best when the flap is realigned and protected, with gentle cleaning and a dressing that will not adhere to the wound.",
    "explanations_wrong": {
-    "1": "Harsh antiseptics and leaving it open delay healing.",
-    "2": "Removing the flap destroys viable tissue.",
-    "3": "A tight bandage reduces blood flow and damages fragile skin."
+    "0": "Removing the flap destroys viable tissue.",
+    "1": "A tight bandage reduces blood flow and damages fragile skin.",
+    "2": "Harsh antiseptics and leaving it open delay healing."
    },
    "key_point": "Skin tear: realign the flap, cover with a non-adherent dressing.",
    "id": "gulf-0974"
@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse prevent incontinence-associated dermatitis?",
    "options": [
-    "Clean gently after each episode and apply a prescribed barrier cream",
-    "Wash with soap and water many times a day",
+    "Leave the patient uncovered to dry the skin",
     "Use talcum powder to keep the skin dry",
-    "Leave the patient uncovered to dry the skin"
+    "Wash with soap and water many times a day",
+    "Clean gently after each episode and apply a prescribed barrier cream"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Gentle cleaning with a barrier product protects the skin from urine and stool, while repeated harsh washing damages it further.",
    "explanations_wrong": {
-    "1": "Frequent soap washing strips the skin's barrier.",
-    "2": "Talcum powder cakes and irritates.",
-    "3": "Leaving the patient uncovered is undignified and causes cooling."
+    "0": "Leaving the patient uncovered is undignified and causes cooling.",
+    "1": "Talcum powder cakes and irritates.",
+    "2": "Frequent soap washing strips the skin's barrier."
    },
    "key_point": "Incontinence: gentle cleaning and a barrier cream.",
    "id": "gulf-0975"
@@ -89,20 +89,20 @@
    "item_type": "mcq",
    "stem": "A patient receiving chemotherapy has painful mouth ulcers. Which care helps?",
    "options": [
-    "Frequent gentle mouth care with a soft brush and prescribed topical treatment",
+    "Avoid all mouth care until the ulcers heal",
     "Mouthwash containing alcohol several times a day",
-    "A firm toothbrush to remove the coating",
-    "Avoid all mouth care until the ulcers heal"
+    "Frequent gentle mouth care with a soft brush and prescribed topical treatment",
+    "A firm toothbrush to remove the coating"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Frequent gentle care keeps the mouth clean, and prescribed topical agents relieve pain and reduce infection risk.",
    "explanations_wrong": {
+    "0": "Avoiding care allows infection and worsening mucositis.",
     "1": "Alcohol-based rinses cause severe pain.",
-    "2": "A firm brush damages the mucosa.",
-    "3": "Avoiding care allows infection and worsening mucositis."
+    "3": "A firm brush damages the mucosa."
    },
    "key_point": "Mucositis: gentle frequent care, prescribed topical treatment.",
    "id": "gulf-0976"
@@ -115,20 +115,20 @@
    "item_type": "mcq",
    "stem": "An immobile older patient has frequent small liquid stools. What should the nurse suspect?",
    "options": [
-    "Faecal impaction with overflow",
+    "That he is drinking too much water",
     "A simple viral gastroenteritis",
     "That his diet contains too much fibre",
-    "That he is drinking too much water"
+    "Faecal impaction with overflow"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Hard stool impacted in the rectum allows liquid stool to pass around it, so an assessment and prescribed treatment for impaction are needed.",
    "explanations_wrong": {
+    "0": "Infective diarrhoea usually causes larger volume stools with other signs.",
     "1": "Water intake does not cause overflow.",
-    "2": "Excess fibre does not cause this pattern in an immobile patient.",
-    "3": "Infective diarrhoea usually causes larger volume stools with other signs."
+    "2": "Excess fibre does not cause this pattern in an immobile patient."
    },
    "key_point": "Small liquid stools in an immobile patient: think impaction.",
    "id": "gulf-0977"
@@ -141,20 +141,20 @@
    "item_type": "mcq",
    "stem": "What does a post-void residual bladder scan measure?",
    "options": [
-    "The volume of urine left in the bladder after voiding",
-    "The total urine produced in 24 hours",
+    "The concentration of the urine",
     "The rate of urine flow during voiding",
-    "The concentration of the urine"
+    "The volume of urine left in the bladder after voiding",
+    "The total urine produced in 24 hours"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A post-void residual shows how completely the bladder empties, which identifies retention and guides management.",
    "explanations_wrong": {
-    "1": "It measures a single residual volume, not a 24-hour total.",
-    "2": "Flow rate is measured differently.",
-    "3": "Concentration is measured by urinalysis."
+    "0": "Concentration is measured by urinalysis.",
+    "1": "Flow rate is measured differently.",
+    "3": "It measures a single residual volume, not a 24-hour total."
    },
    "key_point": "Post-void residual: how much urine is left after voiding.",
    "id": "gulf-0978"
@@ -169,8 +169,8 @@
    "options": [
     "Offer toileting at night, keep a light on and ensure the call bell is in reach",
     "Give a sedative so he sleeps through the night",
-    "Restrict fluids from the afternoon without review",
-    "Encourage him to get up quickly to avoid urgency"
+    "Encourage him to get up quickly to avoid urgency",
+    "Restrict fluids from the afternoon without review"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -179,8 +179,8 @@
    "explanation_correct": "Planned toileting with lighting and a reachable call bell prevents the rushed night-time trips that cause falls.",
    "explanations_wrong": {
     "1": "Sedation increases confusion and falls.",
-    "2": "Fluid restriction without review causes dehydration.",
-    "3": "Getting up quickly increases the risk of falling."
+    "2": "Getting up quickly increases the risk of falling.",
+    "3": "Fluid restriction without review causes dehydration."
    },
    "key_point": "Night falls: offer toileting, light the way, keep the bell in reach.",
    "id": "gulf-0979"
@@ -195,8 +195,8 @@
    "options": [
     "Note possible interactions and side effects and raise them for review",
     "Stop the medicines she thinks are unnecessary",
-    "Change the doses to suit his age",
-    "Assume all the medicines are essential"
+    "Assume all the medicines are essential",
+    "Change the doses to suit his age"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -205,8 +205,8 @@
    "explanation_correct": "The nurse observes for side effects and interactions and raises concerns so the prescriber can review the regimen.",
    "explanations_wrong": {
     "1": "Stopping medicines without authority is unsafe.",
-    "2": "Changing doses is outside the nurse's role.",
-    "3": "Not all repeat medicines remain necessary."
+    "2": "Not all repeat medicines remain necessary.",
+    "3": "Changing doses is outside the nurse's role."
    },
    "key_point": "Polypharmacy: watch for interactions and ask for review.",
    "id": "gulf-0980"
@@ -219,20 +219,20 @@
    "item_type": "mcq",
    "stem": "A patient has nausea from his treatment. Which measure helps?",
    "options": [
+    "Drinking large volumes quickly with meals",
     "Small frequent meals with prescribed antiemetics and mouth care",
-    "A large meal to settle the stomach",
     "Strong smelling hot food to stimulate appetite",
-    "Drinking large volumes quickly with meals"
+    "A large meal to settle the stomach"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Small frequent meals with antiemetic cover and good mouth care improve intake without provoking nausea.",
    "explanations_wrong": {
-    "1": "A large meal increases nausea.",
+    "0": "Large volumes taken quickly worsen nausea.",
     "2": "Strong smells commonly trigger nausea.",
-    "3": "Large volumes taken quickly worsen nausea."
+    "3": "A large meal increases nausea."
    },
    "key_point": "Nausea: small frequent meals, antiemetics, mouth care.",
    "id": "gulf-0981"
@@ -246,9 +246,9 @@
    "stem": "A patient receiving palliative care has a poor appetite. Which approach is correct?",
    "options": [
     "Offer small portions of what he enjoys and do not force food",
-    "Insist he finishes every meal for strength",
+    "Weigh him daily and set a target gain",
     "Give supplements instead of any food he enjoys",
-    "Weigh him daily and set a target gain"
+    "Insist he finishes every meal for strength"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -256,9 +256,9 @@
    ],
    "explanation_correct": "Comfort and choice matter more than volume, so small appealing portions are offered without pressure.",
    "explanations_wrong": {
-    "1": "Forcing food causes distress and does not improve outcome.",
+    "1": "Daily weighing with a gain target is inappropriate in this setting.",
     "2": "Enjoyable food matters alongside supplements.",
-    "3": "Daily weighing with a gain target is inappropriate in this setting."
+    "3": "Forcing food causes distress and does not improve outcome."
    },
    "key_point": "Palliative care: offer what he enjoys, never force food.",
    "id": "gulf-0982"
@@ -271,20 +271,20 @@
    "item_type": "mcq",
    "stem": "At 36 weeks the baby is breech. What should the nurse expect?",
    "options": [
-    "A discussion of options such as external version or planned caesarean",
-    "Immediate induction of labour",
     "No discussion because position does not matter",
-    "That a vaginal breech birth is always the safest option"
+    "A discussion of options such as external version or planned caesarean",
+    "That a vaginal breech birth is always the safest option",
+    "Immediate induction of labour"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Breech presentation at term needs a planned discussion of version, caesarean or vaginal birth, based on the individual situation.",
    "explanations_wrong": {
-    "1": "Immediate induction is not the response to a breech at 36 weeks.",
-    "2": "Presentation affects the birth plan.",
-    "3": "Vaginal breech birth carries additional risks and needs careful planning."
+    "0": "Presentation affects the birth plan.",
+    "2": "Vaginal breech birth carries additional risks and needs careful planning.",
+    "3": "Immediate induction is not the response to a breech at 36 weeks."
    },
    "key_point": "Breech at term: discuss version and birth options.",
    "id": "gulf-0983"
@@ -297,20 +297,20 @@
    "item_type": "mcq",
    "stem": "A breastfeeding woman has a tender lump in one breast with a red patch. What should the nurse advise?",
    "options": [
-    "Feed frequently on that side, use gentle massage towards the nipple and rest",
     "Stop feeding on that side until the lump disappears",
+    "Wear a tight bra to support the lump",
     "Apply firm pressure to the lump for ten minutes",
-    "Wear a tight bra to support the lump"
+    "Feed frequently on that side, use gentle massage towards the nipple and rest"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Frequent feeding with gentle massage clears the duct, and a fever or worsening redness needs review for mastitis.",
    "explanations_wrong": {
-    "1": "Stopping feeds allows the duct to remain blocked.",
-    "2": "Firm pressure damages tissue and can worsen inflammation.",
-    "3": "A tight bra compresses the ducts."
+    "0": "Stopping feeds allows the duct to remain blocked.",
+    "1": "A tight bra compresses the ducts.",
+    "2": "Firm pressure damages tissue and can worsen inflammation."
    },
    "key_point": "Blocked duct: feed often on that side, gentle massage.",
    "id": "gulf-0984"
@@ -349,20 +349,20 @@
    "item_type": "mcq",
    "stem": "Which behaviour shows an early feeding cue in a newborn?",
    "options": [
-    "Rooting, hand to mouth and smacking lips",
-    "Crying loudly for several minutes",
     "Sleeping deeply with no movement",
-    "Turning the head away from the breast"
+    "Turning the head away from the breast",
+    "Crying loudly for several minutes",
+    "Rooting, hand to mouth and smacking lips"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Early cues such as rooting and hand to mouth mean the baby is ready to feed, before crying, which is a late cue.",
    "explanations_wrong": {
-    "1": "Crying is a late cue and makes latching harder.",
-    "2": "Deep sleep is not a feeding cue.",
-    "3": "Turning away suggests the baby is full or overstimulated."
+    "0": "Deep sleep is not a feeding cue.",
+    "1": "Turning away suggests the baby is full or overstimulated.",
+    "2": "Crying is a late cue and makes latching harder."
    },
    "key_point": "Feed on early cues, before crying.",
    "id": "gulf-0986"
@@ -401,20 +401,20 @@
    "item_type": "mcq",
    "stem": "A woman with hypertension in pregnancy is being monitored as an outpatient. Which advice is correct?",
    "options": [
-    "Rest, check the blood pressure as arranged and report headache or visual change at once",
-    "Continue normal activity without any checks",
     "Stop the antihypertensive when she feels well",
-    "Attend only if she has bleeding"
+    "Attend only if she has bleeding",
+    "Rest, check the blood pressure as arranged and report headache or visual change at once",
+    "Continue normal activity without any checks"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Monitoring at home with prompt reporting of warning symptoms allows early detection of worsening disease.",
    "explanations_wrong": {
-    "1": "Skipping checks risks missing progression.",
-    "2": "Stopping treatment can cause a dangerous rise.",
-    "3": "Headache and visual change are as important as bleeding."
+    "0": "Stopping treatment can cause a dangerous rise.",
+    "1": "Headache and visual change are as important as bleeding.",
+    "3": "Skipping checks risks missing progression."
    },
    "key_point": "Hypertension in pregnancy: check the pressure, report symptoms.",
    "id": "gulf-0988"
@@ -427,20 +427,20 @@
    "item_type": "mcq",
    "stem": "A woman asks about pain relief in labour. What should the nurse do?",
    "options": [
-    "Explain the available options, including their benefits and limits, so she can choose",
+    "Recommend only the method the ward prefers",
     "Decide for her which method is best",
-    "Tell her that no pain relief is available",
-    "Recommend only the method the ward prefers"
+    "Explain the available options, including their benefits and limits, so she can choose",
+    "Tell her that no pain relief is available"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Informed choice means the options, their effects and limits are explained so the woman can decide what suits her.",
    "explanations_wrong": {
+    "0": "Presenting only one method limits informed choice.",
     "1": "Deciding for her removes her choice.",
-    "2": "Options are available and should be discussed.",
-    "3": "Presenting only one method limits informed choice."
+    "3": "Options are available and should be discussed."
    },
    "key_point": "Labour analgesia: explain the options so she chooses.",
    "id": "gulf-0989"
@@ -453,20 +453,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse record the time of each observation?",
    "options": [
-    "It shows the trend over time, which is what reveals deterioration",
     "It is only needed for legal reasons",
-    "It replaces the need for a full set of observations",
-    "It allows values to be estimated later"
+    "It allows values to be estimated later",
+    "It shows the trend over time, which is what reveals deterioration",
+    "It replaces the need for a full set of observations"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Timing shows the direction and speed of change, which matters more than a single value.",
    "explanations_wrong": {
-    "1": "The clinical value of timing is the trend, not only the record.",
-    "2": "A full set of observations is still required alongside the timing.",
-    "3": "Values are measured, not estimated later."
+    "0": "The clinical value of timing is the trend, not only the record.",
+    "1": "Values are measured, not estimated later.",
+    "3": "A full set of observations is still required alongside the timing."
    },
    "key_point": "Observations: the time shows the trend.",
    "id": "gulf-0990"
@@ -479,14 +479,14 @@
    "item_type": "mcq",
    "stem": "How does the nurse measure urine output when a patient uses a bedpan?",
    "options": [
-    "Pour it into a measuring jug and record the volume",
     "Estimate the volume from the appearance",
     "Record a standard volume each time",
-    "Ask the patient to estimate the amount"
+    "Ask the patient to estimate the amount",
+    "Pour it into a measuring jug and record the volume"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Measuring in a jug gives the accurate volume needed for fluid balance and assessment.",
    "explanations_wrong": {},
@@ -501,14 +501,14 @@
    "item_type": "mcq",
    "stem": "How does the nurse weigh a patient who cannot stand?",
    "options": [
-    "Using a hoist scale or bed scale as available, with the same method each time",
     "Estimating the weight from appearance",
     "Asking the family for the last known weight only",
+    "Using a hoist scale or bed scale as available, with the same method each time",
     "Weighing the patient in a standing scale with support"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Consistent use of a hoist or bed scale gives comparable readings, which matter for detecting fluid changes and dosing.",
    "explanations_wrong": {},
@@ -525,8 +525,8 @@
    "options": [
     "Clean the mouth and nostrils gently and check the tube position and fixation",
     "Remove the tube for each mouth care session",
-    "Avoid cleaning the nostrils because of the tube",
-    "Use a firm brush on the tube to keep it clean"
+    "Use a firm brush on the tube to keep it clean",
+    "Avoid cleaning the nostrils because of the tube"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -535,8 +535,8 @@
    "explanation_correct": "Mouth and nostril care prevents dryness and infection, and checking fixation and position protects against displacement.",
    "explanations_wrong": {
     "1": "Removing the tube for each session is unnecessary and unsafe.",
-    "2": "Nostril cleaning is important with a tube in place.",
-    "3": "A firm brush on the tube can displace it."
+    "2": "A firm brush on the tube can displace it.",
+    "3": "Nostril cleaning is important with a tube in place."
    },
    "key_point": "NG tube: mouth and nostril care, check the fixation.",
    "id": "gulf-0993"
@@ -549,20 +549,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse dispose of a used stoma bag?",
    "options": [
-    "Empty it into the toilet and dispose of the bag as clinical waste per policy",
-    "Place the full bag in household waste",
+    "Keep it in the bedside locker until the end of the week",
     "Flush the whole bag down the toilet",
-    "Keep it in the bedside locker until the end of the week"
+    "Place the full bag in household waste",
+    "Empty it into the toilet and dispose of the bag as clinical waste per policy"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Contents go into the toilet and the bag is disposed of as clinical waste according to policy.",
    "explanations_wrong": {
-    "1": "Household waste is not appropriate for body waste products.",
-    "2": "A stoma bag does not flush and will block the toilet.",
-    "3": "Storing used bags in the locker is unhygienic."
+    "0": "Storing used bags in the locker is unhygienic.",
+    "1": "A stoma bag does not flush and will block the toilet.",
+    "2": "Household waste is not appropriate for body waste products."
    },
    "key_point": "Stoma bag: empty into the toilet, bag as clinical waste.",
    "id": "gulf-0994"
@@ -575,19 +575,19 @@
    "item_type": "mcq",
    "stem": "How does the nurse collect a stool specimen for culture?",
    "options": [
-    "Collect a fresh sample into the correct sterile container and send it promptly",
     "Take a sample from the toilet water",
     "Keep the sample at room temperature for a day",
+    "Collect a fresh sample into the correct sterile container and send it promptly",
     "Collect it into a non-sterile bag"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A fresh sample in the correct container sent promptly gives a reliable culture result.",
    "explanations_wrong": {
-    "1": "Toilet water contaminates the sample.",
-    "2": "Delay allows organisms to change and the sample to degrade.",
+    "0": "Toilet water contaminates the sample.",
+    "1": "Delay allows organisms to change and the sample to degrade.",
     "3": "A non-sterile bag risks contamination."
    },
    "key_point": "Stool culture: fresh sample, sterile container, send promptly.",
@@ -601,20 +601,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse check before transferring a patient from bed to trolley?",
    "options": [
-    "The trolley is at the same height, braked and the gaps are covered",
+    "That the trolley is lower than the bed",
     "That the patient has had a recent meal",
     "That the corridor is quiet",
-    "That the trolley is lower than the bed"
+    "The trolley is at the same height, braked and the gaps are covered"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Matching heights, brakes and closing the gap prevent the patient from falling or the trolley moving during the transfer.",
    "explanations_wrong": {
+    "0": "A lower trolley creates a step down and increases risk.",
     "1": "Recent eating does not affect transfer safety.",
-    "2": "Noise levels are not a safety check.",
-    "3": "A lower trolley creates a step down and increases risk."
+    "2": "Noise levels are not a safety check."
    },
    "key_point": "Transfer: same height, brakes on, gaps covered.",
    "id": "gulf-0996"
@@ -653,20 +653,20 @@
    "item_type": "mcq",
    "stem": "A family member complains angrily about a delay in care. What should the nurse do first?",
    "options": [
+    "Promise changes that cannot be delivered",
     "Listen without interrupting, acknowledge the concern and explain what will happen next",
-    "Defend the team and explain why the delay was justified",
     "Ask them to leave until they have calmed down",
-    "Promise changes that cannot be delivered"
+    "Defend the team and explain why the delay was justified"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Listening and acknowledging allows the concern to be understood, and a clear next step keeps the response honest.",
    "explanations_wrong": {
-    "1": "Defending first escalates the anger.",
+    "0": "Promising what cannot be delivered damages trust.",
     "2": "Asking them to leave dismisses a legitimate concern.",
-    "3": "Promising what cannot be delivered damages trust."
+    "3": "Defending first escalates the anger."
    },
    "key_point": "Complaint: listen, acknowledge, say what happens next.",
    "id": "gulf-0998"
@@ -679,19 +679,19 @@
    "item_type": "mcq",
    "stem": "Where should the nurse give shift handover to protect patient confidentiality?",
    "options": [
-    "In a private area where patients and visitors cannot overhear",
     "At the nurses' station in front of waiting patients",
     "In the corridor between rooms",
+    "In a private area where patients and visitors cannot overhear",
     "In the patient's room with visitors present"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Handover includes confidential information, so it happens where it cannot be overheard.",
    "explanations_wrong": {
-    "1": "A public area breaches confidentiality.",
-    "2": "A corridor conversation can be overheard by anyone passing.",
+    "0": "A public area breaches confidentiality.",
+    "1": "A corridor conversation can be overheard by anyone passing.",
     "3": "Visitors should not hear other patients' information."
    },
    "key_point": "Handover: in a private area.",
@@ -705,20 +705,20 @@
    "item_type": "mcq",
    "stem": "What is the advantage of allocating staff by patient rather than by task?",
    "options": [
+    "It means no task is ever delegated",
     "One nurse follows the whole patient's care, which improves continuity and accountability",
     "It always requires fewer staff",
-    "It removes the need for handover",
-    "It means no task is ever delegated"
+    "It removes the need for handover"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Patient allocation gives continuity, so changes are noticed and one nurse is accountable for the whole picture.",
    "explanations_wrong": {
-    "1": "Staffing numbers are unchanged.",
-    "2": "Handover between shifts is still required with patient allocation.",
-    "3": "Delegation still happens within the team."
+    "0": "Delegation still happens within the team.",
+    "2": "Staffing numbers are unchanged.",
+    "3": "Handover between shifts is still required with patient allocation."
    },
    "key_point": "Patient allocation: continuity and accountability.",
    "id": "gulf-1000"

@@ -38,8 +38,8 @@
    "stem": "A client develops facial swelling, wheeze and a falling blood pressure minutes after an antibiotic infusion. What should the nurse do first?",
    "options": [
     "Stop the infusion and give the prescribed intramuscular adrenaline",
-    "Slow the infusion and observe for ten minutes",
     "Give an antihistamine and continue the infusion",
+    "Slow the infusion and observe for ten minutes",
     "Lay him flat with his legs raised and wait for the team"
    ],
    "correct_index": 0,
@@ -48,8 +48,8 @@
    ],
    "explanation_correct": "Anaphylaxis is treated by stopping the trigger and giving adrenaline at once, which is the only drug that reverses the airway and circulation collapse.",
    "explanations_wrong": {
-    "1": "Slowing the infusion keeps the trigger going.",
-    "2": "An antihistamine does not reverse anaphylaxis and the infusion must stop.",
+    "1": "An antihistamine does not reverse anaphylaxis and the infusion must stop.",
+    "2": "Slowing the infusion keeps the trigger going.",
     "3": "Waiting for the team allows the reaction to progress."
    },
    "key_point": "Anaphylaxis: stop the trigger, give adrenaline, call for help.",
@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "A client's abdominal wound opens with a loop of bowel visible. What should the nurse do?",
    "options": [
-    "Cover the area with a sterile dressing soaked in saline, position him with the knees bent and call the team",
     "Push the bowel back inside and apply a firm dressing",
-    "Leave it uncovered to see how much comes out",
-    "Ask him to sit up and cough to check the wound"
+    "Ask him to sit up and cough to check the wound",
+    "Cover the area with a sterile dressing soaked in saline, position him with the knees bent and call the team",
+    "Leave it uncovered to see how much comes out"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A saline soaked sterile cover protects the tissue, a bent knee position reduces the tension on the wound and the team is called for urgent repair.",
    "explanations_wrong": {
-    "1": "Pushing the bowel back causes injury and infection.",
-    "2": "Leaving it uncovered allows the tissue to dry and become infected.",
-    "3": "Sitting up and coughing increases the tension and worsens the dehiscence."
+    "0": "Pushing the bowel back causes injury and infection.",
+    "1": "Sitting up and coughing increases the tension and worsens the dehiscence.",
+    "3": "Leaving it uncovered allows the tissue to dry and become infected."
    },
    "key_point": "Dehiscence: saline soaked cover, knees bent, call the team.",
    "id": "gulf-1231"
@@ -115,14 +115,14 @@
    "item_type": "mcq",
    "stem": "A client with advanced dementia is grimacing and guarding her abdomen. What should the nurse do?",
    "options": [
-    "Use a behavioural pain tool, look for a cause and treat the pain as indicated",
-    "Wait until she can tell you her pain score",
     "Assume she is not in pain because she cannot say so",
+    "Wait until she can tell you her pain score",
+    "Use a behavioural pain tool, look for a cause and treat the pain as indicated",
     "Give a sedative to settle the behaviour"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A client who cannot report pain still feels it, and a behavioural tool with a search for the cause is how that pain is recognised and treated.",
    "explanations_wrong": {},
@@ -137,20 +137,20 @@
    "item_type": "mcq",
    "stem": "A client is admitted with a stroke and is thirsty. What should the nurse do before giving anything by mouth?",
    "options": [
-    "Keep him nil by mouth until a swallow screen has been done",
-    "Give small sips of water to test his swallow",
+    "Give thickened fluids without any assessment",
     "Give a soft diet and watch him eat",
-    "Give thickened fluids without any assessment"
+    "Give small sips of water to test his swallow",
+    "Keep him nil by mouth until a swallow screen has been done"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A stroke can impair swallowing without obvious signs, so nothing is given by mouth until the screen shows it is safe.",
    "explanations_wrong": {
-    "1": "Trial sips risk aspiration in an unsafe swallow.",
-    "2": "A soft diet still requires a safe swallow.",
-    "3": "Thickened fluids are used after assessment, not instead of it."
+    "0": "Thickened fluids are used after assessment, not instead of it.",
+    "1": "A soft diet still requires a safe swallow.",
+    "2": "Trial sips risk aspiration in an unsafe swallow."
    },
    "key_point": "Stroke: nil by mouth until the swallow screen.",
    "id": "gulf-1234"
@@ -164,9 +164,9 @@
    "stem": "How does the nurse teach a client to use a walking frame?",
    "options": [
     "Stand, move the frame forward first, then step into it keeping the back straight",
+    "Use the frame only on stairs",
     "Lift the frame and walk quickly to keep up with it",
-    "Hold the frame in front and lean on it while shuffling",
-    "Use the frame only on stairs"
+    "Hold the frame in front and lean on it while shuffling"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -174,9 +174,9 @@
    ],
    "explanation_correct": "Moving the frame first and then stepping into it keeps the client balanced and the weight going through the frame.",
    "explanations_wrong": {
-    "1": "Walking quickly with a lifted frame loses the support.",
-    "2": "Leaning on a frame held in front does not give a stable base.",
-    "3": "Frames are used on level ground, not stairs."
+    "1": "Frames are used on level ground, not stairs.",
+    "2": "Walking quickly with a lifted frame loses the support.",
+    "3": "Leaning on a frame held in front does not give a stable base."
    },
    "key_point": "Walking frame: frame forward first, then step in.",
    "id": "gulf-1235"
@@ -189,20 +189,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse teach a client to rinse the mouth after using an inhaled steroid?",
    "options": [
-    "To reduce the risk of a sore mouth and oral thrush",
-    "To make the inhaler last longer",
     "To improve the amount of steroid reaching the lungs",
-    "To stop the steroid affecting the blood pressure"
+    "To stop the steroid affecting the blood pressure",
+    "To make the inhaler last longer",
+    "To reduce the risk of a sore mouth and oral thrush"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Rinsing removes the steroid left in the mouth, which is what causes thrush and hoarseness.",
    "explanations_wrong": {
-    "1": "Rinsing does not change how long the inhaler lasts.",
-    "2": "The dose reaching the lungs is set by the technique, not the rinse.",
-    "3": "Rinsing is about the local effect in the mouth."
+    "0": "The dose reaching the lungs is set by the technique, not the rinse.",
+    "1": "Rinsing is about the local effect in the mouth.",
+    "2": "Rinsing does not change how long the inhaler lasts."
    },
    "key_point": "Inhaled steroid: rinse the mouth after each dose.",
    "id": "gulf-1236"
@@ -216,8 +216,8 @@
    "stem": "A client with diabetes is nil by mouth for a procedure. What should the nurse do about his insulin?",
    "options": [
     "Check the glucose as scheduled and give the insulin as the team has adjusted it for fasting",
-    "Give the usual dose and expect a low glucose",
     "Stop all insulin until he can eat",
+    "Give the usual dose and expect a low glucose",
     "Give the usual dose and skip the glucose checks"
    ],
    "correct_index": 0,
@@ -226,8 +226,8 @@
    ],
    "explanation_correct": "Fasting changes the insulin requirement, so the dose is adjusted by the team and the glucose is monitored through the fast.",
    "explanations_wrong": {
-    "1": "The usual dose without adjustment risks hypoglycaemia.",
-    "2": "Stopping all insulin risks very high glucose in a client who needs it.",
+    "1": "Stopping all insulin risks very high glucose in a client who needs it.",
+    "2": "The usual dose without adjustment risks hypoglycaemia.",
     "3": "Skipping the checks removes the safety net."
    },
    "key_point": "Fasting with diabetes: adjusted insulin and glucose checks.",
@@ -242,9 +242,9 @@
    "stem": "Why does the nurse check the urine for protein in a woman with raised blood pressure in pregnancy?",
    "options": [
     "Protein in the urine with raised pressure points to pre-eclampsia",
-    "Protein shows how much fluid she is drinking",
     "Protein in the urine is normal in pregnancy",
-    "Protein shows the baby's position"
+    "Protein shows the baby's position",
+    "Protein shows how much fluid she is drinking"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -252,9 +252,9 @@
    ],
    "explanation_correct": "Raised pressure with protein in the urine is the combination that identifies pre-eclampsia and the need for closer monitoring.",
    "explanations_wrong": {
-    "1": "Fluid intake is not measured by urine protein.",
-    "2": "Protein in the urine is not a normal finding in pregnancy.",
-    "3": "The baby's position is found by examination and scan."
+    "1": "Protein in the urine is not a normal finding in pregnancy.",
+    "2": "The baby's position is found by examination and scan.",
+    "3": "Fluid intake is not measured by urine protein."
    },
    "key_point": "Raised pressure plus proteinuria: think pre-eclampsia.",
    "id": "gulf-1238"
@@ -267,19 +267,19 @@
    "item_type": "mcq",
    "stem": "A woman two days after birth has cramping abdominal pain while breastfeeding. What does the nurse explain?",
    "options": [
+    "The pain means the uterus is not contracting at all",
     "These are after-pains as the uterus contracts, which is normal and often stronger while feeding",
     "The pain means there is an infection in the uterus",
-    "The pain means the uterus is not contracting at all",
     "The pain should be ignored until it becomes severe"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Feeding releases oxytocin, which makes the uterus contract, so the cramps are a sign of normal involution.",
    "explanations_wrong": {
-    "1": "Infection usually brings fever and offensive loss, not just cramping with feeds.",
-    "2": "The pain is the uterus contracting, not failing to.",
+    "0": "The pain is the uterus contracting, not failing to.",
+    "2": "Infection usually brings fever and offensive loss, not just cramping with feeds.",
     "3": "Pain is assessed and relieved, not ignored."
    },
    "key_point": "After-pains: normal involution, stronger during feeds.",
@@ -293,14 +293,14 @@
    "item_type": "mcq",
    "stem": "A baby with jaundice is sleepy and feeding poorly. Why does the nurse encourage frequent feeds?",
    "options": [
-    "Feeding helps clear the bilirubin through the bowel and keeps the baby hydrated",
-    "Feeding makes the baby sleep more deeply",
     "Feeding stops the jaundice from being measured",
-    "Feeding replaces the need for any treatment"
+    "Feeding helps clear the bilirubin through the bowel and keeps the baby hydrated",
+    "Feeding replaces the need for any treatment",
+    "Feeding makes the baby sleep more deeply"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Frequent milk intake increases stooling, which carries bilirubin out of the body, and it maintains hydration in a baby who is sleepy.",
    "explanations_wrong": {},
@@ -315,20 +315,20 @@
    "item_type": "mcq",
    "stem": "Why do two nurses check controlled drugs together on the ward?",
    "options": [
-    "So the stock, the prescription and the record agree before any dose is given",
     "Because only senior nurses may touch the cupboard",
     "So the second nurse can give the medicine instead",
-    "Because the keys are kept in two parts"
+    "Because the keys are kept in two parts",
+    "So the stock, the prescription and the record agree before any dose is given"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A double check catches a discrepancy in stock, prescription or record before a dose is given, which is what the control exists to prevent.",
    "explanations_wrong": {
-    "1": "The reason is accuracy, not seniority.",
-    "2": "The checking nurse does not necessarily give the dose.",
-    "3": "The keys are part of the control but not the reason for the check."
+    "0": "The reason is accuracy, not seniority.",
+    "1": "The checking nurse does not necessarily give the dose.",
+    "2": "The keys are part of the control but not the reason for the check."
    },
    "key_point": "Controlled drugs: two nurses check stock, prescription, record.",
    "id": "gulf-1241"
@@ -341,20 +341,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse check the temperature of the medicine refrigerator daily?",
    "options": [
+    "Because the temperature record is needed for the audit",
     "Because some medicines lose their effect if they are stored outside their range",
-    "Because the refrigerator is used for staff drinks",
     "Because cold medicines work faster",
-    "Because the temperature record is needed for the audit"
+    "Because the refrigerator is used for staff drinks"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Storage outside the recommended range can make a medicine ineffective or unsafe, so the temperature is checked and recorded.",
    "explanations_wrong": {
-    "1": "Staff drinks are never stored with medicines.",
+    "0": "The clinical reason comes before any audit use.",
     "2": "The reason is stability, not speed of action.",
-    "3": "The clinical reason comes before any audit use."
+    "3": "Staff drinks are never stored with medicines."
    },
    "key_point": "Medicine fridge: daily temperature check for stability.",
    "id": "gulf-1242"
@@ -367,19 +367,19 @@
    "item_type": "mcq",
    "stem": "A client's early warning score has risen from two to six in an hour. What should the nurse do?",
    "options": [
-    "Escalate to the team responsible for deteriorating clients according to the escalation policy",
-    "Wait for the next routine round",
     "Record the score and increase the observation interval",
+    "Wait for the next routine round",
+    "Escalate to the team responsible for deteriorating clients according to the escalation policy",
     "Give a sedative to reduce the agitation"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A rising score is the trigger to escalate at once, and the policy sets out who is contacted and how quickly.",
    "explanations_wrong": {
+    "0": "A rising score means closer observation and escalation, not less.",
     "1": "Waiting allows the deterioration to continue.",
-    "2": "A rising score means closer observation and escalation, not less.",
     "3": "Sedation masks the signs and does not treat the cause."
    },
    "key_point": "Rising early warning score: escalate at once.",
@@ -396,24 +396,24 @@
    "stem": "A client with acute severe asthma is breathless at rest and can speak only a few words. Which actions should the nurse take? Select all that apply.",
    "options": [
     "Sit her upright and give the prescribed oxygen to the target range",
-    "Give the prescribed reliever by nebuliser or spacer back to back",
+    "Give a cough suppressant to settle the wheeze",
     "Give the prescribed steroid and call for senior help",
     "Leave her alone to rest quietly",
-    "Give a sedative to reduce her distress",
-    "Give a cough suppressant to settle the wheeze"
+    "Give the prescribed reliever by nebuliser or spacer back to back",
+    "Give a sedative to reduce her distress"
    ],
    "explanation_correct": "Upright positioning with oxygen, repeated reliever doses and the prescribed steroid with senior help are the actions that treat a severe attack. Sedation and cough suppression are dangerous, and she should not be left alone.",
    "explanations_wrong": {
+    "1": "A cough suppressant does not treat the bronchospasm and hides the severity.",
     "3": "Leaving a client alone in a severe attack removes the observation that could save her.",
-    "4": "Sedation in a severe asthma attack can cause respiratory arrest.",
-    "5": "A cough suppressant does not treat the bronchospasm and hides the severity."
+    "5": "Sedation in a severe asthma attack can cause respiratory arrest."
    },
    "key_point": "Severe asthma: oxygen, reliever, steroid, senior help.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1244"
   },
@@ -427,25 +427,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions belong in the care of a baby in the first minutes after a normal birth? Select all that apply.",
    "options": [
+    "Bathing the baby straight away to remove the vernix",
     "Drying the baby and placing him skin to skin with the mother",
     "Assessing the breathing and heart rate at one and five minutes",
-    "Covering the head and keeping him warm",
-    "Bathing the baby straight away to remove the vernix",
+    "Separating him from the mother to complete the paperwork",
     "Suctioning the mouth and nose routinely in every baby",
-    "Separating him from the mother to complete the paperwork"
+    "Covering the head and keeping him warm"
    ],
    "explanation_correct": "Drying, skin to skin contact, Apgar assessment at one and five minutes and keeping the head covered are the first steps that support breathing and warmth. Routine suctioning is not needed in a vigorous baby, and bathing and separation can wait.",
    "explanations_wrong": {
-    "3": "Bathing straight away cools the baby and removes the protective vernix.",
-    "4": "Routine suctioning of a vigorous baby is unnecessary and can cause bradycardia.",
-    "5": "Separation for paperwork delays the contact and feeding that matter most."
+    "0": "Bathing straight away cools the baby and removes the protective vernix.",
+    "3": "Separation for paperwork delays the contact and feeding that matter most.",
+    "4": "Routine suctioning of a vigorous baby is unnecessary and can cause bradycardia."
    },
    "key_point": "Newborn: dry, skin to skin, assess, keep warm.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    5
    ],
    "id": "gulf-1245"
   },
@@ -459,25 +459,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which checks belong in the assessment of a woman two hours after a normal birth? Select all that apply.",
    "options": [
-    "Palpating the fundus for tone and position",
-    "Checking the pad for the amount and colour of blood loss",
-    "Recording the pulse and blood pressure",
+    "Removing the intravenous cannula before the assessment",
     "Checking the baby's weight hourly",
     "Asking her to walk to the toilet unaided to test her strength",
-    "Removing the intravenous cannula before the assessment"
+    "Palpating the fundus for tone and position",
+    "Checking the pad for the amount and colour of blood loss",
+    "Recording the pulse and blood pressure"
    ],
    "explanation_correct": "Fundal tone, blood loss and the pulse and pressure are the checks that detect bleeding in the first hours. Hourly weighing of the baby and unassisted walking are not part of the assessment, and the cannula is not removed before it.",
    "explanations_wrong": {
-    "3": "Weighing the baby hourly is not part of the maternal assessment.",
-    "4": "Walking unaided tests nothing useful and risks a faint.",
-    "5": "Removing the cannula before assessment removes access that may be needed."
+    "0": "Removing the cannula before assessment removes access that may be needed.",
+    "1": "Weighing the baby hourly is not part of the maternal assessment.",
+    "2": "Walking unaided tests nothing useful and risks a faint."
    },
    "key_point": "Two hours after birth: fundus, loss, pulse, pressure.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
-    2
+    3,
+    4,
+    5
    ],
    "id": "gulf-1246"
   },
@@ -491,25 +491,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which measures belong in a plan to prevent falls on a ward? Select all that apply.",
    "options": [
-    "Assessing each client's falls risk on admission and after any change",
     "Keeping the call bell, drink and walking aid within reach",
-    "Keeping the area clear and the lighting adequate at night",
     "Using bed rails for every client as a routine",
+    "Assessing each client's falls risk on admission and after any change",
+    "Keeping the area clear and the lighting adequate at night",
     "Giving a sedative at night to every client over 70",
     "Leaving the bathroom door locked so clients are not disturbed"
    ],
    "explanation_correct": "Risk assessment, keeping what the client needs within reach and a clear lit environment are the measures that prevent falls. Routine rails and sedation add risk, and a locked bathroom door is dangerous.",
    "explanations_wrong": {
-    "3": "Routine bed rails are not appropriate for every client and can be climbed.",
+    "1": "Routine bed rails are not appropriate for every client and can be climbed.",
     "4": "Routine sedation increases confusion and falls.",
     "5": "A locked bathroom door prevents help reaching a client who falls."
    },
    "key_point": "Falls bundle: assess, reachable essentials, clear lit space.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    3
    ],
    "id": "gulf-1247"
   },
@@ -523,25 +523,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions belong in the routine care of a client with a tracheostomy? Select all that apply.",
    "options": [
-    "Keeping the airway humidified and the inner tube clean as policy requires",
-    "Having suction and spare equipment at the bedside",
-    "Inspecting and cleaning the stoma site and changing the dressing",
     "Plugging the tube with gauze between breaths",
+    "Leaving the tube untied so it can be changed easily",
     "Using cotton wool to clean inside the tube",
-    "Leaving the tube untied so it can be changed easily"
+    "Inspecting and cleaning the stoma site and changing the dressing",
+    "Having suction and spare equipment at the bedside",
+    "Keeping the airway humidified and the inner tube clean as policy requires"
    ],
    "explanation_correct": "Humidification, suction readiness, spare equipment and stoma care are the core of safe tracheostomy care. Plugging the tube obstructs the airway, cotton wool sheds fibres into it and an untied tube can be displaced.",
    "explanations_wrong": {
-    "3": "Plugging the tube obstructs the airway and can be fatal.",
-    "4": "Cotton wool sheds fibres that can enter the airway.",
-    "5": "An untied tube can come out, which is an emergency."
+    "0": "Plugging the tube obstructs the airway and can be fatal.",
+    "1": "An untied tube can come out, which is an emergency.",
+    "2": "Cotton wool sheds fibres that can enter the airway."
    },
    "key_point": "Tracheostomy: humidify, suction ready, clean the stoma, secure the tube.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    3,
+    4,
+    5
    ],
    "id": "gulf-1248"
   },
@@ -555,25 +555,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client with pneumonia is admitted. Which nursing actions support recovery? Select all that apply.",
    "options": [
+    "Keeping him flat and asking him to rest completely",
+    "Withholding the antibiotic until the sputum result returns",
+    "Giving the prescribed antibiotic on time",
     "Encouraging fluids within his tolerance and recording the balance",
     "Helping him sit up and take deep breaths with supported coughing",
-    "Giving the prescribed antibiotic on time",
-    "Recording the temperature, pulse, breathing and saturation as scheduled",
-    "Keeping him flat and asking him to rest completely",
-    "Withholding the antibiotic until the sputum result returns"
+    "Recording the temperature, pulse, breathing and saturation as scheduled"
    ],
    "explanation_correct": "Fluids, upright breathing exercises with supported coughing, on-time antibiotics and regular observations are what support recovery and catch deterioration. Complete bed rest in a flat position and delaying the antibiotic both worsen the outcome.",
    "explanations_wrong": {
-    "4": "Lying flat with complete rest allows secretions to pool and the bases to collapse.",
-    "5": "Delaying the antibiotic until the culture returns leaves the infection untreated."
+    "0": "Lying flat with complete rest allows secretions to pool and the bases to collapse.",
+    "1": "Delaying the antibiotic until the culture returns leaves the infection untreated."
    },
    "key_point": "Pneumonia: fluids, upright deep breathing, on-time antibiotic, observe.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
     2,
-    3
+    3,
+    4,
+    5
    ],
    "id": "gulf-1249"
   },
@@ -587,25 +587,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client with a urinary infection has a temperature of 39 C, a pulse of 118/min and a rising early warning score. Which actions should the nurse take? Select all that apply.",
    "options": [
+    "Give an antipyretic and consider the matter settled",
     "Escalate at once using the sepsis pathway",
     "Take blood cultures and other samples as ordered before antibiotics where possible",
     "Give the prescribed intravenous antibiotic within the time set by the pathway",
-    "Record the fluid balance and monitor the urine output",
     "Wait for the next routine round to report the findings",
-    "Give an antipyretic and consider the matter settled"
+    "Record the fluid balance and monitor the urine output"
    ],
    "explanation_correct": "Escalation, cultures before antibiotics where possible, the prescribed antibiotic within the pathway time and close fluid and urine monitoring are the actions that change the outcome in sepsis. Waiting and treating only the fever delays treatment.",
    "explanations_wrong": {
-    "4": "Waiting for a routine round delays treatment that is time critical.",
-    "5": "Treating the fever alone does not treat the infection or the poor perfusion."
+    "0": "Treating the fever alone does not treat the infection or the poor perfusion.",
+    "4": "Waiting for a routine round delays treatment that is time critical."
    },
    "key_point": "Sepsis: escalate, culture, antibiotic in time, watch fluids and urine.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
     2,
-    3
+    3,
+    5
    ],
    "id": "gulf-1250"
   },

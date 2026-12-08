@@ -37,19 +37,19 @@
    "item_type": "mcq",
    "stem": "A client develops a widespread itchy rash two days after starting a new medicine. What should the nurse do?",
    "options": [
-    "Report it at once and record the reaction and the medicine involved",
-    "Give the next dose and see whether the rash settles",
     "Apply a cream and say nothing until the review",
+    "Give the next dose and see whether the rash settles",
+    "Report it at once and record the reaction and the medicine involved",
     "Stop all his other medicines at the same time"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A new rash after a new medicine may be the start of a serious reaction, so it is reported and recorded with the drug involved.",
    "explanations_wrong": {
+    "0": "Treating the skin without reporting hides the cause.",
     "1": "Giving the next dose can make a reaction much worse.",
-    "2": "Treating the skin without reporting hides the cause.",
     "3": "Stopping other medicines without advice can be harmful."
    },
    "key_point": "New rash after a new medicine: report and record it.",
@@ -63,20 +63,20 @@
    "item_type": "mcq",
    "stem": "A client is nauseated and has vomited once after surgery. What should the nurse do?",
    "options": [
-    "Position him safely, give the prescribed antiemetic and check whether pain relief is contributing",
     "Give him a large drink to settle his stomach",
-    "Lay him flat on his back and leave him to rest",
-    "Ignore it because vomiting is expected after surgery"
+    "Ignore it because vomiting is expected after surgery",
+    "Position him safely, give the prescribed antiemetic and check whether pain relief is contributing",
+    "Lay him flat on his back and leave him to rest"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A safe position protects the airway, the prescribed antiemetic treats the nausea and pain, especially opioid pain relief, is a common contributor.",
    "explanations_wrong": {
-    "1": "A large drink increases the risk of further vomiting.",
-    "2": "Lying flat raises the risk of aspiration.",
-    "3": "Vomiting is common but is treated, not ignored."
+    "0": "A large drink increases the risk of further vomiting.",
+    "1": "Vomiting is common but is treated, not ignored.",
+    "3": "Lying flat raises the risk of aspiration."
    },
    "key_point": "Post-operative nausea: position, antiemetic, review the analgesia.",
    "id": "gulf-1282"
@@ -90,9 +90,9 @@
    "stem": "Why does the nurse give a client's diuretic in the morning?",
    "options": [
     "So the increased urine output happens during the day and does not disturb sleep",
-    "Because it works only in the morning",
     "Because the tablets are easier to swallow early",
-    "Because evening doses raise the blood pressure"
+    "Because evening doses raise the blood pressure",
+    "Because it works only in the morning"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -100,9 +100,9 @@
    ],
    "explanation_correct": "A morning dose puts the diuresis in the daytime, which protects the client's sleep and reduces the risk of a night-time fall to the toilet.",
    "explanations_wrong": {
-    "1": "It works whenever it is given; the timing is about the effect on the day.",
-    "2": "Swallowing is not the reason for the timing.",
-    "3": "The timing is about urine output, not the blood pressure effect."
+    "1": "Swallowing is not the reason for the timing.",
+    "2": "The timing is about urine output, not the blood pressure effect.",
+    "3": "It works whenever it is given; the timing is about the effect on the day."
    },
    "key_point": "Diuretics: morning dose, daytime diuresis.",
    "id": "gulf-1283"
@@ -142,9 +142,9 @@
    "stem": "A client with a new colostomy has troublesome wind. What does the nurse suggest?",
    "options": [
     "Eat slowly, avoid very gassy foods for now and try them again in small amounts later",
+    "Take a strong laxative to move the wind along",
     "Stop eating altogether until the wind settles",
-    "Drink through a straw to reduce swallowed air",
-    "Take a strong laxative to move the wind along"
+    "Drink through a straw to reduce swallowed air"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -152,9 +152,9 @@
    ],
    "explanation_correct": "Eating slowly and testing gassy foods one at a time lets him find what suits him without removing foods he may tolerate.",
    "explanations_wrong": {
-    "1": "Stopping eating is unnecessary and weakens him.",
-    "2": "Drinking through a straw increases swallowed air.",
-    "3": "A laxative does not treat wind and can cause problems with a stoma."
+    "1": "A laxative does not treat wind and can cause problems with a stoma.",
+    "2": "Stopping eating is unnecessary and weakens him.",
+    "3": "Drinking through a straw increases swallowed air."
    },
    "key_point": "Stoma wind: eat slowly, test gassy foods one at a time.",
    "id": "gulf-1285"
@@ -168,8 +168,8 @@
    "stem": "A breastfeeding mother will be back at work in a month and wants to keep feeding. What does the nurse suggest?",
    "options": [
     "Start expressing and storing milk now and plan when and where she can express at work",
-    "Stop breastfeeding before she returns",
     "Give formula during the week and breastfeed only at weekends",
+    "Stop breastfeeding before she returns",
     "Express only once a day to keep the supply"
    ],
    "correct_index": 0,
@@ -178,8 +178,8 @@
    ],
    "explanation_correct": "Building a store and planning the times and place to express keeps the supply and lets breastfeeding continue alongside work.",
    "explanations_wrong": {
-    "1": "Stopping is not necessary and may not be what she wants.",
-    "2": "Formula in the week reduces the supply she is trying to keep.",
+    "1": "Formula in the week reduces the supply she is trying to keep.",
+    "2": "Stopping is not necessary and may not be what she wants.",
     "3": "One expression a day is usually not enough to maintain supply."
    },
    "key_point": "Returning to work: build a store, plan expression times.",
@@ -193,18 +193,18 @@
    "item_type": "mcq",
    "stem": "A baby has a sticky eye with a little discharge on day four. What should the nurse advise?",
    "options": [
-    "Clean gently with cooled boiled water and have it reviewed, because a newborn eye needs checking",
     "Leave it alone until the six week check",
+    "Clean gently with cooled boiled water and have it reviewed, because a newborn eye needs checking",
     "Apply a cream from the family's medicine box",
     "Express breast milk into the eye and wait a week"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A sticky eye in a newborn can be a blocked tear duct or an infection, and it needs review with gentle cleaning in the meantime.",
    "explanations_wrong": {
-    "1": "Waiting weeks risks an untreated infection.",
+    "0": "Waiting weeks risks an untreated infection.",
     "2": "Using someone else's cream is unsafe.",
     "3": "Expressing milk into the eye does not treat an infection."
    },
@@ -219,20 +219,20 @@
    "item_type": "mcq",
    "stem": "A woman with a previous caesarean asks about having a vaginal birth this time. What does the nurse do?",
    "options": [
-    "Explain that both options exist and refer her to the team to discuss the risks and benefits for her",
     "Tell her a vaginal birth is not possible after a caesarean",
-    "Promise her a vaginal birth will be safe",
-    "Tell her the decision is made on the day and there is nothing to discuss"
+    "Tell her the decision is made on the day and there is nothing to discuss",
+    "Explain that both options exist and refer her to the team to discuss the risks and benefits for her",
+    "Promise her a vaginal birth will be safe"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Both a planned repeat caesarean and a vaginal birth can be considered, and the decision is made with the team using her history.",
    "explanations_wrong": {
-    "1": "A vaginal birth may be possible, so ruling it out is wrong.",
-    "2": "Promising safety takes a decision that needs assessment.",
-    "3": "The discussion happens in the antenatal period, not on the day."
+    "0": "A vaginal birth may be possible, so ruling it out is wrong.",
+    "1": "The discussion happens in the antenatal period, not on the day.",
+    "3": "Promising safety takes a decision that needs assessment."
    },
    "key_point": "Previous caesarean: explain the options and refer for a full discussion.",
    "id": "gulf-1288"
@@ -245,18 +245,18 @@
    "item_type": "mcq",
    "stem": "Why does the nurse confirm a client's current weight before a dose calculated by body weight?",
    "options": [
-    "Because the dose is worked out from the weight, and an out of date weight gives the wrong dose",
     "Because the weight is needed for the food chart",
+    "Because the dose is worked out from the weight, and an out of date weight gives the wrong dose",
     "Because the weight decides the visiting arrangements",
     "Because the weight is only needed for children"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A weight based dose is only right if the weight is current, so an old or estimated weight can lead to an under or over dose.",
    "explanations_wrong": {
-    "1": "The food chart does not depend on the weight in this way.",
+    "0": "The food chart does not depend on the weight in this way.",
     "2": "Visiting has no relation to the weight.",
     "3": "Weight based dosing applies to adults as well as children."
    },
@@ -271,14 +271,14 @@
    "item_type": "mcq",
    "stem": "A prescription is unclear and the nurse cannot read the dose. What should she do?",
    "options": [
-    "Contact the prescriber to clarify and have the prescription corrected before giving anything",
+    "Give the medicine and write what she gave in the notes",
     "Guess the most likely dose from the usual range",
     "Ask a colleague to read it and give what she thinks",
-    "Give the medicine and write what she gave in the notes"
+    "Contact the prescriber to clarify and have the prescription corrected before giving anything"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An unclear prescription is clarified with the prescriber and corrected, because a guess is how a serious error happens.",
    "explanations_wrong": {},
@@ -293,14 +293,14 @@
    "item_type": "mcq",
    "stem": "A family member complains that their relative waited a long time for pain relief. What should the nurse do?",
    "options": [
-    "Listen, acknowledge the concern, explain what can be shared and report it through the complaints process",
     "Explain that the ward was busy and they should expect delays",
     "Promise that it will never happen again",
+    "Listen, acknowledge the concern, explain what can be shared and report it through the complaints process",
     "Tell them to write to the hospital director instead"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Listening and acknowledging the concern, sharing what is appropriate and reporting it through the process is what resolves a complaint and improves care.",
    "explanations_wrong": {},
@@ -317,25 +317,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client is receiving feeds through a nasogastric tube. Which actions belong in the nursing care? Select all that apply.",
    "options": [
+    "Adding medicines to the feed container to save time",
     "Sitting him upright during the feed and for a while afterwards",
-    "Checking the tube position as policy requires before each feed",
-    "Flushing the tube as policy requires and recording the feed and the fluid balance",
-    "Lying him flat during the feed to reduce the risk of aspiration",
     "Leaving the feed running while he goes to the bathroom",
-    "Adding medicines to the feed container to save time"
+    "Lying him flat during the feed to reduce the risk of aspiration",
+    "Flushing the tube as policy requires and recording the feed and the fluid balance",
+    "Checking the tube position as policy requires before each feed"
    ],
    "explanation_correct": "An upright position, position checks before each feed, flushing and accurate records are the core of safe tube feeding. Lying flat, feeding while walking about and mixing medicines into the feed all add risk.",
    "explanations_wrong": {
-    "3": "Lying flat during a feed increases the risk of aspiration.",
-    "4": "Walking about with a feed running risks the tube being pulled and aspiration.",
-    "5": "Medicines are given separately with flushing, not mixed into the feed."
+    "0": "Medicines are given separately with flushing, not mixed into the feed.",
+    "2": "Walking about with a feed running risks the tube being pulled and aspiration.",
+    "3": "Lying flat during a feed increases the risk of aspiration."
    },
    "key_point": "Tube feeding: upright, check position, flush, record.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    4,
+    5
    ],
    "id": "gulf-1292"
   },
@@ -349,25 +349,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client has had a pacemaker inserted. Which discharge advice applies? Select all that apply.",
    "options": [
-    "Carry the device identification card and show it at appointments",
-    "Avoid keeping a mobile phone or magnet close to the device",
-    "Attend the follow-up checks of the device",
     "Lift heavy weights with the affected arm from the first day",
-    "Skip the follow-up checks unless he feels unwell",
-    "Use a strong magnet on the chest to test the device"
+    "Use a strong magnet on the chest to test the device",
+    "Attend the follow-up checks of the device",
+    "Avoid keeping a mobile phone or magnet close to the device",
+    "Carry the device identification card and show it at appointments",
+    "Skip the follow-up checks unless he feels unwell"
    ],
    "explanation_correct": "The identification card, keeping phones and magnets away from the device and attending the checks are the advice that keeps a pacemaker working safely. Heavy lifting early and missing checks are not advised, and a magnet is never used by the client to test it.",
    "explanations_wrong": {
-    "3": "Heavy lifting with the affected arm early can displace the leads.",
-    "4": "The follow-up checks are scheduled regardless of how he feels.",
-    "5": "A magnet on the chest can change the device's settings and is not for client use."
+    "0": "Heavy lifting with the affected arm early can displace the leads.",
+    "1": "A magnet on the chest can change the device's settings and is not for client use.",
+    "5": "The follow-up checks are scheduled regardless of how he feels."
    },
    "key_point": "Pacemaker: carry the card, keep magnets away, attend checks.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "id": "gulf-1293"
   },
@@ -382,24 +382,24 @@
    "stem": "A mother asks how to bath her newborn at home. Which points apply? Select all that apply.",
    "options": [
     "Have everything ready first and never leave the baby alone in the water",
-    "Check the water temperature with the wrist or elbow and keep the room warm",
-    "Support the head and back throughout and wash the face with plain water",
     "Fill the bath deeply so the baby floats",
-    "Add a strong antiseptic to the water each time",
-    "Bath the baby straight after a feed"
+    "Check the water temperature with the wrist or elbow and keep the room warm",
+    "Bath the baby straight after a feed",
+    "Support the head and back throughout and wash the face with plain water",
+    "Add a strong antiseptic to the water each time"
    ],
    "explanation_correct": "Preparation, never leaving the baby, a checked warm temperature with head support and plain water on the face are the safe practice. A deep bath, antiseptics and bathing straight after a feed all add risk.",
    "explanations_wrong": {
-    "3": "A deep bath makes it harder to hold the baby safely.",
-    "4": "Strong antiseptics irritate a newborn's skin.",
-    "5": "Bathing straight after a feed increases possetting."
+    "1": "A deep bath makes it harder to hold the baby safely.",
+    "3": "Bathing straight after a feed increases possetting.",
+    "5": "Strong antiseptics irritate a newborn's skin."
    },
    "key_point": "Newborn bath: ready first, warm room, never leave, support the head.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1294"
   },
@@ -413,25 +413,25 @@
    "scoring_method": "plus_minus",
    "stem": "A woman two weeks after a normal birth asks about exercise. Which advice applies? Select all that apply.",
    "options": [
-    "Start with gentle walking and build up as she feels able",
-    "Do pelvic floor exercises regularly through the day",
-    "Stop and seek advice if she has pain, heavy bleeding or leakage that worsens",
-    "Start running long distances in the first week",
+    "Avoid all movement until the six week check",
     "Do heavy abdominal work to flatten the tummy quickly",
-    "Avoid all movement until the six week check"
+    "Start running long distances in the first week",
+    "Start with gentle walking and build up as she feels able",
+    "Stop and seek advice if she has pain, heavy bleeding or leakage that worsens",
+    "Do pelvic floor exercises regularly through the day"
    ],
    "explanation_correct": "Gentle walking, pelvic floor work and stopping if symptoms worsen are the advice that supports recovery. Intense exercise early and complete rest are both unhelpful.",
    "explanations_wrong": {
-    "3": "Running long distances in the first week is too much too soon.",
-    "4": "Heavy abdominal work early can worsen the recovery of the abdominal wall.",
-    "5": "Gentle movement is encouraged rather than avoided."
+    "0": "Gentle movement is encouraged rather than avoided.",
+    "1": "Heavy abdominal work early can worsen the recovery of the abdominal wall.",
+    "2": "Running long distances in the first week is too much too soon."
    },
    "key_point": "After birth: gentle walking, pelvic floor work, stop if symptoms worsen.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
-    2
+    3,
+    4,
+    5
    ],
    "id": "gulf-1295"
   },
@@ -447,15 +447,15 @@
    "options": [
     "Confirming the client's identity and the tests requested",
     "Checking whether fasting is needed and whether any medicine should be withheld as advised",
+    "Using the same needle for two tubes after a failed attempt",
     "Explaining the procedure and choosing a suitable vein",
     "Labelling the tube before the sample is taken away from the bedside",
-    "Using the same needle for two tubes after a failed attempt",
     "Sending the sample without a request form"
    ],
    "explanation_correct": "Identity, the tests requested, any fasting or medicine instructions and an explanation with a suitable vein are the preparation that makes the result reliable. Labelling away from the bedside and reusing a needle are unsafe.",
    "explanations_wrong": {
-    "3": "Labelling away from the bedside is how a wrong-patient sample happens.",
-    "4": "A needle is used once only, and a second tube needs a new one.",
+    "2": "A needle is used once only, and a second tube needs a new one.",
+    "4": "Labelling away from the bedside is how a wrong-patient sample happens.",
     "5": "A request form is needed for the laboratory to process the sample."
    },
    "key_point": "Blood test: identity, fasting, explanation, label at the bedside.",
@@ -463,7 +463,7 @@
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "gulf-1296"
   },
@@ -477,25 +477,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which details belong in the documentation of a wound? Select all that apply.",
    "options": [
-    "The site, size and appearance of the wound edges",
-    "The type and amount of any discharge and its odour",
     "Whether the surrounding skin is red, warm or broken",
+    "The site, size and appearance of the wound edges",
+    "The client's opinion of the food",
+    "The type and amount of any discharge and its odour",
     "The nurse's view that the wound looks like it will heal well",
-    "The name of the nurse's favourite dressing",
-    "The client's opinion of the food"
+    "The name of the nurse's favourite dressing"
    ],
    "explanation_correct": "Site, size, edges, discharge and the surrounding skin are the objective findings that show whether a wound is healing. Opinions and unrelated details do not belong.",
    "explanations_wrong": {
-    "3": "The client's view of the food is unrelated to the wound.",
-    "4": "A dressing preference is not a wound assessment.",
-    "5": "A prediction about healing is an opinion, not an observation."
+    "2": "A prediction about healing is an opinion, not an observation.",
+    "4": "The client's view of the food is unrelated to the wound.",
+    "5": "A dressing preference is not a wound assessment."
    },
    "key_point": "Wound record: site, size, edges, discharge, surrounding skin.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "gulf-1297"
   },

@@ -96,23 +96,23 @@
    "item_type": "case_study",
    "stem": "A 58-year-old man with a gastrointestinal bleed takes warfarin and ibuprofen and has an INR of 3.4. Which explanation best accounts for the severity of his bleeding?",
    "options": [
+    "Ibuprofen protects the stomach from bleeding",
     "Warfarin plus an anti-inflammatory drug impairs clotting and damages the stomach lining",
-    "The warfarin dose is too low to protect him",
     "His platelet count is dangerously low",
-    "Ibuprofen protects the stomach from bleeding"
+    "The warfarin dose is too low to protect him"
    ],
    "explanation_correct": "Warfarin reduces clotting factor activity while ibuprofen both inhibits platelets and irritates the gastric mucosa, so the combination produces heavier bleeding.",
    "explanations_wrong": {
-    "1": "A low dose would not explain an INR of 3.4 or this bleeding.",
+    "0": "Ibuprofen increases rather than protects against gastrointestinal bleeding.",
     "2": "A platelet count of 180,000 is within the normal range and is not dangerously low.",
-    "3": "Ibuprofen increases rather than protects against gastrointestinal bleeding."
+    "3": "A low dose would not explain an INR of 3.4 or this bleeding."
    },
    "key_point": "Warfarin plus NSAID is a high bleeding-risk combination.",
    "case_id": "nclex-case-005",
    "cj_step": "analyze cues",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0202"
   },
@@ -124,23 +124,23 @@
    "item_type": "case_study",
    "stem": "A 58-year-old man has a gastrointestinal bleed with a blood pressure of 92/58 mmHg and a heart rate of 124/min. Which problem should the nurse address first?",
    "options": [
-    "Acute pain",
-    "Risk for injury from falling",
     "Deficient fluid volume with inadequate perfusion",
-    "Anxiety about the hospital admission"
+    "Risk for injury from falling",
+    "Anxiety about the hospital admission",
+    "Acute pain"
    ],
    "explanation_correct": "Circulatory volume loss is the immediate threat to life, so restoring perfusion comes before pain, fall risk and anxiety.",
    "explanations_wrong": {
-    "0": "Acute pain matters but is not the immediate threat in a bleeding patient at 92/58 mmHg.",
     "1": "Fall risk follows circulatory stabilisation in a patient with a pressure of 92/58 mmHg.",
-    "3": "Anxiety is addressed once the patient is haemodynamically stable; it is not the priority during active bleeding."
+    "2": "Anxiety is addressed once the patient is haemodynamically stable; it is not the priority during active bleeding.",
+    "3": "Acute pain matters but is not the immediate threat in a bleeding patient at 92/58 mmHg."
    },
    "key_point": "Bleeding: circulation first.",
    "case_id": "nclex-case-005",
    "cj_step": "prioritize hypotheses",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0203"
   },
@@ -152,23 +152,23 @@
    "item_type": "case_study",
    "stem": "A 58-year-old man with an active gastrointestinal bleed and an INR of 3.4 has these orders. Which one should the nurse question?",
    "options": [
-    "Intravenous proton pump inhibitor",
     "Ibuprofen 400 mg by mouth for knee pain",
+    "Intravenous proton pump inhibitor",
     "Transfuse 2 units of packed red cells",
     "Vitamin K 5 mg intravenously"
    ],
    "explanation_correct": "An anti-inflammatory drug in active gastrointestinal bleeding further inhibits platelets and irritates the mucosa, so it is inappropriate and the order is clarified.",
    "explanations_wrong": {
-    "0": "A proton pump inhibitor reduces acid and stabilises clot, and is standard therapy.",
+    "1": "A proton pump inhibitor reduces acid and stabilises clot, and is standard therapy.",
     "2": "Transfusion is indicated with a haemoglobin of 6.8 g/dL and active bleeding.",
     "3": "Vitamin K reverses warfarin and is appropriate for the active bleed with a raised INR."
    },
    "key_point": "No NSAIDs during a GI bleed.",
    "case_id": "nclex-case-005",
    "cj_step": "generate solutions",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0204"
   },
@@ -180,23 +180,23 @@
    "item_type": "case_study",
    "stem": "A 58-year-old man is actively bleeding with a blood pressure of 92/58 mmHg and a heart rate of 124/min. Which action should the nurse take first?",
    "options": [
-    "Sit him up and encourage oral fluids",
-    "Give the oral potassium supplement",
+    "Obtain a stool specimen for occult blood",
     "Establish two large-bore intravenous lines and begin the prescribed fluid and blood",
-    "Obtain a stool specimen for occult blood"
+    "Give the oral potassium supplement",
+    "Sit him up and encourage oral fluids"
    ],
    "explanation_correct": "Large-bore access with fluid and blood replacement restores circulating volume, which is the immediate priority in haemorrhagic shock.",
    "explanations_wrong": {
-    "0": "Sitting him up and encouraging oral fluids cannot restore the volume lost in active bleeding.",
-    "1": "Oral potassium is irrelevant and unsafe in an actively bleeding, hypotensive patient.",
-    "3": "A stool test confirms what is already known and delays treatment."
+    "0": "A stool test confirms what is already known and delays treatment.",
+    "2": "Oral potassium is irrelevant and unsafe in an actively bleeding, hypotensive patient.",
+    "3": "Sitting him up and encouraging oral fluids cannot restore the volume lost in active bleeding."
    },
    "key_point": "Active bleed: two big lines, fluids, blood.",
    "case_id": "nclex-case-005",
    "cj_step": "take action",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0205"
   },
@@ -208,23 +208,23 @@
    "item_type": "case_study",
    "stem": "Two hours after resuscitation begins, which finding best shows the patient is responding?",
    "options": [
-    "Continued capillary refill of four seconds",
-    "A rising lactate",
+    "Urine output of 60 mL over two hours with a heart rate falling to 98/min",
     "Haemoglobin unchanged at 6.8 g/dL",
-    "Urine output of 60 mL over two hours with a heart rate falling to 98/min"
+    "A rising lactate",
+    "Continued capillary refill of four seconds"
    ],
    "explanation_correct": "Improving urine output and a falling heart rate show that perfusion is being restored, which is the goal of resuscitation.",
    "explanations_wrong": {
-    "0": "Persistent delayed capillary refill means perfusion is still poor.",
-    "1": "A rising lactate indicates worsening hypoperfusion, so it does not show improvement.",
-    "2": "Haemoglobin lags behind the clinical response and may stay low while bleeding is controlled."
+    "1": "Haemoglobin lags behind the clinical response and may stay low while bleeding is controlled.",
+    "2": "A rising lactate indicates worsening hypoperfusion, so it does not show improvement.",
+    "3": "Persistent delayed capillary refill means perfusion is still poor."
    },
    "key_point": "Resuscitation works when urine comes back and the pulse slows.",
    "case_id": "nclex-case-005",
    "cj_step": "evaluate outcomes",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0206"
   },
@@ -376,15 +376,15 @@
    "stem": "A patient who is breathless and has a low oxygen saturation should be positioned ___.",
    "options": [
     "flat on the back",
-    "in the prone position",
     "in Trendelenburg",
+    "in the prone position",
     "sitting upright"
    ],
    "explanation_correct": "An upright position lowers the diaphragm, improves lung expansion and reduces the work of breathing in a breathless patient.",
    "explanations_wrong": {
     "0": "Lying flat on the back worsens breathlessness because it reduces lung expansion and venous return.",
-    "1": "Prone positioning is used in specific critical care situations, not as the first step here.",
-    "2": "Trendelenburg position worsens breathing by pushing abdominal contents up against the diaphragm."
+    "1": "Trendelenburg position worsens breathing by pushing abdominal contents up against the diaphragm.",
+    "2": "Prone positioning is used in specific critical care situations, not as the first step here."
    },
    "key_point": "Breathless: sit them up.",
    "correct_index": 3,
@@ -401,16 +401,16 @@
    "item_type": "mcq",
    "stem": "A patient is admitted with diarrhoea and is suspected of having a resistant bowel organism. Which action is correct?",
    "options": [
+    "Use droplet precautions only",
     "Place the patient in the day room to reduce isolation",
-    "Wait for the culture before any precautions",
     "Start contact precautions and obtain the prescribed stool specimen",
-    "Use droplet precautions only"
+    "Wait for the culture before any precautions"
    ],
    "explanation_correct": "Precautions begin on suspicion for a potentially transmissible bowel organism, with the specimen confirming the diagnosis.",
    "explanations_wrong": {
-    "0": "Placing the patient in the day room would spread a resistant bowel organism to other patients.",
-    "1": "Waiting for the culture before starting precautions exposes other patients to C. difficile.",
-    "3": "Droplet precautions do not address the faecal-oral spread of C. difficile."
+    "0": "Droplet precautions do not address the faecal-oral spread of C. difficile.",
+    "1": "Placing the patient in the day room would spread a resistant bowel organism to other patients.",
+    "3": "Waiting for the culture before starting precautions exposes other patients to C. difficile."
    },
    "key_point": "Start precautions on suspicion.",
    "correct_index": 2,
@@ -427,16 +427,16 @@
    "item_type": "mcq",
    "stem": "Which task is appropriate to delegate to unlicensed assistive personnel?",
    "options": [
-    "Teaching a patient to use a glucose meter",
+    "Deciding whether to give a dose of insulin",
     "Recording a blood glucose result that the nurse has already checked once",
-    "Interpreting whether a blood glucose is dangerous",
-    "Deciding whether to give a dose of insulin"
+    "Teaching a patient to use a glucose meter",
+    "Interpreting whether a blood glucose is dangerous"
    ],
    "explanation_correct": "Assistive personnel can record a measured value, but interpretation, decisions about insulin and teaching belong to the licensed nurse.",
    "explanations_wrong": {
-    "0": "Teaching a patient to use a glucose meter requires a registered nurse and cannot be delegated.",
-    "2": "Interpreting whether a blood glucose is normal requires clinical judgement and cannot be delegated.",
-    "3": "Deciding whether to give a dose of insulin requires a licensed nurse."
+    "0": "Deciding whether to give a dose of insulin requires a licensed nurse.",
+    "2": "Teaching a patient to use a glucose meter requires a registered nurse and cannot be delegated.",
+    "3": "Interpreting whether a blood glucose is normal requires clinical judgement and cannot be delegated."
    },
    "key_point": "Measurements can be delegated; interpretation cannot.",
    "correct_index": 1,
@@ -454,20 +454,20 @@
    "stem": "A nurse receives handover on four patients. Which patient does the nurse assess before the others?",
    "options": [
     "A patient requesting a shower",
+    "A patient with a dressing change due in an hour",
     "A patient who has just returned from theatre with a blood pressure of 88/52 mmHg",
-    "A patient asking for a letter for work",
-    "A patient with a dressing change due in an hour"
+    "A patient asking for a letter for work"
    ],
    "explanation_correct": "A patient just back from theatre with hypotension needs immediate assessment for bleeding and hypovolaemia.",
    "explanations_wrong": {
     "0": "A request for a shower can wait until the patient with the deteriorating observation has been assessed.",
-    "2": "A letter for work is administrative and does not take priority over a clinical assessment.",
-    "3": "A dressing change due later is not urgent compared with the patient who needs assessment."
+    "1": "A dressing change due later is not urgent compared with the patient who needs assessment.",
+    "3": "A letter for work is administrative and does not take priority over a clinical assessment."
    },
    "key_point": "Fresh post-op hypotension is the priority.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0213"
   },
@@ -479,21 +479,21 @@
    "item_type": "mcq",
    "stem": "A patient with capacity wants to leave hospital against medical advice. What should the nurse do?",
    "options": [
-    "Tell him he cannot leave until the doctor discharges him",
     "Lock the unit doors to keep him safe",
-    "Explore his reasons, ensure he understands the risks and document the discussion",
-    "Ask security to restrain him"
+    "Tell him he cannot leave until the doctor discharges him",
+    "Ask security to restrain him",
+    "Explore his reasons, ensure he understands the risks and document the discussion"
    ],
    "explanation_correct": "A patient with capacity can leave, and the nurse's role is to ensure informed understanding, address concerns and document the discussion.",
    "explanations_wrong": {
-    "0": "A patient with capacity does not need permission to leave hospital.",
-    "1": "Locking the unit doors to keep a patient with capacity in is unlawful.",
-    "3": "Asking security to restrain a patient with capacity is not permissible in this situation."
+    "0": "Locking the unit doors to keep a patient with capacity in is unlawful.",
+    "1": "A patient with capacity does not need permission to leave hospital.",
+    "2": "Asking security to restrain a patient with capacity is not permissible in this situation."
    },
    "key_point": "Capacity means he may leave: explore, inform, document.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0214"
   },
@@ -505,21 +505,21 @@
    "item_type": "mcq",
    "stem": "Which entry meets the standard for objective nursing documentation?",
    "options": [
+    "The patient seemed better after the injection",
     "At 10:15 the patient reported pain 6/10 in the right calf; analgesia given at 10:20 as prescribed",
     "The patient was miserable and complaining all morning",
-    "The patient seemed better after the injection",
     "The patient probably has a clot in his leg"
    ],
    "explanation_correct": "Objective documentation records the time, the patient's own report, the measure and the action taken.",
    "explanations_wrong": {
-    "1": "Describing the patient as miserable and complaining is a judgement, not objective documentation.",
-    "2": "The word seemed is vague and gives no measurable description of the patient's condition.",
+    "0": "The word seemed is vague and gives no measurable description of the patient's condition.",
+    "2": "Describing the patient as miserable and complaining is a judgement, not objective documentation.",
     "3": "Writing that he probably has a clot states a diagnosis the nurse cannot make."
    },
    "key_point": "Time, report, measure, action, no judgement.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0215"
   },
@@ -531,21 +531,21 @@
    "item_type": "mcq",
    "stem": "A patient receiving intravenous fluids develops breathlessness, a raised jugular venous pressure and crackles. What should the nurse do first?",
    "options": [
-    "Give the next scheduled fluid bolus",
     "Lay the patient flat and continue",
     "Increase the rate to improve perfusion",
-    "Slow or stop the infusion and report immediately"
+    "Slow or stop the infusion and report immediately",
+    "Give the next scheduled fluid bolus"
    ],
    "explanation_correct": "These are signs of fluid overload, so the infusion is slowed or stopped, the patient is sat up and the provider is informed.",
    "explanations_wrong": {
-    "0": "Another bolus would add more fluid to a patient who is already fluid overloaded.",
-    "1": "Laying the patient flat worsens breathlessness and increases venous return to the overloaded heart.",
-    "2": "Increasing the rate worsens the pulmonary oedema this patient is showing signs of."
+    "0": "Laying the patient flat worsens breathlessness and increases venous return to the overloaded heart.",
+    "1": "Increasing the rate worsens the pulmonary oedema this patient is showing signs of.",
+    "3": "Another bolus would add more fluid to a patient who is already fluid overloaded."
    },
    "key_point": "Fluid overload: stop the infusion, sit up, report.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0216"
   },
@@ -557,21 +557,21 @@
    "item_type": "mcq",
    "stem": "A patient with diabetes is scheduled for surgery and has been fasting since midnight. What should the nurse anticipate for his morning insulin?",
    "options": [
-    "The usual full dose regardless of fasting",
     "A reduced dose or a glucose-based sliding scale as prescribed",
-    "An extra dose to cover the fasting",
-    "No insulin at all, whatever the glucose"
+    "The usual full dose regardless of fasting",
+    "No insulin at all, whatever the glucose",
+    "An extra dose to cover the fasting"
    ],
    "explanation_correct": "Fasting patients need adjusted insulin, often a reduced basal dose with glucose monitoring, to avoid hypoglycaemia during surgery.",
    "explanations_wrong": {
-    "0": "The usual full dose with no food intake risks hypoglycaemia before surgery.",
-    "2": "An extra dose to cover the fasting period risks hypoglycaemia while the patient is not eating.",
-    "3": "Giving no insulin at all during fasting risks marked hyperglycaemia and ketosis."
+    "1": "The usual full dose with no food intake risks hypoglycaemia before surgery.",
+    "2": "Giving no insulin at all during fasting risks marked hyperglycaemia and ketosis.",
+    "3": "An extra dose to cover the fasting period risks hypoglycaemia while the patient is not eating."
    },
    "key_point": "Fasting surgery: adjust insulin and monitor glucose.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0217"
   },
@@ -583,15 +583,15 @@
    "item_type": "mcq",
    "stem": "A patient is prescribed an antibiotic that requires a peak and trough level. When should the trough be drawn?",
    "options": [
-    "At any convenient time",
     "Thirty minutes after the dose",
+    "At any convenient time",
     "Two hours after the dose",
     "Just before the next dose"
    ],
    "explanation_correct": "The trough is drawn just before the next dose, when the drug is at its lowest, and the peak is drawn after the infusion finishes.",
    "explanations_wrong": {
-    "0": "Timing matters for peak and trough levels, so any convenient time is wrong.",
-    "1": "Thirty minutes after the dose is closer to the peak for most antibiotics than the alternatives.",
+    "0": "Thirty minutes after the dose is closer to the peak for most antibiotics than the alternatives.",
+    "1": "Timing matters for peak and trough levels, so any convenient time is wrong.",
     "2": "Two hours after the dose is past the peak for most drugs, so it is not the peak level."
    },
    "key_point": "Trough before the dose, peak after it.",
@@ -609,21 +609,21 @@
    "item_type": "mcq",
    "stem": "A patient with severe pain is prescribed an opioid but is also receiving a sedative. What should the nurse monitor most closely?",
    "options": [
+    "Blood glucose",
     "Sedation level and respiratory rate",
     "Pupil size only",
-    "Urine colour",
-    "Blood glucose"
+    "Urine colour"
    ],
    "explanation_correct": "An opioid combined with a sedative increases the risk of over-sedation and respiratory depression, so both are monitored after each dose.",
    "explanations_wrong": {
-    "1": "Pupil size alone does not detect the respiratory depression this combination can cause.",
-    "2": "Urine colour is unrelated to the respiratory depression risk of an opioid combined with a sedative.",
-    "3": "Blood glucose is not the main risk when an opioid is combined with a sedative."
+    "0": "Blood glucose is not the main risk when an opioid is combined with a sedative.",
+    "2": "Pupil size alone does not detect the respiratory depression this combination can cause.",
+    "3": "Urine colour is unrelated to the respiratory depression risk of an opioid combined with a sedative."
    },
    "key_point": "Opioid plus sedative: watch sedation and breathing.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0219"
   },
@@ -661,21 +661,21 @@
    "item_type": "mcq",
    "stem": "A patient's wife died three months ago and he says he still cannot sleep and has no interest in anything. What should the nurse do?",
    "options": [
-    "Screen for depression and offer support and referral",
-    "Reassure him that time will fix everything",
+    "Tell him three months is too long to grieve",
     "Advise him to stop talking about his wife",
-    "Tell him three months is too long to grieve"
+    "Reassure him that time will fix everything",
+    "Screen for depression and offer support and referral"
    ],
    "explanation_correct": "Persistent sleep disturbance and loss of interest months after a bereavement can indicate depression, which is treatable and should be screened for.",
    "explanations_wrong": {
-    "1": "Reassuring him that time will fix it does not address the symptoms he is describing.",
-    "2": "Advising him to stop talking about his wife suppresses his grief.",
-    "3": "Grief has no fixed timeline, so this judgement is unhelpful."
+    "0": "Grief has no fixed timeline, so this judgement is unhelpful.",
+    "1": "Advising him to stop talking about his wife suppresses his grief.",
+    "2": "Reassuring him that time will fix it does not address the symptoms he is describing."
    },
    "key_point": "Grief plus persistent symptoms: screen for depression.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0221"
   },
@@ -688,20 +688,20 @@
    "stem": "A patient asks how to reduce his risk of type 2 diabetes. Which advice is best?",
    "options": [
     "Skip breakfast to reduce calorie intake",
+    "Avoid all carbohydrates permanently",
     "Lose excess weight, stay active and reduce sugary drinks",
-    "Replace meals with supplements",
-    "Avoid all carbohydrates permanently"
+    "Replace meals with supplements"
    ],
    "explanation_correct": "Weight loss, regular activity and reducing sugary drinks substantially reduce the risk of progression to type 2 diabetes.",
    "explanations_wrong": {
     "0": "Skipping breakfast does not reduce the long-term risk of type 2 diabetes.",
-    "2": "Replacing meals with supplements is not sustainable or recommended for diabetes prevention.",
-    "3": "Avoiding all carbohydrates permanently is not part of a balanced diet."
+    "1": "Avoiding all carbohydrates permanently is not part of a balanced diet.",
+    "3": "Replacing meals with supplements is not sustainable or recommended for diabetes prevention."
    },
    "key_point": "Prevent type 2 diabetes: weight, activity, fewer sugary drinks.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0222"
   },
@@ -713,21 +713,21 @@
    "item_type": "mcq",
    "stem": "A nurse is working with a nursing assistant who has been on the unit for a week. Which task is appropriate to delegate?",
    "options": [
-    "Teaching a patient about a new medication",
-    "Assisting a stable patient with a bed bath",
     "Deciding whether a patient can eat",
-    "Assessing a patient's surgical wound"
+    "Assessing a patient's surgical wound",
+    "Assisting a stable patient with a bed bath",
+    "Teaching a patient about a new medication"
    ],
    "explanation_correct": "Hygiene assistance for a stable patient is a routine task, while assessment, diet decisions and teaching require licensed judgement.",
    "explanations_wrong": {
-    "0": "Teaching a patient about a new medicine requires a registered nurse and cannot be delegated.",
-    "2": "Deciding whether a patient can eat follows a swallowing and clinical assessment by the nurse.",
-    "3": "Assessing a surgical wound requires a licensed nurse, not the new assistant."
+    "0": "Deciding whether a patient can eat follows a swallowing and clinical assessment by the nurse.",
+    "1": "Assessing a surgical wound requires a licensed nurse, not the new assistant.",
+    "3": "Teaching a patient about a new medicine requires a registered nurse and cannot be delegated."
    },
    "key_point": "Routine hygiene can be delegated; assessment cannot.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0223"
   },
@@ -739,21 +739,21 @@
    "item_type": "mcq",
    "stem": "Two nurses disagree about a patient's plan of care. What should they do first?",
    "options": [
-    "Ask the manager to decide for them",
+    "Discuss the difference directly and focus on the patient's goals",
     "Each follow her own plan",
-    "Ask the patient to choose between them",
-    "Discuss the difference directly and focus on the patient's goals"
+    "Ask the manager to decide for them",
+    "Ask the patient to choose between them"
    ],
    "explanation_correct": "Direct, respectful discussion focused on the patient's goals resolves most professional disagreements quickly.",
    "explanations_wrong": {
-    "0": "Escalating first avoids a conversation that could settle it.",
     "1": "Each nurse following her own plan for the patient confuses care and risks harm.",
-    "2": "Asking the patient to choose between two clinical plans is inappropriate."
+    "2": "Escalating first avoids a conversation that could settle it.",
+    "3": "Asking the patient to choose between two clinical plans is inappropriate."
    },
    "key_point": "Disagree directly, focus on the patient.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0224"
   },
@@ -765,21 +765,21 @@
    "item_type": "mcq",
    "stem": "A patient asks the nurse not to tell his family about his diagnosis. What should the nurse do?",
    "options": [
-    "Ask the family to guess the diagnosis",
-    "Tell the family but ask them to pretend they do not know",
+    "Tell the family because they need to know",
     "Respect his wish and document it clearly",
-    "Tell the family because they need to know"
+    "Tell the family but ask them to pretend they do not know",
+    "Ask the family to guess the diagnosis"
    ],
    "explanation_correct": "Confidentiality belongs to the patient, and his clear instruction is respected and documented.",
    "explanations_wrong": {
-    "0": "Asking the family to guess the diagnosis is still a disclosure of the information the patient asked to keep private.",
-    "1": "Telling the family and asking them to keep it quiet is a covert disclosure and breaches his rights.",
-    "3": "Telling the family because they need to know breaches the confidentiality he asked for."
+    "0": "Telling the family because they need to know breaches the confidentiality he asked for.",
+    "2": "Telling the family and asking them to keep it quiet is a covert disclosure and breaches his rights.",
+    "3": "Asking the family to guess the diagnosis is still a disclosure of the information the patient asked to keep private."
    },
    "key_point": "The patient decides who is told.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0225"
   },
@@ -791,21 +791,21 @@
    "item_type": "mcq",
    "stem": "A patient is too drowsy to ask for pain relief and has a prescription for as-needed analgesia. What should the nurse do?",
    "options": [
-    "Withhold analgesia because he cannot request it",
-    "Wait until he asks for it",
     "Assess for pain using a behavioural tool and give analgesia if indicated",
-    "Give the maximum dose without assessment"
+    "Give the maximum dose without assessment",
+    "Wait until he asks for it",
+    "Withhold analgesia because he cannot request it"
    ],
    "explanation_correct": "A patient who cannot ask still feels pain, so behavioural assessment guides prescribed analgesia.",
    "explanations_wrong": {
-    "0": "Withholding analgesia because he cannot ask for it is neglectful.",
-    "1": "Waiting for a drowsy patient to ask for analgesia means the pain goes untreated.",
-    "3": "Giving the maximum dose without assessment is unsafe in a drowsy patient."
+    "1": "Giving the maximum dose without assessment is unsafe in a drowsy patient.",
+    "2": "Waiting for a drowsy patient to ask for analgesia means the pain goes untreated.",
+    "3": "Withholding analgesia because he cannot ask for it is neglectful."
    },
    "key_point": "Non-verbal patients still get assessed and treated for pain.",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-0226"
   },
@@ -817,21 +817,21 @@
    "item_type": "mcq",
    "stem": "Which information is essential in a handover to the next shift?",
    "options": [
+    "The patient's social history in full",
     "Current condition, recent changes, pending results and what to watch for",
-    "The nurse's opinion of the patient's family",
     "A list of tasks the nurse did not finish",
-    "The patient's social history in full"
+    "The nurse's opinion of the patient's family"
    ],
    "explanation_correct": "Handover must transfer the clinical picture, recent changes, pending results and specific concerns so the next nurse can act safely.",
    "explanations_wrong": {
-    "1": "The nurse's personal opinion of the patient is not clinical information for handover.",
+    "0": "The full social history is not essential information at every handover.",
     "2": "A list of tasks the nurse did not complete omits the clinical picture.",
-    "3": "The full social history is not essential information at every handover."
+    "3": "The nurse's personal opinion of the patient is not clinical information for handover."
    },
    "key_point": "Hand over condition, changes, pending results, what to watch.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0227"
   },
@@ -844,20 +844,20 @@
    "stem": "Which action is part of standard precautions for every patient?",
    "options": [
     "Using gown and gloves for every conversation",
-    "Placing every patient in a single room",
     "Performing hand hygiene before and after contact",
+    "Placing every patient in a single room",
     "Wearing an N95 respirator for all care"
    ],
    "explanation_correct": "Standard precautions apply to all patients and centre on hand hygiene, gloves when contact with body fluids is likely, and safe handling of sharps.",
    "explanations_wrong": {
     "0": "A gown and gloves are not needed for every conversation with a patient.",
-    "1": "Single rooms are for transmission-based precautions, not standard precautions for every patient.",
+    "2": "Single rooms are for transmission-based precautions, not standard precautions for every patient.",
     "3": "An N95 respirator belongs to airborne precautions, not to standard precautions for every patient."
    },
    "key_point": "Standard precautions: clean hands, gloves for fluids, sharps safety.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0228"
   },
@@ -870,20 +870,20 @@
    "stem": "A patient has a suspected pertussis infection with a severe cough. Which precautions are required?",
    "options": [
     "Contact precautions only",
-    "No precautions beyond standard",
     "Droplet precautions with a surgical mask and a single room",
+    "No precautions beyond standard",
     "Airborne precautions with an N95 for all staff"
    ],
    "explanation_correct": "Pertussis spreads by respiratory droplets, so a surgical mask within close range and a single room are used until the patient has been treated for the recommended period.",
    "explanations_wrong": {
     "0": "Contact precautions do not address the droplet spread of pertussis.",
-    "1": "Standard precautions alone are insufficient for suspected pertussis.",
+    "2": "Standard precautions alone are insufficient for suspected pertussis.",
     "3": "Airborne precautions with an N95 are not required for pertussis, which spreads by droplets."
    },
    "key_point": "Pertussis: droplet precautions.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0229"
   },
@@ -895,21 +895,21 @@
    "item_type": "mcq",
    "stem": "A nurse notices that a sterile pack has a small tear in its packaging. What should she do?",
    "options": [
+    "Use the items but not those near the tear",
     "Tape over the tear and use the pack",
     "Discard the pack and use a new one",
-    "Use the items but not those near the tear",
     "Use it because the tear is small"
    ],
    "explanation_correct": "A torn sterile pack is considered contaminated because the barrier has failed, regardless of the size of the tear.",
    "explanations_wrong": {
-    "0": "Taping over a tear does not restore the sterility of the pack, so it cannot be used.",
-    "2": "Contamination is not limited to the area near the tear, so the whole pack is unsterile.",
+    "0": "Contamination is not limited to the area near the tear, so the whole pack is unsterile.",
+    "1": "Taping over a tear does not restore the sterility of the pack, so it cannot be used.",
     "3": "The barrier is broken, so the contents are no longer sterile and cannot be used."
    },
    "key_point": "Damaged sterile packaging is discarded.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-0230"
   },
@@ -921,21 +921,21 @@
    "item_type": "mcq",
    "stem": "A nurse finds a used needle left on a patient's bed. What should she do?",
    "options": [
-    "Recap it with two hands and carry it",
     "Carry it in her hand to the bin",
     "Leave it for the housekeeping staff",
-    "Pick it up with a sharps container held close and dispose of it safely"
+    "Pick it up with a sharps container held close and dispose of it safely",
+    "Recap it with two hands and carry it"
    ],
    "explanation_correct": "A needle is disposed of immediately into a sharps container taken to the point of use, protecting everyone from injury.",
    "explanations_wrong": {
-    "0": "Recapping with two hands causes needlestick injuries and must not be done.",
-    "1": "Carrying an exposed needle to the bin risks a needlestick injury.",
-    "2": "Housekeeping staff must not handle sharps; the nurse disposes of it herself."
+    "0": "Carrying an exposed needle to the bin risks a needlestick injury.",
+    "1": "Housekeeping staff must not handle sharps; the nurse disposes of it herself.",
+    "3": "Recapping with two hands causes needlestick injuries and must not be done."
    },
    "key_point": "Take the sharps bin to the needle, never the needle to the bin.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0231"
   },
@@ -947,15 +947,15 @@
    "item_type": "mcq",
    "stem": "A patient's room is being cleaned after discharge. Which action is most important?",
    "options": [
-    "Change the bed linen only",
     "Open the window and leave the room for an hour",
+    "Change the bed linen only",
     "Clean high-touch surfaces and any equipment used for the patient",
     "Clean only visible dirt"
    ],
    "explanation_correct": "High-touch surfaces and shared equipment carry organisms, so terminal cleaning targets them, along with linen and waste.",
    "explanations_wrong": {
-    "0": "Changing the bed linen only leaves the contaminated surfaces in the room.",
-    "1": "Opening a window and leaving the room does not clean the surfaces that transmit organisms.",
+    "0": "Opening a window and leaving the room does not clean the surfaces that transmit organisms.",
+    "1": "Changing the bed linen only leaves the contaminated surfaces in the room.",
     "3": "Cleaning only visible dirt leaves invisible contamination that still transmits infection."
    },
    "key_point": "Terminal clean: high-touch surfaces and equipment.",
@@ -975,19 +975,19 @@
    "options": [
     "Give a prescribed laxative and reassess",
     "Wait for a higher temperature before acting",
-    "Report the change because older adults may not mount a fever",
-    "Reassure that a normal temperature rules out infection"
+    "Reassure that a normal temperature rules out infection",
+    "Report the change because older adults may not mount a fever"
    ],
    "explanation_correct": "Older adults often show confusion or tachypnoea rather than fever when infected, so these signs are reported and assessed.",
    "explanations_wrong": {
     "0": "A laxative does not address the possible pneumonia behind his temperature and confusion.",
     "1": "Waiting for a higher temperature in an older patient delays treatment, because fever is often blunted.",
-    "3": "A normal temperature does not exclude infection in older adults."
+    "2": "A normal temperature does not exclude infection in older adults."
    },
    "key_point": "Older adults: confusion and tachypnoea can replace fever.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0233"
   },
@@ -999,21 +999,21 @@
    "item_type": "mcq",
    "stem": "A patient has a seizure lasting more than five minutes. What should the nurse do?",
    "options": [
-    "Give oral medication",
-    "Wait for the seizure to stop on its own",
+    "Hold the patient's limbs still",
     "Call for help, protect the airway and give the prescribed benzodiazepine",
-    "Hold the patient's limbs still"
+    "Wait for the seizure to stop on its own",
+    "Give oral medication"
    ],
    "explanation_correct": "A seizure beyond five minutes is status epilepticus and needs airway support and a benzodiazepine to stop it.",
    "explanations_wrong": {
-    "0": "Oral medication cannot be given safely to a patient who is still seizing.",
-    "1": "Waiting for the seizure to stop on its own allows it to become harder to stop.",
-    "3": "Holding the patient's limbs during a seizure causes injury such as fractures."
+    "0": "Holding the patient's limbs during a seizure causes injury such as fractures.",
+    "2": "Waiting for the seizure to stop on its own allows it to become harder to stop.",
+    "3": "Oral medication cannot be given safely to a patient who is still seizing."
    },
    "key_point": "Over five minutes: status epilepticus, treat now.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0234"
   },
@@ -1025,21 +1025,21 @@
    "item_type": "mcq",
    "stem": "A patient with hyperthyroidism has a heart rate of 140/min and is agitated with a temperature of 38.9 C. What should the nurse do first?",
    "options": [
-    "Give a sedative and dim the lights",
     "Apply warm blankets",
-    "Report immediately and prepare for cooling and prescribed beta blockade",
-    "Reassess in two hours"
+    "Reassess in two hours",
+    "Give a sedative and dim the lights",
+    "Report immediately and prepare for cooling and prescribed beta blockade"
    ],
    "explanation_correct": "Fever, severe tachycardia and agitation in hyperthyroidism suggest thyroid storm, which needs urgent treatment.",
    "explanations_wrong": {
-    "0": "Sedation alone does not treat a thyroid storm and masks the deterioration.",
-    "1": "Warm blankets raise the temperature further in a patient who is already hyperthermic.",
-    "3": "Reassessing in two hours delays treatment and risks dysrhythmia and heart failure."
+    "0": "Warm blankets raise the temperature further in a patient who is already hyperthermic.",
+    "1": "Reassessing in two hours delays treatment and risks dysrhythmia and heart failure.",
+    "2": "Sedation alone does not treat a thyroid storm and masks the deterioration."
    },
    "key_point": "Thyroid storm: cool, beta block, escalate.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0235"
   },
@@ -1077,21 +1077,21 @@
    "item_type": "mcq",
    "stem": "A patient has warm flushed skin, a bounding pulse and a blood pressure of 86/40 mmHg with a wide pulse pressure. Which type of shock should the nurse suspect?",
    "options": [
-    "Obstructive shock",
-    "Cardiogenic shock",
     "Hypovolaemic shock",
-    "Distributive shock such as sepsis"
+    "Obstructive shock",
+    "Distributive shock such as sepsis",
+    "Cardiogenic shock"
    ],
    "explanation_correct": "Warm flushed skin with a bounding pulse and wide pulse pressure points to vasodilation, as in distributive shock, rather than the cold clammy skin of hypovolaemia.",
    "explanations_wrong": {
-    "0": "Obstructive shock produces signs of impaired filling, not warm vasodilated skin.",
-    "1": "Cardiogenic shock usually causes cool skin, raised venous pressure and pulmonary oedema.",
-    "2": "Hypovolaemic shock usually causes cool clammy skin and a narrow pulse pressure."
+    "0": "Hypovolaemic shock usually causes cool clammy skin and a narrow pulse pressure.",
+    "1": "Obstructive shock produces signs of impaired filling, not warm vasodilated skin.",
+    "3": "Cardiogenic shock usually causes cool skin, raised venous pressure and pulmonary oedema."
    },
    "key_point": "Warm and vasodilated means distributive shock.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0237"
   },
@@ -1103,21 +1103,21 @@
    "item_type": "mcq",
    "stem": "A patient is going home on a direct oral anticoagulant. Which instruction is most important?",
    "options": [
-    "Take it only when you feel unwell",
     "Take it at the same time each day and report any unusual bleeding",
     "Stop it before dental work without asking",
-    "Double the dose if you miss one"
+    "Double the dose if you miss one",
+    "Take it only when you feel unwell"
    ],
    "explanation_correct": "Consistent daily dosing maintains protection, and unusual bleeding or bruising is reported promptly.",
    "explanations_wrong": {
-    "0": "A direct oral anticoagulant is taken daily regardless of how he feels.",
-    "2": "Stopping it before dental work without a plan from the prescriber risks clotting.",
-    "3": "Doubling the dose after a missed one increases the bleeding risk."
+    "1": "Stopping it before dental work without a plan from the prescriber risks clotting.",
+    "2": "Doubling the dose after a missed one increases the bleeding risk.",
+    "3": "A direct oral anticoagulant is taken daily regardless of how he feels."
    },
    "key_point": "Anticoagulant: same time daily, report bleeding.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-0238"
   },
@@ -1129,21 +1129,21 @@
    "item_type": "mcq",
    "stem": "A patient's glucose is 42 mg/dL and he is awake and able to swallow. Which action is correct?",
    "options": [
-    "Wait 30 minutes and recheck",
-    "Give his usual insulin dose",
+    "Give 15 to 20 g of fast-acting carbohydrate and recheck in 15 minutes",
     "Give a dose of oral hypoglycaemic medication",
-    "Give 15 to 20 g of fast-acting carbohydrate and recheck in 15 minutes"
+    "Give his usual insulin dose",
+    "Wait 30 minutes and recheck"
    ],
    "explanation_correct": "Awake and able to swallow means oral carbohydrate is safe, followed by a recheck and a longer-acting snack.",
    "explanations_wrong": {
-    "0": "Waiting thirty minutes with a glucose of 42 mg/dL risks neuroglycopenia and seizure.",
-    "1": "Giving his usual insulin dose would lower the glucose of 42 mg/dL further.",
-    "2": "Oral hypoglycaemics are not used to treat acute hypoglycaemia."
+    "1": "Oral hypoglycaemics are not used to treat acute hypoglycaemia.",
+    "2": "Giving his usual insulin dose would lower the glucose of 42 mg/dL further.",
+    "3": "Waiting thirty minutes with a glucose of 42 mg/dL risks neuroglycopenia and seizure."
    },
    "key_point": "Hypoglycaemia with a safe swallow: 15 to 20 g carbohydrate, recheck.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0239"
   },
@@ -1155,21 +1155,21 @@
    "item_type": "mcq",
    "stem": "A patient develops a rash and wheeze shortly after the first dose of an intravenous antibiotic. What should the nurse do first?",
    "options": [
-    "Slow the infusion and continue",
     "Document the reaction and continue",
     "Stop the infusion and assess the airway",
-    "Give an oral antihistamine and continue"
+    "Give an oral antihistamine and continue",
+    "Slow the infusion and continue"
    ],
    "explanation_correct": "Rash with wheeze suggests an allergic reaction progressing to anaphylaxis, so the drug is stopped and the airway assessed immediately.",
    "explanations_wrong": {
-    "0": "Slowing the infusion and continuing still exposes the patient to the drug causing the reaction.",
-    "1": "Documenting the reaction and continuing the antibiotic after a rash and wheeze is dangerous.",
-    "3": "An oral antihistamine is too slow in a possible anaphylaxis."
+    "0": "Documenting the reaction and continuing the antibiotic after a rash and wheeze is dangerous.",
+    "2": "An oral antihistamine is too slow in a possible anaphylaxis.",
+    "3": "Slowing the infusion and continuing still exposes the patient to the drug causing the reaction."
    },
    "key_point": "Possible anaphylaxis: stop the drug, assess the airway.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0240"
   },
@@ -1182,15 +1182,15 @@
    "stem": "A patient on long-term steroids is admitted with an infection. Which action should the nurse anticipate?",
    "options": [
     "Halving the dose because of the infection",
-    "Stopping the steroid during the infection",
+    "Giving the steroid only when the blood pressure falls",
     "Stress dosing of corticosteroid as prescribed",
-    "Giving the steroid only when the blood pressure falls"
+    "Stopping the steroid during the infection"
    ],
    "explanation_correct": "Illness increases corticosteroid requirement, and patients on long-term steroids may need stress dosing to prevent adrenal crisis.",
    "explanations_wrong": {
     "0": "Halving the steroid dose because of the infection risks insufficiency during stress.",
-    "1": "Stopping long-term steroid abruptly during an infection can precipitate an adrenal crisis.",
-    "3": "Giving the steroid only when the blood pressure falls waits until the patient is already in crisis."
+    "1": "Giving the steroid only when the blood pressure falls waits until the patient is already in crisis.",
+    "3": "Stopping long-term steroid abruptly during an infection can precipitate an adrenal crisis."
    },
    "key_point": "Long-term steroids plus illness: expect stress dosing.",
    "correct_index": 2,
@@ -1207,15 +1207,15 @@
    "item_type": "mcq",
    "stem": "A patient says he feels worthless and has stopped seeing friends. Which action should the nurse take?",
    "options": [
-    "Tell him to socialise more",
     "Change the subject to something happier",
+    "Tell him to socialise more",
     "Reassure him that everyone feels like this",
     "Ask about mood and thoughts of self-harm and report"
    ],
    "explanation_correct": "Low mood with social withdrawal and worthlessness warrants direct screening for suicidal thinking and prompt reporting.",
    "explanations_wrong": {
-    "0": "Advising a patient to socialise more does not assess his risk or address the hopelessness he described.",
-    "1": "Changing the subject to something else closes the conversation about his hopelessness.",
+    "0": "Changing the subject to something else closes the conversation about his hopelessness.",
+    "1": "Advising a patient to socialise more does not assess his risk or address the hopelessness he described.",
     "2": "Reassuring him that everyone feels like that dismisses what he has described."
    },
    "key_point": "Low mood: ask about self-harm directly.",
@@ -1233,21 +1233,21 @@
    "item_type": "mcq",
    "stem": "A patient is hyperventilating during a panic attack. Which action is best?",
    "options": [
-    "Stay with her, speak calmly and coach slow breathing",
-    "Leave her alone to calm down",
     "Give oxygen at high flow",
-    "Tell her to stop overreacting"
+    "Tell her to stop overreacting",
+    "Stay with her, speak calmly and coach slow breathing",
+    "Leave her alone to calm down"
    ],
    "explanation_correct": "Calm presence and coached slow breathing reduce hyperventilation and restore carbon dioxide levels.",
    "explanations_wrong": {
-    "1": "Leaving a patient alone during a panic attack prolongs the hyperventilation and increases fear.",
-    "2": "High-flow oxygen does not treat the hyperventilation of a panic attack.",
-    "3": "Telling her to stop overreacting dismisses the panic attack and increases her distress."
+    "0": "High-flow oxygen does not treat the hyperventilation of a panic attack.",
+    "1": "Telling her to stop overreacting dismisses the panic attack and increases her distress.",
+    "3": "Leaving a patient alone during a panic attack prolongs the hyperventilation and increases fear."
    },
    "key_point": "Panic: stay, calm voice, slow breathing.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0243"
   },
@@ -1259,21 +1259,21 @@
    "item_type": "mcq",
    "stem": "A patient in withdrawal is agitated with a heart rate of 120/min and tremors. Which action is correct?",
    "options": [
-    "Leave him alone in a dark room",
+    "Give the prescribed withdrawal medication and monitor for seizures",
     "Restrain him until he settles",
-    "Give a stimulant to counteract the sedation",
-    "Give the prescribed withdrawal medication and monitor for seizures"
+    "Leave him alone in a dark room",
+    "Give a stimulant to counteract the sedation"
    ],
    "explanation_correct": "Withdrawal needs protocolised medication and monitoring for seizures and delirium, in a calm environment.",
    "explanations_wrong": {
-    "0": "Leaving him alone in a dark room risks unrecognised deterioration in withdrawal.",
     "1": "Restraining him until he settles increases the agitation and the risk of injury.",
-    "2": "Stimulants worsen withdrawal symptoms and increase the risk of seizure and arrhythmia."
+    "2": "Leaving him alone in a dark room risks unrecognised deterioration in withdrawal.",
+    "3": "Stimulants worsen withdrawal symptoms and increase the risk of seizure and arrhythmia."
    },
    "key_point": "Withdrawal: treat and monitor for seizures.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0244"
   },
@@ -1286,14 +1286,14 @@
    "stem": "A patient with dementia becomes agitated during personal care. What should the nurse do first?",
    "options": [
     "Stop, explain simply what is happening and try again calmly",
-    "Give a sedative before care",
     "Ask two staff to hold him still",
+    "Give a sedative before care",
     "Continue quickly to finish the task"
    ],
    "explanation_correct": "Stopping, explaining simply and proceeding calmly reduces fear and resistance, which is the basis of dementia care.",
    "explanations_wrong": {
-    "1": "Sedation is not the first response to agitation during care; changing the approach comes first.",
-    "2": "Holding the patient still increases distress and the risk of injury to both patient and staff.",
+    "1": "Holding the patient still increases distress and the risk of injury to both patient and staff.",
+    "2": "Sedation is not the first response to agitation during care; changing the approach comes first.",
     "3": "Rushing personal care increases agitation and distress in a patient with dementia."
    },
    "key_point": "Agitation in dementia: stop, explain, go slowly.",
@@ -1311,21 +1311,21 @@
    "item_type": "mcq",
    "stem": "Which action protects a patient's skin during incontinence care?",
    "options": [
-    "Leave the skin damp to air dry",
-    "Use soap and rub vigorously",
     "Apply a thick layer of powder",
-    "Clean gently with a pH-balanced cleanser and pat dry"
+    "Leave the skin damp to air dry",
+    "Clean gently with a pH-balanced cleanser and pat dry",
+    "Use soap and rub vigorously"
    ],
    "explanation_correct": "Gentle cleansing with a pH-balanced product and patting dry protect the skin barrier and prevent breakdown.",
    "explanations_wrong": {
-    "0": "Leaving the skin damp allows maceration, which breaks the skin down further.",
-    "1": "Soap and vigorous rubbing damage the skin barrier and worsen excoriation.",
-    "2": "A thick layer of powder cakes in the skin folds and irritates the area."
+    "0": "A thick layer of powder cakes in the skin folds and irritates the area.",
+    "1": "Leaving the skin damp allows maceration, which breaks the skin down further.",
+    "3": "Soap and vigorous rubbing damage the skin barrier and worsen excoriation."
    },
    "key_point": "Incontinence care: gentle, pH-balanced, pat dry.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0246"
   },
@@ -1338,20 +1338,20 @@
    "stem": "A patient has been on bed rest and is now allowed to mobilise. Which action is safest?",
    "options": [
     "Sit him up for an hour then leave him",
+    "Ask him to walk to the bathroom alone",
     "Encourage running to build strength",
-    "Assess blood pressure and strength, then mobilise with assistance",
-    "Ask him to walk to the bathroom alone"
+    "Assess blood pressure and strength, then mobilise with assistance"
    ],
    "explanation_correct": "Assessment before mobilisation and assistance during it prevent orthostatic hypotension and falls after bed rest.",
    "explanations_wrong": {
     "0": "Sitting him up for an hour and then letting him walk does not test his tolerance safely.",
-    "1": "Encouraging running after bed rest is unsafe and can cause collapse or injury.",
-    "3": "Asking a patient to walk to the bathroom alone after bed rest risks a fall from weakness."
+    "1": "Asking a patient to walk to the bathroom alone after bed rest risks a fall from weakness.",
+    "2": "Encouraging running after bed rest is unsafe and can cause collapse or injury."
    },
    "key_point": "Mobilise gradually with assessment and help.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0247"
   },
@@ -1363,21 +1363,21 @@
    "item_type": "mcq",
    "stem": "A patient has a poor appetite after surgery. Which action is best?",
    "options": [
+    "Insist he finish three large meals",
     "Restrict fluids during meals only",
     "Give supplements only and no food",
-    "Offer small frequent high-protein meals and involve him in choosing foods",
-    "Insist he finish three large meals"
+    "Offer small frequent high-protein meals and involve him in choosing foods"
    ],
    "explanation_correct": "Small frequent appealing meals with choice improve intake during recovery and support healing.",
    "explanations_wrong": {
-    "0": "Restricting fluids during meals is not the main issue when his appetite is poor.",
-    "1": "Supplements alone do not replace food and do not provide the full range of nutrients needed for healing.",
-    "3": "Insisting he finish three large meals is off-putting when his appetite is already poor."
+    "0": "Insisting he finish three large meals is off-putting when his appetite is already poor.",
+    "1": "Restricting fluids during meals is not the main issue when his appetite is poor.",
+    "2": "Supplements alone do not replace food and do not provide the full range of nutrients needed for healing."
    },
    "key_point": "Poor appetite: small frequent high-protein meals.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-0248"
   },
@@ -1389,21 +1389,21 @@
    "item_type": "mcq",
    "stem": "A woman at 8 weeks' gestation asks about exercise. Which advice is correct?",
    "options": [
-    "She should stop all exercise until after birth",
-    "Moderate exercise such as walking is encouraged if she feels well",
     "She should start a high-intensity training programme",
-    "Contact sports are safe in early pregnancy"
+    "Contact sports are safe in early pregnancy",
+    "She should stop all exercise until after birth",
+    "Moderate exercise such as walking is encouraged if she feels well"
    ],
    "explanation_correct": "Moderate activity is beneficial in an uncomplicated pregnancy, while high-risk and contact sports are avoided.",
    "explanations_wrong": {
-    "0": "Stopping all exercise in an uncomplicated pregnancy is unnecessary and reduces fitness.",
-    "2": "Starting high-intensity training without assessment is not advised in early pregnancy.",
-    "3": "Contact sports carry a risk of abdominal injury and are not safe at 8 weeks."
+    "0": "Starting high-intensity training without assessment is not advised in early pregnancy.",
+    "1": "Contact sports carry a risk of abdominal injury and are not safe at 8 weeks.",
+    "2": "Stopping all exercise in an uncomplicated pregnancy is unnecessary and reduces fitness."
    },
    "key_point": "Pregnancy: moderate activity is good.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-0249"
   },
@@ -1417,19 +1417,19 @@
    "options": [
     "Start at two months to help the baby sleep",
     "Give cow's milk as the main drink from four months",
-    "Add salt to make the food tasty",
-    "Start around six months alongside breast milk or formula"
+    "Start around six months alongside breast milk or formula",
+    "Add salt to make the food tasty"
    ],
    "explanation_correct": "Solids are introduced at around six months alongside milk, with no added salt or sugar.",
    "explanations_wrong": {
     "0": "Starting solids at two months is far too early and does not help a baby sleep through the night.",
     "1": "Cow's milk is not the main drink before 12 months and displaces iron-rich foods.",
-    "2": "Adding salt is harmful to an infant's immature kidneys and is not advised."
+    "3": "Adding salt is harmful to an infant's immature kidneys and is not advised."
    },
    "key_point": "Solids from about six months, no salt.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0250"
   },
@@ -1441,21 +1441,21 @@
    "item_type": "mcq",
    "stem": "Which advice best reduces an older adult's risk of dehydration?",
    "options": [
-    "Restrict fluids to prevent night-time waking",
     "Take a diuretic daily without a prescription",
     "Drink regularly through the day, even without thirst",
+    "Restrict fluids to prevent night-time waking",
     "Drink only when thirsty"
    ],
    "explanation_correct": "Thirst sensation declines with age, so planned regular drinks prevent dehydration.",
    "explanations_wrong": {
-    "0": "Restricting fluids to prevent night waking increases the risk of dehydration.",
-    "1": "A diuretic daily without a prescription increases fluid losses in an older adult.",
+    "0": "A diuretic daily without a prescription increases fluid losses in an older adult.",
+    "2": "Restricting fluids to prevent night waking increases the risk of dehydration.",
     "3": "Thirst is an unreliable guide in older adults, whose thirst sensation is blunted."
    },
    "key_point": "Older adults: drink on schedule, not on thirst.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-0251"
   }

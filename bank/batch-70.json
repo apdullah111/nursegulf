@@ -42,9 +42,9 @@
    "stem": "A client asks the nurse whether he is going to die. What should she do?",
    "options": [
     "Explore what he already knows and what he wants to be told, then arrange the conversation with the provider",
-    "Tell him everything at once so he is fully informed",
     "Say nothing and change the subject",
-    "Promise him that everything will be fine"
+    "Promise him that everything will be fine",
+    "Tell him everything at once so he is fully informed"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -63,18 +63,18 @@
    "item_type": "mcq",
    "stem": "A client is waiting in the discharge lounge for transport. What does the nurse check before leaving him there?",
    "options": [
-    "That he is stable, has his medicines and instructions and can call for help",
     "That the lounge television is working",
+    "That he is stable, has his medicines and instructions and can call for help",
     "That his transport will arrive within the hour",
     "That another client can watch him"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "He must be safe to wait, with what he needs and a way to call for help.",
    "explanations_wrong": {
-    "1": "Entertainment is not a safety check.",
+    "0": "Entertainment is not a safety check.",
     "2": "Transport delays are common and do not change his needs.",
     "3": "Another client cannot be responsible for him."
    },
@@ -89,20 +89,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse support a student who is anxious about a new skill?",
    "options": [
-    "Break the skill into steps and let her practise with supervision and feedback",
-    "Tell her to read the procedure and then perform it alone",
     "Do the whole procedure while she watches and say nothing",
-    "Tell her that anxiety will pass on its own"
+    "Break the skill into steps and let her practise with supervision and feedback",
+    "Tell her that anxiety will pass on its own",
+    "Tell her to read the procedure and then perform it alone"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Stepwise practice with feedback builds competence and confidence together.",
    "explanations_wrong": {
-    "1": "Unsupervised first attempts put clients at risk.",
-    "2": "Watching without feedback does not teach the skill.",
-    "3": "Anxiety needs support and practice, not time alone."
+    "0": "Watching without feedback does not teach the skill.",
+    "2": "Anxiety needs support and practice, not time alone.",
+    "3": "Unsupervised first attempts put clients at risk."
    },
    "key_point": "New skill: break it down, supervise, give feedback.",
    "id": "nclex-1171"
@@ -116,9 +116,9 @@
    "stem": "A client who signed consent for surgery says he has changed his mind. What should the nurse do?",
    "options": [
     "Stop the preparation, tell the team and document that consent was withdrawn",
-    "Proceed because the consent form is already signed",
     "Persuade him that the operation is in his best interest",
-    "Ask his family to overrule him"
+    "Ask his family to overrule him",
+    "Proceed because the consent form is already signed"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -126,9 +126,9 @@
    ],
    "explanation_correct": "Consent can be withdrawn at any time before the procedure, and the team must be told at once.",
    "explanations_wrong": {
-    "1": "A signed form does not remove the right to change his mind.",
-    "2": "Persuasion undermines a free decision.",
-    "3": "The family cannot overrule a competent adult."
+    "1": "Persuasion undermines a free decision.",
+    "2": "The family cannot overrule a competent adult.",
+    "3": "A signed form does not remove the right to change his mind."
    },
    "key_point": "Withdrawn consent: stop, tell the team, document.",
    "id": "nclex-1172"
@@ -141,19 +141,19 @@
    "item_type": "mcq",
    "stem": "A client on warfarin needs a tooth removed. What does the nurse teach him?",
    "options": [
+    "Take an extra dose on the day of the extraction",
     "Tell the dentist he is on warfarin and do not stop it without advice",
     "Stop the warfarin a week before the appointment",
-    "Take an extra dose on the day of the extraction",
     "Say nothing, because dental work does not cause bleeding"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The dentist needs to know so the procedure can be planned, and the anticoagulant is never stopped without advice.",
    "explanations_wrong": {
-    "1": "Stopping without advice risks a clot.",
-    "2": "An extra dose increases bleeding.",
+    "0": "An extra dose increases bleeding.",
+    "2": "Stopping without advice risks a clot.",
     "3": "Dental extraction does cause bleeding."
    },
    "key_point": "Warfarin and dental work: tell the dentist, never self stop.",
@@ -167,14 +167,14 @@
    "item_type": "mcq",
    "stem": "A client needs two different eye drops at the same time. What does the nurse do?",
    "options": [
-    "Wait several minutes between the two drops",
-    "Instil both drops one straight after the other",
+    "Give one drop in each eye instead",
     "Mix the two drops in one bottle",
-    "Give one drop in each eye instead"
+    "Instil both drops one straight after the other",
+    "Wait several minutes between the two drops"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A short gap stops the second drop washing the first out of the eye.",
    "explanations_wrong": {},
@@ -190,9 +190,9 @@
    "stem": "How does the nurse teach a client to take sucralfate?",
    "options": [
     "On an empty stomach, before meals, and apart from other medicines",
-    "Immediately after a large meal",
     "At the same time as an antacid",
-    "Only when the pain wakes him at night"
+    "Only when the pain wakes him at night",
+    "Immediately after a large meal"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -200,9 +200,9 @@
    ],
    "explanation_correct": "It works by coating the ulcer, which needs an empty stomach, and it binds other drugs if taken together.",
    "explanations_wrong": {
-    "1": "Food reduces the coating effect.",
-    "2": "Antacids interfere with the coating it forms.",
-    "3": "It is taken regularly, not only for night pain."
+    "1": "Antacids interfere with the coating it forms.",
+    "2": "It is taken regularly, not only for night pain.",
+    "3": "Food reduces the coating effect."
    },
    "key_point": "Sucralfate: empty stomach, apart from other drugs.",
    "id": "nclex-1175"
@@ -215,20 +215,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse teach a client to use nose drops?",
    "options": [
-    "Blow the nose, tilt the head back and stay in that position briefly afterwards",
     "Lie flat and put the drops in while looking straight up",
+    "Use the bottle for as long as it lasts, keeping it open",
     "Sniff hard immediately after the drops",
-    "Use the bottle for as long as it lasts, keeping it open"
+    "Blow the nose, tilt the head back and stay in that position briefly afterwards"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Clearing the nose and staying tilted lets the drops reach the mucosa, and sniffing hard sends them to the throat.",
    "explanations_wrong": {
-    "1": "Lying flat tends to send the drops down the throat.",
-    "2": "Hard sniffing carries the drug away from the nose.",
-    "3": "An open bottle becomes contaminated."
+    "0": "Lying flat tends to send the drops down the throat.",
+    "1": "An open bottle becomes contaminated.",
+    "2": "Hard sniffing carries the drug away from the nose."
    },
    "key_point": "Nose drops: clear the nose, tilt back, stay briefly.",
    "id": "nclex-1176"
@@ -241,20 +241,20 @@
    "item_type": "mcq",
    "stem": "The ward has run short of disposable gloves. What should the nurse do?",
    "options": [
-    "Ask for a supply from another area and never reuse gloves between clients",
     "Wash the gloves and use them for the next client",
+    "Skip gloves when the task looks clean",
     "Use one pair for the whole round to save stock",
-    "Skip gloves when the task looks clean"
+    "Ask for a supply from another area and never reuse gloves between clients"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Gloves are single use, so the supply is replaced rather than stretched by reuse.",
    "explanations_wrong": {
-    "1": "Washing does not restore a glove's barrier.",
-    "2": "One pair for a round spreads organisms between clients.",
-    "3": "Gloves are chosen by task, not by appearance."
+    "0": "Washing does not restore a glove's barrier.",
+    "1": "Gloves are chosen by task, not by appearance.",
+    "2": "One pair for a round spreads organisms between clients."
    },
    "key_point": "Gloves: single use, replace the supply, never reuse.",
    "id": "nclex-1177"
@@ -267,19 +267,19 @@
    "item_type": "mcq",
    "stem": "How does the nurse manage shared toys in a children's ward?",
    "options": [
+    "Give soft toys to every child in turn",
     "Clean and dry them between children and remove any that cannot be cleaned",
     "Wipe them once a week",
-    "Give soft toys to every child in turn",
     "Store them damp in a box"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Children put toys in their mouths, so cleaning between children and removing porous items limits spread.",
    "explanations_wrong": {
-    "1": "Weekly cleaning leaves every child in between exposed.",
-    "2": "Soft toys cannot be cleaned reliably.",
+    "0": "Soft toys cannot be cleaned reliably.",
+    "2": "Weekly cleaning leaves every child in between exposed.",
     "3": "Damp storage lets organisms multiply."
    },
    "key_point": "Shared toys: clean between children, remove porous ones.",
@@ -293,20 +293,20 @@
    "item_type": "mcq",
    "stem": "A multi-dose vial is opened for a client. What should the nurse do?",
    "options": [
-    "Label it with the date opened and discard it according to policy",
     "Keep it unlabelled until it is empty",
     "Use it beyond the policy date if it looks clear",
-    "Store it in the fridge without a date"
+    "Store it in the fridge without a date",
+    "Label it with the date opened and discard it according to policy"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A date shows how long the vial has been in use, and the policy limit prevents contamination reaching clients.",
    "explanations_wrong": {
-    "1": "An unlabelled vial cannot be tracked.",
-    "2": "Appearance does not show contamination.",
-    "3": "Refrigeration without a date gives no information."
+    "0": "An unlabelled vial cannot be tracked.",
+    "1": "Appearance does not show contamination.",
+    "2": "Refrigeration without a date gives no information."
    },
    "key_point": "Multi-dose vials: date on opening, discard per policy.",
    "id": "nclex-1179"
@@ -319,19 +319,19 @@
    "item_type": "mcq",
    "stem": "A client spills hot water on his forearm and the skin is red and painful. What should the nurse do first?",
    "options": [
+    "Cover it with a thick dry dressing at once",
     "Cool the area with cool running water for the prescribed time",
     "Apply ice directly to the skin",
-    "Cover it with a thick dry dressing at once",
     "Apply butter or oil to the area"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Prompt cooling with running water limits the depth of the burn and eases the pain.",
    "explanations_wrong": {
-    "1": "Ice can cause further tissue damage.",
-    "2": "A thick dressing without cooling traps the heat.",
+    "0": "A thick dressing without cooling traps the heat.",
+    "2": "Ice can cause further tissue damage.",
     "3": "Oil and butter hold heat in and risk infection."
    },
    "key_point": "Scald: cool with running water first.",
@@ -345,20 +345,20 @@
    "item_type": "mcq",
    "stem": "A client's catheter has drained nothing for two hours. What should the nurse do first?",
    "options": [
-    "Check the tubing for kinks, check the bag position and assess for bladder distension",
-    "Irrigate the catheter straight away",
+    "Record zero output and review at the end of the shift",
     "Change the catheter",
-    "Record zero output and review at the end of the shift"
+    "Irrigate the catheter straight away",
+    "Check the tubing for kinks, check the bag position and assess for bladder distension"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A simple blockage or a bag above the bladder explains many dry periods and is checked before anything invasive.",
    "explanations_wrong": {
-    "1": "Irrigation needs an order and a reason.",
-    "2": "Changing the catheter is not the first step.",
-    "3": "Waiting a whole shift risks retention and discomfort."
+    "0": "Waiting a whole shift risks retention and discomfort.",
+    "1": "Changing the catheter is not the first step.",
+    "2": "Irrigation needs an order and a reason."
    },
    "key_point": "No catheter output: check kinks, bag position, bladder.",
    "id": "nclex-1181"
@@ -371,20 +371,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about having sutures removed?",
    "options": [
-    "They are removed when the wound has enough strength, at the time the team advises",
-    "They should be removed as soon as the wound looks dry",
     "They can be removed by the client when they feel loose",
-    "They should stay in for at least six weeks in every case"
+    "They should stay in for at least six weeks in every case",
+    "They should be removed as soon as the wound looks dry",
+    "They are removed when the wound has enough strength, at the time the team advises"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Timing depends on the site and healing, and it is decided by the team rather than by appearance alone.",
    "explanations_wrong": {
-    "1": "A dry surface does not mean the wound is strong enough.",
-    "2": "Self removal risks the wound opening.",
-    "3": "Six weeks is far longer than most sites need."
+    "0": "Self removal risks the wound opening.",
+    "1": "Six weeks is far longer than most sites need.",
+    "2": "A dry surface does not mean the wound is strong enough."
    },
    "key_point": "Sutures: removed at the advised time for that site.",
    "id": "nclex-1182"
@@ -397,18 +397,18 @@
    "item_type": "mcq",
    "stem": "An older client with untreated hypothyroidism is drowsy with a slow pulse and low temperature. What should the nurse do?",
    "options": [
-    "Report it as an emergency and keep him warm while help comes",
     "Give a hot drink and observe for an hour",
+    "Report it as an emergency and keep him warm while help comes",
     "Encourage him to walk to raise his temperature",
     "Wait for the next routine blood test"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Severe hypothyroidism with drowsiness, slow pulse and low temperature is a medical emergency.",
    "explanations_wrong": {
-    "1": "A hot drink and delay risk deterioration.",
+    "0": "A hot drink and delay risk deterioration.",
     "2": "Exercise is unsafe in this state.",
     "3": "Waiting for a routine test is too slow."
    },
@@ -449,19 +449,19 @@
    "item_type": "mcq",
    "stem": "Which findings does the nurse expect in a client with advanced kidney disease?",
    "options": [
-    "Nausea, itching, tiredness and confusion",
-    "Increased appetite with clear thinking",
     "Polyuria with a normal creatinine",
+    "Increased appetite with clear thinking",
+    "Nausea, itching, tiredness and confusion",
     "Weight gain with no change in blood results"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Waste products building up cause nausea, itching, tiredness and confusion as kidney function falls.",
    "explanations_wrong": {
+    "0": "Advanced disease reduces output and raises creatinine.",
     "1": "Appetite usually falls rather than rises.",
-    "2": "Advanced disease reduces output and raises creatinine.",
     "3": "Blood results change as the kidneys fail."
    },
    "key_point": "Advanced kidney disease: nausea, itch, tiredness, confusion.",
@@ -475,14 +475,14 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client who wants to increase his fibre intake?",
    "options": [
-    "Increase fibre gradually and drink more fluid as he does",
     "Add a large amount of bran at once",
+    "Increase fibre gradually and drink more fluid as he does",
     "Increase fibre but cut down on fluids",
     "Take fibre only when constipated"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Gradual increase with extra fluid prevents the bloating and worsening constipation that a sudden change causes.",
    "explanations_wrong": {},
@@ -498,9 +498,9 @@
    "stem": "What does the nurse teach a woman who smokes and is pregnant?",
    "options": [
     "Stopping at any stage helps her and the baby, and support is available",
+    "She should wait until after the birth to stop",
     "Cutting down is enough, so stopping is unnecessary",
-    "Smoking only affects her, not the baby",
-    "She should wait until after the birth to stop"
+    "Smoking only affects her, not the baby"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -508,9 +508,9 @@
    ],
    "explanation_correct": "Stopping at any point reduces the risks, and structured support makes it more likely to succeed.",
    "explanations_wrong": {
-    "1": "Cutting down helps but stopping gives the most benefit.",
-    "2": "Smoke crosses the placenta and affects the baby.",
-    "3": "Stopping before birth protects the pregnancy."
+    "1": "Stopping before birth protects the pregnancy.",
+    "2": "Cutting down helps but stopping gives the most benefit.",
+    "3": "Smoke crosses the placenta and affects the baby."
    },
    "key_point": "Pregnancy and smoking: stopping helps at any stage.",
    "id": "nclex-1187"
@@ -524,9 +524,9 @@
    "stem": "How does the nurse advise a parent to help a young child after a death in the family?",
    "options": [
     "Use simple honest words, keep routines and let the child ask questions",
-    "Say the person has gone to sleep",
+    "Tell the child to be brave and not cry",
     "Avoid all mention of the person who died",
-    "Tell the child to be brave and not cry"
+    "Say the person has gone to sleep"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -534,9 +534,9 @@
    ],
    "explanation_correct": "Simple truth, routine and open questions help a child understand and grieve safely.",
    "explanations_wrong": {
-    "1": "Saying the person is asleep makes the child afraid of sleep.",
+    "1": "Telling a child not to cry teaches him to hide grief.",
     "2": "Silence leaves the child to imagine worse.",
-    "3": "Telling a child not to cry teaches him to hide grief."
+    "3": "Saying the person is asleep makes the child afraid of sleep."
    },
    "key_point": "Children and grief: simple truth, routine, questions welcome.",
    "id": "nclex-1188"
@@ -549,20 +549,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a family about a relative who has become confused in hospital?",
    "options": [
+    "They should correct him firmly each time he is wrong",
     "It is often temporary and helped by orienting him, familiar items and calm visits",
-    "It means he now has permanent dementia",
     "They should stay away until he is himself again",
-    "They should correct him firmly each time he is wrong"
+    "It means he now has permanent dementia"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Most hospital confusion improves when the cause is treated and he is oriented by familiar people and things.",
    "explanations_wrong": {
-    "1": "Delirium is not the same as dementia.",
+    "0": "Firm correction adds distress without helping.",
     "2": "Family presence usually helps orientation.",
-    "3": "Firm correction adds distress without helping."
+    "3": "Delirium is not the same as dementia."
    },
    "key_point": "Delirium: usually temporary, orient him, familiar calm visits.",
    "id": "nclex-1189"
@@ -602,8 +602,8 @@
    "stem": "What does the nurse do about an older client's thickened toenails?",
    "options": [
     "Soak the feet, cut straight across and refer to a podiatrist if the nails are too thick",
-    "Cut down the corners to shape them",
     "Use a sharp blade to thin the nail",
+    "Cut down the corners to shape them",
     "Leave the nails uncut indefinitely"
    ],
    "correct_index": 0,
@@ -612,8 +612,8 @@
    ],
    "explanation_correct": "Soaking softens the nail and straight cutting avoids injury, with referral when the nails need specialist care.",
    "explanations_wrong": {
-    "1": "Cutting the corners causes ingrowing nails.",
-    "2": "A blade risks cutting the skin.",
+    "1": "A blade risks cutting the skin.",
+    "2": "Cutting the corners causes ingrowing nails.",
     "3": "Overgrown nails cause pressure and walking problems."
    },
    "key_point": "Older nails: soak, cut straight, refer if too thick.",
@@ -627,20 +627,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse apply an arm sling for a client with a wrist injury?",
    "options": [
-    "Support the forearm with the hand higher than the elbow and check the fingers for colour and warmth",
+    "Apply it tightly so the arm cannot move at all",
     "Let the hand hang below the elbow",
     "Tie the knot over the back of the neck",
-    "Apply it tightly so the arm cannot move at all"
+    "Support the forearm with the hand higher than the elbow and check the fingers for colour and warmth"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "The hand above the elbow reduces swelling, and checking the fingers shows the circulation is not restricted.",
    "explanations_wrong": {
+    "0": "Excessive tightness impairs circulation.",
     "1": "A dependent hand swells and becomes painful.",
-    "2": "A knot at the back of the neck presses on the spine.",
-    "3": "Excessive tightness impairs circulation."
+    "2": "A knot at the back of the neck presses on the spine."
    },
    "key_point": "Sling: hand higher than elbow, check the fingers.",
    "id": "nclex-1192"

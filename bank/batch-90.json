@@ -92,23 +92,23 @@
    "item_type": "case_study",
    "stem": "Which factors most likely contributed to this fall?",
    "options": [
-    "Evening confusion, a sedative and a wet pad with an attempt to get up over the rail",
     "The pneumonia alone, which always causes falls",
+    "His age alone, since falls are unavoidable",
     "The bed rail, which was the only cause",
-    "His age alone, since falls are unavoidable"
+    "Evening confusion, a sedative and a wet pad with an attempt to get up over the rail"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Delirium in the evening, sedation that adds to it, a full bladder and climbing over the rail together explain the fall, and all of them can be changed.",
    "explanations_wrong": {
-    "1": "Pneumonia is a contributing illness, not an inevitable cause of falling.",
-    "2": "The rail is one factor; the confusion, sedation and bladder were others.",
-    "3": "Falls in older adults are not unavoidable and can be reduced."
+    "0": "Pneumonia is a contributing illness, not an inevitable cause of falling.",
+    "1": "Falls in older adults are not unavoidable and can be reduced.",
+    "2": "The rail is one factor; the confusion, sedation and bladder were others."
    },
    "key_point": "Falls: delirium, sedation, bladder and rails combine.",
    "case_id": "nclex-case-061",
    "cj_step": "analyze cues",
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1425"
   },
@@ -120,23 +120,23 @@
    "item_type": "case_study",
    "stem": "Which problem is the priority immediately after the fall?",
    "options": [
-    "Immobilising the limb and controlling the pain while a fracture is confirmed",
-    "Completing the incident form",
     "Arranging his discharge plan",
-    "Discussing the fall with the family"
+    "Discussing the fall with the family",
+    "Immobilising the limb and controlling the pain while a fracture is confirmed",
+    "Completing the incident form"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "An unstable fracture needs immobilisation and pain control first, because movement can worsen the injury and the pain.",
    "explanations_wrong": {
-    "1": "The incident form is completed after the immediate care.",
-    "2": "Discharge planning comes after treatment.",
-    "3": "The family are informed once he is being treated."
+    "0": "Discharge planning comes after treatment.",
+    "1": "The family are informed once he is being treated.",
+    "3": "The incident form is completed after the immediate care."
    },
    "key_point": "After a fall with a suspected fracture: immobilise and control pain.",
    "case_id": "nclex-case-061",
    "cj_step": "prioritize hypotheses",
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1426"
   },
@@ -148,23 +148,23 @@
    "item_type": "case_study",
    "stem": "Which plan should the nurse put in place for the rest of the night?",
    "options": [
-    "Frequent observations, analgesia as prescribed, nil by mouth and a low bed with the call bell in reach",
+    "Waiting until the morning round to request the X-ray",
     "Sedation to keep him in bed until the morning",
     "Raising all four bed rails and leaving him alone",
-    "Waiting until the morning round to request the X-ray"
+    "Frequent observations, analgesia as prescribed, nil by mouth and a low bed with the call bell in reach"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Close observation, prescribed analgesia, fasting for a possible operation and a safer bed setup address his immediate needs.",
    "explanations_wrong": {
+    "0": "Waiting for the morning delays a diagnosis that needs urgent treatment.",
     "1": "More sedation increases confusion and the risk of a further fall.",
-    "2": "Four rails can be climbed and do not replace supervision.",
-    "3": "Waiting for the morning delays a diagnosis that needs urgent treatment."
+    "2": "Four rails can be climbed and do not replace supervision."
    },
    "key_point": "After a fall: observe, treat pain, keep him fasting, make the bed safer.",
    "case_id": "nclex-case-061",
    "cj_step": "generate solutions",
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1427"
   },
@@ -176,19 +176,19 @@
    "item_type": "case_study",
    "stem": "Which action should the nurse take first, while the X-ray is being arranged?",
    "options": [
-    "Keep him still, call for help and give the prescribed analgesia while the X-ray is arranged",
     "Help him back into bed and let him settle",
     "Give him a drink while waiting for the X-ray",
-    "Send him to the toilet to see whether he can walk"
+    "Send him to the toilet to see whether he can walk",
+    "Keep him still, call for help and give the prescribed analgesia while the X-ray is arranged"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Keeping him still protects the fracture, help is needed to move him safely and the prescribed analgesia relieves the pain.",
    "explanations_wrong": {},
    "key_point": "Suspected fracture: keep still, call for help, give analgesia.",
    "case_id": "nclex-case-061",
    "cj_step": "take action",
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1428"
   },
@@ -200,23 +200,23 @@
    "item_type": "case_study",
    "stem": "Two days later he has had surgery and is mobilising with a frame. Which evaluation is correct?",
    "options": [
-    "He is recovering, and the falls prevention plan must continue because his confusion and sedation risk remain",
-    "He is safe now, so the prevention plan can stop",
     "He should stay in bed until discharge to be safe",
+    "He is safe now, so the prevention plan can stop",
+    "He is recovering, and the falls prevention plan must continue because his confusion and sedation risk remain",
     "The fall was unavoidable, so nothing more can be done"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Recovery after surgery does not remove the confusion and medication risks that caused the fall, so prevention continues.",
    "explanations_wrong": {
+    "0": "Bed rest causes weakness and other complications.",
     "1": "Falls can be reduced, so the plan still matters.",
-    "2": "Bed rest causes weakness and other complications.",
     "3": "The risks that caused the fall have not gone away."
    },
    "key_point": "After a fall: keep the prevention plan going through recovery.",
    "case_id": "nclex-case-061",
    "cj_step": "evaluate outcomes",
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1429"
   },
@@ -228,20 +228,20 @@
    "item_type": "mcq",
    "stem": "A client with capacity wants to leave before his treatment is complete. What should the nurse do?",
    "options": [
-    "Explain the risks, make sure he understands them and follow the policy for leaving against advice",
+    "Tell him he will be billed for the remaining stay",
     "Lock the doors so he cannot leave",
-    "Ask the family to sign him out instead",
-    "Tell him he will be billed for the remaining stay"
+    "Explain the risks, make sure he understands them and follow the policy for leaving against advice",
+    "Ask the family to sign him out instead"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A client with capacity may decide to leave, so the risks are explained, understanding is checked and the policy is followed.",
    "explanations_wrong": {
+    "0": "Threatening a bill is coercion.",
     "1": "Locking the doors is unlawful detention.",
-    "2": "The family cannot decide for a client with capacity.",
-    "3": "Threatening a bill is coercion."
+    "3": "The family cannot decide for a client with capacity."
    },
    "key_point": "Leaving against advice: explain the risks, check understanding, follow policy.",
    "id": "nclex-1430"
@@ -254,20 +254,20 @@
    "item_type": "mcq",
    "stem": "A client speaks little of the local language and needs to discuss his operation. What should the nurse arrange?",
    "options": [
-    "A professional interpreter, with the discussion held in his own language",
-    "A relative to interpret the details",
+    "A shorter explanation so the details are not needed",
     "A written leaflet in his language only",
-    "A shorter explanation so the details are not needed"
+    "A professional interpreter, with the discussion held in his own language",
+    "A relative to interpret the details"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A professional interpreter makes sure he understands the information he needs to consent, which a relative may not convey accurately.",
    "explanations_wrong": {
-    "1": "A relative may not translate accurately and may filter the information.",
-    "2": "A leaflet alone does not allow questions.",
-    "3": "Shortening the explanation leaves him without the information to decide."
+    "0": "Shortening the explanation leaves him without the information to decide.",
+    "1": "A leaflet alone does not allow questions.",
+    "3": "A relative may not translate accurately and may filter the information."
    },
    "key_point": "Language barrier: use a professional interpreter.",
    "id": "nclex-1431"
@@ -280,19 +280,19 @@
    "item_type": "mcq",
    "stem": "Where should the nurse give a handover that includes confidential client detail?",
    "options": [
-    "In a private area where clients and visitors cannot overhear",
     "At the client's bedside so he can correct anything",
     "In the corridor outside the bays",
+    "In a private area where clients and visitors cannot overhear",
     "In the lift on the way to the next ward"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Handover is given where it cannot be overheard, because the information is confidential and belongs only to those caring for the client.",
    "explanations_wrong": {
-    "1": "Bedside handover needs the client's agreement and is not for confidential detail in earshot of others.",
-    "2": "A corridor can be overheard by visitors and other clients.",
+    "0": "Bedside handover needs the client's agreement and is not for confidential detail in earshot of others.",
+    "1": "A corridor can be overheard by visitors and other clients.",
     "3": "A lift is a public space where anyone may overhear the handover."
    },
    "key_point": "Handover: private area, not overheard.",
@@ -306,20 +306,20 @@
    "item_type": "mcq",
    "stem": "A client with a learning disability is asked to consent to a procedure. What should the nurse do?",
    "options": [
-    "Support him to understand in a way that suits him and assess his capacity for this decision",
     "Assume he cannot consent because of his disability",
+    "Proceed without consent because the procedure is minor",
     "Ask his carer to sign the form",
-    "Proceed without consent because the procedure is minor"
+    "Support him to understand in a way that suits him and assess his capacity for this decision"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Capacity is assessed for the specific decision with support that suits the person, and a learning disability does not by itself remove it.",
    "explanations_wrong": {
-    "1": "Assuming incapacity because of a disability is wrong.",
-    "2": "A carer cannot consent for an adult who can decide.",
-    "3": "Consent is needed whatever the size of the procedure."
+    "0": "Assuming incapacity because of a disability is wrong.",
+    "1": "Consent is needed whatever the size of the procedure.",
+    "2": "A carer cannot consent for an adult who can decide."
    },
    "key_point": "Capacity: support understanding, assess for this decision.",
    "id": "nclex-1433"
@@ -332,18 +332,18 @@
    "item_type": "mcq",
    "stem": "A client asks how much alcohol is safe. What does the nurse advise?",
    "options": [
-    "Stay within the recommended limits for his country, with several alcohol free days each week",
     "Any amount is safe as long as he does not drive",
+    "Stay within the recommended limits for his country, with several alcohol free days each week",
     "One heavy session a week is harmless if he abstains otherwise",
     "There is no need to limit alcohol at all"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Staying within the recommended limits with alcohol free days reduces harm, and heavy single sessions carry their own risks.",
    "explanations_wrong": {
-    "1": "Driving is not the measure of safe drinking.",
+    "0": "Driving is not the measure of safe drinking.",
     "2": "A heavy session carries risks even with abstinence on other days.",
     "3": "Alcohol has clear health risks that limits address."
    },
@@ -358,20 +358,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about preventing dental problems?",
    "options": [
-    "Brush twice a day with fluoride toothpaste and limit sugary snacks between meals",
     "Brush once a week with a hard brush",
-    "Chew sugary sweets to clean the teeth",
-    "Avoid dental check ups unless there is pain"
+    "Brush twice a day with fluoride toothpaste and limit sugary snacks between meals",
+    "Avoid dental check ups unless there is pain",
+    "Chew sugary sweets to clean the teeth"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Brushing twice daily with fluoride and reducing sugary snacks are the measures that prevent decay, with regular check ups.",
    "explanations_wrong": {
-    "1": "Weekly brushing with a hard brush damages the gums and leaves plaque.",
-    "2": "Sugary sweets feed the bacteria that cause decay.",
-    "3": "Check ups catch problems before pain begins."
+    "0": "Weekly brushing with a hard brush damages the gums and leaves plaque.",
+    "2": "Check ups catch problems before pain begins.",
+    "3": "Sugary sweets feed the bacteria that cause decay."
    },
    "key_point": "Dental care: brush twice daily with fluoride, limit sugar.",
    "id": "nclex-1435"
@@ -384,20 +384,20 @@
    "item_type": "mcq",
    "stem": "A woman asks about cervical screening. What does the nurse explain?",
    "options": [
-    "Screening is offered at set intervals to people in the eligible age range, whether or not they have symptoms",
-    "Screening is only for women with symptoms",
+    "Screening replaces the need for vaccination",
     "Screening is needed once in a lifetime",
-    "Screening replaces the need for vaccination"
+    "Screening is offered at set intervals to people in the eligible age range, whether or not they have symptoms",
+    "Screening is only for women with symptoms"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Screening is offered on a schedule to those in the eligible age range to find changes before symptoms appear, and vaccination does not replace it.",
    "explanations_wrong": {
-    "1": "Waiting for symptoms misses the point of screening.",
-    "2": "Screening is repeated at intervals.",
-    "3": "Vaccination reduces risk but does not remove the need for screening."
+    "0": "Vaccination reduces risk but does not remove the need for screening.",
+    "1": "Screening is repeated at intervals.",
+    "3": "Waiting for symptoms misses the point of screening."
    },
    "key_point": "Cervical screening: offered on schedule, symptoms or not.",
    "id": "nclex-1436"
@@ -412,8 +412,8 @@
    "options": [
     "Feed frequently and return for review if he is sleepier, feeds poorly or the jaundice spreads to the palms or soles",
     "Jaundice always clears without any review",
-    "Stop breastfeeding until the jaundice goes",
-    "Sunbathe him by a window each afternoon"
+    "Sunbathe him by a window each afternoon",
+    "Stop breastfeeding until the jaundice goes"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -422,8 +422,8 @@
    "explanation_correct": "Frequent feeding helps clear bilirubin, and the signs of worsening jaundice are what parents can watch for at home.",
    "explanations_wrong": {
     "1": "Some jaundice needs treatment, so review is arranged.",
-    "2": "Stopping breastfeeding is not advised for jaundice.",
-    "3": "Sunlight is not a reliable treatment and risks burns."
+    "2": "Sunlight is not a reliable treatment and risks burns.",
+    "3": "Stopping breastfeeding is not advised for jaundice."
    },
    "key_point": "Jaundice at home: feed often, watch for sleepiness and spread.",
    "id": "nclex-1437"
@@ -438,8 +438,8 @@
    "options": [
     "It may take some weeks to reach full effect, so he should keep taking it and report side effects",
     "It works within minutes and can be stopped when he feels better",
-    "It can be taken only when he feels anxious",
-    "It replaces the need for any other support"
+    "It replaces the need for any other support",
+    "It can be taken only when he feels anxious"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -448,8 +448,8 @@
    "explanation_correct": "Many anxiety medicines build their effect over weeks, and stopping when he feels better risks a return of symptoms.",
    "explanations_wrong": {
     "1": "Most of these medicines do not act within minutes.",
-    "2": "It is taken regularly rather than only when anxious.",
-    "3": "Talking therapies and support remain valuable alongside it."
+    "2": "Talking therapies and support remain valuable alongside it.",
+    "3": "It is taken regularly rather than only when anxious."
    },
    "key_point": "Anxiety medicine: takes weeks, keep taking it, report side effects.",
    "id": "nclex-1438"
@@ -463,9 +463,9 @@
    "stem": "A client tells the nurse he has been thinking about ending his life. What should the nurse do?",
    "options": [
     "Ask directly about his plans and means, stay with him and arrange urgent assessment",
-    "Promise to keep it secret",
     "Tell him not to think like that",
-    "Note it in the record and continue the round"
+    "Note it in the record and continue the round",
+    "Promise to keep it secret"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -473,9 +473,9 @@
    ],
    "explanation_correct": "Direct questions about plans and means, staying with him and arranging urgent assessment are what keep him safe.",
    "explanations_wrong": {
-    "1": "A promise of secrecy prevents the help he needs.",
-    "2": "Telling him not to think like that closes the conversation.",
-    "3": "A note alone leaves him without support."
+    "1": "Telling him not to think like that closes the conversation.",
+    "2": "A note alone leaves him without support.",
+    "3": "A promise of secrecy prevents the help he needs."
    },
    "key_point": "Suicidal thoughts: ask directly, stay, arrange urgent assessment.",
    "id": "nclex-1439"
@@ -488,20 +488,20 @@
    "item_type": "mcq",
    "stem": "How should the nurse dispose of a used transdermal patch?",
    "options": [
-    "Fold it sticky sides together and dispose of it where children and pets cannot reach it",
+    "Put it in the client's pocket to show the family",
     "Leave it on the bedside table",
     "Flush it down the toilet whole",
-    "Put it in the client's pocket to show the family"
+    "Fold it sticky sides together and dispose of it where children and pets cannot reach it"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A used patch still contains active drug, so it is folded and disposed of safely, away from children and pets.",
    "explanations_wrong": {
+    "0": "A pocket puts the drug within reach of others.",
     "1": "A patch on a bedside table can be picked up by a child.",
-    "2": "Flushing is not the disposal route for patches.",
-    "3": "A pocket puts the drug within reach of others."
+    "2": "Flushing is not the disposal route for patches."
    },
    "key_point": "Used patches: fold and dispose of safely.",
    "id": "nclex-1440"
@@ -514,20 +514,20 @@
    "item_type": "mcq",
    "stem": "How should the nurse measure a liquid medicine?",
    "options": [
-    "Use the oral syringe or measuring cup supplied, at eye level on a flat surface",
     "Use a household teaspoon",
+    "Use a syringe from the injection trolley",
     "Estimate the volume in the medicine cup",
-    "Use a syringe from the injection trolley"
+    "Use the oral syringe or measuring cup supplied, at eye level on a flat surface"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An oral syringe or the supplied cup measured at eye level gives the accurate dose, while household spoons vary widely.",
    "explanations_wrong": {
-    "1": "A household teaspoon is not a standard measure.",
-    "2": "Estimating the volume in a cup loses accuracy.",
-    "3": "Injection equipment is not used for oral medicines."
+    "0": "A household teaspoon is not a standard measure.",
+    "1": "Injection equipment is not used for oral medicines.",
+    "2": "Estimating the volume in a cup loses accuracy."
    },
    "key_point": "Liquid medicines: oral syringe or cup, eye level.",
    "id": "nclex-1441"
@@ -540,20 +540,20 @@
    "item_type": "mcq",
    "stem": "A client has a weak swallow after a stroke. How should the nurse help him at mealtimes?",
    "options": [
-    "Sit him upright, give small amounts slowly and check that each mouthful is swallowed",
-    "Let him eat lying back in bed to rest his neck",
     "Give him a straw to drink quickly",
-    "Offer mixed textures such as soup with bread"
+    "Let him eat lying back in bed to rest his neck",
+    "Offer mixed textures such as soup with bread",
+    "Sit him upright, give small amounts slowly and check that each mouthful is swallowed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Upright positioning with small slow mouthfuls and a check after each one protects the airway in a client with a weak swallow.",
    "explanations_wrong": {
+    "0": "A straw makes the flow harder to control.",
     "1": "Lying back makes aspiration more likely.",
-    "2": "A straw makes the flow harder to control.",
-    "3": "Mixed textures are harder to manage than a single consistency."
+    "2": "Mixed textures are harder to manage than a single consistency."
    },
    "key_point": "Weak swallow: upright, small slow mouthfuls, check the swallow.",
    "id": "nclex-1442"
@@ -566,20 +566,20 @@
    "item_type": "mcq",
    "stem": "An older client limits his drinks after lunch so he will not need the toilet overnight. What should the nurse do?",
    "options": [
+    "Tell him he must drink three litres a day",
     "Explain why fluids matter, offer more during the day and help him to the toilet before bed",
     "Restrict fluids from the afternoon onwards",
-    "Give a large volume of fluid all at once in the evening",
-    "Tell him he must drink three litres a day"
+    "Give a large volume of fluid all at once in the evening"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Daytime fluids with help to the toilet before bed meets his hydration needs without the night-time trips he dreads.",
    "explanations_wrong": {
-    "1": "Restricting fluids worsens the dehydration risk.",
-    "2": "A large evening volume causes the night-time trips he wants to avoid.",
-    "3": "A fixed large target is not individualised and may be unsafe."
+    "0": "A fixed large target is not individualised and may be unsafe.",
+    "2": "Restricting fluids worsens the dehydration risk.",
+    "3": "A large evening volume causes the night-time trips he wants to avoid."
    },
    "key_point": "Reluctant drinker: fluids during the day, toilet before bed.",
    "id": "nclex-1443"
@@ -595,15 +595,15 @@
    "stem": "Which points are correct when a client needs two insulins in one syringe? Select all that apply.",
    "options": [
     "Draw up the clear short acting insulin before the cloudy longer acting one",
-    "Check both doses with a second nurse as policy requires",
-    "Give the injection within the time set for the mealtime insulin",
     "Shake the cloudy insulin vigorously before drawing it up",
+    "Give the injection within the time set for the mealtime insulin",
+    "Check both doses with a second nurse as policy requires",
     "Draw up the cloudy insulin first to save time",
     "Store the prepared syringe for the next meal"
    ],
    "explanation_correct": "Clear before cloudy, a double check and giving the dose at the right time in relation to the meal are the points that make a mixed dose safe. Vigorous shaking damages the insulin, and a prepared syringe is not stored for later.",
    "explanations_wrong": {
-    "3": "Vigorous shaking damages the insulin molecule.",
+    "1": "Vigorous shaking damages the insulin molecule.",
     "4": "Cloudy insulin drawn first contaminates the clear vial.",
     "5": "Prepared syringes are not stored for a later meal."
    },
@@ -611,8 +611,8 @@
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    3
    ],
    "id": "nclex-1444"
   },
@@ -626,25 +626,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which measures help an older client sleep at night in hospital? Select all that apply.",
    "options": [
+    "Leaving the television on for company",
     "Clustering observations and care to reduce interruptions",
-    "Offering help to the toilet before settling and keeping the route lit",
-    "Controlling pain and ensuring the room is quiet and dim",
-    "Waking him hourly for checks that are not needed",
     "Giving a sedative every night",
-    "Leaving the television on for company"
+    "Waking him hourly for checks that are not needed",
+    "Offering help to the toilet before settling and keeping the route lit",
+    "Controlling pain and ensuring the room is quiet and dim"
    ],
    "explanation_correct": "Clustered care, toileting before settling with a lit route, and pain control in a quiet dim room support sleep. Unnecessary waking, routine sedation and background noise do not.",
    "explanations_wrong": {
-    "3": "Unnecessary hourly waking breaks the sleep he needs.",
-    "4": "Routine sedation increases confusion and falls.",
-    "5": "A television on all night disturbs sleep."
+    "0": "A television on all night disturbs sleep.",
+    "2": "Routine sedation increases confusion and falls.",
+    "3": "Unnecessary hourly waking breaks the sleep he needs."
    },
    "key_point": "Night care: cluster, toilet before settling, quiet and dim.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    4,
+    5
    ],
    "id": "nclex-1445"
   },
@@ -658,25 +658,25 @@
    "scoring_method": "plus_minus",
    "stem": "Which actions protect the nurse and the client during a transfer? Select all that apply.",
    "options": [
-    "Checking the equipment and the client's ability before starting",
-    "Explaining the move and getting help when it is needed",
-    "Keeping the bed at working height and the load close",
     "Twisting the body to reach the far side of the bed",
+    "Explaining the move and getting help when it is needed",
+    "Checking the equipment and the client's ability before starting",
+    "Using a slide sheet only when the client asks",
     "Pulling the client by the arms towards the nurse",
-    "Using a slide sheet only when the client asks"
+    "Keeping the bed at working height and the load close"
    ],
    "explanation_correct": "Checking equipment and ability, explaining and getting help, and working at the right height with a close load protect both people. Twisting and pulling by the arms injure staff and clients, and a slide sheet is used whenever it is needed.",
    "explanations_wrong": {
-    "3": "Twisting while moving is a common cause of back injury.",
-    "4": "Pulling a client by the arms can injure his shoulders and the nurse's back.",
-    "5": "A slide sheet is used whenever the move calls for it."
+    "0": "Twisting while moving is a common cause of back injury.",
+    "3": "A slide sheet is used whenever the move calls for it.",
+    "4": "Pulling a client by the arms can injure his shoulders and the nurse's back."
    },
    "key_point": "Safe transfer: check, explain, get help, right height, load close.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    5
    ],
    "id": "nclex-1446"
   },
@@ -690,21 +690,21 @@
    "scoring_method": "plus_minus",
    "stem": "Which entries are written correctly in the client's record? Select all that apply.",
    "options": [
+    "The client probably has an infection somewhere",
     "At 14:10 the client reported pain of 8/10 in the left calf",
     "At 14:20 the prescribed analgesia was given and the pain score was 3/10 at 14:50",
-    "At 15:00 the dressing was changed and the wound edges were red and warm",
+    "The nurse feels the doctor should have come sooner",
     "The client was being difficult all afternoon",
-    "The client probably has an infection somewhere",
-    "The nurse feels the doctor should have come sooner"
+    "At 15:00 the dressing was changed and the wound edges were red and warm"
    ],
    "explanation_correct": "Times with what was seen, said and done are the entries that make a usable record. Labels, speculation and opinions about colleagues do not belong.",
    "explanations_wrong": {},
    "key_point": "Records: times, observations, actions. No labels or speculation.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    5
    ],
    "id": "nclex-1447"
   },

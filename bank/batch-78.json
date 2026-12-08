@@ -61,23 +61,23 @@
    "item_type": "case_study",
    "stem": "Which findings in this client point to excessive blood loss?",
    "options": [
-    "A soaked pad and sheet with clots, a pulse of 122/min and a haemoglobin that has fallen",
-    "A temperature of 36.9 C and a respiratory rate of 22/min",
     "A perineum that is intact with no tears",
-    "A urine output of 30 mL in the last hour"
+    "A urine output of 30 mL in the last hour",
+    "A temperature of 36.9 C and a respiratory rate of 22/min",
+    "A soaked pad and sheet with clots, a pulse of 122/min and a haemoglobin that has fallen"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Soaked bedding with clots, a rising pulse and a haemoglobin that has dropped from 11.2 to 8.1 g/dL are the cues that show significant blood loss.",
    "explanations_wrong": {
-    "1": "A normal temperature and a mildly raised respiratory rate do not show blood loss.",
-    "2": "An intact perineum does not exclude bleeding from the uterus.",
-    "3": "Thirty millilitres of urine in an hour is low but does not itself show blood loss."
+    "0": "An intact perineum does not exclude bleeding from the uterus.",
+    "1": "Thirty millilitres of urine in an hour is low but does not itself show blood loss.",
+    "2": "A normal temperature and a mildly raised respiratory rate do not show blood loss."
    },
    "key_point": "Bleeding after birth: soaked pads, tachycardia, falling haemoglobin.",
    "case_id": "gulf-case-005",
    "cj_step": "recognize cues",
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1120"
   },
@@ -89,23 +89,23 @@
    "item_type": "case_study",
    "stem": "Which explanation best accounts for the bleeding in this client?",
    "options": [
-    "The uterus is not contracting, so the vessels at the placental site stay open",
     "The bleeding comes from a perineal tear that was missed",
     "The oxytocin infusion is causing the uterus to over-contract",
-    "The urinary catheter is draining blood from the bladder"
+    "The urinary catheter is draining blood from the bladder",
+    "The uterus is not contracting, so the vessels at the placental site stay open"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "A soft uterus sitting high and displaced to the right is the picture of uterine atony, which is the commonest cause of heavy bleeding after birth.",
    "explanations_wrong": {
-    "1": "The perineum is documented as intact, so a tear does not explain the loss.",
-    "2": "Oxytocin contracts the uterus; it does not cause atony.",
-    "3": "Blood-stained urine from a catheter does not account for soaked bedding and clots."
+    "0": "The perineum is documented as intact, so a tear does not explain the loss.",
+    "1": "Oxytocin contracts the uterus; it does not cause atony.",
+    "2": "Blood-stained urine from a catheter does not account for soaked bedding and clots."
    },
    "key_point": "Atony: soft, high, displaced fundus is the usual cause of heavy loss.",
    "case_id": "gulf-case-005",
    "cj_step": "analyze cues",
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1121"
   },
@@ -117,23 +117,23 @@
    "item_type": "case_study",
    "stem": "Which problem should the nurse treat as the priority right now?",
    "options": [
-    "Falling circulating volume with poor perfusion",
     "The client's anxiety about her baby",
     "The need to arrange a postnatal review appointment",
+    "Falling circulating volume with poor perfusion",
     "The blood-stained urine in the catheter bag"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "The cool clammy skin, tachycardia and falling pressure show the circulation is already compromised, so restoring volume and stopping the bleeding come first.",
    "explanations_wrong": {
-    "1": "Anxiety matters but does not threaten her life in the next minutes.",
-    "2": "An appointment can be arranged once she is stable.",
+    "0": "Anxiety matters but does not threaten her life in the next minutes.",
+    "1": "An appointment can be arranged once she is stable.",
     "3": "Blood-stained urine is noted and reported, but it follows the circulation priority."
    },
    "key_point": "Priority in haemorrhage: circulating volume and perfusion.",
    "case_id": "gulf-case-005",
    "cj_step": "prioritize hypotheses",
    "correct_indices": [
-    0
+    2
    ],
    "id": "gulf-1122"
   },
@@ -174,16 +174,16 @@
    "stem": "Which action should the nurse take first?",
    "options": [
     "Rub up a contraction while a colleague brings the emergency equipment and calls the team",
+    "Give the prescribed oral iron tablet",
     "Record the observations and recheck them in thirty minutes",
-    "Change the bedding and give her a wash",
-    "Give the prescribed oral iron tablet"
+    "Change the bedding and give her a wash"
    ],
    "correct_index": 0,
    "explanation_correct": "Fundal massage starts controlling the bleeding at once, and calling for help in the same moment brings the drugs and blood products that may be needed.",
    "explanations_wrong": {
-    "1": "Rechecking in thirty minutes allows further loss.",
-    "2": "Changing bedding does not stop the bleeding and delays treatment.",
-    "3": "Oral iron takes weeks to affect the haemoglobin and does nothing now."
+    "1": "Oral iron takes weeks to affect the haemoglobin and does nothing now.",
+    "2": "Rechecking in thirty minutes allows further loss.",
+    "3": "Changing bedding does not stop the bleeding and delays treatment."
    },
    "key_point": "Bleeding now: massage the fundus and call for help together.",
    "case_id": "gulf-case-005",
@@ -201,23 +201,23 @@
    "item_type": "case_study",
    "stem": "Thirty minutes later the fundus is firm at the umbilicus, the pad is only lightly stained and the pulse is 98/min. Which conclusion is correct?",
    "options": [
-    "The uterus is contracting and the bleeding is controlled, so continue close observation",
-    "The bleeding has stopped, so routine observations can resume",
     "The firm fundus means a transfusion is no longer needed at all",
+    "The bleeding has stopped, so routine observations can resume",
+    "The uterus is contracting and the bleeding is controlled, so continue close observation",
     "The pulse of 98/min shows she is still bleeding heavily"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "A firm fundus at the umbilicus, a lightly stained pad and a falling pulse show the atony is responding, and close observation continues because bleeding can return.",
    "explanations_wrong": {
+    "0": "Whether she needs blood is decided on the haemoglobin and her condition, not on the fundus alone.",
     "1": "Routine observation intervals are too far apart after this loss.",
-    "2": "Whether she needs blood is decided on the haemoglobin and her condition, not on the fundus alone.",
     "3": "A pulse of 98/min is close to normal and does not suggest heavy ongoing bleeding."
    },
    "key_point": "Responding atony: firm fundus, less loss, pulse settling, keep watching.",
    "case_id": "gulf-case-005",
    "cj_step": "evaluate outcomes",
    "correct_indices": [
-    0
+    2
    ],
    "id": "gulf-1125"
   },
@@ -256,9 +256,9 @@
    "stem": "A client taking a beta blocker for angina says he stopped it because he felt better. What does the nurse explain?",
    "options": [
     "Stopping suddenly can cause the angina to worsen or a heart rhythm problem, so it must be reduced with advice",
-    "It is safe to stop once the chest pain has gone",
     "The tablets can be replaced by rest alone",
-    "Stopping it will lower the blood pressure further"
+    "Stopping it will lower the blood pressure further",
+    "It is safe to stop once the chest pain has gone"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -266,9 +266,9 @@
    ],
    "explanation_correct": "Abrupt withdrawal can cause rebound angina, a rise in blood pressure and rhythm disturbance, so any change is made gradually with the prescriber.",
    "explanations_wrong": {
-    "1": "Feeling better is the effect of the medicine, not a reason to stop it.",
-    "2": "Rest does not replace the medicine's protective effect.",
-    "3": "Stopping a beta blocker tends to raise the blood pressure, not lower it."
+    "1": "Rest does not replace the medicine's protective effect.",
+    "2": "Stopping a beta blocker tends to raise the blood pressure, not lower it.",
+    "3": "Feeling better is the effect of the medicine, not a reason to stop it."
    },
    "key_point": "Never stop a beta blocker abruptly; reduce it with advice.",
    "id": "gulf-1127"
@@ -281,20 +281,20 @@
    "item_type": "mcq",
    "stem": "A client is to get out of bed for the first time after abdominal surgery. What should the nurse do?",
    "options": [
-    "Check his blood pressure lying and sitting, then help him stand with two staff and a walking aid",
     "Ask him to stand up quickly to see whether he can",
     "Let him walk to the bathroom alone to build confidence",
-    "Keep him in bed until he asks to get up"
+    "Keep him in bed until he asks to get up",
+    "Check his blood pressure lying and sitting, then help him stand with two staff and a walking aid"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A staged check catches the drop in pressure that follows bed rest, and two staff with an aid prevent a fall on the first stand.",
    "explanations_wrong": {
-    "1": "Standing quickly invites a faint and a fall.",
-    "2": "Walking alone on the first mobilisation risks a fall.",
-    "3": "Early mobilisation is planned, not left until he asks."
+    "0": "Standing quickly invites a faint and a fall.",
+    "1": "Walking alone on the first mobilisation risks a fall.",
+    "2": "Early mobilisation is planned, not left until he asks."
    },
    "key_point": "First mobilisation: check the pressure, stand with help and an aid.",
    "id": "gulf-1128"
@@ -307,18 +307,18 @@
    "item_type": "mcq",
    "stem": "An 80-year-old woman with a urinary tract infection has become confused and unsteady. What should the nurse do?",
    "options": [
-    "Treat the confusion as a sign of the infection and increase supervision while treatment starts",
     "Assume the confusion is dementia and take no action",
+    "Treat the confusion as a sign of the infection and increase supervision while treatment starts",
     "Give a sedative to settle her",
     "Restrict fluids so she needs the toilet less"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "New confusion in an older client with infection is a common presentation and needs supervision and treatment, with a review once the infection clears.",
    "explanations_wrong": {
-    "1": "Assuming dementia misses a treatable cause and is unsafe.",
+    "0": "Assuming dementia misses a treatable cause and is unsafe.",
     "2": "Sedation increases confusion and the risk of falls.",
     "3": "Fluid restriction worsens the infection and dehydration."
    },
@@ -333,20 +333,20 @@
    "item_type": "mcq",
    "stem": "A client is started on levothyroxine. What does the nurse teach about taking it?",
    "options": [
-    "Take it on an empty stomach at the same time each day, away from calcium and iron",
-    "Take it with breakfast and a calcium supplement",
+    "Take a double dose if she forgets one",
     "Take it only when she feels tired",
-    "Take a double dose if she forgets one"
+    "Take it on an empty stomach at the same time each day, away from calcium and iron",
+    "Take it with breakfast and a calcium supplement"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "An empty stomach and a consistent time give steady absorption, and calcium and iron reduce it if taken together.",
    "explanations_wrong": {
-    "1": "Calcium with the dose reduces absorption.",
-    "2": "It is a daily replacement, not a medicine for bad days.",
-    "3": "Doubling a missed dose can cause palpitations and agitation."
+    "0": "Doubling a missed dose can cause palpitations and agitation.",
+    "1": "It is a daily replacement, not a medicine for bad days.",
+    "3": "Calcium with the dose reduces absorption."
    },
    "key_point": "Levothyroxine: empty stomach, same time, away from calcium and iron.",
    "id": "gulf-1130"
@@ -359,20 +359,20 @@
    "item_type": "mcq",
    "stem": "A client has reflux after meals. Which advice should the nurse give?",
    "options": [
-    "Eat smaller meals, avoid lying down for a few hours after eating and raise the head of the bed",
+    "Drink strong coffee before bed to settle the stomach",
     "Eat one large meal late in the evening",
     "Lie flat straight after eating to help digestion",
-    "Drink strong coffee before bed to settle the stomach"
+    "Eat smaller meals, avoid lying down for a few hours after eating and raise the head of the bed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Smaller meals, staying upright after eating and raising the head of the bed all reduce the reflux of acid into the oesophagus.",
    "explanations_wrong": {
+    "0": "Coffee relaxes the valve and worsens reflux.",
     "1": "A large late meal increases reflux at night.",
-    "2": "Lying flat after eating lets acid run back.",
-    "3": "Coffee relaxes the valve and worsens reflux."
+    "2": "Lying flat after eating lets acid run back."
    },
    "key_point": "Reflux: smaller meals, stay upright, raise the bed head.",
    "id": "gulf-1131"
@@ -385,20 +385,20 @@
    "item_type": "mcq",
    "stem": "A client is admitted with renal colic. Why does the nurse strain his urine?",
    "options": [
-    "To catch a stone for analysis so the cause can be identified and recurrence prevented",
     "To measure the volume more accurately",
     "To check the colour of the urine each time",
-    "To keep the urine for a routine culture"
+    "To keep the urine for a routine culture",
+    "To catch a stone for analysis so the cause can be identified and recurrence prevented"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A caught stone can be analysed, which shows its composition and guides the advice that reduces the chance of another.",
    "explanations_wrong": {
-    "1": "Volume is measured in the usual way, not by straining.",
-    "2": "Colour is noted without needing a strainer.",
-    "3": "A culture needs a clean sample, not the whole volume."
+    "0": "Volume is measured in the usual way, not by straining.",
+    "1": "Colour is noted without needing a strainer.",
+    "2": "A culture needs a clean sample, not the whole volume."
    },
    "key_point": "Renal colic: strain the urine to catch the stone.",
    "id": "gulf-1132"
@@ -411,20 +411,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse give a client's Parkinson's medicines at exact times?",
    "options": [
-    "Late doses cause a return of stiffness and poor mobility that can take hours to recover from",
-    "Because the pharmacy delivers them at fixed times",
+    "Because exact timing reduces the number of tablets needed",
     "Because the tablets are only effective in the morning",
-    "Because exact timing reduces the number of tablets needed"
+    "Late doses cause a return of stiffness and poor mobility that can take hours to recover from",
+    "Because the pharmacy delivers them at fixed times"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Parkinson's medicines work on a tight schedule, and a late dose can leave the client unable to move, so timing is part of the treatment.",
    "explanations_wrong": {
-    "1": "The delivery schedule is not the clinical reason.",
-    "2": "The medicines are effective through the day when timed properly.",
-    "3": "Exact timing does not reduce the number of tablets; it keeps control steady."
+    "0": "Exact timing does not reduce the number of tablets; it keeps control steady.",
+    "1": "The medicines are effective through the day when timed properly.",
+    "3": "The delivery schedule is not the clinical reason."
    },
    "key_point": "Parkinson's medicines: exact timing or mobility is lost.",
    "id": "gulf-1133"
@@ -437,20 +437,20 @@
    "item_type": "mcq",
    "stem": "A client recovering from cholecystitis asks what to eat. What does the nurse advise?",
    "options": [
-    "Small low-fat meals and avoiding fried food for now",
     "Large meals with plenty of fried food",
     "A diet of only fluids for a month",
-    "Extra fat at each meal to stimulate the gallbladder"
+    "Extra fat at each meal to stimulate the gallbladder",
+    "Small low-fat meals and avoiding fried food for now"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Fat triggers gallbladder contraction, so small low-fat meals reduce the pain while the inflammation settles.",
    "explanations_wrong": {
-    "1": "Fried food provokes the pain by making the gallbladder contract.",
-    "2": "A month of fluids alone is unnecessary and poorly tolerated.",
-    "3": "Extra fat makes the symptoms worse."
+    "0": "Fried food provokes the pain by making the gallbladder contract.",
+    "1": "A month of fluids alone is unnecessary and poorly tolerated.",
+    "2": "Extra fat makes the symptoms worse."
    },
    "key_point": "Cholecystitis: small low-fat meals, avoid fried food.",
    "id": "gulf-1134"
@@ -463,20 +463,20 @@
    "item_type": "mcq",
    "stem": "Which set of checks does the nurse make on a limb after a fracture is immobilised?",
    "options": [
-    "Colour, warmth, sensation, movement, capillary refill and pain out of proportion",
-    "Length of the limb and the colour of the skin only",
     "Temperature of the room and the client's pulse",
-    "The weight of the limb and the size of the dressing"
+    "The weight of the limb and the size of the dressing",
+    "Colour, warmth, sensation, movement, capillary refill and pain out of proportion",
+    "Length of the limb and the colour of the skin only"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Colour, warmth, sensation, movement, capillary refill and disproportionate pain detect impaired circulation and compartment problems early.",
    "explanations_wrong": {
-    "1": "Length and colour alone miss the circulation and nerve signs.",
-    "2": "Room temperature and pulse do not assess the limb.",
-    "3": "Weight and dressing size do not assess perfusion."
+    "0": "Room temperature and pulse do not assess the limb.",
+    "1": "Weight and dressing size do not assess perfusion.",
+    "3": "Length and colour alone miss the circulation and nerve signs."
    },
    "key_point": "Neurovascular checks: colour, warmth, sensation, movement, pain.",
    "id": "gulf-1135"
@@ -489,20 +489,20 @@
    "item_type": "mcq",
    "stem": "A woman at 33 weeks says her baby has moved much less since yesterday. What should the nurse do?",
    "options": [
-    "Arrange immediate assessment of the fetal heart rate and tell her to come in now",
-    "Reassure her that movements reduce towards the end of pregnancy",
     "Ask her to count movements for a week and call back",
-    "Tell her to drink something cold and wait until her next appointment"
+    "Reassure her that movements reduce towards the end of pregnancy",
+    "Tell her to drink something cold and wait until her next appointment",
+    "Arrange immediate assessment of the fetal heart rate and tell her to come in now"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Reduced movements can be the first sign of a compromised baby, so the mother is seen the same day for monitoring.",
    "explanations_wrong": {
+    "0": "A week of counting is far too long.",
     "1": "Movements do not normally reduce towards term, and this belief delays care.",
-    "2": "A week of counting is far too long.",
-    "3": "Waiting for the next appointment risks missing a deteriorating baby."
+    "2": "Waiting for the next appointment risks missing a deteriorating baby."
    },
    "key_point": "Reduced movements: same-day assessment, do not wait.",
    "id": "gulf-1136"
@@ -516,8 +516,8 @@
    "stem": "A woman in early pregnancy has nausea every morning. What does the nurse advise?",
    "options": [
     "Eat small amounts often, avoid an empty stomach and get up slowly in the morning",
-    "Skip breakfast and lunch so the stomach stays empty",
     "Drink a large glass of water quickly with each meal",
+    "Skip breakfast and lunch so the stomach stays empty",
     "Take a strong anti-sickness tablet without asking anyone"
    ],
    "correct_index": 0,
@@ -526,8 +526,8 @@
    ],
    "explanation_correct": "Small frequent amounts keep the stomach from being empty, which is what triggers much of the nausea, and a slow start to the day helps.",
    "explanations_wrong": {
-    "1": "An empty stomach makes the nausea worse.",
-    "2": "Large volumes taken quickly increase nausea and vomiting.",
+    "1": "Large volumes taken quickly increase nausea and vomiting.",
+    "2": "An empty stomach makes the nausea worse.",
     "3": "Any medicine in pregnancy is discussed with the maternity team first."
    },
    "key_point": "Early pregnancy nausea: small frequent amounts, get up slowly.",
@@ -541,20 +541,20 @@
    "item_type": "mcq",
    "stem": "Why is a vitamin K injection offered to every newborn baby?",
    "options": [
-    "To prevent a serious bleeding problem that newborns are at risk of in the first weeks",
     "To help the baby gain weight faster",
-    "To replace the iron stores he did not get",
-    "To prevent jaundice in the first days"
+    "To prevent jaundice in the first days",
+    "To prevent a serious bleeding problem that newborns are at risk of in the first weeks",
+    "To replace the iron stores he did not get"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Newborns have low vitamin K, which is needed for clotting, so the injection prevents a rare but serious bleeding disorder.",
    "explanations_wrong": {
-    "1": "Weight gain is not the reason for vitamin K.",
-    "2": "Iron stores are separate and not replaced by vitamin K.",
-    "3": "Vitamin K does not prevent jaundice."
+    "0": "Weight gain is not the reason for vitamin K.",
+    "1": "Vitamin K does not prevent jaundice.",
+    "3": "Iron stores are separate and not replaced by vitamin K."
    },
    "key_point": "Newborn vitamin K: prevents a serious bleeding disorder.",
    "id": "gulf-1138"
@@ -568,8 +568,8 @@
    "stem": "A woman at 38 weeks thinks her waters have broken. What should she be advised?",
    "options": [
     "Note the time, colour and amount, use a pad and go in for assessment straight away",
-    "Wait at home until contractions start",
     "Use a tampon and carry on as normal",
+    "Wait at home until contractions start",
     "Take a bath and see how she feels in the morning"
    ],
    "correct_index": 0,
@@ -578,8 +578,8 @@
    ],
    "explanation_correct": "The time, colour and amount help the assessment, and going in allows the baby and the risk of infection to be checked.",
    "explanations_wrong": {
-    "1": "Waiting at home after membrane rupture risks infection.",
-    "2": "A tampon introduces infection.",
+    "1": "A tampon introduces infection.",
+    "2": "Waiting at home after membrane rupture risks infection.",
     "3": "A bath after rupture is not advised and waiting delays assessment."
    },
    "key_point": "Ruptured membranes: note time and colour, pad, go in.",
@@ -593,20 +593,20 @@
    "item_type": "mcq",
    "stem": "A client has diarrhoea caused by Clostridioides difficile. What does the nurse use for hand hygiene?",
    "options": [
-    "Soap and water, because alcohol gel does not remove the spores",
     "Alcohol gel only, rubbed until dry",
-    "Alcohol gel followed by a wipe with a paper towel",
-    "Water alone without soap"
+    "Soap and water, because alcohol gel does not remove the spores",
+    "Water alone without soap",
+    "Alcohol gel followed by a wipe with a paper towel"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The spores survive alcohol, so mechanical washing with soap and water is what removes them from the hands.",
    "explanations_wrong": {
-    "1": "Alcohol gel does not remove C. difficile spores.",
-    "2": "Gel then a wipe still leaves the spores on the hands.",
-    "3": "Water without soap does not remove the spores effectively."
+    "0": "Alcohol gel does not remove C. difficile spores.",
+    "2": "Water without soap does not remove the spores effectively.",
+    "3": "Gel then a wipe still leaves the spores on the hands."
    },
    "key_point": "C. difficile: soap and water, not alcohol gel.",
    "id": "gulf-1140"
@@ -621,8 +621,8 @@
    "options": [
     "Drop it straight into the sharps container at the point of use without recapping",
     "Recap it carefully and carry it to the treatment room",
-    "Place it in the general waste bin",
-    "Leave it on the trolley for the assistant to clear"
+    "Leave it on the trolley for the assistant to clear",
+    "Place it in the general waste bin"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -631,8 +631,8 @@
    "explanation_correct": "Disposing at the point of use without recapping removes the handling that causes needlestick injuries.",
    "explanations_wrong": {
     "1": "Recapping is the step most often associated with needlestick injury.",
-    "2": "General waste puts staff and cleaners at risk.",
-    "3": "Leaving it on a trolley puts the next person at risk."
+    "2": "Leaving it on a trolley puts the next person at risk.",
+    "3": "General waste puts staff and cleaners at risk."
    },
    "key_point": "Sharps: straight into the container, never recap.",
    "id": "gulf-1141"
@@ -646,9 +646,9 @@
    "stem": "A client brings his own medicines into hospital. What should the nurse do?",
    "options": [
     "Record them, send them home or store them securely as policy requires and give only hospital stock",
+    "Keep them in his locker so he can take them when he wants",
     "Let him take his own tablets alongside the ward ones",
-    "Throw them away without recording them",
-    "Keep them in his locker so he can take them when he wants"
+    "Throw them away without recording them"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -656,9 +656,9 @@
    ],
    "explanation_correct": "Recording and securing the medicines prevents duplication and interactions, and only the prescribed hospital supply is given.",
    "explanations_wrong": {
-    "1": "Taking his own alongside ward medicines risks double dosing.",
-    "2": "Disposing of them without a record loses information and is not the nurse's decision.",
-    "3": "Open access in a locker risks errors and theft."
+    "1": "Open access in a locker risks errors and theft.",
+    "2": "Taking his own alongside ward medicines risks double dosing.",
+    "3": "Disposing of them without a record loses information and is not the nurse's decision."
    },
    "key_point": "Own medicines: record, secure, give hospital stock only.",
    "id": "gulf-1142"
@@ -671,20 +671,20 @@
    "item_type": "mcq",
    "stem": "A nurse sustains a needlestick injury from a used needle. What should she do first?",
    "options": [
-    "Wash the wound with soap and water, encourage bleeding and report it at once for assessment",
-    "Cover it with a plaster and finish the round",
     "Squeeze the area hard and apply alcohol gel",
-    "Wait to see whether she becomes unwell before reporting"
+    "Cover it with a plaster and finish the round",
+    "Wait to see whether she becomes unwell before reporting",
+    "Wash the wound with soap and water, encourage bleeding and report it at once for assessment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Washing and encouraging bleeding, then immediate reporting, starts the risk assessment and any post-exposure treatment within the window that matters.",
    "explanations_wrong": {
+    "0": "Alcohol gel on an open wound is not the recommended first step.",
     "1": "Finishing the round delays assessment and any preventive treatment.",
-    "2": "Alcohol gel on an open wound is not the recommended first step.",
-    "3": "Waiting for symptoms is far too late for prevention."
+    "2": "Waiting for symptoms is far too late for prevention."
    },
    "key_point": "Needlestick: wash, encourage bleeding, report immediately.",
    "id": "gulf-1143"
@@ -699,25 +699,25 @@
    "scoring_method": "plus_minus",
    "stem": "A client with pneumonia has become more breathless. Which findings indicate that he is not getting enough oxygen? Select all that apply.",
    "options": [
-    "Restlessness and new confusion",
-    "A rising respiratory rate with use of the neck muscles",
-    "Cyanosis of the lips and fingertips",
+    "A urinary output of 60 mL in the last hour",
     "A saturation of 89% on room air",
+    "A rising respiratory rate with use of the neck muscles",
     "A bounding pulse with warm dry skin",
-    "A urinary output of 60 mL in the last hour"
+    "Cyanosis of the lips and fingertips",
+    "Restlessness and new confusion"
    ],
    "explanation_correct": "Restlessness and confusion, accessory muscle use with tachypnoea, central cyanosis and a saturation below the target all show inadequate oxygenation and need immediate action. A bounding pulse with warm skin and a normal urine output do not.",
    "explanations_wrong": {
-    "4": "A bounding pulse with warm dry skin does not indicate hypoxia.",
-    "5": "An output of 60 mL in an hour is normal and does not indicate hypoxia."
+    "0": "An output of 60 mL in an hour is normal and does not indicate hypoxia.",
+    "3": "A bounding pulse with warm dry skin does not indicate hypoxia."
    },
    "key_point": "Hypoxia: restlessness, accessory muscles, cyanosis, low saturation.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
     1,
     2,
-    3
+    4,
+    5
    ],
    "id": "gulf-1144"
   },
@@ -732,24 +732,24 @@
    "stem": "A client is going to theatre for an operation. Which checks belong to the nurse's preparation? Select all that apply.",
    "options": [
     "Confirming the consent form is signed and the client understands the operation",
-    "Checking the fasting status and removing jewellery, dentures and nail polish",
-    "Confirming the identification band and allergy status",
     "Allowing a meal two hours before the operation",
+    "Sending the notes after the client has gone to theatre",
+    "Confirming the identification band and allergy status",
     "Leaving wedding rings on for the theatre team to decide",
-    "Sending the notes after the client has gone to theatre"
+    "Checking the fasting status and removing jewellery, dentures and nail polish"
    ],
    "explanation_correct": "Consent, fasting, removal of items that interfere with monitoring or diathermy, and identity with allergy status are the checks that make the operation safe. A meal close to surgery risks aspiration, and the notes travel with the client.",
    "explanations_wrong": {
-    "3": "A meal two hours before surgery risks aspiration during anaesthesia.",
-    "4": "Rings left on can cause injury when the limb swells and can interfere with diathermy.",
-    "5": "Notes that follow the client arrive too late for the theatre team to use them."
+    "1": "A meal two hours before surgery risks aspiration during anaesthesia.",
+    "2": "Notes that follow the client arrive too late for the theatre team to use them.",
+    "4": "Rings left on can cause injury when the limb swells and can interfere with diathermy."
    },
    "key_point": "Theatre prep: consent, fasting, jewellery off, identity and allergies.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    5
    ],
    "id": "gulf-1145"
   },

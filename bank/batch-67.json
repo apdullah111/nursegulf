@@ -41,20 +41,20 @@
    "item_type": "mcq",
    "stem": "An older client with early dementia wants to refuse a prescribed treatment. What should the nurse do?",
    "options": [
-    "Assess whether he understands the treatment and its consequences before accepting the refusal",
-    "Accept the refusal because he has dementia",
     "Ignore the refusal and give the treatment",
-    "Ask his daughter to decide for him"
+    "Ask his daughter to decide for him",
+    "Accept the refusal because he has dementia",
+    "Assess whether he understands the treatment and its consequences before accepting the refusal"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A client may refuse, but the nurse first establishes that he understands what he is refusing.",
    "explanations_wrong": {
-    "1": "Dementia alone does not remove the right to decide.",
-    "2": "Treating against a refusal is assault.",
-    "3": "A relative cannot consent for an adult who can decide."
+    "0": "Treating against a refusal is assault.",
+    "1": "A relative cannot consent for an adult who can decide.",
+    "2": "Dementia alone does not remove the right to decide."
    },
    "key_point": "Refusal: check understanding, then respect the decision.",
    "id": "nclex-1097"
@@ -69,8 +69,8 @@
    "options": [
     "Follow the local policy on consent for a minor and contact the parent",
     "Ask the teenager to sign the consent alone",
-    "Proceed because the procedure is minor",
-    "Ask another relative who is visiting to sign"
+    "Ask another relative who is visiting to sign",
+    "Proceed because the procedure is minor"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -79,8 +79,8 @@
    "explanation_correct": "Consent for a minor follows the local policy, and the parent or guardian is contacted before anything is signed.",
    "explanations_wrong": {
     "1": "A minor usually cannot consent alone for this.",
-    "2": "The size of the procedure does not change the rule.",
-    "3": "A visiting relative has no authority to sign."
+    "2": "A visiting relative has no authority to sign.",
+    "3": "The size of the procedure does not change the rule."
    },
    "key_point": "Minors: follow local consent policy and contact the guardian.",
    "id": "nclex-1098"
@@ -93,19 +93,19 @@
    "item_type": "mcq",
    "stem": "What does the nurse do to prepare for a family meeting about a client's care plan?",
    "options": [
-    "Agree the purpose with the team beforehand and check what the client has agreed to share",
-    "Invite the whole extended family without asking the client",
     "Let each relative speak for as long as they wish",
+    "Invite the whole extended family without asking the client",
+    "Agree the purpose with the team beforehand and check what the client has agreed to share",
     "Decide the plan first and tell the family at the meeting"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A clear purpose and the client's own agreement about sharing make the meeting useful and respectful.",
    "explanations_wrong": {
+    "0": "An unstructured meeting leaves decisions unmade.",
     "1": "Inviting everyone without consent breaches confidentiality.",
-    "2": "An unstructured meeting leaves decisions unmade.",
     "3": "Telling the family a decision already taken is not a meeting."
    },
    "key_point": "Family meeting: agree the purpose and what may be shared.",
@@ -119,20 +119,20 @@
    "item_type": "mcq",
    "stem": "A client refuses blood products for religious reasons before planned surgery. What should the nurse do?",
    "options": [
-    "Record the refusal clearly, tell the team and check what alternatives are acceptable to him",
+    "Ask the surgeon to overrule the refusal",
     "Give blood anyway if his life is at risk",
     "Persuade him that his religion allows it",
-    "Ask the surgeon to overrule the refusal"
+    "Record the refusal clearly, tell the team and check what alternatives are acceptable to him"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A documented, informed refusal must be respected, and the team needs to plan care that he will accept.",
    "explanations_wrong": {
+    "0": "The surgeon cannot overrule a competent refusal.",
     "1": "Treating against a valid refusal is unlawful.",
-    "2": "Persuading him undermines an informed decision.",
-    "3": "The surgeon cannot overrule a competent refusal."
+    "2": "Persuading him undermines an informed decision."
    },
    "key_point": "Refusal of blood: document, inform the team, plan alternatives.",
    "id": "nclex-1100"
@@ -145,19 +145,19 @@
    "item_type": "mcq",
    "stem": "How does the nurse teach a client to take levothyroxine?",
    "options": [
-    "On an empty stomach, at the same time each day, before breakfast",
     "With breakfast and a calcium supplement",
     "Only when he feels tired",
+    "On an empty stomach, at the same time each day, before breakfast",
     "At bedtime with an antacid"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "An empty stomach and a consistent time give steady absorption and a stable effect.",
    "explanations_wrong": {
-    "1": "Food and calcium reduce absorption.",
-    "2": "It is taken daily rather than only for symptoms.",
+    "0": "Food and calcium reduce absorption.",
+    "1": "It is taken daily rather than only for symptoms.",
     "3": "An antacid interferes with absorption."
    },
    "key_point": "Levothyroxine: empty stomach, same time daily.",
@@ -172,8 +172,8 @@
    "stem": "What does the nurse monitor in a client taking spironolactone?",
    "options": [
     "The potassium level, because this diuretic raises it",
-    "The potassium level, because this diuretic lowers it",
     "The calcium level only",
+    "The potassium level, because this diuretic lowers it",
     "The blood glucose only"
    ],
    "correct_index": 0,
@@ -182,8 +182,8 @@
    ],
    "explanation_correct": "Spironolactone conserves potassium, so a rising level has to be detected before it affects the heart.",
    "explanations_wrong": {
-    "1": "This drug raises rather than lowers potassium.",
-    "2": "Calcium is not the electrolyte at risk here.",
+    "1": "Calcium is not the electrolyte at risk here.",
+    "2": "This drug raises rather than lowers potassium.",
     "3": "Glucose is not the main concern with this drug."
    },
    "key_point": "Spironolactone: watch for high potassium.",
@@ -198,9 +198,9 @@
    "stem": "What does the nurse teach a client taking metronidazole?",
    "options": [
     "Avoid alcohol during the course and for the period the pharmacist advises afterwards",
-    "Alcohol is fine in small amounts",
     "Take the drug only with alcohol to reduce nausea",
-    "Stop the drug before drinking"
+    "Stop the drug before drinking",
+    "Alcohol is fine in small amounts"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -208,9 +208,9 @@
    ],
    "explanation_correct": "Alcohol with metronidazole causes a severe reaction, so it is avoided during and after the course.",
    "explanations_wrong": {
-    "1": "Even small amounts can trigger the reaction.",
-    "2": "Alcohol does not reduce nausea with this drug.",
-    "3": "Stopping the antibiotic early leaves the infection untreated."
+    "1": "Alcohol does not reduce nausea with this drug.",
+    "2": "Stopping the antibiotic early leaves the infection untreated.",
+    "3": "Even small amounts can trigger the reaction."
    },
    "key_point": "Metronidazole: no alcohol during or just after the course.",
    "id": "nclex-1103"
@@ -249,20 +249,20 @@
    "item_type": "mcq",
    "stem": "Why are artificial nails not worn by staff giving direct client care?",
    "options": [
+    "They interfere with taking a pulse",
     "They harbour organisms that hand hygiene does not remove reliably",
-    "They make gloves harder to put on",
     "They scratch the client during transfers",
-    "They interfere with taking a pulse"
+    "They make gloves harder to put on"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Organisms collect under artificial nails and survive hand hygiene, which is why they are not worn in clinical areas.",
    "explanations_wrong": {
-    "1": "The reason is infection risk rather than the effort of gloving.",
+    "0": "Pulse taking is not affected by nail extensions.",
     "2": "Scratches are not the main concern.",
-    "3": "Pulse taking is not affected by nail extensions."
+    "3": "The reason is infection risk rather than the effort of gloving."
    },
    "key_point": "No artificial nails in clinical areas.",
    "id": "nclex-1105"
@@ -275,20 +275,20 @@
    "item_type": "mcq",
    "stem": "The vaccine fridge reads 12 C at the start of the clinic. What should the nurse do?",
    "options": [
+    "Put the vaccines in the freezer to cool them",
     "Not use the vaccines, move them to a working fridge and report the break in the cold chain",
-    "Use them quickly before they warm further",
     "Cool the fridge and use the vaccines as normal",
-    "Put the vaccines in the freezer to cool them"
+    "Use them quickly before they warm further"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Vaccines are stored between 2 and 8 C, so a reading of 12 C means the batch may be inactive and needs review.",
    "explanations_wrong": {
-    "1": "Using them risks giving no protection.",
+    "0": "Freezing damages the vaccine as surely as heat does.",
     "2": "Cooling the fridge does not restore vaccines already too warm.",
-    "3": "Freezing damages the vaccine as surely as heat does."
+    "3": "Using them risks giving no protection."
    },
    "key_point": "Cold chain broken: do not use, report.",
    "id": "nclex-1106"
@@ -327,20 +327,20 @@
    "item_type": "mcq",
    "stem": "A client on furosemide is going home during a hot spell. What does the nurse teach?",
    "options": [
-    "Watch for dizziness and dark urine and drink enough fluids unless he has a restriction",
-    "Stop the diuretic while the weather is hot",
     "Drink only at meal times to avoid swelling",
-    "Take an extra dose if he feels thirsty"
+    "Watch for dizziness and dark urine and drink enough fluids unless he has a restriction",
+    "Take an extra dose if he feels thirsty",
+    "Stop the diuretic while the weather is hot"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Extra fluid losses in heat with a diuretic can cause dehydration, so he watches for the signs and keeps drinking.",
    "explanations_wrong": {
-    "1": "Stopping a prescribed diuretic can cause fluid overload.",
-    "2": "Restricting fluids in heat increases the risk.",
-    "3": "An extra dose is not his to take."
+    "0": "Restricting fluids in heat increases the risk.",
+    "2": "An extra dose is not his to take.",
+    "3": "Stopping a prescribed diuretic can cause fluid overload."
    },
    "key_point": "Diuretic plus heat: watch for dehydration, keep drinking.",
    "id": "nclex-1108"
@@ -354,9 +354,9 @@
    "stem": "A man with an enlarged prostate reports hesitancy and a poor stream. What should the nurse teach?",
    "options": [
     "Report if he cannot pass urine at all, and avoid medicines that make retention worse",
-    "Drink less so he needs to go less often",
+    "Take an antihistamine at night to help him sleep",
     "Wait until the stream stops completely before seeking help",
-    "Take an antihistamine at night to help him sleep"
+    "Drink less so he needs to go less often"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -364,9 +364,9 @@
    ],
    "explanation_correct": "Complete retention is an emergency, and some medicines such as antihistamines can tip a poor stream into retention.",
    "explanations_wrong": {
-    "1": "Less fluid concentrates the urine and irritates the bladder.",
+    "1": "Antihistamines can worsen retention.",
     "2": "Waiting until he cannot pass urine risks bladder damage.",
-    "3": "Antihistamines can worsen retention."
+    "3": "Less fluid concentrates the urine and irritates the bladder."
    },
    "key_point": "Enlarged prostate: report no urine at all, avoid retention inducing drugs.",
    "id": "nclex-1109"
@@ -379,19 +379,19 @@
    "item_type": "mcq",
    "stem": "A client splashes a cleaning chemical in his eye. What should the nurse do first?",
    "options": [
+    "Apply a dry dressing and wait",
     "Irrigate the eye with the prescribed fluid at once and continue while help is arranged",
     "Ask him to keep the eye closed until the doctor arrives",
-    "Apply a dry dressing and wait",
     "Test his vision before irrigating"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Immediate copious irrigation dilutes the chemical, and every minute before it starts adds damage.",
    "explanations_wrong": {
-    "1": "Keeping the eye closed holds the chemical against the surface.",
-    "2": "A dry dressing does not remove the chemical.",
+    "0": "A dry dressing does not remove the chemical.",
+    "2": "Keeping the eye closed holds the chemical against the surface.",
     "3": "Vision testing delays the irrigation."
    },
    "key_point": "Chemical splash: irrigate immediately.",
@@ -405,20 +405,20 @@
    "item_type": "mcq",
    "stem": "Two hours into a transfusion an older client becomes breathless with a raised blood pressure and crackles at the bases. What does this suggest?",
    "options": [
+    "An expected effect that needs no action",
     "Circulatory overload from the transfusion, which needs slowing or stopping and reporting",
     "A mild allergic reaction that needs an antihistamine",
-    "A haemolytic reaction with fever and back pain",
-    "An expected effect that needs no action"
+    "A haemolytic reaction with fever and back pain"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Breathlessness with a raised pressure and basal crackles points to fluid overload, especially in an older client.",
    "explanations_wrong": {
-    "1": "An allergic reaction shows hives and itching rather than crackles.",
-    "2": "A haemolytic reaction brings fever, chills and back pain.",
-    "3": "This is not an expected finding."
+    "0": "This is not an expected finding.",
+    "2": "An allergic reaction shows hives and itching rather than crackles.",
+    "3": "A haemolytic reaction brings fever, chills and back pain."
    },
    "key_point": "Breathless, high pressure, basal crackles: overload.",
    "id": "nclex-1111"
@@ -431,20 +431,20 @@
    "item_type": "mcq",
    "stem": "A client with a tibial fracture reports severe pain that is worse on passive movement of the toes. What should the nurse do?",
    "options": [
-    "Loosen the dressing, keep the limb at the prescribed level and report at once",
-    "Give the prescribed analgesic and reassess in an hour",
     "Elevate the limb above heart level and observe",
-    "Massage the calf to improve circulation"
+    "Massage the calf to improve circulation",
+    "Loosen the dressing, keep the limb at the prescribed level and report at once",
+    "Give the prescribed analgesic and reassess in an hour"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Pain on passive stretch with severe pain suggests compartment syndrome, which needs immediate review.",
    "explanations_wrong": {
-    "1": "Analgesia does not treat the pressure and an hour is too long.",
-    "2": "Elevation above heart level can reduce perfusion further.",
-    "3": "Massage increases pressure and pain."
+    "0": "Elevation above heart level can reduce perfusion further.",
+    "1": "Massage increases pressure and pain.",
+    "3": "Analgesia does not treat the pressure and an hour is too long."
    },
    "key_point": "Pain on passive stretch: think compartment syndrome, report.",
    "id": "nclex-1112"
@@ -458,9 +458,9 @@
    "stem": "A client taking a statin reports muscle pain and passes dark brown urine. What should the nurse do?",
    "options": [
     "Report it at once and send the prescribed urine and blood samples",
+    "Give an extra dose of the statin to control the pain",
     "Encourage him to drink less to concentrate the urine",
-    "Reassure him that statins cause no muscle effects",
-    "Give an extra dose of the statin to control the pain"
+    "Reassure him that statins cause no muscle effects"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -468,9 +468,9 @@
    ],
    "explanation_correct": "Muscle pain with dark urine suggests muscle breakdown that can damage the kidneys, which needs urgent review.",
    "explanations_wrong": {
-    "1": "Less fluid makes kidney injury more likely.",
-    "2": "Muscle effects are a known risk with this group of drugs.",
-    "3": "An extra dose would worsen the problem."
+    "1": "An extra dose would worsen the problem.",
+    "2": "Less fluid makes kidney injury more likely.",
+    "3": "Muscle effects are a known risk with this group of drugs."
    },
    "key_point": "Muscle pain with dark urine: report and test urgently.",
    "id": "nclex-1113"
@@ -483,20 +483,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client who works in a noisy factory?",
    "options": [
-    "Wear the provided hearing protection and have his hearing checked regularly",
     "Use cotton wool instead of proper protection",
     "Noise damage only affects older workers",
-    "Turn the radio up so he gets used to noise"
+    "Turn the radio up so he gets used to noise",
+    "Wear the provided hearing protection and have his hearing checked regularly"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Hearing loss from noise builds up slowly and cannot be reversed, so protection and checks are what prevent it.",
    "explanations_wrong": {
-    "1": "Cotton wool does not reduce harmful noise enough.",
-    "2": "Damage begins at any age with enough exposure.",
-    "3": "More noise adds to the exposure."
+    "0": "Cotton wool does not reduce harmful noise enough.",
+    "1": "Damage begins at any age with enough exposure.",
+    "2": "More noise adds to the exposure."
    },
    "key_point": "Noise: protection plus regular hearing checks.",
    "id": "nclex-1114"
@@ -511,8 +511,8 @@
    "options": [
     "Attend at the intervals her local programme recommends, even when she feels well",
     "Attend only if she has symptoms",
-    "Screening is needed only before a first pregnancy",
-    "Screening replaces the need for vaccination"
+    "Screening replaces the need for vaccination",
+    "Screening is needed only before a first pregnancy"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -521,8 +521,8 @@
    "explanation_correct": "Screening finds changes before symptoms appear, which is when treatment is simplest.",
    "explanations_wrong": {
     "1": "Waiting for symptoms misses the point of screening.",
-    "2": "The programme applies across adult life, not only before pregnancy.",
-    "3": "Vaccination lowers but does not remove the need for screening."
+    "2": "Vaccination lowers but does not remove the need for screening.",
+    "3": "The programme applies across adult life, not only before pregnancy."
    },
    "key_point": "Cervical screening: attend at the recommended intervals.",
    "id": "nclex-1115"
@@ -536,9 +536,9 @@
    "stem": "What does the nurse teach a family about supporting a relative with a psychotic illness?",
    "options": [
     "Learn his early warning signs and agree who to contact if they return",
+    "Discuss his symptoms only in front of visitors",
     "Stop all his medicines if he seems better",
-    "Keep him away from all social contact",
-    "Discuss his symptoms only in front of visitors"
+    "Keep him away from all social contact"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -546,9 +546,9 @@
    ],
    "explanation_correct": "Recognising early signs and knowing who to contact shortens a relapse and keeps the family involved.",
    "explanations_wrong": {
-    "1": "Stopping medicines is a common cause of relapse.",
-    "2": "Isolation increases the risk of relapse.",
-    "3": "Discussing symptoms in front of visitors breaches his privacy."
+    "1": "Discussing symptoms in front of visitors breaches his privacy.",
+    "2": "Stopping medicines is a common cause of relapse.",
+    "3": "Isolation increases the risk of relapse."
    },
    "key_point": "Relapse: know the early signs and who to call.",
    "id": "nclex-1116"
@@ -562,9 +562,9 @@
    "stem": "A client stopped his antipsychotic because of weight gain. What is the best response?",
    "options": [
     "Explore how the weight gain affects him and arrange a review of the options",
+    "Say nothing, because adherence is his choice",
     "Tell him he must take it or he will be readmitted",
-    "Agree that he should stop the medicine",
-    "Say nothing, because adherence is his choice"
+    "Agree that he should stop the medicine"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -572,9 +572,9 @@
    ],
    "explanation_correct": "Understanding what the side effect costs him lets the team adjust treatment with him rather than against him.",
    "explanations_wrong": {
-    "1": "Silence abandons him to an untreated relapse.",
-    "2": "Agreeing to stop leaves the illness untreated.",
-    "3": "A threat damages trust and does not solve the problem."
+    "1": "A threat damages trust and does not solve the problem.",
+    "2": "Silence abandons him to an untreated relapse.",
+    "3": "Agreeing to stop leaves the illness untreated."
    },
    "key_point": "Adherence: understand the barrier, review the options.",
    "id": "nclex-1117"
@@ -587,20 +587,20 @@
    "item_type": "mcq",
    "stem": "Which razor does the nurse use to shave a client taking an anticoagulant?",
    "options": [
-    "An electric razor",
-    "A disposable razor with shaving foam",
+    "Any razor, as long as the skin is wet",
     "A straight razor",
-    "Any razor, as long as the skin is wet"
+    "An electric razor",
+    "A disposable razor with shaving foam"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "An electric razor does not cut the skin, which matters when bleeding is harder to stop.",
    "explanations_wrong": {
-    "1": "A blade razor can cause bleeding that is difficult to control.",
-    "2": "A straight razor carries the same risk.",
-    "3": "Wet skin does not prevent nicks."
+    "0": "Wet skin does not prevent nicks.",
+    "1": "A straight razor carries the same risk.",
+    "3": "A blade razor can cause bleeding that is difficult to control."
    },
    "key_point": "Anticoagulated client: electric razor only.",
    "id": "nclex-1118"
@@ -613,20 +613,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse help a male client use a urinal in bed?",
    "options": [
-    "Raise the head of the bed, give him privacy and place the urinal within reach",
+    "Keep the side rails down and leave the room without a call bell",
     "Leave the bed flat and place the urinal on the locker",
     "Ask him to hold it upright while lying completely flat",
-    "Keep the side rails down and leave the room without a call bell"
+    "Raise the head of the bed, give him privacy and place the urinal within reach"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A raised head and privacy help him use the urinal successfully, with it left in reach afterwards.",
    "explanations_wrong": {
+    "0": "Leaving without a call bell leaves him without help.",
     "1": "A flat bed makes it hard to use and spills are likely.",
-    "2": "Using it flat is awkward and uncomfortable.",
-    "3": "Leaving without a call bell leaves him without help."
+    "2": "Using it flat is awkward and uncomfortable."
    },
    "key_point": "Urinal: raised head, privacy, within reach.",
    "id": "nclex-1119"
@@ -639,18 +639,18 @@
    "item_type": "mcq",
    "stem": "Why is a bed cradle used for a client with a burn or a leg wound?",
    "options": [
-    "It keeps the bedding off the affected area",
     "It raises the legs above heart level",
+    "It keeps the bedding off the affected area",
     "It warms the feet",
     "It stops the client turning over"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Keeping the weight of the bedding off the area prevents pain and damage to the skin or graft.",
    "explanations_wrong": {
-    "1": "The cradle does not position the legs.",
+    "0": "The cradle does not position the legs.",
     "2": "Warming the feet is not its purpose.",
     "3": "It does not restrict movement."
    },

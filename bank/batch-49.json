@@ -37,20 +37,20 @@
    "item_type": "mcq",
    "stem": "A patient is on an unfractionated heparin infusion. Which test does the nurse monitor?",
    "options": [
-    "The activated partial thromboplastin time",
     "The international normalised ratio",
-    "The platelet count only",
-    "The blood glucose"
+    "The blood glucose",
+    "The activated partial thromboplastin time",
+    "The platelet count only"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Unfractionated heparin is monitored with the activated partial thromboplastin time, which guides rate adjustment, while the platelet count is watched for heparin-induced thrombocytopenia.",
    "explanations_wrong": {
-    "1": "The INR is used for warfarin, not unfractionated heparin.",
-    "2": "Platelets are monitored but do not measure the anticoagulant effect.",
-    "3": "Glucose is unrelated to heparin therapy."
+    "0": "The INR is used for warfarin, not unfractionated heparin.",
+    "1": "Glucose is unrelated to heparin therapy.",
+    "3": "Platelets are monitored but do not measure the anticoagulant effect."
    },
    "key_point": "Heparin infusion: monitor the aPTT.",
    "id": "gulf-0889"
@@ -65,8 +65,8 @@
    "options": [
     "Do not stop the steroid suddenly; follow the tapering plan",
     "Stop it as soon as he feels well",
-    "Double the dose on stressful days without advice",
-    "Take it only when symptoms return"
+    "Take it only when symptoms return",
+    "Double the dose on stressful days without advice"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -75,8 +75,8 @@
    "explanation_correct": "Long-term steroids suppress the adrenal response, so abrupt withdrawal can cause an adrenal crisis, and the dose is reduced gradually.",
    "explanations_wrong": {
     "1": "Sudden withdrawal risks a life-threatening adrenal crisis.",
-    "2": "Doubling without advice is unsafe and needs review.",
-    "3": "It is a regular treatment, not one for flare-ups only."
+    "2": "It is a regular treatment, not one for flare-ups only.",
+    "3": "Doubling without advice is unsafe and needs review."
    },
    "key_point": "Long-term steroids: taper, never stop suddenly.",
    "id": "gulf-0890"
@@ -89,18 +89,18 @@
    "item_type": "mcq",
    "stem": "A patient starting regular morphine is prescribed a laxative. What is the reason?",
    "options": [
-    "Opioids slow the bowel, so constipation is expected and prevented",
     "The laxative improves the pain relief",
+    "Opioids slow the bowel, so constipation is expected and prevented",
     "The laxative prevents addiction",
     "The laxative replaces the need for fluids"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Opioids reduce bowel motility, so a prophylactic laxative is started at the same time rather than waiting for constipation.",
    "explanations_wrong": {
-    "1": "Laxatives do not increase analgesia.",
+    "0": "Laxatives do not increase analgesia.",
     "2": "Laxatives have no effect on dependence.",
     "3": "Fluids and fibre remain important alongside the laxative."
    },
@@ -115,20 +115,20 @@
    "item_type": "mcq",
    "stem": "Before giving the first dose of a new antibiotic, what must the nurse confirm?",
    "options": [
+    "That the patient has had the drug before",
     "Any documented allergy and the reaction it caused",
-    "That the patient has eaten recently",
     "That the patient's family approve",
-    "That the patient has had the drug before"
+    "That the patient has eaten recently"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A documented allergy and the type of reaction determine whether the drug can be given at all, so this is checked before the first dose.",
    "explanations_wrong": {
-    "1": "Food intake does not affect an allergy check.",
+    "0": "A first dose is often given to a patient who has never had the drug.",
     "2": "Family approval is not part of medicine administration.",
-    "3": "A first dose is often given to a patient who has never had the drug."
+    "3": "Food intake does not affect an allergy check."
    },
    "key_point": "Before an antibiotic: check allergy and reaction.",
    "id": "gulf-0892"
@@ -141,20 +141,20 @@
    "item_type": "mcq",
    "stem": "A patient is starting a new antihypertensive. Which observation does the nurse make after the first dose?",
    "options": [
-    "Lying and standing blood pressures with assessment for dizziness",
     "The respiratory rate only",
     "The temperature after two hours",
-    "The blood glucose before the dose"
+    "The blood glucose before the dose",
+    "Lying and standing blood pressures with assessment for dizziness"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A first dose can cause a marked fall in pressure, especially with drugs that block alpha receptors, so postural pressures and symptoms are checked.",
    "explanations_wrong": {
-    "1": "Respiratory rate alone misses the fall in pressure.",
-    "2": "Temperature is not the key observation here.",
-    "3": "Glucose is unrelated to this drug."
+    "0": "Respiratory rate alone misses the fall in pressure.",
+    "1": "Temperature is not the key observation here.",
+    "2": "Glucose is unrelated to this drug."
    },
    "key_point": "New antihypertensive: check lying and standing pressures.",
    "id": "gulf-0893"
@@ -167,20 +167,20 @@
    "item_type": "mcq",
    "stem": "Why is a diuretic usually given in the morning?",
    "options": [
-    "To avoid waking the patient repeatedly at night to pass urine",
     "To increase the night-time urine output",
     "Because it works only in the morning",
-    "To prevent low potassium during the day"
+    "To prevent low potassium during the day",
+    "To avoid waking the patient repeatedly at night to pass urine"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Morning dosing means the diuretic effect happens during the day, which protects sleep and reduces fall risk at night.",
    "explanations_wrong": {
-    "1": "Night-time dosing causes disturbed sleep and falls.",
-    "2": "The drug works whenever it is given.",
-    "3": "Timing does not prevent potassium loss."
+    "0": "Night-time dosing causes disturbed sleep and falls.",
+    "1": "The drug works whenever it is given.",
+    "2": "Timing does not prevent potassium loss."
    },
    "key_point": "Diuretics: give in the morning.",
    "id": "gulf-0894"
@@ -194,9 +194,9 @@
    "stem": "After a nebulised bronchodilator a patient's pulse rises from 88 to 122/min. What should the nurse do?",
    "options": [
     "Note the change, reassure the patient and report if it persists or symptoms worsen",
-    "Stop all bronchodilators permanently",
     "Give a beta blocker to slow the pulse",
-    "Ignore it because it is unrelated to the drug"
+    "Ignore it because it is unrelated to the drug",
+    "Stop all bronchodilators permanently"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -204,9 +204,9 @@
    ],
    "explanation_correct": "Tremor and tachycardia are common transient effects of bronchodilators, so the response is monitored and reported if it is severe or persistent.",
    "explanations_wrong": {
-    "1": "Stopping treatment without review leaves the bronchospasm untreated.",
-    "2": "A beta blocker without an order is unsafe in this setting.",
-    "3": "The drug commonly causes tachycardia and needs monitoring."
+    "1": "A beta blocker without an order is unsafe in this setting.",
+    "2": "The drug commonly causes tachycardia and needs monitoring.",
+    "3": "Stopping treatment without review leaves the bronchospasm untreated."
    },
    "key_point": "Bronchodilators: expect tachycardia, monitor and report if severe.",
    "id": "gulf-0895"
@@ -221,8 +221,8 @@
    "options": [
     "Whether the remedy also contains paracetamol, to avoid exceeding the daily limit",
     "Whether the remedy contains vitamin C",
-    "Whether the remedy is sugar free",
-    "Whether the remedy is taken with food"
+    "Whether the remedy is taken with food",
+    "Whether the remedy is sugar free"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -231,8 +231,8 @@
    "explanation_correct": "Many combination cold remedies contain paracetamol, so adding one can exceed the safe daily total and cause liver injury.",
    "explanations_wrong": {
     "1": "Vitamin C content is not the safety concern.",
-    "2": "Sugar content matters in diabetes but not for overdose risk.",
-    "3": "Food does not change the risk of exceeding the dose."
+    "2": "Food does not change the risk of exceeding the dose.",
+    "3": "Sugar content matters in diabetes but not for overdose risk."
    },
    "key_point": "Combination remedies: check for hidden paracetamol.",
    "id": "gulf-0896"
@@ -245,14 +245,14 @@
    "item_type": "mcq",
    "stem": "How does the nurse give a subcutaneous heparin injection?",
    "options": [
-    "Into the abdomen at a site away from the umbilicus, without expelling air or massaging",
+    "Into a bruised area to avoid new puncture sites",
     "Into the deltoid muscle with firm massage afterwards",
     "Into the same abdominal spot each time",
-    "Into a bruised area to avoid new puncture sites"
+    "Into the abdomen at a site away from the umbilicus, without expelling air or massaging"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Abdominal subcutaneous tissue gives reliable absorption, and avoiding massage and bruising reduces haematoma formation.",
    "explanations_wrong": {},
@@ -267,20 +267,20 @@
    "item_type": "mcq",
    "stem": "A patient needs intravenous potassium. Which action is correct?",
    "options": [
+    "Give it into a peripheral line at the highest rate",
     "Give it diluted and infused at the prescribed rate, never as a bolus",
-    "Give it undiluted as a slow bolus",
     "Infuse it as fast as possible to correct the level",
-    "Give it into a peripheral line at the highest rate"
+    "Give it undiluted as a slow bolus"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Concentrated potassium can cause fatal dysrhythmias, so it is diluted and infused at a controlled rate with cardiac monitoring when required.",
    "explanations_wrong": {
-    "1": "A bolus of potassium can stop the heart.",
+    "0": "High-rate peripheral infusion irritates veins and is unsafe.",
     "2": "Rapid infusion causes dysrhythmias and vein damage.",
-    "3": "High-rate peripheral infusion irritates veins and is unsafe."
+    "3": "A bolus of potassium can stop the heart."
    },
    "key_point": "IV potassium: dilute it, control the rate, never bolus.",
    "id": "gulf-0898"
@@ -293,20 +293,20 @@
    "item_type": "mcq",
    "stem": "A patient's pre-meal glucose is 62 mg/dL and the prescribed insulin is due. What should the nurse do?",
    "options": [
-    "Hold the dose, treat the low glucose and report as the protocol directs",
     "Give the full dose because it is prescribed",
-    "Give half the dose and say nothing",
-    "Give the dose and a snack afterwards"
+    "Hold the dose, treat the low glucose and report as the protocol directs",
+    "Give the dose and a snack afterwards",
+    "Give half the dose and say nothing"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Giving insulin at a low glucose can cause severe hypoglycaemia, so the dose is withheld, the low reading treated and the prescriber informed.",
    "explanations_wrong": {
-    "1": "The prescribed dose can be unsafe when the glucose is low.",
-    "2": "A half dose without reporting still risks hypoglycaemia.",
-    "3": "Giving insulin then a snack does not prevent a further fall."
+    "0": "The prescribed dose can be unsafe when the glucose is low.",
+    "2": "Giving insulin then a snack does not prevent a further fall.",
+    "3": "A half dose without reporting still risks hypoglycaemia."
    },
    "key_point": "Low glucose: hold the insulin, treat, report.",
    "id": "gulf-0899"
@@ -345,20 +345,20 @@
    "item_type": "mcq",
    "stem": "A breastfeeding mother asks about alcohol. Which advice is correct?",
    "options": [
-    "Occasional small amounts are best avoided around feeds, and she should not feed while affected",
     "Alcohol increases milk supply so it is helpful",
     "She should drink a glass of wine before every feed to relax",
-    "Alcohol has no effect on a breastfed baby"
+    "Alcohol has no effect on a breastfed baby",
+    "Occasional small amounts are best avoided around feeds, and she should not feed while affected"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Alcohol passes into milk, so feeding is planned around it and heavy use is avoided; it does not improve supply.",
    "explanations_wrong": {
-    "1": "Alcohol does not increase supply and can reduce it.",
-    "2": "Drinking before every feed exposes the baby repeatedly.",
-    "3": "Alcohol does reach the baby through milk."
+    "0": "Alcohol does not increase supply and can reduce it.",
+    "1": "Drinking before every feed exposes the baby repeatedly.",
+    "2": "Alcohol does reach the baby through milk."
    },
    "key_point": "Breastfeeding and alcohol: avoid feeding while affected.",
    "id": "gulf-0901"
@@ -371,20 +371,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse instruct a woman to use entonox in labour?",
    "options": [
-    "Start breathing it as the contraction begins and stop when it ends",
     "Breathe it continuously between contractions",
     "Use it only in the second stage",
-    "Hold the mask away from the face during contractions"
+    "Hold the mask away from the face during contractions",
+    "Start breathing it as the contraction begins and stop when it ends"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Entonox works within about a minute, so it is started at the beginning of a contraction for the peak effect.",
    "explanations_wrong": {
-    "1": "Continuous use between contractions causes drowsiness.",
-    "2": "It is useful throughout established labour, not only at the end.",
-    "3": "Holding it away means no analgesia is inhaled."
+    "0": "Continuous use between contractions causes drowsiness.",
+    "1": "It is useful throughout established labour, not only at the end.",
+    "2": "Holding it away means no analgesia is inhaled."
    },
    "key_point": "Entonox: start at the beginning of the contraction.",
    "id": "gulf-0902"
@@ -397,20 +397,20 @@
    "item_type": "mcq",
    "stem": "A woman received a parenteral opioid two hours before birth. What does the nurse watch for in the newborn?",
    "options": [
-    "Respiratory depression and poor feeding, with monitoring and support ready",
+    "Raised blood glucose needing insulin",
     "Hyperactivity and a high-pitched cry only",
     "Increased birth weight",
-    "Raised blood glucose needing insulin"
+    "Respiratory depression and poor feeding, with monitoring and support ready"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Opioids given close to birth can depress the newborn's breathing, so the baby is monitored closely with resuscitation equipment available.",
    "explanations_wrong": {
+    "0": "Hypoglycaemia rather than hyperglycaemia is the concern.",
     "1": "Sedation rather than hyperactivity is the expected effect.",
-    "2": "The opioid does not affect birth weight.",
-    "3": "Hypoglycaemia rather than hyperglycaemia is the concern."
+    "2": "The opioid does not affect birth weight."
    },
    "key_point": "Opioid near birth: watch the newborn's breathing.",
    "id": "gulf-0903"
@@ -425,8 +425,8 @@
    "options": [
     "Vitamin D drops as recommended",
     "Iron injections every month",
-    "Extra water between feeds",
-    "Calcium tablets crushed into milk"
+    "Calcium tablets crushed into milk",
+    "Extra water between feeds"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -435,8 +435,8 @@
    "explanation_correct": "Breast milk does not supply enough vitamin D, so drops are recommended for breastfed babies.",
    "explanations_wrong": {
     "1": "Iron injections are not routine for a breastfed baby.",
-    "2": "Extra water is unnecessary and reduces milk intake.",
-    "3": "Calcium tablets are not the supplement needed."
+    "2": "Calcium tablets are not the supplement needed.",
+    "3": "Extra water is unnecessary and reduces milk intake."
    },
    "key_point": "Breastfed baby: vitamin D drops.",
    "id": "gulf-0904"
@@ -449,20 +449,20 @@
    "item_type": "mcq",
    "stem": "A ten-day-old baby has a sticky eye with mild redness. What does the nurse advise?",
    "options": [
-    "Clean the eye gently and have it reviewed, as newborn conjunctivitis needs treatment",
-    "Apply breast milk and wait two weeks",
+    "Leave it because sticky eyes are always harmless",
     "Use a strong antiseptic drop from the cupboard",
-    "Leave it because sticky eyes are always harmless"
+    "Apply breast milk and wait two weeks",
+    "Clean the eye gently and have it reviewed, as newborn conjunctivitis needs treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A sticky red eye in a newborn may be infection and needs review and prescribed treatment, with gentle cleaning meanwhile.",
    "explanations_wrong": {
-    "1": "Untreated infection can damage the eye.",
-    "2": "Unprescribed antiseptics can harm the eye.",
-    "3": "Not all sticky eyes are harmless."
+    "0": "Not all sticky eyes are harmless.",
+    "1": "Unprescribed antiseptics can harm the eye.",
+    "2": "Untreated infection can damage the eye."
    },
    "key_point": "Newborn sticky eye: clean gently and get it reviewed.",
    "id": "gulf-0905"
@@ -475,20 +475,20 @@
    "item_type": "mcq",
    "stem": "A woman reports cramping abdominal pain while breastfeeding in the first days after birth. What does the nurse explain?",
    "options": [
-    "These are afterpains from the uterus contracting, which breastfeeding stimulates",
     "This is a sign of infection needing antibiotics",
-    "This means the uterus is not contracting",
-    "This is unrelated to breastfeeding"
+    "This is unrelated to breastfeeding",
+    "These are afterpains from the uterus contracting, which breastfeeding stimulates",
+    "This means the uterus is not contracting"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Afterpains are normal contractions of involution, stronger during breastfeeding, and prescribed analgesia can help.",
    "explanations_wrong": {
-    "1": "Infection usually brings fever and offensive lochia.",
-    "2": "Afterpains show the uterus is contracting.",
-    "3": "Breastfeeding releases oxytocin, which increases the contractions."
+    "0": "Infection usually brings fever and offensive lochia.",
+    "1": "Breastfeeding releases oxytocin, which increases the contractions.",
+    "3": "Afterpains show the uterus is contracting."
    },
    "key_point": "Afterpains: normal involution, stronger with feeding.",
    "id": "gulf-0906"
@@ -501,20 +501,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse advise a mother to put her baby down to sleep?",
    "options": [
+    "On a soft sofa beside her",
     "On the back, in a cot with a firm mattress and no loose bedding",
-    "On the front to strengthen the neck",
     "On the side with a pillow for support",
-    "On a soft sofa beside her"
+    "On the front to strengthen the neck"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Back sleeping on a firm surface without loose bedding reduces the risk of sudden infant death.",
    "explanations_wrong": {
-    "1": "Front sleeping is associated with a higher risk.",
+    "0": "A sofa is unsafe for infant sleep.",
     "2": "Side sleeping is less stable and not recommended.",
-    "3": "A sofa is unsafe for infant sleep."
+    "3": "Front sleeping is associated with a higher risk."
    },
    "key_point": "Baby sleep: on the back, firm surface, no loose bedding.",
    "id": "gulf-0907"
@@ -527,20 +527,20 @@
    "item_type": "mcq",
    "stem": "Why does the nurse encourage fluids during labour?",
    "options": [
-    "Labour is physically demanding and dehydration reduces uterine action",
+    "Fluids replace the need for monitoring",
     "Fluids shorten the second stage only",
-    "Fluids prevent the need for an epidural",
-    "Fluids replace the need for monitoring"
+    "Labour is physically demanding and dehydration reduces uterine action",
+    "Fluids prevent the need for an epidural"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Labour causes fluid loss and fatigue, and dehydration impairs contractions and raises the risk of ketosis.",
    "explanations_wrong": {
+    "0": "Monitoring of mother and baby remains necessary whatever she drinks.",
     "1": "The benefit applies throughout labour.",
-    "2": "Hydration does not determine analgesia needs.",
-    "3": "Monitoring of mother and baby remains necessary whatever she drinks."
+    "3": "Hydration does not determine analgesia needs."
    },
    "key_point": "Labour: keep her hydrated.",
    "id": "gulf-0908"
@@ -575,20 +575,20 @@
    "item_type": "mcq",
    "stem": "When are bed rails appropriate for a patient?",
    "options": [
-    "When the patient needs them for support or safety and can be assessed as suitable",
-    "For every patient as a routine measure",
     "Only for patients who are confused",
-    "To replace supervision of a restless patient"
+    "For every patient as a routine measure",
+    "To replace supervision of a restless patient",
+    "When the patient needs them for support or safety and can be assessed as suitable"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Rails help a patient who uses them for support or turning, but they can increase risk in a patient who climbs, so suitability is assessed.",
    "explanations_wrong": {
+    "0": "Rails may increase risk in a confused patient who climbs over them.",
     "1": "Routine use for all patients is not appropriate.",
-    "2": "Rails may increase risk in a confused patient who climbs over them.",
-    "3": "Rails do not replace supervision."
+    "2": "Rails do not replace supervision."
    },
    "key_point": "Bed rails: use them only after assessing the patient.",
    "id": "gulf-0910"
@@ -601,20 +601,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse help a patient use a commode?",
    "options": [
-    "Provide privacy, position it safely and stay nearby without intruding",
-    "Leave the room and return after 20 minutes",
     "Ask the patient to walk to the bathroom instead",
-    "Keep the curtain open for observation"
+    "Leave the room and return after 20 minutes",
+    "Keep the curtain open for observation",
+    "Provide privacy, position it safely and stay nearby without intruding"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Safety and dignity mean a safely positioned commode with privacy and the nurse close enough to respond.",
    "explanations_wrong": {
+    "0": "A patient who needs a commode may not be safe to walk.",
     "1": "Leaving for 20 minutes risks a fall or a call for help being missed.",
-    "2": "A patient who needs a commode may not be safe to walk.",
-    "3": "An open curtain removes privacy."
+    "2": "An open curtain removes privacy."
    },
    "key_point": "Commode: safe position, privacy, stay nearby.",
    "id": "gulf-0911"
@@ -627,20 +627,20 @@
    "item_type": "mcq",
    "stem": "How often does an unconscious patient need mouth care?",
    "options": [
-    "At least every few hours, and more often if the mouth is dry",
     "Once a day at the morning wash",
     "Twice a week",
-    "Only when the family asks"
+    "Only when the family asks",
+    "At least every few hours, and more often if the mouth is dry"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "An unconscious patient cannot clean the mouth or swallow, so frequent care prevents dryness, infection and discomfort.",
    "explanations_wrong": {
-    "1": "Once a day is not enough to keep the mouth healthy.",
-    "2": "Twice a week allows severe mucosal problems.",
-    "3": "Care is part of the nursing routine, not only on request."
+    "0": "Once a day is not enough to keep the mouth healthy.",
+    "1": "Twice a week allows severe mucosal problems.",
+    "2": "Care is part of the nursing routine, not only on request."
    },
    "key_point": "Unconscious mouth care: every few hours.",
    "id": "gulf-0912"
@@ -653,20 +653,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse care for the eyes of an unconscious patient?",
    "options": [
-    "Clean gently and keep the lids closed, using the prescribed lubricant",
-    "Leave the eyes open to allow drainage",
     "Apply a tight pad and change it weekly",
-    "Instil unprescribed drops every hour"
+    "Clean gently and keep the lids closed, using the prescribed lubricant",
+    "Instil unprescribed drops every hour",
+    "Leave the eyes open to allow drainage"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "An unconscious patient cannot blink, so the cornea dries and can be damaged; gentle cleaning with lids closed and prescribed lubrication protects it.",
    "explanations_wrong": {
-    "1": "Open eyes allow corneal drying and injury.",
-    "2": "A tight pad with infrequent changes risks infection.",
-    "3": "Unprescribed drops are not appropriate."
+    "0": "A tight pad with infrequent changes risks infection.",
+    "2": "Unprescribed drops are not appropriate.",
+    "3": "Open eyes allow corneal drying and injury."
    },
    "key_point": "Unconscious eyes: clean gently, keep closed, lubricate.",
    "id": "gulf-0913"
@@ -679,20 +679,20 @@
    "item_type": "mcq",
    "stem": "A patient with diabetes has thickened nails and calluses. What should the nurse advise?",
    "options": [
+    "Wear tight shoes to reshape the feet",
     "See a podiatrist rather than cutting the nails or corns himself",
-    "Cut the corns with a razor at home",
     "Soak the feet in hot water for an hour daily",
-    "Wear tight shoes to reshape the feet"
+    "Cut the corns with a razor at home"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Reduced sensation and poor circulation mean self-treatment risks injury and infection, so a podiatrist manages nail and callus care.",
    "explanations_wrong": {
-    "1": "Cutting corns at home risks wounds that do not heal.",
+    "0": "Tight shoes cause pressure damage.",
     "2": "Prolonged hot soaking macerates the skin and risks burns.",
-    "3": "Tight shoes cause pressure damage."
+    "3": "Cutting corns at home risks wounds that do not heal."
    },
    "key_point": "Diabetic feet: podiatry, not home cutting.",
    "id": "gulf-0914"
@@ -706,9 +706,9 @@
    "stem": "A nurse has not completed a dressing change by the end of the shift. What should she do?",
    "options": [
     "Hand it over clearly with the reason and the plan for when it is due",
-    "Leave the dressing and say nothing",
     "Record that it was done to close the task",
-    "Ask the patient to remind the next shift"
+    "Ask the patient to remind the next shift",
+    "Leave the dressing and say nothing"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -716,9 +716,9 @@
    ],
    "explanation_correct": "An unfinished task must be handed over with its urgency so the next shift can act, and recording it as done would be falsification.",
    "explanations_wrong": {
-    "1": "Silence risks the dressing being missed.",
-    "2": "Recording an undone task as done is dishonest.",
-    "3": "The patient should not carry the responsibility for nursing tasks."
+    "1": "Recording an undone task as done is dishonest.",
+    "2": "The patient should not carry the responsibility for nursing tasks.",
+    "3": "Silence risks the dressing being missed."
    },
    "key_point": "Unfinished care: hand it over with the reason and plan.",
    "id": "gulf-0915"
@@ -731,20 +731,20 @@
    "item_type": "mcq",
    "stem": "A patient is fasting for religious reasons and refuses his medicines during daylight hours. What should the nurse do?",
    "options": [
-    "Explore the reason and discuss timing with the prescriber and patient",
     "Insist he takes the medicines at the prescribed times",
+    "Stop all his medicines until the fast ends",
     "Record him as non-compliant and take no further action",
-    "Stop all his medicines until the fast ends"
+    "Explore the reason and discuss timing with the prescriber and patient"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Respecting the patient's beliefs while ensuring treatment works means discussing timing and alternatives with the prescriber.",
    "explanations_wrong": {
-    "1": "Forcing medicines disregards his beliefs and consent.",
-    "2": "Labelling him non-compliant is judgemental and unhelpful.",
-    "3": "Stopping treatment altogether may harm him."
+    "0": "Forcing medicines disregards his beliefs and consent.",
+    "1": "Stopping treatment altogether may harm him.",
+    "2": "Labelling him non-compliant is judgemental and unhelpful."
    },
    "key_point": "Religious fasting: discuss timing with the prescriber.",
    "id": "gulf-0916"

@@ -41,20 +41,20 @@
    "item_type": "mcq",
    "stem": "A provider gives the nurse a verbal order for a new medicine. What should the nurse do?",
    "options": [
-    "Write it down and read it back to the provider before acting on it",
-    "Act on it and record it at the end of the shift",
+    "Wait for the provider to write it himself later",
     "Ask another nurse to remember it for her",
-    "Wait for the provider to write it himself later"
+    "Act on it and record it at the end of the shift",
+    "Write it down and read it back to the provider before acting on it"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Reading the order back confirms the drug and dose, which is where verbal orders go wrong.",
    "explanations_wrong": {
-    "1": "Recording at the end of the shift relies on memory.",
-    "2": "Passing the order to a colleague breaks the chain of accountability.",
-    "3": "Waiting delays a treatment that may be needed now."
+    "0": "Waiting delays a treatment that may be needed now.",
+    "1": "Passing the order to a colleague breaks the chain of accountability.",
+    "2": "Recording at the end of the shift relies on memory."
    },
    "key_point": "Verbal orders: write, read back, then act.",
    "id": "nclex-1073"
@@ -93,19 +93,19 @@
    "item_type": "mcq",
    "stem": "Why does the nurse avoid moving a client to a different bed at night?",
    "options": [
-    "Unfamiliar surroundings increase confusion and the risk of falling",
-    "Beds are harder to clean at night",
     "The night staff cannot lift clients",
+    "Beds are harder to clean at night",
+    "Unfamiliar surroundings increase confusion and the risk of falling",
     "It changes the client's breakfast time"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A move at night costs sleep and orientation, which raises the risk of confusion and falls.",
    "explanations_wrong": {
+    "0": "Lifting equipment is available at night.",
     "1": "Cleaning schedules are not the reason.",
-    "2": "Lifting equipment is available at night.",
     "3": "Meal times are not affected by a bed move."
    },
    "key_point": "Avoid night moves: sleep and orientation matter.",
@@ -119,20 +119,20 @@
    "item_type": "mcq",
    "stem": "The nurse realises she gave a client the wrong tablet. What should she do first?",
    "options": [
-    "Assess the client and report the error so treatment can be given if needed",
-    "Wait to see whether the client has any effect",
     "Record the correct medicine as though it had been given",
-    "Tell the client it was the right tablet to avoid worry"
+    "Wait to see whether the client has any effect",
+    "Tell the client it was the right tablet to avoid worry",
+    "Assess the client and report the error so treatment can be given if needed"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Assessment and reporting come first, because the client may need treatment and the team needs to know.",
    "explanations_wrong": {
+    "0": "Recording a false entry is falsification.",
     "1": "Waiting delays any treatment the error requires.",
-    "2": "Recording a false entry is falsification.",
-    "3": "Misleading the client removes his chance to be monitored."
+    "2": "Misleading the client removes his chance to be monitored."
    },
    "key_point": "Medication error: assess, report, then document honestly.",
    "id": "nclex-1076"
@@ -146,17 +146,17 @@
    "item_type": "mcq",
    "stem": "A client starting allopurinol for gout asks when the attacks will stop. What does the nurse teach?",
    "options": [
-    "It may take several weeks, so keep taking it and report any rash",
     "It works within an hour of the first dose",
     "It should be stopped between attacks",
-    "It replaces the need to reduce alcohol"
+    "It replaces the need to reduce alcohol",
+    "It may take several weeks, so keep taking it and report any rash"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "The drug lowers urate slowly, so attacks settle over weeks and a rash needs reporting because it can signal a reaction.",
    "explanations_wrong": {
-    "1": "An hour is far too soon for the urate to fall.",
-    "2": "Stopping between attacks allows the urate to rise again.",
-    "3": "Alcohol still triggers attacks and still needs limiting."
+    "0": "An hour is far too soon for the urate to fall.",
+    "1": "Stopping between attacks allows the urate to rise again.",
+    "2": "Alcohol still triggers attacks and still needs limiting."
    },
    "key_point": "Allopurinol: weeks to work, keep taking it, report a rash."
   },
@@ -170,8 +170,8 @@
    "options": [
     "It keeps the drops in the eye and reduces the amount absorbed into the body",
     "It makes the drops sting less",
-    "It stops the drops running onto the cheek only",
-    "It makes the bottle last longer"
+    "It makes the bottle last longer",
+    "It stops the drops running onto the cheek only"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -180,8 +180,8 @@
    "explanation_correct": "Pressing on the tear duct keeps the drug on the eye surface and limits systemic effects.",
    "explanations_wrong": {
     "1": "Stinging is not what the pressure changes.",
-    "2": "Reducing run off is a small part of the purpose.",
-    "3": "Bottle life is unaffected by the technique."
+    "2": "Bottle life is unaffected by the technique.",
+    "3": "Reducing run off is a small part of the purpose."
    },
    "key_point": "Eye drops: press the inner corner after instilling.",
    "id": "nclex-1078"
@@ -194,18 +194,18 @@
    "item_type": "mcq",
    "stem": "Why is glyceryl trinitrate given under the tongue for angina?",
    "options": [
-    "It is absorbed quickly through the mouth into the circulation",
     "It tastes better that way",
+    "It is absorbed quickly through the mouth into the circulation",
     "It protects the stomach lining",
     "It can then be swallowed slowly"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "The sublingual route bypasses the gut and gives a rapid effect when the pain needs relieving now.",
    "explanations_wrong": {
-    "1": "Taste is not the reason for the route.",
+    "0": "Taste is not the reason for the route.",
     "2": "Gastric protection is unrelated to this drug.",
     "3": "Swallowing it slows the effect the client needs."
    },
@@ -220,20 +220,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse teach a client to store unopened insulin?",
    "options": [
-    "In the refrigerator, never next to the freezer compartment",
     "In the freezer to keep it fresh longer",
     "In a warm cupboard near the cooker",
-    "In direct sunlight on a windowsill"
+    "In direct sunlight on a windowsill",
+    "In the refrigerator, never next to the freezer compartment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "Cool storage keeps insulin potent, while freezing destroys it.",
    "explanations_wrong": {
-    "1": "Freezing inactivates the insulin.",
-    "2": "Warmth degrades the insulin so it loses its effect.",
-    "3": "Sunlight and heat break it down."
+    "0": "Freezing inactivates the insulin.",
+    "1": "Warmth degrades the insulin so it loses its effect.",
+    "2": "Sunlight and heat break it down."
    },
    "key_point": "Insulin: refrigerate, never freeze.",
    "id": "nclex-1080"
@@ -247,9 +247,9 @@
    "stem": "The nurse sees flames in a store room. What should she do first?",
    "options": [
     "Move the clients who are closest to the fire to safety",
-    "Look for the source of the fire before moving anyone",
     "Collect the client notes before leaving",
-    "Open the windows to let the smoke out"
+    "Open the windows to let the smoke out",
+    "Look for the source of the fire before moving anyone"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -257,9 +257,9 @@
    ],
    "explanation_correct": "Removing people from danger comes first, and the alarm and containment follow.",
    "explanations_wrong": {
-    "1": "Searching for the cause delays the evacuation.",
-    "2": "Notes are not worth a life and can be replaced.",
-    "3": "Open windows feed the fire with air."
+    "1": "Notes are not worth a life and can be replaced.",
+    "2": "Open windows feed the fire with air.",
+    "3": "Searching for the cause delays the evacuation."
    },
    "key_point": "Fire: people first, then alarm and containment.",
    "id": "nclex-1081"
@@ -272,20 +272,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse clean a spill of blood on the floor?",
    "options": [
+    "Leave it for the cleaning staff without telling anyone",
     "Wear gloves, absorb the spill, then clean the area with the prescribed disinfectant",
     "Wipe it with a paper towel and continue",
-    "Rinse it with water only",
-    "Leave it for the cleaning staff without telling anyone"
+    "Rinse it with water only"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Gloves, absorption and a disinfectant that kills blood borne organisms protect staff and clients.",
    "explanations_wrong": {
-    "1": "A paper towel alone leaves organisms on the floor.",
-    "2": "Water does not disinfect the area.",
-    "3": "An unmarked spill endangers everyone who walks there."
+    "0": "An unmarked spill endangers everyone who walks there.",
+    "2": "A paper towel alone leaves organisms on the floor.",
+    "3": "Water does not disinfect the area."
    },
    "key_point": "Blood spill: gloves, absorb, disinfect.",
    "id": "nclex-1082"
@@ -298,20 +298,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse do when a sharps container is three quarters full?",
    "options": [
-    "Close it and replace it with a new container",
     "Press the contents down to make room",
-    "Carry it to the bin at the end of the shift",
-    "Keep using it until it is completely full"
+    "Close it and replace it with a new container",
+    "Keep using it until it is completely full",
+    "Carry it to the bin at the end of the shift"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Replacing it before it is full prevents needlestick injuries from items sticking out.",
    "explanations_wrong": {
-    "1": "Pressing the contents down is how injuries happen.",
-    "2": "Carrying a full container risks a spill.",
-    "3": "An overfull container is unsafe to use."
+    "0": "Pressing the contents down is how injuries happen.",
+    "2": "An overfull container is unsafe to use.",
+    "3": "Carrying a full container risks a spill."
    },
    "key_point": "Sharps bin: replace it before it is full.",
    "id": "nclex-1083"
@@ -350,20 +350,20 @@
    "item_type": "mcq",
    "stem": "A wound drain that was draining serous fluid suddenly puts out 200 mL of bright blood in an hour. What should the nurse do?",
    "options": [
-    "Report it at once and check the client's pulse and blood pressure",
-    "Empty the drain and record the volume at the end of the shift",
     "Clamp the drain and say nothing",
-    "Turn the drain off suction and continue observing"
+    "Report it at once and check the client's pulse and blood pressure",
+    "Turn the drain off suction and continue observing",
+    "Empty the drain and record the volume at the end of the shift"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "A sudden bloody output suggests fresh bleeding, which needs immediate vital signs and reporting.",
    "explanations_wrong": {
-    "1": "Waiting until the end of the shift risks missing deterioration.",
-    "2": "Clamping without an order is unsafe.",
-    "3": "Simply observing delays the response the client needs."
+    "0": "Clamping without an order is unsafe.",
+    "2": "Simply observing delays the response the client needs.",
+    "3": "Waiting until the end of the shift risks missing deterioration."
    },
    "key_point": "Drain: sudden blood means check vitals and report.",
    "id": "nclex-1085"
@@ -377,8 +377,8 @@
    "stem": "Which item belongs on the pre-operative checklist before a client goes to theatre?",
    "options": [
     "Allergy status, consent, fasting status and removal of jewellery and dentures",
-    "The client's next of kin's telephone number",
     "The number of visitors expected",
+    "The client's next of kin's telephone number",
     "The client's preferred meal after surgery"
    ],
    "correct_index": 0,
@@ -387,8 +387,8 @@
    ],
    "explanation_correct": "These four items prevent the commonest pre-operative errors, from allergic reactions to retained metal.",
    "explanations_wrong": {
-    "1": "Contact details are useful but not a safety check.",
-    "2": "Visitor numbers do not affect theatre safety.",
+    "1": "Visitor numbers do not affect theatre safety.",
+    "2": "Contact details are useful but not a safety check.",
     "3": "Meal preference is not a safety item."
    },
    "key_point": "Pre-op: allergies, consent, fasting, jewellery and dentures.",
@@ -403,9 +403,9 @@
    "stem": "Which findings suggest hypoglycaemia in a client with diabetes?",
    "options": [
     "Sweating, tremor, hunger and confusion",
-    "Dry skin, thirst and frequent urination",
     "Deep rapid breathing with a fruity breath",
-    "Slow speech with cold intolerance and weight gain"
+    "Slow speech with cold intolerance and weight gain",
+    "Dry skin, thirst and frequent urination"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -424,20 +424,20 @@
    "item_type": "mcq",
    "stem": "A client with heart failure is breathless and coughing up pink frothy sputum. What should the nurse do first?",
    "options": [
-    "Sit him upright, give oxygen as prescribed and call for help",
-    "Lay him flat to ease breathing",
     "Give a large drink of water",
-    "Leave him to rest and reassess in an hour"
+    "Sit him upright, give oxygen as prescribed and call for help",
+    "Leave him to rest and reassess in an hour",
+    "Lay him flat to ease breathing"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "explanation_correct": "Pink frothy sputum means fluid in the lungs, so sitting him up, oxygen and urgent help are needed.",
    "explanations_wrong": {
-    "1": "Lying flat worsens the congestion.",
-    "2": "Drinking adds to the fluid load and risks aspiration.",
-    "3": "An hour's delay could be fatal."
+    "0": "Drinking adds to the fluid load and risks aspiration.",
+    "2": "An hour's delay could be fatal.",
+    "3": "Lying flat worsens the congestion."
    },
    "key_point": "Pink frothy sputum: upright, oxygen, urgent help.",
    "id": "nclex-1088"
@@ -450,20 +450,20 @@
    "item_type": "mcq",
    "stem": "A client's urine output has fallen to 18 mL/hour for two shifts and his creatinine is rising. What does this suggest?",
    "options": [
-    "Acute kidney injury, which needs reporting and fluid assessment",
+    "Overhydration with a good output",
     "Normal overnight concentration of urine",
     "An expected change with age that needs no action",
-    "Overhydration with a good output"
+    "Acute kidney injury, which needs reporting and fluid assessment"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "explanation_correct": "A low output with a rising creatinine shows the kidneys are not filtering, which needs prompt review.",
    "explanations_wrong": {
+    "0": "The low output is the opposite of overhydration.",
     "1": "This output is below the expected minimum for an adult.",
-    "2": "A rising creatinine is not a normal age change.",
-    "3": "The low output is the opposite of overhydration."
+    "2": "A rising creatinine is not a normal age change."
    },
    "key_point": "Low output with rising creatinine: acute kidney injury.",
    "id": "nclex-1089"
@@ -477,9 +477,9 @@
    "stem": "What does the nurse teach an older woman about protecting her bones?",
    "options": [
     "Weight bearing exercise, enough calcium and vitamin D, and not smoking",
-    "Only swimming, because it protects the joints",
+    "Avoid all exercise to prevent fractures",
     "Calcium supplements alone are enough",
-    "Avoid all exercise to prevent fractures"
+    "Only swimming, because it protects the joints"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -487,9 +487,9 @@
    ],
    "explanation_correct": "Bone loading through weight bearing exercise, adequate calcium and vitamin D and not smoking all slow bone loss.",
    "explanations_wrong": {
-    "1": "Swimming does not load the bones in the same way.",
+    "1": "Inactivity speeds bone loss and raises the risk of fracture.",
     "2": "Supplements without exercise and vitamin D do less.",
-    "3": "Inactivity speeds bone loss and raises the risk of fracture."
+    "3": "Swimming does not load the bones in the same way."
    },
    "key_point": "Bones: weight bearing exercise, calcium, vitamin D, no smoking.",
    "id": "nclex-1090"
@@ -502,20 +502,20 @@
    "item_type": "mcq",
    "stem": "Which food does the nurse advise a pregnant woman to avoid?",
    "options": [
-    "Unpasteurised soft cheese and chilled ready to eat meats",
-    "Cooked chicken that is piping hot",
     "Washed fresh fruit",
-    "Pasteurised milk"
+    "Pasteurised milk",
+    "Unpasteurised soft cheese and chilled ready to eat meats",
+    "Cooked chicken that is piping hot"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "These foods can carry listeria, which causes infection that can harm the pregnancy.",
    "explanations_wrong": {
-    "1": "Thoroughly cooked food is safe.",
-    "2": "Washed fruit is not the risk in this advice.",
-    "3": "Pasteurised milk is safe and does not carry this risk."
+    "0": "Washed fruit is not the risk in this advice.",
+    "1": "Pasteurised milk is safe and does not carry this risk.",
+    "3": "Thoroughly cooked food is safe."
    },
    "key_point": "Pregnancy: avoid unpasteurised soft cheese and chilled ready to eat meats.",
    "id": "nclex-1091"
@@ -528,20 +528,20 @@
    "item_type": "mcq",
    "stem": "What does the nurse do during a meal with a client who has anorexia nervosa?",
    "options": [
-    "Stay with her through the meal and the set period afterwards",
-    "Leave her alone so she does not feel watched",
+    "Discuss her weight at the table",
     "Allow her to choose whether she eats",
-    "Discuss her weight at the table"
+    "Stay with her through the meal and the set period afterwards",
+    "Leave her alone so she does not feel watched"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Staying through the meal and the period after it prevents hiding or discarding food and gives consistent support.",
    "explanations_wrong": {
-    "1": "Leaving her alone allows food to be hidden or thrown away.",
-    "2": "Weight talk at meals increases anxiety.",
-    "3": "The treatment plan sets the intake, not her choice at the table."
+    "0": "The treatment plan sets the intake, not her choice at the table.",
+    "1": "Weight talk at meals increases anxiety.",
+    "3": "Leaving her alone allows food to be hidden or thrown away."
    },
    "key_point": "Eating disorder: stay through the meal and after it.",
    "id": "nclex-1092"
@@ -554,20 +554,20 @@
    "item_type": "mcq",
    "stem": "A client stops talking in the middle of describing his wife's death. What is the best response?",
    "options": [
-    "Stay quietly with him and give him time to continue",
-    "Fill the silence with questions",
     "Leave the room to give him privacy",
-    "Tell him to carry on because time is short"
+    "Tell him to carry on because time is short",
+    "Stay quietly with him and give him time to continue",
+    "Fill the silence with questions"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Silence gives him room to feel and to find the words, which is part of the therapeutic relationship.",
    "explanations_wrong": {
-    "1": "Filling the silence takes the moment away from him.",
-    "2": "Leaving ends the contact he may still want.",
-    "3": "Rushing him closes the conversation down."
+    "0": "Leaving ends the contact he may still want.",
+    "1": "Rushing him closes the conversation down.",
+    "3": "Filling the silence takes the moment away from him."
    },
    "key_point": "Silence can be the therapeutic response.",
    "id": "nclex-1093"
@@ -580,20 +580,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse give perineal care to a female client?",
    "options": [
-    "Wash from front to back, using a clean part of the cloth each stroke",
-    "Wash from back to front",
     "Use the same cloth for the whole area",
-    "Use hot water and no soap"
+    "Use hot water and no soap",
+    "Wash from front to back, using a clean part of the cloth each stroke",
+    "Wash from back to front"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "Front to back with a clean area each stroke carries organisms away from the urethra and prevents infection.",
    "explanations_wrong": {
-    "1": "Back to front moves organisms towards the urethra.",
-    "2": "Reusing the cloth spreads contamination.",
-    "3": "Hot water without soap irritates and does not clean."
+    "0": "Reusing the cloth spreads contamination.",
+    "1": "Hot water without soap irritates and does not clean.",
+    "3": "Back to front moves organisms towards the urethra."
    },
    "key_point": "Perineal care: front to back, clean cloth each stroke.",
    "id": "nclex-1094"
@@ -606,20 +606,20 @@
    "item_type": "mcq",
    "stem": "How does the nurse use a gait belt when helping a client to walk?",
    "options": [
-    "Fasten it around his waist over clothing and hold it from behind at his side",
     "Fasten it around his chest under his arms",
-    "Hold the belt loosely in front of him",
-    "Use it only after he has fallen"
+    "Use it only after he has fallen",
+    "Fasten it around his waist over clothing and hold it from behind at his side",
+    "Hold the belt loosely in front of him"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "explanation_correct": "A waist belt over clothing gives the nurse a secure hold to support him without pulling on his arms.",
    "explanations_wrong": {
-    "1": "A chest strap under the arms can injure the ribs and shoulders.",
-    "2": "A loose hold in front gives no control if he stumbles.",
-    "3": "The belt is for support while walking, not only after a fall."
+    "0": "A chest strap under the arms can injure the ribs and shoulders.",
+    "1": "The belt is for support while walking, not only after a fall.",
+    "3": "A loose hold in front gives no control if he stumbles."
    },
    "key_point": "Gait belt: waist, over clothing, hold from the side and behind.",
    "id": "nclex-1095"
@@ -633,9 +633,9 @@
    "stem": "How does the nurse leave the bed of a client at risk of falling?",
    "options": [
     "Lowest height, brakes on and the call bell within reach",
+    "At waist height with the call bell on the locker",
     "Highest height with the brakes off",
-    "Lowest height with the side rails up on both sides",
-    "At waist height with the call bell on the locker"
+    "Lowest height with the side rails up on both sides"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -643,9 +643,9 @@
    ],
    "explanation_correct": "A low bed with the brakes on and the bell in reach lowers the injury if he does get up alone.",
    "explanations_wrong": {
-    "1": "A high bed with no brakes is the most dangerous combination.",
-    "2": "Raising both rails on a confused client increases climbing injuries.",
-    "3": "The bell must be within his reach, not on the locker."
+    "1": "The bell must be within his reach, not on the locker.",
+    "2": "A high bed with no brakes is the most dangerous combination.",
+    "3": "Raising both rails on a confused client increases climbing injuries."
    },
    "key_point": "Falling risk: low bed, brakes on, bell in reach.",
    "id": "nclex-1096"
