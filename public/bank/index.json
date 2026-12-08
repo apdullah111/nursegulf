@@ -100,15 +100,18 @@
     "batch-98.json",
     "batch-99.json",
     "batch-100.json",
-    "batch-101.json"
+    "batch-101.json",
+    "batch-102.json",
+    "batch-103.json",
+    "batch-104.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 547,
-      "maternal_child": 380,
+      "adult": 563,
+      "maternal_child": 400,
       "fundamentals": 254,
-      "management": 119
+      "management": 130
     },
     "nclex": {
       "physiological_adaptation": 278,
@@ -522,7 +525,8 @@
         "stoma_diet_gas": 1,
         "nasogastric_feed_care": 1,
         "new_pacemaker_discharge": 1,
-        "tablet_count_calculation": 1
+        "tablet_count_calculation": 1,
+        "community_health": 16
       },
       "maternal_child": {
         "maternity": 41,
@@ -747,7 +751,8 @@
         "newborn_bath_teaching": 1,
         "postnatal_exercise_advice": 1,
         "newborn_infection_findings": 1,
-        "newborn_findings_matrix": 1
+        "newborn_findings_matrix": 1,
+        "paediatric_surgical": 20
       },
       "fundamentals": {
         "acid_base": 1,
@@ -1046,7 +1051,8 @@
         "delegation_boundaries_matrix": 1,
         "student_nurse_supervision": 1,
         "handover_content": 1,
-        "responding_to_complaint": 1
+        "responding_to_complaint": 1,
+        "nursing_informatics": 11
       }
     },
     "nclex": {
@@ -1877,10 +1883,10 @@
         "high_alert_check": 1,
         "unsafe_assignment": 1,
         "error_disclosure": 2,
-        "priority_airway": 1,
         "lpn_scope": 1,
         "cultural_care": 1,
         "reporting_competence": 1,
+        "priority_airway": 1,
         "round_vs_admission": 1,
         "ambulation_delegation": 1,
         "teaching_documentation": 1,
@@ -2378,7 +2384,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1136,
+      "mcq": 1183,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2396,18 +2402,18 @@
     }
   },
   "totals": {
-    "gulf": 1300,
+    "gulf": 1347,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3054,
+    "items": 3101,
     "cases": 43,
-    "files": 101
+    "files": 104
   },
   "standalone": {
-    "gulf": 1260,
+    "gulf": 1307,
     "nclex": 1544
   },
   "casesByTrack": {
