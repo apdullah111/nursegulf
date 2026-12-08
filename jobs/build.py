@@ -1578,6 +1578,19 @@ def verify_live(rows,probe=False):
 
 def emit(rows,probe=False):
     rows=verify_live(rows,probe=probe)
+    # When each posting's link was last read, taken from the checker's own state. That is a
+    # fact about the check, not a claim that the posting is still open, and the card says it
+    # that way. A row the checker has never reached ships without the field.
+    try:
+        sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import linkhealth.check as _lh
+        _recs=_lh.state().get('records') or {}
+    except Exception as _e:
+        print(f'last_checked unavailable ({type(_e).__name__}); rows ship without it',file=sys.stderr)
+        _recs={}
+    for _r in rows:
+        _c=_recs.get('jobs:'+str(_r.get('id'))) or {}
+        if _c.get('last_check'): _r['last_checked']=_c['last_check']
     seen=set(); ded=[]; url_seen=set(); dup_url_dropped=[]
     today=datetime.date.today().isoformat()
     for r in rows:
@@ -1639,7 +1652,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
-        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page')} for r in js]}
+        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page','last_checked')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
