@@ -1267,7 +1267,9 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
     <>
       <div style={{ marginBottom: 18 }}>
         <h1>Mock exam</h1>
-        
+        {/* said before the click, not at the click: the mock is behind the account, and a
+            visitor who is told here signs up; one who is surprised at Start leaves */}
+        <p className="sub" style={{ margin: '8px 0 0' }}>Sitting a mock needs an account. It is free, and it is what keeps your score and your progress.</p>
       </div>
 
       {resume && (

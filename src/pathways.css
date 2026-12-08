@@ -107,6 +107,8 @@
 .pw-link {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
   background: none; border: 0; padding: 0; color: var(--teal-bright); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  /* WCAG 2.2 target size: this was 56x21 and it is the control that starts a visitor's journey */
+  min-height: 24px;
 }
 .pw-link:hover { color: var(--ink); }
 .pw-soon { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
