@@ -282,3 +282,22 @@ Decision: the exclusion is lifted, and the age cap does not apply where the empl
 ### Unreachable from the builder (not a zero)
 - **Hotel-Dieu de France (HDF, USJ)** - hdf.usj.edu.lb answers in the browser and /fr/recrutement renders a recruitment page whose candidate portal is /fr/recrutement/portal. That portal renders navigation only, with no listing in the page. The host fails TLS verification from our builder: urllib raises CERTIFICATE_VERIFY_FAILED (incomplete certificate chain) on both www and apex, the crawler returns CRAWL_SSL_ERROR on /fr/recrutement, and plain http resets the connection. Unreachable from the builder, and no vacancy list visible in the browser either.
 - **AUBMC /careers paths** - aubmc.org.lb/careers, /en/careers and aub.edu.lb/careers are 404. The working route is the SharePoint HR page above.
+
+## akhtaboot, discrimination test 2026-12-08 06:54 (Jordan)
+
+The board is not "down"; it filters by where the request comes from. Same URL, `https://www.akhtaboot.com/en/jordan/jobs`, tested from our builder in one pass:
+- Chrome desktop UA, full browser headers, iPhone UA, Googlebot UA, curl UA: every one is redirected to `maintenance.akhtaboot.com` (HTTP 200, 2,480-byte maintenance page).
+- No UA at all: HTTP 403.
+- Employer subdomains on the same platform, `khcc.akhtaboot.com` and `imcjo.akhtaboot.com`, and a customer site on it, `careers.baptist.edu.jo` (both /en/jordan/jobs and /en/jordan/jobs/irbid): all four return the same maintenance page.
+- Meanwhile our fetch route returned the live "Jobs in Jordan" listing twice inside the same two minutes, with real postings, ref numbers and dates.
+
+So it is egress-address filtering at the platform level, not user agent, not cookie, not per-tenant. Nothing we can change on our side, and no source can be built on akhtaboot while it holds.
+
+What the fetch route can see, recorded for information and **not shipped**, because no run of ours can re-check it (runbook rule: a source we cannot fetch is acceptable only when a fetchable source corroborates the same posting): akhtaboot's Jordan listings include nursing posts, for example King Hussein Cancer Center "ممرضين قانونيين - ذكور" (legal nurses, male) ref 167556, and International Medical Corps "Nurse - FSR" in Azraq ref 167841. KHCC's own careers page still routes its applications through this platform, so KHCC stays unreadable from the builder too.
+
+## Bahrain, more probes 2026-12-08 06:53
+
+- **Royal Bahrain Hospital** - royalbahrainhospital.com/careers 308-redirects to /life-at-rbh, which answers 200 with 80 KB of culture page and no vacancy list in the HTML (no nursing mention anywhere in the markup). Not a zero of its hiring, only of its public page.
+- **Middle East Hospital** - mehospital.com/careers closes the connection (RemoteDisconnected through urllib, curl gets nothing). Unreachable from here.
+- **Bahrain Defence Force Hospital** - bdf.mil.bh does not resolve. Unreachable from here.
+- **middleeasthospital.com** - network unreachable from here.
