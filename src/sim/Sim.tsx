@@ -294,6 +294,18 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     else { s.startPump(drugId, pumpUi[ch].rate); setPump(ch, { running: true }); }
   };
 
+  /* off the pump means off: the infusion stops and the drug goes back to the cupboard, which
+     is the action the refusal message tells the nurse to take. A message that names a step
+     the interface does not offer is the same defect as a control that does nothing. */
+  const unload = (ch: PumpChannel) => {
+    const drugId = drugIn(ch);
+    if (!drugId) return;
+    const d = DRUGS.find((x) => x.id === drugId)!;
+    put(drugId, 'cupboard');
+    setPump(ch, { rate: 0, running: false });
+    say(d.name + ' off channel ' + ch + '. The infusion stops with it.');
+  };
+
   const nudge = (ch: PumpChannel, d: number) => {
     const s = simRef.current;
     const drugId = drugIn(ch);
@@ -481,6 +493,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                 <span className="sim-pump-ch">{ch}</span>
                 <span className="sim-pump-name">{d ? d.name : 'Channel ' + ch}</span>
                 <span className={'sim-pump-led' + (ui.running ? ' on' : '')} />
+                {d && (
+                  <button className="sim-pump-off" onClick={() => unload(ch)}
+                    aria-label={'Take ' + d.name + ' off channel ' + ch}>×</button>
+                )}
               </div>
               <div className="sim-pump-body">
                 {d ? (
