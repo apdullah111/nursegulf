@@ -27,6 +27,7 @@ const notes = [];
 const fail = (what, detail) => failures.push({ what, detail });
 
 const auth = read('public/auth/ng-auth.js');
+const footer = read('src/SiteFooter.tsx');
 const css = read('public/auth/ng-auth.css');
 const html = read('index.html');
 const app = read('src/App.tsx');
@@ -155,14 +156,29 @@ if (!/queuePush\(\)/.test(auth)) {
 }
 
 /* 4. The gate's exempt list. A control that must work signed out has to be in
-      OWN_UI, and every class named there has to exist in the account layer. */
+      OWN_UI. Two kinds of class live there and they are checked differently:
+      the account layer's own classes must be defined in the account stylesheet,
+      and a class that belongs to the site must be emitted by the component that
+      owns it. Asserting that a site class is defined in the account stylesheet
+      asserts nothing: .foot is the site footer's class, it lives in style.css,
+      and it was never in ng-auth.css. The drift worth catching is a rename in
+      the component, because that stops the exemption matching and puts the
+      footer's Privacy and Credits links behind a sign-up wall. */
+const SITE_EMITTED = { foot: 'src/SiteFooter.tsx' };
 const own = auth.match(/var OWN_UI = '([^']+)'/);
 if (!own) {
   fail('gate exempt list', 'public/auth/ng-auth.js no longer defines OWN_UI');
 } else {
   for (const cls of own[1].split(',').map((s) => s.trim()).filter((s) => s.startsWith('.'))) {
     const name = cls.slice(1);
-    if (!css.includes('.' + name)) fail('gate exempt list', `OWN_UI names ${cls} but public/auth/ng-auth.css does not define it`);
+    const emitter = SITE_EMITTED[name];
+    if (emitter) {
+      /* className="foot", or className={'foot'} */
+      const emitted = new RegExp('className=[{"\']' + name + '["\'}]');
+      if (!emitted.test(footer)) fail('gate exempt list', `OWN_UI names ${cls} but ${emitter} no longer emits it, so the exemption matches nothing`);
+    } else if (!css.includes('.' + name)) {
+      fail('gate exempt list', `OWN_UI names ${cls} but public/auth/ng-auth.css does not define it`);
+    }
   }
   notes.push(`gate exempts ${own[1].split(',').length} selectors`);
 }
