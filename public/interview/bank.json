@@ -1560,10 +1560,7 @@
           ],
           "correct": 1,
           "why": "Perfusion is the thing being watched. Colour, temperature and capillary refill are checked and compared with the documented baseline.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Free flap monitoring fact sheet, Brighton and Sussex University Hospitals (hospital patient information, no reuse terms stated): free flaps are monitored from immediately after surgery for at least three days, and a change in colour is one of the first signs of flap compromise, with temperature also observed; read 8 Dec 2026", "url": "https://www.bsuh.nhs.uk/library/wp-content/uploads/sites/8/2020/10/Free-Flap-Fact-Sheet.pdf"},
           "basis": "general"
         },
         {
@@ -1597,10 +1594,7 @@
           ],
           "correct": 1,
           "why": "New neurological deficit after neurointervention is a vascular event until excluded, and time is brain.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "British Association of Neuroscience Nurses, frequency of recording neurological observations (professional nursing standard, no reuse terms stated): any alteration or deterioration from the patient's baseline is escalated for urgent medical review, specifically a new limb weakness, pupil inequality or asymmetry of limb or facial movement, vomiting, and a falling level of consciousness; read 8 Dec 2026", "url": "https://bann.org.uk/wp-content/uploads/2024/06/Frequency-of-Recording-Neurological-Observations-2nd-edn-1.pdf"},
           "basis": "general"
         },
         {
@@ -1615,10 +1609,8 @@
           ],
           "correct": 1,
           "why": "Pain has physiological consequences that feed back into the injury. That is why analgesia is planned before procedures rather than after.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": null,
+          "no_source_note": "No document behind this item. It rests on standard burns practice: unrelieved pain drives tachycardia, shallow breathing and immobility. Searches of the burn literature and the analgesia guidance found nothing that states the claim in the form the item teaches it.",
           "basis": "general"
         },
         {
@@ -1633,10 +1625,7 @@
           ],
           "correct": 1,
           "why": "Adaptation takes days and is not a compliance failure. The specialist nurse and a staged approach are the evidence-based route.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Systematic review and qualitative meta-synthesis of body image change in adult stoma patients (CC BY 4.0): body image concerns are highly prevalent and limit quality of life, and adjustment runs through two phases, immediately after surgery and living with the stoma; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658926/"},
           "basis": "general"
         },
         {
@@ -1670,10 +1659,8 @@
           ],
           "correct": 1,
           "why": "Movement costs perfusion and pain. A planned move protects lines, wounds and the patient's reserves.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": null,
+          "no_source_note": "No document behind this item. It rests on standard practice for moving a patient with unstable fluids: plan the move, check lines and analgesia first, and have enough staff to do it once. No guideline or policy stating that sequence was found.",
           "basis": "general"
         },
         {
@@ -1688,10 +1675,7 @@
           ],
           "correct": 1,
           "why": "A promise about cost that turns out wrong destroys trust faster than any delay. Route it to the people who decide.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "policy", "label": "Hospital patient affairs and complaints policy: questions about what a treatment includes, what it costs and what is free are routed to patient affairs rather than answered at the bedside", "url": null},
           "basis": "general"
         },
         {
@@ -2042,16 +2026,13 @@
           "prompt": "A patient with an inhalation injury has a new tracheostomy. What must be at the bedside?",
           "options": [
             "Nothing extra",
-            "Suction, spare inner cannula, a bag-valve mask and the emergency plan, with humidification in place",
+            "Suction, spare tracheostomy tubes, a bag-valve mask and the emergency plan at the bedside",
             "Only a dressing pack",
             "A second tracheostomy tube of a different size on another ward"
           ],
           "correct": 1,
           "why": "A blocked or displaced tracheostomy kills in minutes. Suction, a spare cannula, humidification and a bag-valve mask are the minimum at the bedside.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "St George's University Hospitals tracheostomy guidelines, emergency equipment (hospital clinical guideline, no reuse terms stated): the bedside list includes functioning suction with appropriately sized catheters, a bag-valve-mask with reservoir, and spare tracheostomy tubes one of the same size and one a size smaller; read 8 Dec 2026", "url": "https://www.stgeorges.nhs.uk/gps-and-clinicians/tracheostomy-guidelines/emergency-equipment/"},
           "basis": "general"
         },
         {
@@ -2066,10 +2047,7 @@
           ],
           "correct": 1,
           "why": "Major burns drive a sustained hypermetabolic state. Energy and protein requirements rise, and early feeding protects the gut and the wound.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Nutrition considerations for burn patients, review (CC BY 4.0): the hypermetabolic and hypercatabolic response to a severe burn puts nutrition support at the forefront of treatment, and untreated needs bring severe weight loss, more infection and impaired wound healing; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11571818/"},
           "basis": "general"
         },
         {
@@ -2084,10 +2062,7 @@
           ],
           "correct": 1,
           "why": "Children have less reserve and different surface-area-to-weight ratios. Weight-based calculation with hourly output is the standard, and the rate is reviewed, not fixed.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Parkland Formula (CC BY-NC-ND 4.0): the formula is calculated from body weight and burn surface area for the first 24 hours, and urine output is the most reliable indicator of adequate resuscitation, so the rate is titrated against it rather than fixed; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK537190/"},
           "basis": "general"
         },
         {
@@ -2102,10 +2077,8 @@
           ],
           "correct": 0,
           "why": "Large exposed areas lose heat fast and dressing changes are painful. Warmth, planned analgesia and staged exposure are the standard.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": null,
+          "no_source_note": "No document behind this item. It rests on standard burns-unit practice: warm the room, give analgesia and anxiolysis first, and expose only the area being dressed. No document stating the practice was found.",
           "basis": "general"
         },
         {
@@ -2152,16 +2125,13 @@
           "prompt": "A patient after sternotomy reports a sudden pop and their wound is unstable. What do you do?",
           "options": [
             "Reassure and dress it",
-            "Call for help immediately, support the wound, sit the patient up, and prepare for emergency review: sternal dehiscence is a surgical emergency",
+            "Call for help immediately and prepare for emergency review: sternal dehiscence is a surgical emergency",
             "Apply firm pressure and continue observations",
             "Send them for an X-ray"
           ],
           "correct": 1,
           "why": "Sternal instability can progress to mediastinitis or cardiac exposure. Immediate escalation, positioning and support of the wound are the actions.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Society for Cardiothoracic Surgery in Great Britain and Ireland, sternotomy and sternal wound complications (professional society patient information, no reuse terms stated): dehiscence and deep sternal wound infection are uncommon but serious complications of median sternotomy, recognised early and treated surgically with rewiring or plating; read 8 Dec 2026", "url": "https://www.cardiacsurgery.org.uk/sternotomy-and-sternal-wound-complications.html"},
           "basis": "general"
         },
         {
@@ -2176,10 +2146,7 @@
           ],
           "correct": 1,
           "why": "Family presence is supported where there is someone assigned to them. An unexplained refusal is what families remember as cruelty.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Australian and New Zealand Committee on Resuscitation, Guideline 10.6 Family Presence during Resuscitation (guideline, no reuse terms stated): family members should be offered the option to be present during in-hospital or out-of-hospital resuscitation, with institutional guidance to support staff and manage communication and care; read 8 Dec 2026", "url": "https://www.anzcor.org/home/education-and-implementation/guideline-10-6-family-presence-during-resuscitation"},
           "basis": "general"
         },
         {
@@ -2194,10 +2161,7 @@
           ],
           "correct": 1,
           "why": "Burns sepsis presents this way and the wound often changes first. It is escalated for cultures and treatment rather than observed.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Diagnosis and treatment of infections in the burn patient, review (CC BY 4.0): burn sepsis criteria raise the fever threshold to 39C and include progressive tachycardia above 110 beats a minute in adults, tachypnoea and thrombocytopenia, with early recognition and treatment improving survival; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544804/"},
           "basis": "general"
         },
         {
@@ -2212,10 +2176,7 @@
           ],
           "correct": 1,
           "why": "Positioning and splinting begin on the unit and continue for months. The nurse is the person who holds the position of function through the day.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "New South Wales Agency for Clinical Innovation, burn physiotherapy and occupational therapy guide (state health guideline, no reuse terms stated): position of comfort is position of contracture, and regular stretching, splinting and positioning are required to prevent burn contracture, because burned skin and active scar contract over hours rather than weeks; read 8 Dec 2026", "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0018/236151/ACI-Burn-physiotherapy-and-occupational-therapy-guide.pdf"},
           "basis": "general"
         },
         {
@@ -2287,10 +2248,8 @@
           ],
           "correct": 1,
           "why": "Major burns combine immobility, inflammation and clotting changes. Prophylaxis and early mobilisation are prescribed and audited for that reason.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": null,
+          "no_source_note": "No document behind this item. The burns VTE literature found describes prophylaxis as controversial, with no consensus on who should get it, so no source states the risk profile the item asserts. It rests on standard practice: immobility and the clotting changes of a major burn.",
           "basis": "general"
         },
         {
@@ -2343,10 +2302,7 @@
           ],
           "correct": 1,
           "why": "Missed doses cause rejection and the signs are subtle. Teaching covers timing, avoidance, warning signs and the contact route, and it is checked by teach-back.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Cambridge University Hospitals kidney transplant guide for patients after a transplant (hospital patient information, no reuse terms stated): the guide sets out the medicines and their timing, the vaccines that are safe and those to ask the transplant team about, and the signs to report; read 8 Dec 2026", "url": "https://www.cuh.nhs.uk/patient-information/kidney-transplant-guide-information-for-patients-after-a-kidney-transplant/"},
           "basis": "general"
         },
         {
@@ -2361,10 +2317,7 @@
           ],
           "correct": 1,
           "why": "Contrast reactions can progress to anaphylaxis within minutes. Immediate recognition and the unit's anaphylaxis pathway are what save the airway.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Anaphylaxis (CC BY-NC-ND 4.0): epinephrine is the treatment, given intramuscularly at 0.3 to 0.5 mL of 1:1000, with an isotonic crystalloid bolus for the distributive shock, and the reaction may begin as a mild allergic picture before progressing; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/"},
           "basis": "general"
         },
         {
