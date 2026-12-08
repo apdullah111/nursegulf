@@ -64,10 +64,12 @@
 .ana-card--readiness{grid-column:span 7;min-height:342px}
 .ana-card--momentum{grid-column:span 5;min-height:342px}
 .ana-card--quiet{background:var(--ana-surface-quiet)}
-.ana-card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.ana-card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .ana-card-head .ana-eyebrow{margin:0}
 .ana-pill{font:500 11.5px var(--ana-type-body);color:var(--ana-ink-2);border:1px solid var(--ana-border);background:rgba(220,238,242,.05);
-  padding:4px 10px;border-radius:999px;white-space:nowrap}
+  /* the caption wraps rather than clipping: at phone width a long one ran past its pill and the
+     sentence was cut mid-word. One implementation, in the source, not a rebuild of a built asset. */
+  padding:4px 10px;border-radius:999px}
 .ana-pill b{color:var(--ink);font-weight:650}
 .ana-pill--teal{color:var(--ana-mint-pale);border-color:rgba(45,212,191,.34);background:rgba(45,212,191,.11)}
 .ana-pill--warn{color:#ffd9a3;border-color:rgba(245,183,97,.3);background:rgba(245,183,97,.1)}
@@ -180,7 +182,9 @@
   .ana-foot{max-width:none}
 }
 @media (max-width:620px){
-  .ana-card{padding:18px 16px 16px;border-radius:var(--ana-radius-sm)}
+  /* every card takes the full width: at 360 a half-width card is 152px, and the weak-topics row
+     cannot hold a topic name and its count in that, so the name painted over the number */
+  .ana-card{grid-column:span 12;padding:18px 16px 16px;border-radius:var(--ana-radius-sm)}
   .ana-caveats{grid-template-columns:1fr}
   .ana-stats dd{font-size:19px}
   .ana-gauge{width:190px !important;height:190px !important}
