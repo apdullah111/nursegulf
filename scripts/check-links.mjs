@@ -72,6 +72,10 @@ const hard = [];
 const soft = [];
 const hardFail = (what, detail) => hard.push({ what, detail });
 const softNote = (what, detail) => soft.push({ what, detail });
+/* Hosts that answer a browser and a plain client with the same refusal are blocked, not dead: the
+   link works for a reader, and calling it a dead link trains everyone to ignore the check. They are
+   printed in the summary so a wall of them stays visible instead of hiding behind a green tick. */
+const blocked = [];
 
 const treeIdentity = () => {
   const git = (...a) => {
@@ -133,20 +137,22 @@ const textChars = (html) =>
 
 /* Every internal href in the served HTML. Same-origin absolute links, root-relative links and
    plain relative ones; anything with a scheme, a mailto, a tel or a fragment is somebody else's. */
-const INTERNAL = (html) => {
+const INTERNAL = (html, pagePath = BASE) => {
   const out = new Set();
+  /* Resolve each href the way a reader's browser resolves it, against the page that carries it.
+     A plain relative href used to be read as if it started at the host root, so drugs/index.html's
+     href="ticagrelor.html" was checked as /nursegulf/ticagrelor.html and every one of the drug
+     pages was reported dead on every push from the day the library shipped. */
+  const pageUrl = new URL(pagePath, 'https://internal.invalid');
   for (const m of html.matchAll(/href="([^"]+)"/g)) {
-    let href = m[1].trim();
-    if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
-    if (/^https?:\/\//i.test(href)) {
-      const u = new URL(href);
-      if (!u.pathname.startsWith(BASE)) continue;
-      href = u.pathname;
-    }
-    if (href.startsWith('/')) {
-      if (!href.startsWith(BASE)) continue;
-      href = href.slice(BASE.length);
-    }
+    const raw = m[1].trim();
+    if (!raw || raw.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
+    let u;
+    try { u = new URL(raw, pageUrl); } catch { continue; }
+    if (!/^https?:$/.test(u.protocol)) continue;
+    let href = u.pathname;
+    if (!href.startsWith(BASE)) continue;
+    href = href.slice(BASE.length);
     if (!/\/$/.test(href) && !/\.html?$/.test(href)) continue; // an asset, which audit-served owns
     const clean = href.split('#')[0].split('?')[0];
     if (!clean || clean === '404.html') continue;
@@ -165,9 +171,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    network error, a 5xx, or a 429. A 404 on an internal link is the host telling us the page is not
    there, so it fails on the first attempt. This is what lets the check block a build without a
    Pages hiccup turning into a red run somebody learns to ignore. */
-async function fetchText(url, attempt = 1) {
+/* What a reader's browser sends. Several hosts the citation work added answer a plain client with
+   403 and a browser with 200, and a link that works for a reader is not a dead link. */
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' +
+  'Chrome/131.0.0.0 Safari/537.36';
+const PLAIN_UA = 'nursegulf-link-check/1.0 (+https://apdullah111.github.io/nursegulf/)';
+
+async function fetchText(url, attempt = 1, ua = BROWSER_UA) {
   try {
-    const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
+    const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache', 'user-agent': ua } });
     if ((res.status >= 500 || res.status === 429) && attempt === 1) {
       await sleep(2000);
       return fetchText(url, 2);
@@ -240,6 +253,18 @@ async function checkLive(path) {
     hardFail('link has no page', `${url}: status ${r.status} (linked from ${targets.get(path)})`);
     return;
   }
+  if (r.status === 403 || r.status === 429) {
+    /* Refused to a browser. Ask again as a plain client before calling it anything: a host that
+       refuses both is blocking bots, which is not the same fact as a page that does not exist. */
+    let plain = null;
+    try { plain = await fetchText(url, 1, PLAIN_UA); } catch { plain = null; }
+    if (plain && plain.status === 200) {
+      r = plain;
+    } else {
+      blocked.push({ url, status: r.status, plain: plain ? plain.status : 'no answer' });
+      return;
+    }
+  }
   if (r.status !== 200) {
     hardFail('link does not answer 200', `${url}: status ${r.status}`);
     return;
@@ -250,7 +275,7 @@ async function checkLive(path) {
   }
   const chars = textChars(r.body);
   if (chars < smallest.chars) smallest = { chars, path };
-  for (const found of INTERNAL(r.body)) {
+  for (const found of INTERNAL(r.body, path)) {
     if (!targets.has(found)) add(found, url);
   }
 }
@@ -272,7 +297,7 @@ function checkDir(path) {
     hardFail('page is the 404 document', `${path}: identical to 404.html, so the link lands on nothing`);
     return;
   }
-  for (const found of INTERNAL(readFileSync(file, 'utf8'))) {
+  for (const found of INTERNAL(readFileSync(file, 'utf8'), path)) {
     if (!targets.has(found)) add(found, path);
   }
 }
@@ -337,6 +362,12 @@ if (hard.length) {
   console.error('');
   for (const f of hard) console.error(`  [${f.what}] ${f.detail}`);
 }
+if (blocked.length) {
+  console.log('');
+  for (const b of blocked) {
+    console.log(`  blocked: ${b.url}: ${b.status} to a browser, ${b.plain} to a plain client - a bot wall, not a dead link`);
+  }
+}
 if (soft.length) {
   console.log('');
   for (const s of soft) console.log(`  note: [${s.what}] ${s.detail}`);
@@ -345,4 +376,7 @@ if (hard.length) {
   console.error(`\ncheck-links: FAILED - ${hard.length} link(s) with no page behind them.`);
   process.exit(1);
 }
-console.log('\ncheck-links: ok - every route the router knows and every internal link answers with its own page.');
+console.log(
+  `\ncheck-links: ok - every route the router knows and every internal link answers with its own page` +
+    (blocked.length ? `; ${blocked.length} link(s) blocked by a bot wall and printed above, not counted as dead.` : '.')
+);
