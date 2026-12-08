@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f766e" />
+<!-- Poster frame: the field's own still frame, painted with the first paint so the hero is never
+     a flat colour while the shaders compile and the scene builds. The live canvas fades in over
+     it when it is actually drawing (see goLive in src/bg/living-background.js), and if WebGL is
+     unavailable the poster simply stays. Two files, ~6 KB each, same origin, preloaded by media. -->
+<link rel="preload" as="image" href="/nursegulf/bg-poster-phone.webp" media="(max-width: 899px)" />
+<link rel="preload" as="image" href="/nursegulf/bg-poster-wide.webp" media="(min-width: 900px)" />
+<style>
+  #ng-poster{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:#050d0e url('/nursegulf/bg-poster-phone.webp') center/cover no-repeat;
+    transition:opacity .55s ease}
+  @media (min-width:900px){#ng-poster{background-image:url('/nursegulf/bg-poster-wide.webp')}}
+  #ng-poster.ng-poster-out{opacity:0}
+  @media (prefers-reduced-motion: reduce){#ng-poster{transition:none}}
+</style>
+    <title>Al Salam International Hospital interview questions for nurses · NurseGulf</title>
+<meta name="description" content="What Al Salam International Hospital in Bneid Al Gar, Kuwait asks nurses at interview, with the answer explained and its source recorded." />
+<script>
+/* A publish deletes the previous build's hashed files, and this HTML can be up to ten minutes old
+   from a browser cache or a CDN edge, so a visitor can arrive holding a page whose entry script no
+   longer exists. When that happens no JavaScript runs at all and the page stays blank: there is
+   nothing in the app that can catch it, because the app is the thing that failed to load.
+   Reload once onto whatever the site is serving now. The query string defeats the cached copy of
+   this document. If the reloaded page cannot load its entry either, say so on the page instead of
+   reloading again: a reload loop is worse than a page that explains itself. */
+(function () {
+  var KEY = 'ng.entry-reload-at';
+  var TRIES = 'ng.entry-reload-tries';
+  var failed = false;
+  function get(k) { try { return Number(sessionStorage.getItem(k) || 0); } catch (_) { return 0; } }
+  function set(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (_) {} }
+  function fallback() {
+    var up = document.getElementById('ng-entry-updating');
+    if (up && up.parentNode) up.parentNode.removeChild(up);
+    if (document.getElementById('ng-entry-fail')) return;
+    var box = document.createElement('div');
+    box.id = 'ng-entry-fail';
+    box.setAttribute('role', 'alert');
+    box.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#080e0f;color:#e6f6f3;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center');
+    box.innerHTML = '<div><h1 style="font-size:22px;line-height:1.3;margin:0 0 10px;font-weight:700">This page didn\'t finish loading</h1>'
+      + '<p style="margin:0 0 20px;color:#9fb3ae">Reload to try again.</p>'
+      + '<a id="ng-entry-fail-reload" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Reload</a></div>';
+    document.body.appendChild(box);
+    var a = document.getElementById('ng-entry-fail-reload');
+    if (a) a.href = location.pathname + '?v=' + Date.now();
+  }
+  /* A reload is not instant: on a slow connection the new entry takes seconds to arrive, and for
+     that whole window the visitor is looking at a finished page that ignores taps. Say something
+     small the moment the failure is known, so the wait reads as work. The full overlay stays for
+     the case where the second load fails too. */
+  function updating() {
+    if (document.getElementById('ng-entry-updating')) return;
+    var host = document.body || document.documentElement;
+    if (!host) return;
+    var bar = document.createElement('div');
+    bar.id = 'ng-entry-updating';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.setAttribute('style', 'position:fixed;top:0;left:0;right:0;height:2px;z-index:2147483646;background:rgba(45,212,191,.35);overflow:hidden;pointer-events:none');
+    var inner = document.createElement('div');
+    inner.setAttribute('style', 'width:40%;height:100%;background:#2dd4bf;animation:ng-entry-updating-run 1.1s ease-in-out infinite');
+    bar.appendChild(inner);
+    var st = document.createElement('style');
+    st.textContent = '@keyframes ng-entry-updating-run{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}';
+    document.head.appendChild(st);
+    host.appendChild(bar);
+  }
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'SCRIPT' || !/assets\/index-/.test(t.src || '')) return;
+    failed = true;
+    var now = Date.now(), last = get(KEY), tries = get(TRIES);
+    /* the timestamp catches a fast repeat; the try count catches a slow one, so neither a slow
+       failure nor a cached document can turn this into a reload loop */
+    if (tries >= 1 || now - last < 10000) { fallback(); return; }
+    set(TRIES, tries + 1);
+    set(KEY, now);
+    updating();
+    /* a short timer rather than requestAnimationFrame: rAF does not fire while a tab is hidden, and
+       the reload must not wait for the page to be looked at. Sixty milliseconds is enough for the
+       indicator to paint at least once before the navigation starts. */
+    var go = function () { location.replace(location.pathname + '?v=' + now + location.hash); };
+    setTimeout(go, 60);
+  }, true);
+  /* a page that got its entry and ran for fifteen seconds was fine, so the next publish in this tab
+     gets its own single reload */
+  setTimeout(function () { if (!failed) set(TRIES, 0); }, 15000);
+})();
+</script>
+<script>
+/* The account bundle (supabase, config, the dialog) is 255 KB and nothing on the page needs it to
+   paint. It loads once the page is loaded and the browser is idle, or the moment Sign in is used. */
+(function () {
+  var B = '/nursegulf/';
+  var pending = null;
+  window.__ngLoadAuth = function () {
+    if (pending) return pending;
+    pending = new Promise(function (done) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = B + 'auth/ng-auth.css';
+      document.head.appendChild(css);
+      /* The redeem module is not loaded: activation codes are deferred until the
+         domain is accepted and a real sender exists. No entry point, no stub. */
+      var srcs = [B + 'auth/vendor/supabase.js', B + 'auth/config.js', B + 'auth/ng-auth.js'];
+      (function next(i) {
+        if (i >= srcs.length) { done(); return; }
+        var s = document.createElement('script');
+        s.src = srcs[i];
+        s.onload = s.onerror = function () { next(i + 1); };
+        document.head.appendChild(s);
+      })(0);
+    });
+    return pending;
+  };
+  /* The gate has to be armed for every visitor, signed in or not: this loader is what installs the
+     click interceptor and defines window.NurseGulfAuth. It still waits for load + idle so the first
+     paint is never blocked by a 255 KB download. */
+  /* A practice route is fetching its question bank, and the account bundle is another 56 KB of a
+     slow connection competing with it at the exact moment a learner is waiting for question one.
+     While the bank is loading the idle timer waits; it is capped so the gate is always armed, and
+     a page that never sets the flag behaves exactly as before. */
+  var idle = function () {
+    var waitForBank = function (tries) {
+      if (window.__ngBankBusy && tries > 0) { window.setTimeout(function () { waitForBank(tries - 1); }, 400); return; }
+      window.__ngLoadAuth();
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(function () { waitForBank(25); }, { timeout: 3000 });
+    else window.setTimeout(function () { waitForBank(25); }, 2000);
+  };
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+
+  /* The bundle is not downloaded for a signed-out visitor, so on the first click
+     there is no gate in the page yet and the click would go through ungated -
+     the gate was correct and simply never armed. This interceptor is the small
+     thing that is always there: it holds the first click, fetches the bundle,
+     and replays that click once the real gate is in place. The replay carries
+     __ngReplay so this listener ignores it and the gate sees it normally. */
+  var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
+  /* An account is only asked for on the mock exam, or once the ten free items are
+     used, so the ordinary first click has nothing to wait for: holding it for a
+     255 KB download would make the site feel slow for no gain. */
+  var gateCouldMatter = function () {
+    try {
+      if (/\/mock(\/|$)/.test(String(location.pathname || ''))) return true;
+      var s = JSON.parse(localStorage.getItem('ng.store.v2') || 'null');
+      var n = s && s.answers ? Object.keys(s.answers).length : 0;
+      return n >= 10;
+    } catch (err) { return true; }
+  };
+  var hold = function (e) {
+    if (window.NurseGulfAuth) return;          /* the real gate is armed and owns clicks */
+    if (e.__ngReplay) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    /* the footer is not the gate's business: the privacy note and the credits page open
+       without an account, first click or not */
+    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast, .foot')) return;
+    var hit = t.closest(INTERACTIVE);
+    if (!hit || hit.disabled) return;
+    if (!gateCouldMatter()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    window.__ngLoadAuth().then(function () {
+      setTimeout(function () {
+        var again = new MouseEvent(e.type === 'submit' ? 'click' : e.type, { bubbles: true, cancelable: true, view: window });
+        again.__ngReplay = true;
+        /* The page re-renders while the bundle loads (the chip and the gate both
+           render on boot), so the node we held can be gone by now and a dispatch
+           into it is a click nobody hears. Find the control that now stands in
+           its place before replaying; if there is none, a held click on a gated
+           control can only mean "ask them to sign in", so open the gate. */
+        var target = hit;
+        if (!target.isConnected) {
+          var label = String((hit.getAttribute && (hit.getAttribute('aria-label') || hit.textContent)) || '').trim().slice(0, 40);
+          var tag = hit.tagName ? hit.tagName.toLowerCase() : '';
+          var found = null;
+          if (tag && label) {
+            var candidates = document.querySelectorAll(tag);
+            for (var i = 0; i < candidates.length; i++) {
+              var c = candidates[i];
+              if (!c.isConnected) continue;
+              var cl = String((c.getAttribute && (c.getAttribute('aria-label') || c.textContent)) || '').trim().slice(0, 40);
+              if (cl === label) { found = c; break; }
+            }
+          }
+          target = found;
+        }
+        if (target && target.isConnected) {
+          target.dispatchEvent(again);
+        } else {
+          /* Nothing stands where the click was aimed. Ask for an account only if
+             this visitor actually needs one: a returning visitor whose session is
+             still loading must never be told to sign in. Give the session a
+             moment to arrive before deciding. */
+          var tries = 0;
+          (function settle() {
+            var A = window.NurseGulfAuth;
+            if (A && A.hasAccess && A.hasAccess()) return;
+            if (tries++ < 8) { setTimeout(settle, 400); return; }
+            if (A && A.open) { try { A.open(); } catch (err) { /* the gate stays closed, as before */ } }
+          })();
+        }
+      }, 0);
+    });
+  };
+  document.addEventListener('click', hold, true);
+  document.addEventListener('submit', hold, true);
+  document.addEventListener('auxclick', hold, true);
+})();
+</script>
+<!-- The name's face (14 KB) is not preloaded on purpose. It is not needed until
+     the credit line arrives about a second in, and a preload competes with the
+     stylesheet and the entry bundle for a slow link's bandwidth: measured on the
+     deploy agent's own 1.6 Mbps profile, the preload cost 70-85 ms of first
+     paint. The @font-face below is discovered at first paint instead, and
+     ng-intro.js waits for document.fonts before it measures the glyphs, so the
+     dust always lands on the face that is actually painted. -->
+<style id="ng-intro-css">
+/* ==========================================================================
+   NurseGulf opening screen  ·  ng-intro.css
+   Shown once per browser session on the site root only. Inlined into
+   index.html <head> by the build so it paints with no extra request.
+   Hidden by default: the inline head script adds .ng-intro-on to <html>.
+   ========================================================================== */
+/* The name's face: Instrument Serif, subsetted to the ASCII a credit line can
+   use (14 KB, OFL, public/fonts/OFL-InstrumentSerif.txt), preloaded above and
+   served from this origin. Everything else on the screen stays in the site's
+   own sans. */
+@font-face{
+  font-family:'NG Signature';
+  src:url('/nursegulf/fonts/ng-signature.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0020-007E,U+2013-2014,U+2018-201D;
+}
+#ng-intro{
+  --ngi-bg:#070d10;
+  --ngi-teal:#2dd4bf;
+  --ngi-deep:#139487;
+  --ngi-core:#f6fffd;
+  --ngi-size:clamp(17px,2.3vw,30px);
+  position:fixed; inset:0; z-index:2147483000;
+  display:none; overflow:hidden;
+  overscroll-behavior:contain;
+  background:var(--ngi-bg);
+  contain:layout paint style;
+  font-family:'Plus Jakarta Sans Variable','Inter Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+html.ng-intro-on #ng-intro{display:block}
+
+#ng-intro .ngi-bg{
+  position:absolute; inset:0;
+  background:radial-gradient(120% 88% at 50% 40%,#0a171b 0%,#081115 54%,#050a0c 100%);
+}
+#ng-intro .ngi-bg::after{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(66% 42% at 50% 104%,rgba(19,148,135,.10),transparent 74%);
+}
+
+/* the light the tube throws on the wall behind it, not a halo stuck on the type */
+#ng-intro .ngi-spill{
+  position:absolute; left:50%; top:50%; width:min(1120px,124vw); height:min(460px,58vh);
+  transform:translate(-50%,-50%); pointer-events:none; opacity:0;
+  background:radial-gradient(closest-side,rgba(45,212,191,.2),rgba(19,148,135,.085) 52%,transparent 76%);
+}
+
+#ng-intro .ngi-stage{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:0 max(20px,6vw); text-align:center;
+  will-change:opacity, transform;
+}
+
+#ng-intro .ngi-sign{
+  margin:0; max-width:min(860px,90vw);
+  /* no orphan last line at 320 */
+  text-wrap:balance;
+  font-size:var(--ngi-size); line-height:1.6;
+  font-weight:500; letter-spacing:.004em;
+  color:#c6e2e0; opacity:0;
+  will-change:opacity, transform;
+  text-shadow:
+    0 0 1px rgba(255,255,255,.5),
+    0 0 14px rgba(45,212,191,.15),
+    0 0 40px rgba(19,148,135,.11);
+}
+/* the credit line above the name: quiet, letterspaced, set as a credit */
+#ng-intro .ngi-eyebrow{
+  display:block; margin:0 0 .9em;
+  font-size:clamp(11px,.56em,17px); line-height:1.25; font-weight:600;
+  letter-spacing:.26em; color:rgba(172,198,201,.62);
+  text-shadow:0 0 12px rgba(45,212,191,.12);
+}
+/* the name: the one place the tube is lit. A white-cored line, a tight inner
+   ring of the site's own teal, and a wide bloom at low opacity, so it reads as
+   light falling on the letters rather than a glow stuck to them. */
+#ng-intro .ngi-sign b{
+  font-family:'NG Signature',Georgia,'Times New Roman',serif;
+  font-weight:400; font-size:1.74em; line-height:1;
+  letter-spacing:.002em; color:var(--ngi-core);
+  text-shadow:
+    0 0 1px rgba(255,255,255,.95),
+    0 0 4px rgba(214,255,249,.66),
+    0 0 11px rgba(45,212,191,.62),
+    0 0 24px rgba(45,212,191,.42),
+    0 0 52px rgba(19,148,135,.32),
+    0 0 104px rgba(19,148,135,.22);
+}
+
+/* narrow screens: the name and its comma own their line, and the description
+   starts as its own block, so the signature never ends on a hanging article.
+   Above the breakpoint the element is not rendered and the natural wrap wins,
+   which is the good wrap at 1280. */
+#ng-intro .ngi-br{display:none}
+@media (max-width:640px){
+  #ng-intro .ngi-br{display:inline}
+}
+
+#ng-intro .ngi-hint{
+  position:absolute; left:50%; transform:translateX(-50%);
+  bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));
+  font-size:10px; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(200,225,228,.34); opacity:0; white-space:nowrap; pointer-events:none;
+}
+
+#ng-intro .ngi-bloom{
+  position:absolute; left:50%; top:50%; width:74vmax; height:74vmax;
+  transform:translate(-50%,-50%) scale(.55); border-radius:50%;
+  opacity:0; pointer-events:none;
+  background:radial-gradient(closest-side,rgba(180,255,244,.16),rgba(45,212,191,.08) 46%,transparent 73%);
+}
+
+#ng-intro .ngi-dust{position:absolute; left:0; top:0; pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  #ng-intro .ngi-dust,#ng-intro .ngi-bloom{display:none}
+  #ng-intro .ngi-stage,#ng-intro .ngi-sign{will-change:auto}
+}
+</style>
+<script id="ng-intro-boot">
+/* NurseGulf opening screen - the decision, made before first paint.
+   Shown only on a genuine first open of the site root: never on a deep link,
+   never on a reload (the session flag is set here, not after the animation),
+   never twice in one browser session. If anything here fails, the overlay
+   simply never appears and the site is untouched. */
+(function () {
+  try {
+    var seg = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
+    var isRoot = seg.length <= 1;
+    var isHome = !location.hash || location.hash === '#' || location.hash === '#/';
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
+    if (!isRoot || !isHome || seen) {
+      /* ours, not the builder's: take the overlay out of the DOM entirely rather than leaving it
+         hidden, so nothing later in the page can light it up and an exam route cannot inherit it */
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('ng-intro');
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      return;
+    }
+    try { sessionStorage.setItem('ng-intro-seen', '1'); } catch (e) {}
+    document.documentElement.className += ' ng-intro-on';
+    /* The intro's clock starts here, at parse, not when its script finally runs: the 5.6s then
+       overlaps the load instead of stacking on top of it. On a fast link the difference is
+       nothing (first paint is ~150ms in); on a 1.6 Mbps phone it is the two seconds between
+       parse and the intro script being able to start. */
+    try { window.__ngIntroAt = performance.now(); } catch (e) { window.__ngIntroAt = 0; }
+    /* The splash already means "any tap skips me", but until ng-intro.js runs (after the fonts,
+       ~2.5s in on a slow link) nothing is listening, so a tap in the first two seconds does
+       nothing and the page looks broken. This is the same meaning, available from parse. */
+    var ngSkip = function (e) {
+      try {
+        if (!document.documentElement.classList.contains('ng-intro-on')) return;
+        if (e && e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key || '')) return;
+        var el = document.getElementById('ng-intro');
+        window.__ngIntroSkipped = 1;
+        document.documentElement.classList.add('ng-intro-skipped');
+        if (el) el.style.display = 'none';
+        document.documentElement.classList.remove('ng-intro-on');
+      } catch (err) { /* never trap the page behind the overlay */ }
+    };
+    window.addEventListener('pointerdown', ngSkip, { capture: true, passive: true });
+    window.addEventListener('touchstart', ngSkip, { capture: true, passive: true });
+    window.addEventListener('wheel', ngSkip, { capture: true, passive: true });
+    window.addEventListener('keydown', ngSkip, true);
+  } catch (e) {}
+})();
+</script>
+<script defer src="/nursegulf/intro/ng-intro.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-B75wOuXf.js"></script>
+  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-DX4-v1nc.css">
+  <link rel="canonical" href="https://apdullah111.github.io/nursegulf/interview/al-salam-international-hospital/" />
+  <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://apdullah111.github.io/nursegulf/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://apdullah111.github.io/nursegulf/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://apdullah111.github.io/nursegulf/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://apdullah111.github.io/nursegulf/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NurseGulf" />
+  <meta property="og:image" content="https://apdullah111.github.io/nursegulf/og-image-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://apdullah111.github.io/nursegulf/og-image-1200x630.jpg" />
+  <meta property="og:title" content="Al Salam International Hospital interview questions for nurses · NurseGulf" />
+  <meta property="og:description" content="What Al Salam International Hospital in Bneid Al Gar, Kuwait asks nurses at interview, with the answer explained and its source recorded." />
+  <meta property="og:url" content="https://apdullah111.github.io/nursegulf/interview/al-salam-international-hospital/" />
+  <meta name="twitter:title" content="Al Salam International Hospital interview questions for nurses · NurseGulf" />
+  <meta name="twitter:description" content="What Al Salam International Hospital in Bneid Al Gar, Kuwait asks nurses at interview, with the answer explained and its source recorded." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://apdullah111.github.io/nursegulf/#abdullah-hassan","name":"Abdullah Hassan","alternateName":"عبد الله حسن","jobTitle":"Founder","worksFor":{"@id":"https://apdullah111.github.io/nursegulf/#organization"},"sameAs":["https://github.com/apdullah111"]},{"@type":"Organization","@id":"https://apdullah111.github.io/nursegulf/#organization","name":"NurseGulf","alternateName":"NurseGulf Practice","url":"https://apdullah111.github.io/nursegulf/","description":"A free nursing platform: practice questions with a rationale for every option, timed mock exams on the published blueprint, licensing pathways, and jobs and scholarships abroad.","logo":{"@type":"ImageObject","url":"https://apdullah111.github.io/nursegulf/logo-512.png","width":512,"height":512},"founder":{"@id":"https://apdullah111.github.io/nursegulf/#abdullah-hassan"},"sameAs":["https://nursegulf.substack.com/","https://substack.com/@nursegulf","https://medium.com/@nursegulf","https://www.tiktok.com/@nurse_gulf"]},{"@type":"WebSite","@id":"https://apdullah111.github.io/nursegulf/#website","name":"NurseGulf Practice","url":"https://apdullah111.github.io/nursegulf/","publisher":{"@id":"https://apdullah111.github.io/nursegulf/#organization"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apdullah111.github.io/nursegulf/"},{"@type":"ListItem","position":2,"name":"Pathways","item":"https://apdullah111.github.io/nursegulf/pathways/"},{"@type":"ListItem","position":3,"name":"Al Salam International Hospital interview questions for nurses","item":"https://apdullah111.github.io/nursegulf/interview/al-salam-international-hospital/"}]}]}</script>
+</head>
+<body>
+<div id="ng-poster" aria-hidden="true"></div>
+<div id="ng-intro" data-lang="en" role="note">
+  <div class="ngi-bg"></div>
+  <div class="ngi-spill"></div>
+  <div class="ngi-stage">
+    <p class="ngi-sign"><span class="ngi-eyebrow">This website was designed by</span> <b>Abdullah Hassan</b>,<br class="ngi-br" /> a nursing student at the Egyptian Chinese University.</p>
+  </div>
+  <canvas class="ngi-dust" aria-hidden="true"></canvas>
+  <div class="ngi-bloom" aria-hidden="true"></div>
+  <div class="ngi-hint">tap anywhere to skip</div>
+</div>
+<!-- /ng-intro -->
+<div id="root"><nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="/nursegulf/">NurseGulf</a><span class="pw-snav-links"><a href="/nursegulf/pathways/">Pathways</a><a href="/nursegulf/pathway/egypt/">The Egyptian paperwork</a><a href="/nursegulf/pathway/snle/">Saudi SNLE</a><a href="/nursegulf/pathway/nclex/">US NCLEX-RN</a><a href="/nursegulf/pathway/india/">Sitting the NCLEX in India</a><a href="/nursegulf/forms/">Official forms</a></span></nav><div class="iv-wrap"><button class="iv-back"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-arrow-left"><path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path></svg> All hospitals</button><header class="iv-hero"><span class="iv-tile is-lg"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-book"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"></path><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"></path><path d="M3 6l0 13"></path><path d="M12 6l0 13"></path><path d="M21 6l0 13"></path></svg></span><div class="iv-hero-txt"><h1>Al Salam International Hospital</h1><p class="iv-sub">Bneid Al Gar · hiring route</p></div></header><p class="iv-note">The site presents three sites: Al Salam Al Assima Hospital, Al Messila Medical Tower and Al Salam Al Ahmadi Hospital. The card is the group&#x27;s main hospital in Bneid Al Gar.</p><a class="iv-badge" href="https://www.alsalamhosp.com/en/about-us" target="_blank" rel="noopener noreferrer">Al Salam Hospitals, About Us and Contact Us</a><section class="iv-block"><h2>How they hire</h2><ul class="iv-route"><li>Hiring runs through the group&#x27;s own careers page, with a filter for location and job title that includes Nurse.</li><li>The careers page leads with a &#x27;Why work with us&#x27; section on professional growth rather than a list of benefits.</li></ul><p class="iv-src"><a href="https://www.alsalamhosp.com/en/careers" target="_blank" rel="noopener noreferrer">Al Salam Hospitals, Careers</a></p></section><section class="iv-block"><h2>Reported from interviews</h2><div class="iv-report"><p></p></div></section></div><footer class="foot"><div class="foot-in"><a class="foot-brand" href="/nursegulf/"><span class="foot-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"></path><path d="M3 13h2l2 3l2 -6l1 3h3"></path></svg></span><span class="foot-name">NurseGulf</span></a><p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks. Progress stays on this device.</p><p class="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p><nav class="foot-links" aria-label="Site"><a href="/nursegulf/privacy.html">Privacy</a><a href="/nursegulf/credits/">Credits</a></nav></div></footer></div><script type="application/json" id="ng-bank-summary">{"counts":{"gulf":{"adult":638,"maternal_child":519,"fundamentals":338,"management":164},"nclex":{"physiological_adaptation":278,"pharm":280,"risk_potential":211,"safety_infection_control":221,"management_of_care":296,"health_promotion":146,"psychosocial":145,"basic_care":157}},"types":{"gulf":{"mcq":1498,"sata":71,"cloze":18,"highlight":18,"case_study":40,"matrix":14},"nclex":{"highlight":39,"case_study":202,"bowtie":15,"matrix":21,"cloze":44,"mcq":1220,"sata":193}},"totals":{"gulf":1659,"nclex":1734,"nclex_cases":35,"gulf_cases":8},"standalone":{"gulf":1619,"nclex":1524},"casesByTrack":{"nclex":{"count":35,"first":{"id":"nclex-case-001","screens":6}},"gulf":{"count":8,"first":{"id":"gulf-case-001","screens":4}}},"summary":{"items":3393,"cases":43,"files":24,"counted_from":"src/generated/bank (24 emitted group file(s))"}}</script></body>
+</html>

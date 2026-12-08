@@ -80,8 +80,9 @@
           "correct": 0,
           "why": "Assessment and clinical escalation come first; the incident report follows, it does not lead. Reporting is not optional, but the first action is finding out whether the patient is harmed and getting a prescriber to them.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.17 medication errors, near misses and medication therapy problems; read 8 Dec 2026",
-            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+            "kind": "policy",
+            "label": "Hospital adverse-event policy: the first actions after a medication error, including assessing the patient before reporting",
+            "url": null
           },
           "judgment": "MMS.17 carries detecting and reporting a medication error; assessing the patient before you report is clinical judgment, and both are needed."
         },
@@ -124,7 +125,7 @@
           "origin": "generic",
           "prompt": "Ten minutes into a blood transfusion the patient has rigors, a temperature of 39C and back pain. What is your first action?",
           "options": [
-            "Stop the transfusion and keep the line open with sodium chloride through new tubing",
+            "Stop the transfusion, keep the line open with saline, and retain the giving set",
             "Slow the transfusion down and give paracetamol for the temperature",
             "Continue the transfusion and recheck the temperature in thirty minutes",
             "Remove the cannula and send the patient back to the ward to be reviewed"
@@ -234,8 +235,9 @@
           "correct": 0,
           "why": "Contact precautions mean gloves and apron for contact, hand hygiene, and dedicated or decontaminated equipment. Masks and eye protection are for droplet or airborne precautions and splash risk, not for MRSA on intact skin.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, infection prevention and control: standard precautions and transmission-based precautions; read 8 Dec 2026",
-            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+            "kind": "document",
+            "label": "StatPearls, Precautions, Bloodborne, Contact and Droplet (CC BY-NC-ND 4.0): the PPE required before entering a contact precaution room is gloves and a gown, with mask and eye protection if contact with secretions is possible; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK551555/"
           }
         },
         {
@@ -251,8 +253,9 @@
           "correct": 0,
           "why": "Anger at a desk is usually a need not met and a person not heard. Acknowledge, move to privacy, act. Blaming staffing reads as an excuse, removing them escalates, and a promise you cannot keep costs you the next conversation.",
           "source": {
-            "label": "Saudi MOH Patients' Bill of Rights and Responsibilities, procedures for complaints; read 8 Dec 2026",
-            "url": "https://www.moh.gov.sa/en/HealthAwareness/EducationalContent/HealthTips/Documents/Patient-Bill-of-Rights-and-Responsibilities.pdf"
+            "kind": "policy",
+            "label": "Hospital complaints and patient-relations policy: responding to a complaint made at the desk",
+            "url": null
           }
         },
         {
@@ -303,7 +306,8 @@
           "correct": 0,
           "why": "Consent from a patient who may lack capacity is not a form to be got round: it needs a capacity assessment, a best-interests decision with the right people, and the legal route the country uses. Proceeding on a relative's signature without that is an assault.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.08 informed consent; read 8 Dec 2026",
+            "kind": "document",
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.08 informed consent, PCC.09 consent validity (EOC: the patient's mental status is altered), PCC.10 informed refusal; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           }
         },
@@ -337,8 +341,9 @@
           "correct": 0,
           "why": "Hand hygiene before an aseptic procedure is part of standard precautions, and gloves are worn on top of clean hands, not instead of them. How you raise it with a colleague is your judgment; that the dressing waits is the standard.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control, standard precautions and hand hygiene; read 8 Dec 2026",
-            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+            "kind": "document",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IPC.04 hand hygiene, whose policy must be built on the WHO five moments, read with the WHO hand hygiene guidance that states gloves do not replace hand hygiene; read 8 Dec 2026",
+            "url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene"
           },
           "domain": "infection prevention and control"
         },
@@ -355,8 +360,9 @@
           "correct": 0,
           "why": "A clinical record must be accurate and traceable: the time of the observation and the time of the entry are different facts and both belong in the note. Backdating is the one documentation error that turns a mistake into a fitness-to-practise matter.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, IMT.08 and IMT.09 patient's medical record, management and review; read 8 Dec 2026",
-            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+            "kind": "document",
+            "label": "Nursing and Midwifery Council Code, section 10.1: complete records at the time or as soon as possible after an event, recording if the notes are written some time after the event; read 8 Dec 2026",
+            "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
           }
         },
         {
@@ -1478,10 +1484,7 @@
           ],
           "correct": 1,
           "why": "Hourly output is the endpoint of burn resuscitation. A fall of that size with tachycardia is a medical review now, not at the next round.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Burn Evaluation and Management (CC BY-NC-ND 4.0): in burns over 20% of body surface, fluid resuscitation is titrated to keep urine output above 0.5 mL/kg per hour, using a formula such as Parkland for the total volume; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK430741/"},
           "basis": "general"
         },
         {
@@ -1496,10 +1499,7 @@
           ],
           "correct": 1,
           "why": "Airway involvement kills before the skin does. Hoarseness and soot mark a patient who may need early intubation rather than observation.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Inhalation Injury (CC BY-NC-ND 4.0): examination looks for facial burns, loss of facial and intranasal hair, and carbonaceous material or soot in the mouth or sputum; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK513261/"},
           "basis": "general"
         },
         {
@@ -1513,11 +1513,8 @@
             "The patient is dehydrated"
           ],
           "correct": 1,
-          "why": "More than about 100 mL an hour, or 200 mL in any hour, is the recognised trigger for suspected bleeding and a review.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "why": "Chest tube output of 200 mL an hour for four hours running, or 400 mL in a single hour, is the published threshold for going back to theatre, and 250 mL in one hour is a call to the surgeon now.",
+          "source": {"kind": "document", "label": "JTCVS Open study of drainage assessment in cardiovascular surgery (CC BY 4.0): the criteria used for reexploration for bleeding were chest tube output of 400 mL in one hour, or 200 mL an hour for four consecutive hours, or haemodynamic compromise possibly related to bleeding; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704565/"},
           "basis": "general"
         },
         {
@@ -1532,10 +1529,7 @@
           ],
           "correct": 1,
           "why": "Immunosuppressed transplant patients show infection late and deteriorate fast. New confusion with fever is an escalation, not a behavioural issue.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "UCSF Hospital Handbook, approach to the potentially infected solid organ transplant recipient (clinical handbook, no reuse terms stated): fever should usually prompt investigation, and transplant patients frequently do not show the classical signs, symptoms or radiographic findings of infection; read 8 Dec 2026", "url": "https://hospitalhandbook.ucsf.edu/19-approach-potentially-infected-solid-organ-transplant-recipient/19-approach-potentially-infected"},
           "basis": "general"
         },
         {
@@ -1568,10 +1562,7 @@
           ],
           "correct": 0,
           "why": "The access site and distal perfusion are the two things that go wrong first, and both are checked against the documented baseline before the procedure.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Departmental clinical policy and procedure, cardiac sheath removal in the cardiac intervention unit and CCU (hospital policy document, no reuse terms stated): after a percutaneous procedure monitor vital signs, the affected limb for pulse, colour, warmth, sensation and movement, and the access site for bleeding or haematoma, reading a pale or cool limb with diminished distal pulses as ischaemia; read 8 Dec 2026", "url": "https://www.ppno.ca/wp-content/uploads/2023/04/Cardiac-Sheath-Removal-in-the-Cardiac-Intervention-Unit-and-CCU-1.pdf"},
           "basis": "general"
         },
         {
@@ -1640,10 +1631,7 @@
           ],
           "correct": 1,
           "why": "A drain that stops suddenly while the patient deteriorates suggests clot obstruction with tamponade, which is an emergency.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Cardiac Tamponade (CC BY-NC-ND 4.0): jugular venous distension with hypotension and muffled heart sounds, pulsus paradoxus over 10 mmHg supporting the diagnosis, echocardiography as the preferred bedside test, and pericardiocentesis as definitive treatment; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK431090/"},
           "basis": "general"
         },
         {
@@ -1998,10 +1986,7 @@
           ],
           "correct": 1,
           "why": "Circumferential eschar cannot stretch, so oedema raises compartment pressure and cuts perfusion. Absent pulse and pain out of proportion are surgical emergencies.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Escharotomy (CC BY-NC-ND 4.0): in limbs, circumferential full-thickness burns act as a tourniquet and restrict circulation distally, causing ischaemia and necrosis, which is what the escharotomy is for; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482120/"},
           "basis": "general"
         },
         {
@@ -2016,10 +2001,7 @@
           ],
           "correct": 1,
           "why": "Pulse loss and paralysis are late. Pain on passive stretch with a tense compartment is the sign that buys the limb.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Compartment Syndrome (CC BY-NC-ND 4.0): acute compartment syndrome typically appears within hours of injury and the earliest objective physical finding is the tense, wood-like feeling of the involved compartment, with serial examinations because one normal reading does not exclude it; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/"},
           "basis": "general"
         },
         {
@@ -2106,10 +2088,7 @@
           ],
           "correct": 0,
           "why": "Pulse oximetry reads normal in carbon monoxide poisoning because it cannot distinguish carboxyhaemoglobin. Enclosed-space fire with altered consciousness means high-flow oxygen and urgent medical review.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Carbon Monoxide Toxicity (CC BY-NC-ND 4.0): the haemoglobin concentration and measured oxygen partial pressure may look normal while the oxygen content of the blood is significantly reduced, so co-oximetry is needed to measure carboxyhaemoglobin, and patients are often symptomatic or unconscious before poisoning is recognised; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK430740/"},
           "basis": "general"
         },
         {
@@ -2124,10 +2103,7 @@
           ],
           "correct": 1,
           "why": "Splinting from pain and anaesthesia cause basal collapse. Supported coughing, breathing exercises and early mobilisation prevent it.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Postoperative Fever (CC BY-NC-ND 4.0): patients who have had a general anaesthetic should use incentive spirometry to prevent atelectasis, and early mobilisation should be encouraged, with unresolved atelectasis and pneumonia the day-three cause of fever; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482299/"},
           "basis": "general"
         },
         {
@@ -2214,10 +2190,7 @@
           ],
           "correct": 1,
           "why": "Inhalation injury causes progressive airway swelling. Hoarseness and soot are the signs that lead to early airway control rather than observation.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Inhalation Injury (CC BY-NC-ND 4.0): maintaining a secure airway is paramount, with early airway protection considered and a low threshold for intubation, since treatment is otherwise supportive; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK513261/"},
           "basis": "general"
         },
         {
@@ -2232,10 +2205,7 @@
           ],
           "correct": 1,
           "why": "Depth drives everything that follows: grafting, fluid, length of stay. A painless leathery wound has lost its nerve endings, which is why it does not hurt.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Burn Evaluation and Management (CC BY-NC-ND 4.0): full-thickness burns extend through the epidermis and dermis into subcutaneous fat or deeper, have little or no pain, can be white, brown or charred, and feel firm and leathery; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK430741/"},
           "basis": "general"
         },
         {
@@ -2250,10 +2220,7 @@
           ],
           "correct": 1,
           "why": "A graft survives by taking plasma and then vessels from the bed. Shear, movement and haematoma lift it off and it fails.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Split-Thickness Skin Grafts (CC BY-NC-ND 4.0): a dressing is applied to prevent shearing, dressings are left undisturbed while the graft adheres over the first 5 to 7 days to minimise shear, and fluid collecting between graft and wound bed jeopardises the graft; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK551561/"},
           "basis": "general"
         },
         {
@@ -2280,16 +2247,13 @@
           "prompt": "On day two after coronary artery bypass a patient becomes irregularly irregular at 130. What do you do?",
           "options": [
             "Reassure and recheck in an hour",
-            "Assess, escalate and prepare for treatment: new atrial fibrillation after cardiac surgery is common and needs rate control and attention to electrolytes",
+            "Assess, escalate and prepare for treatment: new atrial fibrillation after cardiac surgery is common and needs a rate or rhythm control strategy",
             "Give a sedative",
             "Sit them up only"
           ],
           "correct": 1,
-          "why": "Post-operative atrial fibrillation is the commonest arrhythmia after cardiac surgery. It is treated, and potassium and magnesium are corrected with it.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "why": "Post-operative atrial fibrillation is the most common complication after cardiac surgery, occurring in up to half of patients, and it is treated rather than watched: the strategy is rate control or rhythm control, chosen with the prescriber.",
+          "source": {"kind": "document", "label": "Frontiers in Cardiovascular Medicine review of post-operative atrial fibrillation (CC BY 4.0): AF is the most common complication of cardiac surgery, occurring in up to half of patients, and the 25-50% who develop it are treated with one of two strategies, rhythm control or rate control, to limit symptoms and stabilise haemodynamics; read 8 Dec 2026", "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2023.1156626/full"},
           "basis": "general"
         },
         {
@@ -2304,10 +2268,7 @@
           ],
           "correct": 1,
           "why": "The sternum takes weeks to unite. Precautions, bracing and the warning signs of instability are the discharge teaching that prevents readmission.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "Memorial Sloan Kettering patient education, how to protect your sternum after median sternotomy (all rights owned and reserved by MSKCC): splint the incision with a pillow when coughing or sneezing, keep the upper arms close to the body when lifting, pushing or pulling, and do not lift or carry more than 10 pounds; read 8 Dec 2026", "url": "https://www.mskcc.org/cancer-care/patient-education/how-protect-your-sternum-after-surgery"},
           "basis": "general"
         },
         {
@@ -2358,10 +2319,7 @@
           ],
           "correct": 1,
           "why": "Hypoglycaemia is a medical emergency that presents as a change in behaviour. Checking and treating takes precedence over everything else on the list.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Hypoglycemia (CC BY-NC-ND 4.0): hypoglycaemia is a plasma glucose below 70 mg/dL, identification matters because of coma and death, and severe hypoglycaemia is treated with intravenous dextrose with oral carbohydrate for conscious patients; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK534841/"},
           "basis": "general"
         },
         {
@@ -2376,10 +2334,7 @@
           ],
           "correct": 1,
           "why": "Post-ERCP pancreatitis is the recognised serious complication and it presents within hours with severe epigastric pain. Early recognition changes the outcome.",
-          "source": {
-            "label": "General preparation for a charitable cardiac and burns hospital",
-            "url": null
-          },
+          "source": {"kind": "document", "label": "StatPearls, Endoscopic Retrograde Cholangiopancreatography (CC BY-NC-ND 4.0): ERCP is the highest-risk regularly performed procedure in gastroenterology, and acute post-ERCP pancreatitis is its most common complication alongside bleeding, infection and perforation; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK493160/"},
           "basis": "general"
         }
       ],
@@ -2539,8 +2494,8 @@
           "correct": 0,
           "why": "In COPD the target range is usually 88 to 92%, and too much oxygen can raise the carbon dioxide. The safe action is to work to the prescribed target and reassess, not to chase a normal saturation or to stop oxygen abruptly.",
           "source": {
-            "label": "General medical-ward preparation",
-            "url": null
+            "label": "British Thoracic Society guideline for oxygen use in adults in healthcare and emergency settings (Thorax, CC BY-NC 4.0); target saturation section; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/"
           }
         },
         {
@@ -2556,8 +2511,9 @@
           "correct": 0,
           "why": "New confusion is a symptom with a cause, and in an older inpatient the common ones are infection, hypoxia, pain, constipation, a new drug and low glucose. Sedation hides the symptom and increases falls and delirium.",
           "source": {
-            "label": "General medical-ward preparation",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Delirium (CC BY-NC-ND 4.0): precipitating factors include hypoxia, untreated pain, infection, surgery and drugs, so every episode is evaluated for an underlying cause; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK470399/"
           }
         },
         {
@@ -2565,7 +2521,7 @@
           "origin": "generic",
           "prompt": "A patient with acute kidney injury has had 200 mL of urine in 12 hours. What is your priority?",
           "options": [
-            "Report the falling output, check the fluid balance and weight, and review the drugs that are renally cleared",
+            "Report the falling output, check the fluid balance and weight, and avoid nephrotoxic drugs",
             "Encourage more oral fluids and recheck the urine output at the same time tomorrow morning",
             "Give a diuretic to make more urine and bring the fluid balance back to normal for the shift",
             "Record the volume and wait for the morning ward round before deciding anything further about it"
@@ -2573,8 +2529,9 @@
           "correct": 0,
           "why": "Oliguria in AKI needs prompt review: the fluid balance, the weight, the bloods, and the drugs that accumulate when the kidneys are failing. A diuretic makes urine without improving the kidney, and waiting loses time.",
           "source": {
-            "label": "General medical-ward preparation",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Acute Kidney Injury (Nursing) (CC BY-NC-ND 4.0): monitoring includes urine output, daily weight to judge fluid retention, and avoiding nephrotoxic drugs such as NSAIDs; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK568593/"
           }
         },
         {
@@ -2589,10 +2546,7 @@
           ],
           "correct": 0,
           "why": "New murmur with fever and tachypnoea suggests endocarditis or sepsis and needs assessment now. The others are requests that can be scheduled; the clinical picture cannot.",
-          "source": {
-            "label": "General medical-ward preparation",
-            "url": null
-          }
+          "source": null
         }
       ],
       "country": "Egypt",
@@ -2848,8 +2802,9 @@
           "correct": 0,
           "why": "Day-three fever after surgery points at the chest, the wound or a line, and the assessment is what tells them apart. Paracetamol hides the fever without treating the cause, and opening a clean dressing invites infection in.",
           "source": {
-            "label": "General ward preparation",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Postoperative Fever (CC BY-NC-ND 4.0): the causes are read by post-operative day, with unresolved atelectasis and pneumonia the day-three cause, worked up with respiratory signs, chest imaging and sputum culture; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK482299/"
           },
           "basis": "general"
         },
@@ -2882,10 +2837,11 @@
             "Slow the infusion and reassess the drain output in an hour"
           ],
           "correct": 1,
-          "why": "More than about 100 mL an hour is the trigger for suspected post-operative bleeding. Drain output is a vital sign after cardiac surgery: significant loss means surgical review, and blood products are prepared while it happens.",
+          "why": "Chest tube output of 200 mL an hour for four hours running, or 400 mL in a single hour, is the published threshold for going back to theatre, and 250 mL in one hour is a call to the surgeon now. Drain output is a vital sign after cardiac surgery: significant loss means surgical review, and blood products are prepared while it happens.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "JTCVS Open study of drainage assessment in cardiovascular surgery (CC BY 4.0): the criteria used for reexploration for bleeding were chest tube output of 400 mL in one hour, or 200 mL an hour for four consecutive hours, or haemodynamic compromise possibly related to bleeding; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704565/"
           },
           "basis": "general"
         },
@@ -2902,8 +2858,9 @@
           "correct": 1,
           "why": "Hypotension with rising filling pressure and a silent drain is tamponade until excluded. It needs the surgeon now.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Cardiac Tamponade (CC BY-NC-ND 4.0): jugular venous distension with hypotension and muffled heart sounds, pulsus paradoxus over 10 mmHg supporting the diagnosis, echocardiography as the preferred bedside test, and pericardiocentesis as definitive treatment; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK431090/"
           },
           "basis": "general"
         },
@@ -2912,16 +2869,17 @@
           "origin": "generic",
           "prompt": "On day two after cardiac surgery a patient is irregularly irregular at 130. What do you do?",
           "options": [
-            "Reassure the patient, document the rhythm in the notes and recheck it in an hour",
-            "Assess and escalate, and prepare for rate control and correction of potassium and magnesium",
+            "Reassure the patient, document the rhythm and recheck it in an hour",
+            "Assess and escalate, and prepare for a rate or rhythm control strategy",
             "Give a prescribed sedative to settle the patient and recheck the rhythm in an hour",
             "Sit them up, give oxygen and recheck the rhythm at the next set of observations"
           ],
           "correct": 1,
-          "why": "Post-operative atrial fibrillation is the commonest arrhythmia after cardiac surgery and it is treated, with electrolytes corrected alongside.",
+          "why": "Post-operative atrial fibrillation is the most common complication after cardiac surgery, occurring in up to half of patients, and it is treated rather than watched: the strategy is rate control or rhythm control, chosen with the prescriber.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Frontiers in Cardiovascular Medicine review of post-operative atrial fibrillation (CC BY 4.0): AF is the most common complication of cardiac surgery, occurring in up to half of patients, and the 25-50% who develop it are treated with one of two strategies, rhythm control or rate control, to limit symptoms and stabilise haemodynamics; read 8 Dec 2026",
+            "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2023.1156626/full"
           },
           "basis": "general"
         },
@@ -2938,8 +2896,9 @@
           "correct": 1,
           "why": "The sternum takes weeks to unite. Precautions and warning signs prevent dehiscence and readmission.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Memorial Sloan Kettering patient education, how to protect your sternum after median sternotomy (all rights owned and reserved by MSKCC): splint the incision with a pillow when coughing or sneezing, keep the upper arms close to the body when lifting, pushing or pulling, and do not lift or carry more than 10 pounds; read 8 Dec 2026",
+            "url": "https://www.mskcc.org/cancer-care/patient-education/how-protect-your-sternum-after-surgery"
           },
           "basis": "general"
         },
@@ -2948,16 +2907,17 @@
           "origin": "generic",
           "prompt": "A patient returns from the catheter laboratory. Which observations matter most in the first hours?",
           "options": [
-            "Temperature and appetite, both recorded four-hourly on the observation chart",
-            "The access site, distal pulses, limb colour and temperature, and conscious level",
-            "Weight, taken on the same scales each morning before breakfast is given",
-            "Urine colour, checked at every void and recorded on the fluid balance chart"
+            "Temperature and appetite, both recorded four-hourly on the chart",
+            "The access site, the distal pulses, limb colour and temperature",
+            "Weight, taken on the same scales each morning before breakfast",
+            "Urine colour, checked at every void and written on the fluid chart"
           ],
           "correct": 1,
           "why": "Bleeding or occlusion at the access site is the early complication, and distal perfusion is checked against the baseline documented before the procedure.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Departmental clinical policy and procedure, cardiac sheath removal in the cardiac intervention unit and CCU (hospital policy document, no reuse terms stated): after a percutaneous procedure monitor vital signs, the affected limb for pulse, colour, warmth, sensation and movement, and the access site for bleeding or haematoma, reading a pale or cool limb with diminished distal pulses as ischaemia; read 8 Dec 2026",
+            "url": "https://www.ppno.ca/wp-content/uploads/2023/04/Cardiac-Sheath-Removal-in-the-Cardiac-Intervention-Unit-and-CCU-1.pdf"
           },
           "basis": "general"
         },
@@ -2968,14 +2928,15 @@
           "options": [
             "Observe the temperature overnight and repeat the bloods in the morning",
             "Escalate to the transplant team now, without waiting for the repeat bloods",
-            "Give paracetamol, reassess the patient in four hours and repeat the bloods",
+            "Give paracetamol and reassess in four hours, without calling the transplant team",
             "Repeat the bloods tomorrow morning and review them at the ward round"
           ],
           "correct": 1,
           "why": "Infection and graft dysfunction present this way, and an immunosuppressed patient cannot mount a normal response, so they show infection late and deteriorate quickly. Trends in enzymes plus fever are an escalation.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "UCSF Hospital Handbook, approach to the potentially infected solid organ transplant recipient (clinical handbook, no reuse terms stated): fever should usually prompt investigation, and transplant patients frequently do not show the classical signs, symptoms or radiographic findings of infection; read 8 Dec 2026",
+            "url": "https://hospitalhandbook.ucsf.edu/19-approach-potentially-infected-solid-organ-transplant-recipient/19-approach-potentially-infected"
           },
           "basis": "general"
         },
@@ -2992,8 +2953,9 @@
           "correct": 1,
           "why": "Transplant drugs have narrow therapeutic windows and are monitored by blood level. A missed or late dose is a clinical event, not a late tablet.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Tacrolimus (CC BY-NC-ND 4.0): tacrolimus needs therapeutic drug monitoring of whole-blood trough concentrations, with doses kept inside a target therapeutic range, because low exposure risks rejection while high exposure brings nephrotoxicity and infection; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK544318/"
           },
           "basis": "general"
         },
@@ -3010,8 +2972,9 @@
           "correct": 1,
           "why": "Falling output may mean obstruction, a leak or rejection, and a new kidney's output is the earliest signal of trouble. Catheter patency comes first, then fluid status and surgical review.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Edinburgh Renal Unit transplant handbook, post-op and fluids (renal unit handbook, no reuse terms stated): when urine output falls below 40 mL an hour with a graft expected to work, the first step is to make sure the catheter is not blocked and have the surgical team flush it; read 8 Dec 2026",
+            "url": "https://edren.org/ren/handbook/transplant-handbook/post-op-and-fluids/"
           },
           "basis": "general"
         },
@@ -3028,8 +2991,9 @@
           "correct": 1,
           "why": "Perfusion of the graft depends on volume and pressure. Teaching the targets and the warning signs is part of protecting the transplant.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Cambridge University Hospitals kidney transplant guide for patients after a transplant (hospital patient information, no reuse terms stated): not drinking enough causes dehydration that can damage the transplanted kidney, and high blood pressure is very common after transplant and usually needs medication; read 8 Dec 2026",
+            "url": "https://www.cuh.nhs.uk/patient-information/kidney-transplant-guide-information-for-patients-after-a-kidney-transplant/"
           },
           "basis": "general"
         },
@@ -3038,16 +3002,17 @@
           "origin": "generic",
           "prompt": "Which symptoms must a transplant patient be taught to report immediately?",
           "options": [
-            "Tiredness, which is expected in the first few weeks after a transplant and needs no report",
-            "Fever, reduced urine output, weight gain, pain over the graft and any change in the wound",
-            "Hunger, which is expected because the steroids increase the appetite after a transplant",
-            "Mild headache, which is usually the blood pressure tablets and settles after a few days"
+            "Tiredness, expected in the first few weeks after a transplant and not reported",
+            "Fever, reduced urine output, weight gain, swelling and pain over the graft",
+            "Hunger, expected because the steroids increase appetite after a transplant",
+            "Mild headache, usually from the blood pressure tablets, settling in a few days"
           ],
           "correct": 1,
           "why": "These are the signs of rejection, infection or a leak, and they are treatable when reported early. Teach-back confirms the patient knows them.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Cambridge University Hospitals kidney transplant guide for patients after a transplant (hospital patient information, no reuse terms stated): report pain or tenderness over the transplanted kidney, fever, reduced urine output, sudden weight gain, swelling in the hands or feet and a rise in blood pressure; read 8 Dec 2026",
+            "url": "https://www.cuh.nhs.uk/patient-information/kidney-transplant-guide-information-for-patients-after-a-kidney-transplant/"
           },
           "basis": "general"
         },
@@ -3074,16 +3039,17 @@
           "origin": "generic",
           "prompt": "Which deficiency is a long-term risk after bariatric surgery, and why?",
           "options": [
-            "Iron and vitamin B12, because the anatomy that absorbs them has been bypassed or reduced, which is why supplementation is lifelong",
-            "Calcium only, because it is the one nutrient the operation affects and everything else is absorbed normally afterwards",
-            "Vitamin C, because the diet after this kind of surgery is low in fruit and vegetables for the first year afterwards",
-            "None, because a normal diet provides everything once the stomach has healed and the patient is eating well again at home"
+            "Iron, vitamin B12 and calcium, because the anatomy that absorbs them has been bypassed or reduced",
+            "Calcium only, because the operation affects that one nutrient and nothing else at all",
+            "Vitamin C, because the diet after this kind of surgery is low in fruit and vegetables for a year",
+            "None, because a normal diet provides everything once the stomach has healed and they eat well again"
           ],
           "correct": 0,
           "why": "Absorption changes are permanent. Lifelong supplementation and monitoring are part of the operation, not an optional extra.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Nutritional deficiencies before and after bariatric surgery, review (CC BY 4.0): iron deficiency occurs in 33 to 49% of patients within two years of surgery, particularly in procedures that bypass the duodenum and proximal jejunum, vitamin B12 deficiency in 4 to 20% after surgery, and calcium deficiency in up to a quarter, with supplementation dosed by procedure; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10977614/"
           },
           "basis": "general"
         },
@@ -3118,8 +3084,9 @@
           "correct": 1,
           "why": "Restrictions depend on the approach used. The patient is taught them and they are applied by everyone who moves her.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Hip Precautions (CC BY-NC-ND 4.0): hip precautions were created to reduce the risk of early dislocation after total hip arthroplasty and are taught pre- and post-operatively as a set of restrictions on the at-risk positions, which differ with the surgical approach; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK537031/"
           },
           "basis": "general"
         },
@@ -3136,8 +3103,9 @@
           "correct": 1,
           "why": "Orthopaedic surgery is one of the highest-risk settings for venous thromboembolism. Prophylaxis is prescribed and audited because omissions are common.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Deep Venous Thrombosis Prophylaxis (CC BY-NC-ND 4.0): VTE risk is high in major orthopaedic surgery such as hip and knee replacement, with pharmacological prophylaxis for at least 10 to 14 days and preferably 35 days after hip arthroplasty, and compliance with prophylaxis a stated target; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK534865/"
           },
           "basis": "general"
         },
@@ -3154,8 +3122,9 @@
           "correct": 1,
           "why": "Compartment syndrome and vascular compromise are found by repeated neurovascular assessment against a baseline, not by a single check.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Compartment Syndrome (CC BY-NC-ND 4.0): examination follows the neurovascular territory of the affected compartment and clinicians should perform serial examinations, because a single normal pressure reading does not exclude the diagnosis; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/"
           },
           "basis": "general"
         },
@@ -3172,8 +3141,9 @@
           "correct": 1,
           "why": "Ventilator-associated pneumonia is prevented by a bundle, and each element is audited because the effect comes from doing all of them.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Systematic review of ventilator care bundles for preventing pneumonia (open access on PMC; licence statement not captured in the copy read): the most commonly reported bundle components were head-of-bed elevation, oral care and daily assessment of readiness to extubate, with subglottic secretion drainage in some bundles, and bundled care was associated with fewer episodes; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10658042/"
           },
           "basis": "general"
         },
@@ -3190,8 +3160,9 @@
           "correct": 1,
           "why": "Sedation holds shorten ventilation and reduce delirium. The assessment that follows decides the next step.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Sedation Vacation in the ICU (CC BY-NC-ND 4.0): continuous sedation is associated with longer intubation, extended ICU stay, impaired neurological assessment and more delirium, and a daily sedation vacation with a spontaneous awakening trial shortens ventilation and reduces delirium; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK513327/"
           },
           "basis": "general"
         },
@@ -3208,8 +3179,9 @@
           "correct": 1,
           "why": "Sepsis is recognised by the combination of infection and physiological deterioration, and the bundle is time-critical.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "Surviving Sepsis Campaign international guidelines 2021 (open access on PMC; licence statement not captured in the copy read): for possible septic shock or a high likelihood of sepsis, antimicrobials are given immediately, ideally within one hour of recognition, with blood cultures taken and the resuscitation bundle including 30 mL/kg of crystalloid for hypotension or lactate of 4 or more; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/"
           },
           "basis": "general"
         },
@@ -3226,8 +3198,9 @@
           "correct": 1,
           "why": "Disproportionate pain with a tense abdomen suggests bleeding, a leak or ischaemia. Pain that does not match the expected post-operative course is a signal, and the tense abdomen tells you which way it is going.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Acute Mesenteric Ischemia (CC BY-NC-ND 4.0): acute mesenteric ischaemia is a life-threatening vascular emergency with a mortality of 60 to 80%, and a high clinical suspicion is imperative when abdominal pain is disproportionate to the examination findings; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK431068/"
           },
           "basis": "general"
         },
@@ -3244,8 +3217,9 @@
           "correct": 1,
           "why": "Evisceration is a surgical emergency. Reduction is not a ward procedure, and covering the bowel while the patient is prepared is the nursing action.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "StatPearls, Fascial Dehiscence (CC BY-NC-ND 4.0): where evisceration occurs the bowel is wrapped in gauze moistened with warm saline to limit fluid losses while the patient is prepared, and evisceration is itself an indication for operative intervention; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK551644/"
           },
           "basis": "general"
         },
@@ -3262,8 +3236,9 @@
           "correct": 1,
           "why": "Discharge teaching after cardiac surgery is a safety intervention: the warning signs are what bring a patient back in time.",
           "source": {
-            "label": "General preparation for a tertiary cardiac, transplant and orthopaedic hospital",
-            "url": null
+            "kind": "document",
+            "label": "MedlinePlus patient instructions, heart bypass surgery - discharge (A.D.A.M. content, (c) 1997-2026 A.D.A.M., duplication or distribution prohibited): clean the chest wound daily with soap and water, and call for chest pain or breathlessness that does not settle at rest, weight up by more than 2 pounds in a day on two days running, a wound that is red, swollen, opened or draining more, or fever over 101F; read 8 Dec 2026",
+            "url": "https://medlineplus.gov/ency/patientinstructions/000102.htm"
           },
           "basis": "general"
         },
@@ -3291,13 +3266,13 @@
           "origin": "generic",
           "prompt": "Which entry in a clinical record meets the documentation standard?",
           "options": [
-            "A block written at the end of the shift covering the whole day, with the times estimated from memory",
-            "A contemporaneous entry with the time, what was observed, what was done, by whom, and the response",
-            "A note that the patient was fine and that nothing further was needed during the shift",
-            "A note in the ward diary that the patient was seen and seemed comfortable throughout the shift"
+            "A block written at the end of the shift, with times estimated from memory",
+            "A contemporaneous entry, written as the care is given, by the nurse",
+            "A note that the patient was fine and needed nothing further",
+            "A note in the ward diary that the patient seemed comfortable"
           ],
           "correct": 1,
-          "why": "Contemporaneous, timed, factual entries are what stand up when the record is examined months later. A retrospective block loses both accuracy and credibility.",
+          "why": "The entry carries the time, what was observed, what was done, by whom and the response, written as it happens. Contemporaneous, timed, factual entries are what stand up when the record is examined months later, and a retrospective block loses both accuracy and credibility.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, IMT.08 and IMT.09 patient's medical record; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -3386,9 +3361,9 @@
           "origin": "generic",
           "prompt": "When is patient identification repeated?",
           "options": [
-            "On admission only, when the wristband is printed and fitted",
+            "On admission, when the wristband is printed and fitted",
             "Before every medicine, blood product, procedure, specimen and handover",
-            "Before surgery only, when the theatre team check the notes",
+            "Before surgery, when the theatre team check the notes",
             "Only when the patient looks unfamiliar or cannot state their own name"
           ],
           "correct": 1,
@@ -3500,13 +3475,13 @@
           "origin": "generic",
           "prompt": "A patient is admitted after a fall at home. What is required?",
           "options": [
-            "A falls risk assessment with the actions it generates, and the same assessment repeated after any change",
-            "A bed rail, fitted on both sides of the bed for the first night, with the call bell in reach",
-            "A note in the file that the patient has had a fall at home before admission, for the team to read",
-            "A family member at the bedside through the night to stop the patient getting up out of bed alone"
+            "A falls risk assessment with the actions it generates",
+            "A bed rail fitted on both sides for the first night",
+            "A note in the file that the patient has fallen before",
+            "A family member at the bedside through the night"
           ],
           "correct": 0,
-          "why": "Assessment without the actions it triggers is paperwork. The assessment is repeated because risk changes with drugs, mobility and cognition.",
+          "why": "Assessment without the actions it triggers is paperwork, and the assessment is repeated after any change, because risk changes with drugs, mobility and cognition.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, GSR.05 fall assessment and prevention; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -3560,7 +3535,7 @@
             "A relative who speaks the language translates for them",
             "A qualified interpreter, with the conversation documented",
             "Written material in their own language to read before signing",
-            "Sign language for every patient who does not speak Arabic or English"
+            "A sign language interpreter, because a language barrier is like deafness"
           ],
           "correct": 1,
           "why": "Consent and teaching must be understood, so the interpretation is qualified and the conversation is documented. Using a child or relative as interpreter undermines consent and confidentiality.",
@@ -3595,13 +3570,13 @@
           "origin": "generic",
           "prompt": "What is the nurse's role when a patient's condition changes and the doctor is unavailable?",
           "options": [
-            "Document what you have found and wait for the doctor to come back to the ward later",
-            "Escalate up the chain the policy defines, and use the rapid response route if the criteria are met",
-            "Ask the family to call the doctor on their own phone and explain what has changed since the round",
-            "Continue the observations as prescribed and review the patient again in an hour, then decide"
+            "Document what you have found and wait for the doctor",
+            "Escalate up the chain the policy defines",
+            "Ask the family to call the doctor on their own phone",
+            "Continue the observations as charted"
           ],
           "correct": 1,
-          "why": "The escalation route exists for exactly this situation. Waiting for an unavailable doctor is not a neutral act.",
+          "why": "Use the rapid response route if the criteria are met. The escalation route exists for exactly this situation, and waiting for an unavailable doctor is not a neutral act.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, GSR.10 recognition and response to clinical deterioration; read 8 Dec 2026",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -5578,10 +5553,10 @@
           "label": "KFSH&RC careers page (official)",
           "url": "https://www.kfshrc.edu.sa/en/careers"
         },
-          "vacancies": {
-            "label": "KFSH&RC job listings",
-            "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing"
-          },
+        "vacancies": {
+          "label": "KFSH&RC job listings",
+          "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing"
+        },
         "lines": [
           "Applications go through the KFSH&RC careers portal, which lists nursing posts across Riyadh, Jeddah and Madinah.",
           "The portal publishes the recruitment process step by step, from screening to the panel interview and the offer.",
@@ -5611,7 +5586,9 @@
           "correct": 1,
           "why": "Explaining the diagnosis is the treating doctor's job. Your job is to keep the family informed about nursing care, arrange the conversation they need, and not leave them feeling dismissed.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "document",
+            "label": "Nursing and Midwifery Council Code, section 5: respect people's right to privacy and confidentiality, which is what the family's question about an undisclosed diagnosis turns on; read 8 Dec 2026",
+            "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
           }
         },
         {
@@ -5627,7 +5604,9 @@
           "correct": 1,
           "why": "Priority follows physiology, not order of asking. Assess both briefly with ABCDE, start on the more unstable patient, and escalate for a second nurse rather than trying to be in two places.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "document",
+            "label": "Resuscitation Council UK, the ABCDE approach: the patient with the most abnormal airway, breathing or circulation is assessed and treated first, and expert help is called for the other; read 8 Dec 2026",
+            "url": "https://www.resus.org.uk/library/abcde-approach"
           }
         },
         {
@@ -5643,7 +5622,9 @@
           "correct": 1,
           "why": "Patient safety comes before paperwork or reputation. Assess, escalate, monitor, then document honestly and file the incident report.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "policy",
+            "label": "Hospital medication-error policy: assess the patient first, then inform the nurse in charge and the prescriber",
+            "url": null
           }
         },
         {
@@ -5658,9 +5639,7 @@
           ],
           "correct": 1,
           "why": "Referral centres select for nurses who want complex cases and continuous learning. Name the specific area you want to grow in and what you already do well.",
-          "source": {
-            "label": "General preparation, not this hospital's question"
-          }
+          "source": null
         }
       ],
       "finding": "4 general questions: this hospital's own nursing questions are not published anywhere we could read. Its careers portal publishes the recruitment process, and its accreditations and rankings are on its own site. Two photographs of its clinical space.",
@@ -5753,7 +5732,9 @@
           "correct": 1,
           "why": "Anxiety drops when the patient knows the sequence and has had a chance to ask. Explaining, checking understanding and confirming consent is the nursing part; the leaflet alone is not.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "document",
+            "label": "Nursing and Midwifery Council Code, section 4: act in the best interests of people at all times, and 4.2, make sure you get properly informed consent, which requires the explanation and the check of understanding the item asks for; read 8 Dec 2026",
+            "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
           }
         },
         {
@@ -5769,7 +5750,9 @@
           "correct": 1,
           "why": "The signature is a legal record that the count happened. Doing it properly takes seconds; doing it fast is how discrepancies and harm begin.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "policy",
+            "label": "Hospital controlled drugs policy: witnessing a controlled drug check, counting together and confirming the entry before signing",
+            "url": null
           }
         },
         {
@@ -5785,7 +5768,9 @@
           "correct": 1,
           "why": "Suspicion is enough to escalate. Document what you observed in the patient's own words, follow the safeguarding pathway, and do not investigate alone.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "policy",
+            "label": "Hospital safeguarding policy: recognising and escalating suspected abuse at home to the named safeguarding lead, with the NMC Code sections 16 and 17 on acting when a person is at risk",
+            "url": null
           }
         },
         {
@@ -5800,9 +5785,7 @@
           ],
           "correct": 1,
           "why": "Safety comes from knowing the local system: policies, equipment location, escalation route and a named person to check with. Say that plainly.",
-          "source": {
-            "label": "General preparation, not this hospital's question"
-          }
+          "source": null
         }
       ],
       "finding": "4 general questions: this hospital's own nursing questions are not published anywhere we could read. Profile, motto and accreditations are from its own site. Four photographs of its clinical space.",
@@ -5985,7 +5968,9 @@
           "correct": 1,
           "why": "Position and oxygen buy time while help arrives, and ABCDE tells you and the team what is actually failing. Documenting and waiting are the two ways this goes wrong.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "document",
+            "label": "Resuscitation Council UK, the ABCDE approach: assess and treat Airway, Breathing, Circulation, Disability and Exposure in that order, getting expert help immediately, read with the BTS oxygen guideline for the target saturation; read 8 Dec 2026",
+            "url": "https://www.resus.org.uk/library/abcde-approach"
           }
         },
         {
@@ -6001,7 +5986,9 @@
           "correct": 1,
           "why": "A signature is not the same as your competence. Checking the prescription, the reference and a senior colleague is the safe route and is expected of a new nurse.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "document",
+            "label": "Nursing and Midwifery Council Code, section 13: recognise and work within the limits of your competence; read 8 Dec 2026",
+            "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
           }
         },
         {
@@ -6017,7 +6004,9 @@
           "correct": 1,
           "why": "Anger usually drops when someone listens and gives a concrete next step. Explaining the workload sounds like an excuse; escalation without listening escalates the anger.",
           "source": {
-            "label": "General preparation, not this hospital's question"
+            "kind": "policy",
+            "label": "Hospital complaints and patient-relations policy: responding to a family complaint about a delay in treatment at the desk",
+            "url": null
           }
         },
         {
@@ -6032,12 +6021,1171 @@
           ],
           "correct": 1,
           "why": "It shows you looked at the place and know what you want to learn. A specific skill and a specific centre is the answer that lands.",
-          "source": {
-            "label": "General preparation, not this hospital's question"
-          }
+          "source": null
         }
       ],
       "finding": "Official careers page, a sourced profile and JCI accreditation found. No published nursing interview account found, so the framing and the questions are labelled general preparation."
+    },
+    {
+      "id": "al-salam-international-hospital",
+      "kind": "hospital",
+      "name": "Al Salam International Hospital",
+      "short": "Al Salam",
+      "city": "Bneid Al Gar",
+      "country": "Kuwait",
+      "listed": {
+        "label": "Al Salam Hospitals, About Us and Contact Us",
+        "url": "https://www.alsalamhosp.com/en/about-us"
+      },
+      "profile": "A private hospital group that has provided care in Kuwait since 1964. Its main hospital, Al Salam Al Assima, sits on Port Said Street in Bneid Al Gar, and in March 2023 the group opened Al Salam Al Ahmadi Hospital in Mahboula, a 100-bed hospital with 50 medical clinics, which the chief executive describes in his own message on the site.",
+      "profile_source": {
+        "label": "Al Salam Hospitals, About Us (since 1964; Al Ahmadi branch opened March 2023, 100 beds, 50 clinics)",
+        "url": "https://www.alsalamhosp.com/en/about-us"
+      },
+      "note": "The site presents three sites: Al Salam Al Assima Hospital, Al Messila Medical Tower and Al Salam Al Ahmadi Hospital. The card is the group's main hospital in Bneid Al Gar.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Al Salam Hospitals, Careers",
+          "url": "https://www.alsalamhosp.com/en/careers"
+        },
+        "lines": [
+          "Hiring runs through the group's own careers page, with a filter for location and job title that includes Nurse.",
+          "The careers page leads with a 'Why work with us' section on professional growth rather than a list of benefits."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Al Salam Hospitals careers page",
+        "url": "https://www.alsalamhosp.com/en/careers",
+        "source": {
+          "label": "Al Salam Hospitals, Careers",
+          "url": "https://www.alsalamhosp.com/en/careers"
+        }
+      },
+      "application": {
+        "requires_employer_registration": true,
+        "portal_name": "Al Salam Hospitals careers",
+        "portal_url": "https://www.alsalamhosp.com/en/careers",
+        "steps": [
+          "Open the careers page and filter by location and job title",
+          "Apply from the page for the post named"
+        ],
+        "summary": "This employer runs its own careers page with a location and job-title filter, so the post you apply to is a group post that names the site.",
+        "source": {
+          "label": "Al Salam Hospitals, Careers",
+          "url": "https://www.alsalamhosp.com/en/careers"
+        }
+      },
+      "wards": [
+        "Al Salam Al Ahmadi branch: 50 medical clinics (2023)"
+      ],
+      "wards_source": {
+        "label": "Al Salam Hospitals, About Us",
+        "url": "https://www.alsalamhosp.com/en/about-us"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "the group has run private care in Kuwait since 1964",
+          "the Al Ahmadi branch opened in March 2023 with 100 beds and 50 clinics"
+        ],
+        "avoid": [
+          "any claim about ranking or prestige"
+        ]
+      },
+      "items": [],
+      "finding": "Profile facts, the second hospital and its size come from the group's own About page and the chief executive's message. The careers page exists with a Nurse filter; no nursing interview account found. No bed count for the Bneid Al Gar hospital is published on the page read.",
+      "notes": [
+        "Site lists three locations; this card is the Bneid Al Gar hospital."
+      ],
+      "rank": 1
+    },
+    {
+      "id": "royale-hayat-hospital",
+      "kind": "hospital",
+      "name": "Royale Hayat Hospital",
+      "short": "Royale Hayat",
+      "city": "Hawalli",
+      "country": "Kuwait",
+      "listed": {
+        "label": "Royale Hayat, About Us and Contact Us",
+        "url": "https://www.royalehayat.com/about-us"
+      },
+      "profile": "A private hospital in Hawalli that opened in 2006 as a women's and children's hospital and has grown into a multi-disciplinary hospital. Its own site states 600+ healthcare professionals, 25+ departments, 19+ years and 86% patient satisfaction, and describes privacy and hospitality as central to its model of care.",
+      "profile_source": {
+        "label": "Royale Hayat, About Us and home page figures",
+        "url": "https://www.royalehayat.com/about-us"
+      },
+      "note": "The 86% patient satisfaction figure is the hospital's own; the survey behind it is not described on the page.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Royale Hayat, Work With Us",
+          "url": "https://www.royalehayat.com/work-with-us"
+        },
+        "lines": [
+          "The site carries a Work With Us page in its main navigation.",
+          "The page renders its content by script and did not load a vacancy list when read, so what it lists is not recorded here."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Royale Hayat, Work With Us",
+        "url": "https://www.royalehayat.com/work-with-us",
+        "source": {
+          "label": "Royale Hayat, Work With Us",
+          "url": "https://www.royalehayat.com/work-with-us"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Contact the hospital through the Work With Us page or the published hotline"
+        ],
+        "summary": "No applicant portal was seen; the site routes enquiries through its own contact channels.",
+        "source": {
+          "label": "Royale Hayat, Work With Us",
+          "url": "https://www.royalehayat.com/work-with-us"
+        }
+      },
+      "wards": [
+        "25+ departments stated on the site; the department list is on the contact form (Obstetrics & Gynecology, Neonatal, Pediatrics, General & Laparoscopic Surgery, Anesthesia, Internal Medicine, Family Medicine, ENT)"
+      ],
+      "wards_source": {
+        "label": "Royale Hayat, Contact Us department list",
+        "url": "https://www.royalehayat.com/contact-us"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "opened in 2006 as a women's and children's hospital",
+          "now multi-disciplinary with 25+ departments"
+        ],
+        "avoid": [
+          "repeating 86% satisfaction as an independent fact"
+        ]
+      },
+      "items": [],
+      "finding": "Founded date, size and department list come from the hospital's own pages. The Work With Us page exists but its content is script-rendered and no vacancy list could be read.",
+      "notes": [
+        "No bed count published on the pages read."
+      ],
+      "rank": 2
+    },
+    {
+      "id": "hadi-clinic",
+      "kind": "hospital",
+      "name": "Hadi Clinic",
+      "short": "Hadi Clinic",
+      "city": "Jabriya",
+      "country": "Kuwait",
+      "listed": {
+        "label": "Hadi Clinic, History and home page",
+        "url": "https://www.hadiclinic.com.kw/history"
+      },
+      "profile": "Hadi Clinic describes itself as the first hospital licensed as a private hospital in Kuwait, providing care since 1976. It is an acute-care general medical and surgical hospital, and its site says most of its credentialed physicians are board certified or trained in the United States, Canada or the United Kingdom.",
+      "profile_source": {
+        "label": "Hadi Clinic, History (first licensed private hospital, since 1976, acute care general medical/surgical)",
+        "url": "https://www.hadiclinic.com.kw/history"
+      },
+      "note": "The claim to be the first licensed private hospital is the clinic's own.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Hadi Clinic, Careers",
+          "url": "https://www.hadiclinic.com.kw/careers"
+        },
+        "lines": [
+          "The site has a Careers page in its main navigation, framed as joining the clinic rather than as a list of posts.",
+          "No vacancy list was visible when the page was read."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Hadi Clinic, Careers",
+        "url": "https://www.hadiclinic.com.kw/careers",
+        "source": {
+          "label": "Hadi Clinic, Careers",
+          "url": "https://www.hadiclinic.com.kw/careers"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through the Careers page"
+        ],
+        "summary": "No applicant portal seen on the pages read.",
+        "source": {
+          "label": "Hadi Clinic, Careers",
+          "url": "https://www.hadiclinic.com.kw/careers"
+        }
+      },
+      "wards": [
+        "Anaesthesiology",
+        "Cardiology",
+        "Dental"
+      ],
+      "wards_source": {
+        "label": "Hadi Clinic home page department list",
+        "url": "https://www.hadiclinic.com.kw/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "licensed as a private hospital in Kuwait since 1976",
+          "acute care, general medical and surgical"
+        ],
+        "avoid": [
+          "the first-private-hospital claim without saying it is the clinic's own"
+        ]
+      },
+      "items": [],
+      "finding": "Founded date, status and department list from the clinic's own pages. Its street address is published on its home page (Jabriya, Block 8). No bed count and no vacancy list read.",
+      "notes": [
+        "Address from the clinic's own site: Jabriya, Block 8, Building 16, Street 110."
+      ],
+      "rank": 3
+    },
+    {
+      "id": "kuwait-hospital",
+      "kind": "hospital",
+      "name": "Kuwait Hospital",
+      "short": "Kuwait Hospital",
+      "city": "Sabah Al-Salem",
+      "country": "Kuwait",
+      "listed": {
+        "label": "Kuwait Hospital, About Us",
+        "url": "https://kuwaithospital.com.kw/about-kuwait-hospital/"
+      },
+      "profile": "A private multi-specialty hospital in Sabah Al-Salem, Block 1, with its own clinics elsewhere in Kuwait including Salmiya and Hawally. Its site presents technology and patient safety as its focus and lists departments from emergency and operating theatres to labour and delivery.",
+      "profile_source": {
+        "label": "Kuwait Hospital, About Us and Location",
+        "url": "https://kuwaithospital.com.kw/about-kuwait-hospital/"
+      },
+      "note": "No founding year or bed count was published on the pages read.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Kuwait Hospital, Vacancies",
+          "url": "https://kuwaithospital.com.kw/vacancies/"
+        },
+        "lines": [
+          "The hospital publishes its own vacancies page, and it is the only one of the Kuwaiti sites read that listed live nursing posts by unit.",
+          "The staff nurse posts name Labour and Delivery, Emergency and Operating Theatre, and ask for a Bachelor's in Nursing with four years post-bachelor experience.",
+          "The posts carry old timestamps, so they show the shape of the hiring rather than what is open today."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Kuwait Hospital vacancies page",
+        "url": "https://kuwaithospital.com.kw/vacancies/",
+        "source": {
+          "label": "Kuwait Hospital, Vacancies",
+          "url": "https://kuwaithospital.com.kw/vacancies/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": "https://kuwaithospital.com.kw/vacancies/",
+        "steps": [
+          "Open the vacancies page and use Apply Now on the post"
+        ],
+        "summary": "Applications go through the vacancies page rather than a separate applicant portal.",
+        "source": {
+          "label": "Kuwait Hospital, Vacancies",
+          "url": "https://kuwaithospital.com.kw/vacancies/"
+        }
+      },
+      "wards": [
+        "Labour and Delivery (LDR)",
+        "Emergency (ED)",
+        "Operating Theatre (OT)"
+      ],
+      "wards_source": {
+        "label": "Kuwait Hospital, Vacancies (units named in staff nurse posts)",
+        "url": "https://kuwaithospital.com.kw/vacancies/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "staff nurse posts name LDR, ED and OT",
+          "a Bachelor's in Nursing and four years post-bachelor experience are asked for"
+        ],
+        "avoid": [
+          "quoting old postings as current openings"
+        ]
+      },
+      "items": [],
+      "finding": "The vacancies page is the strongest hiring evidence of the seven Kuwaiti sites read: named units and a stated experience bar. No founding year or bed count published.",
+      "notes": [
+        "Address from the hospital's own location page: Sabah Al-Salem, Block 1."
+      ],
+      "rank": 4
+    },
+    {
+      "id": "taiba-hospital",
+      "kind": "hospital",
+      "name": "Taiba Hospital",
+      "short": "Taiba",
+      "city": "Sabah Al-Salem",
+      "country": "Kuwait",
+      "listed": {
+        "label": "Taiba Hospital, About Us",
+        "url": "https://www.taibahospital.com/about/"
+      },
+      "profile": "A private hospital in Sabah Al-Salem that grew out of Taiba Clinic, which its founder Dr. Sanad Al-Fadala, an ear, nose and throat consultant, set up as Kuwait's first medical centre specialising in day surgeries. The site gives 23 years and 523 caregivers.",
+      "profile_source": {
+        "label": "Taiba Hospital, About Us (origin, founder, day-surgery clinic) and home page figures",
+        "url": "https://www.taibahospital.com/about/"
+      },
+      "note": "'23 years' and '523 caregivers' are the hospital's own counters on its site.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Taiba Hospital careers site",
+          "url": "https://careers.taibahospital.com/"
+        },
+        "lines": [
+          "Taiba runs its careers on its own subdomain rather than through a third-party board, and it listed a Registered Nurse post in Nursing Services when read.",
+          "The careers site also carries staff profiles including a nursing manager and a nursing supervisor, which is a fair sign nursing has its own reporting line."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "careers.taibahospital.com",
+        "url": "https://careers.taibahospital.com/",
+        "source": {
+          "label": "Taiba Hospital careers site",
+          "url": "https://careers.taibahospital.com/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": true,
+        "portal_name": "Taiba Hospital careers",
+        "portal_url": "https://careers.taibahospital.com/",
+        "steps": [
+          "Open the careers site and choose the post",
+          "Apply from the post page"
+        ],
+        "summary": "This employer runs its own careers site, so the application is made there.",
+        "source": {
+          "label": "Taiba Hospital careers site",
+          "url": "https://careers.taibahospital.com/"
+        }
+      },
+      "wards": [
+        "Nursing Services"
+      ],
+      "wards_source": {
+        "label": "Taiba Hospital careers site (Nursing Services)",
+        "url": "https://careers.taibahospital.com/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "grew out of a day-surgery clinic",
+          "runs its own careers site and listed a registered nurse post"
+        ],
+        "avoid": [
+          "calling it the largest private hospital without a source"
+        ]
+      },
+      "items": [],
+      "finding": "Origin story, founder and the site's own counters come from its About page; the nursing post comes from its careers subdomain. No bed count published.",
+      "notes": [
+        "Address from the hospital's own site: Sabah Al-Salem, Block 3, Street 3."
+      ],
+      "rank": 5
+    },
+    {
+      "id": "al-seef-hospital",
+      "kind": "hospital",
+      "name": "Al Seef Hospital",
+      "short": "Al Seef",
+      "city": "Salmiya",
+      "country": "Kuwait",
+      "listed": {
+        "label": "Al Seef Hospital, About Us",
+        "url": "https://www.alseef-hospital.com/about-us/"
+      },
+      "profile": "A private hospital on Belajat Street in Salmiya, established in 2009. Its careers page describes a workforce of more than 1,400 people from 30 nationalities, including 140+ doctors and 400+ nursing staff.",
+      "profile_source": {
+        "label": "Al Seef Hospital, About Us (established 2009) and Careers (workforce figures)",
+        "url": "https://www.alseef-hospital.com/about-us/"
+      },
+      "note": "The workforce figures are the hospital's own, on its careers page.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Al Seef Hospital, Careers",
+          "url": "https://www.alseef-hospital.com/careers/"
+        },
+        "lines": [
+          "The careers page sets out the hospital's HR values (professionalism, respect, integrity, diversity, excellence) rather than a live list of posts.",
+          "It gives the workforce size and the nursing headcount, which is the clearest published statement of how large the nursing service is among the Kuwaiti sites read."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Al Seef Hospital, Careers",
+        "url": "https://www.alseef-hospital.com/careers/",
+        "source": {
+          "label": "Al Seef Hospital, Careers",
+          "url": "https://www.alseef-hospital.com/careers/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Contact through the careers or contact page"
+        ],
+        "summary": "No applicant portal seen; the site routes through its contact channels.",
+        "source": {
+          "label": "Al Seef Hospital, Careers",
+          "url": "https://www.alseef-hospital.com/careers/"
+        }
+      },
+      "wards": [
+        "Pediatrics & Neonatology"
+      ],
+      "wards_source": {
+        "label": "Al Seef Hospital, Contact page department listing",
+        "url": "https://www.alseef-hospital.com/contact/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "established in 2009",
+          "more than 1,400 staff, of whom 400+ are nursing"
+        ],
+        "avoid": [
+          "any ranking claim"
+        ]
+      },
+      "items": [],
+      "finding": "Founded year and workforce numbers come from the hospital's own pages. The careers page is values-led, with no live vacancy list read. No bed count published.",
+      "notes": [
+        "Address from the hospital's own contact page: Salmiya, Belajat Street."
+      ],
+      "rank": 6
+    },
+    {
+      "id": "new-mowasat-hospital",
+      "kind": "hospital",
+      "name": "New Mowasat Hospital",
+      "short": "New Mowasat",
+      "city": "Salmiya",
+      "country": "Kuwait",
+      "listed": {
+        "label": "New Mowasat Hospital, Introduction",
+        "url": "https://www.newmowasat.com/about-us/introduction"
+      },
+      "profile": "One of the first private hospitals in Kuwait, established more than half a century ago, and a 112-bed hospital covering 27,000 square metres on Yousef Ben Hamoud Street in Salmiya. It is owned by MHC, the healthcare arm of Nafais Holding.",
+      "profile_source": {
+        "label": "New Mowasat Hospital, Introduction (112 beds, 27,000 m2, MHC/Nafais Holding)",
+        "url": "https://www.newmowasat.com/about-us/introduction"
+      },
+      "note": null,
+      "beds_display": "112 beds",
+      "hiring": {
+        "source": {
+          "label": "New Mowasat Hospital, Job Opportunities",
+          "url": "https://www.newmowasat.com/careers/job-opportunities"
+        },
+        "lines": [
+          "The hospital publishes its own job opportunities page, with a Nursing category alongside Administration, Medical and Para Medical.",
+          "A Staff Nurse post describes the role as care in line with Ministry of Health regulations and the hospital's medical staff bylaws and nursing policies, and asks for a CV and certificates by email to Recruitment@newmowasat.com."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "New Mowasat Hospital, Job Opportunities",
+        "url": "https://www.newmowasat.com/careers/job-opportunities",
+        "source": {
+          "label": "New Mowasat Hospital, Job Opportunities",
+          "url": "https://www.newmowasat.com/careers/job-opportunities"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": "https://www.newmowasat.com/careers/job-opportunities",
+        "steps": [
+          "Find the post on the job opportunities page",
+          "Send a CV and certificates to Recruitment@newmowasat.com"
+        ],
+        "summary": "Applications are by email to the hospital's recruitment address, so no applicant account is needed.",
+        "source": {
+          "label": "New Mowasat Hospital, Job Opportunities",
+          "url": "https://www.newmowasat.com/careers/job-opportunities"
+        }
+      },
+      "wards": [
+        "Nursing"
+      ],
+      "wards_source": {
+        "label": "New Mowasat Hospital, Job Opportunities (Nursing category)",
+        "url": "https://www.newmowasat.com/careers/job-opportunities"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "112 beds on 27,000 square metres",
+          "applications go to the recruitment email"
+        ],
+        "avoid": [
+          "any claim about outcomes or rankings"
+        ]
+      },
+      "items": [],
+      "finding": "Bed count, ownership and the hiring route all come from the hospital's own pages. The Staff Nurse post gives the clearest application mechanic of the seven: email a CV and certificates.",
+      "notes": [
+        "Address from the hospital's own contact page: Yousef Ben Hamoud Street, Salmiya."
+      ],
+      "rank": 7
+    },
+    {
+      "id": "al-nahdha-hospital",
+      "kind": "hospital",
+      "name": "Al Nahdha Hospital",
+      "short": "Al Nahdha",
+      "city": "Muscat",
+      "country": "Oman",
+      "listed": {
+        "label": "Ministry of Health, Al Nahdha Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/al-nahdha-hospital/"
+      },
+      "profile": "A Ministry of Health hospital in Muscat, opened by Sultan Qaboos on 26 February 1972, when it had 60 beds and offered medical and eye services. Ear, nose and throat care began there in 1974 with a single doctor and grew into a unit, and the hospital describes itself as an academic centre for residents and health professionals.",
+      "profile_source": {
+        "label": "Ministry of Health, Al Nahdha Hospital (opened 1972, 60 beds, ENT from 1974)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/al-nahdha-hospital/"
+      },
+      "note": "The bed strength given is the 1972 figure the hospital publishes; it publishes no current count.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        },
+        "lines": [
+          "Hospitals in Oman's public system are staffed through the Ministry of Health rather than by a hospital-level recruitment page.",
+          "The hospital's own page carries no vacancies section."
+        ]
+      },
+      "vacancies": {
+        "status": "none-published-on-hospital-page",
+        "where": "Ministry of Health (central recruitment)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through Ministry of Health recruitment for public-sector nursing posts"
+        ],
+        "summary": "Public hospital posts are Ministry posts; the hospital page names no applicant portal.",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "wards": [
+        "Accident and Emergency (24 hours)",
+        "Outpatient clinics",
+        "Laboratory",
+        "Radiology",
+        "Health education"
+      ],
+      "wards_source": {
+        "label": "Ministry of Health, Al Nahdha Hospital services list",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/al-nahdha-hospital/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "opened in 1972 with 60 beds",
+          "ENT care started there in 1974"
+        ],
+        "avoid": [
+          "quoting the 1972 bed count as current"
+        ]
+      },
+      "items": [],
+      "finding": "Facts come from the ministry's own hospital page. No photograph of the hospital is published on it. No current bed count and no vacancies page.",
+      "notes": [],
+      "rank": 1
+    },
+    {
+      "id": "al-masarra-hospital",
+      "kind": "hospital",
+      "name": "Al-Masarra Hospital",
+      "short": "Al-Masarra",
+      "city": "Muscat",
+      "country": "Oman",
+      "listed": {
+        "label": "Ministry of Health, Al Masarra Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/al-masarra-hospital/"
+      },
+      "profile": "The only psychiatric hospital in Oman, run by the Ministry of Health in Muscat. Its services are divided into general adult, geriatric, child and adolescent, and forensic psychiatry, and it also treats alcohol and substance misuse. It trains resident doctors for the Oman Medical Specialties Board, medical students from Sultan Qaboos University and nursing students from colleges and institutions.",
+      "profile_source": {
+        "label": "Ministry of Health, Al Masarra Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/al-masarra-hospital/"
+      },
+      "note": null,
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        },
+        "lines": [
+          "Staffed through Ministry of Health recruitment; the hospital page carries no vacancies section.",
+          "It is a training centre for nursing students, which is the clearest published statement about how nurses arrive here."
+        ]
+      },
+      "vacancies": {
+        "status": "none-published-on-hospital-page",
+        "where": "Ministry of Health (central recruitment)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through Ministry of Health recruitment for public-sector nursing posts"
+        ],
+        "summary": "Ministry posts; no applicant portal named on the hospital page.",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "wards": [
+        "General adult psychiatry",
+        "Geriatric psychiatry",
+        "Child and adolescent psychiatry",
+        "Forensic psychiatry",
+        "Addiction treatment"
+      ],
+      "wards_source": {
+        "label": "Ministry of Health, Al Masarra Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/al-masarra-hospital/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "the only psychiatric hospital in Oman",
+          "takes nursing students on placement"
+        ],
+        "avoid": [
+          "any claim about outcomes"
+        ]
+      },
+      "items": [],
+      "finding": "Everything comes from the ministry's own page. No photograph of the hospital is published on it.",
+      "notes": [],
+      "rank": 2
+    },
+    {
+      "id": "khoula-hospital",
+      "kind": "hospital",
+      "name": "Khoula Hospital",
+      "short": "Khoula",
+      "city": "Muscat",
+      "country": "Oman",
+      "listed": {
+        "label": "Ministry of Health, Khoula Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/khoula-hospital/"
+      },
+      "profile": "Established in 1974 as the first surgical hospital in Oman, and now a Ministry of Health referral hospital in Muscat for trauma and the surgical specialties. It was recognised as an educational centre by the Royal Society of Orthopaedics, Neurosurgery and Plastic Surgery, and its own page reports more than 2,300 staff across specialties.",
+      "profile_source": {
+        "label": "Ministry of Health, Khoula Hospital (1974, first surgical hospital, staff figure)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/khoula-hospital/"
+      },
+      "note": "The staff figure is the hospital's own; the year it refers to is not stated on the page.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        },
+        "lines": [
+          "Staffed through Ministry of Health recruitment; no vacancies section on the hospital page.",
+          "More than 2,300 staff across specialties, by the hospital's own count."
+        ]
+      },
+      "vacancies": {
+        "status": "none-published-on-hospital-page",
+        "where": "Ministry of Health (central recruitment)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through Ministry of Health recruitment for public-sector nursing posts"
+        ],
+        "summary": "Ministry posts; no applicant portal named on the hospital page.",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "wards": [
+        "Accident and emergency",
+        "General surgery",
+        "Orthopaedics",
+        "Hand surgery",
+        "Neurosurgery",
+        "Spinal surgery",
+        "Plastic surgery",
+        "Obstetrics and gynaecology",
+        "Intensive care"
+      ],
+      "wards_source": {
+        "label": "Ministry of Health, Khoula Hospital specialty list",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/khoula-hospital/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "the first surgical hospital in Oman, established 1974",
+          "more than 2,300 staff"
+        ],
+        "avoid": [
+          "presenting it as a trauma centre beyond the hospital's own wording"
+        ]
+      },
+      "items": [],
+      "finding": "Facts from the ministry page. No photograph of the hospital published there.",
+      "notes": [],
+      "rank": 3
+    },
+    {
+      "id": "muscat-private-hospital",
+      "kind": "hospital",
+      "name": "Muscat Private Hospital",
+      "short": "Muscat Private",
+      "city": "Muscat",
+      "country": "Oman",
+      "listed": {
+        "label": "Muscat Private Hospital, home page",
+        "url": "https://muscatprivatehospital.com/en/"
+      },
+      "profile": "A private hospital in Al Khuwair, Muscat, which describes more than 25 years of service in Oman and a wide list of specialties under one roof. It runs a 24/7 emergency service and publishes its own insurance and patient-information pages.",
+      "profile_source": {
+        "label": "Muscat Private Hospital, home page (25+ years, Al Khuwair)",
+        "url": "https://muscatprivatehospital.com/en/"
+      },
+      "note": "The number of specialties on the home page is the hospital's own count.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Muscat Private Hospital, Careers",
+          "url": "https://muscatprivatehospital.com/en/careers/"
+        },
+        "lines": [
+          "The hospital runs a Careers & Employment page on its own site.",
+          "It is the only Omani hospital in this batch publishing both an exterior and an interior photograph on its own site."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Muscat Private Hospital, Careers & Employment",
+        "url": "https://muscatprivatehospital.com/en/careers/",
+        "source": {
+          "label": "Muscat Private Hospital, Careers",
+          "url": "https://muscatprivatehospital.com/en/careers/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": "https://muscatprivatehospital.com/en/careers/",
+        "steps": [
+          "Open the Careers & Employment page and apply for the post named"
+        ],
+        "summary": "Applications run through the hospital's own careers page.",
+        "source": {
+          "label": "Muscat Private Hospital, Careers",
+          "url": "https://muscatprivatehospital.com/en/careers/"
+        }
+      },
+      "wards": [
+        "24/7 emergency",
+        "Outpatient specialties (the site lists them by specialty)"
+      ],
+      "wards_source": {
+        "label": "Muscat Private Hospital, home page",
+        "url": "https://muscatprivatehospital.com/en/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "more than 25 years in Al Khuwair",
+          "runs its own careers page"
+        ],
+        "avoid": [
+          "quality claims"
+        ]
+      },
+      "items": [],
+      "finding": "Profile and hiring from the hospital's own site. Photographs: an exterior of the outpatient building and an interior of the main lobby, both published by the hospital.",
+      "notes": [],
+      "photo": "photos/muscat-private-hospital.webp",
+      "photo_source": "https://backend.muscatprivatehospital.com/wp-content/uploads/2026/10/mph-outpatient-building.jpg",
+      "photo_page": "https://muscatprivatehospital.com/en/",
+      "photo_taken": "2026-12-08",
+      "photo_what": "frontage, outpatient building",
+      "interior": "photos/muscat-private-hospital-lobby.webp",
+      "interior_source": "https://backend.muscatprivatehospital.com/wp-content/uploads/2026/09/mph-specialties-menu-lobby.jpg",
+      "interior_page": "https://muscatprivatehospital.com/en/",
+      "interior_what": "main lobby",
+      "rank": 4
+    },
+    {
+      "id": "royal-hospital",
+      "kind": "hospital",
+      "name": "Royal Hospital",
+      "short": "Royal Hospital",
+      "city": "Muscat",
+      "country": "Oman",
+      "listed": {
+        "label": "Ministry of Health, Royal Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/royal-hospital/"
+      },
+      "profile": "Oman's flagship Ministry of Health hospital in Muscat, commissioned in 1987 and described by the ministry as an important landmark in the country's health services. It provides specialist and super-specialist tertiary care, and its mission statement names clinical training of the workforce as part of what it does.",
+      "profile_source": {
+        "label": "Ministry of Health, Royal Hospital (commissioned 1987, tertiary care)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/royal-hospital/"
+      },
+      "note": null,
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        },
+        "lines": [
+          "Staffed through Ministry of Health recruitment; the hospital page carries no vacancies section.",
+          "Its own page says it provides clinical training to its workforce."
+        ]
+      },
+      "vacancies": {
+        "status": "none-published-on-hospital-page",
+        "where": "Ministry of Health (central recruitment)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through Ministry of Health recruitment for public-sector nursing posts"
+        ],
+        "summary": "Ministry posts; no applicant portal named on the hospital page.",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "wards": [
+        "Tertiary and super-specialist services (the page does not list departments)"
+      ],
+      "wards_source": {
+        "label": "Ministry of Health, Royal Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/royal-hospital/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "commissioned in 1987",
+          "tertiary and super-specialist care"
+        ],
+        "avoid": [
+          "calling it the best hospital without a source"
+        ]
+      },
+      "items": [],
+      "finding": "Facts from the ministry page. No photograph of the hospital is published on it.",
+      "notes": [],
+      "rank": 5
+    },
+    {
+      "id": "nizwa-hospital",
+      "kind": "hospital",
+      "name": "Nizwa Hospital",
+      "short": "Nizwa",
+      "city": "Nizwa",
+      "country": "Oman",
+      "listed": {
+        "label": "Ministry of Health, Nizwa Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/nizwa-hospital/"
+      },
+      "profile": "The reference hospital for Al Dakhiliyah Governorate, opened by Sultan Qaboos in September 1971 and rebuilt and reopened in October 1998. It has 305 beds including inpatient departments and intensive care units for cardiac, adult medical and surgical, paediatric and premature infants, plus a burns unit, accident and emergency, and a maternity hall.",
+      "profile_source": {
+        "label": "Ministry of Health, Nizwa Hospital (1971, rebuilt 1998, 305 beds, ICU types)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/nizwa-hospital/"
+      },
+      "note": "The only interior photograph published alongside the expansion story shows officials touring on inauguration day rather than the wards, so the page carries no interior image.",
+      "beds_display": "305 beds",
+      "hiring": {
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        },
+        "lines": [
+          "Staffed through Ministry of Health recruitment; no vacancies section on the hospital page."
+        ]
+      },
+      "vacancies": {
+        "status": "none-published-on-hospital-page",
+        "where": "Ministry of Health (central recruitment)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through Ministry of Health recruitment for public-sector nursing posts"
+        ],
+        "summary": "Ministry posts; no applicant portal named on the hospital page.",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "wards": [
+        "Cardiac intensive care",
+        "Adult medical and surgical intensive care",
+        "Paediatric intensive care",
+        "Neonatal intensive care",
+        "Burns unit",
+        "Accident and emergency",
+        "Maternity"
+      ],
+      "wards_source": {
+        "label": "Ministry of Health, Nizwa Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/nizwa-hospital/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "305 beds",
+          "rebuilt and reopened in 1998"
+        ],
+        "avoid": [
+          "any quality claim"
+        ]
+      },
+      "items": [],
+      "finding": "The ministry page gives beds, ICU types and history. No photograph of the hospital is published on it.",
+      "notes": [],
+      "rank": 6,
+      "photo": "photos/nizwa-hospital.webp",
+      "photo_source": "https://www.muscatdaily.com/wp-content/uploads/2023/10/PICTURE-800X6008-2.jpg",
+      "photo_page": "https://www.muscatdaily.com/2023/10/04/ro30mn-nizwa-hospital-expansion-boosts-healthcare-in-dakhliyah/",
+      "photo_taken": "2026-12-08",
+      "photo_what": "aerial view of the hospital complex at dusk, the new expansion buildings in front"
+    },
+    {
+      "id": "badr-al-samaa-hospital",
+      "kind": "hospital",
+      "name": "Badr Al Samaa Hospital",
+      "short": "Badr Al Samaa",
+      "city": "Ruwi",
+      "country": "Oman",
+      "listed": {
+        "label": "Badr Al Samaa Group of Hospitals and Medical Centres, home page",
+        "url": "https://badralsamaahospitals.com/"
+      },
+      "profile": "The founding hospital of Badr Al Samaa Group of Hospitals and Medical Centres, a private group whose corporate office is in Ruwi. The group describes itself as the largest private healthcare group in Oman, with hospitals and medical centres across the country, and publishes its own careers, insurance and OPD schedule pages.",
+      "profile_source": {
+        "label": "Badr Al Samaa Group, home page (corporate office Ruwi; group description)",
+        "url": "https://badralsamaahospitals.com/"
+      },
+      "note": "'The largest private healthcare group' is the group's own description of itself.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "Badr Al Samaa Group, home page navigation",
+          "url": "https://badralsamaahospitals.com/"
+        },
+        "lines": [
+          "The group runs a Careers section on its own site.",
+          "The home page also carries a Friday OPD schedule and a medical tourism section, which tells you it serves patients from outside Oman as well as inside."
+        ]
+      },
+      "vacancies": {
+        "status": "own-careers-page",
+        "where": "Badr Al Samaa Group, Careers",
+        "url": "https://badralsamaahospitals.com/",
+        "source": {
+          "label": "Badr Al Samaa Group, home page navigation",
+          "url": "https://badralsamaahospitals.com/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": "https://badralsamaahospitals.com/",
+        "steps": [
+          "Use the Careers section of the group site"
+        ],
+        "summary": "Applications run through the group's own site.",
+        "source": {
+          "label": "Badr Al Samaa Group, home page navigation",
+          "url": "https://badralsamaahospitals.com/"
+        }
+      },
+      "wards": [
+        "Emergency care",
+        "Outpatient departments (group-wide; the home page does not list units)"
+      ],
+      "wards_source": {
+        "label": "Badr Al Samaa Group, home page",
+        "url": "https://badralsamaahospitals.com/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "a group with hospitals and medical centres across Oman",
+          "corporate office in Ruwi"
+        ],
+        "avoid": [
+          "repeating the largest-group claim as fact"
+        ]
+      },
+      "items": [],
+      "finding": "Group facts from its own site. No usable photograph of this hospital came back from the pages read.",
+      "notes": [],
+      "rank": 7
+    },
+    {
+      "id": "sultan-qaboos-hospital",
+      "kind": "hospital",
+      "name": "Sultan Qaboos Hospital",
+      "short": "Sultan Qaboos Hospital",
+      "city": "Salalah",
+      "country": "Oman",
+      "listed": {
+        "label": "Ministry of Health, Sultan Qaboos Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/sultan-qaboos-hospital/"
+      },
+      "profile": "The secondary and tertiary hospital for Dhofar Governorate, established in 1976 and opened in 1977 in Salalah. It has approximately 515 beds including the Cardiac Center, and its services run from internal medicine subspecialties such as neurology and nephrology to general surgery, neurosurgery, orthopaedics and burns and plastic surgery.",
+      "profile_source": {
+        "label": "Ministry of Health, Sultan Qaboos Hospital (1976/1977, ~515 beds, services)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/sultan-qaboos-hospital/"
+      },
+      "note": "The bed figure is the hospital's own, given as approximately 515 including the Cardiac Center.",
+      "beds_display": "~515 beds",
+      "hiring": {
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        },
+        "lines": [
+          "Staffed through Ministry of Health recruitment; no vacancies section on the hospital page."
+        ]
+      },
+      "vacancies": {
+        "status": "none-published-on-hospital-page",
+        "where": "Ministry of Health (central recruitment)",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": false,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [
+          "Apply through Ministry of Health recruitment for public-sector nursing posts"
+        ],
+        "summary": "Ministry posts; no applicant portal named on the hospital page.",
+        "source": {
+          "label": "Ministry of Health hospital directory",
+          "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/"
+        }
+      },
+      "wards": [
+        "Cardiac Center",
+        "Neurology",
+        "Nephrology",
+        "Pulmonology",
+        "Endocrinology",
+        "Gastroenterology",
+        "Neurosurgery",
+        "Orthopaedics",
+        "Burns and plastic surgery"
+      ],
+      "wards_source": {
+        "label": "Ministry of Health, Sultan Qaboos Hospital",
+        "url": "https://www.moh.gov.om/en/hospitals-directorates/hospitals/sultan-qaboos-hospital/"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "about 515 beds including the Cardiac Center",
+          "serves Dhofar Governorate"
+        ],
+        "avoid": [
+          "any quality claim"
+        ]
+      },
+      "items": [],
+      "finding": "Facts from the ministry page. No photograph of the hospital is published on it.",
+      "notes": [],
+      "rank": 8
     }
   ]
 }
