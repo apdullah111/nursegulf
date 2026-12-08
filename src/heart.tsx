@@ -19,9 +19,18 @@ export function Heart() {
        is the same "after first paint" guarantee without the deadline. */
     let id = 0;
     let done = false;
+    /* One frame after load is not enough distance. Load fires while the intro animation and the
+       font swap still own the main thread, and the scene is three.js plus the model: on a 6x-throttled
+       phone that is ~2.5s of blocking landing on top of work the visitor is already waiting for.
+       Wait for the shell to settle first, then mount. The poster holds the stage meanwhile, so
+       nothing about the look changes; only the moment the work starts. */
+    const HERO_DEFER_MS = 1600;
     const start = () => {
       if (done) return;
-      id = requestAnimationFrame(() => { if (!done) setMount3d(true); });
+      id = window.setTimeout(() => {
+        if (done) return;
+        requestAnimationFrame(() => { if (!done) setMount3d(true); });
+      }, HERO_DEFER_MS);
     };
     const onLoad = () => start();
     if (document.readyState === 'complete') start();
@@ -29,6 +38,7 @@ export function Heart() {
     return () => {
       done = true;
       window.removeEventListener('load', onLoad);
+      window.clearTimeout(id);
       cancelAnimationFrame(id);
     };
   }, []);
