@@ -1605,18 +1605,27 @@ function Mistakes({ bank, track, store, startExam, go }: any) {
       <h1 style={{ marginBottom: 8 }}>Mistakes</h1>
       <p className="sub">Every item you have answered wrong on this track.</p>
 
-      <div className="card pad sheet-in mist-hero">
-        <div>
-          <b className="mist-count">{count}</b>
-          <span className="mist-count-label">{count === 1 ? 'item to clear' : 'items to clear'}</span>
+      {count === 0 ? (
+        <Empty
+          kind="list"
+          title="Nothing in the collection yet"
+          body="Every item you answer wrong in a practice set or a mock lands here, with the section it came from and how many times you have missed it. An item clears once you have answered it correctly twice, on two different days."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising</button>}
+        />
+      ) : (
+        <div className="card pad sheet-in mist-hero">
+          <div>
+            <b className="mist-count">{count}</b>
+            <span className="mist-count-label">{count === 1 ? 'item to clear' : 'items to clear'}</span>
+          </div>
+          <div className="mist-hero-copy">
+            <h3>Drill only what is still wrong</h3>
+          </div>
+          <button className="btn p" data-gate="" onClick={() => startExam(items, 'Mistakes drill', minutes)}>
+            Start the drill
+          </button>
         </div>
-        <div className="mist-hero-copy">
-          <h3>{count ? 'Drill only what is still wrong' : 'Nothing in the collection'}</h3>
-        </div>
-        <button className="btn p" data-gate="" disabled={!count} onClick={() => startExam(items, 'Mistakes drill', minutes)}>
-          Start the drill
-        </button>
-      </div>
+      )}
 
       {count > 0 && (
         <div className="card pad sheet-in" style={{ marginTop: 18 }}>

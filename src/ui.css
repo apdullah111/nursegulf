@@ -524,14 +524,14 @@
 .credit-what {
   margin: 0;
   font: 600 var(--fs-micro)/var(--lh-snug) var(--ff-body);
-  letter-spacing: var(--ls-caps);
+  letter-spacing: var(--ls-micro);
   text-transform: uppercase;
   color: var(--c-ink-3);
 }
 .credit-who {
   margin: 0;
-  font: 650 var(--fs-h3)/var(--lh-snug) var(--ff-display);
-  color: var(--c-ink-1);
+  font: 650 var(--fs-card)/var(--lh-snug) var(--ff-head);
+  color: var(--c-ink);
   letter-spacing: var(--ls-tight);
 }
 .credit-licence {
@@ -574,7 +574,7 @@
    section name that the chooser above it already shows. */
 .qhead-n {
   font: 650 var(--fs-small)/var(--lh-snug) var(--ff-body);
-  color: var(--c-ink-1);
+  color: var(--c-ink);
   margin-right: var(--sp-2);
 }
 .qhead .tag.level { text-transform: capitalize; }
