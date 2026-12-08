@@ -35,8 +35,8 @@ function chunkFailureScreen() {
   const box = document.createElement('div');
   box.setAttribute('style', 'min-height:100vh;display:grid;place-items:center;padding:24px;background:#080e0f;color:#e6f6f3;font:16px/1.6 "Inter Variable",system-ui,sans-serif;text-align:center');
   box.innerHTML = '<div><h1 style="font-size:22px;margin:0 0 12px">This page did not finish loading</h1>'
-    + '<p style="margin:0 0 20px;color:#9fb3ae;max-width:46ch">A newer version of the site was published while this tab was open. Reload to continue where you were.</p>'
-    + '<a href="" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Reload the page</a></div>';
+    + '<p style="margin:0 0 20px;color:#9fb3ae;max-width:46ch">Part of this page could not be downloaded. That is usually a weak connection rather than anything wrong with the site. Try again. If it keeps happening, a newer version may have been published while this tab was open.</p>'
+    + '<a href="" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Try again</a></div>';
   root.appendChild(box);
 }
 

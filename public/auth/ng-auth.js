@@ -1299,6 +1299,10 @@
 
   client.auth.getSession().then(function (res) {
     var session = res && res.data && res.data.session;
+    /* A signed-out visitor is the ordinary case, and Supabase answers the session probe
+       with 401 when a stored token has expired. Say so in one marked line so a 401 in a
+       console is identifiable as this rather than as a fault. */
+    if (!session) { try { console.info('[ng-auth] no session (expected for a signed-out visitor; a 401 here is this call)'); } catch (e) {} }
     if (session) {
       state.session = session;
       state.email = session.user.email || '';
