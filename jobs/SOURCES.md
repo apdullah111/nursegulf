@@ -503,3 +503,23 @@ reaching the Council; online computer-based tests are not accepted, in-centre co
 The page sentence: "Registering in New Zealand means verifying your documents with TruMerit first,
 then the Nursing Council, with IELTS Academic 7 or OET 350 needed in English. See
 nursingcouncil.org.nz." Not verified: whether any employer's offer changes the order of the steps.
+
+## Singapore country note, 8 December 2026
+Singapore Nursing Board, Foreign Trained Nurses / Midwives (snb.gov.sg, last updated 9 June 2026).
+The order here is the reverse of New Zealand's: you must have an offer of employment with an
+eligible healthcare institution with inpatient services before SNB can consider the application,
+the hospital's HR enquires about eligibility and submits the application on the nurse's behalf, and
+SNB states it does not work with employment agents. Eligibility also needs a pre-registration
+nursing programme assessed as equivalent, current registration and practising licence, and clinical
+practice in the past five years. The process can include the SNB Licensure Examination
+(computer-based since 28 November 2024, applied for by the hospital's HR), a competency assessment
+and/or provisional registration. English: the SNB pages checked state no English test requirement,
+so the page prints nothing about English rather than an unverified score. Not verified: whether SNB
+accepts an assessment before an offer in any circumstance.
+
+## Singapore rows, verified 8 December 2026
+Every SG row comes from the board's own search API (api.mycareersfuture.gov.sg/v2/jobs?search=nurse),
+re-read on every build, so a posting that closes drops out at the next build rather than lingering.
+Ten random rows were re-read through the API's own job record: 10 of 10 returned the same title and
+a status of Open or Re-open. The job pages themselves are JavaScript, which is why a server-side read
+of the URL shows no title; the API record is the source of truth for these rows.
