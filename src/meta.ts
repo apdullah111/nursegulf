@@ -12,6 +12,10 @@
  */
 import { pathwayById } from './pathways';
 import { SECTIONS } from './taxonomy';
+/* The prerenderer's own table, imported rather than copied: every route that has a title and a
+   description there is a route the shell can name after hydration, and a route added to that file
+   gets its title here without a second edit. */
+import ROUTE_META from '../scripts/route-meta.json';
 
 export const BASE_TITLE = 'NurseGulf Practice · Gulf nursing licensing exam question bank';
 export const BASE_DESC =
@@ -142,6 +146,8 @@ const sectionName = (id: string) => SECTIONS.find((s) => s.id === id)?.name || '
  * "study"). Null means "this is not an app route", and the build treats that as an error rather
  * than falling back to the landing page's title.
  */
+const EXACT_META = ROUTE_META as Record<string, { title: string; desc: string }>;
+
 export function appPathMeta(path: string): Meta | null {
   const clean = path.replace(/^\/+|\/+$/g, '');
   if (!clean) return null;
@@ -168,6 +174,10 @@ export function appPathMeta(path: string): Meta | null {
           desc: `What ${name} covers on the blueprint, how heavily it is weighted, and the items that test it.`,
         };
   }
+  /* A path the prerenderer has its own title for: the shell must say the same thing the document
+     already says, or a client-side route change renames the tab and the share sheet. */
+  const exact = EXACT_META[clean];
+  if (exact) return { title: exact.title, desc: exact.desc };
   if (arg) return null;
   return APP[head] || null;
 }
