@@ -88,7 +88,6 @@ export function Cv() {
   const [reqState, setReqState] = useState<'idle' | 'loading' | 'missing' | 'ok'>('idle');
   const [jobs, setJobs] = useState<Job[] | null>(null);
   const [feedState, setFeedState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
-  const fileRef = useRef<HTMLInputElement | null>(null);
   const outRef = useRef<HTMLDivElement | null>(null);
 
   // The profile is what turns a missing line into a counted claim. No profile, no frequency lines.
@@ -210,21 +209,26 @@ export function Cv() {
           aria-label="CV text"
         />
         <div className="cv-input-foot">
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".pdf,.docx,.txt,.md,application/pdf,text/plain"
-            hidden
-            onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }}
-          />
-          <button className="btn s" onClick={() => fileRef.current?.click()} disabled={busy}>
+          {/* A label, not a button calling click() on a display:none input: a native label tap is the
+              one path every Android browser and in-app webview opens a picker for. The input stays
+              in the layout, one pixel and invisible, because display:none is what those browsers
+              refuse to open. */}
+          <label className="btn s cv-open">
+            <input
+              className="cv-file-input"
+              type="file"
+              accept=".pdf,.docx,.txt,.md,application/pdf,text/plain"
+              disabled={busy}
+              onChange={(e) => { const f = e.target.files?.[0]; e.currentTarget.value = ''; if (f) onFile(f); }}
+            />
             <IconUpload size={16} stroke={2} />{busy ? 'Reading…' : 'Open a file'}
-          </button>
+          </label>
           {fileName && <span className="cv-file">{fileName}</span>}
           <button className="btn p cv-run" onClick={() => run(text)} disabled={!text.trim() || busy}>
             <IconSparkles size={16} stroke={2} />Read it<IconArrowRight size={16} stroke={2} />
           </button>
         </div>
+        <p className="cv-hint cv-pick-fallback">If your phone does not open a picker, paste the text above. It is read the same way.</p>
         {problem && <p className="cv-problem"><IconAlertTriangle size={15} stroke={2} />{problem}</p>}
         {parsed?.problems.map((p) => <p className="cv-problem" key={p}><IconInfoCircle size={15} stroke={2} />{p}</p>)}
       </div>
