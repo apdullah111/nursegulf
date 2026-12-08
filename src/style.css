@@ -254,6 +254,14 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .track-switch{display:flex;gap:2px;padding:3px;border-radius:var(--r-3);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);flex:0 0 auto}
 .track-switch button{border:0;background:none;color:var(--ink-3);font:600 var(--fs-small) 'Inter Variable';padding:7px 11px;border-radius:var(--r-2);cursor:pointer;white-space:nowrap}
 .track-switch button.on{background:rgba(45,212,191,.14);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(45,212,191,.3)}
+/* The header is the one control every visitor touches, and its two controls were 32px tall on a
+   phone: the logo mark and the track switch. The mark and the pill keep their drawn size and the
+   target grows around them, so nothing moves except the bar's height. Touch widths only, on the
+   same reasoning the exam shell uses: a mouse does not need 44. */
+@media (max-width:919px){
+  .logo{min-height:44px}
+  .track-switch button{min-height:44px;display:inline-flex;align-items:center}
+}
 /* a quiet way in for anyone who wants their progress on another device: no fill, no badge, nothing
    that competes with the exam track switch next to it */
 .signin-link{border:0;background:none;color:var(--ink-3);font:600 var(--fs-small) 'Inter Variable';padding:7px 4px;margin-left:12px;cursor:pointer;white-space:nowrap;flex:0 0 auto;border-bottom:1px solid transparent}

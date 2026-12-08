@@ -1,3 +1,7 @@
+import { DESTINATIONS } from './cv/requirements';
+import { ITEMS, CATEGORIES } from './sim/inventory';
+import { SCENARIOS } from './sim/scenario';
+import { ENTRIES as CREDIT_ENTRIES } from './Credits';
 /**
  * Build-time renderer for the pages that must exist as HTML, not only as JavaScript.
  *
@@ -108,6 +112,60 @@ function routeBody(id: string, summary?: any): string | null {
  * client boots and renders the right screen from the path, exactly as it does on a click-through.
  */
 export { appPathMeta } from './meta';
+
+/**
+ * Everything the section blocks need, from the two sources the app itself reads: taxonomy for the
+ * blueprint facts (name, weight, published range, what the section covers) and the bank manifest for
+ * the item counts. Nothing here is written by hand, so a block cannot drift from the page it sits on.
+ *
+ * `weight` and `range` are null when the taxonomy has none for a section, which is the signal the
+ * block writer uses to drop the weight clause rather than soften it into a vague claim.
+ */
+export type SectionFact = {
+  id: string;
+  track: string;
+  name: string;
+  blurb: string;
+  weight: number | null;
+  range: [number, number] | null;
+  items: number;
+};
+
+/**
+ * The same idea for the three pages that render real content but ship a shell: /cv/, /sim/ and
+ * /credits/. Each fact below is read from the module that page renders from, so the block cannot
+ * state a number the page does not use. /diplomas/ is deliberately absent: its feed has never been
+ * published, so there is no sourced fact to state beyond "there are none", and a page whose only
+ * sentence is that is not worth listing in a sitemap.
+ */
+export function pageFacts(jobs?: any): Record<string, any> {
+  const countries = Array.isArray(jobs?.countries) ? jobs.countries : [];
+  const postings = countries.reduce((n: number, c: any) => n + (Number(c?.count) || 0), 0);
+  return {
+    cv: { destinations: DESTINATIONS.length, postings, countries: countries.length },
+    sim: { items: ITEMS.length, categories: CATEGORIES.length, scenarios: SCENARIOS.length },
+    credits: {
+      entries: CREDIT_ENTRIES.map((e: any) => ({ what: e.what, who: e.who, licence: e.licence })),
+    },
+  };
+}
+
+export function sectionFacts(summary?: any): SectionFact[] {
+  const bank: any = { items: [], cases: [], loaded: [], errors: [], counts: summary?.counts, topics: summary?.topics, types: summary?.types, totals: summary?.totals, summary: summary?.summary };
+  const byTrack: Record<string, Map<string, number>> = {
+    gulf: sectionCounts(bank, 'gulf'),
+    nclex: sectionCounts(bank, 'nclex'),
+  };
+  return SECTIONS.map((s) => ({
+    id: s.id,
+    track: s.track,
+    name: s.name,
+    blurb: s.blurb,
+    weight: typeof s.weight === 'number' ? s.weight : null,
+    range: Array.isArray(s.range) ? ([s.range[0], s.range[1]] as [number, number]) : null,
+    items: byTrack[s.track]?.get(s.id) ?? 0,
+  }));
+}
 
 export const APP_PATHS: string[] = [
   'practice', 'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim',

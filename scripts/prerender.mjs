@@ -7,9 +7,12 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { ROUTES } from './routes.mjs';
+import { ROUTES, APP_ROUTES_WITH_CONTENT, EXCLUDED_FROM_SITEMAP, sitemapPaths } from './routes.mjs';
+import { checkCoverage } from './coverage.mjs';
 import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
 import { appBlock, BLOCK_ROUTES } from './app-blocks.mjs';
+import { sectionBlock } from './section-blocks.mjs';
+import { pageBlock } from './page-blocks.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
    nodes, so the last one built is kept here rather than duplicated. */
@@ -31,7 +34,21 @@ const mod = await import('../dist-ssr/prerender.mjs');
 const summary = fs.existsSync(path.join(DIST, 'bank', 'index.json'))
   ? JSON.parse(fs.readFileSync(path.join(DIST, 'bank', 'index.json'), 'utf8'))
   : null;
-const { renderRoute, PRERENDER_ROUTES, APP_PATHS, appPathMeta } = mod;
+const { renderRoute, PRERENDER_ROUTES, APP_PATHS, appPathMeta, sectionFacts, pageFacts } = mod;
+
+/* Read once: taxonomy for what each section is and how the blueprint weights it, the manifest for
+   how many items test it. Nothing in a section block is typed by hand. */
+const SECTION_FACTS = sectionFacts(summary);
+
+/* The job feed, for the CV page's block: how many postings the checker actually reads. Read from
+   the source file rather than the build copy, so the number is the same on every run. */
+const JOBS = (() => {
+  for (const p of [path.join(DIST, 'jobs', 'index.json'), path.join('public', 'jobs', 'index.json')]) {
+    try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { /* next */ }
+  }
+  return null;
+})();
+const PAGE_FACTS = pageFacts(JOBS);
 
 /* scripts/routes.mjs is what the sitemap is built from, and it has to be the same list as this
    prerender's. If they drift apart the build stops here, because the alternative is a sitemap that
@@ -223,7 +240,7 @@ for (const rel of APP_PATHS || []) {
     ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
     : html;
   const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
-  const block = license || appBlock(rel);
+  const block = license || appBlock(rel) || sectionBlock(rel, SECTION_FACTS) || pageBlock(rel, PAGE_FACTS);
   const injected = block ? block + FOUNDER : FOUNDER;
   const out = htmlWithGraph.replace('<div id="root"></div>', '<div id="root">' + injected + '</div>');
   const dir = path.join(DIST, rel);
@@ -250,6 +267,35 @@ for (const id of BLOCK_ROUTES) {
 }
 if (empty.length) {
   console.error('prerender: FAILED - these routes are in the sitemap but serve an empty #root: ' + empty.join(', '));
+  process.exit(1);
+}
+
+/* The check above only asks whether anything at all landed inside #root. Every app route now carries
+   the founder footer inside #root, so that check passes on a page whose content is a placeholder:
+   the shell is never empty any more, which means "non-empty" stopped being a test of anything. For
+   the routes listed for their rendered content, count the page's own text with the footer and the
+   inline scripts removed, and refuse to publish a sitemap entry for a page that does not have it. */
+/* Measured, not chosen. The shortest section block in patch 4 is /learn/basic_care/ at 206 characters
+   of own text; a section with no published weight and no items yet would be about 107. 200 left six
+   characters of margin on one page, so a whitespace change in a blurb could have failed the deploy.
+   150 sits between a real block and a thin one: a shell with nothing on it still fails, a section
+   that is genuinely small still publishes. Re-measure before changing this. */
+const MIN_CONTENT_TEXT = 150;
+const thin = [];
+for (const r of APP_ROUTES_WITH_CONTENT) {
+  const file = path.join(DIST, r.path, 'index.html');
+  const served = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const after = served.slice(served.indexOf('<div id="root">') + '<div id="root">'.length).split('</body>')[0];
+  const own = after
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (own.length < MIN_CONTENT_TEXT) thin.push(r.id + ' (' + own.length + ' chars of its own text)');
+}
+if (thin.length) {
+  console.error('prerender: FAILED - in the sitemap with no content of their own: ' + thin.join(', '));
   process.exit(1);
 }
 
@@ -308,4 +354,15 @@ if (empty.length) {
   written++;
 }
 
+/* Reverse coverage, the check that runs last and the one that matters most: every page in the build
+   is either listed in the sitemap or excluded with a written reason. Before this existed, 33 served
+   pages were missing from a 15-URL sitemap and every other guard passed, because they all started
+   from the list rather than from what the build actually wrote. */
+const coverage = checkCoverage(DIST, { listed: sitemapPaths(), excluded: EXCLUDED_FROM_SITEMAP });
+if (!coverage.ok) {
+  console.error(coverage.message);
+  process.exit(1);
+}
+
 console.log(`prerender: ${written} page(s) written, ${appPages} app route page(s), 404.html copied`);
+console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${coverage.listed} in the sitemap, ${coverage.excluded} excluded with a reason`);
