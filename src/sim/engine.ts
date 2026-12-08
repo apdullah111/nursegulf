@@ -30,6 +30,8 @@ export type Vitals = {
   spo2: number; rr: number; temp: number;
   co: number; sv: number; svr: number; etco2: number;
   lactate: number; perfusion: number; fio2: number; pao2: number; paco2: number; sao2: number;
+  /** airway pressures, only meaningful when the ventilator is running */
+  peak: number; plateau: number;
 };
 
 export type Pump = {
@@ -45,7 +47,7 @@ export type Pump = {
 };
 
 export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string };
-export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number };
+export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number; why?: string };
 
 /** The raw physiological state. Nothing here is a vital sign; vitals are computed. */
 export type Physio = {
@@ -111,10 +113,19 @@ export class Sim {
   private nibpStartedAt = 0;
   lastNibp: { sbp: number; dbp: number; at: number } | null = null;
   fluidMl = 0;
+  /* ---- the ventilator ---------------------------------------------------
+     A device, like the pumps: settings the nurse sets, and the physiology reads them.
+     FiO2 drives alveolar oxygen (already modelled), PEEP recruits collapsed lung and
+     lowers shunt, and the set volume and rate take over ventilation. Every number the
+     panel shows is derived here; nothing is a display-only value. */
+  vent = { on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16 };
+
   /** last computed vitals, so the reflex terms read them without recursing */
   v!: Vitals;
   private rand = rng(0x5eed);
   private spo2Lag = 0.97;
+  /** the last step's dt, so the oximeter lag is a time constant and not a frame count */
+  private dtLast = 1 / 60;
   private pendingFluid: { ml: number; left: number }[] = [];
   // A hung bag is a running infusion, not a bolus: it gives at a rate and it
   // stops when the bag comes down. Wide-open gravity is ~999 mL/h.
@@ -235,15 +246,23 @@ export class Sim {
     const co2Drive = Math.max(0, (this.v ? this.v.paco2 : 40) - 40) * 0.05;
     const hypoxDrive = Math.max(0, 94 - spo2Prev) * 0.22;
     const drive = clamp(1 + acidDrive + co2Drive + hypoxDrive, 0.25, 3.2);
-    const rr = clamp(14 * drive, 6, 44);
-    const vt = clamp(450 / (0.85 + 0.15 * drive), 120, 700);
+    /* Volume control takes the rate and the volume away from the patient's own drive;
+       pressure support leaves the drive in charge and only holds the airway open. */
+    const vc = this.vent.on && this.vent.mode === 'VC';
+    const rr = vc ? clamp(this.vent.rate, 6, 40) : clamp(14 * drive, 6, 44);
+    const vt = vc ? clamp(this.vent.vt, 200, 850) : clamp(450 / (0.85 + 0.15 * drive), 120, 700);
     const dead = 130 * (s.shunt > 0.15 ? 1.1 : 1);
     const va = Math.max(0.35, (rr * Math.max(30, vt - dead)) / 1000); // L/min
     const paco2 = clamp((0.863 * vco2) / va, 18, 95);
 
     // ---- oxygenation ------------------------------------------------------
-    const pao2Alv = Math.max(20, s.fio2 * (760 - 47) - paco2 / 0.8);
-    const shunt = clamp(s.shunt * shuntFactor, 0, 0.6);
+    const fio2 = this.vent.on ? this.vent.fio2 : s.fio2;
+    const pao2Alv = Math.max(20, fio2 * (760 - 47) - paco2 / 0.8);
+    /* PEEP recruits collapsed lung: the effect saturates, because the units that will
+       open have opened and more pressure only overdistends the rest. Five cmH2O is the
+       floor the ARDSNet protocol uses, so recruitment is measured from there. */
+    const recruit = this.vent.on ? 1 - Math.exp(-Math.max(0, this.vent.peep - 5) / 6) : 0;
+    const shunt = clamp(s.shunt * shuntFactor * (1 - 0.5 * recruit), 0, 0.6);
     const hb = 11.5;
     const cc = 1.34 * hb * satFromPo2(pao2Alv) + 0.003 * pao2Alv;
     const cv = 1.34 * hb * 0.70 + 0.003 * 40;
@@ -251,8 +270,14 @@ export class Sim {
     const sao2 = clamp((ca - 0.003 * 40) / (1.34 * hb), 0.3, 0.995);
     const pao2 = po2FromSat(sao2);
 
-    // the oximeter reads a 10-15 s average of a pulsatile signal
-    this.spo2Lag = lerp(this.spo2Lag, sao2, 0.035);
+    /* The oximeter is not the blood. Its own averaging is 4-16 s depending on the setting
+       (ISO 80601-2-61, as the Nihon Kohden digest sets it out), and the lag a nurse sees on
+       a patient is longer still because the blood has to travel: MacLeod measured 130 s
+       (normothermia) to 215 s (mild hypothermia) for a finger probe to register a
+       desaturation challenge. Twenty seconds is a time constant inside that range, so a
+       step in FiO2 is followed by the number arriving over about a minute, not instantly. */
+    const kOxi = clamp(this.dtLast / 20, 0, 0.5);
+    this.spo2Lag = lerp(this.spo2Lag, sao2, kOxi);
     const noise = (this.rand() - 0.5) * 0.6;
     const spo2 = clamp(this.spo2Lag * 100 + noise, 45, 100);
 
@@ -260,10 +285,18 @@ export class Sim {
     // pleth amplitude and lactate clearance follow flow, not pressure
     const perfusion = clamp((co / 5.2) * (9 / Math.max(4, svr)), 0.12, 1.5);
 
+    /* Airway pressures. Compliance falls as shunt rises (a stiff, consolidated lung) and
+       as the chest fills with volume; the peak carries a resistive term on top of the
+       plateau, which is what separates an airway problem from a lung problem. */
+    const compliance = clamp(58 - 70 * shunt - Math.max(0, s.vol - 1) * 10, 10, 90);
+    const plateau = this.vent.on ? this.vent.peep + vt / compliance : 0;
+    const peak = this.vent.on ? plateau + 6 * (vt / 450) : 0;
+
     return {
       hr, sbp, dbp, map, spo2, rr, temp: s.temp,
       co, sv, svr, etco2: paco2,
-      lactate: s.lactate, perfusion, fio2: s.fio2, pao2, paco2, sao2,
+      peak, plateau,
+      lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
     };
   }
 
@@ -271,6 +304,7 @@ export class Sim {
   step(dtRaw: number) {
     if (this.paused) return;
     const dt = clamp(dtRaw * this.speed, 0, 0.25); // capped so a tab switch cannot explode it
+    this.dtLast = dt;
     this.t += dt;
     const s = this.st;
     const dm = dt / 60; // minutes
@@ -379,13 +413,23 @@ export class Sim {
     else if (v.spo2 < g.spo2Lo) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
     if (v.hr > g.hrHi) list.push({ id: 'hr', text: 'Tachycardia', tone: 'warn', since: this.t });
     if (v.rr > g.rrHi) list.push({ id: 'rr', text: 'Tachypnoea', tone: 'warn', since: this.t });
+    /* The ventilator's own alarm, and the one a nurse is examined on. The peak alone says
+       something is wrong; the plateau beside it says where. High peak with a high plateau
+       is the lung or the chest wall; high peak with a plateau that is normal is the airway.
+       The reason travels with the alarm into the log, because the number is the easy part. */
+    if (this.vent.on && v.peak >= 35) {
+      const why = v.plateau >= 30
+        ? 'plateau ' + Math.round(v.plateau) + ' — the lung or the chest wall: oedema, collapse, a pneumothorax, or a tube in too far'
+        : 'plateau ' + Math.round(v.plateau) + ' — the airway: secretions, a blocked or kinked tube, bronchospasm, biting';
+      list.push({ id: 'peak', text: 'Peak pressure high', tone: v.peak >= 40 ? 'danger' : 'warn', since: this.t, why });
+    }
     const key = list.map((a) => a.id + a.tone).join(',');
     if (key !== this.lastAlarmKey) {
       for (const a of list) {
         const said = this.alarmSaid.get(a.id) ?? -999;
         if (!this.silenced && this.t - said > 45) {
           this.alarmSaid.set(a.id, this.t);
-          this.push('alarm', a.text + ' — ' + (a.tone === 'danger' ? 'high priority' : 'advisory'));
+          this.push('alarm', a.text + (a.why ? ' · ' + a.why : '') + ' — ' + (a.tone === 'danger' ? 'high priority' : 'advisory'));
         }
       }
       this.lastAlarmKey = key;
@@ -419,6 +463,15 @@ export class Sim {
     }
   }
 
+  /** Predicted body weight (ARDSNet): male 50 + 0.91 x (height cm - 152.4). */
+  get pbwKg() {
+    const h = this.scenario.heightCm - 152.4;
+    return this.scenario.sex === 'M' ? 50 + 0.91 * h : 45.5 + 0.91 * h;
+  }
+
+  /** What the panel shows for the set volume: mL, and the mL/kg PBW it works out to. */
+  get vtPerKg() { return this.vent.vt / this.pbwKg; }
+
   // ---- actions -----------------------------------------------------------
   startPump(drugId: string, rate: number) {
     const d = DRUGS.find((x) => x.id === drugId);
@@ -447,6 +500,21 @@ export class Sim {
     if (!p.running) return;
     p.running = false;
     this.push('act', d.name + ' stopped');
+  }
+
+  /* The ventilator, as a device: every setter writes a log line, because what was set and
+     when is part of the record. Nothing here is a display value. */
+  setVent(patch: Partial<{ on: boolean; mode: 'VC' | 'PS'; fio2: number; peep: number; vt: number; rate: number }>) {
+    const before = { ...this.vent };
+    Object.assign(this.vent, patch);
+    const v = this.vent;
+    if (patch.on === true && !before.on) this.push('act', 'Ventilator on: ' + (v.mode === 'VC' ? 'volume control' : 'pressure support') + ', FiO2 ' + Math.round(v.fio2 * 100) + '%, PEEP ' + v.peep + ' cmH2O');
+    else if (patch.on === false && before.on) this.push('act', 'Ventilator off, back on the mask');
+    if (patch.mode && patch.mode !== before.mode) this.push('act', 'Mode: ' + (v.mode === 'VC' ? 'volume control' : 'pressure support'));
+    if (patch.fio2 !== undefined && patch.fio2 !== before.fio2) this.push('act', 'FiO2 set to ' + Math.round(v.fio2 * 100) + '%');
+    if (patch.peep !== undefined && patch.peep !== before.peep) this.push('act', 'PEEP set to ' + v.peep + ' cmH2O');
+    if (patch.vt !== undefined && patch.vt !== before.vt) this.push('act', 'Tidal volume set to ' + Math.round(v.vt) + ' mL (' + this.vtPerKg.toFixed(1) + ' mL/kg predicted)');
+    if (patch.rate !== undefined && patch.rate !== before.rate) this.push('act', 'Rate set to ' + v.rate + '/min');
   }
 
   startFluid(mlH: number, bagMl = 1000) {

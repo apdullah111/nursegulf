@@ -21,6 +21,8 @@ export type Scenario = {
   age: number;
   sex: 'M' | 'F';
   weightKg: number;
+  /** for predicted body weight, which is how ventilator volumes are dosed */
+  heightCm: number;
   history: string;
   presentation: string;
   openingLine: string;
@@ -45,6 +47,7 @@ export const SEPTIC: Scenario = {
   age: 64,
   sex: 'M',
   weightKg: 78,
+  heightCm: 175,
   history: 'Day 2 of community-acquired pneumonia. Type 2 diabetes. No cardiac history.',
   presentation:
     'Hot, clammy, confused. Breathing fast and shallow, speaking in short phrases. Blood pressure has fallen over the last hour.',
@@ -98,6 +101,7 @@ export const BLEED: Scenario = {
   age: 52,
   sex: 'M',
   weightKg: 82,
+  heightCm: 172,
   history: 'Day 1 after an open laparotomy. No cardiac history. Drains in place.',
   presentation:
     'Pale, cold, clammy. Drain has filled 600 mL in the last hour. Pulse is fast and thready, pressure is falling, breathing is fast but the chest is clear.',

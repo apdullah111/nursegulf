@@ -64,6 +64,13 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
 
   const [rate, setRate] = useState(0);
   const [running, setRunning] = useState(false);
+  /* the ventilator panel's own copy of its settings; the engine is the source of truth for
+     what they do, this only holds what the nurse has set */
+  const [vent, setVentUi] = useState({ on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16 });
+  const setVent = (patch: Partial<typeof vent>) => {
+    setVentUi((v) => ({ ...v, ...patch }));
+    simRef.current?.setVent(patch);
+  };
   const [cat, setCat] = useState(CATEGORIES[0].id);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
@@ -345,6 +352,19 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         </div>
       </div>
 
+      {/* The alarms, where they can be seen. The log alone scrolls away, and an alarm that
+          scrolls away is not an alarm; the reason under it is what the learner has to act on. */}
+      {snap.alarms.length > 0 && (
+        <div className="sim-alarms" role="status">
+          <div className="sim-alarms-row">
+            {snap.alarms.map((a: any, i: number) => (
+              <span key={i} className={'sim-alarm ' + a.tone}>{a.text}</span>
+            ))}
+          </div>
+          {(() => { const w = snap.alarms.find((a: any) => a.why); return w ? <p className="sim-alarm-why">{w.why}</p> : null; })()}
+        </div>
+      )}
+
       <div className="sim-room">
       <div className="sim-stage" ref={stageRef}>
         <Bay
@@ -445,6 +465,74 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               <p className="sim-pump-hint">Drag a drug here</p>
             )}
           </div>
+        </div>
+
+        {/* The ventilator. Off, it says so and shows no controls: a control that cannot be
+            reached is not a control. On, every setting here moves a number the model reads. */}
+        <div className={'sim-vent' + (vent.on ? ' on' : '')}>
+          <div className="sim-vent-top">
+            <span className="sim-vent-name">Ventilator</span>
+            {vent.on && <span className="sim-vent-press">peak {Math.round(snap.v?.peak || 0)} · plateau {Math.round(snap.v?.plateau || 0)}</span>}
+            <button className={'sim-vent-go' + (vent.on ? ' stop' : '')} onClick={() => setVent({ on: !vent.on })}>
+              {vent.on ? 'Stop' : 'Start'}
+            </button>
+          </div>
+          {vent.on ? (
+            <div className="sim-vent-body">
+              <div className="sim-vent-row">
+                <span>Mode</span>
+                <div className="sim-vent-seg" role="group" aria-label="Ventilator mode">
+                  <button className={vent.mode === 'VC' ? 'on' : ''} onClick={() => setVent({ mode: 'VC' })}>Volume control</button>
+                  <button className={vent.mode === 'PS' ? 'on' : ''} onClick={() => setVent({ mode: 'PS' })}>Pressure support</button>
+                </div>
+              </div>
+              <div className="sim-vent-row">
+                <span>FiO₂</span>
+                <div className="sim-vent-step">
+                  <button onClick={() => setVent({ fio2: Math.max(0.21, +(vent.fio2 - 0.05).toFixed(2)) })} aria-label="Lower FiO2">−</button>
+                  <b>{Math.round(vent.fio2 * 100)}<i>%</i></b>
+                  <button onClick={() => setVent({ fio2: Math.min(1, +(vent.fio2 + 0.05).toFixed(2)) })} aria-label="Raise FiO2">+</button>
+                </div>
+              </div>
+              <div className="sim-vent-row">
+                <span>PEEP</span>
+                <div className="sim-vent-step">
+                  <button onClick={() => setVent({ peep: Math.max(5, vent.peep - 1) })} aria-label="Lower PEEP">−</button>
+                  <b>{vent.peep}<i>cmH₂O</i></b>
+                  <button onClick={() => setVent({ peep: Math.min(24, vent.peep + 1) })} aria-label="Raise PEEP">+</button>
+                </div>
+              </div>
+              {vent.mode === 'VC' && (
+                <>
+                  <div className="sim-vent-row">
+                    <span>Tidal volume</span>
+                    <div className="sim-vent-step">
+                      <button onClick={() => setVent({ vt: Math.max(200, vent.vt - 10) })} aria-label="Lower tidal volume">−</button>
+                      <b>{Math.round(vent.vt)}<i>mL</i></b>
+                      <button onClick={() => setVent({ vt: Math.min(850, vent.vt + 10) })} aria-label="Raise tidal volume">+</button>
+                    </div>
+                  </div>
+                  {/* the number a nurse titrates to: mL per kg of predicted body weight */}
+                  <p className="sim-vent-pbw">{(vent.vt / (simRef.current?.pbwKg || 70)).toFixed(1)} mL/kg predicted body weight</p>
+                  <div className="sim-vent-row">
+                    <span>Rate</span>
+                    <div className="sim-vent-step">
+                      <button onClick={() => setVent({ rate: Math.max(6, vent.rate - 1) })} aria-label="Lower rate">−</button>
+                      <b>{vent.rate}<i>/min</i></b>
+                      <button onClick={() => setVent({ rate: Math.min(40, vent.rate + 1) })} aria-label="Raise rate">+</button>
+                    </div>
+                  </div>
+                </>
+              )}
+              <p className="sim-vent-note">
+                {vent.mode === 'VC'
+                  ? 'Volume control: the set rate and volume take over the patient\'s own breathing. Plateau is measured with a half-second pause.'
+                  : 'Pressure support: the patient triggers every breath and sets the volume; the rate here is the backup.'}
+              </p>
+            </div>
+          ) : (
+            <p className="sim-vent-hint">Off — the patient is on a mask. Start it to set a mode, an FiO₂, PEEP and a volume.</p>
+          )}
         </div>
 
         <div className="sim-monctl" role="group" aria-label="Monitor controls">
