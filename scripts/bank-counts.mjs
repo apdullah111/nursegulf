@@ -125,6 +125,18 @@ for (const { track, id } of caseList) {
   if (!entry.first) entry.first = { id, screens: caseScreens[id] || 0 };
 }
 
+/* The mock picker opens casesByTrack[track].first, so "first" is behaviour, not a number. The group
+   files are written in a different order than the batch files were, which moved it from the case the
+   picker has always opened to another one. Keep the case that was already named there whenever the
+   set still holds it; a build should not quietly change which case a learner lands on. */
+for (const track of Object.keys(casesByTrack)) {
+  const prevFirst = index.casesByTrack && index.casesByTrack[track] && index.casesByTrack[track].first;
+  const prevId = prevFirst && prevFirst.id;
+  if (!prevId) continue;
+  if (!caseList.some((c) => c.track === track && c.id === prevId)) continue;
+  casesByTrack[track].first = { id: prevId, screens: caseScreens[prevId] || prevFirst.screens || 0 };
+}
+
 /* Write the numbers into the blocks that are already there, keeping their key order. Replacing a
    block wholesale re-orders every key and turns a two-value change into a thousand-line diff, which
    is the opposite of what a reviewer needs. */
