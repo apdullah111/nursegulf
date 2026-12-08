@@ -187,6 +187,10 @@ export type Drug = {
   /** the label's own minimum interval between rate changes, where it sets one */
   adjustMin?: { minutes: number; cite: Cite };
   pumpStep: number;
+  /** The site's own class palette, not a standard. BS ISO 26825 and its equivalents are not
+      publicly readable, so no hex here is claimed to match one; the card identifies the drug
+      by name and class in words and the colour is decoration. If the standard ever becomes
+      readable, replace the palette wholesale rather than nudging a hex to "match better". */
   colour: string;
   /** one line, the reason a nurse reaches for it */
   why: string;
@@ -280,12 +284,15 @@ export const ADRENALINE: Drug = {
         'To provide hemodynamic support in septic shock associated hypotension in adult patients, the suggested dosing infusion rate of intravenously administered epinephrine is 0.05 to 2 mcg/kg/min, and is titrated to achieve a desired mean arterial pressure (MAP).',
     },
   },
+  /* the label gives one band for septic shock, 0.05 to 2 mcg/kg/min, titrated to MAP; the
+     "every 10 to 15 minutes, in increments of 0.05 to 0.2" sentence is the titration step and
+     lives in adjustMin, not in a dose field */
   maintenance: {
-    lo: 0.05, hi: 0.2,
+    lo: 0.05, hi: 2,
     cite: {
       src: EPI_LABEL,
       quote:
-        'The dosage may be adjusted periodically, such as every 10 to 15 minutes, in increments of 0.05 to 0.2 mcg/kg/min, to achieve the desired blood pressure goal.',
+        'To provide hemodynamic support in septic shock associated hypotension in adult patients, the suggested dosing infusion rate of intravenously administered epinephrine is 0.05 to 2 mcg/kg/min, and is titrated to achieve a desired mean arterial pressure (MAP).',
     },
   },
   kinetics: {
@@ -334,12 +341,18 @@ export const ADRENALINE: Drug = {
       { mag: -0.34, ec50: 0.055, gamma: 1.2 },
       { mag: 1.05, ec50: 0.55, gamma: 1.6 },
     ],
-    contractility: 0.55, hr: 22, shunt: -0.35,
+    /* shunt 0: the label describes bronchodilation, which is an airway effect this engine does
+       not carry, so claiming it as a shunt term would be a mechanism we do not model */
+    contractility: 0.55, hr: 22, shunt: 0,
     ec50: 0.12, gamma: 1.4,
     tauOn: 3.5, tauOff: 3.0,
     fitted: '95% of effect at 10.5 min (label: steady state 10–15 min); 99% gone 13.8 min after stopping (label: within 15 min)',
   },
   pumpRange: [0, 2],
+  adjustMin: {
+    minutes: 10,
+    cite: { src: EPI_LABEL, quote: 'The dosage may be adjusted periodically, such as every 10 to 15 minutes, in increments of 0.05 to 0.2 mcg/kg/min, to achieve the desired blood pressure goal.' },
+  },
   pumpStep: 0.01,
   colour: '#f7d3a3',
   why: 'At low rates it raises the heart rate and the pressure can fall; higher rates raise both.',
@@ -458,7 +471,9 @@ export const PROPOFOL: Drug = {
   pd: {
     svr: [{ mag: -0.3, ec50: 12, gamma: 1.5 }],
     contractility: -0.12,
-    hr: -2,
+    /* the label reports little or no change in heart rate, so the rate term is 0: a -2 here
+       would be a modelling choice dressed as a source */
+    hr: 0,
     shunt: 0,
     ec50: 12,
     gamma: 1.5,
@@ -466,7 +481,7 @@ export const PROPOFOL: Drug = {
     tauOff: 6,
     sedation: 1,
     preload: 0.15,
-    fitted: 'modelled, not sourced: at 25 mcg/kg/min the pressure falls by about a sixth and the patient stops triggering the ventilator',
+    fitted: 'modelled, not sourced: at 25 mcg/kg/min the pressure falls by about a sixth and the patient stops triggering the ventilator. hr 0 because the label reports little or no change in heart rate; pumpRange [5, 50] is the labelled band, which sits under the 4 mg/kg/hour ceiling',
   },
   pumpRange: [5, 50],
   /* the label's own number, not a habit: a rate changed sooner than this is changed before
@@ -501,12 +516,20 @@ export const ATROPINE: Drug = {
     lo: 0.5, hi: 1,
     cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' },
   },
+  /* Only one sentence in this label speaks to kinetics: the heart-rate effect is delayed by
+     7 to 8 minutes after an intravenous dose. Half-life, steady state and offset are not
+     stated for atropine, so they say so rather than carrying a fitted number in a sourced
+     field; the model's own offset lives in pd.fitted, where a fitted value belongs. */
   kinetics: {
-    steadyState: 'A push, not an infusion: there is no steady state to reach.',
-    halfLife: 'Not taken from the label. The offset below is fitted to the effect wearing off.',
-    onset: 'Minutes: the label titrates to the heart rate rather than to a level.',
-    offset: 'The fitted offset is a 10 minute time constant, so the effect is gone in about half an hour.',
-    cite: { src: ATROPINE_LABEL, quote: 'Titrate based on heart rate, PR interval, blood pressure and symptoms.' },
+    onset: 'The label reports the heart-rate effect delayed by 7 to 8 minutes after an intravenous dose.',
+    steadyState: 'Not stated in the label: a push, not an infusion.',
+    halfLife: 'Not stated in the label.',
+    offset: 'Not stated in the label. The model uses a 10 minute time constant, recorded in pd.fitted.',
+    cite: {
+      src: ATROPINE_LABEL,
+      quote:
+        'The effects of intravenous atropine on heart rate (maximum heart rate) and saliva flow (minimum flow) after intravenous administration (rapid, constant infusion over 3 min.) are delayed by 7 to 8 minutes after drug administration.',
+    },
   },
   mechanism: {
     text: 'Blocks the muscarinic receptors the vagus uses, so the brake on the sinus node comes off and the rate rises. It does not make the heart beat better; it takes a handbrake off a heart that can still beat.',
