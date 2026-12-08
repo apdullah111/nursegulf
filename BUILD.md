@@ -29,6 +29,18 @@ so the dev server and the built site behave the same.
 Vite writes `dist/`. Everything under `public/` is copied in at build time, so a change to
 `public/bank/index.json` or `public/auth/` takes effect on the next build, not before.
 
+## Generated bank data
+
+`node scripts/bank-bundle.mjs` turns `public/bank/batch-*.json` into the modules under
+`src/generated/bank/`. That directory is build output: it is not committed, and every build rewrites
+it. Two rules follow.
+
+- A change to the bank data does nothing until the bundle is regenerated. `npm run build:site` does
+  it for you; anything run by hand does not.
+- `scripts/prove-explanations.mjs` reads the generated modules, not `public/bank/`. Run
+  `node scripts/bank-bundle.mjs` before it, or it will happily confirm a tree that no longer exists.
+  That has already produced one green proof over stale data.
+
 ## Deploy artifact
 
     npm run zip
