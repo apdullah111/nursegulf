@@ -439,3 +439,12 @@ Filter is the board's own category "Nursing and Midwifery", not the title alone,
 what brings in midwifery, clinical nurse manager grades and advanced practice.
 Result: 43 nursing and midwifery vacancies from 1 employer, every one with a posted date and
 a county, replacing the single IE row the feed carried before. robots.txt allows the path.
+
+## Gulf rows merged 8 December 2026 (SEHA, Mediclinic, Bahrain Specialist Hospital)
+22 postings read one at a time by the Gulf agent, one request each with a pause, each confirmed
+live with a full posting page: SEHA 18 (Abu Dhabi 10, Al Ain 8, dates 2026-09-25 to 2026-11-23),
+Mediclinic Middle East 3 (Dubai, 2026-11-26 and 2026-12-04), Bahrain Specialist Hospital 1.
+The rows are carried exactly as read. The Bahrain Specialist Hospital row has no posted date and
+no city because its page gives neither, so both stay blank: an undated real vacancy is better than
+a filled-in guess. Baseline for the first time: 22 rows read, 22 live, 0 dead, 0 unjudgeable.
+Files: jobs/inbound/{seha,mediclinic,bsh}.json, merged by the gulfinbound stage.
