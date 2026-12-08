@@ -189,15 +189,29 @@ export function GrowBar({
   const reduced = useReducedMotion();
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   const v = Math.max(0, Math.min(1, value));
+  const shown = seen || reduced ? v : 0;
   return (
     <div className="ana-track" ref={ref}>
       <i
         className={`ana-fill ${tone}`}
         style={{
-          transform: `scaleX(${seen || reduced ? v : 0})`,
+          transform: `scaleX(${shown})`,
           transition: reduced ? 'none' : `transform ${MOTION.bar}ms ${MOTION.ease} ${delay}ms`,
         }}
       />
+      {/* The handle rides the leading edge of the fill: its position is the score, so it moves with
+          the bar and means the same thing the number beside it means. A row with no answers draws
+          nothing - four handles pinned at zero would be four marks saying nothing. */}
+      {v > 0 && (
+        <i
+          className="ana-mark"
+          style={{
+            left: `${shown * 100}%`,
+            transition: reduced ? 'none' : `left ${MOTION.bar}ms ${MOTION.ease} ${delay}ms`,
+          }}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 }

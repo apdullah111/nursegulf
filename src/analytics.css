@@ -30,6 +30,9 @@
   --ana-mint:#9df0cd;
   --ana-mint-pale:#bff5e6;
   --ana-warn:var(--amber);
+  /* fire orange, for the score handle on the accuracy bars. Deliberately hotter than --ana-warn
+     (the amber #f5b761 that means "warning" on the weak-topic cards) and short of --ana-bad. */
+  --ana-ember:#ff7a2e;
   --ana-warn-ink:#ffd9a3;
   --ana-warn-ink-strong:#ffe6c0;
   --ana-bad:var(--red);
@@ -137,6 +140,9 @@
 
 .ana-track{position:relative;height:8px;border-radius:999px;background:rgba(220,238,242,.07)}
 .ana-fill{position:absolute;inset:0;border-radius:999px;transform-origin:left;transform:scaleX(0)}
+.ana-mark{position:absolute;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:2px;
+  background:var(--ana-ember);transform:translateX(-50%);pointer-events:none;
+  box-shadow:0 0 0 1px rgba(7,13,16,.6),0 0 8px rgba(255,122,46,.45)}
 .ana-fill.teal{background:linear-gradient(90deg,rgba(15,118,110,.9),var(--ana-accent) 72%,var(--ana-mint))}
 .ana-fill.amber{background:linear-gradient(90deg,rgba(122,82,22,.9),var(--ana-warn) 78%,#ffd9a3)}
 .ana-fill.red{background:linear-gradient(90deg,rgba(150,50,50,.85),var(--ana-bad) 80%,#fca5a5)}
