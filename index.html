@@ -105,17 +105,29 @@
    paint. It loads once the page is loaded and the browser is idle, or the moment Sign in is used. */
 (function () {
   var B = '%BASE_URL%';
+  /* The auth files are served with max-age=600 and have no hash in their names, so a phone that
+     loaded the page before a publish keeps running the gate it downloaded then - which is how a
+     fixed gate stayed broken on a real phone. Stamp them with the entry chunk hash: the page
+     already loads that file, its name changes with every build, and the stamp therefore changes
+     with every publish without adding a request. */
+  var V = (function () {
+    try {
+      var e = document.querySelector('script[type="module"][src*="assets/index-"]');
+      var m = e && String(e.src).match(/assets\/index-([A-Za-z0-9_-]+)\.js/);
+      return m ? '?v=' + m[1] : '';
+    } catch (err) { return ''; }
+  })();
   var pending = null;
   window.__ngLoadAuth = function () {
     if (pending) return pending;
     pending = new Promise(function (done) {
       var css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = B + 'auth/ng-auth.css';
+      css.href = B + 'auth/ng-auth.css' + V;
       document.head.appendChild(css);
       /* The redeem module is not loaded: activation codes are deferred until the
          domain is accepted and a real sender exists. No entry point, no stub. */
-      var srcs = [B + 'auth/vendor/supabase.js', B + 'auth/config.js', B + 'auth/ng-auth.js'];
+      var srcs = [B + 'auth/vendor/supabase.js' + V, B + 'auth/config.js' + V, B + 'auth/ng-auth.js' + V];
       (function next(i) {
         if (i >= srcs.length) { done(); return; }
         var s = document.createElement('script');
