@@ -1124,7 +1124,7 @@
               "classification": "Expected",
               "source": null,
               "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
-              "answer": "Respiratory rate 12 to 20 a minute, pulse 60 to 100 and regular, blood pressure around 120/80 (a normal range of roughly 90/60 to 120/80), oxygen saturation 94 to 98% on room air, temperature 36.0 to 37.5C, pain score and level of consciousness recorded with them. A single reading inside the range is less useful than the trend, and the trend is what you escalate.",
+              "answer": "Respiratory rate 12 to 20 a minute, pulse 60 to 100 and regular, blood pressure around 120/80 (a normal range of roughly 90/60 to 120/80), oxygen saturation 95 to 100% on room air, temperature 36.0 to 37.5C, pain score and level of consciousness recorded with them. A single reading inside the range is less useful than the trend, and the trend is what you escalate.",
               "rationale": "Tests whether you know the ranges and, more importantly, whether you read them as a set and as a trend rather than as five separate numbers.",
               "arabic": "ما هي العلامات الحيوية الطبيعية للبالغ؟",
               "verified_at": "2026-12-09",
@@ -1497,25 +1497,32 @@
           "title": "Personal questions that come back every time",
           "questions": [
             {
-              "text": "What is your weight and height, and how is your health?"
+              "text": "What is your weight and height, and how is your health?",
+              "answer": "Give the numbers plainly, and say what they mean for the work: your weight and height as they are, and your health as a short statement of anything they would need to know for night shifts and for the wards. If there is a condition, say what it is and how it is managed rather than hiding it, because an occupational health check will find it anyway."
             },
             {
-              "text": "Did you go to an institute or to general secondary school?"
+              "text": "Did you go to an institute or to general secondary school?",
+              "answer": "Answer with the qualification you actually hold and what it led to. If you went to an institute, say so directly and add what it trained you for, because the question is about the level of your nursing training, not about prestige."
             },
             {
-              "text": "Are you engaged?"
+              "text": "Are you engaged?",
+              "answer": "A personal question, common in Egyptian interviews. Answer it honestly and briefly; if you are engaged or married, say what your family's plans are for the next couple of years, because the interviewer is thinking about whether you will still be in Aswan in two years."
             },
             {
-              "text": "Do your family have a problem with you coming to Aswan?"
+              "text": "Do your family have a problem with you coming to Aswan?",
+              "answer": "Say what your family actually thinks, and how you settled it with them. If they were worried, say how you answered that worry, because an interviewer who hears that the family is against it hears a resignation letter."
             },
             {
-              "text": "Is the distance not too far for you?"
+              "text": "Is the distance not too far for you?",
+              "answer": "Say why the distance does not trouble you, and give something concrete: that you have lived away before, that you have family in Upper Egypt, or that you have thought about the travel home and how often you would make it. Then say how long you intend to stay."
             },
             {
-              "text": "Do you have any health problems?"
+              "text": "Do you have any health problems?",
+              "answer": "The same question as before and the same answer: state anything relevant plainly, say how it is managed, and do not offer a medical history they did not ask for."
             },
             {
-              "text": "Can you use a computer, and what are your skills in Microsoft Office?"
+              "text": "Can you use a computer, and what are your skills in Microsoft Office?",
+              "answer": "Say what you actually use: word processing, spreadsheets, presentations, and any clinical system you have worked on, such as an electronic record or a medication system. If your skills are basic, say so and say what you are learning, rather than claiming a level the first task will disprove."
             }
           ]
         },
@@ -1523,19 +1530,24 @@
           "title": "English",
           "questions": [
             {
-              "text": "Introduce yourself in English"
+              "text": "Introduce yourself in English",
+              "answer": "Two or three sentences: your name, your training and how long you have been qualified, the unit you work in, and one thing you do well. Slow and clear beats fast and impressive, and the interviewer is listening for whether you can be understood by a patient."
             },
             {
-              "text": "Talk about your country in English"
+              "text": "Talk about your country in English",
+              "answer": "Prepare this one: a few sentences about where you are from, one thing it is known for, and something about the people or the food or the history you would want a visitor to know. It is an English test disguised as a friendly question, so keep the sentences short and finish them."
             },
             {
-              "text": "What are your hobbies?"
+              "text": "What are your hobbies?",
+              "answer": "Name two or three real ones, and say why you keep them. A hobby that involves other people or that you have done for years is a better answer than a list."
             },
             {
-              "text": "Why did you go into nursing? (in English)"
+              "text": "Why did you go into nursing? (in English)",
+              "answer": "Give the reason you gave yourself at the start, in plain English, and end on what you still like about it. Keep it to four sentences."
             },
             {
-              "text": "What is your level of English, and have you done a placement test before?"
+              "text": "What is your level of English, and have you done a placement test before?",
+              "answer": "State your level honestly against a scale they will understand, such as what you can do in a clinical conversation versus a written report, and say whether you have taken a placement test and what the result was. If you have not, say you have not and that you are willing to sit one."
             }
           ]
         },
@@ -1543,34 +1555,44 @@
           "title": "HR and the job",
           "questions": [
             {
-              "text": "Have you worked before?"
+              "text": "Have you worked before?",
+              "answer": "Say where, for how long, in which unit, and what you were responsible for on your own. If you have not worked as a registered nurse yet, say what clinical training you have completed and what you did under supervision."
             },
             {
-              "text": "What courses have you taken?"
+              "text": "What courses have you taken?",
+              "answer": "Name the courses, when you took them and what changed in your practice afterwards. A course you cannot say anything about is worth less than one you can."
             },
             {
-              "text": "How do you plan to develop yourself?"
+              "text": "How do you plan to develop yourself?",
+              "answer": "Give a plan with steps: a skill you want to consolidate this year, a course or certification after it, and what you would be able to do at the end that you cannot do now. Tie it to what this centre actually does, because that is why they asked."
             },
             {
-              "text": "Why did you choose Magdi Yacoub in particular?"
+              "text": "Why did you choose Magdi Yacoub in particular?",
+              "answer": "Name something specific about the centre: its cardiac work, its paediatric and congenital surgery, its intensive care, the fact that it treats patients without charge, or its training. Then say what you want to learn there, because the answer they are testing is whether you know where you applied."
             },
             {
-              "text": "Why should we choose you out of all these people?"
+              "text": "Why should we choose you out of all these people?",
+              "answer": "Take two or three things the post needs and give evidence for each from your training or your work, then say what you would add to the team. Do not compare yourself with the other candidates, because you do not know them."
             },
             {
-              "text": "If you are accepted, which department would you like to join?"
+              "text": "If you are accepted, which department would you like to join?",
+              "answer": "Name a department and say why, connecting it to your experience and to what the centre does. If you would take any department, say that too, but name the one you want."
             },
             {
-              "text": "Are you going to stay with us?"
+              "text": "Are you going to stay with us?",
+              "answer": "Say yes and give a reason that will still be true in two years: the training, the team, the specialty, or the fact that you have family reasons to stay. The question behind it is whether they should spend a year training you."
             },
             {
-              "text": "What will you do if you are called up for national service while you are with us?"
+              "text": "What will you do if you are called up for national service while you are with us?",
+              "answer": "Answer it as a plan rather than a worry: you know the obligation exists, you would tell the hospital as soon as you were called, and you would come back. If you have already completed it, say so, because that is the answer they want to hear."
             },
             {
-              "text": "Do you know that there is another year after the internship that you would spend there?"
+              "text": "Do you know that there is another year after the internship that you would spend there?",
+              "answer": "Say that you know it and that you are willing to do it, and say what you understand it to be: a further year of supervised practice at the centre. If you did not know, say so honestly and say that it makes the post more attractive rather than less, and then ask what the year involves."
             },
             {
-              "text": "When you come back, what will you teach your colleagues from what you learned there?"
+              "text": "When you come back, what will you teach your colleagues from what you learned there?",
+              "answer": "Name one or two things you would bring back and how you would pass them on: a teaching session for the junior nurses, a checklist, a way of doing a handover. The question is testing whether you think of training as something you owe the place that gave it to you."
             }
           ]
         }
@@ -1686,34 +1708,44 @@
           "title": "Cardiology and ECG",
           "questions": [
             {
-              "text": "ECG basics and reading the ECG"
+              "text": "ECG basics and reading the ECG",
+              "answer": "Read it in the same order every time: rate, rhythm, is there a P wave before every QRS, the PR interval, the width of the QRS, then the ST segment and the T wave. Check the leads are on the right places before you interpret anything, and compare with a previous tracing whenever there is one."
             },
             {
-              "text": "VF - ventricular fibrillation"
+              "text": "VF - ventricular fibrillation",
+              "answer": "Chaotic, irregular, wide complexes with no identifiable P waves and no cardiac output. It is a cardiac arrest: start compressions and defibrillate as soon as the machine is charged."
             },
             {
-              "text": "VT - ventricular tachycardia"
+              "text": "VT - ventricular tachycardia",
+              "answer": "A fast, wide-complex rhythm. With a pulse, assess the patient: unstable with hypotension, chest pain, heart failure or a reduced conscious level needs synchronised cardioversion; stable needs the drug the protocol names. Without a pulse it is treated as ventricular fibrillation and defibrillated."
             },
             {
-              "text": "Asystole"
+              "text": "Asystole",
+              "answer": "A flat line on the monitor. Confirm it is not a lead or a gain problem, then treat it as an arrest: continuous compressions, adrenaline, and a search for a reversible cause. It is not shockable."
             },
             {
-              "text": "AF - atrial fibrillation"
+              "text": "AF - atrial fibrillation",
+              "answer": "Irregularly irregular with no clear P waves. The decisions are rate control for symptoms and anticoagulation for stroke risk, and the patient is watched for a fast ventricular rate and for hypotension."
             },
             {
-              "text": "Atrial flutter"
+              "text": "Atrial flutter",
+              "answer": "A regular narrow-complex tachycardia with a sawtooth baseline, usually an atrial rate around 300 with a 2:1 block. Treat it like atrial fibrillation for rate and anticoagulation, and look for the precipitating cause."
             },
             {
-              "text": "SVT - supraventricular tachycardia"
+              "text": "SVT - supraventricular tachycardia",
+              "answer": "A fast, regular, narrow-complex tachycardia. A stable patient gets vagal manoeuvres then adenosine as prescribed; an unstable one needs synchronised cardioversion."
             },
             {
-              "text": "Cardioversion"
+              "text": "Cardioversion",
+              "answer": "A shock delivered in time with the R wave, for an unstable tachyarrhythmia that still has a pulse: fast atrial fibrillation with hypotension, SVT, or ventricular tachycardia with a pulse. Synchronising avoids shocking on the T wave."
             },
             {
-              "text": "Defibrillation / DC shock"
+              "text": "Defibrillation / DC shock",
+              "answer": "An unsynchronised shock for ventricular fibrillation and pulseless ventricular tachycardia, delivered as early as possible. It is not used on asystole or pulseless electrical activity."
             },
             {
-              "text": "Cardiac medications: the main indications and side effects"
+              "text": "Cardiac medications: the main indications and side effects",
+              "answer": "Know each one by what it does rather than by its name: nitrates for ischaemic pain, beta-blockers and ACE inhibitors for rate, pressure and remodelling, diuretics for congestion, digoxin for rate and contractility, amiodarone for rhythm, anticoagulants for clot. For each, know the pressure and rate limits, the electrolyte to watch and the side effect that means stopping."
             }
           ]
         },
@@ -1721,19 +1753,24 @@
           "title": "Emergency and resuscitation",
           "questions": [
             {
-              "text": "BLS"
+              "text": "BLS",
+              "answer": "Check safety, check the response, shout for help, open the airway, check breathing and pulse for no more than ten seconds, then 30 compressions to 2 ventilations at 100 to 120 a minute, 5 to 6 cm deep. Attach an AED or defibrillator as soon as it arrives and follow its prompts."
             },
             {
-              "text": "Management of cardiac arrest"
+              "text": "Management of cardiac arrest",
+              "answer": "Follow the algorithm: compressions, airway, defibrillation for a shockable rhythm, adrenaline and amiodarone as directed, and a search for the four Hs and four Ts. Someone records the rhythm, the shocks, the drugs and the times, and the team leader names the reversible cause being worked on."
             },
             {
-              "text": "Shock: types and management"
+              "text": "Shock: types and management",
+              "answer": "Hypovolaemic, cardiogenic, distributive and obstructive. Airway, oxygen, access and monitoring first, then fluid for loss, vasopressors and antibiotics for sepsis, adrenaline for anaphylaxis, inotropes for pump failure, and decompression for tamponade or tension pneumothorax."
             },
             {
-              "text": "MI - myocardial infarction and its management"
+              "text": "MI - myocardial infarction and its management",
+              "answer": "A 12-lead ECG within ten minutes, aspirin 300 mg chewed, and reperfusion decided at once: primary PCI within 90 minutes where it is available. Add the second antiplatelet and the anticoagulant as prescribed, oxygen only if hypoxic, and monitor continuously for arrhythmia."
             },
             {
-              "text": "Stroke and its initial management"
+              "text": "Stroke and its initial management",
+              "answer": "Airway, oxygen and glucose, then an urgent CT to separate ischaemic from haemorrhagic stroke. Thrombolysis is time-limited, so the clock, the blood pressure and the glucose are what the nurse protects; then nil by mouth until a swallow screen, neurological observations on a schedule, and watching for deterioration."
             }
           ]
         },
@@ -1741,25 +1778,32 @@
           "title": "Infection control and patient safety",
           "questions": [
             {
-              "text": "Types of isolation"
+              "text": "Types of isolation",
+              "answer": "Standard precautions for everyone, then contact for organisms spread by touch, droplet for influenza and meningococcal disease, and airborne for tuberculosis, measles and varicella with a negative-pressure room and an FFP mask. Protective isolation protects a neutropenic patient from others."
             },
             {
-              "text": "Isolation precautions"
+              "text": "Isolation precautions",
+              "answer": "Standard precautions apply to every patient: hand hygiene, gloves and apron for the task, eye protection for splash risk, safe sharps and waste segregation. Transmission-based precautions add the room, the mask and the signage the organism requires, and they stop when the policy says, not when the patient feels better."
             },
             {
-              "text": "IPSG - International Patient Safety Goals"
+              "text": "IPSG - International Patient Safety Goals",
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside."
             },
             {
-              "text": "Bundles"
+              "text": "Bundles",
+              "answer": "A small set of evidence-based steps done together, with compliance measured, because the bundle works as a whole rather than as separate good intentions. The VAP, CLABSI and CAUTI bundles are the three a nurse meets most often."
             },
             {
-              "text": "VAP bundle"
+              "text": "VAP bundle",
+              "answer": "Head of the bed at 30 to 45 degrees, daily sedation interruption with a spontaneous breathing trial, oral care, subglottic suction where the tube allows it, a closed suction system, and no routine circuit changes."
             },
             {
-              "text": "CLABSI bundle"
+              "text": "CLABSI bundle",
+              "answer": "Hand hygiene, full sterile barrier at insertion, chlorhexidine skin preparation, the best site for the patient, a daily review of whether the line is still needed, scrubbing the hub before every access, and a dressing changed to policy."
             },
             {
-              "text": "CAUTI bundle"
+              "text": "CAUTI bundle",
+              "answer": "Catheter only when there is an indication, aseptic insertion, a closed drainage system with the bag below the bladder and never on the floor, a daily review, and early removal."
             }
           ]
         },
@@ -1767,34 +1811,44 @@
           "title": "Critical care",
           "questions": [
             {
-              "text": "Mechanical ventilation"
+              "text": "Mechanical ventilation",
+              "answer": "Indicated when the patient cannot oxygenate or ventilate, cannot protect the airway, or is exhausted. The nurse keeps the tube secure, knows the settings and the alarms, monitors the patient rather than the screen, and delivers the bundle that prevents the complications."
             },
             {
-              "text": "Modes"
+              "text": "Modes",
+              "answer": "Volume control and pressure control where the machine delivers a set breath; SIMV, which mixes set breaths with the patient's own; pressure support, where every breath is the patient's with support added; and CPAP, spontaneous breathing against continuous pressure."
             },
             {
-              "text": "Alarms"
+              "text": "Alarms",
+              "answer": "High pressure means obstruction, low pressure means a leak or disconnection, and a low volume or apnoea alarm means the patient is not getting the breath. Look at the patient first, then the circuit, the tube and the settings, and never silence an alarm without finding out why it sounded."
             },
             {
-              "text": "Basic troubleshooting"
+              "text": "Basic troubleshooting",
+              "answer": "Follow DOPE: Displacement of the tube, Obstruction, Pneumothorax, Equipment failure. Check the patient, then the tube position and the cuff, then suction, then the circuit, and call for help while you are doing it rather than after."
             },
             {
-              "text": "Vital signs"
+              "text": "Vital signs",
+              "answer": "Respiratory rate 12 to 20, pulse 60 to 100, blood pressure around 120/80, saturation 95 to 100% on air, temperature 36.0 to 37.5C, with pain and conscious level. The trend matters more than the single set."
             },
             {
-              "text": "Blood transfusion"
+              "text": "Blood transfusion",
+              "answer": "Packed red cells for anaemia and blood loss, fresh frozen plasma for clotting factor replacement, platelets for thrombocytopenia with bleeding or a procedure, and cryoprecipitate for fibrinogen. Each has its own indication, rate and reaction to watch for."
             },
             {
-              "text": "Before transfusion"
+              "text": "Before transfusion",
+              "answer": "Confirm the prescription, the consent and the group and screen, take baseline observations, and do the bedside identity and unit check with a second nurse: patient, unit number, blood group and expiry. Make sure the line is patent and the gauge correct, and know the time the unit left the fridge."
             },
             {
-              "text": "During transfusion"
+              "text": "During transfusion",
+              "answer": "Start slowly and stay with the patient for the first fifteen minutes, which is when an acute haemolytic reaction shows. Take observations at fifteen minutes and then on the schedule, run at the prescribed rate, and complete the unit within four hours of leaving the fridge."
             },
             {
-              "text": "After transfusion"
+              "text": "After transfusion",
+              "answer": "Take the post-transfusion observations, assess the response the transfusion was given for, and document the volume, the times, the observations and any reaction. Record the unit numbers, dispose of the bag as the policy requires, and hand over anything outstanding."
             },
             {
-              "text": "Complications and management"
+              "text": "Complications and management",
+              "answer": "Febrile, allergic, acute haemolytic, anaphylactic, circulatory overload, transfusion-related acute lung injury and delayed haemolysis. Every one starts the same way: stop the transfusion, keep the line patent with saline, assess the patient, call the doctor, and return the unit to the blood bank with the reaction form."
             }
           ]
         },
@@ -1802,10 +1856,12 @@
           "title": "Communication and handover",
           "questions": [
             {
-              "text": "ISBAR / SBAR"
+              "text": "ISBAR / SBAR",
+              "answer": "Identify, Situation, Background, Assessment, Recommendation. It is used for a call to a doctor and for a shift handover, and the recommendation is what makes it useful: what you want the person to do next."
             },
             {
-              "text": "Handing over and receiving patients in an organised and safe way"
+              "text": "Handing over and receiving patients in an organised and safe way",
+              "answer": "Hand over in a fixed order, in front of the patient where possible, with the observations, the trend, the lines and devices, the outstanding results and the plan. The receiving nurse reads it back, asks questions, and sees the patient with you before you leave the ward."
             }
           ]
         },
@@ -1813,22 +1869,28 @@
           "title": "Medications",
           "questions": [
             {
-              "text": "Levophed / norepinephrine"
+              "text": "Levophed / norepinephrine",
+              "answer": "Noradrenaline is an alpha-dominant vasoconstrictor: it raises systemic resistance and the mean arterial pressure and is the first-line vasopressor in septic shock. It goes through a central line on a dedicated pump, titrated to a mean arterial pressure of 65, with the site and the peripheries checked for extravasation and ischaemia."
             },
             {
-              "text": "Adrenaline / epinephrine"
+              "text": "Adrenaline / epinephrine",
+              "answer": "Adrenaline acts on alpha and beta receptors, so it raises the pressure and increases contractility and heart rate. In anaphylaxis it is given intramuscularly, 0.5 mg of the 1 in 1000 solution in the outer thigh; in cardiac arrest it is 1 mg of the 1 in 10 000 solution intravenously."
             },
             {
-              "text": "Sedatives and anaesthetic medications"
+              "text": "Sedatives and anaesthetic medications",
+              "answer": "Propofol, midazolam, fentanyl, morphine and ketamine are the ones you will meet. Each depresses the airway and the blood pressure, so the monitoring is the same: conscious level on a sedation scale, respiratory rate, saturation, blood pressure and pain, with naloxone or flumazenil available where the policy requires."
             },
             {
-              "text": "Antibiotics"
+              "text": "Antibiotics",
+              "answer": "Take cultures before the first dose where that does not delay it, give the dose on time, check the allergy history and the renal dose, and watch for the response and the specific harms: diarrhoea with Clostridioides difficile, rash, and renal or liver changes. Antibiotics are reviewed at 48 to 72 hours, and the narrowest effective one is the right one."
             },
             {
-              "text": "Main cardiac medications"
+              "text": "Main cardiac medications",
+              "answer": "Beta-blockers for rate and pressure, ACE inhibitors and ARBs for pressure and remodelling, diuretics for congestion, nitrates for ischaemic pain, digoxin for rate and contractility, amiodarone for rhythm, and anticoagulants for clot. For each, the nurse holds it or calls on a set of numbers, and those numbers are what the interviewer wants."
             },
             {
-              "text": "With medicines the point is not memorising the name: know the indication, the dose basics, the route, the major side effects, the nursing considerations and the monitoring."
+              "text": "With medicines the point is not memorising the name: know the indication, the dose basics, the route, the major side effects, the nursing considerations and the monitoring.",
+              "answer": "The method matters more than the list: for any medicine, know the indication, the usual dose and the maximum, the route, the main side effects, the nursing considerations and what you monitor afterwards. If you do not know one of those, say so and say where you would look it up, which is what a safe nurse does."
             }
           ]
         },
@@ -1836,34 +1898,44 @@
           "title": "Second interview",
           "questions": [
             {
-              "text": "Introduce yourself"
+              "text": "Introduce yourself",
+              "answer": "Give your name, your registration or training, where you have worked and for how long, and one thing about your practice you are known for. Thirty to sixty seconds, then stop and let them ask."
             },
             {
-              "text": "What soft skills do you have that make us want to hire you?"
+              "text": "What soft skills do you have that make us want to hire you?",
+              "answer": "Communication with patients and with the team, staying calm when the ward is not, and following through on what you said you would do. Give one example of each from a real shift rather than a list of adjectives."
             },
             {
-              "text": "What are your strengths and weaknesses?"
+              "text": "What are your strengths and weaknesses?",
+              "answer": "Two strengths, each with a short example from practice. One weakness that is real, with the step you took about it and what has changed since, rather than a strength dressed up as a weakness."
             },
             {
-              "text": "What would you like to learn with us and do with your own hands?"
+              "text": "What would you like to learn with us and do with your own hands?",
+              "answer": "Name a skill the unit can actually teach you, such as a particular device, a specialty assessment or a procedure, and say why it matters to you and what you have already done towards it."
             },
             {
-              "text": "Have you worked before, and what is your experience?"
+              "text": "Have you worked before, and what is your experience?",
+              "answer": "Where you trained, how long you have been registered, the units you have worked in, and what you can do independently. Be precise about what you have not done yet, because the next question will find it."
             },
             {
-              "text": "What is your future plan?"
+              "text": "What is your future plan?",
+              "answer": "A direction inside nursing with steps: a specialty certification, then charge nurse, educator or specialist nurse. Say how this post is one of those steps."
             },
             {
-              "text": "How did you hear about Al Nas Hospital?"
+              "text": "How did you hear about Al Nas Hospital?",
+              "answer": "Answer honestly, whether it was the hospital's reputation for charity work, a colleague, a family member treated there or a search. Then say what you learned about it, because the next question is usually what you know about the hospital."
             },
             {
-              "text": "What do you know about the hospital?"
+              "text": "What do you know about the hospital?",
+              "answer": "It is a non-profit charity hospital in Shubra El-Kheima where patients are treated free of charge, with cardiac and gastrointestinal surgery, burns, liver transplant and critical care. Say what that means for how you would work there, because that is what they are listening for."
             },
             {
-              "text": "If you are accepted, which department would you like to work in, and why?"
+              "text": "If you are accepted, which department would you like to work in, and why?",
+              "answer": "Name one department, connect it to your experience, and say what you would want to learn there. Do not name a department you cannot say anything about."
             },
             {
-              "text": "If a patient is agitated and pulls at the equipment and you still need to give the medicine, what do you do?"
+              "text": "If a patient is agitated and pulls at the equipment and you still need to give the medicine, what do you do?",
+              "answer": "Safety first for the patient and for you: call for help, and check the cause, because agitation is often pain, hypoxia, a full bladder, withdrawal or delirium, and treating that is the first intervention. Then de-escalate, use the least restrictive measure, involve the family and the doctor, and document what you found, what you did and what happened."
             }
           ]
         }
@@ -3801,12 +3873,12 @@
           "prompt": "A patient at 34 weeks has a blood pressure of 170/110, headache and visual disturbance. What do you do?",
           "options": [
             "Sit her up and give a diuretic, on the basis that it will bring the blood pressure down quickly",
-            "Left lateral position, a quiet darkened room, magnesium sulphate as prescribed, and monitoring of reflexes, respiration and urine output",
+            "Left lateral position, a quiet darkened room, magnesium sulphate as prescribed for seizure prophylaxis, the prescribed antihypertensive given now because 170/110 is severe hypertension, blood pressure every 15 to 30 minutes until it is below 160/110, a CTG, and monitoring of reflexes, respiration and urine output for magnesium toxicity. Escalate to the obstetric team.",
             "Encourage her to walk about to bring the blood pressure down, keeping her on the ward where she can be seen",
             "Give oxygen at 15 litres by mask and restrict visitors until the blood pressure has settled"
           ],
           "correct": 1,
-          "why": "Reducing stimuli and giving magnesium with close monitoring prevents and treats seizures; watching reflexes, respiration and urine output is what catches magnesium toxicity.",
+          "why": "Magnesium prevents and treats seizures, but the blood pressure itself has to come down: severe hypertension is treated with an antihypertensive in every woman, not watched. Frequent blood pressure, a CTG and monitoring for magnesium toxicity are what make the treatment safe.",
           "source": {
             "label": "General hospital nursing preparation",
             "url": null
@@ -4721,94 +4793,124 @@
           "title": "Basic topics",
           "questions": [
             {
-              "text": "Vital signs"
+              "text": "Vital signs",
+              "answer": "Respiratory rate 12 to 20, pulse 60 to 100 and regular, blood pressure around 120/80, saturation 94 to 98% on air and temperature 36.0 to 37.5C, with pain and conscious level recorded alongside them. Read them as a set and as a trend, because a single set inside the range can hide a patient who is moving."
             },
             {
-              "text": "Glasgow Coma Scale (GCS)"
+              "text": "Glasgow Coma Scale (GCS)",
+              "answer": "Eyes 1 to 4, verbal 1 to 5, motor 1 to 6, total 3 to 15. Record the three components as well as the total, and treat 8 or below as an airway that needs immediate review."
             },
             {
-              "text": "Pain assessment"
+              "text": "Pain assessment",
+              "answer": "Ask the patient to rate it on a 0 to 10 scale, or a faces scale where that works better. Where they cannot self-report, use a behavioural tool such as PAINAD or CPOT, and reassess after every intervention to see whether it worked."
             },
             {
-              "text": "Fall risk assessment"
+              "text": "Fall risk assessment",
+              "answer": "Assess on admission and whenever the condition or the medicines change, using the tool the hospital uses, such as the Morse scale. The assessment is only worth the interventions that follow it: bed low with brakes on, call bell in reach, non-slip footwear, assistance to the toilet, and a review of sedatives."
             },
             {
-              "text": "Ten rights of medication administration"
+              "text": "Ten rights of medication administration",
+              "answer": "Right patient, right drug, right dose, right route, right time, right documentation, right reason, right to refuse, right assessment before giving, and right evaluation afterwards. Hospitals word the second five differently, so use your unit's list."
             },
             {
-              "text": "Five moments of hand hygiene"
+              "text": "Five moments of hand hygiene",
+              "answer": "Before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Alcohol rub unless the hands are visibly soiled or the patient has C. difficile, and gloves never replace it."
             },
             {
-              "text": "Deep vein thrombosis (DVT)"
+              "text": "Deep vein thrombosis (DVT)",
+              "answer": "Assess the risk on admission: surgery, immobility, cancer, pregnancy, previous clot, oestrogen, obesity. Prophylaxis is mechanical (compression stockings, intermittent pneumatic compression) and pharmacological (low molecular weight heparin) as prescribed, plus early mobilisation and hydration. Watch for a unilateral swollen painful calf, and for breathlessness or chest pain, which mean the clot may already be in the lung."
             },
             {
-              "text": "Types of diabetes"
+              "text": "Types of diabetes",
+              "answer": "Type 1, an autoimmune loss of insulin production; type 2, insulin resistance with a progressive loss of production; gestational diabetes in pregnancy; and the secondary forms from pancreatic disease, steroids or other endocrine causes. The type decides the treatment, and a patient on insulin needs to know what to do when they cannot eat."
             },
             {
-              "text": "Ventilation: modes and alarms"
+              "text": "Ventilation: modes and alarms",
+              "answer": "Modes are described by what is set and who triggers the breath: volume or pressure control, SIMV, pressure support and CPAP. A high-pressure alarm means something is obstructing: secretions, biting, bronchospasm, a kinked tube or a pneumothorax. A low-pressure or low-volume alarm means a leak or a disconnection. Look at the patient before the screen, then suction, reposition, check the circuit, and call for help if the patient is deteriorating."
             },
             {
-              "text": "Types of stroke"
+              "text": "Types of stroke",
+              "answer": "Ischaemic, from a thrombus or an embolus, which is most of them; haemorrhagic, either into the brain tissue or into the subarachnoid space; and a transient ischaemic attack, which resolves but is a warning. The distinction is made on the scan, and it decides whether thrombolysis is safe."
             },
             {
-              "text": "Central venous pressure (CVP)"
+              "text": "Central venous pressure (CVP)",
+              "answer": "The pressure in the vena cava and right atrium, reflecting right heart filling, normally about 2 to 8 mmHg. Read it as a trend alongside the urine output, the lactate and the clinical picture, never as a measurement of how much volume the patient has."
             },
             {
-              "text": "Total parenteral nutrition (TPN)"
+              "text": "Total parenteral nutrition (TPN)",
+              "answer": "Given through a central line when the gut cannot be used. Monitor the glucose, electrolytes, renal and liver function and triglycerides on the schedule the team sets, keep the line dedicated and the dressing per policy, and never stop it abruptly, because a sudden withdrawal can cause hypoglycaemia."
             },
             {
-              "text": "Chronic obstructive pulmonary disease and pneumonia"
+              "text": "Chronic obstructive pulmonary disease and pneumonia",
+              "answer": "In COPD the oxygen target is 88 to 92%, with bronchodilators, steroids and non-invasive ventilation if the pH is falling; a drowsy patient on oxygen needs a blood gas, not less oxygen. In pneumonia the priorities are cultures then antibiotics quickly, oxygen to target, fluids, analgesia and watching for sepsis."
             },
             {
-              "text": "High-alert medication and look-alike, sound-alike medicines (LASA)"
+              "text": "High-alert medication and look-alike, sound-alike medicines (LASA)",
+              "answer": "High-alert medicines carry a raised risk of serious harm when used wrongly: insulin, heparin, concentrated potassium, opioids, chemotherapy and sedatives. They are stored separately, labelled clearly, checked independently by a second nurse and never left unattended. LASA pairs are separated on the shelf and flagged with tall-man lettering, so that two names that look alike cannot be picked up in a hurry."
             },
             {
-              "text": "Bed sores"
+              "text": "Bed sores",
+              "answer": "Prevent them with a risk assessment, repositioning on a documented schedule, a pressure-redistributing surface, skin kept clean and dry, nutrition and hydration, and inspection every shift of the heels, sacrum and skin under devices. Once there is a wound, stage it, offload the pressure, dress it as the team orders and escalate for specialist review."
             },
             {
-              "text": "Types of intravenous fluids"
+              "text": "Types of intravenous fluids",
+              "answer": "Crystalloids first: 0.9% sodium chloride, Ringer's lactate or Hartmann's, and glucose solutions. They are isotonic, hypotonic or hypertonic to plasma, which decides where the fluid goes and what it does. Colloids are used in specific situations rather than as a default, and every fluid has a rate, an indication and a review time."
             },
             {
-              "text": "AVPU scale"
+              "text": "AVPU scale",
+              "answer": "Alert, responds to Voice, responds to Pain, Unresponsive. It is the quick first pass in an emergency; the Glasgow Coma Scale follows it when there is time to be precise."
             },
             {
-              "text": "Bundles of care"
+              "text": "Bundles of care",
+              "answer": "A small set of evidence-based steps, done together, that produces a better result than any one of them alone, with the compliance measured. The VAP, CLABSI and CAUTI bundles are the three a nurse meets most often."
             },
             {
-              "text": "Types of isolation"
+              "text": "Types of isolation",
+              "answer": "Standard precautions for everyone, then contact for organisms spread by touch, droplet for influenza and meningococcal disease, and airborne for tuberculosis, measles and varicella with a negative-pressure room and an FFP mask. Protective isolation is for a neutropenic patient who needs protecting from others."
             },
             {
-              "text": "Arterial blood gases (ABG)"
+              "text": "Arterial blood gases (ABG)",
+              "answer": "Look at the pH first: below 7.35 is acid, above 7.45 is alkaline. Then the carbon dioxide, which is respiratory, and the bicarbonate or base excess, which is metabolic, and decide which of them explains the pH. Then the oxygen, the lactate, and whether the body has compensated."
             },
             {
-              "text": "Diabetic ketoacidosis (DKA)"
+              "text": "Diabetic ketoacidosis (DKA)",
+              "answer": "Fluids first with 0.9% saline, then an insulin infusion once the potassium is known to be above about 3.3, with hourly glucose and two-hourly potassium. Add dextrose when the glucose falls to about 14 mmol/L, continue the insulin until the ketones clear, and look for the precipitating cause, which is often infection or missed insulin."
             },
             {
-              "text": "ISBAR handover tool"
+              "text": "ISBAR handover tool",
+              "answer": "Identify yourself, the patient and the ward; the Situation and what is wrong now; the Background that matters; your Assessment; and a Recommendation, which is what you want the person to do. Read back what was agreed."
             },
             {
-              "text": "International Patient Safety Goals (IPSG)"
+              "text": "International Patient Safety Goals (IPSG)",
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside."
             },
             {
-              "text": "Blood transfusion and its complications"
+              "text": "Blood transfusion and its complications",
+              "answer": "Check the order, consent and baseline observations, then do the bedside identity and unit check with a second nurse and stay with the patient for the first fifteen minutes. Complications include an acute haemolytic reaction, febrile non-haemolytic reactions, allergic reactions and anaphylaxis, transfusion-related acute lung injury, circulatory overload and delayed haemolysis. Any of them starts the same way: stop the transfusion, keep the line patent with saline, assess, call the doctor, and return the unit to the blood bank."
             },
             {
-              "text": "Types of shock"
+              "text": "Types of shock",
+              "answer": "Hypovolaemic, cardiogenic, distributive (septic, anaphylactic and neurogenic) and obstructive. The treatment differs but the first steps do not: airway, oxygen, monitoring, access, and treating the cause."
             },
             {
-              "text": "Cardiopulmonary resuscitation (CPR)"
+              "text": "Cardiopulmonary resuscitation (CPR)",
+              "answer": "Check the response and the breathing, call for help, and start compressions at 100 to 120 a minute, 5 to 6 cm deep, with 30 compressions to 2 ventilations. Attach the defibrillator as soon as it arrives, shock a shockable rhythm, and give adrenaline and look for reversible causes on the algorithm your hospital uses."
             },
             {
-              "text": "Emergency codes"
+              "text": "Emergency codes",
+              "answer": "Hospitals use colour codes for a cardiac arrest, fire, a missing or abducted infant, a violent person, a bomb threat or a hazardous spill. The colours differ between hospitals and countries, so the answer that matters is knowing your own hospital's list and where the policy is kept."
             },
             {
-              "text": "Myocardial infarction, atrial fibrillation and ventricular fibrillation"
+              "text": "Myocardial infarction, atrial fibrillation and ventricular fibrillation",
+              "answer": "In infarction, an ECG within ten minutes, aspirin, and reperfusion by PCI within 90 minutes. In atrial fibrillation, rate or rhythm control and an assessment of stroke risk for anticoagulation. Ventricular fibrillation is a cardiac arrest and needs immediate defibrillation."
             },
             {
-              "text": "Pre-operative and post-operative nursing care"
+              "text": "Pre-operative and post-operative nursing care",
+              "answer": "Before: confirm the consent, the fasting, the site marking, the allergy band, the results and the checklist, and send the notes and imaging with the patient. After: airway and breathing first, then observations, pain, wound and drains, fluid balance, early mobilisation, and prophylaxis against clots and pressure injury."
             },
             {
-              "text": "Allergy testing"
+              "text": "Allergy testing",
+              "answer": "Skin prick testing for immediate allergy, intradermal testing for drugs and venoms, patch testing for delayed contact allergy, and specific IgE blood tests where skin testing is unsafe. Testing carries a risk of anaphylaxis, so it happens where resuscitation equipment and adrenaline are immediately available."
             }
           ]
         },
@@ -4816,28 +4918,36 @@
           "title": "What they said to focus on",
           "questions": [
             {
-              "text": "All the care bundles, especially the VAP, CLABSI and CAUTI bundles."
+              "text": "All the care bundles, especially the VAP, CLABSI and CAUTI bundles.",
+              "answer": "VAP: head up 30 to 45 degrees, daily sedation interruption and a breathing trial, oral care, subglottic suction, no routine circuit changes. CLABSI: hand hygiene, full sterile barrier, chlorhexidine, best site, daily review, scrub the hub. CAUTI: catheter only when indicated, aseptic insertion, closed drainage with the bag below the bladder, daily review and early removal."
             },
             {
-              "text": "Arrhythmias: how to read the rhythm and what to do about it."
+              "text": "Arrhythmias: how to read the rhythm and what to do about it.",
+              "answer": "Read the rate, whether the rhythm is regular, whether there is a P wave before every QRS, the PR interval and the width of the QRS. Then look at the patient: a pulse, a blood pressure, chest pain, consciousness. A patient with a fast rhythm and no output is an arrest; an unstable patient with a pulse needs synchronised cardioversion; a stable one needs the drug and the review the protocol names."
             },
             {
-              "text": "How to deal with the patient and how to give medicines by the right and safe route."
+              "text": "How to deal with the patient and how to give medicines by the right and safe route.",
+              "answer": "Explain what you are giving and why, check the identity and the allergy band at the bedside, and confirm the route against the prescription rather than assuming it. Different routes need different preparations: a drug made for oral use cannot be given intravenously, and an intravenous drug is given at the rate the label states, with the line flushed between incompatible medicines."
             },
             {
-              "text": "ABG questions and worked exercises."
+              "text": "ABG questions and worked exercises.",
+              "answer": "Work in the same order every time: pH, then carbon dioxide, then bicarbonate or base excess, then oxygen and lactate, then compensation. For example, a pH of 7.25 with a carbon dioxide of 8.0 kPa and a bicarbonate of 28 is a respiratory acidosis with partial metabolic compensation, and it points at a patient who is not ventilating."
             },
             {
-              "text": "The International Patient Safety Goals in detail."
+              "text": "The International Patient Safety Goals in detail.",
+              "answer": "Each goal has a practice attached: two identifiers at the bedside for identification; a read-back for verbal and telephone orders; independent double checks and clear labelling for high-alert medicines; a time-out with the site marked for surgery; hand hygiene and aseptic technique for infection; and a falls risk assessment with the interventions that follow it."
             },
             {
-              "text": "Infection control and standard precautions."
+              "text": "Infection control and standard precautions.",
+              "answer": "Hand hygiene, gloves, gown, mask and eye protection according to the risk, safe sharps handling and disposal, waste segregation, spill management and clean linen, applied to every patient whatever their diagnosis is believed to be. Transmission-based precautions are added on top when the organism is known."
             },
             {
-              "text": "Pressure sore grades, and the care and treatment protocol for each grade."
+              "text": "Pressure sore grades, and the care and treatment protocol for each grade.",
+              "answer": "Stage 1 is non-blanchable erythema on intact skin: offload and inspect. Stage 2 is partial-thickness loss: a dressing that keeps the wound moist and the pressure off. Stage 3 and 4 are full-thickness, with stage 4 exposing bone, tendon or muscle: specialist wound care, debridement as ordered and a pressure-redistributing surface. Unstageable wounds need the slough or eschar removed before they can be graded, and a deep tissue injury is watched closely because it may deteriorate."
             },
             {
-              "text": "Oral care, especially for patients on a ventilator."
+              "text": "Oral care, especially for patients on a ventilator.",
+              "answer": "Brush the teeth and clean the mouth on the schedule the policy sets, commonly every four to six hours, with the antiseptic solution the unit uses, suctioning as needed and keeping the head of the bed up. Oral care is part of the ventilator bundle because the mouth is where the organisms that cause ventilator-associated pneumonia collect."
             }
           ]
         }
