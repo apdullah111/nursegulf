@@ -20,6 +20,7 @@ const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ de
 const Books = React.lazy(() => import('./Books').then((m) => ({ default: m.Books })));
 const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
 const Documents = React.lazy(() => import('./Documents').then((m) => ({ default: m.Documents })));
+const Interview = React.lazy(() => import('./Interview').then((m) => ({ default: m.Interview })));
 import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
 import { probeSection } from './courses';
 import { Explanations, ItemView } from './ItemView';
@@ -65,7 +66,7 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
-const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim']);
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
 const dayKey = (ts: number) => {
@@ -214,7 +215,7 @@ function Backdrop({ motion, quiet = false, scene = false }: { motion?: boolean; 
 
 // ------------------------------------------------------------------ app
 
-type Route = { name: string; arg?: string; item?: string };
+type Route = { name: string; arg?: string; item?: string; /** the third segment: read|test on /interview/<id>/read/ */ mode?: string };
 
 /**
  * The bottom bar is data: five destinations plus More. Adding a section later is a change to
@@ -385,10 +386,10 @@ export function App() {
   // Title and description follow the route: one shared title for every page is a defect on its own.
   useEffect(() => { applyRouteMeta(route); }, [route.name, route.arg]);
 
-  const go = useCallback((name: string, arg?: string) => {
-    const url = pathFor(name, arg);
+  const go = useCallback((name: string, arg?: string, mode?: string) => {
+    const url = pathFor(name, arg, mode);
     if (location.pathname !== url) history.pushState({}, '', url);
-    setRoute({ name, arg });
+    setRoute({ name, arg, mode });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
@@ -817,6 +818,8 @@ export function App() {
         return <Jobs />;
       case 'documents':
         return <Documents />;
+      case 'interview':
+        return <Interview go={go} id={route.arg} mode={route.mode} />;
       case 'cv':
         return <Cv />;
       case 'scholarships':
@@ -943,6 +946,17 @@ export function App() {
                   </span>
                   <IconChevronRight size={16} stroke={2} />
                 </button>
+                <button
+                  className={'more-item' + (route.name === 'interview' ? ' on' : '')}
+                  onClick={() => { setMoreOpen(false); go('interview'); }}
+                >
+                  <span className="more-ic"><IconUsers size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>Interview bank</b>
+                    <em>What each hospital asks at interview, with the answer explained</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </button>
               </div>
               {moreGroups(hasSection).map((g) => (
                 <div className="more-group" key={g.title}>
@@ -975,7 +989,7 @@ export function App() {
 const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
 
 /** The URL a route is served at. Home is the base itself, so the site's root is the home page. */
-function pathFor(name: string, arg?: string) {
+function pathFor(name: string, arg?: string, mode?: string) {
   if (name === 'home') return BASE;
   /* /practice/ and /practice/all/ are the same screen: route.arg defaults to 'all' in the loader and
      again in the screen, so the section id 'all' and no section id render identically. Only
@@ -988,7 +1002,7 @@ function pathFor(name: string, arg?: string) {
   if (name === 'practice' && (!arg || arg === 'all')) return `${BASE}practice/`;
   // The trailing slash is the form a static host serves from a directory, and the form the
   // prerendered files and the canonical links use, so the app pushes exactly that.
-  return `${BASE}${name}${arg ? '/' + arg : ''}/`;
+  return `${BASE}${name}${arg ? '/' + arg : ''}${mode ? '/' + mode : ''}/`;
 }
 
 /* Every route the app renders. An address outside this list is not a page, and it used to fall
@@ -996,7 +1010,7 @@ function pathFor(name: string, arg?: string) {
    like the site working. */
 const ROUTE_NAMES = new Set([
   'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
-  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam',
+  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam', 'interview',
 ]);
 
 function parsePath(): Route {
@@ -1016,6 +1030,11 @@ function parsePath(): Route {
      thing people share: ?item=, ?id= and ?itemId= all mean the same thing, and /practice/item/<id>
      is the same request written as a path. Accepting the three spellings is not politeness, it is
      the difference between a link working and a link quietly opening a different question. */
+  /* /interview/<hospital>/<read|test>/: the third segment is which of the two ways in; anything
+     else falls back to reading, so a stray segment is not a page that does not exist. */
+  if (route.name === 'interview') {
+    route.mode = third === 'test' ? 'test' : third === 'read' ? 'read' : undefined;
+  }
   if (route.name === 'practice') {
     const asked = new URLSearchParams(location.search);
     const id = asked.get('item') || asked.get('itemId') || asked.get('id');

@@ -13,6 +13,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
 import { Documents } from './Documents';
+import { Interview } from './Interview';
+/* The bank is data, not code: the build reads the same file the app fetches, so the served HTML for
+   /interview/ carries every hospital and every question without a second copy existing. */
+import INTERVIEW_BANK from '../public/interview/bank.json';
 import { SiteFooter } from './SiteFooter';
 import { Books } from './Books';
 import { sectionCounts } from './bank';
@@ -114,6 +118,14 @@ function routeBody(id: string, summary?: any): string | null {
   /* Every row is in the served HTML: the build's snapshot is the initial state of the same
      component the app renders, so the static page cannot drift from the live one. */
   if (id === 'documents') return staticNav('documents') + renderToStaticMarkup(<Documents />);
+  if (id === 'interview') return staticNav('interview') + renderToStaticMarkup(<Interview initial={INTERVIEW_BANK as any} go={noop} />);
+  if (id.startsWith('interview/')) {
+    const one = (INTERVIEW_BANK as any).collections.find((c: any) => c.id === id.slice('interview/'.length));
+    if (!one) return null;
+    return staticNav('interview') + renderToStaticMarkup(
+      <Interview initial={INTERVIEW_BANK as any} id={one.id} go={noop} />,
+    );
+  }
   const page = PATHWAY_PAGES.find((p) => p.id === id);
   if (!page) return null;
   return staticNav(id) + renderToStaticMarkup(<PathwayPage page={page} go={noop} />);
@@ -203,6 +215,12 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
   { id: 'home', path: '' },
   { id: 'pathways', path: 'pathways' },
   { id: 'documents', path: 'documents' },
+  { id: 'interview', path: 'interview' },
+  /* One page per hospital: someone searching "Magdi Yacoub interview questions" should land on
+     that hospital, not on a hub they have to click through. */
+  ...(INTERVIEW_BANK as any).collections
+    .filter((c: any) => c.kind === 'hospital')
+    .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
 ];

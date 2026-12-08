@@ -121,6 +121,10 @@ const APP: Record<string, Meta> = {
     title: 'CV check: what your CV already proves · NurseGulf',
     desc: 'Your CV read against what the postings in this feed actually ask for, and against the SCFHS classification file, with every gap named and sourced.',
   },
+  interview: {
+    title: 'Hospital interview questions, with the answer explained · NurseGulf',
+    desc: 'What each hospital asks at interview, by hospital and country: the questions with the reasoning behind the right answer, the official hiring route, and where every item came from.',
+  },
   documents: {
     title: 'Official forms and documents by country · NurseGulf',
     desc: 'The forms a nurse has to print, sign and hand in, by country: licensure, exam, immigration, employment, leave. Fetched from the authority that publishes each one, served here, dated.',

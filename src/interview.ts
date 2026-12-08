@@ -1,0 +1,126 @@
+/** The interview bank's data.
+ *
+ *  One file, public/interview/bank.json, read at runtime. That is deliberate: adding a hospital, or
+ *  replacing a set with the owner's own questions when his files arrive, is an edit to that file and
+ *  nothing else - no rebuild, no code.
+ *
+ *  Two things every item carries, because this section is about a real interview at a real hospital:
+ *  `origin` says whether the item comes from a published account of that hospital's interview
+ *  ('account') or is general preparation ('generic'), and `source` says where it came from. An item
+ *  with no source is a bug, not a shortcut.
+ */
+
+export type Source = { label: string; url?: string | null };
+
+export type Item = {
+  id: string;
+  origin: 'account' | 'generic';
+  prompt: string;
+  /** four options for the test mode; absent on an item that can only be read */
+  options?: string[];
+  correct?: number;
+  /** the model answer, for an item with no options: study mode only */
+  answer?: string;
+  why?: string;
+  source?: Source;
+};
+
+export type Hiring = { source?: Source; lines?: string[] };
+
+export type Report = { text: string; source?: Source };
+
+export type Collection = {
+  id: string;
+  kind: 'general' | 'hospital';
+  name: string;
+  short?: string;
+  city?: string;
+  /** the country the hospital is in: a dimension of the data, not a separate section */
+  country?: string;
+  /** the order the section lists them in: the owner's order first, then the rest */
+  rank?: number;
+  logo?: string | null;
+  /** the page the logo was taken from, recorded next to the asset the way a question records its source */
+  logo_source?: string | null;
+  /** a real photograph of the hospital, self-hosted, with the page it came from */
+  photo?: string | null;
+  photo_source?: string | null;
+  /** a published listing the hospital appears in, shown as a link under the heading */
+  listed?: { label: string; url: string } | null;
+  /** one plain line about what this hospital is, when that is not obvious from the name */
+  note?: string | null;
+  hiring?: Hiring | null;
+  notes?: Report[];
+  items?: Item[];
+};
+
+export type Bank = { version?: number; updated?: string; note?: string; collections: Collection[] };
+
+export type BankState =
+  | { kind: 'ok'; bank: Bank }
+  | { kind: 'loading' }
+  | { kind: 'missing' }
+  | { kind: 'error'; detail: string };
+
+const BASE = (import.meta as any).env?.BASE_URL || '/';
+
+export const bankUrl = () => BASE + 'interview/bank.json';
+
+/** A logo sits under public/interview/, so the manifest's path is resolved in one place. */
+export const logoHref = (c: Collection) =>
+  c.logo ? BASE + 'interview/' + String(c.logo).replace(/^\.?\//, '') : '';
+
+export const sortedCollections = (bank: Bank): Collection[] =>
+  (bank.collections || [])
+    .filter((c) => c && c.id && c.name)
+    .slice()
+    .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.name.localeCompare(b.name));
+
+export const itemsOf = (c: Collection): Item[] =>
+  Array.isArray(c.items) ? c.items.filter((i) => i && i.id && i.prompt) : [];
+
+/** An item the test mode can ask: options to pick from, and an index that is one of them. */
+export const answerable = (i: Item) =>
+  Array.isArray(i.options) &&
+  i.options.length >= 2 &&
+  typeof i.correct === 'number' &&
+  i.correct >= 0 &&
+  i.correct < i.options.length;
+
+export const testable = (c: Collection): Item[] => itemsOf(c).filter(answerable);
+
+export const accountItems = (c: Collection): Item[] => itemsOf(c).filter((i) => i.origin === 'account');
+
+export const genericItems = (c: Collection): Item[] => itemsOf(c).filter((i) => i.origin !== 'account');
+
+export const answerOf = (i: Item): string => (answerable(i) ? i.options![i.correct!] : i.answer || '');
+
+export async function loadBank(): Promise<BankState> {
+  try {
+    const res = await fetch(bankUrl(), { cache: 'no-store' });
+    if (res.status === 404) return { kind: 'missing' };
+    if (!res.ok) return { kind: 'error', detail: `The bank answered ${res.status}.` };
+    const json = (await res.json()) as Bank;
+    if (!json || !Array.isArray(json.collections)) {
+      return { kind: 'error', detail: 'The bank file carries no collections.' };
+    }
+    return { kind: 'ok', bank: json };
+  } catch {
+    return { kind: 'error', detail: 'The bank did not load.' };
+  }
+}
+
+/** One ratio everywhere: the tile, the in-page header and the full-screen view all crop 4:5,
+    so the same photograph reads identically wherever it appears. Widths are pre-generated. */
+export const PHOTO_WIDTHS = [320, 640];
+
+export const photoHref = (c: Collection, width = 0): string =>
+  c.photo
+    ? BASE + 'interview/' + String(c.photo).replace(/^\.?\//, '').replace(/\.webp$/, width ? `-${width}.webp` : '.webp')
+    : '';
+
+export const photoSrcSet = (c: Collection): string =>
+  c.photo ? PHOTO_WIDTHS.map((w) => `${photoHref(c, w)} ${w}w`).join(', ') : '';
+
+export const hostOf = (url?: string | null): string =>
+  url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
