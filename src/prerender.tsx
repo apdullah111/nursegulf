@@ -168,7 +168,13 @@ export function sectionFacts(summary?: any): SectionFact[] {
 }
 
 export const APP_PATHS: string[] = [
-  'practice', 'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim',
+  'practice',
+  /* /practice/all/ is the address the app used to push for "all sections" and the one a bookmark
+     may still hold. It is the same screen as /practice/ and canonicalises to it, but it has to answer
+     with a page of its own: a path that exists only as a client-side route gets the host's 404 on a
+     direct GET, which is what a shared link and a crawler see. */
+  'practice/all',
+  'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim',
   ...SECTIONS.map((s) => `practice/${s.id}`),
   ...SECTIONS.map((s) => `learn/${s.id}`),
 ];

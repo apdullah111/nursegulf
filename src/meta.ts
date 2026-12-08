@@ -136,6 +136,14 @@ export function appPathMeta(path: string): Meta | null {
   const [head, arg] = clean.split('/');
   if (head === 'practice' || head === 'learn') {
     if (!arg) return APP[head] || null;
+    /* 'all' is not a section, it is the default section id: /practice/ and /practice/all/ are the
+       same screen, which is why the app stopped pushing the second one. The path still has to answer,
+       because links and bookmarks made while it did are out there, so it serves the practice shell
+       with the practice metadata and canonicalises to /practice/. */
+    if (head === 'practice' && arg === 'all') {
+      const base = APP.practice;
+      return base ? { ...base, canonical: 'practice' } : null;
+    }
     const name = sectionName(arg);
     if (!name) return null;
     return head === 'practice'

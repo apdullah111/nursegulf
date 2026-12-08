@@ -49,6 +49,7 @@ export const APP_ROUTES_WITH_BLOCKS = [
  *   - it must not be indexed at all (the state pages) or is not a page (static files)
  */
 export const EXCLUDED_FROM_SITEMAP = {
+  'practice/all': 'Alias of /practice/: all is the default section id, so it is the same screen and canonicalises to /practice/. Served so a direct GET answers with the app instead of the host 404.',
   study: 'Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry.',
   diplomas: 'The diplomas feed has never been published, so the page has no fact to state beyond "there are none yet".',
   mistakes: 'Noindex state page: the items this visitor missed.',
