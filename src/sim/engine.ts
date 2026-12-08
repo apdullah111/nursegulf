@@ -762,3 +762,21 @@ export class Sim {
 }
 
 export { clamp };
+
+/**
+ * How far the chest has moved, 0 at the start of a breath and 1 at its top.
+ *
+ * Amplitude comes from the rate as well as the phase. The phase alone freezes wherever it
+ * was when the rate fell to zero, which left the chest stretched mid-inspiration for a whole
+ * arrest: a patient holding a breath through a rhythm with no output, which is the opposite
+ * of what the room should teach. With the rate in the amplitude, no rate is no movement, and
+ * the chest comes back to its own baseline.
+ *
+ * Model behaviour, not a measurement: full excursion from 12 breaths a minute up, scaled
+ * linearly below it, because a shallow breath should look shallow.
+ */
+export function chestMotion(t: number, rr: number): number {
+  if (!(rr > 0)) return 0;
+  const amp = Math.min(1, rr / 12);
+  return (0.5 - 0.5 * Math.cos((t * rr / 60) * Math.PI * 2)) * amp;
+}

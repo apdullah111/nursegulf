@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './sim.css';
-import { Sim as Engine } from './engine';
+import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
@@ -140,7 +140,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         }
         const st = stageRef.current;
         if (st) {
-          const breath = 0.5 + 0.5 * Math.sin((s.t * s.v.rr / 60) * Math.PI * 2);
+          const breath = chestMotion(s.t, s.v.rr);
           st.style.setProperty('--breath', breath.toFixed(3));
           st.style.setProperty('--perf', String(Math.min(1.2, s.v.perfusion)));
           st.style.setProperty('--glow', (0.75 + 0.25 * Math.sin(s.t * 2.1)).toFixed(3));

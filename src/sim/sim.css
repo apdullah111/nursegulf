@@ -55,8 +55,8 @@
 .sim-svg{position:absolute; inset:0; width:100%; height:100%; display:block}
 
 /* breathing: one composited transform on the patient, nothing re-rendered */
-.sim-patient{transform-box:fill-box; transform-origin:50% 92%; transform:scaleY(calc(1 + (var(--breath, .5) * .009)))}
-.sim-chest{opacity:calc(.18 + var(--breath, .5) * .22)}
+.sim-patient{transform-box:fill-box; transform-origin:50% 92%; transform:scaleY(calc(1 + (var(--breath, 0) * .009)))}
+.sim-chest{opacity:calc(.18 + var(--breath, 0) * .22)}
 .sim-monwash{opacity:calc(.55 + var(--glow, .8) * .45)}
 .sim-bag{transform-box:fill-box; transform-origin:50% 0%; transition:opacity var(--dur-3) var(--ease-out)}
 .sim-bag.on{animation:sim-swing 1.8s var(--ease-spring)}
@@ -345,7 +345,7 @@
 .sim-bay-breath{
   clip-path:inset(30% 26% 42% 22%);
   transform-origin:46% 58%;
-  transform:scaleY(calc(1 + (var(--breath, .5) * .012)));
+  transform:scaleY(calc(1 + (var(--breath, 0) * .012)));
   will-change:transform;
 }
 /* Perfusion, seen on the patient: the skin greys out when the pressure is too low to
