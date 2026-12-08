@@ -8,6 +8,8 @@ type Props = {
   mode: 'exam' | 'app';
   reveal?: boolean;
   disabled?: boolean;
+  /* Signed out: the controls are shown but not live, so nothing reads as a dead tap. */
+  locked?: boolean;
   /** true when the case stem on screen already contains this item's context */
   hideContext?: boolean;
   /** number the choices A, B, C ... instead of 1, 2, 3 ... */
@@ -142,7 +144,7 @@ function BowtieDiagram({ children, version }: { children: React.ReactNode; versi
   );
 }
 
-export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit }: Props) {
+export function ItemView({ item, answer, onChange, mode, reveal, disabled, locked, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit }: Props) {
   const isCase = !!item.caseId;
   const type = item.itemType;
   /* The Gulf practice bank carries formats the SNLE paper never shows: select-all, matrix, cloze,
@@ -178,7 +180,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
       }
     };
     return (
-      <div className={'iv iv-' + mode}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
         {!isCase && !hideContext && ask.context && <p className="iv-stem">{ask.context}</p>}
         {!isCase && (
           <p className="iv-instr">
@@ -235,7 +237,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
       onChange(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
     };
     return (
-      <div className={'iv iv-' + mode}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
         {!isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span>{instruction}</p>}
         {hideContext && found > 0 && (
           <ul className="iv-opts">
@@ -317,7 +319,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
     const before = blank ? item.stem.slice(0, blank.index) : item.stem;
     const after = blank ? item.stem.slice(blank.index + blank[0].length) : '';
     return (
-      <div className={'iv iv-' + mode}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
         {!isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{instruction}</span></p>}
         {isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{boldKey(item.stem)}</span></p>}
         {!isCase && (
@@ -370,7 +372,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
       onChange(next);
     };
     return (
-      <div className={'iv iv-' + mode}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
         {!isCase && !hideContext && ask.context && <p className="iv-stem">{ask.context}</p>}
         <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{isCase ? item.stem : boldKey(ask.ask)}</span></p>
         <div className="iv-matrix-wrap">
@@ -426,7 +428,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
         onChange(picks.includes(i) ? picks.filter((x) => x !== i) : [...picks, i]);
       };
       return (
-        <div className={'iv iv-' + mode}>{offTag}
+        <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
           {!isCase && <p className="iv-stem">{item.stem}</p>}
           <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span>Select the {need} that apply.</p>
           <ul className="iv-opts">
@@ -499,7 +501,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
         );
       });
     return (
-      <div className={'iv iv-' + mode}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
         {!isCase && ask.context && <p className="iv-stem">{ask.context}</p>}
         <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{isCase ? item.stem : boldKey(ask.ask)}</span></p>
         <BowtieDiagram version={picks.join(',') + cols.map((c) => c.name).join('|')}>
@@ -534,7 +536,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
 
   // ---------------------------------------------------------------- fallback
   return (
-    <div className={'iv iv-' + mode}>{offTag}
+    <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
       <p className="iv-stem">{item.stem}</p>
       <ul className="iv-opts">
         {item.options.map((opt, i) => (

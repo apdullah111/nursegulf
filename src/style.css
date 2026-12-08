@@ -992,3 +992,12 @@ body.exam-live .ng-auth-user{display:none !important}
 /* ---------- credits: sources grouped by the domain they came from ---------- */
 .credit-src { margin: 0; }
 .credit-host { font: 600 var(--fs-meta)/1.2 var(--ff-body); color: var(--ink-3); margin: var(--sp-5) 0 var(--sp-2); letter-spacing: .02em; }
+
+/* Signed out the item is readable but not answerable: no pointer affordance on any control, the
+   highlight segments lose their underline and the "N of M selected" counter goes, so nothing on the
+   item invites a tap that cannot land. Three classes beat the two-class shell rules wherever they
+   sit in the cascade, and this sheet is loaded on the app route as well as inside both exam shells. */
+.iv.iv-locked button, .iv.iv-locked input, .iv.iv-locked label, .iv.iv-locked select, .iv.iv-locked [role="button"] { pointer-events: none; }
+.iv.iv-locked .iv-hl-seg { border-bottom: 0; cursor: default; }
+.iv.iv-locked .iv-hl-count { display: none; }
+.iv.iv-locked .iv-opt { cursor: default; }

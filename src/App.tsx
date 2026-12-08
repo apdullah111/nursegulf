@@ -314,7 +314,9 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
     card said nothing about it, so the first tap read as a broken control. This says what will
     happen before the tap, and why, and offers the way in. It renders nothing once a session exists
     and it changes nothing about the gate itself. */
-function AnswerGate() {
+/* One reader of the account state, used by the note above the item and by the item itself: the note
+   says why answering needs an account, and the item stops looking tappable while it does. */
+function useSignedOut() {
   const [signedOut, setSignedOut] = useState(false);
   useEffect(() => {
     const read = () => {
@@ -334,6 +336,31 @@ function AnswerGate() {
     window.addEventListener('ng:progress', read);
     return () => { clearInterval(id); window.removeEventListener('ng:progress', read); };
   }, []);
+  return signedOut;
+}
+
+/* Some stems end by telling the reader to click. Signed out nothing is clickable, and a page that
+   says "click to highlight" above a control that cannot answer is the thing that reads as broken,
+   so the instruction is dropped at render time. The stem itself is bank data and is not touched. */
+const CLICK_INSTRUCTION = /(?:^|[.!?]\s+)((?:Click|Tap|Select the|Highlight the)[^.!?]*)[.!?]?\s*$/i;
+function stripInstruction(stem: string) {
+  return typeof stem === 'string' ? stem.replace(CLICK_INSTRUCTION, '').trimEnd() : stem;
+}
+
+/** The item with the account state attached: signed out, its controls are not live. */
+function LockedItem(props: any) {
+  const locked = useSignedOut();
+  const item = locked ? { ...props.item, stem: stripInstruction(props.item.stem) } : props.item;
+  return <ItemView {...props} item={item} locked={locked} />;
+}
+
+/** The one primary action, worded for the state the reader is in: signed out it says what it does. */
+function LockedLabel({ children, lockedText }: any) {
+  return useSignedOut() ? <>{lockedText}</> : <>{children}</>;
+}
+
+function AnswerGate() {
+  const signedOut = useSignedOut();
   if (!signedOut) return null;
   const open = () => {
     const a = (window as any).NurseGulfAuth;
@@ -343,7 +370,7 @@ function AnswerGate() {
   };
   return (
     <div className="ans-gate" role="note">
-      <p><b>Answering needs an account.</b> Your answers and progress stay with your account, on any device.</p>
+      <p><b>Answering needs an account.</b> Sign in to answer; your progress is kept on this device.</p>
       <button type="button" className="btn s" onClick={open}>Create an account</button>
     </div>
   );
@@ -1611,7 +1638,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
       </div>
       <div className="card pad qcard">
         <AnswerGate />
-        <ItemView item={q} answer={pick} onChange={setPick} mode="app" disabled={checked} reveal={checked} />
+        <LockedItem item={q} answer={pick} onChange={setPick} mode="app" disabled={checked} reveal={checked} />
         {q.itemType === 'sata' && (
           <div className="sata-rule" role="group" aria-label="Scoring rule for multiple-response items">
             <span>Scoring</span>
@@ -1624,7 +1651,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
-            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={check}>{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</button>
+            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
         </div>
       </div>
