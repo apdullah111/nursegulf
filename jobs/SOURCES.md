@@ -157,3 +157,8 @@ A site sweep at 03:55 found 27 Lifepoint postings returning HTTP 410 Gone. Rule 
 - A 410 is trusted on every host, including the WAF-fronted ones. A 404 is trusted only on domains that answer honestly (careers.umich.edu, jobs.nhs.uk, inpa.gov.it, jobbank.gc.ca, mycareersfuture.gov.sg); jobs.lifepointhealth.net and jobs.chs.net never drop on 404 or 403, because they return those for live postings.
 - Timeouts, 429, 503 and blocked responses never drop a row. Unverifiable is not dead.
 - The 27 sweep URLs were seeded into gone.json with their observation date. From this machine they answer 403 (the WAF blocks this network), which is exactly why the sweep's 410 observation is the record rather than a live probe.
+
+## Johns Hopkins Aramco Healthcare (SA) wired 2026-12-08 night
+careers.jhah.com is a TalentBrew careers site and answers a plain HTTP fetch, no browser and no key:
+  https://careers.jhah.com/search/?q=nurse   (also nursing, icu, midwife)
+Posting pages are /job/<City>-<Title>/<id>/ and carry class="jobdescription", a Posted meta timestamp and the location in the results row. 3 nursing postings tonight (Dhahran, Al-Hasa), all with descriptions and posted dates. The same TalentBrew pattern is worth checking on other Gulf groups: the /search/?q= results page and /job/ detail pages are server-rendered.

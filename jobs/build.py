@@ -388,6 +388,43 @@ def fakeeh(limit=500):
     return out
 
 
+# ---------------- Johns Hopkins Aramco Healthcare (SA) - TalentBrew careers ----------------
+def jhah(limit=500):
+    base='https://careers.jhah.com'
+    links={}
+    for q in ('nurse','nursing','icu','midwife'):
+        try: h=get(base+f'/search/?q={q}')
+        except Exception as e:
+            print('jhah search fail',q,e,file=sys.stderr); continue
+        for m in re.finditer(r'href="(/job/[^"]+)"[^>]*>\s*([^<]{3,140})</a>',h):
+            href,title=m.group(1),strip(m.group(2))
+            tail=h[m.end():m.end()+800]
+            lm=re.search(r'([A-Za-z][A-Za-z \-]{2,30}),\s*SA',tail)
+            links[href]=(title,lm.group(1).strip() if lm else '')
+    out=[]
+    for href,(title,loc) in list(links.items())[:limit]:
+        url=base+href
+        try: p=get(url)
+        except Exception: continue
+        if not NURSE.search(title): continue
+        m=re.search(r'class="jobdescription"[^>]*>(.*?)(?:id="similar-jobs"|</main>)',p,re.S)
+        desc=strip(m.group(1))[:4000] if m else None
+        posted=None
+        pm=re.search(r'Posted"\s+content="[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})[^"]*?(\d{4})"',p)
+        if pm:
+            try: posted=datetime.datetime.strptime(f'{pm.group(1)} {pm.group(2)} {pm.group(3)}','%b %d %Y').date().isoformat()
+            except Exception: posted=None
+        lm=re.search(r'class="job-location"[^>]*>(.{0,120}?)</span>',p,re.S)
+        city=loc
+        if not city:
+            cm=re.search(r'class="jobGeoLocation"[^>]*>(.{0,80}?)</span>',p,re.S)
+            city=strip(cm.group(1)).split(',')[0].strip() if cm else ''
+        out.append(dict(title=title,employer='Johns Hopkins Aramco Healthcare',city=city,url=url,
+            posted=posted,deadline=None,source='JHAH',sector='hospital',country='SA',
+            description=desc,salary=None,min_years=None))
+    return out
+
+
 def egypt(limit=5000):
     import os
     f='/downloads/nursegulf/egypt.json'
@@ -684,7 +721,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -743,7 +780,7 @@ def main():
 
     only=sys.argv[1:] 
     rows=[]
-    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,fakeeh,egypt,italy,hse,nhs]
+    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
     # Oracle Recruiting Cloud tenants (nmc, aster, sidra, inova, parkview, providence, uchealth, fmol,
     # christ, mosaic, adena, hoag, cottage, goodsam, sask, ucm, texaschildrens, uwhealth, northbay,
     # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
