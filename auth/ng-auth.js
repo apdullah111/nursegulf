@@ -1165,13 +1165,19 @@
 
   /* ------------------------------------------------------------ interaction gate */
 
-  /* The gate is not a wall before the product any more. A visitor who has not
-     signed in can browse the whole site and answer the first ten items; the
-     account is asked for where the account is what makes the thing work - the
-     mock exam, which cannot persist without one, and practice once the ten free
-     items are used. The prompt says what an account buys at the moment the
-     person has just felt the product work. */
-  var GATE_ON = true;
+  /* Nothing on the site asks for an account. Every door - practice, the mock
+     exam, the simulator, the CV check, the forms mirror - opens for a visitor who
+     has not signed in, and no click is intercepted to put a sign-up in front of
+     anyone. That is the owner's decision, taken plainly: open everything without
+     creating an account.
+
+     The account did not go away, it became optional. Sign-in stays in the header
+     for anyone who wants progress saved across devices, the redeem and doctor
+     codes still work, and the device-to-account merge still runs for people who
+     sign in. The machinery below is kept intact and working: set GATE_ON back to
+     true and the gate returns exactly as it was, which is one line rather than a
+     rebuild. */
+  var GATE_ON = false;
   var FREE_ITEMS = 10;
   /* The anonymous allowance is off. A visitor who could practise without limit
      yesterday must not be stopped after ten questions today: the account buys saved
