@@ -402,7 +402,7 @@ if (arg === '--self-test') {
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
   }
-  console.log(`interview source lines: hospital pages print none, and every other collection's page carries one line per item, hiring source and sourced report`);
+  console.log(`interview source lines: no interview page prints one, which is what every row above shows; the bank still declares what each item, hiring block and report cites, for the credits ledger`);
 } else {
   console.error('usage: check-interview-sources.mjs --shape | --count | --licence | --self-test');
   process.exit(2);

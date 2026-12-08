@@ -69,10 +69,30 @@ if (!entries.length) fail([`${fragmentPath} holds no collections`]);
 const collections = bank.collections || [];
 const byId = new Map(collections.map((c) => [c.id, c]));
 
-const missing = entries.map((e) => e.id).filter((id) => !byId.has(id));
+/* A collection the bank does not have yet travels with a "create" block naming the fields it
+   should be born with, so a fragment can add a set of its own without a second writer touching
+   bank.json. Everything the renderer reads is set here; items and reported stay on the entry. */
+const creatable = new Map();
+for (const e of entries) {
+  if (e.create === undefined) continue;
+  if (!e.create || typeof e.create !== 'object' || Array.isArray(e.create)) {
+    fail([`${e.id}: create is not an object`]);
+  }
+  if (e.create.id !== undefined && e.create.id !== e.id) {
+    fail([`${e.id}: create.id is ${JSON.stringify(e.create.id)} and does not match the collection id`]);
+  }
+  if (typeof e.create.name !== 'string' || !e.create.name.trim()) fail([`${e.id}: create.name missing`]);
+  if (typeof e.create.kind !== 'string' || !e.create.kind.trim()) fail([`${e.id}: create.kind missing`]);
+  for (const field of ['items', 'reported', 'reported_title', 'finding_set']) {
+    if (e.create[field] !== undefined) fail([`${e.id}: create carries ${field}; put it on the entry instead`]);
+  }
+  creatable.set(e.id, e.create);
+}
+
+const missing = entries.map((e) => e.id).filter((id) => !byId.has(id) && !creatable.has(id));
 if (missing.length) {
   fail([
-    `these collection ids are in the fragment and not in ${bankPath}:`,
+    `these collection ids are in the fragment, are not in ${bankPath} and carry no create block:`,
     ...missing.map((id) => `  - ${id}`),
     `the bank has ${collections.length} collections: ${collections.map((c) => c.id).join(', ')}`,
   ]);
@@ -152,7 +172,13 @@ if (problems.length) fail(problems);
 /* Apply. Items are replaced, not appended, so the same fragment twice is the same file. */
 const report = [];
 for (const entry of entries) {
-  const c = byId.get(entry.id);
+  let c = byId.get(entry.id);
+  if (!c) {
+    c = { ...creatable.get(entry.id), id: entry.id, items: [], reported: [] };
+    collections.push(c);
+    byId.set(c.id, c);
+    report.push(`${entry.id}: collection created`);
+  }
   const before = (c.items || []).length;
   let updated = 0;
   if (Array.isArray(entry.items)) c.items = entry.items.map((it) => ({ ...it }));
@@ -166,7 +192,9 @@ for (const entry of entries) {
   let reportedChanged = false;
   if (Array.isArray(entry.reported)) {
     const before = JSON.stringify(c.reported || null);
-    c.reported = entry.reported.map((g) => ({ ...(g.title ? { title: g.title } : {}), questions: g.questions.map((q) => ({ text: q.text })) }));
+    /* Every field on a reported question is kept, not rebuilt as text alone: the licensing set
+       carries its answer and its provenance there, and the renderer reads only text and answer. */
+    c.reported = entry.reported.map((g) => ({ ...(g.title ? { title: g.title } : {}), questions: g.questions.map((q) => ({ ...q })) }));
     if (typeof entry.reported_title === 'string' && entry.reported_title.trim()) c.reported_title = entry.reported_title.trim();
     reportedChanged = before !== JSON.stringify(c.reported);
   }
