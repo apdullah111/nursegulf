@@ -151,6 +151,11 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
           {entry.deadline.kind === 'date' && entry.deadline.note && (
             <p className="sch-dead-note">The page adds: {entry.deadline.note}</p>
           )}
+          {entry.stale && (
+            <p className="sch-dead-note">
+              Not re-read since {fmtDate(entry.lastChecked)}, so the deadline is unconfirmed.
+            </p>
+          )}
         </div>
         <Fact label="Language of instruction" value={entry.language} />
       </div>
@@ -167,7 +172,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
         {entry.lastChecked && (
           <span className="sch-checked">
             {entry.stale
-              ? `Page not re-read since ${fmtDate(entry.lastChecked)}${entry.checkNote ? ': ' + entry.checkNote : ''}`
+              ? `Page last read ${fmtDate(entry.lastChecked)}${entry.staleDays !== null ? `, ${entry.staleDays} days ago` : ''}${entry.checkNote ? ': ' + entry.checkNote : ''}`
               : `Page checked ${fmtDate(entry.lastChecked)}`}
           </span>
         )}
@@ -242,6 +247,8 @@ export function Scholarships() {
 
   const open = openId ? entries.find((e) => e.id === openId) || null : null;
   const stamp = state.kind === 'ok' ? fmtStamp(state.feed.generatedAt) || 'an undated file' : '';
+  // a feed written by a run that was not the scheduled sweep says so, rather than reading as fresh
+  const sweepByAgent = state.kind === 'ok' && !!state.feed.sweepBy && !/scheduled workflow/.test(state.feed.sweepBy);
   const filtered = level !== 'all' || funding !== 'all' || Boolean(needle);
 
   if (state.kind === 'loading') {
@@ -303,14 +310,14 @@ export function Scholarships() {
       </div>
 
       <div className="jobs-meta">
-        <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the file'}</span>
-        <span className="sweep-line">
+        <span className="tag teal">{stamp ? `Updated ${stamp}${sweepByAgent ? ' · not the daily sweep' : ''}` : 'No timestamp in the file'}</span>
+        <span>
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
-          {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 30 days</>}
+          {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 7 days</>}
         </span>
-        <span className="sweep-line">
+        <span>
           {matchedStage.openToStudents} open to students · {matchedStage.needsDegree} need a completed degree ·{' '}
           {matchedStage.noStatedMinimum} the page does not state a minimum
           {matchedStage.stageUnchecked > 0 && <> · {matchedStage.stageUnchecked} not checked</>}

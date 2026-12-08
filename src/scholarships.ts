@@ -19,7 +19,7 @@ export type Level = 'masters' | 'phd';
 export type EntryType = 'scholarship_scheme' | 'masters_programme' | 'phd_programme' | '';
 
 /** how old a page read is before the entry goes back on the check list */
-export const STALE_DAYS = 30;
+export const STALE_DAYS = 7;
 
 /** days since a page was read, or null when the entry carries no date */
 export const ageDays = (iso: string): number | null => {
@@ -70,6 +70,8 @@ export type Entry = {
   stageState: string;
   /** the page has not been re-read in STALE_DAYS, so the card says when and why */
   stale: boolean;
+  /** how many days ago the page was read, in words on the card when it is stale */
+  staleDays: number | null;
 };
 
 export type Deadline =
@@ -77,7 +79,7 @@ export type Deadline =
   | { kind: 'none' }
   | { kind: 'text'; text: string };
 
-export type Feed = { generatedAt: string | null; entries: Entry[] };
+export type Feed = { generatedAt: string | null; sweepBy: string; entries: Entry[] };
 
 export type ScholarshipsState =
   | { kind: 'loading' }
@@ -216,6 +218,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       sourceChecked: str(e?.source_checked),
       checkStatus: str(e?.check_status),
       checkNote: str(e?.check_note),
+      staleDays: ageDays(str(e?.last_checked)),
       stale: (ageDays(str(e?.last_checked)) ?? 0) > STALE_DAYS,
       stage: str(e?.stage),
       stageQuote: str(e?.stage_quote),
@@ -223,7 +226,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       stageState: str(e?.stage_state),
     });
   }
-  return { feed: { generatedAt: str(raw?.generated_at) || null, entries }, skipped };
+  return { feed: { generatedAt: str(raw?.generated_at) || null, sweepBy: str(raw?.sweep?.by), entries }, skipped };
 }
 
 export async function loadScholarships(): Promise<ScholarshipsState> {
