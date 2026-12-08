@@ -64,3 +64,16 @@ export const odMm = (gauge: number) => {
 
 /** how much bigger this gauge is than the reference one, by outside diameter */
 export const odRatio = (gauge: number, ref = 20) => odMm(gauge) / odMm(ref);
+
+/* Which gauge the cupboard has put in. Kept here, beside the table it comes from, because the
+   fluid object asks this question and the engine is not allowed to know about gauges. */
+let chosenGauge = 20;
+export const cannulaGauge = () => chosenGauge;
+export const setCannulaGauge = (g: number) => { gaugeOf(g); chosenGauge = g; };
+
+/* Flow through a cannula falls with the fourth power of its internal radius
+   (Hagen-Poiseuille: Q = pi*dP*r^4 / 8*eta*L, and the cannula is the narrowest part of the
+   line, so the rest of the set can be treated as wide). The standard's table gives OUTSIDE
+   diameter, not bore, so this uses OD as the proxy: the ratio between two gauges of the same
+   make is close to the ratio of their bores, but it is a proxy and is stated as one. */
+export const flowFactor = (gauge: number, ref = 20) => Math.pow(odMm(gauge) / odMm(ref), 4);

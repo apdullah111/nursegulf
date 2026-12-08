@@ -4,7 +4,7 @@ import './sim.css';
 import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
-import { gaugeOf } from './gauges';
+import { gaugeOf, setCannulaGauge } from './gauges';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
@@ -127,6 +127,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [sel, setSel] = useState<string | null>(null);
   const [guide, setGuide] = useState(false);
   const [gcSheet, setGcSheet] = useState(false);
+  const [gauge, setGauge] = useState(20);
   const [prebrief, setPrebrief] = useState(true);
   const [debrief, setDebrief] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
@@ -932,6 +933,16 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                         drawer's viewport is 162, so inline it pushed the destination off the
                         screen at the moment it was needed. It sits in the same row as the
                         destination so that the scroll which reveals one reveals the other. */}
+                    {/* the gauge is chosen before the site, and the choice is not cosmetic:
+                        the bag runs at the rate this cannula allows */}
+                    {it.id === 'cannula' && ([20, 22] as number[]).map((g) => (
+                      <button
+                        key={g}
+                        className={'sim-dest sim-gauge' + (gauge === g ? ' on' : '')}
+                        aria-pressed={gauge === g}
+                        onClick={() => { setCannulaGauge(g); setGauge(g); }}
+                      >{g} G</button>
+                    ))}
                     {it.id === 'cannula' && (
                       <button className="sim-dest sim-gc-open" onClick={() => setGcSheet(true)}>Gauge colour code</button>
                     )}

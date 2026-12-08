@@ -28,12 +28,14 @@ type Props = {
   onBagClick?: () => void;
 };
 
-import { gaugeOf, odRatio } from './gauges';
+import { gaugeOf, odRatio, cannulaGauge } from './gauges';
 
-/** the gauge the cupboard holds; a second gauge must come with a modelled flow difference */
-const CANNULA_GAUGE = 20;
+
 
 export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowing, cannulaIn, bagFill, onBagClick }: Props) {
+  /* read at render, not at import: the learner can change the gauge mid-run, and the hub has to
+     change with it */
+  const CANNULA_GAUGE = cannulaGauge();
   return (
     <div className="sim-bay">
       <img className="sim-bay-photo" src={bayPhoto} alt="" draggable={false} />
@@ -90,7 +92,7 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
           ref={bagRef}
           className={'sim-bag' + (bagAttached ? ' on' : '')}
           role={bagAttached ? 'button' : undefined}
-          aria-label={bagAttached ? 'Fluid bag, running at 15000 mL/h, take it down' : undefined}
+          aria-label={bagAttached ? 'Fluid bag running through the cannula, take it down' : undefined}
           tabIndex={bagAttached ? 0 : undefined}
           onClick={bagAttached ? onBagClick : undefined}
           onKeyDown={bagAttached ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onBagClick?.(); } } : undefined}

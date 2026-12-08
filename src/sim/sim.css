@@ -805,3 +805,5 @@
 .sim-gcwrap{max-width:340px}
 .sim-gcwrap .sim-link{margin-top:12px; min-height:44px}
 .sim-dest.sim-gc-open{border-style:solid; border-color:var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink)}
+.sim-dest.sim-gauge{min-width:56px; justify-content:center; font-variant-numeric:tabular-nums}
+.sim-dest.sim-gauge.on{border-style:solid; border-color:var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink)}
