@@ -25,10 +25,15 @@ import type { Sim } from './engine';
 export const RESUS_ML_PER_KG = 30;
 
 /** tone lost per second while nothing has been given: this is the dial that sets how long a
-    learner may do nothing before the patient is in trouble. 0.03 puts the arrest at about
-    three minutes of untreated time in the septic case, from a patient who is already
-    tachycardic at 137 and already under target pressure. */
-const TONE_LOSS_PER_SEC = 0.03;
+    learner may do nothing before the patient is in trouble, and it is the one number in the
+    case that had to be argued rather than chosen. 0.03 put the arrest at three minutes of
+    untreated time, which teaches a tempo that is not true: an untreated patient at MAP 54
+    with lactate 3.8 goes over tens of minutes to hours. 0.01 puts the first pressure alarm at
+    about three minutes and the arrest at about nine, measured, so the ordering a student
+    learns (neglect kills, fluid buys time in proportion to how much, a pressor alone does not
+    save) is carried by a clock that is compressed rather than wrong. The brief says so in
+    words a student reads. */
+const TONE_LOSS_PER_SEC = 0.01;
 /** tone recovered per second once resuscitation is adequate, slower than the loss */
 const TONE_RECOVERY_PER_SEC = 0.02;
 /** lactate rises while the patient is under-resuscitated and falls once he is not */
