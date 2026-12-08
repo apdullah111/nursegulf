@@ -21,6 +21,8 @@ export type Scenario = {
   age: number;
   sex: 'M' | 'F';
   weightKg: number;
+  /** for predicted body weight, which is how ventilator volumes are dosed */
+  heightCm: number;
   history: string;
   presentation: string;
   openingLine: string;
@@ -34,7 +36,8 @@ export type Scenario = {
 };
 
 const base: Physio = {
-  vol: 1, svr: 9, contractility: 1, hrSet: 75, shunt: 0.05,
+  vol: 1, svr: 9, contractility: 1, hrSet: 75, shunt: 0.05, secretions: 0.1,
+  rhythm: 'sinus', arrest: 0,
   fio2: 0.21, vco2: 200, temp: 37, lactate: 1.0, leak: 0, bleeding: 0,
 };
 
@@ -45,6 +48,7 @@ export const SEPTIC: Scenario = {
   age: 64,
   sex: 'M',
   weightKg: 78,
+  heightCm: 175,
   history: 'Day 2 of community-acquired pneumonia. Type 2 diabetes. No cardiac history.',
   presentation:
     'Hot, clammy, confused. Breathing fast and shallow, speaking in short phrases. Blood pressure has fallen over the last hour.',
@@ -87,7 +91,8 @@ export const SEPTIC: Scenario = {
     { step: 'Give crystalloid — at least 30 mL/kg in the first 3 hours', why: 'The septic circulation is vasodilated and under-filled. Volume first, then tone.', source: 'Surviving Sepsis Campaign 2021, PMC8486643' },
     { step: 'Start noradrenaline and titrate to MAP ≥ 65', why: 'Noradrenaline is first-line in septic shock. Titrate to the target rather than to a fixed rate.', source: 'Surviving Sepsis Campaign 2021; norepinephrine label' },
     { step: 'Reassess: pressure, oxygen, lactate, urine', why: 'The point is perfusion. If the pressure is up but the lactate is still climbing, the fix was cosmetic.' },
-    { step: 'Anything else on the shelf works if the mechanism fits', why: 'Adrenaline raises the pressure by a different route and also opens the airways; at a low rate it can drop the diastolic pressure instead. The model grades the mechanism, not the name.' },
+    { step: 'Expect the CO₂ to rise, and treat it with the rate before the volume', why: 'Low-tidal-volume ventilation of a patient who was hyperventilating brings the PaCO₂ up while the oxygen improves. That is permissive hypercapnia, and the protocol sets the order: below a pH of 7.30 the rate goes up first, and only below 7.15 does volume start coming back. The volume is the part that damages the lung.', source: 'ARDSNet ventilation protocol: pH goal 7.30-7.45, acidosis ladder' },
+    { step: 'Adrenaline buys heart rate before it buys pressure', why: 'At low rates it raises the heart rate and the pressure can fall; higher rates raise both. That is why noradrenaline is first-line in septic shock, and why a pressure that sits still on adrenaline is the drug doing what its label says, not the simulator failing. The model grades the mechanism, not the name.', source: 'Adrenaline label; Surviving Sepsis Campaign 2021' },
   ],
 };
 
@@ -98,6 +103,7 @@ export const BLEED: Scenario = {
   age: 52,
   sex: 'M',
   weightKg: 82,
+  heightCm: 172,
   history: 'Day 1 after an open laparotomy. No cardiac history. Drains in place.',
   presentation:
     'Pale, cold, clammy. Drain has filled 600 mL in the last hour. Pulse is fast and thready, pressure is falling, breathing is fast but the chest is clear.',

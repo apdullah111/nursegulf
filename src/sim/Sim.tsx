@@ -32,7 +32,7 @@ function fmtDuration(totalSeconds: number) {
   return head + ' ' + part(restMinutes, 'minute') + ' ' + part(seconds, 'second');
 }
 
-export function SimPage() {
+export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
   const simRef = useRef<Engine | null>(null);
@@ -64,6 +64,15 @@ export function SimPage() {
 
   const [rate, setRate] = useState(0);
   const [running, setRunning] = useState(false);
+  /* the ventilator panel's own copy of its settings; the engine is the source of truth for
+     what they do, this only holds what the nurse has set */
+  const [vent, setVentUi] = useState({ on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true });
+  /* the defibrillator's own settings: energy chosen, charge held, hands on the chest */
+  const [defib, setDefibUi] = useState({ joules: 150, charged: false, cpr: false });
+  const setVent = (patch: Partial<typeof vent>) => {
+    setVentUi((v) => ({ ...v, ...patch }));
+    simRef.current?.setVent(patch);
+  };
   const [cat, setCat] = useState(CATEGORIES[0].id);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
@@ -74,12 +83,28 @@ export function SimPage() {
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
+  // on a phone the cupboard is a drawer that comes up inside the bay, so the site's own
+  // bottom bar is never between the patient and the drugs
+  const [cabOpen, setCabOpen] = useState(false);
   const [call, setCall] = useState<any>({ open: false, stage: 'ask', picked: null, done: false, line: '', asks: 0 });
   const drawFns = useRef<((v: any, dt: number) => void)[]>([]);
   const register = useCallback((fn: (v: any, dt: number) => void) => {
     drawFns.current.push(fn);
     return () => { drawFns.current = drawFns.current.filter((f) => f !== fn); };
   }, []);
+
+  // the drawer's numbers are the monitor's numbers, not a copy of the snapshot: they are
+  // written by the same per-frame callback that paints the monitor, so the two can never
+  // show different values for the same patient in the same frame
+  const vitalEls = useRef<Record<string, HTMLElement | null>>({});
+  useEffect(() => register((v: any) => {
+    const put = (k: string, n: number) => {
+      const el = vitalEls.current[k];
+      if (!el) return;
+      const txt = String(Math.round(n));
+      if (el.textContent !== txt) el.textContent = txt;
+    };
+    put('hr', v.hr); put('spo2', v.spo2); put('map', v.map); put('rr', v.rr);  }), [register]);
 
   // a new patient every time the scenario changes
   useEffect(() => {
@@ -292,6 +317,14 @@ export function SimPage() {
 
   return (
     <div className="sim-page" onPointerMove={moveDrag} onPointerUp={endDrag}>
+      {/* the site's bottom bar steps aside on this page, so the bay carries its own way out,
+          and it is pinned: a way out must never depend on where the page is scrolled */}
+      {onLeave && (
+        <div className="sim-leave-bar">
+          <button className="sim-leave" onClick={onLeave}>Leave the bay</button>
+        </div>
+      )}
+
       <div className="sim-head">
         <div className="sim-scn">
           <span className="sim-eyebrow">Simulated patient</span>
@@ -320,6 +353,20 @@ export function SimPage() {
         </div>
       </div>
 
+      {/* The alarms, where they can be seen. The log alone scrolls away, and an alarm that
+          scrolls away is not an alarm; the reason under it is what the learner has to act on. */}
+      {snap.alarms.length > 0 && (
+        <div className="sim-alarms" role="status">
+          <div className="sim-alarms-row">
+            {snap.alarms.map((a: any, i: number) => (
+              <span key={i} className={'sim-alarm ' + a.tone}>{a.text}</span>
+            ))}
+          </div>
+          {(() => { const w = snap.alarms.find((a: any) => a.why); return w ? <p className="sim-alarm-why">{w.why}</p> : null; })()}
+        </div>
+      )}
+
+      <div className="sim-room">
       <div className="sim-stage" ref={stageRef}>
         <Bay
           bagRef={bagRef}
@@ -421,6 +468,155 @@ export function SimPage() {
           </div>
         </div>
 
+        {/* The ventilator. Off, it says so and shows no controls: a control that cannot be
+            reached is not a control. On, every setting here moves a number the model reads. */}
+        <div className={'sim-vent' + (vent.on ? ' on' : '')}>
+          <div className="sim-vent-top">
+            <span className="sim-vent-name">Ventilator</span>
+            {vent.on && <span className="sim-vent-press">peak {Math.round(snap.v?.peak || 0)} · plateau {Math.round(snap.v?.plateau || 0)}</span>}
+            <button className={'sim-vent-go' + (vent.on ? ' stop' : '')} onClick={() => setVent({ on: !vent.on })}>
+              {vent.on ? 'Stop' : 'Start'}
+            </button>
+          </div>
+          {vent.on ? (
+            <div className="sim-vent-body">
+              <div className="sim-vent-row">
+                <span>Mode</span>
+                <div className="sim-vent-seg" role="group" aria-label="Ventilator mode">
+                  <button className={vent.mode === 'VC' ? 'on' : ''} onClick={() => setVent({ mode: 'VC' })}>Volume control</button>
+                  <button className={vent.mode === 'PS' ? 'on' : ''} onClick={() => setVent({ mode: 'PS' })}>Pressure support</button>
+                </div>
+              </div>
+              <div className="sim-vent-row">
+                <span>FiO₂</span>
+                <div className="sim-vent-step">
+                  <button onClick={() => setVent({ fio2: Math.max(0.21, +(vent.fio2 - 0.05).toFixed(2)) })} aria-label="Lower FiO2">−</button>
+                  <b>{Math.round(vent.fio2 * 100)}<i>%</i></b>
+                  <button onClick={() => setVent({ fio2: Math.min(1, +(vent.fio2 + 0.05).toFixed(2)) })} aria-label="Raise FiO2">+</button>
+                </div>
+              </div>
+              <div className="sim-vent-row">
+                <span>PEEP</span>
+                <div className="sim-vent-step">
+                  <button onClick={() => setVent({ peep: Math.max(5, vent.peep - 1) })} aria-label="Lower PEEP">−</button>
+                  <b>{vent.peep}<i>cmH₂O</i></b>
+                  <button onClick={() => setVent({ peep: Math.min(24, vent.peep + 1) })} aria-label="Raise PEEP">+</button>
+                </div>
+              </div>
+              {vent.mode === 'VC' && (
+                <>
+                  <div className="sim-vent-row">
+                    <span>Tidal volume</span>
+                    <div className="sim-vent-step">
+                      <button onClick={() => setVent({ vt: Math.max(200, vent.vt - 10) })} aria-label="Lower tidal volume">−</button>
+                      <b>{Math.round(vent.vt)}<i>mL</i></b>
+                      <button onClick={() => setVent({ vt: Math.min(850, vent.vt + 10) })} aria-label="Raise tidal volume">+</button>
+                    </div>
+                  </div>
+                  {/* the number a nurse titrates to: mL per kg of predicted body weight */}
+                  <p className="sim-vent-pbw">{(vent.vt / (simRef.current?.pbwKg || 70)).toFixed(1)} mL/kg predicted body weight</p>
+                  <div className="sim-vent-row">
+                    <span>Rate</span>
+                    <div className="sim-vent-step">
+                      <button onClick={() => setVent({ rate: Math.max(6, vent.rate - 1) })} aria-label="Lower rate">−</button>
+                      <b>{vent.rate}<i>/min</i></b>
+                      <button onClick={() => setVent({ rate: Math.min(40, vent.rate + 1) })} aria-label="Raise rate">+</button>
+                    </div>
+                  </div>
+                </>
+              )}
+              {/* the circuit is a thing the learner can take apart, so the low-pressure
+                  alarm has a cause rather than a script */}
+              <div className="sim-vent-row">
+                <span>Circuit</span>
+                <button
+                  className={'sim-vent-circuit' + (vent.circuit ? '' : ' off')}
+                  onClick={() => setVent({ circuit: !vent.circuit })}
+                >
+                  {vent.circuit ? 'Disconnect at the patient end' : 'Reconnect'}
+                </button>
+              </div>
+              {/* the airway branch needs a hand action, not a script: what collects in the
+                  tube is cleared by suctioning it */}
+              <div className="sim-vent-row">
+                <span>Airway</span>
+                <button className="sim-vent-circuit sim-vent-suction" onClick={() => simRef.current?.suction()}>Suction the tube</button>
+              </div>
+              <p className="sim-vent-note">
+                PEEP buys oxygenation and costs preload: raise it and the saturation climbs
+                while the pressure falls. The drier the patient, the more it costs.
+              </p>
+              <p className="sim-vent-note">
+                {vent.mode === 'VC'
+                  ? 'Volume control: the set rate and volume take over the patient\'s own breathing. Plateau is measured with a half-second pause.'
+                  : 'Pressure support: the patient triggers every breath and sets the volume; the rate here is the backup.'}
+              </p>
+            </div>
+          ) : (
+            <p className="sim-vent-hint">Off — the patient is on a mask. Start it to set a mode, an FiO₂, PEEP and a volume.</p>
+          )}
+        </div>
+
+        {/* The defibrillator. It is not on the shelf in a stable patient: it appears when the
+            rhythm fibrillates, and everything on it does the thing it says. */}
+        {(snap.v?.rhythm === 'vf' || defib.cpr) && (
+          <div className="sim-vent on sim-defib">
+            <div className="sim-vent-top">
+              <span className="sim-vent-name">Defibrillator</span>
+              <span className="sim-vent-press">{snap.v?.rhythm === 'vf' ? 'VF · no pulse' : 'organised rhythm'}</span>
+            </div>
+            <div className="sim-vent-body">
+              <div className="sim-vent-row">
+                <span>Energy</span>
+                <div className="sim-vent-step">
+                  <button onClick={() => setDefibUi((d) => ({ ...d, joules: Math.max(150, d.joules - 50), charged: false }))} aria-label="Lower energy">−</button>
+                  <b>{defib.joules}<i>J</i></b>
+                  <button onClick={() => setDefibUi((d) => ({ ...d, joules: Math.min(360, d.joules + 50), charged: false }))} aria-label="Raise energy">+</button>
+                </div>
+              </div>
+              <div className="sim-vent-row">
+                <span>Compressions</span>
+                <button
+                  className={'sim-vent-circuit' + (defib.cpr ? '' : ' off')}
+                  onClick={() => { const on = !defib.cpr; setDefibUi((d) => ({ ...d, cpr: on })); simRef.current?.compress(on); }}
+                >
+                  {defib.cpr ? 'Running — 100 to 120 a minute' : 'Start compressions'}
+                </button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Adrenaline</span>
+                <button className="sim-vent-circuit" onClick={() => simRef.current?.pushAdrenaline()}>1 mg IV</button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Amiodarone</span>
+                <button className="sim-vent-circuit" onClick={() => simRef.current?.pushAmiodarone()}>300 mg IV</button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Charge</span>
+                <button
+                  className={'sim-vent-circuit' + (defib.charged ? '' : ' off')}
+                  onClick={() => setDefibUi((d) => ({ ...d, charged: !d.charged }))}
+                >
+                  {defib.charged ? 'Charged — stand clear' : 'Charge'}
+                </button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Deliver</span>
+                <button
+                  className="sim-vent-go"
+                  disabled={!defib.charged || snap.v?.rhythm !== 'vf'}
+                  onClick={() => { simRef.current?.shock(defib.joules); setDefibUi((d) => ({ ...d, charged: false })); }}
+                >Shock</button>
+              </div>
+              <p className="sim-vent-note">
+                One shock of at least 150 J, then two minutes of compressions before the next.
+                Adrenaline 1 mg after the third shock and every 3 to 5 minutes after that;
+                amiodarone 300 mg after the third. Press them early and they say why not.
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="sim-monctl" role="group" aria-label="Monitor controls">
           <button
             className={'mc' + (snap.silenced ? ' on' : '')}
@@ -449,7 +645,25 @@ export function SimPage() {
 
       </div>
 
-      <div className="sim-shelf">
+      <div className="sim-log" role="log" aria-label="Run log">
+        <span className="sim-log-h">Run log</span>
+        {snap.log.slice(-4).map((l: any, i) => (
+          <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
+        ))}
+      </div>
+
+      <div className={'sim-shelf' + (cabOpen ? ' open' : '')}>
+        <button className="sim-cabtab" onClick={() => setCabOpen((v) => !v)} aria-expanded={cabOpen}>
+          <b>The cupboard</b><i>{cabOpen ? 'Close' : 'Open'}</i>
+        </button>
+        {/* with the drawer over the bay the monitor is behind it, so the numbers travel with
+            the drawer and stay live: the same values, not a copy of a snapshot */}
+        <div className="sim-cab-vitals" aria-label="Live monitor values">
+          <span><b ref={(e) => { vitalEls.current.hr = e; }}>--</b>HR</span>
+          <span><b ref={(e) => { vitalEls.current.spo2 = e; }}>--</b>SpO₂</span>
+          <span><b ref={(e) => { vitalEls.current.map = e; }}>--</b>MAP</span>
+          <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
+        </div>
         <div className="sim-shelf-h">
           <b>The cupboard</b>
           <span>{ITEMS.length} stocked · the same cabinet in every case</span>
@@ -480,17 +694,17 @@ export function SimPage() {
               </button>
             );
           })}
-          {!q && Array.from({ length: Math.min(3, Math.max(0, active.bays - items.length)) }).map((_, i) => (
-            null
+          {/* bays with nothing referenced yet stay visibly empty: the cabinet is the same
+              cabinet in every case, and an empty bay is part of what the learner sees */}
+          {!q && Array.from({ length: Math.min(2, Math.max(0, active.bays - items.length)) }).map((_, i) => (
+            <div key={'empty' + i} className="sim-item empty" aria-hidden="true" />
           ))}
         </div>
+        {/* the rest of the cupboard: closed doors under the open shelf, so it stands
+            as a unit in the room instead of stopping in mid-air */}
+        <div className="sim-cab-void" aria-hidden="true"><span /><span /></div>
 
-        <div className="sim-log" role="log" aria-label="Run log">
-          <span className="sim-log-h">Run log</span>
-          {snap.log.slice(-4).map((l: any, i) => (
-            <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
-          ))}
-        </div>
+      </div>
       </div>
 
       {/* The sheet goes on the body: an ancestor of this page carries a transform, and a
@@ -532,6 +746,10 @@ export function SimPage() {
             <button onClick={() => setSel(null)} aria-label="Close">×</button>
           </div>
           {selDrug ? (
+            <>
+            {/* what the drug does, in one line, before the run: a learner who knows what to
+                expect reads a flat pressure as pharmacology rather than as a broken sim */}
+            <p className="sim-card-lead">{selDrug.why}</p>
             <dl className="sim-dl">
               <dt>Form</dt><dd>{selItem.form}</dd>
               <dt>Start</dt><dd>{selDrug.start.lo}–{selDrug.start.hi} {selDrug.unit}<cite>{selDrug.start.cite.quote} <a href={selDrug.start.cite.src.url} target="_blank" rel="noreferrer">{selDrug.start.cite.src.org}</a></cite></dd>
@@ -543,6 +761,7 @@ export function SimPage() {
               <dt>Appearance</dt><dd>{selItem.id === 'noradrenaline' ? 'Clear; the label says discard if pinkish or darker than slightly yellow.' : 'Not yet sourced — no appearance is shown until its label is in hand.'}</dd>
               <dt>Colour code</dt><dd>{classById(selItem.classId).colourName}<cite>{classById(selItem.classId).cite.quote} <a href={LABEL_STANDARD.url} target="_blank" rel="noreferrer">{LABEL_STANDARD.org}</a></cite></dd>
             </dl>
+            </>
           ) : selItem.id === 'crystalloid' ? (
             <dl className="sim-dl">
               <dt>Dose</dt><dd>{CRYSTALLOID.dose.text}<cite>{CRYSTALLOID.dose.cite.quote} <a href={CRYSTALLOID.dose.cite.src.url} target="_blank" rel="noreferrer">{CRYSTALLOID.dose.cite.src.org}</a></cite></dd>

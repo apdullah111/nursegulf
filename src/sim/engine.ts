@@ -30,6 +30,10 @@ export type Vitals = {
   spo2: number; rr: number; temp: number;
   co: number; sv: number; svr: number; etco2: number;
   lactate: number; perfusion: number; fio2: number; pao2: number; paco2: number; sao2: number;
+  /** airway pressures, only meaningful when the ventilator is running */
+  peak: number; plateau: number;
+  /** the rhythm the monitor is showing: organised, or fibrillating */
+  rhythm: 'sinus' | 'vf';
 };
 
 export type Pump = {
@@ -45,7 +49,7 @@ export type Pump = {
 };
 
 export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string };
-export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number };
+export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number; why?: string };
 
 /** The raw physiological state. Nothing here is a vital sign; vitals are computed. */
 export type Physio = {
@@ -54,6 +58,9 @@ export type Physio = {
   contractility: number; // 1 = normal for this patient
   hrSet: number;         // intrinsic SA-node rate before reflex
   shunt: number;         // fraction of cardiac output bypassing ventilated lung
+  secretions: number;    // 0..1, what has collected in the tube and the larger airways
+  rhythm: 'sinus' | 'vf';
+  arrest: number;        // seconds spent in VF, which is what a shock has to beat
   fio2: number;
   vco2: number;          // mL/min of CO2 production
   temp: number;
@@ -111,10 +118,36 @@ export class Sim {
   private nibpStartedAt = 0;
   lastNibp: { sbp: number; dbp: number; at: number } | null = null;
   fluidMl = 0;
+  /* ---- the ventilator ---------------------------------------------------
+     A device, like the pumps: settings the nurse sets, and the physiology reads them.
+     FiO2 drives alveolar oxygen (already modelled), PEEP recruits collapsed lung and
+     lowers shunt, and the set volume and rate take over ventilation. Every number the
+     panel shows is derived here; nothing is a display-only value. */
+  vent = { on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true };
+
+  /* ---- the arrest --------------------------------------------------------
+     Nothing here is scripted. Ventricular fibrillation arrives when the patient's own
+     numbers have been unsurvivable for long enough, and the defibrillator is a device:
+     the nurse picks the energy, charges it and delivers it, and the shock either works
+     or it does not. */
+  cpr = false;
+  shocks = 0;
+  /** until when a dose of adrenaline is still doing something, in sim seconds */
+  private adrenalineUntil = 0;
+  private amiodaroneGiven = false;
+  private lowMapFor = 0;   // minutes the pressure has been too low to perfuse
+  private lowSatFor = 0;   // minutes the saturation has been too low
+
   /** last computed vitals, so the reflex terms read them without recursing */
   v!: Vitals;
   private rand = rng(0x5eed);
   private spo2Lag = 0.97;
+  /** the last step's dt, so the oximeter lag is a time constant and not a frame count */
+  private dtLast = 1 / 60;
+  /** gas held in the lung when the circuit is open: alveolar oxygen and CO2 as they were,
+      carried forward at the rate a body actually uses them up */
+  private heldPao2 = 100;
+  private heldPaco2 = 40;
   private pendingFluid: { ml: number; left: number }[] = [];
   // A hung bag is a running infusion, not a bolus: it gives at a rate and it
   // stops when the bag comes down. Wide-open gravity is ~999 mL/h.
@@ -123,6 +156,14 @@ export class Sim {
   private fired = new Set<string>();
   private lastAlarmKey = '';
   private alarmSaid = new Map<string, number>();
+  /** which side of the MAP target the patient was on at the last check */
+  private onTarget: boolean | null = null;
+  /** when the last target-crossing line was written, so a pressure sitting on the line
+      cannot fill the log with a crossing every few seconds */
+  private lastCrossAt = -999;
+  /** a side of the target that is waiting to hold long enough to be worth writing */
+  private pendingSide: boolean | null = null;
+  private pendingSince = 0;
   paused = false;
   speed = 1;
 
@@ -170,6 +211,26 @@ export class Sim {
   private compute(): Vitals {
     const s = this.st;
 
+    /* No organised beat, no output. VF is not a low pressure on the monitor: there is no
+       stroke volume at all, the saturation falls as the blood stops moving, and the only
+       pressure on the screen is the one a pair of hands makes. */
+    if (s.rhythm === 'vf') {
+      const kOxiVf = clamp(this.dtLast / 20, 0, 0.5);
+      this.spo2Lag = lerp(this.spo2Lag, 0.55, kOxiVf);
+      const cprMap = this.cpr ? 38 + (this.t < this.adrenalineUntil ? 12 : 0) : 0;
+      return {
+        hr: 0, sbp: cprMap, dbp: cprMap * 0.35, map: cprMap,
+        spo2: clamp(this.spo2Lag * 100, 45, 100), rr: 0, temp: s.temp,
+        co: this.cpr ? 1.6 : 0.2, sv: 0, svr: 9, etco2: this.cpr ? 12 : 4,
+        lactate: s.lactate, perfusion: this.cpr ? 0.35 : 0.12,
+        fio2: this.vent.on ? this.vent.fio2 : s.fio2,
+        pao2: 40, paco2: 60, sao2: 0.55,
+        peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
+        plateau: this.vent.on && this.vent.circuit ? this.vent.peep + 15 : 0,
+        rhythm: 'vf',
+      };
+    }
+
     // ---- drug effects on the state -------------------------------------
     let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
     for (const d of DRUGS) {
@@ -194,7 +255,13 @@ export class Sim {
        vol 0.8, so a litre of fluid could not move stroke volume enough to be
        visible. Half the coefficient and a matching gain on the constant keeps
        every baseline unchanged and gives volume somewhere to work. */
-    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol));
+    /* PEEP is pressure inside the chest, and pressure inside the chest is preload
+       taken away: the higher the PEEP, the less blood comes back to the right heart,
+       and the same filled patient with the same contractility moves less per beat.
+       Modelled, not sourced: 0.035 L of preload lost per cmH2O above 5. The number is
+       chosen so the effect is visible and reversible, and it carries no citation. */
+    const peepDrag = this.vent.on && this.vent.circuit ? 0.035 * Math.max(0, this.vent.peep - 5) : 0;
+    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol - peepDrag));
     // afterload costs stroke volume: a clamped circulation empties less well
     const afterload = 1 / (1 + 0.035 * Math.max(0, svr - 9));
     const sv = 109.6 * preload * (s.contractility * contractFactor) * afterload;
@@ -227,15 +294,40 @@ export class Sim {
     const co2Drive = Math.max(0, (this.v ? this.v.paco2 : 40) - 40) * 0.05;
     const hypoxDrive = Math.max(0, 94 - spo2Prev) * 0.22;
     const drive = clamp(1 + acidDrive + co2Drive + hypoxDrive, 0.25, 3.2);
-    const rr = clamp(14 * drive, 6, 44);
-    const vt = clamp(450 / (0.85 + 0.15 * drive), 120, 700);
+    /* Volume control takes the rate and the volume away from the patient's own drive;
+       pressure support leaves the drive in charge and only holds the airway open. */
+    /* A circuit that has come apart is not a display state: no pressure reaches the
+       patient and no breath reaches the lung, so the pressures read near zero, the CO2
+       climbs and the saturation falls while the ventilator goes on cycling happily. */
+    const disconnected = this.vent.on && !this.vent.circuit;
+    const vc = this.vent.on && this.vent.mode === 'VC';
+    const rr = vc ? clamp(this.vent.rate, 6, 40) : clamp(14 * drive, 6, 44);
+    const vt = vc ? clamp(this.vent.vt, 200, 850) : clamp(450 / (0.85 + 0.15 * drive), 120, 700);
     const dead = 130 * (s.shunt > 0.15 ? 1.1 : 1);
-    const va = Math.max(0.35, (rr * Math.max(30, vt - dead)) / 1000); // L/min
-    const paco2 = clamp((0.863 * vco2) / va, 18, 95);
+    const va = disconnected ? 0.35 : Math.max(0.35, (rr * Math.max(30, vt - dead)) / 1000); // L/min
+    let paco2 = clamp((0.863 * vco2) / va, 18, 95);
 
     // ---- oxygenation ------------------------------------------------------
-    const pao2Alv = Math.max(20, s.fio2 * (760 - 47) - paco2 / 0.8);
-    const shunt = clamp(s.shunt * shuntFactor, 0, 0.6);
+    const fio2 = this.vent.on ? this.vent.fio2 : s.fio2;
+    /* With the circuit open nothing is exchanged, so the alveolar gas is not at equilibrium:
+       the oxygen already in the lung is used up over about a minute and the CO2 the body is
+       still making goes into it at roughly 6 mmHg a minute, which is what apnoea looks like
+       on a monitor. Instantaneous equilibrium here would desaturate a patient in seconds. */
+    let pao2Alv = Math.max(20, fio2 * (760 - 47) - paco2 / 0.8);
+    if (disconnected) {
+      this.heldPao2 = Math.max(25, this.heldPao2 - (this.heldPao2 - 25) * Math.min(0.5, this.dtLast / 45));
+      this.heldPaco2 = Math.min(95, this.heldPaco2 + 6 * (this.dtLast / 60));
+      pao2Alv = this.heldPao2;
+      paco2 = this.heldPaco2;
+    } else {
+      this.heldPao2 = pao2Alv;
+      this.heldPaco2 = paco2;
+    }
+    /* PEEP recruits collapsed lung: the effect saturates, because the units that will
+       open have opened and more pressure only overdistends the rest. Five cmH2O is the
+       floor the ARDSNet protocol uses, so recruitment is measured from there. */
+    const recruit = this.vent.on && !disconnected ? 1 - Math.exp(-Math.max(0, this.vent.peep - 5) / 6) : 0;
+    const shunt = clamp(s.shunt * shuntFactor * (1 - 0.5 * recruit), 0, 0.6);
     const hb = 11.5;
     const cc = 1.34 * hb * satFromPo2(pao2Alv) + 0.003 * pao2Alv;
     const cv = 1.34 * hb * 0.70 + 0.003 * 40;
@@ -243,8 +335,14 @@ export class Sim {
     const sao2 = clamp((ca - 0.003 * 40) / (1.34 * hb), 0.3, 0.995);
     const pao2 = po2FromSat(sao2);
 
-    // the oximeter reads a 10-15 s average of a pulsatile signal
-    this.spo2Lag = lerp(this.spo2Lag, sao2, 0.035);
+    /* The oximeter is not the blood. Its own averaging is 4-16 s depending on the setting
+       (ISO 80601-2-61, as the Nihon Kohden digest sets it out), and the lag a nurse sees on
+       a patient is longer still because the blood has to travel: MacLeod measured 130 s
+       (normothermia) to 215 s (mild hypothermia) for a finger probe to register a
+       desaturation challenge. Twenty seconds is a time constant inside that range, so a
+       step in FiO2 is followed by the number arriving over about a minute, not instantly. */
+    const kOxi = clamp(this.dtLast / 20, 0, 0.5);
+    this.spo2Lag = lerp(this.spo2Lag, sao2, kOxi);
     const noise = (this.rand() - 0.5) * 0.6;
     const spo2 = clamp(this.spo2Lag * 100 + noise, 45, 100);
 
@@ -252,10 +350,21 @@ export class Sim {
     // pleth amplitude and lactate clearance follow flow, not pressure
     const perfusion = clamp((co / 5.2) * (9 / Math.max(4, svr)), 0.12, 1.5);
 
+    /* Airway pressures. Compliance falls as shunt rises (a stiff, consolidated lung) and
+       as the chest fills with volume; the peak carries a resistive term on top of the
+       plateau, which is what separates an airway problem from a lung problem. */
+    const compliance = clamp(58 - 70 * shunt - Math.max(0, s.vol - 1) * 10, 10, 90);
+    const plateau = this.vent.on && !disconnected ? this.vent.peep + vt / compliance : 0;
+    /* Secretions add resistance and nothing else: they raise the peak while the plateau
+       stays where it was, which is exactly the split the alarm teaches. */
+    const peak = this.vent.on && !disconnected ? plateau + 6 * (vt / 450) + 14 * s.secretions : 0;
+
     return {
       hr, sbp, dbp, map, spo2, rr, temp: s.temp,
       co, sv, svr, etco2: paco2,
-      lactate: s.lactate, perfusion, fio2: s.fio2, pao2, paco2, sao2,
+      peak, plateau,
+      rhythm: s.rhythm,
+      lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
     };
   }
 
@@ -263,6 +372,7 @@ export class Sim {
   step(dtRaw: number) {
     if (this.paused) return;
     const dt = clamp(dtRaw * this.speed, 0, 0.25); // capped so a tab switch cannot explode it
+    this.dtLast = dt;
     this.t += dt;
     const s = this.st;
     const dm = dt / 60; // minutes
@@ -281,6 +391,24 @@ export class Sim {
       p.ce += (input - p.ce) * k;
       p.c = p.ce;
       if (p.running) p.totalGiven += this.mcgMin(d) * dm;
+    }
+
+    /* What collects in the tube: slow, and the reason a peak pressure creeps up on a
+       patient who has not changed otherwise. */
+    s.secretions = Math.min(1, s.secretions + 0.15 * dm);
+
+    // ---- the arrest -------------------------------------------------------
+    /* Two ways in, both of them the patient's own numbers rather than a cue: a pressure
+       that has been too low to perfuse for twenty seconds, or a saturation that has been
+       too low for forty-five. Whichever comes first, the heart fibrillates. */
+    if (s.rhythm === 'vf') {
+      s.arrest += dt;
+      s.lactate = Math.min(20, s.lactate + 0.35 * dm);
+    } else if (this.v) {
+      if (this.v.map < 25) this.lowMapFor += dm; else this.lowMapFor = Math.max(0, this.lowMapFor - dm * 0.5);
+      if (this.v.spo2 < 60) this.lowSatFor += dm; else this.lowSatFor = Math.max(0, this.lowSatFor - dm * 0.5);
+      if (this.lowMapFor > 0.33) this.enterVf('the pressure had been too low to perfuse for long enough');
+      else if (this.lowSatFor > 0.75) this.enterVf('the saturation had been too low for too long');
     }
 
     // ---- volume ----------------------------------------------------------
@@ -371,13 +499,30 @@ export class Sim {
     else if (v.spo2 < g.spo2Lo) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
     if (v.hr > g.hrHi) list.push({ id: 'hr', text: 'Tachycardia', tone: 'warn', since: this.t });
     if (v.rr > g.rrHi) list.push({ id: 'rr', text: 'Tachypnoea', tone: 'warn', since: this.t });
+    /* The ventilator's own alarm, and the one a nurse is examined on. The peak alone says
+       something is wrong; the plateau beside it says where. High peak with a high plateau
+       is the lung or the chest wall; high peak with a plateau that is normal is the airway.
+       The reason travels with the alarm into the log, because the number is the easy part. */
+    if (v.rhythm === 'vf') {
+      list.push({ id: 'vf', text: 'Ventricular fibrillation', tone: 'danger', since: this.t,
+        why: 'no pulse — start compressions and charge the defibrillator: 150 J or more, one shock, then two minutes on the chest' });
+    }
+    if (this.vent.on && !this.vent.circuit) {
+      list.push({ id: 'lowpeak', text: 'Low pressure', tone: 'danger', since: this.t,
+        why: 'peak ' + Math.round(v.peak) + ' — the circuit has come apart or the tube is out: look at the patient before the machine' });
+    } else if (this.vent.on && v.peak >= 35) {
+      const why = v.plateau >= 30
+        ? 'plateau ' + Math.round(v.plateau) + ' — the lung or the chest wall: oedema, collapse, a pneumothorax, or a tube in too far'
+        : 'plateau ' + Math.round(v.plateau) + ' — the airway: secretions, a blocked or kinked tube, bronchospasm, biting';
+      list.push({ id: 'peak', text: 'Peak pressure high', tone: v.peak >= 40 ? 'danger' : 'warn', since: this.t, why });
+    }
     const key = list.map((a) => a.id + a.tone).join(',');
     if (key !== this.lastAlarmKey) {
       for (const a of list) {
         const said = this.alarmSaid.get(a.id) ?? -999;
         if (!this.silenced && this.t - said > 45) {
           this.alarmSaid.set(a.id, this.t);
-          this.push('alarm', a.text + ' — ' + (a.tone === 'danger' ? 'high priority' : 'advisory'));
+          this.push('alarm', a.text + (a.why ? ' · ' + a.why : '') + ' — ' + (a.tone === 'danger' ? 'high priority' : 'advisory'));
         }
       }
       this.lastAlarmKey = key;
@@ -386,7 +531,39 @@ export class Sim {
       const prev = this.alarms.find((x) => x.id === a.id);
       return { ...a, since: prev ? prev.since : this.t };
     });
+
+    /* The log records what the pressure did, not only what was given. A line each time
+       the MAP crosses its target, naming whatever was running at the time, is what makes
+       a drug's effect readable afterwards: it went up on noradrenaline, and it came back
+       down when the noradrenaline came off. */
+    /* What the pressure did, not only what was given. A crossing has to hold for 8 s
+       before it is written, and a band of 0.5 mmHg plus a 20 s guard keeps a MAP sitting
+       on the target from filling the log with a crossing every few seconds. */
+    const atTarget = v.map >= g.mapLo;
+    if (this.onTarget === null) this.onTarget = atTarget;
+    else {
+      const side = this.onTarget === false ? v.map >= g.mapLo + 0.5 : v.map >= g.mapLo - 0.5;
+      if (side === this.onTarget) this.pendingSide = null;
+      else if (this.pendingSide !== side) { this.pendingSide = side; this.pendingSince = this.t; }
+      else if (this.t - this.pendingSince >= 8 && this.t - this.lastCrossAt > 20) {
+        this.onTarget = side;
+        this.lastCrossAt = this.t;
+        this.pendingSide = null;
+        const running = DRUGS.filter((d) => this.pumps[d.id].running).map((d) => d.name);
+        const on = running.length ? ' on ' + running.join(' + ') : '';
+        this.push('event', 'MAP ' + Math.round(v.map) + (side ? ' — target reached' : ' — back below target') + on);
+      }
+    }
   }
+
+  /** Predicted body weight (ARDSNet): male 50 + 0.91 x (height cm - 152.4). */
+  get pbwKg() {
+    const h = this.scenario.heightCm - 152.4;
+    return this.scenario.sex === 'M' ? 50 + 0.91 * h : 45.5 + 0.91 * h;
+  }
+
+  /** What the panel shows for the set volume: mL, and the mL/kg PBW it works out to. */
+  get vtPerKg() { return this.vent.vt / this.pbwKg; }
 
   // ---- actions -----------------------------------------------------------
   startPump(drugId: string, rate: number) {
@@ -416,6 +593,105 @@ export class Sim {
     if (!p.running) return;
     p.running = false;
     this.push('act', d.name + ' stopped');
+  }
+
+  /* The ventilator, as a device: every setter writes a log line, because what was set and
+     when is part of the record. Nothing here is a display value. */
+  setVent(patch: Partial<{ on: boolean; mode: 'VC' | 'PS'; fio2: number; peep: number; vt: number; rate: number; circuit: boolean }>) {
+    const before = { ...this.vent };
+    Object.assign(this.vent, patch);
+    const v = this.vent;
+    if (patch.on === true && !before.on) this.push('act', 'Ventilator on: ' + (v.mode === 'VC' ? 'volume control' : 'pressure support') + ', FiO2 ' + Math.round(v.fio2 * 100) + '%, PEEP ' + v.peep + ' cmH2O');
+    else if (patch.on === false && before.on) this.push('act', 'Ventilator off, back on the mask');
+    if (patch.mode && patch.mode !== before.mode) this.push('act', 'Mode: ' + (v.mode === 'VC' ? 'volume control' : 'pressure support'));
+    if (patch.fio2 !== undefined && patch.fio2 !== before.fio2) this.push('act', 'FiO2 set to ' + Math.round(v.fio2 * 100) + '%');
+    if (patch.peep !== undefined && patch.peep !== before.peep) this.push('act', 'PEEP set to ' + v.peep + ' cmH2O');
+    if (patch.vt !== undefined && patch.vt !== before.vt) this.push('act', 'Tidal volume set to ' + Math.round(v.vt) + ' mL (' + this.vtPerKg.toFixed(1) + ' mL/kg predicted)');
+    if (patch.rate !== undefined && patch.rate !== before.rate) this.push('act', 'Rate set to ' + v.rate + '/min');
+    if (patch.circuit === false && before.circuit) this.push('event', 'The circuit has come apart at the patient end');
+    if (patch.circuit === true && !before.circuit) this.push('event', 'Circuit reconnected');
+  }
+
+  private enterVf(why: string) {
+    const s = this.st;
+    s.rhythm = 'vf';
+    s.arrest = 0;
+    /* the counters that got the patient here are spent: they re-arm from whatever the
+       pressure does after this, so a converted patient is not dragged straight back in */
+    this.lowMapFor = 0;
+    this.lowSatFor = 0;
+    this.push('event', 'Ventricular fibrillation — ' + why);
+  }
+
+  /** Chest compressions: they buy time and a little pressure, and they do not fix the rhythm. */
+  compress(on: boolean) {
+    if (this.cpr === on) return;
+    this.cpr = on;
+    this.push('act', on ? 'Compressions started, 100-120 a minute, depth 5-6 cm' : 'Compressions stopped');
+  }
+
+  /** Defibrillation. Energy and first-shock efficacy come from ERC 2021 Adult ALS:
+   *  a single biphasic shock of at least 150 J, then two minutes of compressions, and
+   *  first-shock efficacy at 150-200 J is reported at 86-98%. Success falls the longer
+   *  the heart has been fibrillating, so the same shock is worth less at two minutes
+   *  than at twenty seconds. Below 150 J is below the lowest energy the guideline gives. */
+  shock(joules: number) {
+    const s = this.st;
+    if (s.rhythm !== 'vf') {
+      this.push('note', 'Nothing to shock: the rhythm on the monitor is organised');
+      return { fired: false, converted: false, p: 0 };
+    }
+    this.shocks += 1;
+    const base = joules >= 150 ? 0.92 : joules >= 120 ? 0.78 : 0.45;
+    /* The two arrest drugs are modelled, not sourced: the guideline gives the dose and the
+       timing, not a probability, so what they buy here is a visible lift in the pressure
+       compressions generate and a better chance that the next shock holds. */
+    const boost = (this.t < this.adrenalineUntil ? 0.08 : 0) + (this.amiodaroneGiven ? 0.1 : 0);
+    const p = clamp(base - 0.0012 * s.arrest + boost, 0.2, 0.97);
+    const converted = this.rand() < p;
+    if (converted) {
+      s.rhythm = 'sinus';
+      s.arrest = 0;
+      this.lowMapFor = 0;
+      this.lowSatFor = 0;
+      this.push('act', 'Shock ' + Math.round(joules) + ' J — organised rhythm on the monitor, check for a pulse');
+    } else {
+      this.push('act', 'Shock ' + Math.round(joules) + ' J — still in VF, back on the chest');
+    }
+    return { fired: true, converted, p };
+  }
+
+  /** Adrenaline 1 mg IV in arrest: after the third shock, then every 3-5 minutes
+   *  (ERC 2021 Adult ALS). The mechanism the guideline gives it is coronary and cerebral
+   *  perfusion pressure during compressions, so that is what it lifts here. */
+  pushAdrenaline() {
+    const s = this.st;
+    if (s.rhythm !== 'vf') { this.push('note', 'Adrenaline in arrest is for a patient with no pulse'); return false; }
+    if (this.shocks < 3) { this.push('note', 'Not yet: in a shockable rhythm adrenaline follows the third shock'); return false; }
+    if (this.t < this.adrenalineUntil - 180) { this.push('note', 'Too soon: adrenaline is every 3 to 5 minutes'); return false; }
+    this.adrenalineUntil = this.t + 240;
+    this.push('act', 'Adrenaline 1 mg IV — the pressure compressions generate should come up');
+    return true;
+  }
+
+  /** Amiodarone 300 mg IV after three shocks for VF that has not converted, then 150 mg
+   *  after the fifth (ERC 2021 Adult ALS). */
+  pushAmiodarone() {
+    const s = this.st;
+    if (s.rhythm !== 'vf') { this.push('note', 'Amiodarone in arrest is for a shockable rhythm that has not converted'); return false; }
+    if (this.shocks < 3) { this.push('note', 'Not yet: amiodarone follows the third shock'); return false; }
+    if (this.amiodaroneGiven) { this.push('note', '300 mg has already gone in; the next dose is 150 mg after the fifth shock'); return false; }
+    this.amiodaroneGiven = true;
+    this.push('act', 'Amiodarone 300 mg IV — for VF that has not converted after three shocks');
+    return true;
+  }
+
+  /** Suction: the mechanical fix for the airway branch of a high peak pressure. */
+  suction() {
+    const had = this.st.secretions;
+    this.st.secretions = 0.05;
+    if (had < 0.12) this.push('act', 'Suctioned: the tube was clear, and suctioning a clear tube costs a little oxygen');
+    else this.push('act', 'Tube suctioned - thick secretions came up, and the peak pressure comes down');
   }
 
   startFluid(mlH: number, bagMl = 1000) {

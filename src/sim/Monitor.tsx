@@ -48,10 +48,20 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
     ];
     const buf: Record<string, number[]> = { ecg: [], pleth: [], resp: [] };
     let phase = 0, respPhase = 0, acc = 0;
+    let vfT = 0;
     const rate = 120;
+    /* Coarse fibrillation, not a flat line: a wandering baseline with fine irregular
+       spikes. A monitor that flat-lines a fibrillating heart teaches the wrong rhythm. */
+    const VF = () => {
+      vfT += 1 / rate;
+      return 0.5 * Math.sin(vfT * 37.7) * Math.sin(vfT * 11.3 + 1.7)
+        + 0.32 * Math.sin(vfT * 53.1 + 0.6)
+        + 0.18 * Math.sin(vfT * 97.3);
+    };
 
     const draw = (v: any, dt: number) => {
       const hr = v.hr || 80, rr = v.rr || 14, perf = v.perfusion || 1;
+      const inVf = v.rhythm === 'vf';
       const perBeat = 1 / Math.max(0.3, hr / 60);
       acc += dt;
       const n = Math.min(40, Math.floor(acc * rate));
@@ -59,7 +69,7 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
         acc -= n / rate;
         const step = 1 / (rate * perBeat);
         for (let i = 0; i < n; i++) {
-          buf.ecg.push(ECG(phase));
+          buf.ecg.push(inVf ? VF() : ECG(phase));
           buf.pleth.push(PLETH(phase) * Math.min(1.25, 0.45 + perf * 0.7));
           buf.resp.push(Math.sin(respPhase * Math.PI * 2) * Math.min(1.2, 0.4 + rr / 30));
           phase += step;
@@ -96,14 +106,17 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
       }
 
       const put = (k: string, s: string) => { const el = num.current[k]; if (el && el.textContent !== s) el.textContent = s; };
-      put('hr', String(Math.round(hr)));
+      /* In VF there is no rate to report: a number there would be a rate that is not
+         happening, and a monitor reading 80 beside a fibrillating trace is a lie. */
+      const inVfNow = v.rhythm === 'vf';
+      put('hr', inVfNow ? '—' : String(Math.round(hr)));
       put('spo2', String(Math.round(v.spo2)));
       put('map', String(Math.round(v.map)));
       /* the NIBP cell shows the last measurement, not the live pressure: a cuff
          reads when it reads, and the arterial line is the MAP cell */
       const nb = v.nibp || { sbp: v.sbp, dbp: v.dbp };
       put('bp', Math.round(nb.sbp) + '/' + Math.round(nb.dbp));
-      put('rr', String(Math.round(v.rr)));
+      put('rr', inVfNow ? '—' : String(Math.round(v.rr)));
       put('temp', v.temp.toFixed(1));
       put('lac', v.lactate.toFixed(1));
       if (alarmRef.current) alarmRef.current.dataset.low = v.map < 65 || v.spo2 < 92 ? '1' : '0';

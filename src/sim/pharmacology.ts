@@ -249,7 +249,7 @@ export const ADRENALINE: Drug = {
   pumpRange: [0, 2],
   pumpStep: 0.01,
   colour: '#f7d3a3',
-  why: 'Raises the pressure and the heart rate together, and opens the airways at low rates.',
+  why: 'At low rates it raises the heart rate and the pressure can fall; higher rates raise both.',
 };
 
 export type Fluid = {
