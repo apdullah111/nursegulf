@@ -47,7 +47,7 @@ build.py probes links during emit: all Michigan Medicine rows every run, everyth
 
 ## Staged daily run (no single step near the command cap)
 Run the stages one at a time; each writes its own file under cache/, so a stage that dies is simply re-run and nothing else has to be redone. A stage whose cache is under 4 hours old is skipped unless FORCE=1.
-  jobbank 1.5s | mcf 42s (largest) | lifepoint 30s | chs 26s | umich 0.7s | kfshrc 0s | egypt 0s | italy 2s | hse 4s
+  jobbank 1.5s | mcf 42s (largest) | lifepoint 30s | chs 26s | umich 0.7s | kfshrc 0s | fakeeh 4s | jhah 11s | egypt 0s | italy 2s | hse 4s
   nhs1 11s (pages 1-8) | nhs2 11s (pages 9-16) | nhs3 11s (pages 17-24) | nhs4 11s (pages 25+)
   probe 6-35s (rotating link check, writes live_cache.json) | emit 0.4s (the only stage that touches index.json)
 `python3 build.py all` runs the same list in order and skips anything fresh.
