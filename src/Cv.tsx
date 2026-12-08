@@ -299,16 +299,6 @@ export function Cv() {
               </div>
             )}
 
-            {RANKABLE.has(dest) && reqState === 'missing' && (
-              <div className="card pad cv-empty">
-                <IconInfoCircle size={18} stroke={1.8} />
-                <p>
-                  No requirement file has been built for {destInfo.name} yet, so its postings cannot be
-                  ranked. {jobs && jobs.length ? `The feed holds ${jobs.length} postings there.` : ''}
-                </p>
-              </div>
-            )}
-
             {RANKABLE.has(dest) && ranking && (
               <>
                 {top.length > 0 ? (

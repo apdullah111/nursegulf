@@ -21,7 +21,7 @@ export const DESTINATIONS: Destination[] = [
   { code: 'AE', name: 'United Arab Emirates', route: 'DHA or DOH licensing', documented: false,
     note: 'DHA and DOH licensing is not documented on this site yet, so the licensing checks do not run. Everything else is scored against what the UAE postings we can read actually ask for.' },
   { code: 'QA', name: 'Qatar', route: 'QCHP registration', documented: false,
-    note: 'QCHP licensing is not documented on this site yet, so the licensing checks do not run. No Qatar posting in the feed states what it requires in text we can read, so nothing there can be ranked.' },
+    note: 'QCHP licensing is not documented on this site yet, so the licensing checks do not run.' },
   { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
     note: 'No pathway page yet. Scored against what the UK postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
