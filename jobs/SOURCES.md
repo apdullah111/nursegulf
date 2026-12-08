@@ -450,3 +450,16 @@ the quiet days; the day a nursing announcement appears, it ships with real dates
 straight from the hospital's own page. Specialty Hospital and Islamic Hospital are
 closed: both publish an application form and no vacancy list, so do not re-probe
 them.
+
+## Build hazard: the feed is excluded from the site's own deploy
+
+The site is built and deployed separately from this feed, and its deploy step must
+exclude `jobs/index.json`, `jobs/manifest.json`, `jobs/countries/` and `jobs/desc/`.
+On 2026-12-08 at 07:49 a deploy ran without those exclusions and overwrote
+`jobs/index.json` with the site build's own stale copy, an 86,638-byte stub
+generated two days earlier. Every build step passed; the Jobs page was simply
+empty for anyone who loaded it, until the next hash check restored the feed two and
+a half minutes later. If a deploy ever runs without the exclusions the feed
+disappears the same way. Keep the exclusions in the deploy config, and after any
+deploy fetch the served `jobs/index.json` and compare its sha256 and row count with
+the build's, rather than trusting the build log.
