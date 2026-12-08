@@ -1,3 +1,4 @@
+import SimLoading from './SimLoading';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './sim.css';
@@ -85,6 +86,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   /* sound is built lazily: a browser will not let a page make noise before a gesture */
   const audioRef = useRef<SimAudio | null>(null);
   const [sound, setSound] = useState(false);
+  /* interactive = one frame after the engine exists AND the bay photograph has decoded, so the
+     overlay never lifts onto a half-painted bay */
+  const [ready, setReady] = useState(false);
 
   const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0, limits: { mapLo: 65, spo2Lo: 92, hrHi: 130, rrHi: 30 }, silenced: false, nibpRunning: false });
   /* the bay is a world of objects with places; the page only draws where they are */
@@ -174,6 +178,19 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // written by the same per-frame callback that paints the monitor, so the two can never
   // show different values for the same patient in the same frame
   const vitalEls = useRef<Record<string, HTMLElement | null>>({});
+  useEffect(() => {
+    let alive = true;
+    const done = () => { if (alive) setReady(true); };
+    const raf = requestAnimationFrame(() => {
+      const img = document.querySelector('.sim-bay-photo') as HTMLImageElement | null;
+      if (img && !img.complete) {
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      } else done();
+    });
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  }, []);
+
   useEffect(() => register((v: any) => {
     const put = (k: string, n: number) => {
       const el = vitalEls.current[k];
@@ -487,6 +504,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
 
   return (
     <div className="sim-page" data-emph={flashVital || undefined} onPointerMove={moveDrag} onPointerUp={endDrag}>
+      {!ready && <SimLoading />}
       {/* the site's bottom bar steps aside on this page, so the bay carries its own way out,
           and it is pinned: a way out must never depend on where the page is scrolled */}
       {onLeave && (
