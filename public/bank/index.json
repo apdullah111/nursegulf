@@ -112,7 +112,8 @@
     "batch-110.json",
     "batch-111.json",
     "batch-112.json",
-    "batch-113.json"
+    "batch-113.json",
+    "batch-114.json"
   ],
   "notes": "notes.json",
   "counts": {
@@ -120,7 +121,7 @@
       "adult": 649,
       "maternal_child": 487,
       "fundamentals": 325,
-      "management": 154
+      "management": 162
     },
     "nclex": {
       "physiological_adaptation": 278,
@@ -972,7 +973,7 @@
         "delegation": 8,
         "prioritisation": 4,
         "legal_ethical": 1,
-        "quality_safety": 2,
+        "quality_safety": 10,
         "leadership": 5,
         "conflict": 2,
         "discharge_planning": 3,
@@ -2396,7 +2397,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1451,
+      "mcq": 1459,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2414,19 +2415,19 @@
     }
   },
   "totals": {
-    "gulf": 1615,
+    "gulf": 1623,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3369,
+    "items": 3377,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1575,
+    "gulf": 1583,
     "nclex": 1544
   },
   "casesByTrack": {
