@@ -42,7 +42,18 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
 
-## Link liveness in the daily run
+## Link health (2026-12-08): linkhealth/check.py owns it now
+The `liveness` stage runs `linkhealth/check.py` over the jobs feed, and `emit` drops the rows
+it has removed (linkhealth/removed.json). Two consecutive dead readings remove a row; a 403,
+a 429, a WAF 404, a timeout that the host root shares, or a checker error never does. The
+checker also reads the page, so a requisition that redirects to the careers homepage or whose
+page says the position is filled is caught, which a status code cannot see. The other three
+feeds (courses, events, scholarships) run the same checker; see linkhealth/README.md.
+
+The old rotating `probe` stage still records statuses into live_cache.json but no longer drops
+anything on its own: a single 404 is not a verdict.
+
+## Link liveness in the daily run (superseded by the section above, kept for history)
 build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
 
 ## Staged daily run (no single step near the command cap)

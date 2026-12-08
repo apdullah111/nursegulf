@@ -1282,81 +1282,29 @@ def _live_class(u,s):
     return 'unknown'
 
 def liveness(budget=None,workers=10):
-    """Keep the feed's URLs honest without hammering anyone.
+    """The link-health pass over the jobs feed, run by linkhealth/check.py.
 
-    Cadence (owner, 2026-12-08): a full sweep once a week; on other days only rows that
-    are new or whose title/dates changed, plus a rotating tenth of the rest, so every URL
-    is checked at least weekly but no site sees us every morning. At most two requests a
-    second to any one host: the per-host limit matters more than the global one.
+    Everything that used to live in this function (per-host 0.5 s gate, weekly rotation,
+    HEAD-then-GET confirmation) now lives in the checker, which also reads the page: a
+    redirect to a homepage, a "position filled" page and a silent certificate change are
+    things a status code cannot see. The checker needs two consecutive dead readings before
+    it removes a record, and it archives the record in linkhealth/removed.json.
 
-    Only a GET-confirmed 404/410 is dead. 403, 429, 5xx, timeouts and connection errors
-    are unknown and the row stays.
+    The pass reads the last built feed (/downloads/nursegulf/index.json) and records its
+    verdicts there; emit() then filters this build by them.
     """
-    import concurrent.futures as cf, threading
-    budget=float(budget or os.environ.get('LIVE_BUDGET','600'))
-    try: feed=json.load(open('/downloads/nursegulf/index.json'))
-    except Exception: feed=None
-    if not feed: raise RuntimeError('liveness: no feed to sweep')
-    rows={}
-    for c in feed['countries']:
-        for j in c['jobs']:
-            u=j.get('url')
-            if u and u not in rows: rows[u]=hashlib.md5(f"{j.get('title')}|{j.get('posted')}|{j.get('deadline')}".encode()).hexdigest()[:12]
-    urls=list(rows)
-    try: res=json.load(open(LIVENESS))
-    except Exception: res={}
-    today=datetime.date.today(); doy=today.timetuple().tm_yday
-    week_old=today-datetime.timedelta(days=7)
-    def due(u):
-        e=res.get(u)
-        if not e: return True
-        if e.get('h')!=rows[u]: return True
-        t=e.get('t')
-        if not t: return True
-        try: td=datetime.date.fromisoformat(t)
-        except Exception: return True
-        if td<=week_old: return True
-        if (int(hashlib.md5(u.encode()).hexdigest(),16)%10)==(doy%10): return True
-        return False
-    todo=[u for u in urls if due(u)]
-    host_last={}; hl=threading.Lock()
-    def gate(u):
-        h=re.sub(r'^https?://([^/]+).*',r'\1',u)
-        while True:
-            with hl:
-                now=time.time(); last=host_last.get(h,0)
-                if now-last>=0.5:
-                    host_last[h]=now; return
-                wait=0.5-(now-last)
-            time.sleep(min(wait,0.5))
-    t0=time.time(); done=0
-    def work(u):
-        gate(u)
-        s=_live_probe(u)
-        if _live_class(u,s)=='dead':
-            time.sleep(1.5); gate(u); s2=_live_probe(u)
-            if s2 is not None: s=s2
-        return u,s
-    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
-        futs={ex.submit(work,u):u for u in todo}
-        for f in cf.as_completed(futs):
-            try: u,s=f.result()
-            except Exception: continue
-            res[u]={'t':today.isoformat(),'s':s,'c':_live_class(u,s),'h':rows.get(u)}
-            done+=1
-            if done%200==0: json.dump(res,open(LIVENESS,'w'))
-            if time.time()-t0>budget:
-                for x in futs: x.cancel()
-                break
-    json.dump(res,open(LIVENESS,'w'))
-    from collections import Counter
-    print(f'liveness: {len(urls)} urls in feed, {len(todo)} due, swept {done} in {time.time()-t0:.0f}s',file=sys.stderr)
-    cc=Counter(res[u].get('c') for u in urls if u in res)
-    print(f'liveness_status {dict(cc)}')
-    print(f'liveness_remaining {len([u for u in todo if u not in res or res[u].get("t")!=today.isoformat()])}')
-    try: khcc_check()
-    except Exception as e: print('khcc_portal check failed',type(e).__name__,file=sys.stderr)
-    return res
+    try:
+        sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import linkhealth.check as lh
+    except Exception as e:
+        print(f'linkhealth unavailable ({type(e).__name__}: {e}); jobs liveness skipped',file=sys.stderr)
+        return {}
+    built='/downloads/nursegulf/index.json'
+    jf=built if os.path.exists(built) else os.path.join(os.path.dirname(os.path.abspath(__file__)),'index.json')
+    s=lh.sweep(['jobs'],budget=float(budget or os.environ.get('LIVE_BUDGET','900')),jobs_file=jf)
+    print(f"liveness: checked {s['checked']} dead {s['dead']} removed {s['removed']} "
+          f"flagged {s['flagged']} unknown {s['unknown']} not_reached {s['unchecked']}",file=sys.stderr)
+    return lh.state()['records']
 
 KHCC_STATE='/downloads/nursegulf/khcc_state.json'
 def khcc_check(force=False):
@@ -1405,23 +1353,31 @@ def dead_urls():
     except Exception: return set()
     return {u for u,v in res.items() if v.get('c')=='dead' and not any(h in u for h in WAF_HOSTS)}
 
+def linkhealth_removed():
+    """URLs the link-health checker has removed (two consecutive dead readings), read from
+    linkhealth/removed.json. This module honours that verdict; it does not make its own."""
+    try:
+        sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import linkhealth.check as lh
+        return {v.get('url') for v in lh.removed().values() if v.get('url')}
+    except Exception as e:
+        print(f'linkhealth state unreadable ({type(e).__name__}); nothing filtered on it',file=sys.stderr)
+        return set()
+
 def verify_live(rows,probe=False):
-    """Drop rows whose posting URL is confirmed dead. The liveness stage sweeps every
-    URL in the feed (GET-confirmed 404/410 only); 403, 429 and timeouts are unknown and
-    keep the row. The old rotating probe and gone-list still apply as a second net."""
-    cache=probe_slice(rows) if probe else None
-    if cache is None:
-        try: cache=json.load(open(LIVE_CACHE))
-        except Exception: cache={}
-    gone=load_gone()
-    dead={u for u,v in cache.items() if v.get('s') in DEAD and not any(h in u for h in WAF_HOSTS)}
-    dead|=dead_urls()
-    dead|=set(gone)
+    """Drop only the rows the link-health checker has removed, plus the legacy gone list.
+
+    A single 404, a 403, a timeout, a WAF answer or a checker error never drops a row here:
+    linkhealth/check.py needs two consecutive dead readings, and an unreadable page is not
+    a dead link. The old status-code filter that dropped on one confirmed 404 is gone; it
+    could not tell a WAF block from a vacancy that had closed."""
+    if probe: probe_slice(rows)
+    dead=set(load_gone())|linkhealth_removed()
     dropped=[r for r in rows if (r.get('url') or '') in dead]
     if dropped:
         bysrc={}
         for r in dropped: bysrc[r.get('source','?')]=bysrc.get(r.get('source','?'),0)+1
-        print(f'liveness: dropping {len(dropped)} dead urls {bysrc}',file=sys.stderr)
+        print(f'liveness: dropping {len(dropped)} removed urls {bysrc}',file=sys.stderr)
     return [r for r in rows if (r.get('url') or '') not in dead]
 
 def emit(rows,probe=False):
