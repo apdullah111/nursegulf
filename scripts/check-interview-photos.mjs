@@ -48,7 +48,22 @@ for (const c of bank.collections || []) {
     }
     for (const target of [320, 640]) {
       const sibling = base.replace(/\.webp$/, `-${target}.webp`);
-      if (fs.existsSync(sibling)) continue;
+      if (fs.existsSync(sibling)) {
+        /* A candidate that does not really carry its advertised width is the mis-measure that made a
+           card offer a 640 that was 292 wide. The name has to match the file. */
+        const sw = widthOf(sibling);
+        /* When the base is at least as wide as the candidate, the candidate must really be that
+           wide. When the base is narrower, no candidate wider than the base can exist without
+           upscaling, so the file may only be as wide as the base - it may not claim more. */
+        if (sw) {
+          if (w >= target && Math.abs(sw - target) > 8) {
+            failures.push(`${c.id}: ${path.basename(sibling)} is named ${target} but is ${sw} wide (base is ${w})`);
+          } else if (w < target && sw > w + 8) {
+            failures.push(`${c.id}: ${path.basename(sibling)} is ${sw} wide from a ${w}-wide base - that is an upscale`);
+          }
+        }
+        continue;
+      }
       if (w < target) continue; // never upscale
       failures.push(`${c.id}: ${rel} is ${w} wide but ${path.basename(sibling)} is missing`);
     }
