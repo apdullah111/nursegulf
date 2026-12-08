@@ -1189,8 +1189,6 @@
     var hit = target.closest(INTERACTIVE);
     if (!hit) return;
     if (hit.disabled) return;
-    /* gate off: nothing is intercepted, every click reaches the page */
-    if (!GATE_EVERY_ACTION) return;
     /* the simulator plays signed out: on its own page the click is not intercepted */
     if (!GATE_SIM && onSimPage()) return;
     if (!gatedHere()) return;
