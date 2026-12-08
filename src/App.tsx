@@ -1316,7 +1316,12 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
     { id: 'case', title: 'Case study set', items: caseScreens, minutes: Math.round(((caseScreens || 6) * spec.paceMinutes)), blurb: 'One full case study: six linked screens, one per clinical-judgment step.', caseId: cases[0]?.id },
     { id: 'half', title: 'Half mock', items: poolCount == null ? null : Math.min(Math.round(full / 2), poolCount), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
     { id: 'full', title: 'Full simulation', items: full, minutes: examMinutes, blurb: track === 'nclex' ? `${full} items, the official minimum, up to ${Math.round(examMinutes / 60)} hours: the real exam adapts between ${spec.minItems} and ${spec.maxItems} items inside that clock.` : `${full} items, ${Math.round(examMinutes / 60)} hours, the real interface and the real clock.` },
-  ].filter((o) => track !== 'gulf' || o.id !== 'case');
+  /* The case card used to be hidden on the Gulf track because the SNLE simulation is four-option
+     single-best-answer only. A case set never enters that shell: startExam picks the app shell for
+     any list that carries a case item, which is where Gulf case screens belong. So the card shows
+     on whichever track actually holds case sets, and is absent rather than empty on one that does
+     not. */
+  ].filter((o) => o.id !== 'case' || cases.length > 0);
   return (
     <>
       <div style={{ marginBottom: 18 }}>

@@ -27,6 +27,18 @@ const caseList = [];     // [{ track, id }] in file order, so the first case is 
 let items = 0;
 let cases = 0;
 
+/* A shipped case header does not say which track it belongs to; the items that point at it do.
+   Read those first, so the picker can say how many case sets each track has instead of filing
+   every set under NCLEX. */
+const trackOfCase = {};
+for (const f of files) {
+  const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  for (const raw of data.items || []) {
+    const cid = raw.case_id || raw.caseId;
+    if (cid && !trackOfCase[cid]) trackOfCase[cid] = raw.track || 'gulf';
+  }
+}
+
 for (const f of files) {
   const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   for (const raw of data.items || []) {
@@ -47,7 +59,8 @@ for (const f of files) {
     items++;
   }
   for (const c of data.cases || []) {
-    const track = (c.items && c.items[0] && c.items[0].track) || c.track || 'nclex';
+    const track = trackOfCase[c.case_id || c.id]
+      || (c.items && c.items[0] && c.items[0].track) || c.track || 'nclex';
     cases++;
     totals[`${track}_cases`] = (totals[`${track}_cases`] || 0) + 1;
     caseList.push({ track, id: c.case_id || c.id });

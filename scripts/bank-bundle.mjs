@@ -82,7 +82,14 @@ for (const key of keyNames) {
   for (const [f, b] of m) {
     const ids = new Set(b.data.items.map((i) => i.id));
     const all = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    /* A shipped case header carries no list of its own screens: the link runs the other way, from
+       each item's case_id up to the header. So a header belongs in this group when an item in the
+       group names it. A header that does carry an items/screens list still matches by id, so both
+       shapes travel. Keeping only the second shape dropped every case from every group. */
+    const caseIds = new Set(b.data.items.map((i) => i.case_id || i.caseId).filter(Boolean));
     const keep = (all.cases || []).filter((c) => {
+      const own = c.case_id || c.id;
+      if (own && caseIds.has(own)) return true;
       const kids = c.items || c.screens || [];
       return kids.some((ci) => ids.has(typeof ci === 'string' ? ci : ci?.id));
     });
