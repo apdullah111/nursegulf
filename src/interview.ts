@@ -186,8 +186,13 @@ export const isImageUrl = (url?: string | null): boolean =>
     whose source is not an image has no photograph at all rather than a borrowed one. */
 export const mainPhoto = (c: Collection): PhotoRec | null => {
   const ps = c.photos || [];
-  if (!ps.length || !isImageUrl(c.photo_source)) return null;
-  return ps.find((p) => p.src === `photos/${c.id}.webp`) || ps[0];
+  if (!ps.length) return null;
+  /* photo_source is the credit, not the image: a .pdf there is a provenance page, not a
+     photograph, and gating the cover on it hid Cleopatra's own picture. */
+  /* A cover is used only when the record names one, photos/<id>.webp. An absent cover means the
+     card is a plate and the gallery stays in the gallery: falling back to the first entry would
+     promote an interior to the cover by the side door. */
+  return ps.find((p) => p.src === `photos/${c.id}.webp`) || null;
 };
 
 export const otherPhotos = (c: Collection): PhotoRec[] => {

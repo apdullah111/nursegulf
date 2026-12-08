@@ -101,6 +101,7 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
         </>
       ) : (
         <span className="ph-shot ph-shot--text">
+          <span className="ph-nophoto">No photograph</span>
           <span className="ph-name">{c.name}</span>
           <span className="ph-city">{meta}</span>
         </span>
@@ -145,7 +146,14 @@ const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
 const Read = ({ c }: { c: Collection }) => {
   const accounts = accountItems(c);
   const generic = genericItems(c);
-  const reports = Array.isArray(c.notes) ? c.notes : [];
+  /* A note arrives either as a string or as {text, source}. Both render; anything with no
+     text is dropped, so an empty value can never leave a heading standing over a blank
+     paragraph - and the fallback line below is chosen from what actually rendered. */
+  const reports = (Array.isArray(c.notes) ? c.notes : [])
+    .map((r: any) => (typeof r === 'string'
+      ? { text: r.trim(), source: undefined as any }
+      : { text: String(r?.text ?? '').trim(), source: r?.source }))
+    .filter((r) => r.text);
   return (
     <>
       {c.hiring && (c.hiring.lines?.length || c.hiring.source) ? (
