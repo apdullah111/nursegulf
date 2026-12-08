@@ -47,10 +47,19 @@ export const ALARM_SHAPE: Record<Priority, { pulses: number; pulseMs: number; ga
 export type AudioState = {
   spo2: number;
   hr: number;
+  rr: number;
   alarms: { tone: Priority }[];
   silenced: boolean;
   enabled: boolean;
+  /* the devices, so the bay sounds like a bay rather than like a metronome */
+  pump: { running: boolean; rate: number };
+  vent: { on: boolean };
 };
+
+/** a pump ticks as it delivers; the interval shortens as the rate rises. Model behaviour. */
+export const pumpIntervalMs = (rate: number) => Math.max(140, Math.min(1200, 24000 / Math.max(1, rate)));
+/** a ventilator sounds once per breath, at the rate it is set to */
+export const breathIntervalMs = (rr: number) => 60000 / Math.max(4, Math.min(40, rr));
 
 type Ctx = AudioContext | null;
 
@@ -63,7 +72,12 @@ export class SimAudio {
   private master: GainNode | null = null;
   private lastBeat = 0;
   private lastCycle = 0;
-  private state: AudioState = { spo2: 100, hr: 70, alarms: [], silenced: false, enabled: false };
+  private state: AudioState = {
+    spo2: 100, hr: 70, rr: 14, alarms: [], silenced: false, enabled: false,
+    pump: { running: false, rate: 0 }, vent: { on: false },
+  };
+  private lastPump = 0;
+  private lastBreath = 0;
 
   get enabled() {
     return this.state.enabled;
@@ -82,16 +96,46 @@ export class SimAudio {
     }
     if (this.ctx.state === 'suspended') await this.ctx.resume();
     this.state.enabled = true;
+    if (this.master) this.master.gain.value = 0.22;
+    try { sessionStorage.setItem('sim-sound', 'on'); } catch {}
     return true;
   }
 
   disable() {
     this.state.enabled = false;
     if (this.ctx && this.master) this.master.gain.value = 0;
+    try { sessionStorage.setItem('sim-sound', 'off'); } catch {}
+  }
+
+  /** what the learner chose last time, for the session: a simulator that cannot be silenced
+      is one nobody opens on a train, and one that forgets is one they silence every time */
+  static remembered(): boolean {
+    try { return sessionStorage.getItem('sim-sound') === 'on'; } catch { return false; }
   }
 
   update(s: Partial<AudioState>) {
     this.state = { ...this.state, ...s };
+  }
+
+  /** one breath: a short filtered-noise swell, not a tone, because air is not a note */
+  private breath() {
+    if (!this.ctx || !this.master) return;
+    const t0 = this.ctx.currentTime;
+    const dur = 0.5;
+    const buf = this.ctx.createBuffer(1, Math.ceil(this.ctx.sampleRate * dur), this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 420;
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0, t0);
+    env.gain.linearRampToValueAtTime(0.05, t0 + 0.12);
+    env.gain.linearRampToValueAtTime(0, t0 + dur);
+    src.connect(lp); lp.connect(env); env.connect(this.master);
+    src.start(t0); src.stop(t0 + dur);
   }
 
   private pulse(atMs: number, freq: number, ms: number, gain: number) {
@@ -118,6 +162,15 @@ export class SimAudio {
    */
   tick(nowMs: number) {
     if (!this.state.enabled || !this.ctx) return;
+    /* the devices first: they are quieter and they sit under the monitor */
+    if (this.state.pump.running && this.state.pump.rate > 0) {
+      const p = pumpIntervalMs(this.state.pump.rate);
+      if (nowMs - this.lastPump >= p) { this.lastPump = nowMs; this.pulse(0, 180, 22, 0.05); }
+    }
+    if (this.state.vent.on) {
+      const b = breathIntervalMs(this.state.rr);
+      if (nowMs - this.lastBreath >= b) { this.lastBreath = nowMs; this.breath(); }
+    }
     const beatMs = 60000 / Math.max(30, Math.min(200, this.state.hr));
     if (nowMs - this.lastBeat >= beatMs) {
       this.lastBeat = nowMs;

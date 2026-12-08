@@ -110,6 +110,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
      who watches for ten seconds and sees nothing concludes the drug did nothing */
   const [flashVital, setFlashVital] = useState<string | null>(null);
   const flashTimer = useRef<number | null>(null);
+  /* the sound reads the same state the screen does, and a ref keeps the animation loop from
+     closing over a stale copy of it */
+  const liveRef = useRef<{ pumpUi: any; vent: any }>({ pumpUi: null, vent: null });
   const flashOn = (k: string) => {
     setFlashVital(k);
     if (flashTimer.current) window.clearTimeout(flashTimer.current);
@@ -195,11 +198,19 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         const au = audioRef.current;
         if (au && au.enabled) {
           /* danger is the priority that is not ignorable; warn is advisory */
+          const live = liveRef.current;
+          const anyPump = (['A', 'B'] as const).map((k) => live.pumpUi?.[k]).filter(Boolean);
           au.update({
             spo2: s.v.spo2,
             hr: s.v.hr,
+            rr: s.v.rr,
             silenced: s.silenced,
             alarms: s.alarms.map((a: any) => ({ tone: a.tone === 'danger' ? 'high' : 'advisory' })),
+            pump: {
+              running: anyPump.some((p: any) => p.running),
+              rate: anyPump.filter((p: any) => p.running).reduce((a: number, p: any) => a + p.rate, 0),
+            },
+            vent: { on: !!live.vent?.on },
           });
           au.tick(now);
         }
@@ -438,6 +449,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       sim?.log?.push({ t: sim.t, kind: 'note', text: `Called ${SUPERVISOR.name}. She asked for the numbers.` });
     }
   };
+
+  liveRef.current = { pumpUi, vent };
 
   return (
     <div className="sim-page" data-emph={flashVital || undefined} onPointerMove={moveDrag} onPointerUp={endDrag}>
