@@ -151,6 +151,16 @@ export class Sim {
   private nibpStartedAt = 0;
   lastNibp: { sbp: number; dbp: number; at: number } | null = null;
   fluidMl = 0;
+  /* ---- circulatory death -------------------------------------------------
+     VF is not the only way a patient dies. This one loses the circulation with an organised
+     rhythm still on the monitor: the pressure falls until nothing is being perfused and there
+     is no rhythm change to announce it. Without a state for that the case could not end at all
+     - a student could watch the patient die while the simulator went on asking for the next
+     action. Ninety seconds below a MAP of 20 is the threshold: long enough that a transient
+     trough does not kill, short enough that a patient who is not being perfused is not left
+     running. It is model behaviour with no citation implied; the VF ending keeps its own rule. */
+  circulatoryDeathAt: number | null = null;
+  private lowOutputFor = 0;
   /* ---- the ventilator ---------------------------------------------------
      A device, like the pumps: settings the nurse sets, and the physiology reads them.
      FiO2 drives alveolar oxygen (already modelled), PEEP recruits collapsed lung and
@@ -575,6 +585,11 @@ export class Sim {
     this.lactateTrace.push({ t: this.t, v: s.lactate });
     if (this.lactateTrace.length > 400) this.lactateTrace.shift();
     this.v = this.compute();
+    if (this.v.rhythm !== 'vf') {
+      if (this.v.map < 20) this.lowOutputFor += dt;
+      else this.lowOutputFor = 0;
+      if (this.circulatoryDeathAt === null && this.lowOutputFor >= 90) this.circulatoryDeathAt = this.t;
+    }
     if (this.t - this.lastSampleAt >= 5) {
       this.lastSampleAt = this.t;
       this.trace.push({

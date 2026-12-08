@@ -178,8 +178,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [debrief, setDebrief] = useState(false);
   /* How the run ended. A scenario that never ends is a room you can leave by the door
      whenever you like; these two are the only exits that mean anything clinically. */
-  const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
-  const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
+  const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number; why?: 'rhythm' | 'circulation' }>(null);
+  const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number; why?: 'rhythm' | 'circulation' }>(null);
   const stableForRef = useRef(0);
   /* The teaching point is watching a number move while you do something, and at 360 the dock
      and the monitor are never on screen together. This pins the same three values, and the
@@ -320,7 +320,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         if (!outcomeRef.current) {
           const tg = scenario.targets;
           if (s.v.rhythm === 'vf' && s.st.arrest > 120) {
-            outcomeRef.current = { kind: 'lost', at: s.t };
+            outcomeRef.current = { kind: 'lost', at: s.t, why: 'rhythm' };
+            setOutcome(outcomeRef.current); setDebrief(true);
+          } else if (s.circulatoryDeathAt !== null) {
+            /* the other way to be lost: an organised rhythm and no circulation to go with it */
+            outcomeRef.current = { kind: 'lost', at: s.circulatoryDeathAt, why: 'circulation' };
             setOutcome(outcomeRef.current); setDebrief(true);
           } else if (s.v.rhythm !== 'vf' && s.v.map >= tg.map && s.v.spo2 >= tg.spo2 && s.v.lactate < 2.4) {
             stableForRef.current += dt;
@@ -1336,7 +1340,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             {outcome && (
               <p className={'sim-lead sim-outcome ' + outcome.kind}>
                 {outcome.kind === 'lost'
-                  ? 'The patient was lost at ' + fmtDuration(outcome.at) + '. The rhythm was not restored.'
+                  ? (outcome.why === 'circulation'
+                    ? 'The patient was lost at ' + fmtDuration(outcome.at) + '. The rhythm stayed organised the whole way; the circulation had failed.'
+                    : 'The patient was lost at ' + fmtDuration(outcome.at) + '. The rhythm was not restored.')
                   : 'Stabilised at ' + fmtDuration(outcome.at) + ' and handed over: pressure, oxygen and lactate all at target and holding.'}
               </p>
             )}
