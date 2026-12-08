@@ -508,7 +508,8 @@
     /* The consent line scrolls with the fields. Pinned with the button it sat on
        top of the last field on a phone and hid the field's own helper text. */
     var foot = h('div', { class: 'ng-foot' }, [error, btn]);
-    var form = h('form', { novalidate: true, autocomplete: 'on' }, [name.node, email.node, phone.node, pw.node, keyid.node, consentWrap, foot]);
+    var fields = h('div', { class: 'ng-fields' }, [name.node, email.node, phone.node, pw.node, keyid.node, consentWrap]);
+    var form = h('form', { novalidate: true, autocomplete: 'on', class: 'ng-signup-form' }, [fields, foot]);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
