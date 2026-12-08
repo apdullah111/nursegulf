@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { PALETTE, TIMING, ANATOMY } from './scene/settings';
 import { webglAvailable, detectTier, prefersReducedMotion } from './scene/quality';
@@ -230,6 +231,10 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     };
 
     const loader = new GLTFLoader();
+    /* the specimen ships meshopt-compressed: same 21,644 triangles and the same
+       pixels, 145 KB on the wire instead of 465 KB. The decoder is 25 KB and
+       joins this lazy chunk, so it never touches the first question. */
+    loader.setMeshoptDecoder(MeshoptDecoder);
     __M('ng:glb-request');
     loader.load(
       /* site-root path: './models/heart.glb' resolves under whatever page the hero is on,

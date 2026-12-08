@@ -238,3 +238,24 @@ so instead of ranking on titles. A country with no records produces no frequency
 - It does not add a line for a licence the destination board issues (SNB, NMC, SCFHS). Those are
   marked "Before applying", because no CV edit can produce them.
 - It does not touch the exam shells, their CSS or their item renderers.
+
+## The heart model is meshopt-compressed: check the names after you re-compress it
+
+`public/models/heart.glb` is meshopt-compressed (EXT_meshopt_compression, float
+attributes, no quantization). It is 145-200 KB instead of 675 KB, the geometry is
+unchanged, and `Heart3D.tsx` gives GLTFLoader the meshopt decoder before it loads.
+
+The trap: the obvious tool for this is gltfpack, and gltfpack's default output
+merges the six structures into one mesh and drops their names. three.js then calls
+them `mesh_0` to `mesh_5`. Nothing fails. The build is green, the page loads, the
+model draws, and it looks fine at a glance - but `Heart3D.tsx` decides the
+right-atrium-wall correction, the muscle tone lift and the valve/cava palette from
+the mesh name, so all three silently stop applying and the hero paints a different
+heart. It is the worst kind of wrong: the artifact renders, so no check catches it.
+
+If you re-compress the model, do two things. Keep the structure (`-kn -km` with
+gltfpack, or use gltf-transform's `meshopt` command, which keeps it by default),
+and then prove the names survived by parsing the file with three and printing
+`mesh.name` for every mesh - not by looking at the binary, and not by eyeballing
+the render. The expected names are right-atrium-wall, ventricular-wall,
+tricuspid-valve, superior-vena-cava, pulmonary-trunk, ascending-aorta.
