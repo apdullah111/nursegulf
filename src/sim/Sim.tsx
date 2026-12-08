@@ -143,6 +143,17 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
      when the pixels are ready to paint, which is the only signal that means what is needed. */
   const [photoReady, setPhotoReady] = useState(false);
   useEffect(() => {
+    const el = document.querySelector('.sim-mon');
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      if (e) setMonOut(!e.isIntersecting);
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [prebrief]);
+
+  useEffect(() => {
     let live = true;
     const img = new Image();
     const done = () => { if (live) setPhotoReady(true); };
@@ -158,6 +169,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
   const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
   const stableForRef = useRef(0);
+  /* The teaching point is watching a number move while you do something, and at 360 the dock
+     and the monitor are never on screen together. This pins the same three values, and the
+     count of live alarms as a number only - a second set of chips would be a second alarm row
+     to reconcile, and one of them would eventually disagree. */
+  const [monOut, setMonOut] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -699,6 +715,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       </div>
 
       <div className="sim-dock">
+        {/* the values sit with the controls, in the flow, so they never cover the alarm row */}
+        {monOut && !prebrief && !debrief && (
+          <div className="sim-vstrip" role="status" aria-label="Live values">
+            <span><b>{Math.round(snap.v?.map || 0)}</b> MAP</span>
+            <span><b>{Math.round(snap.v?.hr || 0)}</b> HR</span>
+            <span><b>{Math.round(snap.v?.spo2 || 0)}</b> SpO₂</span>
+            <span className="sim-vstrip-alarms">{snap.alarms.length} alarm{snap.alarms.length === 1 ? '' : 's'}</span>
+          </div>
+        )}
         {(['A', 'B'] as PumpChannel[]).map((ch) => {
           const drugId = drugIn(ch);
           const d = drugId ? DRUGS.find((x) => x.id === drugId)! : null;

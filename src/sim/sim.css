@@ -29,7 +29,9 @@
      the top right, and a way out must not cover the thing a nurse is reading */
   /* the way out keeps its own strip at rest, so it never sits on the patient's name, and
      sticks under the site header once you scroll past it */
-  .sim-leave-bar{position:sticky; top:60px; z-index:35; justify-content:flex-start; pointer-events:none; padding:2px 0 4px}
+  /* in the flow, not over the monitor: a sticky way out sat on the alarm row and swallowed
+     taps aimed at the MAP chip. A way out of the bay is not needed at the thumb mid-drug. */
+  .sim-leave-bar{position:static; justify-content:flex-start; padding:2px 0 4px}
   .sim-leave{pointer-events:auto; margin:0 0 0 2px; background:#0a161b; box-shadow:0 10px 24px -12px #000}
 }
 .sim-verdict{font-size:var(--fs-meta); font-weight:700; padding:6px 12px; border-radius:var(--r-pill); border:1px solid var(--c-line); background:var(--c-surface); color:var(--c-ink-2); max-width:46ch; text-align:left}
@@ -846,4 +848,11 @@
 
 /* Leave the bay is sticky; without a ground of its own it reads as an overlay on whatever
    scrolls under it */
-.sim-leave{background:rgba(10,20,26,.94); backdrop-filter:blur(6px)}
+/* A way out of the bay is not a control a student needs at their thumb while working a drug,
+   and it has no business floating over a monitor: it sits in the flow at the top of the page. */
+.sim-leave{position:static; background:rgba(10,20,26,.94)}
+
+/* the values follow the student down the page; the alarm chips do not */
+.sim-vstrip{position:static; display:flex; align-items:baseline; gap:14px; padding:8px 12px; background:rgba(8,16,20,.96); backdrop-filter:blur(8px); border-bottom:1px solid rgba(220,238,242,.14); font-size:var(--fs-meta); color:#dceef2}
+.sim-vstrip b{font-size:15px; font-weight:700; margin-right:3px}
+.sim-vstrip-alarms{margin-left:auto; opacity:.8}
