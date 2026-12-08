@@ -23,6 +23,7 @@ export const ROUTES = [
   { id: 'interview/cleopatra', path: 'interview/cleopatra', priority: '0.8', changefreq: 'monthly' },
   { id: 'interview/kfshrc', path: 'interview/kfshrc', priority: '0.8', changefreq: 'monthly' },
   { id: 'interview/kfmc', path: 'interview/kfmc', priority: '0.8', changefreq: 'monthly' },
+  { id: 'interview/al-salam', path: 'interview/al-salam', priority: '0.8', changefreq: 'monthly' },
   { id: 'jobs', path: 'jobs', priority: '0.7', changefreq: 'weekly' },
   { id: 'scholarships', path: 'scholarships', priority: '0.7', changefreq: 'weekly' },
   { id: 'courses', path: 'courses', priority: '0.6', changefreq: 'monthly' },

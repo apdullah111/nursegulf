@@ -112,7 +112,7 @@ export async function loadBank(): Promise<BankState> {
 
 /** One ratio everywhere: the tile, the in-page header and the full-screen view all crop 4:5,
     so the same photograph reads identically wherever it appears. Widths are pre-generated. */
-export const PHOTO_WIDTHS = [320, 640];
+export const PHOTO_WIDTHS = [320, 640, 960, 1280];
 
 export const photoHref = (c: Collection, width = 0): string =>
   c.photo
