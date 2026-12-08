@@ -488,3 +488,18 @@ session. Read once per build, one query per keyword (nurse, nursing, midwife), p
 response's own pages count. Nine nursing requisitions, matching the nine rows that were read by hand
 exactly - same titles, dates, cities and posting uris - so the adapter replaced the hand read rather
 than changing the feed. Posting URL: https://talents.hmg.com/jobs/{uri}.
+
+## New Zealand country note, 8 December 2026
+Nursing Council of New Zealand, Internationally Qualified Nurses (nursingcouncil.org.nz/IQN) and its
+English Language Competence Policy Guidance (19 August 2022). Two steps, in this order: verify and
+authenticate your documents with TruMerit, the Council's verification partner (formerly CGFNS),
+before you can apply; then apply to the Council to be registered. You cannot apply to the Council
+directly. The assessment does not wait on a job offer, and the Council asks for a written offer, not
+a verbal one, to be emailed to iqn@nursingcouncil.org.nz while a registration is in progress.
+English: OET minimum 350 in reading, listening and speaking and 300 in writing; IELTS Academic
+minimum 7 in reading, listening and speaking and 6.5 in writing; scores may be met across more than
+one sitting within 12 months of the first sitting and within three years of the verification report
+reaching the Council; online computer-based tests are not accepted, in-centre computer tests are.
+The page sentence: "Registering in New Zealand means verifying your documents with TruMerit first,
+then the Nursing Council, with IELTS Academic 7 or OET 350 needed in English. See
+nursingcouncil.org.nz." Not verified: whether any employer's offer changes the order of the steps.
