@@ -86,13 +86,13 @@ Top level is an OBJECT, and has been since the first published file (commit 0d64
                    "file":"countries/SA.json", "file_gz_kb":2,
                    "desc_parts":["desc/SA-1.json"], "desc_chunk":250, "desc_gz_kb":9 }, ... ] }
 ```
-Only non-zero countries appear. `desc_parts` is absent when the country has no description text.
+Every code in the coverage appears. A country with nothing open still appears, with `count: 0` and no `file` key (it also has a `countries/<CC>.json` with an empty `jobs` array, so a client that fetches by code gets an empty list rather than a 404). `desc_parts` is absent when the country has no description text.
 
 ### 3. `jobs/countries/<CC>.json` - one country's list
 ```
 { "generated_at": "...", "code":"SA", "name":"...", "name_ar":"...", "count":27, "jobs":[ <job>, ... ] }
 ```
-Same job objects and same order as that country inside index.json.
+Same job objects and same order as that country inside index.json. Every one of the nineteen codes has a file, including the four with nothing open, whose files carry an empty `jobs` array: a 404 and an empty country look identical to a client, and only one of them is a bug. The nineteen files together are 740 B larger raw than index.json (the per-file wrapper, plus gzip compressing nineteen responses worse than one), with no row duplicated.
 
 ### 4. `jobs/desc/<CC>-<n>.json` - full description text, fetched only when a card opens
 ```
