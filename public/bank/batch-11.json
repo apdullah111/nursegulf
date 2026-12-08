@@ -236,21 +236,21 @@
    "item_type": "bowtie",
    "stem": "A patient with a urinary source of infection has a temperature of 39.4 C, blood pressure 82/44 mmHg, heart rate 130/min, lactate 5.0 mmol/L and is confused. Complete the grid: select the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
    "options": [
-    "Obtain blood and urine cultures then give the prescribed antibiotic",
-    "Give the prescribed 30 mL/kg crystalloid bolus",
-    "Mean arterial pressure",
     "Mental status and urine output",
     "Disseminated intravascular coagulation",
-    "Acute respiratory distress syndrome",
     "Give an antipyretic and reassess in four hours",
+    "Acute respiratory distress syndrome",
     "Monitor temperature every six hours",
-    "Anticipate hyperkalaemia as the main complication"
+    "Anticipate hyperkalaemia as the main complication",
+    "Obtain blood and urine cultures then give the prescribed antibiotic",
+    "Mean arterial pressure",
+    "Give the prescribed 30 mL/kg crystalloid bolus"
    ],
    "explanation_correct": "In septic shock, cultures followed at once by antibiotics and weight-based fluids treat the cause. Perfusion is tracked by mean arterial pressure, mental status and urine output, and DIC and ARDS are the complications to anticipate.",
    "explanations_wrong": {
-    "6": "An antipyretic and reassessment delays the antibiotics needed for the urinary source of sepsis.",
-    "7": "Six-hourly temperature monitoring is far too infrequent in shock.",
-    "8": "Hyperkalaemia can occur but is not the complication this picture predicts."
+    "2": "An antipyretic and reassessment delays the antibiotics needed for the urinary source of sepsis.",
+    "4": "Six-hourly temperature monitoring is far too infrequent in shock.",
+    "5": "Hyperkalaemia can occur but is not the complication this picture predicts."
    },
    "key_point": "Septic shock: cultures, antibiotics, fluids; watch MAP, mentation, urine.",
    "interaction": {
@@ -264,34 +264,34 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       6,
+       8
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       0,
+       7
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       1,
+       3
       ]
      }
     ]
    },
-   "correct_index": 0,
+   "correct_index": 6,
    "correct_indices": [
     0,
     1,
-    2,
     3,
-    4,
-    5
+    6,
+    7,
+    8
    ],
    "id": "nclex-0207"
   },

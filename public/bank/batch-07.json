@@ -236,21 +236,21 @@
    "item_type": "bowtie",
    "stem": "A patient is on the second day after an open bowel resection. Temperature 38.7 C, heart rate 122/min, blood pressure 96/58 mmHg, respiratory rate 26/min, urine 15 mL/hour. Complete the grid: select the two actions to take, the two parameters to monitor and the two complications to anticipate.",
    "options": [
-    "Obtain blood cultures and lactate",
-    "Give the prescribed broad-spectrum antibiotic and fluid bolus",
-    "Mean arterial pressure",
+    "Anticipate a pulmonary embolism as the primary complication",
     "Urine output",
-    "Anastomotic leak",
-    "Acute kidney injury",
+    "Mean arterial pressure",
     "Give an antipyretic and reassess in four hours",
     "Monitor temperature every eight hours",
-    "Anticipate a pulmonary embolism as the primary complication"
+    "Anastomotic leak",
+    "Give the prescribed broad-spectrum antibiotic and fluid bolus",
+    "Acute kidney injury",
+    "Obtain blood cultures and lactate"
    ],
    "explanation_correct": "This is postoperative sepsis. Cultures with prompt antibiotics and fluids treat it, perfusion is tracked through mean arterial pressure and urine output, and anastomotic leak and acute kidney injury are the complications to watch for.",
    "explanations_wrong": {
-    "6": "An antipyretic and reassessment in four hours delays the antibiotics needed for sepsis.",
-    "7": "Eight-hourly temperature monitoring is too sparse for a patient this unwell.",
-    "8": "Pulmonary embolism is possible after surgery but is not the complication this presentation points to."
+    "0": "Pulmonary embolism is possible after surgery but is not the complication this presentation points to.",
+    "3": "An antipyretic and reassessment in four hours delays the antibiotics needed for sepsis.",
+    "4": "Eight-hourly temperature monitoring is too sparse for a patient this unwell."
    },
    "key_point": "Post-op sepsis: cultures, antibiotics, fluids; watch MAP, urine, leak and kidneys.",
    "interaction": {
@@ -264,34 +264,34 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       6,
+       8
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       1,
+       2
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       5,
+       7
       ]
      }
     ]
    },
-   "correct_index": 0,
+   "correct_index": 8,
    "correct_indices": [
-    0,
     1,
     2,
-    3,
-    4,
-    5
+    5,
+    6,
+    7,
+    8
    ],
    "id": "nclex-0107"
   },

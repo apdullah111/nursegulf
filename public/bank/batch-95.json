@@ -958,30 +958,30 @@
    "item_type": "bowtie",
    "stem": "A client with Parkinson's disease is admitted and has fallen twice at home. Complete the plan by choosing the actions, the parameters to monitor and the problems to prevent.",
    "options": [
-    "Keep the bed low with the call bell in reach and assist with every transfer",
-    "Ask the physiotherapist to review his walking aid and gait",
-    "Monitor his blood pressure lying and standing",
-    "Monitor how steady he is when he first stands up",
-    "Watch for a head injury after any fall",
-    "Watch for a fracture or a loss of confidence that keeps him in bed",
-    "Apply wrist restraints at night to keep him in bed",
     "Keep the bed at working height so he can reach his things",
-    "Leave him to walk unaided so he keeps his independence"
+    "Keep the bed low with the call bell in reach and assist with every transfer",
+    "Monitor his blood pressure lying and standing",
+    "Apply wrist restraints at night to keep him in bed",
+    "Watch for a head injury after any fall",
+    "Monitor how steady he is when he first stands up",
+    "Leave him to walk unaided so he keeps his independence",
+    "Ask the physiotherapist to review his walking aid and gait",
+    "Watch for a fracture or a loss of confidence that keeps him in bed"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
     2,
-    3,
     4,
-    5
+    5,
+    7,
+    8
    ],
    "explanation_correct": "A low bed with help for transfers, a gait review, lying and standing pressures, steadiness on standing and watching for injury after a fall make up the plan.",
    "explanations_wrong": {
-    "6": "Restraints increase agitation and injury and are not a falls measure.",
-    "7": "A high bed makes a fall more likely and more serious.",
-    "8": "Unaided walking for a client who has already fallen is unsafe."
+    "0": "A high bed makes a fall more likely and more serious.",
+    "3": "Restraints increase agitation and injury and are not a falls measure.",
+    "6": "Unaided walking for a client who has already fallen is unsafe."
    },
    "key_point": "Falls plan: low bed, assist transfers, gait review, standing pressures, watch for injury.",
    "interaction": {
@@ -995,22 +995,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       1,
+       7
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
        2,
-       3
+       5
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
        4,
-       5
+       8
       ]
      }
     ]

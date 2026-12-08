@@ -39,7 +39,7 @@ import json, glob, re, sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANK = os.path.join(ROOT, 'public/bank')
 
-ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study', 'highlight'}
+ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study', 'highlight', 'bowtie'}
 
 POSITIONAL = [
  r'\ball of the above\b', r'\bnone of the above\b', r'\bboth of the above\b', r'\bneither of the above\b',
@@ -118,6 +118,15 @@ def shuffle_item(it, seed=None):
     new['options'] = [opts[old] for old in order]
     if isinstance(it.get('correct_index'), int): new['correct_index'] = inv[it['correct_index']]
     if it.get('correct_indices'): new['correct_indices'] = sorted(inv[i] for i in it['correct_indices'])
+    itr = it.get('interaction')
+    if isinstance(itr, dict) and isinstance(itr.get('rows'), list):
+        rows = []
+        for r in itr['rows']:
+            r2 = dict(r)
+            if isinstance(r.get('correct_indices'), list):
+                r2['correct_indices'] = sorted(inv[int(x)] for x in r['correct_indices'])
+            rows.append(r2)
+        new['interaction'] = dict(itr, rows=rows)
     w = it.get('explanations_wrong')
     if isinstance(w, dict) and w:
         new['explanations_wrong'] = {str(inv[int(k)]): v for k, v in sorted(w.items(), key=lambda kv: int(kv[0]))}
@@ -160,7 +169,6 @@ def plan(items, only=None):
         t = it.get('item_type')
         if only and t not in only: continue
         if t == 'matrix': excluded['matrix: the rows and columns are the table'].append(it); continue
-        if t == 'bowtie': excluded['bowtie: nine options in three buckets the grid addresses by index'].append(it); continue
         if t not in ELIGIBLE: excluded['unknown item type'].append(it); continue
         pos = positional_kind(it)
         if pos: excluded['names a position in the stem or options'].append(it); continue

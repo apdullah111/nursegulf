@@ -345,21 +345,21 @@
    "item_type": "bowtie",
    "stem": "Ten minutes after an intravenous antibiotic a patient develops hives, facial swelling, wheezing and a blood pressure of 78/40 mmHg. Complete the grid: select the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
    "options": [
+    "Anticipate hyperglycaemia as the main complication",
+    "Airway obstruction from laryngeal oedema",
     "Stop the antibiotic infusion",
     "Give the prescribed intramuscular epinephrine",
     "Airway patency and work of breathing",
-    "Blood pressure and heart rate",
-    "Airway obstruction from laryngeal oedema",
-    "Cardiac arrest",
-    "Slow the infusion and continue to observe",
     "Monitor temperature every four hours",
-    "Anticipate hyperglycaemia as the main complication"
+    "Slow the infusion and continue to observe",
+    "Blood pressure and heart rate",
+    "Cardiac arrest"
    ],
    "explanation_correct": "Anaphylaxis is treated by stopping the trigger and giving intramuscular epinephrine at once. Airway and breathing plus blood pressure and pulse are monitored, and laryngeal oedema with cardiac arrest are the complications to anticipate.",
    "explanations_wrong": {
-    "6": "Slowing the infusion and continuing keeps delivering the trigger of the reaction.",
-    "7": "Four-hourly temperature checks miss the deterioration that happens in minutes.",
-    "8": "Hyperglycaemia is not the complication this presentation predicts."
+    "0": "Hyperglycaemia is not the complication this presentation predicts.",
+    "5": "Four-hourly temperature checks miss the deterioration that happens in minutes.",
+    "6": "Slowing the infusion and continuing keeps delivering the trigger of the reaction."
    },
    "key_point": "Anaphylaxis: stop the trigger, IM epinephrine, watch airway and pressure.",
    "interaction": {
@@ -373,34 +373,34 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
-      ]
-     },
-     {
-      "bucket": "parameters_to_monitor",
-      "correct_indices": [
        2,
        3
       ]
      },
      {
-      "bucket": "potential_complications",
+      "bucket": "parameters_to_monitor",
       "correct_indices": [
        4,
-       5
+       7
+      ]
+     },
+     {
+      "bucket": "potential_complications",
+      "correct_indices": [
+       1,
+       8
       ]
      }
     ]
    },
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
     2,
     3,
     4,
-    5
+    7,
+    8
    ],
    "id": "nclex-0312"
   },

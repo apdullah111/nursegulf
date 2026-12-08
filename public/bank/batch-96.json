@@ -726,30 +726,30 @@
    "item_type": "bowtie",
    "stem": "A client on the ward has become confused with a temperature of 38.9 C, a pulse of 116/min and a respiratory rate of 26/min. Complete the plan by choosing the actions, the parameters to monitor and the complications to prevent.",
    "options": [
-    "Take blood cultures and give the prescribed antibiotics without delay",
-    "Give the prescribed fluid bolus and keep the airway clear",
     "Monitor blood pressure and heart rate closely",
-    "Monitor urine output and mental state",
-    "Watch for a falling blood pressure that does not respond to fluid",
-    "Watch for reduced urine output and cold mottled skin",
-    "Wait for the morning round before starting antibiotics",
     "Give a antipyretic and reassess in four hours",
-    "Restrict fluids to protect the heart"
+    "Restrict fluids to protect the heart",
+    "Wait for the morning round before starting antibiotics",
+    "Monitor urine output and mental state",
+    "Watch for reduced urine output and cold mottled skin",
+    "Watch for a falling blood pressure that does not respond to fluid",
+    "Give the prescribed fluid bolus and keep the airway clear",
+    "Take blood cultures and give the prescribed antibiotics without delay"
    ],
-   "correct_index": 0,
+   "correct_index": 8,
    "correct_indices": [
     0,
-    1,
-    2,
-    3,
     4,
-    5
+    5,
+    6,
+    7,
+    8
    ],
    "explanation_correct": "Sepsis care is cultures and antibiotics fast, prescribed fluids, and close watching of pressure, pulse, urine output and mental state, with vigilance for shock.",
    "explanations_wrong": {
-    "6": "Waiting for the round delays antibiotics in a time critical situation.",
-    "7": "A single antipyretic and a four hour wait ignores the deterioration.",
-    "8": "Fluid restriction works against the treatment of sepsis."
+    "1": "A single antipyretic and a four hour wait ignores the deterioration.",
+    "2": "Fluid restriction works against the treatment of sepsis.",
+    "3": "Waiting for the round delays antibiotics in a time critical situation."
    },
    "key_point": "Suspected sepsis: cultures and antibiotics fast, fluids, monitor pressure and urine.",
    "interaction": {
@@ -763,22 +763,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       7,
+       8
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       0,
+       4
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       5,
+       6
       ]
      }
     ]

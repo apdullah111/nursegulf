@@ -815,30 +815,30 @@
    "item_type": "bowtie",
    "stem": "A client is six hours after a laparotomy. He is restless, his pulse is 124/min, his blood pressure is 98/60 mmHg and his urine output is 15 mL in two hours. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two problems to anticipate.",
    "options": [
-    "Check the wound and drains for bleeding and report at once",
+    "Anticipate that the low urine output is only because he is dehydrated from fasting",
+    "Give a sedative to settle the restlessness",
+    "Acute kidney injury",
     "Give the prescribed fluid bolus and keep him warm",
+    "Recheck the observations in four hours",
+    "Hypovolaemic shock",
     "Pulse and blood pressure",
     "Urine output",
-    "Hypovolaemic shock",
-    "Acute kidney injury",
-    "Give a sedative to settle the restlessness",
-    "Recheck the observations in four hours",
-    "Anticipate that the low urine output is only because he is dehydrated from fasting"
+    "Check the wound and drains for bleeding and report at once"
    ],
-   "correct_index": 0,
+   "correct_index": 8,
    "correct_indices": [
-    0,
-    1,
     2,
     3,
-    4,
-    5
+    5,
+    6,
+    7,
+    8
    ],
    "explanation_correct": "This is developing hypovolaemic shock after surgery. Checking for bleeding with a prescribed fluid bolus are the actions, pulse, pressure and urine output are what to monitor, and shock with acute kidney injury are the complications to anticipate.",
    "explanations_wrong": {
-    "6": "Sedation masks the signs of deterioration.",
-    "7": "Four hourly observations are far too infrequent for this client.",
-    "8": "Fasting alone does not explain this picture; bleeding must be excluded."
+    "0": "Fasting alone does not explain this picture; bleeding must be excluded.",
+    "1": "Sedation masks the signs of deterioration.",
+    "4": "Four hourly observations are far too infrequent for this client."
    },
    "key_point": "Post-operative deterioration: look for bleeding, give fluids, watch pressure and urine.",
    "interaction": {
@@ -852,21 +852,21 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       3,
+       8
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       6,
+       7
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
+       2,
        5
       ]
      }

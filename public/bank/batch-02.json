@@ -236,31 +236,31 @@
    "item_type": "bowtie",
    "stem": "A 55-year-old woman is admitted with pyelonephritis. She is confused, temperature is 39.1 C, heart rate 128/min, blood pressure 84/48 mmHg, respiratory rate 26/min and lactate 4.2 mmol/L. Her urine output has been 60 mL in four hours. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
    "options": [
+    "Monitor temperature every four hours",
     "Obtain blood cultures before starting antibiotics",
+    "Urine output",
+    "Give paracetamol for the temperature and reassess in one hour",
+    "Anticipate anaphylaxis with the first antibiotic dose",
+    "Disseminated intravascular coagulation",
     "Give a 30 mL/kg crystalloid bolus",
     "Mean arterial pressure",
-    "Urine output",
-    "Acute kidney injury",
-    "Disseminated intravascular coagulation",
-    "Give paracetamol for the temperature and reassess in one hour",
-    "Monitor temperature every four hours",
-    "Anticipate anaphylaxis with the first antibiotic dose"
+    "Acute kidney injury"
    ],
    "explanation_correct": "This is septic shock. Cultures then prompt antibiotics and a weight-based fluid bolus treat the cause; mean arterial pressure and urine output track perfusion; acute kidney injury and disseminated intravascular coagulation are the complications to watch for.",
    "explanations_wrong": {
-    "6": "Treating only the temperature delays antibiotics in a time-critical presentation.",
-    "7": "Four-hourly temperature monitoring is too sparse for a patient in septic shock, whose response is judged on perfusion.",
-    "8": "Anaphylaxis is a possible drug reaction, not the predictable complication of the illness that shapes monitoring."
+    "0": "Four-hourly temperature monitoring is too sparse for a patient in septic shock, whose response is judged on perfusion.",
+    "3": "Treating only the temperature delays antibiotics in a time-critical presentation.",
+    "4": "Anaphylaxis is a possible drug reaction, not the predictable complication of the illness that shapes monitoring."
    },
    "key_point": "Septic shock: cultures and fluids now, watch MAP and urine output, expect AKI and DIC.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
     2,
-    3,
-    4,
-    5
+    5,
+    6,
+    7,
+    8
    ],
    "id": "nclex-0007",
    "interaction": {
@@ -274,22 +274,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       1,
+       6
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
        2,
-       3
+       7
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       5,
+       8
       ]
      }
     ]

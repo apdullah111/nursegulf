@@ -949,30 +949,30 @@
    "item_type": "bowtie",
    "stem": "A 78-year-old woman is admitted after a fall at home. She is confused, has been given a sedative for agitation and needs the toilet often at night. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two problems to anticipate.",
    "options": [
-    "Put her in a low bed near the nurses' station and check her frequently",
-    "Ask the prescriber to review the sedative",
-    "Level of alertness and orientation",
-    "Number of unassisted attempts to get up",
+    "Anticipate that the sedative will improve her balance",
     "Pressure injury from lying still",
-    "A fracture from a further fall",
+    "Put her in a low bed near the nurses' station and check her frequently",
+    "Number of unassisted attempts to get up",
     "Raise all four bed rails and leave her alone",
+    "Level of alertness and orientation",
     "Check on her once at the start of the shift",
-    "Anticipate that the sedative will improve her balance"
+    "Ask the prescriber to review the sedative",
+    "A fracture from a further fall"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
     2,
     3,
-    4,
-    5
+    5,
+    7,
+    8
    ],
    "explanation_correct": "This is a high fall risk. A low bed near staff with frequent checks and a review of the sedative address the causes, alertness and attempts to get up track the risk, and pressure damage and a further fracture are what to anticipate.",
    "explanations_wrong": {
-    "6": "Four raised rails can be climbed and do not replace supervision.",
-    "7": "Checking once a shift is far too little for this client.",
-    "8": "A sedative increases confusion and the risk of falling rather than improving balance."
+    "0": "A sedative increases confusion and the risk of falling rather than improving balance.",
+    "4": "Four raised rails can be climbed and do not replace supervision.",
+    "6": "Checking once a shift is far too little for this client."
    },
    "key_point": "High fall risk: low bed near staff, review sedation, watch alertness.",
    "interaction": {
@@ -986,22 +986,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       2,
+       7
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       3,
+       5
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       1,
+       8
       ]
      }
     ]

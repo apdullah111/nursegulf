@@ -869,29 +869,29 @@
    "item_type": "bowtie",
    "stem": "A client with an indwelling urinary catheter has a temperature of 38.6 C, a pulse of 112/min and cloudy urine. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two problems to anticipate.",
    "options": [
-    "Escalate using the sepsis pathway and take cultures as ordered",
-    "Give the prescribed antibiotic within the pathway time",
-    "Temperature and heart rate",
     "Urine output and blood pressure",
+    "Temperature and heart rate",
     "Acute kidney injury",
     "Confusion from poor perfusion",
-    "Remove the catheter and send no specimen",
     "Wait for the next shift to review the temperature",
+    "Escalate using the sepsis pathway and take cultures as ordered",
+    "Give the prescribed antibiotic within the pathway time",
+    "Remove the catheter and send no specimen",
     "Anticipate that the infection will settle without treatment"
    ],
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
     1,
     2,
     3,
-    4,
-    5
+    5,
+    6
    ],
    "explanation_correct": "This is a catheter associated urinary infection with possible sepsis. Escalating on the pathway with cultures and a timely antibiotic are the actions, temperature, heart rate, urine output and pressure are what to monitor, and kidney injury and confusion are the complications to anticipate.",
    "explanations_wrong": {
-    "6": "Removing the catheter without a specimen loses the organism.",
-    "7": "Waiting a shift delays treatment that is time critical.",
+    "4": "Waiting a shift delays treatment that is time critical.",
+    "7": "Removing the catheter without a specimen loses the organism.",
     "8": "An infection with these signs does not settle without treatment."
    },
    "key_point": "Catheter infection with sepsis signs: escalate, culture, antibiotic in time, watch perfusion.",
@@ -906,22 +906,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       5,
+       6
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       0,
+       1
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       2,
+       3
       ]
      }
     ]
