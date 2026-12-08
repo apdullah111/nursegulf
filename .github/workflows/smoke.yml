@@ -22,6 +22,17 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # build:site starts with scripts/jobs-guard.mjs, which refuses a missing, tiny or stale
+      # jobs feed. The collector's feed lives on main, not in the source tree, so the source build
+      # fetches it here: the same step the deploy runs, so CI checks the same thing the deploy does
+      # instead of skipping the guard.
+      - name: the collector's jobs feed, for the guard
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          mkdir -p public/jobs
+          git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
+          node scripts/jobs-guard.mjs
       - run: npm run build:site
       - name: smoke the built routes
         run: node scripts/smoke.mjs dist
