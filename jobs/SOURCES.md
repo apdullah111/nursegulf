@@ -559,3 +559,25 @@ not name the job is could-not-judge, and a row in that state stays in the feed, 
 never shown to a nurse as confirmed live and never deleted. "We were asked to slow down" is not
 "the vacancy is gone". verify_live() in build.py already drops only what the link-health checker has
 removed after two consecutive dead readings; the full pass records its states in pass_state.json.
+
+## What kind of thing a row is: four source classes, 8 December 2026
+Every row carries its own `source` string, so the classes stay distinguishable rather than collapsing
+into one label. The rule for each, stated so a reader can disagree with the buckets and not only with
+the total:
+
+- **Employer careers site** - the employer publishing its own requisitions on its own domain or its
+  own applicant system. 2,867 rows: Lifepoint Health 1,424, CHS 1,025, the German employers 201, the
+  Oracle-hosted Gulf requisitions 142, inPA 37, Aster 40, and the smaller own-domain employers.
+- **Employer page, verified as theirs** - a single vacancy published on the employer's own website
+  and linked from that site. 7 rows: Zulekha 2, Thumbay 1, Bahrain Specialist Hospital 3, Badr Al
+  Samaa 1.
+- **Official national board, employer-posted** - a national system where the employer posts its own
+  vacancy, so the record is the employer's own requisition even though the board publishes it.
+  2,840 rows: MyCareersFuture 2,051, NHS Jobs 759, Job Bank Canada 30.
+- **Aggregator, not confirmed by the employer** - a third party republishing a vacancy the employer
+  may never have published itself. 10 rows: Wuzzuf 6, Forasna 4.
+
+That last number is the finding: ten rows out of 6,038 cannot be traced to the employer, and every one
+of them sits on an Arabic-language aggregator rather than a national system. The feed is otherwise
+first-party. These rows are kept and labelled rather than deleted, because a Wuzzuf listing is usually
+a real vacancy and a weaker source clearly labelled is better than a stronger claim that is not true.
