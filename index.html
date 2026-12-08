@@ -287,6 +287,11 @@ html.ng-intro-on #ng-intro{display:block}
     }
     try { sessionStorage.setItem('ng-intro-seen', '1'); } catch (e) {}
     document.documentElement.className += ' ng-intro-on';
+    /* The intro's clock starts here, at parse, not when its script finally runs: the 5.6s then
+       overlaps the load instead of stacking on top of it. On a fast link the difference is
+       nothing (first paint is ~150ms in); on a 1.6 Mbps phone it is the two seconds between
+       parse and the intro script being able to start. */
+    try { window.__ngIntroAt = performance.now(); } catch (e) { window.__ngIntroAt = 0; }
   } catch (e) {}
 })();
 </script>
