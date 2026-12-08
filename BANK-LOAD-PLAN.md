@@ -57,5 +57,19 @@ build environment as much as the change, and it will read clean and confident an
 Before = unmodified source build. After = changed source build. Same machine, same serving, same profile,
 three runs each, spread reported. The live site is a sanity check that the build behaves like it, nothing more.
 
+## Regroup done, loader not wired (state at 11:29)
+scripts/bank-bundle.mjs now emits 12 (track, section) groups plus src/generated/bank/groups.ts
+(GROUP_OF_SECTION: raw "track|section" -> group number, GROUP_COUNT). Verified: all 12 sections
+match index.json item-for-item. src/generated is gitignored; it is rebuilt by build:site.
+Trap for the loader: GROUP_OF_SECTION keys are RAW section values ("gulf|adult", "nclex|pharm"),
+while the app's sectionId is the taxonomy id. Map through sectionMeta(track, raw).id before comparing,
+or nclex sections silently load the wrong group. Group number N = the NN in exam-group-NN.ts, and
+exam/review share the number, so a section's review entries sit in review-group-NN.ts.
+
+## Harness trap (cost two runs)
+npm run build:site regenerates dist/ from public/jobs, wiping any live manifest copied in for testing.
+The page then correctly says the list is not published. Copy the live jobs/manifest.json and
+jobs/countries/<CC>.json into dist/jobs AFTER every build, as part of the run.
+
 ## Gate (unchanged)
 12 rows (gulf: adult, maternal_child, fundamentals, management; nclex: physiological_adaptation, pharm, risk_potential, safety_infection_control, management_of_care, health_promotion, psychosocial, basic_care) each a question on screen or a fail; usable-question median over 3 runs, same profile (390x844, DPR3, mobile, Slow 4G 1.6/0.75, 150ms, cache off, 4x CPU); picker-ready vs chunk wave; failed-chunk message test; stale-deploy message test.
