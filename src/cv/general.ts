@@ -54,6 +54,23 @@ function evidenceCount(p: ParsedCV): number {
   return digits + spelled;
 }
 
+/**
+ * A clinical action named anywhere on the page. The skills check used to depend on the vocabulary
+ * alone, so a CV that lists its duties inside Experience ("cannulated patients, dressed wounds")
+ * and never repeats them in a Skills section was told it had no skills at all. That is a false
+ * finding on a good CV, which is worse than a strict one.
+ */
+const CLINICAL_ACTION =
+  /cannul|catheter|dressing|vital signs|suction|infusion|hygiene|monitor|assess|triage|ventilat|wound|medication|inject|suture|steril|handover|documentation|\becg\b|oxygen|nebulis|feeding|mobility|positioning|resuscitat|\bcpr\b|قسطرة|تضميد|علامات حيوية|شفط|محاليل|مراقبة|تقييم|أدوية|ادوية|حقن|تعقيم|تسليم|توثيق|تخطيط القلب|أكسجين|اكسجين|تغذية|وضعية|إنعاش|انعاش|رعاية المرضى|سحب|غازات الدم|التنفس الصناعي|جرعات|ضبط/gi;
+
+/** A language named anywhere: a role line that says "worked in Arabic and English" counts. */
+/** A ward or unit named anywhere: "Medical Ward" is a clinical area even though no posting
+ *  cluster is called that, and the check was failing a CV that names its ward in the first line. */
+const WARD_NAMED = /\bward\b|\bunit\b|قسم|وحدة/i;
+
+const LANGUAGE_NAME =
+  /\b(arabic|english|hindi|malayalam|tagalog|filipino|urdu|nepali|sinhala|bengali|tamil|telugu|french|german|spanish|russian|mandarin|chinese|indonesian|amharic|somali|swahili|yoruba|hausa|portuguese|italian|turkish)\b|العربية|الإنجليزية|الانجليزية|الهندية|المليبارية|الأردية|النيبالية|البنغالية|الفرنسية|الألمانية|التركية/gi;
+
 /** a licence line: the word for a licence, plus a body or a number that could be checked */
 const LICENCE_WORD = /licen[cs]e|licensure|registration|practising certificate|practice certificate|ترخيص|تسجيل/i;
 const LICENCE_BODY = /(\d{3,}|ministry|\bmoh\b|\bmohp\b|board|council|\bdha\b|\bdoh\b|qchp|scfhs|\bnmc\b|هيئة|وزارة)/i;
@@ -69,8 +86,9 @@ export function readGeneral(p: ParsedCV): GeneralReading {
   const licence =
     p.items.some((id) => id.startsWith('reg_')) ||
     p.text.split('\n').some((l) => LICENCE_WORD.test(l) && LICENCE_BODY.test(l));
-  const skills = has(p, 'sk_').length;
-  const languages = has(p, 'lang_').length;
+  const skillItems = has(p, 'sk_').length;
+  const clinicalActions = new Set((p.text.match(CLINICAL_ACTION) || []).map((w) => w.toLowerCase())).size;
+  const languagesNamed = new Set((p.text.match(LANGUAGE_NAME) || []).map((w) => w.toLowerCase())).size;
   // An email address containing "nurse" is not the same as saying what you are, so strip the
   // contact block before reading the first lines, and keep Arabic outside the ASCII-only \b.
   const first = p.text
@@ -170,7 +188,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       id: 'clinical_area',
       label: 'A named clinical area',
       severity: 'gap',
-      ok: p.experience.clusters.length > 0,
+      ok: p.experience.clusters.length > 0 || WARD_NAMED.test(p.text),
       missing: ['The kind of unit you worked in: medical, surgical, ICU, emergency, theatre'],
       where: 'the Experience section',
       why: 'It is the first thing a nurse manager matches against their own vacancy.',
@@ -188,7 +206,8 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       id: 'skills',
       label: 'The clinical skills you can do',
       severity: 'gap',
-      ok: skills >= 2,
+      // Two named skills, or two clinical actions described in the duties, is the same evidence.
+      ok: skillItems >= 2 || clinicalActions >= 2,
       missing: ['The hands-on skills you can perform unsupervised, listed plainly'],
       where: 'a Skills section',
       why: 'It is the part a reader scans for their own list.',
@@ -197,7 +216,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       id: 'languages',
       label: 'The languages you work in',
       severity: 'minor',
-      ok: languages > 0,
+      ok: languagesNamed > 0,
       missing: ['Each language with how well you speak it'],
       where: 'a Languages line',
       why: 'In the Gulf it decides which patients you can be assigned.',

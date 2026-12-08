@@ -181,7 +181,15 @@ function nowMonth(): Month {
   return d.getFullYear() * 12 + d.getMonth();
 }
 
-const norm = (s: string) => s.replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+// Arabic-Indic digits (١٢) are ordinary on an Egyptian CV. They are folded to ASCII here so every
+// date, count and year downstream reads them without knowing which alphabet wrote them.
+const norm = (s: string) =>
+  s
+    .replace(/\r\n?/g, '\n')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 0xf))
+    .replace(/[\u066B]/g, '.')
+    .replace(/[\u066C]/g, ',');
 
 
 /**

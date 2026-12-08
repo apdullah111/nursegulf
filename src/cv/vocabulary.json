@@ -485,7 +485,9 @@
    "cat": "skill",
    "label": "Ventilator management",
    "patterns": [
-    "ventilat"
+    "ventilat",
+    "أجهزة التنفس الصناعي",
+    "التنفس الصناعي"
    ],
    "where": "Skills",
    "dest": null
@@ -520,7 +522,9 @@
    "label": "Wound care",
    "patterns": [
     "wound (?:care|management)",
-    "dressing"
+    "dressing",
+    "تضميد",
+    "جروح"
    ],
    "where": "Skills",
    "dest": null
@@ -533,7 +537,9 @@
     "medication administration",
     "administering medication",
     "drug administration",
-    "medication management"
+    "medication management",
+    "إعطاء الأدوية",
+    "الجرعات"
    ],
    "where": "Skills",
    "dest": null
