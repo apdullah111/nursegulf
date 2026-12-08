@@ -13,7 +13,7 @@
    Exit 0: every join still lines up. Exit 1: a join drifted, with the two
    files named so the fix is obvious. No network, no database, no browser. */
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -241,6 +241,29 @@ for (const c of mine) {
   }
 }
 for (const c of cooperation) notes.push('app reaches into the account layer on purpose: ' + c);
+
+/* 8. Tables and functions the account layer calls. The browser reaches the
+      database through .from('...') and .rpc('...'). A table with no migration in
+      the repository has policies nobody can read, while the privacy page still
+      promises them - that is exactly how profiles was queried by
+      public/auth/ng-auth.js and defined in no migration at all. */
+if (existsSync(join(root, 'supabase/migrations'))) {
+  const migrations = readdirSync(join(root, 'supabase/migrations')).filter((f) => f.endsWith('.sql'));
+  const sql = migrations.map((f) => read('supabase/migrations/' + f)).join('\n');
+  const tables = [...new Set([...auth.matchAll(/\.from\('([a-z_]+)'\)/g)].map((m) => m[1]))];
+  const rpcs = [...new Set([...auth.matchAll(/\.rpc\('([a-z_]+)'/g)].map((m) => m[1]))];
+  for (const t of tables) {
+    if (!new RegExp('\\bpublic\\.' + t + '\\b').test(sql)) {
+      fail('database schema', `public/auth/ng-auth.js queries ${t} but no file in supabase/migrations defines public.${t}`);
+    }
+  }
+  for (const fn of rpcs) {
+    if (!new RegExp('function public\\.' + fn + '\\b').test(sql)) {
+      fail('database schema', `public/auth/ng-auth.js calls ${fn}() but no file in supabase/migrations defines public.${fn}`);
+    }
+  }
+  notes.push(`account layer touches ${tables.length} tables and ${rpcs.length} functions, all defined in supabase/migrations`);
+}
 
 /* Report. In --live mode the tree is not what is being checked, so the static
    findings are held back; the live section below reports and exits. */
