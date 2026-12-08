@@ -919,10 +919,28 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                     setSel(sel === it.id ? null : it.id);
                     /* the destinations open under the card, so bring them into the drawer's
                        own viewport: an option below the fold is an option that is not there */
-                    window.setTimeout(() => {
-                      const d = cell?.querySelector('.sim-dests') as HTMLElement | null;
-                      (d || cell)?.scrollIntoView({ block: 'nearest' });
-                    }, 60);
+                    /* twice: the first pass runs while the drawer is still short, and the last
+                       cell in a bay (adrenaline) lands below the fold because the scroll height
+                       has not grown yet. The second pass runs after it has. */
+                    const bring = () => {
+                      const d = (cell?.querySelector('.sim-dests') as HTMLElement | null) || (cell as HTMLElement | null);
+                      if (!d) return;
+                      /* scroll the drawer by the number of pixels the row is short, rather than
+                         asking the browser for the nearest edge: scrollIntoView leaves the last
+                         cell in a bay below the fold, which is where adrenaline lives */
+                      let box: HTMLElement | null = d.parentElement;
+                      while (box && box !== document.body) {
+                        const o = getComputedStyle(box).overflowY;
+                        if (o === 'auto' || o === 'scroll') break;
+                        box = box.parentElement;
+                      }
+                      if (!box || box === document.body) { d.scrollIntoView({ block: 'nearest' }); return; }
+                      const dr = d.getBoundingClientRect(), br = box.getBoundingClientRect();
+                      if (dr.bottom > br.bottom - 8) box.scrollTop += dr.bottom - br.bottom + 12;
+                      else if (dr.top < br.top + 8) box.scrollTop -= br.top - dr.top + 12;
+                    };
+                    window.setTimeout(bring, 60);
+                    window.setTimeout(bring, 220);
                   }}
                 >
                   {verbFor(it)}
