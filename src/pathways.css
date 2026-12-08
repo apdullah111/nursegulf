@@ -56,6 +56,32 @@
 .pw-table td { color: var(--ink); line-height: 1.55; }
 .pw-table tr:last-child td { border-bottom: 0; }
 
+/* Four short columns do not fit a phone, and the fourth was being cut off at the card
+   edge with nothing to show it existed: "Seal or signatur", "Universil seal". Below 640px
+   each row becomes a labelled block, the first cell acting as the row's heading and every
+   later cell carrying its column name above the value. Above 640px it stays a table,
+   which is what a table is for on a wide screen. */
+@media (max-width: 640px) {
+  .pw-tablewrap { overflow-x: visible; }
+  .pw-table, .pw-table tbody, .pw-table tr, .pw-table td { display: block; width: auto; }
+  .pw-table thead { display: none; }
+  .pw-table tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .pw-table tr:last-child { border-bottom: 0; }
+  .pw-table td { border-bottom: 0; padding: 0 0 8px; }
+  .pw-table td:last-child { padding-bottom: 0; }
+  .pw-table td:first-child { font-weight: 700; font-size: 14.5px; padding-bottom: 10px; }
+  .pw-table td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted, var(--ink));
+    margin-bottom: 3px;
+  }
+}
+
 .pw-facts { margin: 0 0 10px; }
 .pw-fact { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 4px 18px; padding: 9px 0; border-top: 1px solid var(--line); }
 .pw-fact:first-child { border-top: 0; }

@@ -406,7 +406,7 @@ function StepCard({ step }: { step: Step }) {
             </thead>
             <tbody>
               {step.table.rows.map((r, i) => (
-                <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
+                <tr key={i}>{r.map((c, j) => <td key={j} data-label={step.table!.head[j]}>{c}</td>)}</tr>
               ))}
             </tbody>
           </table>
