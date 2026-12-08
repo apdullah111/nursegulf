@@ -56,7 +56,7 @@ export function pageBlock(rel, facts, opts = {}) {
   const body = write((facts || {})[key]);
   if (!body) return '';
   const head = opts.heading === false ? '' : `<h1>${esc(TITLES[key])}</h1>`;
-  return `<div class="wrap" style="padding:24px 0">${head}<p>${esc(body)}</p></div>`;
+  return `<div class="wrap">${head}<p>${esc(body)}</p></div>`;
 }
 
 export const PAGE_BLOCK_ROUTES = Object.keys(WRITERS);

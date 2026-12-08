@@ -52,7 +52,7 @@ export function casesBlock() {
     const n = screens.get(id) || 0;
     return `<li><b>${esc(c.title || 'Case study')}</b>. ${n} linked screens. ${esc(oneLine(c.case_stem, 150))}</li>`;
   }).join('');
-  return `<div class="wrap" style="padding:24px 0">
+  return `<div class="wrap">
 <h1>Case studies</h1>
 <p>The bank holds ${ids.length} case sets for the Gulf track, ${totalScreens} linked screens in all, one screen per clinical-judgment step: recognise, analyse, prioritise, plan, act, evaluate.</p>
 <ul>${items}</ul>
@@ -118,7 +118,7 @@ export function practiceBlock() {
   if (noWrong) console.log('bank: ' + noWrong + ' item(s) carry no wrong-option reasons (withheld because the reason could not be tied to an option)');
   const { sections } = taxonomy();
   const names = sections.map((s) => s.name.toLowerCase()).join(', ');
-  return `<div class="wrap" style="padding:24px 0">
+  return `<div class="wrap">
 <h1>Practice</h1>
 <p>Practice is the item bank, ten items at a time. Each set draws from one content area or from all of them: ${names} for the Saudi SNLE track, and the eight NCLEX-RN content areas for the other track. The Saudi track has ${standalone.toLocaleString('en-US')} standalone items available today. The items are not all four-option multiple choice: the bank also holds SATA, cloze, highlight, matrix and bowtie items, which is what both exams do. Every item explains the correct answer. An item you miss is kept in Mistakes and stays there until you clear it, so a second pass is built from your own gaps rather than from the whole bank.</p>
 </div>`;
@@ -136,7 +136,7 @@ export function mockBlock() {
   const [a, b] = t.parts;
   const w = t.sections.map((s) => s.weight);
   const half = Math.round(t.fullItems / 2);
-  return `<div class="wrap" style="padding:24px 0">
+  return `<div class="wrap">
 <h1>Mock exam</h1>
 <p>Mock exam is a timed attempt on the published blueprint, in three lengths: a 20-item quick mock in two blocks of 10 with 12 minutes each, a half mock of ${half} items in two blocks of ${Math.round(half / 2)} with ${Math.round((b.minutes * half) / b.items)} minutes each, and a full simulation of ${t.fullItems} items in two blocks of ${a.items} with ${a.minutes} minutes each. The full length matches the Saudi format, including the ${t.breakMinutes}-minute break between the two parts. The question mix follows the published section weights: adult nursing ${w[0]} per cent, maternal-child ${w[1]}, fundamentals ${w[2]}, management and leadership ${w[3]}. The bank holds ${counts.adult}, ${counts.maternal_child}, ${counts.fundamentals} and ${counts.management} items for those four areas, ${total.toLocaleString('en-US')} for the track. After an attempt, the result gives the score, the areas that cost you marks, and a review of every item.</p>
 </div>`;
@@ -152,7 +152,7 @@ export function learnBlock() {
   const hi = t.nclex.reduce((m, s) => (s.weight > m.weight ? s : m), t.nclex[0]);
   const lo = t.nclex.reduce((m, s) => (s.weight < m.weight ? s : m), t.nclex[0]);
   const items = t.sections.map((s) => `${byId[s.id]} items in the bank test it`).join(', ');
-  return `<div class="wrap" style="padding:24px 0">
+  return `<div class="wrap">
 <h1>Study</h1>
 <p>Study is one screen per section. For the Saudi SNLE track, ${parts}. Each screen shows the section's share, the range it is allowed to move within, how many items in the bank test it (${items}), and a short description of what the section covers. The same screens exist for the eight NCLEX-RN content areas, from ${hi.name.toLowerCase()} at ${hi.weight} per cent down to ${lo.name.toLowerCase()} at ${lo.weight}. The weights are the published blueprint's rather than an estimate: the SCFHS applicant guide for the Saudi exam and the 2026 NCSBN test plan for the NCLEX.</p>
 </div>`;

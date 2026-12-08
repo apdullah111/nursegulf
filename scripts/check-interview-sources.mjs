@@ -142,6 +142,112 @@ function printRows(rows) {
   }
 }
 
+/* ------------------------------------------------------------------ licence */
+
+/* The licence a cited item declares, read off the item itself. This bank carries it inside the
+   source label, in brackets after the document's name - "(CC BY-NC-ND 4.0)", "(hospital patient
+   information, no reuse terms stated)" - and the item is the only thing that knows it. An explicit
+   source.licence wins when an item has one, so the day the field is added this reads it with no
+   second edit. Nothing here holds a list of strings that are allowed: the licence is taken from the
+   item and then classified by what it says, the way check-licences reads the practice bank. */
+const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved)/i;
+
+export function licenceOf(source) {
+  if (!isPlainObject(source)) return null;
+  if (typeof source.licence === 'string' && source.licence.trim()) return source.licence.trim();
+  const label = typeof source.label === 'string' ? source.label : '';
+  for (const group of label.match(/\(([^()]*)\)/g) || []) {
+    const inner = group.slice(1, -1);
+    if (TERMS.test(inner)) return inner.trim();
+  }
+  /* A label can carry its terms inside a bracket that itself holds brackets - "(A.D.A.M. content,
+     (c) 1997-2026 A.D.A.M., duplication or distribution prohibited)" - and a bracket that nests
+     cannot be matched as a group. Reading the whole label for the phrase catches those, and it is
+     the same phrase the families are built on, so nothing is admitted here that would be rejected
+     one line up. */
+  const loose = label.match(/(duplication or distribution prohibited|no reproduction|do not reproduce|no reuse terms stated|terms not stated|licence statement not captured|all rights (?:owned and )?reserved|cc\s*by[^,;)]*|cc0|public domain)/i);
+  return loose ? loose[0].trim() : null;
+}
+
+/* Families, in the order they are tested. `usable` is a decision about what this bank may cite, not
+   about what it may copy: the bank paraphrases and attributes, so a licence that reserves rights, or
+   one that states no terms at all, is a licence we can cite a fact from and must say out loud. A
+   licence that forbids reproduction of the content outright is one this bank has decided not to
+   build on, and a string nobody can classify is not a pass - it is a decision somebody has to make. */
+const LICENCE_FAMILIES = [
+  ['forbidden', /(prohibit|no reproduction|do not reproduce|duplication or distribution)/i, false],
+  ['cc by-nc', /cc\s*by[^)]*[-,]?\s*nc\b|non[-,]?commercial/i, true],
+  ['cc by-nd', /cc\s*by[^)]*[-,]?\s*nd\b|no[-,]?deriv/i, true],
+  ['cc by-sa', /cc\s*by[^)]*[-,]?\s*sa\b|share[-,]?alike/i, true],
+  ['cc by', /cc\s*by/i, true],
+  ['cc0 or public domain', /(cc0|public domain)/i, true],
+  ['open government licence', /open government licen[cs]e/i, true],
+  ['rights reserved', /(all rights|\u00a9|copyright)/i, true],
+  ['no terms stated', /(no reuse terms|terms not stated|licence statement not captured|not captured in the copy read)/i, true],
+  /* A document whose terms could not be read is recorded as unresolved. That is a state a person
+     put there on purpose after opening the document, and it is not the same as no terms stated -
+     letting the two collapse into each other is how a broken extractor writes a claim. */
+  ['terms unresolved', /(terms unresolved|terms could not be read)/i, true],
+];
+
+export function licenceFamily(text) {
+  if (!text) return null;
+  for (const [name, re, usable] of LICENCE_FAMILIES) if (re.test(text)) return { name, usable };
+  return { name: 'unclassified', usable: false };
+}
+
+/** Every cited item, hiring source and sourced report must declare terms the check can classify.
+ *  A local policy is exempt: it is a rule inside the hospital, not a licensed document, and the
+ *  renderer gives it its own line for that reason. */
+export function licenceProblems(bank) {
+  const problems = [];
+  const warnings = [];
+  const counts = new Map();
+  const check = (source, where) => {
+    if (!renders(source) || source.kind === 'policy') return;
+    const text = licenceOf(source);
+    if (!text) {
+      problems.push(`${where}: cites a document and declares no licence or terms`);
+      return;
+    }
+    const family = licenceFamily(text);
+    counts.set(family.name, (counts.get(family.name) || 0) + 1);
+    /* A licence that forbids reproduction is a warning, not a failure. This bank states the fact in
+       its own words and attributes it, so a prohibition on copying the text does not stop a citation,
+       and failing the build on one would push the data towards hiding the terms instead of recording
+       them. What it does mean is that nothing here may reproduce the source, which no check can see. */
+    if (family.name === 'forbidden') warnings.push(`${where}: terms "${text}" forbid reproduction - the item must state the fact in our words`);
+    else if (!family.usable) problems.push(`${where}: licence "${text}" is ${family.name}, which this bank does not build on`);
+  };
+  for (const c of bank.collections || []) {
+    for (const item of c.items || []) check(item.source, `${c.id}/${item.id}`);
+    if (c.hiring) check(c.hiring.source, `${c.id}/hiring`);
+    for (const [i, r] of (c.notes || []).entries()) if (r) check(r.source, `${c.id}/notes[${i}]`);
+  }
+  return { problems, warnings, counts };
+}
+
+/* A close paraphrase that follows the original's sentence order is a derivative, and a no-derivatives
+   licence forbids that while leaving the fact itself free to state. No machine can tell a summary from
+   a derivative, so this warns instead of failing: every cited item under an ND licence whose source
+   line runs long enough to paraphrase more than a sentence is put in front of a person. */
+export function ndWarnings(bank) {
+  const out = [];
+  for (const c of bank.collections || []) {
+    for (const item of c.items || []) {
+      const source = item.source;
+      if (!renders(source) || source.kind === 'policy') continue;
+      const text = licenceOf(source);
+      if (!text) continue;
+      if (!/nd/.test(licenceFamily(text).name)) continue;
+      const label = String(source.label || '');
+      const after = label.includes('): ') ? label.slice(label.lastIndexOf('): ') + 3) : label.slice(label.indexOf(': ') + 2);
+      if (after.length > 120) out.push(`${c.id}/${item.id}: ${after.length}-character paraphrase on a no-derivatives licence - check it is the fact in our words, not the source's sentence order`);
+    }
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ self-test */
 
 /* Each case is data the real bank must never contain, paired with the check that must reject it.
@@ -213,12 +319,36 @@ function selfTest() {
   else console.error('self-test FAILED: the count check accepts a line printed for a placeholder source');
   fs.rmSync(tmp, { recursive: true, force: true });
 
-  const kinds = cases.length + 4;
-  if (ok !== kinds) {
-    console.error(`self-test: ${ok} of ${kinds} bad cases rejected`);
+
+  /* The licence check. Each case is a cited item whose terms are wrong in one way, and the check
+     has to reject every one of them; a permissive licence and a declared no-terms statement have to
+     pass, or the gate would push the bank towards inventing a licence it does not have. */
+  const cited = (label) => ({ collections: [{ id: 'x', items: [{ id: 'a', source: { kind: 'document', label, url: 'https://example.test/a' } }] }] });
+  const licenceBad = [
+    ['a cited item declares no terms', cited('NICE NG185 Acute coronary syndromes; read 8 Dec 2026')],
+    ['a licence nobody can classify', cited('Some chapter (open access, all usual conditions apply); read 8 Dec 2026')],
+  ];
+  const licenceGood = [
+    ['a cc by licence', cited('Chapter (CC BY 4.0): the fact; read 8 Dec 2026')],
+    ['a no-derivatives licence', cited('Chapter (CC BY-NC-ND 4.0): the fact; read 8 Dec 2026')],
+    ['a document that states no terms', cited('Fact sheet (hospital patient information, no reuse terms stated): the fact; read 8 Dec 2026')],
+    ['a local policy', { collections: [{ id: 'x', items: [{ id: 'a', source: { kind: 'policy', label: 'Controlled drugs policy' } }] }] }],
+    /* A licence that forbids reproduction is recorded and warned about, not failed: the bank states
+       the fact in its own words, so the prohibition stops copying, not citation. */
+    ['a licence that forbids reproduction', cited('Patient handout (duplication or distribution prohibited); read 8 Dec 2026')],
+  ];
+  for (const [name, bank] of licenceBad) {
+    if (licenceProblems(bank).problems.length) ok += 1;
+    else console.error(`self-test FAILED: the licence check accepts a bank where ${name}`);
+  }
+  for (const [name, bank] of licenceGood) {
+    if (licenceProblems(bank).problems.length) console.error(`self-test FAILED: the licence check rejects a bank where ${name}`);
+  }
+  if (ok !== cases.length + 4 + licenceBad.length) {
+    console.error(`self-test: ${ok} of ${cases.length + 4 + licenceBad.length} bad cases rejected`);
     process.exit(1);
   }
-  console.log(`self-test: both checks reject all ${kinds} kinds of bad data they are built to catch, and an item with no source is counted rather than failed`);
+  console.log(`self-test: the three checks reject all ${ok} kinds of bad data they are built to catch, and an item with no source is counted rather than failed`);
 }
 
 /* ------------------------------------------------------------------ cli */
@@ -237,12 +367,32 @@ if (arg === '--self-test') {
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
   }
+  const lic = licenceProblems(loadBank());
+  if (lic.problems.length) {
+    const byFamily = [...lic.counts.entries()].map(([n, v]) => `${v} ${n}`).join(', ');
+    console.error(`FAIL: ${lic.problems.length} cited source(s) do not declare a licence this bank can stand behind` + (byFamily ? ` (declared: ${byFamily})` : '') + ':');
+    for (const p of lic.problems) console.error(`  ${p}`);
+    process.exit(1);
+  }
+  for (const w of lic.warnings) console.warn(`WARN: ${w}`);
+  for (const w of ndWarnings(loadBank())) console.warn(`WARN: ${w}`);
   const all = loadBank().collections.reduce((t, c) => t + (c.items || []).length, 0);
   const withSource = loadBank().collections.reduce((t, c) => t + (c.items || []).filter((i) => i.source).length, 0);
   const none = [];
   for (const c of loadBank().collections) for (const i of c.items || []) if (!i.source) none.push(`${c.id}/${i.id}`);
   console.log(`interview sources: ${withSource} of ${all} item(s) carry an object source with a label` +
     (none.length ? `; ${none.length} carry none on purpose: ${none.join(', ')}` : ''));
+} else if (arg === '--licence') {
+  const { problems, warnings, counts } = licenceProblems(loadBank());
+  console.log('licences declared by cited sources: ' + ([...counts.entries()].map(([n, v]) => `${v} ${n}`).join(', ') || 'none'));
+  if (problems.length) {
+    console.error(`FAIL: ${problems.length} cited source(s) do not declare a licence this bank can stand behind:`);
+    for (const p of problems) console.error(`  ${p}`);
+    process.exit(1);
+  }
+  console.log('interview licences: every cited source declares terms the check can classify');
+  for (const w of (warnings || [])) console.log('warning: ' + w);
+  for (const w of ndWarnings(loadBank())) console.log('warning: ' + w);
 } else if (arg === '--count') {
   const { problems, rows, rosterOnly, unpublished } = countProblems(loadBank(), DIST);
   printRows(rows);
@@ -255,6 +405,6 @@ if (arg === '--self-test') {
   }
   console.log(`interview source lines: every collection's page carries one line per item, hiring source and sourced report`);
 } else {
-  console.error('usage: check-interview-sources.mjs --shape | --count | --self-test');
+  console.error('usage: check-interview-sources.mjs --shape | --count | --licence | --self-test');
   process.exit(2);
 }

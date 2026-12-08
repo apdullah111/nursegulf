@@ -111,7 +111,6 @@ const APP: Record<string, Meta> = {
   exam: {
     title: 'Exam in progress · NurseGulf',
     desc: 'A timed attempt. Nothing here is meant to be reached by a link.',
-    noindex: true,
   },
   diplomas: {
     title: 'Professional diplomas · NurseGulf',

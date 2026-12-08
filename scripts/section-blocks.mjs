@@ -50,7 +50,7 @@ export function sectionBlock(rel, facts) {
   if (!f) return '';
   const blurb = (f.blurb || '').trim();
   const body = [blueprint(f), blurb ? esc(stop(blurb)) : '', coverage(f, screen)].filter(Boolean).join(' ');
-  return `<div class="wrap" style="padding:24px 0"><h1>${esc(f.name)}</h1><p>${body}</p></div>`;
+  return `<div class="wrap"><h1>${esc(f.name)}</h1><p>${body}</p></div>`;
 }
 
 /** The routes this module can write a block for, from the facts it was given. */

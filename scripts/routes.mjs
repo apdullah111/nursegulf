@@ -80,11 +80,10 @@ export const APP_ROUTES_WITH_BLOCKS = [
 export const EXCLUDED_FROM_SITEMAP = {
   'practice/all': 'Alias of /practice/: all is the default section id, so it is the same screen and canonicalises to /practice/. Served so a direct GET answers with the app instead of the host 404.',
   study: 'Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry.',
-  diplomas: 'The diplomas feed has never been published, so the page has no fact to state beyond "there are none yet".',
   mistakes: 'Noindex state page: the items this visitor missed.',
   progress: "Noindex state page: this visitor's own analytics.",
-  exam: 'Noindex state page: a timed attempt in progress.',
-  'privacy.html': 'A static file, not a route: linked from every footer, carries no route metadata.',
+  'privacy.html': 'A static file, not a route: linked from every footer, and the content gate measures 0 characters of its own text, so the sitemap refuses it until the page carries real text of its own.',
+  exam: 'Client-rendered landing with 0 characters of its own text in the served HTML, so the sitemap content gate refuses to list it. It is indexable (no noindex); listing it needs server-rendered text, not a sitemap edit.',
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
   '404.html': 'The GitHub Pages not-found document, which must never be indexed.',
 };
@@ -158,6 +157,10 @@ export const APP_ROUTES_WITH_CONTENT = [
   { id: 'sim', path: 'sim', priority: '0.6', changefreq: 'monthly' },
   { id: 'books', path: 'books', priority: '0.6', changefreq: 'monthly' },
   { id: 'credits', path: 'credits', priority: '0.3', changefreq: 'yearly' },
+  /* Listed on the site owner's instruction: both are real pages with their own canonical, and the
+     earlier reasons for leaving them out (an empty feed; a static file with no route metadata) do
+     not stop a crawler reaching them from the footer. */
+  { id: 'diplomas', path: 'diplomas', priority: '0.5', changefreq: 'monthly' },
 ];
 
 /**
