@@ -608,16 +608,23 @@ readings instead of the first that opens, so a stale copy cannot make a checked 
 A row shows "Checked <date>" only where it carries a real reading; with none it shows no date at all
 rather than an implied one.
 
-## Victoria, Australia - six employer boards, 8 December 2026
-Australia's first rows come from six Victorian health services read on their own careers boards: Monash Health,
-Eastern Health, Western Health, Alfred Health, the Royal Children's Hospital and Peter MacCallum Cancer Centre.
-79 rows, each the employer's own posting, 78 carrying the board's closing date and all 79 its posted date. Nothing
-came from an agency or a job aggregator.
+## Australia - twelve employer boards, 8 December 2026
+Australia's 1,328 rows come from the employers' own boards, never from an agency or a job aggregator:
+Queensland Health (smartjobs.qld.gov.au, Taleo), the NSW public sector (the search API behind
+iworkfor.nsw.gov.au), Ramsay Health Care (SmartRecruiters), Healthscope (careers.healthscope.com.au),
+SA Health (PageUp, careers.pageuppeople.com/532), the WA Government Jobs board (search.jobs.wa.gov.au),
+and six Victorian health services: Monash, Eastern, Western, Alfred, the Royal Children's and Peter Mac.
 
-Four Victorian services are deliberately absent because their own postings cannot be opened: the Royal Women's and
-Barwon Health publish through a host with no DNS record, Peninsula Health's board sits behind a sign-in shell, and
-Northern Health's domain does not resolve. The gap is named in the country note rather than filled with anything that
-is not the employer's own posting. Tasmania and the ACT are the remaining jurisdictions.
+Dates are the board's own. 1,231 of the 1,328 carry a closing date the employer published. Healthscope,
+SA Health and the WA board publish no posting date at all, so those 304 rows carry none and print
+"no posted date in the feed" rather than an estimate, a default or the import date. In the page's order
+they fall to the end, which is the honest place for a row nobody dated.
 
-Alfred Health's board puts its work type into the location field ("Alfred Hospital Work Type Full time Positions").
-The work-type text is stripped so the city filter reads as the site name; nothing else about the row changes.
+Four Victorian services are absent because their own postings cannot be opened: the Royal Women's and
+Barwon Health publish through a host with no DNS record, Peninsula Health's board sits behind a sign-in
+shell, and Northern Health's domain does not resolve. Tasmania and the ACT answer a plain request with a
+block page, so they are unread rather than empty. No consolidated public list was found for the Northern
+Territory. The country note says which services are covered and which are not.
+
+Alfred Health's board puts its work type into the location field ("Alfred Hospital Work Type Full time
+Positions"); the work-type text is stripped so the city filter reads as the site name.
