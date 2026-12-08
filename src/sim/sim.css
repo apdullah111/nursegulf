@@ -17,9 +17,19 @@
 .sim-eyebrow{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700}
 .sim-scn h1{font-size:var(--fs-sec); margin:2px 0 0; letter-spacing:var(--ls-head)}
 .sim-head-r{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; min-width:0}
-.sim-leave{align-self:center; margin-left:auto; background:none; border:1px solid var(--c-line-strong); border-radius:var(--r-pill);
-  color:var(--c-ink-2); font:inherit; font-size:var(--fs-meta); font-weight:700; padding:7px 14px; cursor:pointer; min-height:36px}
+.sim-leave-bar{display:flex; justify-content:flex-end}
+.sim-leave{background:none; border:1px solid var(--c-line-strong); border-radius:var(--r-pill);
+  color:var(--c-ink-2); font:inherit; font-size:var(--fs-meta); font-weight:700; padding:7px 14px; cursor:pointer; min-height:36px;
+  background:rgba(6,13,17,.86); backdrop-filter:blur(8px)}
 .sim-leave:hover{border-color:var(--c-accent-line); color:var(--c-accent-ink)}
+/* on a phone the way out floats under the site header and stays there while the page scrolls */
+@media (max-width: 899px){
+  /* it sits just under the site's sticky header, above the page, and stays there */
+  /* pinned, but on the side of the bay that carries nothing: the monitor's numbers are at
+     the top right, and a way out must not cover the thing a nurse is reading */
+  .sim-leave-bar{position:sticky; top:60px; z-index:35; height:0; justify-content:flex-start; pointer-events:none}
+  .sim-leave{pointer-events:auto; margin:0 0 0 10px; box-shadow:0 10px 24px -12px #000}
+}
 .sim-verdict{font-size:var(--fs-meta); font-weight:700; padding:6px 12px; border-radius:var(--r-pill); border:1px solid var(--c-line); background:var(--c-surface); color:var(--c-ink-2); max-width:46ch; text-align:left}
 .sim-verdict.ok{color:var(--c-ok-ink); border-color:var(--c-ok-line); background:var(--c-ok-soft)}
 .sim-verdict.warn{color:var(--c-warn-ink); border-color:var(--c-warn-line); background:var(--c-warn-soft)}
@@ -176,7 +186,7 @@
     border:1px solid rgba(160,205,220,.24);
     box-shadow:0 -12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   }
-  .sim-shelf.open{max-height:min(62vh, 300px)}
+  .sim-shelf.open{max-height:min(42vh, 232px)}
   .sim-cabtab{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     width:100%; min-height:46px; padding:0 14px; cursor:pointer;
@@ -191,8 +201,9 @@
   .sim-cats{overflow-x:auto; scrollbar-width:none; mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
   .sim-cats::-webkit-scrollbar{display:none}
   .sim-shelf-h, .sim-cats, .sim-items{padding-inline:10px}
-  /* the tab already says what this is; the panel does not need to say it twice */
-  .sim-shelf-h b, .sim-shelf-h span{display:none}
+  /* the tab already says what this is; the panel does not need to say it twice, and on a
+     phone the search box gives up its room to the patient */
+  .sim-shelf-h{display:none}
   .sim-shelf-h{padding-top:0}
   .sim-items{overflow-y:auto; -webkit-overflow-scrolling:touch;
     mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 22px),transparent 100%)}
@@ -427,10 +438,18 @@
     grid-column:2; grid-row:1; align-self:stretch; max-height:100%; overflow:hidden;
     width:100%; max-width:none; margin:0;
     position:relative;
-    border-radius:6px 6px 3px 3px;
-    border:1px solid rgba(160,205,220,.22);
+    border-radius:2px;
+    border:1px solid rgba(150,195,210,.10);
+    border-left-color:rgba(0,0,0,.75);
     background:linear-gradient(180deg,#16262d,#0e1b21 55%,#0a1418);
-    box-shadow:0 34px 64px -36px #000, inset 0 1px 0 rgba(255,255,255,.07), inset 0 -20px 34px -20px rgba(0,0,0,.9);
+    /* light across it, not around it: the monitor's spill on the side that faces the bed,
+       a dark seam on the side that meets the room, and the room's fall-off down the face */
+    box-shadow:
+      0 30px 56px -34px #000,
+      inset 26px 0 42px -30px rgba(120,225,215,.38),
+      inset -18px 0 34px -22px rgba(0,0,0,.85),
+      inset 0 -26px 40px -26px rgba(0,0,0,.85),
+      inset 0 1px 0 rgba(255,255,255,.05);
     padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 12px);
   }
   .sim-shelf::before{

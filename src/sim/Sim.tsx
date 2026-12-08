@@ -295,12 +295,18 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
 
   return (
     <div className="sim-page" onPointerMove={moveDrag} onPointerUp={endDrag}>
+      {/* the site's bottom bar steps aside on this page, so the bay carries its own way out,
+          and it is pinned: a way out must never depend on where the page is scrolled */}
+      {onLeave && (
+        <div className="sim-leave-bar">
+          <button className="sim-leave" onClick={onLeave}>Leave the bay</button>
+        </div>
+      )}
+
       <div className="sim-head">
         <div className="sim-scn">
           <span className="sim-eyebrow">Simulated patient</span>
           <h1>{scenario.title}</h1>
-          {/* the site's bottom bar steps aside on this page, so the bay carries its own way out */}
-          {onLeave && <button className="sim-leave" onClick={onLeave}>Leave the bay</button>}
         </div>
         <div className="sim-head-r">
           <button className={'sim-verdict ' + snap.verdict.tone}>{snap.verdict.text}</button>
