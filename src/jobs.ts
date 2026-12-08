@@ -25,6 +25,7 @@ export type Job = {
   title: string;
   employer: string;
   city: string;
+  cities?: string[];
   url: string;
   posted: string;
   /** the date the link sweep last probed this posting's URL, from the feed's own record.

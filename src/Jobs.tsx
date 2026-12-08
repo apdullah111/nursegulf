@@ -13,8 +13,13 @@ const STALE_HOURS = 36;
 
 type Sort = 'best' | 'pay';
 
-const City = ({ city }: { city: string }) =>
-  city ? <span className="job-city"><IconMapPin size={13} stroke={1.9} />{city}</span> : null;
+const City = ({ city, cities }: { city: string; cities?: string[] }) => {
+  /* A vacancy that names nine branches at once is not a vacancy in one city. The row keeps its
+     branches in `cities` so the city filter can find it under any of them; with no single city
+     the card shows the branches rather than nothing. */
+  const label = city || (cities && cities.length ? cities.join(', ') : '');
+  return label ? <span className="job-city"><IconMapPin size={13} stroke={1.9} />{label}</span> : null;
+};
 
 /* The sweep records when each link was last probed. That is a fact about the check, not a
    claim that the posting is still open, so the tag says when and nothing else. A green tick
@@ -56,7 +61,7 @@ function JobRow({ job }: { job: Job }) {
         <h3>{job.title}</h3>
         <p className="job-sub">
           <span className="job-employer">{job.employer}</span>
-          <City city={job.city} />
+          <City city={job.city} cities={job.cities} />
         </p>
         <div className="job-tags">
           {job.salary && <span className="tag pay">{fmtSalary(job.salary)}</span>}
@@ -92,15 +97,15 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
   useEffect(() => { setCap(120); }, [country.code, kw, city, sort]);
 
   const cities = useMemo(
-    () => Array.from(new Set(country.jobs.map((j) => j.city).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
+    () => Array.from(new Set(country.jobs.flatMap((j) => (j.cities && j.cities.length ? j.cities : [j.city])).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
     [country.jobs],
   );
 
   const shown = useMemo(() => {
     const needle = kw.trim().toLowerCase();
     return country.jobs
-      .filter((j) => (!city || j.city === city))
-      .filter((j) => !needle || `${j.title} ${j.employer} ${j.city} ${j.sector}`.toLowerCase().includes(needle))
+      .filter((j) => (!city || (j.cities && j.cities.length ? j.cities.includes(city) : j.city === city)))
+      .filter((j) => !needle || `${j.title} ${j.employer} ${j.city} ${(j.cities ?? []).join(' ')} ${j.sector}`.toLowerCase().includes(needle))
       .sort(sort === 'pay' ? byHighestPay : byBestForYou);
   }, [country.jobs, city, kw, sort]);
 
