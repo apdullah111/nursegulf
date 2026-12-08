@@ -237,3 +237,42 @@ export const fmtSalary = (s: Salary) => {
   const to = s.max !== s.min ? `–${money(s.max, s.currency)}` : '';
   return `${s.estimated ? '~' : ''}${from}${to} / ${s.period}`;
 };
+
+/* The picker's file: every country with its count and no rows, about 2.8 KB gzipped. The country
+   list used to wait for jobs/index.json, which carried all 5,509 rows inside it (2,848 KB), so the
+   picker could not be tappable until the whole feed had arrived. */
+export async function loadManifest(): Promise<JobsState> {
+  let res: Response;
+  try {
+    res = await fetch(BASE + 'jobs/manifest.json', { cache: 'no-store' });
+  } catch {
+    return { kind: 'missing' };
+  }
+  if (res.status === 404) return { kind: 'missing' };
+  if (!res.ok) return { kind: 'error', detail: `The list answered with HTTP ${res.status}.` };
+  let raw: any;
+  try { raw = await res.json(); } catch { return { kind: 'error', detail: 'The list file is not readable as JSON.' }; }
+  if (!raw || !Array.isArray(raw.countries)) return { kind: 'error', detail: 'The list file has no countries.' };
+  const countries = raw.countries.map((c: any) => ({
+    code: String(c.code || ''),
+    name: String(c.name || ''),
+    nameAr: String(c.name_ar || ''),
+    count: Number(c.count || 0),
+    file: String(c.file || `countries/${c.code}.json`),
+    jobs: [],
+    descParts: c.desc_parts || [],
+    descChunk: Number(c.desc_chunk || 0),
+  }));
+  return { kind: 'ok', feed: { generatedAt: raw.generated_at || null, countries, total: Number(raw.total || 0) }, skipped: 0 };
+}
+
+/* One country's rows, fetched when that country is opened. The writer stamps each country file with
+   the same generated_at as the manifest, so a country older than the list is detectable rather than
+   silently mixed in. */
+export async function loadCountryRows(file: string): Promise<{ generatedAt: string | null; jobs: Job[] }> {
+  const res = await fetch(BASE + 'jobs/' + file.replace(/^\/+/, ''), { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const raw: any = await res.json();
+  const { feed } = normalise({ countries: [{ ...raw, jobs: raw.jobs || [] }] });
+  return { generatedAt: raw.generated_at || null, jobs: feed.countries[0]?.jobs || [] };
+}
