@@ -721,11 +721,11 @@ def row(e):
     ver = (f'<span class="fg-ver">{when(e["last_verified"])}</span>' if e['last_verified']
            else '<span class="fg-ver fg-ver-off">not checked</span>')
     return (f'<tr class="fg-row fg-{st}">'
-            f'<td class="fg-t">{title}{sup}{ed}{state}</td>'
-            f'<td class="fg-f">{fmt}</td>'
-            f'<td class="fg-v">{ver}</td>'
-            f'<td class="fg-a">{dl}</td>'
-            f'<td class="fg-o"><a href="{esc(e["url"])}" target="_blank" rel="noopener">Official original</a></td>'
+            f'<td class="fg-t" data-label="Document">{title}{sup}{ed}{state}</td>'
+            f'<td class="fg-f" data-label="Format">{fmt}</td>'
+            f'<td class="fg-v" data-label="Last verified">{ver}</td>'
+            f'<td class="fg-a" data-label="From NurseGulf">{dl}</td>'
+            f'<td class="fg-o" data-label="Publisher"><a href="{esc(e["url"])}" target="_blank" rel="noopener">Official original</a></td>'
             f'</tr>')
 
 
@@ -747,35 +747,76 @@ def page_row(p):
     else:
         label = 'Official original'
     return (f'<tr class="fg-row fg-page">'
-            f'<td class="fg-t">{esc(p["title"])}{note}</td>'
-            f'<td class="fg-f">{fmt}</td>'
-            f'<td class="fg-v"><span class="fg-ver fg-ver-off">linked only</span></td>'
-            f'<td class="fg-a">{where}</td>'
-            f'<td class="fg-o"><a href="{esc(url)}" target="_blank" rel="noopener">{label}</a></td>'
+            f'<td class="fg-t" data-label="Document">{esc(p["title"])}{note}</td>'
+            f'<td class="fg-f" data-label="Format">{fmt}</td>'
+            f'<td class="fg-v" data-label="Last verified"><span class="fg-ver fg-ver-off">linked only</span></td>'
+            f'<td class="fg-a" data-label="From NurseGulf">{where}</td>'
+            f'<td class="fg-o" data-label="Publisher"><a href="{esc(url)}" target="_blank" rel="noopener">{label}</a></td>'
             f'</tr>')
 
 
-def site_stylesheet():
-    """The stylesheet the rest of the site is using right now.
+SITE_CSS_PLACEHOLDER = '/nursegulf/assets/index-__HASH__.css'
 
-    The build hashes the CSS filename, so a hardcoded name goes stale on the next build and the page
-    ships unstyled. Read the href the site's own pages carry; fall back to whatever index-*.css exists.
-    """
-    for probe in ('pathway/snle/index.html', 'index.html'):
+# The page is generated here and served inside the site's own build, so it sits on the boundary
+# between two pipelines: this one names a file, that one renames it on every deploy. A href baked in
+# at generation time is therefore wrong from the first deploy after the commit, and a plausible
+# wrong href is the worst possible outcome, because the diff looks fine and the page ships unstyled.
+# So this never guesses: it uses the href only when the file it names is actually in the tree, and
+# otherwise writes SITE_CSS_PLACEHOLDER, which keeps the same shape so the site's prerender step (the
+# one that re-points this page at the bundle it just wrote) still recognises and replaces it, and
+# which is visibly a placeholder to anyone who reads the HTML before that step has run.
+def site_stylesheet():
+    """The site stylesheet this tree is serving, or None when that cannot be established."""
+    for probe in ('index.html', 'pathway/snle/index.html'):
         try:
             s = open(os.path.join(HERE, '..', probe), encoding='utf-8').read(300000)
         except OSError:
             continue
-        m = re.search(r'href="(/nursegulf/assets/index-[^"]+\.css)"', s)
-        if m:
-            return m.group(1)
+        for m in re.finditer(r'href="(/nursegulf/assets/index-[^"]+\.css)"', s):
+            href = m.group(1)
+            if os.path.exists(os.path.join(HERE, '..', 'assets', href.rsplit('/', 1)[-1])):
+                return href
     try:
         cands = sorted(glob.glob(os.path.join(HERE, '..', 'assets', 'index-*.css')))
-        if cands:
-            return '/nursegulf/assets/' + os.path.basename(cands[-1])
     except Exception:
-        pass
-    return '/nursegulf/assets/index-DEg-at43.css'
+        cands = []
+    if len(cands) == 1:
+        return '/nursegulf/assets/' + os.path.basename(cands[0])
+    return None
+
+
+# Tokens and primitives, copied from the site's own :root and base rules. Inline and unhashed, so the
+# page stays readable, on-brand and free of horizontal overflow even when the site stylesheet is
+# missing, which is exactly the state a stale asset hash produces. The real stylesheet still wins
+# wherever it loads, because these rules come before it and carry the same specificity.
+BASE_CSS = """<style>
+:root{--c-bg:#070d10;--c-bg-2:#0a1418;--c-surface:rgba(220,238,242,.045);--c-surface-2:rgba(220,238,242,.07);--c-line:rgba(220,238,242,.1);--c-line-strong:rgba(220,238,242,.18);--c-ink:#dceef2;--c-ink-2:#aac4c8;--c-ink-3:#7f979b;--c-accent:#139487;--c-accent-bright:#2dd4bf;--c-accent-deep:#0f766e;--c-accent-soft:rgba(19,148,135,.16);--c-warn:#f5b761;--c-danger:#f87171;--c-ok:#34d399;--bg:var(--c-bg);--bg-2:var(--c-bg-2);--surface:var(--c-surface);--surface-2:var(--c-surface-2);--line:var(--c-line);--line-strong:var(--c-line-strong);--ink:var(--c-ink);--ink-2:var(--c-ink-2);--ink-3:var(--c-ink-3);--teal:var(--c-accent);--teal-bright:var(--c-accent-bright);--teal-2:var(--c-accent-deep);--teal-soft:var(--c-accent-soft);--amber:var(--c-warn);--red:var(--c-danger);--green:var(--c-ok)}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--c-accent-bright);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);letter-spacing:-.01em}h2{font-size:1.3rem;margin-top:1.6em}h3{font-size:1.08rem}h4{font-size:1rem}
+img,svg{max-width:100%;height:auto}
+.pw{padding:16px 14px 44px;max-width:1080px;margin:0 auto}
+.pw-snav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;border-bottom:1px solid var(--c-line);font-size:13px}
+.pw-snav-brand{font-weight:700;color:var(--c-ink)}
+.pw-snav-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.pw-head{margin:18px 0 24px}
+.pw-kicker{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--c-ink-3);font-weight:700;margin-bottom:8px}
+.pw-lede{font-size:15px;line-height:1.65;color:var(--c-ink-2);max-width:70ch;margin:0 0 12px}
+.pw-stamp{font-size:12px;color:var(--c-ink-3);margin:0}
+.pw-sec{margin:30px 0 0}
+.pw-toc{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:0 0 24px}
+.pw-toc a span{margin-right:5px;color:var(--c-ink-3)}
+.pw-step{margin:0 0 22px;padding:14px;border:1px solid var(--c-line);border-radius:14px;background:var(--c-surface)}
+.pw-step-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
+.pw-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--c-line);vertical-align:top;overflow-wrap:break-word}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--c-ink-3)}
+.pw-note-block{margin:30px 0 0;padding:14px;border:1px solid var(--c-line);border-radius:14px;font-size:12.5px;line-height:1.6;color:var(--c-ink-3);background:var(--c-surface)}
+@media (max-width:640px){.pw-tablewrap{overflow-x:visible}.pw-table,.pw-table tbody,.pw-table tr,.pw-table td{display:block;width:auto}.pw-table thead{display:none}.pw-table tr{border-bottom:1px solid var(--c-line);padding:12px 0}.pw-table tr:last-child{border-bottom:0}.pw-table td{border-bottom:0;padding:0 0 8px}.pw-table td:last-child{padding-bottom:0}.pw-table td:first-child{font-weight:700;font-size:14.5px;padding-bottom:10px}.pw-table td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c-ink-3);margin-bottom:3px}}
+</style>"""
 
 
 def render_page(m):
@@ -869,7 +910,8 @@ def render_page(m):
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
 <meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf with the date it was last verified and a link to the body that publishes it. Re-checked every five hours." />
 <link rel="canonical" href="/nursegulf/forms/" />
-<link rel="stylesheet" href="''' + site_stylesheet() + '''" />
+''' + BASE_CSS + '''
+<link rel="stylesheet" href="''' + (site_stylesheet() or SITE_CSS_PLACEHOLDER) + '''" data-site-css />
 <link rel="stylesheet" href="/nursegulf/forms/forms.css" />
 </head>
 <body>
