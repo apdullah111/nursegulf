@@ -187,3 +187,19 @@ tell a broken fetch from a genuine collapse and kept 67 Michigan Medicine rows t
 longer existed. Every count change still prints `source_delta <source> <before> -> <after>`
 in the run log, because a source quietly emptying itself is exactly what that line exists
 to catch.
+
+## Deploy key (public half, safe to publish)
+
+The feed is pushed with a repository deploy key. Its public half lives here so it can be
+re-added without anyone having to ask an agent for it: a public key was never a secret,
+and a key whose public half exists only in one agent's memory is a single point of failure.
+
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/Vvx2aysqBfJpHakcL0kwS+nMsS5gQn3wOuiMYM50t nursegulf-jobs-bot
+```
+
+Fingerprint: `SHA256:lEzw3axkBXvENpEXNoECtPka35m1mmmKnaU/rn6PvtQ` (ED25519). The private
+half stays in the jobs agent's `~/.ssh/` and is never copied, printed or regenerated; if
+the public half is lost, recover it with `ssh-keygen -y -f <private key>` rather than
+making a new pair. A key that is present but lacks write access fails the same way as a
+missing one, so after any re-add, test with `git ls-remote` before trusting a push.

@@ -1402,9 +1402,23 @@ def emit(rows,probe=False):
         return len(_gz.compress(open(p,'rb').read(),6))
     doc={'generated_at':now,'countries':countries}
     wjson(os.path.join(base,'index.json'),doc)
+    # The manifest carries every country in the site's coverage, with count 0 where there
+    # is nothing and no file to fetch (owner, 2026-12-08). The zeros come from COUNTRIES,
+    # never from the scrape, so a source failing one morning cannot make a country vanish
+    # from the page. A country going from some rows to none prints a line in the run log.
+    prev_counts={}
+    try:
+        _pm=json.load(open(os.path.join(base,'manifest.json')))
+        prev_counts={e.get('code'):e.get('count',0) for e in _pm.get('countries',[])}
+    except Exception:
+        prev_counts={}
     man={'generated_at':now,'total':sum(c['count'] for c in countries),'countries':[]}
     for c in countries:
-        if not c['count']: continue
+        if not c['count']:
+            man['countries'].append({'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':0})
+            if prev_counts.get(c['code'],0)>0:
+                print(f'country_zero {c["code"]} {prev_counts[c["code"]]} -> 0',file=sys.stderr)
+            continue
         cf=f"countries/{c['code']}.json"
         wjson(os.path.join(base,cf),{'generated_at':now,'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'jobs':c['jobs']})
         e={'code':c['code'],'name':c['name'],'name_ar':c['name_ar'],'count':c['count'],'file':cf}
@@ -1420,7 +1434,7 @@ def emit(rows,probe=False):
         e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
         man['countries'].append(e)
     # a country that dropped to zero must not keep serving its old file
-    written={e['file'] for e in man['countries']}|{p for e in man['countries'] for p in e.get('desc_parts',[])}
+    written={e['file'] for e in man['countries'] if e.get('file')}|{p for e in man['countries'] for p in e.get('desc_parts',[])}
     for sub in ('countries','desc'):
         for fn in os.listdir(os.path.join(base,sub)):
             rel=f'{sub}/{fn}'
