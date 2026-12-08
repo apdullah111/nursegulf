@@ -379,6 +379,12 @@
       /* LEAVE: the letters let go first, the line lifts away over a real
          curve rather than cutting, and the dark field lifts last */
       var s = t - HOLD_END;
+      /* The leave starts with the field still nearly opaque, so the page looks ready while the
+         overlay is still over it. It used to keep taking clicks for the whole leave: a nav click at
+         6s did nothing and the same click at 8s worked. The moment the fade begins the overlay stops
+         being a surface, so a click that lands on a fading logo reaches the page underneath. */
+      if (el.style.pointerEvents !== 'none') el.style.pointerEvents = 'none';
+      if (stage.style.pointerEvents !== 'none') stage.style.pointerEvents = 'none';
       if (cvs.style.display === 'none') cvs.style.display = '';
       var lo = 1 - easeInOut(clamp(s / (LEAVE * 0.42), 0, 1));
       stage.style.opacity = lo.toFixed(3);
