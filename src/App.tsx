@@ -1326,8 +1326,8 @@ function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go
       </label>
       <span className="note">
         {sectionId === 'all'
-          ? `${typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : pool.length} standalone items available`
-          : `${pool.length} items available`}
+          ? `${(typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : pool.length).toLocaleString('en-US')} standalone ${(typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : pool.length) === 1 ? 'item' : 'items'} available`
+          : `${pool.length.toLocaleString('en-US')} ${pool.length === 1 ? 'item' : 'items'} available`}
       </span>
     </div>
   );

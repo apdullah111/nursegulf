@@ -337,9 +337,10 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .iv-app .iv-hl{font-size:var(--fs-lead);line-height:1.9;margin:4px 0 0;color:var(--ink)}
 .iv-app .iv-hl-seg{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed rgba(255,255,255,.28);padding:1px 2px;cursor:pointer;border-radius:var(--r-1)}
 .iv-app .iv-hl-seg:hover{background:rgba(255,255,255,.06)}
-.iv-app .iv-hl-seg.sel{background:rgba(245,183,97,.24);border-bottom-color:rgba(245,183,97,.7);color:#ffe9c4}
-.iv-app .iv-hl-seg.ok{background:rgba(52,211,153,.22);border-bottom-color:rgba(52,211,153,.7)}
-.iv-app .iv-hl-seg.bad{background:rgba(248,113,113,.2);border-bottom-color:rgba(248,113,113,.7)}
+.iv-app .iv-hl-seg.sel{background:rgba(245,183,97,.42);border-bottom:2px solid rgba(245,183,97,.95);color:#fff8ea;box-shadow:0 0 0 1px rgba(245,183,97,.6)}
+.iv-app .iv-hl-seg.ok{background:rgba(52,211,153,.22);border-bottom:2px solid rgba(52,211,153,.8)}
+.iv-app .iv-hl-score{margin:12px 0 0;font:600 var(--fs-small)/1.5 'Inter Variable';color:var(--ink-2)}
+.iv-app .iv-hl-seg.bad{background:rgba(248,113,113,.3);border-bottom:2px solid rgba(248,113,113,.95);color:#ffecec}
 .iv-app .iv-select{font:400 var(--fs-body) 'Inter Variable';color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line-strong);border-radius:var(--r-2);padding:8px 10px;min-width:140px;max-width:100%}
 .iv-app .iv-select option{background:#0d1416;color:var(--ink)}
 .iv-app .iv-select.ok{border-color:rgba(52,211,153,.6)}

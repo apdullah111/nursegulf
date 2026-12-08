@@ -146,8 +146,12 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
   const isCase = !!item.caseId;
   const type = item.itemType;
   const correctSet = new Set(item.correctIndices);
+  // Any item whose answer is a set keeps its own list. This used to name only sata and bowtie, so a
+  // highlight item compared `answer === i` against an array and could never show as selected: every
+  // click looked like it replaced the last one, aria-pressed stayed false, and after submit only the
+  // correct segments were marked.
   const chosen = (i: number) =>
-    type === 'sata' || type === 'bowtie' ? Array.isArray(answer) && (answer as number[]).includes(i) : answer === i;
+    Array.isArray(answer) ? (answer as number[]).includes(i) : answer === i;
 
   const instruction = INSTRUCTION[type] || INSTRUCTION.mcq;
 
@@ -216,6 +220,8 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
   // ---------------------------------------------------------------- highlight
   if (type === 'highlight') {
     const { parts, found } = segments(item.stem, item.options);
+    const picked = Array.isArray(answer) ? (answer as number[]) : [];
+    const hits = item.correctIndices.filter((x: number) => picked.includes(x)).length;
     const toggle = (i: number) => {
       if (disabled) return;
       const list = Array.isArray(answer) ? [...(answer as number[])] : [];
@@ -242,6 +248,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
           </ul>
         )}
         {hideContext ? null : found > 0 ? (
+          <>
           <p className="iv-hl">
             {parts.map((p, k) =>
               p.opt === undefined ? (
@@ -255,12 +262,21 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
                   }
                   onClick={() => toggle(p.opt)}
                   aria-pressed={chosen(p.opt)}
+                  aria-label={reveal
+                    ? `${p.text}: ${chosen(p.opt) ? (correctSet.has(p.opt) ? 'selected, correct' : 'selected, wrong') : correctSet.has(p.opt) ? 'correct, not selected' : 'not selected'}`
+                    : undefined}
                 >
                   {p.text}
                 </button>
               ),
             )}
           </p>
+          {reveal && correctSet.size > 0 && (
+            <p className="iv-hl-score" role="status">
+              {hits} of {correctSet.size} findings
+            </p>
+          )}
+          </>
         ) : (
           <>
             <p className="iv-stem">{item.stem}</p>
