@@ -537,7 +537,7 @@ def stage_emit():
         entries.append(dict(
             id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
             group=d.get('group'), group_idx=d.get('group_idx'), group_source=d.get('group_source'),
-            title=d['title'], title_page=d.get('title_page'),
+            title=d['title'], title_en=d.get('title_en'), title_page=d.get('title_page'),
             format=d['format'], url=u, publishing_page=d.get('publishing_page'),
             sha256=s.get('sha256'), bytes=s.get('bytes'), content_type=s.get('ct'),
             first_seen=s.get('first_seen'), last_verified=s.get('last_verified'),
@@ -684,7 +684,10 @@ def row(e):
     st = e['status']
     sup = '<span class="fg-chip fg-chip-sup">Superseded</span>' if e['superseded'] else ''
     ed = f'<span class="fg-chip">{esc(e["edition"])}</span>' if e.get('edition') else ''
-    title = esc(e['title'])
+    # The visible heading is English: the regulator's own English title where it publishes one,
+    # otherwise a plain translation of its Arabic one. The Arabic stays in the manifest and in the
+    # file names so the document is still identifiable against the original.
+    title = esc(e.get('title_en') or e['title'])
     if e.get('also_at'):
         title += f'<span class="fg-note">The same file is also served at {esc(", ".join(e["also_at"]))}</span>'
     fmt = f'<span class="fg-badge fg-b-{e["format"].replace("-", "")}">{esc(FMT_LABEL.get(e["format"], e["format"]))}</span>'
@@ -747,7 +750,7 @@ def page_row(p):
     else:
         label = 'Official original'
     return (f'<tr class="fg-row fg-page">'
-            f'<td class="fg-t" data-label="Document">{esc(p["title"])}{note}</td>'
+            f'<td class="fg-t" data-label="Document">{esc(p.get("title_en") or p["title"])}{note}</td>'
             f'<td class="fg-f" data-label="Format">{fmt}</td>'
             f'<td class="fg-v" data-label="Last verified"><span class="fg-ver fg-ver-off">linked only</span></td>'
             f'<td class="fg-a" data-label="From NurseGulf">{where}</td>'
