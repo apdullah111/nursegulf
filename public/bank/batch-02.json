@@ -303,9 +303,9 @@
    "item_type": "matrix",
    "stem": "A patient is on the first day after an open abdominal operation. For each finding, indicate whether it requires immediate follow-up or is an expected postoperative finding.",
    "options": [
-    "Sudden shortness of breath with a respiratory rate of 30/min",
+    "Temperature of 37.9 C",
     "Serous drainage on the abdominal dressing",
-    "Temperature of 37.9 C"
+    "Sudden shortness of breath with a respiratory rate of 30/min"
    ],
    "explanation_correct": "Sudden breathlessness and tachypnoea on day one after abdominal surgery suggest pulmonary embolism or atelectasis and need urgent review. Serous drainage and a low-grade temperature are common and expected in the first 24 to 48 hours.",
    "key_point": "Day-one breathlessness is an emergency; serous drainage and low-grade fever are not.",
@@ -317,22 +317,22 @@
     ],
     "rows": [
      {
-      "text": "Sudden shortness of breath with a respiratory rate of 30/min",
-      "correct_column": 0
+      "text": "Temperature of 37.9 C",
+      "correct_column": 1
      },
      {
       "text": "Serous drainage on the abdominal dressing",
       "correct_column": 1
      },
      {
-      "text": "Temperature of 37.9 C",
-      "correct_column": 1
+      "text": "Sudden shortness of breath with a respiratory rate of 30/min",
+      "correct_column": 0
      }
     ]
    },
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-0008",
    "row_notes": [
@@ -375,16 +375,16 @@
    "item_type": "cloze",
    "stem": "Before giving the daily dose of digoxin, the nurse should withhold the drug and notify the provider if the apical pulse is below ___ beats per minute.",
    "options": [
+    "50",
     "100",
-    "90",
     "60",
-    "50"
+    "90"
    ],
    "explanation_correct": "A resting apical rate below 60/min is the accepted threshold for holding digoxin, because the drug slows conduction further and can precipitate bradyarrhythmia.",
    "explanations_wrong": {
-    "0": "100/min is a normal to fast rate and not a reason to withhold.",
-    "1": "A pulse of 90/min is within the normal range and is not a reason to withhold the digoxin.",
-    "3": "50/min is too low a threshold; the dose is held at 60/min already."
+    "0": "50/min is too low a threshold; the dose is held at 60/min already.",
+    "1": "100/min is a normal to fast rate and not a reason to withhold.",
+    "3": "A pulse of 90/min is within the normal range and is not a reason to withhold the digoxin."
    },
    "key_point": "Hold digoxin when the apical pulse is below 60.",
    "correct_index": 2,

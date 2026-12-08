@@ -39,7 +39,7 @@ import json, glob, re, sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANK = os.path.join(ROOT, 'public/bank')
 
-ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study', 'highlight', 'bowtie'}
+ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study', 'highlight', 'bowtie', 'matrix'}
 
 POSITIONAL = [
  r'\ball of the above\b', r'\bnone of the above\b', r'\bboth of the above\b', r'\bneither of the above\b',
@@ -64,7 +64,18 @@ def sequence_kind(it):
     if all(nums):
         units = {u for _, u in nums}
         if len({v for v, _ in nums}) == len(nums) and len(units) <= 1:
-            return 'a list of plain numbers'
+            # A list of plain numbers is only an order when something says so. Shuffle it when
+            # none of the three guards fires; otherwise leave the item alone and count it.
+            blob = ' '.join([it.get('stem') or ''] + opts)
+            vals = sorted(v for v, _ in nums)
+            consecutive = (len(vals) <= 5 and all(float(v).is_integer() for v in vals)
+                           and all(vals[i + 1] - vals[i] == 1 for i in range(len(vals) - 1)))
+            ordinal = any(re.search(r'\b(first|second|third|fourth|fifth|sixth|stage|grade|class|level|phase|step)\b', o, re.I) for o in opts)
+            roman = any(re.fullmatch(r'\s*[ivxIVX]+\s*', o) for o in opts)
+            if not (STAGE_RX.search(blob) or ordinal or roman or consecutive):
+                pass          # independent numbers: fall through and let it be shuffled
+            else:
+                return 'a list of plain numbers'
     if all(STAGE_RX.search(o) for o in opts): return 'a staging or grading scale'
     if all(any(re.search(r'\b' + w + r'\b', o, re.I) for w in ORDINALS) for o in opts): return 'ordinal steps'
     if all(TIME_RX.search(o) for o in opts): return 'time windows'
@@ -110,8 +121,41 @@ def correct_set(it):
     if isinstance(ci, int) and ci not in cis: cis.append(ci)
     return cis
 
+def slots(it):
+    """How many positions this item's key can occupy: options, or rows for a matrix."""
+    if it.get('item_type') == 'matrix':
+        return len((it.get('interaction') or {}).get('rows') or []) or 1
+    return len(it.get('options') or []) or 1
+
+def key_pos(it, inv):
+    """Where the key landed in the new order, or None when the item has no single key."""
+    if it.get('item_type') == 'matrix':
+        ci = it.get('correct_index')
+    else:
+        cs = sorted(correct_set(it))
+        ci = cs[0] if len(cs) == 1 else None
+    return inv.get(ci) if isinstance(ci, int) else None
+
 def shuffle_item(it, seed=None):
     opts = list(it.get('options') or [])
+    if it.get('item_type') == 'matrix':
+        # A matrix's rows are the thing a candidate reads; its columns stay where they are.
+        # Each row carries its own correct column, so a row can move without its answer moving;
+        # only the item-level pointer to the row that holds the finding has to be remapped.
+        itr = it.get('interaction') or {}
+        rows = itr.get('rows') if isinstance(itr.get('rows'), list) else []
+        if len(rows) > 1:
+            order = order_for(seed or it['id'], len(rows))
+            inv = {old_i: new_i for new_i, old_i in enumerate(order)}
+            new = dict(it)
+            if len(opts) == len(rows): new['options'] = [opts[old_i] for old_i in order]
+            new['interaction'] = dict(itr, rows=[rows[old_i] for old_i in order])
+            if isinstance(it.get('correct_index'), int): new['correct_index'] = inv[it['correct_index']]
+            if it.get('correct_indices'): new['correct_indices'] = sorted(inv[i] for i in it['correct_indices'])
+            w = it.get('explanations_wrong')
+            if isinstance(w, dict) and w and all(str(k).isdigit() and int(k) < len(rows) for k in w):
+                new['explanations_wrong'] = {str(inv[int(k)]): v for k, v in w.items()}
+            return new, inv
     order = order_for(seed or it['id'], len(opts))          # order[new_pos] = old_index
     inv = {old: new for new, old in enumerate(order)}
     new = dict(it)
@@ -168,7 +212,6 @@ def plan(items, only=None):
     for it in items:
         t = it.get('item_type')
         if only and t not in only: continue
-        if t == 'matrix': excluded['matrix: the rows and columns are the table'].append(it); continue
         if t not in ELIGIBLE: excluded['unknown item type'].append(it); continue
         pos = positional_kind(it)
         if pos: excluded['names a position in the stem or options'].append(it); continue
@@ -212,16 +255,34 @@ def main(argv):
 
     before_by_id = {it['id']: it for it in items}
     after_by_id = {}
-    for it in shuffled:
-        seed, tries = it['id'], 0
-        while True:
-            new, _ = shuffle_item(it, seed)
-            cs = sorted(correct_set(new))
-            if len(cs) < 2 or cs != list(range(len(cs))) or tries >= 24: break
-            tries += 1
-            seed = '%s#%d' % (it['id'], tries + 1)
-        check(it, new)
-        after_by_id[it['id']] = new
+    # The order within a type is chosen to spread the key across positions rather than left to
+    # the id-seeded draw. A uniform draw is uniform in expectation but not per format, and a
+    # format is what the build gate measures: the cloze shuffle left 21 of 62 keys first and the
+    # matrix pointer sat on the first row 14 times, both above the gate's limit. Salting an item
+    # until every position carries its share fixes the population, and the salt comes from the
+    # item order, so the same bank always lands the same way.
+    by_type = collections.defaultdict(list)
+    for it in shuffled: by_type[it['item_type']].append(it)
+    for t, group in sorted(by_type.items()):
+        caps = collections.Counter()
+        for it in group:
+            for p in range(slots(it)): caps[p] += 1
+        filled = collections.Counter()
+        for it in sorted(group, key=lambda x: x['id']):
+            best = None
+            for salt in range(0, 240):
+                seed = it['id'] if salt == 0 else '%s#%d' % (it['id'], salt)
+                new, inv = shuffle_item(it, seed)
+                cs = sorted(correct_set(new))
+                if len(cs) > 1 and cs == list(range(len(cs))) and salt < 48:
+                    continue                     # multi-select may still not key the first k
+                kp = key_pos(it, inv)
+                score = ((filled[kp] + 1) / caps[kp]) if kp is not None else 0.0
+                if best is None or score < best[0]: best = (score, new, kp)
+            _, new, kp = best
+            if kp is not None: filled[kp] += 1
+            check(it, new)
+            after_by_id[it['id']] = new
 
     if apply_:
         by_file = collections.defaultdict(dict)

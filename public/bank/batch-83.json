@@ -657,21 +657,21 @@
    "item_type": "cloze",
    "stem": "A client has 600 mg of a medicine in 300 mL, and the prescription is for 30 mg per hour. The nurse sets the pump at ___ mL per hour.",
    "options": [
-    "15",
     "30",
-    "10",
-    "20"
+    "20",
+    "15",
+    "10"
    ],
    "explanation_correct": "There are 2 mg in each millilitre, so 30 mg an hour is 15 mL an hour.",
    "explanations_wrong": {
-    "1": "30 mL an hour would give 60 mg an hour, double the prescription.",
-    "2": "10 mL an hour would give 20 mg an hour, two thirds of the prescription.",
-    "3": "20 mL an hour would give 40 mg an hour, more than prescribed."
+    "0": "30 mL an hour would give 60 mg an hour, double the prescription.",
+    "1": "20 mL an hour would give 40 mg an hour, more than prescribed.",
+    "3": "10 mL an hour would give 20 mg an hour, two thirds of the prescription."
    },
    "key_point": "Concentration first, then divide the dose by it.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "gulf-1279"
   },
@@ -683,12 +683,12 @@
    "item_type": "matrix",
    "stem": "For each action, decide whether it prevents infection or does not. The matrix marks the action that prevents infection.",
    "options": [
-    "Cleaning hands with alcohol gel before touching a client",
     "Cleaning a shared blood pressure cuff between clients",
     "Wearing gloves for one client and then the next without changing them",
+    "Cleaning hands with alcohol gel before touching a client",
     "Leaving a wound dressing open to the air on a busy ward"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Hand hygiene and cleaning shared equipment break the chain of transmission, while reusing gloves and leaving a wound open allow organisms to spread.",
    "key_point": "Infection prevention: clean hands and clean equipment.",
    "interaction": {
@@ -699,16 +699,16 @@
     ],
     "rows": [
      {
-      "text": "Cleaning hands with alcohol gel before touching a client",
-      "correct_column": "Prevents infection"
-     },
-     {
       "text": "Cleaning a shared blood pressure cuff between clients",
       "correct_column": "Prevents infection"
      },
      {
       "text": "Wearing gloves for one client and then the next without changing them",
       "correct_column": "Does not prevent infection"
+     },
+     {
+      "text": "Cleaning hands with alcohol gel before touching a client",
+      "correct_column": "Prevents infection"
      },
      {
       "text": "Leaving a wound dressing open to the air on a busy ward",

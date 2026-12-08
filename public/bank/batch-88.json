@@ -743,12 +743,12 @@
    "item_type": "matrix",
    "stem": "For each complication, decide whether it is most likely in the first 24 hours after surgery or later in the recovery. The matrix marks the complication that is most likely in the first 24 hours.",
    "options": [
+    "A wound infection",
     "Bleeding from the operation site",
     "A chest infection from poor breathing and coughing",
-    "A wound infection",
     "Airway obstruction from anaesthesia and sedation"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Bleeding and airway problems are the early complications, while chest and wound infections usually appear after the first day.",
    "key_point": "Early: bleeding and airway. Later: chest and wound infection.",
    "interaction": {
@@ -759,15 +759,15 @@
     ],
     "rows": [
      {
+      "text": "A wound infection",
+      "correct_column": "Later in recovery"
+     },
+     {
       "text": "Bleeding from the operation site",
       "correct_column": "First 24 hours"
      },
      {
       "text": "A chest infection from poor breathing and coughing",
-      "correct_column": "Later in recovery"
-     },
-     {
-      "text": "A wound infection",
       "correct_column": "Later in recovery"
      },
      {

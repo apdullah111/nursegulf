@@ -572,9 +572,9 @@
    "stem": "For each finding in a baby on day two, decide whether it is expected or needs reporting. The matrix marks the finding that needs reporting.",
    "options": [
     "Grunting with a respiratory rate of 70/min",
-    "A temperature of 36.2 C with cool feet and poor feeding",
+    "Mild jaundice on the face on day two",
     "Passing meconium in the first day",
-    "Mild jaundice on the face on day two"
+    "A temperature of 36.2 C with cool feet and poor feeding"
    ],
    "correct_index": 0,
    "explanation_correct": "Grunting with a fast breathing rate and a cold baby who is not feeding need reporting, while meconium on the first day and mild facial jaundice on day two are expected findings.",
@@ -591,16 +591,16 @@
       "correct_column": "Needs reporting"
      },
      {
-      "text": "A temperature of 36.2 C with cool feet and poor feeding",
-      "correct_column": "Needs reporting"
+      "text": "Mild jaundice on the face on day two",
+      "correct_column": "Expected finding"
      },
      {
       "text": "Passing meconium in the first day",
       "correct_column": "Expected finding"
      },
      {
-      "text": "Mild jaundice on the face on day two",
-      "correct_column": "Expected finding"
+      "text": "A temperature of 36.2 C with cool feet and poor feeding",
+      "correct_column": "Needs reporting"
      }
     ]
    },

@@ -615,14 +615,14 @@
    "options": [
     "Reduce pressure, shear and moisture over bony prominences",
     "Increase his dietary protein only",
-    "Keep him in one position so the skin is not disturbed",
-    "Turn him once each shift"
+    "Turn him once each shift",
+    "Keep him in one position so the skin is not disturbed"
    ],
    "explanation_correct": "A low risk score calls for a plan that reduces pressure, shear and moisture, with scheduled turning and skin inspection.",
    "explanations_wrong": {
     "1": "Nutrition matters but is one part of the plan.",
-    "2": "Keeping one position is what causes the injury.",
-    "3": "Turning once a shift is far too infrequent."
+    "2": "Turning once a shift is far too infrequent.",
+    "3": "Keeping one position is what causes the injury."
    },
    "key_point": "Low risk score: cut pressure, shear and moisture with scheduled turning.",
    "correct_index": 0,
@@ -639,21 +639,21 @@
    "item_type": "cloze",
    "stem": "An older client becomes acutely confused over two days with a fluctuating level of attention after starting a new medicine. This pattern fits:",
    "options": [
-    "Dementia",
     "A stable depressive illness",
     "Normal ageing",
-    "Delirium"
+    "Delirium",
+    "Dementia"
    ],
    "explanation_correct": "An acute onset over days with fluctuating attention and a new medicine points to delirium, which is a medical problem needing prompt review.",
    "explanations_wrong": {
-    "0": "Dementia develops slowly over months and does not fluctuate hour to hour.",
-    "1": "Depression does not produce this acute fluctuating confusion.",
-    "2": "Normal ageing does not cause acute confusion."
+    "0": "Depression does not produce this acute fluctuating confusion.",
+    "1": "Normal ageing does not cause acute confusion.",
+    "3": "Dementia develops slowly over months and does not fluctuate hour to hour."
    },
    "key_point": "Acute fluctuating confusion after a new drug: think delirium.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-1537"
   },

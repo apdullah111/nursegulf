@@ -654,14 +654,14 @@
    "stem": "A client has received 2,500 mL of intravenous fluid in 24 hours and has passed 900 mL of urine, with 300 mL of drain output. The nurse calculates the 24-hour balance as ___.",
    "options": [
     "Positive by 1,300 mL",
-    "Negative by 1,300 mL",
     "Positive by 1,600 mL",
+    "Negative by 1,300 mL",
     "Balanced"
    ],
    "explanation_correct": "Intake of 2,500 mL against output of 900 plus 300 mL, which is 1,200 mL, leaves 1,300 mL retained, so the balance is positive by that amount.",
    "explanations_wrong": {
-    "2": "This figure ignores the drain output, which must be counted as loss.",
-    "1": "A negative balance would mean output exceeded intake, which is not the case here.",
+    "1": "This figure ignores the drain output, which must be counted as loss.",
+    "2": "A negative balance would mean output exceeded intake, which is not the case here.",
     "3": "The two sides are not equal, so the balance is not neutral."
    },
    "key_point": "Balance: intake minus all output, drains included.",
@@ -739,12 +739,12 @@
    "item_type": "matrix",
    "stem": "Two nurses disagree about how to divide the work on a busy shift. For each approach the charge nurse might take, decide whether it is a helpful step, a step to avoid, or neutral. The matrix marks the approach that is most helpful.",
    "options": [
+    "Note the disagreement in the handover so the next shift is aware",
     "Bring both nurses together, hear each view and agree the division of work",
-    "Tell them to sort it out between themselves and walk away",
     "Ignore the disagreement and hope it settles",
-    "Note the disagreement in the handover so the next shift is aware"
+    "Tell them to sort it out between themselves and walk away"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Bringing the two together to hear both views and agree the work addresses the cause, while walking away or ignoring it leaves the shift unsafe and the conflict unresolved.",
    "key_point": "Resolve conflict directly: hear both, agree the work.",
    "interaction": {
@@ -756,20 +756,20 @@
     ],
     "rows": [
      {
-      "text": "Bring both nurses together, hear each view and agree the division of work",
-      "correct_column": "Helpful step"
+      "text": "Note the disagreement in the handover so the next shift is aware",
+      "correct_column": "Neutral"
      },
      {
-      "text": "Tell them to sort it out between themselves and walk away",
-      "correct_column": "Step to avoid"
+      "text": "Bring both nurses together, hear each view and agree the division of work",
+      "correct_column": "Helpful step"
      },
      {
       "text": "Ignore the disagreement and hope it settles",
       "correct_column": "Step to avoid"
      },
      {
-      "text": "Note the disagreement in the handover so the next shift is aware",
-      "correct_column": "Neutral"
+      "text": "Tell them to sort it out between themselves and walk away",
+      "correct_column": "Step to avoid"
      }
     ]
    },
@@ -788,12 +788,12 @@
    "item_type": "matrix",
    "stem": "For each moment in client care, decide whether hand hygiene is required before contact, after contact, or not required. The matrix marks the moment that requires hygiene before client contact.",
    "options": [
-    "About to help a client out of bed onto a chair",
     "Leaving the room after emptying a urinary catheter bag",
-    "After removing gloves that were worn while cleaning a wound",
-    "Walking past the door of a client's room to reach the store cupboard"
+    "Walking past the door of a client's room to reach the store cupboard",
+    "About to help a client out of bed onto a chair",
+    "After removing gloves that were worn while cleaning a wound"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Helping a client out of bed means contact with the client, so hands are cleaned before, while emptying a catheter bag and removing gloves after wound care both call for cleaning after contact.",
    "key_point": "Hand hygiene before contact and after any body-fluid exposure.",
    "interaction": {
@@ -805,20 +805,20 @@
     ],
     "rows": [
      {
-      "text": "About to help a client out of bed onto a chair",
-      "correct_column": "Before client contact"
-     },
-     {
       "text": "Leaving the room after emptying a urinary catheter bag",
-      "correct_column": "After client contact"
-     },
-     {
-      "text": "After removing gloves that were worn while cleaning a wound",
       "correct_column": "After client contact"
      },
      {
       "text": "Walking past the door of a client's room to reach the store cupboard",
       "correct_column": "Not required"
+     },
+     {
+      "text": "About to help a client out of bed onto a chair",
+      "correct_column": "Before client contact"
+     },
+     {
+      "text": "After removing gloves that were worn while cleaning a wound",
+      "correct_column": "After client contact"
      }
     ]
    },

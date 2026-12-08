@@ -304,8 +304,8 @@
    "stem": "A patient has an infected wound with a multidrug-resistant organism. For each measure, indicate whether it is required or not required.",
    "options": [
     "A private room or cohorting with a similar patient",
-    "A fitted N95 respirator for all care",
-    "Dedicated equipment such as a thermometer kept in the room"
+    "Dedicated equipment such as a thermometer kept in the room",
+    "A fitted N95 respirator for all care"
    ],
    "explanation_correct": "Contact precautions for a resistant wound organism require a single room or cohorting and dedicated equipment. An N95 is not needed because spread is by contact, not airborne.",
    "key_point": "Resistant wound organism: single room and dedicated equipment.",
@@ -321,12 +321,12 @@
       "correct_column": 0
      },
      {
-      "text": "A fitted N95 respirator for all care",
-      "correct_column": 1
-     },
-     {
       "text": "Dedicated equipment such as a thermometer kept in the room",
       "correct_column": 0
+     },
+     {
+      "text": "A fitted N95 respirator for all care",
+      "correct_column": 1
      }
     ]
    },
@@ -349,21 +349,21 @@
    "item_type": "cloze",
    "stem": "The order is for 30 mg. The stock solution is 50 mg in 2 mL. The nurse should give ___ mL.",
    "options": [
+    "1.2",
     "0.6",
-    "2.5",
     "1.5",
-    "1.2"
+    "2.5"
    ],
    "explanation_correct": "30 mg divided by 50 mg per 2 mL equals 0.6, and 0.6 x 2 mL gives 1.2 mL.",
    "explanations_wrong": {
-    "0": "0.6 mL would deliver only 15 mg, half of the 30 mg that was ordered.",
-    "1": "2.5 mL would deliver 62.5 mg, more than double the ordered 30 mg.",
-    "2": "1.5 mL would deliver 37.5 mg, which is above the 30 mg ordered."
+    "1": "0.6 mL would deliver only 15 mg, half of the 30 mg that was ordered.",
+    "2": "1.5 mL would deliver 37.5 mg, which is above the 30 mg ordered.",
+    "3": "2.5 mL would deliver 62.5 mg, more than double the ordered 30 mg."
    },
    "key_point": "Ordered divided by stock, times volume.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-0159"
   },
@@ -375,21 +375,21 @@
    "item_type": "cloze",
    "stem": "A patient who is dehydrated should be encouraged to drink at least ___ mL of fluid a day unless restricted.",
    "options": [
-    "1,500",
-    "500",
     "4,000",
-    "800"
+    "1,500",
+    "800",
+    "500"
    ],
    "explanation_correct": "Around 1,500 mL a day is a reasonable general target for an adult without cardiac or renal restriction, adjusted to individual needs.",
    "explanations_wrong": {
-    "1": "500 mL a day is far below the usual adult requirement and does not correct dehydration.",
-    "2": "4,000 mL is excessive and could be harmful for some patients.",
-    "3": "800 mL a day is still below the usual adult intake needed to correct dehydration."
+    "0": "4,000 mL is excessive and could be harmful for some patients.",
+    "2": "800 mL a day is still below the usual adult intake needed to correct dehydration.",
+    "3": "500 mL a day is far below the usual adult requirement and does not correct dehydration."
    },
    "key_point": "General adult target: about 1,500 mL a day, unless restricted.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-0160"
   },

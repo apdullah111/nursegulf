@@ -731,21 +731,21 @@
    "item_type": "cloze",
    "stem": "A well hydrated client with clear pale yellow urine most likely has:",
    "options": [
-    "A high glucose level",
     "A normal fluid balance",
+    "A urinary infection",
     "A kidney stone",
-    "A urinary infection"
+    "A high glucose level"
    ],
    "explanation_correct": "Clear pale yellow urine with good volume is the appearance of normal hydration.",
    "explanations_wrong": {
-    "0": "A high glucose does not turn urine this colour.",
+    "1": "Infection usually brings cloudy or offensive urine.",
     "2": "A stone does not change the colour in this way.",
-    "3": "Infection usually brings cloudy or offensive urine."
+    "3": "A high glucose does not turn urine this colour."
    },
    "key_point": "Clear pale urine with good volume means normal hydration.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "nclex-1652"
   },
@@ -757,21 +757,21 @@
    "item_type": "cloze",
    "stem": "A client on warfarin is taught to keep his intake steady. The vitamin that affects warfarin is vitamin:",
    "options": [
-    "D",
     "C",
     "K",
-    "B12"
+    "B12",
+    "D"
    ],
    "explanation_correct": "Vitamin K is the one that affects clotting and interacts with warfarin, so intake is kept steady rather than stopped.",
    "explanations_wrong": {
-    "1": "Vitamin C does not affect warfarin clotting.",
-    "3": "Vitamin B12 is not the interacting vitamin.",
-    "0": "Vitamin D is not the interacting vitamin."
+    "0": "Vitamin C does not affect warfarin clotting.",
+    "2": "Vitamin B12 is not the interacting vitamin.",
+    "3": "Vitamin D is not the interacting vitamin."
    },
    "key_point": "Warfarin interacts with vitamin K, so keep greens steady.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "nclex-1653"
   },
@@ -843,11 +843,11 @@
    "item_type": "matrix",
    "stem": "A client is being treated for diabetic ketoacidosis. Decide how each finding should be handled.",
    "options": [
-    "A potassium of 3.0 mEq/L after insulin has started",
     "A glucose falling from 480 to 300 mg/dL in two hours",
+    "A potassium of 3.0 mEq/L after insulin has started",
     "A bicarbonate that has risen from 8 to 14 mEq/L"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "A potassium of 3.0 after insulin has started needs immediate action because it can cause dangerous rhythms, while a falling glucose and a rising bicarbonate show the treatment is working.",
    "key_point": "In DKA treatment, a falling potassium needs action; falling glucose is expected.",
    "interaction": {
@@ -858,12 +858,12 @@
     ],
     "rows": [
      {
-      "text": "A potassium of 3.0 mEq/L after insulin has started",
-      "correct_column": "Act at once"
-     },
-     {
       "text": "A glucose falling from 480 to 300 mg/dL in two hours",
       "correct_column": "Continue and recheck as planned"
+     },
+     {
+      "text": "A potassium of 3.0 mEq/L after insulin has started",
+      "correct_column": "Act at once"
      },
      {
       "text": "A bicarbonate that has risen from 8 to 14 mEq/L",

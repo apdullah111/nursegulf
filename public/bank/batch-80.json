@@ -735,21 +735,21 @@
    "item_type": "cloze",
    "stem": "A client's prescription is for 0.5 units of insulin per kilogram per day, and he weighs 80 kg. The nurse calculates a total daily dose of ___ units.",
    "options": [
-    "40",
     "20",
+    "16",
     "80",
-    "16"
+    "40"
    ],
    "explanation_correct": "Half a unit for each of 80 kilograms gives 40 units for the day.",
    "explanations_wrong": {
-    "1": "20 units would be a quarter of a unit per kilogram.",
-    "2": "80 units would be a whole unit per kilogram, double the prescription.",
-    "3": "16 units would be 0.2 units per kilogram, well below the prescription."
+    "0": "20 units would be a quarter of a unit per kilogram.",
+    "1": "16 units would be 0.2 units per kilogram, well below the prescription.",
+    "2": "80 units would be a whole unit per kilogram, double the prescription."
    },
    "key_point": "Units per kilogram times weight gives the daily total.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1199"
   },

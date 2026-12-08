@@ -303,9 +303,9 @@
    "item_type": "matrix",
    "stem": "A patient with an open wound colonised with a resistant organism is in a four-bed bay. For each measure, indicate whether it is required or not required.",
    "options": [
-    "Moving the patient to a single room if one is available",
     "Wearing a surgical mask for all contact",
-    "Using dedicated cleaning equipment for the bed space"
+    "Using dedicated cleaning equipment for the bed space",
+    "Moving the patient to a single room if one is available"
    ],
    "explanation_correct": "Contact precautions for a resistant wound organism include a single room when available and dedicated equipment. A surgical mask is not required for contact transmission.",
    "key_point": "Resistant wound organism: single room, dedicated equipment.",
@@ -317,23 +317,23 @@
     ],
     "rows": [
      {
-      "text": "Moving the patient to a single room if one is available",
-      "correct_column": 0
-     },
-     {
       "text": "Wearing a surgical mask for all contact",
       "correct_column": 1
      },
      {
       "text": "Using dedicated cleaning equipment for the bed space",
       "correct_column": 0
+     },
+     {
+      "text": "Moving the patient to a single room if one is available",
+      "correct_column": 0
      }
     ]
    },
    "id": "nclex-0208",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "row_notes": [
     "Moving the patient to a single room is required when one is available, so marking it not required would leave the organism in a shared bay.",
@@ -349,21 +349,21 @@
    "item_type": "cloze",
    "stem": "The order is for 750 mg. The vial contains 1 g in 4 mL. The nurse should give ___ mL.",
    "options": [
-    "2",
-    "4",
     "1.5",
-    "3"
+    "2",
+    "3",
+    "4"
    ],
    "explanation_correct": "750 mg is 0.75 g, which is three quarters of the 1 g in the vial, and three quarters of 4 mL is 3 mL.",
    "explanations_wrong": {
-    "0": "2 mL would deliver 500 mg, which is short of the ordered 750 mg.",
-    "1": "4 mL would deliver the whole 1 g, which is 250 mg more than was ordered.",
-    "2": "1.5 mL would deliver 375 mg, only half of the 750 mg that was ordered."
+    "0": "1.5 mL would deliver 375 mg, only half of the 750 mg that was ordered.",
+    "1": "2 mL would deliver 500 mg, which is short of the ordered 750 mg.",
+    "3": "4 mL would deliver the whole 1 g, which is 250 mg more than was ordered."
    },
    "key_point": "Convert units first, then use dose over stock times volume.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "nclex-0209"
   },
@@ -376,15 +376,15 @@
    "stem": "A patient who is breathless and has a low oxygen saturation should be positioned ___.",
    "options": [
     "flat on the back",
-    "in Trendelenburg",
     "in the prone position",
+    "in Trendelenburg",
     "sitting upright"
    ],
    "explanation_correct": "An upright position lowers the diaphragm, improves lung expansion and reduces the work of breathing in a breathless patient.",
    "explanations_wrong": {
     "0": "Lying flat on the back worsens breathlessness because it reduces lung expansion and venous return.",
-    "1": "Trendelenburg position worsens breathing by pushing abdominal contents up against the diaphragm.",
-    "2": "Prone positioning is used in specific critical care situations, not as the first step here."
+    "1": "Prone positioning is used in specific critical care situations, not as the first step here.",
+    "2": "Trendelenburg position worsens breathing by pushing abdominal contents up against the diaphragm."
    },
    "key_point": "Breathless: sit them up.",
    "correct_index": 3,

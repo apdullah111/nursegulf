@@ -625,21 +625,21 @@
    "item_type": "cloze",
    "stem": "A prescription is for 20 mEq of potassium chloride. The stock solution contains 20 mEq in 10 mL. The nurse draws up ___ mL.",
    "options": [
-    "10",
-    "5",
     "20",
-    "2"
+    "5",
+    "2",
+    "10"
    ],
    "explanation_correct": "20 mEq is the whole 10 mL vial, since the vial holds 20 mEq.",
    "explanations_wrong": {
+    "0": "20 mL would be twice the prescribed amount.",
     "1": "5 mL would give only 10 mEq, half the prescription.",
-    "2": "20 mL would be twice the prescribed amount.",
-    "3": "2 mL would give only 4 mEq, a fifth of the prescribed amount."
+    "2": "2 mL would give only 4 mEq, a fifth of the prescribed amount."
    },
    "key_point": "Match the prescribed amount to the strength of the vial.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "gulf-1251"
   },
@@ -651,21 +651,21 @@
    "item_type": "cloze",
    "stem": "A client has taken 150 mL of tea, 200 mL of water, 120 mL of soup and 60 mL of ice cream in a shift. The nurse records an oral intake of ___ mL.",
    "options": [
+    "410",
     "530",
-    "470",
     "590",
-    "410"
+    "470"
    ],
    "explanation_correct": "150 plus 200 plus 120 plus 60 gives 530 mL for the shift.",
    "explanations_wrong": {
-    "1": "470 mL leaves out the ice cream that she also took.",
+    "0": "410 mL leaves out the soup and the ice cream she also had.",
     "2": "590 mL counts more than was recorded.",
-    "3": "410 mL leaves out the soup and the ice cream she also had."
+    "3": "470 mL leaves out the ice cream that she also took."
    },
    "key_point": "Oral intake: add every item taken by mouth.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "gulf-1252"
   },
@@ -737,12 +737,12 @@
    "item_type": "matrix",
    "stem": "For each finding, decide whether it points to a low blood glucose or a high blood glucose. The matrix marks the finding that points to a low glucose.",
    "options": [
+    "Blurred vision with a sudden feeling of faintness",
     "Sweating, tremor and hunger with confusion",
-    "Deep sighing breathing with a fruity smell on the breath",
     "Thirst with passing large volumes of urine",
-    "Blurred vision with a sudden feeling of faintness"
+    "Deep sighing breathing with a fruity smell on the breath"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Sweating with tremor, hunger and confusion is the adrenergic picture of a low glucose, while sighing breathing with a fruity smell, thirst and large urine volumes belong to a very high glucose.",
    "key_point": "Low glucose: sweaty, shaky, hungry, confused.",
    "interaction": {
@@ -753,20 +753,20 @@
     ],
     "rows": [
      {
-      "text": "Sweating, tremor and hunger with confusion",
+      "text": "Blurred vision with a sudden feeling of faintness",
       "correct_column": "Low blood glucose"
      },
      {
-      "text": "Deep sighing breathing with a fruity smell on the breath",
-      "correct_column": "High blood glucose"
+      "text": "Sweating, tremor and hunger with confusion",
+      "correct_column": "Low blood glucose"
      },
      {
       "text": "Thirst with passing large volumes of urine",
       "correct_column": "High blood glucose"
      },
      {
-      "text": "Blurred vision with a sudden feeling of faintness",
-      "correct_column": "Low blood glucose"
+      "text": "Deep sighing breathing with a fruity smell on the breath",
+      "correct_column": "High blood glucose"
      }
     ]
    },

@@ -761,12 +761,12 @@
    "item_type": "matrix",
    "stem": "A client has been started on an ACE inhibitor for heart failure. For each finding at review, decide whether the nurse should continue the medicine as prescribed, or hold it and report. The matrix marks the finding that requires the medicine to be held and reported.",
    "options": [
+    "A blood pressure of 118/72 mmHg with no dizziness",
     "Swelling of the lips and tongue with a hoarse voice",
-    "A dry cough that started after the first week",
     "A potassium of 6.1 mEq/L",
-    "A blood pressure of 118/72 mmHg with no dizziness"
+    "A dry cough that started after the first week"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Angioedema of the lips and tongue, a new persistent cough and a raised potassium are the recognised reasons to stop and report an ACE inhibitor, while a stable blood pressure without symptoms is expected on treatment.",
    "key_point": "ACE inhibitor: stop and report for angioedema, cough or high potassium.",
    "interaction": {
@@ -777,11 +777,11 @@
     ],
     "rows": [
      {
-      "text": "Swelling of the lips and tongue with a hoarse voice",
-      "correct_column": "Hold and report"
+      "text": "A blood pressure of 118/72 mmHg with no dizziness",
+      "correct_column": "Continue as prescribed"
      },
      {
-      "text": "A dry cough that started after the first week",
+      "text": "Swelling of the lips and tongue with a hoarse voice",
       "correct_column": "Hold and report"
      },
      {
@@ -789,8 +789,8 @@
       "correct_column": "Hold and report"
      },
      {
-      "text": "A blood pressure of 118/72 mmHg with no dizziness",
-      "correct_column": "Continue as prescribed"
+      "text": "A dry cough that started after the first week",
+      "correct_column": "Hold and report"
      }
     ]
    },

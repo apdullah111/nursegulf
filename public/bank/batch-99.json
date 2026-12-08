@@ -726,20 +726,20 @@
    "stem": "A client's fasting glucose is repeatedly above the normal range on two occasions. This most likely indicates:",
    "options": [
     "A single error in the laboratory",
-    "Diabetes that needs confirmation and assessment",
     "A healthy variation that needs no follow up",
+    "Diabetes that needs confirmation and assessment",
     "An allergy to sugar"
    ],
    "explanation_correct": "Repeated fasting glucose above the normal range points to diabetes, which needs confirmation and assessment.",
    "explanations_wrong": {
     "0": "One error does not explain repeated results.",
-    "2": "Repeated abnormal results need follow up.",
+    "1": "Repeated abnormal results need follow up.",
     "3": "An allergy to sugar is not how glucose is regulated."
    },
    "key_point": "Repeated high fasting glucose suggests diabetes and needs assessment.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "nclex-1681"
   },
@@ -752,14 +752,14 @@
    "stem": "A client who has taken too much opioid becomes drowsy with a respiratory rate of 6/min. The nurse expects to give:",
    "options": [
     "Naloxone",
-    "Atropine",
     "Flumazenil",
+    "Atropine",
     "Protamine sulfate"
    ],
    "explanation_correct": "Naloxone reverses opioid effect and is the treatment for opioid induced respiratory depression.",
    "explanations_wrong": {
-    "1": "Atropine is used for a slow heart rate, not opioid depression.",
-    "2": "Flumazenil reverses benzodiazepines rather than opioids.",
+    "1": "Flumazenil reverses benzodiazepines rather than opioids.",
+    "2": "Atropine is used for a slow heart rate, not opioid depression.",
     "3": "Protamine sulfate reverses heparin rather than opioids."
    },
    "key_point": "Opioid respiratory depression: naloxone.",
@@ -837,11 +837,11 @@
    "item_type": "matrix",
    "stem": "A client is breathless in the emergency department. Decide what each finding suggests.",
    "options": [
-    "Wheeze heard on expiration with a prolonged expiratory phase",
     "Tingling in the fingers and around the mouth with dizziness",
-    "An SpO2 of 89% with a peak flow well below his usual"
+    "An SpO2 of 89% with a peak flow well below his usual",
+    "Wheeze heard on expiration with a prolonged expiratory phase"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Expiratory wheeze with a prolonged expiratory phase and a low saturation with a reduced peak flow both point to asthma, while tingling and dizziness fit hyperventilation.",
    "key_point": "Wheeze and low peak flow mean asthma; tingling and dizziness mean hyperventilation.",
    "interaction": {
@@ -852,15 +852,15 @@
     ],
     "rows": [
      {
-      "text": "Wheeze heard on expiration with a prolonged expiratory phase",
-      "correct_column": "Asthma needing treatment"
-     },
-     {
       "text": "Tingling in the fingers and around the mouth with dizziness",
       "correct_column": "Anxiety with hyperventilation"
      },
      {
       "text": "An SpO2 of 89% with a peak flow well below his usual",
+      "correct_column": "Asthma needing treatment"
+     },
+     {
+      "text": "Wheeze heard on expiration with a prolonged expiratory phase",
       "correct_column": "Asthma needing treatment"
      }
     ]

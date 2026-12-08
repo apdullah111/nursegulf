@@ -777,15 +777,15 @@
    "item_type": "cloze",
    "stem": "When a nurse cannot reach the prescriber about a deteriorating client, the next step is to:",
    "options": [
-    "Wait until the next scheduled round",
-    "Escalate up the chain of command until someone responds",
     "Ask the client's family to call the doctor",
+    "Escalate up the chain of command until someone responds",
+    "Wait until the next scheduled round",
     "Record the concern and take no further action"
    ],
    "explanation_correct": "Escalating up the chain of command is the expected route when the prescriber cannot be reached about a deterioration.",
    "explanations_wrong": {
-    "0": "Waiting until the round delays care for a deteriorating client.",
-    "2": "Asking the family to chase the doctor shifts a clinical duty to them.",
+    "0": "Asking the family to chase the doctor shifts a clinical duty to them.",
+    "2": "Waiting until the round delays care for a deteriorating client.",
     "3": "Recording without action leaves the client unmanaged."
    },
    "key_point": "Cannot reach the prescriber: escalate up the chain of command.",
@@ -803,21 +803,21 @@
    "item_type": "cloze",
    "stem": "A client the night before surgery is pacing and asking the same questions repeatedly. The nurse recognises this behaviour as:",
    "options": [
-    "Anxiety that needs information and reassurance",
-    "Manipulative behaviour that should be ignored",
     "A reason to cancel the operation",
-    "A sign of delirium that needs urgent review"
+    "Manipulative behaviour that should be ignored",
+    "A sign of delirium that needs urgent review",
+    "Anxiety that needs information and reassurance"
    ],
    "explanation_correct": "Repeated questions before an operation usually express anxiety, and clear information with reassurance addresses it.",
    "explanations_wrong": {
+    "0": "Anxiety is not a reason to cancel surgery.",
     "1": "Ignoring him leaves the anxiety unaddressed.",
-    "2": "Anxiety is not a reason to cancel surgery.",
-    "3": "There is no acute confusion or fluctuation here."
+    "2": "There is no acute confusion or fluctuation here."
    },
    "key_point": "Repeated questions before surgery usually mean anxiety: inform and reassure.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1569"
   },
@@ -889,11 +889,11 @@
    "item_type": "matrix",
    "stem": "A nurse is reviewing four medicines for a client on a busy shift. Decide how each should be handled.",
    "options": [
-    "A routine vitamin dose that is due now",
     "A dose written in an abbreviation that is on the do not use list",
-    "A dose that is twice the usual amount for this client"
+    "A dose that is twice the usual amount for this client",
+    "A routine vitamin dose that is due now"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "A routine due dose is given; an unclear abbreviation and a dose that looks double both need clarification before anything is given.",
    "key_point": "Give due routine doses; clarify unclear abbreviations and unusual doses.",
    "interaction": {
@@ -904,16 +904,16 @@
     ],
     "rows": [
      {
-      "text": "A routine vitamin dose that is due now",
-      "correct_column": "Give now as ordered"
-     },
-     {
       "text": "A dose written in an abbreviation that is on the do not use list",
       "correct_column": "Clarify with the prescriber first"
      },
      {
       "text": "A dose that is twice the usual amount for this client",
       "correct_column": "Clarify with the prescriber first"
+     },
+     {
+      "text": "A routine vitamin dose that is due now",
+      "correct_column": "Give now as ordered"
      }
     ]
    },
