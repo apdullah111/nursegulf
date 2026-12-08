@@ -248,7 +248,7 @@ export class Sim {
 
     // ---- drug effects on the state -------------------------------------
     let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
-    let sedFactor = 0, preloadDrag = 0;
+    let sedFactor = 0, preloadDrag = 0, reflexScale = 1;
     for (const d of DRUGS) {
       const e = this.effect(d);
       const p = this.pumps[d.id];
@@ -263,6 +263,7 @@ export class Sim {
       shuntFactor *= 1 + d.pd.shunt * e;
       sedFactor += (d.pd.sedation || 0) * e;
       preloadDrag += (d.pd.preload || 0) * e;
+      if (d.pd.reflex !== undefined) reflexScale = Math.min(reflexScale, 1 - (1 - d.pd.reflex) * e);
     }
     const svr = Math.max(2.5, s.svr * svrFactor);
 
@@ -293,7 +294,10 @@ export class Sim {
          map = ((A - g*map) * sv/1000) * svr + cvp   =>   map = (A*k + cvp)/(1 + g*k) */
     const hypoxic = Math.max(0, 94 - spo2Prev) * 1.6;
     const g = 1.15, cvp = 3, setPoint = 85;
-    const reflex = 1 - clamp(s.block, 0, 1);
+    /* the AV block takes the reflex away in complete heart block; a drug can take part of it
+       away too, which is how a direct alpha-2 bradycardia is kept from summoning a reflex
+       tachycardia the drug never causes */
+    const reflex = (1 - clamp(s.block, 0, 1)) * reflexScale;
     const A = s.hrSet + hrAdd + hypoxic * reflex + g * setPoint * reflex;
     const k = (sv * svr) / 1000;
     let map = (A * k + cvp) / (1 + g * reflex * k);
@@ -626,17 +630,22 @@ export class Sim {
     const d = DRUGS.find((x) => x.id === drugId);
     if (!d || !d.bolus) return false;
     const p = this.pumps[drugId];
+    /* a record in mg/kg is dosed per kilo, and the compartment stays in the record's own unit
+       so its PD curve still reads; only the absolute milligram figure - the ceiling and the log
+       line - needs the patient's weight */
+    const perKg = d.unit === 'mg/kg';
     const amount = clamp(dose, d.bolus.lo, d.bolus.hi);
+    const amountMg = perKg ? amount * this.scenario.weightKg : amount;
     /* the label's own ceiling for this indication: past 3 mg the answer is pacing, not more drug */
-    if (p.totalGiven + amount > 3 + 1e-9) {
+    if (!perKg && p.totalGiven + amountMg > 3 + 1e-9) {
       this.push('note', 'Atropine ' + p.totalGiven + ' mg has gone in. The maximum for this indication is 3 mg: the next step is pacing, not another milligram.');
       return false;
     }
     p.c += amount;
     p.ce += amount;
-    p.totalGiven += amount;
+    p.totalGiven += amountMg;
     p.lastChange = this.t;
-    this.push('act', d.name + ' ' + amount + ' mg IV');
+    this.push('act', d.name + ' ' + (Math.round(amountMg * 100) / 100) + ' mg IV' + (perKg ? ' (' + amount + ' mg/kg)' : ''));
     return true;
   }
 

@@ -74,6 +74,24 @@ export type PD = {
   tauOff: number;
   /** fitted: the label value this set of parameters reproduces */
   fitted: string;
+  /** MODEL PARAMETER, not a sourced constant: how much of the baroreflex this drug leaves
+      intact at full effect, 1 = untouched, missing = 1. A drug whose bradycardia is direct
+      needs less than 1, or the model answers its own rate drop with a reflex tachycardia the
+      drug does not cause in a patient.
+
+      Dexmedetomidine carries 0.3, agreed with the drug library and defended there: the label
+      reports hypotension and bradycardia together and warns the bradycardia may need
+      intervention, so the net effect must be a fall in rate; zero would be wrong too, because
+      a real patient mounts some response and hypovolaemia is exactly the state where the label
+      says both worsen.
+
+      HOW TO RE-DERIVE IT, so the number is inherited with its test and not as a habit: run the
+      record at 0.7 mcg/kg/hour, the top of its labelled band, and compare the model's net
+      heart-rate change against the rate the label reports. No fall at all means 0.3 is too high
+      and the value comes down; a fall larger than the label's means it is too low. The field is
+      visible in the loop - the same drug at reflex 1 and at reflex 0.3 gives two different
+      rates - which is the check that it is wired rather than decoration. */
+  reflex?: number;
   /** sedation depth this drug produces at full effect, 0..1. Optional: only sedatives
       have it, and the engine treats a missing value as none. */
   sedation?: number;
@@ -86,7 +104,7 @@ export type PD = {
 /** Every unit a pump can run, as the label writes it. Bolus doses stay mg-only: a push in
     units would need its own conversion and nothing has asked for one yet. */
 export type DoseUnit =
-  | 'mcg/min' | 'mcg/kg/min' | 'mg'
+  | 'mcg/min' | 'mcg/kg/min' | 'mg' | 'mg/kg'
   | 'units/min' | 'units/hour' | 'units/kg/hour'
   | 'ng/kg/min'
   /* the sedatives: dexmedetomidine mcg/kg/hour, midazolam and lorazepam mg/hour,
@@ -98,6 +116,7 @@ export const UNIT_LABEL: Record<DoseUnit, string> = {
   'mcg/min': 'mcg/min',
   'mcg/kg/min': 'mcg/kg/min',
   mg: 'mg',
+  'mg/kg': 'mg/kg',
   'units/min': 'units/min',
   'units/hour': 'units/hour',
   'units/kg/hour': 'units/kg/hour',
@@ -113,6 +132,7 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mcg/min': 1,
   'mcg/kg/min': 2,
   mg: 1,
+  'mg/kg': 2,
   'units/min': 2,
   'units/hour': 1,
   'units/kg/hour': 2,
