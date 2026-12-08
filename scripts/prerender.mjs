@@ -49,8 +49,11 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
    truthfully yet, and a rich result built on a guess is worse than none. */
 const siteTags = () =>
   [
-    '<link rel="apple-touch-icon" href="' + SITE_URL + 'apple-touch-icon.png" />',
-    '<link rel="icon" type="image/png" sizes="192x192" href="' + SITE_URL + 'logo-192.png" />',
+    '<link rel="icon" href="' + SITE_URL + 'favicon.ico" sizes="any" />',
+    '<link rel="icon" type="image/png" sizes="16x16" href="' + SITE_URL + 'favicon-16.png" />',
+    '<link rel="icon" type="image/png" sizes="32x32" href="' + SITE_URL + 'favicon-32.png" />',
+    '<link rel="icon" type="image/png" sizes="48x48" href="' + SITE_URL + 'favicon-48.png" />',
+    '<link rel="apple-touch-icon" sizes="180x180" href="' + SITE_URL + 'apple-touch-icon.png" />',
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="NurseGulf" />',
     '<meta property="og:image" content="' + SITE_URL + 'og-image-1200x630.jpg" />',
