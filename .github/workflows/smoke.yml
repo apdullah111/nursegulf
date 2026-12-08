@@ -36,10 +36,10 @@ jobs:
           git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
           node scripts/jobs-guard.mjs
       - run: npm run build:site
-      # reports only for now: the tree still carries known type errors, and a red gate that stops
-      # a content patch is worse than no gate. It blocks once scripts/tsc-baseline.txt is empty.
-      - name: type check (reports, does not block yet)
-        continue-on-error: true
+      # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
+      # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
+      # comment named is met. A typecheck step that cannot fail is a step nobody reads.
+      - name: type check
         run: npm run typecheck
       - name: smoke the built routes
         run: node scripts/smoke.mjs dist
