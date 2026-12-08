@@ -56,6 +56,7 @@
     busy: false,
     pending: null,        /* the element whose click opened the dialog */
     replay: false,
+    offer: false,         /* the dialog was opened by the free-items limit */
     resendAt: 0
   };
 
@@ -225,11 +226,11 @@
       var ok = out === true || !!(out && out.ok === true);
       rememberKeyId('');
       if (ok) {
-        toast('Key ID accepted');
+        toast('Activation code accepted');
         await loadEntitlement();
       } else {
         var why = out && out.message ? String(out.message) : '';
-        toast(why || 'That Key ID did not work');
+        toast(why || 'That activation code did not work');
       }
       return !!ok;
     } catch (e) {
@@ -384,9 +385,9 @@
 
   function keyIdField() {
     return field({
-      id: 'ng-keyid', name: 'keyid', label: 'Key ID (optional)', type: 'text',
+      id: 'ng-keyid', name: 'keyid', label: 'Activation code (optional)', type: 'text',
       autocomplete: 'off', placeholder: 'Paste your activation code',
-      hint: 'Key ID - the activation code from your email. Leave it empty if you do not have one.'
+      hint: "The activation code from your email. Leave it empty if you don't have one."
     });
   }
 
@@ -445,8 +446,12 @@
 
     if (state.view === 'signup') {
       ui.title.textContent = 'Create your account';
-      ui.sub.textContent = 'Free, and it takes a minute. We send a ' + CODE_LEN +
-        '-digit code by hand, so it can take a few hours; your account is saved meanwhile.';
+      /* Opened because the free items ran out: say what an account buys, at the
+         moment the person has just felt the product work. */
+      ui.sub.textContent = state.offer
+        ? 'That\'s all ten free items. An account keeps the answers you just gave, and your progress follows you to another device.'
+        : 'Free, and it takes a minute. We send a ' + CODE_LEN +
+          '-digit code by hand, so it can take a few hours; your account is saved meanwhile.';
       ui.body.appendChild(signupForm());
     } else if (state.view === 'signin') {
       ui.title.textContent = 'Welcome back';
@@ -500,8 +505,11 @@
     var error = formError();
     var btn = submitBtn('Create account');
 
-    var foot = h('div', { class: 'ng-foot' }, [consentWrap, error, btn]);
-    var form = h('form', { novalidate: true, autocomplete: 'on' }, [name.node, email.node, phone.node, pw.node, keyid.node, foot]);
+    /* The consent line scrolls with the fields. Pinned with the button it sat on
+       top of the last field on a phone and hid the field's own helper text. */
+    var foot = h('div', { class: 'ng-foot' }, [error, btn]);
+    var fields = h('div', { class: 'ng-fields' }, [name.node, email.node, phone.node, pw.node, keyid.node, consentWrap]);
+    var form = h('form', { novalidate: true, autocomplete: 'on', class: 'ng-signup-form' }, [fields, foot]);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -812,8 +820,9 @@
     }
   }
 
-  function openDialog(view) {
+  function openDialog(view, opts) {
     state.view = view || 'signup';
+    state.offer = !!(opts && opts.offer);
     ui.overlay.hidden = false;
     render();
     requestAnimationFrame(function () { ui.overlay.setAttribute('data-open', 'true'); });
@@ -946,7 +955,16 @@
      account and merges back whatever is already there, so a new device opens
      with the person's history instead of an empty page. */
   var PROGRESS_KEY = 'ng.store.v2';
+  /* Which account the local store belongs to. No value means the answers were
+     recorded on this browser before anyone signed in. It is what stops two
+     accounts on one browser from ever seeing or receiving each other's work. */
+  var OWNER_KEY = 'ng.store.owner';
   var pushTimer = null;
+
+  function readOwner() { try { return localStorage.getItem(OWNER_KEY) || ''; } catch (e) { return ''; } }
+  function writeOwner(uid) {
+    try { if (uid) localStorage.setItem(OWNER_KEY, uid); else localStorage.removeItem(OWNER_KEY); } catch (e) {}
+  }
 
   function readLocalStore() {
     try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null'); } catch (e) { return null; }
@@ -960,14 +978,21 @@
     var a = local || {}, b = cloud || {};
     var out = { track: a.track || b.track || 'gulf', answers: {}, mocks: [], mistakes: {}, last: a.last || b.last || null };
 
+    /* The answer that is further along wins, and the account wins a tie.
+       A correct answer beats a wrong attempt whatever the clock says, an
+       answer beats no answer, and a local answer never replaces an account
+       answer that is already at least as good as it. That last part is what
+       makes signing in twice on the same browser safe: the second sign-in can
+       only ever move an answer forward. */
     var answers = {};
-    [b.answers, a.answers].forEach(function (src) {
-      Object.keys(src || {}).forEach(function (id) {
-        var v = src[id];
-        if (!v) return;
-        var have = answers[id];
-        if (!have || (v.at || 0) > (have.at || 0)) answers[id] = v;
-      });
+    Object.keys(a.answers || {}).forEach(function (id) { if (a.answers[id]) answers[id] = a.answers[id]; });
+    Object.keys(b.answers || {}).forEach(function (id) {
+      var cloud = b.answers[id];
+      if (!cloud) return;
+      var local = answers[id];
+      if (!local) { answers[id] = cloud; return; }
+      if (!cloud.ok && local.ok) { answers[id] = local; return; }
+      answers[id] = cloud;
     });
     out.answers = answers;
 
@@ -1007,31 +1032,64 @@
 
   async function pushProgress() {
     if (!state.session || !state.verified) return;
+    var uid = state.session.user.id;
+    var owner = readOwner();
+    /* Another account's answers are never sent up, not even in the moment
+       between signing in and the handover finishing. */
+    if (owner && owner !== uid) return;
     var data = readLocalStore();
     if (!data) return;
     var res = await client.from('progress').upsert({
-      user_id: state.session.user.id,
+      user_id: uid,
       data: data,
       updated_at: new Date().toISOString()
     }, { onConflict: 'user_id' });
-    if (res.error && window.console) console.warn('[NurseGulf] progress save failed', res.error.message);
+    if (res.error) { if (window.console) console.warn('[NurseGulf] progress save failed', res.error.message); return; }
+    writeOwner(uid);
   }
+
+  /* A store left behind by a different account is kept, not merged and not
+     deleted, in case that person signs back in on this browser. */
+  function holdAside(owner, store) {
+    if (!store) return;
+    try { localStorage.setItem('ng.store.held.' + owner, JSON.stringify(store)); } catch (e) { /* storage blocked */ }
+  }
+
+  function blankStore() { return { track: 'gulf', answers: {}, mocks: [], mistakes: {} }; }
 
   async function pullProgress() {
     if (!state.session || !state.verified) return false;
-    var res = await client.from('progress').select('data').eq('user_id', state.session.user.id).maybeSingle();
+    var uid = state.session.user.id;
+    var res = await client.from('progress').select('data').eq('user_id', uid).maybeSingle();
     if (res.error) {
       if (window.console) console.warn('[NurseGulf] progress read failed', res.error.message);
       return false;
     }
     var cloud = res.data && res.data.data;
+    var owner = readOwner();
     var local = readLocalStore();
-    if (!cloud) { pushProgress(); return false; }
+    var foreign = !!(owner && owner !== uid);
+    if (foreign) {
+      holdAside(owner, local);
+      local = null;
+    }
+    if (!cloud) {
+      if (local) {
+        /* Answers recorded here before sign-in move into the account. */
+        writeOwner(uid);
+        await pushProgress();
+      } else {
+        if (foreign) writeLocalStore(blankStore());
+        writeOwner(uid);
+      }
+      return false;
+    }
     var merged = mergeStore(local, cloud);
     var before = JSON.stringify(local || null);
     var after = JSON.stringify(merged);
     writeLocalStore(merged);
-    pushProgress();
+    writeOwner(uid);
+    await pushProgress();
     return before !== after;
   }
 
@@ -1067,14 +1125,14 @@
 
   /* ------------------------------------------------------------ interaction gate */
 
-  /* One switch for the whole account gate, and the only thing that decides it.
-     true:  every interactive element asks for an account, and an account only
-            counts once its emailed code has been entered. Someone who has
-            signed up but is still waiting can browse; the moment they try to
-            do something, the dialog opens on the code step and says why.
-     false: no gate at all, which is how the site shipped while accounts were
-            optional. */
-  var GATE_EVERY_ACTION = true;
+  /* The gate is not a wall before the product any more. A visitor who has not
+     signed in can browse the whole site and answer the first ten items; the
+     account is asked for where the account is what makes the thing work - the
+     mock exam, which cannot persist without one, and practice once the ten free
+     items are used. The prompt says what an account buys at the moment the
+     person has just felt the product work. */
+  var GATE_ON = true;
+  var FREE_ITEMS = 10;
 
   /* The simulator is playable without an account, and this flag is the whole of that
      decision. Nurses arrive here from a video or an article; if the first thing they meet
@@ -1090,10 +1148,40 @@
   }
 
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
-  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast';
+  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast, .ng-free';
+
+  /* Where the visitor is, from the hash route or from the real path the app
+     writes when it turns a fragment into a page. Both forms are live. */
+  function routeName() {
+    var raw = '';
+    try { raw = String(location.hash || '').replace(/^#\/?/, ''); } catch (e) { raw = ''; }
+    if (!raw) {
+      try { raw = String(location.pathname || '').replace(/^.*?\/nursegulf\//, ''); } catch (e) { raw = ''; }
+    }
+    raw = raw.replace(/\/+$/, '').toLowerCase();
+    return raw.split('/')[0] || '';
+  }
+
+  /* The allowance is the answers this browser has recorded, which is exactly
+     what an account would have kept for them. */
+  function freeUsed() {
+    var s = readLocalStore();
+    return s && s.answers ? Object.keys(s.answers).length : 0;
+  }
+
+  function allowanceLeft() { return Math.max(0, FREE_ITEMS - freeUsed()); }
+
+  function gatedHere() {
+    if (state.session && state.verified) return false;
+    var r = routeName();
+    if (r === 'mock') return true;
+    if (r === 'practice') return allowanceLeft() === 0;
+    return false;
+  }
 
   function gate(e) {
     if (state.replay) return;
+    if (!GATE_ON) return;
     if (state.session && state.verified) return;
     var target = e.target;
     if (!target || !target.closest) return;
@@ -1105,6 +1193,7 @@
     if (!GATE_EVERY_ACTION) return;
     /* the simulator plays signed out: on its own page the click is not intercepted */
     if (!GATE_SIM && onSimPage()) return;
+    if (!gatedHere()) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
@@ -1115,16 +1204,87 @@
       openDialog('code');
       return;
     }
-    openDialog('signup');
+    openDialog('signup', { offer: routeName() === 'practice' });
   }
 
   document.addEventListener('click', gate, true);
   document.addEventListener('submit', gate, true);
   document.addEventListener('auxclick', gate, true);
 
+  /* ------------------------------------------------------- free allowance */
+
+  /* The counter has to be on screen before the tenth item, not after it, so the
+     limit reads as a limit rather than a surprise. */
+  var freeBadge = null;
+  var freeSaid = '';
+
+  function paintAllowance() {
+    /* Someone who has signed up and is waiting for the hand-sent code needs a
+       way back into the code step, not only from a gated click. */
+    var waiting = !!(state.session && !state.verified);
+    var slot = document.querySelector('[data-free-slot]');
+    var show = !!slot && (waiting || (!(state.session && state.verified) && routeName() === 'practice'));
+    if (!show) {
+      if (freeBadge) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
+      return;
+    }
+    var left = allowanceLeft();
+    var spent = left === 0;
+    /* The count lives in the question header row, as part of the question. It
+       never floats over content. React leaves this empty slot alone. */
+    if (freeBadge && freeBadge.parentNode !== slot) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
+    if (!freeBadge) {
+      freeBadge = h('button', { class: 'ng-free ng-root', type: 'button' });
+      freeBadge.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (state.session && !state.verified) { openDialog('code'); return; }
+        openDialog('signup', { offer: allowanceLeft() === 0 });
+      });
+      slot.appendChild(freeBadge);
+    }
+    var said = waiting
+      ? 'Enter your code'
+      : spent
+        ? 'Free items used - sign up'
+        : left + ' of ' + FREE_ITEMS + ' free';
+    var tone = spent || waiting ? 'amber' : 'teal';
+    if (said !== freeSaid) {
+      freeSaid = said;
+      freeBadge.textContent = said;
+      freeBadge.setAttribute('data-tone', tone);
+      freeBadge.setAttribute('aria-label', waiting ? 'Enter your activation code' : spent ? 'Free items used. Create an account to keep your answers' : left + ' of ' + FREE_ITEMS + ' free items left');
+    }
+    if (spent && !waiting) promptOnce();
+  }
+
+  /* At ten the offer appears once, by itself. Not on every later render. */
+  function promptOnce() {
+    if (state.session) return;
+    try {
+      if (sessionStorage.getItem('ng.free.prompted')) return;
+      sessionStorage.setItem('ng.free.prompted', '1');
+    } catch (e) { return; }
+    openDialog('signup', { offer: true });
+  }
+
+  window.addEventListener('ng:progress', paintAllowance);
+  window.addEventListener('storage', paintAllowance);
+  window.addEventListener('hashchange', function () { setTimeout(paintAllowance, 80); });
+  window.addEventListener('popstate', function () { setTimeout(paintAllowance, 80); });
+  setInterval(paintAllowance, 1200);
+  /* The question row is re-created as the app moves between screens; follow it. */
+  try {
+    var pending = 0;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = requestAnimationFrame(function () { pending = 0; paintAllowance(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) { /* the interval still repaints */ }
+
   /* ---------------------------------------------------------------- boot */
 
   buildUI();
+  paintAllowance();
 
   client.auth.onAuthStateChange(function (event, session) {
     var wasSignedIn = !!state.session;
@@ -1161,13 +1321,10 @@
 
   /* The site opens on its landing pages. A link that drops someone straight
      into a section is entering something, so the gate fires there. */
+  /* A link straight into the mock exam is entering something that needs an
+     account. Everything else on the site is open now. */
   function deepLink() {
-    try {
-      /* The app routes in the hash, so the landing pages are the empty hash and
-         the home route. Anything else is a link into a section. */
-      var hash = (location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '').trim();
-      return hash !== '' && hash !== 'home';
-    } catch (e) { return false; }
+    try { return routeName() === 'mock' && !(state.session && state.verified); } catch (e) { return false; }
   }
 
   window.addEventListener('hashchange', function () {
