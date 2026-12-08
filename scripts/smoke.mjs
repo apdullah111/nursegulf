@@ -76,6 +76,17 @@ async function titleOf(route) {
   const html = await (await fetch(`http://127.0.0.1:${port}${BASE}${route}`)).text();
   return ((html.match(/<title>([^<]*)<\/title>/) || [, ''])[1] || '').trim();
 }
+/* A search-engine verification file is the property's proof: if a build ever drops it the
+   property quietly un-verifies, so the same pass that walks the routes checks the file and its
+   exact body, not only its name. */
+{
+  const name = 'google85fec6de9fe1ed19.html';
+  const want = 'google-site-verification: google85fec6de9fe1ed19.html';
+  const res = await fetch(`http://127.0.0.1:${port}${BASE}${name}`);
+  const body = await res.text();
+  if (res.status !== 200 || body !== want) fail.push(`${name}: status ${res.status}${body === want ? '' : ', body differs'}`);
+  else ok++;
+}
 server.close();
 console.log(`smoke: ${ok}/${routes.length} routes clean, ${built.length} built pages, ${fail.length} problem(s)`);
 for (const f of fail) console.log(`  FAIL ${f}`);
