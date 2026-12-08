@@ -127,6 +127,10 @@ const CITED: Cited[] = (() => {
   for (const c of ((BANK as any).collections || [])) {
     const setName = String(c.name || c.id);
     for (const it of c.items || []) add(it.source, setName);
+    /* A reported question carries its own source on the question, not on a card item, and a set can
+       have some questions sourced and some not. Read both paths; add() ignores a question with none,
+       so a half-sourced set gains rows as the sources arrive and never a row with an empty label. */
+    for (const g of c.reported || []) for (const q of g.questions || []) add(q && q.source, setName);
     if (c.hiring) add(c.hiring.source, setName);
     for (const n of c.notes || []) add(n && n.source, setName);
   }
