@@ -729,16 +729,22 @@ def astergulf():
 AMH_URL='https://www.amh.org.bh/careers'
 AMH_REQ='Minimum of 5 years experience; worked for reputable organizations; all candidates must be locally available; selected candidates will only be contacted. Submit CV to hr@amh.org.bh.'
 def amh():
+    """One page, several nursing specialties, no per-posting URLs.
+
+    The row is titled for the whole listing rather than its first specialty (owner,
+    2026-12-08): a dialysis nurse in Bahrain should not scroll past an A&E title to reach
+    a job that may be hers. The specialties the page publishes go in the detail, verbatim.
+    """
     s=get(AMH_URL)
     if 'hr@amh.org.bh' not in s: raise RuntimeError('AMH careers page no longer shows the application route')
     items=[html.unescape(re.sub(r'\s+',' ',t)).strip() for t in re.findall(r'<li[^>]*>\s*<p[^>]*>([^<]{3,120})</p>',s)]
-    out=[]
-    for t in items:
-        if not NURSE.search(t): continue
-        out.append(dict(title=t,employer='American Mission Hospital',city="A'ali / Manama",country='BH',
-            url=AMH_URL,posted=None,deadline=None,source='AMH',sector='hospital',apply_email='hr@amh.org.bh',listing_page=True,
-            description=f"{t} at King Hamad American Mission Hospital, A'ali and Manama. {AMH_REQ}",min_years=5))
-    return out
+    specs=[t for t in items if NURSE.search(t)]
+    if not specs: return []
+    desc=("King Hamad American Mission Hospital, A'ali and Manama, publishes these nursing "
+          "specialties on its careers page: "+'; '.join(specs)+". "+AMH_REQ)
+    return [dict(title='Registered Nurses, multiple specialties',employer='American Mission Hospital',
+        city="A'ali / Manama",country='BH',url=AMH_URL,posted=None,deadline=None,source='AMH',
+        sector='hospital',apply_email='hr@amh.org.bh',listing_page=True,description=desc[:2000],min_years=5)]
 
 
 # ---------------- Muscat Private Hospital (Oman) ----------------

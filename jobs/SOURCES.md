@@ -492,3 +492,12 @@ Job Bank Canada 5, Forasna 4. A 403, 429, 5xx or timeout never removes a row.
 and publishes no per-posting URLs, so the feed carries one row for that page rather than
 eight rows that all lead to the same place. The surviving row is titled with the first
 specialty the page lists.
+
+**A title describes the whole posting, never its first line.** Same failure as the count
+rule above, one layer up: technically true and practically wrong. Where a page lists
+several roles under one URL, the title says so and the roles go in the detail. American
+Mission Hospital is the worked example: their page lists eight nursing specialties under
+one careers URL, so the row is titled "Registered Nurses, multiple specialties" and all
+eight specialties, as the hospital words them, are in the detail. The earlier version
+carried the first specialty as the title, which a dialysis nurse in Bahrain would have
+scrolled past.
