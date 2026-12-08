@@ -11,14 +11,17 @@ export function Heart() {
   useEffect(() => {
     /* ?lite=1 leaves the page without any 3D: the escape hatch for a slow device */
     if (/(?:^|[?&])lite=1/.test(window.location.hash || window.location.search)) return;
-    /* The model is the heaviest thing on the page. It mounts once the page is loaded and the
-       browser is idle, so its download and its first frame never sit in front of the text. */
-    const w = window as any;
-    let id: any = 0;
+    /* The model is the heaviest thing on the page. It mounts once the page has loaded and one
+       frame has been painted, so its download and its first frame never sit in front of the text.
+       Deliberately NOT requestIdleCallback: the field's own animation loop means the browser never
+       reports an idle period, so every visitor paid the full 4s timeout before the heart appeared
+       (measured on the live site at 360: idle fired by didTimeout at 4,008ms). One frame after load
+       is the same "after first paint" guarantee without the deadline. */
+    let id = 0;
     let done = false;
     const start = () => {
       if (done) return;
-      id = w.requestIdleCallback ? w.requestIdleCallback(() => setMount3d(true), { timeout: 4000 }) : window.setTimeout(() => setMount3d(true), 1200);
+      id = requestAnimationFrame(() => { if (!done) setMount3d(true); });
     };
     const onLoad = () => start();
     if (document.readyState === 'complete') start();
@@ -26,8 +29,7 @@ export function Heart() {
     return () => {
       done = true;
       window.removeEventListener('load', onLoad);
-      if (w.cancelIdleCallback && w.requestIdleCallback) w.cancelIdleCallback(id);
-      else window.clearTimeout(id);
+      cancelAnimationFrame(id);
     };
   }, []);
 

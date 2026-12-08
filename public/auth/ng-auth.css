@@ -37,9 +37,11 @@
 .ng-card {
   width: 100%;
   max-width: 430px;
-  max-height: calc(100vh - 48px);
-  overflow-y: auto;
-  padding: 26px 26px 22px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 22px 24px 18px;
   border-radius: 18px;
   border: 1px solid var(--ng-line);
   background:
@@ -51,7 +53,26 @@
 }
 .ng-overlay[data-open="true"] .ng-card { transform: none; }
 
-.ng-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+/* The card is a column: head and tabs stay put, the body scrolls, and the
+   action stays on screen. A stranger who types four fields must never have to
+   guess that the button is below the fold. */
+.ng-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -6px;
+  padding: 0 6px;
+}
+.ng-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 2px;
+  padding-top: 6px;
+  background: linear-gradient(180deg, rgba(11, 20, 23, 0) 0, var(--ng-bg) 12px);
+}
+
+.ng-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex: none; }
 .ng-mark {
   flex: none;
   width: 34px; height: 34px;
@@ -70,7 +91,7 @@
   letter-spacing: -0.01em;
   color: var(--ng-text);
 }
-.ng-head p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--ng-muted); }
+.ng-head p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ng-muted); }
 .ng-head p:empty { display: none; }
 .ng-x {
   margin-left: auto;
@@ -91,15 +112,16 @@
 .ng-tabs {
   display: flex;
   gap: 4px;
-  padding: 4px;
-  margin-bottom: 18px;
+  padding: 3px;
+  margin-bottom: 10px;
+  flex: none;
   border: 1px solid var(--ng-line);
   border-radius: 12px;
   background: rgba(220, 238, 242, 0.04);
 }
 .ng-tab {
   flex: 1;
-  height: 34px;
+  height: 30px;
   border: 0;
   border-radius: 9px;
   background: transparent;
@@ -116,10 +138,10 @@
   box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
 }
 
-.ng-form-field { margin-bottom: 13px; }
+.ng-form-field { margin-bottom: 8px; }
 .ng-form-field label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -128,7 +150,7 @@
 .ng-input-wrap { position: relative; display: flex; align-items: center; }
 .ng-input {
   width: 100%;
-  height: 46px;
+  height: 42px;
   padding: 0 13px;
   border: 1px solid var(--ng-line);
   border-radius: 12px;
@@ -164,11 +186,11 @@
   cursor: pointer;
 }
 .ng-reveal:hover { color: var(--ng-text); background: rgba(220, 238, 242, 0.07); }
-.ng-hint { margin: 5px 0 0; font-size: 12px; line-height: 1.4; color: #7f9498; }
+.ng-hint { margin: 4px 0 0; font-size: 11.5px; line-height: 1.35; color: #7f9498; }
 .ng-err { margin: 5px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ng-danger); }
 .ng-err[hidden], .ng-hint[hidden] { display: none; }
 
-.ng-strength { display: flex; gap: 4px; margin-top: 7px; }
+.ng-strength { display: flex; gap: 4px; margin-top: 4px; }
 .ng-strength i {
   height: 3px;
   flex: 1;
@@ -185,9 +207,9 @@
   display: flex;
   gap: 9px;
   align-items: flex-start;
-  margin: 4px 0 16px;
-  font-size: 12.5px;
-  line-height: 1.5;
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: var(--ng-muted);
 }
 .ng-consent input {
@@ -201,7 +223,7 @@
 
 .ng-submit {
   width: 100%;
-  height: 48px;
+  height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

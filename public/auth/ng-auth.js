@@ -127,8 +127,8 @@
     var raw = String((err && (err.message || err.error_description || err.msg)) || '').toLowerCase();
     if (!raw) return 'Something went wrong. Please try again.';
     if (raw.indexOf('invalid login credentials') !== -1) return 'That email and password do not match an account.';
-    if (raw.indexOf('email not confirmed') !== -1) return 'This email still needs its code. We can send a new one.';
-    if (raw.indexOf('already registered') !== -1 || raw.indexOf('already been registered') !== -1) return 'That email already has an account. Sign in instead.';
+    if (raw.indexOf('email not confirmed') !== -1) return 'This email still needs its code. Write to ' + SUPPORT + ' and we will send a new one.';
+    if (raw.indexOf('already registered') !== -1 || raw.indexOf('already been registered') !== -1) return 'That email already has an account. If it is yours, write to ' + SUPPORT + ' and it will be restored.';
     if (raw.indexOf('token has expired') !== -1 || (raw.indexOf('invalid') !== -1 && raw.indexOf('token') !== -1)) return 'That code is not right or has expired. Check the newest email and try again.';
     if (raw.indexOf('for security purposes') !== -1) return 'Just a moment - please wait a few seconds before trying again.';
     if (raw.indexOf('rate limit') !== -1) return 'Too many attempts in a short time. Please wait a few minutes.';
@@ -269,9 +269,9 @@
 
   function codeError(out) {
     var reason = (out && out.reason) || '';
-    if (reason === 'expired') return 'That code has expired. Ask for a new one below.';
-    if (reason === 'too_many') return 'Too many tries on that code. Ask for a new one below.';
-    if (reason === 'no_code') return 'No code is waiting for this account yet. Ask for one below.';
+    if (reason === 'expired') return 'That code has expired. Write to ' + SUPPORT + ' and we will send a new one.';
+    if (reason === 'too_many') return 'Too many tries on that code. Write to ' + SUPPORT + ' and we will send a new one.';
+    if (reason === 'no_code') return 'No code is waiting for this account yet. Write to ' + SUPPORT + ' and we will send one.';
     if (reason === 'not_signed_in') return 'Your session ended. Sign in again to enter the code.';
     if (reason === 'wrong') {
       var left = typeof out.left === 'number' ? out.left : null;
@@ -385,8 +385,8 @@
   function keyIdField() {
     return field({
       id: 'ng-keyid', name: 'keyid', label: 'Key ID (optional)', type: 'text',
-      autocomplete: 'off', placeholder: 'From your email',
-      hint: 'Key ID - the activation code from your email. Leave it empty if you do not have one.'
+      autocomplete: 'off', placeholder: 'If you were given one',
+      hint: 'Optional. Put it here only if NurseGulf gave you one.'
     });
   }
 
@@ -453,14 +453,14 @@
       ui.sub.textContent = 'Sign in with your email and password.';
       ui.body.appendChild(signinForm());
     } else if (state.view === 'code') {
-      ui.title.textContent = 'Your code is on its way';
-      ui.sub.textContent = 'Your account is saved. We are sending a ' + CODE_LEN + '-digit code to ' +
-        (state.email || 'your email') + ' by hand, so give it a little time. ' +
-        'Enter it here and you are in.';
+      ui.title.textContent = 'Your code comes by hand';
+      ui.sub.textContent = 'Your account is saved. A person sends the ' + CODE_LEN + '-digit code to ' +
+        (state.email || 'your email') + ', so it can take a few hours, and longer overnight. ' +
+        'Enter it here when it arrives and you are in.';
       ui.body.appendChild(codeForm());
     } else if (state.view === 'recover') {
       ui.title.textContent = 'Reset your password';
-      ui.sub.textContent = 'Enter your email and we will send a ' + CODE_LEN + '-digit code.';
+      ui.sub.textContent = 'Write to ' + SUPPORT + ' from the address on the account and we will set a new password by hand. It can take a few hours.';
       ui.body.appendChild(recoverForm());
     } else if (state.view === 'newpass') {
       ui.title.textContent = 'Choose a new password';
@@ -500,7 +500,8 @@
     var error = formError();
     var btn = submitBtn('Create account');
 
-    var form = h('form', { novalidate: true, autocomplete: 'on' }, [name.node, email.node, phone.node, pw.node, keyid.node, consentWrap, error, btn]);
+    var foot = h('div', { class: 'ng-foot' }, [consentWrap, error, btn]);
+    var form = h('form', { novalidate: true, autocomplete: 'on' }, [name.node, email.node, phone.node, pw.node, keyid.node, foot]);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -604,7 +605,7 @@
         if (res.error) {
           var msg = String(res.error.message || '').toLowerCase();
           if (msg.indexOf('email not confirmed') !== -1) {
-            error.textContent = 'This account is waiting for its confirmation email. Create the account again to get a code.';
+            error.textContent = 'This account is still waiting for its code. Write to ' + SUPPORT + ' and we will send it by hand.';
             error.hidden = false;
             return;
           }
@@ -628,31 +629,20 @@
   }
 
   function recoverForm() {
-    var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
-    var error = formError();
-    var btn = submitBtn('Send code');
-    var form = h('form', { novalidate: true }, [email.node, error, btn,
-      altLine('Remembered it?', 'Sign in', function () { setView('signin'); })]);
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (state.busy) return;
-      clearErrs({ email: email });
-      var mail = email.input.value.trim().toLowerCase();
-      if (!validEmail(mail)) { setErr(email, 'Enter a valid email address.'); return; }
-      state.email = mail;
-      btn.setBusy(true); state.busy = true;
-      try {
-        var res = await client.auth.resetPasswordForEmail(mail);
-        if (res.error) { error.textContent = mapError(res.error); error.hidden = false; return; }
-        state.purpose = 'recovery';
-        startResendClock();
-        setView('code');
-      } catch (err) {
-        error.textContent = mapError(err); error.hidden = false;
-      } finally { btn.setBusy(false); state.busy = false; }
+    /* There is no mailer, so there is nothing this screen could send. It tells
+       the truth and hands the person the address that a human answers. Kept
+       behind passwordRecoveryEnabled, which stays false until a mailer exists. */
+    var btn = h('button', {
+      class: 'ng-submit', type: 'button', text: 'Email ' + SUPPORT,
+      onclick: function () { window.location.href = 'mailto:' + SUPPORT + '?subject=Password%20reset'; }
     });
-    return form;
+    return h('form', { novalidate: true }, [
+      h('p', { class: 'ng-alt' }, [
+        document.createTextNode('Nobody can reset it from this page yet.')
+      ]),
+      btn,
+      altLine('Remembered it?', 'Sign in', function () { setView('signin'); })
+    ]);
   }
 
   function codeForm() {
