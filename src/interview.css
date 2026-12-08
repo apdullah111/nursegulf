@@ -4,24 +4,16 @@
 .iv-wrap{max-width:1100px;margin:0 auto;padding:8px 0 40px}
 
 /* ---------- hub ---------- */
+/* The hub uses the site's .ui-grid and the photograph tile from photos.css: no grid and
+   no card of its own, so it cannot drift from every other section's columns. */
+.iv-photo-strip{margin:0 0 var(--sp-4)}
+.iv-photo-strip .ph-strip-item{border:1px solid var(--line)}
 .iv-head{margin:14px 0 18px}
 .iv-kicker{display:block;font-size:var(--fs-meta);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:8px}
 .iv-lede{font-size:var(--fs-body);line-height:1.65;color:var(--ink-2);max-width:66ch;margin:10px 0 0}
 .iv-country{margin:var(--sp-5) 0 0}
 .iv-country-name{margin:0 0 var(--sp-3);font:700 var(--fs-sec)/1.2 var(--ff-head);color:var(--ink);letter-spacing:var(--ls-head)}
-.iv-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-2)}
-@media(min-width:720px){.iv-grid{grid-template-columns:1fr 1fr;gap:var(--sp-3)}}
-@media(min-width:1080px){.iv-grid{grid-template-columns:1fr 1fr 1fr}}
 
-.iv-card{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;padding:11px 12px;
-  border:1px solid var(--line);border-radius:var(--r-3);background:var(--surface);color:var(--ink);
-  cursor:pointer;min-width:0;transition:border-color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out),transform var(--dur-1) var(--ease-out)}
-.iv-card:hover{border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-1px)}
-.iv-card:focus-visible{outline:2px solid var(--c-accent-bright);outline-offset:2px}
-.iv-card-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.iv-name{font:650 var(--fs-card)/1.3 var(--ff-head);color:var(--ink);letter-spacing:-.01em}
-.iv-meta{font:500 var(--fs-meta)/1.35 var(--ff-body);color:var(--ink-3)}
-.iv-card-go{flex:none;color:var(--ink-3)}
 
 /* A hospital logo is dark ink on transparency, so it sits on a light chip: on the site's own
    surface half of these would disappear. */
@@ -35,7 +27,7 @@
 /* One ratio for every hospital page, so each opens the same way: 3:2, cover, never a
    card twice the height of the next. The logo chip stays capped well under its file size. */
 .iv-photo{margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-3);overflow:hidden;background:var(--surface-2)}
-.iv-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.iv-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .iv-photo figcaption{padding:6px 10px;font:500 var(--fs-micro)/1.4 var(--ff-body);color:var(--ink-3);background:var(--surface)}
 .iv-photo figcaption a{color:var(--ink-3);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
 .iv-photo figcaption a:hover{color:var(--c-accent-ink)}
@@ -120,4 +112,19 @@
   .iv-tile.is-lg{width:76px;height:64px}
   .iv-tile.is-lg img{max-height:46px}
   .iv-answer,.iv-why,.iv-src{margin-left:0}
+}
+
+/* The hospital page: a photograph that fills the column on a desktop pushes the name and
+   every question below the fold, on a page whose job is answering what they ask. Capped so
+   the heading and the first question are on the first screen; 640 CSS px of source covers
+   2x at this size, so no bigger asset is needed. */
+@media (min-width: 920px) {
+  .iv-photo-strip {
+    float: right;
+    width: 300px;
+    margin: 0 0 var(--sp-3) var(--sp-4);
+  }
+  /* the intro blocks flow beside the photograph instead of under it, so it costs no
+     height and the empty column beside a capped photograph is gone */
+  .iv-block, .iv-report, .iv-plain, .iv-tagline { overflow: hidden; }
 }
