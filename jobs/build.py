@@ -608,6 +608,60 @@ def mowasat():
         time.sleep(0.2)
     return out
 
+
+# ---------------- Dar Al Shifa Hospital (Kuwait) - SAP SuccessFactors ----------------
+# The career site's XML view returns every open requisition with its id, title and description.
+DASH_XML='https://career2.successfactors.eu/career?company=daralshifa&career_ns=job_listing_summary&navBarLevel=JOB_SEARCH&resultType=XML'
+DASH_JOB='https://career2.successfactors.eu/career?company=daralshifa&career_ns=job_listing&career_job_req_id='
+def daralshifa():
+    x=get(DASH_XML)
+    if '<Job-Listing' not in x: raise RuntimeError('SuccessFactors XML view did not return a job listing')
+    out=[]
+    for blk in re.findall(r'<Job>(.*?)</Job>',x,re.S):
+        rid=re.search(r'<ReqId>(\d+)</ReqId>',blk)
+        ttl=re.search(r'<JobTitle><!\[CDATA\[(.*?)\]\]>',blk,re.S) or re.search(r'<JobTitle>(.*?)</JobTitle>',blk,re.S)
+        if not rid or not ttl: continue
+        title=html.unescape(re.sub(r'\s+',' ',ttl.group(1))).strip()
+        fn=re.search(r'<label>Job Function</label>\s*<value>(.*?)</value>',blk,re.S)
+        fn=html.unescape(fn.group(1)).strip() if fn else ''
+        if not (NURSE.search(title) or fn.lower() in ('nursing','home care')): continue
+        desc=re.search(r'<Job-Description><!\[CDATA\[(.*?)\]\]></Job-Description>',blk,re.S)
+        desc=_orc_text(desc.group(1)) if desc else ''
+        out.append(dict(title=title,employer='Dar Al Shifa Hospital',city='Hawally',country='KW',
+            url=DASH_JOB+rid.group(1),posted=None,deadline=None,source='Dar Al Shifa',sector='hospital',
+            description=desc[:4000] or None))
+    return out
+
+
+# ---------------- Taiba Hospital (Kuwait) - Teamtailor career site ----------------
+TAIBA_LIST='https://careers.taibahospital.com/jobs'
+def taiba():
+    s=get(TAIBA_LIST)
+    out=[]; seen=set()
+    for m in re.finditer(r'href="(https://careers\.taibahospital\.com/jobs/\d+-[^"]+)"',s):
+        url=m.group(1)
+        if url in seen: continue
+        seen.add(url)
+        seg=s[m.end():m.end()+2500]
+        t=re.search(r'title="([^"]+)"',seg)
+        if not t: continue
+        title=re.sub(r'\s+',' ',html.unescape(t.group(1))).strip()
+        if not NURSE.search(title): continue
+        desc=''; city=''
+        try:
+            p=get(url)
+            dd=re.search(r'<div[^>]*class="[^"]*prose[^"]*"[^>]*>(.*?)</div>',p,re.S)
+            desc=_orc_text(dd.group(1)) if dd else ''
+            loc=re.search(r'(Sabah Al Salem|Salmiya|Kuwait City|Hawally|Jahra|Farwaniya|Ahmadi)',p,re.I)
+            if loc: city=loc.group(1)
+        except Exception as e:
+            print('taiba detail fail',url[-30:],type(e).__name__,file=sys.stderr)
+        out.append(dict(title=title,employer='Taiba Hospital',city=city,country='KW',
+            url=url,posted=None,deadline=None,source='Taiba',sector='hospital',
+            description=desc[:4000] or None))
+        time.sleep(0.2)
+    return out
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('LB','Lebanon','لبنان'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
@@ -943,7 +997,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','laumc','mowasat','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
