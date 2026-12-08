@@ -87,7 +87,7 @@ export const SEPTIC: Scenario = {
     { step: 'Give crystalloid — at least 30 mL/kg in the first 3 hours', why: 'The septic circulation is vasodilated and under-filled. Volume first, then tone.', source: 'Surviving Sepsis Campaign 2021, PMC8486643' },
     { step: 'Start noradrenaline and titrate to MAP ≥ 65', why: 'Noradrenaline is first-line in septic shock. Titrate to the target rather than to a fixed rate.', source: 'Surviving Sepsis Campaign 2021; norepinephrine label' },
     { step: 'Reassess: pressure, oxygen, lactate, urine', why: 'The point is perfusion. If the pressure is up but the lactate is still climbing, the fix was cosmetic.' },
-    { step: 'Anything else on the shelf works if the mechanism fits', why: 'Adrenaline raises the pressure by a different route and also opens the airways; at a low rate it can drop the diastolic pressure instead. The model grades the mechanism, not the name.' },
+    { step: 'Adrenaline buys heart rate before it buys pressure', why: 'At low rates it raises the heart rate and the pressure can fall; higher rates raise both. That is why noradrenaline is first-line in septic shock, and why a pressure that sits still on adrenaline is the drug doing what its label says, not the simulator failing. The model grades the mechanism, not the name.', source: 'Adrenaline label; Surviving Sepsis Campaign 2021' },
   ],
 };
 

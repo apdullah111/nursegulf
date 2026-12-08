@@ -576,6 +576,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <button onClick={() => setSel(null)} aria-label="Close">×</button>
           </div>
           {selDrug ? (
+            <>
+            {/* what the drug does, in one line, before the run: a learner who knows what to
+                expect reads a flat pressure as pharmacology rather than as a broken sim */}
+            <p className="sim-card-lead">{selDrug.why}</p>
             <dl className="sim-dl">
               <dt>Form</dt><dd>{selItem.form}</dd>
               <dt>Start</dt><dd>{selDrug.start.lo}–{selDrug.start.hi} {selDrug.unit}<cite>{selDrug.start.cite.quote} <a href={selDrug.start.cite.src.url} target="_blank" rel="noreferrer">{selDrug.start.cite.src.org}</a></cite></dd>
@@ -587,6 +591,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               <dt>Appearance</dt><dd>{selItem.id === 'noradrenaline' ? 'Clear; the label says discard if pinkish or darker than slightly yellow.' : 'Not yet sourced — no appearance is shown until its label is in hand.'}</dd>
               <dt>Colour code</dt><dd>{classById(selItem.classId).colourName}<cite>{classById(selItem.classId).cite.quote} <a href={LABEL_STANDARD.url} target="_blank" rel="noreferrer">{LABEL_STANDARD.org}</a></cite></dd>
             </dl>
+            </>
           ) : selItem.id === 'crystalloid' ? (
             <dl className="sim-dl">
               <dt>Dose</dt><dd>{CRYSTALLOID.dose.text}<cite>{CRYSTALLOID.dose.cite.quote} <a href={CRYSTALLOID.dose.cite.src.url} target="_blank" rel="noreferrer">{CRYSTALLOID.dose.cite.src.org}</a></cite></dd>

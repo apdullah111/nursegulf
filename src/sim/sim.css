@@ -221,6 +221,14 @@
 .sim-card-h button{margin-left:auto; background:none; border:0; color:var(--c-ink-3); font-size:22px; cursor:pointer; line-height:1}
 .sim-card-cls{display:inline-block; margin-top:4px; font-size:9px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 6px; border-radius:3px}
 .sim-card-p{font-size:var(--fs-small); color:var(--c-ink-2); margin:0}
+/* the drug's one-line effect, read before the run and not buried under the citations */
+.sim-card-lead{
+  margin:0 0 10px; padding:9px 11px; border-radius:8px;
+  font-size:12.5px; line-height:1.45; color:#dff3f8;
+  background:rgba(120,225,215,.07);
+  border-left:2px solid rgba(120,225,215,.55);
+}
+
 .sim-dl{display:grid; grid-template-columns:auto 1fr; gap:6px var(--sp-3); margin:0}
 .sim-dl dt{font-size:var(--fs-micro); text-transform:uppercase; letter-spacing:.08em; color:var(--c-ink-3); font-weight:700; padding-top:2px}
 .sim-dl dd{margin:0; font-size:var(--fs-small); color:var(--c-ink); line-height:1.45}
