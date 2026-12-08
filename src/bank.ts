@@ -325,7 +325,24 @@ export function preloadSection(track: TrackId, section: string) {
   if (!p) {
     const keys = Object.keys(bankModules).sort();
     const wanted = sectionGroupNumbers(track, section).map((n) => keys[n - 1]).filter(Boolean) as string[];
-    p = Promise.all(wanted.map((k) => bankModules[k]())).then((mods) => mods.flatMap((m) => m.default));
+    p = Promise.all(wanted.map((k) => bankModules[k]()))
+      /* A group that did not arrive resolves to nothing: the preload helper swallows the failure
+         once the handler has claimed it, so a missing module is an undefined entry here rather
+         than a rejection. Name it instead of letting a TypeError escape. */
+      .then((mods) => mods
+        .map((m, i) => {
+          if (!m || !(m as any).default) throw new Error(`group ${wanted[i]} did not arrive`);
+          return (m as any).default as any[];
+        })
+        .flat())
+      /* A failed section must be retryable: a memoised rejection would make every retry answer
+         with the first failure. Only a success stays cached. */
+      .catch((e) => {
+        sectionPromises.delete(key);
+        /* The group name is a build path: useful in the console, noise on a student's screen. */
+        console.warn('[bank] section group failed:', e?.message || e);
+        throw new Error('one question file did not arrive');
+      });
     sectionPromises.set(key, p);
   }
   return p;
@@ -338,7 +355,8 @@ export async function loadBankSection(track: TrackId, section: string): Promise<
   try {
     (await preloadSection(track, section)).forEach((b) => results.push({ f: b.file, data: b.data }));
   } catch (e: any) {
-    results.push({ f: section, error: `Could not read this section's questions (${e?.message || e}).` });
+    const why = String(e?.message || e || '').replace(/\s+/g, ' ').slice(0, 120);
+    results.push({ f: section, error: why ? `Could not read this section's questions (${why}).` : `Could not read this section's questions.` });
   }
   const bank = assembleBank(results);
   try {

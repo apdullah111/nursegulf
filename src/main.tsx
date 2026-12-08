@@ -40,8 +40,27 @@ function chunkFailureScreen() {
   root.appendChild(box);
 }
 
+/* A bank group is not a route chunk. When one fails the practice screen can say which section did
+   not arrive and retry that module; reloading the tab would re-fetch the same group over the same
+   bad link, which is the loop this handler exists to avoid. So a bank group failure is left to the
+   route, and only everything else takes the reload-once path. */
+const BANK_GROUP = /(?:exam|review)-group-\d+[-.]/;
+
 window.addEventListener('vite:preloadError' as any, ((event: Event) => {
   event.preventDefault();
+  /* The payload is an Error for a failed dynamic import and an event or string for a failed
+     preload link, so JSON.stringify alone turns the first one into "{}" and loses the URL. Read
+     every shape: the message carries the chunk URL for an import error. */
+  const detail: any = (event as any)?.payload ?? (event as any)?.detail ?? '';
+  const where: string[] = [];
+  if (typeof detail === 'string') where.push(detail);
+  else if (detail) {
+    if (detail.message) where.push(String(detail.message));
+    if (detail.url) where.push(String(detail.url));
+    if (detail.filename) where.push(String(detail.filename));
+  }
+  try { where.push(JSON.stringify(detail)); } catch { /* circular or unstringifiable */ }
+  if (BANK_GROUP.test(where.join(' '))) return;
   let recent = false;
   try {
     const at = Number(sessionStorage.getItem(RELOAD_STAMP) || 0);

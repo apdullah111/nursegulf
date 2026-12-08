@@ -515,6 +515,10 @@ export function App() {
      section's items would look like the whole bank and a later All sections view would answer from
      a twelfth of it. */
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  /* A section's groups failing is its own failure: the screen names it and offers a retry of that
+     module, rather than telling the learner the site was updated. */
+  const [itemsError, setItemsError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
   const practiceSection = route.name === 'practice' ? (route.arg || 'all') : null;
   /* store.track, not the `track` const: that one is declared further down the component, so reading
      it here is a temporal-dead-zone throw that takes the whole route down. */
@@ -524,6 +528,7 @@ export function App() {
     if (loadedFor === want && (bank.items.length || want !== 'all')) return;
     if (want === 'all' && loadedFor === 'all' && bank.items.length) return;
     setItemsLoading(true);
+    setItemsError(null);
     const job = want === 'all'
       ? loadBank({ fixtures }).then((full) => {
           setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
@@ -540,9 +545,17 @@ export function App() {
             return { ...prev, items: [...byId.values()], cases, errors: [...(prev.errors || []), ...(part.errors || [])] };
           });
           setLoadedFor(want);
+          /* part.errors, not bank.errors: `bank` here is the value from before this load, so a
+             section that just failed would read as clean. */
+          const errs = (part.errors || []).filter((x: string) => /section|group/i.test(x));
+          /* the bank's own list is prefixed with the section id for diagnosis; the screen reads
+             better without it */
+          if (errs.length) setItemsError(errs[0].replace(/^[^:()]{1,40}:\s*/, ''));
         });
-    job.catch((e) => setError(String(e?.message || e))).finally(() => setItemsLoading(false));
-  }, [needsItems, bank, itemsLoading, fixtures, want, practiceSection, loadedFor]);
+    job
+      .catch((e) => setItemsError(String(e?.message || e)))
+      .finally(() => setItemsLoading(false));
+  }, [needsItems, bank, itemsLoading, fixtures, want, practiceSection, loadedFor, retryTick]);
 
   /* the rationale streams in after the questions, and the screen that shows it has to re-render
      when it lands rather than waiting for the next click */
@@ -713,6 +726,18 @@ export function App() {
           ? <Recap bank={bank} track={track} sectionId={route.arg} go={go} store={store} />
           : <Learn bank={bank} track={track} go={go} counts={counts} />;
       case 'practice':
+        /* A section whose file did not arrive says so, names the failure, and retries that module.
+           It must not read as a stale deploy: the student's progress and account are untouched. */
+        if (itemsError) {
+          return (
+            <Empty
+              kind="down"
+              title="This section's questions did not load"
+              body={`${itemsError} Your account and your progress are unaffected. One retry is worth trying before anything else.`}
+              actions={<button className="btn s" onClick={() => { setItemsError(null); setLoadedFor(null); setRetryTick((t) => t + 1); }}>Try again</button>}
+            />
+          );
+        }
         return <Practice bank={bank} track={track} sectionId={route.arg || 'all'} store={store} setStore={setStore} go={go} />;
       case 'cases':
         return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
