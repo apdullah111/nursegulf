@@ -240,12 +240,21 @@ def main():
     for e in entries:
         counts[e.get('check_status', 'unknown')] = counts.get(e.get('check_status', 'unknown'), 0) + 1
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    # keep the sweep before this one, so a jump in the unverified count is visible rather than
+    # just a number on the page: the count line is what a reader trusts, and a host starting to
+    # block every request would otherwise raise it silently.
+    was = feed.get('sweep') or {}
+    previous = {k: was.get(k) for k in
+                ('at', 'verified', 'no_date', 'blocked', 'unreachable', 'unparsed')}
+    previous['unverified'] = sum(was.get(k) or 0 for k in ('blocked', 'unreachable', 'unparsed'))
     feed['sweep'] = dict(at=now, entries=len(entries),
                          verified=counts.get('verified', 0), no_date=counts.get('no_date', 0),
                          blocked=counts.get('blocked', 0), unreachable=counts.get('unreachable', 0),
                          unparsed=counts.get('unparsed', 0),
                          date_mismatch=counts.get('date_mismatch', 0),
-                         quote_missing=counts.get('quote_missing', 0))
+                         quote_missing=counts.get('quote_missing', 0),
+                         unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
+                         previous=previous)
     if counts.get('verified', 0) or counts.get('no_date', 0):
         feed['generated_at'] = now
 

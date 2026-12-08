@@ -32,6 +32,12 @@ is before 5 a.m. in Cairo all year (04:00 in winter, 05:00 in summer). It commit
 when an entry's state or check date moved, then copies the same file to `public/scholarships/`
 on the `source` branch so a rebuild cannot revert it.
 
+One rule for every file in this feed, and it is the rule that cost a day on 8 December: a file the
+build reads from `public/` must be changed on the `source` branch and carried to `main` by the
+workflow, never edited on `main` alone. `npm run build:site` writes `dist/scholarships/index.json`
+from `public/scholarships/index.json`, so an edit made only on `main` survives exactly until the
+next deploy and then disappears.
+
 Run it by hand:
 
     python3 scholarships/refresh.py --report      # table, writes nothing
