@@ -13,6 +13,24 @@ import { SimAudio } from './audio';
 
 const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
 
+// Durations in the debrief are read by a person, so they read as English:
+// "1 second", "45 seconds", "2 minutes 10 seconds", "1 hour 5 minutes".
+function fmtDuration(totalSeconds: number) {
+  const total = Math.max(0, Math.floor(totalSeconds));
+  const part = (n: number, unit: string) => n + ' ' + unit + (n === 1 ? '' : 's');
+  if (total < 60) return part(total, 'second');
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  if (minutes < 60) return seconds ? part(minutes, 'minute') + ' ' + part(seconds, 'second') : part(minutes, 'minute');
+  const hours = Math.floor(minutes / 60);
+  const restMinutes = minutes % 60;
+  const head = part(hours, 'hour');
+  if (!restMinutes && !seconds) return head;
+  if (!restMinutes) return head + ' ' + part(seconds, 'second');
+  if (!seconds) return head + ' ' + part(restMinutes, 'minute');
+  return head + ' ' + part(restMinutes, 'minute') + ' ' + part(seconds, 'second');
+}
+
 export function SimPage() {
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
@@ -600,7 +618,7 @@ export function SimPage() {
             <div className="sim-mscroll">
             <span className="sim-eyebrow">Debrief</span>
             <h2>What happened, against what should have</h2>
-            <p className="sim-lead">Run lasted {Math.floor(snap.t / 60)} min {Math.floor(snap.t % 60)} s.
+            <p className="sim-lead">Run lasted {fmtDuration(snap.t)}.
               Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
             <ol className="sim-debrief">
               {steps.map((s, i) => (
