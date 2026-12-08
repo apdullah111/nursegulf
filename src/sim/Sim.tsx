@@ -7,6 +7,8 @@ import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
 import { gaugeOf, setCannulaGauge } from './gauges';
 import { byId } from './pharmacology';
+import SimLoading from './SimLoading';
+import bayPhoto from './bay-photo-room.webp';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE, UNIT_DECIMALS, UNIT_LABEL } from './pharmacology';
@@ -136,6 +138,20 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [prebrief, setPrebrief] = useState(true);
   /* every atropine push, so the debrief can name what the learner did with it */
   const atropineRef = useRef<{ t: number; dose: number; hr: number; map: number }[]>([]);
+  /* The bay photograph is the gate. The Begin card paints before the photo arrives, so a
+     gate on mount or on the card would put the overlay over an empty bay; decode() resolves
+     when the pixels are ready to paint, which is the only signal that means what is needed. */
+  const [photoReady, setPhotoReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const img = new Image();
+    const done = () => { if (live) setPhotoReady(true); };
+    img.onload = done;
+    img.onerror = done;
+    img.src = bayPhoto;
+    if (img.decode) img.decode().then(done).catch(() => {});
+    return () => { live = false; };
+  }, []);
   const [debrief, setDebrief] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
@@ -1166,6 +1182,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           </div>
         </div>, document.body)}
 
+      {!photoReady && <SimLoading />}
       {debrief && typeof document !== 'undefined' && createPortal(
         <div className="sim-modal">
           <div className="sim-modal-in sim-mcard">
