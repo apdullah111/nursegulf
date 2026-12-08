@@ -458,7 +458,10 @@
 
   function begin() {
     if (ended) return;
-    t0 = performance.now();
+    /* the clock may already have been running since parse (see the head boot script): the acts
+       are wall clock, so whatever part of ARRIVE happened before this frame was on screen is
+       simply behind us rather than added to the visitor's wait */
+    t0 = (typeof window.__ngIntroAt === 'number' && window.__ngIntroAt > 0) ? Math.min(performance.now(), window.__ngIntroAt) : performance.now();
     last = t0;
     raf = window.requestAnimationFrame(frame);
   }

@@ -4,6 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0f766e" />
+<!-- Poster frame: the field's own still frame, painted with the first paint so the hero is never
+     a flat colour while the shaders compile and the scene builds. The live canvas fades in over
+     it when it is actually drawing (see goLive in src/bg/living-background.js), and if WebGL is
+     unavailable the poster simply stays. Two files, ~6 KB each, same origin, preloaded by media. -->
+<link rel="preload" as="image" href="/nursegulf/bg-poster-phone.webp" media="(max-width: 899px)" />
+<link rel="preload" as="image" href="/nursegulf/bg-poster-wide.webp" media="(min-width: 900px)" />
+<style>
+  #ng-poster{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:#050d0e url('/nursegulf/bg-poster-phone.webp') center/cover no-repeat;
+    transition:opacity .55s ease}
+  @media (min-width:900px){#ng-poster{background-image:url('/nursegulf/bg-poster-wide.webp')}}
+  #ng-poster.ng-poster-out{opacity:0}
+  @media (prefers-reduced-motion: reduce){#ng-poster{transition:none}}
+</style>
     <title>Analytics: where you stand on the exam blueprint · NurseGulf</title>
 <meta name="description" content="Readiness against the published exam blueprint, the areas costing you marks, and the honest limits of the number." />
 <script>
@@ -273,11 +287,34 @@ html.ng-intro-on #ng-intro{display:block}
     }
     try { sessionStorage.setItem('ng-intro-seen', '1'); } catch (e) {}
     document.documentElement.className += ' ng-intro-on';
+    /* The intro's clock starts here, at parse, not when its script finally runs: the 5.6s then
+       overlaps the load instead of stacking on top of it. On a fast link the difference is
+       nothing (first paint is ~150ms in); on a 1.6 Mbps phone it is the two seconds between
+       parse and the intro script being able to start. */
+    try { window.__ngIntroAt = performance.now(); } catch (e) { window.__ngIntroAt = 0; }
+    /* The splash already means "any tap skips me", but until ng-intro.js runs (after the fonts,
+       ~2.5s in on a slow link) nothing is listening, so a tap in the first two seconds does
+       nothing and the page looks broken. This is the same meaning, available from parse. */
+    var ngSkip = function (e) {
+      try {
+        if (!document.documentElement.classList.contains('ng-intro-on')) return;
+        if (e && e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key || '')) return;
+        var el = document.getElementById('ng-intro');
+        window.__ngIntroSkipped = 1;
+        document.documentElement.classList.add('ng-intro-skipped');
+        if (el) el.style.display = 'none';
+        document.documentElement.classList.remove('ng-intro-on');
+      } catch (err) { /* never trap the page behind the overlay */ }
+    };
+    window.addEventListener('pointerdown', ngSkip, { capture: true, passive: true });
+    window.addEventListener('touchstart', ngSkip, { capture: true, passive: true });
+    window.addEventListener('wheel', ngSkip, { capture: true, passive: true });
+    window.addEventListener('keydown', ngSkip, true);
   } catch (e) {}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-Do8Y-lAl.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-CqJzBTXU.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CcACvpKy.css">
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://apdullah111.github.io/nursegulf/favicon-16.png" />
@@ -298,6 +335,7 @@ html.ng-intro-on #ng-intro{display:block}
   <meta property="og:url" content="https://apdullah111.github.io/nursegulf/progress/" />
 </head>
 <body>
+<div id="ng-poster" aria-hidden="true"></div>
 <div id="ng-intro" data-lang="en" role="note">
   <div class="ngi-bg"></div>
   <div class="ngi-spill"></div>
