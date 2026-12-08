@@ -129,7 +129,11 @@
 .sim-shelf-h input{margin-left:auto; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink); font:inherit; font-size:var(--fs-meta); padding:6px 12px; min-width:130px}
 /* the category row is the control a hurried thumb reaches for most, so each tab is a 44 px
    target; the row scrolls, and a fade appears only on the side that still has more */
-.sim-cats-wrap{position:relative; min-width:0; overflow:hidden}
+.sim-cats-wrap{position:relative; width:100%; min-width:0; overflow:hidden; flex:0 0 auto}
+/* the drawer is a flex column and the list is the only thing allowed to give up height:
+   everything above it was being squeezed, which is what cut the tab row in half and what
+   made a 44 px pill measure 14 px */
+.sim-shelf-h,.sim-cab-vitals{flex:0 0 auto}
 .sim-cats-wrap::before,.sim-cats-wrap::after{content:''; position:absolute; top:0; bottom:0; width:24px; pointer-events:none; opacity:0; transition:opacity var(--dur-2); z-index:1}
 .sim-cats-wrap::before{left:0; background:linear-gradient(90deg,var(--c-surface),rgba(0,0,0,0))}
 .sim-cats-wrap::after{right:0; background:linear-gradient(270deg,var(--c-surface),rgba(0,0,0,0))}
@@ -143,7 +147,7 @@
 .sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2);
   /* the list is the drawer's own viewport: whatever a card opens under itself stays inside the
      panel instead of being drawn over the bay below its rounded edge */
-  max-height:46vh; overflow-y:auto; overscroll-behavior:contain; padding:2px 2px 10px}
+  max-height:46vh; overflow-y:auto; overscroll-behavior:contain; padding:2px 2px 10px; scroll-padding-top:8px}
 .sim-cell{scroll-margin-top:58px; scroll-margin-bottom:12px}
 .sim-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:pointer; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
 .sim-item:hover,.sim-item.on{border-color:var(--c-accent-line); transform:translateY(-1px); box-shadow:0 12px 24px -18px #000}
@@ -208,7 +212,12 @@
     border:1px solid rgba(160,205,220,.24);
     box-shadow:0 -12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   }
-  .sim-shelf.open{max-height:min(42vh, 232px)}
+  .sim-shelf.open{max-height:min(34vh, 272px); overflow:hidden}
+/* the drawer keeps the patient's face in view: the thing he watches is the deterioration, and
+   a panel that covers the patient is a panel over the lesson. The four numbers that used to be
+   repeated here are on the monitor above, which is where a nurse looks; the strip stays in the
+   DOM for the live refs and is not drawn. */
+.sim-shelf.open .sim-cab-vitals{display:none}
   .sim-cabtab{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     width:100%; min-height:46px; padding:0 14px; cursor:pointer;
@@ -768,3 +777,9 @@
 .sim-page[data-emph="map"] .nm.map span,
 .sim-page[data-emph="hr"] .nm.hr span,
 .sim-page[data-emph="spo2"] .nm.spo2 span{color:#eaf9ff}
+.sim-shelf.open .sim-cab-vitals{display:none !important}
+.sim-cats-wrap::before,.sim-cats-wrap::after{z-index:3}
+.sim-cats{padding-inline:0 !important}
+.sim-cats-wrap[data-fade="end"] .sim-cats,.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.sim-cats-wrap[data-fade="start"] .sim-cats{mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 26px,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
