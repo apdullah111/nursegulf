@@ -339,7 +339,8 @@ export const Interview = ({
         <h1>What each hospital asks at interview</h1>
         <p className="iv-lede">
           A set per hospital: the questions with the reasoning behind the right answer, and the same
-          set as a test you can take one question at a time. Every item says where it came from.
+          set as a test you can take one question at a time. Every item names where it came from,
+          and links to the document behind it where there is one.
         </p>
       </header>
 
