@@ -1,4 +1,4 @@
-import{r as U,j as ue}from"./index-a7Sapv0Z.js";const te="ng-bg-style",me=`
+import{r as U,j as ue}from"./index-fMsIhN4A.js";const te="ng-bg-style",me=`
 [data-ng-bg]{
   position:fixed; inset:0; z-index:0; pointer-events:none;
   background:#050d0e; overflow:hidden; contain:strict;
