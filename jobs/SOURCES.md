@@ -539,3 +539,23 @@ the feed that were nothing of the sort, and it would have looked like the freshe
 section. This is a different shape of the same problem as the soft-404 rule above: the page has a
 field, the field has a value, and the value is not about the vacancy. A date is only a posting date
 when the source's own record says it is one.
+
+## Badr Al Samaa Hospitals (Oman), merged 8 December 2026
+One requisition covering nine branches - Al Khuwair, Ruwi, Al Khoud, Barka, Nizwa, Sur, Sohar,
+Falaj Al Qabail and Salalah - for ward, ICU, OT, dialysis and OPD nurses, two years or more. City is
+blank because the posting names nine cities at once and picking one would lie about the other eight;
+the branches travel in a `cities` array instead, and the city filter matches any of them, so a nurse
+filtering by Salalah and a nurse filtering by Muscat both find it. A vacancy that names many
+branches must never become a row that appears under no city at all.
+
+The page answers 403 to a plain fetch because Cloudflare wants a browser, and a browser sees the
+posting perfectly well. That is a refusal, not a dead link, and it is the case the three-state rule
+below exists for.
+
+## Liveness has three states, not two, 8 December 2026
+live, dead, and could-not-judge. Only a genuine 404 or 410 (or a page that says the vacancy has
+closed) ever counts as dead; a 403, 401, 407, a 429, a 503, a captcha, a timeout or a page that does
+not name the job is could-not-judge, and a row in that state stays in the feed, flagged internally,
+never shown to a nurse as confirmed live and never deleted. "We were asked to slow down" is not
+"the vacancy is gone". verify_live() in build.py already drops only what the link-health checker has
+removed after two consecutive dead readings; the full pass records its states in pass_state.json.
