@@ -32,11 +32,17 @@ is before 5 a.m. in Cairo all year (04:00 in winter, 05:00 in summer). It commit
 when an entry's state or check date moved, then copies the same file to `public/scholarships/`
 on the `source` branch so a rebuild cannot revert it.
 
-One rule for every file in this feed, and it is the rule that cost a day on 8 December: a file the
-build reads from `public/` must be changed on the `source` branch and carried to `main` by the
-workflow, never edited on `main` alone. `npm run build:site` writes `dist/scholarships/index.json`
-from `public/scholarships/index.json`, so an edit made only on `main` survives exactly until the
-next deploy and then disappears.
+One rule for every file in this feed, and it is the rule that cost a day on 8 December: the two
+copies move in the same change, and a change that leaves them different is incomplete.
+
+- Hand-written code and copy change on `source` and are carried to `main`.
+- Generated data files - the jobs feed, the scholarships feed, the documents manifest - are
+  produced by a script that lives on `main` and flow the other way, `main` to `source`'s
+  `public/`. They are never hand-edited in either place.
+
+`npm run build:site` writes `dist/scholarships/index.json` from `public/scholarships/index.json`,
+so a hand edit made only on `main` survives exactly until the next deploy and then disappears, and
+a hand edit made only on `source`'s copy of the feed is overwritten by the next sweep.
 
 Run it by hand:
 
@@ -89,3 +95,14 @@ scholarship that reopened and still reads closed costs someone a year, and with 
 workers the first batch is what gets read before anything else, so the order is what matters when
 a run is cut short by a slow host or a job timeout. `--report` prints the order without writing
 anything.
+
+## How old a read may be
+
+`STALE_DAYS` is 7. A funding deadline that moves can move inside a week, so after seven days the
+card stops calling the check current: it shows the date and the age in words, the deadline field
+says the date is unconfirmed, and the entry moves to the front of the sweep. Thirty days was too
+long - a card could assert a month-old read with nothing on the page looking wrong.
+
+The sweep records who wrote it. `sweep.by` is "the scheduled workflow" when the job runs it and
+"a run by an agent" otherwise, and the page says "not the daily sweep" in that second case. A card
+that is only ever fresh when someone remembers to run it is a card that will be stale by Friday.

@@ -190,8 +190,11 @@ MONTHS = ('january|february|march|april|may|june|july|august|september|october|n
           '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
 STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experience', 'phd_admission')
 
-# a page read this long ago goes back on the check list, and the site says how many have
-STALE_DAYS = 30
+# A funding deadline that moves can move inside a week, so a read older than this stops counting
+# as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
+# goes back on the check list first. Thirty days let a card assert a month-old read with nothing
+# on the page looking wrong.
+STALE_DAYS = 7
 
 DATEISH = re.compile(r'\b(20\d\d|19\d\d)\b|\b(' + MONTHS + r')\b', re.I)
 
@@ -315,6 +318,7 @@ def main():
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
                          stale=len(stale),
+                         by='the scheduled workflow' if os.environ.get('GITHUB_ACTIONS') else 'a run by an agent',
                          oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
                          previous=previous)
     if counts.get('verified', 0) or counts.get('no_date', 0):
