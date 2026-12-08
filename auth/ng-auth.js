@@ -1162,7 +1162,10 @@
   }
 
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
-  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast, .ng-free';
+  /* The footer is not the gate's business. The privacy note and the credits page are the two
+     things a visitor has to be able to open without an account - the licence on the 3D models
+     requires the credit to be reachable - and they are the only interactive things down there. */
+  var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast, .ng-free, .foot';
 
   /* Where the visitor is, from the hash route or from the real path the app
      writes when it turns a fragment into a page. Both forms are live. */
@@ -1192,6 +1195,7 @@
     if (r === 'practice') return ANON_FREE_CAP && allowanceLeft() === 0;
     return false;
   }
+
 
   function gate(e) {
     if (state.replay) return;

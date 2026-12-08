@@ -77,7 +77,9 @@
     if (e.__ngReplay) return;
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast')) return;
+    /* the footer is not the gate's business: the privacy note and the credits page open
+       without an account, first click or not */
+    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast, .foot')) return;
     var hit = t.closest(INTERACTIVE);
     if (!hit || hit.disabled) return;
     if (!gateCouldMatter()) return;
@@ -314,8 +316,8 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-DrhoCtg7.js"></script>
-  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-DluMTddk.css">
+  <script type="module" crossorigin src="/nursegulf/assets/index-q2G7H6FQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-0NL-Ntme.css">
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://apdullah111.github.io/nursegulf/favicon-16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://apdullah111.github.io/nursegulf/favicon-32.png" />
