@@ -18,8 +18,8 @@
 - App version: package.json 1.0.0
 - Contents: full editable tree - src/, public/, scripts/, index.html, package.json,
   package-lock.json, vite config, postcss config, tsconfig, build-zip.sh, BUILD.md, this manifest.
-- Excluded: node_modules (restore with npm ci), dist/ and dist-variant/ (build output), the .mjs
-  screenshot harnesses and debug.html used while building, and every build zip.
+- Excluded: node_modules (restore with npm ci), dist/ and dist-variant/ (build output), and every
+  build zip.
 - Secrets: none. public/auth/config.js contains the Supabase project URL and the publishable (anon) key,
   which are public by design and protected by row level security. No service-role key, no personal access
   token, no .env file, no user data is present in this archive.

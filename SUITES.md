@@ -13,14 +13,27 @@ prove the exam shells behave the way the real clients do.
 Refresh `/tmp/liveB` after **every** build. It is a copy of `dist`, not a symlink, so a stale copy
 will make these suites lie about code you just wrote.
 
-## The account gate, and why NO_GATE is not a workaround for a bug
+## The account gate: it is built, and it is off
 
-The site arms its account gate for every visitor, signed in or not: an anonymous click on Start
-opens the signup dialog instead of an exam. **The exam shells are therefore unreachable to an
-anonymous visitor by design.** These suites test the shells, not the gate, so `NO_GATE=1` makes the
-test server serve `auth/ng-auth.js` and `auth/ng-redeem.js` empty, which leaves clicks reaching the
-page as they did before the gate was armed. The app guards `window.NurseGulfAuth`, so it runs fine
-without them. Nothing about this switch ships: it lives in `.swapserver.mjs`, a test-only file.
+The gate exists and is disarmed. `public/auth/ng-auth.js` sets three flags at the top of its
+interaction section:
+
+    var GATE_ON = false;        /* no click is intercepted, for anyone */
+    var ANON_FREE_CAP = false;  /* no ten-item allowance, no wall */
+    var GATE_SIM = false;       /* the simulator plays signed out */
+
+With those three values **every control on every page works for a visitor who has not signed in**,
+the exam shells included: an anonymous click on Start begins a sitting. An account is optional, and
+what it adds is that the device's answers travel with the person: `ng-auth.js` merges the local
+store into the account on sign-in. Nothing on the site is paywalled.
+
+`NO_GATE=1` therefore has nothing left to disarm. It stays in `.swapserver.mjs` because it is
+harmless and because turning `GATE_ON` back on is one line, and on that day the suites would need it
+again. Nothing about the switch ships: it lives in a test-only file.
+
+If you change those flags, change this section in the same commit. A fresh agent that tests against
+a gate which is not there draws the wrong conclusion about everything downstream, and that is
+exactly what this paragraph is here to prevent.
 
 ## What each suite covers
 
@@ -34,17 +47,11 @@ without them. Nothing about this switch ships: it lives in `.swapserver.mjs`, a 
 | `.finishreal.mjs` | Finish Section through both confirms to the break, at 360 |
 | `.pauseexit3.mjs` | leaving a running exam: the control, its contrast and target, the confirm, pause-vs-abandon, from a mock and from a case |
 | `.leavecheck.mjs` | the confirm copy in both shells, read from the elements rather than a truncated blob |
+| `.nextgen.mjs` | next-gen item types inside the NCLEX shell: cloze, highlight, matrix, bowtie, the chrome around them, Response Required on an unanswered one, 360 fit |
+| `.scoree2e.mjs` | that the next-gen items actually score, with a deliberately wrong answer as the control |
+| `.scoreall.mjs` | the scoring paths no render suite touched: mcq right and wrong, multiple-response above and below the half mark, a case screen both ways |
+| `.banksweep.mjs` | every item in the bank, no browser: does the correct answer score at all |
 
-## Two ways a probe lies, both seen here
-
-- **`textContent` reads hidden text.** A label that is `display:none` still appears in
-  `textContent`, so it reports things like "Exit examExit". Use `innerText`, and check the measured
-  box, before believing a label is duplicated.
-- **A truncated blob cannot prove a sentence is missing.** Reading the dialog's `innerText` cut to
-  200 characters put the abandonment sentence past the cut and made it look absent. Read the
-  element that holds the sentence.
-
-<<<<<<< HEAD
 ### .nextgen.mjs — next-gen item types in the NCLEX driver (25 checks)
 
 Cloze, highlight, matrix and bowtie now render inside the NCLEX shell through the shared
@@ -83,29 +90,31 @@ it; Number("Registered nurse") is NaN, NaN never equals the column a candidate p
 items could never be scored correct. After matrixRows learned to resolve a name against the table's
 own columns, the sweep reports 0. Run: `node .banksweep.mjs`. It also lists cloze items with no
 blank marker in the stem (21), which is a copy defect, not a scoring one.
-=======
-## The ICU simulator
 
-These run against a built `dist` the same way: every one of them takes a directory, so they
-prove the shipped build rather than a dev server.
+## Two ways a probe lies, both seen here
 
-    node probe-targets.mjs dist      # every tappable thing at 360, measured
+- **`textContent` reads hidden text.** A label that is `display:none` still appears in
+  `textContent`, so it reports things like "Exit examExit". Use `innerText`, and check the measured
+  box, before believing a label is duplicated.
+- **A truncated blob cannot prove a sentence is missing.** Reading the dialog's `innerText` cut to
+  200 characters put the abandonment sentence past the cut and made it look absent. Read the
+  element that holds the sentence.
 
-`probe-targets.mjs` is the acceptance test for the page being usable with a thumb. The rule
-it enforces: anything tappable at 360 is at least 44 px in both directions, sits inside the
-viewport, and does not touch its neighbour. It measures each element's height and width and
-the edge-to-edge gap to the nearest other target, in the states where the element is on
-screen. Two cautions learned the hard way: a control inside a collapsed drawer still has a
-layout rectangle and will be reported unless the check is limited to unclipped targets, and
-"found in the DOM" is not "reachable" - a pass that reports a control working must say how it
-was reached (opened, scrolled, tapped, dragged).
+## The ICU simulator's acceptance suites are not in this tree
 
-    node sim-shelf-drag.mjs dist     # the cupboard at 360, with touch events only
-    node sim-pass-360.mjs            # the heavy profile: 360, Slow 3G, 4x CPU
-    node sim-chest-test.mjs          # chest amplitude at rest, at 6/min, and in VF
-    node sim-adjust-test.mjs         # the five minutes between propofol adjustments
+A previous branch (`sim-icu-room`) documented five simulator checks: `probe-targets.mjs`,
+`sim-shelf-drag.mjs`, `sim-pass-360.mjs`, `sim-chest-test.mjs` and `sim-adjust-test.mjs`. None of
+the five was ever committed, on any branch, so a command in this document that runs them would fail
+with "no such file". They are named here so nobody looks for them twice, and so whoever rebuilds
+them knows what they were for: every tappable thing at 360 measured at 44 px with its gaps, the
+cupboard dragged with touch events only, the heavy profile at 360 on Slow 3G with a 4x CPU, chest
+amplitude at rest and in VF, and the five minutes between propofol adjustments.
 
-Serve the build gzipped when measuring weight or timing. An uncompressed local server makes
-this site look four times heavier than it is: 1,322 KB on disk is 421 KB on the wire, and
-24 seconds of load time is 8.
->>>>>>> sim-icu-room
+Two rules from that branch are worth keeping because they are about measuring, not about files:
+
+- **A control inside a collapsed drawer still has a layout rectangle**, and "found in the DOM" is
+  not "reachable". A pass that reports a control working has to say how it was reached: opened,
+  scrolled, tapped or dragged.
+- **Serve the build gzipped when measuring weight or timing.** An uncompressed local server makes
+  this site look about four times heavier than it is: 1,322 KB on disk is 421 KB on the wire, and
+  24 seconds of load time is 8.

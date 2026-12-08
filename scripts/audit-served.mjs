@@ -27,6 +27,7 @@
 */
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
 const dirAt = args.indexOf('--dir');
@@ -43,6 +44,22 @@ if (!existsSync(ROOT)) {
   console.error(`audit-served: no such directory ${ROOT}`);
   process.exit(2);
 }
+
+/* The identity of the tree, so no number this prints can travel without its hash. A
+   finding quoted without the revision it came from is how two agents spend an afternoon
+   disagreeing about a line that was never the same line. */
+const treeIdentity = (root) => {
+  const git = (...a) => {
+    try { return execFileSync('git', ['-C', root, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
+    catch { return ''; }
+  };
+  const hash = git('rev-parse', '--short', 'HEAD');
+  if (!hash) return { branch: null, commit: null, dirty: null };
+  const branch = git('rev-parse', '--abbrev-ref', 'HEAD') || '(detached)';
+  const dirty = git('status', '--porcelain', '--untracked-files=no').length > 0;
+  return { branch, commit: hash, dirty };
+};
+const TREE = treeIdentity(ROOT);
 
 const walk = (d, prefix = '') => {
   const out = [];
@@ -204,6 +221,7 @@ if (existsSync(manPath)) {
 
 const report = {
   root: ROOT,
+  tree: TREE,
   pages: pages.length,
   assets: { onDisk: assetsOnDisk.length, reachable: assetsOnDisk.length - orphans.length, orphanBytesMB: +(bytes(orphans) / 1048576).toFixed(2) },
   hard,
@@ -213,7 +231,8 @@ const report = {
 if (JSON_OUT) {
   console.log(JSON.stringify(report, null, 2));
 } else {
-  console.log(`audit-served: ${ROOT}`);
+  const id = TREE.commit ? ` (${TREE.branch} @ ${TREE.commit}${TREE.dirty ? ', dirty' : ', clean'})` : ' (not a git tree)';
+  console.log(`audit-served: ${ROOT}${id}`);
   console.log(`  pages ${report.pages}, assets ${report.assets.onDisk} on disk, ${report.assets.reachable} reachable, ${report.assets.orphanBytesMB} MB orphaned`);
   console.log(`  hard failures ${hard.length}`);
   for (const h of hard) console.log(`    FAIL  ${h.what}: ${h.detail}`);
