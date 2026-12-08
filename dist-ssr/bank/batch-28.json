@@ -1,0 +1,606 @@
+{
+ "batch_id": "batch-28",
+ "generated_at": "2026-12-07T00:47:14+02:00",
+ "title": "NurseBank batch 28",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "management_of_care": 6,
+   "physiological_adaptation": 6,
+   "safety_infection_control": 6
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 18
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-050",
+   "title": "Acute pulmonary oedema in heart failure",
+   "case_stem": "A 72-year-old man with heart failure has been at a family celebration and eaten a large salty meal. Overnight he became breathless and could not lie flat. His wife called an ambulance when he started gasping. He takes furosemide 40 mg daily, bisoprolol and ramipril.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs on arrival",
+     "content": "Temperature 36.6 C | Heart rate 118/min | Respiratory rate 34/min | Blood pressure 168/96 mmHg | SpO2 84% on room air | Weight 3 kg above last clinic weight"
+    },
+    {
+     "type": "assessment",
+     "title": "Respiratory assessment",
+     "content": "Cannot complete a sentence | Bibasilar crackles to mid zones | Pink frothy sputum | Using accessory muscles | Sitting upright and leaning forward"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Sit the client upright | Oxygen to keep SpO2 above 94% | Furosemide 40 mg IV now | Nitroglycerin infusion per protocol | Continuous cardiac monitoring | Urinary catheter for strict output | Daily weight"
+    }
+   ],
+   "situation": "acute_pulmonary_oedema"
+  },
+  {
+   "case_id": "nclex-case-051",
+   "title": "New tracheostomy going home",
+   "case_stem": "A 45-year-old woman had a tracheostomy placed after a prolonged stay in intensive care for pneumonia. She is now breathing through the tracheostomy, is off the ventilator and is medically ready for discharge. She lives with her husband and two teenage children in a two-storey house and will go home with home nursing support twice a week.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs today",
+     "content": "Temperature 36.8 C | Heart rate 84/min | Respiratory rate 18/min through tracheostomy | Blood pressure 124/76 mmHg | SpO2 96% on 2 L/min via tracheostomy mask | Weight 62 kg"
+    },
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Tracheostomy size 8 cuffed tube, cuff deflated | Speaking valve in use for short periods | Secretions moderate, white and thin | Husband states he is willing to learn suctioning but is anxious | Client can walk 20 metres with a frame"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Discharge in three days | Home suction machine and spare tubes | Humidification at night | Teach suctioning, stoma care and emergency plan to client and husband | Home nursing twice weekly | Follow-up with respiratory team in two weeks"
+    }
+   ],
+   "situation": "tracheostomy_discharge"
+  },
+  {
+   "case_id": "nclex-case-052",
+   "title": "Insulin given to the wrong client",
+   "case_stem": "A nurse on a medical unit prepares the 0800 insulin for two clients with diabetes. Both take NovoRapid 8 units. While giving the doses the nurse realises the pen was used for the wrong client, so one client received 8 units that belonged to the other. Both clients have similar names and are in adjacent rooms.",
+   "exhibits": [
+    {
+     "type": "assessment",
+     "title": "The two clients",
+     "content": "Client A, 68 years old, admitted with cellulitis, glucose 148 mg/dL before the dose | Client B, 69 years old, admitted with pneumonia, glucose 96 mg/dL before the dose, has not eaten breakfast"
+    },
+    {
+     "type": "vital_signs",
+     "title": "Vital signs after the error",
+     "content": "Client A: heart rate 84/min, blood pressure 132/78 mmHg, glucose 146 mg/dL | Client B: heart rate 96/min, blood pressure 118/70 mmHg, glucose 96 mg/dL, reports feeling shaky and sweaty"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Standing orders",
+     "content": "Capillary glucose every 15 minutes for suspected hypoglycaemia | 15 g fast-acting carbohydrate for glucose below 70 mg/dL | Notify provider of any medication error | Incident report through the facility system"
+    }
+   ],
+   "situation": "insulin_medication_error"
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 72-year-old man with heart failure is breathless, cannot lie flat and has pink frothy sputum. Which cues are the priority?",
+   "options": [
+    "SpO2 of 84% with pink frothy sputum and a respiratory rate of 34/min",
+    "A blood pressure of 168/96 mmHg",
+    "A weight gain of 3 kg since the last clinic visit",
+    "A heart rate of 118/min"
+   ],
+   "explanation_correct": "Severe hypoxaemia with frothy sputum and a high respiratory rate means fluid is filling the alveoli, which is immediately life threatening. The raised pressure, the weight gain and the tachycardia are important parts of the picture but not the cue that demands the fastest action.",
+   "explanations_wrong": {
+    "1": "Tachycardia is a compensatory response; correcting the oxygenation addresses it.",
+    "2": "A 3 kg weight gain shows fluid accumulation over days and is not the acute emergency.",
+    "3": "The raised pressure adds to the workload on the heart and is not the immediate threat to oxygenation."
+   },
+   "key_point": "Pulmonary oedema: hypoxia with frothy sputum comes first.",
+   "case_id": "nclex-case-050",
+   "cj_step": "recognize cues",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0675"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The client is sitting upright, gasping and producing pink frothy sputum after a high-salt meal. What do these findings show?",
+   "options": [
+    "He has developed pneumonia from aspiration",
+    "Fluid has moved into the alveoli because of volume overload in heart failure",
+    "He is having a panic attack after the celebration",
+    "His beta blocker has caused bronchospasm"
+   ],
+   "explanation_correct": "A salty meal increased volume, the failing heart could not move it forward, and the pressure backed up into the lungs, producing alveolar fluid with frothy pink sputum. Pneumonia gives fever and purulent sputum, panic does not produce frothy sputum at 84% saturation, and bronchospasm gives wheeze rather than crackles with pink froth.",
+   "explanations_wrong": {
+    "0": "Pneumonia usually brings fever and purulent sputum, not pink frothy fluid after a salty meal.",
+    "2": "A panic attack does not produce pink frothy sputum or a saturation of 84%.",
+    "3": "Bronchospasm causes wheezing, not bibasilar crackles with frothy sputum."
+   },
+   "key_point": "Salt load plus heart failure equals alveolar flooding.",
+   "case_id": "nclex-case-050",
+   "cj_step": "analyze cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0676"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem should the nurse address first?",
+   "options": [
+    "Anxiety from breathlessness",
+    "Impaired gas exchange from alveolar fluid",
+    "Excess fluid volume from the salty meal",
+    "Activity intolerance from heart failure"
+   ],
+   "explanation_correct": "Gas exchange is failing now, so positioning, oxygen and the diuretic come first. Excess volume is the cause and is treated alongside, anxiety follows the breathlessness, and activity intolerance is addressed once he is stable.",
+   "explanations_wrong": {
+    "0": "Anxiety will ease as breathing improves; it is not the first problem to solve.",
+    "2": "Excess volume is the underlying cause and is treated at the same time, not instead of oxygenation.",
+    "3": "Activity intolerance is a longer-term problem addressed after stabilisation."
+   },
+   "key_point": "In pulmonary oedema, oxygenate first while treating the volume.",
+   "case_id": "nclex-case-050",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0677"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which set of actions should the nurse take now for this client in acute pulmonary oedema?",
+   "options": [
+    "Lay him flat to improve lung expansion and give oral furosemide",
+    "Sit him upright, apply oxygen, give the ordered IV furosemide and start the nitroglycerin infusion",
+    "Wait for the chest X-ray before starting any treatment",
+    "Give a bolus of IV fluid to support the blood pressure"
+   ],
+   "explanation_correct": "Upright positioning reduces venous return, oxygen corrects the hypoxaemia, IV furosemide removes volume and the nitroglycerin infusion reduces preload and afterload. Lying flat worsens the flooding, oral furosemide is too slow, a fluid bolus adds to the overload, and waiting for imaging delays treatment of a hypoxic client.",
+   "explanations_wrong": {
+    "0": "Lying flat increases venous return to the lungs and worsens the breathlessness, and oral furosemide acts far too slowly for acute pulmonary oedema.",
+    "2": "Waiting for imaging delays oxygen and diuresis in a client at 84% saturation.",
+    "3": "An IV fluid bolus adds volume to a client who is already overloaded."
+   },
+   "key_point": "Pulmonary oedema: upright, oxygen, IV diuretic, nitrate.",
+   "case_id": "nclex-case-050",
+   "cj_step": "generate solutions",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0678"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "One hour later the SpO2 is 93% on 4 L/min, the respiratory rate is 24/min and the urine output is 300 mL since the diuretic. Which action does the nurse take?",
+   "options": [
+    "Giving a further bolus of IV fluid for the tachycardia",
+    "Continuing the treatment and monitoring the response with output and repeat observations",
+    "Removing the catheter because the output is adequate",
+    "Stopping the oxygen because the saturation has improved"
+   ],
+   "explanation_correct": "Improving saturation with a good diuretic response shows the treatment is working, so it continues with monitoring of output, weight and observations. Stopping oxygen removes support he still needs, a fluid bolus would undo the diuresis, and the catheter is still needed for accurate output measurement.",
+   "explanations_wrong": {
+    "0": "A fluid bolus in a client who is diuresing from overload reverses the treatment.",
+    "2": "The catheter stays while accurate hourly output guides the diuretic dose.",
+    "3": "Stopping oxygen at 93% on 4 L/min removes support the client still depends on."
+   },
+   "key_point": "Responding oedema: continue, monitor output and saturation.",
+   "case_id": "nclex-case-050",
+   "cj_step": "take action",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0679"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "pulmonary_oedema",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "The next morning he is breathless only on exertion, SpO2 is 96% on 2 L/min, he has lost 2.5 kg and the crackles are at the bases only. Which evaluation is correct?",
+   "options": [
+    "The weight loss means the diuretic should be stopped",
+    "The crackles mean he has developed pneumonia",
+    "The fluid overload is resolving, and teaching about sodium and daily weights is the next priority",
+    "He is cured and can return to his usual diet"
+   ],
+   "explanation_correct": "A 2.5 kg diuresis with clearing crackles and better oxygenation shows resolution, and preventing a recurrence depends on sodium awareness and daily weights at home. A return to his usual diet invites another episode, stopping the diuretic would allow reaccumulation, and basal crackles are consistent with resolving oedema rather than a new infection.",
+   "explanations_wrong": {
+    "0": "Stopping the diuretic allows fluid to accumulate again within days.",
+    "1": "Basal crackles that are clearing fit resolving oedema rather than a new pneumonia.",
+    "3": "Returning to the previous diet would repeat the salt load that caused this admission."
+   },
+   "key_point": "After pulmonary oedema: teach sodium and daily weights.",
+   "case_id": "nclex-case-050",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0680"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "tracheostomy_discharge",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 45-year-old woman with a new tracheostomy is preparing for discharge home. Which findings show she and her husband still need teaching?",
+   "options": [
+    "She uses a speaking valve for short periods",
+    "The husband cannot describe what to do if the tube becomes blocked",
+    "Her secretions are thin and white",
+    "She can walk 20 metres with a frame"
+   ],
+   "explanation_correct": "A blocked tube is the emergency that kills people at home, so a caregiver who cannot describe the response is the gap that must be closed before discharge. Using a speaking valve, thin secretions and walking with a frame are all positive findings.",
+   "explanations_wrong": {
+    "0": "Using a speaking valve shows progress with communication and is not a teaching gap.",
+    "2": "Thin white secretions are normal and do not indicate a problem.",
+    "3": "Walking 20 metres with a frame is a positive rehabilitation finding."
+   },
+   "key_point": "The caregiver must know what to do for a blocked tube.",
+   "case_id": "nclex-case-051",
+   "cj_step": "recognize cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0681"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "tracheostomy_discharge",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The couple live in a two-storey house and the husband is anxious about suctioning. What does this mean for the discharge plan?",
+   "options": [
+    "The family can rely on the twice-weekly home nurse for suctioning",
+    "The husband's anxiety means discharge home is not possible",
+    "The plan must include equipment at home, practice with return demonstration and an emergency plan",
+    "Suctioning can be taught on the day of discharge"
+   ],
+   "explanation_correct": "An anxious caregiver can become competent with practice and return demonstration, and the plan needs equipment, an emergency plan and teaching that starts now rather than on the last day. Anxiety alone does not rule out home care, and twice-weekly nursing cannot cover a daily need.",
+   "explanations_wrong": {
+    "0": "Suctioning may be needed several times a day, which twice-weekly visits cannot provide.",
+    "1": "Anxiety is managed with teaching and practice rather than by cancelling a discharge home.",
+    "3": "Teaching on the day of discharge leaves no time for practice or for the couple to absorb it."
+   },
+   "key_point": "Teach early, practise, and leave a written emergency plan.",
+   "case_id": "nclex-case-051",
+   "cj_step": "analyze cues",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0682"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "tracheostomy_discharge",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem is the priority before discharge?",
+   "options": [
+    "Risk of airway obstruction from a blocked or displaced tube",
+    "Anxiety of the husband about caring for her",
+    "Risk of infection at the stoma",
+    "Activity intolerance when walking"
+   ],
+   "explanation_correct": "A blocked or displaced tracheostomy is the emergency that can kill within minutes, so airway safety is the priority. Anxiety, mobility and stoma infection are important and are addressed in the same plan.",
+   "explanations_wrong": {
+    "1": "Anxiety is real and is addressed by teaching and practice, not ahead of airway safety.",
+    "2": "Stoma infection is a risk managed with routine care rather than the immediate threat.",
+    "3": "Activity intolerance is a rehabilitation goal that can be worked on at home."
+   },
+   "key_point": "With a tracheostomy, the airway is always the priority.",
+   "case_id": "nclex-case-051",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0683"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "tracheostomy_discharge",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which actions belong in the discharge plan?",
+   "options": [
+    "Teaching only the client and not the husband",
+    "Teaching suctioning with return demonstration, securing spare tubes and an emergency plan, and arranging home supplies",
+    "Leaving the emergency plan until the home nurse's first visit",
+    "Telling the husband to call an ambulance for any secretion"
+   ],
+   "explanation_correct": "Suctioning with return demonstration, spare tubes at home, an emergency plan and supplies arranged before discharge are what make home tracheostomy care safe. Calling an ambulance for routine secretions is not workable, the husband needs the teaching too, and the emergency plan cannot wait for a nurse's visit.",
+   "explanations_wrong": {
+    "0": "Teaching only the client leaves the main caregiver unprepared for an emergency.",
+    "2": "An emergency plan is needed from the first night at home, not after the first nursing visit.",
+    "3": "Calling an ambulance for every secretion is not sustainable and does not build the family's skill."
+   },
+   "key_point": "Discharge plan: skill, spare equipment, emergency plan, supplies.",
+   "case_id": "nclex-case-051",
+   "cj_step": "generate solutions",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0684"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "tracheostomy_discharge",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Two days before discharge the husband performs suctioning correctly but stops and says he is frightened of hurting her. Which action does the nurse takes?",
+   "options": [
+    "Taking over the suctioning so he does not have to do it",
+    "Acknowledging the fear, supervising more practice and involving the home nursing team before discharge",
+    "Reassuring him that suctioning never causes harm",
+    "Telling him he must be confident or she cannot go home"
+   ],
+   "explanation_correct": "Acknowledging the fear, adding supervised practice and bringing the home team in builds competence and a safety net. Threatening the discharge, taking over completely or making false assurances leaves the caregiver unsupported and the client at risk.",
+   "explanations_wrong": {
+    "3": "Threatening to cancel the discharge uses fear instead of teaching and does not build skill.",
+    "0": "Taking over the task removes the practice the husband needs to become competent.",
+    "2": "Suctioning can cause harm if done incorrectly, so a false assurance undermines trust."
+   },
+   "key_point": "Build caregiver confidence with practice and support.",
+   "case_id": "nclex-case-051",
+   "cj_step": "take action",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0685"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "tracheostomy_discharge",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "At the follow-up visit she is managing her own suctioning, the stoma is clean and intact and she has had no unplanned visits. Which evaluation is correct?",
+   "options": [
+    "The discharge plan has worked, and the focus moves to routine follow-up and reviewing her speaking valve progress",
+    "She no longer needs home nursing or follow-up",
+    "The tracheostomy should be removed now that she is managing",
+    "Her independence means the emergency plan is no longer needed"
+   ],
+   "explanation_correct": "Independent suctioning with an intact stoma and no unplanned visits shows the plan worked, so care shifts to routine follow-up and rehabilitation of speech and swallowing. Follow-up still matters, decannulation is a team decision, and the emergency plan stays in place while the tube is there.",
+   "explanations_wrong": {
+    "1": "Ongoing follow-up is still needed for tube changes, speech and swallowing review.",
+    "2": "Removing a tracheostomy is a team decision based on assessment, not a nursing judgement.",
+    "3": "An emergency plan is needed for as long as the tracheostomy is in place."
+   },
+   "key_point": "Success means routine follow-up, not the end of the plan.",
+   "case_id": "nclex-case-051",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0686"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_error",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A nurse realises that 8 units of insulin meant for one client were given to a client in the next room. Which cues are the priority?",
+   "options": [
+    "The client who received the insulin has a glucose of 96 mg/dL and has not eaten",
+    "The nurse is at the end of a double shift",
+    "The clients have similar names",
+    "Both clients take NovoRapid 8 units"
+   ],
+   "explanation_correct": "A glucose of 96 mg/dL in a client who has not eaten, now with extra insulin on board, is the finding that can lead to hypoglycaemia, so it drives the immediate assessment. The shared drug and dose, the similar names and the fatigue explain how the error happened rather than what needs action now.",
+   "explanations_wrong": {
+    "3": "The shared drug and dose explain the mix-up but are not the finding that needs action.",
+    "2": "Similar names are a contributing cause and are addressed after the client is safe.",
+    "1": "Fatigue is a system factor and does not change what the client needs in the next minutes."
+   },
+   "key_point": "After a wrong-client error, assess the client who received the drug.",
+   "case_id": "nclex-case-052",
+   "cj_step": "recognize cues",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0687"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_error",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The client who received the insulin is shaky and sweaty, with a glucose of 62 mg/dL. What do these findings mean?",
+   "options": [
+    "A normal response to the morning insulin",
+    "Hypoglycaemia from the unneeded insulin dose",
+    "Sepsis from the pneumonia",
+    "Anxiety about being in hospital"
+   ],
+   "explanation_correct": "Shakiness, sweating and a glucose of 62 mg/dL after an unneeded dose of rapid-acting insulin is hypoglycaemia caused by the error. Anxiety does not lower the glucose, sepsis usually raises it, and this client had not eaten, so a fall to 62 mg/dL is not a normal response.",
+   "explanations_wrong": {
+    "0": "A glucose of 62 mg/dL after an extra dose without food is not an expected response.",
+    "2": "Sepsis usually causes hyperglycaemia rather than hypoglycaemia.",
+    "3": "Anxiety can cause tremor and sweating but does not produce a glucose of 62 mg/dL."
+   },
+   "key_point": "Unneeded rapid insulin without food causes hypoglycaemia.",
+   "case_id": "nclex-case-052",
+   "cj_step": "analyze cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0688"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_error",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem should the nurse address first for this client who received another client's insulin?",
+   "options": [
+    "Risk of infection from the pneumonia",
+    "Anxiety about the error",
+    "Deficient knowledge about diabetes",
+    "Risk of severe hypoglycaemia from the extra insulin"
+   ],
+   "explanation_correct": "The extra insulin can drive the glucose lower within the next hour, so treating and monitoring the hypoglycaemia comes first. Pneumonia treatment, the client's anxiety and diabetes teaching continue alongside but are not the immediate threat.",
+   "explanations_wrong": {
+    "0": "Pneumonia is being treated and is not the acute consequence of the error.",
+    "1": "The client's anxiety matters and follows correction of the glucose.",
+    "2": "Diabetes teaching is important for discharge and does not address the glucose now."
+   },
+   "key_point": "After a wrong insulin dose, the glucose is the emergency.",
+   "case_id": "nclex-case-052",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0689"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_error",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which actions should the nurse take now that hypoglycaemia from the error has been identified?",
+   "options": [
+    "Give 15 g of fast-acting carbohydrate, recheck the glucose in 15 minutes, notify the provider and complete an incident report",
+    "Document the error in the chart as a near miss",
+    "Wait an hour and recheck the glucose before doing anything",
+    "Give the client his usual breakfast dose of insulin as well"
+   ],
+   "explanation_correct": "Treating the hypoglycaemia with fast carbohydrate, rechecking in 15 minutes, notifying the provider and filing an incident report are the correct steps. More insulin deepens the hypoglycaemia, waiting an hour risks a seizure, and a near miss is by definition an error that did not reach the client.",
+   "explanations_wrong": {
+    "1": "This error reached the client, so it is not a near miss and must be reported as an error.",
+    "2": "Waiting an hour with a glucose of 62 mg/dL risks severe hypoglycaemia before the next check.",
+    "3": "Giving more insulin to a hypoglycaemic client can cause seizures or coma."
+   },
+   "key_point": "Treat, recheck in 15 minutes, notify, report.",
+   "case_id": "nclex-case-052",
+   "cj_step": "generate solutions",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0690"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_error",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The client's glucose is 118 mg/dL after treatment and he asks the nurse what happened. Which response is correct?",
+   "options": [
+    "Telling him the pharmacy sent the wrong dose",
+    "Telling him honestly that he received another client's insulin, that it was recognised and treated, and that the provider has been told",
+    "Telling him he will need to be more careful with his diet",
+    "Telling him nothing happened so he does not worry"
+   ],
+   "explanation_correct": "An error that reached the client and required treatment is disclosed honestly, with what was done and who has been informed, because the client has a right to know what happened in his care. Hiding it, blaming the pharmacy or implying it was his fault all mislead him.",
+   "explanations_wrong": {
+    "0": "Blaming the pharmacy misrepresents what happened and avoids the nurse's own accountability.",
+    "2": "Implying the client caused the error blames him for a mistake he did not make.",
+    "3": "Telling the client nothing happened conceals an error that required treatment and breaks trust."
+   },
+   "key_point": "Disclose errors honestly: what happened, what was done, who knows.",
+   "case_id": "nclex-case-052",
+   "cj_step": "take action",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0691"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_error",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "The client remains stable with a glucose of 132 mg/dL, and the unit changes its practice so insulin pens are checked against two identifiers at the bedside. Which evaluation is correct?",
+   "options": [
+    "The nurse should be removed from practice without further review",
+    "The error is closed once the incident report is filed",
+    "The change is unnecessary because the nurse was tired",
+    "The client is safe and the system change reduces the chance of a repeat error"
+   ],
+   "explanation_correct": "A stable client with a corrected glucose and a system change that adds a bedside identifier check means the event has been managed and the cause addressed. Filing a report does not by itself close the loop, removing a nurse without review ignores a system cause, and dismissing the change because of fatigue leaves the same trap in place.",
+   "explanations_wrong": {
+    "0": "Punishing the individual without reviewing the system leaves the same conditions in place for others.",
+    "1": "A report is the start of the review; the loop closes with the practice change and the follow-up.",
+    "2": "Fatigue is exactly why a second check at the bedside is needed rather than a reason to skip it."
+   },
+   "key_point": "Error follow-up: client safe, cause fixed, practice changed.",
+   "case_id": "nclex-case-052",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0692"
+  }
+ ]
+}

@@ -1,0 +1,1332 @@
+{
+ "batch_id": "batch-18",
+ "generated_at": "2026-12-06T23:03:13+02:00",
+ "title": "NurseBank batch 18",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 20,
+   "fundamentals": 9,
+   "management": 6,
+   "maternal_child": 15
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 50,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pneumonia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient recovering from pneumonia is reluctant to move. Which action best supports recovery?",
+   "options": [
+    "Encourage deep breathing and early mobilisation as tolerated",
+    "Keep the patient flat and still",
+    "Give a sedative to help sleep through the day",
+    "Restrict fluids to reduce sputum"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Deep breathing and movement clear secretions and reduce the risk of complications.",
+   "explanations_wrong": {
+    "1": "Keeping the patient flat and still promotes atelectasis and slows recovery from pneumonia.",
+    "2": "Daytime sedation prevents the activity and breathing exercises that help recovery.",
+    "3": "Restricting fluids thickens the secretions and makes them harder to clear."
+   },
+   "key_point": "Pneumonia: deep breaths and early movement.",
+   "id": "gulf-0451"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pleural_effusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has had a thoracentesis. Which action is correct afterwards?",
+   "options": [
+    "Remove the dressing after an hour",
+    "Monitor for breathlessness and report coughing up blood",
+    "Encourage vigorous exercise immediately",
+    "Lay the patient flat on the opposite side"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Breathlessness and haemoptysis after thoracentesis may signal a pneumothorax or bleeding and need urgent review.",
+   "explanations_wrong": {
+    "0": "The dressing after a thoracentesis stays in place until it is reviewed, not removed after an hour.",
+    "2": "Vigorous exercise straight after a thoracentesis is unsafe and not advised.",
+    "3": "Laying the patient flat on the back does not address the possible complications."
+   },
+   "key_point": "After thoracentesis: watch breathing and blood.",
+   "id": "gulf-0452"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "asthma",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with asthma has not used a reliever inhaler for a week and has night-time symptoms twice a week. What should the nurse advise?",
+   "options": [
+    "Stop all inhalers because symptoms are mild",
+    "Use the reliever every hour indefinitely",
+    "Review the action plan and report the increasing symptoms",
+    "Avoid the asthma review appointment"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Regular night-time symptoms mean control is inadequate and the plan needs review.",
+   "explanations_wrong": {
+    "0": "Stopping all inhalers because symptoms are mild risks an asthma attack, since the airways are still inflamed.",
+    "1": "Hourly reliever use signals severe deterioration requiring urgent review.",
+    "3": "Avoiding the asthma review appointment leaves the poor control untreated."
+   },
+   "key_point": "Night symptoms mean control is poor: review the plan.",
+   "id": "gulf-0453"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "tuberculosis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with tuberculosis asks why treatment must continue for months. Which explanation is best?",
+   "options": [
+    "The course protects against all lung disease",
+    "The full course prevents relapse and resistance",
+    "The medicine works only in the first week",
+    "Symptoms disappear so the treatment can stop early"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Completing the course eradicates the organism and prevents resistant relapse.",
+   "explanations_wrong": {
+    "0": "The course protects against tuberculosis, not against all lung disease.",
+    "2": "The medicine works over months, not within a week of starting.",
+    "3": "Stopping the treatment when the symptoms improve causes relapse and resistance."
+   },
+   "key_point": "Tuberculosis: finish the whole course.",
+   "id": "gulf-0454"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "heart_failure",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with heart failure is on a fluid restriction. Which advice is best?",
+   "options": [
+    "Spread fluids across the day and count soups, jelly and ice",
+    "Drink more when thirsty without counting it",
+    "Ignore fluids taken with medicines",
+    "Drink all fluids in the evening"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Spreading intake with all fluids counted keeps the restriction achievable and effective.",
+   "explanations_wrong": {
+    "1": "Drinking more when thirsty without counting it breaks the fluid restriction.",
+    "2": "Fluids taken with medicines still count towards a fluid restriction.",
+    "3": "Drinking all the fluids in the evening causes night-time breathlessness."
+   },
+   "key_point": "Fluid restriction: spread it out, count everything.",
+   "id": "gulf-0455"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypertension",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient stops taking antihypertensives because the pressure is normal. What should the nurse explain?",
+   "options": [
+    "Only take it when the pressure is high",
+    "The pressure is normal because of the medicine and stopping would raise it again",
+    "Take half the dose whenever feeling well",
+    "The medicine can be stopped once the pressure is normal"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Antihypertensives control rather than cure, so stopping allows the pressure to rise.",
+   "explanations_wrong": {
+    "0": "Dosing by symptom ignores the silent nature of hypertension.",
+    "2": "Taking half the dose whenever feeling well is unsafe self-adjustment of an antihypertensive.",
+    "3": "The medicine can be stopped once the pressure is normal is a common cause of stroke."
+   },
+   "key_point": "Blood pressure normal on treatment means the treatment works.",
+   "id": "gulf-0456"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stroke",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient is admitted with a stroke and wants breakfast. What should the nurse do first?",
+   "options": [
+    "Give water with a straw",
+    "Screen swallowing before any oral intake",
+    "Give a soft diet immediately",
+    "Ask the family whether the patient can swallow"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Swallow screening before oral intake prevents aspiration after stroke.",
+   "explanations_wrong": {
+    "0": "Giving water with a straw increases the aspiration risk after a stroke.",
+    "2": "Giving a soft diet before the swallow screen risks aspiration.",
+    "3": "Asking the family whether he can swallow cannot replace a swallow assessment."
+   },
+   "key_point": "Stroke: screen swallowing before food or drink.",
+   "id": "gulf-0457"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stroke",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action protects the affected arm of a patient after a stroke?",
+   "options": [
+    "Use the arm for intravenous access",
+    "Pull the arm to help the patient sit up",
+    "Let the arm hang unsupported when walking",
+    "Support the arm during transfers and never pull it"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "The flaccid arm is at risk of subluxation and injury, so it is supported and never pulled.",
+   "explanations_wrong": {
+    "0": "Using the weak arm for intravenous access increases complications.",
+    "1": "Pulling the affected arm can cause shoulder injury after a stroke.",
+    "2": "An unsupported flaccid arm subluxes and causes shoulder pain."
+   },
+   "key_point": "Stroke: support the weak arm, never pull it.",
+   "id": "gulf-0458"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "lumbar_puncture",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "After a lumbar puncture, which instruction is correct?",
+   "options": [
+    "Sit upright immediately and walk",
+    "Take a hot bath to relieve the headache",
+    "Restrict all fluids for six hours",
+    "Lie flat as advised and drink fluids, reporting a severe headache"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Lying flat with fluids reduces post-puncture headache, which is reported if severe.",
+   "explanations_wrong": {
+    "0": "Sitting upright immediately and walking after a lumbar puncture increases the headache.",
+    "1": "A hot bath does not help the headache after a lumbar puncture.",
+    "2": "Restricting all fluids for six hours worsens the post-puncture headache."
+   },
+   "key_point": "After lumbar puncture: flat, fluids, report headache.",
+   "id": "gulf-0459"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "migraine",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient has frequent migraines. Which advice helps identify triggers?",
+   "options": [
+    "Take painkillers daily to prevent attacks",
+    "Sleep as little as possible",
+    "Avoid all foods with any flavour",
+    "Keep a headache diary of food, sleep, stress and timing"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A headache diary links attacks to food, sleep, stress and timing, which identifies the patient's triggers and guides prevention.",
+   "explanations_wrong": {
+    "0": "Taking painkillers daily can cause medication-overuse headache.",
+    "1": "Sleeping as little as possible is itself a migraine trigger and makes attacks more likely.",
+    "2": "Avoiding all foods with any possible trigger is an unhelpful restriction."
+   },
+   "key_point": "Migraine: keep a diary to find triggers.",
+   "id": "gulf-0460"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "diabetes",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with type 1 diabetes is unwell with vomiting. What should the nurse teach about sick days?",
+   "options": [
+    "Continue insulin, check glucose and ketones and drink fluids",
+    "Drink only sugary drinks",
+    "Stop insulin because the patient is not eating",
+    "Take extra insulin without checking"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Insulin is still needed on sick days, with glucose and ketone monitoring and fluid intake.",
+   "explanations_wrong": {
+    "1": "Drinking only sugary drinks worsens the hyperglycaemia during a sick day.",
+    "2": "Stopping insulin during illness in type 1 diabetes risks ketoacidosis.",
+    "3": "Extra insulin without glucose monitoring during illness risks hypoglycaemia."
+   },
+   "key_point": "Sick days: keep insulin, check ketones, drink.",
+   "id": "gulf-0461"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "adrenal_insufficiency",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with adrenal insufficiency has vomiting, weakness and a blood pressure of 84/50 mmHg. What should the nurse do first?",
+   "options": [
+    "Give the prescribed hydrocortisone and fluids urgently",
+    "Withhold steroids until the blood pressure settles",
+    "Encourage oral fluids only",
+    "Give a sedative and observe"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Adrenal crisis needs immediate steroid replacement with fluid resuscitation.",
+   "explanations_wrong": {
+    "1": "Withholding steroids worsens the adrenal crisis that is causing the hypotension.",
+    "2": "Oral fluids are inadequate in shock from an adrenal crisis and delay the needed steroid.",
+    "3": "Sedation can mask the deterioration this patient is showing."
+   },
+   "key_point": "Adrenal crisis: steroid and fluids now.",
+   "id": "gulf-0462"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "enteral_tube",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nasogastric tube will not flush. What should the nurse do?",
+   "options": [
+    "Force the flush with a large syringe",
+    "Use a wire to clear the tube",
+    "Check the tube position and use a gentle push-pull technique with warm water",
+    "Leave it blocked and stop feeding indefinitely"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Position check with gentle warm water flushing clears most blockages safely.",
+   "explanations_wrong": {
+    "0": "Forcing the flush with a large syringe risks rupturing the nasogastric tube.",
+    "1": "Using a wire to clear the tube can perforate the tube or the gut.",
+    "3": "Leaving it blocked and stopping feeds indefinitely leaves the patient unfed."
+   },
+   "key_point": "Blocked tube: check position, gentle warm flush.",
+   "id": "gulf-0463"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "peg_feeding",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which care is correct for a patient with a percutaneous endoscopic gastrostomy?",
+   "options": [
+    "Flush the tube only once a week",
+    "Clean the site daily and rotate the tube as instructed",
+    "Apply a tight dressing over the site at all times",
+    "Give feeds with the patient lying flat"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Daily site care with the prescribed rotation prevents infection and buried bumper syndrome.",
+   "explanations_wrong": {
+    "0": "Flushing the gastrostomy tube only once a day allows it to block.",
+    "2": "A tight dressing over a gastrostomy traps moisture and hides infection.",
+    "3": "Feeding a patient flat through a gastrostomy increases the aspiration risk."
+   },
+   "key_point": "PEG: daily site care, flush, feed sitting up.",
+   "id": "gulf-0464"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "haemodialysis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "After haemodialysis, what should the nurse check first at the access site?",
+   "options": [
+    "The patient's appetite",
+    "The colour of the urine",
+    "The patient's weight gain",
+    "Bleeding at the access and the presence of a bruit"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Bleeding and loss of the bruit are immediate threats to the patient and the access.",
+   "explanations_wrong": {
+    "0": "The patient's appetite is not the immediate concern after dialysis; the access site must be checked first.",
+    "1": "The colour of the urine is not the priority check after haemodialysis.",
+    "2": "The patient's weight gain is checked to plan dialysis, not as the first check."
+   },
+   "key_point": "After dialysis: check bleeding and the bruit.",
+   "id": "gulf-0465"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal_stones",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with renal colic is passing a stone. Which instruction is correct?",
+   "options": [
+    "Take a diuretic without advice",
+    "Strain the urine and drink plenty of fluids",
+    "Restrict fluids to reduce pain",
+    "Discard the stone if it passes"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Straining captures the stone for analysis and fluids help it pass.",
+   "explanations_wrong": {
+    "0": "Taking a diuretic without advice may worsen the pain of renal colic.",
+    "2": "Restricting fluids to reduce pain does not help the stone pass.",
+    "3": "Discarding a passed stone loses the sample needed for analysis."
+   },
+   "key_point": "Renal colic: strain urine, drink fluids.",
+   "id": "gulf-0466"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cast_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a new plaster cast. Which instruction is correct?",
+   "options": [
+    "Insert a knitting needle to scratch inside",
+    "Keep the cast dry and report numbness, pain or swelling",
+    "Use a hairdryer on a hot setting to dry it",
+    "Apply powder inside the cast"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Neurovascular compromise under a cast is an emergency, and the cast must stay dry.",
+   "explanations_wrong": {
+    "0": "Inserting a knitting needle inside the cast causes skin injury.",
+    "2": "A hairdryer on a hot setting burns the skin under the plaster.",
+    "3": "Powder applied inside a cast cakes and irritates the skin underneath."
+   },
+   "key_point": "Cast: keep dry, report pain and numbness.",
+   "id": "gulf-0467"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "oncology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient having chemotherapy has painful mouth ulcers. Which care is best?",
+   "options": [
+    "Rinse with the prescribed solution and use a soft toothbrush",
+    "Use a hard brush to remove the coating",
+    "Rinse with alcohol mouthwash",
+    "Avoid all oral care until the ulcers heal"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gentle rinsing with prescribed solution and soft brushing prevents infection and improves comfort.",
+   "explanations_wrong": {
+    "1": "A hard brush causes bleeding from inflamed, friable gums during chemotherapy.",
+    "2": "Alcohol-based mouthwash irritates the ulcers and worsens the pain.",
+    "3": "Avoiding all oral care until the ulcers heal increases the infection risk."
+   },
+   "key_point": "Mucositis: gentle rinses, soft brush.",
+   "id": "gulf-0468"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "sickle_cell",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with sickle cell disease has severe limb and back pain. Which combination is correct?",
+   "options": [
+    "Oxygen, hydration and prompt analgesia",
+    "Fluid restriction and cold compresses",
+    "Bed rest alone without analgesia",
+    "Diuretics to reduce the pain"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A vaso-occlusive crisis is treated with oxygen, fluids and effective analgesia.",
+   "explanations_wrong": {
+    "1": "Fluid restriction and cold exposure worsen the sickling in a crisis.",
+    "2": "Bed rest alone without analgesia leaves the sickle cell pain untreated and prolongs the crisis.",
+    "3": "Diuretics worsen the dehydration that drives a sickle cell crisis."
+   },
+   "key_point": "Sickle crisis: oxygen, fluids, analgesia.",
+   "id": "gulf-0469"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "shingles",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has shingles with a vesicular rash on the trunk. Which precaution is correct until the lesions crust?",
+   "options": [
+    "Airborne precautions for the whole admission",
+    "Share towels and clothing with family",
+    "Cover the lesions and avoid contact with pregnant women and immunocompromised people",
+    "No precautions are needed"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Shingles spreads by contact with vesicle fluid, so lesions are covered and high-risk contacts avoided.",
+   "explanations_wrong": {
+    "0": "Airborne precautions are not required for shingles outside disseminated disease.",
+    "1": "Sharing towels and clothing can spread the varicella virus to family members.",
+    "3": "No precautions are needed is wrong because contact with vesicle fluid spreads the virus."
+   },
+   "key_point": "Shingles: cover lesions, protect high-risk contacts.",
+   "id": "gulf-0470"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What is usually included at the first antenatal appointment?",
+   "options": [
+    "Only a weight measurement",
+    "A full history, blood tests and a discussion of screening options",
+    "Only an ultrasound at 30 weeks",
+    "A decision about the delivery method"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The first visit establishes history, baseline bloods and informed discussion of screening.",
+   "explanations_wrong": {
+    "0": "A weight measurement alone is not part of the first antenatal assessment.",
+    "2": "An ultrasound at 30 weeks is far too late for the first visit.",
+    "3": "A decision about the delivery method is made much later, not at the first antenatal appointment."
+   },
+   "key_point": "First visit: history, bloods, screening discussion.",
+   "id": "gulf-0471"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "intrapartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why is walking encouraged in the first stage of labour?",
+   "options": [
+    "It supports progress and helps with pain and position",
+    "It replaces the need for monitoring",
+    "It prevents all complications",
+    "It speeds up the need for an epidural"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Upright movement uses gravity, improves comfort and supports fetal position.",
+   "explanations_wrong": {
+    "1": "Fetal monitoring is still required even when walking in labour.",
+    "2": "Walking in labour does not prevent all complications; it shortens labour and improves comfort.",
+    "3": "Walking does not speed up the need for analgesia during labour."
+   },
+   "key_point": "First stage: keep moving.",
+   "id": "gulf-0472"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "intrapartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which non-pharmacological measure helps in labour?",
+   "options": [
+    "Complete bed rest with no support",
+    "Avoiding all fluids in labour",
+    "Warm water, breathing techniques and continuous support",
+    "Staying silent with no coaching"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Warmth, breathing and continuous support reduce the need for pharmacological pain relief.",
+   "explanations_wrong": {
+    "0": "Complete bed rest with no support increases the pain of labour.",
+    "1": "Fluids are encouraged in labour, and avoiding all fluids is not a comfort measure.",
+    "3": "Staying silent with no coaching removes support that helps the woman cope with contractions."
+   },
+   "key_point": "Labour comfort: warmth, breathing, support.",
+   "id": "gulf-0473"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "intrapartum",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman in labour has severe back pain and the baby is in the occiput posterior position. Which position may help?",
+   "options": [
+    "Hands and knees or leaning forward",
+    "Sitting still in one position",
+    "Flat on the back with legs straight",
+    "Lying on the back with the head down"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Forward-leaning and hands-and-knees positions relieve back pressure and may help rotation.",
+   "explanations_wrong": {
+    "1": "Sitting still in one position does not relieve the posterior pressure.",
+    "2": "Lying flat on the back with the legs straight increases back pressure.",
+    "3": "Lying on the back with the head down is not used in labour at all."
+   },
+   "key_point": "Occiput posterior: hands and knees, lean forward.",
+   "id": "gulf-0474"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse assess uterine involution after delivery?",
+   "options": [
+    "Palpate the fundus for height, position and firmness",
+    "Measure the abdominal girth only",
+    "Ask the woman how she feels",
+    "Auscultate the abdomen"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fundal height, position and tone are the direct measures of involution and bleeding risk.",
+   "explanations_wrong": {
+    "1": "Measuring the abdominal girth alone does not assess uterine involution.",
+    "2": "Asking the woman how she feels does not assess uterine involution.",
+    "3": "Auscultating the abdomen does not assess fundal involution after delivery."
+   },
+   "key_point": "Involution: fundal height, position, tone.",
+   "id": "gulf-0475"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How should expressed breast milk be stored?",
+   "options": [
+    "In the fridge door for a week",
+    "At room temperature for a whole day",
+    "In a clean labelled container in the fridge or freezer as advised",
+    "In an unlabelled bottle"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Clean labelled containers with correct fridge or freezer storage preserve the milk safely.",
+   "explanations_wrong": {
+    "0": "A fridge door is too warm for storing breast milk for a week.",
+    "1": "Storage at room temperature is limited to a short time before use.",
+    "3": "Storing it in an unlabelled bottle risks it being given to the wrong baby."
+   },
+   "key_point": "Expressed milk: clean labelled container, fridge or freezer.",
+   "id": "gulf-0476"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which care is correct for a caesarean wound?",
+   "options": [
+    "Scrub it with antiseptic twice a day",
+    "Leave it uncovered from the first day",
+    "Apply a tight binder over the wound",
+    "Keep it clean and dry and report redness, discharge or fever"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Hygiene with prompt reporting of infection signs supports healing.",
+   "explanations_wrong": {
+    "0": "Scrubbing the caesarean wound with antiseptic damages the healing tissue.",
+    "1": "Leaving the wound uncovered from the first day risks contamination.",
+    "2": "A tight binder over the wound traps moisture and encourages infection."
+   },
+   "key_point": "Caesarean wound: clean, dry, report infection signs.",
+   "id": "gulf-0477"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A breastfed newborn has lost 9% of birth weight by day four. What should the nurse do?",
+   "options": [
+    "Advise stopping breastfeeding",
+    "Review feeding and support the mother, then reweigh as advised",
+    "Reassure without checking feeding",
+    "Give formula without assessment"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Weight loss up to about 10% is common, and feeding assessment with support and reweighing is the correct response.",
+   "explanations_wrong": {
+    "0": "Stopping breastfeeding does not address the feeding problem.",
+    "2": "Reassuring without checking him misses poor feeding in a newborn who has lost weight.",
+    "3": "Formula may be needed in some cases but only after assessment."
+   },
+   "key_point": "Day four weight loss: check the feeding, reweigh.",
+   "id": "gulf-0478"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice about safe sleep is correct for a newborn?",
+   "options": [
+    "On the back in a clear cot with no pillows or soft toys",
+    "On a soft mattress with a duvet",
+    "On the side with a pillow for support",
+    "On the front to prevent choking"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Back sleeping in a clear cot reduces the risk of sudden infant death.",
+   "explanations_wrong": {
+    "1": "A soft mattress with a duvet increases the suffocation risk for a newborn.",
+    "2": "Side sleeping with a pillow is unstable for a newborn and is not the safe position.",
+    "3": "Sleeping on the front increases the risk of sudden infant death."
+   },
+   "key_point": "Safe sleep: back, clear cot, no soft bedding.",
+   "id": "gulf-0479"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "When is the newborn blood spot screening usually taken?",
+   "options": [
+    "In the first hour after birth",
+    "Between five and eight days of life",
+    "At the first birthday",
+    "At six months"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Screening is taken after feeding is established, usually between five and eight days.",
+   "explanations_wrong": {
+    "0": "The first hour after birth is too early for reliable blood spot results.",
+    "2": "Twelve months is far too late for the newborn blood spot screening, which is taken in the first week.",
+    "3": "Six months is far too late for treatable conditions to be detected."
+   },
+   "key_point": "Newborn screening: days five to eight.",
+   "id": "gulf-0480"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 30 weeks has pelvic girdle pain. Which advice is best?",
+   "options": [
+    "A pelvic support belt with physiotherapy and pace activity",
+    "Avoid all walking for the rest of pregnancy",
+    "Complete bed rest until delivery",
+    "Take high-dose opioids"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Support and physiotherapy with paced activity manage pelvic girdle pain safely in pregnancy.",
+   "explanations_wrong": {
+    "1": "Avoiding all walking for the rest of pregnancy worsens function and fitness in pelvic girdle pain.",
+    "2": "Complete bed rest until delivery causes deconditioning and clot risk.",
+    "3": "High-dose opioids are unsafe in pregnancy for pelvic girdle pain."
+   },
+   "key_point": "Pelvic girdle pain: belt, physiotherapy, pacing.",
+   "id": "gulf-0481"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antepartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which travel advice is correct for an uncomplicated pregnancy?",
+   "options": [
+    "Sit still for the whole flight to avoid falls",
+    "Travel is safe at any stage without checks",
+    "Avoid all travel after twelve weeks",
+    "Move regularly on long journeys and check airline and insurer rules"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Movement reduces clot risk, and airline and insurance rules vary by stage of pregnancy.",
+   "explanations_wrong": {
+    "0": "Sitting still for a whole flight increases the clot risk that movement prevents.",
+    "1": "Travel risk and airline rules vary with gestation, so travel is not automatically safe at any stage.",
+    "2": "Travel is not banned after twelve weeks in uncomplicated pregnancy."
+   },
+   "key_point": "Pregnancy travel: move often, check the rules.",
+   "id": "gulf-0482"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "When is the routine postnatal review usually offered?",
+   "options": [
+    "At three months",
+    "On the day of discharge only",
+    "Only if problems occur",
+    "Around six weeks after delivery"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A review at about six weeks checks physical recovery, mood and contraception.",
+   "explanations_wrong": {
+    "0": "Three months is later than the routine postnatal check at six weeks.",
+    "1": "The day of discharge is too early for the routine postnatal review.",
+    "2": "Reviews are offered routinely, not only when problems occur."
+   },
+   "key_point": "Postnatal review: about six weeks.",
+   "id": "gulf-0483"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman has a third-degree perineal tear. Which care is correct?",
+   "options": [
+    "Prescribed analgesia, stool softeners and pelvic floor advice with review",
+    "Immediate return to heavy lifting",
+    "A routine enema on day one",
+    "No follow-up unless symptoms persist"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Third-degree tears need analgesia, stool softeners and follow-up to protect the repair.",
+   "explanations_wrong": {
+    "1": "Immediate return to heavy lifting risks breakdown of the repaired third-degree tear.",
+    "2": "A routine enema on day one puts pressure on the fresh perineal repair.",
+    "3": "A third-degree tear needs follow-up; it cannot be left without review unless symptoms persist."
+   },
+   "key_point": "Third-degree tear: soft stools, analgesia, review.",
+   "id": "gulf-0484"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postpartum",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is tearful and overwhelmed on day three after delivery. What should the nurse do?",
+   "options": [
+    "Ignore it as it will pass",
+    "Arrange immediate admission to a psychiatric unit",
+    "Listen, reassure that baby blues are common and screen for more severe symptoms",
+    "Tell her she is not coping"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Baby blues are common around day three, and listening with screening identifies those who need more help.",
+   "explanations_wrong": {
+    "0": "Ignoring it as something that will pass misses developing postnatal depression.",
+    "1": "Immediate psychiatric admission is a disproportionate response to this distress.",
+    "3": "Telling her she is not coping adds to her distress on day three."
+   },
+   "key_point": "Day three tearfulness: listen and screen.",
+   "id": "gulf-0485"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "vital_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How often should observations be taken in the first hours after surgery?",
+   "options": [
+    "As often as the early warning protocol requires, usually at least hourly at first",
+    "Once at the end of the shift",
+    "Only if the patient complains",
+    "Every four hours from recovery"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Early postoperative deterioration is detected by frequent observations under the protocol.",
+   "explanations_wrong": {
+    "1": "Observations once at the end of the shift miss early deterioration.",
+    "2": "Taking observations only if the patient complains misses silent deterioration.",
+    "3": "Four-hourly observations are too infrequent immediately after surgery."
+   },
+   "key_point": "Postoperative: observe at the protocol frequency.",
+   "id": "gulf-0486"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "neurological_observation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which three responses make up the Glasgow Coma Scale?",
+   "options": [
+    "Grip strength, gait and balance",
+    "Eye opening, verbal response and motor response",
+    "Pupil size, colour and temperature",
+    "Pulse, blood pressure and respiration"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The scale scores eye opening, verbal response and best motor response.",
+   "explanations_wrong": {
+    "0": "Grip strength, gait and balance are not part of the Glasgow Coma Scale.",
+    "2": "Pupils are recorded alongside but are not part of the score.",
+    "3": "Pulse, blood pressure and respiration are recorded separately and are not part of the Glasgow Coma Scale."
+   },
+   "key_point": "GCS: eyes, voice, motor.",
+   "id": "gulf-0487"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "fluid_balance",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which entry belongs on a fluid balance chart?",
+   "options": [
+    "Only fluids the patient drinks",
+    "Only intravenous fluids",
+    "Only urine output",
+    "All oral, enteral, intravenous and urinary output including drains"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A complete chart records every intake and output source so the balance is meaningful.",
+   "explanations_wrong": {
+    "1": "Intravenous fluids are only part of the intake on a fluid balance chart.",
+    "2": "Urine output is only part of the output and is not the whole fluid balance chart.",
+    "0": "Oral intake is only part of the intake; intravenous fluids and other sources also count."
+   },
+   "key_point": "Fluid chart: every input and output.",
+   "id": "gulf-0488"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "infection_control",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How should the nurse handle soiled linen when changing a bed?",
+   "options": [
+    "Place it on the floor beside the bed",
+    "Carry it against your uniform",
+    "Roll it away from you and place it in the designated bag without shaking",
+    "Shake it out to remove debris"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Rolling soiled linen away from the body and bagging it without shaking prevents organisms being dispersed into the air and onto uniforms.",
+   "explanations_wrong": {
+    "0": "Placing the linen on the floor beside the bed is not a safe place for it.",
+    "1": "Carrying it against your uniform contaminates your clothing.",
+    "3": "Shaking soiled linen spreads organisms into the air and is not how it should be handled."
+   },
+   "key_point": "Linen: roll, bag, never shake.",
+   "id": "gulf-0489"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "moving_handling",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Before using a mechanical hoist, what should the nurse check?",
+   "options": [
+    "Only that the battery is charged",
+    "The sling size, the hoist weight limit and the equipment's safe working order",
+    "Whether the curtains are open",
+    "Whether the patient is hungry"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Correct sling and weight limits with functioning equipment prevent falls and injury.",
+   "explanations_wrong": {
+    "0": "Checking only that the battery is charged does not ensure the hoist is safe.",
+    "2": "Whether the curtains are open does not affect the safety of using a mechanical hoist.",
+    "3": "Whether the patient is hungry is irrelevant to the safety checks before using a hoist."
+   },
+   "key_point": "Hoist: right sling, weight limit, safe equipment.",
+   "id": "gulf-0490"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "medication_safety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's prescribed medicine is due at 10:00. Within what window is it usually acceptable to give it?",
+   "options": [
+    "Within the locally agreed time window, commonly half an hour either side",
+    "At any time during the shift",
+    "Whenever convenient that day",
+    "Only exactly at 10:00"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Local policy defines an acceptable window, commonly around thirty minutes either side.",
+   "explanations_wrong": {
+    "1": "Any time during the shift is far too wide a window for a medicine due at 10:00.",
+    "2": "Giving the medicine whenever convenient that day is not a safe guide to the time window.",
+    "3": "Giving it only exactly at 10:00 is not practical for every medicine."
+   },
+   "key_point": "Medicines: give within the agreed time window.",
+   "id": "gulf-0491"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "oxygen",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Where should a pulse oximeter probe be placed?",
+   "options": [
+    "On a finger with an intravenous cannula",
+    "On a cold finger with dark nail polish",
+    "On a warm, well-perfused finger with nail polish removed if present",
+    "On the earlobe of a patient who is moving"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Warmth and clear nails allow reliable light transmission and an accurate reading.",
+   "explanations_wrong": {
+    "0": "A finger with an intravenous cannula is not the preferred site for a probe.",
+    "1": "A cold finger with dark nail polish distorts the oximeter reading.",
+    "3": "Movement produces unreliable oximeter readings, so an earlobe of a moving patient is a poor site."
+   },
+   "key_point": "Oximetry: warm finger, no polish.",
+   "id": "gulf-0492"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "drains",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A surgical drain has 200 mL of fresh blood in the first hour. What should the nurse do?",
+   "options": [
+    "Reassure that this is expected",
+    "Clamp the drain",
+    "Report immediately and monitor the patient's observations",
+    "Empty the drain and record it at the end of the shift"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Rapid fresh bleeding needs immediate escalation and close observation for shock.",
+   "explanations_wrong": {
+    "0": "200 mL of fresh blood in an hour is not an expected finding.",
+    "1": "Clamping the drain can cause blood to accumulate internally.",
+    "3": "Emptying the drain and recording it later hides the rate of blood loss."
+   },
+   "key_point": "Fast bloody drainage: report and monitor.",
+   "id": "gulf-0493"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "personal_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action is correct when giving a bed bath?",
+   "options": [
+    "Wash the perineal area first",
+    "Use very hot water to remove bacteria",
+    "Leave the patient uncovered throughout",
+    "Use comfortably warm water and wash from clean to dirty areas"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Warm water with clean-to-dirty washing protects skin and prevents cross contamination.",
+   "explanations_wrong": {
+    "0": "The perineal area is washed last, not first, to avoid spreading organisms.",
+    "1": "Very hot water damages the skin and does not remove more bacteria during a bed bath.",
+    "2": "Leaving the patient uncovered causes heat loss and distress."
+   },
+   "key_point": "Bed bath: warm water, clean to dirty.",
+   "id": "gulf-0494"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "rostering",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What should the charge nurse consider first when preparing the roster?",
+   "options": [
+    "The acuity of patients and the skills needed on each shift",
+    "Seniority alone",
+    "The staff's preferred shifts only",
+    "The number of staff who request leave"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acuity and skill mix determine safe staffing, and preferences follow once safety is met.",
+   "explanations_wrong": {
+    "1": "Seniority alone does not guarantee the right skills for the shift.",
+    "2": "The staff's preferred shifts alone can leave an unsafe skill mix.",
+    "3": "The number of staff who requested leave is considered after safety."
+   },
+   "key_point": "Roster: acuity and skills first.",
+   "id": "gulf-0495"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which task is appropriate for a nursing assistant during an admission?",
+   "options": [
+    "Completing the nursing history",
+    "Explaining the consent form",
+    "Deciding the plan of care",
+    "Measuring and recording weight, height and vital signs"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Measurements and vital signs are routine and within assistant scope, while assessment and planning are not.",
+   "explanations_wrong": {
+    "0": "Completing the nursing history is part of the assessment and stays with the nurse.",
+    "1": "Explaining the consent form needs a qualified professional, not the assistant.",
+    "2": "Deciding the plan of care is a nursing responsibility, not an assistant task."
+   },
+   "key_point": "Assistant: measurements, not assessment.",
+   "id": "gulf-0496"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "patient_flow",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does a discharge lounge help patient flow?",
+   "options": [
+    "It replaces the need for discharge planning",
+    "It allows patients to stay longer in hospital",
+    "It frees inpatient beds while patients wait safely for transport",
+    "It reduces the need for nursing assessment"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A discharge lounge frees beds for admissions while patients are monitored before leaving.",
+   "explanations_wrong": {
+    "0": "Discharge planning is still needed before a patient uses the lounge.",
+    "1": "A discharge lounge allows patients to stay longer is the opposite of its purpose.",
+    "3": "A discharge lounge does not reduce the need for nursing assessment before discharge."
+   },
+   "key_point": "Discharge lounge: free beds, keep patients safe.",
+   "id": "gulf-0497"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "clinical_governance",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is the main purpose of a clinical audit?",
+   "options": [
+    "To reduce documentation",
+    "To identify staff for discipline",
+    "To compare practice with a standard and improve care",
+    "To replace incident reporting"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Audit measures practice against a standard and drives improvement.",
+   "explanations_wrong": {
+    "0": "A clinical audit usually requires good documentation; it does not reduce it.",
+    "1": "A clinical audit is not a disciplinary tool and is not used to identify staff for discipline.",
+    "3": "A clinical audit complements incident reporting and does not replace it."
+   },
+   "key_point": "Audit: measure against the standard, improve.",
+   "id": "gulf-0498"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "staff_wellbeing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A colleague is repeatedly tearful and says they cannot cope. What should the nurse do?",
+   "options": [
+    "Tell them to work harder",
+    "Listen, encourage them to speak to their manager and offer support",
+    "Share the conversation with other staff",
+    "Ignore it to respect privacy"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Supportive listening with encouragement to seek help protects the colleague and patients.",
+   "explanations_wrong": {
+    "0": "Telling them to work harder adds pressure without addressing the distress.",
+    "2": "Sharing the conversation with the team breaches the trust she placed in you.",
+    "3": "Ignoring it to respect privacy leaves the colleague unsupported."
+   },
+   "key_point": "Distressed colleague: listen, encourage help.",
+   "id": "gulf-0499"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "incident_reporting",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse realises a medicine was given to the wrong patient but no harm occurred. What should the nurse do?",
+   "options": [
+    "Report the error, monitor the patient and document accurately",
+    "Wait to see whether the patient notices",
+    "Change the record to hide the error",
+    "Say nothing because there was no harm"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Errors are reported and monitored so the patient is safe and the system can improve.",
+   "explanations_wrong": {
+    "1": "Waiting to see whether the patient notices the error is unsafe.",
+    "2": "Changing the record to hide the error is falsification of documentation.",
+    "3": "Saying nothing because there was no harm hides a preventable error from the system."
+   },
+   "key_point": "Error: report, monitor, document.",
+   "id": "gulf-0500"
+  }
+ ]
+}

@@ -1,0 +1,616 @@
+{
+ "batch_id": "batch-27",
+ "generated_at": "2026-12-07T17:04:33+02:00",
+ "title": "NurseBank batch 27",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "physiological_adaptation": 6,
+   "psychosocial": 6,
+   "risk_potential": 6
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 18
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-047",
+   "title": "Acute kidney injury with dangerous hyperkalaemia",
+   "case_stem": "A 70-year-old man has passed almost no urine for two days after a course of antibiotics for pneumonia. He is drowsy and his morning bloods show a potassium of 6.9 mEq/L with a rising creatinine.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Heart rate 54/min | Blood pressure 148/86 mmHg | Respiratory rate 18/min | Temperature 36.9 C | SpO2 95% on room air | Drowsy but rousable"
+    },
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Urine output 60 mL in 24 hours | Mild ankle oedema | No recent diarrhoea or vomiting | Taking ramipril and spironolactone | ECG shows tall peaked T waves"
+    },
+    {
+     "type": "orders",
+     "title": "Orders and results",
+     "content": "Potassium 6.9 mEq/L | Creatinine 3.8 mg/dL from a baseline of 1.1 | Urea 96 mg/dL | Bicarbonate 17 mEq/L | Hold ramipril and spironolactone | Continuous cardiac monitoring | Treat the potassium as prescribed | Urgent renal review"
+    }
+   ],
+   "situation": "aki_hyperkalaemia"
+  },
+  {
+   "case_id": "nclex-case-048",
+   "title": "Suicidal ideation after an overdose",
+   "case_stem": "A 34-year-old woman is brought in by her sister, who found her at home with a bottle of tablets and a handwritten note. She says she cannot go on and has not slept properly for a week. She has a history of depression treated five years ago and stopped her medication last year.",
+   "exhibits": [
+    {
+     "type": "assessment",
+     "title": "Assessment on arrival",
+     "content": "Alert and orientated | Speech slow, eye contact poor | States she cannot go on and has thought about how she would do it | Reports a plan using tablets and has a supply at home | Denies current intent but says she would not stop herself"
+    },
+    {
+     "type": "vital_signs",
+     "title": "Vital signs",
+     "content": "Temperature 36.7 C | Heart rate 96/min | Respiratory rate 18/min | Blood pressure 118/74 mmHg | SpO2 98% on room air | Weight 54 kg"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Admit to mental health unit | Continuous observation until reviewed by psychiatry | Remove harmful items from the room | Sertraline 50 mg daily to start | Psychiatry review in the morning | Referral to crisis team before discharge"
+    },
+    {
+     "type": "nurses_notes",
+     "title": "Nurse's note, 2040",
+     "content": "Sister states the client stopped her antidepressant last year because she felt better. Client has not slept more than two hours a night for a week and has stopped eating. Handbag and phone secured with belongings."
+    }
+   ],
+   "situation": "suicidal_ideation"
+  },
+  {
+   "case_id": "nclex-case-049",
+   "title": "Pulmonary embolism after knee replacement",
+   "case_stem": "A 58-year-old woman is day three after a total knee replacement. She has been mobilising with a frame and has been on prophylactic enoxaparin. While walking to the bathroom she suddenly develops sharp chest pain on breathing and cannot catch her breath. She has a history of hypertension and a body mass index of 34.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs at the time of the event",
+     "content": "Temperature 37.6 C | Heart rate 124/min | Respiratory rate 30/min | Blood pressure 108/66 mmHg | SpO2 88% on room air | Pain 7/10 pleuritic"
+    },
+    {
+     "type": "assessment",
+     "title": "Respiratory assessment",
+     "content": "Chest clear on auscultation | Speaking in short phrases | Right calf mildly swollen and tender | Anxious and frightened"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Oxygen to keep SpO2 above 94% | CT pulmonary angiogram as soon as possible | Heparin infusion per weight-based protocol after confirmation | Continuous cardiac monitoring | Stop enoxaparin | Repeat vital signs every 15 minutes"
+    },
+    {
+     "type": "nurses_notes",
+     "title": "Nurse's note, 1130",
+     "content": "Sudden onset of pleuritic chest pain and breathlessness while walking. Saturation fell from 96% to 88% on room air. Right calf noted to be swollen and tender on examination."
+    }
+   ],
+   "situation": "pulmonary_embolism"
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_hyperkalaemia",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which findings show that this client has a dangerous potassium level?",
+   "options": [
+    "Mild ankle oedema with a pressure of 148/86 mmHg",
+    "A respiratory rate of 18/min with an SpO2 of 95%",
+    "Drowsiness with a temperature of 36.9 C",
+    "Tall peaked T waves on the ECG with a pulse of 54/min"
+   ],
+   "explanation_correct": "Peaked T waves with bradycardia are the ECG warning of hyperkalaemia and the finding that needs immediate attention.",
+   "explanations_wrong": {
+    "0": "Ankle oedema and a raised pressure are not the potassium signs.",
+    "1": "The respiratory rate and saturation do not indicate hyperkalaemia.",
+    "2": "Drowsiness is non specific, and the temperature is normal."
+   },
+   "key_point": "Hyperkalaemia warning: peaked T waves with bradycardia.",
+   "case_id": "nclex-case-047",
+   "cj_step": "recognize cues",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0657"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_hyperkalaemia",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "He takes ramipril and spironolactone and has passed 60 mL of urine in a day. Why is the potassium so high?",
+   "options": [
+    "The injured kidney cannot excrete potassium and both medicines reduce its removal further",
+    "The high potassium is a lab error because he has oedema",
+    "His low urine output has concentrated the potassium in the bladder only",
+    "The antibiotics have caused potassium to shift into the cells"
+   ],
+   "explanation_correct": "Failing excretion plus a medicine combination that spares potassium explains a level this high in acute kidney injury.",
+   "explanations_wrong": {
+    "1": "Oedema does not make a potassium result invalid.",
+    "2": "Concentration in the bladder does not raise the blood level.",
+    "3": "A shift into cells would lower the serum level, not raise it."
+   },
+   "key_point": "AKI plus potassium sparing drugs: excretion fails and the level climbs.",
+   "case_id": "nclex-case-047",
+   "cj_step": "analyze cues",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0658"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_hyperkalaemia",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "His potassium is 6.9 mEq/L with peaked T waves on the monitor. Which problem comes first in his care?",
+   "options": [
+    "The ankle oedema from fluid retention",
+    "The need to adjust his long term blood pressure medicines",
+    "His drowsiness and reduced urine output",
+    "The risk of a dangerous heart rhythm from the potassium"
+   ],
+   "explanation_correct": "A potassium this high threatens the heart rhythm, so it is treated before the oedema and the long term medicine review.",
+   "explanations_wrong": {
+    "0": "Oedema is important but not immediately life threatening.",
+    "1": "Long term medicine changes can wait until he is stable.",
+    "2": "Reduced output is part of the same picture but the rhythm risk comes first."
+   },
+   "key_point": "Hyperkalaemia priority: protect the heart rhythm first.",
+   "case_id": "nclex-case-047",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0659"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_hyperkalaemia",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which plan is correct for the next hour?",
+   "options": [
+    "Restrict all fluids and recheck the potassium in the morning",
+    "Encourage a high potassium diet to keep his levels steady",
+    "Attach the cardiac monitor, give the prescribed treatments that protect the heart and lower the potassium, and recheck the level",
+    "Give a potassium binder alone and repeat the bloods tomorrow"
+   ],
+   "explanation_correct": "Monitoring plus the prescribed measures that stabilise the myocardium and shift or remove potassium, with a repeat level, is the correct plan.",
+   "explanations_wrong": {
+    "0": "Waiting until morning leaves a dangerous level untreated.",
+    "1": "A high potassium diet would make it worse.",
+    "3": "A binder alone is too slow for a level this high."
+   },
+   "key_point": "Hyperkalaemia plan: monitor, treat as prescribed, recheck the level.",
+   "case_id": "nclex-case-047",
+   "cj_step": "generate solutions",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0660"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_hyperkalaemia",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The monitor now shows a widened QRS and his pulse is 44/min. What should the nurse do first?",
+   "options": [
+    "Give the prescribed treatment that stabilises the heart muscle and call for urgent help",
+    "Record the rhythm and repeat the ECG in fifteen minutes",
+    "Give the oral potassium binder and recheck in an hour",
+    "Start chest compressions because the pulse is slow"
+   ],
+   "explanation_correct": "A widening QRS with bradycardia is the step before a dangerous arrhythmia, so the myocardial stabilising treatment is given and help called at once.",
+   "explanations_wrong": {
+    "1": "Waiting to repeat the ECG risks cardiac arrest.",
+    "2": "A binder acts too slowly for an ECG that is already changing.",
+    "3": "There is a pulse, so compressions are not the action here."
+   },
+   "key_point": "Widening QRS with bradycardia: stabilise the myocardium and escalate now.",
+   "case_id": "nclex-case-047",
+   "cj_step": "take action",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0661"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "aki_hyperkalaemia",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Two hours later the potassium is 5.4 mEq/L, the QRS is narrow and his pulse is 72/min. Which evaluation is correct?",
+   "options": [
+    "The treatment failed because the potassium is still above normal",
+    "The immediate danger is easing, but the potassium needs continued monitoring because it can rise again",
+    "He is cured and the monitoring can stop",
+    "The narrow QRS means the kidney has recovered"
+   ],
+   "explanation_correct": "A falling potassium with a normal QRS shows the acute danger is easing, while the underlying injury still needs watching.",
+   "explanations_wrong": {
+    "0": "A potassium of 5.4 is improved but still needs treatment.",
+    "2": "The level can rebound, so monitoring continues.",
+    "3": "A narrow QRS shows the heart is safer, not that the kidney has recovered."
+   },
+   "key_point": "Improving hyperkalaemia: watch for rebound even when the ECG normalises.",
+   "case_id": "nclex-case-047",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0662"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 34-year-old woman is admitted after her sister found her with a bottle of tablets and a note. She says she cannot go on and has not slept for a week. Which cues matter most?",
+   "options": [
+    "Her sister's worry about the family",
+    "A specific plan with means available and a recent note",
+    "Her report of not sleeping for a week",
+    "A history of treated depression five years ago"
+   ],
+   "explanation_correct": "A plan, access to means and a written note are the strongest predictors of completed suicide and require immediate safety measures. Sleep loss is a risk factor, the family's distress needs support, and an old treated episode is background rather than the urgent cue.",
+   "explanations_wrong": {
+    "0": "The sister's worry matters for support and is not the client's own risk indicator.",
+    "2": "Sleep loss raises risk and is not the cue that requires immediate means restriction.",
+    "3": "A treated episode five years ago is background information, not the current acute risk."
+   },
+   "key_point": "Plan plus means plus note equals immediate risk.",
+   "case_id": "nclex-case-048",
+   "cj_step": "recognize cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0663"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The client is admitted to a room with an ensuite bathroom. What does this setting mean for her immediate risk?",
+   "options": [
+    "The setting is irrelevant while she is on a general ward",
+    "The private bathroom reduces risk because she has privacy",
+    "The risk passes once she has been admitted to hospital",
+    "The bathroom and room hold items she could use for self-harm and must be made safe"
+   ],
+   "explanation_correct": "A bathroom and a private room contain cords, sharp items and medications, so the environment must be made safe and she needs observation at the level her risk requires. Privacy does not reduce risk, the setting always matters, and admission alone does not remove risk in the first days.",
+   "explanations_wrong": {
+    "0": "The physical setting is part of the risk assessment on any ward.",
+    "1": "Privacy increases opportunity for self-harm and does not lower the risk.",
+    "2": "Admission is when risk can be highest, because the attempt has just occurred."
+   },
+   "key_point": "Make the environment safe; admission alone is not protection.",
+   "case_id": "nclex-case-048",
+   "cj_step": "analyze cues",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0664"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem comes first in her plan of care?",
+   "options": [
+    "Risk of self-harm while acutely suicidal",
+    "Ineffective family coping",
+    "Low self-esteem",
+    "Disturbed sleep pattern"
+   ],
+   "explanation_correct": "Immediate physical safety outranks every other problem while she is acutely suicidal. Sleep, family coping and self-esteem are addressed once she is safe.",
+   "explanations_wrong": {
+    "1": "Family coping is addressed in parallel and does not come before her physical safety.",
+    "2": "Self-esteem work is important for this client and begins only once the acute risk of self-harm has settled.",
+    "3": "Sleep is important for recovery and is not the immediate threat to her life."
+   },
+   "key_point": "Safety from self-harm comes before all other nursing problems.",
+   "case_id": "nclex-case-048",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0665"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which actions are correct for this client tonight?",
+   "options": [
+    "Promising that everything she says stays between the two of you",
+    "Continuous observation, removing harmful items, asking directly about intent, and notifying the provider",
+    "Checking on her every hour and closing the door",
+    "Leaving her alone so she can rest after a difficult week"
+   ],
+   "explanation_correct": "Continuous observation, a safe environment, direct questions about intent and provider notification are the measures that keep an acutely suicidal client alive. Hourly checks with a closed door, false promises of confidentiality and leaving her alone all leave her unprotected.",
+   "explanations_wrong": {
+    "0": "Promising complete confidentiality cannot be kept when her safety requires the team to act.",
+    "2": "Hourly checks with a closed door allow long unobserved periods in which self-harm can happen.",
+    "3": "Leaving an acutely suicidal client alone removes the observation that protects her."
+   },
+   "key_point": "Acutely suicidal: continuous observation, safe room, ask directly.",
+   "case_id": "nclex-case-048",
+   "cj_step": "generate solutions",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0666"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The next morning she says she feels a little better and asks to keep her handbag with her. Which action does the nurse take?",
+   "options": [
+    "Telling her the team does not trust her",
+    "Returning the handbag because she says she feels better",
+    "Ending continuous observation because she has asked",
+    "Explaining that belongings stay secured for now and continuing the agreed observation level"
+   ],
+   "explanation_correct": "A request for belongings after one better morning does not change an acute risk assessment, so the nurse explains the plan kindly and keeps the agreed observation. Returning the bag gives access to means, and dropping observation because the client asks removes the safeguard, while saying the team does not trust her damages the relationship.",
+   "explanations_wrong": {
+    "0": "Telling a client the team does not trust her is judgemental and damages the therapeutic relationship.",
+    "1": "Returning a handbag may return medication or other means to a client who is still at risk.",
+    "2": "Observation levels are set by the assessment and the team, not by the client's request."
+   },
+   "key_point": "Warmth yes, but safety measures hold until the assessment changes.",
+   "case_id": "nclex-case-048",
+   "cj_step": "take action",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0667"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "suicidal_ideation",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Four days later she sleeps through the night, has joined group sessions and says she no longer wants to die. The team plans discharge in two days. Which evaluation is correct?",
+   "options": [
+    "The acute risk has eased and the plan should include a written safety plan and follow-up within days",
+    "Her statement means the earlier attempt was not serious",
+    "Observation can stop and she can leave today without a plan",
+    "She is cured and needs no follow-up"
+   ],
+   "explanation_correct": "Easing of acute risk with engagement in care supports discharge planning, and the evidence shows the days after discharge carry the highest risk, so a written safety plan with early follow-up is essential. Declaring her cured, minimising the attempt or discharging without a plan all leave her exposed.",
+   "explanations_wrong": {
+    "1": "A previous attempt is the strongest predictor of a future one, so it is never dismissed as not serious.",
+    "2": "Discharge without a safety plan and early follow-up removes the support in the highest-risk period.",
+    "3": "Suicide risk remains raised after discharge, so follow-up is essential rather than optional."
+   },
+   "key_point": "Before discharge: written safety plan and follow-up within days.",
+   "case_id": "nclex-case-048",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0668"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pulmonary_embolism",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 58-year-old woman is day three after a total knee replacement. She suddenly reports pleuritic chest pain and breathlessness while walking. Which cues matter most?",
+   "options": [
+    "A temperature of 37.6 C",
+    "Anxiety about going home tomorrow",
+    "Pain and swelling at the knee incision",
+    "Sudden pleuritic chest pain and breathlessness with a respiratory rate of 30/min"
+   ],
+   "explanation_correct": "Sudden pleuritic pain and breathlessness after joint replacement point to a pulmonary embolism, which needs immediate assessment. Incisional pain, a low-grade temperature and discharge anxiety are expected and do not carry the same threat.",
+   "explanations_wrong": {
+    "0": "A temperature of 37.6 C is a low-grade finding and is not the priority here.",
+    "1": "Anxiety does not explain a respiratory rate of 30/min with pleuritic pain.",
+    "2": "Knee incision pain is expected after surgery and is not the urgent cue."
+   },
+   "key_point": "Sudden breathlessness and pleuritic pain after orthopaedic surgery: think embolism.",
+   "case_id": "nclex-case-049",
+   "cj_step": "recognize cues",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0669"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pulmonary_embolism",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Her heart rate is 124/min, SpO2 is 88% on room air and the chest is clear on auscultation. What do these findings suggest?",
+   "options": [
+    "Pneumonia with consolidation",
+    "A pulmonary embolism with impaired gas exchange",
+    "A panic attack",
+    "Atelectasis from immobility"
+   ],
+   "explanation_correct": "Tachycardia, desaturation and clear lungs with sudden pleuritic pain fit a pulmonary embolism, where gas exchange fails without consolidation. Pneumonia would usually give crackles and fever, a panic attack does not desaturate to 88%, and atelectasis would usually show reduced breath sounds at the bases.",
+   "explanations_wrong": {
+    "0": "Pneumonia usually produces crackles and a fever rather than a clear chest with sudden pleuritic pain.",
+    "2": "A panic attack does not drop the saturation to 88% with a heart rate of 124/min.",
+    "3": "Atelectasis typically causes basal crackles or reduced breath sounds rather than a clear chest."
+   },
+   "key_point": "Clear chest plus sudden hypoxia equals embolism until proven otherwise.",
+   "case_id": "nclex-case-049",
+   "cj_step": "analyze cues",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0670"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pulmonary_embolism",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem should the nurse address first for this client with a suspected pulmonary embolism?",
+   "options": [
+    "Acute pain at the surgical site",
+    "Impaired gas exchange from a suspected pulmonary embolism",
+    "Anxiety about the discharge tomorrow",
+    "Risk of falls from reduced mobility"
+   ],
+   "explanation_correct": "Gas exchange is failing, so oxygen, monitoring and escalation come first. Pain, mobility and anxiety are addressed in parallel but none is immediately life threatening.",
+   "explanations_wrong": {
+    "0": "Surgical pain is expected and does not threaten her airway or circulation now.",
+    "2": "Anxiety will not be resolved until her breathing is treated.",
+    "3": "Fall risk is managed alongside treatment and is not the immediate threat."
+   },
+   "key_point": "Suspected embolism: oxygenation first.",
+   "case_id": "nclex-case-049",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0671"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pulmonary_embolism",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which set of actions should the nurse take now that a pulmonary embolism is suspected?",
+   "options": [
+    "Applying oxygen, positioning her upright, calling the provider and preparing for anticoagulation",
+    "Encouraging her to walk to improve circulation",
+    "Waiting for the next scheduled observations",
+    "Giving a prescribed opioid and reassessing in an hour"
+   ],
+   "explanation_correct": "Oxygen, upright positioning, immediate escalation and preparation for anticoagulation are the response to a suspected embolism. Walking increases demand and clot risk, an opioid treats the pain without the hypoxia, and waiting allows deterioration.",
+   "explanations_wrong": {
+    "1": "Walking increases oxygen demand and the risk of further embolisation in a client with a suspected embolism.",
+    "2": "Waiting for the next round leaves a hypoxic client unmonitored.",
+    "3": "An opioid does not treat hypoxia and delays the escalation she needs."
+   },
+   "key_point": "Embolism: oxygen, upright, escalate, prepare anticoagulation.",
+   "case_id": "nclex-case-049",
+   "cj_step": "generate solutions",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0672"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pulmonary_embolism",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "The provider orders a heparin infusion. Two hours later she reports a new headache and her blood pressure has risen to 168/94 mmHg. Which action does the nurse take?",
+   "options": [
+    "Reporting the headache and raised pressure to the provider at once",
+    "Increasing the heparin rate to treat the embolism faster",
+    "Giving an extra analgesic and reassessing in an hour",
+    "Documenting the headache as a side effect and continuing"
+   ],
+   "explanation_correct": "A new headache with rising blood pressure on anticoagulation may signal intracranial bleeding and needs immediate reporting and assessment. Masking it with analgesia, raising the heparin rate or documenting it and moving on all risk a catastrophic bleed.",
+   "explanations_wrong": {
+    "1": "Increasing the heparin rate in a client with a possible bleed could be fatal.",
+    "2": "Treating the headache as pain and waiting delays recognition of a possible intracranial bleed.",
+    "3": "Documenting and continuing without reporting leaves a warning sign unaddressed."
+   },
+   "key_point": "New headache on anticoagulation: report and assess for bleeding.",
+   "case_id": "nclex-case-049",
+   "cj_step": "take action",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0673"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "pulmonary_embolism",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "The next day her SpO2 is 95% on 2 L/min, heart rate is 92/min and she is no longer breathless at rest. The heparin infusion continues. Which evaluation is correct?",
+   "options": [
+    "She can resume full activity without restriction",
+    "Her saturation of 95% on oxygen means she needs a higher flow",
+    "The embolism is responding, and anticoagulation continues with monitoring for bleeding",
+    "She has recovered and the heparin can stop"
+   ],
+   "explanation_correct": "Improved oxygenation and a settled heart rate show the treatment is working, and anticoagulation continues for the prescribed period with monitoring for bleeding. Stopping heparin early risks recurrence, 95% on 2 L/min is adequate, and full activity is resumed gradually.",
+   "explanations_wrong": {
+    "0": "Full activity resumes gradually; sudden strenuous activity is not advised in the first days.",
+    "1": "A saturation of 95% on 2 L/min is adequate and does not call for more oxygen.",
+    "3": "Stopping anticoagulation after one day of improvement allows the clot to extend or recur."
+   },
+   "key_point": "Responding embolism: continue anticoagulation, watch for bleeding.",
+   "case_id": "nclex-case-049",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0674"
+  }
+ ]
+}

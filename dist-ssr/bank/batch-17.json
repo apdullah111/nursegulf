@@ -1,0 +1,1381 @@
+{
+ "batch_id": "batch-17",
+ "generated_at": "2026-12-06T23:00:46+02:00",
+ "title": "NurseBank batch 17",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 5,
+   "health_promotion": 5,
+   "management_of_care": 8,
+   "pharm": 8,
+   "physiological_adaptation": 7,
+   "psychosocial": 4,
+   "risk_potential": 7,
+   "safety_infection_control": 6
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 50
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-008",
+   "title": "Hip fracture in an older adult awaiting surgery",
+   "case_stem": "An 84-year-old woman is admitted after falling at home. She has severe left hip pain and cannot weight bear. She lives alone and has mild memory problems. Surgery is planned for the next morning.",
+   "exhibits": [
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Left leg shortened and externally rotated | Severe pain on movement, 8 out of 10 | Skin intact | Mild cognitive impairment at baseline | Confused about the date | Takes no regular medicines"
+    },
+    {
+     "type": "vital_signs",
+     "title": "Vital signs",
+     "content": "Blood pressure 148/82 mmHg | Heart rate 92/min | Respiratory rate 20/min | Temperature 36.7 C | SpO2 95% on room air"
+    },
+    {
+     "type": "lab_results",
+     "title": "Laboratory results",
+     "content": "Haemoglobin 10.9 g/dL | Sodium 138 mEq/L | Potassium 4.0 mEq/L | Urea 44 mg/dL | Creatinine 1.1 g/dL | Glucose 118 mg/dL"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "Pethidine 75 mg intramuscular every four hours as needed | Skin traction to the left leg | Indwelling urinary catheter | Intravenous fluids at 75 mL/hour | Nil by mouth from midnight | Enoxaparin as prescribed"
+    }
+   ],
+   "situation": "hip_fracture_awaiting_surgery"
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hip_fracture",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "An 84-year-old woman is admitted after a fall. Findings: Age 84 years | Mild cognitive impairment at baseline | Severe pain 8 out of 10 | Indwelling urinary catheter inserted | Nil by mouth from midnight | Blood pressure 148/82 mmHg. Click to highlight the three findings that most increase her risk of postoperative delirium.",
+   "options": [
+    "Age 84 years",
+    "Mild cognitive impairment at baseline",
+    "Severe pain 8 out of 10",
+    "Indwelling urinary catheter inserted",
+    "Nil by mouth from midnight",
+    "Blood pressure 148/82 mmHg"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "explanation_correct": "Advanced age, existing cognitive impairment and uncontrolled pain are the strongest predictors of delirium in this patient. The catheter and fasting add risk but are modifiable and less powerful, and this blood pressure is not a delirium risk factor.",
+   "explanations_wrong": {
+    "3": "A catheter is a risk factor, but it is removable and less predictive than age, cognition and pain.",
+    "4": "Fasting overnight is a temporary factor and not one of the three strongest predictors here.",
+    "5": "A blood pressure of 148/82 mmHg is not a recognised driver of delirium in this presentation."
+   },
+   "key_point": "Delirium risk: age, cognitive impairment, pain.",
+   "case_id": "nclex-case-008",
+   "cj_step": "recognize cues",
+   "id": "nclex-0352"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hip_fracture",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Her left leg is shortened and externally rotated. What does this finding suggest?",
+   "options": [
+    "A dislocated knee",
+    "A simple muscle strain",
+    "A fractured ankle",
+    "A displaced fracture of the hip"
+   ],
+   "explanation_correct": "Shortening with external rotation is the classic deformity of a displaced hip fracture.",
+   "explanations_wrong": {
+    "0": "A knee dislocation produces knee deformity, not a shortened rotated leg.",
+    "1": "A simple muscle strain does not shorten and externally rotate the whole limb.",
+    "2": "A fractured ankle does not shorten and rotate the leg at the hip."
+   },
+   "key_point": "Shortened, externally rotated leg: hip fracture.",
+   "case_id": "nclex-case-008",
+   "cj_step": "analyze cues",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0353"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hip_fracture",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem is the highest priority for her tonight?",
+   "options": [
+    "Risk for impaired skin integrity",
+    "Severe acute pain limiting movement and breathing",
+    "Difficulty managing at home",
+    "Anxiety about the operation"
+   ],
+   "explanation_correct": "Uncontrolled pain restricts movement and deep breathing and raises the risk of delirium and chest complications.",
+   "explanations_wrong": {
+    "0": "Skin integrity matters but develops over days with immobility.",
+    "2": "Home circumstances are a discharge issue, not tonight's priority.",
+    "3": "Anxiety is addressed alongside her pain control, not before it."
+   },
+   "key_point": "Unrelieved pain drives complications in the older surgical patient.",
+   "case_id": "nclex-case-008",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0354"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "hip_fracture",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which prescribed order for this patient should the nurse question before surgery?",
+   "options": [
+    "Enoxaparin as prescribed",
+    "Pethidine 75 mg intramuscular every four hours",
+    "Intravenous fluids at 75 mL/hour",
+    "Skin traction to the left leg"
+   ],
+   "explanation_correct": "Pethidine is avoided in older adults because its metabolite accumulates and causes confusion and seizures, so the order is queried.",
+   "explanations_wrong": {
+    "0": "Enoxaparin is appropriate thromboprophylaxis for a fractured hip.",
+    "2": "Intravenous fluids at 75 mL/hour maintain hydration without overload and should not be questioned.",
+    "3": "Skin traction is used to reduce pain and muscle spasm before surgery."
+   },
+   "key_point": "Avoid pethidine in older adults.",
+   "case_id": "nclex-case-008",
+   "cj_step": "generate solutions",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0355"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "hip_fracture",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "She needs repositioning and is in severe pain. What should the nurse do first?",
+   "options": [
+    "Ask her to hold still and skip the repositioning",
+    "Move her quickly to get it over with",
+    "Give the prescribed analgesic and allow time for it to work before moving her",
+    "Withhold analgesia until after the operation"
+   ],
+   "explanation_correct": "Analgesia before movement allows repositioning to be done with less pain and better compliance.",
+   "explanations_wrong": {
+    "0": "Asking her to hold still and skip repositioning increases the pressure injury risk.",
+    "1": "Quick movement without analgesia increases pain and resistance.",
+    "3": "Withholding analgesia causes avoidable suffering and complications."
+   },
+   "key_point": "Premedicate before moving a patient in pain.",
+   "case_id": "nclex-case-008",
+   "cj_step": "take action",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0356"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "hip_fracture",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which finding the next morning best shows that her pain is being managed well?",
+   "options": [
+    "She rates her pain 3 out of 10 and can take deep breaths",
+    "She is asleep most of the morning",
+    "Her blood pressure is 132/78 mmHg",
+    "She has passed urine"
+   ],
+   "explanation_correct": "A manageable pain score with the ability to breathe deeply shows analgesia is working without oversedation.",
+   "explanations_wrong": {
+    "1": "Sleeping through the morning may indicate oversedation rather than comfort.",
+    "2": "A blood pressure of 132/78 does not show that her pain is controlled.",
+    "3": "Passing urine reflects her hydration rather than her analgesia."
+   },
+   "key_point": "Good pain control means comfort plus function.",
+   "case_id": "nclex-case-008",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0357"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "fat_embolism",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Twelve hours after a hip fracture an older patient becomes confused and breathless with a rash of small red spots over the chest. What should the nurse do first?",
+   "options": [
+    "Massage the affected leg",
+    "Give a prescribed sedative and reassess",
+    "Encourage the patient to walk",
+    "Apply oxygen and report immediately"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Confusion, breathlessness and a petechial rash after a long bone fracture suggest fat embolism syndrome, needing oxygen and urgent support.",
+   "explanations_wrong": {
+    "0": "Massaging the affected leg can dislodge further emboli and worsen the fat embolism.",
+    "1": "A sedative masks the deterioration in a patient showing signs of fat embolism.",
+    "2": "Encouraging ambulation is unsafe with a suspected fat embolism."
+   },
+   "key_point": "Long bone fracture plus rash and confusion: fat embolism.",
+   "id": "nclex-0358"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypercalcaemia",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with cancer has a calcium of 13.8 mg/dL and reports confusion, thirst and constipation. Which order should the nurse expect?",
+   "options": [
+    "Intravenous fluids with monitoring of urine output",
+    "Fluid restriction",
+    "A thiazide diuretic",
+    "A calcium supplement"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Hypercalcaemia is treated with volume replacement and monitoring, because dehydration worsens it.",
+   "explanations_wrong": {
+    "1": "Fluid restriction concentrates the calcium of 13.8 mg/dL further.",
+    "2": "A thiazide diuretic raises the calcium level and is avoided here.",
+    "3": "A calcium supplement would worsen the hypercalcaemia further."
+   },
+   "key_point": "High calcium: fluids first, no thiazides.",
+   "id": "nclex-0359"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "thyroid_storm",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with untreated hyperthyroidism has a temperature of 40.2 C, a heart rate of 148/min and agitation. What should the nurse do first?",
+   "options": [
+    "Report immediately and begin prescribed cooling measures",
+    "Apply warm blankets to prevent shivering",
+    "Encourage the patient to walk to reduce agitation",
+    "Give a prescribed sedative and reassess in an hour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fever with extreme tachycardia and agitation suggests thyroid storm, which is life threatening and needs urgent treatment with cooling.",
+   "explanations_wrong": {
+    "1": "Warm blankets worsen the hyperthermia in a thyroid storm, even though shivering should be avoided.",
+    "2": "Encouraging the patient to walk increases oxygen demand in a thyroid storm.",
+    "3": "A sedative alone does not treat the thyroid storm she is in."
+   },
+   "key_point": "Thyroid storm: cool, report, treat urgently.",
+   "id": "nclex-0360"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "acute_kidney_injury",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has had no urine output for six hours after surgery and a rising creatinine. What should the nurse do first?",
+   "options": [
+    "Give a prescribed diuretic without assessment",
+    "Check the catheter and assess for obstruction and report",
+    "Encourage large oral fluids at once",
+    "Reassure that this is normal after surgery"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Absent urine needs a check for a blocked catheter or other obstruction before any treatment decision.",
+   "explanations_wrong": {
+    "0": "A diuretic given without assessment can worsen the kidney injury.",
+    "2": "Large volumes of oral fluids are unsafe if the patient is obstructed.",
+    "3": "Six hours of anuria with a rising creatinine is not normal after surgery and needs urgent review."
+   },
+   "key_point": "No urine: check the catheter first.",
+   "id": "nclex-0361"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "allergy",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Ten minutes after the first dose of intravenous penicillin a patient develops widespread hives and itching. What should the nurse do first?",
+   "options": [
+    "Give the next dose as scheduled",
+    "Slow the infusion and observe",
+    "Document a mild reaction and continue",
+    "Stop the infusion and report the reaction"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A new rash during a first penicillin dose is a hypersensitivity reaction, so the drug stops and the team is informed.",
+   "explanations_wrong": {
+    "0": "Giving the next penicillin dose as scheduled risks a more severe reaction.",
+    "1": "Slowing the infusion and observing keeps delivering the allergen.",
+    "2": "Documenting a mild reaction and continuing the penicillin is unsafe during an allergic reaction."
+   },
+   "key_point": "New rash on penicillin: stop and report.",
+   "id": "nclex-0362"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antihypertensives",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is starting an alpha blocker for hypertension. Which instruction is most important?",
+   "options": [
+    "Take the first dose before driving",
+    "Take the first dose with a large meal",
+    "Take the first dose at bedtime and rise slowly",
+    "Double the first dose if the pressure is high"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Alpha blockers can cause marked first-dose hypotension, so the first dose is taken at bedtime with slow position changes.",
+   "explanations_wrong": {
+    "0": "Taking the first dose before driving risks syncope from the blood pressure drop.",
+    "1": "Taking the first dose with a meal does not prevent the first-dose drop.",
+    "3": "Doubling the first dose increases the risk of a first-dose collapse."
+   },
+   "key_point": "Alpha blocker: first dose at bedtime, rise slowly.",
+   "id": "nclex-0363"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "statins",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient taking a statin reports new widespread muscle pain and weakness. What should the nurse do?",
+   "options": [
+    "Tell the patient to exercise through the pain",
+    "Advise doubling the dose to lower cholesterol faster",
+    "Reassure that muscle pain is unrelated",
+    "Report the symptoms and expect a creatine kinase level"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Muscle pain with weakness on a statin may signal rhabdomyolysis and needs investigation.",
+   "explanations_wrong": {
+    "0": "Exercising through the muscle pain risks further muscle damage.",
+    "1": "Doubling the dose of the statin increases the risk of muscle injury rather than lowering cholesterol faster.",
+    "2": "Muscle pain and weakness with a statin is a known adverse effect, not something to reassure about."
+   },
+   "key_point": "Statin plus muscle pain: report, check CK.",
+   "id": "nclex-0364"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "tuberculosis",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient starting treatment for tuberculosis notices orange urine and tears. Which response is correct?",
+   "options": [
+    "Explain that rifampicin colours body fluids orange and this is expected",
+    "Report this as an allergic reaction",
+    "Stop the medicine because it is toxic",
+    "Increase the fluid intake to clear the colour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rifampicin harmlessly stains urine, tears and sweat orange, and the patient should be told in advance.",
+   "explanations_wrong": {
+    "1": "The orange colour is a harmless drug effect, not an allergic reaction.",
+    "2": "Stopping the tuberculosis treatment because of the orange colour risks resistance and relapse.",
+    "3": "Extra fluids do not change the orange colour, which comes from rifampicin itself."
+   },
+   "key_point": "Rifampicin: orange fluids are expected.",
+   "id": "nclex-0365"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "poisoning",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient arrives four hours after taking a large paracetamol overdose. Which treatment should the nurse expect?",
+   "options": [
+    "A diuretic to increase excretion",
+    "Intravenous acetylcysteine",
+    "Naloxone",
+    "Oral activated charcoal only"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Acetylcysteine replenishes glutathione and protects the liver after paracetamol overdose.",
+   "explanations_wrong": {
+    "0": "A diuretic does not prevent the liver injury from a paracetamol overdose.",
+    "2": "Naloxone reverses opioids and does not treat paracetamol overdose.",
+    "3": "Charcoal is most useful early and does not replace the antidote."
+   },
+   "key_point": "Paracetamol overdose: acetylcysteine.",
+   "id": "nclex-0366"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "laxatives",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed a bulk-forming laxative. Which instruction is essential?",
+   "options": [
+    "Take it with a hot drink",
+    "Take it with a full glass of water",
+    "Take it without fluids to increase the effect",
+    "Take it on an empty stomach at bedtime"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Bulk-forming agents need water to swell safely, otherwise they can obstruct the bowel.",
+   "explanations_wrong": {
+    "0": "A hot drink does not replace the water needed with a bulk-forming laxative.",
+    "2": "Taking a bulk-forming laxative without fluids risks obstruction of the bowel.",
+    "3": "Timing is less important than taking the bulk-forming laxative with enough fluid."
+   },
+   "key_point": "Bulk laxative: always with plenty of water.",
+   "id": "nclex-0367"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "injections",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action is correct when giving a subcutaneous heparin injection?",
+   "options": [
+    "Massage the site to spread the drug",
+    "Inject into the fatty tissue and do not massage the site",
+    "Use the same site each time",
+    "Aspirate before injecting"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Heparin is given into subcutaneous fat without massage or aspiration to reduce bruising and haematoma.",
+   "explanations_wrong": {
+    "0": "Massaging the site increases bruising and haematoma formation.",
+    "2": "Using the same site each time causes lipohypertrophy and poor absorption.",
+    "3": "Aspiration is not recommended before a subcutaneous heparin injection."
+   },
+   "key_point": "Subcutaneous heparin: no massage, rotate sites.",
+   "id": "nclex-0368"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antihistamines",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient is taking a sedating antihistamine. Which advice is most important?",
+   "options": [
+    "Stop it abruptly if you feel drowsy",
+    "Take two tablets if one does not work",
+    "Take it with alcohol to help sleep",
+    "Avoid driving or operating machinery until you know how it affects you"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Sedating antihistamines impair alertness, so driving and machinery are avoided until the effect is known.",
+   "explanations_wrong": {
+    "0": "Stopping abruptly is not necessary; the advice is about safety.",
+    "1": "Taking two tablets if one does not work increases the sedation and the risk.",
+    "2": "Alcohol adds to the sedation of an antihistamine and increases the risk of falls."
+   },
+   "key_point": "Sedating antihistamine: no driving until you know.",
+   "id": "nclex-0369"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nursing assistant reports that a patient's blood pressure has fallen from 130/80 to 88/50 mmHg. What should the nurse do?",
+   "options": [
+    "Record the value and continue the round",
+    "Ask the assistant to recheck in an hour",
+    "Assess the patient personally and escalate as needed",
+    "Tell the assistant to give the patient a drink"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "An abnormal observation reported by an assistant requires the nurse's own assessment and timely escalation.",
+   "explanations_wrong": {
+    "0": "Recording the value and continuing ignores a red flag observation.",
+    "1": "Asking the assistant to recheck in an hour allows the patient to deteriorate further.",
+    "3": "Fluids by mouth do not address a blood pressure that is falling."
+   },
+   "key_point": "Abnormal findings: the nurse assesses, the assistant reports.",
+   "id": "nclex-0370"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "time_management",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse has medicines due, a new admission arriving and a patient requesting pain relief. What should the nurse do first?",
+   "options": [
+    "Complete the admission first because it is longest",
+    "Assess the patient in pain, then prioritise the medicines and admission",
+    "Give all medicines before anything else",
+    "Ask the assistant to start the admission assessment"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Pain is assessed first because it may signal a change, and the rest is then sequenced by urgency.",
+   "explanations_wrong": {
+    "0": "The admission can wait a few minutes for the pain assessment.",
+    "2": "The medicines due can follow the assessment of the patient in pain.",
+    "3": "The admission assessment cannot be delegated to the assistant."
+   },
+   "key_point": "Assess pain first, then sequence the rest.",
+   "id": "nclex-0371"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "ethics",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient tells the nurse a secret that suggests another person is at risk of harm. What should the nurse do?",
+   "options": [
+    "Tell other patients to warn them",
+    "Ignore the disclosure because it was in confidence",
+    "Explain the limits of confidentiality and report through the proper channel",
+    "Promise absolute secrecy and say nothing"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Confidentiality has limits where safety is at risk, and the nurse explains this and reports appropriately.",
+   "explanations_wrong": {
+    "0": "Telling other patients to warn them breaches confidentiality further.",
+    "1": "Ignoring the disclosure because it was a secret is not acceptable.",
+    "3": "Promising absolute secrecy may prevent the protection the patient needs."
+   },
+   "key_point": "Confidentiality yields when someone is at risk.",
+   "id": "nclex-0372"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "interpreters",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient who speaks little English needs to consent to a procedure. What should the nurse arrange?",
+   "options": [
+    "A family friend to sign on the patient's behalf",
+    "Written information in English only",
+    "The patient's young child to translate",
+    "A trained interpreter for the consent discussion"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A trained interpreter ensures the patient understands and consents voluntarily.",
+   "explanations_wrong": {
+    "0": "A family friend cannot sign consent on behalf of a competent adult.",
+    "1": "Information only in English does not establish understanding.",
+    "2": "The patient's young child should not translate clinical information."
+   },
+   "key_point": "Consent needs a trained interpreter.",
+   "id": "nclex-0373"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "supervision",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A new graduate is assigned a complex patient with multiple infusions. What should the charge nurse do?",
+   "options": [
+    "Assign the patient to the assistant instead",
+    "Move the patient to another unit",
+    "Give the assignment without support to build confidence",
+    "Pair the new graduate with an experienced nurse for support"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Support from an experienced nurse keeps the patient safe while the new graduate develops.",
+   "explanations_wrong": {
+    "0": "Assigning a complex patient with multiple infusions to the assistant is unsafe.",
+    "1": "Moving the patient to another unit does not address the staffing gap.",
+    "2": "Giving a complex assignment without support risks error in a new graduate."
+   },
+   "key_point": "Complex patients: new staff with experienced support.",
+   "id": "nclex-0374"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse remembers an omitted observation two hours late. What should be done?",
+   "options": [
+    "Leave the observation out entirely",
+    "Record it as a late entry with the actual time it was taken",
+    "Ask a colleague to write it in their name",
+    "Record it as though it was taken on time"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A late entry with the true time is honest and keeps the record accurate.",
+   "explanations_wrong": {
+    "0": "Leaving the observation out entirely creates a gap in the record.",
+    "2": "Asking a colleague to write the entry under another name is fraudulent.",
+    "3": "Writing a late observation as if it were on time is falsification."
+   },
+   "key_point": "Late entries: honest time, never backdate.",
+   "id": "nclex-0375"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "patient_education",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which method best confirms a patient understands new teaching?",
+   "options": [
+    "Give a leaflet and record that it was given",
+    "Ask the patient to explain or demonstrate it back",
+    "Ask the family to confirm understanding",
+    "Ask whether they have any questions"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Teach-back shows whether the patient can use the information, which is the real test of understanding.",
+   "explanations_wrong": {
+    "0": "Giving a leaflet and recording it does not prove that the patient understood the teaching.",
+    "2": "The family's understanding is not the same as the patient's understanding.",
+    "3": "Asking whether they have any questions rarely reveals what the patient has misunderstood."
+   },
+   "key_point": "Teach-back is the test of understanding.",
+   "id": "nclex-0376"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "multidisciplinary",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older patient takes eleven medicines and has had two falls. Which referral is most useful?",
+   "options": [
+    "Physiotherapy for a walking frame",
+    "A pharmacist-led medication review",
+    "A dietitian for a food diary",
+    "Occupational therapy for kitchen equipment"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A medication review addresses sedatives and interactions that contribute to falls.",
+   "explanations_wrong": {
+    "0": "Physiotherapy for a walking aid does not address the medication-related fall risk.",
+    "2": "A dietitian and food diary do not address the falls and the multiple medicines.",
+    "3": "Occupational therapy for kitchen equipment does not reduce the fall risk from medicines."
+   },
+   "key_point": "Falls plus polypharmacy: medication review.",
+   "id": "nclex-0377"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "catheter",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action reduces the number of catheter-associated urinary tract infections on a ward?",
+   "options": [
+    "Keep the catheter in until discharge for convenience",
+    "Change the catheter every day",
+    "Irrigate the catheter each shift",
+    "Review daily whether the catheter is still needed and remove it promptly"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Daily review with prompt removal reduces the days a patient is exposed to risk.",
+   "explanations_wrong": {
+    "0": "Keeping the catheter in until discharge prolongs the exposure to infection.",
+    "1": "Changing the catheter every day increases trauma and infection.",
+    "2": "Irrigating the catheter each shift introduces organisms into the bladder."
+   },
+   "key_point": "Catheter: review daily, remove early.",
+   "id": "nclex-0378"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_safety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two medicines have similar names and packaging. Which action reduces the risk of error?",
+   "options": [
+    "Store them next to each other for convenience",
+    "Give them at the same time to save a trip",
+    "Read the label and check the order independently before giving either",
+    "Rely on the colour of the packaging"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Independent checks of the label against the order catch look-alike errors.",
+   "explanations_wrong": {
+    "0": "Storing the look-alike medicines next to each other invites selection errors.",
+    "1": "Giving them at the same time increases the chance of a mix-up.",
+    "3": "Relying on the colour of the packaging is not a reliable way to tell two similar medicines apart."
+   },
+   "key_point": "Look-alike names: independent double check.",
+   "id": "nclex-0379"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "environment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse finds a wet floor in the corridor. What should the nurse do first?",
+   "options": [
+    "Stand by the area and arrange for it to be cleaned and signed",
+    "Put a chair over it and leave",
+    "Wait for housekeeping to find it",
+    "Step over it and continue"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Guarding the area until it is cleaned prevents a fall in the meantime.",
+   "explanations_wrong": {
+    "1": "A chair over the spill is not a safe barrier and can itself be tripped over.",
+    "2": "Waiting for housekeeping leaves patients exposed to the slip hazard.",
+    "3": "Stepping over a wet floor leaves a hazard that could cause a fall."
+   },
+   "key_point": "Spill: guard it, get it cleaned, sign it.",
+   "id": "nclex-0380"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "implants",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a pacemaker is scheduled for a magnetic resonance scan. What should the nurse do first?",
+   "options": [
+    "Remove the pacemaker before the scan",
+    "Ask the patient to hold their breath during the scan",
+    "Send the patient for the scan as booked",
+    "Confirm the device is compatible with the scanner"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Only magnetic resonance conditional devices can be scanned safely, so compatibility is confirmed first.",
+   "explanations_wrong": {
+    "0": "A nurse cannot remove a pacemaker; that needs cardiology review before the scan.",
+    "1": "Asking the patient to hold their breath does not address device safety.",
+    "2": "Sending the patient for the scan with the pacemaker in place risks device damage."
+   },
+   "key_point": "Pacemaker and MRI: check compatibility first.",
+   "id": "nclex-0381"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "transfusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which fluid should be used to keep the line patent during a blood transfusion?",
+   "options": [
+    "0.9% sodium chloride",
+    "Ringer's lactate",
+    "Sterile water",
+    "5% dextrose"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Only 0.9% sodium chloride is compatible with blood components.",
+   "explanations_wrong": {
+    "1": "Ringer's lactate contains calcium and can clot the blood in the line.",
+    "2": "Sterile water causes haemolysis of the transfused red cells.",
+    "3": "Dextrose causes red cell clumping in the line and must not be used with blood."
+   },
+   "key_point": "Transfusion line: normal saline only.",
+   "id": "nclex-0382"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "falls",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which finding on admission most increases a patient's fall risk?",
+   "options": [
+    "Wearing glasses for reading",
+    "A raised body mass index",
+    "A preference for a firm mattress",
+    "A history of falls in the last year with a sedative on the medicine list"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Previous falls plus a sedative combine history and a modifiable medicine risk.",
+   "explanations_wrong": {
+    "0": "Wearing glasses for reading is not a fall risk; it usually reduces one.",
+    "1": "A raised body mass index is not a direct risk factor for falls.",
+    "2": "A preference for a firm mattress does not raise the fall risk."
+   },
+   "key_point": "Falls before predict falls again: check the medicines.",
+   "id": "nclex-0383"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "enteral_feeding",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Before starting a nasogastric feed, what should the nurse confirm first?",
+   "options": [
+    "That the patient is hungry",
+    "That the patient can swallow",
+    "That the tube tip is in the stomach",
+    "That the feed is at room temperature"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Placement is confirmed before every feed to prevent pulmonary aspiration.",
+   "explanations_wrong": {
+    "0": "Hunger does not confirm the position of a nasogastric tube before a feed.",
+    "1": "Swallowing ability does not confirm the position of the nasogastric tube.",
+    "3": "The temperature of the feed matters for comfort, not for safety."
+   },
+   "key_point": "Confirm tube placement before every feed.",
+   "id": "nclex-0384"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "liver_biopsy",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient has just had a liver biopsy. Which action is correct?",
+   "options": [
+    "Position on the right side and report pain or falling blood pressure",
+    "Encourage immediate ambulation",
+    "Give aspirin for discomfort",
+    "Position on the left side and give a laxative"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Right-side positioning applies pressure to the biopsy site, and pain or hypotension may signal bleeding.",
+   "explanations_wrong": {
+    "1": "Immediate ambulation after a liver biopsy increases the bleeding risk.",
+    "2": "Aspirin increases the risk of bleeding from the biopsy site.",
+    "3": "Positioning on the left side does not compress the biopsy site."
+   },
+   "key_point": "After liver biopsy: right side, watch for bleeding.",
+   "id": "nclex-0385"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "vomiting",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is vomiting while lying flat after surgery. What should the nurse do first?",
+   "options": [
+    "Lay the patient further back",
+    "Give a large drink of water",
+    "Turn the patient to the side and suction if needed",
+    "Leave the patient to rest"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Turning to the side protects the airway from aspiration during vomiting.",
+   "explanations_wrong": {
+    "0": "Laying the patient further back worsens the aspiration risk while vomiting.",
+    "1": "A large drink of water during vomiting increases the aspiration risk.",
+    "3": "Leaving the patient alone to rest while she is vomiting is unsafe."
+   },
+   "key_point": "Vomiting: turn to the side, protect the airway.",
+   "id": "nclex-0386"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "stoma",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a new ileostomy has 1,800 mL of output in 24 hours and feels dizzy. What should the nurse do?",
+   "options": [
+    "Reassure that this output is normal",
+    "Report the high output and monitor for dehydration",
+    "Give a prescribed laxative",
+    "Restrict oral fluids"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "High ileostomy output causes fluid and electrolyte loss, so it is reported and hydration monitored.",
+   "explanations_wrong": {
+    "0": "1,800 mL of ileostomy output is above the expected range, so reassurance is wrong.",
+    "2": "A laxative increases the stoma output further and deepens the fluid loss.",
+    "3": "Restricting oral fluids worsens the dehydration that the high ileostomy output is causing."
+   },
+   "key_point": "High ileostomy output: dehydration risk, report.",
+   "id": "nclex-0387"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "skin_assessment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What should the nurse do on admission for a patient at risk of pressure injury?",
+   "options": [
+    "Wait until a red area appears",
+    "Inspect the skin fully and record the risk score",
+    "Ask the family to check the skin",
+    "Record the risk score only at discharge"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A full skin inspection with a documented risk score on admission identifies risk early.",
+   "explanations_wrong": {
+    "0": "Waiting until a red area appears allows pressure damage to develop before any prevention starts.",
+    "2": "Family checks do not replace the nursing assessment of pressure injury risk.",
+    "3": "Recording the risk score only at discharge is too late to prevent injury."
+   },
+   "key_point": "Admission: inspect skin, score the risk.",
+   "id": "nclex-0388"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "foot_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which foot care advice suits a patient with peripheral arterial disease?",
+   "options": [
+    "Wash and dry the feet daily and have nails cut by a podiatrist",
+    "Walk barefoot indoors to toughen the skin",
+    "Soak the feet in hot water each night",
+    "Cut nails in a curve to follow the toe"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Daily inspection and podiatry care prevent injury in poorly perfused feet.",
+   "explanations_wrong": {
+    "1": "Walking barefoot indoors risks injury to a foot with reduced sensation and perfusion.",
+    "2": "Soaking the feet in hot water can burn ischaemic skin that has lost sensation.",
+    "3": "Cutting the nails in a curve can cause ingrown nails in a foot with poor circulation."
+   },
+   "key_point": "Poor circulation: inspect daily, podiatry for nails.",
+   "id": "nclex-0389"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "dignity",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which action protects a patient's dignity during a bed bath?",
+   "options": [
+    "Leave the door open for observation",
+    "Wash the whole body before covering any part",
+    "Close the door and curtains and expose only the area being washed",
+    "Ask other patients to leave the bay"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Closing the door and curtains and exposing only the area being washed maintains the patient's privacy, dignity and warmth during a bed bath.",
+   "explanations_wrong": {
+    "0": "Leaving the door open exposes the patient unnecessarily during personal care.",
+    "1": "Washing the whole body before covering causes embarrassment and heat loss.",
+    "3": "Moving other patients does not address the patient's privacy."
+   },
+   "key_point": "Bed bath: privacy, cover, expose only what you wash.",
+   "id": "nclex-0390"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "positioning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which position best helps a patient who is breathless with pulmonary oedema?",
+   "options": [
+    "Flat supine with legs raised",
+    "Prone with the head turned",
+    "High Fowler's with the legs dependent",
+    "Trendelenburg"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Sitting upright with the legs down reduces venous return and improves ventilation.",
+   "explanations_wrong": {
+    "0": "Lying flat with legs raised worsens the pulmonary congestion.",
+    "1": "Prone positioning with the head turned is not used for this presentation.",
+    "3": "Head-down positioning increases venous return and breathlessness."
+   },
+   "key_point": "Pulmonary oedema: sit them up, legs down.",
+   "id": "nclex-0391"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "mealtime_assistance",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with poor vision needs help at mealtimes. Which action is best?",
+   "options": [
+    "Describe the layout of the tray using clock positions and open packets",
+    "Leave the tray and check back later",
+    "Place all items in one bowl",
+    "Feed the patient to save time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Describing positions with opened packets supports independence and safe eating.",
+   "explanations_wrong": {
+    "1": "Leaving the tray and checking back later risks her not eating the meal.",
+    "2": "Placing all items in one bowl mixes the foods and reduces her intake.",
+    "3": "Feeding the patient removes independence that she does not need to lose."
+   },
+   "key_point": "Poor vision: describe the tray, open packets, encourage independence.",
+   "id": "nclex-0392"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "exercise",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which exercise recommendation applies to a healthy adult?",
+   "options": [
+    "Only weight training counts as activity",
+    "About 150 minutes of moderate activity a week",
+    "No activity is needed under 30 years",
+    "One hour of intense exercise a month"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Around 150 minutes of moderate activity weekly is the standard adult recommendation.",
+   "explanations_wrong": {
+    "0": "Both aerobic and strengthening activity count towards the recommendation.",
+    "2": "Activity is recommended at every adult age, including under 65.",
+    "3": "One hour of intense exercise a month does not meet the recommendation."
+   },
+   "key_point": "Adults: 150 minutes of moderate activity a week.",
+   "id": "nclex-0393"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "dental",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice best protects adult dental health?",
+   "options": [
+    "Brush twice daily with fluoride toothpaste and limit sugary drinks",
+    "Rinse with sugary drinks after meals",
+    "Avoid dental check-ups unless in pain",
+    "Brush once a week with a hard brush"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Twice-daily fluoride brushing with reduced sugar intake prevents caries and gum disease.",
+   "explanations_wrong": {
+    "1": "Rinsing with sugary drinks feeds the bacteria that cause decay.",
+    "2": "Avoiding dental check-ups until pain begins lets problems progress.",
+    "3": "Brushing once a week with a hard brush damages enamel and gums."
+   },
+   "key_point": "Teeth: fluoride twice a day, less sugar.",
+   "id": "nclex-0394"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "alcohol",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient asks about safe alcohol limits. Which advice is best?",
+   "options": [
+    "Stay within the national low-risk limits and have alcohol-free days",
+    "Drink only spirits to reduce the volume",
+    "Binge drinking at weekends is safe if weekdays are dry",
+    "Any amount is safe as long as you do not drive"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Low-risk limits with alcohol-free days reduce harm, and no drinking pattern removes risk entirely.",
+   "explanations_wrong": {
+    "1": "Spirits carry the same alcohol per unit as beer and wine do.",
+    "2": "Binge drinking at weekends carries acute risks despite abstinence in between.",
+    "3": "Driving is not the only harm; no amount of alcohol can be called entirely safe."
+   },
+   "key_point": "Alcohol: stay within low-risk limits, keep dry days.",
+   "id": "nclex-0395"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "blood_pressure",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice is correct for an adult with a normal blood pressure?",
+   "options": [
+    "Check it only when feeling unwell",
+    "Check it once in a lifetime",
+    "Have it checked at least every few years and more often with risk factors",
+    "Stop checking once it has been normal once"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Regular checks detect rising pressure before symptoms appear, and risk factors shorten the interval.",
+   "explanations_wrong": {
+    "0": "Checking the blood pressure only when feeling unwell misses hypertension, which is silent.",
+    "1": "Checking the blood pressure once in a lifetime misses any later change.",
+    "3": "One normal reading does not predict the blood pressure in the future."
+   },
+   "key_point": "Blood pressure: check regularly, more often with risk factors.",
+   "id": "nclex-0396"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "immunisation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which vaccine is recommended annually for healthcare workers?",
+   "options": [
+    "Yellow fever",
+    "Typhoid",
+    "Rabies",
+    "Influenza"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Annual influenza vaccination protects staff and reduces transmission to patients.",
+   "explanations_wrong": {
+    "0": "Yellow fever vaccine is for travel to endemic areas, not for health workers annually.",
+    "1": "Typhoid vaccine is for travel or outbreak settings, not annual health worker use.",
+    "2": "Rabies vaccine is given after exposure or for specific risk groups, not annually."
+   },
+   "key_point": "Healthcare workers: annual influenza vaccine.",
+   "id": "nclex-0397"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is having a panic attack with rapid breathing and trembling. What should the nurse do first?",
+   "options": [
+    "Stay calm, speak briefly and guide slow breathing",
+    "Give a detailed explanation of panic disorder",
+    "Restrain the patient",
+    "Leave the patient alone to calm down"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A calm presence with brief guidance and slow breathing reduces hyperventilation during panic.",
+   "explanations_wrong": {
+    "1": "A detailed explanation is hard to absorb during a panic attack.",
+    "2": "Restraining a patient during a panic attack increases fear and the risk of injury.",
+    "3": "Leaving a panicking patient alone can increase fear and hyperventilation."
+   },
+   "key_point": "Panic: calm presence, short sentences, slow breathing.",
+   "id": "nclex-0398"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "depression",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with depression seems withdrawn. Which action is most important?",
+   "options": [
+    "Wait for the patient to raise it",
+    "Tell the family to watch the patient",
+    "Avoid the topic so as not to suggest it",
+    "Ask directly whether they have thoughts of harming themselves"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Direct questions about suicidal thoughts do not plant the idea and are needed to assess risk.",
+   "explanations_wrong": {
+    "0": "Many patients will not raise suicidal thoughts themselves, so waiting misses them.",
+    "1": "Telling the family to watch him does not replace a nursing assessment.",
+    "2": "Avoiding the topic so as not to upset him leaves the suicide risk unidentified."
+   },
+   "key_point": "Ask directly about suicidal thoughts.",
+   "id": "nclex-0399"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "ptsd",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with post-traumatic stress disorder becomes agitated when staff discuss the trauma. What should the nurse do?",
+   "options": [
+    "Leave the room and return later without explanation",
+    "Continue so the patient processes the event",
+    "Stop the discussion and help the patient feel safe and grounded",
+    "Restrain the patient to prevent injury"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Grounding and safety reduce distress, and trauma work belongs with trained therapists when the patient is ready.",
+   "explanations_wrong": {
+    "0": "Leaving the room and returning later without explanation increases his fear.",
+    "1": "Continuing the discussion so the patient processes the event can retraumatise them.",
+    "3": "Restraining the patient to prevent agitation is not the response to distress."
+   },
+   "key_point": "PTSD: stop, ground, make safe.",
+   "id": "nclex-0400"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "ocd",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with obsessive-compulsive disorder washes their hands until the skin is raw. What should the nurse do?",
+   "options": [
+    "Allow unlimited washing to reduce anxiety",
+    "Punish the behaviour by removing soap",
+    "Set gentle limits with a planned schedule of hygiene and skin care",
+    "Ignore the behaviour completely"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A planned schedule with skin care limits harm while respecting the disorder.",
+   "explanations_wrong": {
+    "0": "Allowing unlimited washing to reduce anxiety causes further skin damage and reinforces the compulsion.",
+    "1": "Punishing the behaviour by restricting visitors increases distress and damages trust.",
+    "3": "Ignoring the behaviour completely leaves the skin injury untreated."
+   },
+   "key_point": "OCD: gentle limits, planned schedule, skin care.",
+   "id": "nclex-0401"
+  }
+ ]
+}

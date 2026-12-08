@@ -1,0 +1,1437 @@
+{
+ "batch_id": "batch-05",
+ "generated_at": "2026-12-06T22:20:09+02:00",
+ "title": "NurseBank batch 05",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 4,
+   "health_promotion": 4,
+   "management_of_care": 9,
+   "pharm": 8,
+   "physiological_adaptation": 7,
+   "psychosocial": 5,
+   "risk_potential": 6,
+   "safety_infection_control": 7
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 50
+ },
+ "cases": [
+  {
+   "case_id": "nclex-case-002",
+   "title": "Diabetic ketoacidosis",
+   "case_stem": "A 24-year-old man with type 1 diabetes is brought in after two days of vomiting and abdominal pain. He is drowsy, has dry mucous membranes and deep rapid respirations. He has not taken insulin since he became unwell.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Vital signs",
+     "content": "Temperature 37.2 C | Heart rate 118/min | Respiratory rate 30/min, deep | Blood pressure 98/60 mmHg | SpO2 97% on room air | Weight 70 kg"
+    },
+    {
+     "type": "lab_results",
+     "title": "Laboratory results",
+     "content": "Glucose 512 mg/dL | pH 7.12 | Bicarbonate 8 mEq/L | Potassium 5.2 mEq/L | Sodium 132 mEq/L | Anion gap 28 | Urine ketones large | Creatinine 1.3 mg/dL"
+    },
+    {
+     "type": "provider_orders",
+     "title": "Orders",
+     "content": "0.9% sodium chloride 1,000 mL IV bolus | Insulin infusion 0.1 units/kg/hour | Potassium 20 mEq/L added to the first bolus | Capillary glucose every hour | Electrolytes every two hours | Strict intake and output"
+    }
+   ],
+   "situation": "diabetic_ketoacidosis"
+  }
+ ],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "diabetic_ketoacidosis",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A 24-year-old man with type 1 diabetes has vomiting, drowsiness and deep rapid breathing. Results: Glucose 512 mg/dL | pH 7.12 | Bicarbonate 8 mEq/L | Large urine ketones | Potassium 5.2 mEq/L | Respiratory rate 30/min. Click to highlight the three findings that confirm ketoacidosis.",
+   "options": [
+    "pH 7.12",
+    "Bicarbonate 8 mEq/L",
+    "Large urine ketones",
+    "Glucose 512 mg/dL",
+    "Potassium 5.2 mEq/L",
+    "Respiratory rate 30/min"
+   ],
+   "explanation_correct": "Ketoacidosis is confirmed by a metabolic acidosis with a low bicarbonate and significant ketones. Hyperglycaemia alone occurs in other states, and the potassium and respiratory rate are consequences rather than the diagnostic triad.",
+   "explanations_wrong": {
+    "3": "Hyperglycaemia is expected in ketoacidosis but also occurs in hyperosmolar states without significant ketosis.",
+    "4": "A potassium of 5.2 mEq/L is common at presentation because insulin deficiency drives potassium out of cells, and it does not confirm the diagnosis.",
+    "5": "Deep rapid breathing is a compensatory response to the acidosis, not one of the defining findings."
+   },
+   "key_point": "Ketoacidosis: acidosis, low bicarbonate, ketones.",
+   "case_id": "nclex-case-002",
+   "cj_step": "recognize cues",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-0051"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "diabetic_ketoacidosis",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 24-year-old man in ketoacidosis has a pH of 7.12, bicarbonate of 8 mEq/L and a respiratory rate of 30/min with deep breaths. What explains his breathing pattern?",
+   "options": [
+    "Anxiety related to the admission",
+    "Compensation for a metabolic alkalosis",
+    "Respiratory compensation for metabolic acidosis",
+    "A primary respiratory alkalosis"
+   ],
+   "explanation_correct": "Kussmaul breathing blows off carbon dioxide to raise the pH when bicarbonate is low, so the pattern is the body compensating for a metabolic acidosis.",
+   "explanations_wrong": {
+    "0": "Anxiety can increase the rate but does not produce this deep, regular pattern with severe acidosis.",
+    "1": "Metabolic alkalosis would show a high bicarbonate, not 8 mEq/L.",
+    "3": "A primary respiratory alkalosis would raise the pH above normal."
+   },
+   "key_point": "Deep rapid breathing in DKA is compensation for acidosis.",
+   "case_id": "nclex-case-002",
+   "cj_step": "analyze cues",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0052"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "diabetic_ketoacidosis",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 24-year-old man in ketoacidosis has a blood pressure of 98/60 mmHg, heart rate 118/min, dry mucous membranes and glucose 512 mg/dL. Which problem should the nurse address first?",
+   "options": [
+    "Deficient fluid volume",
+    "Risk for injury from falls",
+    "Risk for infection",
+    "Imbalanced nutrition"
+   ],
+   "explanation_correct": "He is hypovolaemic from osmotic diuresis and vomiting, and perfusion must be restored before insulin can act safely and effectively.",
+   "explanations_wrong": {
+    "1": "Fall risk matters but follows circulatory stabilisation in a patient with a pressure of 98/60 mmHg.",
+    "2": "Infection is a possible trigger but is not the immediate threat shown by these signs.",
+    "3": "Imbalanced nutrition is addressed after the acute metabolic crisis of ketoacidosis has been treated."
+   },
+   "key_point": "DKA with hypotension: volume first.",
+   "case_id": "nclex-case-002",
+   "cj_step": "prioritize hypotheses",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0053"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diabetic_ketoacidosis",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "A 24-year-old man in ketoacidosis has a potassium of 5.2 mEq/L, a creatinine of 1.3 mg/dL and has passed no urine since arrival. Which prescribed order should the nurse question?",
+   "options": [
+    "Capillary glucose every hour",
+    "0.9% sodium chloride 1,000 mL bolus",
+    "Insulin infusion at 0.1 units/kg/hour",
+    "Potassium 20 mEq/L added to the first fluid bolus"
+   ],
+   "explanation_correct": "Potassium is not added while the level is above about 5.0 to 5.5 mEq/L or before urine output is established, because of the risk of hyperkalaemia and dysrhythmia. The order is clarified first.",
+   "explanations_wrong": {
+    "0": "Hourly glucose monitoring is required during an insulin infusion.",
+    "1": "A saline bolus is the correct first step in hypovolaemic DKA.",
+    "2": "A weight-based insulin infusion at 0.1 units/kg/hour is standard therapy, so it is not the order to question."
+   },
+   "key_point": "No potassium in DKA until the level falls and urine output is adequate.",
+   "case_id": "nclex-case-002",
+   "cj_step": "generate solutions",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0054"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diabetic_ketoacidosis",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "A 24-year-old man in ketoacidosis has a blood pressure of 98/60 mmHg and a glucose of 512 mg/dL. Which prescribed intervention should the nurse carry out first?",
+   "options": [
+    "Subcutaneous long-acting insulin",
+    "Insulin infusion at 0.1 units/kg/hour",
+    "Potassium 20 mEq/L in the intravenous fluid",
+    "0.9% sodium chloride 1,000 mL intravenous bolus"
+   ],
+   "explanation_correct": "Volume resuscitation comes before insulin in hypovolaemic ketoacidosis, because insulin moves glucose and water into cells and can deepen the hypotension if the circulation is not restored first.",
+   "explanations_wrong": {
+    "0": "Long-acting insulin is part of the transition out of the infusion, not the first step.",
+    "1": "Insulin is started after the initial fluid resuscitation, so it is not the first action at a pressure of 98/60 mmHg.",
+    "2": "Potassium is given only when the level and urine output allow it."
+   },
+   "key_point": "DKA: fluids before insulin.",
+   "case_id": "nclex-case-002",
+   "cj_step": "take action",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0055"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "diabetic_ketoacidosis",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Twelve hours into treatment for ketoacidosis, which finding best shows the treatment is working?",
+   "options": [
+    "Continued deep respirations at 28/min",
+    "A potassium that has fallen from 5.2 to 3.1 mEq/L",
+    "A glucose that has fallen from 512 to 300 mg/dL",
+    "A rising bicarbonate with a closing anion gap"
+   ],
+   "explanation_correct": "Resolution of ketoacidosis is shown by correcting the acidosis and clearing the ketones, reflected in a rising bicarbonate and a closing anion gap.",
+   "explanations_wrong": {
+    "0": "Persisting deep respirations suggests the acidosis is still present.",
+    "1": "A potassium of 3.1 mEq/L is a complication of treatment, not a sign of success.",
+    "2": "A falling glucose can occur before the ketones and acidosis resolve."
+   },
+   "key_point": "Watch bicarbonate and anion gap, not glucose alone.",
+   "case_id": "nclex-case-002",
+   "cj_step": "evaluate outcomes",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0056"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "stroke",
+   "difficulty": "hard",
+   "item_type": "bowtie",
+   "stem": "A 68-year-old man arrives 60 minutes after the sudden onset of right-sided weakness and slurred speech. Blood pressure is 178/96 mmHg, glucose 132 mg/dL, and he is awake and protecting his airway. Complete the grid: select the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
+   "options": [
+    "Activate the stroke pathway and send him for urgent brain imaging",
+    "Establish the exact time he was last known well",
+    "Neurological status and NIH stroke scale",
+    "Blood pressure",
+    "Haemorrhagic transformation",
+    "Cerebral oedema",
+    "Give aspirin 325 mg by mouth now",
+    "Lower the blood pressure to 120/80 mmHg within the hour",
+    "Anticipate hypoglycaemia as the main risk"
+   ],
+   "explanation_correct": "Rapid imaging decides whether reperfusion is possible, and the time last known well determines eligibility. Neurological status and blood pressure guide treatment, and bleeding into the infarct and cerebral oedema are the complications to watch for.",
+   "explanations_wrong": {
+    "6": "Aspirin is withheld until haemorrhage has been excluded by imaging.",
+    "7": "Lowering the pressure aggressively before imaging can worsen perfusion to the ischaemic brain.",
+    "8": "Hypoglycaemia is not the expected complication here; his glucose is normal."
+   },
+   "key_point": "Acute stroke: image fast, document last known well, watch neuro status and BP.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "id": "nclex-0057",
+   "interaction": {
+    "kind": "bowtie",
+    "buckets": [
+     "actions_to_take",
+     "parameters_to_monitor",
+     "potential_complications"
+    ],
+    "rows": [
+     {
+      "bucket": "actions_to_take",
+      "correct_indices": [
+       0,
+       1
+      ]
+     },
+     {
+      "bucket": "parameters_to_monitor",
+      "correct_indices": [
+       2,
+       3
+      ]
+     },
+     {
+      "bucket": "potential_complications",
+      "correct_indices": [
+       4,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "isolation",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "A patient has a wound infection with methicillin-resistant Staphylococcus aureus. For each measure, indicate whether it is required or not required.",
+   "options": [
+    "Gown and gloves for every room entry",
+    "A fitted N95 respirator for routine care",
+    "Dedicated equipment such as a stethoscope kept in the room"
+   ],
+   "explanation_correct": "MRSA is spread by contact, so gown and gloves for room entry and dedicated equipment are required. An N95 respirator is for airborne precautions and is not needed here.",
+   "key_point": "MRSA: contact precautions with dedicated equipment, no N95 needed.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Required",
+     "Not required"
+    ],
+    "rows": [
+     {
+      "text": "Gown and gloves for every room entry",
+      "correct_column": 0
+     },
+     {
+      "text": "A fitted N95 respirator for routine care",
+      "correct_column": 1
+     },
+     {
+      "text": "Dedicated equipment such as a stethoscope kept in the room",
+      "correct_column": 0
+     }
+    ]
+   },
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0058",
+   "row_notes": [
+    "Gown and gloves for every room entry are required for contact precautions, so marking them not required would breach the precautions entirely.",
+    "A fitted N95 respirator is not required for routine care because MRSA spreads by contact rather than by airborne droplet nuclei.",
+    "Dedicated equipment such as a stethoscope kept in the room is required, so marking it not required would let the organism travel on shared items."
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "dosage_calculation",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "An order reads: 1,000 mL over 6 hours. The giving set delivers 20 drops per mL. The nurse should set the rate at ___ drops per minute.",
+   "options": [
+    "56",
+    "111",
+    "28",
+    "42"
+   ],
+   "explanation_correct": "1,000 mL x 20 drops/mL divided by 360 minutes equals 55.6, which rounds to 56 drops per minute.",
+   "explanations_wrong": {
+    "1": "111 drops per minute would deliver the litre in about three hours.",
+    "2": "28 drops per minute would deliver about 500 mL in six hours.",
+    "3": "42 drops per minute would deliver about 750 mL in six hours."
+   },
+   "key_point": "Volume x drop factor divided by minutes, then round.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0059"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "pressure_injury",
+   "difficulty": "easy",
+   "item_type": "cloze",
+   "stem": "For a patient at high risk of pressure injury who is confined to bed, the nurse should reposition the patient at least every ___ hours.",
+   "options": [
+    "8",
+    "12",
+    "2",
+    "4"
+   ],
+   "explanation_correct": "Repositioning about every two hours, or sooner according to the skin and the support surface, relieves pressure before tissue damage occurs.",
+   "explanations_wrong": {
+    "0": "Eight hours is far too long between turns for a patient at high risk of pressure injury.",
+    "1": "Twelve hours without repositioning would almost certainly cause tissue damage.",
+    "3": "Four hours allows prolonged pressure over the bony prominences of a high-risk patient."
+   },
+   "key_point": "High-risk patients: turn about every two hours.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0060"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "central_line",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a central venous catheter. Nurses' notes: The dressing is dry and intact and dated three days ago. There is redness at the insertion site. The temperature is 38.4 C. There is purulent drainage at the site. Click to highlight the finding that most strongly indicates a catheter-related infection.",
+   "options": [
+    "dated three days ago",
+    "The temperature is 38.4 C",
+    "There is purulent drainage at the site",
+    "redness at the insertion site"
+   ],
+   "explanation_correct": "Purulent drainage at the insertion site is a direct sign of infection at the catheter, and it needs immediate reporting, culture and likely removal.",
+   "explanations_wrong": {
+    "0": "The dressing date tells you about dressing age, not infection.",
+    "1": "A temperature of 38.4 C is concerning but not specific to the line without a local sign.",
+    "3": "Redness can occur from irritation or dressing trauma and is less specific than pus."
+   },
+   "key_point": "Pus at a line site means line infection until proven otherwise.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0061"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A registered nurse is working with a nursing assistant. Which task is appropriate to delegate?",
+   "options": [
+    "Deciding whether a patient's oxygen saturation is acceptable",
+    "Assessing a patient who reports new chest pain",
+    "Measuring intake and output for a stable patient",
+    "Teaching a patient how to use an inhaler"
+   ],
+   "explanation_correct": "Recording intake and output is a routine, measurable task with a predictable outcome, so it can be delegated with clear instructions and reporting expectations.",
+   "explanations_wrong": {
+    "0": "Deciding whether an oxygen saturation is acceptable needs licensed judgement and cannot be delegated.",
+    "1": "Assessing a patient with new chest pain requires a registered nurse and cannot be delegated.",
+    "3": "Teaching needs a registered nurse's assessment and evaluation."
+   },
+   "key_point": "Delegate measurement tasks, not interpretation, teaching or assessment.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0062"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "informed_consent",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient signs a consent form for a procedure but tells the nurse he does not understand what will be done. What should the nurse do?",
+   "options": [
+    "Witness the signature because the form is already signed",
+    "Explain the procedure in detail and document that you did",
+    "Ask the family to explain it to him",
+    "Stop and notify the provider so the procedure can be explained again"
+   ],
+   "explanation_correct": "Consent must be informed. If the patient does not understand, the provider explains again before the form is witnessed; the nurse does not obtain consent or fill the gap.",
+   "explanations_wrong": {
+    "0": "Witnessing a signature the patient does not understand is not valid consent.",
+    "1": "Explaining risks and benefits is the provider's responsibility.",
+    "2": "The family cannot substitute for the provider's explanation."
+   },
+   "key_point": "No understanding, no consent: call the provider back.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0063"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "prioritisation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse receives handover for four patients. Which should be assessed first?",
+   "options": [
+    "A patient with a new onset of confusion and a heart rate of 118/min",
+    "A patient with chronic pain requesting a scheduled analgesic",
+    "A patient waiting for discharge paperwork",
+    "A patient requesting a sleeping tablet"
+   ],
+   "explanation_correct": "New confusion with tachycardia suggests hypoxia, infection, hypoglycaemia or another acute process and takes priority over comfort and administrative needs.",
+   "explanations_wrong": {
+    "1": "Scheduled analgesia is important but not immediately life threatening.",
+    "2": "A patient waiting for discharge paperwork is administrative and can wait behind the others.",
+    "3": "A request for a sleeping tablet is a comfort need and does not take priority over a deteriorating patient."
+   },
+   "key_point": "New confusion plus tachycardia is the priority.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0064"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "scope_of_practice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action is within the scope of a licensed practical nurse working on a medical unit?",
+   "options": [
+    "Performing the initial assessment of a new admission",
+    "Deciding whether to hold a prescribed antihypertensive",
+    "Developing the plan of care for a patient with a new diagnosis",
+    "Changing a dressing on a stable surgical wound"
+   ],
+   "explanation_correct": "Routine dressing changes on stable wounds are within practical nurse scope, with the registered nurse accountable for assessment and care planning.",
+   "explanations_wrong": {
+    "0": "The initial assessment of a new admission belongs to the registered nurse, not the practical nurse.",
+    "1": "Deciding to withhold a prescribed drug requires registered nurse judgement and usually a provider order.",
+    "2": "Developing the plan of care is a registered nurse responsibility, not the practical nurse's."
+   },
+   "key_point": "Practical nurse: routine care within a stable plan.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0065"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "medication_safety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is prescribed a high-alert medication. Which action should the nurse take?",
+   "options": [
+    "Ask the patient to confirm the dose",
+    "Verify the calculation and dose with a second nurse as policy requires",
+    "Give the dose and check the chart afterwards",
+    "Rely on the pharmacy label alone"
+   ],
+   "explanation_correct": "High-alert medications carry a high risk of harm, so an independent double check of the drug, dose and pump settings is the standard safeguard.",
+   "explanations_wrong": {
+    "0": "The patient is not a substitute for an independent second check of a high-alert medicine.",
+    "2": "Giving the dose and checking the chart afterwards cannot prevent a high-alert medication error.",
+    "3": "The label is one source but does not replace verification against the order."
+   },
+   "key_point": "High-alert drugs: independent double check before giving.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0066"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "laboratory_values",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient's results show a sodium of 118 mEq/L. The patient is drowsy and has had one seizure. What should the nurse do first?",
+   "options": [
+    "Protect the airway and report immediately",
+    "Restrict fluids and reassess in four hours",
+    "Give free water by mouth for the thirst",
+    "Document the result and continue routine care"
+   ],
+   "explanation_correct": "Severe hyponatraemia with neurologic symptoms is a medical emergency requiring airway protection, urgent review and controlled correction.",
+   "explanations_wrong": {
+    "1": "Waiting four hours risks further seizures and cerebral oedema.",
+    "2": "Free water by mouth would lower the sodium further and worsen the cerebral oedema behind the seizure.",
+    "3": "Documentation alone leaves a life-threatening abnormality untreated."
+   },
+   "key_point": "Sodium 118 with seizures: protect the airway and escalate now.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0067"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "therapeutic_communication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient says angrily, you people never listen to me. Which response is best?",
+   "options": [
+    "You feel we are not listening. Tell me what you need me to hear.",
+    "Other patients are much sicker than you are.",
+    "I am very busy but I will try to come back later.",
+    "There is no need to be angry with me."
+   ],
+   "explanation_correct": "Naming the feeling and inviting the patient to explain shows you heard him and opens the conversation without defensiveness.",
+   "explanations_wrong": {
+    "1": "Comparing him with other patients is dismissive and does not address his complaint.",
+    "2": "Leaving without exploring the concern confirms his complaint.",
+    "3": "Telling the patient there is no need to be angry deflects the concern he is raising."
+   },
+   "key_point": "Name the feeling, then invite the concern.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0068"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient awaiting surgery is pacing and repeatedly asking whether he will wake up. Which action is most helpful?",
+   "options": [
+    "Stay with him briefly, explore his fear and teach a simple relaxation technique",
+    "Tell him not to worry because the surgeon is the best",
+    "Leave him alone so he can calm down",
+    "Ask the provider for a sedative before trying anything else"
+   ],
+   "explanation_correct": "Acknowledging the fear and giving a concrete coping strategy reduces anxiety and gives the patient some control.",
+   "explanations_wrong": {
+    "1": "Reassurance about the surgeon does not address his specific fear.",
+    "2": "Leaving him alone to calm down increases his anxiety before surgery rather than easing it.",
+    "3": "A sedative before trying any other measure is not the first response to situational anxiety."
+   },
+   "key_point": "Explore the fear, then give a coping tool.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0069"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "hydration",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older patient is dehydrated and has poor skin turgor. Which additional sign best supports the assessment?",
+   "options": [
+    "Bounding peripheral pulses",
+    "A dry tongue and furrowed mucosa",
+    "Warm, flushed skin",
+    "Increased urine output"
+   ],
+   "explanation_correct": "Dry mucous membranes, a furrowed tongue and reduced urine output with concentrated urine support dehydration, especially because skin turgor is less reliable in older adults.",
+   "explanations_wrong": {
+    "0": "Bounding pulses point to fluid overload, which is the opposite of the dehydration being assessed.",
+    "2": "Warm flushed skin suggests fever or vasodilation, not dehydration.",
+    "3": "Dehydration concentrates urine and reduces output, so an increase would not support the assessment."
+   },
+   "key_point": "In older adults, mouth and urine signs beat skin turgor.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0070"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "assignment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A charge nurse is making assignments for the shift. Which patient should be assigned to the nurse who is orienting to the unit?",
+   "options": [
+    "A patient with a new tracheostomy who is desaturating",
+    "A patient awaiting discharge after an uncomplicated hernia repair",
+    "A patient admitted with new-onset seizures",
+    "A patient with an active upper gastrointestinal bleed"
+   ],
+   "explanation_correct": "A nurse who is new to the unit needs stable patients with predictable needs while building familiarity with the environment.",
+   "explanations_wrong": {
+    "0": "A desaturating patient with a new tracheostomy needs airway expertise, so this assignment should go to the experienced nurse.",
+    "2": "New-onset seizures need experienced assessment and monitoring, so this patient should go to the experienced nurse.",
+    "3": "An active gastrointestinal bleed needs rapid judgement and frequent reassessment, so it does not suit the least experienced nurse."
+   },
+   "key_point": "New staff get stable, predictable patients.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0071"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "patient_rights",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient refuses his morning bath and says he wants to sleep. What should the nurse do?",
+   "options": [
+    "Respect the refusal and document it, offering care again later",
+    "Report the refusal as non-compliance to the manager",
+    "Insist on the bath because hygiene is prescribed care",
+    "Ask the family to persuade him"
+   ],
+   "explanation_correct": "A patient with capacity can refuse any care, including hygiene. The nurse documents the refusal and offers again later.",
+   "explanations_wrong": {
+    "1": "Declining a bath is a legitimate choice and not misconduct that should be reported to the manager.",
+    "2": "Forcing hygiene over a refusal violates the patient's rights.",
+    "3": "Asking the family to persuade him disregards the choice of a patient who is competent to make it."
+   },
+   "key_point": "Refusal of hygiene is a right: document and offer later.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0072"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse realises at the end of the shift that a 10:00 assessment was not recorded. What is the correct action?",
+   "options": [
+    "Add a late entry clearly marked with the actual time of documentation",
+    "Leave the record blank and mention it verbally to the next nurse",
+    "Write the note as though it was recorded at 10:00",
+    "Ask a colleague to sign the entry"
+   ],
+   "explanation_correct": "A late entry is acceptable when it is clearly labelled with the time it is written and the time the event occurred, keeping the record honest.",
+   "explanations_wrong": {
+    "1": "Leaving the record blank and mentioning it verbally means the assessment is treated as not done.",
+    "2": "Writing a note as though it was recorded at 10:00 is falsification of the clinical record.",
+    "3": "Another nurse cannot sign for care she did not provide or witness."
+   },
+   "key_point": "Late entries are fine if clearly marked; backdating is not.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0073"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "mandatory_reporting",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "An older patient has multiple bruises in different stages of healing and gives inconsistent explanations. What should the nurse do?",
+   "options": [
+    "Assess and document the findings and report according to the facility's abuse policy",
+    "Wait for the patient to bring it up again",
+    "Confront the family member in the room",
+    "Accept the explanation and take no further action"
+   ],
+   "explanation_correct": "Suspicious injuries in an older adult require careful documentation and reporting through the mandated pathway, without confronting anyone at the bedside.",
+   "explanations_wrong": {
+    "1": "Waiting for the patient to raise the bruises again may never happen and leaves her unsafe.",
+    "2": "Confronting the family risks the patient's safety and compromises any investigation.",
+    "3": "Accepting the explanation leaves a possible safeguarding issue unreported."
+   },
+   "key_point": "Suspicious injuries: document and report through the policy.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0074"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "communication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's condition is deteriorating and the nurse calls the provider. Which approach communicates the concern most effectively?",
+   "options": [
+    "Describe the shift in detail from the beginning",
+    "State the current status, the background, the assessment and a clear recommendation",
+    "Send a message and wait for a reply",
+    "Say only that the patient looks unwell and wait for instructions"
+   ],
+   "explanation_correct": "A structured escalation gives the provider the information needed to act quickly and ends with a specific request.",
+   "explanations_wrong": {
+    "0": "A long narrative from the beginning buries the key facts and delays the provider's response.",
+    "2": "A message may not be read in time in a deteriorating patient.",
+    "3": "Saying only that the patient looks unwell gives the provider nothing to act on and slows the response."
+   },
+   "key_point": "Escalate with status, background, assessment, recommendation.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0075"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "standard_precautions",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A nurse is about to empty a urinary drainage bag. Which protection is required?",
+   "options": [
+    "Gloves, with hand hygiene afterwards",
+    "A gown and a mask only",
+    "No protection if the bag is not full",
+    "An N95 respirator"
+   ],
+   "explanation_correct": "Urine is a body fluid, so gloves are worn and hand hygiene follows, as part of standard precautions for every patient.",
+   "explanations_wrong": {
+    "1": "A gown and a mask are not required to empty a urinary drainage bag; gloves are.",
+    "2": "Gloves are needed to empty a drainage bag regardless of how full it is.",
+    "3": "An N95 respirator is for airborne precautions, not for emptying a urinary drainage bag."
+   },
+   "key_point": "Body fluids: gloves, then hand hygiene.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0076"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "droplet_precautions",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is admitted with suspected influenza. Which precautions should the nurse use?",
+   "options": [
+    "Airborne precautions with an N95 respirator",
+    "No precautions beyond standard",
+    "Droplet precautions with a surgical mask and a private room",
+    "Contact precautions only"
+   ],
+   "explanation_correct": "Influenza spreads by respiratory droplets, so a surgical mask, a private room and droplet precautions are used, with standard precautions throughout.",
+   "explanations_wrong": {
+    "0": "Airborne precautions are for organisms such as tuberculosis and measles.",
+    "1": "Standard precautions alone are not enough for suspected influenza, which spreads by droplets.",
+    "3": "Contact precautions alone do not address the droplet spread of influenza."
+   },
+   "key_point": "Influenza: droplet precautions with a surgical mask.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0077"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "sterile_field",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse must pour sterile solution into a basin on a sterile field. Which action is correct?",
+   "options": [
+    "Hold the bottle outside the field and pour a small amount first to cleanse the lip",
+    "Reuse the bottle after touching the rim",
+    "Rest the bottle cap on the sterile drape",
+    "Hold the bottle over the field and pour quickly"
+   ],
+   "explanation_correct": "Pouring with the bottle outside the field and rinsing the lip first prevents contamination, and the cap is never placed on the sterile drape.",
+   "explanations_wrong": {
+    "1": "Touching the rim of the bottle contaminates the solution being poured.",
+    "2": "The bottle cap is not sterile and would contaminate the drape if it were rested there.",
+    "3": "Holding the bottle over the field risks contamination from the outside of the bottle."
+   },
+   "key_point": "Pour from outside the field, rinse the lip, keep the cap off the drape.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0078"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "environmental_cleaning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action best reduces the spread of organisms from shared patient equipment?",
+   "options": [
+    "Wipe equipment once at the end of the day",
+    "Store clean and dirty equipment together",
+    "Clean and disinfect shared equipment between patients according to policy",
+    "Use the same blood pressure cuff for all patients without cleaning"
+   ],
+   "explanation_correct": "Shared equipment such as cuffs, stethoscopes and commodes transfers organisms, so cleaning and disinfection between patients is required.",
+   "explanations_wrong": {
+    "0": "Wiping shared equipment once at the end of the day leaves contamination between patients.",
+    "1": "Mixing clean and dirty equipment recontaminates the clean items.",
+    "3": "Using the same blood pressure cuff for all patients without cleaning spreads organisms directly."
+   },
+   "key_point": "Clean shared equipment between every patient.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0079"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "surgical_site_infection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which preoperative action best reduces the risk of a surgical site infection?",
+   "options": [
+    "Shave the site with a razor the night before",
+    "Keep the patient's skin moist with lotion before surgery",
+    "Delay the preoperative antibiotic until after the incision",
+    "Remove hair with clippers only if it must be removed, immediately before surgery"
+   ],
+   "explanation_correct": "Clippers cause fewer skin breaks than razors, and hair removal only when needed, close to surgery, lowers infection risk, as does timely prophylactic antibiotics.",
+   "explanations_wrong": {
+    "0": "Shaving with a razor creates micro-abrasions that harbour organisms.",
+    "1": "Lotion on the skin interferes with the antiseptic and can harbour organisms at the incision site.",
+    "2": "Antibiotics are given before the incision to reach adequate tissue levels."
+   },
+   "key_point": "Clip only if needed, just before surgery; never shave the night before.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0080"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "thyroid",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with Graves disease has a temperature of 39.6 C, heart rate 148/min, agitation and vomiting. What should the nurse do first?",
+   "options": [
+    "Apply warm blankets for the chills",
+    "Reassess in one hour after rest",
+    "Give a prescribed sedative and dim the lights",
+    "Report immediately and prepare for cooling and prescribed beta blockade and thionamide"
+   ],
+   "explanation_correct": "Fever, severe tachycardia and agitation in thyrotoxicosis suggest thyroid storm, which is life threatening and needs urgent cooling, beta blockade and antithyroid therapy.",
+   "explanations_wrong": {
+    "0": "Warm blankets for the chills raise the temperature further in a thyroid storm.",
+    "1": "Reassessing after an hour of rest delays treatment of a thyroid storm and risks dysrhythmia and heart failure.",
+    "2": "Sedation alone does not treat a thyroid storm and can mask deterioration."
+   },
+   "key_point": "Thyroid storm: cool, beta block, antithyroid, escalate now.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0081"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "burns",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient has a 40% total body surface area burn and is two hours post-injury. Which finding indicates adequate fluid resuscitation?",
+   "options": [
+    "A rising haematocrit",
+    "Increasing restlessness",
+    "A heart rate above 130/min",
+    "Urine output of 0.5 mL/kg/hour or more"
+   ],
+   "explanation_correct": "Urine output is the most reliable bedside guide to burn resuscitation, with a target of about 0.5 mL/kg/hour in adults.",
+   "explanations_wrong": {
+    "0": "A rising haematocrit reflects haemoconcentration from fluid loss.",
+    "1": "Increasing restlessness suggests hypoxia or inadequate perfusion, not that resuscitation is adequate.",
+    "2": "A heart rate above 130/min suggests under-resuscitation in a major burn, not adequate resuscitation."
+   },
+   "key_point": "Burns: titrate fluids to urine output of 0.5 mL/kg/hour.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0082"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "spinal_cord_injury",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with a cervical spinal cord injury has a blood pressure of 78/46 mmHg and a heart rate of 52/min with warm dry skin. What should the nurse do first?",
+   "options": [
+    "Report suspected neurogenic shock and prepare for intravenous fluids and vasopressor support",
+    "Place the patient in Trendelenburg and give atropine without an order",
+    "Apply warm blankets and reassess in an hour",
+    "Document the vital signs and continue monitoring"
+   ],
+   "explanation_correct": "Hypotension with bradycardia and warm dry skin after a cervical injury indicates neurogenic shock from loss of sympathetic tone, treated with fluids, vasopressors and sometimes atropine.",
+   "explanations_wrong": {
+    "1": "Atropine requires an order and does not address the blood pressure alone.",
+    "2": "Warm blankets do not treat the loss of vascular tone causing the pressure of 78/46 mmHg.",
+    "3": "Documenting the vital signs and continuing to monitor allows the neurogenic shock to progress."
+   },
+   "key_point": "Cervical injury with low pressure and slow pulse: neurogenic shock.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0083"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "corticosteroids",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has taken prednisolone for six months for a chronic condition. Which instruction is most important?",
+   "options": [
+    "Take the drug only on days when symptoms are bad",
+    "Do not stop the drug suddenly; follow the prescribed taper",
+    "Double the dose if you feel stressed or unwell",
+    "Stop the drug once the symptoms resolve"
+   ],
+   "explanation_correct": "Long-term corticosteroids suppress the adrenal axis, so abrupt withdrawal can cause adrenal crisis; doses are tapered as prescribed.",
+   "explanations_wrong": {
+    "0": "Intermittent dosing of long-term prednisolone worsens control and risks an adrenal crisis.",
+    "2": "Dose changes are made by the prescriber, though stress dosing may be prescribed.",
+    "3": "Stopping prednisolone once the symptoms resolve risks adrenal insufficiency after six months of treatment."
+   },
+   "key_point": "Never stop long-term steroids suddenly: taper.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0084"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "antibiotics",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is receiving intravenous gentamicin. Which monitoring is required?",
+   "options": [
+    "Blood glucose and urine ketones",
+    "Haemoglobin and platelet count",
+    "International normalised ratio",
+    "Peak and trough levels with serum creatinine"
+   ],
+   "explanation_correct": "Aminoglycosides are nephrotoxic and ototoxic, so levels and renal function guide safe dosing.",
+   "explanations_wrong": {
+    "0": "Blood glucose and urine ketones are not relevant to gentamicin therapy.",
+    "1": "Haemoglobin and platelet count are not the monitoring required for gentamicin, which is nephrotoxic and ototoxic.",
+    "2": "The INR monitors warfarin therapy and is not part of aminoglycoside monitoring."
+   },
+   "key_point": "Gentamicin: levels plus creatinine.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0085"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diabetes",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient taking metformin is scheduled for a scan with intravenous contrast. What should the nurse do?",
+   "options": [
+    "Stop all diabetes treatment permanently",
+    "Double the dose after the scan to catch up",
+    "Report the metformin so it can be withheld around the contrast as prescribed",
+    "Give the metformin with a sip of water before the scan"
+   ],
+   "explanation_correct": "Contrast can impair renal function and increase the risk of metformin-associated lactic acidosis, so metformin is typically held around the study as prescribed and renal function rechecked.",
+   "explanations_wrong": {
+    "0": "Treatment is resumed after renal function is confirmed, not stopped permanently.",
+    "1": "Doubling the metformin dose after the scan increases the risk of lactic acidosis.",
+    "3": "Giving metformin before intravenous contrast increases the risk of lactic acidosis rather than reducing it."
+   },
+   "key_point": "Metformin plus contrast: hold and recheck renal function.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0086"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "nitrates",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient uses a nitroglycerin patch daily. Which instruction prevents tolerance?",
+   "options": [
+    "Leave the patch off for a prescribed interval each day",
+    "Keep the patch on continuously and take extra tablets as needed",
+    "Apply two patches to get a stronger effect",
+    "Apply the patch to the same spot every day"
+   ],
+   "explanation_correct": "A daily nitrate-free interval restores responsiveness and prevents tolerance, following the prescribed schedule.",
+   "explanations_wrong": {
+    "1": "Keeping the patch on continuously leads to tolerance and loss of effect.",
+    "2": "Two nitroglycerin patches increase the risk of hypotension without improving tolerance.",
+    "3": "Rotating sites prevents skin irritation but does not prevent tolerance."
+   },
+   "key_point": "Nitrate patches need a daily patch-free interval.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0087"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "beta_blockers",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with asthma is prescribed a beta blocker for a cardiac condition. What should the nurse do?",
+   "options": [
+    "Clarify the order with the provider because non-selective beta blockade can worsen bronchospasm",
+    "Withhold all cardiac medication permanently",
+    "Give the drug and monitor the peak flow after a week",
+    "Give half the dose without telling the provider"
+   ],
+   "explanation_correct": "Non-selective beta blockers can precipitate bronchospasm in asthma, so the order is clarified and a cardioselective agent may be chosen with monitoring.",
+   "explanations_wrong": {
+    "1": "Cardiac treatment is still needed; the choice of agent is the issue.",
+    "2": "Waiting a week to check the peak flow risks a severe attack.",
+    "3": "Giving half the dose without telling the provider is not acceptable practice for a prescribed beta blocker."
+   },
+   "key_point": "Asthma plus beta blocker: clarify and choose a cardioselective agent.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0088"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "postoperative_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which intervention best prevents atelectasis after abdominal surgery?",
+   "options": [
+    "Incentive spirometry with early ambulation and adequate analgesia",
+    "Deep breathing only when the patient feels short of breath",
+    "Withholding analgesia so the patient stays alert",
+    "Strict bed rest for 48 hours"
+   ],
+   "explanation_correct": "Lung expansion through spirometry, movement and pain control prevents alveolar collapse after abdominal surgery.",
+   "explanations_wrong": {
+    "1": "Deep breathing only when he feels short of breath is too late; prevention must be routine after surgery.",
+    "2": "Withholding analgesia so the patient stays alert prevents the deep breathing and coughing that prevent atelectasis.",
+    "3": "Strict bed rest for 48 hours promotes atelectasis and clots rather than preventing them."
+   },
+   "key_point": "Prevent atelectasis: spirometry, ambulation, analgesia.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0089"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "allergy",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient reports itching and swelling of the lips after eating bananas and previously reacted to latex gloves. What should the nurse do?",
+   "options": [
+    "Flag a latex allergy and use non-latex equipment for all care",
+    "Apply a latex tourniquet only briefly",
+    "Ignore the history because there has been no severe reaction",
+    "Use latex gloves but double them"
+   ],
+   "explanation_correct": "Cross-reactivity between latex and certain fruits is well recognised, and a latex allergy requires latex-free equipment to prevent anaphylaxis.",
+   "explanations_wrong": {
+    "1": "Applying a latex tourniquet even briefly can trigger a reaction in a patient with latex allergy.",
+    "2": "A history of reaction is significant regardless of severity.",
+    "3": "Using latex gloves and doubling them does not prevent exposure in a patient with a latex allergy."
+   },
+   "key_point": "Latex plus banana cross-reactivity: go latex-free.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0090"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "seizures",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which precaution is appropriate for a patient with a history of generalised seizures?",
+   "options": [
+    "Keep the bed low with padded side rails and suction available at the bedside",
+    "Place a tongue blade at the bedside to insert during a seizure",
+    "Keep the room dark and the door closed at all times",
+    "Restrain the limbs during a seizure"
+   ],
+   "explanation_correct": "A low bed, padded rails and suction reduce injury during a seizure, and nothing is forced into the mouth.",
+   "explanations_wrong": {
+    "1": "A tongue blade inserted during a seizure causes dental and airway injury and must not be used.",
+    "2": "Keeping the room dark with the door closed prevents observation during and after a seizure.",
+    "3": "Restraining the limbs during a seizure increases the risk of injury."
+   },
+   "key_point": "Seizure precautions: low bed, padding, suction, nothing in the mouth.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0091"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "panic",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient suddenly reports palpitations, shortness of breath and a feeling of impending doom. He has had similar episodes before with normal cardiac tests. What should the nurse do first?",
+   "options": [
+    "Give a prescribed benzodiazepine before assessing him",
+    "Restrict him to bed and call security",
+    "Stay with him, speak calmly and assess his vital signs and oxygen saturation",
+    "Tell him it is only anxiety and leave the room"
+   ],
+   "explanation_correct": "Physical causes must be excluded first, so the nurse stays, calms and assesses; only then is the anxiety addressed with breathing work and prescribed treatment.",
+   "explanations_wrong": {
+    "0": "A benzodiazepine before assessing can mask the deterioration behind the palpitations and impending doom.",
+    "1": "Restricting him to bed and calling security escalates a situation that needs assessment.",
+    "3": "Telling him it is only anxiety risks missing a physical cause such as a pulmonary embolism or dysrhythmia."
+   },
+   "key_point": "Rule out physical causes before treating anxiety.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0092"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "eating_disorder",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with anorexia nervosa has a body mass index of 13 and is starting refeeding. Which finding requires immediate reporting?",
+   "options": [
+    "A request to choose her own meals",
+    "Mild anxiety before meals",
+    "A falling phosphate level with weakness and palpitations",
+    "A gradual weight gain of 0.5 kg per week"
+   ],
+   "explanation_correct": "Refeeding syndrome causes a dangerous drop in phosphate, potassium and magnesium with cardiac and neuromuscular effects, and it can be fatal if missed.",
+   "explanations_wrong": {
+    "0": "A request to choose her own meals supports her involvement in treatment and adherence.",
+    "1": "Mild anxiety before meals is expected and does not indicate a refeeding complication.",
+    "3": "A gradual weight gain of 0.5 kg per week is the aim of refeeding, not a sign of trouble."
+   },
+   "key_point": "Refeeding: watch phosphate, potassium and magnesium.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0093"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "dementia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with dementia insists he must go home to feed his dog. What is the best response?",
+   "options": [
+    "Lock the unit door without explanation",
+    "Tell him firmly that his dog is dead",
+    "Acknowledge his concern and redirect him to a familiar activity",
+    "Argue that he is in hospital and cannot leave"
+   ],
+   "explanation_correct": "Redirecting and acknowledging the feeling reduces distress without confrontation, which is the basis of dementia care.",
+   "explanations_wrong": {
+    "0": "Locking the unit door without explanation increases his fear and agitation.",
+    "1": "Telling him firmly that his dog is dead increases his distress rather than orienting him.",
+    "3": "Arguing with a fixed belief escalates agitation and damages trust."
+   },
+   "key_point": "Dementia: acknowledge the feeling, then redirect.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0094"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "nutrition",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a stage 3 pressure injury needs additional protein. Which choice best supports healing?",
+   "options": [
+    "Restricting fluids to reduce wound drainage",
+    "Adding protein-rich foods such as eggs, fish and legumes at each meal",
+    "Increasing refined carbohydrates at each meal",
+    "Taking a high-dose vitamin C supplement alone"
+   ],
+   "explanation_correct": "Healing needs adequate protein and calories, so protein-rich foods are added at each meal with dietitian input.",
+   "explanations_wrong": {
+    "0": "Restricting fluids impairs perfusion and healing of the pressure injury rather than helping it.",
+    "2": "Refined carbohydrate alone does not supply the protein needed.",
+    "3": "Vitamin C supports collagen but cannot replace protein and calories."
+   },
+   "key_point": "Wound healing needs protein and calories.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-0095"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "sleep",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which nursing action best promotes sleep for a hospitalised patient?",
+   "options": [
+    "Cluster care and reduce noise and light at night",
+    "Give a sedative to every patient at bedtime",
+    "Wake the patient hourly to check on him",
+    "Keep the television on for company"
+   ],
+   "explanation_correct": "Clustering care and reducing noise and light supports natural sleep without medication.",
+   "explanations_wrong": {
+    "1": "A sedative for every patient at bedtime is not routine and increases the fall risk.",
+    "2": "Waking the patient hourly prevents the consolidated sleep he needs.",
+    "3": "Keeping the television on adds light and noise that disrupt a patient's sleep."
+   },
+   "key_point": "Protect sleep: cluster care, dim lights, reduce noise.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0096"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "prenatal_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 30 weeks' gestation asks when she should call the clinic. Which symptom should she report immediately?",
+   "options": [
+    "Occasional backache after a long day",
+    "Mild ankle swelling in the evening",
+    "A severe headache with blurred vision",
+    "Braxton Hicks contractions that stop with rest"
+   ],
+   "explanation_correct": "A severe headache with visual change can signal pre-eclampsia and needs immediate assessment.",
+   "explanations_wrong": {
+    "0": "Occasional backache after a long day is common in pregnancy and is not a symptom to report urgently.",
+    "1": "Mild ankle swelling in the evening is expected at 30 weeks and is not a warning sign.",
+    "3": "Irregular contractions that settle with rest are practice contractions."
+   },
+   "key_point": "Headache with visual change in pregnancy: report now.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "nclex-0097"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "infant_safety",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which instruction should the nurse give about safe sleep for a newborn?",
+   "options": [
+    "Place the baby on the back in a cot with a firm mattress and no loose bedding",
+    "Share the bed with the parents for warmth",
+    "Use a soft pillow to keep the head shaped",
+    "Place the baby on the side with a rolled blanket behind"
+   ],
+   "explanation_correct": "Back sleeping on a firm surface without loose bedding reduces the risk of sudden infant death.",
+   "explanations_wrong": {
+    "1": "Bed sharing increases the risk of overlay and suffocation and is not advised for a newborn.",
+    "2": "A pillow in a newborn's cot is a suffocation hazard and is not part of safe sleep.",
+    "3": "Side sleeping with a rolled blanket is unstable for a newborn and increases the risk of rolling onto the face."
+   },
+   "key_point": "Safe sleep: on the back, firm surface, nothing loose.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0098"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "cardiovascular_screening",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 45-year-old man has a blood pressure of 146/94 mmHg on two separate visits. What should the nurse advise?",
+   "options": [
+    "Reassure him that one high reading is normal",
+    "Start him on a diuretic today",
+    "Tell him to reduce salt only and recheck in a year",
+    "Arrange follow-up for assessment and lifestyle counselling with treatment as indicated"
+   ],
+   "explanation_correct": "Persistently raised readings on separate occasions meet the definition of hypertension and need assessment, lifestyle intervention and treatment as indicated.",
+   "explanations_wrong": {
+    "0": "Two raised readings on separate visits are not a single chance finding, so reassurance is wrong.",
+    "1": "Nurses do not start antihypertensive drug therapy; that is the prescriber's decision.",
+    "2": "Salt reduction alone with a recheck in a year leaves hypertension of 146/94 mmHg untreated too long."
+   },
+   "key_point": "Two raised readings equal hypertension: assess and treat.",
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "id": "nclex-0099"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "fall_prevention",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which home modification best reduces an older adult's risk of falling?",
+   "options": [
+    "Remove loose rugs and install grab rails in the bathroom",
+    "Keep the lights dim to reduce glare",
+    "Wear loose slippers around the house",
+    "Keep frequently used items on high shelves"
+   ],
+   "explanation_correct": "Removing trip hazards and adding grab rails address the commonest causes of falls at home.",
+   "explanations_wrong": {
+    "1": "Dim lighting hides trip hazards and reduces depth perception.",
+    "2": "Loose slippers increase the risk of tripping at home rather than reducing it.",
+    "3": "Keeping frequently used items on high shelves encourages climbing and reaching, which increases fall risk."
+   },
+   "key_point": "Home fall prevention: no loose rugs, grab rails, good light.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-0100"
+  }
+ ]
+}

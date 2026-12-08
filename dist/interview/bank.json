@@ -1,0 +1,1659 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "note": "One object per collection under collections. Adding a hospital is adding an object here and a logo file under logos/ - the app reads this file at runtime, so the live site picks it up without a rebuild. Every item carries origin ('account' when it comes from a published account of that hospital's interview, 'generic' when it is general preparation) and a source. See INTERVIEW-BANK.md.",
+  "collections": [
+    {
+      "id": "general",
+      "kind": "general",
+      "name": "General interview questions",
+      "city": "",
+      "rank": 0,
+      "logo": null,
+      "listed": null,
+      "note": null,
+      "hiring": null,
+      "notes": [],
+      "items": [
+        {
+          "id": "g01",
+          "origin": "generic",
+          "prompt": "You take handover for four patients. Which one do you see first?",
+          "options": [
+            "A patient with new central chest pain, sweating and nausea",
+            "A patient asking for a sleeping tablet",
+            "A patient whose IV line needs re-siting later today",
+            "A patient waiting for a discharge letter"
+          ],
+          "correct": 0,
+          "why": "New chest pain with sweating and nausea is possible acute coronary syndrome and is time-critical: an ECG and a medical review within minutes change the outcome. The other three matter but none is deteriorating in front of you. Interviewers are listening for assess and escalate, not for the order the beds are numbered in.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g02",
+          "origin": "generic",
+          "prompt": "Your patient's respiratory rate has risen from 16 to 28, SpO2 has fallen from 97% to 91% on room air, and they are now confused. What is your first action?",
+          "options": [
+            "Sit them up, give oxygen, and call the doctor or rapid response team",
+            "Give paracetamol and recheck in an hour",
+            "Record the observations and carry on with the round",
+            "Wait for the next scheduled round to confirm the trend"
+          ],
+          "correct": 0,
+          "why": "Three abnormal parameters plus new confusion is a recognised deterioration pattern, and the answer to a deteriorating patient is position, oxygen and escalation at the same time. Waiting for a trend spends the minutes that matter.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g03",
+          "origin": "generic",
+          "prompt": "You are about to give a drug and realise you have drawn up ten times the prescribed dose. What do you do?",
+          "options": [
+            "Stop, do not give it, and report it as a near miss",
+            "Give half and record the rest as omitted",
+            "Give it and monitor the patient closely",
+            "Ask a colleague to sign for the larger dose"
+          ],
+          "correct": 0,
+          "why": "Nothing was given, so the patient is safe and the right action is to stop and report a near miss through the incident system. A near miss is not a confession, it is the data that stops the same trap catching the next nurse.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g04",
+          "origin": "generic",
+          "prompt": "You realise you have given a patient another patient's antibiotic. What is your first action?",
+          "options": [
+            "Assess the patient, then inform the doctor and the nurse in charge",
+            "Write the incident report first so the record is accurate",
+            "Tell the patient's family before anyone else",
+            "Wait to see whether the patient has a reaction"
+          ],
+          "correct": 0,
+          "why": "Assessment and clinical escalation come first; the incident report follows, it does not lead. Reporting is not optional, but the first action is finding out whether the patient is harmed and getting a prescriber to them.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g05",
+          "origin": "generic",
+          "prompt": "Which handover gives the next nurse what they need to act?",
+          "options": [
+            "Situation, background, your assessment, and what you recommend happens next",
+            "A list of the tasks you did not finish",
+            "The patient's diagnosis and the consultant's name",
+            "Every observation recorded during your shift"
+          ],
+          "correct": 0,
+          "why": "SBAR ends in a recommendation: what the next nurse should do and when to escalate. A list of tasks says what you did; SBAR says what the patient needs.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g06",
+          "origin": "generic",
+          "prompt": "A patient with capacity refuses their antihypertensive. What do you do?",
+          "options": [
+            "Accept the refusal, explain the risk, document it and tell the prescriber",
+            "Crush it into their food so the treatment continues",
+            "Tell them they cannot refuse prescribed treatment",
+            "Record it as uncooperative and move on"
+          ],
+          "correct": 0,
+          "why": "A patient with capacity can refuse any treatment. Your job is to make sure the refusal is informed, to tell the prescriber, and to document what was said. Covert administration is a serious breach without a formal capacity assessment and the legal route.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g07",
+          "origin": "generic",
+          "prompt": "Ten minutes into a blood transfusion the patient has rigors, a temperature of 39C and back pain. What is your first action?",
+          "options": [
+            "Stop the transfusion and keep the line open with sodium chloride through new tubing",
+            "Slow the transfusion and give paracetamol",
+            "Continue and recheck the temperature in 30 minutes",
+            "Remove the cannula and send the patient back to the ward"
+          ],
+          "correct": 0,
+          "why": "Fever, rigors and back pain are the classic picture of an acute haemolytic reaction. Stop the blood, keep access with saline through new tubing, assess and escalate, then return the unit and tubing to the blood bank. Slowing it down is the answer that harms patients.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g08",
+          "origin": "generic",
+          "prompt": "A patient becomes wheezy and hypotensive minutes after an IV antibiotic, with facial swelling. Which drug do you give first?",
+          "options": [
+            "Intramuscular adrenaline into the anterolateral thigh",
+            "Oral antihistamine",
+            "Intravenous hydrocortisone",
+            "Nebulised salbutamol"
+          ],
+          "correct": 0,
+          "why": "IM adrenaline is the only first-line treatment for anaphylaxis and it must not wait for antihistamines or steroids. Adrenaline reverses the airway oedema and the hypotension; the others treat parts of the picture and follow it.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g09",
+          "origin": "generic",
+          "prompt": "Day one after major abdominal surgery: pulse 118, BP 96/60, 15 mL of urine in three hours, patient drowsy. What is your priority?",
+          "options": [
+            "Assess for bleeding and hypovolaemia, and escalate for review and fluids",
+            "Give a bolus of analgesia and recheck in an hour",
+            "Record the output and continue four-hourly observations",
+            "Encourage oral fluids and mobilisation"
+          ],
+          "correct": 0,
+          "why": "Tachycardia, hypotension and oliguria after surgery are hypovolaemia until proven otherwise, most often bleeding or third-spacing. The nurse's job is to recognise the pattern, check the wound, drains and haemoglobin, and get a review and fluid order fast.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g10",
+          "origin": "generic",
+          "prompt": "A patient is immobile and cannot feel their heels. Which single measure does most to prevent a pressure injury?",
+          "options": [
+            "Repositioning on a documented schedule and offloading the heels",
+            "A rubber ring under the sacrum",
+            "Massaging the reddened area",
+            "Keeping the skin dry with talcum powder"
+          ],
+          "correct": 0,
+          "why": "Prevention is about removing pressure and shear, and a documented turning schedule with heel offloading does that. Rings concentrate pressure at the edges, massage damages already ischaemic tissue, and talc dries and irritates skin.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g11",
+          "origin": "generic",
+          "prompt": "A patient with a recent fall and mild confusion tries to get out of bed alone. What do you do?",
+          "options": [
+            "Stay with them, find out what they need, and use the least restrictive measure that keeps them safe",
+            "Apply a restraint belt so they cannot get up",
+            "Ask the family to sit with them and carry on",
+            "Raise the bed rails and continue your round"
+          ],
+          "correct": 0,
+          "why": "Most falls are a patient trying to reach the toilet, water or the door. Staying with them and meeting the need removes the reason. Restraint is a last resort with legal and clinical conditions attached, and raised rails are themselves an entrapment risk.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g12",
+          "origin": "generic",
+          "prompt": "You sustain a needlestick from a patient whose status is unknown. What is your immediate action?",
+          "options": [
+            "Wash with soap and running water, then report at once for risk assessment and post-exposure prophylaxis",
+            "Squeeze and suck the wound to remove blood",
+            "Scrub the site with alcohol and finish the round",
+            "Wait for the patient's blood results before reporting"
+          ],
+          "correct": 0,
+          "why": "Wash with soap and water, do not scrub or suck, and report immediately: HIV post-exposure prophylaxis is time-critical and depends on the source and your vaccination history. Alcohol and bleach damage the tissue you are trying to save.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g13",
+          "origin": "generic",
+          "prompt": "A patient is on contact precautions for MRSA. Which is correct?",
+          "options": [
+            "Gloves and apron for contact, hand hygiene before and after, and shared equipment cleaned between patients",
+            "A mask and eye protection for every entry",
+            "Gown and gloves only if the patient has diarrhoea",
+            "Standard precautions only, because MRSA does not spread"
+          ],
+          "correct": 0,
+          "why": "Contact precautions mean gloves and apron for contact, hand hygiene, and dedicated or decontaminated equipment. Masks and eye protection are for droplet or airborne precautions and splash risk, not for MRSA on intact skin.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g14",
+          "origin": "generic",
+          "prompt": "A relative is shouting at the desk because their mother waited four hours for analgesia. What is the best first response?",
+          "options": [
+            "Acknowledge the wait, take them somewhere quieter, and say what you are doing about the pain now",
+            "Explain that the department is short-staffed and they are not the only patient",
+            "Ask them to leave until they calm down",
+            "Promise that it will never happen again"
+          ],
+          "correct": 0,
+          "why": "Anger at a desk is usually a need not met and a person not heard. Acknowledge, move to privacy, act. Blaming staffing reads as an excuse, removing them escalates, and a promise you cannot keep costs you the next conversation.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g15",
+          "origin": "generic",
+          "prompt": "A patient asks you to tell them their biopsy result. The doctor has not discussed it yet. What do you say?",
+          "options": [
+            "The results are back, but the doctor needs to go through them with you. I will ask them to come now.",
+            "I am not allowed to tell you anything.",
+            "Read the result out of the notes to them",
+            "It looks fine, do not worry."
+          ],
+          "correct": 0,
+          "why": "You do not withhold that the result exists, and you do not deliver a diagnosis you are not responsible for. Say the honest thing, name who will discuss it, and act to get that person there. I am not allowed sounds like a secret, and it looks fine can be a lie.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g16",
+          "origin": "generic",
+          "prompt": "A female patient asks for a female nurse for catheter care. What is the best response?",
+          "options": [
+            "Arrange a female colleague where possible, explain any unavoidable delay, and record the preference",
+            "Tell her the ward is too busy to choose",
+            "Explain that all nurses are trained the same and proceed",
+            "Ask her family to do the catheter care"
+          ],
+          "correct": 0,
+          "why": "In the Gulf this is a routine request, not an exception, and honouring it is part of the care. Say what you can do and how long it takes, record the preference so the next shift does not repeat the conversation, and never hand a procedure to a relative.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g17",
+          "origin": "generic",
+          "prompt": "A patient scheduled for a procedure is confused and refuses to sign. What do you do?",
+          "options": [
+            "Stop, assess capacity, and escalate to the doctor and, if needed, the family and the legal process",
+            "Get the next of kin to sign and continue",
+            "Sign as a witness and proceed as planned",
+            "Reassure them and proceed if they seem calm"
+          ],
+          "correct": 0,
+          "why": "Consent from a patient who may lack capacity is not a form to be got round: it needs a capacity assessment, a best-interests decision with the right people, and the legal route the country uses. Proceeding on a relative's signature without that is an assault.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g18",
+          "origin": "generic",
+          "prompt": "Which task can you delegate to a nursing assistant?",
+          "options": [
+            "Recording routine observations for a stable patient, reporting anything outside the range to you",
+            "Assessing a new admission",
+            "Deciding whether to escalate a deteriorating patient",
+            "Administering a PRN analgesic"
+          ],
+          "correct": 0,
+          "why": "Delegation follows competence and predictability: routine observations on a stable patient with a clear reporting instruction is delegable, while assessment, clinical judgement and medicines are yours. You still own the follow-up.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g19",
+          "origin": "generic",
+          "prompt": "You see a colleague skip hand hygiene before wound care. What is the best action?",
+          "options": [
+            "Speak to them directly and privately, and escalate if it continues",
+            "Report them to management without speaking to them",
+            "Say nothing, it is not your patient",
+            "Post a reminder in the staff group chat"
+          ],
+          "correct": 0,
+          "why": "The first move is a quiet word, because most lapses are habit rather than intent and a public correction costs the team. If it continues, or a patient is at risk, it goes up the line: that is professional duty, not disloyalty.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g20",
+          "origin": "generic",
+          "prompt": "You forgot to record a set of observations until the end of the shift. What do you write?",
+          "options": [
+            "The observations with the time they were taken, and a note that they were recorded later",
+            "The observations with the current time",
+            "Nothing, since nothing changed",
+            "An entry backdated to when you took them"
+          ],
+          "correct": 0,
+          "why": "A clinical record must be accurate and traceable: the time of the observation and the time of the entry are different facts and both belong in the note. Backdating is the one documentation error that turns a mistake into a fitness-to-practise matter.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g21",
+          "origin": "generic",
+          "prompt": "A patient with advanced dementia is grimacing and guarding after surgery but cannot rate their pain. What do you do?",
+          "options": [
+            "Use a behavioural pain tool and treat the pain you can see",
+            "Wait until they can give a number",
+            "Give no analgesia until the doctor assesses",
+            "Assume the behaviour is part of the dementia"
+          ],
+          "correct": 0,
+          "why": "Pain in people who cannot self-report is assessed with a behavioural tool: facial expression, body movement, guarding, breathing, consolability. Untreated post-operative pain is a real harm, and cannot tell me is not the same as not in pain.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g22",
+          "origin": "generic",
+          "prompt": "A doctor asks you to perform a procedure you have never been trained or signed off for. What do you do?",
+          "options": [
+            "Say you are not trained for it and ask for someone who is, or supervised training first",
+            "Do it, because a doctor asked",
+            "Do it but do not document it",
+            "Ask a colleague to watch you try"
+          ],
+          "correct": 0,
+          "why": "Accountability for a task sits with the nurse who performs it, whatever the instruction. Decline clearly, say what you can do, and ask for training and supervision: that answer protects the patient and you, and interviewers hear it as professional maturity.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g23",
+          "origin": "generic",
+          "prompt": "A conscious patient with diabetes is sweating, shaky and confused, and the capillary glucose is 3.1 mmol/L. What do you do first?",
+          "options": [
+            "Give 15 to 20 g of fast-acting carbohydrate and recheck in 15 minutes",
+            "Give their usual insulin dose",
+            "Give a long-acting carbohydrate meal only",
+            "Wait for the next scheduled glucose check"
+          ],
+          "correct": 0,
+          "why": "This is hypoglycaemia in a patient who can swallow, so the first step is fast-acting oral carbohydrate and a recheck in 15 minutes, then longer-acting food. Insulin would deepen it and a meal alone acts too slowly.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        },
+        {
+          "id": "g24",
+          "origin": "generic",
+          "prompt": "A patient with a urinary infection now has a temperature of 38.9C, a respiratory rate of 24, a pulse of 110 and new confusion. What does the first hour need?",
+          "options": [
+            "Escalation for senior review, blood cultures and antibiotics within the hour, and fluids as prescribed",
+            "Antipyretics and a repeat of the observations in four hours",
+            "A urine sample sent with tomorrow's routine batch",
+            "Oxygen only, and reassessment at the next round"
+          ],
+          "correct": 0,
+          "why": "This is the sepsis picture, and the first hour decides the outcome: recognise and escalate, take cultures before antibiotics, get antibiotics in, and resuscitate as prescribed. Waiting for the next round is how a treatable infection becomes septic shock.",
+          "source": {
+            "label": "General preparation, not any hospital's questions",
+            "url": null
+          }
+        }
+      ],
+      "country": "",
+      "finding": "General nursing interview questions with no hospital attached, marked as general on every item."
+    },
+    {
+      "id": "magdi-yacoub",
+      "kind": "hospital",
+      "name": "Aswan Heart Centre — Magdi Yacoub Foundation",
+      "short": "Magdi Yacoub Foundation",
+      "city": "Aswan",
+      "rank": 1,
+      "logo": "logos/magdi-yacoub.png",
+      "listed": {
+        "label": "Newsweek · Best Specialized Hospitals Middle East 2027",
+        "url": "https://rankings.newsweek.com/best-specialized-hospitals-middle-east-2027"
+      },
+      "note": null,
+      "hiring": {
+        "source": {
+          "label": "Magdi Yacoub Heart Foundation careers page",
+          "url": "https://myfegypt.org/careers/"
+        },
+        "lines": [
+          "Registered Nurse is listed as an open position, Cairo or Aswan, full-time.",
+          "Applications go through the careers page, which also invites a CV for future openings.",
+          "The foundation's hotline is 19731."
+        ]
+      },
+      "notes": [],
+      "items": [
+        {
+          "id": "myf-g1",
+          "origin": "generic",
+          "prompt": "Day one after coronary artery bypass surgery, which finding needs the doctor called now?",
+          "options": [
+            "250 mL of blood in the chest drain in the last hour",
+            "A temperature of 37.6C",
+            "Incisional pain when the patient moves",
+            "40 mL of urine in the last hour"
+          ],
+          "correct": 0,
+          "why": "Drain output of more than about 100 mL an hour, or 200 mL in any hour, is the trigger for suspected post-operative bleeding and a medical review. Low-grade fever, pain on movement and adequate urine output are expected on day one.",
+          "source": {
+            "label": "General cardiac-surgery preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "myf-g2",
+          "origin": "generic",
+          "prompt": "A patient has a chest drain after cardiac surgery. Which is the priority in your care of it?",
+          "options": [
+            "Keep the system below chest level, check that it swings with breathing, and never clamp it routinely",
+            "Clamp it whenever the patient is moved",
+            "Milk the tubing every hour to keep it clear",
+            "Change the bottle every shift"
+          ],
+          "correct": 0,
+          "why": "A chest drain works by gravity and a sealed system: below chest level, swinging with respiration, and no routine clamping, which risks a tension pneumothorax. Milking is only done on a specific order, and the unit is changed only when indicated.",
+          "source": {
+            "label": "General cardiac-surgery preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "myf-g3",
+          "origin": "generic",
+          "prompt": "A patient on the cardiac ward has a potassium of 3.0 mmol/L. Why does this matter, and what do you do?",
+          "options": [
+            "Low potassium provokes arrhythmias: report it and give the replacement as prescribed, with monitoring",
+            "Nothing, it is a normal post-operative finding",
+            "Give a potassium-sparing diuretic and recheck tomorrow",
+            "Restrict fluids and repeat the sample next week"
+          ],
+          "correct": 0,
+          "why": "Hypokalaemia lowers the threshold for ventricular arrhythmias, and on a cardiac unit it is treated promptly: report, replace as prescribed, and watch the ECG and the magnesium. Waiting until tomorrow is how a treatable electrolyte becomes an arrest.",
+          "source": {
+            "label": "General cardiac preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "myf-g4",
+          "origin": "generic",
+          "prompt": "A patient with a new permanent pacemaker is on the ward. Which observation matters most in the first 24 hours?",
+          "options": [
+            "The ECG rhythm and the insertion site, including the dressing and the limb's colour and warmth",
+            "The patient's appetite",
+            "The number of visitors",
+            "The patient's weight"
+          ],
+          "correct": 0,
+          "why": "The first day is about whether the device is capturing and pacing as set, and whether the pocket is bleeding or haematoma is forming. The ECG and the site are the two observations that catch both.",
+          "source": {
+            "label": "General cardiac preparation",
+            "url": null
+          }
+        }
+      ],
+      "country": "Egypt",
+      "logo_source": "https://myf-egypt.org/img/logo.png",
+      "photo": "photos/magdi-yacoub.webp",
+      "photo_source": "https://myf-egypt.org/uploads/MainSlider/8newbannerdesktop.jpg",
+      "finding": "Official vacancies and an open recruitment day found. No published nursing interview account found in English or Arabic; the questions here are general preparation and say so.",
+      "photos": [
+        {
+          "src": "photos/magdi-yacoub-g2.webp",
+          "caption": "The centre from the approach",
+          "alt": "Aswan Heart Centre from the approach",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
+    },
+    {
+      "id": "al-nas",
+      "kind": "hospital",
+      "name": "Al Nas Hospital",
+      "short": "Al Nas",
+      "city": "Shubra El-Kheima",
+      "rank": 2,
+      "logo": "logos/al-nas.png",
+      "listed": null,
+      "note": "A non-profit charity hospital in Shubra El-Kheima, not a private group: cardiac and GI surgery, burns, liver transplant and critical care, with free care. It is not in the Newsweek ranking.",
+      "hiring": {
+        "source": {
+          "label": "Al Nas Hospital careers page and job ads",
+          "url": "https://www.alnas-hospital.com/careers"
+        },
+        "lines": [
+          "Applications go through the careers page form, which also takes a CV for future openings and asks whether a relative already works there.",
+          "Job ads state their own requirements: the Staff Nurse, Burn Unit post asks for a BSc in nursing, a valid licence, and two years of burn or critical care experience preferred.",
+          "Contact for applications: hotline 16441, info@aljoud-ngo.com."
+        ]
+      },
+      "notes": [
+        {
+          "text": "The recruitment channel's post describes two rounds: a clinical round on the topics below, then a soft-skills round (introduce yourself, strengths and weaknesses, what you want to learn, your future plan, what you know about the hospital, which department and why).",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), Al Nas interview post",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "ans-a1",
+          "origin": "account",
+          "prompt": "A patient on the monitor shows ventricular fibrillation and is unresponsive. What is your first action?",
+          "options": [
+            "Start CPR and defibrillate as soon as the defibrillator is charged",
+            "Give adrenaline 1 mg IV before anything else",
+            "Perform a 12-lead ECG to confirm the rhythm",
+            "Give amiodarone 300 mg IV"
+          ],
+          "correct": 0,
+          "why": "Ventricular fibrillation is a shockable rhythm and the only thing that reliably ends it is defibrillation, with CPR while the machine charges. Adrenaline and amiodarone come after the first shock in the arrest algorithm.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-a2",
+          "origin": "account",
+          "prompt": "Which checks belong to the start of a blood transfusion?",
+          "options": [
+            "Patient identity against the unit, the prescription, the unit's details and expiry, with a second checker",
+            "The patient's blood pressure only",
+            "The unit's colour, checked by you alone",
+            "The patient's temperature, taken after the first 15 minutes"
+          ],
+          "correct": 0,
+          "why": "The check at the bedside is the last barrier against a wrong-unit transfusion: two people, identity against the unit and the prescription, and the expiry. Observations come before, during and after, but they do not replace the identity check.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-a3",
+          "origin": "account",
+          "prompt": "Which measure belongs in the ventilator-associated pneumonia bundle?",
+          "options": [
+            "Head of the bed at 30 to 45 degrees, with daily sedation interruption and oral care",
+            "Changing the ventilator circuit every shift",
+            "Keeping the patient flat to protect the airway",
+            "Routine antibiotics for every ventilated patient"
+          ],
+          "correct": 0,
+          "why": "VAP prevention is a bundle: head up, sedation held daily so the patient can breathe and be assessed, oral care, and no unnecessary circuit changes. Routine circuit changes and prophylactic antibiotics increase harm rather than reduce it.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-a4",
+          "origin": "account",
+          "prompt": "A ventilated patient's high-pressure alarm sounds. What do you check first?",
+          "options": [
+            "The patient first: biting, coughing, secretions or a changed chest, then the circuit for kinks or water",
+            "The ventilator settings, and increase the pressure limit",
+            "The oxygen supply to the wall",
+            "The alarm log, then call the engineer"
+          ],
+          "correct": 0,
+          "why": "A high-pressure alarm means the ventilator cannot get gas in: the cause is usually the patient or the tube, not the machine. Look at the patient and the airway first, then the circuit, and never silence an alarm by widening the pressure limit.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-a5",
+          "origin": "account",
+          "prompt": "A patient is agitated and pulling at their lines while you need to give an IV medication. What do you do?",
+          "options": [
+            "Stop, work out why they are agitated, make the lines safe, and give the medication when it is safe to do so",
+            "Give the medication quickly while a colleague holds their arm",
+            "Skip the dose and record it as refused",
+            "Ask for a restraint so the medication can be given"
+          ],
+          "correct": 0,
+          "why": "Agitation is a symptom: pain, hypoxia, a full bladder, delirium, hypoglycaemia. Restraint or a rushed bolus risks infiltration, a dislodged line and an injury. Settle the cause, secure the access, then give the drug.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas second-round scenario",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-a6",
+          "origin": "account",
+          "prompt": "Which of these rhythms is shockable?",
+          "options": [
+            "Pulseless ventricular tachycardia",
+            "Asystole",
+            "Atrial fibrillation with a normal ventricular rate",
+            "Sinus bradycardia"
+          ],
+          "correct": 0,
+          "why": "Pulseless VT and VF are the two shockable rhythms. Asystole and pulseless electrical activity are not shocked: they get CPR, adrenaline and a search for the reversible cause.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-a7",
+          "origin": "account",
+          "prompt": "Which is the correct order for a structured handover?",
+          "options": [
+            "Identify the patient and the situation, give the background, state your assessment, then recommend what happens next",
+            "Give the history first, then the current numbers, then the name",
+            "List every task you did, then the tasks left",
+            "Read the notes aloud from the beginning"
+          ],
+          "correct": 0,
+          "why": "ISBAR and SBAR put the identification and the situation first so the listener knows what they are hearing, and end in a recommendation so the next step is explicit. The order is the point: it makes the handover usable under pressure.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Al Nas interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11497"
+          }
+        },
+        {
+          "id": "ans-g1",
+          "origin": "generic",
+          "prompt": "A patient with 30% burns arrives in the first hour. Which measurement best guides fluid resuscitation?",
+          "options": [
+            "Hourly urine output, kept at about 0.5 mL/kg per hour in an adult",
+            "The patient's thirst",
+            "Daily weight",
+            "The dressing's condition"
+          ],
+          "correct": 0,
+          "why": "Urine output is the bedside measure of whether resuscitation is working, targeted at about 0.5 mL/kg per hour in adults. Thirst, weight and dressings do not tell you about perfusion hour by hour.",
+          "source": {
+            "label": "General burn-care preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "ans-g2",
+          "origin": "generic",
+          "prompt": "A patient with facial burns is hoarse and has a harsh cough. What do you do?",
+          "options": [
+            "Escalate immediately for airway assessment, and stay with the patient",
+            "Document it and reassess at the next round",
+            "Give oxygen by nasal cannula and continue",
+            "Reassure the patient and offer a drink"
+          ],
+          "correct": 0,
+          "why": "Hoarseness, a harsh cough, soot or singed nasal hair signal an inhalation injury that can close the airway as oedema develops. That is an immediate escalation, not an observation to record.",
+          "source": {
+            "label": "General burn-care preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "ans-g3",
+          "origin": "generic",
+          "prompt": "When is the best time to give analgesia before a burn dressing change?",
+          "options": [
+            "Before the procedure, at the time the prescribed drug peaks, so the dressing can be done with the patient comfortable",
+            "After the dressing, once the pain starts",
+            "Only if the patient asks during the procedure",
+            "At the routine drug round, whenever that falls"
+          ],
+          "correct": 0,
+          "why": "Burn dressing changes are predictably painful, so analgesia is given ahead of time, at the drug's peak, not after the pain has started. Uncontrolled pain also makes the next dressing harder for everyone.",
+          "source": {
+            "label": "General burn-care preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "ans-g4",
+          "origin": "generic",
+          "prompt": "Which is correct for a burn wound at the first dressing?",
+          "options": [
+            "Aseptic technique, no ice on the wound, and a dressing that keeps it covered and warm",
+            "Ice packs to stop the burning process",
+            "Leave it open to the air to dry",
+            "Clean it with alcohol before covering"
+          ],
+          "correct": 0,
+          "why": "Burns are managed with cooling under running water early, then a clean, non-adherent covering and analgesia. Ice causes vasoconstriction and deepens the injury, drying delays healing, and alcohol damages the tissue further.",
+          "source": {
+            "label": "General burn-care preparation",
+            "url": null
+          }
+        }
+      ],
+      "country": "Egypt",
+      "logo_source": "https://alnas-hospital.com/storage/settings/01KDPWEBGCH01217J2DDVTJSF6.png",
+      "photo": "photos/al-nas.webp",
+      "photo_source": "https://alnas-hospital.com/storage/1131/01M5CQ3YHAZBFXWKNF1KSXX82H.jpg",
+      "finding": "7 questions reported from this hospital's interview, each with its source, plus 4 general. Hiring route from their own careers page.",
+      "photos": [
+        {
+          "src": "photos/al-nas-g2.webp",
+          "caption": "Neonatal intensive care unit",
+          "alt": "Nurses caring for a baby in the neonatal unit",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/al-nas-g3.webp",
+          "caption": "Operating theatre",
+          "alt": "The operating theatre in use",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/al-nas-g4.webp",
+          "caption": "The nursing and medical team",
+          "alt": "The hospital team in the lobby",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
+    },
+    {
+      "id": "saudi-german",
+      "kind": "hospital",
+      "name": "Saudi German Hospital — Cairo",
+      "short": "Saudi German",
+      "city": "Cairo",
+      "rank": 3,
+      "logo": "logos/saudi-german.png",
+      "listed": {
+        "label": "Newsweek · Best Specialized Hospitals Middle East 2027",
+        "url": "https://rankings.newsweek.com/best-specialized-hospitals-middle-east-2027"
+      },
+      "note": null,
+      "hiring": {
+        "source": {
+          "label": "Saudi German Health careers, nursing opportunities",
+          "url": "https://career.saudigermanhealth.com/departments/nursing-opportunities"
+        },
+        "lines": [
+          "Nursing has its own opportunities page on the group's careers site.",
+          "Applications are made through the group's Taleo recruitment portal, where the nursing job field can be filtered.",
+          "The group also runs recruitment days and posts them on its careers LinkedIn page."
+        ]
+      },
+      "notes": [
+        {
+          "text": "A registered nurse reported a first interview with the head of department and then the director of nursing, either the same day or on a second visit, with CV-based and situational nursing questions. The report is for the group, not specifically the Cairo branch.",
+          "source": {
+            "label": "Glassdoor, Saudi German Hospitals Group interview reports",
+            "url": "https://www.glassdoor.co.uk/Interview/Saudi-German-Hospitals-Group-Interview-Questions-E393226.htm"
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "sgh-a1",
+          "origin": "account",
+          "prompt": "A patient with diabetic ketoacidosis is admitted. Which set of actions comes first?",
+          "options": [
+            "IV fluid resuscitation, an insulin infusion, and potassium monitoring with replacement as prescribed",
+            "A long-acting insulin dose and a light diet",
+            "Oral rehydration and a repeat glucose in four hours",
+            "Bicarbonate and a diuretic"
+          ],
+          "correct": 0,
+          "why": "DKA is treated with fluids first, then a fixed-rate insulin infusion, with potassium checked and replaced because insulin drives potassium into the cells. Bicarbonate is reserved for specific severe cases and is not routine.",
+          "source": {
+            "label": "Published account of the Saudi German interview (LinkedIn post), DKA question",
+            "url": "https://www.linkedin.com/posts/ibrahim-jamal-a1823439a_%D8%A3%D8%B4%D9%87%D9%80%D9%80%D9%80%D8%B1-%D8%A7%D8%B3%D8%A6%D9%84%D9%87-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B1%D9%81%D9%8A%D9%88%D9%88%D9%88%D9%88-%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-activity-7520178086181498880-2Ah7"
+          }
+        },
+        {
+          "id": "sgh-a2",
+          "origin": "account",
+          "prompt": "When should the rapid response team be called?",
+          "options": [
+            "When a patient meets the deterioration criteria, before an arrest rather than after one",
+            "Only after a cardiac arrest has started",
+            "When the ward is short of staff",
+            "Only when a doctor asks you to"
+          ],
+          "correct": 0,
+          "why": "The rapid response team exists to be called early, on the triggers: a rising respiratory rate, falling saturation, new confusion, a falling blood pressure. Calling it after an arrest defeats the whole point of having it.",
+          "source": {
+            "label": "Published account of the Saudi German interview (LinkedIn post), RRT question",
+            "url": "https://www.linkedin.com/posts/ibrahim-jamal-a1823439a_%D8%A3%D8%B4%D9%87%D9%80%D9%80%D9%80%D8%B1-%D8%A7%D8%B3%D8%A6%D9%84%D9%87-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B1%D9%81%D9%8A%D9%88%D9%88%D9%88%D9%88-%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-activity-7520178086181498880-2Ah7"
+          }
+        },
+        {
+          "id": "sgh-g1",
+          "origin": "generic",
+          "prompt": "A patient with COPD has an SpO2 of 99% on 4 litres of oxygen. What do you do?",
+          "options": [
+            "Review the prescription and the target range, and reduce the oxygen towards the prescribed target",
+            "Leave it, a high saturation is always good",
+            "Increase the oxygen to keep it above 98%",
+            "Stop the oxygen completely and recheck in an hour"
+          ],
+          "correct": 0,
+          "why": "In COPD the target range is usually 88 to 92%, and too much oxygen can raise the carbon dioxide. The safe action is to work to the prescribed target and reassess, not to chase a normal saturation or to stop oxygen abruptly.",
+          "source": {
+            "label": "General medical-ward preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "sgh-g2",
+          "origin": "generic",
+          "prompt": "An older patient becomes suddenly confused on day two of admission. What is your first move?",
+          "options": [
+            "Assess for a cause: hypoxia, infection, pain, constipation, drugs and hypoglycaemia, and escalate",
+            "Ask for a sedative so they stay in bed",
+            "Move them nearer the nurses' station and continue",
+            "Record it as part of their dementia"
+          ],
+          "correct": 0,
+          "why": "New confusion is a symptom with a cause, and in an older inpatient the common ones are infection, hypoxia, pain, constipation, a new drug and low glucose. Sedation hides the symptom and increases falls and delirium.",
+          "source": {
+            "label": "General medical-ward preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "sgh-g3",
+          "origin": "generic",
+          "prompt": "A patient with acute kidney injury has had 200 mL of urine in 12 hours. What is your priority?",
+          "options": [
+            "Report the falling output, check the fluid balance and weight, and review the drugs that are renally cleared",
+            "Encourage more oral fluids and recheck tomorrow",
+            "Give a diuretic to make more urine",
+            "Record it and wait for the morning round"
+          ],
+          "correct": 0,
+          "why": "Oliguria in AKI needs prompt review: the fluid balance, the weight, the bloods, and the drugs that accumulate when the kidneys are failing. A diuretic makes urine without improving the kidney, and waiting loses time.",
+          "source": {
+            "label": "General medical-ward preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "sgh-g4",
+          "origin": "generic",
+          "prompt": "Which patient should be seen first in a busy medical ward?",
+          "options": [
+            "A patient with a new systolic murmur, fever and a raised respiratory rate",
+            "A patient requesting a shower",
+            "A patient whose family is waiting to speak to the doctor",
+            "A patient asking for their discharge summary"
+          ],
+          "correct": 0,
+          "why": "New murmur with fever and tachypnoea suggests endocarditis or sepsis and needs assessment now. The others are requests that can be scheduled; the clinical picture cannot.",
+          "source": {
+            "label": "General medical-ward preparation",
+            "url": null
+          }
+        }
+      ],
+      "country": "Egypt",
+      "logo_source": "https://sgheg.com/images/logos/SGH-cairo-logo-02-min.webp",
+      "photo": "photos/saudi-german.webp",
+      "photo_source": "https://sgheg.com/images/about/Cairo-min_result.webp",
+      "finding": "2 questions reported from this hospital's interview, each with its source, plus 4 general. Hiring route from their own careers site.",
+      "photos": [
+        {
+          "src": "photos/saudi-german-g2.webp",
+          "caption": "The group’s Alexandria branch",
+          "alt": "Saudi German Hospital Alexandria branch",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
+    },
+    {
+      "id": "dar-al-fouad",
+      "kind": "hospital",
+      "name": "Dar Al Fouad Hospital",
+      "short": "Dar Al Fouad",
+      "city": "Nasr City · 6th of October",
+      "rank": 4,
+      "logo": "logos/dar-al-fouad.png",
+      "listed": {
+        "label": "Newsweek · Best Specialized Hospitals Middle East 2027",
+        "url": "https://rankings.newsweek.com/best-specialized-hospitals-middle-east-2027"
+      },
+      "note": null,
+      "hiring": {
+        "source": {
+          "label": "Alameda Healthcare careers page (Dar Al Fouad's group)",
+          "url": "https://alameda-hc.com/careers/"
+        },
+        "lines": [
+          "Applications go through the group's careers page, by form or by phone.",
+          "The page sets out the training and development offer, benefits and internal promotion route rather than a list of steps.",
+          "The hospital advertises nursing vacancies through the group and through recruitment posts."
+        ]
+      },
+      "notes": [
+        {
+          "text": "A candidate reported applying in person or by email, a reply in about three weeks, and an interview with the deputy medical director.",
+          "source": {
+            "label": "Glassdoor, Dar Al Fouad Hospital interview reports",
+            "url": "https://www.glassdoor.co.uk/Interview/Dar-Al-Fouad-Hospital-Interview-Questions-E258329.htm"
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "daf-a1",
+          "origin": "account",
+          "prompt": "Which of these is one of the International Patient Safety Goals?",
+          "options": [
+            "Identify patients correctly",
+            "Reduce the cost of consumables",
+            "Shorten the discharge paperwork",
+            "Increase the number of beds per nurse"
+          ],
+          "correct": 0,
+          "why": "The International Patient Safety Goals are about correct identification, effective communication, safe high-alert medications, safe surgery, infection control and falls risk. They are clinical safety aims, not operational targets.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11496"
+          }
+        },
+        {
+          "id": "daf-a2",
+          "origin": "account",
+          "prompt": "Which of these is one of the WHO's five moments for hand hygiene?",
+          "options": [
+            "Before touching a patient",
+            "Before writing in the notes",
+            "After answering the phone",
+            "Before entering the building"
+          ],
+          "correct": 0,
+          "why": "The five moments are before touching a patient, before a clean procedure, after body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Notes, phones and corridors are not the moments.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11496"
+          }
+        },
+        {
+          "id": "daf-a3",
+          "origin": "account",
+          "prompt": "What is GAHAR?",
+          "options": [
+            "Egypt's General Authority for Healthcare Accreditation and Regulation",
+            "A Saudi classification system for nurses",
+            "A type of central venous catheter",
+            "An international hand-hygiene campaign"
+          ],
+          "correct": 0,
+          "why": "GAHAR is the Egyptian authority that accredits and regulates healthcare facilities, and its standards are what an Egyptian hospital is surveyed against. Knowing the local accreditor is part of knowing the ward you are applying to.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11496"
+          }
+        },
+        {
+          "id": "daf-a4",
+          "origin": "account",
+          "prompt": "A patient arrives with sudden weakness on one side and slurred speech. Which statement is correct?",
+          "options": [
+            "Imaging comes first, because clot-busting treatment is for ischaemic stroke and is dangerous in haemorrhage",
+            "Thrombolysis is safe in every stroke",
+            "Stroke care starts after the 24-hour observation period",
+            "The type of stroke does not change the treatment"
+          ],
+          "correct": 0,
+          "why": "Ischaemic and haemorrhagic stroke look the same at the bedside and are treated in opposite ways, so imaging decides the path. Time still matters: the assessment and the scan are done urgently, not after a day of observation.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11496"
+          }
+        },
+        {
+          "id": "daf-a5",
+          "origin": "account",
+          "prompt": "Which of these is a high-alert medication that needs an independent second check?",
+          "options": [
+            "Insulin",
+            "Paracetamol",
+            "Saline 0.9% flush",
+            "A multivitamin tablet"
+          ],
+          "correct": 0,
+          "why": "High-alert medicines carry a heightened risk of serious harm when they go wrong: insulin, heparin, concentrated potassium, opioids, chemotherapy. They are the ones with an independent double check and clear labelling.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11496"
+          }
+        },
+        {
+          "id": "daf-a6",
+          "origin": "account",
+          "prompt": "A red area over the sacrum does not blanch when pressed, and the skin is intact. Which pressure injury stage is this?",
+          "options": [
+            "Stage 1",
+            "Stage 2",
+            "Stage 3",
+            "Deep tissue injury with full-thickness loss"
+          ],
+          "correct": 0,
+          "why": "Non-blanching redness with intact skin is a stage 1 pressure injury: the tissue is damaged but the skin has not broken. Stage 2 is partial-thickness loss, and stages 3 and 4 involve full-thickness loss.",
+          "source": {
+            "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics",
+            "url": "https://t.me/nursingrecruitmentchannel/11496"
+          }
+        },
+        {
+          "id": "daf-g1",
+          "origin": "generic",
+          "prompt": "Which solution needs a central line rather than a peripheral cannula?",
+          "options": [
+            "Total parenteral nutrition",
+            "0.9% sodium chloride",
+            "A single dose of IV paracetamol",
+            "5% glucose over four hours"
+          ],
+          "correct": 0,
+          "why": "TPN is hyperosmolar and irritant, so it goes through a central line where the flow dilutes it. Given peripherally it causes phlebitis and tissue damage. Isotonic fluids and a single small dose are fine peripherally.",
+          "source": {
+            "label": "General ward preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "daf-g2",
+          "origin": "generic",
+          "prompt": "Which practice reduces central line associated bloodstream infection?",
+          "options": [
+            "Hand hygiene, full barrier precautions at insertion, chlorhexidine skin prep, and daily review of whether the line is still needed",
+            "Changing the dressing every day regardless of condition",
+            "Routine replacement of the line every 72 hours",
+            "Flushing with antibiotics at the end of each shift"
+          ],
+          "correct": 0,
+          "why": "The CLABSI bundle is insertion care plus daily necessity review. Routine line replacement and antibiotic flushes do not prevent infection and add their own risks; dressings change when soiled or loose, not on a fixed daily rule.",
+          "source": {
+            "label": "General ward preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "daf-g3",
+          "origin": "generic",
+          "prompt": "A post-operative patient has a temperature of 38.5C on day three with a cough. What is your priority?",
+          "options": [
+            "Assess the chest and the wound, take the observations in full, and escalate for review and cultures",
+            "Give paracetamol and record the temperature as normal",
+            "Wait for the routine daily bloods",
+            "Remove the dressing to let air at the wound"
+          ],
+          "correct": 0,
+          "why": "Day-three fever after surgery points at the chest, the wound or a line, and the assessment is what tells them apart. Paracetamol hides the fever without treating the cause, and opening a clean dressing invites infection in.",
+          "source": {
+            "label": "General ward preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "daf-g4",
+          "origin": "generic",
+          "prompt": "What is the correct action when a patient's IV site is red, swollen and painful?",
+          "options": [
+            "Stop the infusion, remove the cannula, elevate the limb and document and report it",
+            "Slow the infusion and keep using the site",
+            "Flush the cannula to check it still works",
+            "Apply a warm compress and continue the infusion"
+          ],
+          "correct": 0,
+          "why": "Redness, swelling and pain at the site is phlebitis or infiltration: the infusion stops, the cannula comes out, the limb is elevated and the event is documented and reported. Flushing or continuing pushes fluid into the tissue.",
+          "source": {
+            "label": "General ward preparation",
+            "url": null
+          }
+        }
+      ],
+      "country": "Egypt",
+      "logo_source": "https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2025/02/dar-logo.png",
+      "photo": "photos/dar-al-fouad.webp",
+      "photo_source": "https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2024/02/DSC_3077-1-scaled.jpg",
+      "finding": "6 questions reported from this hospital's interview, each with its source, plus 4 general. Hiring route through the group's careers page.",
+      "photos": [
+        {
+          "src": "photos/dar-al-fouad-g2.webp",
+          "caption": "Operating theatre",
+          "alt": "Operating theatre",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/dar-al-fouad-g3.webp",
+          "caption": "MRI suite",
+          "alt": "MRI scanner room",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/dar-al-fouad-g4.webp",
+          "caption": "CT scanner room",
+          "alt": "CT scanner room",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        }
+      ]
+    },
+    {
+      "id": "cleopatra",
+      "kind": "hospital",
+      "name": "Cleopatra Hospital — Heliopolis",
+      "short": "Cleopatra",
+      "city": "Cairo · Heliopolis",
+      "rank": 5,
+      "logo": "logos/cleopatra.png",
+      "listed": {
+        "label": "Newsweek · Best Specialized Hospitals Middle East 2027",
+        "url": "https://rankings.newsweek.com/best-specialized-hospitals-middle-east-2027"
+      },
+      "note": null,
+      "hiring": {
+        "source": {
+          "label": "Cleopatra Hospitals Group careers page",
+          "url": "https://www.cleopatrahospitals.com/en/careers/"
+        },
+        "lines": [
+          "The careers page sets out recruitment, training and development, performance review, benefits and rewards.",
+          "It describes an internship programme for medical and non-medical graduates rather than a published step-by-step hiring route.",
+          "Vacancies are advertised by the group; the careers page itself does not publish a live list."
+        ]
+      },
+      "notes": [],
+      "items": [
+        {
+          "id": "clp-g1",
+          "origin": "generic",
+          "prompt": "Four patients arrive at the same time. Which one do you see first?",
+          "options": [
+            "An adult with severe difficulty breathing and a silent chest",
+            "An adult with a sprained ankle",
+            "A child with a rash and no fever",
+            "An adult asking for a sick-leave certificate"
+          ],
+          "correct": 0,
+          "why": "A silent chest with severe respiratory distress is imminent respiratory failure and outranks everything else in the queue. Triage is about the threat to the airway, breathing and circulation, not about who arrived first.",
+          "source": {
+            "label": "General emergency preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "clp-g2",
+          "origin": "generic",
+          "prompt": "A patient with a suspected fracture has a pale, cold, pulseless foot. What is your priority?",
+          "options": [
+            "Escalate immediately as a vascular emergency and keep the limb still and at the level ordered",
+            "Give analgesia and wait for the X-ray",
+            "Ask the patient to wiggle their toes to check",
+            "Apply a tight bandage to support the fracture"
+          ],
+          "correct": 0,
+          "why": "A pale, cold, pulseless limb is a threatened limb: the blood supply is compromised and the clock is running. It needs the orthopaedic or vascular team now, not an X-ray queue, and never a tighter bandage.",
+          "source": {
+            "label": "General emergency preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "clp-g3",
+          "origin": "generic",
+          "prompt": "Which is the correct sequence when a patient collapses in the corridor?",
+          "options": [
+            "Check safety and response, call for help and the arrest team, open the airway and check breathing, then start CPR",
+            "Start CPR immediately without checking anything",
+            "Move the patient to a bed first",
+            "Find the patient's notes before starting"
+          ],
+          "correct": 0,
+          "why": "The order is safety, response, help, airway and breathing, then compressions. Calling for help early is what brings the team and the defibrillator; moving the patient or hunting for notes wastes the first minute.",
+          "source": {
+            "label": "General emergency preparation",
+            "url": null
+          }
+        },
+        {
+          "id": "clp-g4",
+          "origin": "generic",
+          "prompt": "A patient is brought in after a road traffic collision and is drowsy. Which observation do you record first?",
+          "options": [
+            "Airway, breathing and circulation, with the level of consciousness",
+            "Weight and height",
+            "The full past medical history",
+            "The insurance details"
+          ],
+          "correct": 0,
+          "why": "In a trauma arrival the primary survey comes before any history: airway with cervical spine control, breathing, circulation, disability and exposure. Paperwork and history follow once the patient is safe.",
+          "source": {
+            "label": "General emergency preparation",
+            "url": null
+          }
+        }
+      ],
+      "country": "Egypt",
+      "logo_source": "https://cleopatrahospitals.com/themekit/media/logos/logo_en.png",
+      "finding": "Official careers page found, no live vacancy list and no published interview account. The questions here are general preparation and say so."
+    },
+    {
+      "id": "kfshrc",
+      "kind": "hospital",
+      "name": "King Faisal Specialist Hospital & Research Centre",
+      "short": "KFSH&RC",
+      "city": "Riyadh · Jeddah · Madinah",
+      "country": "Saudi Arabia",
+      "rank": 1,
+      "logo": "logos/kfshrc.svg",
+      "logo_source": "https://www.kfshrc.edu.sa/-/media/project/kfshrc-new/header/logo.svg",
+      "listed": {
+        "label": "KFSH&RC careers portal",
+        "url": "https://services.kfshrc.edu.sa/en/home/careers"
+      },
+      "note": "One of the two Saudi referral centres nurses most often ask about. No published nursing interview question set exists for it, so this card carries the hiring route, the shape of the interview and general preparation, not a question list presented as theirs.",
+      "hiring": {
+        "source": {
+          "label": "KFSH&RC recruitment process (official)",
+          "url": "https://services.kfshrc.edu.sa/en/home/careers/recruitmentprocess"
+        },
+        "lines": [
+          "Applications go through the KFSH&RC careers portal, which lists nursing posts across Riyadh, Jeddah and Madinah.",
+          "The portal publishes the recruitment process step by step, from screening to the panel interview and the offer.",
+          "Expect the interview in English for clinical posts: the panel assesses clinical reasoning and communication in English, not just your CV."
+        ]
+      },
+      "notes": [
+        {
+          "text": "The interview is usually a panel of two to four people, held in person or remotely, and it weighs problem solving and handling pressure heavily alongside communication and knowledge of hospital policy. Reported for KFSH&RC by a Saudi careers site, not by the hospital.",
+          "source": {
+            "label": "abdullah9vi.com, KFSH&RC interview guide, read 8 Dec 2026",
+            "url": "https://www.abdullah9vi.com/2026/05/kfshrc-interview-guide-2026.html"
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "kfsh-g1",
+          "origin": "generic",
+          "prompt": "A patient's family asks you a question about the diagnosis that the doctor has not yet discussed with them. What do you say?",
+          "options": [
+            "Answer it, since they have a right to know",
+            "Explain that the doctor will discuss the plan, offer to arrange that conversation, and stay with them",
+            "Say you are not allowed to talk to families",
+            "Refer them to the hospital website"
+          ],
+          "correct": 1,
+          "why": "Explaining the diagnosis is the treating doctor's job. Your job is to keep the family informed about nursing care, arrange the conversation they need, and not leave them feeling dismissed.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfsh-g2",
+          "origin": "generic",
+          "prompt": "Two of your patients need attention at the same moment. How do you decide who first?",
+          "options": [
+            "Whichever room is closer",
+            "The one whose observation is most abnormal, using an ABCDE assessment, and call for help for the other",
+            "The one who called first",
+            "The one whose family is present"
+          ],
+          "correct": 1,
+          "why": "Priority follows physiology, not order of asking. Assess both briefly with ABCDE, start on the more unstable patient, and escalate for a second nurse rather than trying to be in two places.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfsh-g3",
+          "origin": "generic",
+          "prompt": "You realise you gave a medication an hour early. What do you do first?",
+          "options": [
+            "Record it as given at the correct time",
+            "Assess the patient and tell the nurse in charge and the prescriber",
+            "Wait to see whether anything happens",
+            "Write an incident report and tell nobody"
+          ],
+          "correct": 1,
+          "why": "Patient safety comes before paperwork or reputation. Assess, escalate, monitor, then document honestly and file the incident report.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfsh-g4",
+          "origin": "generic",
+          "prompt": "Why do you want to work at a referral centre rather than a general hospital?",
+          "options": [
+            "Because the salary is higher",
+            "Because the cases are more complex and the standards and teaching are stronger, and say what you bring to that",
+            "Because it is closer to home",
+            "Because it is easier work"
+          ],
+          "correct": 1,
+          "why": "Referral centres select for nurses who want complex cases and continuous learning. Name the specific area you want to grow in and what you already do well.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        }
+      ],
+      "finding": "Official careers portal and recruitment process found. No published nursing question set from the hospital or its candidates was found; the preparation here is general and says so."
+    },
+    {
+      "id": "kfmc",
+      "kind": "hospital",
+      "name": "King Fahad Medical City",
+      "short": "KFMC",
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "rank": 2,
+      "logo": "logos/kfmc.png",
+      "logo_source": "https://www.kfmc.med.sa/_catalogs/masterpage/Responsive/images/logo-01.png",
+      "photo": "photos/kfmc.webp",
+      "photo_source": "https://www.kfmc.med.sa/EN/HomeSlider/12.jpg",
+      "listed": {
+        "label": "KFMC careers portal",
+        "url": "https://vacancy.kfmc.med.sa/EN/Vacancies.aspx"
+      },
+      "note": "A large Ministry of Health medical city in Riyadh. It publishes its recruitment journey but no nursing interview questions, so this card gives you the route, what the process looks like and general preparation rather than a question list under its name.",
+      "hiring": {
+        "source": {
+          "label": "KFMC Recruitment Journey (official)",
+          "url": "https://www.kfmc.med.sa/EN/JoinUs/Pages/Recruitment.aspx"
+        },
+        "lines": [
+          "Search the vacancies portal for the post, then apply online: you must register a username and password before you can submit a CV.",
+          "Name exactly as written in your passport, current contact numbers, and the highest degree you hold with the programme dates in month and year.",
+          "List each role separately if you held more than one job in the same organisation, and account for any gap in employment."
+        ]
+      },
+      "items": [
+        {
+          "id": "kfmc-g1",
+          "origin": "generic",
+          "prompt": "How would you prepare a patient for a procedure they are anxious about?",
+          "options": [
+            "Tell them not to worry and get on with it",
+            "Explain what will happen step by step, check what they understood, answer questions and get consent",
+            "Give them the leaflet and leave them to read it",
+            "Ask the doctor to explain everything"
+          ],
+          "correct": 1,
+          "why": "Anxiety drops when the patient knows the sequence and has had a chance to ask. Explaining, checking understanding and confirming consent is the nursing part; the leaflet alone is not.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfmc-g2",
+          "origin": "generic",
+          "prompt": "A colleague asks you to witness a controlled drug check while they are clearly rushed. What do you do?",
+          "options": [
+            "Sign quickly to keep the ward moving",
+            "Do the check properly, count together and confirm the entry before signing",
+            "Refuse to witness at all",
+            "Sign and report it later"
+          ],
+          "correct": 1,
+          "why": "The signature is a legal record that the count happened. Doing it properly takes seconds; doing it fast is how discrepancies and harm begin.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfmc-g3",
+          "origin": "generic",
+          "prompt": "You suspect a patient is being harmed at home. What are your first steps?",
+          "options": [
+            "Ask the family directly and accept their answer",
+            "Assess and document objectively, follow the hospital safeguarding policy and escalate to the named safeguarding lead",
+            "Do nothing without proof",
+            "Tell the patient to call the police"
+          ],
+          "correct": 1,
+          "why": "Suspicion is enough to escalate. Document what you observed in the patient's own words, follow the safeguarding pathway, and do not investigate alone.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfmc-g4",
+          "origin": "generic",
+          "prompt": "What would you do in your first month here to become safe on the ward?",
+          "options": [
+            "Wait to be told what to do",
+            "Learn the ward's policies, the emergency trolley, the escalation numbers and who to ask, and ask for a preceptor",
+            "Only do tasks you already know",
+            "Work extra shifts to learn faster"
+          ],
+          "correct": 1,
+          "why": "Safety comes from knowing the local system: policies, equipment location, escalation route and a named person to check with. Say that plainly.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        }
+      ],
+      "finding": "Official recruitment route and process found. No published nursing interview questions from this hospital or its candidates were found, so the questions here are general preparation and say so.",
+      "photos": [
+        {
+          "src": "photos/kfmc-g2.webp",
+          "caption": "Main entrance",
+          "alt": "Main entrance with the flag line",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        },
+        {
+          "src": "photos/kfmc-g3.webp",
+          "caption": "The campus from the road",
+          "alt": "The campus seen from the road",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        },
+        {
+          "src": "photos/kfmc-g4.webp",
+          "caption": "Buildings and grounds",
+          "alt": "Hospital buildings and landscaped grounds",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        },
+        {
+          "src": "photos/kfmc-g5.webp",
+          "caption": "The medical city in Riyadh",
+          "alt": "The medical city in its Riyadh setting",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
+    },
+    {
+      "id": "al-salam",
+      "kind": "hospital",
+      "name": "As-Salam International Hospital",
+      "short": "As-Salam",
+      "city": "Maadi, Cairo",
+      "country": "Egypt",
+      "rank": 4,
+      "logo": "logos/al-salam.png",
+      "logo_source": "https://assalammaadi.alameda-hc.com/wp-content/uploads/sites/11/2024/07/logo-assih-updated.-ENG-1.png",
+      "photo": "photos/al-salam.webp",
+      "photo_source": "https://assalammaadi.alameda-hc.com/wp-content/uploads/sites/11/2024/03/760.jpg",
+      "photos": [
+        {
+          "src": "photos/al-salam-g2.webp",
+          "caption": "Operating theatre",
+          "alt": "Operating theatre",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/al-salam-g3.webp",
+          "caption": "Imaging suite",
+          "alt": "Imaging suite",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/al-salam-g4.webp",
+          "caption": "Patient room",
+          "alt": "Patient room",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/al-salam-g5.webp",
+          "caption": "Intensive care bed space",
+          "alt": "Intensive care bed space",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        }
+      ],
+      "profile": "A private hospital in Maadi, Cairo, part of the Alameda Healthcare group. It is organised around centres of excellence rather than loose departments: cancer care, cardiac sciences, orthopaedics, spine and joints, minimally invasive and robotic surgery, renal sciences, respiratory disease, neurosciences, and gastrointestinal and liver transplants.",
+      "profile_source": {
+        "label": "As-Salam International Hospital, own site",
+        "url": "https://assalammaadi.alameda-hc.com/"
+      },
+      "accreditation": {
+        "label": "JCI (Joint Commission International)",
+        "source": {
+          "label": "As-Salam International Hospital, accreditations page, read 8 Dec 2026",
+          "url": "https://assalammaadi.alameda-hc.com/accreditations/"
+        }
+      },
+      "listed": {
+        "label": "As-Salam careers page",
+        "url": "https://assalammaadi.alameda-hc.com/careers-2/"
+      },
+      "note": "A heavy Cairo name and JCI accredited. No published nursing interview account exists for it that I could find, so this card gives the hiring route, the profile, the accreditations and general preparation, and says so.",
+      "hiring": {
+        "source": {
+          "label": "As-Salam International Hospital careers page (official)",
+          "url": "https://assalammaadi.alameda-hc.com/careers-2/"
+        },
+        "lines": [
+          "Vacancies are posted on the hospital's own careers page, grouped by the role, with the job summary and the qualifications for each.",
+          "The page lists the posts open at the time of reading; nursing posts appear there when they are open, so check it rather than sending a CV blind.",
+          "The group hotline for enquiries is 19885."
+        ]
+      },
+      "framing": {
+        "labelled": "General preparation. As-Salam does not publish its nursing interview format and no candidate account was found, so this is guidance rather than a report of their interview.",
+        "parts": [
+          "Most private-hospital nursing interviews in Egypt run in two passes: a short screening conversation with HR, then a technical panel with nursing management from the department you applied to.",
+          "Expect the technical pass to stay in your specialty. If you applied to ICU, they will ask ICU. If you applied to oncology, they will ask oncology.",
+          "Expect at least one question about a situation you handled, and one about a policy you follow: hand hygiene, medication safety, or patient identification."
+        ],
+        "say": [
+          "Answer in the order you would act: assess, escalate, then document.",
+          "Name the policy you would follow by what it does, not by its number.",
+          "Say what you have not done yet, and how you would learn it."
+        ],
+        "avoid": [
+          "Do not claim experience you cannot describe in detail; the next question will find it.",
+          "Do not criticise a previous employer or manager.",
+          "Do not answer a clinical question with a guess. Say how you would find the answer and who you would ask."
+        ]
+      },
+      "items": [
+        {
+          "id": "asl-g1",
+          "origin": "generic",
+          "prompt": "A patient on your ward becomes suddenly short of breath and their oxygen saturation is falling. What do you do first?",
+          "options": [
+            "Wait for the doctor's round",
+            "Sit them upright, give oxygen per protocol, call for help and start an ABCDE assessment",
+            "Document the observation and recheck in an hour",
+            "Send them to radiology yourself"
+          ],
+          "correct": 1,
+          "why": "Position and oxygen buy time while help arrives, and ABCDE tells you and the team what is actually failing. Documenting and waiting are the two ways this goes wrong.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "asl-g2",
+          "origin": "generic",
+          "prompt": "You are asked to give a drug you have not given before. What do you do?",
+          "options": [
+            "Give it, the prescription is signed",
+            "Check the prescription against the policy, look up the drug and confirm with a senior nurse or pharmacist before giving it",
+            "Refuse and ask for another patient",
+            "Give half the dose"
+          ],
+          "correct": 1,
+          "why": "A signature is not the same as your competence. Checking the prescription, the reference and a senior colleague is the safe route and is expected of a new nurse.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "asl-g3",
+          "origin": "generic",
+          "prompt": "A patient's family is angry about a delay in treatment. What do you do?",
+          "options": [
+            "Explain that the hospital is busy",
+            "Listen, acknowledge what happened, tell them what you can do now and who will speak to them next",
+            "Ask security to step in",
+            "Tell them to complain formally"
+          ],
+          "correct": 1,
+          "why": "Anger usually drops when someone listens and gives a concrete next step. Explaining the workload sounds like an excuse; escalation without listening escalates the anger.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "asl-g4",
+          "origin": "generic",
+          "prompt": "Why this hospital, and what do you want from the next two years here?",
+          "options": [
+            "Any hospital is fine",
+            "Name what this hospital is known for in your specialty, and the skill you want to build here",
+            "Say you need the salary",
+            "Say you want to be a manager"
+          ],
+          "correct": 1,
+          "why": "It shows you looked at the place and know what you want to learn. A specific skill and a specific centre is the answer that lands.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        }
+      ],
+      "finding": "Official careers page, a sourced profile and JCI accreditation found. No published nursing interview account found, so the framing and the questions are labelled general preparation."
+    }
+  ]
+}

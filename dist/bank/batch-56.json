@@ -1,0 +1,687 @@
+{
+ "batch_id": "batch-56",
+ "generated_at": "2026-12-07T14:54:09+02:00",
+ "title": "NurseBank batch 56",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 3,
+   "management_of_care": 5,
+   "pharm": 4,
+   "physiological_adaptation": 3,
+   "psychosocial": 2,
+   "risk_potential": 2,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 25
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "round_vs_admission",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is about to start the medication round when a new client arrives breathless. What should she do?",
+   "options": [
+    "Ask an unlicensed assistant to assess the new client",
+    "Finish the whole medication round first",
+    "Assess the new client and arrange cover for the medication round",
+    "Send the new client to the waiting room"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A breathless new arrival needs immediate assessment, and the round is covered so neither is neglected.",
+   "explanations_wrong": {
+    "0": "Assessment of a breathless client needs a nurse.",
+    "1": "Finishing the round first delays care for a hypoxic client.",
+    "3": "Sending a breathless client away is unsafe."
+   },
+   "key_point": "New deterioration outranks a routine round.",
+   "id": "nclex-0804"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "ambulation_delegation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which client can be delegated to an unlicensed assistive person for ambulation?",
+   "options": [
+    "A client who is dizzy on standing",
+    "A client who walked independently yesterday and feels steady",
+    "A client with a new below-knee cast",
+    "A client two hours after spinal anaesthesia"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A client with an established, steady walk can be assisted by trained support staff.",
+   "explanations_wrong": {
+    "0": "Dizziness on standing needs nursing assessment.",
+    "2": "A new cast needs neurovascular assessment.",
+    "3": "A recent spinal anaesthetic carries a fall risk."
+   },
+   "key_point": "Delegate ambulation only for a steady, established walker.",
+   "id": "nclex-0805"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "chain_of_command",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A provider gives an order the nurse believes is unsafe. What should the nurse do?",
+   "options": [
+    "Ask another nurse to give it instead",
+    "Clarify with the provider and escalate to the supervisor if unresolved",
+    "Alter the order to a safer dose and give it",
+    "Carry out the order because the provider wrote it"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "An unsafe order is clarified and, if unresolved, escalated through the chain of command before anything is given.",
+   "explanations_wrong": {
+    "3": "A signature does not make an unsafe order safe.",
+    "2": "Changing an order without authority is not permitted.",
+    "0": "Passing it to a colleague does not remove the risk."
+   },
+   "key_point": "Unsafe order: clarify, then escalate.",
+   "id": "nclex-0806"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "teaching_documentation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse teaches a client about a new medicine. Which entry shows the teaching was effective?",
+   "options": [
+    "The teaching was completed on admission",
+    "The client nodded during the explanation",
+    "The client states the dose, timing and one side effect to report",
+    "The nurse gave the client a leaflet"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A client restating the key points shows the teaching was understood and can be applied.",
+   "explanations_wrong": {
+    "0": "Completion is not evidence of learning.",
+    "1": "Nodding does not confirm comprehension.",
+    "3": "Giving a leaflet does not show understanding."
+   },
+   "key_point": "Teaching: document what the client can restate.",
+   "id": "nclex-0807"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "infectious_placement",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with an airborne infection needs a bed. Which placement is correct?",
+   "options": [
+    "A room shared with a client who has the same organism",
+    "A bay with other clients who are well",
+    "A negative pressure single room with the door closed",
+    "The bed nearest the ward entrance"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Airborne infections need a negative pressure room to prevent spread through the corridor and to other clients.",
+   "explanations_wrong": {
+    "0": "Cohorting is used for some organisms but not for airborne spread in this way.",
+    "1": "A shared bay exposes other clients.",
+    "3": "A bed near the entrance increases traffic past the room."
+   },
+   "key_point": "Airborne infection: negative pressure single room.",
+   "id": "nclex-0808"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "orthostatic_teaching",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting a new antihypertensive is being taught. Which instruction is correct?",
+   "options": [
+    "Stand up quickly to get used to the medicine",
+    "Take the medicine only when the pressure is high",
+    "Rise slowly from lying or sitting and report dizziness",
+    "Stop the medicine if you feel light headed once"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Antihypertensives can cause a postural drop, so slow position changes reduce the risk of fainting.",
+   "explanations_wrong": {
+    "0": "Standing quickly increases the risk of a fall.",
+    "1": "The medicine is taken regularly as prescribed.",
+    "3": "A single episode is reported rather than the drug being stopped."
+   },
+   "key_point": "Antihypertensives: rise slowly, report dizziness.",
+   "id": "nclex-0809"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "anticoagulant_safety",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which instruction does the nurse give a client starting an anticoagulant?",
+   "options": [
+    "Stop the drug before any dental work without advice",
+    "Use a soft toothbrush and an electric razor and report unusual bruising",
+    "Take aspirin for headaches without asking",
+    "Double the dose if one is missed"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Bleeding risk means soft dental care, safe shaving and reporting bruising, with no added antiplatelet drugs without advice.",
+   "explanations_wrong": {
+    "0": "Stopping before procedures needs medical advice.",
+    "2": "Aspirin adds to the bleeding risk.",
+    "3": "Doubling a dose can cause dangerous over-anticoagulation."
+   },
+   "key_point": "Anticoagulant: soft brush, electric razor, report bruising.",
+   "id": "nclex-0810"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "opioid_sedation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Before giving a prescribed opioid the nurse finds the client drowsy with a respiratory rate of 9/min. What should she do?",
+   "options": [
+    "Withhold the dose, stimulate the client and notify the prescriber",
+    "Give the dose because it is prescribed",
+    "Give the dose and start oxygen without reporting",
+    "Give half the dose and reassess later"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low respiratory rate with drowsiness suggests opioid effect, so the dose is withheld and the client assessed and reported.",
+   "explanations_wrong": {
+    "1": "Giving the dose risks respiratory arrest.",
+    "2": "Oxygen without reporting masks a serious deterioration.",
+    "3": "A reduced dose still adds to the depression."
+   },
+   "key_point": "Drowsy with slow breathing: hold the opioid, report.",
+   "id": "nclex-0811"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "diuretic_dizziness",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client on a diuretic reports dizziness on standing. What should the nurse do?",
+   "options": [
+    "Increase the dose to improve the effect",
+    "Check lying and standing blood pressures and report the finding",
+    "Tell the client to drink less fluid",
+    "Reassure him that dizziness is harmless"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A postural drop from diuresis needs measurement and reporting, with advice on rising slowly and fall prevention.",
+   "explanations_wrong": {
+    "0": "Increasing the dose worsens the drop.",
+    "2": "Fluid restriction can worsen the problem.",
+    "3": "Dismissing dizziness risks a fall."
+   },
+   "key_point": "Diuretic dizziness: check postural pressures and report.",
+   "id": "nclex-0812"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "transfusion_identity",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Two nurses check a unit of blood before transfusion. What must they verify?",
+   "options": [
+    "That the unit was ordered by the nurse",
+    "That the bag is warm to the touch",
+    "The client's identity and the unit number against the order and the compatibility label",
+    "That the client has no fever today"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "The two-person check matches the client, the unit and the compatibility label, which prevents a wrong-blood transfusion.",
+   "explanations_wrong": {
+    "0": "Nurses do not order blood units, so this is not a check at the bedside.",
+    "1": "Warmth does not verify compatibility.",
+    "3": "Fever would be assessed, but identity matching is the check that prevents the error."
+   },
+   "key_point": "Blood: two-nurse identity and unit check.",
+   "id": "nclex-0813"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "non_slip_footwear",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which measure reduces fall risk for a client who walks with a frame?",
+   "options": [
+    "Keeping the frame across the room",
+    "Well-fitting non-slip footwear with the frame within reach",
+    "Walking in socks on a polished floor",
+    "Wearing loose slippers that can slip off"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Secure footwear and a reachable frame give stability, which prevents falls.",
+   "explanations_wrong": {
+    "0": "A frame out of reach cannot be used.",
+    "2": "Socks on a polished floor slip easily.",
+    "3": "Loose slippers increase tripping."
+   },
+   "key_point": "Falls: non-slip shoes and the frame in reach.",
+   "id": "nclex-0814"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "medication_storage",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How are controlled drugs stored on a ward?",
+   "options": [
+    "In the general medication trolley with the other drugs",
+    "In a locked cupboard with a record of each dose and a second signature",
+    "In the treatment room drawer with a note of the count",
+    "At the bedside of the client receiving them"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Controlled drugs are locked, recorded and checked by a second person, which prevents loss and diversion.",
+   "explanations_wrong": {
+    "0": "The general trolley is not a secure store.",
+    "2": "An unlocked drawer is not secure.",
+    "3": "Bedside storage is not permitted."
+   },
+   "key_point": "Controlled drugs: locked, recorded, double signed.",
+   "id": "nclex-0815"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "asthma_exacerbation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with asthma has audible wheeze and uses accessory muscles to breathe. What should the nurse do first?",
+   "options": [
+    "Give the prescribed reliever and sit the client upright",
+    "Wait for the next scheduled nebuliser",
+    "Lay the client flat and encourage sleep",
+    "Give a cough suppressant"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Accessory muscle use and wheeze mean the client is working hard to breathe, so the prescribed bronchodilator and an upright position come first.",
+   "explanations_wrong": {
+    "1": "Waiting for a scheduled dose delays relief.",
+    "2": "Lying the client flat makes breathing harder in an asthma attack.",
+    "3": "A cough suppressant does not relieve bronchospasm."
+   },
+   "key_point": "Asthma distress: reliever and upright position now.",
+   "id": "nclex-0816"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "gi_bleed_hypovolaemia",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with melena reports dizziness on standing and has a pulse of 112/min. What does this suggest?",
+   "options": [
+    "Iron therapy causing the dark stools",
+    "Ongoing gastrointestinal bleeding with hypovolaemia",
+    "Constipation from the dark stools",
+    "A normal response to standing"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Melena with tachycardia and postural dizziness suggests significant blood loss, so the client is assessed and reported urgently.",
+   "explanations_wrong": {
+    "0": "Iron causes dark stools but not tachycardia and dizziness.",
+    "2": "Constipation does not cause these signs.",
+    "3": "Tachycardia with postural symptoms is not a normal finding."
+   },
+   "key_point": "Melena with tachycardia: ongoing bleeding, report.",
+   "id": "nclex-0817"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "uti_symptoms",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which findings suggest a urinary tract infection in an adult client?",
+   "options": [
+    "Nocturia with ankle swelling",
+    "Haematuria with flank pain only",
+    "Dysuria, frequency and lower abdominal discomfort",
+    "Polyuria with weight loss"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Dysuria, frequency and suprapubic discomfort are the typical lower urinary tract symptoms.",
+   "explanations_wrong": {
+    "0": "Nocturia with oedema suggests fluid overload.",
+    "1": "Flank pain with haematuria suggests upper tract involvement.",
+    "3": "Polyuria with weight loss suggests hyperglycaemia."
+   },
+   "key_point": "UTI: dysuria, frequency, suprapubic discomfort.",
+   "id": "nclex-0818"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "alcohol_pregnancy",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A pregnant client asks whether an occasional glass of wine is safe. What does the nurse say?",
+   "options": [
+    "No amount of alcohol is known to be safe in pregnancy",
+    "Only spirits should be avoided",
+    "Alcohol is safe once the baby is growing well",
+    "One glass a week is safe after the first trimester"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "There is no established safe level of alcohol in pregnancy, so it is avoided completely.",
+   "explanations_wrong": {
+    "1": "All forms of alcohol carry the same risk.",
+    "2": "Growth on scan does not make alcohol safe.",
+    "3": "No safe amount has been established at any stage."
+   },
+   "key_point": "Pregnancy: no alcohol.",
+   "id": "nclex-0819"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "bp_screening",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why is blood pressure measured at a routine adult health visit?",
+   "options": [
+    "Because it replaces cholesterol testing",
+    "Raised pressure usually has no symptoms and is a major treatable risk",
+    "To assess the client's fitness for exercise only",
+    "To decide whether the client needs a blood test"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Hypertension is usually silent, so measuring it detects risk before complications occur.",
+   "explanations_wrong": {
+    "0": "It does not replace other tests.",
+    "2": "It is not limited to exercise assessment.",
+    "3": "It is a screening measure in its own right."
+   },
+   "key_point": "Routine visit: measure blood pressure, it is usually silent.",
+   "id": "nclex-0820"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "helmet_use",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a family about bicycle helmets for children?",
+   "options": [
+    "A helmet lasts forever once bought",
+    "A helmet should be worn over a thick hat",
+    "A helmet is needed only on busy roads",
+    "A helmet that fits and is worn every ride reduces head injury"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A correctly fitted helmet worn on every ride reduces the risk of serious head injury.",
+   "explanations_wrong": {
+    "0": "Helmets need replacing after a crash or when they no longer fit.",
+    "1": "A thick hat prevents the helmet fitting properly.",
+    "2": "Injuries happen on quiet roads too."
+   },
+   "key_point": "Children: fitted helmet on every ride.",
+   "id": "nclex-0821"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "npo_mouth_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is nil by mouth before surgery. How does the nurse keep his mouth comfortable?",
+   "options": [
+    "Leave the mouth dry until after surgery",
+    "Give him water to drink until the trolley arrives",
+    "Offer mouth care and brushing without swallowing as the team allows",
+    "Give him ice chips freely"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Mouth care keeps the mouth comfortable without breaking the fasting instruction, and the anaesthetic team's instructions are followed.",
+   "explanations_wrong": {
+    "0": "Leaving the mouth dry causes discomfort and mucosal problems.",
+    "1": "Drinking water breaks the fasting instruction.",
+    "3": "Ice chips count as oral intake and need checking."
+   },
+   "key_point": "NPO: mouth care without oral intake.",
+   "id": "nclex-0822"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "back_care_inspection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do while giving back care to a bed-bound client?",
+   "options": [
+    "Inspect the skin over pressure areas and report any redness or breakdown",
+    "Skip the skin check to save time",
+    "Use alcohol to toughen the skin",
+    "Massage any reddened area firmly"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Back care is the moment to inspect the sacrum, heels and hips, so early pressure damage is found and reported.",
+   "explanations_wrong": {
+    "1": "Skipping the check misses early injury.",
+    "2": "Alcohol dries and irritates the skin.",
+    "3": "Massaging reddened areas can damage tissue further."
+   },
+   "key_point": "Back care: inspect the pressure areas.",
+   "id": "nclex-0823"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "hair_care_dignity",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse help a client with hair care during admission?",
+   "options": [
+    "It supports comfort, self-esteem and a sense of normality",
+    "It prevents pressure injuries",
+    "It replaces the need for a bath",
+    "It reduces the risk of infection"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Grooming supports dignity and wellbeing, which matters for how a client feels during admission.",
+   "explanations_wrong": {
+    "1": "Hair care does not prevent pressure injury.",
+    "2": "Hair care does not replace bathing or skin care.",
+    "3": "It is not an infection control measure."
+   },
+   "key_point": "Hair care: comfort, self-esteem, normality.",
+   "id": "nclex-0824"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "atelectasis_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action reduces the risk of atelectasis after abdominal surgery?",
+   "options": [
+    "Staying flat in bed for two days",
+    "Using a cough suppressant regularly",
+    "Restricting fluids to reduce secretions",
+    "Deep breathing and coughing with early mobilisation"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Deep breathing, coughing and movement re-expand the lungs and clear secretions after anaesthesia.",
+   "explanations_wrong": {
+    "0": "Bed rest allows secretions to pool.",
+    "1": "Suppressing the cough retains secretions.",
+    "2": "Fluid restriction thickens secretions."
+   },
+   "key_point": "After surgery: deep breathe, cough, mobilise.",
+   "id": "nclex-0825"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "postural_drop_falls",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client started on a new blood pressure medicine keeps getting up at night. What should the nurse do?",
+   "options": [
+    "Raise all four side rails",
+    "Remove the call bell so he is not tempted to get up",
+    "Check postural pressures, assist with toileting and keep the bed low",
+    "Ask the client to stay awake to avoid falls"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Postural hypotension from a new antihypertensive plus night-time toileting is a high fall risk, so assessment and assistance are the answer.",
+   "explanations_wrong": {
+    "0": "Four raised rails can increase injury if he climbs over.",
+    "1": "Removing the call bell increases risk.",
+    "3": "Staying awake is neither possible nor helpful."
+   },
+   "key_point": "New antihypertensive plus night toileting: assist and check pressures.",
+   "id": "nclex-0826"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "reorientation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse care for a client with acute confusion in hospital?",
+   "options": [
+    "Reorient gently, keep a routine and involve familiar people and aids",
+    "Correct every mistaken statement firmly",
+    "Use restraints to keep him in bed",
+    "Keep the room dark and quiet all day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gentle reorientation, routine and familiar items reduce confusion and distress without confrontation.",
+   "explanations_wrong": {
+    "1": "Firm correction increases agitation.",
+    "2": "Restraints increase confusion and injury risk.",
+    "3": "Constant darkness worsens disorientation."
+   },
+   "key_point": "Acute confusion: reorient gently, keep routine.",
+   "id": "nclex-0827"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "therapeutic_silence",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client stops talking and looks away during a difficult conversation. What should the nurse do?",
+   "options": [
+    "Stay quietly present and allow time before continuing",
+    "Leave the room immediately",
+    "Repeat the question more loudly",
+    "Fill the silence with advice"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Silence gives the client space to gather thoughts and shows the nurse is willing to stay with difficult feelings.",
+   "explanations_wrong": {
+    "1": "Leaving the room removes the support the client needs.",
+    "2": "Repeating the question more loudly only adds pressure.",
+    "3": "Filling the silence with advice closes the conversation."
+   },
+   "key_point": "Silence: stay present, allow time.",
+   "id": "nclex-0828"
+  }
+ ]
+}

@@ -1,0 +1,787 @@
+{
+ "batch_id": "batch-51",
+ "generated_at": "2026-12-07T14:48:04+02:00",
+ "title": "NurseBank batch 51",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 11,
+   "fundamentals": 6,
+   "management": 4,
+   "maternal_child": 8
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 29,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "venous_ulcer_elevation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a venous leg ulcer. Which measure supports healing alongside compression?",
+   "options": [
+    "Standing for long periods to improve circulation",
+    "Leg elevation when resting, with regular walking",
+    "Avoiding all movement of the ankle",
+    "Keeping the leg dependent at all times"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Elevation reduces venous pressure and oedema, and walking works the calf pump, both of which support ulcer healing.",
+   "explanations_wrong": {
+    "0": "Prolonged standing increases venous pressure.",
+    "2": "Ankle movement aids the calf pump and should continue.",
+    "3": "A dependent leg increases oedema and delays healing."
+   },
+   "key_point": "Venous ulcer: elevate at rest, keep walking.",
+   "id": "gulf-0945"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "insulin_storage",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How should a patient store unopened insulin?",
+   "options": [
+    "In the fridge, not in the freezer, and never in direct heat",
+    "In a hot car for travel",
+    "In the freezer to keep it fresh longer",
+    "On a sunny windowsill"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Insulin is kept in the fridge until opened, and freezing or heat destroys it so it no longer controls the glucose.",
+   "explanations_wrong": {
+    "1": "A hot car makes insulin ineffective.",
+    "2": "Freezing damages insulin permanently.",
+    "3": "Sunlight and heat degrade insulin."
+   },
+   "key_point": "Insulin: fridge, never frozen, never hot.",
+   "id": "gulf-0946"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "spacer_device",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse recommend a spacer with a metered dose inhaler?",
+   "options": [
+    "It makes the inhaler last longer between prescriptions",
+    "It replaces the need to rinse the mouth afterwards",
+    "It allows the patient to inhale less often than prescribed",
+    "It improves how much drug reaches the lungs and reduces mouth deposition"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A spacer slows the aerosol so more drug is inhaled into the lungs and less lands in the mouth and throat.",
+   "explanations_wrong": {
+    "0": "It does not change how long the canister lasts.",
+    "1": "Rinsing is still needed after a steroid inhaler.",
+    "2": "The prescribed number of doses is unchanged."
+   },
+   "key_point": "Spacer: more drug to the lungs, less in the mouth.",
+   "id": "gulf-0947"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "tracheostomy_care",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with a tracheostomy has thick secretions. Which action helps?",
+   "options": [
+    "Instil large volumes of saline before each suction",
+    "Keep the stoma uncovered and dry at all times",
+    "Suction every hour whether or not secretions are present",
+    "Humidify the airway and suction only when needed with sterile technique"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Humidification loosens secretions so suction is needed less often, and sterile technique prevents introducing infection.",
+   "explanations_wrong": {
+    "0": "Large saline instillations cause hypoxia and infection.",
+    "1": "The stoma needs a dressing and protection.",
+    "2": "Routine hourly suction traumatises the airway."
+   },
+   "key_point": "Tracheostomy: humidify, suction when needed, keep it sterile.",
+   "id": "gulf-0948"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stoma_skin_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The skin around a stoma is red and broken. What should the nurse do?",
+   "options": [
+    "Leave the pouch off for a week",
+    "Use a tighter pouch to seal the area",
+    "Apply alcohol to dry the skin",
+    "Report it, check the pouch fit and use the prescribed skin barrier"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Leakage damages the skin, so the fit is corrected and a barrier protects it while healing.",
+   "explanations_wrong": {
+    "0": "Leaving the pouch off is not practical and risks more damage.",
+    "1": "A tighter pouch increases pressure and leakage.",
+    "2": "Alcohol further damages the skin."
+   },
+   "key_point": "Stoma skin breakdown: check the fit, use a barrier, report.",
+   "id": "gulf-0949"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "bladder_training",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with urinary frequency is starting bladder training. What does the nurse teach?",
+   "options": [
+    "Gradually lengthen the time between voids using the planned schedule",
+    "Avoid all caffeine and stop all fluids after midday",
+    "Void every hour regardless of urge",
+    "Drink as little as possible to reduce the need to void"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gradual lengthening of the intervals retrains the bladder, with adequate fluids maintained through the day.",
+   "explanations_wrong": {
+    "1": "Total caffeine avoidance and early fluid stopping are unnecessary extremes.",
+    "2": "Severe fluid restriction concentrates urine and irritates the bladder.",
+    "3": "Hourly voiding maintains frequency rather than retraining."
+   },
+   "key_point": "Bladder training: lengthen intervals gradually, keep drinking.",
+   "id": "gulf-0950"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cast_neurovascular",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a new plaster cast. Which finding must be reported at once?",
+   "options": [
+    "Slight swelling of the fingers that settles on elevation",
+    "Pallor, pins and needles and severe pain not relieved by analgesia",
+    "A cast that is dry and firm",
+    "Mild itching under the cast"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Loss of colour and sensation with severe pain suggests compartment syndrome or pressure from the cast, which needs immediate action.",
+   "explanations_wrong": {
+    "0": "Swelling that settles with elevation is expected.",
+    "2": "A dry firm cast is a normal finding.",
+    "3": "Mild itching is common under a cast."
+   },
+   "key_point": "Cast: pale numb fingers with severe pain means report now.",
+   "id": "gulf-0951"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "log_rolling",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse move a patient after spinal surgery?",
+   "options": [
+    "Ask the patient to twist to the side and pull himself over",
+    "Log roll with the spine kept aligned, using enough staff",
+    "Roll him by pulling on one arm",
+    "Sit him up quickly and swing his legs"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Keeping the spine aligned during turning protects the surgical site and any instrumentation.",
+   "explanations_wrong": {
+    "0": "Twisting stresses the surgical area.",
+    "2": "Pulling one arm rotates the spine.",
+    "3": "Sitting up quickly without a plan risks injury."
+   },
+   "key_point": "Spinal surgery: log roll, keep the spine aligned.",
+   "id": "gulf-0952"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "sputum_specimen",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "When is the best time to collect a sputum specimen?",
+   "options": [
+    "Immediately after a meal",
+    "At any time, as the timing does not matter",
+    "In the early morning before antibiotics, after mouth care",
+    "After the patient has taken antibiotics for two days"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "An early morning specimen is concentrated and collected before antibiotics so the culture grows the causative organism.",
+   "explanations_wrong": {
+    "0": "After a meal the specimen is contaminated with food.",
+    "1": "Timing and antibiotic status affect the result.",
+    "3": "Antibiotics reduce the chance of growing the organism."
+   },
+   "key_point": "Sputum: early morning, before antibiotics.",
+   "id": "gulf-0953"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "fracture_traction",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is in skeletal traction. Which check does the nurse make?",
+   "options": [
+    "That the patient can move the limb against the pull",
+    "That the weights hang free and the ropes run freely through the pulleys",
+    "That the weights rest on the floor for stability",
+    "That the ropes are knotted to the bed frame"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Traction works only when the weights hang free and the ropes move freely, so these are checked along with neurovascular observations.",
+   "explanations_wrong": {
+    "0": "Moving against the pull disrupts alignment.",
+    "2": "Weights on the floor remove the traction force.",
+    "3": "Tying ropes to the frame defeats the system."
+   },
+   "key_point": "Traction: weights hang free, ropes run freely.",
+   "id": "gulf-0954"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "nebuliser_mouthpiece",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why is a mouthpiece usually preferred over a mask for a nebuliser?",
+   "options": [
+    "It works without any drug in the chamber",
+    "It allows the patient to talk during treatment",
+    "It delivers more drug to the airways and reduces eye exposure",
+    "It is easier to use during sleep"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A mouthpiece with a good seal increases lung deposition and reduces drug contact with the eyes and face.",
+   "explanations_wrong": {
+    "0": "A nebuliser requires the prescribed drug.",
+    "1": "Talking reduces drug delivery.",
+    "3": "A mask may be used in an emergency, not for preference in sleep."
+   },
+   "key_point": "Nebuliser: mouthpiece gives better lung delivery.",
+   "id": "gulf-0955"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "gtt_preparation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is booked for a glucose tolerance test in pregnancy. Which preparation does the nurse give?",
+   "options": [
+    "Skip the test if she feels well",
+    "Follow the fasting instructions exactly and avoid smoking or exercise before the test",
+    "Drink only sugary drinks the evening before",
+    "Eat a large breakfast before attending"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The test depends on fasting and rest beforehand, because food, smoking and exercise all change the glucose readings.",
+   "explanations_wrong": {
+    "0": "The test screens for a condition that often has no symptoms.",
+    "2": "Sugary drinks before the test alter the baseline.",
+    "3": "A large breakfast invalidates the test."
+   },
+   "key_point": "Glucose tolerance test: follow the fasting instructions.",
+   "id": "gulf-0956"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "augmentation_vs_induction",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse explain the difference between induction and augmentation of labour?",
+   "options": [
+    "Induction is only used after the due date",
+    "Both mean the same thing in practice",
+    "Augmentation means a caesarean birth",
+    "Induction starts labour; augmentation strengthens contractions once labour has begun"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Induction begins labour artificially, while augmentation increases contractions in labour that is already established but not progressing.",
+   "explanations_wrong": {
+    "0": "Induction has many indications before or after the due date.",
+    "1": "They describe different clinical situations.",
+    "2": "Augmentation is not a caesarean birth."
+   },
+   "key_point": "Induction starts labour; augmentation speeds it up.",
+   "id": "gulf-0957"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "feeding_after_caesarean",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is breastfeeding after a caesarean birth. Which position helps?",
+   "options": [
+    "Side-lying or the rugby hold to keep the baby off the wound",
+    "Standing and leaning over the cot",
+    "Sitting upright with the baby resting on the incision",
+    "Lying flat on her back with the baby across her abdomen"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Positions that keep the baby away from the incision reduce pain and let her feed comfortably while the wound heals.",
+   "explanations_wrong": {
+    "1": "Standing to feed is not sustainable and is uncomfortable.",
+    "2": "Pressure on the incision increases pain.",
+    "3": "Lying flat with the baby on the abdomen presses on the wound."
+   },
+   "key_point": "After caesarean: side-lying or rugby hold.",
+   "id": "gulf-0958"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_temp_route",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which route does the nurse use to measure a newborn's temperature?",
+   "options": [
+    "Oral, because it is the most accurate",
+    "Axillary, because it is safe and appropriate for a newborn",
+    "Rectal, as the routine method",
+    "Tympanic in every newborn regardless of size"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Axillary measurement is safe and standard for newborns, avoiding the risks of rectal or oral routes.",
+   "explanations_wrong": {
+    "0": "Oral measurement is not practical in a newborn.",
+    "2": "Rectal measurement carries a risk of perforation.",
+    "3": "Tympanic probes may not fit a small ear canal reliably."
+   },
+   "key_point": "Newborn temperature: axillary.",
+   "id": "gulf-0959"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breastfeeding_jaundice",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A breastfed baby is jaundiced and not gaining weight. What should the nurse do?",
+   "options": [
+    "Reassure the mother that intake does not matter",
+    "Give extra water between feeds",
+    "Advise stopping breastfeeding immediately",
+    "Assess the feeding and latch and arrange review of intake and bilirubin"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Poor intake worsens jaundice, so feeding and latch are assessed and the baby reviewed, with support to increase milk transfer rather than stopping feeds.",
+   "explanations_wrong": {
+    "0": "Intake directly affects bilirubin excretion.",
+    "1": "Water does not help and displaces milk.",
+    "2": "Stopping breastfeeding may be unnecessary and reduces intake further."
+   },
+   "key_point": "Jaundice with poor weight gain: assess feeding, review the baby.",
+   "id": "gulf-0960"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pelvic_girdle_pain",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A pregnant woman reports pain at the front and back of the pelvis when walking. Which advice helps?",
+   "options": [
+    "Carrying heavy loads to strengthen the pelvis",
+    "Complete bed rest for the rest of the pregnancy",
+    "Vigorous stretching of the hips several times a day",
+    "A pelvic support belt, physiotherapy referral and shorter walking distances"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Pelvic girdle pain improves with support, physiotherapy and activity modification rather than complete rest.",
+   "explanations_wrong": {
+    "0": "Heavy loads increase pelvic strain.",
+    "1": "Bed rest causes deconditioning without treating the pain.",
+    "2": "Aggressive stretching can worsen the pain."
+   },
+   "key_point": "Pelvic girdle pain: support belt, physiotherapy, pace activity.",
+   "id": "gulf-0961"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "circumcision_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse advise parents to care for a newborn after circumcision?",
+   "options": [
+    "Avoid all cleaning until it has healed",
+    "Keep the area clean, change nappies often and report bleeding or difficulty passing urine",
+    "Give only water feeds for 24 hours",
+    "Apply a tight bandage for a week"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Gentle hygiene with frequent nappy changes supports healing, and bleeding or urinary problems need prompt review.",
+   "explanations_wrong": {
+    "0": "Avoiding all cleaning allows urine and stool to sit against the wound and risks infection.",
+    "2": "Water only does not meet the baby's feeding needs.",
+    "3": "A tight bandage traps moisture and can cause injury."
+   },
+   "key_point": "After circumcision: keep clean, report bleeding or voiding problems.",
+   "id": "gulf-0962"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "birth_weight_timing",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "When is a healthy newborn weighed after birth, and what weight change is expected?",
+   "options": [
+    "Only if the baby looks small",
+    "Only at six weeks of age",
+    "Every hour for the first day",
+    "Soon after birth and then at the recommended intervals, expecting some initial loss"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Birth weight is recorded and the baby reweighed at intervals, with an expected loss of up to about 10% in the first days.",
+   "explanations_wrong": {
+    "0": "All babies are weighed, not only those who appear small.",
+    "1": "Six weeks is far too late to detect feeding problems.",
+    "2": "Hourly weighing is unnecessary and disturbing."
+   },
+   "key_point": "Weigh at birth, then at intervals; some early loss is normal.",
+   "id": "gulf-0963"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "gloves_hand_hygiene",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is the correct hand hygiene practice when wearing gloves?",
+   "options": [
+    "Clean the hands only before putting gloves on",
+    "Gloves replace the need for hand hygiene",
+    "Clean the hands only after removing gloves",
+    "Clean the hands before putting gloves on and after taking them off"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Hands are cleaned before donning and after removing gloves, because gloves can have defects and hands become contaminated during removal.",
+   "explanations_wrong": {
+    "0": "Cleaning only after leaves the patient exposed to organisms on the hands.",
+    "1": "Gloves do not replace hand hygiene.",
+    "2": "Cleaning only before leaves contamination after removal."
+   },
+   "key_point": "Gloves: clean hands before and after.",
+   "id": "gulf-0964"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "bed_height_brakes",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse leave a patient's bed after care?",
+   "options": [
+    "Raised high with the brakes off for easy movement",
+    "With the side rails removed and the brakes off",
+    "At waist height with the call bell on the locker",
+    "At the lowest safe height with the brakes on and the call bell in reach"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A low bed with brakes on and the call bell in reach reduces the risk of falls and allows the patient to call for help.",
+   "explanations_wrong": {
+    "0": "A high bed with brakes off is a serious fall risk.",
+    "1": "No brakes and no rails increase the risk of injury.",
+    "2": "A call bell out of reach is useless."
+   },
+   "key_point": "Leave the bed low, braked, call bell in reach.",
+   "id": "gulf-0965"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "missing_id_band",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The nurse reaches the bedside to give medicines and finds the patient has no identification band on his wrist. What should she do?",
+   "options": [
+    "Give the medicines and replace the band later",
+    "Use the bed number as the identifier",
+    "Replace the band with a correct one before any medicine is given",
+    "Ask the patient's roommate to confirm his name"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Identification must be restored before any medicine or procedure, because two identifiers from the record are required.",
+   "explanations_wrong": {
+    "0": "Giving medicines without identification risks a wrong-patient error.",
+    "1": "Bed numbers are not identifiers.",
+    "3": "A roommate is not a reliable identifier."
+   },
+   "key_point": "Missing band: replace it before any medicine.",
+   "id": "gulf-0966"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "twenty_four_hour_urine",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse start a 24-hour urine collection?",
+   "options": [
+    "Ask the patient to empty the bladder and discard that urine, then collect everything after it",
+    "Collect the first urine passed and everything after it",
+    "Collect urine from the drainage bag at the end",
+    "Collect only the daytime urine"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The collection begins after the bladder is emptied and that sample discarded, so the volume represents exactly 24 hours.",
+   "explanations_wrong": {
+    "1": "Including the first sample adds urine from before the collection started.",
+    "2": "Bag urine has been standing and is not suitable.",
+    "3": "Daytime only does not represent 24 hours."
+   },
+   "key_point": "24-hour urine: discard the first void, then collect all.",
+   "id": "gulf-0967"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "axillary_temperature",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why might the nurse choose an axillary temperature for a patient after oral surgery?",
+   "options": [
+    "The axillary route is always more accurate",
+    "The patient must be lying flat for an oral reading",
+    "The mouth is not suitable for a probe after surgery",
+    "The oral route takes too long"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Oral surgery makes an oral reading painful and unsafe, so another route is used.",
+   "explanations_wrong": {
+    "0": "Accuracy depends on technique rather than the route alone.",
+    "1": "Oral readings can be taken sitting up.",
+    "3": "Speed is not the reason for choosing the route."
+   },
+   "key_point": "After oral surgery: use another temperature route.",
+   "id": "gulf-0968"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "refusal_of_observation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient refuses to have his blood pressure measured. What should the nurse do?",
+   "options": [
+    "Take it while he is asleep",
+    "Record the previous reading as current",
+    "Tell him he has no choice",
+    "Explore the reason, explain the purpose and document the refusal"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Understanding the reason and explaining the purpose respects autonomy, and the refusal is documented with the action taken.",
+   "explanations_wrong": {
+    "0": "Measuring while he sleeps disregards his refusal.",
+    "1": "Recording an old reading as current is falsification.",
+    "2": "Patients can refuse observations."
+   },
+   "key_point": "Refused observation: explore, explain, document.",
+   "id": "gulf-0969"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "missing_patient",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient at risk of wandering is found to be missing from the ward. What should the nurse do first?",
+   "options": [
+    "Inform the family before telling anyone in the hospital",
+    "Wait 30 minutes to see whether he returns",
+    "Record him as discharged",
+    "Follow the missing patient policy, search the immediate area and raise the alarm"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A missing at-risk patient is an emergency, so the local search and alarm happen at once under the policy.",
+   "explanations_wrong": {
+    "0": "The hospital must be alerted before or alongside the family.",
+    "1": "Waiting risks harm to a vulnerable patient.",
+    "2": "Recording a discharge that did not happen is falsification."
+   },
+   "key_point": "Missing patient: search and raise the alarm at once.",
+   "id": "gulf-0970"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "audit_vs_research",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse distinguish a clinical audit from research?",
+   "options": [
+    "Audit always needs ethical approval like research",
+    "Audit and research are the same activity",
+    "Audit measures practice against a standard; research generates new knowledge",
+    "Research never involves patients"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Audit compares current practice with an agreed standard to improve care, while research tests questions that produce new knowledge and usually needs ethical approval.",
+   "explanations_wrong": {
+    "0": "Audit usually does not need the same ethical approval as research.",
+    "1": "They have different purposes and processes.",
+    "3": "Research often involves patients."
+   },
+   "key_point": "Audit: measure against a standard. Research: create knowledge.",
+   "id": "gulf-0971"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "new_staff_orientation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What best supports a newly qualified nurse starting on a busy ward?",
+   "options": [
+    "Immediate responsibility for the whole ward at night",
+    "A structured induction with supervised practice and a named mentor",
+    "Working only with unlicensed staff",
+    "Being told to ask if she is unsure and left alone"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Structured induction, supervision and a mentor build competence and safety in the first weeks.",
+   "explanations_wrong": {
+    "0": "Full responsibility without support puts patients and the nurse at risk.",
+    "2": "Unlicensed staff cannot provide the needed supervision.",
+    "3": "Being left alone without structure does not build competence."
+   },
+   "key_point": "New staff: structured induction, supervision, a mentor.",
+   "id": "gulf-0972"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation_new_graduate",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which task is appropriate for a newly qualified nurse on her first week?",
+   "options": [
+    "Managing the ward alone at night",
+    "Supervising students without support",
+    "Leading the resuscitation team",
+    "Caring for stable patients with supervision and support"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A new graduate should build competence with stable patients under supervision before taking on higher-acuity responsibility.",
+   "explanations_wrong": {
+    "0": "Managing a ward alone at night is not appropriate in the first week.",
+    "1": "Supervising students needs support and experience.",
+    "2": "Leading resuscitation requires experience and competence."
+   },
+   "key_point": "New graduate: stable patients with supervision.",
+   "id": "gulf-0973"
+  }
+ ]
+}

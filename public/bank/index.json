@@ -107,14 +107,15 @@
     "batch-105.json",
     "batch-106.json",
     "batch-107.json",
-    "batch-108.json"
+    "batch-108.json",
+    "batch-109.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
       "adult": 649,
       "maternal_child": 470,
-      "fundamentals": 285,
+      "fundamentals": 306,
       "management": 132
     },
     "nclex": {
@@ -769,7 +770,7 @@
         "positioning": 4,
         "physical_assessment": 1,
         "documentation": 4,
-        "pharmacology": 11,
+        "pharmacology": 32,
         "vital_signs": 8,
         "oxygen_safety": 2,
         "specimen_collection": 6,
@@ -2390,7 +2391,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1372,
+      "mcq": 1393,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2408,19 +2409,19 @@
     }
   },
   "totals": {
-    "gulf": 1536,
+    "gulf": 1557,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3290,
+    "items": 3311,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1496,
+    "gulf": 1517,
     "nclex": 1544
   },
   "casesByTrack": {
