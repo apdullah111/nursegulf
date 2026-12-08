@@ -110,7 +110,11 @@ export type DoseUnit =
   /* the sedatives: dexmedetomidine mcg/kg/hour, midazolam and lorazepam mg/hour,
      thiopental mg/kg/hour. Expressing these in mcg/kg/min would put the conversion on
      the nurse at the pump, which is the arithmetic this closed list exists to prevent. */
-  | 'mg/hour' | 'mcg/kg/hour' | 'mg/kg/hour';
+  | 'mg/hour' | 'mcg/kg/hour' | 'mg/kg/hour'
+  /* the rate tier's own units, added when the library needed them: a potassium ceiling is
+     written in mEq/hour and a phenytoin ceiling in mg/min, and neither can be expressed in
+     the units above without putting a conversion on the nurse. */
+  | 'mEq/hour' | 'mEq' | 'g/hour' | 'g' | 'mg/min' | 'g/kg' | 'mL/hour';
 
 export const UNIT_LABEL: Record<DoseUnit, string> = {
   'mcg/min': 'mcg/min',
@@ -124,6 +128,13 @@ export const UNIT_LABEL: Record<DoseUnit, string> = {
   'mg/hour': 'mg/hour',
   'mcg/kg/hour': 'mcg/kg/hour',
   'mg/kg/hour': 'mg/kg/hour',
+  'mEq/hour': 'mEq/hour',
+  mEq: 'mEq',
+  'g/hour': 'g/hour',
+  g: 'g',
+  'mg/min': 'mg/min',
+  'g/kg': 'g/kg',
+  'mL/hour': 'mL/hour',
 };
 
 /** how many decimals a rate is shown with, so a 0.01 units/min vasopressin rate is not
@@ -141,6 +152,13 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mcg/kg/hour': 2,
   'mg/kg/hour': 2,
   'mg/kg': 2,
+  'mEq/hour': 1,
+  mEq: 1,
+  'g/hour': 2,
+  g: 2,
+  'mg/min': 1,
+  'g/kg': 2,
+  'mL/hour': 0,
 };
 
 /** A sensible default pump step per unit, for a record that does not set its own: 1 mg/hour
@@ -157,6 +175,13 @@ export const UNIT_STEP: Record<DoseUnit, number> = {
   'mg/hour': 0.5,
   'mcg/kg/hour': 0.05,
   'mg/kg/hour': 0.05,
+  'mEq/hour': 1,
+  mEq: 1,
+  'g/hour': 0.5,
+  g: 0.5,
+  'mg/min': 0.5,
+  'g/kg': 0.05,
+  'mL/hour': 5,
 };
 
 /** The dose per minute in the label's own unit. This is what the effect model reads, so a
@@ -179,6 +204,20 @@ export function perMinute(unit: DoseUnit, rate: number, weightKg: number): numbe
       return rate / 60;
     case 'mg':
       return rate;
+    /* the rate tier's units. No engine block reads these: the records that carry them have a
+       cited ceiling and no kinetics, so nothing here feeds an effect model. They are converted
+       anyway, so that a record which later grows a mechanism divides by sixty in one place
+       instead of two. */
+    case 'mg/min':
+    case 'mEq':
+    case 'g':
+      return rate;
+    case 'g/kg':
+      return rate * weightKg;
+    case 'mEq/hour':
+    case 'g/hour':
+    case 'mL/hour':
+      return rate / 60;
   }
 }
 
