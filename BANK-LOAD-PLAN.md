@@ -1,0 +1,25 @@
+# NurseGulf practice load: change plan (source branch `source`, e4a0ee4)
+
+## Where the 4.9s comes from (measured, live e6f419d)
+- 39 requests, 1,315 KB gz, 4,595 KB decoded. Question on screen 4,851 / 4,991 / 5,310 ms (median 4,991).
+- Exam wave (11 chunks) 1,824 -> ~5,400 ms. Question at 4,851 ms. **Exam wave gates the first question.**
+- Review wave (11 chunks, rationale) 5,1xx -> 7,349 ms. Does not gate the question; competes for the link.
+- index.json 17 KB, ends 7,515 ms (does not gate the question).
+
+## Source facts
+- src/bank.ts:212-213  import.meta.glob for ./generated/bank/exam-group-*.ts and review-group-*.ts
+- src/bank.ts:216-222  preloadBank(): keys.sort() + Promise.all over all 11 exam groups, memoised in `bundled`.
+- src/bank.ts:247-263  preloadReview(): second Promise.all over all 11 review groups, memoised in `reviewPromise`.
+- src/bank.ts:206-211  comment states the intent: "the picker preloads them the moment it mounts, which is what makes Start a read instead of a fetch".
+- src/main.tsx:31-41    chunkFailureScreen(): the "did not finish loading / newer version published" copy.
+- src/main.tsx:25-30    RELOAD_STAMP / RELOAD_WINDOW_MS 10000: reload-once mechanism for genuine stale deploys.
+- One rejected import poisons the shared promise -> whole practice route shows chunkFailureScreen().
+
+## Change set (approved direction: option 2)
+1. Picker metadata from bank/index.json (counts.gulf, counts.nclex, topics, totals) instead of the flattened item array, so the picker renders before any group is fetched.
+2. preloadBank() -> per-track, per-section entry point, memoised per section, resolving only the groups covering the chosen section. Keep `bundled` for the all-groups path only if something still needs it.
+3. Split the error path: a failed bank chunk -> "a chunk failed, retry"; chunkFailureScreen()/reload-once stays for genuine stale deploys (vite:preloadError on a route).
+4. Independent defect, same file: any single chunk failure kills the whole practice page because one rejection poisons the shared promise.
+
+## Gate (unchanged)
+12 rows (gulf: adult, maternal_child, fundamentals, management; nclex: physiological_adaptation, pharm, risk_potential, safety_infection_control, management_of_care, health_promotion, psychosocial, basic_care) each a question on screen or a fail; usable-question median over 3 runs, same profile (390x844, DPR3, mobile, Slow 4G 1.6/0.75, 150ms, cache off, 4x CPU); picker-ready vs chunk wave; failed-chunk message test; stale-deploy message test.
