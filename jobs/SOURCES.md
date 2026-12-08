@@ -607,3 +607,17 @@ and one under /downloads left by an older layout. The build now takes whichever 
 readings instead of the first that opens, so a stale copy cannot make a checked feed look unchecked.
 A row shows "Checked <date>" only where it carries a real reading; with none it shows no date at all
 rather than an implied one.
+
+## Victoria, Australia - six employer boards, 8 December 2026
+Australia's first rows come from six Victorian health services read on their own careers boards: Monash Health,
+Eastern Health, Western Health, Alfred Health, the Royal Children's Hospital and Peter MacCallum Cancer Centre.
+79 rows, each the employer's own posting, 78 carrying the board's closing date and all 79 its posted date. Nothing
+came from an agency or a job aggregator.
+
+Four Victorian services are deliberately absent because their own postings cannot be opened: the Royal Women's and
+Barwon Health publish through a host with no DNS record, Peninsula Health's board sits behind a sign-in shell, and
+Northern Health's domain does not resolve. The gap is named in the country note rather than filled with anything that
+is not the employer's own posting. Tasmania and the ACT are the remaining jurisdictions.
+
+Alfred Health's board puts its work type into the location field ("Alfred Hospital Work Type Full time Positions").
+The work-type text is stripped so the city filter reads as the site name; nothing else about the row changes.
