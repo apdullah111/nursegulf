@@ -1,0 +1,47 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.glb':'model/gltf-binary'};
+const PORT=4987; const ROOT='/downloads/block/dist';
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));return true}catch{return false}};if(send(path.join(ROOT,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(ROOT,u,'index.html')))return;if(send(path.join(ROOT,'index.html')))return;r.statusCode=404;r.end('')}).listen(PORT);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage();
+await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+const cdp=await pg.target().createCDPSession();
+const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,radiusX:6,radiusY:6,force:1}]});
+const out={};
+const cat=async(r)=>pg.evaluate((rr)=>{const f=Array.from(document.querySelectorAll('.sim-cats button')).find(x=>new RegExp(rr).test(x.textContent.trim())); if(f){f.click(); return true} return false;},r);
+const dragTo=async(itemRe,zoneKey)=>{
+  await pg.evaluate((r)=>{const it=Array.from(document.querySelectorAll('.sim-item')).find(x=>new RegExp(r,'i').test(x.textContent)); if(it) it.scrollIntoView({block:'center'});},itemRe);
+  await wait(250);
+  const g=await pg.evaluate((r)=>{const it=Array.from(document.querySelectorAll('.sim-item')).find(x=>new RegExp(r,'i').test(x.textContent)); const gr=it?.querySelector('.sim-grip'); if(!gr) return null; const bb=gr.getBoundingClientRect(); return {x:bb.x+bb.width/2,y:bb.y+bb.height/2,name:it.textContent.trim().slice(0,24)};},itemRe);
+  if(!g) return {err:'no item'};
+  await touch('touchStart',g.x,g.y); await wait(400);
+  const z=await pg.evaluate((k)=>{const el=document.querySelector('[data-drop="'+k+'"]'); if(!el) return null; const bb=el.getBoundingClientRect(); return {x:bb.x+bb.width/2,y:bb.y+bb.height/2};},zoneKey);
+  if(!z){ await touch('touchEnd',g.x,g.y); return {err:'no zone '+zoneKey}; }
+  for(let i=1;i<=8;i++){ await touch('touchMove', g.x+(z.x-g.x)*i/8, g.y+(z.y-g.y)*i/8); await wait(35); }
+  await wait(120); await touch('touchEnd',z.x,z.y); await wait(650);
+  return {name:g.name, toast:await pg.evaluate(()=>document.querySelector('.sim-toast')?.textContent||null)};
+};
+await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`,{waitUntil:'networkidle2',timeout:60000});
+await wait(1200);
+await pg.evaluate(()=>{const m=document.querySelector('.sim-modal'); const bb=m&&m.querySelector('button'); if(bb) bb.click();});
+await wait(700);
+await pg.evaluate(()=>{const s=Array.from(document.querySelectorAll('button')).find(x=>x.textContent.trim()==='Start'); if(s) s.click();});
+await wait(1000);
+await pg.evaluate(()=>{const t=document.querySelector('.sim-cabtab'); if(t && t.getAttribute('aria-expanded')!=='true') t.click();});
+await wait(400);
+await cat('Lines and access'); await wait(300); await dragTo('cannula','hand');
+await cat('Fluids'); await wait(300); await dragTo('crystalloid','hook');
+await cat('Sedation and analgesia'); await wait(300); out.b=await dragTo('propofol','pumpB');
+out.startB=await pg.evaluate(()=>{const p=Array.from(document.querySelectorAll('.sim-pump'))[1]; const b=Array.from(p.querySelectorAll('button')).find(x=>/^Start$/.test(x.textContent.trim())); if(b){b.click(); return true} return false;});
+await wait(1200);
+out.rateBefore=await pg.evaluate(()=>Array.from(document.querySelectorAll('.sim-pump'))[1].textContent.replace(/\s+/g,' ').trim().slice(0,60));
+out.plusB=await pg.evaluate(()=>{const p=Array.from(document.querySelectorAll('.sim-pump'))[1]; const b=Array.from(p.querySelectorAll('button')).find(x=>/Increase rate/.test(x.getAttribute('aria-label')||'')); if(b){b.click(); return true} return false;});
+await wait(900);
+out.afterPlus=await pg.evaluate(()=>Array.from(document.querySelectorAll('.sim-pump'))[1].textContent.replace(/\s+/g,' ').trim().slice(0,100));
+out.dialog=await pg.evaluate(()=>Array.from(document.querySelectorAll('.sim-modal,[role="dialog"],.sim-sheet,.sim-block')).filter(x=>x.offsetParent!==null).map(x=>({t:x.textContent.replace(/\s+/g,' ').trim().slice(0,150),btns:Array.from(x.querySelectorAll('button')).map(b=>b.textContent.trim())})));
+out.toast=await pg.evaluate(()=>document.querySelector('.sim-toast')?.textContent||null);
+out.log=await pg.evaluate(()=>Array.from(document.querySelectorAll('.sim-log .l')).map(x=>x.textContent));
+console.log(JSON.stringify(out,null,1));
+await b.close(); srv.close();

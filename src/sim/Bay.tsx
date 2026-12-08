@@ -28,6 +28,11 @@ type Props = {
   onBagClick?: () => void;
 };
 
+import { gaugeOf, odRatio } from './gauges';
+
+/** the gauge the cupboard holds; a second gauge must come with a modelled flow difference */
+const CANNULA_GAUGE = 20;
+
 export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowing, cannulaIn, bagFill, onBagClick }: Props) {
   return (
     <div className="sim-bay">
@@ -141,7 +146,17 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
           <path d="M16.9 104 h1.2 M20.4 104 h1.2 M19 101.9 v1.2 M19 104.9 v1.2" className="sim-hub-cross" />
           {/* once a cannula is in, the hub and the dressing are there, not an empty ring */}
           <g className="sim-hub-in">
-            <rect x="17.9" y="102.7" width="2.2" height="2.6" rx="0.4" />
+            {/* the hub wears its gauge's colour, and its width follows the gauge's outside
+                diameter. This drawing is schematic - the viewBox is stretched to the bay - so
+                the absolute size here means nothing; the ratio between two gauges is real. */}
+            <rect
+              x={19 - 1.1 * odRatio(CANNULA_GAUGE)}
+              y="102.7"
+              width={2.2 * odRatio(CANNULA_GAUGE)}
+              height={2.6 * odRatio(CANNULA_GAUGE)}
+              rx="0.4"
+              style={{ '--hub-fill': gaugeOf(CANNULA_GAUGE).hex } as any}
+            />
             <path d="M19 105.3 q-1.6 1.4-3.2 3.0" className="sim-hub-tape" />
           </g>
         </g>

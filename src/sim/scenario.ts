@@ -31,6 +31,8 @@ export type Scenario = {
   targets: Target;
   initial: Physio;
   timeline: { id: string; at: number; text: string; apply?: (s: Physio, sim: Sim) => void }[];
+  /** the process that runs while nobody acts, if this case has one (see deterioration.ts) */
+  decline?: 'sepsis';
   /** the reference pathway, shown only when the learner opens the guide */
   guide: { step: string; why: string; source?: string }[];
 };
@@ -43,6 +45,7 @@ const base: Physio = {
 
 export const SEPTIC: Scenario = {
   id: 'septic',
+  decline: 'sepsis',
   title: 'Septic shock from pneumonia',
   short: 'Septic shock',
   age: 64,

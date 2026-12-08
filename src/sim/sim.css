@@ -393,9 +393,14 @@
 .sim-hub.in .sim-hub-cross{opacity:0}
 .sim-hub-in{opacity:0}
 .sim-hub.in .sim-hub-in{opacity:1}
-.sim-hub-in rect{fill:#cfe6ef;stroke:rgba(255,255,255,.8);stroke-width:.14}
+.sim-hub-in rect{fill:var(--hub-fill,#e07a9e);stroke:rgba(255,255,255,.8);stroke-width:.14}
 .sim-hub-in .sim-hub-tape{stroke:rgba(240,250,253,.75);stroke-width:.5;fill:none;stroke-linecap:round}
 
+
+/* the compressed clock, said in the brief rather than in a footnote: a student who is not told
+   will read the tempo as real and carry it to a bay */
+.sim-clock{margin:14px 0 0; padding:11px 13px; border-left:3px solid var(--c-accent-ink,#2f6f8a); background:rgba(74,163,199,.09); border-radius:0 8px 8px 0; font-size:var(--fs-meta); line-height:1.55; color:var(--c-ink-2,inherit)}
+.sim-clock b{color:var(--c-ink,inherit)}
 
 /* --- composition on the photograph: nothing sits on the chest --- */
 .sim-tools{

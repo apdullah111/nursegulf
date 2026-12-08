@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import './sim.css';
 import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
+import { septicDecline, type Decline } from './deterioration';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
@@ -36,6 +37,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
   const simRef = useRef<Engine | null>(null);
+  /* the case's own trajectory, if it has one: what the patient does while nobody acts */
+  const declineRef = useRef<Decline | null>(null);
+  /* what the case's own process did, kept so the debrief can name it rather than show a flat line */
+  const arrestedAtRef = useRef<number | null>(null);
+  const givenRef = useRef(0);
+  /* the deficit at the moment the rhythm went, not at the moment the debrief is opened: a
+     learner who resuscitates after the arrest has still arrested on an open deficit */
+  const arrestGivenRef = useRef(0);
+  const arrestAdequacyRef = useRef(1);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const hookRef = useRef<SVGGElement | null>(null);
   const hubRef = useRef<SVGGElement | null>(null);
@@ -119,6 +129,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // a new patient every time the scenario changes
   useEffect(() => {
     simRef.current = new Engine(scenario);
+    declineRef.current = scenario.decline === 'sepsis' ? septicDecline(scenario.weightKg) : null;
+    arrestedAtRef.current = null;
+    givenRef.current = 0;
+    arrestGivenRef.current = 0;
+    arrestAdequacyRef.current = 1;
     worldRef.current!.clear();
     setPlaces({ ...worldRef.current!.places });
     setPumpUi({ A: { rate: 0, running: false }, B: { rate: 0, running: false } });
@@ -135,6 +150,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       const s = simRef.current;
       if (s && !prebrief && !debrief) {
         s.step(dt);
+        /* the engine advanced its own clock; the decline follows it exactly, at 1x and at 4x */
+        if (declineRef.current) declineRef.current.step(s);
+        givenRef.current = s.fluidMl;
+        if (s.v.rhythm === 'vf' && arrestedAtRef.current === null) {
+          arrestedAtRef.current = s.t;
+          arrestGivenRef.current = s.fluidMl;
+          arrestAdequacyRef.current = declineRef.current ? declineRef.current.adequacy(s) : 1;
+        }
         s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
         const au = audioRef.current;
@@ -888,6 +911,13 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               <dl className="sim-chart">
                 {scenario.chart.map((c) => (<React.Fragment key={c.label}><dt>{c.label}</dt><dd>{c.value}</dd></React.Fragment>))}
               </dl>
+              {scenario.decline && (
+                <p className="sim-clock">
+                  <b>This case runs on a compressed clock.</b> Left untreated, this patient goes from the numbers above to an
+                  arrest in about nine minutes of simulated time, where a real patient at this pressure takes much longer.
+                  The order of events is real. The speed is not, and the speed is why you can watch it happen in one sitting.
+                </p>
+              )}
               <details className="sim-more">
                 <summary>What you are walking into</summary>
                 <div className="sim-contract">
@@ -929,6 +959,16 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               ))}
             </ol>
             <p className="sim-lead">{snap.verdict.text}.</p>
+            {arrestedAtRef.current !== null && declineRef.current && arrestAdequacyRef.current < 0.999 && (
+              <div className="sim-contract">
+                <b>{arrestAdequacyRef.current < 0.05 ? 'The arrest was untreated hypoperfusion' : 'The arrest was hypoperfusion that had not been corrected'}</b>
+                <p>You had given {Math.round(arrestGivenRef.current)} mL of the {declineRef.current.targetMl} mL this patient's
+                  weight calls for when the rhythm went at {fmtDuration(arrestedAtRef.current)}, so vascular tone was still
+                  falling and the pressure could no longer carry a rhythm. Fluid buys time in proportion to how much reaches
+                  the patient. A vasopressor raises the pressure without closing that deficit, which is why on its own it buys
+                  seconds and not survival.</p>
+              </div>
+            )}
             <div className="sim-contract">
               <b>{SUPERVISOR.name}, {SUPERVISOR.role.toLowerCase()}</b>
               <p>{call.done
