@@ -4,7 +4,8 @@ import {
 } from '@tabler/icons-react';
 import {
   Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, loadJobs,
-  totalJobs,
+  loadManifest,
+  loadCountryRows,
 } from './jobs';
 import { Empty } from './Empty';
 
@@ -48,6 +49,11 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
   const [sort, setSort] = useState<Sort>('best');
 
   useEffect(() => { setCity(''); setKw(''); setSort('best'); }, [country.code]);
+  /* Load-more, not a window: a nurse looking for one hospital name needs the browser's own
+     find-in-page to keep working, and a window that unmounts rows breaks it. 120 at a time keeps
+     the first paint to a few thousand nodes even for a country with 2,449 rows. */
+  const [cap, setCap] = useState(120);
+  useEffect(() => { setCap(120); }, [country.code, kw, city, sort]);
 
   const cities = useMemo(
     () => Array.from(new Set(country.jobs.map((j) => j.city).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
@@ -138,11 +144,61 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
               actions={<button className="btn s" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>}
             />
           ) : (
-            <div className="job-list">{shown.map((j) => <JobRow key={j.id} job={j} />)}</div>
+            <>
+              <div className="job-list">{shown.slice(0, cap).map((j) => <JobRow key={j.id} job={j} />)}</div>
+              {shown.length > cap && (
+                <p className="jobs-count">
+                  Showing {Math.min(cap, shown.length)} of {shown.length}.
+                  <button className="jobs-clear-all" onClick={() => setCap((c) => c + 120)}>Show 120 more</button>
+                </p>
+              )}
+            </>
           )}
         </>
       )}
     </section>
+  );
+}
+
+/* The country list comes from jobs/manifest.json; a country's rows are fetched only when it is
+   opened. Before this, the picker waited for jobs/index.json, which carried every row inside it. */
+function CountryLoader({ code, manifest, stamp, onBack, withJobsCount, onShowWithJobs }: any) {
+  const [country, setCountry] = useState<any>(null);
+  const [failed, setFailed] = useState(false);
+  const [stale, setStale] = useState(false);
+  const meta = (manifest?.countries || []).find((c: any) => c.code === code);
+  useEffect(() => {
+    let live = true;
+    setCountry(null); setFailed(false);
+    loadCountryRows(meta?.file || `countries/${code}.json`)
+      .then((r) => {
+        if (!live) return;
+        /* A country file older than the list means the writer published them at different times:
+           say so rather than mixing a stale country into a fresh list and calling it today's. */
+        setStale(Boolean(r.generatedAt && manifest?.generatedAt && r.generatedAt !== manifest.generatedAt));
+        setCountry({ ...meta, jobs: r.jobs });
+      })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [code]);
+  if (failed) {
+    return <Empty kind="down" title="That country's file did not load"
+      body="The country list is here, but this country's rows did not arrive. One retry is worth trying."
+      actions={<button className="btn s" onClick={() => setFailed(false)}>Try again</button>} />;
+  }
+  if (!country) {
+    return <p className="ui-note" role="status">Reading {meta?.name || code}&rsquo;s file.</p>;
+  }
+  return (
+    <>
+      {stale && (
+        <p className="jobs-warn">
+          <IconAlertTriangle size={15} stroke={2} />
+          This country&rsquo;s file was published at a different time from the list, so its vacancies may be older than the date above.
+        </p>
+      )}
+      <CountryDetail country={country} stamp={stamp} onBack={onBack} withJobsCount={withJobsCount} onShowWithJobs={onShowWithJobs} />
+    </>
   );
 }
 
@@ -155,7 +211,7 @@ export function Jobs() {
 
   const load = useCallback(() => {
     setState({ kind: 'loading' });
-    loadJobs().then(setState);
+    loadManifest().then(setState);
   }, []);
 
   useEffect(() => { load(); }, [load]);
@@ -164,11 +220,11 @@ export function Jobs() {
   const countries = feed?.countries || [];
 
   const withJobs = useMemo(
-    () => countries.filter((c) => c.jobs.length > 0).sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name)),
+    () => countries.filter((c: any) => (c.count ?? c.jobs.length) > 0).sort((a: any, b: any) => (b.count ?? b.jobs.length) - (a.count ?? a.jobs.length) || a.name.localeCompare(b.name)),
     [countries],
   );
   const without = useMemo(
-    () => countries.filter((c) => c.jobs.length === 0).sort((a, b) => a.name.localeCompare(b.name)),
+    () => countries.filter((c: any) => (c.count ?? c.jobs.length) === 0).sort((a: any, b: any) => a.name.localeCompare(b.name)),
     [countries],
   );
 
@@ -225,18 +281,26 @@ export function Jobs() {
     );
   }
 
-  const total = totalJobs(state.feed);
+  const total = state.feed.countries.reduce((n: number, c: any) => n + (c.count ?? c.jobs.length), 0);
 
   if (selected) {
     return (
       <>
-        <CountryDetail
-          country={selected}
+        <CountryLoader
+          code={selected.code}
+          manifest={state.feed}
           stamp={stamp}
           onBack={() => setPicked(null)}
           withJobsCount={withJobs.length}
           onShowWithJobs={() => { setOnlyWithJobs(true); setPicked(null); }}
         />
+        {false && <CountryDetail
+          country={selected}
+          stamp={stamp}
+          onBack={() => setPicked(null)}
+          withJobsCount={withJobs.length}
+          onShowWithJobs={() => { setOnlyWithJobs(true); setPicked(null); }}
+        />}
       </>
     );
   }
@@ -282,7 +346,7 @@ export function Jobs() {
                   {c.name}
                   {c.nameAr && <em>{c.nameAr}</em>}
                 </span>
-                <span className="jobs-country-count">{c.jobs.length}</span>
+                <span className="jobs-country-count">{(c as any).count ?? c.jobs.length}</span>
               </button>
             ))}
           </div>
