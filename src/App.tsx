@@ -536,7 +536,14 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const setTrack = (track: TrackId) => setStore((s) => ({ ...s, track }));
+  const setTrack = (track: TrackId) => {
+    setStore((s) => ({ ...s, track }));
+    /* A section id belongs to one track: adult and management are gulf, the nclex sections are
+       named differently. Carrying the id across a track change lands on a section that does not
+       exist on the new track, which renders "No items in this section yet" and, because that
+       state has no picker, leaves no way back but the browser. Fall back to All sections here. */
+    if (route.name === 'practice' && route.arg) go('practice');
+  };
 
   if (error) {
     return (
