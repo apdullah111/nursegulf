@@ -58,6 +58,15 @@ export type Pump = {
 /* `act` is what the action WAS, not what its sentence happened to start with: the debrief used
    to derive "what you did" from the first word of each log line, so a siting logged as a toast
    and a fluid logged as "Crystalloid hanging" both came back as "you never did that". */
+/** One sample of the state terms that actually moved the numbers, every five seconds. The
+    debrief reads this recording instead of reconstructing a story from the log's prose: prose
+    written after the fact drifts from the model, a recording cannot. */
+export type Trace = {
+  t: number; map: number; hr: number; spo2: number; lac: number;
+  vol: number; svr: number; contr: number; sed: number;
+  norad: number; adr: number; infMlH: number;
+};
+
 export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string; act?: string };
 export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number; why?: string };
 
@@ -118,6 +127,9 @@ export class Sim {
   st: Physio;
   pumps: Record<string, Pump> = {};
   log: LogEntry[] = [];
+  /** the state terms per five seconds, for the debrief to read back */
+  trace: Trace[] = [];
+  private lastSampleAt = -1;
   alarms: Alarm[] = [];
 
   /* ---- monitor controls -------------------------------------------------
@@ -191,7 +203,7 @@ export class Sim {
     this.scenario = scenario;
     this.st = { ...scenario.initial };
     for (const d of DRUGS) {
-      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0, lastChange: null };
+      this.pumps[d.id] = { drugId: d.id, rate: (d.start ?? d.bolus!).lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0, lastChange: null };
     }
     /* Two passes: the first settles the respiratory and oxygenation state, the
        second runs with the oximeter already tracking it. Seeding the lag with 0
@@ -477,6 +489,16 @@ export class Sim {
     this.lactateTrace.push({ t: this.t, v: s.lactate });
     if (this.lactateTrace.length > 400) this.lactateTrace.shift();
     this.v = this.compute();
+    if (this.t - this.lastSampleAt >= 5) {
+      this.lastSampleAt = this.t;
+      this.trace.push({
+        t: Math.round(this.t), map: this.v.map, hr: this.v.hr, spo2: this.v.spo2, lac: s.lactate,
+        vol: s.vol, svr: s.svr, contr: s.contractility, sed: this.v.sedation,
+        norad: this.pumps['noradrenaline']?.rate || 0, adr: this.pumps['adrenaline']?.rate || 0,
+        infMlH: this.infusionMlH,
+      });
+      if (this.trace.length > 360) this.trace.shift();
+    }
     this.checkAlarms();
     this.fireTimeline();
   }
