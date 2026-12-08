@@ -43,3 +43,28 @@ without them. Nothing about this switch ships: it lives in `.swapserver.mjs`, a 
 - **A truncated blob cannot prove a sentence is missing.** Reading the dialog's `innerText` cut to
   200 characters put the abandonment sentence past the cut and made it look absent. Read the
   element that holds the sentence.
+
+## The ICU simulator
+
+These run against a built `dist` the same way: every one of them takes a directory, so they
+prove the shipped build rather than a dev server.
+
+    node probe-targets.mjs dist      # every tappable thing at 360, measured
+
+`probe-targets.mjs` is the acceptance test for the page being usable with a thumb. The rule
+it enforces: anything tappable at 360 is at least 44 px in both directions, sits inside the
+viewport, and does not touch its neighbour. It measures each element's height and width and
+the edge-to-edge gap to the nearest other target, in the states where the element is on
+screen. Two cautions learned the hard way: a control inside a collapsed drawer still has a
+layout rectangle and will be reported unless the check is limited to unclipped targets, and
+"found in the DOM" is not "reachable" - a pass that reports a control working must say how it
+was reached (opened, scrolled, tapped, dragged).
+
+    node sim-shelf-drag.mjs dist     # the cupboard at 360, with touch events only
+    node sim-pass-360.mjs            # the heavy profile: 360, Slow 3G, 4x CPU
+    node sim-chest-test.mjs          # chest amplitude at rest, at 6/min, and in VF
+    node sim-adjust-test.mjs         # the five minutes between propofol adjustments
+
+Serve the build gzipped when measuring weight or timing. An uncompressed local server makes
+this site look four times heavier than it is: 1,322 KB on disk is 421 KB on the wire, and
+24 seconds of load time is 8.
