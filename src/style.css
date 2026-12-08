@@ -630,8 +630,9 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .jobs-group-toggle{width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .jobs-group-toggle em{margin-left:auto;font-style:normal;font:600 var(--fs-small)/1 var(--ff-body);letter-spacing:0;text-transform:none;color:var(--c-ink-2);text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:3px}
 .jobs-group-toggle:hover{color:var(--ink-2)}
-.jobs-note{margin:10px 0 12px;padding:11px 14px;border-radius:var(--r-3);background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:var(--fs-small);line-height:1.6;color:var(--ink-2)}
-.jobs-note span{display:block;margin-bottom:4px;font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+/* The country's one-line note: a sentence under the count, above the filters. No box, no border,
+   no label - it is information, not a warning, and it must read as a sentence at 320px. */
+.jobs-note{margin:2px 0 var(--sp-4);max-width:64ch;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2);overflow-wrap:break-word}
 
 /* ---------- scholarships ---------- */
 .fund-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
