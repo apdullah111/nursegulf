@@ -1,6 +1,6 @@
 /* NurseGulf accounts
  * ------------------
- * Signup, email-code verification, sign-in, password recovery and the
+ * Signup, sign-in, password recovery and the
  * interaction gate, in one self-contained module so the site can ship it
  * without a rebuild of the app bundle.
  *
@@ -23,43 +23,16 @@
     return;
   }
 
-  var CODE_LEN = CFG.codeLength || 6;
-  var RESEND_S = CFG.resendSeconds || 45;
   var BRAND = CFG.brandName || 'NurseGulf';
   var SUPPORT = CFG.supportEmail || '';
   var STORE_KEY = 'nursegulf-auth';
-  /* A person who signed up and is waiting for the hand-sent code loses the session the moment the
-     access token expires and the refresh is rejected: Supabase drops it, and the gate then met them
-     with a second signup form, which reads as "your account does not exist". The account does exist,
-     so this browser keeps one fact about it - that a signup was started here, and the address it was
-     started with - and the gate sends that visitor to the code step. No token, no password, nothing
-     that could sign anyone in; the code itself is still checked on the server. */
-  var WAIT_KEY = 'nursegulf-waiting';
-  var WAIT_DAYS = 30;
-  function readWaiting() {
-    try {
-      var w = JSON.parse(localStorage.getItem(WAIT_KEY) || 'null');
-      if (!w || !w.at) return null;
-      if (Date.now() - w.at > WAIT_DAYS * 86400000) { clearWaiting(); return null; }
-      return w;
-    } catch (e) { return null; }
-  }
-  function writeWaiting(email) {
-    try { localStorage.setItem(WAIT_KEY, JSON.stringify({ email: email || '', at: Date.now() })); } catch (e) { /* storage blocked */ }
-  }
-  function clearWaiting() {
-    try { localStorage.removeItem(WAIT_KEY); } catch (e) { /* storage blocked */ }
-  }
-  /* Both default to false: the project runs without an email step. See the
-   * comments in config.js for how to switch emailed codes back on. */
-  var EMAIL_CODES = CFG.emailCodesEnabled === true;
   var RECOVERY = CFG.passwordRecoveryEnabled === true;
 
   var client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
     auth: {
       persistSession: true,        /* keeps the device signed in between visits */
       autoRefreshToken: true,      /* refreshes the session silently in the background */
-      detectSessionInUrl: false,   /* codes are typed, never links */
+      detectSessionInUrl: false,   /* nothing is signed in from a link on arrival */
       flowType: 'pkce',
       storageKey: STORE_KEY
     }
@@ -69,17 +42,15 @@
     session: null,
     profile: null,
     verified: false,
-    waitingLocal: false,  /* a signup was started on this device and the code has not been entered */
     entitlement: null,
     keyId: '',
-    view: 'signup',       /* signup | signin | code | recover | newpass | done */
-    purpose: 'signup',    /* what the code is for: signup | recovery */
+    view: 'signup',       /* signup | signin | recover | newpass | done */
+    purpose: 'signup',    /* signup | recovery */
     email: '',
     name: '',
     busy: false,
     pending: null,        /* the element whose click opened the dialog */
     replay: false,
-    offer: false,         /* the dialog was opened by the free-items limit */
     resendAt: 0
   };
 
@@ -151,9 +122,9 @@
     var raw = String((err && (err.message || err.error_description || err.msg)) || '').toLowerCase();
     if (!raw) return 'Something went wrong. Please try again.';
     if (raw.indexOf('invalid login credentials') !== -1) return 'That email and password do not match an account.';
-    if (raw.indexOf('email not confirmed') !== -1) return 'This email still needs its code. Write to ' + SUPPORT + ' and we will send a new one.';
+    if (raw.indexOf('email not confirmed') !== -1) return 'This account cannot sign in yet. Write to ' + SUPPORT + ' and we will sort it out.';
     if (raw.indexOf('already registered') !== -1 || raw.indexOf('already been registered') !== -1) return 'That email already has an account. If it is yours, write to ' + SUPPORT + ' and it will be restored.';
-    if (raw.indexOf('token has expired') !== -1 || (raw.indexOf('invalid') !== -1 && raw.indexOf('token') !== -1)) return 'That code is not right or has expired. Check the newest email and try again.';
+    if (raw.indexOf('token has expired') !== -1 || (raw.indexOf('invalid') !== -1 && raw.indexOf('token') !== -1)) return 'That sign-in did not work. Try again with your email and password.';
     if (raw.indexOf('for security purposes') !== -1) return 'Just a moment - please wait a few seconds before trying again.';
     if (raw.indexOf('rate limit') !== -1) return 'Too many attempts in a short time. Please wait a few minutes.';
     if (raw.indexOf('password') !== -1 && (raw.indexOf('least') !== -1 || raw.indexOf('short') !== -1 || raw.indexOf('weak') !== -1)) return 'Please use a password with at least 8 characters.';
@@ -201,15 +172,12 @@
     return state.profile;
   }
 
+  /* A code no longer verifies an account. The owner removed the code step on
+     8 Dec, so an account is usable the moment it is signed in; state.verified
+     keeps its name because a dozen call sites read it, but it now means
+     exactly "this session may use the site". */
   function syncVerified() {
-    state.verified = !!(state.profile && state.profile.verified_at);
-    if (state.verified) {
-      state.waitingLocal = false;
-      clearWaiting();
-    } else if (state.session) {
-      state.waitingLocal = false;
-      writeWaiting(state.email || (state.session.user && state.session.user.email));
-    }
+    state.verified = !!state.session;
     return state.verified;
   }
 
@@ -230,85 +198,11 @@
 
   function hasAccess() { return !!(state.session && state.verified); }
 
-  /* The optional Key ID. It is kept until it is spent, so a value typed before
-     the redeem module has loaded is still applied once it does. */
-  function rememberKeyId(value) {
-    var v = (value || '').trim().slice(0, 64);
-    state.keyId = v;
-    try { if (v) localStorage.setItem('ng.keyid', v); else localStorage.removeItem('ng.keyid'); } catch (e) {}
-    return v;
-  }
-
-  function loadKeyId() {
-    try { return (localStorage.getItem('ng.keyid') || '').trim(); } catch (e) { return ''; }
-  }
-
-  async function redeemNow() {
-    var v = state.keyId || loadKeyId();
-    if (!v || !hasAccess()) return false;
-    var api = window.NurseGulfRedeem;
-    /* The redeem side owns the server call. Until its module is on the page the
-       value stays in storage and it picks it up itself. */
-    if (!api || typeof api.redeem !== 'function') return false;
-    try {
-      var out = await api.redeem(v);
-      /* The redeem side answers {ok:true, plan, granted_at} or {ok:false, reason, message}. */
-      var ok = out === true || !!(out && out.ok === true);
-      rememberKeyId('');
-      if (ok) {
-        toast('Activation code accepted');
-        await loadEntitlement();
-      } else {
-        var why = out && out.message ? String(out.message) : '';
-        toast(why || 'That activation code did not work');
-      }
-      return !!ok;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function handOverToRedeem() {
-    var api = window.NurseGulfRedeem;
-    if (api && typeof api.mount === 'function') {
-      try { api.mount(); } catch (e) {}
-    }
-    if (loadKeyId()) redeemNow();
-  }
-
-  /* Both flows end here: a verified account goes straight in; a new one is told
-     that a code is on its way and shown where to type it. */
-  async function afterAuth(justSignedUp) {
+  /* Both flows end here: a new account and a returning one go straight in.
+     There is no code step and no waiting state to send anyone to. */
+  async function afterAuth() {
     await loadProfile();
-    if (state.verified) { await afterSignIn(); return; }
-    /* Only a brand new account asks for a code here. Someone coming back to an
-       account that is still waiting must not silently replace the code that is
-       already on its way to them. */
-    if (justSignedUp) { await requestCode(); }
-    setView('code');
-  }
-
-  /* Asks the database for a code. The browser cannot read the code back: it is
-     read by the administrator and sent by hand from the NurseGulf mailbox. */
-  async function requestCode() {
-    try {
-      var res = await client.rpc('ng_request_code');
-      if (res && res.error && window.console) console.warn('[NurseGulf] code request failed', res.error.message);
-      return res;
-    } catch (err) { return null; }
-  }
-
-  function codeError(out) {
-    var reason = (out && out.reason) || '';
-    if (reason === 'expired') return 'That code has expired. Write to ' + SUPPORT + ' and we will send a new one.';
-    if (reason === 'too_many') return 'Too many tries on that code. Write to ' + SUPPORT + ' and we will send a new one.';
-    if (reason === 'no_code') return 'No code is waiting for this account yet. Write to ' + SUPPORT + ' and we will send one.';
-    if (reason === 'not_signed_in') return 'Your session ended. Sign in again to enter the code.';
-    if (reason === 'wrong') {
-      var left = typeof out.left === 'number' ? out.left : null;
-      return 'That code does not match.' + (left ? ' ' + left + (left === 1 ? ' try' : ' tries') + ' left.' : '');
-    }
-    return 'That code did not work. Check the six digits and try again.';
+    await afterSignIn();
   }
 
   function touchLastSeen() {
@@ -413,14 +307,6 @@
     Object.keys(fields).forEach(function (k) { setErr(fields[k], ''); });
   }
 
-  function keyIdField() {
-    return field({
-      id: 'ng-keyid', name: 'keyid', label: 'Activation code (optional)', type: 'text',
-      autocomplete: 'off', placeholder: 'Paste your activation code',
-      hint: "The activation code we send you by hand. Leave it empty if you don't have one yet."
-    });
-  }
-
   function formError() {
     return h('p', { class: 'ng-err', role: 'alert', hidden: true });
   }
@@ -478,28 +364,19 @@
       ui.title.textContent = 'Create your account';
       /* Opened because the free items ran out: say what an account buys, at the
          moment the person has just felt the product work. */
-      ui.sub.textContent = state.offer
-        ? 'That\'s all ten free items. An account keeps the answers you just gave, and your progress follows you to another device.'
-        : 'Free, and it takes a minute. We send a ' + CODE_LEN +
-          '-digit code by hand, so it can take a few hours; your account is saved meanwhile.';
+      ui.sub.textContent = 'Takes a minute. Your answers and progress stay with your account, on any device.';
       ui.body.appendChild(signupForm());
     } else if (state.view === 'signin') {
       ui.title.textContent = 'Welcome back';
       ui.sub.textContent = 'Sign in with your email and password.';
       ui.body.appendChild(signinForm());
-    } else if (state.view === 'code') {
-      ui.title.textContent = 'Your code comes by hand';
-      ui.sub.textContent = 'Your account is saved. A person sends the ' + CODE_LEN + '-digit code to ' +
-        (state.email || 'your email') + ', so it can take a few hours, and longer overnight. ' +
-        'Enter it here when it arrives and you are in.';
-      ui.body.appendChild(codeForm());
     } else if (state.view === 'recover') {
       ui.title.textContent = 'Reset your password';
       ui.sub.textContent = 'Write to ' + SUPPORT + ' from the address on the account and we will set a new password by hand. It can take a few hours.';
       ui.body.appendChild(recoverForm());
     } else if (state.view === 'newpass') {
       ui.title.textContent = 'Choose a new password';
-      ui.sub.textContent = 'You are verified. Set the password you want to use from now on.';
+      ui.sub.textContent = 'Set the password you want to use from now on.';
       ui.body.appendChild(newPasswordForm());
     } else if (state.view === 'done') {
       ui.title.textContent = 'You are in';
@@ -521,7 +398,6 @@
       strength.setAttribute('data-score', String(passwordScore(pw.input.value)));
     });
 
-    var keyid = keyIdField();
     var consent = h('input', { type: 'checkbox', id: 'ng-consent', name: 'consent' });
     var consentWrap = h('label', { class: 'ng-consent', for: 'ng-consent' }, [
       consent,
@@ -538,7 +414,7 @@
     /* The consent line scrolls with the fields. Pinned with the button it sat on
        top of the last field on a phone and hid the field's own helper text. */
     var foot = h('div', { class: 'ng-foot' }, [error, btn]);
-    var fields = h('div', { class: 'ng-fields' }, [name.node, email.node, phone.node, pw.node, keyid.node, consentWrap]);
+    var fields = h('div', { class: 'ng-fields' }, [name.node, email.node, phone.node, pw.node, consentWrap]);
     var form = h('form', { novalidate: true, autocomplete: 'on', class: 'ng-signup-form' }, [fields, foot]);
 
     form.addEventListener('submit', async function (e) {
@@ -593,9 +469,7 @@
         }
         if (res.data && res.data.session) {
           state.session = res.data.session;
-          rememberKeyId(keyid.input.value);
-          await afterAuth(true);
-          redeemNow();
+          await afterAuth();
           return;
         }
         /* No session means the project still asks Supabase to send its own
@@ -617,7 +491,6 @@
   function signinForm() {
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
     var pw = field({ id: 'ng-password', name: 'password', label: 'Password', type: 'password', autocomplete: 'current-password', placeholder: 'Your password' });
-    var keyid = keyIdField();
     var error = formError();
     var btn = submitBtn('Sign in');
 
@@ -625,7 +498,7 @@
       h('button', { class: 'ng-link', type: 'button', text: 'Forgot your password?', onclick: function () { setView('recover', { email: email.input.value.trim().toLowerCase() }); } })
     ]);
 
-    var form = h('form', { novalidate: true }, [email.node, pw.node, keyid.node, error, btn]);
+    var form = h('form', { novalidate: true }, [email.node, pw.node, error, btn]);
     if (RECOVERY) form.appendChild(forgot);
 
     form.addEventListener('submit', async function (e) {
@@ -643,7 +516,7 @@
         if (res.error) {
           var msg = String(res.error.message || '').toLowerCase();
           if (msg.indexOf('email not confirmed') !== -1) {
-            error.textContent = 'This account is still waiting for its code. Write to ' + SUPPORT + ' and we will send it by hand.';
+            error.textContent = 'This account cannot sign in yet. Write to ' + SUPPORT + ' and we will sort it out.';
             error.hidden = false;
             return;
           }
@@ -652,9 +525,7 @@
           return;
         }
         state.session = res.data.session;
-        rememberKeyId(keyid.input.value);
-        await afterAuth(false);
-        redeemNow();
+        await afterAuth();
       } catch (err) {
         error.textContent = mapError(err);
         error.hidden = false;
@@ -681,96 +552,6 @@
       btn,
       altLine('Remembered it?', 'Sign in', function () { setView('signin'); })
     ]);
-  }
-
-  function codeForm() {
-    var boxes = [];
-    var code = h('div', { class: 'ng-code' });
-    for (var i = 0; i < CODE_LEN; i++) {
-      var box = h('input', {
-        type: 'text', inputmode: 'numeric', autocomplete: i === 0 ? 'one-time-code' : 'off',
-        maxlength: '1', 'aria-label': 'Digit ' + (i + 1) + ' of ' + CODE_LEN
-      });
-      boxes.push(box);
-      code.appendChild(box);
-    }
-    var error = formError();
-    var btn = submitBtn('Verify and continue');
-    var waiting = h('p', { class: 'ng-alt' }, [
-      document.createTextNode('Nothing to do until it arrives. Your account is saved, so you can close this page and come back on this device later; the code will still work. '),
-      document.createTextNode('If nothing has come after a few hours, write to '),
-      h('a', { href: 'mailto:' + SUPPORT, text: SUPPORT }),
-      document.createTextNode(' and we will sort it out.')
-    ]);
-    var sent = h('div', { class: 'ng-sent' }, [
-      document.createTextNode('Going to '),
-      h('b', { text: state.email }),
-      document.createTextNode('. It is sent by hand, so check back.')
-    ]);
-
-    function value() { return boxes.map(function (b) { return b.value; }).join(''); }
-
-    boxes.forEach(function (box, idx) {
-      box.addEventListener('input', function () {
-        box.value = box.value.replace(/\D/g, '').slice(0, 1);
-        if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
-        if (value().length === CODE_LEN) submit();
-      });
-      box.addEventListener('keydown', function (e) {
-        if (e.key === 'Backspace' && !box.value && idx > 0) { boxes[idx - 1].focus(); boxes[idx - 1].value = ''; e.preventDefault(); }
-        if (e.key === 'ArrowLeft' && idx > 0) boxes[idx - 1].focus();
-        if (e.key === 'ArrowRight' && idx < boxes.length - 1) boxes[idx + 1].focus();
-      });
-      box.addEventListener('paste', function (e) {
-        e.preventDefault();
-        var text = (e.clipboardData || window.clipboardData).getData('text') || '';
-        var digits = text.replace(/\D/g, '').slice(0, CODE_LEN).split('');
-        digits.forEach(function (d, k) { if (boxes[k]) boxes[k].value = d; });
-        var next = Math.min(digits.length, boxes.length - 1);
-        boxes[next].focus();
-        if (digits.length === CODE_LEN) submit();
-      });
-    });
-
-    async function submit() {
-      if (state.busy) return;
-      var token = value();
-      if (token.length !== CODE_LEN) { error.textContent = 'Enter all ' + CODE_LEN + ' digits.'; error.hidden = false; return; }
-      error.hidden = true;
-      state.busy = true; btn.setBusy(true); code.setAttribute('data-busy', 'true');
-      boxes.forEach(function (b) { b.disabled = true; });
-      try {
-        var res = await client.rpc('ng_verify_code', { p_code: token });
-        if (res.error) {
-          error.textContent = 'That did not go through. Try again in a moment.';
-          error.hidden = false;
-          boxes.forEach(function (b) { b.disabled = false; });
-          boxes[0].focus();
-          return;
-        }
-        var out = res.data || {};
-        if (!out.ok) {
-          error.textContent = codeError(out);
-          error.hidden = false;
-          boxes.forEach(function (b) { b.disabled = false; b.value = ''; });
-          boxes[0].focus();
-          return;
-        }
-        await afterSignIn();
-      } catch (err) {
-        error.textContent = mapError(err);
-        error.hidden = false;
-        boxes.forEach(function (b) { b.disabled = false; });
-      } finally {
-        state.busy = false; btn.setBusy(false); code.removeAttribute('data-busy');
-      }
-    }
-
-    var form = h('form', { novalidate: true }, [sent, code, error, btn, waiting]);
-    form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
-
-    setTimeout(function () { boxes[0].focus(); }, 40);
-    return form;
   }
 
   function newPasswordForm() {
@@ -808,22 +589,6 @@
     ]);
   }
 
-  function tickResend(btn) {
-    var wait = Math.ceil((state.resendAt - Date.now()) / 1000);
-    if (wait > 0) {
-      btn.disabled = true;
-      btn.textContent = 'Ask again in ' + (wait >= 60 ? Math.ceil(wait / 60) + ' min' : wait + 's');
-      setTimeout(function () { if (btn.isConnected) tickResend(btn); }, 500);
-    } else {
-      btn.disabled = false;
-      btn.textContent = 'Ask for a new code';
-    }
-  }
-
-  function startResendClock() {
-    state.resendAt = Date.now() + RESEND_S * 1000;
-  }
-
   /* -------------------------------------------------------------- session */
 
   async function afterSignIn() {
@@ -836,7 +601,7 @@
     /* Take this device's progress up to the account, and bring the account's
        progress down to this device. */
     pullProgress().then(function (changed) { if (changed) syncOnBoot(); });
-    loadEntitlement().then(handOverToRedeem);
+    loadEntitlement();
   }
 
   function finishDialog() {
@@ -855,7 +620,6 @@
        so a keyboard user who opened Sign in had to tab in from the top of the page again. */
     state.lastFocus = document.activeElement;
     state.view = view || 'signup';
-    state.offer = !!(opts && opts.offer);
     ui.overlay.hidden = false;
     render();
     requestAnimationFrame(function () { ui.overlay.setAttribute('data-open', 'true'); });
@@ -945,17 +709,24 @@
       }, true);
     }
     ui.menu.innerHTML = '';
-    ui.menu.appendChild(h('div', { class: 'ng-menu-meta' }, [
-      h('b', { text: displayName() || 'Your account' }),
-      h('span', { text: state.email || (state.session && state.session.user.email) || '' })
-    ]));
+    /* The address is one line, cut with an ellipsis, never wrapped: a real
+       address is longer than this panel, and wrapping it added a second line
+       that changed the panel's height after it had been placed. The full
+       address stays available as the tooltip. */
+    var emailText = state.email || (state.session && state.session.user.email) || '';
+    var metaRow = h('div', { class: 'ng-menu-meta' }, [
+      h('b', { text: displayName() || 'Your account' })
+    ]);
+    var emailLine = h('span', { text: emailText });
+    emailLine.title = emailText;
+    metaRow.appendChild(emailLine);
+    ui.menu.appendChild(metaRow);
     ui.menu.appendChild(h('button', {
       type: 'button', role: 'menuitem', text: 'Sign out',
       onclick: async function () {
         closeMenu();
         await client.auth.signOut();
         state.session = null; state.profile = null; state.verified = false;
-        state.waitingLocal = false; clearWaiting();
         renderChip();
         paintAllowance();
         toast('Signed out');
@@ -963,17 +734,19 @@
     }));
     ui.menu.hidden = false;
     placeMenu(chip);
-    /* The activation row is appended to this menu by ng-redeem after it is
-       shown, so the panel grows after it has been placed: 111px at click time
-       and 145px with the row. The extra 34px used to land on top of the chip
-       the panel hangs from. Re-place it whenever its children change. */
-    if (typeof MutationObserver === 'function') {
+    /* The panel is measured when it is shown, but its height is not final
+       then. A row can be appended to it later, and the email wraps onto a
+       second line once the font has loaded: measured 111px, ended up 129px,
+       and the extra 18px landed on top of the chip the panel hangs from. So
+       watch the panel's own box and place it again whenever that box changes,
+       whatever changed it. */
+    if (typeof ResizeObserver === 'function') {
       if (ui.menuWatch) ui.menuWatch.disconnect();
-      ui.menuWatch = new MutationObserver(function () {
+      ui.menuWatch = new ResizeObserver(function () {
         if (!ui.menu || ui.menu.hidden) return;
         placeMenu(ui.chip && ui.chip.isConnected ? ui.chip : chip);
       });
-      ui.menuWatch.observe(ui.menu, { childList: true });
+      ui.menuWatch.observe(ui.menu);
     }
     chip.setAttribute('aria-expanded', 'true');
   }
@@ -989,7 +762,7 @@
   function placeMenu(chip) {
     if (!ui.menu) return;
     var rect = chip.getBoundingClientRect();
-    var w = 214;
+    var w = 232;
     var left = Math.min(Math.max(8, rect.right - w), window.innerWidth - w - 8);
     var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     var gap = 8;
@@ -1198,19 +971,13 @@
 
   /* ------------------------------------------------------------ interaction gate */
 
-  /* Nothing on the site asks for an account. Every door - practice, the mock
-     exam, the simulator, the CV check, the forms mirror - opens for a visitor who
-     has not signed in, and no click is intercepted to put a sign-up in front of
-     anyone. That is the owner's decision, taken plainly: open everything without
-     creating an account.
-
-     The account did not go away, it became optional. Sign-in stays in the header
-     for anyone who wants progress saved across devices, the redeem and doctor
-     codes still work, and the device-to-account merge still runs for people who
-     sign in. The machinery below is kept intact and working: set GATE_ON back to
-     true and the gate returns exactly as it was, which is one line rather than a
-     rebuild. */
-  var GATE_ON = false;
+  /* The gate is ON, and this one boolean is the whole of it: the owner's
+     instruction is that the site opens as it does now, and the moment anyone
+     interacts with anything it asks them to create an account or sign in.
+     Browsing stays open - the header, both navs, links and the legal pages are
+     exempt below - and everything that uses the site asks. Flip this to false
+     and the site is exactly as open as it was before, with no other change. */
+  var GATE_ON = true;
   var FREE_ITEMS = 10;
   /* The anonymous allowance is off. A visitor who could practise without limit
      yesterday must not be stopped after ten questions today: the account buys saved
@@ -1259,13 +1026,20 @@
 
   function allowanceLeft() { return ANON_FREE_CAP ? Math.max(0, FREE_ITEMS - freeUsed()) : Infinity; }
 
+  /* Every interaction asks, on every page, as the owner asked: browsing stays
+     open (the header, both navs, links and the legal pages), using the site
+     asks. Signed in is the only condition: there is no code to wait for. */
   function gatedHere() {
-    if (state.session && state.verified) return false;
+    if (state.session) return false;
     var r = routeName();
-    if (r === 'mock') return true;
-    if (r === 'practice') return ANON_FREE_CAP && allowanceLeft() === 0;
-    return false;
+    if (r === 'privacy' || r === 'credits') return false;
+    return true;
   }
+
+  /* What counts as browsing rather than use: the chrome that moves a person
+     between pages, links out, and the footer. Everything else - a question
+     option, a mock, a filter, a form - asks for an account. */
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href]';
 
 
   function gate(e) {
@@ -1275,6 +1049,7 @@
     var target = e.target;
     if (!target || !target.closest) return;
     if (target.closest(OWN_UI)) return;
+    if (target.closest(BROWSING)) return;
     var hit = target.closest(INTERACTIVE);
     if (!hit) return;
     if (hit.disabled) return;
@@ -1284,18 +1059,11 @@
     /* On the mock picker the page is readable first and only the control that starts a
        sitting is a door. The nav, the notes and the links out stay clickable: a page
        that asks at the right moment, not one that traps the visitor until they answer. */
-    if (routeName() === 'mock' && !hit.closest('[data-gate]')) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     state.pending = hit;
-    if (state.session || state.waitingLocal) {
-      /* Signed up, still waiting for the code: show the code step, not a
-         second signup, and leave the code already on its way alone. */
-      openDialog('code');
-      return;
-    }
-    openDialog('signup', { offer: routeName() === 'practice' });
+    openDialog('signup');
   }
 
   document.addEventListener('click', gate, true);
@@ -1310,11 +1078,8 @@
   var freeSaid = '';
 
   function paintAllowance() {
-    /* Someone who has signed up and is waiting for the hand-sent code needs a
-       way back into the code step, not only from a gated click. */
-    var waiting = !!((state.session && !state.verified) || state.waitingLocal);
     var slot = document.querySelector('[data-free-slot]');
-    var show = !!slot && (waiting || (ANON_FREE_CAP && !(state.session && state.verified) && routeName() === 'practice'));
+    var show = !!slot && ANON_FREE_CAP && !state.session && routeName() === 'practice';
     if (!show) {
       if (freeBadge) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
       return;
@@ -1328,24 +1093,19 @@
       freeBadge = h('button', { class: 'ng-free ng-root', type: 'button' });
       freeBadge.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
-        if ((state.session && !state.verified) || state.waitingLocal) { openDialog('code'); return; }
-        openDialog('signup', { offer: allowanceLeft() === 0 });
+        openDialog('signup');
       });
       slot.appendChild(freeBadge);
     }
-    var said = waiting
-      ? 'Enter your code'
-      : spent
-        ? 'Free items used - sign up'
-        : left + ' of ' + FREE_ITEMS + ' free';
-    var tone = spent || waiting ? 'amber' : 'teal';
+    var said = spent ? 'Free items used - sign up' : left + ' of ' + FREE_ITEMS + ' free';
+    var tone = spent ? 'amber' : 'teal';
     if (said !== freeSaid) {
       freeSaid = said;
       freeBadge.textContent = said;
       freeBadge.setAttribute('data-tone', tone);
-      freeBadge.setAttribute('aria-label', waiting ? 'Enter your activation code' : spent ? 'Free items used. Create an account to keep your answers' : left + ' of ' + FREE_ITEMS + ' free items left');
+      freeBadge.setAttribute('aria-label', spent ? 'Free items used. Create an account to keep your answers' : left + ' of ' + FREE_ITEMS + ' free items left');
     }
-    if (spent && !waiting) promptOnce();
+    if (spent) promptOnce();
   }
 
   /* At ten the offer appears once, by itself. Not on every later render. */
@@ -1355,7 +1115,7 @@
       if (sessionStorage.getItem('ng.free.prompted')) return;
       sessionStorage.setItem('ng.free.prompted', '1');
     } catch (e) { return; }
-    openDialog('signup', { offer: true });
+    openDialog('signup');
   }
 
   window.addEventListener('ng:progress', paintAllowance);
@@ -1386,11 +1146,6 @@
       else renderChip();
     } else {
       state.profile = null;
-      /* Signed out by the server rather than by the person - an expired token it could not
-         refresh - leaves the record in place, so the next gated click offers the code step.
-         An explicit Sign out clears it in the menu handler. */
-      var w = readWaiting();
-      if (w) { state.waitingLocal = true; state.email = w.email || state.email; }
       renderChip();
     }
     /* The badge is painted from the same state as the gate; without this repaint it could still
@@ -1405,27 +1160,17 @@
        console is identifiable as this rather than as a fault. */
     if (!session) {
       try { console.info('[ng-auth] no session (expected for a signed-out visitor; a 401 here is this call)'); } catch (e) {}
-      /* A signup started here whose session the server has since dropped is still a person
-         waiting for their code, not a stranger. */
-      var w = readWaiting();
-      if (w) { state.waitingLocal = true; state.email = w.email || state.email; paintAllowance(); }
     }
     if (session) {
       state.session = session;
       state.email = session.user.email || '';
       return loadProfile().then(function () {
         renderChip();
-        if (state.verified) {
-          syncOnBoot();
-          loadEntitlement().then(handOverToRedeem);
-        } else if (deepLink()) {
-          /* came back on a link into the site while still waiting: the code
-             step is where they need to be */
-          openDialog('code');
-        }
+        syncOnBoot();
+        loadEntitlement();
       });
     }
-    if (deepLink()) openDialog(state.waitingLocal ? 'code' : 'signup');
+    if (deepLink()) openDialog('signup');
   });
 
   /* The site opens on its landing pages. A link that drops someone straight
@@ -1441,15 +1186,14 @@
 
   window.addEventListener('hashchange', function () {
     if (hasAccess()) return;
-    if (deepLink()) openDialog(state.session ? 'code' : 'signup');
+    if (deepLink()) openDialog('signup');
   });
 
   /* Small public surface, so a React layer can read the session and open the
      dialog without duplicating any of this logic. */
   window.NurseGulfAuth = {
     client: client,
-    /* Only a verified account counts as signed in, so the app keeps offering
-       Sign in to someone who is still waiting for their code. */
+    /* A signed-in account is a usable account: there is no code to wait for. */
     getSession: function () { return state.session && state.verified ? state.session : null; },
     getProfile: function () { return state.profile; },
     isVerified: function () { return state.verified; },
