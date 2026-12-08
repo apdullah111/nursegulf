@@ -341,3 +341,30 @@ Method: instead of guessing employers, query the ATS platforms by location and k
 ### Why India read as empty until today
 
 Aster's Indian requisitions were classified out of scope by country list, and the Aster path also drops any row whose detail call returns no description. Two separate decisions, one a policy and one a data assumption, combined to hide 154 real vacancies behind a country count of zero. Both Aster stages now print `source_scope <stage> <CC> fetched=N kept=0 in_scope=yes|no` for every country that had nursing rows and shipped none, and a stage that keeps nothing prints `source_empty`. A source that returns rows and keeps none must never read as an empty market.
+
+## Germany - BUILT 2026-12-08 (three employer routes, 207 rows)
+
+Routes that answer:
+- Charite (karriere.charite.de): TYPO3 kesearch with the Pflege filter
+  (`tx_kesearch_pi1[filter_9]=Pflege-__Funktionsdienst`, page param for the rest), JobPosting ld+json on
+  each advert. 23 nursing rows.
+- Vivantes (karriere.vivantes.de/jobs/page/N/): 44 listing pages read in three threads. 134 rows.
+- Uniklinik Koeln (jobs-uk-koeln.onlyfy.jobs): the onlyfy ATS, `?page=N`. 50 rows.
+
+207 rows after dropping Ausbildung, Praktikum and Bundesfreiwilligendienst at merge time (DE_NOT_JOB): a
+training place is not a nursing vacancy, and one shipped row of it would mislead every reader who tapped it.
+
+Doors we could not open, and what each looked like:
+- Bundesagentur Jobsuche API: 403.
+- Helios: 403.
+- Asklepios: JavaScript shell, no postings in the server HTML.
+- MHH Hannover: SuccessFactors tenant, unproven - no fetchable requisition list found.
+
+Language: none of the 207 adverts states a German level. The absence is the finding. The page carries one
+sentence, "Employers in Germany do not state a German level on their adverts. Ask before you apply.", and
+this paragraph is the detail behind it; the manifest also carries it as `source_note`, which nothing
+renders. Do not add "the usual requirement is B2" - no source states it, and the site carries no
+explanatory text for visitors beyond that sentence.
+
+All 207 rows probed with linkhealth on 2026-12-08: 205 alive, 2 unknown (onlyfy, inconclusive_no_title),
+kept per the unknown rule.
