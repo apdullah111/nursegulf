@@ -141,8 +141,11 @@ export type SectionFact = {
 export function pageFacts(jobs?: any): Record<string, any> {
   const countries = Array.isArray(jobs?.countries) ? jobs.countries : [];
   const postings = countries.reduce((n: number, c: any) => n + (Number(c?.count) || 0), 0);
+  /* Countries that carry postings, not countries the file happens to list: the sentence reads
+     "5,741 postings across 19 countries" otherwise, and two of those nineteen hold nothing. */
+  const withPostings = countries.filter((c: any) => (Number(c?.count) || 0) > 0).length;
   return {
-    cv: { destinations: DESTINATIONS.length, postings, countries: countries.length },
+    cv: { destinations: DESTINATIONS.length, postings, countries: withPostings },
     sim: { items: ITEMS.length, categories: CATEGORIES.length, scenarios: SCENARIOS.length },
     credits: {
       entries: CREDIT_ENTRIES.map((e: any) => ({ what: e.what, who: e.who, licence: e.licence })),
