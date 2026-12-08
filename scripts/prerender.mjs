@@ -8,7 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import { ROUTES } from './routes.mjs';
-import { SITE_URL, ORG_ID, WEBSITE_ID } from './site.mjs';
+import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
 
 const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
@@ -95,30 +95,55 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
     html = html.replace('</head>', `  <link rel="canonical" href="${canonical}" />\n</head>`);
   }
 
+  /* One graph for the whole site, built once so every page carries the same @id for the Person,
+     Organization and WebSite rather than only the landing page carrying them at all. The ids come
+     from SITE_URL, so the domain move changes them in one place. Claims kept to what the site can
+     support: jobTitle is Founder, the sameAs list holds only profiles that exist and carry the name,
+     and there is no address, founding date, staff count, rating or price. */
+  const SITE_GRAPH = [
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: 'Abdullah Hassan',
+      jobTitle: 'Founder',
+      worksFor: { '@id': ORG_ID },
+      sameAs: ['https://github.com/apdullah111'],
+    },
+    {
+      '@type': 'Organization',
+      '@id': ORG_ID,
+      name: 'NurseGulf',
+      alternateName: 'NurseGulf Practice',
+      url: SITE_URL,
+      description:
+        'A free nursing platform: practice questions with a rationale for every option, timed mock ' +
+        'exams on the published blueprint, licensing pathways, and jobs and scholarships abroad.',
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}logo-512.png`, width: 512, height: 512 },
+      founder: { '@id': PERSON_ID },
+      sameAs: [
+        'https://nursegulf.substack.com/',
+        'https://substack.com/@nursegulf',
+        'https://medium.com/@nursegulf',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: 'NurseGulf Practice',
+      url: SITE_URL,
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en',
+    },
+  ];
+
   /* Structured data, written at build time so it exists without JavaScript. Only the two types
      whose required fields this site can actually fill: a WebSite and Organization for the landing,
      a BreadcrumbList for the pathway pages. Article/TechArticle is deliberately absent: Google
      requires an image and an author for that rich result and this site has neither, and shipping a
      type whose required fields are missing would be worse than shipping none. */
   const graph = rel === ''
-    ? [
-        {
-          '@type': 'Organization',
-          '@id': ORG_ID,
-          name: 'NurseGulf',
-          url: SITE_URL,
-          logo: { '@type': 'ImageObject', url: `${SITE_URL}logo-512.png`, width: 512, height: 512 },
-        },
-        {
-          '@type': 'WebSite',
-          '@id': WEBSITE_ID,
-          name: 'NurseGulf Practice',
-          url: SITE_URL,
-          publisher: { '@id': ORG_ID },
-          inLanguage: 'en',
-        },
-      ]
-    : [
+    ? SITE_GRAPH
+    : [...SITE_GRAPH,
         {
           '@type': 'BreadcrumbList',
           itemListElement: [

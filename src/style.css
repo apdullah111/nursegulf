@@ -863,3 +863,6 @@ body.exam-live .ng-auth-user{display:none !important}
   .foot-links{width:100%;margin-left:0;order:4}
   .foot-links a{flex:1 1 0}
 }
+/* The founder line the owner approved, one line and nothing more. It sits under the footer's own
+   sentence, and at 360 it wraps rather than pushing the links off the row. */
+.foot-founder{margin:6px 0 0;font:500 12.5px 'Inter Variable';color:var(--ink-2);letter-spacing:.005em}

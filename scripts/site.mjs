@@ -12,3 +12,4 @@ export const SITE_URL = SITE_ORIGIN + SITE_PATH;
 
 export const ORG_ID = `${SITE_URL}#organization`;
 export const WEBSITE_ID = `${SITE_URL}#website`;
+export const PERSON_ID = `${SITE_URL}#abdullah-hassan`;

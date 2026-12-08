@@ -28,6 +28,7 @@ export function SiteFooter() {
           <span className="foot-name">NurseGulf</span>
         </a>
         <p className="foot-line">Nursing exam practice for the Gulf and NCLEX tracks. Progress stays on this device.</p>
+        <p className="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p>
         <nav className="foot-links" aria-label="Site">
           <a href={`${BASE}privacy.html`}>Privacy</a>
           <a href={`${BASE}credits/`}>Credits</a>
