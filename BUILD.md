@@ -45,6 +45,12 @@ and this zip must never overwrite them. Change the output path in `build-zip.sh`
   the site root; `index.html` must land at the root, not in a subdirectory.
 - Hash routing (`#/practice/all`), so no SPA rewrite rule is needed and deep links work as plain files.
 - The data-feed directories already on the site stay untouched by the upload.
+- `feeds.json` at the site root lists the feed directories this upload knows are live, as
+  `{"published": ["jobs", "scholarships", "courses", "events"]}`. The site will not ask for a feed
+  directory that is not in it, so a directory that does not exist yet cannot paint a 404 in a
+  visitor's console. The deploy job that writes the five directories should rewrite this file in the
+  same run and add `diplomas` the first time it publishes one. If the file is absent the site falls
+  back to asking for every feed.
 - Supabase is called directly from the browser. No build-time secret is involved.
 
 ## Question bank
