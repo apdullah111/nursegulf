@@ -1076,6 +1076,19 @@
             optional. */
   var GATE_EVERY_ACTION = true;
 
+  /* The simulator is playable without an account, and this flag is the whole of that
+     decision. Nurses arrive here from a video or an article; if the first thing they meet
+     is a sign-up form they never find out what the thing is, and the simulator is the one
+     part of the site that has to show itself before it asks for anything. So on the sim
+     page the gate does not intercept a click: every control works signed out. An account
+     is still what carries anything forward - a saved run, a debrief kept - and everything
+     outside the sim is gated exactly as before. Set GATE_SIM back to true to put the sim
+     behind the gate again; that is the only line that has to change. */
+  var GATE_SIM = false;
+  function onSimPage() {
+    try { return /\/sim(\/|$)/.test(location.pathname); } catch (e) { return false; }
+  }
+
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
   var OWN_UI = '.ng-root, .ng-auth-user, .ng-menu, .ng-toast';
 
@@ -1090,6 +1103,8 @@
     if (hit.disabled) return;
     /* gate off: nothing is intercepted, every click reaches the page */
     if (!GATE_EVERY_ACTION) return;
+    /* the simulator plays signed out: on its own page the click is not intercepted */
+    if (!GATE_SIM && onSimPage()) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
