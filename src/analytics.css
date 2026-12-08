@@ -51,9 +51,9 @@
 .ana{max-width:1180px}
 .ana :where(h1,h2,h3){font-family:var(--ana-type-display)}
 .ana-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 22px;flex-wrap:wrap}
-.ana-eyebrow{margin:0 0 8px;font:600 11px var(--ana-type-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ana-ink-3)}
-.ana-lede{margin:8px 0 0;color:var(--ana-ink-2);font-size:15px;line-height:1.6;max-width:62ch}
-.ana-where{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12.5px;color:var(--ana-ink-3)}
+.ana-eyebrow{margin:0 0 8px;font:600 var(--fs-micro) var(--ana-type-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ana-ink-3)}
+.ana-lede{margin:8px 0 0;color:var(--ana-ink-2);font-size:var(--fs-body);line-height:1.6;max-width:62ch}
+.ana-where{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:var(--fs-small);color:var(--ana-ink-3)}
 .ana-dot{width:6px;height:6px;border-radius:50%;background:var(--ana-accent);box-shadow:0 0 12px rgba(45,212,191,.85)}
 
 /* ---------- the grid */
@@ -69,7 +69,7 @@
 .ana-card--quiet{background:var(--ana-surface-quiet)}
 .ana-card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .ana-card-head .ana-eyebrow{margin:0}
-.ana-pill{font:500 11.5px var(--ana-type-body);color:var(--ana-ink-2);border:1px solid var(--ana-border);background:rgba(220,238,242,.05);
+.ana-pill{font:500 var(--fs-meta) var(--ana-type-body);color:var(--ana-ink-2);border:1px solid var(--ana-border);background:rgba(220,238,242,.05);
   /* the caption wraps rather than clipping: at phone width a long one ran past its pill and the
      sentence was cut mid-word. One implementation, in the source, not a rebuild of a built asset. */
   padding:4px 10px;border-radius:999px}
@@ -99,22 +99,22 @@
 .ana-gauge-tick{stroke:rgba(220,238,242,.34);stroke-width:1.5;stroke-linecap:round}
 .ana-gauge-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
 .ana-gauge-value{font:700 44px/1 var(--ana-type-display);letter-spacing:-.03em}
-.ana-gauge-empty{font:600 14px/1.3 var(--ana-type-body);color:var(--ana-ink-2);max-width:120px}
-.ana-gauge-sub{font:600 10.5px var(--ana-type-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ana-ink-3)}
+.ana-gauge-empty{font:600 var(--fs-small)/1.3 var(--ana-type-body);color:var(--ana-ink-2);max-width:120px}
+.ana-gauge-sub{font:600 var(--fs-micro) var(--ana-type-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ana-ink-3)}
 
-.ana-band{margin:0;font:650 19px/1.25 var(--ana-type-display);letter-spacing:-.01em;color:var(--ana-strong-accent)}
-.ana-band-note{margin:5px 0 14px;font-size:12.5px;color:var(--ana-ink-3)}
+.ana-band{margin:0;font:650 var(--fs-sec)/1.25 var(--ana-type-display);letter-spacing:-.01em;color:var(--ana-strong-accent)}
+.ana-band-note{margin:5px 0 14px;font-size:var(--fs-small);color:var(--ana-ink-3)}
 .ana-band-track{position:relative;height:4px;border-radius:999px;background:rgba(220,238,242,.08);margin:0 0 20px;overflow:visible}
 .ana-band-track i{display:block;height:100%;border-radius:999px;transform-origin:left;transition:transform var(--ana-dur-count) var(--ana-ease) 180ms;
   background:linear-gradient(90deg,var(--ana-accent-deep),var(--ana-accent) 65%,var(--ana-mint))}
 .ana-band-track u{position:absolute;top:-2px;width:1px;height:8px;background:rgba(220,238,242,.25)}
 .ana-cta{margin-top:4px}
 .ana-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
-.ana-stats dt{font:600 10.5px var(--ana-type-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ana-ink-3)}
-.ana-stats dd{margin:3px 0 0;font:700 22px/1.1 var(--ana-type-display);letter-spacing:-.01em}
+.ana-stats dt{font:600 var(--fs-micro) var(--ana-type-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ana-ink-3)}
+.ana-stats dd{margin:3px 0 0;font:700 var(--fs-sec)/1.1 var(--ana-type-display);letter-spacing:-.01em}
 .ana-stats--row{margin-top:20px}
-.ana-of{color:var(--ana-ink-3);font-size:15px;font-weight:600}
-.ana-foot{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--ana-ink-3);max-width:52ch}
+.ana-of{color:var(--ana-ink-3);font-size:var(--fs-body);font-weight:600}
+.ana-foot{margin:14px 0 0;font-size:var(--fs-meta);line-height:1.55;color:var(--ana-ink-3);max-width:52ch}
 
 /* numbers never reflow while they count */
 .ana-num{position:relative;display:inline-block;font-variant-numeric:tabular-nums;text-align:left}
@@ -130,12 +130,12 @@
 /* ---------- coverage */
 .ana-areas{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .ana-area-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:8px;flex-wrap:wrap}
-.ana-area-name{font:600 14.5px var(--ana-type-body);color:var(--ana-strong)}
-.ana-area-nums{font-size:12.5px;color:var(--ana-ink-3);white-space:nowrap}
-.ana-area-nums b{font:700 17px var(--ana-type-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.ana-area-name{font:600 var(--fs-body) var(--ana-type-body);color:var(--ana-strong)}
+.ana-area-nums{font-size:var(--fs-small);color:var(--ana-ink-3);white-space:nowrap}
+.ana-area-nums b{font:700 var(--fs-card) var(--ana-type-display);color:var(--ink);font-variant-numeric:tabular-nums}
 .ana-area-nums em{font-style:normal}
-.ana-none{font:600 12.5px var(--ana-type-body);color:var(--ana-ink-3);letter-spacing:.02em}
-.ana-area-note{margin:7px 0 0;font-size:11.5px;color:var(--ana-ink-3)}
+.ana-none{font:600 var(--fs-small) var(--ana-type-body);color:var(--ana-ink-3);letter-spacing:.02em}
+.ana-area-note{margin:7px 0 0;font-size:var(--fs-meta);color:var(--ana-ink-3)}
 .ana-area.is-thin .ana-area-name{color:var(--ana-warn-ink-strong)}
 
 .ana-track{position:relative;height:8px;border-radius:999px;background:rgba(220,238,242,.07)}
@@ -150,35 +150,35 @@
 /* ---------- weak topics */
 .ana-weak{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .ana-weak li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-.ana-weak-name{font-size:14px;color:var(--ana-strong)}
-.ana-weak-num{font-size:12px;color:var(--ana-ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ana-weak-name{font-size:var(--fs-small);color:var(--ana-strong)}
+.ana-weak-num{font-size:var(--fs-meta);color:var(--ana-ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ana-weak .ana-track{grid-column:1/-1;height:3px;margin-top:2px}
-.ana-link{margin-top:16px;border:0;background:none;padding:0 0 2px;color:var(--ana-accent);font:600 13px var(--ana-type-body);
+.ana-link{margin-top:16px;border:0;background:none;padding:0 0 2px;color:var(--ana-accent);font:600 var(--fs-small) var(--ana-type-body);
   cursor:pointer;border-bottom:1px solid rgba(45,212,191,.35)}
 .ana-link:hover{color:var(--ana-mint)}
 .ana-link[disabled]{color:var(--ana-ink-3);border-color:var(--ana-border);cursor:not-allowed}
 
 /* ---------- mocks */
 .ana-mock-rows{display:grid;gap:2px}
-.ana-mock-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--ana-border);font-size:13.5px;color:var(--ana-ink-2)}
-.ana-mock-row b{font:700 17px var(--ana-type-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.ana-mock-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--ana-border);font-size:var(--fs-small);color:var(--ana-ink-2)}
+.ana-mock-row b{font:700 var(--fs-card) var(--ana-type-display);color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* ---------- honesty */
 .ana-caveats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
-.ana-caveats li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.6;color:var(--ana-ink-2)}
+.ana-caveats li{position:relative;padding-left:14px;font-size:var(--fs-small);line-height:1.6;color:var(--ana-ink-2)}
 .ana-caveats li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:rgba(45,212,191,.5)}
 .ana-caveats b{color:var(--ink);font-weight:600}
 .ana-loading{display:flex;align-items:center;justify-content:center;min-height:220px}
-.ana-quiet{margin:0;font-size:13px;line-height:1.6;color:var(--ana-ink-3);max-width:44ch}
+.ana-quiet{margin:0;font-size:var(--fs-small);line-height:1.6;color:var(--ana-ink-3);max-width:44ch}
 
 /* ---------- the mistakes row that used to sit on this page */
 .ana-mist{margin:0 0 16px;padding:0;min-height:62px;background:rgba(245,183,97,.06);border-color:rgba(245,183,97,.22)}
 .ana-mist-btn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
-.ana-mist-n{font:800 26px var(--ana-type-display);color:var(--ana-warn);font-variant-numeric:tabular-nums;min-width:3ch}
+.ana-mist-n{font:800 var(--fs-page) var(--ana-type-display);color:var(--ana-warn);font-variant-numeric:tabular-nums;min-width:3ch}
 .ana-mist-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.ana-mist-copy b{font:600 14px var(--ana-type-body);color:var(--ink)}
-.ana-mist-copy span{font-size:12.5px;color:var(--ana-ink-3)}
-.ana-mist-go{font:600 12.5px var(--ana-type-body);color:var(--ana-warn);white-space:nowrap}
+.ana-mist-copy b{font:600 var(--fs-small) var(--ana-type-body);color:var(--ink)}
+.ana-mist-copy span{font-size:var(--fs-small);color:var(--ana-ink-3)}
+.ana-mist-go{font:600 var(--fs-small) var(--ana-type-body);color:var(--ana-warn);white-space:nowrap}
 
 @media (max-width:1000px){
   .ana-card--readiness,.ana-card--momentum{grid-column:span 12}
@@ -191,7 +191,7 @@
      cannot hold a topic name and its count in that, so the name painted over the number */
   .ana-card{grid-column:span 12;padding:18px 16px 16px;border-radius:var(--ana-radius-sm)}
   .ana-caveats{grid-template-columns:1fr}
-  .ana-stats dd{font-size:19px}
+  .ana-stats dd{font-size:var(--fs-sec)}
   .ana-gauge{width:190px !important;height:190px !important}
   .ana-gauge-value{font-size:38px}
   .ana-head{margin-bottom:16px}
