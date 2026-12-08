@@ -71,3 +71,15 @@
 .fg-toc{margin-bottom:26px}
 .fg-date-none{color:var(--ink-3);font-weight:600;letter-spacing:.04em}
 @media (max-width:720px){.pw{padding-left:18px;padding-right:18px}}
+
+/* On a phone the download is the reason the row exists. As an inline link it sat between a sha256
+   string and a size, which is the least tappable place on the card, and it read as body text. Full
+   width, a real target height, and the size and hash demoted to a line inside it. */
+@media (max-width:620px){
+  .fg-dl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    width:100%;box-sizing:border-box;margin:10px 0 2px;padding:12px 14px;min-height:44px;
+    border-radius:11px;background:var(--teal-soft);border:1px solid rgba(45,212,191,.45);
+    color:var(--teal-bright);font-size:15px;font-weight:700;text-decoration:none}
+  .fg-dl:hover{text-decoration:none;background:rgba(45,212,191,.18)}
+  .fg-dl .fg-note{font-size:11px;font-weight:500;color:var(--ink-3)}
+}
