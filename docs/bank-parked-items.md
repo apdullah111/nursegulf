@@ -11,6 +11,15 @@ found or the item is replaced.
 Each entry says what the item keys, what was searched, what was found, what was ruled out, and
 what would un-park it. The last part is the one a future reader needs most.
 
+## Index
+
+| item | reason |
+|---|---|
+| nclex-0151 | no single source |
+| gulf-1172 | signs staged later |
+
+Entries are in the order they were parked.
+
 ## nclex-0151 - severe asthma (parked 2026-12-08)
 
 **Key.** Highlight item, three findings: hypoxia, peak flow under 50 per cent, and inability to
@@ -44,3 +53,44 @@ rather than 50, since that is the clinical severity threshold in the guideline l
 does, the item's option changes from 50 to 40 when it is un-parked, and the explanation and the
 wrong-option reasons must be re-read for any remaining mention of 50 - a fixed option with a
 stale reason is the defect found in nclex-1539.
+
+## gulf-1172 - early shock (parked 2026-12-08)
+
+**Key.** Highlight item, adult: a thready pulse of 116, urine output of 20 mL in two hours, and
+cool pale skin with delayed capillary refill. The item's whole teaching is that these come
+before the blood pressure falls.
+
+**Searched.** Open RN Emergency Medical Responder chapter 13, Shock and Resuscitation (CC BY
+4.0); MedlinePlus shock article (public domain); Open RN Nursing Health Alterations 6.7 and the
+Fundamentals fluid-volume material for a staged description.
+
+**Found.** The Emergency Medical Responder chapter stages shock in three parts and puts the
+item's findings on the wrong side of the line for this item. Compensated shock is described as an
+increased heart rate and respiratory rate with a relatively normal blood pressure held up by
+vasoconstriction, and subtle signs of reduced gut motility and mild anxiety or restlessness.
+Decompensated shock is marked by a falling blood pressure and a diminishing level of
+consciousness. For hypovolaemic shock the chapter gives early signs as tachycardia, mild anxiety
+and cool pale skin, and then says that as fluid loss worsens patients develop hypotension,
+altered mental status, a rapid weak pulse, oliguria and eventually unresponsiveness, with delayed
+capillary refill among the later signs. So the weak pulse and the oliguria are named in the
+sentence that begins with hypotension, and the delayed refill is named as a later sign. Only cool
+pale skin and the raised rate come before the fall. MedlinePlus's shock article does not carry
+urine output, pulse quality or capillary refill in its readable text at all.
+
+**Ruled out.** No source read carries the premise. Adjusting the option to match the source was
+considered and rejected: the item's teaching is "these come before the pressure drops", so a
+block that passes while the teaching stays wrong is worse than a park. The standard in one
+sentence: adjusting the option would make the block pass and leave the teaching wrong.
+
+**Do not re-scope this item.** Re-scoping it to a worsening picture would make it a duplicate of
+nclex-0201, which keys tachycardia, a falling pressure and delayed capillary refill - the
+decompensated picture - and which now carries a source block. The bank would then hold two items
+testing one thing and lose the thing this item was written to teach, which is the better of the
+two: the pressure is a lagging indicator, and a new nurse who watches only the pressure watches
+the last number to move. This clause exists so a future writer does not quietly make it a
+duplicate to close the debt.
+
+**What would un-park it.** A permissive source that places oliguria and a weak or thready pulse
+in the compensated stage of shock, before the blood pressure falls. The clinical teaching that
+urine output falls early is common and the item is not wrong; it is unsourced here, and the
+search has to find a page that says it in readable text.
