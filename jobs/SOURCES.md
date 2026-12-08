@@ -266,3 +266,19 @@ Decision: the exclusion is lifted, and the age cap does not apply where the empl
 - **Seven roles were dropped on purpose.** "Healthcare Assistant" titles sit under a "Nursing Services" department, which made them look nursing in the raw title string; they are not nursing vacancies and shipping them to raise a count would be padding.
 - **One borderline title is shipped and flagged here**: "Nursing Assistant - Rehab Centre - Aster Hospital - Muscat". It is a nursing-team role in the nursing department, not a registered nurse post; drop it if the owner reads the feed as registered-nurse only.
 - The stage `astergulf` raises when the tenant returns no requisitions at all, and treats an answered endpoint with no in-scope nursing role as a documented zero.
+
+## Lebanon, probes 2026-12-08
+
+### Shipping: American University of Beirut Medical Center (3 rows)
+- Route: aubmc.org.lb/pages/main/careers.aspx redirects to aubmc.org.lb/clinical/hr/Pages/main/Careers.aspx (SharePoint), whose external links carry their Oracle candidate-experience site, https://fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2.
+- The tenant lists 6 requisitions, all in Lebanon: Registered Nurse - Specialty Clinics Surgery (posted 2026-12-04), Registered Nurse - Infusion Center in Basile Outpatient (2026-12-04), Practical Nurse (2026-07-15), plus Phlebotomist, Patient Access Officer and Radiographer, which are dropped because they are not nursing roles.
+- Descriptions are real here (3,000+ characters each from the detail API), and the public posting was opened in the cloud browser: https://fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/193 renders the full JOB DESCRIPTION with no login. The host is added to `ORC_VERIFIED`.
+- City is left empty on all three: the requisitions say only "Lebanon", and Beirut is not written anywhere on them.
+- Lebanon goes 4 to 7 on this source.
+
+### Documented zero (the board answered, nothing nursing on it)
+- **Clemenceau Medical Center** - https://www.cmc.com.lb/career/ answers and is fetchable by the builder. Its public list today carries two paramedic postings only (career/paramedic and career/paramedic-2) and it points at its real HR portal, https://cmchrcareers.cmc.com.lb:2020/Careers/home, which returns 404 from here. So CMC publishes no nursing vacancy on its public page today; that is a zero of its public list, not of CMC's hiring.
+
+### Unreachable from the builder (not a zero)
+- **Hotel-Dieu de France (HDF, USJ)** - hdf.usj.edu.lb answers in the browser and /fr/recrutement renders a recruitment page whose candidate portal is /fr/recrutement/portal. That portal renders navigation only, with no listing in the page. The host fails TLS verification from our builder: urllib raises CERTIFICATE_VERIFY_FAILED (incomplete certificate chain) on both www and apex, the crawler returns CRAWL_SSL_ERROR on /fr/recrutement, and plain http resets the connection. Unreachable from the builder, and no vacancy list visible in the browser either.
+- **AUBMC /careers paths** - aubmc.org.lb/careers, /en/careers and aub.edu.lb/careers are 404. The working route is the SharePoint HR page above.

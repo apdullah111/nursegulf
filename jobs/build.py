@@ -453,7 +453,7 @@ def kfshrc(limit=5000):
 # ---------------- Oracle Recruiting Cloud tenants (Gulf) ----------------
 # Every host below was opened in a real browser on 2026-12-08 and rendered its posting
 # page (title, location, full description). Hosts not listed stay dropped in emit().
-ORC_VERIFIED={'eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com'}
+ORC_VERIFIED={'eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com','fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com'}
 ORC_TENANTS=[('NMC Healthcare','eiby.fa.em2.oraclecloud.com','CX_1','hospital'),
              ('Sheikh Shakhbout Medical City','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','hospital'),
              ('Aster DM Healthcare','hcdt.fa.us2.oraclecloud.com','CX','hospital')]
@@ -527,6 +527,47 @@ def orc(only=None):
 def orc1(): return orc(ORC_TENANTS[0][0])
 def orc2(): return orc(ORC_TENANTS[1][0])
 def orc3(): return orc(ORC_TENANTS[2][0])
+
+
+# ---------------- American University of Beirut Medical Center (Lebanon) ----------------
+# Reached from aubmc.org.lb careers -> /clinical/hr/Pages/main/Careers.aspx -> this Oracle candidate-experience site.
+AUBMC_HOST='fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com'; AUBMC_SITE='CX_2'
+def aubmc():
+    reqs={}
+    for kw in ORC_KW:
+        u=(f'https://{AUBMC_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+           f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={AUBMC_SITE},limit=200,keyword={kw},sortBy=POSTING_DATES_DESC')
+        j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
+        for r in ((j.get('items') or [{}])[0].get('requisitionList') or []):
+            if r.get('Id'): reqs[str(r['Id'])]=r
+    if not reqs: raise RuntimeError('AUBMC tenant returned no requisitions - site number or endpoint changed')
+    out=[]
+    for jid,lr in reqs.items():
+        title=strip(lr.get('Title') or '')
+        if not NURSE.search(title): continue
+        du=(f'https://{AUBMC_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
+            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{AUBMC_SITE}%22')
+        it={}
+        try: it=(_orc_json(urllib.parse.quote(du,safe=':/?=&;,%"'),tries=2).get('items') or [{}])[0] or {}
+        except Exception: it={}
+        cc=(it.get('PrimaryLocationCountry') or lr.get('PrimaryLocationCountry') or '').upper()
+        if cc!='LB': continue
+        loc=(it.get('PrimaryLocation') or lr.get('PrimaryLocation') or '')
+        city=loc.split(',')[0].strip()
+        if city.lower() in ('lebanon',''): city=''
+        posted=((it.get('ExternalPostedStartDate') or lr.get('PostedDate') or '')[:10]) or None
+        end=((it.get('ExternalPostedEndDate') or lr.get('PostingEndDate') or '')[:10]) or None
+        desc=' '.join(x for x in [_orc_text(it.get('ExternalDescriptionStr')),_orc_text(it.get('ExternalResponsibilitiesStr')),_orc_text(it.get('ExternalQualificationsStr'))] if x)
+        if not desc: continue
+        if posted:
+            try:
+                if (TODAY-datetime.date.fromisoformat(posted)).days>ORC_MAX_AGE_DAYS: continue
+            except Exception: pass
+        out.append(dict(title=title,employer='American University of Beirut Medical Center',city=city,country='LB',
+            url=f'https://{AUBMC_HOST}/hcmUI/CandidateExperience/en/sites/{AUBMC_SITE}/job/{jid}',
+            posted=posted,deadline=end,source='AUBMC',sector='hospital',description=desc[:4000]))
+    print('aubmc rows',len(out),file=sys.stderr)
+    return out
 
 
 # ---------------- Aster DM Healthcare, Oman + Qatar (reopened 2026-12-08) ----------------
@@ -1106,7 +1147,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
