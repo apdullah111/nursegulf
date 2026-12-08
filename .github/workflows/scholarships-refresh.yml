@@ -22,6 +22,14 @@ on:
     # local in winter and 05:00 in summer: the feed is always fresh before 5 a.m. Cairo.
     - cron: '0 2 * * *'
   workflow_dispatch:
+  # A push that touches the sweep or this file runs the job once. It is the same entry point the
+  # cron uses, so it proves the schedule today rather than at 02:00Z, and the paths filter keeps it
+  # off ordinary deploys. The sweep's own commit touches scholarships/index.json, which is not in
+  # this list, so a run cannot trigger itself.
+  push:
+    paths:
+      - 'scholarships/refresh.py'
+      - '.github/workflows/scholarships-refresh.yml'
 
 permissions:
   contents: write
