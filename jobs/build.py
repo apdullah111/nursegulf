@@ -541,7 +541,7 @@ def amh():
     for t in items:
         if not NURSE.search(t): continue
         out.append(dict(title=t,employer='American Mission Hospital',city="A'ali / Manama",country='BH',
-            url=AMH_URL,posted=None,deadline=None,source='AMH',sector='hospital',apply_email='hr@amh.org.bh',
+            url=AMH_URL,posted=None,deadline=None,source='AMH',sector='hospital',apply_email='hr@amh.org.bh',listing_page=True,
             description=f"{t} at King Hamad American Mission Hospital, A'ali and Manama. {AMH_REQ}",min_years=5))
     return out
 
@@ -574,6 +574,37 @@ def laumc():
         out.append(dict(title=title,employer='LAU Medical Center - Rizk Hospital',city='Beirut',country='LB',
             url=f'https://www.laumcrh.com/careers/apply?id={ap.group(1)}',posted=posted,deadline=None,
             source='LAU MC',sector='hospital',description=desc_cache.get(path) or None))
+        time.sleep(0.2)
+    return out
+
+
+# ---------------- New Mowasat Hospital (Kuwait) ----------------
+# Careers board with one page per posting, four listing pages, apply by email to Recruitment@newmowasat.com
+MOW_BASE='https://www.newmowasat.com/careers'
+def mowasat():
+    out=[]; seen=set()
+    for suffix in ('','/p2','/p3','/p4'):
+        try: s=get(MOW_BASE+suffix)
+        except Exception as e:
+            print('mowasat page fail',suffix,type(e).__name__,file=sys.stderr); continue
+        for b in s.split('card-body p-0')[1:]:
+            t=re.search(r'<h4><a href="([^"]+)"[^>]*>([^<]+)</a></h4>',b)
+            if not t: continue
+            title=html.unescape(t.group(2)).strip()
+            if not NURSE.search(title): continue
+            url=html.unescape(t.group(1)).strip()
+            if url in seen: continue
+            seen.add(url)
+            desc=''
+            for m in re.finditer(r'<p>(.*?)</p>',b,re.S):
+                txt=_orc_text(m.group(1))
+                if len(txt)>len(desc): desc=txt
+            etype=None
+            et=re.search(r'badge[^>]*>\s*<a[^>]*>([^<]+)<',b)
+            if et: etype=html.unescape(et.group(1)).strip()
+            out.append(dict(title=title,employer='New Mowasat Hospital',city='Salmiya',country='KW',
+                url=url,posted=None,deadline=None,source='New Mowasat',sector='hospital',
+                description=desc[:4000] or None,employment_type=etype,apply_email='Recruitment@newmowasat.com'))
         time.sleep(0.2)
     return out
 
@@ -819,7 +850,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
-        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email')} for r in js]}
+        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
@@ -865,7 +896,7 @@ def emit(rows,probe=False):
             sm=summarise(full)
             if sm: r['summary']=sm
             if isinstance(r.get('skills'),list): r['skills']=r['skills'][:4]
-            for k in ('deadline','min_years','skills','employment_type','summary','apply_email'):
+            for k in ('deadline','min_years','skills','employment_type','summary','apply_email','listing_page'):
                 if r.get(k) in (None,'',[],{}): r.pop(k,None)
             if full: d[r['id']]=full
         if d: desc_out[c['code']]=d
@@ -912,7 +943,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','laumc','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','laumc','mowasat','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
