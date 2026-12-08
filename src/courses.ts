@@ -236,13 +236,17 @@ export const loadEvents = () => read(EVENTS_PATH, normaliseEvents);
 let probe: Promise<{ courses: boolean; events: boolean; diplomas: boolean }> | null = null;
 export function probeSection() {
   if (!probe) {
-    /* diplomas is not in the eager probe: there is no file, and asking for it on every
-       page load logged a 404 on every route. The tab appears when the section loads it. */
-    probe = Promise.all([loadCourses(), loadEvents()]).then(([c, e]) => ({
-      courses: c.kind === 'ok' && c.rows.length > 0,
-      events: e.kind === 'ok' && e.rows.length > 0,
-      diplomas: false,
-    }));
+    /* This runs on every route. It used to download courses/index.json and events/index.json on
+       /study/, /sim/, /credits/ and everywhere else just to decide whether the Courses tab should
+       exist - two feed downloads per page view on pages that will never show a course. feeds.json
+       is a few hundred bytes and answers exactly that question, so the probe is a decision rather
+       than a download. The row check goes with it: a published feed with no rows would now show the
+       tab, which is the lesser evil against downloading both files on every route to find out. */
+    probe = Promise.all([
+      feedIsPublished('courses/index.json'),
+      feedIsPublished('events/index.json'),
+      feedIsPublished('diplomas/index.json'),
+    ]).then(([courses, events, diplomas]) => ({ courses, events, diplomas }));
   }
   return probe;
 }
