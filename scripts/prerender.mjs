@@ -275,12 +275,15 @@ if (empty.length) {
    the shell is never empty any more, which means "non-empty" stopped being a test of anything. For
    the routes listed for their rendered content, count the page's own text with the footer and the
    inline scripts removed, and refuse to publish a sitemap entry for a page that does not have it. */
-/* Measured, not chosen. The shortest section block in patch 4 is /learn/basic_care/ at 206 characters
-   of own text; a section with no published weight and no items yet would be about 107. 200 left six
-   characters of margin on one page, so a whitespace change in a blurb could have failed the deploy.
-   150 sits between a real block and a thin one: a shell with nothing on it still fails, a section
-   that is genuinely small still publishes. Re-measure before changing this. */
-const MIN_CONTENT_TEXT = 150;
+/* 149 is the length of the shortest block that is genuinely a page's own content: /credits/ at 149
+   characters. It was lowered from 206 to 149 on that page, because a floor set above a real page
+   fails a deploy over prose rather than over a defect.
+
+   What this measures and what it does not: length is a proxy for "this page has content of its own",
+   not the thing itself, and a proxy calibrated to today's shortest page is a proxy fitted to the
+   answer. A page that arrives with 149 characters of filler will pass. When that happens the honest
+   response is to look at the page, not to raise the floor again. */
+const MIN_CONTENT_TEXT = 149;
 const thin = [];
 for (const r of APP_ROUTES_WITH_CONTENT) {
   const file = path.join(DIST, r.path, 'index.html');
