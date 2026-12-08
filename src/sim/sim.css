@@ -55,8 +55,8 @@
 .sim-svg{position:absolute; inset:0; width:100%; height:100%; display:block}
 
 /* breathing: one composited transform on the patient, nothing re-rendered */
-.sim-patient{transform-box:fill-box; transform-origin:50% 92%; transform:scaleY(calc(1 + (var(--breath, .5) * .009)))}
-.sim-chest{opacity:calc(.18 + var(--breath, .5) * .22)}
+.sim-patient{transform-box:fill-box; transform-origin:50% 92%; transform:scaleY(calc(1 + (var(--breath, 0) * .009)))}
+.sim-chest{opacity:calc(.18 + var(--breath, 0) * .22)}
 .sim-monwash{opacity:calc(.55 + var(--glow, .8) * .45)}
 .sim-bag{transform-box:fill-box; transform-origin:50% 0%; transition:opacity var(--dur-3) var(--ease-out)}
 .sim-bag.on{animation:sim-swing 1.8s var(--ease-spring)}
@@ -133,14 +133,22 @@
 .sim-cats button i{font-style:normal; color:var(--c-ink-3); font-size:9px}
 .sim-cats button.on{background:var(--c-accent-soft); border-color:var(--c-accent-line); color:var(--c-accent-ink)}
 .sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2)}
-.sim-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:grab; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
+.sim-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:pointer; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
 .sim-item:hover,.sim-item.on{border-color:var(--c-accent-line); transform:translateY(-1px); box-shadow:0 12px 24px -18px #000}
 .sim-item{position:relative}
 /* how you know it comes off the shelf: a grip, not a sentence */
 .sim-item::after{
   content:''; position:absolute; right:7px; top:7px; width:13px; height:13px; opacity:.5;
   background:radial-gradient(circle, rgba(200,232,242,.75) 1px, transparent 1.5px) 0 0/4.5px 4.5px;
+  pointer-events:none;
 }
+/* The grip is the handle, and it is a thumb-sized one. A touch that starts on the grip is a
+   drag: touch-action stops the browser reading the movement as a scroll and cancelling the
+   pointer, which is what a drag out of a drawer used to die of on a phone. A touch that
+   starts on the card itself still scrolls the drawer, so the list stays reachable. */
+.sim-grip{position:absolute; right:0; top:0; width:44px; height:44px; touch-action:none;
+  cursor:grab; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent}
+.sim-grip:active{cursor:grabbing}
 .sim-item:active{transform:scale(.985)}
 .sim-item.empty{cursor:default; opacity:1; border-style:dashed; border-color:rgba(150,200,215,.16);
   background:linear-gradient(180deg,rgba(255,255,255,.012),transparent); min-height:74px; border-radius:var(--r-3)}
@@ -337,7 +345,7 @@
 .sim-bay-breath{
   clip-path:inset(30% 26% 42% 22%);
   transform-origin:46% 58%;
-  transform:scaleY(calc(1 + (var(--breath, .5) * .012)));
+  transform:scaleY(calc(1 + (var(--breath, 0) * .012)));
   will-change:transform;
 }
 /* Perfusion, seen on the patient: the skin greys out when the pressure is too low to
@@ -661,3 +669,39 @@
 /* the defibrillator: the shock button is only live when there is a charge and a shockable rhythm */
 .sim-defib{border-color:rgba(255,120,120,.45)}
 .sim-defib .sim-vent-go:disabled{opacity:.45; cursor:not-allowed}
+
+/* Two channels, side by side on the rail. Each is the same instrument with its own drug,
+   its own rate and its own Start, because a sedated patient on a pressor needs both running
+   at once and one channel would make the second drug borrow the first one's rate. */
+.sim-dock .sim-pump{width:min(48%,240px)}
+.sim-pump-body{flex-wrap:wrap}
+.sim-pump-go{padding:7px 9px}
+.sim-pump-src{flex:1 1 100%; font-size:8.5px; letter-spacing:.02em; color:#6f9aa4;
+  text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sim-pump-src:hover{color:#9fc6cf; text-decoration:underline}
+@media (max-width:520px){ .sim-pump-rate button{width:26px; height:26px} }
+/* the way off the pump: the refusal tells the nurse to take the drug off, so there is a
+   control that does exactly that, on the channel it belongs to */
+.sim-pump-off{border:0; background:rgba(248,113,113,.14); color:#f87171; font:inherit; font-size:15px;
+  font-weight:800; line-height:1; width:22px; height:22px; border-radius:5px; cursor:pointer; padding:0}
+.sim-pump-off:hover{background:rgba(248,113,113,.28)}
+/* the drug's name is the most important label on the instrument: it wraps to two lines
+   rather than being clipped, because "Adrenali…" is not a drug anyone can check a rate against */
+.sim-pump-name{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  line-height:1.15; font-size:10.5px}
+.sim-pump-off{width:20px; height:20px; font-size:13px}
+.sim-pump-top{padding:4px 7px}
+/* the interval, said before it is broken: the reason, the time left, and a way through */
+.sim-pump-hold{flex:1 1 100%; border-radius:8px; padding:7px 8px; background:rgba(250,204,21,.1);
+  border:1px solid rgba(250,204,21,.35)}
+.sim-pump-hold p{margin:0 0 6px; font-size:10px; line-height:1.4; color:#fde68a}
+.sim-pump-hold p b{color:#fef3c7}
+.sim-pump-hold-b{display:flex; gap:6px}
+.sim-pump-hold-b button{flex:1; font:inherit; font-size:10px; font-weight:700; padding:6px 4px; border-radius:6px;
+  border:1px solid rgba(250,204,21,.4); background:rgba(8,18,22,.6); color:#fde68a; cursor:pointer}
+.sim-pump-hold-b button:last-child{background:rgba(250,204,21,.2)}
+/* the channels are two instruments on one rail: they line up at the top, and the interval
+   block is one short line rather than a paragraph in a 138 px card */
+.sim-dock{align-items:flex-start}
+.sim-pump-hold p{font-size:9.5px}
+.sim-pump-hold-b button{font-size:9.5px; white-space:nowrap; padding:6px 2px}

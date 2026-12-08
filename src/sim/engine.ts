@@ -34,6 +34,8 @@ export type Vitals = {
   peak: number; plateau: number;
   /** the rhythm the monitor is showing: organised, or fibrillating */
   rhythm: 'sinus' | 'vf';
+  /** depth of sedation, 0 awake and 1 with no respiratory drive of its own */
+  sedation: number;
 };
 
 export type Pump = {
@@ -44,6 +46,8 @@ export type Pump = {
   c: number;
   /** effect-site concentration */
   ce: number;
+  /** when the rate was last set, in sim seconds: the label's interval is measured from it */
+  lastChange: number | null;
   startedAt: number | null;
   totalGiven: number;    // label unit x minutes
 };
@@ -135,6 +139,7 @@ export class Sim {
   /** until when a dose of adrenaline is still doing something, in sim seconds */
   private adrenalineUntil = 0;
   private amiodaroneGiven = false;
+  private amiodaroneDoses = 0;
   private lowMapFor = 0;   // minutes the pressure has been too low to perfuse
   private lowSatFor = 0;   // minutes the saturation has been too low
 
@@ -177,7 +182,7 @@ export class Sim {
     this.scenario = scenario;
     this.st = { ...scenario.initial };
     for (const d of DRUGS) {
-      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0 };
+      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0, lastChange: null };
     }
     /* Two passes: the first settles the respiratory and oxygenation state, the
        second runs with the oximeter already tracking it. Seeding the lag with 0
@@ -228,11 +233,13 @@ export class Sim {
         peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
         plateau: this.vent.on && this.vent.circuit ? this.vent.peep + 15 : 0,
         rhythm: 'vf',
+        sedation: clamp(DRUGS.reduce((acc, d) => acc + (d.pd.sedation || 0) * this.effect(d), 0), 0, 1),
       };
     }
 
     // ---- drug effects on the state -------------------------------------
     let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
+    let sedFactor = 0, preloadDrag = 0;
     for (const d of DRUGS) {
       const e = this.effect(d);
       const p = this.pumps[d.id];
@@ -245,6 +252,8 @@ export class Sim {
       contractFactor += d.pd.contractility * e;
       hrAdd += d.pd.hr * e;
       shuntFactor *= 1 + d.pd.shunt * e;
+      sedFactor += (d.pd.sedation || 0) * e;
+      preloadDrag += (d.pd.preload || 0) * e;
     }
     const svr = Math.max(2.5, s.svr * svrFactor);
 
@@ -261,7 +270,7 @@ export class Sim {
        Modelled, not sourced: 0.035 L of preload lost per cmH2O above 5. The number is
        chosen so the effect is visible and reversible, and it carries no citation. */
     const peepDrag = this.vent.on && this.vent.circuit ? 0.035 * Math.max(0, this.vent.peep - 5) : 0;
-    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol - peepDrag));
+    const preload = 1 - Math.exp(-0.8 * Math.max(0.05, s.vol - peepDrag - preloadDrag));
     // afterload costs stroke volume: a clamped circulation empties less well
     const afterload = 1 / (1 + 0.035 * Math.max(0, svr - 9));
     const sv = 109.6 * preload * (s.contractility * contractFactor) * afterload;
@@ -293,7 +302,8 @@ export class Sim {
     const acidDrive = Math.max(0, s.lactate - 1.5) * 0.26;
     const co2Drive = Math.max(0, (this.v ? this.v.paco2 : 40) - 40) * 0.05;
     const hypoxDrive = Math.max(0, 94 - spo2Prev) * 0.22;
-    const drive = clamp(1 + acidDrive + co2Drive + hypoxDrive, 0.25, 3.2);
+    const sedation = clamp(sedFactor, 0, 1);
+    const drive = clamp((1 + acidDrive + co2Drive + hypoxDrive) * (1 - 0.85 * sedation), 0.05, 3.2);
     /* Volume control takes the rate and the volume away from the patient's own drive;
        pressure support leaves the drive in charge and only holds the airway open. */
     /* A circuit that has come apart is not a display state: no pressure reaches the
@@ -364,6 +374,7 @@ export class Sim {
       co, sv, svr, etco2: paco2,
       peak, plateau,
       rhythm: s.rhythm,
+      sedation,
       lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
     };
   }
@@ -573,6 +584,7 @@ export class Sim {
     p.rate = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     p.running = true;
     p.startedAt = this.t;
+    p.lastChange = this.t;
     this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate));
   }
 
@@ -582,8 +594,22 @@ export class Sim {
     const p = this.pumps[drugId];
     const next = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     if (Math.abs(next - p.rate) < 1e-9) return;
+    const early = this.adjustHold(drugId);
     p.rate = next;
+    p.lastChange = this.t;
     this.push('act', d.name + (p.running ? ' titrated to ' : ' set to ') + this.rateLabel(d, next));
+    /* a rule the learner can break is a lesson, provided the record says what was broken */
+    if (early > 0 && d.adjustMin) {
+      this.push('note', d.name + ' adjusted ' + Math.floor(early / 60) + ' min ' + String(Math.round(early % 60)).padStart(2, '0') + ' s inside the ' + d.adjustMin.minutes + '-minute interval the label asks for: the effect site has not caught up, so the rate now reads higher than the effect');
+    }
+  }
+
+  /** seconds still to wait before this drug may be adjusted again; 0 when it may */
+  adjustHold(drugId: string): number {
+    const d = DRUGS.find((x) => x.id === drugId);
+    const p = this.pumps[drugId];
+    if (!d || !p || !d.adjustMin || p.lastChange == null) return 0;
+    return Math.max(0, p.lastChange + d.adjustMin.minutes * 60 - this.t);
   }
 
   stopPump(drugId: string) {
@@ -680,8 +706,15 @@ export class Sim {
     const s = this.st;
     if (s.rhythm !== 'vf') { this.push('note', 'Amiodarone in arrest is for a shockable rhythm that has not converted'); return false; }
     if (this.shocks < 3) { this.push('note', 'Not yet: amiodarone follows the third shock'); return false; }
-    if (this.amiodaroneGiven) { this.push('note', '300 mg has already gone in; the next dose is 150 mg after the fifth shock'); return false; }
+    if (this.amiodaroneGiven) {
+      if (this.shocks < 5) { this.push('note', '300 mg has already gone in; the next dose is 150 mg after the fifth shock'); return false; }
+      if (this.amiodaroneDoses >= 2) { this.push('note', 'Both amiodarone doses have been given: 300 mg and 150 mg'); return false; }
+      this.amiodaroneDoses = 2;
+      this.push('act', 'Amiodarone 150 mg IV — the second dose, after the fifth shock');
+      return true;
+    }
     this.amiodaroneGiven = true;
+    this.amiodaroneDoses = 1;
     this.push('act', 'Amiodarone 300 mg IV — for VF that has not converted after three shocks');
     return true;
   }
@@ -746,3 +779,21 @@ export class Sim {
 }
 
 export { clamp };
+
+/**
+ * How far the chest has moved, 0 at the start of a breath and 1 at its top.
+ *
+ * Amplitude comes from the rate as well as the phase. The phase alone freezes wherever it
+ * was when the rate fell to zero, which left the chest stretched mid-inspiration for a whole
+ * arrest: a patient holding a breath through a rhythm with no output, which is the opposite
+ * of what the room should teach. With the rate in the amplitude, no rate is no movement, and
+ * the chest comes back to its own baseline.
+ *
+ * Model behaviour, not a measurement: full excursion from 12 breaths a minute up, scaled
+ * linearly below it, because a shallow breath should look shallow.
+ */
+export function chestMotion(t: number, rr: number): number {
+  if (!(rr > 0)) return 0;
+  const amp = Math.min(1, rr / 12);
+  return (0.5 - 0.5 * Math.cos((t * rr / 60) * Math.PI * 2)) * amp;
+}

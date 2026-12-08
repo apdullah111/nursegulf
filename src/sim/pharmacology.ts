@@ -74,10 +74,17 @@ export type PD = {
   tauOff: number;
   /** fitted: the label value this set of parameters reproduces */
   fitted: string;
+  /** sedation depth this drug produces at full effect, 0..1. Optional: only sedatives
+      have it, and the engine treats a missing value as none. */
+  sedation?: number;
+  /** preload this drug takes away at full effect, in the same units as Physio.vol.
+      Venodilation costs a filled patient little and a dry one a great deal, which is
+      the mechanism behind the label's warning about low vascular tone. */
+  preload?: number;
 };
 
 export type Drug = {
-  id: 'noradrenaline' | 'adrenaline';
+  id: 'noradrenaline' | 'adrenaline' | 'propofol';
   name: string;
   inn: string;
   klass: string;
@@ -93,6 +100,8 @@ export type Drug = {
   pd: PD;
   /** the pump's allowed range, from the same label */
   pumpRange: [number, number];
+  /** the label's own minimum interval between rate changes, where it sets one */
+  adjustMin?: { minutes: number; cite: Cite };
   pumpStep: number;
   colour: string;
   /** one line, the reason a nurse reaches for it */
@@ -287,6 +296,109 @@ export const CRYSTALLOID: Fluid = {
   },
 };
 
-export const DRUGS: Drug[] = [NORADRENALINE, ADRENALINE];
+export const PROPOFOL_LABEL: Source = {
+  org: 'DailyMed · US National Library of Medicine',
+  title: 'Propofol injection, emulsion — prescribing information',
+  url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9ba70032-40c2-41c5-9f99-d1f94032d3dc',
+  updated: 'accessed 8 December 2026',
+};
+
+/* The sedative the ICU actually uses for a ventilated patient, and the first item in the
+   cupboard that acts on the brain rather than on the vessels. Every dose below is quoted
+   from the label; the SIZE of each effect is modelled and says so, because the label gives
+   a range and a warning, not a coefficient. */
+export const PROPOFOL: Drug = {
+  id: 'propofol',
+  name: 'Propofol',
+  inn: 'propofol',
+  klass: 'Sedative · intravenous anaesthetic agent',
+  route: 'IV infusion on a pump',
+  unit: 'mcg/kg/min',
+  strength: '10 mg/mL (1% emulsion)',
+  start: {
+    lo: 5, hi: 50,
+    cite: {
+      src: PROPOFOL_LABEL,
+      quote:
+        'Most adult ICU patients recovering from the effects of general anesthesia or deep sedation will require maintenance rates of 5 mcg/kg/min to 50 mcg/kg/min (0.3 mg/kg/hour to 3 mg/kg/hour) titrated to desired level of clinical response.',
+    },
+  },
+  maintenance: {
+    lo: 5, hi: 10,
+    cite: {
+      src: PROPOFOL_LABEL,
+      quote:
+        'The infusion rate should be increased by increments of 5 mcg/kg/min to 10 mcg/kg/min (0.3 mg/kg/hour to 0.6 mg/kg/hour) until the desired level of sedation is achieved. A minimum period of 5 minutes between adjustments should be allowed for onset of peak drug effect.',
+    },
+  },
+  kinetics: {
+    onset: 'peak effect on a new rate takes about 5 min',
+    steadyState: 'not stated for ICU sedation in this label',
+    halfLife: 'not stated for ICU sedation in this label',
+    offset: 'minutes, which is why the label stops it only 10 to 15 min before extubation',
+    cite: {
+      src: PROPOFOL_LABEL,
+      quote:
+        'It is therefore recommended that administration of propofol injectable emulsion be continued in order to maintain a light level of sedation throughout the weaning process until 10 to 15 minutes prior to extubation, at which time the infusion can be discontinued.',
+    },
+  },
+  mechanism: {
+    text: 'Sedation, and with it a loss of the patient\'s own respiratory drive, plus vasodilation and a direct depressant effect on the heart. The pressure falls because the vessels open and the ventricle contracts less, so the same rate costs more in a patient who has no vascular tone left to give.',
+    cite: {
+      src: PROPOFOL_LABEL,
+      quote:
+        'Patients should be monitored for early signs of significant hypotension and/or cardiovascular depression, which may be profound. These effects are responsive to discontinuation of propofol injectable emulsion, intravenous fluid administration, and/or vasopressor therapy.',
+    },
+  },
+  watch: [
+    {
+      text: 'More of the same rate in a septic patient: the label singles out low vascular tone as the state that makes the hypotension worse.',
+      cite: {
+        src: PROPOFOL_LABEL,
+        quote:
+          'Patients with compromised myocardial function, intravascular volume depletion, or abnormally low vascular tone (e.g., sepsis) may be more susceptible to hypotension.',
+      },
+    },
+    {
+      text: 'Five minutes between changes, and the ceiling is 4 mg/kg/hour unless the benefit is worth the risk.',
+      cite: {
+        src: PROPOFOL_LABEL,
+        quote:
+          'Administration should not exceed 4 mg/kg/hour unless the benefits outweigh the risks.',
+      },
+    },
+  ],
+  /* The dose range is the label's. The size of every effect is modelled and carries no
+     citation: the label says the hypotension may be profound and that sepsis makes it
+     worse, and gives no coefficient for either. */
+  pd: {
+    svr: [{ mag: -0.3, ec50: 12, gamma: 1.5 }],
+    contractility: -0.12,
+    hr: -2,
+    shunt: 0,
+    ec50: 12,
+    gamma: 1.5,
+    tauOn: 2.2,
+    tauOff: 6,
+    sedation: 1,
+    preload: 0.15,
+    fitted: 'modelled, not sourced: at 25 mcg/kg/min the pressure falls by about a sixth and the patient stops triggering the ventilator',
+  },
+  pumpRange: [5, 50],
+  /* the label's own number, not a habit: a rate changed sooner than this is changed before
+     the effect site has caught up, and the panel says so rather than refusing silently */
+  adjustMin: {
+    minutes: 5,
+    cite: {
+      src: PROPOFOL_LABEL,
+      quote: 'During maintenance of anesthesia or sedation, the rate of administration should be adjusted according to the patient\'s response, with a minimum period of 5 minutes between adjustments.',
+    },
+  },
+  pumpStep: 5,
+  colour: '#94a3b8',
+  why: 'A ventilated patient who is fighting the tube, or one who needs to be still for a procedure.',
+};
+
+export const DRUGS: Drug[] = [NORADRENALINE, ADRENALINE, PROPOFOL];
 
 export const byId = (id: string): Drug | undefined => DRUGS.find((d) => d.id === id);

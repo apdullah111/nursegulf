@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './sim.css';
-import { Sim as Engine } from './engine';
+import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
@@ -9,7 +9,7 @@ import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
 import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
-import { World, accessReady, loadedDrug, type Place } from './objects';
+import { World, accessReady, loadedDrug, pumpPlace, type Place, type PumpChannel } from './objects';
 import { SimAudio } from './audio';
 
 const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
@@ -40,7 +40,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const hookRef = useRef<SVGGElement | null>(null);
   const hubRef = useRef<SVGGElement | null>(null);
   const bagRef = useRef<SVGGElement | null>(null);
-  const pumpRef = useRef<HTMLDivElement | null>(null);
+  const pumpRefA = useRef<HTMLDivElement | null>(null);
+  const pumpRefB = useRef<HTMLDivElement | null>(null);
   const alarmRef = useRef<HTMLDivElement | null>(null);
   /* sound is built lazily: a browser will not let a page make noise before a gesture */
   const audioRef = useRef<SimAudio | null>(null);
@@ -54,7 +55,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const bagOn = places.crystalloid === 'patient';
   const lineOn = places.line === 'patient';
   const cannulaOn = places.cannula === 'patient';
-  const pumpDrug = loadedDrug(worldRef.current!);
+
   const put = (id: string, to: Place) => {
     const w = worldRef.current!;
     if (!w.move(id, to)) return false;
@@ -62,8 +63,17 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return true;
   };
 
-  const [rate, setRate] = useState(0);
-  const [running, setRunning] = useState(false);
+  /* Each channel is its own instrument: its own drug, its own rate, its own running state.
+     The panel reads the channel, never the drug, so a second drug cannot borrow a rate. */
+  const [pumpUi, setPumpUi] = useState<Record<PumpChannel, { rate: number; running: boolean }>>({
+    A: { rate: 0, running: false }, B: { rate: 0, running: false },
+  });
+  /* a rate changed inside the label's interval is a rule the learner can break, and the
+     panel's job is to say why it matters before it happens, not to lock the control */
+  const [hold, setHold] = useState<{ ch: PumpChannel; until: number } | null>(null);
+  const setPump = (ch: PumpChannel, patch: Partial<{ rate: number; running: boolean }>) =>
+    setPumpUi((p) => ({ ...p, [ch]: { ...p[ch], ...patch } }));
+  const drugIn = (ch: PumpChannel) => loadedDrug(worldRef.current!, ch);
   /* the ventilator panel's own copy of its settings; the engine is the source of truth for
      what they do, this only holds what the nurse has set */
   const [vent, setVentUi] = useState({ on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true });
@@ -111,7 +121,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     simRef.current = new Engine(scenario);
     worldRef.current!.clear();
     setPlaces({ ...worldRef.current!.places });
-    setRunning(false); setRate(0);
+    setPumpUi({ A: { rate: 0, running: false }, B: { rate: 0, running: false } });
     setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl, limits: simRef.current.limits, silenced: simRef.current.silenced, nibpRunning: simRef.current.nibpRunning });
   }, [scenario]);
 
@@ -140,7 +150,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         }
         const st = stageRef.current;
         if (st) {
-          const breath = 0.5 + 0.5 * Math.sin((s.t * s.v.rr / 60) * Math.PI * 2);
+          const breath = chestMotion(s.t, s.v.rr);
           st.style.setProperty('--breath', breath.toFixed(3));
           st.style.setProperty('--perf', String(Math.min(1.2, s.v.perfusion)));
           st.style.setProperty('--glow', (0.75 + 0.25 * Math.sin(s.t * 2.1)).toFixed(3));
@@ -164,7 +174,13 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     if (!it) return [];
     if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand', sub: 'Site the cannula' }];
     if (it.kind === 'fluid') return [{ key: 'hook', label: 'IV hook', sub: 'Hang the bag' }];
-    if (it.drugId) return [{ key: 'pump', label: 'Channel A', sub: 'Load the drug' }];
+    if (it.drugId) {
+      return (['A', 'B'] as PumpChannel[]).map((ch) => {
+        const occ = drugIn(ch);
+        const d = occ ? DRUGS.find((x) => x.id === occ) : null;
+        return { key: 'pump' + ch, label: 'Channel ' + ch, sub: d ? d.name + ' · in use' : 'Load the drug' };
+      });
+    }
     return [];
   }, [drag]);
 
@@ -252,32 +268,65 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       } else say('Hang the bag on the hook above the bed.');
       return;
     }
-    if (item.drugId && (zone === 'pump' || over(pumpRef, x, y, 90))) {
+    if (item.drugId) {
+      const ch: PumpChannel | null =
+        zone === 'pumpA' ? 'A' : zone === 'pumpB' ? 'B'
+        : over(pumpRefA, x, y, 90) ? 'A' : over(pumpRefB, x, y, 90) ? 'B' : null;
+      if (!ch) { say('Drop it on a channel of the pump.'); return; }
       if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
       if (!lineOn) { say('No line. Hang a bag so the giving set reaches the cannula.'); return; }
+      const occupant = drugIn(ch);
+      if (occupant) {
+        const held = DRUGS.find((x) => x.id === occupant)!;
+        say('Channel ' + ch + ' holds ' + held.name + '. Stop it and take it off before loading another drug.');
+        return;
+      }
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
-      if (!put(drug.id, 'pump')) { say('No access. Site a cannula and hang a bag first.'); return; }
-      setRate(drug.start.lo); setRunning(false);
-      say(drug.name + ' loaded. Set the rate, then start it.');
+      if (!put(drug.id, pumpPlace(ch))) { say('Channel ' + ch + ' is in use. Nothing was replaced.'); return; }
+      setPump(ch, { rate: drug.start.lo, running: false });
+      say(drug.name + ' on channel ' + ch + '. Set the rate, then start it.');
       return;
     }
-    if (item.drugId) say('Drop it on the pump to load it.');
   };
 
-  const toggleRun = () => {
+  const toggleRun = (ch: PumpChannel) => {
     const s = simRef.current;
-    if (!s || !pumpDrug) return;
-    if (running) { s.stopPump(pumpDrug); setRunning(false); }
-    else { s.startPump(pumpDrug, rate); setRunning(true); }
+    const drugId = drugIn(ch);
+    if (!s || !drugId) return;
+    if (pumpUi[ch].running) { s.stopPump(drugId); setPump(ch, { running: false }); }
+    else { s.startPump(drugId, pumpUi[ch].rate); setPump(ch, { running: true }); }
   };
 
-  const nudge = (d: number) => {
+  /* off the pump means off: the infusion stops and the drug goes back to the cupboard, which
+     is the action the refusal message tells the nurse to take. A message that names a step
+     the interface does not offer is the same defect as a control that does nothing. */
+  const unload = (ch: PumpChannel) => {
+    const drugId = drugIn(ch);
+    if (!drugId) return;
+    const d = DRUGS.find((x) => x.id === drugId)!;
+    put(drugId, 'cupboard');
+    setPump(ch, { rate: 0, running: false });
+    say(d.name + ' off channel ' + ch + '. The infusion stops with it.');
+  };
+
+  const applyRate = (ch: PumpChannel, next: number) => {
     const s = simRef.current;
-    if (!s || !pumpDrug) return;
-    const drug = DRUGS.find((x) => x.id === pumpDrug)!;
-    const next = Math.max(drug.pumpRange[0], Math.min(drug.pumpRange[1], +(rate + d).toFixed(2)));
-    setRate(next);
-    s.setRate(pumpDrug, next);
+    const drugId = drugIn(ch);
+    if (!s || !drugId) return;
+    setPump(ch, { rate: next });
+    s.setRate(drugId, next);
+  };
+
+  const nudge = (ch: PumpChannel, d: number) => {
+    const s = simRef.current;
+    const drugId = drugIn(ch);
+    if (!s || !drugId) return;
+    const drug = DRUGS.find((x) => x.id === drugId)!;
+    const next = Math.max(drug.pumpRange[0], Math.min(drug.pumpRange[1], +(pumpUi[ch].rate + d).toFixed(2)));
+    const wait = s.adjustHold(drugId);
+    if (wait > 0) { setHold({ ch, until: snap.t + wait }); return; }
+    setHold(null);
+    applyRate(ch, next);
   };
 
   const items = useMemo(() => {
@@ -286,7 +335,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   }, [q, cat]);
 
   const active = CATEGORIES.find((c) => c.id === cat)!;
-  const loaded = pumpDrug ? DRUGS.find((d) => d.id === pumpDrug)! : null;
+
   const selItem = sel ? ITEMS.find((i) => i.id === sel) : null;
   const selDrug = selItem?.drugId ? DRUGS.find((d) => d.id === selItem.drugId) : null;
   const loading = drag ? ITEMS.find((i) => i.id === drag.id) : null;
@@ -376,7 +425,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           lineAttached={lineOn}
           cannulaIn={cannulaOn}
           bagFill={bagOn ? Math.max(0, Math.min(1, (snap.bag || 0) / CRYSTALLOID.bagMl)) : 0}
-          flowing={running || bagOn}
+          flowing={pumpUi.A.running || pumpUi.B.running || bagOn}
           onBagClick={() => {
             // taking the bag away undoes what placing it did, and the set comes with it
             put('crystalloid', 'room');
@@ -446,27 +495,55 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       </div>
 
       <div className="sim-dock">
-        <div className={'sim-pump' + (pumpDrug ? ' loaded' : '') + (running ? ' running' : '')} ref={pumpRef}>
-          <div className="sim-pump-top">
-            <span className="sim-pump-ch">A</span>
-            <span className="sim-pump-name">{loaded ? loaded.name : 'Channel A'}</span>
-            <span className={'sim-pump-led' + (running ? ' on' : '')} />
-          </div>
-          <div className="sim-pump-body">
-            {loaded ? (
-              <>
-                <div className="sim-pump-rate">
-                  <button onClick={() => nudge(-loaded.pumpStep)} aria-label="Decrease rate">−</button>
-                  <span>{loaded.unit === 'mcg/kg/min' ? rate.toFixed(2) : rate.toFixed(1)}<i>{loaded.unit}</i></span>
-                  <button onClick={() => nudge(loaded.pumpStep)} aria-label="Increase rate">+</button>
-                </div>
-                <button className={'sim-pump-go' + (running ? ' stop' : '')} onClick={toggleRun}>{running ? 'Stop' : 'Start'}</button>
-              </>
-            ) : (
-              <p className="sim-pump-hint">Drag a drug here</p>
-            )}
-          </div>
-        </div>
+        {(['A', 'B'] as PumpChannel[]).map((ch) => {
+          const drugId = drugIn(ch);
+          const d = drugId ? DRUGS.find((x) => x.id === drugId)! : null;
+          const ui = pumpUi[ch];
+          return (
+            <div key={ch} className={'sim-pump' + (d ? ' loaded' : '') + (ui.running ? ' running' : '')}
+              ref={(el) => { if (ch === 'A') pumpRefA.current = el; else pumpRefB.current = el; }}>
+              <div className="sim-pump-top">
+                <span className="sim-pump-ch">{ch}</span>
+                <span className="sim-pump-name">{d ? d.name : 'Channel ' + ch}</span>
+                <span className={'sim-pump-led' + (ui.running ? ' on' : '')} />
+                {d && (
+                  <button className="sim-pump-off" onClick={() => unload(ch)}
+                    aria-label={'Take ' + d.name + ' off channel ' + ch}>×</button>
+                )}
+              </div>
+              <div className="sim-pump-body">
+                {d ? (
+                  <>
+                    <div className="sim-pump-rate">
+                      <button onClick={() => nudge(ch, -d.pumpStep)} aria-label={'Decrease rate, channel ' + ch}>−</button>
+                      <span>{d.unit === 'mcg/kg/min' ? ui.rate.toFixed(2) : ui.rate.toFixed(1)}<i>{d.unit}</i></span>
+                      <button onClick={() => nudge(ch, d.pumpStep)} aria-label={'Increase rate, channel ' + ch}>+</button>
+                    </div>
+                    <button className={'sim-pump-go' + (ui.running ? ' stop' : '')} onClick={() => toggleRun(ch)}>{ui.running ? 'Stop' : 'Start'}</button>
+                    {hold && hold.ch === ch && (
+                      <div className="sim-pump-hold" role="status">
+                        <p><b>{d.adjustMin ? d.adjustMin.minutes + ' minutes between adjustments.' : 'Hold.'}</b>{' '}
+                          {Math.floor(Math.max(0, hold.until - snap.t) / 60)}:{String(Math.round(Math.max(0, hold.until - snap.t) % 60)).padStart(2, '0')} to go.
+                          The effect site is still catching up.</p>
+                        <div className="sim-pump-hold-b">
+                          <button onClick={() => setHold(null)}>Wait</button>
+                          <button onClick={() => { const nx = Math.max(d.pumpRange[0], Math.min(d.pumpRange[1], +(ui.rate + d.pumpStep).toFixed(2))); applyRate(ch, nx); setHold(null); }}>Change anyway</button>
+                        </div>
+                      </div>
+                    )}
+                    {/* the dose on this panel carries the source the engine reads: same record,
+                        so the panel cannot drift from what the model is doing */}
+                    <a className="sim-pump-src" href={d.start.cite.src.url} target="_blank" rel="noreferrer"
+                      title={d.start.cite.src.title}>{d.start.cite.src.org.split(' · ')[0]}
+                      {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
+                  </>
+                ) : (
+                  <p className="sim-pump-hint">Drag a drug here</p>
+                )}
+              </div>
+            </div>
+          );
+        })}
 
         {/* The ventilator. Off, it says so and shows no controls: a control that cannot be
             reached is not a control. On, every setting here moves a number the model reads. */}
@@ -681,7 +758,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             const cls = classById(it.classId);
             return (
               <button key={it.id} className={'sim-item' + (sel === it.id ? ' on' : '')}
-                onPointerDown={(e) => startDrag(e, it.id)} onFocus={() => setSel(it.id)}>
+                onFocus={() => setSel(it.id)}>
+                {/* the grip is the drag handle: a thumb on it is a drag, a thumb on the
+                    card is a scroll, and the browser is told which before it decides */}
+                <span className="sim-grip" aria-hidden="true" onPointerDown={(e) => startDrag(e, it.id)} />
                 <span className={'sim-vial form-' + it.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: cls.fill, ['--ink' as any]: cls.ink }}>
                   {!hasArt(it.form) && <i className={'band' + (cls.stripes ? ' stripes' : '') + (cls.reversedBar ? ' rev' : '')} />}
                   <ItemArt form={it.form} fill={cls.name === 'No class colour' ? null : cls.fill} ink={cls.ink} stripes={cls.stripes} rev={cls.reversedBar} ml={mlOf(it.strength)} />

@@ -13,7 +13,11 @@ import { CRYSTALLOID, DRUGS } from './pharmacology';
   OBJECTS, not new wiring in the page.
 */
 
-export type Place = 'cupboard' | 'room' | 'pump' | 'patient';
+export type Place = 'cupboard' | 'room' | 'pumpA' | 'pumpB' | 'patient';
+
+/** The pump has two channels. A drug lives in one of them, and a channel holds one drug. */
+export type PumpChannel = 'A' | 'B';
+export const pumpPlace = (ch: PumpChannel): Place => ('pump' + ch) as Place;
 
 export type ObjectDef = {
   id: string;
@@ -32,7 +36,7 @@ export type ObjectDef = {
 const drugObjects: ObjectDef[] = DRUGS.map((d) => ({
   id: d.id,
   name: d.name,
-  accepts: ['cupboard', 'pump'] as Place[],
+  accepts: ['cupboard', 'pumpA', 'pumpB'] as Place[],
   requires: ['cannula', 'line'],
   place: () => { /* loading is not starting: the rate and Start are the pump's */ },
   remove: (s) => s.stopPump(d.id),
@@ -78,9 +82,9 @@ export const objectById = (id: string) => ALL_OBJECTS.find((o) => o.id === id);
 /** access: nothing is infused until a cannula is in the patient */
 export const accessReady = (w: World) => w.on('cannula');
 
-/** the drug sitting in the pump, if any */
-export const loadedDrug = (w: World): string | null =>
-  Object.keys(w.places).find((id) => w.at(id) === 'pump') ?? null;
+/** the drug sitting in one channel of the pump, if any */
+export const loadedDrug = (w: World, ch: PumpChannel): string | null =>
+  Object.keys(w.places).find((id) => w.at(id) === pumpPlace(ch)) ?? null;
 
 /**
  * The world: which object is where. A move is one step - the object leaves where it
@@ -109,6 +113,9 @@ export class World {
     if (!def.accepts.includes(to)) return false;
     const from = this.at(id);
     if (from === to) return false;
+    /* one drug to a channel. A second drop is refused, never a silent swap: a sedative
+       quietly replacing a pressor is the worst thing that could happen in this room. */
+    if ((to === 'pumpA' || to === 'pumpB') && Object.keys(this.places).some((k) => k !== id && this.places[k] === to)) return false;
     /* a requirement is access: nothing reaches the patient through a route that
        is not there, and the refusal is the same refusal the page reports. */
     if (to !== 'cupboard' && to !== 'room' && def.requires && !def.requires.every((r) => this.on(r))) return false;
