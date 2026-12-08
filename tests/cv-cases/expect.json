@@ -1,0 +1,80 @@
+{
+  "enforced": {
+    "00-base.txt": {
+      "fail": []
+    },
+    "fp01-licence-not-yet-held.txt": {
+      "fail": [
+        "licence"
+      ]
+    },
+    "fp02-skills-negation.txt": {
+      "fail": [
+        "skills"
+      ]
+    },
+    "fp03-contact-only-referee.txt": {
+      "fail": [
+        "contact"
+      ],
+      "phone": "empty"
+    },
+    "fp11-training-word-in-title.txt": {
+      "fail": [],
+      "employers": 1,
+      "months": 41
+    },
+    "fp13-education-year-from-job.txt": {
+      "fail": [
+        "education_dated"
+      ]
+    },
+    "fn12-title-nursing-officer.txt": {
+      "fail": []
+    },
+    "fn17-dates-apostrophe.txt": {
+      "fail": [],
+      "employers": 1,
+      "months": 41
+    },
+    "fn20-licence-syndicate.txt": {
+      "fail": []
+    },
+    "fn16-contact-wa-link.txt": {
+      "fail": [],
+      "phone": "present"
+    },
+    "fn26-gap-nine-months.txt": {
+      "fail": [
+        "gaps"
+      ]
+    },
+    "fn27-gap-none-overlap.txt": {
+      "fail": []
+    },
+    "fn28-two-column-degree-line.txt": {
+      "fail": []
+    }
+  },
+  "known": [
+    "fn11-licence-no-number.txt",
+    "fn13-role-line-rn.txt",
+    "fn14-training-plain.txt",
+    "fn15-evidence-one-number.txt",
+    "fn19-gap-explained.txt",
+    "fn21-certs-year-own-line.txt",
+    "fn22-languages-abbrev.txt",
+    "fn23-evidence-two-numbers-same-line.txt",
+    "fn24-training-word-clinical-only.txt",
+    "fn25-length-long.txt",
+    "fp04-role-line-bystander.txt",
+    "fp05-clinical-area-unit-dose.txt",
+    "fp06-evidence-shift-hours.txt",
+    "fp07-languages-hospital-name.txt",
+    "fp08-training-evidence-based.txt",
+    "fp09-certs-one-year.txt",
+    "fp10-cert-year-is-start-year.txt",
+    "fp12-contact-email-in-reference-only.txt",
+    "fp14-month-word-in-employer-name.txt"
+  ]
+}

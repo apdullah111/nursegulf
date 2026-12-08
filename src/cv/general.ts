@@ -9,7 +9,7 @@
  * the two readings look like one tool.
  */
 import type { ParsedCV } from './parse';
-import { labelOf, type ItemCat } from './vocab';
+import { itemsIn, labelOf, type ItemCat } from './vocab';
 import type { Finding, Severity } from './score';
 
 export type GeneralCheck = {
@@ -71,9 +71,26 @@ const WARD_NAMED = /\bward\b|\bunit\b|قسم|وحدة/i;
 const LANGUAGE_NAME =
   /\b(arabic|english|hindi|malayalam|tagalog|filipino|urdu|nepali|sinhala|bengali|tamil|telugu|french|german|spanish|russian|mandarin|chinese|indonesian|amharic|somali|swahili|yoruba|hausa|portuguese|italian|turkish)\b|العربية|الإنجليزية|الانجليزية|الهندية|المليبارية|الأردية|النيبالية|البنغالية|الفرنسية|الألمانية|التركية/gi;
 
+/** A clause that says what somebody cannot do is not evidence that they can do it. */
+const NEGATED =
+  /\b(?:no|not|never|without|cannot|unable|none|nor)\b|n't\b|لم |لا |بدون|غير /i;
+
+/** Drop every clause that carries a negation, so "no experience with ventilators" counts for nothing. */
+function withoutNegatedClauses(text: string): string {
+  return text
+    .split(/[.;\n•·|]/)
+    .filter((c) => !NEGATED.test(c))
+    .join('\n');
+}
+
 /** a licence line: the word for a licence, plus a body or a number that could be checked */
-const LICENCE_WORD = /licen[cs]e|licensure|registration|practising certificate|practice certificate|ترخيص|تسجيل/i;
-const LICENCE_BODY = /(\d{3,}|ministry|\bmoh\b|\bmohp\b|board|council|\bdha\b|\bdoh\b|qchp|scfhs|\bnmc\b|هيئة|وزارة)/i;
+// "Registered with the Egyptian Nursing Syndicate" is the commonest licence line in Egypt and had
+// no word the check recognised.
+const LICENCE_WORD = /licen[cs]e|licensure|registration|registered with|practising certificate|practice certificate|ترخيص|تسجيل|مقيد|عضوية/i;
+/** A licence the CV says it does not hold yet: preparing for the exam, scheduled, pending. */
+const LICENCE_PENDING =
+  /\b(?:prepar\w*|studying|scheduled|pending|awaiting|planning|applying|in progress|not yet|will (?:take|sit|obtain)|to be obtained)\b|قيد|لم أحصل|سوف|بصدد/i;
+const LICENCE_BODY = /(\d{3,}|ministry|\bmoh\b|\bmohp\b|board|council|syndicate|\bdha\b|\bdoh\b|qchp|scfhs|\bnmc\b|هيئة|وزارة|نقابة)/i;
 
 export function readGeneral(p: ParsedCV): GeneralReading {
   const employers = p.experience.employers;
@@ -83,11 +100,23 @@ export function readGeneral(p: ParsedCV): GeneralReading {
   // A named licence counts even when no register in the vocabulary lists it: a Gulf applicant
   // often carries a home-country licence, and "Egyptian MoH licence 2021-44571" was being read
   // as no licence at all.
-  const licence =
-    p.items.some((id) => id.startsWith('reg_')) ||
-    p.text.split('\n').some((l) => LICENCE_WORD.test(l) && LICENCE_BODY.test(l));
-  const skillItems = has(p, 'sk_').length;
-  const clinicalActions = new Set((p.text.match(CLINICAL_ACTION) || []).map((w) => w.toLowerCase())).size;
+  // A CV that says it is preparing for the licence exam is not a CV that holds a licence. The
+  // line test already needed the word and a body or number, and a scheduled exam year satisfied the
+  // number, so a line that says pending, scheduled or preparing is now not evidence.
+  const lines = p.text.split('\n');
+  const heldLine = (l: string) => LICENCE_WORD.test(l) && LICENCE_BODY.test(l) && !LICENCE_PENDING.test(l);
+  const licenceFromVocab = p.items
+    .filter((id) => id.startsWith('reg_'))
+    .some((id) => {
+      const line = lines.find((l) => itemsIn(l).includes(id));
+      return !!line && !LICENCE_PENDING.test(line);
+    });
+  const licence = licenceFromVocab || lines.some(heldLine);
+  // "I have never cannulated a central line and I have no experience with ventilators" was two
+  // clinical actions and a vocabulary hit, so the check praised a sentence that says the opposite.
+  const skillsText = withoutNegatedClauses(p.text);
+  const skillItems = itemsIn(skillsText).filter((id) => id.startsWith('sk_')).length;
+  const clinicalActions = new Set((skillsText.match(CLINICAL_ACTION) || []).map((w) => w.toLowerCase())).size;
   const languagesNamed = new Set((p.text.match(LANGUAGE_NAME) || []).map((w) => w.toLowerCase())).size;
   // An email address containing "nurse" is not the same as saying what you are, so strip the
   // contact block before reading the first lines, and keep Arabic outside the ASCII-only \b.

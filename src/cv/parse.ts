@@ -100,7 +100,9 @@ const HEADINGS: { key: string; re: RegExp }[] = [
 const NOT_A_NAME =
   /\b(registered|nurse|nursing|staff|clinical|senior|junior|charge|head|midwife|doctor|physician|technician|student|intern|trainee|specialist|consultant|coordinator|supervisor|manager|officer|practitioner|educator|instructor|assistant|director|curriculum|vitae|resume|profile|summary|objective|experience|education|skills?|languages?|certificates?|licen[cs]es?|references?|contact|personal|details|medical|surgical|emergency|theatre|intensive|critical|paediatric|pediatric|renal|oncology|mental|health|care|ward|unit|hospital|university|college|institute|ministry|council|board|department|cairo|alexandria|giza|egypt|saudi|qatar|dubai|riyadh|jeddah|doha|kuwait|ممرض|ممرضة|تمريض|مسجل|مسجلة|خبرة|الخبرة|التعليم|المهارات|الملف|السيرة|هاتف|البريد|جامعة|مستشفى|قسم|وحدة|الرعاية|الطوارئ|اللغات|الشهادات)\b/i;
 
-const TITLE_RE = /\b(staff nurse|registered nurse|nurse|rn\b|rgn\b|midwife|charge nurse|head nurse|nurse manager|clinical instructor|nurse educator|practitioner|intern|trainee|supervisor|coordinator|specialist)\b|ممرض|ممرضة|رئيسة تمريض|فني تمريض/i;
+// "Nursing Officer" is the ordinary Gulf title and was not in the list, so a real job read as no
+// title at all.
+const TITLE_RE = /\b(staff nurse|registered nurse|nurse|rn\b|rgn\b|midwife|charge nurse|head nurse|nurse manager|nursing officer|nurse officer|officer|in[ -]charge|clinical instructor|nurse educator|practitioner|intern|trainee|supervisor|coordinator|specialist)\b|ممرض|ممرضة|رئيسة تمريض|فني تمريض/i;
 
 const TOKEN = new RegExp(
   [
@@ -108,6 +110,9 @@ const TOKEN = new RegExp(
     '(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|يناير|فبراير|مارس|ابريل|أبريل|مايو|يونيو|يوليو|اغسطس|أغسطس|سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر)[a-z\\u0600-\\u06FF]*\\.?\\s*,?\\s*((?:19|20)\\d{2})', // 3: Mon YYYY
     '(present|current|now|to date|today|الآن|حتى الآن)', // 5
     '((?:19|20)\\d{2})', // 6: YYYY
+    // "Aug'23" is how a compact CV writes a date, and it was wiping the whole experience section.
+    // Last in the list, so the group numbers of the alternatives above do not move.
+    '(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?\\s*[\u2019\']\\s*(\\d{2})(?!\\d)', // 7: Mon'YY
   ].join('|'),
   'gi',
 );
@@ -130,6 +135,10 @@ function tokens(text: string): Token[] {
       const key = m[3].toLowerCase().slice(0, 4);
       const mo = MONTHS[key] ?? MONTHS[m[3].toLowerCase()] ?? null;
       out.push({ start: s, end: e, y: Number(m[4]), m: mo, open: false });
+    } else if (m[7] && m[8]) {
+      const key = m[7].toLowerCase().slice(0, 4);
+      const mo = MONTHS[key] ?? null;
+      out.push({ start: s, end: e, y: 2000 + Number(m[8]), m: mo, open: false });
     } else if (m[5]) {
       out.push({ start: s, end: e, y: 0, m: null, open: true });
     } else if (m[6]) {
@@ -203,7 +212,7 @@ const norm = (s: string) =>
  * first and the title beside them; both are handled by taking the nearest line above the date
  * range that is not itself a date range.
  */
-function employersIn(expText: string): Employer[] {
+function employersIn(expText: string, eduSpan: [number, number] | null): Employer[] {
   if (!expText) return [];
   const lines = expText.split('\n');
   const isDateLine = (l: string) => intervalsIn(l).length > 0;
@@ -228,7 +237,15 @@ function employersIn(expText: string): Employer[] {
     const iv = intervalsIn(lines[i]);
     // An internship or a rotation year is supervised practice, not a post: the heading often says
     // "Nurse Intern" or "امتياز" and nothing else, so those words count here too.
-    const isTraining = /clinical\s+(training|placement|rotation|attachment|practice)|training|internship|\bintern\b|\brotations?\b|placement|امتياز|تدريب/i.test(heading)
+    // A block of placements written under Experience is supervised practice, not a post. The
+    // heading usually says so, but a CV that titles it "Clinical instructor" was counting four
+    // years of student placements as a second job: 3.4 years of work became 7.2, and that number
+    // is compared against a posting's minimum. Dates that sit entirely inside the degree years,
+    // over a block that talks about placements, are study.
+    const supervised = /placement|rotation|supervised|clinical hours|clinical practice|امتياز|تدريب/i.test(heading + ' ' + block);
+    const withinStudy = !!eduSpan && iv.length > 0 && iv.every((x) => x.start >= eduSpan[0] && (x.end === null ? nowMonth() : x.end) <= eduSpan[1]);
+    const isTraining = (/clinical\s+(training|placement|rotation|attachment|practice)|training|internship|\bintern\b|\brotations?\b|placement|امتياز|تدريب/i.test(heading)
+      || (supervised && withinStudy))
       && !/\b(staff|registered|charge|head|senior)\s+nurse\b/i.test(heading);
     entries.push({
       heading: heading.slice(0, 90),
@@ -277,16 +294,31 @@ export function parseCV(raw: string): ParsedCV {
   if (!order.includes('education')) problems.push('No education section heading was found.');
 
   // ---- identity
-  const email = (text.match(/[\w.+-]+@[\w-]+\.[\w.-]{2,}/) || [''])[0];
-  const phoneRaw = (text.match(/(?:\+|00)\s?\d[\d\s\-().]{6,}\d/) || text.match(/\b0\d[\d\s\-().]{7,}\d/) || [''])[0].trim();
+  // A referee's email and number are not the applicant's. The references block is cut out of the
+  // text the identity is read from, so "REFERENCES: Dr Hana, hana@example-hospital.com" can no
+  // longer satisfy the contact check and put somebody else's number under the applicant's name.
+  const refs = (sections.references || '').trim();
+  const identityText = refs
+    ? text
+        .replace(sections.references, '\n')
+        .replace(/^[ \t]*(?:references?|المراجع|المعرفون)[ \t]*:?[ \t]*$/gim, '')
+    : text;
+  const idLines = identityText.split('\n');
+  const email = (identityText.match(/[\w.+-]+@[\w-]+\.[\w.-]{2,}/) || [''])[0];
+  // A number a recruiter can reach through a link is still a number: wa.me/201112345678 is a
+  // phone with the country code in it.
+  const waNumber = (identityText.match(/wa\.me\/(\d{7,})/i) || [])[1];
+  const phoneRaw =
+    (identityText.match(/(?:\+|00)\s?\d[\d\s\-().]{6,}\d/) || identityText.match(/\b0\d[\d\s\-().]{7,}\d/) || [''])[0].trim() ||
+    (waNumber ? '+' + waNumber : '');
   const phoneInternational = /^(?:\+|00)/.test(phoneRaw);
-  const links = Array.from(new Set(text.match(/(?:https?:\/\/|www\.)[^\s,;)]+/gi) || []));
+  const links = Array.from(new Set(identityText.match(/(?:https?:\/\/|www\.)[^\s,;)]+/gi) || []));
   // The name is not always in the first six lines: a two-column CV puts a photo, a nationality
   // and a date of birth in a side column above it, and the name then sits further down the page.
   // Look for the first line shaped like a person's name, stopping at the first section heading.
   // No stopping at the first heading: a two-column CV opens with the side column's headings
   // (LANGUAGES, SKILLS, LICENCE) and the name comes after them, further down the page.
-  const nameScope = lines.slice(0, 26).map((l) => l.trim()).filter(Boolean);
+  const nameScope = idLines.slice(0, 26).map((l) => l.trim()).filter(Boolean);
   const looksLikeName = (l: string) => {
     if (l.length < 5 || l.length > 48) return false;
     // field lines, contact lines, links and anything with a number in it are not a name
@@ -308,7 +340,15 @@ export function parseCV(raw: string): ParsedCV {
 
   // ---- education
   const eduText = sections.education || '';
-  const eduAll = eduText + '\n' + text.split('\n').filter((l) => /univers|college|institut|جامعة|معهد|كلية/i.test(l)).join('\n');
+  const eduAll = eduText + '\n' + text
+    .split('\n')
+    .filter((l) => /univers|college|institut|جامعة|معهد|كلية/i.test(l))
+    // Only a line that names an award at a school, not any line that happens to mention one: a
+    // certificate course at the same university was supplying the year for an undated degree, and
+    // so was a job at the university hospital.
+    .filter((l) => /bachelor|bsc|b\.?sc|bsn|diploma|master|msn|degree|بكالوريوس|دبلوم|ليسانس/i.test(l)
+      || (/(?:19|20)\d{2}/.test(l) && !/course|certificate|training|workshop|دورة|شهادة|hospital|clinic|مستشفى/i.test(l)))
+    .join('\n');
   const hasDegree = /bachelor|bsc|b\.?sc|bsn|diploma|master|msn|degree|بكالوريوس|دبلوم|ليسانس/i.test(eduAll);
   const gradMatch = eduAll.match(/(?:graduat\w*|graduation|class of|تخرج\w*)[^\n]{0,30}?((?:19|20)\d{2})/i)
     || eduAll.match(/((?:19|20)\d{2})\s*(?:[-–]\s*((?:19|20)\d{2}))?/);
@@ -316,11 +356,18 @@ export function parseCV(raw: string): ParsedCV {
   const hasGraduationDate = Boolean(gradMatch);
   const hasSpecialisation = hasDegree && /nursing|تمريض/i.test(eduAll);
   const hasClinicalTraining = /clinical\s+(training|practice|placement|rotation|hours|attachment)|practical\s+training|تدريب\s+سريري|clinical rotations?/i.test(text);
+  // The years a degree ran, so a placement block dated inside them is not read as a job.
+  const spanMatch = eduAll.match(/((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})/);
+  const eduSpan: [number, number] | null = spanMatch
+    ? [Number(spanMatch[1]) * 12, Number(spanMatch[2]) * 12 + 11]
+    : gradMatch
+      ? [(Number(gradMatch[1]) - 4) * 12, Number(gradMatch[1]) * 12 + 11]
+      : null;
 
   // ---- experience
   const expText = sections.experience || '';
   const expScope = expText || text;
-  const allEntries = employersIn(expText);
+  const allEntries = employersIn(expText, eduSpan);
   const employers = allEntries.filter((e) => !e.isTraining);
   const trainingEntries = allEntries.filter((e) => e.isTraining);
   // A clinical placement written under Experience is not years of work, so it never counts towards
