@@ -140,3 +140,9 @@ Consumer rule for listing-page rows: the link is the board, not the vacancy. Sho
 **Liveness proof, and where the age cap applies.** The 365-day Oracle cap exists because that source lists requisitions without proving they are open: Aster's Qatar and Oman rows rendered with an Apply button and had company boilerplate for a body, dated 2022-2024. Where the source is the employer's own open-requisitions endpoint and returns the full description (Dar Al Shifa's SuccessFactors XML view, the Oracle requisition API, MyCareersFuture), what it returns is what is open right now: the endpoint is the proof, a missing posted date is not a defect, and the description rule carries the honesty.
 
 **Never fill a date from anywhere but the source.** Dar Al Shifa's XML carries only JobTitle, Job-Description, ReqId and Job Function (checked 2026-12-08), and its posting pages render the posted date in JavaScript only, so those rows ship undated. If dates are wanted there later, a one-off backfill is the cheap route, not twelve browser reads a day.
+
+## A source we cannot fetch
+
+A source our builder cannot fetch is acceptable only when a fetchable source corroborates the same posting. If the only way a row got into the feed is a human or a crawler reading a page that no run can re-check, it does not go in. When the same vacancy also appears on a board our builder can read, the fetchable board supplies the row and the unfetchable page is only a note in SOURCES.md.
+
+A host that answers 403 to a script, a captcha interstitial, a login wall or a postback-only search is a door we could not open. That is never evidence that the employer has no vacancies, and it is never a reason to hand-copy a row.

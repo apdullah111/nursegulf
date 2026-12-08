@@ -224,10 +224,17 @@ Qatar is not a documented zero: no Qatari board that lists postings has been rea
 ### Next routes for Qatar
 The HMC iRecruitment search page opened from a real browser session (the nurse-facing "Apply Online" flow, which may yield a shareable vacancy URL), Sidra's actual careers host, the Qatari public health sector jobs route, and private hospitals that run their own ATS.
 
-## Oman, status 2026-12-08 (a real nursing vacancy we can see but cannot automate)
+## Oman, status 2026-12-08
 
-- **Badr Al Samaa Hospitals** - https://www.badralsamaahospitals.com/careers answers through our fetch route and in the cloud browser (2026-12-08), and robots.txt is `Disallow:` with no paths listed, so everything is allowed. The page lists six openings, one of them nursing: "Staff Nurses", diploma or bachelor's degree in nursing, 2+ years in ward, ICU, OT, dialysis or OPD, at nine Oman locations (Al Khuwair, Ruwi, Al Khoud, Barka, Nizwa, Sur, Sohar, Falaj Al Qabail, Salalah). There is no posted date, no page per posting and no application email; the page carries an enquiry form and phone numbers, and its job images are dated 2019, so the list may be evergreen.
-- Why no row ships from it today: the host answers **403 to our builder on every route a script can take** (www and apex, browser-like headers, urllib and curl alike) because of a Cloudflare managed challenge. The crawler gets through, the builder does not, and robots.txt itself is only readable through the crawler for the same reason. A daily source needs a fetch the builder can make on every run, so there is no `badr` stage. A hand-copied row would be a line in the feed that no run can re-verify and that carries no posted date.
-- Next route: either a decision to ship one manually verified Oman row marked as such, or an Omani employer whose vacancy list our builder can fetch.
+Oman is not a documented zero. Nothing here says Oman has no nursing vacancies; what we have is a set of doors we could not open and one lead worth wiring.
 
-Oman is therefore still not a documented zero. It has one nursing vacancy on record from a page read today, and no automated route yet.
+### Unreachable from the builder (not a zero)
+- **Badr Al Samaa Hospitals** - https://www.badralsamaahospitals.com/careers is readable by the crawler and renders in a browser (2026-12-08). robots.txt is `Disallow:` with no paths. The page lists six openings, one nursing: "Staff Nurses", diploma or bachelor's in nursing, 2+ years in ward, ICU, OT, dialysis or OPD, at nine Oman locations (Al Khuwair, Ruwi, Al Khoud, Barka, Nizwa, Sur, Sohar, Falaj Al Qabail, Salalah). No posted date, no page per posting, no application email, only an enquiry form and phone numbers, and the job images are dated 2019 so the list may be evergreen. **The builder gets 403 on every route a script can take** (www and apex, browser-like headers, urllib and curl), a Cloudflare managed challenge; a second independent plain fetch with browser headers and redirects followed returned the same "Just a moment" interstitial. Unreachable from the builder. Do not re-probe it blind and do not read it as a zero; a row from it would have exactly one verification route that no run can repeat.
+- **Sultan Qaboos University Hospital** - squh.edu.om and /careers fail to fetch (2026-12-08).
+- **Armed Forces Hospital** - afh.gov.om fails to fetch (2026-12-08).
+- **Ministry of Health Oman** - moh.gov.om answers but publishes health-portal content, not a vacancy feed; /en/web/guest/jobs is 404 (2026-12-08).
+- **Aster Oman** - the Aster Oracle tenant carries 14 Oman nursing requisitions in an old cache (Staff Nurse at Aster Hospital Muscat, Sohar, Ibri, Aster Royal Hospital Muscat, Al Raffah Polyclinic Amerat). They are not shipped: Aster is deliberately out of scope for Oman and Qatar by decision, and the current `orc3` Aster stage returns zero rows anyway.
+
+### Lead worth wiring next
+- **Muscat Private Hospital** - https://www.muscatprivatehospital.com/careers answers and lists at least one nursing vacancy ("Staff Nurse - Maternity"); robots.txt allows everything except /api/, /wp-admin/ and /wp-json/. A plain urllib fetch of that URL returns a 308 redirect that our `get()` does not follow, so the next step is to fetch the redirect target (the apex host) and parse the listing. This is the most promising fetchable Oman route found so far.
+
