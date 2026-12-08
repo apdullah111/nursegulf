@@ -38,7 +38,7 @@ export type Scenario = {
 };
 
 const base: Physio = {
-  vol: 1, svr: 9, contractility: 1, hrSet: 75, shunt: 0.05, secretions: 0.1,
+  vol: 1, svr: 9, contractility: 1, hrSet: 75, block: 0, shunt: 0.05, secretions: 0.1,
   rhythm: 'sinus', arrest: 0,
   fio2: 0.21, vco2: 200, temp: 37, lactate: 1.0, leak: 0, bleeding: 0,
 };
@@ -151,5 +151,62 @@ export const BLEED: Scenario = {
   ],
 };
 
-export const SCENARIOS: Scenario[] = [SEPTIC, BLEED];
+export const BRADY: Scenario = {
+  id: 'brady',
+  title: 'Complete heart block after an inferior infarct',
+  short: 'Heart block',
+  age: 71,
+  sex: 'F',
+  weightKg: 66,
+  heightCm: 160,
+  history: 'Inferior myocardial infarction two days ago. No pacemaker. On the ward, not in a coronary care unit.',
+  presentation:
+    'Grey and clammy, drowsy but rousable. Pulse is slow and regular at about 40, pressure is low, and the monitor shows a rate that is drifting down.',
+  openingLine: 'Handover: 71-year-old, inferior infarct, rate in the forties and drifting, pressure soft.',
+  chart: [
+    { label: 'Temp', value: '36.4 °C' },
+    { label: 'Lactate', value: '1.8 mmol/L' },
+    { label: 'Rhythm', value: 'Complete heart block' },
+    { label: 'O₂', value: 'Nasal cannula 2 L/min' },
+  ],
+  targets: { map: 65, spo2: 92, hrMax: 130 },
+  initial: {
+    ...base,
+    vol: 0.95,
+    svr: 11.5,
+    contractility: 1.0,
+    hrSet: 44,
+    block: 1,
+    shunt: 0.05,
+    fio2: 0.24,
+    vco2: 190,
+    temp: 36.4,
+    lactate: 1.8,
+  },
+  timeline: [
+    {
+      id: 'slow1', at: 60,
+      text: 'The rate is drifting down: 38 and still regular.',
+      apply: (s) => { s.hrSet = 38; },
+    },
+    {
+      id: 'slow2', at: 110,
+      text: 'Thirty-two, and the pressure is following it down.',
+      apply: (s) => { s.hrSet = 32; s.contractility = Math.max(0.92, s.contractility - 0.05); },
+    },
+    {
+      id: 'slow3', at: 165,
+      text: 'Twenty-six. This patient is running out of time.',
+      apply: (s) => { s.hrSet = 27; },
+    },
+  ],
+  guide: [
+    { step: 'A slow heart with a falling pressure is a perfusion problem now, not later', why: 'Cardiac output is rate times stroke volume, and the stroke volume cannot rise enough to cover a rate of 26.' },
+    { step: 'Atropine first, 0.5 mg, and titrate against the rate', why: 'It takes the vagal brake off a heart that can still beat. The label says titrate to heart rate, PR interval, blood pressure and symptoms.', source: 'Atropine sulfate injection label, DailyMed.' },
+    { step: 'Past 3 mg the answer is pacing, not more atropine', why: 'Atropine will not rescue a block with no escape rhythm. If the rate does not come up, this patient needs transcutaneous pacing.' },
+    { step: 'Watch the pressure, not only the rate', why: 'A rate that comes up without a pressure is a number, not a resuscitation.' },
+  ],
+};
+
+export const SCENARIOS: Scenario[] = [SEPTIC, BLEED, BRADY];
 export const scenarioById = (id: string) => SCENARIOS.find((s) => s.id === id) || SEPTIC;

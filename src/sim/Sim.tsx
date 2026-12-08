@@ -1,12 +1,17 @@
+import SimLoading from './SimLoading';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './sim.css';
 import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
+import { gaugeOf, setCannulaGauge } from './gauges';
+import { byId } from './pharmacology';
+import SimLoading from './SimLoading';
+import bayPhoto from './bay-photo-room.webp';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
-import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
+import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE, UNIT_DECIMALS, UNIT_LABEL } from './pharmacology';
 import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
@@ -33,6 +38,34 @@ function fmtDuration(totalSeconds: number) {
   return head + ' ' + part(restMinutes, 'minute') + ' ' + part(seconds, 'second');
 }
 
+/** the one reference in the cupboard: true outside the case, so it sits where the gauge is chosen */
+function GaugeCard() {
+  const rows: [number, string][] = [[14, '2.20'], [16, '1.70\u20131.78'], [18, '1.27\u20131.35'], [20, '1.04\u20131.12'], [22, '0.84\u20130.91'], [24, '0.66\u20130.74']];
+  return (
+    <div className="sim-gc">
+      <b className="sim-gc-h">Cannula gauge colour code</b>
+      <span className="sim-gc-sub">ISO 10555-5 colour, catheter outer diameter in mm</span>
+      <table>
+        <caption className="sim-gc-sr">Peripheral IV cannula gauge colour code with catheter outer diameter</caption>
+        <tbody>
+          {rows.map(([g, od]) => (
+            <tr key={g}>
+              <td className="sim-gc-sw">
+                <span style={{ background: gaugeOf(g).hex }} aria-hidden="true" />
+                <span className="sim-gc-sr">{gaugeOf(g).colour.toLowerCase()}</span>
+              </td>
+              <th scope="row">{g}G</th>
+              <td className="sim-gc-od">OD {od} mm</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="sim-gc-note"><b>OD ranges:</b> BD Insyte Autoguard BC; B.Braun Introcan Safety. 14G is B.Braun's figure alone.
+        <br /><b>Colours</b> are a screen rendering of the standard, not sampled from a manufacturer's ink. Match a device against the code, not against a screen.</p>
+    </div>
+  );
+}
+
 export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
@@ -56,6 +89,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   /* sound is built lazily: a browser will not let a page make noise before a gesture */
   const audioRef = useRef<SimAudio | null>(null);
   const [sound, setSound] = useState(false);
+  /* interactive = one frame after the engine exists AND the bay photograph has decoded, so the
+     overlay never lifts onto a half-painted bay */
+  const [ready, setReady] = useState(false);
 
   const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0, limits: { mapLo: 65, spo2Lo: 92, hrHi: 130, rrHi: 30 }, silenced: false, nibpRunning: false });
   /* the bay is a world of objects with places; the page only draws where they are */
@@ -97,12 +133,56 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
   const [guide, setGuide] = useState(false);
+  const [gcSheet, setGcSheet] = useState(false);
+  const [gauge, setGauge] = useState(20);
   const [prebrief, setPrebrief] = useState(true);
+  /* every atropine push, so the debrief can name what the learner did with it */
+  const atropineRef = useRef<{ t: number; dose: number; hr: number; map: number }[]>([]);
+  /* The bay photograph is the gate. The Begin card paints before the photo arrives, so a
+     gate on mount or on the card would put the overlay over an empty bay; decode() resolves
+     when the pixels are ready to paint, which is the only signal that means what is needed. */
+  const [photoReady, setPhotoReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const img = new Image();
+    const done = () => { if (live) setPhotoReady(true); };
+    img.onload = done;
+    img.onerror = done;
+    img.src = bayPhoto;
+    if (img.decode) img.decode().then(done).catch(() => {});
+    return () => { live = false; };
+  }, []);
   const [debrief, setDebrief] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
+  /* the alarm limits are two 44 px steppers each; inline in the strip they were 18 px, so they
+     live behind one 44 px control instead of being aimed at */
+  const [limOpen, setLimOpen] = useState(false);
+  /* when a rate changes, the number it moves is the thing the eye should land on: a learner
+     who watches for ten seconds and sees nothing concludes the drug did nothing */
+  const [flashVital, setFlashVital] = useState<string | null>(null);
+  const flashTimer = useRef<number | null>(null);
+  /* the sound reads the same state the screen does, and a ref keeps the animation loop from
+     closing over a stale copy of it */
+  const liveRef = useRef<{ pumpUi: any; vent: any }>({ pumpUi: null, vent: null });
+  const flashOn = (k: string) => {
+    setFlashVital(k);
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlashVital(null), 2600);
+  };
+  /* the tab row scrolls: a fade on a side means there is more that way, and the active tab is
+     never left half off the edge */
+  const catRow = useRef<HTMLDivElement | null>(null);
+  const [catFade, setCatFade] = useState('');
+  const catFadeNow = () => {
+    const el = catRow.current;
+    if (!el) return;
+    const atStart = el.scrollLeft < 4;
+    const atEnd = el.scrollLeft + el.clientWidth > el.scrollWidth - 4;
+    setCatFade(atStart ? (atEnd ? '' : 'end') : atEnd ? 'start' : 'both');
+  };
   // on a phone the cupboard is a drawer that comes up inside the bay, so the site's own
   // bottom bar is never between the patient and the drugs
   const [cabOpen, setCabOpen] = useState(false);
@@ -117,6 +197,19 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // written by the same per-frame callback that paints the monitor, so the two can never
   // show different values for the same patient in the same frame
   const vitalEls = useRef<Record<string, HTMLElement | null>>({});
+  useEffect(() => {
+    let alive = true;
+    const done = () => { if (alive) setReady(true); };
+    const raf = requestAnimationFrame(() => {
+      const img = document.querySelector('.sim-bay-photo') as HTMLImageElement | null;
+      if (img && !img.complete) {
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      } else done();
+    });
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  }, []);
+
   useEffect(() => register((v: any) => {
     const put = (k: string, n: number) => {
       const el = vitalEls.current[k];
@@ -141,6 +234,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   }, [scenario]);
 
   useEffect(() => { if (simRef.current) simRef.current.speed = speed; }, [speed]);
+  useEffect(() => {
+    const el = catRow.current;
+    const on = el?.querySelector('button.on') as HTMLElement | null;
+    if (el && on) {
+      const r = on.getBoundingClientRect(), c = el.getBoundingClientRect();
+      if (r.left < c.left + 4 || r.right > c.right - 4) on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }
+    catFadeNow();
+  }, [cat, q, cabOpen]);
 
   useEffect(() => {
     let raf = 0, last = performance.now(), acc = 0;
@@ -163,11 +265,19 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         const au = audioRef.current;
         if (au && au.enabled) {
           /* danger is the priority that is not ignorable; warn is advisory */
+          const live = liveRef.current;
+          const anyPump = (['A', 'B'] as const).map((k) => live.pumpUi?.[k]).filter(Boolean);
           au.update({
             spo2: s.v.spo2,
             hr: s.v.hr,
+            rr: s.v.rr,
             silenced: s.silenced,
             alarms: s.alarms.map((a: any) => ({ tone: a.tone === 'danger' ? 'high' : 'advisory' })),
+            pump: {
+              running: anyPump.some((p: any) => p.running),
+              rate: anyPump.filter((p: any) => p.running).reduce((a: number, p: any) => a + p.rate, 0),
+            },
+            vent: { on: !!live.vent?.on },
           });
           au.tick(now);
         }
@@ -255,6 +365,28 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
   };
 
+  /* where this item can go, and nowhere else: a wrong destination that is visible is a
+     question, a wrong destination that is absent is a design */
+  const destsFor = (it: any): { key: string; label: string }[] => {
+    /* a bag is not a drug: the fluid items carry a drugId too, and asking that question first
+       offered "Channel A" for a litre of crystalloid, which is not a thing a pump channel takes */
+    if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand' }];
+    if (it.kind === 'fluid') return [{ key: 'hook', label: 'Hang it on the hook' }];
+    if (it.drugId && byId(it.drugId)?.bolus) return [{ key: 'push', label: 'IV push' }];
+    if (it.drugId) return [{ key: 'pumpA', label: 'Channel A' }, { key: 'pumpB', label: 'Channel B' }];
+    return [];
+  };
+  const verbFor = (it: any): string => (it.drugId ? 'Give' : it.id === 'cannula' ? 'Site' : it.kind === 'fluid' ? 'Hang' : 'Use');
+
+  /* which number a drug moves, read off its own effect table rather than assumed */
+  const vitalFor = (id: string): string => {
+    const d: any = DRUGS.find((x: any) => x.id === id) || {};
+    const keys = Object.keys(d.effects || d.effect || {}).join(' ').toLowerCase();
+    if (/spo2|fio2|oxygen|rr|resp/.test(keys)) return 'spo2';
+    if (/(^|\s)(hr|chrono)/.test(keys) && !/svr|map|contract/.test(keys)) return 'hr';
+    return 'map';
+  };
+
   const endDrag = (e: React.PointerEvent) => {
     const d = drag;
     setDrag(null);
@@ -269,6 +401,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const item = ITEMS.find((i) => i.id === id)!;
     const s = simRef.current;
     if (!s) return;
+    if (item.drugId && byId(item.drugId)?.bolus) {
+      if (!cannulaOn) { say('No access. Site a cannula before a push.'); return; }
+      if (s.pushBolus(item.drugId, 0.5)) {
+        say(item.name + ' 0.5 mg IV. Watch the rate, and watch the pressure behind it.');
+        if (item.drugId === 'atropine') atropineRef.current.push({ t: s.t, dose: 0.5, hr: s.v?.hr ?? 0, map: s.v?.map ?? 0 });
+      }
+      return;
+    }
     if (item.id === 'cannula') {
       if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
@@ -287,7 +427,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         // placing the bag starts the infusion; the set follows it down
         if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
         window.setTimeout(() => put('line', 'patient'), 700);
-        say('Bag hung, pressure bag wide open: a litre in about four minutes. The giving set follows down to the cannula.');
+        say('Bag hung, pressure bag wide open: 500 mL in about two minutes through a 20 G. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
     }
@@ -317,7 +457,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const drugId = drugIn(ch);
     if (!s || !drugId) return;
     if (pumpUi[ch].running) { s.stopPump(drugId); setPump(ch, { running: false }); }
-    else { s.startPump(drugId, pumpUi[ch].rate); setPump(ch, { running: true }); }
+    else { s.startPump(drugId, pumpUi[ch].rate); setPump(ch, { running: true }); flashOn(vitalFor(drugId)); }
   };
 
   /* off the pump means off: the infusion stops and the drug goes back to the cupboard, which
@@ -338,6 +478,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     if (!s || !drugId) return;
     setPump(ch, { rate: next });
     s.setRate(drugId, next);
+    flashOn(vitalFor(drugId));
   };
 
   const nudge = (ch: PumpChannel, d: number) => {
@@ -387,8 +528,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     }
   };
 
+  liveRef.current = { pumpUi, vent };
+
   return (
-    <div className="sim-page" onPointerMove={moveDrag} onPointerUp={endDrag}>
+    <div className="sim-page" data-emph={flashVital || undefined} onPointerMove={moveDrag} onPointerUp={endDrag}>
+      {!ready && <SimLoading />}
       {/* the site's bottom bar steps aside on this page, so the bay carries its own way out,
           and it is pinned: a way out must never depend on where the page is scrolled */}
       {onLeave && (
@@ -539,7 +683,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   <>
                     <div className="sim-pump-rate">
                       <button onClick={() => nudge(ch, -d.pumpStep)} aria-label={'Decrease rate, channel ' + ch}>−</button>
-                      <span>{d.unit === 'mcg/kg/min' ? ui.rate.toFixed(2) : ui.rate.toFixed(1)}<i>{d.unit}</i></span>
+                      <span>{ui.rate.toFixed(UNIT_DECIMALS[d.unit])}<i>{UNIT_LABEL[d.unit]}</i></span>
                       <button onClick={() => nudge(ch, d.pumpStep)} aria-label={'Increase rate, channel ' + ch}>+</button>
                     </div>
                     <button className={'sim-pump-go' + (ui.running ? ' stop' : '')} onClick={() => toggleRun(ch)}>{ui.running ? 'Stop' : 'Start'}</button>
@@ -561,7 +705,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
                   </>
                 ) : (
-                  <p className="sim-pump-hint">Drag a drug here</p>
+                  <p className="sim-pump-hint">Nothing infusing</p>
                 )}
               </div>
             </div>
@@ -731,24 +875,40 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           >
             {snap.nibpRunning ? 'Measuring…' : 'NIBP'}
           </button>
-          <div className="mc-lim">
-            <span>MAP ≥ {snap.limits.mapLo}</span>
-            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo - 5)} aria-label="Lower the MAP limit">−</button>
-            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo + 5)} aria-label="Raise the MAP limit">+</button>
-          </div>
-          <div className="mc-lim">
-            <span>SpO₂ ≥ {snap.limits.spo2Lo}</span>
-            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.max(70, snap.limits.spo2Lo - 1))} aria-label="Lower the SpO₂ limit">−</button>
-            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.min(100, snap.limits.spo2Lo + 1))} aria-label="Raise the SpO₂ limit">+</button>
-          </div>
-        </div>
+          <button
+            className={'mc' + (limOpen ? ' on' : '')}
+            onClick={() => setLimOpen((v) => !v)}
+            aria-expanded={limOpen}
+            aria-controls="sim-limits"
+          >
+            Limits
+          </button>
 
+      
+          {limOpen && (
+            <div className="sim-limits" id="sim-limits">
+              <div className="sim-lim-row">
+                <span>MAP ≥ {snap.limits.mapLo}</span>
+                <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo - 5)} aria-label="Lower the MAP limit">−</button>
+                <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo + 5)} aria-label="Raise the MAP limit">+</button>
+              </div>
+              <div className="sim-lim-row">
+                <span>SpO₂ ≥ {snap.limits.spo2Lo}</span>
+                <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.max(70, snap.limits.spo2Lo - 1))} aria-label="Lower the SpO₂ limit">−</button>
+                <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.min(100, snap.limits.spo2Lo + 1))} aria-label="Raise the SpO₂ limit">+</button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="sim-log" role="log" aria-label="Run log">
         <span className="sim-log-h">Run log</span>
-        {snap.log.slice(-4).map((l: any, i) => (
-          <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
+        {snap.log.slice(-6).map((l: any, i) => (
+          <span key={i} className={'l ' + l.kind}>
+            <b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>
+            <span>{l.text}</span>
+          </span>
         ))}
       </div>
 
@@ -765,23 +925,24 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
         </div>
         <div className="sim-shelf-h">
-          <b>The cupboard</b>
-          <span>{ITEMS.length} stocked · the same cabinet in every case</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search everything" aria-label="Search the cupboard" />
         </div>
-        <div className="sim-cats" role="tablist">
+        <div className="sim-cats-wrap" data-fade={catFade}>
+        <div className="sim-cats" role="tablist" ref={catRow} onScroll={catFadeNow}>
           {CATEGORIES.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id && !q} className={cat === c.id && !q ? 'on' : ''} onClick={() => { setCat(c.id); setQ(''); }}>
-              {c.name}<i>{itemsIn(c).length}/{c.bays}</i>
+              {c.name}<i>{itemsIn(c).length || '0'}</i>
             </button>
           ))}
+        </div>
         </div>
         <div className="sim-items">
           {items.map((it) => {
             const cls = classById(it.classId);
             return (
-              <button key={it.id} className={'sim-item' + (sel === it.id ? ' on' : '')}
-                onFocus={() => setSel(it.id)}>
+              <div key={it.id} className="sim-cell">
+              <button className={'sim-item' + (sel === it.id ? ' on' : '')}
+                onClick={() => setSel(sel === it.id ? null : it.id)}>
                 {/* the grip is the drag handle: a thumb on it is a drag, a thumb on the
                     card is a scroll, and the browser is told which before it decides */}
                 <span className="sim-grip" aria-hidden="true" onPointerDown={(e) => startDrag(e, it.id)} />
@@ -795,13 +956,81 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                 </span>
                 <span className="sim-item-cls" style={{ background: cls.fill, color: cls.ink }}>{cls.name}</span>
               </button>
+              <div className="sim-cell-foot">
+                <button
+                  className="sim-give"
+                  aria-expanded={sel === it.id}
+                  onClick={(e) => {
+                    const cell = (e.currentTarget as HTMLElement).closest('.sim-cell');
+                    setSel(sel === it.id ? null : it.id);
+                    /* the destinations open under the card, so bring them into the drawer's
+                       own viewport: an option below the fold is an option that is not there */
+                    /* twice: the first pass runs while the drawer is still short, and the last
+                       cell in a bay (adrenaline) lands below the fold because the scroll height
+                       has not grown yet. The second pass runs after it has. */
+                    const bring = () => {
+                      const d = (cell?.querySelector('.sim-dests') as HTMLElement | null) || (cell as HTMLElement | null);
+                      if (!d) return;
+                      /* scroll the drawer by the number of pixels the row is short, rather than
+                         asking the browser for the nearest edge: scrollIntoView leaves the last
+                         cell in a bay below the fold, which is where adrenaline lives */
+                      let box: HTMLElement | null = d.parentElement;
+                      while (box && box !== document.body) {
+                        const o = getComputedStyle(box).overflowY;
+                        if (o === 'auto' || o === 'scroll') break;
+                        box = box.parentElement;
+                      }
+                      if (!box || box === document.body) { d.scrollIntoView({ block: 'nearest' }); return; }
+                      const dr = d.getBoundingClientRect(), br = box.getBoundingClientRect();
+                      if (dr.bottom > br.bottom - 8) box.scrollTop += dr.bottom - br.bottom + 12;
+                      else if (dr.top < br.top + 8) box.scrollTop -= br.top - dr.top + 12;
+                    };
+                    window.setTimeout(bring, 60);
+                    window.setTimeout(bring, 220);
+                  }}
+                >
+                  {verbFor(it)}
+                </button>
+                {sel === it.id && (
+                  <div className="sim-dests">
+                    {/* the reference opens as its own sheet: the table is 256 px tall and the
+                        drawer's viewport is 162, so inline it pushed the destination off the
+                        screen at the moment it was needed. It sits in the same row as the
+                        destination so that the scroll which reveals one reveals the other. */}
+                    {/* the gauge is chosen before the site, and the choice is not cosmetic:
+                        the bag runs at the rate this cannula allows */}
+                    {it.id === 'cannula' && ([20, 22] as number[]).map((g) => (
+                      <button
+                        key={g}
+                        className={'sim-dest sim-gauge' + (gauge === g ? ' on' : '')}
+                        aria-pressed={gauge === g}
+                        onClick={() => { setCannulaGauge(g); setGauge(g); }}
+                      >{g} G</button>
+                    ))}
+                    {it.id === 'cannula' && (
+                      <button className="sim-dest sim-gc-open" onClick={() => setGcSheet(true)}>Gauge colour code</button>
+                    )}
+                    {destsFor(it).map((d) => (
+                      <button key={d.key} className="sim-dest" onClick={() => { dropOn(it.id, d.key, 0, 0); setSel(null); }}>
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+              </div>
+              </div>
             );
           })}
-          {/* bays with nothing referenced yet stay visibly empty: the cabinet is the same
-              cabinet in every case, and an empty bay is part of what the learner sees */}
-          {!q && Array.from({ length: Math.min(2, Math.max(0, active.bays - items.length)) }).map((_, i) => (
-            <div key={'empty' + i} className="sim-item empty" aria-hidden="true" />
-          ))}
+          {/* an empty shelf says what it will hold, and nothing else: a drawn empty bay reads as
+              missing stock, and at this stock level the cupboard is mostly shelves */}
+          {!q && items.length === 0 && (
+            <p className="sim-empty">
+              {active.planned && active.planned.length
+                ? 'Not stocked yet: ' + active.planned.join(', ') + '.'
+                : 'Nothing on this shelf yet.'}
+            </p>
+          )}
         </div>
         {/* the rest of the cupboard: closed doors under the open shelf, so it stands
             as a unit in the room instead of stopping in mid-air */}
@@ -945,6 +1174,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         document.body
       )}
 
+      {gcSheet && typeof document !== 'undefined' && createPortal(
+        <div className="sim-modal" onClick={() => setGcSheet(false)}>
+          <div className="sim-modal-in sim-gcwrap" onClick={(e) => e.stopPropagation()}>
+            <GaugeCard />
+            <button className="sim-link" onClick={() => setGcSheet(false)}>Close</button>
+          </div>
+        </div>, document.body)}
+
+      {!photoReady && <SimLoading />}
       {debrief && typeof document !== 'undefined' && createPortal(
         <div className="sim-modal">
           <div className="sim-modal-in sim-mcard">
@@ -969,6 +1207,32 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   seconds and not survival.</p>
               </div>
             )}
+            {scenario.id === 'brady' && (() => {
+              const p = atropineRef.current;
+              const total = p.reduce((n, x) => n + x.dose, 0);
+              const first = p[0];
+              const lastHr = Math.round(snap.v?.hr || 0);
+              const dead = arrestedAtRef.current;
+              const late = !!first && (first.hr < 30 || (dead !== null && first.t >= dead));
+              const title = !first ? 'You never gave atropine'
+                : late ? 'You gave atropine after the rate had already gone'
+                : 'You gave atropine at ' + fmtDuration(first.t);
+              return (
+                <div className="sim-contract">
+                  <b>{title}</b>
+                  {!first ? (
+                    <p>Atropine is the first drug for a slow rhythm that is still perfusing, and it never went in. Nothing in this run tested whether the block would answer it, so the rate was left to fall on its own. The rate finished at {lastHr}.</p>
+                  ) : late ? (
+                    <p>The first 0.5 mg went in when the rate was already {Math.round(first.hr)}. Atropine takes the vagal brake off a heart that can still beat faster; at that rate there was little left to titrate, and the pressure had gone down with the rate.</p>
+                  ) : (
+                    <p>{total > 0.5 ? 'Two pushes, ' + total.toFixed(1) + ' mg in total, the first when the rate was ' + Math.round(first.hr) + '. ' : 'The rate was ' + Math.round(first.hr) + ' at the push. '}
+                      {lastHr - first.hr >= 5
+                        ? 'The rate answered the drug, which is the whole reason to give it before anything else. The pressure is the number to look at next: a rate that comes up without a pressure is a number, not a resuscitation.'
+                        : 'The rate barely moved. That is what a block with no escape rhythm does, and past 3 mg the answer is pacing rather than another milligram.'}</p>
+                  )}
+                </div>
+              );
+            })()}
             <div className="sim-contract">
               <b>{SUPERVISOR.name}, {SUPERVISOR.role.toLowerCase()}</b>
               <p>{call.done

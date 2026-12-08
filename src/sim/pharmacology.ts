@@ -83,14 +83,64 @@ export type PD = {
   preload?: number;
 };
 
+/** Every unit a pump can run, as the label writes it. Bolus doses stay mg-only: a push in
+    units would need its own conversion and nothing has asked for one yet. */
+export type DoseUnit = 'mcg/min' | 'mcg/kg/min' | 'mg' | 'units/min' | 'units/hour' | 'units/kg/hour' | 'ng/kg/min';
+
+export const UNIT_LABEL: Record<DoseUnit, string> = {
+  'mcg/min': 'mcg/min',
+  'mcg/kg/min': 'mcg/kg/min',
+  mg: 'mg',
+  'units/min': 'units/min',
+  'units/hour': 'units/hour',
+  'units/kg/hour': 'units/kg/hour',
+  'ng/kg/min': 'ng/kg/min',
+};
+
+/** how many decimals a rate is shown with, so a 0.01 units/min vasopressin rate is not
+    rounded to 0.0 on the pump */
+export const UNIT_DECIMALS: Record<DoseUnit, number> = {
+  'mcg/min': 1,
+  'mcg/kg/min': 2,
+  mg: 1,
+  'units/min': 2,
+  'units/hour': 1,
+  'units/kg/hour': 2,
+  'ng/kg/min': 0,
+};
+
+/** The dose per minute in the label's own unit. This is what the effect model reads, so a
+    unit that needs the weight or an hour in it is converted here and nowhere else. */
+export function perMinute(unit: DoseUnit, rate: number, weightKg: number): number {
+  switch (unit) {
+    case 'mcg/min':
+    case 'units/min':
+      return rate;
+    case 'mcg/kg/min':
+    case 'ng/kg/min':
+      return rate * weightKg;
+    case 'units/hour':
+      return rate / 60;
+    case 'units/kg/hour':
+      return (rate * weightKg) / 60;
+    case 'mg':
+      return rate;
+  }
+}
+
+export function fmtRate(unit: DoseUnit, rate: number): string {
+  return rate.toFixed(UNIT_DECIMALS[unit]) + ' ' + UNIT_LABEL[unit];
+}
+
 export type Drug = {
-  id: 'noradrenaline' | 'adrenaline' | 'propofol';
+  id: 'noradrenaline' | 'adrenaline' | 'propofol' | 'atropine';
   name: string;
   inn: string;
   klass: string;
   route: string;
-  /** the unit the label doses in */
-  unit: 'mcg/min' | 'mcg/kg/min';
+  /** the unit the label doses in. Closed on purpose: one record typed 'mcg/kg/hr' must fail
+      to parse rather than run at the wrong rate, which is the whole reason this is a union. */
+  unit: DoseUnit;
   strength: string;
   start: { lo: number; hi: number; cite: Cite };
   maintenance?: { lo: number; hi: number; cite: Cite };
@@ -98,6 +148,8 @@ export type Drug = {
   mechanism: { text: string; cite: Cite };
   watch: { text: string; cite: Cite }[];
   pd: PD;
+  /** a push dose in mg: this drug is given as a bolus, not run on a pump, so it has no rate */
+  bolus?: { lo: number; hi: number; cite: Cite };
   /** the pump's allowed range, from the same label */
   pumpRange: [number, number];
   /** the label's own minimum interval between rate changes, where it sets one */
@@ -399,6 +451,52 @@ export const PROPOFOL: Drug = {
   why: 'A ventilated patient who is fighting the tube, or one who needs to be still for a procedure.',
 };
 
-export const DRUGS: Drug[] = [NORADRENALINE, ADRENALINE, PROPOFOL];
+const ATROPINE_LABEL: Source = {
+  org: 'DailyMed (FDA label)',
+  title: 'Atropine sulfate injection USP, 1 mg/10 mL (0.1 mg/mL) — prescribing information',
+  url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715',
+};
+
+export const ATROPINE: Drug = {
+  id: 'atropine',
+  name: 'Atropine',
+  inn: 'atropine sulfate',
+  klass: 'Anticholinergic · antivagal',
+  route: 'IV push',
+  unit: 'mg',
+  strength: '1 mg in 10 mL (0.1 mg/mL)',
+  start: {
+    lo: 0.5, hi: 1,
+    cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' },
+  },
+  kinetics: {
+    steadyState: 'A push, not an infusion: there is no steady state to reach.',
+    halfLife: 'Not taken from the label. The offset below is fitted to the effect wearing off.',
+    onset: 'Minutes: the label titrates to the heart rate rather than to a level.',
+    offset: 'The fitted offset is a 10 minute time constant, so the effect is gone in about half an hour.',
+    cite: { src: ATROPINE_LABEL, quote: 'Titrate based on heart rate, PR interval, blood pressure and symptoms.' },
+  },
+  mechanism: {
+    text: 'Blocks the muscarinic receptors the vagus uses, so the brake on the sinus node comes off and the rate rises. It does not make the heart beat better; it takes a handbrake off a heart that can still beat.',
+    cite: { src: ATROPINE_LABEL, quote: 'Most of the side effects of atropine are directly related to its antimuscarinic action.' },
+  },
+  watch: [
+    { text: 'It will not work on a heart that has no escape rhythm: a third-degree block with a ventricular escape of 20 will not speed up much, and that patient needs pacing.', cite: { src: ATROPINE_LABEL, quote: 'Titrate based on heart rate, PR interval, blood pressure and symptoms.' } },
+    { text: 'The label warns the tachycardia is part of the antimuscarinic action, so a rate that overshoots is the drug working, not a new problem.', cite: { src: ATROPINE_LABEL, quote: 'Dryness of the mouth, blurred vision, photophobia and tachycardia commonly occur.' } },
+  ],
+  pd: {
+    svr: [], contractility: 0, hr: 30, shunt: 0, ec50: 0.5, gamma: 2,
+    tauOn: 0.4, tauOff: 10,
+    fitted: 'about +30 beats/min at 1 mg, most of it inside two minutes, worn off by half an hour',
+    sedation: 0, preload: 0,
+  },
+  bolus: { lo: 0.5, hi: 1, cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' } },
+  pumpRange: [0.5, 1],
+  pumpStep: 0.5,
+  colour: '#9b7bd4',
+  why: 'A slow heart with a pressure falling behind it',
+};
+
+export const DRUGS: Drug[] = [NORADRENALINE, ADRENALINE, PROPOFOL, ATROPINE];
 
 export const byId = (id: string): Drug | undefined => DRUGS.find((d) => d.id === id);

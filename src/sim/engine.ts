@@ -22,7 +22,7 @@
    its citation. The rest are physiology, and they are named.
    ========================================================================== */
 
-import { Drug, DRUGS } from './pharmacology';
+import { Drug, DRUGS, fmtRate, perMinute } from './pharmacology';
 import { Scenario } from './scenario';
 
 export type Vitals = {
@@ -61,6 +61,9 @@ export type Physio = {
   svr: number;           // systemic vascular resistance, mmHg·min/L, at the patient's own tone
   contractility: number; // 1 = normal for this patient
   hrSet: number;         // intrinsic SA-node rate before reflex
+  /** 0..1, complete AV block. A reflex that speeds the sinus node cannot conduct through a
+      blocked AV node, so the baroreflex contribution is scaled by (1 - block). */
+  block: number;
   shunt: number;         // fraction of cardiac output bypassing ventilated lung
   secretions: number;    // 0..1, what has collected in the tube and the larger airways
   rhythm: 'sinus' | 'vf';
@@ -210,7 +213,7 @@ export class Sim {
   /** Weight-adjusted rate in mcg/min, because adrenaline is dosed per kg. */
   private mcgMin(drug: Drug): number {
     const p = this.pumps[drug.id];
-    return drug.unit === 'mcg/kg/min' ? p.rate * this.scenario.weightKg : p.rate;
+    return perMinute(drug.unit, p.rate, this.scenario.weightKg);
   }
 
   private compute(): Vitals {
@@ -284,12 +287,14 @@ export class Sim {
          map = ((A - g*map) * sv/1000) * svr + cvp   =>   map = (A*k + cvp)/(1 + g*k) */
     const hypoxic = Math.max(0, 94 - spo2Prev) * 1.6;
     const g = 1.15, cvp = 3, setPoint = 85;
-    const A = s.hrSet + hrAdd + hypoxic + g * setPoint;
+    const reflex = 1 - clamp(s.block, 0, 1);
+    const A = s.hrSet + hrAdd + hypoxic * reflex + g * setPoint * reflex;
     const k = (sv * svr) / 1000;
-    let map = (A * k + cvp) / (1 + g * k);
-    let hr = A - g * map;
+    let map = (A * k + cvp) / (1 + g * reflex * k);
+    let hr = A - g * reflex * map;
     if (hr > 190) { hr = 190; map = (hr * sv / 1000) * svr + cvp; }
-    if (hr < 35) { hr = 35; map = (hr * sv / 1000) * svr + cvp; }
+    const floor = 35 - 15 * clamp(s.block, 0, 1);
+    if (hr < floor) { hr = floor; map = (hr * sv / 1000) * svr + cvp; }
     const co = Math.max(0.6, (hr * sv) / 1000);
     void mapPrev;
     // pulse pressure: a vasoconstricted circulation gives a narrower one
@@ -504,7 +509,7 @@ export class Sim {
     const v = this.v;
     const g = this.limits;
     const list: Alarm[] = [];
-    if (v.map < g.mapLo - 6) list.push({ id: 'map', text: 'MAP low', tone: 'danger', since: this.t });
+    if (v.map < g.mapLo - 6) list.push({ id: 'map', text: 'MAP below target', tone: 'danger', since: this.t });
     else if (v.map < g.mapLo) list.push({ id: 'map', text: 'MAP below target', tone: 'warn', since: this.t });
     if (v.spo2 < g.spo2Lo - 4) list.push({ id: 'spo2', text: 'SpO₂ low', tone: 'danger', since: this.t });
     else if (v.spo2 < g.spo2Lo) list.push({ id: 'spo2', text: 'SpO₂ below target', tone: 'warn', since: this.t });
@@ -586,6 +591,26 @@ export class Sim {
     p.startedAt = this.t;
     p.lastChange = this.t;
     this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate));
+  }
+
+  /** A push: the dose lands in the effect-site compartment at once and comes off with the
+   *  drug's own offset, so a bolus behaves like a bolus and not like a slow infusion. */
+  pushBolus(drugId: string, dose: number) {
+    const d = DRUGS.find((x) => x.id === drugId);
+    if (!d || !d.bolus) return false;
+    const p = this.pumps[drugId];
+    const amount = clamp(dose, d.bolus.lo, d.bolus.hi);
+    /* the label's own ceiling for this indication: past 3 mg the answer is pacing, not more drug */
+    if (p.totalGiven + amount > 3 + 1e-9) {
+      this.push('note', 'Atropine ' + p.totalGiven + ' mg has gone in. The maximum for this indication is 3 mg: the next step is pacing, not another milligram.');
+      return false;
+    }
+    p.c += amount;
+    p.ce += amount;
+    p.totalGiven += amount;
+    p.lastChange = this.t;
+    this.push('act', d.name + ' ' + amount + ' mg IV');
+    return true;
   }
 
   setRate(drugId: string, rate: number) {
@@ -751,7 +776,7 @@ export class Sim {
   }
 
   rateLabel(d: Drug, r: number) {
-    return d.unit === 'mcg/kg/min' ? r.toFixed(2) + ' mcg/kg/min' : r.toFixed(1) + ' mcg/min';
+    return fmtRate(d.unit, r);
   }
 
   private lactateTrace: { t: number; v: number }[] = [];
@@ -774,7 +799,9 @@ export class Sim {
     if (mapOk && oxOk && lactateRising) return { key: 'cosmetic', text: 'Numbers look better, lactate still climbing — the fix is not reaching the tissue', tone: 'danger' as const };
     if (mapOk && oxOk) return { key: 'improving', text: 'Pressure and oxygen up, lactate still clearing', tone: 'warn' as const };
     if (!mapOk && !oxOk) return { key: 'critical', text: 'Not perfusing', tone: 'danger' as const };
-    return { key: 'partial', text: mapOk ? 'Pressure up, oxygen still low' : 'Oxygen up, pressure still low', tone: 'warn' as const };
+    /* Describe the state, not the learner: the old line asserted 'Oxygen up' in a case where
+       nobody had touched the oxygen, which read as a lie on a heart-block patient. */
+    return { key: 'partial', text: mapOk ? 'Pressure holding, oxygen low' : 'Pressure low, oxygen holding', tone: 'warn' as const };
   }
 }
 

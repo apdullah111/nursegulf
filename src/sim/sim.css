@@ -127,12 +127,29 @@
 .sim-shelf-h b{font-size:var(--fs-small)}
 .sim-shelf-h span{font-size:var(--fs-micro); color:var(--c-ink-3)}
 .sim-shelf-h input{margin-left:auto; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink); font:inherit; font-size:var(--fs-meta); padding:6px 12px; min-width:130px}
-.sim-cats{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+/* the category row is the control a hurried thumb reaches for most, so each tab is a 44 px
+   target; the row scrolls, and a fade appears only on the side that still has more */
+.sim-shelf:not(.open) .sim-cats-wrap{display:none}
+.sim-cats-wrap{position:relative; width:100%; min-width:0; overflow:hidden; flex:0 0 auto}
+/* the drawer is a flex column and the list is the only thing allowed to give up height:
+   everything above it was being squeezed, which is what cut the tab row in half and what
+   made a 44 px pill measure 14 px */
+.sim-shelf-h,.sim-cab-vitals{flex:0 0 auto}
+.sim-cats-wrap::before,.sim-cats-wrap::after{content:''; position:absolute; top:0; bottom:0; width:24px; pointer-events:none; opacity:0; transition:opacity var(--dur-2); z-index:1}
+.sim-cats-wrap::before{left:0; background:linear-gradient(90deg,var(--c-surface),rgba(0,0,0,0))}
+.sim-cats-wrap::after{right:0; background:linear-gradient(270deg,var(--c-surface),rgba(0,0,0,0))}
+.sim-cats-wrap[data-fade="start"]::before,.sim-cats-wrap[data-fade="both"]::before{opacity:1}
+.sim-cats-wrap[data-fade="end"]::after,.sim-cats-wrap[data-fade="both"]::after{opacity:1}
+.sim-cats{display:flex; gap:8px; min-width:0; overflow-x:auto; padding:2px 0; scrollbar-width:none; overscroll-behavior-x:contain}
 .sim-cats::-webkit-scrollbar{display:none}
-.sim-cats button{flex:0 0 auto; background:var(--c-surface-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink-2); font:inherit; font-size:var(--fs-micro); font-weight:700; padding:6px 11px; cursor:pointer; display:flex; gap:5px; align-items:center; white-space:nowrap}
+.sim-cats button{flex:0 0 auto; min-height:44px; min-width:44px; justify-content:center; background:var(--c-surface-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink-2); font:inherit; font-size:var(--fs-micro); font-weight:700; padding:0 14px; cursor:pointer; display:flex; gap:5px; align-items:center; white-space:nowrap}
 .sim-cats button i{font-style:normal; color:var(--c-ink-3); font-size:9px}
 .sim-cats button.on{background:var(--c-accent-soft); border-color:var(--c-accent-line); color:var(--c-accent-ink)}
-.sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2)}
+.sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2);
+  /* the list is the drawer's own viewport: whatever a card opens under itself stays inside the
+     panel instead of being drawn over the bay below its rounded edge */
+  max-height:46vh; overflow-y:auto; overscroll-behavior:contain; padding:2px 2px 10px; scroll-padding-top:8px}
+.sim-cell{scroll-margin-top:58px; scroll-margin-bottom:12px}
 .sim-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:pointer; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
 .sim-item:hover,.sim-item.on{border-color:var(--c-accent-line); transform:translateY(-1px); box-shadow:0 12px 24px -18px #000}
 .sim-item{position:relative}
@@ -158,7 +175,7 @@
 /* the strength under the name is a dose, and a dose is never clipped: it wraps
    to a second line and the tile grows instead */
 .sim-item-t i{font-style:normal; font-size:10px; color:var(--c-ink-3); line-height:1.3; overflow-wrap:break-word}
-.sim-item-cls{order:3; width:100%; text-align:center; font-size:8px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 5px; border-radius:3px; align-self:flex-start}
+.sim-item-cls{order:3; width:auto; max-width:100%; display:inline-flex; align-items:center; text-align:left; font-size:8px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 6px; border-radius:3px; align-self:flex-start; opacity:.9}
 
 /* the containers themselves: real shapes, no manufacturer branding */
 .sim-vial{position:relative; flex:0 0 auto; width:26px; height:38px; display:block}
@@ -196,7 +213,12 @@
     border:1px solid rgba(160,205,220,.24);
     box-shadow:0 -12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   }
-  .sim-shelf.open{max-height:min(42vh, 232px)}
+  .sim-shelf.open{max-height:min(34vh, 272px); overflow:hidden}
+/* the drawer keeps the patient's face in view: the thing he watches is the deterioration, and
+   a panel that covers the patient is a panel over the lesson. The four numbers that used to be
+   repeated here are on the monitor above, which is where a nurse looks; the strip stays in the
+   DOM for the live refs and is not drawn. */
+.sim-shelf.open .sim-cab-vitals{display:none}
   .sim-cabtab{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     width:100%; min-height:46px; padding:0 14px; cursor:pointer;
@@ -244,13 +266,17 @@
 .sim-dl cite a{color:var(--c-accent-ink)}
 
 /* ------------------------------------------------------------------- log */
-.sim-log{display:flex; flex-direction:column; gap:3px; min-height:52px; margin-top:auto; border-top:1px solid var(--c-line); padding-top:8px}
-.sim-log-h{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700}
-.sim-log .l{font-size:var(--fs-meta); color:var(--c-ink-3); display:flex; gap:8px}
-.sim-log .l b{font-variant-numeric:tabular-nums; color:var(--c-ink-3); font-weight:600; flex:0 0 34px}
-.sim-log .l.act{color:var(--c-ink)}
-.sim-log .l.alarm{color:var(--c-danger-ink)}
-.sim-log .l.event{color:var(--c-warn-ink)}
+/* the run log is the debrief's raw material, so it reads as chart entries rather than as a
+   footnote: one line each, the timestamp on a tabular grid, and the tone carried by the
+   timestamp alone instead of colouring the whole line. Six on screen, the rest in the debrief. */
+.sim-log{display:flex; flex-direction:column; gap:2px; min-height:52px; margin-top:auto; border-top:1px solid var(--c-line); padding-top:10px}
+.sim-log-h{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700; margin-bottom:4px}
+.sim-log .l{display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:10px; align-items:baseline; font-size:var(--fs-small); line-height:1.45; color:var(--c-ink-2)}
+.sim-log .l b{font-variant-numeric:tabular-nums; font-weight:600; font-size:var(--fs-meta); color:var(--c-ink-3); text-align:left}
+.sim-log .l span{min-width:0; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2}
+.sim-log .l.alarm b{color:var(--c-danger-ink)}
+.sim-log .l.event b{color:var(--c-warn-ink)}
+.sim-log .l.act b{color:var(--c-accent-ink)}
 
 .sim-foot{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; font-size:var(--fs-micro); color:var(--c-ink-3); border-top:1px solid var(--c-line); padding-top:var(--sp-3)}
 .sim-foot a{color:var(--c-accent-ink)}
@@ -544,13 +570,18 @@
 }
 
 /* ------------------------------------------------------- monitor controls */
-.sim-monctl{display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding-left:10px}
+.sim-monctl{display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding-left:10px; min-height:44px}
+.sim-limits{flex:1 0 100%; display:flex; flex-direction:column; gap:8px; padding:10px 12px; border:1px solid rgba(120,200,225,.22); border-radius:12px; background:rgba(12,26,34,.82)}
+.sim-lim-row{display:flex; align-items:center; gap:8px}
+.sim-lim-row span{font-size:11px; color:#cfe6f0; font-variant-numeric:tabular-nums; min-width:88px}
+.sim-lim-row button{width:44px; height:44px; border-radius:50%; background:rgba(120,200,225,.18); color:#e6f6fb; border:1px solid rgba(120,200,225,.35); font:inherit; font-size:17px; line-height:1; cursor:pointer}
 .sim-monctl .mc{
-  font:inherit; font-size:10.5px; padding:4px 8px; border-radius:999px; cursor:pointer;
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px;
+  font:inherit; font-size:10.5px; padding:0 9px; border-radius:999px; cursor:pointer;
   background:rgba(12,26,34,.82); color:#cfe6f0; border:1px solid rgba(120,200,225,.35);
 }
 .sim-monctl .mc.on{background:rgba(255,196,120,.22); border-color:rgba(255,196,120,.6); color:#ffd9a8}
-.sim-monctl .mc-lim{display:flex; align-items:center; gap:3px; font-size:10px; color:#cfe6f0; background:rgba(12,26,34,.82); border:1px solid rgba(120,200,225,.22); border-radius:999px; padding:2px 4px 2px 8px}
+.sim-monctl .mc-lim{flex:0 0 auto; display:flex; align-items:center; height:26px; gap:4px; font-size:10px; color:#cfe6f0; background:rgba(12,26,34,.82); border:1px solid rgba(120,200,225,.22); border-radius:999px; padding:2px 4px 2px 8px}
 .sim-monctl .mc-lim span{font-variant-numeric:tabular-nums}
 .sim-monctl .mc-lim button{font:inherit; font-size:11px; line-height:1; width:18px; height:18px; border-radius:50%; cursor:pointer; background:rgba(120,200,225,.18); color:#e6f6fb; border:1px solid rgba(120,200,225,.35)}
 @media (max-width:520px){
@@ -710,3 +741,75 @@
 .sim-dock{align-items:flex-start}
 .sim-pump-hold p{font-size:9.5px}
 .sim-pump-hold-b button{font-size:9.5px; white-space:nowrap; padding:6px 2px}
+
+/* --- the 44 px floor, applied where it was being missed -------------------------------
+   Every control a thumb has to hit on this page is at least 44 px tall. Height only: a
+   control that is wide because it holds a word keeps its width, and the drawing inside a
+   target carries any truth that real scale would have made too small. */
+.sim-page button{min-height:44px}
+.sim-page .sim-grip{min-height:0}
+.sim-verdict{min-height:44px; display:inline-flex; align-items:center}
+.sim-leave{min-height:44px}
+.sim-link{min-height:44px}
+.sim-vent-go{min-height:44px; min-width:44px}
+
+/* the two remaining thumb targets outside the vent and the monitor */
+.sim-page select{min-height:44px}
+.sim-sup a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; margin:-10px 0; border:1px solid var(--c-line); border-radius:var(--r-pill); text-decoration:none}
+.sim-vent button{min-width:44px}
+.sim-mcard a[href]{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; margin:-8px 0; border:1px solid var(--c-line); border-radius:var(--r-pill); text-decoration:none}
+
+/* --- the cupboard has a verb ---------------------------------------------------------
+   A card was a button that selected itself and did nothing visible, and the only way to give
+   a drug was to find a small grip and drag it to a zone that appeared mid-drag. Each card now
+   carries the verb, and pressing it opens only the places that item can actually go. */
+.sim-cell{display:flex; flex-direction:column; gap:6px}
+.sim-cell-foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.sim-give{min-height:44px; padding:0 16px; border-radius:var(--r-pill); border:1px solid var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink); font:inherit; font-size:var(--fs-meta); font-weight:700; cursor:pointer}
+.sim-dests{display:flex; flex-wrap:wrap; gap:6px}
+.sim-dest{min-height:44px; padding:0 14px; border-radius:var(--r-pill); border:1px dashed var(--c-accent-line); background:none; color:var(--c-ink); font:inherit; font-size:var(--fs-meta); font-weight:600; cursor:pointer}
+.sim-dest:hover{border-style:solid; background:var(--c-accent-soft)}
+
+/* the number a drug moves, emphasised for a moment when the rate changes */
+@keyframes simEmph{0%{box-shadow:0 0 0 0 rgba(122,200,220,.55)} 55%{box-shadow:0 0 0 7px rgba(122,200,220,0)} 100%{box-shadow:0 0 0 0 rgba(122,200,220,0)}}
+.sim-page[data-emph="map"] .nm.map,
+.sim-page[data-emph="hr"] .nm.hr,
+.sim-page[data-emph="spo2"] .nm.spo2{animation:simEmph 2.6s ease-out 1; border-radius:10px}
+.sim-page[data-emph="map"] .nm.map span,
+.sim-page[data-emph="hr"] .nm.hr span,
+.sim-page[data-emph="spo2"] .nm.spo2 span{color:#eaf9ff}
+.sim-shelf.open .sim-cab-vitals{display:none !important}
+.sim-cats-wrap::before,.sim-cats-wrap::after{z-index:3}
+.sim-cats{padding-inline:0 !important}
+.sim-cats-wrap[data-fade="end"] .sim-cats,.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.sim-cats-wrap[data-fade="start"] .sim-cats{mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 26px,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.sim-cats-wrap::after{width:44px; background:linear-gradient(270deg,rgba(3,10,13,.95) 0,rgba(3,10,13,.55) 45%,rgba(3,10,13,0) 100%)}
+.sim-cats-wrap::before{width:44px; background:linear-gradient(90deg,rgba(3,10,13,.95) 0,rgba(3,10,13,.55) 45%,rgba(3,10,13,0) 100%)}
+
+/* the cannula gauge table: the drawer's own ink and scale, the reference's own structure */
+.sim-gc{display:block; flex-basis:100%; margin-top:2px}
+.sim-gc-h{display:block; font-size:var(--fs-meta); font-weight:700; color:var(--c-ink)}
+.sim-gc-sub{display:block; font-size:10px; color:var(--c-ink-3); margin:1px 0 5px}
+.sim-gc table{border-collapse:collapse; width:100%}
+.sim-gc tr{border-top:1px solid var(--c-line)}
+.sim-gc tr:last-child{border-bottom:1px solid var(--c-line)}
+.sim-gc td{padding:2px 0; vertical-align:middle}
+.sim-gc-sw{width:28px}
+.sim-gc-sw > span:first-child{display:block; width:22px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.45)}
+.sim-gc th{text-align:left; font-size:var(--fs-meta); font-weight:700; padding:2px 8px 2px 0; width:42px; white-space:nowrap}
+.sim-gc-od{font-size:var(--fs-meta); color:var(--c-ink-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sim-gc-note{margin:5px 0 0; font-size:9.5px; line-height:1.45; color:var(--c-ink-3)}
+.sim-gc-note b{font-weight:600; color:var(--c-ink-2)}
+.sim-gc-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.sim-gc-open{min-height:44px; padding:0 14px; border-radius:var(--r-pill); border:1px solid var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink); font:inherit; font-size:var(--fs-meta); font-weight:700; cursor:pointer}
+.sim-gcwrap{max-width:340px}
+.sim-gcwrap .sim-link{margin-top:12px; min-height:44px}
+.sim-dest.sim-gc-open{border-style:solid; border-color:var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink)}
+.sim-dest.sim-gauge{min-width:56px; justify-content:center; font-variant-numeric:tabular-nums}
+.sim-dest.sim-gauge.on{border-style:solid; border-color:var(--c-accent-line); background:var(--c-accent-soft); color:var(--c-accent-ink)}
+/* placeholder geometry only: the visual design of the loading state is owned elsewhere */
+.sim-loading{position:fixed; inset:0; z-index:9800; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(3,8,10,.94); color:var(--c-ink-2); font-size:var(--fs-meta)}
+.sim-loading-spin{width:28px; height:28px; border-radius:50%; border:2px solid rgba(120,200,225,.25); border-top-color:var(--c-accent-line); animation:sim-spin .9s linear infinite}
+@keyframes sim-spin{to{transform:rotate(360deg)}}
+.sim-empty{margin:0; padding:10px 2px; font-size:var(--fs-meta); color:var(--c-ink-3); line-height:1.45}
