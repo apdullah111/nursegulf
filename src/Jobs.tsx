@@ -16,8 +16,41 @@ type Sort = 'best' | 'pay';
 const City = ({ city }: { city: string }) =>
   city ? <span className="job-city"><IconMapPin size={13} stroke={1.9} />{city}</span> : null;
 
+/* The sweep records when each link was last probed. That is a fact about the check, not a
+   claim that the posting is still open, so the tag says when and nothing else. A green tick
+   would be wrong the moment a link died between checks, which is exactly the case it would
+   be claiming to cover. */
+function checkedAgo(iso: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return '';
+  const days = Math.floor((Date.now() - +d) / 86400000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 30) return `${days} days ago`;
+  return `on ${fmtDate(iso)}`;
+}
+
+/* A dead apply link is the one fault a visitor can see and we cannot, so the card carries a
+   way to say so. The message is prefilled with the row's identity so a report needs no
+   typing, and goes to the address the privacy page publishes. */
+function reportHref(job: Job): string {
+  const subject = `Dead apply link: ${job.id}`;
+  const body = [
+    'This posting link does not open.',
+    '',
+    `id: ${job.id}`,
+    `title: ${job.title}`,
+    `employer: ${job.employer}`,
+    `url: ${job.url}`,
+    job.last_checked ? `last checked: ${job.last_checked}` : 'last checked: not recorded',
+  ].join('\n');
+  return `mailto:nursegulf@mailfence.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function JobRow({ job }: { job: Job }) {
   return (
+    <div className="job-card">
     <a className="job" href={job.url} target="_blank" rel="noopener noreferrer">
       <div className="job-main">
         <h3>{job.title}</h3>
@@ -28,12 +61,15 @@ function JobRow({ job }: { job: Job }) {
         <div className="job-tags">
           {job.salary && <span className="tag pay">{fmtSalary(job.salary)}</span>}
           <span className="tag">{job.posted ? `Posted ${fmtDate(job.posted)}` : 'No posted date in the feed'}</span>
+          {job.last_checked && <span className="tag">Checked {checkedAgo(job.last_checked)}</span>}
           {job.source && <span className="tag">{job.source}</span>}
           {job.sector && <span className="tag">{job.sector}</span>}
         </div>
       </div>
       <span className="job-go">Open posting <IconExternalLink size={15} stroke={2} /></span>
     </a>
+    <a className="job-report" href={reportHref(job)}>Report a dead link</a>
+    </div>
   );
 }
 

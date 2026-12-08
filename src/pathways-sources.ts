@@ -130,6 +130,7 @@ export const S = {
   txNoSsn: { label: 'Texas Board of Nursing, criminal background check for applicants without a social security number', url: 'https://www.bon.texas.gov/pdfs/forms_pdfs/applications_pdfs/CBCFPNOSSN.pdf' },
   bcIelts: { label: 'British Council Egypt, IELTS fees and booking', url: 'https://www.britishcouncil.org.eg/en/exam/ielts/book-test' },
   egyptSyndicate: { label: 'Egyptian Nursing Syndicate, registration and Ministry licence document lists', url: 'https://egyptianursingsyndicate.org/' },
+  mohpLicence: { label: 'Ministry of Health, electronic booking system for practice licences (document list and booking)', url: 'https://rlicense.mohp.gov.eg/' },
   ofac: { label: 'US Treasury OFAC, sanctions programmes and country information', url: 'https://ofac.treasury.gov/sanctions-programs-and-country-information' },
   ehc: { label: 'Egyptian Health Council, profession practice exam for nursing and midwifery', url: 'https://www.ehc.gov.eg/ar/profession-practise-exam-for-nursing-and-midwifery-professions' },
   indianEvisa: { label: 'Indian visa portal, e-visa country list (Egypt not listed)', url: 'https://indianvisaonline.gov.in/evisa/tvoa.html' },

@@ -27,6 +27,9 @@ export type Job = {
   city: string;
   url: string;
   posted: string;
+  /** the date the link sweep last probed this posting's URL, from the feed's own record.
+      A fact about the check, not a claim that the posting is still open. */
+  last_checked: string;
   source: string;
   sector: string;
   level: Level;
@@ -125,6 +128,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
         city: str(j?.city),
         url,
         posted: str(j?.posted),
+        last_checked: str(j?.last_checked),
         source: str(j?.source),
         sector: str(j?.sector),
         level: level === 'entry' || level === 'advanced' || level === 'specialist' ? (level as Level) : '',
