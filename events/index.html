@@ -47,9 +47,17 @@
   /* The gate has to be armed for every visitor, signed in or not: this loader is what installs the
      click interceptor and defines window.NurseGulfAuth. It still waits for load + idle so the first
      paint is never blocked by a 255 KB download. */
+  /* A practice route is fetching its question bank, and the account bundle is another 56 KB of a
+     slow connection competing with it at the exact moment a learner is waiting for question one.
+     While the bank is loading the idle timer waits; it is capped so the gate is always armed, and
+     a page that never sets the flag behaves exactly as before. */
   var idle = function () {
-    if (window.requestIdleCallback) window.requestIdleCallback(function () { window.__ngLoadAuth(); }, { timeout: 3000 });
-    else window.setTimeout(function () { window.__ngLoadAuth(); }, 2000);
+    var waitForBank = function (tries) {
+      if (window.__ngBankBusy && tries > 0) { window.setTimeout(function () { waitForBank(tries - 1); }, 400); return; }
+      window.__ngLoadAuth();
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(function () { waitForBank(25); }, { timeout: 3000 });
+    else window.setTimeout(function () { waitForBank(25); }, 2000);
   };
   if (document.readyState === 'complete') idle();
   else window.addEventListener('load', idle, { once: true });
@@ -316,7 +324,7 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-Cv0d5fnx.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-DVZcFKGL.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-p3w0NXHj.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/events/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
