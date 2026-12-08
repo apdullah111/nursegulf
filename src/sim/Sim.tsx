@@ -681,7 +681,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             const cls = classById(it.classId);
             return (
               <button key={it.id} className={'sim-item' + (sel === it.id ? ' on' : '')}
-                onPointerDown={(e) => startDrag(e, it.id)} onFocus={() => setSel(it.id)}>
+                onFocus={() => setSel(it.id)}>
+                {/* the grip is the drag handle: a thumb on it is a drag, a thumb on the
+                    card is a scroll, and the browser is told which before it decides */}
+                <span className="sim-grip" aria-hidden="true" onPointerDown={(e) => startDrag(e, it.id)} />
                 <span className={'sim-vial form-' + it.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: cls.fill, ['--ink' as any]: cls.ink }}>
                   {!hasArt(it.form) && <i className={'band' + (cls.stripes ? ' stripes' : '') + (cls.reversedBar ? ' rev' : '')} />}
                   <ItemArt form={it.form} fill={cls.name === 'No class colour' ? null : cls.fill} ink={cls.ink} stripes={cls.stripes} rev={cls.reversedBar} ml={mlOf(it.strength)} />
