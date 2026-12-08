@@ -138,6 +138,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const [scheme, setScheme] = useState(0);
   const [contrast, setContrast] = useState(100);
   const railRef = useRef<HTMLDivElement | null>(null);
+  const [railMore, setRailMore] = useState(false);
   const gridRef = useRef<HTMLDivElement | null>(null);
 
   /* on open, bring the current question's tile into the middle of the grid */
@@ -209,8 +210,34 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       const r = railRef.current;
       const top = el.offsetTop;
       if (top < r.scrollTop || top + el.offsetHeight > r.scrollTop + r.clientHeight) r.scrollTop = top - 20;
+      // on a phone the rail is one horizontal strip and a block is 100 cells, so the current one
+      // is usually past the right edge; bring it back the same way
+      if (r.scrollWidth > r.clientWidth + 1) {
+        const left = el.offsetLeft;
+        if (left < r.scrollLeft || left + el.offsetWidth > r.scrollLeft + r.clientWidth) {
+          r.scrollLeft = Math.max(0, left - 8);
+        }
+      }
     }
   }, [localIndex, block, state.phase]);
+
+  // the rail hides its scrollbar, so it has to say when it runs past the edge rather than leave a
+  // student to discover it. Recomputed on scroll, resize and whenever the rail's contents change.
+  useEffect(() => {
+    const r = railRef.current;
+    if (!r) return;
+    const check = () => setRailMore(r.scrollWidth - r.clientWidth - r.scrollLeft > 4);
+    check();
+    r.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    ro?.observe(r);
+    return () => {
+      r.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+      ro?.disconnect();
+    };
+  }, [state.itemIds.length, state.part, state.phase, intro, ended]);
 
   const startTest = () => {
     setIntro(false);
@@ -489,7 +516,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
         </div>
       )}
       <div className="sn-body">
-        <div className="sn-rail">
+        <div className="sn-rail" data-more={railMore ? '1' : '0'}>
           <div className="sn-rail-scroll" ref={railRef}>
             {blockItems.map((it, k) => {
               const att = answeredYes(state.answers[it.id]);
@@ -509,6 +536,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
               );
             })}
           </div>
+          <span className="sn-rail-cue" aria-hidden="true"><Chevron dir="right" s={14} /></span>
           {blockItems.length > 12 && (
             <button
               className="sn-rail-more"

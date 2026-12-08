@@ -174,6 +174,27 @@
   cursor: pointer;
 }
 
+/* A phone shows one row of the rail, and a block is 100 questions: the strip runs past the right
+   edge with its scrollbar hidden, so without this a student sees seven cells and no reason to
+   think there are more. The fade and the chevron appear only while there is something further
+   right, and they take no clicks, so the last visible cell still taps. */
+.sn-rail-cue {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 3px;
+  background: linear-gradient(to right, rgba(247, 249, 250, 0) 0, #f7f9fa 55%);
+  color: var(--charcoal);
+  pointer-events: none;
+}
+.sn-rail[data-more="1"] .sn-rail-cue { display: flex; }
+
 /* ---------- question area ---------- */
 .sn-main {
   flex: 1;
@@ -227,13 +248,16 @@
 /* ---------- footer ---------- */
 .sn-ft {
   flex: 0 0 auto;
-  height: 44px;
+  /* On a notched phone the home indicator sits on the bottom edge of the screen, which is this
+     bar's bottom edge. The bar grows by the safe-area inset, the way .tabbar does, so Next stays
+     above the indicator instead of under it. */
+  height: calc(44px + env(safe-area-inset-bottom, 0px));
   background: var(--charcoal);
   border-top: 3px solid var(--green);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 12px env(safe-area-inset-bottom, 0px);
 }
 .sn-ft-left { display: flex; align-items: center; gap: 8px; }
 .sn-ic {
@@ -271,7 +295,10 @@
   padding: 0 10px;
   border: 0;
   border-radius: 3px;
-  color: #fff;
+  /* near-black on the green, not white: white on #8cc63f is 2.05:1 and on #759a44 3.25:1, both
+     under the 4.5:1 a 14px bold label needs. #1a1a1a on the same greens measures 8.5:1 and
+     5.4:1, and the button colour does not move. */
+  color: #1a1a1a;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -533,7 +560,7 @@
   .sn-hd-clabel { font-size: 11px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
   .sn-hd-digits { font-size: 15px; }
   .sn-hd-right { display: none; }
-  .sn-finish { height: 24px; font-size: 11px; padding: 0 8px; }
+  .sn-finish { height: 44px; font-size: 11px; padding: 0 10px; }
   .sn-strip { font-size: 11px; height: 20px; gap: 10px; }
   .sn-strip .sn-strip-test:not(.short) { display: none; }
   .sn-strip .short { display: inline; }
@@ -550,7 +577,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     gap: 8px;
-    padding: 7px 8px;
+    padding: 6px 8px;
   }
   .sn-rail-more { display: none; }
   .sn-q.cur::after { display: none; }
@@ -559,9 +586,18 @@
   .sn-opts { margin: 14px 12px 0; gap: 11px; }
   .sn-opt-letter { flex: 0 0 24px; width: 24px; font-size: 14px; padding-left: 2px; }
   .sn-opt-box { font-size: 15px; padding: 8px 11px; }
-  .sn-ft { height: 46px; padding: 0 8px; }
-  .sn-ft-right { gap: 7px; }
-  .sn-btn { height: 26px; font-size: 13px; padding: 0 8px; }
+  .sn-ft { height: calc(54px + env(safe-area-inset-bottom, 0px)); padding: 0 8px env(safe-area-inset-bottom, 0px); }
+  .sn-ft-left { gap: 2px; }
+  .sn-ft-right { gap: 6px; }
+  /* 44px is the smallest target a thumb hits without aiming. These are the controls a sitting is
+     driven with, so on a touch width every one of them gets it: the three icon buttons, flag,
+     Back and Next here, the rail cells below, Finish and Exit in the header. */
+  .sn-btn { height: 44px; font-size: 13px; padding: 0 10px; }
+  .sn-btn.wide { height: 44px; padding: 0 14px; }
+  .sn-ic { width: 44px; height: 44px; }
+  .sn-flag { width: 44px; height: 44px; }
+  .sn-q { width: 44px; height: 44px; font-size: 14px; }
+  .sn-exit { min-height: 44px; min-width: 44px; }
   .sn-intro, .sn-break, .sn-end { margin: 0 14px; font-size: 15px; }
   .sn-table { font-size: 13px; }
   .sn-table th, .sn-table td { padding: 5px 7px; }
@@ -597,14 +633,14 @@
 
 /* ---------- phone widths: header holds one line, clock and exit stay visible ---------- */
 @media (max-width: 560px) {
-  .sn-hd { height: 46px; gap: 6px; padding: 0 6px; }
+  .sn-hd { gap: 6px; padding: 0 6px; }
   .sn-hd-left { flex: 0 0 auto; font-size: 11px; line-height: 1.15; white-space: nowrap; }
   .sn-hd-mid { flex: 0 0 auto; }
   .sn-clockbtn { padding: 2px 0; gap: 5px; }
   .sn-hd-clabel { display: none; }
   .sn-hd-digits { font-size: 14px; }
-  .sn-finish { height: 24px; font-size: 11px; padding: 0 7px; }
-  .sn-exit { margin-left: 4px; padding: 5px 8px; min-height: 32px; min-width: 32px; }
+  .sn-finish { height: 44px; font-size: 11px; padding: 0 7px; }
+  .sn-exit { margin-left: 4px; padding: 5px 8px; min-height: 44px; min-width: 44px; }
   /* the label stays. A bare glyph is a guess, and this is the only way out of an exam. */
   .sn-exit-long { display: none; }
   .sn-exit-short { display: inline; font-size: 11px; }
@@ -615,4 +651,15 @@
 @media (min-width: 380px) and (max-width: 560px) {
   .sn-exit-long { display: inline; }
   .sn-exit-short { display: none; }
+}
+
+/* Under 360 the footer cannot hold five 44px targets and two labelled buttons in one row, and a
+   Next that runs off the screen is worse than a slightly narrower icon. The icon buttons and the
+   flag give up 4px of width; the two controls a student presses on every question keep all 44 of
+   their height and stay on the screen. */
+@media (max-width: 359px) {
+  .sn-ic { width: 40px; }
+  .sn-flag { width: 40px; }
+  .sn-ft-left { gap: 0; }
+  .sn-btn { gap: 4px; padding: 0 7px; }
 }
