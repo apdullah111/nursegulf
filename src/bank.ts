@@ -238,6 +238,11 @@ export function onReviewReady(fn: () => void) {
   return () => { reviewListeners.delete(fn); };
 }
 
+/* Every Bank built on this page. A section load builds its own Bank and never writes bankCache, so
+   re-attaching the rationale only to the cached bank left the practice screen's items with an empty
+   explanation for good: the heading rendered, the paragraph under it never had text. */
+const liveBanks = new Set<Bank>();
+
 function attachReview(bank: Bank) {
   if (!reviewMap) return;
   bank.items.forEach((it) => {
@@ -267,7 +272,7 @@ export function preloadReview(track?: TrackId, section?: string) {
       const map = reviewMap ?? new Map<string, { e: string; w: Record<string, string>; k: string }>();
       mods.forEach((m) => m.default.forEach(([id, r]) => map.set(id, r)));
       reviewMap = map;
-      if (bankCache.value) attachReview(bankCache.value);
+      liveBanks.forEach((b) => attachReview(b));
       reviewListeners.forEach((f) => f());
     })
     .catch(() => {
@@ -316,6 +321,7 @@ function assembleBank(results: { f: string; data?: any; error?: string }[]): Ban
     items: c.items.sort((a, b) => cjRank(a.cjStep) - cjRank(b.cjStep)),
   }));
   const bank: Bank = { items, cases, loaded, errors, disclaimer, title };
+  liveBanks.add(bank);
   attachReview(bank);
   return bank;
 }
@@ -448,8 +454,11 @@ export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank>
   }));
 
   const bank: Bank = { items, cases, loaded, errors, disclaimer, title };
+  if (!opts.fixtures) {
+    liveBanks.add(bank);
+    bankCache.value = bank;
+  }
   attachReview(bank);
-  if (!opts.fixtures) bankCache.value = bank;
   return bank;
 }
 
