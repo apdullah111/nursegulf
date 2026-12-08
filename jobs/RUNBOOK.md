@@ -217,3 +217,19 @@ The old liveness stage dropped a row on one GET-confirmed 404 and kept its own d
 Handled the way any record is handled, not by an exception: the 68 were seeded with one strike from that day's reading, then the checker re-read them as a `--only-strikes` pass. All 68 read dead again on the second reading and came off through the normal two-strike path. One other record carrying a strike read unknown and stayed. Nothing leaves the feed on a single reading, and nothing was carried over from the old list as if it were a verdict.
 
 `linkhealth/state.json` in this directory is the state the next pass starts from. If it is ever lost, the next pass re-reads everything from scratch and a row can take two fresh readings before it comes off; no row is removed on one.
+
+## The feed guard, both ends (owner, 2026-12-08)
+
+The build that assembles the site used to fall back to `public/jobs/index.json` in the source tree, which
+held a 234-row snapshot from 2026-12-06. The CV page then shipped "234 postings across 15 countries" while
+the live feed held 5,741 in 17, and nothing failed. Two rules now stop that shape:
+
+- `scripts/jobs-guard.mjs` (source branch, first step of `build:site`) reads the feed the build will use and
+  stops with path, rows, countries, with_jobs and generated_at when the file is missing, holds under 1,000
+  rows, or is older than 48 hours. The deploy step therefore has to copy the collector's `jobs/index.json`
+  into `public/jobs/index.json` before building; without it the build fails on purpose.
+- `emit` in `build.py` refuses to write a feed under 1,000 rows, so a broken scrape cannot publish a file
+  the site would happily serve.
+
+The fixture is deleted. Do not reintroduce a static copy of the feed into the source tree: a fixture that is
+also a valid input is a loaded gun.

@@ -1696,6 +1696,12 @@ def emit(rows,probe=False):
     import gzip as _gz
     def gzsize(p):
         return len(_gz.compress(open(p,'rb').read(),6))
+    # The same rule the site build enforces (owner, 2026-12-08): a feed that is tiny must not be
+    # written at all. A stale file that keeps serving is the same lie told more slowly, and the
+    # site build already refuses one older than 48 hours.
+    _rows=sum(c['count'] for c in countries)
+    if _rows<1000:
+        raise SystemExit(f"feed_guard: {_rows} rows is under the 1000 minimum; refusing to write {os.path.join(base,'index.json')}")
     doc={'generated_at':now,'countries':countries}
     wjson(os.path.join(base,'index.json'),doc)
     # The manifest carries every country in the site's coverage, with count 0 where there
