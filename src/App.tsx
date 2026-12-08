@@ -882,6 +882,9 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
             <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising <IconArrowRight size={18} /></button>
             <button className="btn s" data-gate="" onClick={() => go('mock')}>Take a mock exam</button>
           </div>
+          {/* quiet, under the call to action rather than beside it: the person who needs this is
+              returning, not shopping, and it must not compete with the thing the page asks for */}
+          <p className="hero-signin">Already have an account? <SignInEntry /></p>
         </div>
         {/* the count belongs under the heart: it gives the left column a composition of its own
             instead of one small object floating in a void */}

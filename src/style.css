@@ -255,7 +255,11 @@ header.top{position:sticky;top:0;z-index:30;
 .signin-link{border:0;background:none;color:var(--ink-3);font:600 12.5px 'Inter Variable';padding:7px 4px;margin-left:12px;cursor:pointer;white-space:nowrap;flex:0 0 auto;border-bottom:1px solid transparent}
 .signin-link:hover{color:var(--ink);border-bottom-color:rgba(45,212,191,.5)}
 .signin-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:var(--r-1)}
-@media (max-width:919px){ .signin-link{display:none} }
+/* the way in has to exist at phone width: this used to be display:none below 919px, so a
+   signed-out visitor on a phone had no account affordance anywhere. The tabs give way first. */
+@media (max-width:919px){ .signin-link{display:inline-flex;align-items:center;margin-left:6px;padding:7px 6px;font-size:12px;min-height:34px} }
+.hero-signin{margin:14px 0 0;font:500 13px 'Inter Variable';color:var(--ink-3)}
+.hero-signin .signin-link{margin-left:2px;padding:2px 2px;font-size:13px;color:var(--teal);border-bottom:1px solid rgba(45,212,191,.35);min-height:0}
 
 /* ---------- loading ---------- */
 .loading{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:15px;padding:60px 0}
