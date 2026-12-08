@@ -120,7 +120,7 @@ export function practiceBlock() {
   const names = sections.map((s) => s.name.toLowerCase()).join(', ');
   return `<div class="wrap" style="padding:24px 0">
 <h1>Practice</h1>
-<p>Practice is the item bank, ten items at a time. Each set draws from one content area or from all of them: ${names} for the Saudi SNLE track, and the eight NCLEX-RN content areas for the other track. The Saudi track has ${standalone.toLocaleString('en-US')} standalone items available today. The items are not all four-option multiple choice: the bank also holds SATA, cloze, highlight, matrix and bowtie items, which is what both exams do. Every item carries an explanation for the correct answer, and the wrong options are explained wherever the bank has a reason for them. An item you miss is kept in Mistakes and stays there until you clear it, so a second pass is built from your own gaps rather than from the whole bank.</p>
+<p>Practice is the item bank, ten items at a time. Each set draws from one content area or from all of them: ${names} for the Saudi SNLE track, and the eight NCLEX-RN content areas for the other track. The Saudi track has ${standalone.toLocaleString('en-US')} standalone items available today. The items are not all four-option multiple choice: the bank also holds SATA, cloze, highlight, matrix and bowtie items, which is what both exams do. Every item explains the correct answer. An item you miss is kept in Mistakes and stays there until you clear it, so a second pass is built from your own gaps rather than from the whole bank.</p>
 </div>`;
 }
 
