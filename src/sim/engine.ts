@@ -127,6 +127,10 @@ export class Sim {
   st: Physio;
   pumps: Record<string, Pump> = {};
   log: LogEntry[] = [];
+  /** how hard the septic insult is pressing, 0..1, written by the case's decline each frame.
+      Lactate production reads it, so the number climbs because the patient is still septic and
+      not because a timer said so. */
+  sepsisLoad = 0;
   /** the state terms per five seconds, for the debrief to read back */
   trace: Trace[] = [];
   private lastSampleAt = -1;
@@ -482,8 +486,15 @@ export class Sim {
     }
 
     // ---- slow drifts ------------------------------------------------------
+    /* Two mechanisms pull on one number, which is the teaching point: production from the
+       insult and from the catecholamine load, clearance from perfusion. Production is
+       accelerated glycolysis and regional hypoperfusion; the catecholamine term is why a
+       vasopressor can hold the pressure while the lactate keeps climbing. */
     const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
-    s.lactate = clamp(s.lactate - clearance * dm, 0.4, 15);
+    const noradR = this.pumps['noradrenaline']?.rate || 0;
+    const adrR = this.pumps['adrenaline']?.rate || 0;
+    const productionPerMin = 0.16 * this.sepsisLoad + 0.078 * clamp(noradR, 0, 2) + 0.096 * clamp(adrR, 0, 2);
+    s.lactate = clamp(s.lactate + (productionPerMin - clearance) * dm, 0.4, 15);
     s.temp = lerp(s.temp, 37.4, 0.004 * dm);
 
     this.lactateTrace.push({ t: this.t, v: s.lactate });
@@ -509,6 +520,46 @@ export class Sim {
       this.fired.add(ev.id);
       if (ev.apply) ev.apply(this.st, this);
       this.push('event', ev.text);
+    }
+  }
+
+  /** What a nurse finds by looking at the patient rather than at the monitor. Every finding is
+      derived from the same state the numbers come from, which is the point: two patients can
+      share a MAP and need opposite things, and only the bedside tells them apart. `why` is the
+      state behind the finding, for the debrief to read rather than guess. */
+  assess(kind: 'capRefill' | 'mentation' | 'mottling' | 'urine' | 'chest' | 'skin'):
+    { label: string; value: string; why: string } {
+    const v = this.v, s = this.st;
+    const cap = clamp(4.5 - v.perfusion * 4, 1, 6);
+    switch (kind) {
+      case 'capRefill':
+        return { label: 'Capillary refill', value: cap.toFixed(0) + ' s', why: 'perfusion ' + v.perfusion.toFixed(2) };
+      case 'mentation': {
+        const drowsy = v.sedation > 0.5;
+        const confused = !drowsy && (v.map < 60 || v.perfusion < 0.45);
+        return { label: 'Mentation',
+          value: drowsy ? 'Rousable only to a shout' : confused ? 'Confused, slow to answer' : 'Alert and orientated',
+          why: 'sedation ' + v.sedation.toFixed(2) + ', MAP ' + v.map.toFixed(0) };
+      }
+      case 'mottling': {
+        const mottled = s.svr > 9.5 && v.perfusion < 0.55;
+        return { label: 'Skin', value: mottled ? 'Mottled to the knees' : 'No mottling',
+          why: 'SVR ' + s.svr.toFixed(1) + ', perfusion ' + v.perfusion.toFixed(2) };
+      }
+      case 'urine': {
+        const mlh = Math.round(clamp((v.perfusion - 0.35) * 90, 0, 90));
+        return { label: 'Urine', value: mlh < 5 ? 'Nothing in the bag this hour' : mlh + ' mL in the last hour',
+          why: 'perfusion ' + v.perfusion.toFixed(2) };
+      }
+      case 'chest': {
+        const wet = s.vol > 0.95;
+        return { label: 'Chest', value: wet ? 'Fine crackles at both bases' : 'Clear, equal both sides',
+          why: 'volume ' + s.vol.toFixed(2) + ' L' };
+      }
+      case 'skin':
+        return { label: 'Skin temperature',
+          value: s.svr > 10 ? 'Cool to the elbow' : s.svr < 7 ? 'Warm, flushed' : 'Warm peripherally',
+          why: 'SVR ' + s.svr.toFixed(1) };
     }
   }
 
