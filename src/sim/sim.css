@@ -131,7 +131,7 @@
 .sim-shelf-h input{margin-left:auto; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink); font:inherit; font-size:var(--fs-meta); padding:6px 12px; min-width:130px}
 /* the category row is the control a hurried thumb reaches for most, so each tab is a 44 px
    target; the row scrolls, and a fade appears only on the side that still has more */
-.sim-shelf:not(.open) .sim-cats-wrap{display:none}
+@media (max-width: 899px){ .sim-shelf:not(.open) .sim-cats-wrap{display:none} }
 .sim-cats-wrap{position:relative; width:100%; min-width:0; overflow:hidden; flex:0 0 auto}
 /* the drawer is a flex column and the list is the only thing allowed to give up height:
    everything above it was being squeezed, which is what cut the tab row in half and what
@@ -849,9 +849,11 @@
 /* Closed means not there. The cards used to stay in the layout behind the dock, so a drag
    that started where a card sits landed on whatever chrome happened to be on top. display:none
    takes them out of hit testing entirely. */
+@media (max-width: 899px){
 .sim-shelf:not(.open) .sim-items,
 .sim-shelf:not(.open) .sim-cats,
 .sim-shelf:not(.open) .sim-cab-vitals{display:none}
+}
 
 /* the outcome is the loudest line in the debrief, because it is the answer to the only
    question a student asks at the end: did they live */
@@ -882,6 +884,10 @@
   min-height:36px; padding:6px 12px; border-radius:var(--r-pill); cursor:pointer; font:inherit; font-size:var(--fs-meta); font-weight:700;
   color:#dceef2; background:rgba(8,16,20,.82); border:1px solid rgba(160,205,220,.22); backdrop-filter:blur(6px)}
 .sim-examine:hover{border-color:var(--c-accent-line); color:var(--c-accent-ink)}
+/* On a phone the open drawer sits under the Examine pill, so the pill paints over the last row of
+   category tabs and the thumb lands on the wrong thing. The open drawer goes above it; closed, the
+   stacking is unchanged. Desktop has no drawer to raise. */
+@media (max-width: 899px){ .sim-shelf.open{z-index:9} }
 .sim-exam{position:absolute; left:3%; right:3%; bottom:calc(16% + 46px); z-index:9; padding:10px 12px 8px;
   border-radius:12px; background:rgba(8,16,20,.95); border:1px solid rgba(160,205,220,.18); backdrop-filter:blur(10px); color:#dceef2}
 .sim-exam-h{display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8fb0bb; margin-bottom:6px}
