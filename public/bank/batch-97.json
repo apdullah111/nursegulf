@@ -732,23 +732,23 @@
    "options": [
     "He checks with the pharmacist before taking ibuprofen",
     "He keeps a list of his medicines in his wallet",
-    "He uses a soft toothbrush",
     "He stops the apixaban when his leg feels better",
-    "He takes a double dose when he forgets one",
-    "He plays rugby at weekends"
+    "He uses a soft toothbrush",
+    "He plays rugby at weekends",
+    "He takes a double dose when he forgets one"
    ],
    "explanation_correct": "Checking before taking an anti-inflammatory, carrying a medicine list and using a soft toothbrush are all safe habits on an anticoagulant.",
    "explanations_wrong": {
-    "3": "Stopping the drug on his own removes the protection it was prescribed for.",
-    "4": "A double dose after a missed one is unsafe.",
-    "5": "Contact sport carries a high bleeding risk on an anticoagulant."
+    "2": "Stopping the drug on his own removes the protection it was prescribed for.",
+    "4": "Contact sport carries a high bleeding risk on an anticoagulant.",
+    "5": "A double dose after a missed one is unsafe."
    },
    "key_point": "On an anticoagulant: check interactions, carry a list, soft toothbrush, no contact sport.",
    "correct_index": 0,
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "nclex-1623"
   },
@@ -760,25 +760,25 @@
    "item_type": "highlight",
    "stem": "A nurse is caring for a client with delirium. Observations: The nurse keeps the room quiet and lit in the day. The nurse explains each step before doing it. The nurse asks the family to bring in familiar objects. The nurse moves him to a new room every night. The nurse argues with him about his beliefs. The nurse keeps him in bed with the curtains closed. Which observations are correct practice? Select all that apply.",
    "options": [
-    "The nurse keeps the room quiet and lit in the day",
-    "The nurse explains each step before doing it",
-    "The nurse asks the family to bring in familiar objects",
+    "The nurse keeps him in bed with the curtains closed",
     "The nurse moves him to a new room every night",
     "The nurse argues with him about his beliefs",
-    "The nurse keeps him in bed with the curtains closed"
+    "The nurse asks the family to bring in familiar objects",
+    "The nurse explains each step before doing it",
+    "The nurse keeps the room quiet and lit in the day"
    ],
    "explanation_correct": "Quiet daytime lighting, explaining each step and familiar objects all reduce disorientation in delirium.",
    "explanations_wrong": {
-    "3": "Frequent room changes add to disorientation.",
-    "4": "Arguing with a deluded belief increases distress.",
-    "5": "Curtains closed in the day removes the cues that help orientation."
+    "0": "Curtains closed in the day removes the cues that help orientation.",
+    "1": "Frequent room changes add to disorientation.",
+    "2": "Arguing with a deluded belief increases distress."
    },
    "key_point": "Delirium care: steady light, explain steps, familiar objects, no arguing.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    3,
+    4,
+    5
    ],
    "id": "nclex-1624"
   },

@@ -855,25 +855,25 @@
    "item_type": "highlight",
    "stem": "A client has vomited for two days. Findings: Pulse is 112/min and weak. Urine output is 15 mL/hour. Mucous membranes are dry. He is alert and orientated. His skin is warm and dry. Capillary refill is under two seconds. Which findings indicate a fluid volume deficit? Select all that apply.",
    "options": [
-    "Pulse is 112/min and weak",
-    "Urine output is 15 mL/hour",
-    "Mucous membranes are dry",
-    "He is alert and orientated",
     "His skin is warm and dry",
-    "Capillary refill is under two seconds"
+    "Pulse is 112/min and weak",
+    "Capillary refill is under two seconds",
+    "He is alert and orientated",
+    "Urine output is 15 mL/hour",
+    "Mucous membranes are dry"
    ],
    "explanation_correct": "A weak fast pulse, low urine output and dry mucous membranes all point to a fluid deficit.",
    "explanations_wrong": {
-    "3": "Being alert and orientated does not indicate a fluid deficit.",
-    "4": "Warm dry skin is not a sign of a deficit; cool clammy skin would be.",
-    "5": "A brisk capillary refill is a normal finding rather than a deficit sign."
+    "0": "Warm dry skin is not a sign of a deficit; cool clammy skin would be.",
+    "2": "A brisk capillary refill is a normal finding rather than a deficit sign.",
+    "3": "Being alert and orientated does not indicate a fluid deficit."
    },
    "key_point": "Fluid deficit: fast weak pulse, low urine output, dry mucous membranes.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    4,
+    5
    ],
    "id": "nclex-1570"
   },
@@ -885,25 +885,25 @@
    "item_type": "highlight",
    "stem": "A registered nurse is planning the shift with a nursing assistant. Observations: The assistant will record vital signs on stable clients. The assistant will help a client to the toilet. The assistant will report a client who refuses to eat. The assistant will decide whether a client's pain needs a stronger dose. The assistant will teach a client to inject insulin. The assistant will change a sterile wound dressing. Which observations fit the assistant's role? Select all that apply.",
    "options": [
-    "The assistant will record vital signs on stable clients",
-    "The assistant will help a client to the toilet",
-    "The assistant will report a client who refuses to eat",
+    "The assistant will change a sterile wound dressing",
     "The assistant will decide whether a client's pain needs a stronger dose",
+    "The assistant will record vital signs on stable clients",
+    "The assistant will report a client who refuses to eat",
     "The assistant will teach a client to inject insulin",
-    "The assistant will change a sterile wound dressing"
+    "The assistant will help a client to the toilet"
    ],
    "explanation_correct": "Stable vital signs, help with mobility and reporting a refusal all fit the assistant's role.",
    "explanations_wrong": {
-    "3": "Deciding on a stronger pain dose is a nursing judgement.",
-    "4": "Teaching injection technique is not delegated to the assistant.",
-    "5": "A sterile dressing change needs a licensed nurse."
+    "0": "A sterile dressing change needs a licensed nurse.",
+    "1": "Deciding on a stronger pain dose is a nursing judgement.",
+    "4": "Teaching injection technique is not delegated to the assistant."
    },
    "key_point": "Assistant: stable vitals, mobility help, reporting changes.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-1571"
   },

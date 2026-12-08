@@ -791,25 +791,25 @@
    "item_type": "highlight",
    "stem": "An older client is being discharged after a urinary infection. Findings: Drinks only with meals | Lives alone | Takes a diuretic each morning | Urine pale yellow today | Weight steady | Able to walk to the kitchen. Click to highlight the three findings that raise the risk of dehydration at home.",
    "options": [
-    "Drinks only with meals",
+    "Able to walk to the kitchen",
+    "Urine pale yellow today",
     "Lives alone",
     "Takes a diuretic each morning",
-    "Urine pale yellow today",
     "Weight steady",
-    "Able to walk to the kitchen"
+    "Drinks only with meals"
    ],
    "explanation_correct": "Drinking only with meals, living alone and a daily diuretic all raise the risk of a fluid deficit at home, which is what the discharge advice should address. Pale urine, a steady weight and being able to reach the kitchen are reassuring.",
    "explanations_wrong": {
-    "3": "Pale yellow urine suggests good hydration today.",
-    "4": "A steady weight is reassuring.",
-    "5": "Being able to walk to the kitchen means he can reach fluids."
+    "0": "Being able to walk to the kitchen means he can reach fluids.",
+    "1": "Pale yellow urine suggests good hydration today.",
+    "4": "A steady weight is reassuring."
    },
    "key_point": "Dehydration risk at home: few drinks, lives alone, diuretic.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-1421"
   },

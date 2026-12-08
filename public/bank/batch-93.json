@@ -596,25 +596,25 @@
    "item_type": "highlight",
    "stem": "A client who is incontinent of urine is being assessed for skin breakdown. Findings: He has had three episodes of incontinence overnight. His skin is intact but reddened over the buttocks. He is able to turn himself in bed. He is drinking little during the day. He wears an absorbent pad that is changed each round. He has had two episodes of loose stool today. Which findings raise his risk of skin breakdown? Select all that apply.",
    "options": [
-    "He has had three episodes of incontinence overnight",
-    "His skin is intact but reddened over the buttocks",
     "He is drinking little during the day",
     "He has had two episodes of loose stool today",
+    "He wears an absorbent pad that is changed each round",
+    "He has had three episodes of incontinence overnight",
     "He is able to turn himself in bed",
-    "He wears an absorbent pad that is changed each round"
+    "His skin is intact but reddened over the buttocks"
    ],
    "explanation_correct": "Frequent urine contact, already reddened skin and loose stool all raise the risk of moisture damage and breakdown.",
    "explanations_wrong": {
-    "2": "Low fluid intake makes the urine more concentrated but is not the main skin insult here.",
-    "4": "Being able to turn himself reduces, rather than raises, his risk.",
-    "5": "A pad changed regularly limits exposure and lowers the risk."
+    "0": "Low fluid intake makes the urine more concentrated but is not the main skin insult here.",
+    "2": "A pad changed regularly limits exposure and lowers the risk.",
+    "4": "Being able to turn himself reduces, rather than raises, his risk."
    },
    "key_point": "Moisture risk: incontinence frequency, reddened skin, low intake, loose stool.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
     1,
-    3
+    3,
+    5
    ],
    "id": "nclex-1511"
   },
@@ -627,20 +627,20 @@
    "stem": "A nurse is preparing to insert a urinary catheter. Observations: The nurse opens the sterile tray and puts on sterile gloves. The nurse touches the client's bed rail with a gloved hand. The nurse cleans the meatus with the supplied solution. The nurse's gloved hand brushes the sterile drape. The nurse keeps the catheter off the drape after insertion. The nurse secures the tubing to the thigh. Which observations are breaks in sterile technique? Select all that apply.",
    "options": [
     "The nurse touches the client's bed rail with a gloved hand",
-    "The nurse's gloved hand brushes the sterile drape",
+    "The nurse secures the tubing to the thigh",
     "The nurse keeps the catheter off the drape after insertion",
-    "The nurse secures the tubing to the thigh"
+    "The nurse's gloved hand brushes the sterile drape"
    ],
    "explanation_correct": "A gloved hand that touches a non-sterile surface, such as a bed rail, and any contact with the sterile field are breaks in technique.",
    "explanations_wrong": {
-    "2": "Keeping the catheter off the sterile drape protects the field rather than breaking it.",
-    "3": "Securing the tubing to the thigh keeps it from pulling and is correct care."
+    "1": "Securing the tubing to the thigh keeps it from pulling and is correct care.",
+    "2": "Keeping the catheter off the sterile drape protects the field rather than breaking it."
    },
    "key_point": "Sterile technique breaks: touching non-sterile surfaces and brushing the field.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1
+    3
    ],
    "id": "nclex-1512"
   },

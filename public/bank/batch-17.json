@@ -70,22 +70,22 @@
    "stem": "An 84-year-old woman is admitted after a fall. Findings: Age 84 years | Mild cognitive impairment at baseline | Severe pain 8 out of 10 | Indwelling urinary catheter inserted | Nil by mouth from midnight | Blood pressure 148/82 mmHg. Click to highlight the three findings that most increase her risk of postoperative delirium.",
    "options": [
     "Age 84 years",
-    "Mild cognitive impairment at baseline",
-    "Severe pain 8 out of 10",
-    "Indwelling urinary catheter inserted",
     "Nil by mouth from midnight",
+    "Mild cognitive impairment at baseline",
+    "Indwelling urinary catheter inserted",
+    "Severe pain 8 out of 10",
     "Blood pressure 148/82 mmHg"
    ],
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "explanation_correct": "Advanced age, existing cognitive impairment and uncontrolled pain are the strongest predictors of delirium in this patient. The catheter and fasting add risk but are modifiable and less powerful, and this blood pressure is not a delirium risk factor.",
    "explanations_wrong": {
+    "1": "Fasting overnight is a temporary factor and not one of the three strongest predictors here.",
     "3": "A catheter is a risk factor, but it is removable and less predictive than age, cognition and pain.",
-    "4": "Fasting overnight is a temporary factor and not one of the three strongest predictors here.",
     "5": "A blood pressure of 148/82 mmHg is not a recognised driver of delirium in this presentation."
    },
    "key_point": "Delirium risk: age, cognitive impairment, pain.",

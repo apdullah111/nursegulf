@@ -680,24 +680,24 @@
    "stem": "A 74-year-old woman is on the ward with a urinary tract infection. Findings: New confusion since the afternoon | Respiratory rate 24/min | Blood pressure 92/54 mmHg | Temperature 38.4 C | Urine output 15 mL in the last 4 hours | Walks to the bathroom unaided. Click to highlight the three findings that suggest she is deteriorating.",
    "options": [
     "New confusion since the afternoon",
-    "Blood pressure 92/54 mmHg",
-    "Urine output 15 mL in the last 4 hours",
-    "Respiratory rate 24/min",
+    "Walks to the bathroom unaided",
     "Temperature 38.4 C",
-    "Walks to the bathroom unaided"
+    "Respiratory rate 24/min",
+    "Urine output 15 mL in the last 4 hours",
+    "Blood pressure 92/54 mmHg"
    ],
    "explanation_correct": "New confusion, low blood pressure and falling urine output point to poor perfusion and possible sepsis in an older client with infection, and these need escalation now. A modestly raised respiratory rate and a fever are expected with infection, and walking unaided is reassuring.",
    "explanations_wrong": {
-    "3": "A respiratory rate of 24/min is raised but is an expected response to infection rather than the strongest warning sign here.",
-    "4": "A temperature of 38.4 C shows infection but is not by itself evidence of poor perfusion.",
-    "5": "Walking to the bathroom unaided suggests she is currently stable on her feet."
+    "1": "Walking to the bathroom unaided suggests she is currently stable on her feet.",
+    "2": "A temperature of 38.4 C shows infection but is not by itself evidence of poor perfusion.",
+    "3": "A respiratory rate of 24/min is raised but is an expected response to infection rather than the strongest warning sign here."
    },
    "key_point": "Older client with infection: confusion, hypotension, oliguria mean sepsis.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    4,
+    5
    ],
    "id": "gulf-1052"
   },
@@ -710,24 +710,24 @@
    "stem": "A woman is two hours after a vaginal birth. Findings: Pad soaked through in 30 minutes | Pulse 118/min | Blood pressure 98/60 mmHg | Fundus soft and above the umbilicus | Skin warm and dry | Passed urine 200 mL. Click to highlight the three findings that indicate postpartum haemorrhage.",
    "options": [
     "Pad soaked through in 30 minutes",
+    "Passed urine 200 mL",
     "Pulse 118/min",
-    "Fundus soft and above the umbilicus",
-    "Blood pressure 98/60 mmHg",
     "Skin warm and dry",
-    "Passed urine 200 mL"
+    "Fundus soft and above the umbilicus",
+    "Blood pressure 98/60 mmHg"
    ],
    "explanation_correct": "Rapid pad saturation, tachycardia and a soft fundus sitting high in the abdomen are the classic signs of a uterus that is not contracting, and the nurse must act at once. A pressure of 98/60 mmHg is low-normal and can be maintained early, and warm dry skin and normal urine output are not the haemorrhage findings here.",
    "explanations_wrong": {
-    "3": "A pressure of 98/60 mmHg can still be maintained early in haemorrhage, so it is not the most telling sign.",
-    "4": "Warm dry skin does not indicate active bleeding.",
-    "5": "Passing 200 mL of urine is a normal output after birth."
+    "1": "Passing 200 mL of urine is a normal output after birth.",
+    "3": "Warm dry skin does not indicate active bleeding.",
+    "5": "A pressure of 98/60 mmHg can still be maintained early in haemorrhage, so it is not the most telling sign."
    },
    "key_point": "Postpartum haemorrhage: heavy pad loss, tachycardia, soft high fundus.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1053"
   },

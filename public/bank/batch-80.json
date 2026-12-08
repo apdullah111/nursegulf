@@ -761,25 +761,25 @@
    "item_type": "highlight",
    "stem": "A woman at 36 weeks is admitted with a blood pressure of 158/104 mmHg. Findings: Severe headache that will not settle | Blurred vision | Pain under the right ribs | Blood pressure 158/104 mmHg | Ankle swelling | Fetal movements normal. Click to highlight the three findings that indicate severe pre-eclampsia.",
    "options": [
-    "Severe headache that will not settle",
-    "Blurred vision",
     "Pain under the right ribs",
-    "Blood pressure 158/104 mmHg",
     "Ankle swelling",
-    "Fetal movements normal"
+    "Severe headache that will not settle",
+    "Fetal movements normal",
+    "Blurred vision",
+    "Blood pressure 158/104 mmHg"
    ],
    "explanation_correct": "A persistent headache, visual disturbance and right upper quadrant pain are the features that mark pre-eclampsia as severe and needing urgent treatment. The blood pressure is raised but is one reading, ankle swelling is common in pregnancy, and normal fetal movements are reassuring.",
    "explanations_wrong": {
-    "3": "A single raised reading matters but does not by itself define severity.",
-    "4": "Ankle swelling alone is common in late pregnancy.",
-    "5": "Normal fetal movements are a reassuring finding."
+    "1": "Ankle swelling alone is common in late pregnancy.",
+    "3": "Normal fetal movements are a reassuring finding.",
+    "5": "A single raised reading matters but does not by itself define severity."
    },
    "key_point": "Severe pre-eclampsia: headache, visual change, right upper quadrant pain.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1200"
   },

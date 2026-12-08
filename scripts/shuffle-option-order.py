@@ -39,7 +39,7 @@ import json, glob, re, sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANK = os.path.join(ROOT, 'public/bank')
 
-ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study'}
+ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study', 'highlight'}
 
 POSITIONAL = [
  r'\ball of the above\b', r'\bnone of the above\b', r'\bboth of the above\b', r'\bneither of the above\b',
@@ -110,9 +110,9 @@ def correct_set(it):
     if isinstance(ci, int) and ci not in cis: cis.append(ci)
     return cis
 
-def shuffle_item(it):
+def shuffle_item(it, seed=None):
     opts = list(it.get('options') or [])
-    order = order_for(it['id'], len(opts))          # order[new_pos] = old_index
+    order = order_for(seed or it['id'], len(opts))          # order[new_pos] = old_index
     inv = {old: new for new, old in enumerate(order)}
     new = dict(it)
     new['options'] = [opts[old] for old in order]
@@ -153,14 +153,14 @@ def load():
             it['_file'] = os.path.basename(f); items.append(it)
     return items
 
-def plan(items):
+def plan(items, only=None):
     """Which items are shuffled, and which are excluded and why."""
     shuffled, excluded = [], collections.defaultdict(list)
     for it in items:
         t = it.get('item_type')
+        if only and t not in only: continue
         if t == 'matrix': excluded['matrix: the rows and columns are the table'].append(it); continue
         if t == 'bowtie': excluded['bowtie: nine options in three buckets the grid addresses by index'].append(it); continue
-        if t == 'highlight': excluded['highlight: the options are phrases in the order of the stem'].append(it); continue
         if t not in ELIGIBLE: excluded['unknown item type'].append(it); continue
         pos = positional_kind(it)
         if pos: excluded['names a position in the stem or options'].append(it); continue
@@ -168,6 +168,16 @@ def plan(items):
         if seq: excluded['options form a natural order: ' + seq].append(it); continue
         shuffled.append(it)
     return shuffled, excluded
+
+def first_k(items):
+    """How many items of each type answer with the first k options, in order.
+    The single-position counter above cannot see a multi-select item at all, which is how a
+    highlight key sat at 0,1,2 in 54 of 57 items without the report showing anything."""
+    out = collections.Counter(); tot = collections.Counter()
+    for it in items:
+        t = it.get('item_type'); cs = sorted(correct_set(it)); tot[t] += 1
+        if len(cs) > 1 and cs == list(range(len(cs))): out[t] += 1
+    return tot, out
 
 def position_counts(items):
     c = collections.Counter()
@@ -188,13 +198,20 @@ def per_type_table(items):
 def main(argv):
     apply_ = '--apply' in argv
     doc = argv[argv.index('--write-doc') + 1] if '--write-doc' in argv else None
+    only = argv[argv.index('--types') + 1].split(',') if '--types' in argv else None
     items = load()
-    shuffled, excluded = plan(items)
+    shuffled, excluded = plan(items, only)
 
     before_by_id = {it['id']: it for it in items}
     after_by_id = {}
     for it in shuffled:
-        new, _ = shuffle_item(it)
+        seed, tries = it['id'], 0
+        while True:
+            new, _ = shuffle_item(it, seed)
+            cs = sorted(correct_set(new))
+            if len(cs) < 2 or cs != list(range(len(cs))) or tries >= 24: break
+            tries += 1
+            seed = '%s#%d' % (it['id'], tries + 1)
         check(it, new)
         after_by_id[it['id']] = new
 
@@ -211,6 +228,9 @@ def main(argv):
                     data['items'][k] = new
             open(f, 'w', encoding='utf-8').write(json.dumps(data, indent=1, ensure_ascii=False))
 
+    tot, fk = first_k([after_by_id.get(it['id'], it) for it in items])
+    for t in sorted(tot):
+        if fk.get(t): print('first-k key: %-10s %d of %d' % (t, fk[t], tot[t]))
     before = position_counts(items)
     after = position_counts([after_by_id.get(it['id'], it) for it in items])
 

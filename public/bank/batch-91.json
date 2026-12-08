@@ -738,24 +738,24 @@
    "stem": "A client is being assessed for discharge. Findings: Can walk to the bathroom with a frame | Lives with a daughter who is willing to help | Wound needs a dressing change twice a week | Cannot remember his new medicine times | Has a follow-up appointment booked | Has no questions about his diet. Click to highlight the three findings that need action before discharge.",
    "options": [
     "Wound needs a dressing change twice a week",
-    "Cannot remember his new medicine times",
-    "Has no questions about his diet",
     "Can walk to the bathroom with a frame",
-    "Lives with a daughter who is willing to help",
-    "Has a follow-up appointment booked"
+    "Has no questions about his diet",
+    "Has a follow-up appointment booked",
+    "Cannot remember his new medicine times",
+    "Lives with a daughter who is willing to help"
    ],
    "explanation_correct": "A dressing that needs arranging, medicine times he cannot recall and no questions about a diet that may need explaining are the gaps to close before he goes home. Walking with a frame, help at home and a booked appointment are in place.",
    "explanations_wrong": {
-    "3": "Walking with a frame shows he can manage at home.",
-    "4": "A daughter willing to help is a support already in place.",
-    "5": "A booked follow-up appointment is one less gap."
+    "1": "Walking with a frame shows he can manage at home.",
+    "3": "A booked follow-up appointment is one less gap.",
+    "5": "A daughter willing to help is a support already in place."
    },
    "key_point": "Discharge gaps: dressing plan, medicine understanding, diet advice.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "id": "nclex-1475"
   },

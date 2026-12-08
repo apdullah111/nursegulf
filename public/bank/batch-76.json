@@ -803,25 +803,25 @@
    "item_type": "highlight",
    "stem": "A man is five days after a bowel operation. Findings: Wound edges red and warm | Small amount of thick yellow discharge | Temperature 38.3 C | Pain at the site that is worse than yesterday | Abdomen soft | Passing wind normally. Click to highlight the three findings that suggest a wound infection.",
    "options": [
-    "Wound edges red and warm",
-    "Small amount of thick yellow discharge",
-    "Pain at the site that is worse than yesterday",
-    "Temperature 38.3 C",
     "Abdomen soft",
-    "Passing wind normally"
+    "Wound edges red and warm",
+    "Pain at the site that is worse than yesterday",
+    "Passing wind normally",
+    "Temperature 38.3 C",
+    "Small amount of thick yellow discharge"
    ],
    "explanation_correct": "Spreading redness and warmth, purulent discharge and increasing pain at the wound are local signs of infection and need to be reported for a wound review and swab. A modest fever is a general response, and a soft abdomen with passing wind is reassuring.",
    "explanations_wrong": {
-    "3": "A temperature of 38.3 C is a general sign and less specific than the local wound changes.",
-    "4": "A soft abdomen is a reassuring finding after bowel surgery.",
-    "5": "Passing wind normally suggests the bowel is recovering well."
+    "0": "A soft abdomen is a reassuring finding after bowel surgery.",
+    "3": "Passing wind normally suggests the bowel is recovering well.",
+    "4": "A temperature of 38.3 C is a general sign and less specific than the local wound changes."
    },
    "key_point": "Wound infection: local redness, discharge and worsening pain.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    5
    ],
    "id": "gulf-1085"
   }

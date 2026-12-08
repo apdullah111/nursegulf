@@ -66,16 +66,16 @@
    "options": [
     "Crackles to mid-lung fields",
     "SpO2 88% on room air",
-    "Jugular venous distension",
-    "3+ pitting oedema to the knees",
     "Weight 86 kg",
-    "Respiratory rate 28/min"
+    "Respiratory rate 28/min",
+    "3+ pitting oedema to the knees",
+    "Jugular venous distension"
    ],
    "explanation_correct": "Crackles, hypoxia and raised jugular venous pressure are the findings that signal acute pulmonary congestion and need immediate action. Oedema, weight gain and tachypnoea are part of the same picture but are less acute than the three selected.",
    "explanations_wrong": {
-    "3": "Oedema to the knees reflects chronic fluid overload rather than the immediate threat to oxygenation.",
-    "4": "A weight 4 kg above usual shows fluid gain over days and supports the diagnosis but does not need the same immediate response.",
-    "5": "A respiratory rate of 28/min is abnormal and relevant, but it is a compensatory response rather than a finding that redirects care on its own."
+    "2": "A weight 4 kg above usual shows fluid gain over days and supports the diagnosis but does not need the same immediate response.",
+    "3": "A respiratory rate of 28/min is abnormal and relevant, but it is a compensatory response rather than a finding that redirects care on its own.",
+    "4": "Oedema to the knees reflects chronic fluid overload rather than the immediate threat to oxygenation."
    },
    "key_point": "In acute heart failure the urgent cues are hypoxia, crackles and raised JVP.",
    "case_id": "nclex-case-001",
@@ -84,7 +84,7 @@
    "correct_indices": [
     0,
     1,
-    2
+    5
    ],
    "id": "nclex-0001"
   },

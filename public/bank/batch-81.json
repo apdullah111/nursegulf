@@ -721,25 +721,25 @@
    "item_type": "highlight",
    "stem": "A client has been taking digoxin for two weeks. Findings: Pulse 46/min and irregular | Nausea with no appetite | Reports seeing yellow halos around lights | Potassium 3.1 mEq/L | Blood pressure 126/78 mmHg | Chest clear on auscultation. Click to highlight the three findings that suggest digoxin toxicity.",
    "options": [
+    "Potassium 3.1 mEq/L",
     "Pulse 46/min and irregular",
     "Nausea with no appetite",
     "Reports seeing yellow halos around lights",
-    "Potassium 3.1 mEq/L",
     "Blood pressure 126/78 mmHg",
     "Chest clear on auscultation"
    ],
    "explanation_correct": "A slow irregular pulse, nausea with anorexia and visual halos are the classic features of digoxin toxicity, and the dose is held and reported. A low potassium is a cause of toxicity rather than one of its features, and the pressure and chest findings are unremarkable.",
    "explanations_wrong": {
-    "3": "A potassium of 3.1 mEq/L increases the risk of toxicity but is a cause rather than a feature of it.",
+    "0": "A potassium of 3.1 mEq/L increases the risk of toxicity but is a cause rather than a feature of it.",
     "4": "A pressure of 126/78 mmHg is normal and unrelated to toxicity.",
     "5": "A clear chest does not indicate digoxin toxicity."
    },
    "key_point": "Digoxin toxicity: slow irregular pulse, nausea, visual halos.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    3
    ],
    "id": "gulf-1226"
   },
@@ -751,25 +751,25 @@
    "item_type": "highlight",
    "stem": "A mother is feeding her baby on day two. Findings: Baby's mouth wide with lips flanged out | Chin touching the breast with the nose clear | Audible swallowing during the feed | Mother reports nipple pain throughout the feed | Feed lasting 40 minutes with the baby still hungry | Nipple looks flattened after the feed. Click to highlight the three findings that show the feed is going well.",
    "options": [
-    "Baby's mouth wide with lips flanged out",
+    "Nipple looks flattened after the feed",
     "Chin touching the breast with the nose clear",
     "Audible swallowing during the feed",
-    "Mother reports nipple pain throughout the feed",
     "Feed lasting 40 minutes with the baby still hungry",
-    "Nipple looks flattened after the feed"
+    "Baby's mouth wide with lips flanged out",
+    "Mother reports nipple pain throughout the feed"
    ],
    "explanation_correct": "A wide mouth with flanged lips, the chin against the breast with a clear nose and audible swallowing are the signs of an effective feed. Pain throughout, a long feed with a hungry baby and a flattened nipple suggest the attachment needs help.",
    "explanations_wrong": {
-    "3": "Pain throughout the feed suggests the attachment needs adjusting.",
-    "4": "A long feed with a hungry baby suggests milk is not transferring well.",
-    "5": "A flattened nipple after the feed suggests the latch is too shallow."
+    "0": "A flattened nipple after the feed suggests the latch is too shallow.",
+    "3": "A long feed with a hungry baby suggests milk is not transferring well.",
+    "5": "Pain throughout the feed suggests the attachment needs adjusting."
    },
    "key_point": "Effective feed: wide mouth, chin in, nose clear, swallowing heard.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1227"
   },

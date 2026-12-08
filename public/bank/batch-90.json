@@ -724,25 +724,25 @@
    "item_type": "highlight",
    "stem": "A 55-year-old man is being advised about his heart risk. Findings: Smokes 20 cigarettes a day | Blood pressure 148/92 mmHg | Walks 30 minutes most days | Total cholesterol at the upper end of the range | Father had a heart attack at 62 | Drinks alcohol within recommended limits. Click to highlight the three findings that raise his risk most.",
    "options": [
-    "Smokes 20 cigarettes a day",
-    "Blood pressure 148/92 mmHg",
-    "Total cholesterol at the upper end of the range",
-    "Walks 30 minutes most days",
     "Father had a heart attack at 62",
-    "Drinks alcohol within recommended limits"
+    "Drinks alcohol within recommended limits",
+    "Blood pressure 148/92 mmHg",
+    "Walks 30 minutes most days",
+    "Total cholesterol at the upper end of the range",
+    "Smokes 20 cigarettes a day"
    ],
    "explanation_correct": "Smoking, a raised blood pressure and a high cholesterol are the modifiable risks to work on first. Regular walking and alcohol within limits are protective, and a family history matters but cannot be changed.",
    "explanations_wrong": {
-    "3": "Walking 30 minutes most days lowers his risk rather than raising it.",
-    "4": "A family history is a fixed risk factor, not one to act on first.",
-    "5": "Drinking within recommended limits is not the main risk here."
+    "0": "A family history is a fixed risk factor, not one to act on first.",
+    "1": "Drinking within recommended limits is not the main risk here.",
+    "3": "Walking 30 minutes most days lowers his risk rather than raising it."
    },
    "key_point": "Heart risk: smoking, blood pressure and cholesterol are the modifiable ones.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "id": "nclex-1448"
   }
