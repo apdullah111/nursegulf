@@ -1,9 +1,12 @@
-src/generated/
-node_modules/
-dist/
-dist-ssr/
-.cache/
-__pycache__/
-*.pyc
-__pycache__/
-*.pyc
+
+# One-off probe and driver scripts are written outside the repo. Root-level dotfiles are
+# never part of the site, and a stray commit once published 290 of them.
+/.[!.]*.mjs
+/.[!.]*.js
+/.[!.]*.cjs
+/.[!.]*.ts
+/.[!.]*.py
+/.[!.]*.sh
+/.[!.]*.json
+/.[!.]*.txt
+/.[!.]*.html
