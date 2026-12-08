@@ -2398,7 +2398,8 @@
   "totals": {
     "gulf": 1300,
     "nclex": 1754,
-    "nclex_cases": 43
+    "nclex_cases": 35,
+    "gulf_cases": 8
   },
   "summary": {
     "items": 3054,
@@ -2411,10 +2412,17 @@
   },
   "casesByTrack": {
     "nclex": {
-      "count": 43,
+      "count": 35,
       "first": {
         "id": "nclex-case-001",
         "screens": 6
+      }
+    },
+    "gulf": {
+      "count": 8,
+      "first": {
+        "id": "gulf-case-001",
+        "screens": 4
       }
     }
   }
