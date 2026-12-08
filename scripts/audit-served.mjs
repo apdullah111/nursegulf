@@ -133,10 +133,15 @@ if (orphans.length) {
 /* ------------------------------------------------------------------- canonicals */
 
 const titles = new Map();
+/* Google Search Console verification files are served byte for byte because Google requires that
+   exact file; they can never carry a title. Exempt that one path from the title check and from
+   nothing else. A general "skip titleless pages" would switch the check off for the pages it most
+   needs to catch. */
+const VERIFICATION_FILE = /^google[0-9a-f]{16}\.html$/;
 for (const p of pages) {
   const html = read(p);
   const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1].trim();
-  if (!title) hardFail('page has no title', p);
+  if (!title && !VERIFICATION_FILE.test(p.split('/').pop())) hardFail('page has no title', p);
   if (titles.has(title)) {
     const other = titles.get(title);
     /* Two pages sharing a title is only a defect if neither says which is canonical. */
