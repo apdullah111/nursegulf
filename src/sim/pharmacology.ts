@@ -83,14 +83,64 @@ export type PD = {
   preload?: number;
 };
 
+/** Every unit a pump can run, as the label writes it. Bolus doses stay mg-only: a push in
+    units would need its own conversion and nothing has asked for one yet. */
+export type DoseUnit = 'mcg/min' | 'mcg/kg/min' | 'mg' | 'units/min' | 'units/hour' | 'units/kg/hour' | 'ng/kg/min';
+
+export const UNIT_LABEL: Record<DoseUnit, string> = {
+  'mcg/min': 'mcg/min',
+  'mcg/kg/min': 'mcg/kg/min',
+  mg: 'mg',
+  'units/min': 'units/min',
+  'units/hour': 'units/hour',
+  'units/kg/hour': 'units/kg/hour',
+  'ng/kg/min': 'ng/kg/min',
+};
+
+/** how many decimals a rate is shown with, so a 0.01 units/min vasopressin rate is not
+    rounded to 0.0 on the pump */
+export const UNIT_DECIMALS: Record<DoseUnit, number> = {
+  'mcg/min': 1,
+  'mcg/kg/min': 2,
+  mg: 1,
+  'units/min': 2,
+  'units/hour': 1,
+  'units/kg/hour': 2,
+  'ng/kg/min': 0,
+};
+
+/** The dose per minute in the label's own unit. This is what the effect model reads, so a
+    unit that needs the weight or an hour in it is converted here and nowhere else. */
+export function perMinute(unit: DoseUnit, rate: number, weightKg: number): number {
+  switch (unit) {
+    case 'mcg/min':
+    case 'units/min':
+      return rate;
+    case 'mcg/kg/min':
+    case 'ng/kg/min':
+      return rate * weightKg;
+    case 'units/hour':
+      return rate / 60;
+    case 'units/kg/hour':
+      return (rate * weightKg) / 60;
+    case 'mg':
+      return rate;
+  }
+}
+
+export function fmtRate(unit: DoseUnit, rate: number): string {
+  return rate.toFixed(UNIT_DECIMALS[unit]) + ' ' + UNIT_LABEL[unit];
+}
+
 export type Drug = {
   id: 'noradrenaline' | 'adrenaline' | 'propofol' | 'atropine';
   name: string;
   inn: string;
   klass: string;
   route: string;
-  /** the unit the label doses in */
-  unit: 'mcg/min' | 'mcg/kg/min' | 'mg';
+  /** the unit the label doses in. Closed on purpose: one record typed 'mcg/kg/hr' must fail
+      to parse rather than run at the wrong rate, which is the whole reason this is a union. */
+  unit: DoseUnit;
   strength: string;
   start: { lo: number; hi: number; cite: Cite };
   maintenance?: { lo: number; hi: number; cite: Cite };

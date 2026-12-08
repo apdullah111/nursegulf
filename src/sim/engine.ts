@@ -22,7 +22,7 @@
    its citation. The rest are physiology, and they are named.
    ========================================================================== */
 
-import { Drug, DRUGS } from './pharmacology';
+import { Drug, DRUGS, fmtRate, perMinute } from './pharmacology';
 import { Scenario } from './scenario';
 
 export type Vitals = {
@@ -213,7 +213,7 @@ export class Sim {
   /** Weight-adjusted rate in mcg/min, because adrenaline is dosed per kg. */
   private mcgMin(drug: Drug): number {
     const p = this.pumps[drug.id];
-    return drug.unit === 'mcg/kg/min' ? p.rate * this.scenario.weightKg : p.rate;
+    return perMinute(drug.unit, p.rate, this.scenario.weightKg);
   }
 
   private compute(): Vitals {
@@ -776,7 +776,7 @@ export class Sim {
   }
 
   rateLabel(d: Drug, r: number) {
-    return d.unit === 'mcg/kg/min' ? r.toFixed(2) + ' mcg/kg/min' : r.toFixed(1) + ' mcg/min';
+    return fmtRate(d.unit, r);
   }
 
   private lactateTrace: { t: number; v: number }[] = [];
@@ -799,7 +799,9 @@ export class Sim {
     if (mapOk && oxOk && lactateRising) return { key: 'cosmetic', text: 'Numbers look better, lactate still climbing — the fix is not reaching the tissue', tone: 'danger' as const };
     if (mapOk && oxOk) return { key: 'improving', text: 'Pressure and oxygen up, lactate still clearing', tone: 'warn' as const };
     if (!mapOk && !oxOk) return { key: 'critical', text: 'Not perfusing', tone: 'danger' as const };
-    return { key: 'partial', text: mapOk ? 'Pressure up, oxygen still low' : 'Oxygen up, pressure still low', tone: 'warn' as const };
+    /* Describe the state, not the learner: the old line asserted 'Oxygen up' in a case where
+       nobody had touched the oxygen, which read as a lie on a heart-block patient. */
+    return { key: 'partial', text: mapOk ? 'Pressure holding, oxygen low' : 'Pressure low, oxygen holding', tone: 'warn' as const };
   }
 }
 

@@ -9,7 +9,7 @@ import { gaugeOf, setCannulaGauge } from './gauges';
 import { byId } from './pharmacology';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
-import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
+import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE, UNIT_DECIMALS, UNIT_LABEL } from './pharmacology';
 import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
@@ -134,6 +134,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [gcSheet, setGcSheet] = useState(false);
   const [gauge, setGauge] = useState(20);
   const [prebrief, setPrebrief] = useState(true);
+  /* every atropine push, so the debrief can name what the learner did with it */
+  const atropineRef = useRef<{ t: number; dose: number; hr: number; map: number }[]>([]);
   const [debrief, setDebrief] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
@@ -385,7 +387,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     if (!s) return;
     if (item.drugId && byId(item.drugId)?.bolus) {
       if (!cannulaOn) { say('No access. Site a cannula before a push.'); return; }
-      if (s.pushBolus(item.drugId, 0.5)) say(item.name + ' 0.5 mg IV. Watch the rate, and watch the pressure behind it.');
+      if (s.pushBolus(item.drugId, 0.5)) {
+        say(item.name + ' 0.5 mg IV. Watch the rate, and watch the pressure behind it.');
+        if (item.drugId === 'atropine') atropineRef.current.push({ t: s.t, dose: 0.5, hr: s.v?.hr ?? 0, map: s.v?.map ?? 0 });
+      }
       return;
     }
     if (item.id === 'cannula') {
@@ -662,7 +667,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   <>
                     <div className="sim-pump-rate">
                       <button onClick={() => nudge(ch, -d.pumpStep)} aria-label={'Decrease rate, channel ' + ch}>−</button>
-                      <span>{d.unit === 'mcg/kg/min' ? ui.rate.toFixed(2) : ui.rate.toFixed(1)}<i>{d.unit}</i></span>
+                      <span>{ui.rate.toFixed(UNIT_DECIMALS[d.unit])}<i>{UNIT_LABEL[d.unit]}</i></span>
                       <button onClick={() => nudge(ch, d.pumpStep)} aria-label={'Increase rate, channel ' + ch}>+</button>
                     </div>
                     <button className={'sim-pump-go' + (ui.running ? ' stop' : '')} onClick={() => toggleRun(ch)}>{ui.running ? 'Stop' : 'Start'}</button>
@@ -1185,6 +1190,32 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   seconds and not survival.</p>
               </div>
             )}
+            {scenario.id === 'brady' && (() => {
+              const p = atropineRef.current;
+              const total = p.reduce((n, x) => n + x.dose, 0);
+              const first = p[0];
+              const lastHr = Math.round(snap.v?.hr || 0);
+              const dead = arrestedAtRef.current;
+              const late = !!first && (first.hr < 30 || (dead !== null && first.t >= dead));
+              const title = !first ? 'You never gave atropine'
+                : late ? 'You gave atropine after the rate had already gone'
+                : 'You gave atropine at ' + fmtDuration(first.t);
+              return (
+                <div className="sim-contract">
+                  <b>{title}</b>
+                  {!first ? (
+                    <p>Atropine is the first drug for a slow rhythm that is still perfusing, and it never went in. Nothing in this run tested whether the block would answer it, so the rate was left to fall on its own. The rate finished at {lastHr}.</p>
+                  ) : late ? (
+                    <p>The first 0.5 mg went in when the rate was already {Math.round(first.hr)}. Atropine takes the vagal brake off a heart that can still beat faster; at that rate there was little left to titrate, and the pressure had gone down with the rate.</p>
+                  ) : (
+                    <p>{total > 0.5 ? 'Two pushes, ' + total.toFixed(1) + ' mg in total, the first when the rate was ' + Math.round(first.hr) + '. ' : 'The rate was ' + Math.round(first.hr) + ' at the push. '}
+                      {lastHr - first.hr >= 5
+                        ? 'The rate answered the drug, which is the whole reason to give it before anything else. The pressure is the number to look at next: a rate that comes up without a pressure is a number, not a resuscitation.'
+                        : 'The rate barely moved. That is what a block with no escape rhythm does, and past 3 mg the answer is pacing rather than another milligram.'}</p>
+                  )}
+                </div>
+              );
+            })()}
             <div className="sim-contract">
               <b>{SUPERVISOR.name}, {SUPERVISOR.role.toLowerCase()}</b>
               <p>{call.done
