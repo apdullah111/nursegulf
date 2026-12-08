@@ -171,6 +171,11 @@ export class SimAudio {
       const b = breathIntervalMs(this.state.rr);
       if (nowMs - this.lastBreath >= b) { this.lastBreath = nowMs; this.breath(); }
     }
+    /* the interval is 60000/HR in real milliseconds and it is deliberately NOT scaled by the
+       speed control: at 4x the number on the monitor moves four times faster but still beats at
+       its own rate, because a beep at four times the displayed rate is a buzz, not a faster
+       patient. The clock stretch is a viewing convenience; the sound stays the patient's
+       real-time voice, and the beep sounds like the number beside it at any speed. */
     const beatMs = 60000 / Math.max(30, Math.min(200, this.state.hr));
     if (nowMs - this.lastBeat >= beatMs) {
       this.lastBeat = nowMs;
