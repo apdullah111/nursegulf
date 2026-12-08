@@ -628,3 +628,19 @@ Territory. The country note says which services are covered and which are not.
 
 Alfred Health's board puts its work type into the location field ("Alfred Hospital Work Type Full time
 Positions"); the work-type text is stripped so the city filter reads as the site name.
+
+## The Queensland count, corrected 8 December 2026
+The first Australian pull reported 320 Queensland postings. They were 108 adverts. The SmartJobs board
+appends the search term to the link it returns (`in_skills=clinical+nurse`, `enrolled+nurse`, and so on),
+so asking the same search five ways produced five rows for one requisition, each with a distinct URL.
+Fourteen rows for "Registered Nurse - Surgical Day Care Unit and 23-Hour Ward" were one advert,
+`in_jnCounter=223222135`, captured once per keyword.
+
+A row's identity is now the advert's own id: the requisition counter where the board has one, and the
+URL with its query string stripped where it does not. The search term that found the row is kept on it
+as `search_term`, provenance rather than a second row. 212 rows across 44 requisitions were the same
+advert asked for more than once; they are gone from the feed.
+
+Australia 1,328 -> 1,116, feed 7,420 -> 7,208, and the closing-date count 1,231 -> 1,019. The country
+note and the source note carry the corrected numbers. The page shows one card per advert, so a reader
+sees each job once and the count above the list is the number of postings the boards actually hold.
