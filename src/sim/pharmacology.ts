@@ -143,7 +143,7 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mcg/min': 1,
   'mcg/kg/min': 2,
   mg: 1,
-  
+
   'units/min': 2,
   'units/hour': 1,
   'units/kg/hour': 2,

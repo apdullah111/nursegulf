@@ -1014,7 +1014,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             Limits
           </button>
 
-      
+
           {limOpen && (
             <div className="sim-limits" id="sim-limits">
               <div className="sim-lim-row">
