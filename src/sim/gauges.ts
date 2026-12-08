@@ -76,4 +76,13 @@ export const setCannulaGauge = (g: number) => { gaugeOf(g); chosenGauge = g; };
    line, so the rest of the set can be treated as wide). The standard's table gives OUTSIDE
    diameter, not bore, so this uses OD as the proxy: the ratio between two gauges of the same
    make is close to the ratio of their bores, but it is a proxy and is stated as one. */
+
+/* What the choice is worth, measured on the septic case at handover MAP 54 HR 138 lactate 3.8,
+   a nurse hanging 500 mL bags and stopping at 30 mL/kg:
+     20 G: MAP reaches 65 at 5.9 min. At 5 min, MAP 61, HR 130, lactate 3.7, 1,250 mL in.
+     22 G: MAP reaches 65 at 14.4 min. At 5 min, MAP 48, HR 146, lactate 3.8, 537 mL in.
+   The 22 G patient is hypotensive for longer than the 20 G patient takes to be resuscitated.
+   Two limits on that table, both making the 22 G column OPTIMISTIC rather than pessimistic:
+   the harness hangs the next bag with a 15 s gap and no walk to the shelf, and it stops giving
+   at 30 mL/kg, so the narrow-gauge arm is still catching up when the wide one has finished. */
 export const flowFactor = (gauge: number, ref = 20) => Math.pow(odMm(gauge) / odMm(ref), 4);
