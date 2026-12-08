@@ -555,7 +555,11 @@
     2
    ],
    "explanation_correct": "A sample comes from the sampling port with a sterile syringe after cleaning, which keeps the system closed.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Urine in the bag has sat there and is not a reliable sample.",
+    "1": "Disconnecting the system lets organisms in.",
+    "3": "The bag outlet is not a sterile sampling point."
+   },
    "key_point": "Catheter sample: sterile syringe from the cleaned sampling port.",
    "id": "nclex-1704"
   },

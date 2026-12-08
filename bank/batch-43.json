@@ -515,7 +515,11 @@
     2
    ],
    "explanation_correct": "Physiological jaundice appears after the first 24 hours, peaks around days three to five and settles, with monitoring of feeding and bilirubin.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Most newborn jaundice is physiological and resolves.",
+    "0": "Feeding helps bilirubin excretion and should continue.",
+    "3": "Jaundice in the first 24 hours is the pathological pattern, not day three."
+   },
    "key_point": "Jaundice after day one with good feeding: physiological, monitor it.",
    "id": "gulf-0729"
   },

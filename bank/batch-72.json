@@ -545,7 +545,11 @@
     0
    ],
    "explanation_correct": "Specific praise that names the achievement is what builds genuine confidence.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "General praise does not connect to anything real.",
+    "1": "Listing what is left undoes the achievement.",
+    "3": "Silence loses a moment that could build him up."
+   },
    "key_point": "Confidence: specific praise for what he actually did.",
    "id": "nclex-1236"
   },
@@ -567,7 +571,11 @@
     2
    ],
    "explanation_correct": "Naming the specific worry lets the nurse correct misunderstandings and give him something to do with the anxiety.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Saying it is routine dismisses his fear.",
+    "3": "A sedative alone does not answer his worry.",
+    "0": "Avoidance leaves him alone with it."
+   },
    "key_point": "Pre-operative anxiety: ask, correct, teach relaxation.",
    "id": "nclex-1237"
   },

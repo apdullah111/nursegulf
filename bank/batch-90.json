@@ -183,7 +183,11 @@
    ],
    "correct_index": 3,
    "explanation_correct": "Keeping him still protects the fracture, help is needed to move him safely and the prescribed analgesia relieves the pain.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Moving him without support can displace the fracture.",
+    "1": "He is nil by mouth for a possible operation.",
+    "2": "Testing whether he can walk risks further injury."
+   },
    "key_point": "Suspected fracture: keep still, call for help, give analgesia.",
    "case_id": "nclex-case-061",
    "cj_step": "take action",
@@ -698,7 +702,11 @@
     "At 15:00 the dressing was changed and the wound edges were red and warm"
    ],
    "explanation_correct": "Times with what was seen, said and done are the entries that make a usable record. Labels, speculation and opinions about colleagues do not belong.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "4": "Calling a client difficult is a judgement, not an observation.",
+    "0": "Speculation about a diagnosis is not a record of fact.",
+    "3": "An opinion about a colleague does not belong in the record."
+   },
    "key_point": "Records: times, observations, actions. No labels or speculation.",
    "correct_index": 1,
    "correct_indices": [

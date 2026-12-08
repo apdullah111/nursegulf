@@ -72,7 +72,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A cough for weeks with blood streaked sputum, night sweats and weight loss is the classic presentation, and the history adds to the risk.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "A low grade temperature and a modest pulse support the picture but are not specific.",
+    "2": "These observations are close to normal and do not point to the diagnosis.",
+    "1": "The social history raises risk but is not a clinical finding of the disease."
+   },
    "key_point": "Tuberculosis: weeks of cough, blood streaked sputum, night sweats, weight loss.",
    "case_id": "nclex-case-065",
    "cj_step": "recognize cues",
@@ -124,7 +128,11 @@
    ],
    "correct_index": 1,
    "explanation_correct": "He has been in a shared bay, so stopping airborne spread is the immediate action that protects everyone on the ward.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "Nutrition matters but does not come before containing the spread.",
+    "0": "Anxiety is real but is not the immediate risk.",
+    "3": "Follow up is arranged once the acute issues are managed."
+   },
    "key_point": "Suspected tuberculosis: contain the spread first.",
    "case_id": "nclex-case-065",
    "cj_step": "prioritize hypotheses",
@@ -807,7 +815,11 @@
     "B12"
    ],
    "explanation_correct": "Vitamin K is the one that affects clotting and interacts with warfarin, so intake is kept steady rather than stopped.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Vitamin C does not affect warfarin clotting.",
+    "3": "Vitamin B12 is not the interacting vitamin.",
+    "0": "Vitamin D is not the interacting vitamin."
+   },
    "key_point": "Warfarin interacts with vitamin K, so keep greens steady.",
    "correct_index": 2,
    "correct_indices": [

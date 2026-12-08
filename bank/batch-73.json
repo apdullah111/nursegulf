@@ -129,7 +129,11 @@
     0
    ],
    "explanation_correct": "Seeking a second opinion is the client's right, and the nurse supports him in raising it openly.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "Delay is not a reason to discourage him.",
+    "1": "Protecting reputation is not a reason to limit his choice.",
+    "2": "Arranging it secretly undermines the team."
+   },
    "key_point": "Second opinion: support the request through the provider.",
    "id": "nclex-1244"
   },
@@ -151,7 +155,11 @@
     1
    ],
    "explanation_correct": "A fresh needle keeps the dose accurate and the injection sterile, and leaving it on allows air in.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Reusing a needle blunts it and risks infection.",
+    "3": "A needle left on lets air into the cartridge.",
+    "2": "Rinsing does not make a needle reusable."
+   },
    "key_point": "Insulin pen: new needle each time, remove after use.",
    "id": "nclex-1245"
   },

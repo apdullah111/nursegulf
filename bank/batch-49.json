@@ -255,7 +255,11 @@
     3
    ],
    "explanation_correct": "Abdominal subcutaneous tissue gives reliable absorption, and avoiding massage and bruising reduces haematoma formation.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Intramuscular injection increases bleeding risk with heparin.",
+    "2": "Repeated use of one site causes bruising and poor absorption.",
+    "0": "Injecting into bruised skin increases injury."
+   },
    "key_point": "Subcutaneous heparin: abdomen, no massage, rotate sites.",
    "id": "gulf-0897"
   },
@@ -563,7 +567,11 @@
     0
    ],
    "explanation_correct": "Newborn hearing screening is offered to all babies, and a repeat is sometimes needed because of fluid or movement during the first test.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "It is universal, not only for those with a family history.",
+    "2": "Early detection depends on testing in the newborn period.",
+    "3": "Hearing can change later, so monitoring continues."
+   },
    "key_point": "Hearing screening: offered to all newborns.",
    "id": "gulf-0909"
   },

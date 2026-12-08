@@ -129,7 +129,11 @@
     3
    ],
    "explanation_correct": "A competent client may refuse treatment, and the nurse confirms the decision is informed, documents it and continues to provide care.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "Proceeding without consent is unlawful.",
+    "0": "The family cannot override a competent adult's decision.",
+    "1": "Giving treatment covertly is a serious breach of consent."
+   },
    "key_point": "Competent refusal: explore, confirm understanding, document.",
    "id": "nclex-0754"
   },
@@ -203,7 +207,11 @@
     2
    ],
    "explanation_correct": "The prescription sets a hold parameter, and a pulse of 54/min meets it, so the dose is withheld and the prescriber informed.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Giving the dose against the parameter is unsafe.",
+    "1": "Halving the dose is not what the prescription directs.",
+    "3": "Food does not change the effect on the pulse."
+   },
    "key_point": "Hold parameter met: withhold and notify.",
    "id": "nclex-0757"
   },

@@ -489,7 +489,11 @@
     3
    ],
    "explanation_correct": "Measuring in a jug gives the accurate volume needed for fluid balance and assessment.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Estimation is inaccurate and hides changes.",
+    "1": "A standard volume is not a measurement.",
+    "2": "The patient cannot measure the volume reliably."
+   },
    "key_point": "Bedpan output: measure it in a jug.",
    "id": "gulf-0991"
   },
@@ -511,7 +515,11 @@
     2
    ],
    "explanation_correct": "Consistent use of a hoist or bed scale gives comparable readings, which matter for detecting fluid changes and dosing.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Estimation is not a measurement.",
+    "1": "An old weight does not show current change.",
+    "3": "A patient who cannot stand cannot use a standing scale safely."
+   },
    "key_point": "Non-weight-bearing patient: hoist or bed scale, same method each time.",
    "id": "gulf-0992"
   },

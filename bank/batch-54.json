@@ -129,7 +129,11 @@
     2
    ],
    "explanation_correct": "An independent second check catches errors in dose, drug and rate that a single nurse might miss.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "The purpose is prevention, not shared blame.",
+    "1": "A double check takes longer, not less.",
+    "0": "The safety benefit is the reason, not the paperwork."
+   },
    "key_point": "High-alert drugs: independent double check.",
    "id": "nclex-0930"
   },
@@ -359,7 +363,11 @@
     0
    ],
    "explanation_correct": "Assessment before movement prevents worsening a possible fracture or head injury.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Moving a client before assessment can cause further injury.",
+    "2": "Blaming the client does not address his condition.",
+    "3": "Documentation comes after assessment and care."
+   },
    "key_point": "Post-fall: assess before moving.",
    "id": "nclex-0939"
   },

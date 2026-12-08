@@ -103,7 +103,11 @@
     1
    ],
    "explanation_correct": "Policy decides, and where it allows a witness, a staff member supports the relative and keeps the area safe.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Some units support witnessed resuscitation rather than refusing it.",
+    "2": "An unsupported relative may faint or interfere.",
+    "3": "Waiting without support leaves the family alone at the worst moment."
+   },
    "key_point": "Witnessed resuscitation: policy first, then a staff escort.",
    "id": "nclex-1147"
   },
@@ -255,7 +259,11 @@
     1
    ],
    "explanation_correct": "A mask works only while it covers the nose and mouth and stays dry, because moisture lets organisms through.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "A mask round the neck protects nothing.",
+    "0": "Standard precautions apply whatever the client's status.",
+    "2": "A damp mask loses its barrier function."
+   },
    "key_point": "Masks: cover nose and mouth, change when damp.",
    "id": "nclex-1153"
   },
@@ -589,7 +597,11 @@
     3
    ],
    "explanation_correct": "A correctly taped pad keeps the eye closed and protected, with the skin and vision checked as directed.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "A loose pad does not keep the eye closed.",
+    "2": "Frequent removal defeats the purpose of the pad.",
+    "1": "Opening the eye under a pad rubs the lashes and the dressing."
+   },
    "key_point": "Eye pad: taped closed, skin and vision checked.",
    "id": "nclex-1166"
   },

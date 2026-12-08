@@ -125,7 +125,11 @@
     2
    ],
    "explanation_correct": "A client who cannot report pain still feels it, and a behavioural tool with a search for the cause is how that pain is recognised and treated.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Waiting for a verbal score means the pain is never treated.",
+    "0": "Grimacing and guarding are signs of pain.",
+    "3": "Sedation does not treat the pain and hides the signs."
+   },
    "key_point": "Dementia: use a behavioural pain tool and treat the cause.",
    "id": "gulf-1233"
   },
@@ -303,7 +307,11 @@
     1
    ],
    "explanation_correct": "Frequent milk intake increases stooling, which carries bilirubin out of the body, and it maintains hydration in a baby who is sleepy.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "3": "Sleepiness is a sign of jaundice, not the aim of feeding.",
+    "0": "Feeds do not affect the measurement.",
+    "2": "Some babies still need treatment for jaundice."
+   },
    "key_point": "Jaundice: frequent feeds help clear bilirubin.",
    "id": "gulf-1240"
   },

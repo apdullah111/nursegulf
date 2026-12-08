@@ -36,32 +36,6 @@
   {
    "track": "nclex",
    "section": "management_of_care",
-   "topic": "priority_airway",
-   "difficulty": "medium",
-   "item_type": "mcq",
-   "stem": "A nurse has four clients. Which should be seen first?",
-   "options": [
-    "A client requesting pain medication",
-    "A client who needs a dressing changed",
-    "A client asking about discharge papers",
-    "A client with noisy breathing and a swollen tongue"
-   ],
-   "correct_index": 3,
-   "correct_indices": [
-    3
-   ],
-   "explanation_correct": "Noisy breathing with tongue swelling suggests airway obstruction, which is the highest priority.",
-   "explanations_wrong": {
-    "0": "Pain relief is important but not immediately life threatening.",
-    "1": "A routine dressing change is not urgent.",
-    "2": "Discharge paperwork can wait until the urgent assessments are done."
-   },
-   "key_point": "Airway problem: assess first.",
-   "id": "nclex-0956"
-  },
-  {
-   "track": "nclex",
-   "section": "management_of_care",
    "topic": "lpn_scope",
    "difficulty": "medium",
    "item_type": "mcq",
@@ -155,7 +129,11 @@
     0
    ],
    "explanation_correct": "Client safety requires the concern to be raised directly and then formally if the practice continues.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "2": "Silence leaves clients exposed to infection.",
+    "3": "Discussing it with others does not correct the practice.",
+    "1": "Taking over the task hides the problem."
+   },
    "key_point": "Unsafe practice: raise it, then report it.",
    "id": "nclex-0784"
   },
@@ -177,7 +155,11 @@
     3
    ],
    "explanation_correct": "The hold parameter is met, so the dose is withheld and the prescriber informed.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Giving the drug against the parameter risks symptomatic bradycardia.",
+    "0": "Halving the dose is not what the prescription says.",
+    "2": "Food does not change the effect on the heart rate."
+   },
    "key_point": "Hold parameter met: withhold and notify.",
    "id": "nclex-0785"
   },
@@ -615,7 +597,11 @@
     3
    ],
    "explanation_correct": "Presence and acknowledgement allow the client to express feelings without being shut down.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "False reassurance closes the conversation.",
+    "2": "Redirecting avoids the client's feelings.",
+    "0": "Telling him to be grateful dismisses his grief."
+   },
    "key_point": "Grief: sit, listen, do not offer false reassurance.",
    "id": "nclex-0802"
   },
@@ -644,6 +630,32 @@
    },
    "key_point": "Anxiety: slow breathing and a simple focus.",
    "id": "nclex-0803"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "priority_airway",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse has four clients. Which should be seen first?",
+   "options": [
+    "A client requesting pain medication",
+    "A client who needs a dressing changed",
+    "A client asking about discharge papers",
+    "A client with noisy breathing and a swollen tongue"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Noisy breathing with tongue swelling suggests airway obstruction, which is the highest priority.",
+   "explanations_wrong": {
+    "0": "Pain relief is important but not immediately life threatening.",
+    "1": "A routine dressing change is not urgent.",
+    "2": "Discharge paperwork can wait until the urgent assessments are done."
+   },
+   "key_point": "Airway problem: assess first.",
+   "id": "nclex-0956"
   }
  ]
 }

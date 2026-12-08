@@ -281,7 +281,11 @@
     3
    ],
    "explanation_correct": "An unclear prescription is clarified with the prescriber and corrected, because a guess is how a serious error happens.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Guessing a dose from the usual range is unsafe.",
+    "2": "A second opinion on handwriting does not make the prescription clear.",
+    "0": "Giving first and documenting later leaves the client exposed."
+   },
    "key_point": "Unclear prescription: clarify with the prescriber and get it corrected.",
    "id": "gulf-1290"
   },
@@ -303,7 +307,11 @@
     2
    ],
    "explanation_correct": "Listening and acknowledging the concern, sharing what is appropriate and reporting it through the process is what resolves a complaint and improves care.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Explaining the workload dismisses a real concern.",
+    "1": "A promise about the future cannot be kept.",
+    "3": "Redirecting them avoids the ward's responsibility to respond."
+   },
    "key_point": "Complaint: listen, acknowledge, explain, report it.",
    "id": "gulf-1291"
   },

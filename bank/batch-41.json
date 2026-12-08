@@ -723,7 +723,11 @@
     3
    ],
    "explanation_correct": "Restraints restrict movement, so circulation, hydration and toileting are checked at regular intervals and the restraint is released as often as possible for the shortest time needed.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "0": "Tightening increases the risk of injury and nerve damage.",
+    "1": "Leaving the patient alone removes the monitoring the restraint requires.",
+    "2": "Waiting until the end of the shift ignores the need for regular release."
+   },
    "key_point": "Restraints: check circulation, meet needs, release regularly.",
    "id": "gulf-0678"
   },
@@ -797,7 +801,11 @@
     3
    ],
    "explanation_correct": "Critical care beds go to patients who need the monitoring and treatment and can benefit from it, judged on clinical need rather than time or family pressure.",
-   "explanations_wrong": {},
+   "explanations_wrong": {
+    "1": "Length of stay is not a clinical criterion.",
+    "2": "Family requests do not determine clinical priority.",
+    "0": "Futility means critical care would not benefit that patient."
+   },
    "key_point": "Critical care priority: clinical need and likely benefit.",
    "id": "gulf-0681"
   }
