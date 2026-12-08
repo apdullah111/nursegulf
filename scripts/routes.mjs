@@ -49,7 +49,6 @@ export const APP_ROUTES_WITH_BLOCKS = [
  *   - it must not be indexed at all (the state pages) or is not a page (static files)
  */
 export const EXCLUDED_FROM_SITEMAP = {
-  books: 'Renders from the book list bundled into the app, so its HTML carries no fact of its own yet; it gets a sitemap entry when it gets a build-time block.',
   'practice/all': 'Alias of /practice/: all is the default section id, so it is the same screen and canonicalises to /practice/. Served so a direct GET answers with the app instead of the host 404.',
   study: 'Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry.',
   diplomas: 'The diplomas feed has never been published, so the page has no fact to state beyond "there are none yet".',
@@ -108,6 +107,7 @@ export const APP_ROUTES_WITH_CONTENT = [
      so the page has no fact to state beyond "there are none yet". */
   { id: 'cv', path: 'cv', priority: '0.7', changefreq: 'monthly' },
   { id: 'sim', path: 'sim', priority: '0.6', changefreq: 'monthly' },
+  { id: 'books', path: 'books', priority: '0.6', changefreq: 'monthly' },
   { id: 'credits', path: 'credits', priority: '0.3', changefreq: 'yearly' },
 ];
 

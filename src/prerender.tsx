@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
 import { SiteFooter } from './SiteFooter';
+import { Books } from './Books';
 import { sectionCounts } from './bank';
 import { SECTIONS } from './taxonomy';
 
@@ -79,6 +80,17 @@ const FEED_PAGES: Record<string, string> = {
 /* The footer every page carries, rendered once at build time: a page served with scripts off still
    reaches the privacy note and the credits page. The app renders the same component on load. */
 const FOOT = renderToStaticMarkup(<SiteFooter />);
+
+/**
+ * A build-time block for an app route whose content comes from a list bundled into the app rather
+ * than from a feed. /books/ is the first: rendering the component here puts the heading and every
+ * title in the served HTML, so a crawler reads the library instead of an empty #root, and the smoke
+ * check has an h1 to find. React replaces the block on mount, so nobody reads it twice.
+ */
+export function appRouteBlock(id: string): string | null {
+  if (id === 'books') return renderToStaticMarkup(<Books />);
+  return null;
+}
 
 /** Route id (the last path segment) to rendered markup, with the footer every page carries. */
 export function renderRoute(id: string, summary?: any): string | null {

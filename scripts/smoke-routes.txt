@@ -1,49 +1,23 @@
-/
-js /cases/
-/courses/
-/books/
-js /credits/
-js /cv/
-js /diplomas/
-/events/
-/forms/
-js /exam/
-/jobs/
-js /learn/
-js /learn/adult/
-js /learn/basic_care/
-js /learn/fundamentals/
-js /learn/health_promotion/
-js /learn/management/
-js /learn/management_of_care/
-js /learn/maternal_child/
-js /learn/pharmacology/
-js /learn/physiological_adaptation/
-js /learn/psychosocial/
-js /learn/reduction_risk/
-js /learn/safety_infection/
-js /mistakes/
-js /mock/
-/pathway/egypt/
-/pathway/india/
-/pathway/nclex/
-/pathway/snle/
-/pathways/
-js /practice/
-js /practice/all/
-js /practice/adult/
-js /practice/basic_care/
-js /practice/fundamentals/
-js /practice/health_promotion/
-js /practice/management/
-js /practice/management_of_care/
-js /practice/maternal_child/
-js /practice/pharmacology/
-js /practice/physiological_adaptation/
-js /practice/psychosocial/
-js /practice/reduction_risk/
-js /practice/safety_infection/
-js /progress/
-/scholarships/
-js /sim/
-js /study/
+# Pages the smoke check holds to the shell rules instead of the full-page rules.
+#
+# The route set is no longer written here: scripts/smoke.mjs walks dist and checks every page the
+# build produced, so a new route can never ship uncovered and nobody has to remember to add it.
+# This file is now only the exceptions, one page per line, and each line carries its reason:
+#
+#   /path/   # why this page is allowed to have no heading of its own
+#
+# An exception is held to 200, its own title (not the home title) and a reference to the entry
+# chunk, which is what fails if the build stops emitting one. An exception whose page the build no
+# longer writes fails the run, so this cannot rot.
+#
+# The bar for adding a line: the page's content is rendered by the entry chunk on load, not at build
+# time. If a page could carry a heading and a fact in its served HTML, it should, and it does not
+# belong here - /books/ was exactly that case, 98KB of shell with no heading until it got a
+# build-time block.
+
+/diplomas/     # The diplomas feed has never been published, so the page has no fact to state beyond "there are none yet".
+/exam/         # Noindex state page: a timed attempt in progress.
+/mistakes/     # Noindex state page: the items this visitor missed.
+/progress/     # Noindex state page: this visitor's own analytics.
+/practice/all/ # Alias of /practice/: the same screen, canonicalised, served so a direct GET answers with the app instead of the host 404.
+/study/        # Alias of /learn/, canonicalised.

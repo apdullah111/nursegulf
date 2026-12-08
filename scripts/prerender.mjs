@@ -34,7 +34,7 @@ const mod = await import('../dist-ssr/prerender.mjs');
 const summary = fs.existsSync(path.join(DIST, 'bank', 'index.json'))
   ? JSON.parse(fs.readFileSync(path.join(DIST, 'bank', 'index.json'), 'utf8'))
   : null;
-const { renderRoute, PRERENDER_ROUTES, APP_PATHS, appPathMeta, sectionFacts, pageFacts } = mod;
+const { renderRoute, PRERENDER_ROUTES, APP_PATHS, appPathMeta, sectionFacts, pageFacts, appRouteBlock } = mod;
 
 /* Read once: taxonomy for what each section is and how the blueprint weights it, the manifest for
    how many items test it. Nothing in a section block is typed by hand. */
@@ -240,7 +240,7 @@ for (const rel of APP_PATHS || []) {
     ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
     : html;
   const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
-  const block = license || appBlock(rel) || sectionBlock(rel, SECTION_FACTS) || pageBlock(rel, PAGE_FACTS);
+  const block = license || (appRouteBlock && appRouteBlock(rel)) || appBlock(rel) || sectionBlock(rel, SECTION_FACTS) || pageBlock(rel, PAGE_FACTS);
   const injected = block ? block + FOUNDER : FOUNDER;
   const out = htmlWithGraph.replace('<div id="root"></div>', '<div id="root">' + injected + '</div>');
   const dir = path.join(DIST, rel);
