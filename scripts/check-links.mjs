@@ -144,10 +144,28 @@ const INTERNAL = (html) => {
 
 const normalise = (html) => html.replace(/\s+/g, ' ').trim();
 
-async function fetchText(url) {
-  const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
-  const body = await res.text();
-  return { status: res.status, body };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* One retry, and only for the things that mean "ask again" rather than "this is the answer": a
+   network error, a 5xx, or a 429. A 404 on an internal link is the host telling us the page is not
+   there, so it fails on the first attempt. This is what lets the check block a build without a
+   Pages hiccup turning into a red run somebody learns to ignore. */
+async function fetchText(url, attempt = 1) {
+  try {
+    const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
+    if ((res.status >= 500 || res.status === 429) && attempt === 1) {
+      await sleep(2000);
+      return fetchText(url, 2);
+    }
+    const body = await res.text();
+    return { status: res.status, body };
+  } catch (e) {
+    if (attempt === 1) {
+      await sleep(2000);
+      return fetchText(url, 2);
+    }
+    throw e;
+  }
 }
 
 let notFoundBody = null; // the served 404 document, so a 200 that is really the fallback is named

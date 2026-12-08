@@ -109,18 +109,20 @@ const SECTION_IDS = [
  * sitemap. They are not in ROUTES (that is the SSR list, asserted against PRERENDER_ROUTES) and not
  * in APP_ROUTES_WITH_BLOCKS (those carry a written block from scripts/app-blocks.mjs). The bar is
  * mechanical: the guard in scripts/prerender.mjs strips the shell's founder footer and the inline
- * scripts, and refuses to publish a sitemap entry for a route with less than 150 characters of its
- * own text. A sitemap entry for a page whose content only appears after JavaScript runs is a thin
- * page with a promise attached.
+ * scripts, and refuses to publish a sitemap entry for a route with less than MIN_CONTENT_TEXT
+ * characters of its own text. That constant is 149, not the 150 an earlier version of this comment
+ * claimed; read it in scripts/prerender.mjs rather than trusting a number written here.
+ * A sitemap entry for a page whose content only appears after JavaScript runs is a thin page with a
+ * promise attached.
  *
  * Measured on the served site, 8 Dec 2026, own text inside #root with the footer stripped:
- *   credits 149 (the licence line only, so not listed: it is thin on its own terms)
+ *   credits 149, which is exactly the floor, so it is listed by one character
  *   cv 0, diplomas 0, sim 0 (they render 686, 568 and 1,652 characters for a visitor, and nothing
  *     at all for a crawler)
- *   24 section pages, learn/<section>/ and practice/<section>/: 0 each
- * So the list is empty, on purpose, and it stays empty until those pages get a build-time block.
- * The generator that fills them is described in the handoff note; the moment it lands, add the
- * routes here and the guard will hold the line for every later edit.
+ * The list below is no longer empty: it carries the 24 section pages and the pages written by
+ * scripts/page-blocks.mjs. It was empty when the paragraph above was first written, and a comment
+ * saying "it stays empty" outlived the fact by long enough to send a reader looking for a guard
+ * that was already working.
  */
 export const APP_ROUTES_WITH_CONTENT = [
   ...SECTION_IDS.flatMap((id) => [
