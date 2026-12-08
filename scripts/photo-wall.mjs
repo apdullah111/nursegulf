@@ -34,6 +34,9 @@ for (const c of bank.collections || []) {
   if (c.kind === 'general') continue;
   const ps = c.photos || [];
   if (!ps.length || !isImage(c.photo_source)) continue;
+  /* A hospital with no exterior cover is not on the site at all, so it is not on the wall either:
+     its tile would link to a page that does not exist. */
+  if (!ps.some((p) => p.src === `photos/${c.id}.webp`)) continue;
   const usable = ps.filter((p) => widest(p) >= FLOOR);
   if (!usable.length) continue;
   /* One photograph per hospital, in this order of preference: a photograph with people in it, then

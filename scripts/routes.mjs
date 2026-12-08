@@ -24,8 +24,13 @@ const INTERVIEW_COLLECTIONS = JSON.parse(
   fs.readFileSync(new URL('../public/interview/bank.json', import.meta.url), 'utf8'),
 ).collections || [];
 
+/* A hospital is published only when its record names its own exterior cover, photos/<id>.webp.
+   One without a cover gets no page and no sitemap entry; its collection stays in the bank so that
+   adding the cover publishes it again. src/prerender.tsx and src/interview.ts apply the same rule. */
+const isPublished = (c) => c.kind !== 'hospital' || (c.photos || []).some((p) => p && p.src === `photos/${c.id}.webp`);
+
 const interviewRoutes = () =>
-  INTERVIEW_COLLECTIONS.map((c) => ({
+  INTERVIEW_COLLECTIONS.filter(isPublished).map((c) => ({
     id: `interview/${c.id}`,
     path: `interview/${c.id}`,
     priority: '0.8',

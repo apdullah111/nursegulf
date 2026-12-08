@@ -33,6 +33,10 @@ const SRC_LINE = /class="iv-src(?:\s[^"]*)?"/g;
 
 const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/** The same rule the router and the prerender use: a hospital is on the site only when its record
+ *  names its own exterior cover, photos/<id>.webp. Everything else is published unconditionally. */
+const isPublished = (c) => c.kind !== 'hospital' || (c.photos || []).some((p) => p && p.src === `photos/${c.id}.webp`);
+
 /** A source is usable when the renderer can read a label off it and it says where it came from.
  *  An item that carries no source at all is allowed: a question with no document behind it is
  *  honest, and it is counted rather than failed. A field of the wrong kind is not. */
@@ -92,7 +96,13 @@ export function countProblems(bank, distDir) {
   const problems = [];
   const rows = [];
   const rosterOnly = [];
+  const unpublished = [];
   for (const c of bank.collections || []) {
+    /* A hospital is published only when its record names its own exterior cover, photos/<id>.webp.
+       One without a cover has no page by design (src/interview.ts isPublished, scripts/routes.mjs),
+       so there is no page to count and nothing to prove; it is reported, not failed. Its collection
+       stays in the bank, and adding the cover brings the page and this check back with it. */
+    if (!isPublished(c)) { unpublished.push(c.id); continue; }
     const file = path.join(distDir, 'interview', c.id, 'index.html');
     const want = expectedLines(c);
     if (!fs.existsSync(file)) {
@@ -119,7 +129,7 @@ export function countProblems(bank, distDir) {
       );
     }
   }
-  return { problems, rows, rosterOnly };
+  return { problems, rows, rosterOnly, unpublished };
 }
 
 function loadBank(file = BANK) {
@@ -234,9 +244,10 @@ if (arg === '--self-test') {
   console.log(`interview sources: ${withSource} of ${all} item(s) carry an object source with a label` +
     (none.length ? `; ${none.length} carry none on purpose: ${none.join(', ')}` : ''));
 } else if (arg === '--count') {
-  const { problems, rows, rosterOnly } = countProblems(loadBank(), DIST);
+  const { problems, rows, rosterOnly, unpublished } = countProblems(loadBank(), DIST);
   printRows(rows);
   if (rosterOnly.length) console.log(`  roster-only collection(s) with no items and no hiring source, not asserted on: ${rosterOnly.length} (${rosterOnly.join(', ')})`);
+  if (unpublished.length) console.log(`  hospital(s) not published for want of an exterior cover, no page to count: ${unpublished.length} (${unpublished.join(', ')})`);
   if (problems.length) {
     console.error(`FAIL: ${problems.length} collection(s) do not match the bank:`);
     for (const p of problems) console.error(`  ${p}`);

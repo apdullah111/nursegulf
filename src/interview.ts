@@ -86,9 +86,16 @@ export const bankUrl = () => BASE + 'interview/bank.json';
 export const logoHref = (c: Collection) =>
   c.logo ? BASE + 'interview/' + String(c.logo).replace(/^\.?\//, '') : '';
 
+/* A hospital is on the site only when its record names its own exterior cover, photos/<id>.webp.
+   One without a cover is not published at all: no card on /interview/, no page of its own, no
+   sitemap entry. Its collection, its questions and its interview items stay in the bank, so the day
+   the roster adds the cover the hospital comes back by itself. Do not "fix" this by publishing
+   everything again: a hospital with no photograph of its own building is not shown. */
+export const isPublished = (c: Collection): boolean => c.kind !== 'hospital' || mainPhoto(c) !== null;
+
 export const sortedCollections = (bank: Bank): Collection[] =>
   (bank.collections || [])
-    .filter((c) => c && c.id && c.name)
+    .filter((c) => c && c.id && c.name && isPublished(c))
     .slice()
     .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.name.localeCompare(b.name));
 

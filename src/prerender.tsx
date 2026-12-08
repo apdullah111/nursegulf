@@ -234,7 +234,12 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
      in the bank, so this list has to be every collection too - the filter here used to be
      kind === 'hospital', which left 'general' with 24 items, a tile on /interview/, and a 404
      behind it. A page that exists but is not in this list is a link that dies on reload. */
-  ...(INTERVIEW_BANK as any).collections.map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
+  /* A hospital is published only when its record names its own exterior cover, photos/<id>.webp;
+     one without a cover gets no page at all, and routes.mjs drops the same ones from the sitemap.
+     The collection stays in the bank, so adding the cover brings the page back. */
+  ...(INTERVIEW_BANK as any).collections
+    .filter((c: any) => c.kind !== 'hospital' || (c.photos || []).some((p: any) => p && p.src === `photos/${c.id}.webp`))
+    .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
 ];
