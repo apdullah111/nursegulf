@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  IconAlertTriangle, IconArrowRight, IconCircleCheck, IconExternalLink, IconFileText, IconInfoCircle, IconSparkles, IconUpload,
+  IconAlertTriangle, IconArrowRight, IconCircleCheck, IconExternalLink, IconFileText, IconInfoCircle, IconSparkles,
 } from '@tabler/icons-react';
 import { Bar, Counter, Tilt, reducedMotion } from './motion';
 import { parseCV, type ParsedCV } from './cv/parse';
@@ -204,27 +204,18 @@ export function Cv() {
           aria-label="CV text"
         />
         <div className="cv-input-foot">
-          {/* The input is the control, not something a click is forwarded to. A label wrapping a
-              1px input opens a picker in Chrome, but several in-app webviews (WhatsApp, Facebook)
-              drop a forwarded click while still honouring a tap that lands on the input itself.
-              So the input is transparent, the full size of the drawn button, and sits on top of it,
-              and the drawing takes no pointer events. The accept list is documents only: with no
-              accept at all, Android's intent resolves to the media sheet and offers the camera,
-              which is the wrong picker for a page that reads CVs. It deliberately lists no image or
-              video type, and the input carries no capture attribute. */}
-          <span className="cv-pick">
-            <span className="btn s cv-pick-face" aria-hidden="true">
-              <IconUpload size={16} stroke={2} />{busy ? 'Reading…' : 'Open a file'}
-            </span>
-            <input
-              className="cv-file-input"
-              type="file"
-              accept=".pdf,.doc,.docx,.rtf,.txt,.md,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,text/plain,text/markdown,application/vnd.oasis.opendocument.text"
-              disabled={busy}
-              aria-label="Open a CV file"
-              onChange={(e) => { const f = e.target.files?.[0]; e.currentTarget.value = ''; if (f) onFile(f); }}
-            />
-          </span>
+          {/* The input is the button. The browser draws its own control, so no tap has to be
+              forwarded to it and no drawing can sit over it: a transparent input under a drawn face
+              still needs the tap to land on the input, and an in-app webview that swallows it makes
+              the button look dead. The accept list stays documents only, because with no accept at
+              all Android's intent resolves to the media sheet and offers the camera. */}
+          <input
+            className="cv-file-native"
+            type="file"
+            accept=".pdf,.doc,.docx,.rtf,.txt,.md,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,text/plain,text/markdown,application/vnd.oasis.opendocument.text"
+            disabled={busy}
+            onChange={(e) => { const f = e.target.files?.[0]; e.currentTarget.value = ''; if (f) onFile(f); }}
+          />
           {fileName && <span className="cv-file">{fileName}</span>}
           <button className="btn p cv-run" onClick={() => run(text)} disabled={!text.trim() || busy}>
             <IconSparkles size={16} stroke={2} />Read it<IconArrowRight size={16} stroke={2} />

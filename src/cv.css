@@ -57,14 +57,16 @@
 .cv-text:focus{outline:none;border-color:rgba(45,212,191,.45);box-shadow:var(--ring)}
 .cv-text::placeholder{color:var(--cv-ink-3)}
 .cv-input-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-/* the picker's input is in the layout but invisible: display:none inputs do not open a file
-   picker in several Android browsers and in-app webviews, which is why the button looked dead */
-/* the drawn button takes no taps; the input on top of it does */
-.cv-pick{position:relative;display:inline-flex}
-.cv-pick-face{pointer-events:none}
-.cv-file-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
-  opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
-.cv-pick:focus-within .cv-pick-face{outline:2px solid var(--cv-teal);outline-offset:2px}
+/* The file input is the button. The browser draws it, so nothing has to forward a tap and nothing
+   can sit over it: a transparent input under a drawn face still needs the tap to land on the input,
+   and a webview that swallows it makes the button look dead. The inner button is styled rather
+   than replaced, so the control stays the browser's own. */
+.cv-file-native{max-width:100%;margin:0;min-height:44px;font:600 var(--fs-small) 'Inter Variable';
+  color:var(--cv-ink-3);cursor:pointer}
+.cv-file-native::file-selector-button{min-height:40px;margin-right:10px;padding:0 16px;
+  border:1px solid var(--cv-line-strong);border-radius:10px;background:var(--cv-surface-2);
+  color:var(--cv-ink);font:600 var(--fs-small) 'Inter Variable';cursor:pointer}
+.cv-file-native:focus-visible{outline:2px solid var(--cv-teal);outline-offset:2px}
 .cv-pick-fallback{margin:0;font-size:12px;color:var(--cv-ink-3)}
 /* the Arabic line gets its own line, so a right-to-left sentence is not broken up inside a
    left-to-right paragraph */
@@ -168,7 +170,7 @@
      be pinched back out. The chips and the picker label are thumb targets, so 44px high. */
   .cv-text{font-size:16px}
   .cv-chip{min-height:44px;display:inline-flex;align-items:center}
-  .cv-pick{min-height:44px}
+  .cv-file-native{font-size:16px}
   .cv-verdict-num{width:84px;height:84px}
   .cv-ring{width:84px;height:84px}
 }
