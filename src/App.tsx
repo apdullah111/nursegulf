@@ -679,7 +679,7 @@ export function App() {
       case 'credits':
         return <Credits />;
       case 'sim':
-        return <SimPage />;
+        return <SimPage onLeave={() => go('home')} />;
       case 'results':
         return <Results bank={bank} result={result} go={go} />;
       default:
@@ -720,7 +720,10 @@ export function App() {
         </header>
         <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
         </main>
-        <nav className="tabbar" aria-label="Main" ref={tabRef}>
+        {/* the simulator is a place, not a page: the bar would sit between the patient and
+            his drugs on a phone, so it steps aside there. The sticky site header, and the
+            bay's own Leave control, are the way out. */}
+        <nav className={'tabbar' + (route.name === 'sim' ? ' is-off' : '')} aria-label="Main" ref={tabRef}>
           {TABS.map((t) => (
             <button
               key={t.key}

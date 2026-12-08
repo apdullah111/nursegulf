@@ -1,5 +1,5 @@
 import React from 'react';
-import bayPhoto from './bay-photo.webp';
+import bayPhoto from './bay-photo-room.webp';
 
 /**
  * The bay is a photograph of a room, not a drawing of one.

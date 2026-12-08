@@ -32,7 +32,7 @@ function fmtDuration(totalSeconds: number) {
   return head + ' ' + part(restMinutes, 'minute') + ' ' + part(seconds, 'second');
 }
 
-export function SimPage() {
+export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
   const simRef = useRef<Engine | null>(null);
@@ -299,6 +299,8 @@ export function SimPage() {
         <div className="sim-scn">
           <span className="sim-eyebrow">Simulated patient</span>
           <h1>{scenario.title}</h1>
+          {/* the site's bottom bar steps aside on this page, so the bay carries its own way out */}
+          {onLeave && <button className="sim-leave" onClick={onLeave}>Leave the bay</button>}
         </div>
         <div className="sim-head-r">
           <button className={'sim-verdict ' + snap.verdict.tone}>{snap.verdict.text}</button>
@@ -464,6 +466,14 @@ export function SimPage() {
         <button className="sim-cabtab" onClick={() => setCabOpen((v) => !v)} aria-expanded={cabOpen}>
           <b>The cupboard</b><i>{cabOpen ? 'Close' : 'Open'}</i>
         </button>
+        {/* with the drawer over the bay the monitor is behind it, so the numbers travel with
+            the drawer and stay live: the same values, not a copy of a snapshot */}
+        <div className="sim-cab-vitals" aria-label="Live monitor values">
+          <span><b>{Math.round(snap.v?.hr || 0)}</b>HR</span>
+          <span><b>{Math.round(snap.v?.spo2 || 0)}</b>SpO₂</span>
+          <span><b>{Math.round(snap.v?.map || 0)}</b>MAP</span>
+          <span><b>{Math.round(snap.v?.rr || 0)}</b>RR</span>
+        </div>
         <div className="sim-shelf-h">
           <b>The cupboard</b>
           <span>{ITEMS.length} stocked · the same cabinet in every case</span>
@@ -494,8 +504,10 @@ export function SimPage() {
               </button>
             );
           })}
-          {!q && Array.from({ length: Math.min(3, Math.max(0, active.bays - items.length)) }).map((_, i) => (
-            null
+          {/* bays with nothing referenced yet stay visibly empty: the cabinet is the same
+              cabinet in every case, and an empty bay is part of what the learner sees */}
+          {!q && Array.from({ length: Math.min(2, Math.max(0, active.bays - items.length)) }).map((_, i) => (
+            <div key={'empty' + i} className="sim-item empty" aria-hidden="true" />
           ))}
         </div>
         {/* the rest of the cupboard: closed doors under the open shelf, so it stands
