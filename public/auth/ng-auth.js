@@ -226,11 +226,11 @@
       var ok = out === true || !!(out && out.ok === true);
       rememberKeyId('');
       if (ok) {
-        toast('Key ID accepted');
+        toast('Activation code accepted');
         await loadEntitlement();
       } else {
         var why = out && out.message ? String(out.message) : '';
-        toast(why || 'That Key ID did not work');
+        toast(why || 'That activation code did not work');
       }
       return !!ok;
     } catch (e) {
@@ -385,9 +385,9 @@
 
   function keyIdField() {
     return field({
-      id: 'ng-keyid', name: 'keyid', label: 'Key ID (optional)', type: 'text',
+      id: 'ng-keyid', name: 'keyid', label: 'Activation code (optional)', type: 'text',
       autocomplete: 'off', placeholder: 'Paste your activation code',
-      hint: 'Key ID - the activation code from your email. Leave it empty if you do not have one.'
+      hint: "The activation code from your email. Leave it empty if you don't have one."
     });
   }
 
@@ -449,7 +449,7 @@
       /* Opened because the free items ran out: say what an account buys, at the
          moment the person has just felt the product work. */
       ui.sub.textContent = state.offer
-        ? 'That is the ten free items. An account keeps the answers you just gave, and your progress follows you to another device.'
+        ? 'That\'s all ten free items. An account keeps the answers you just gave, and your progress follows you to another device.'
         : 'Free, and it takes a minute. We send a ' + CODE_LEN +
           '-digit code by hand, so it can take a few hours; your account is saved meanwhile.';
       ui.body.appendChild(signupForm());
