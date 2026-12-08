@@ -35,6 +35,16 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
       <img className="sim-bay-photo sim-bay-breath" src={bayPhoto} alt="" aria-hidden="true" draggable={false} />
 
       <svg className="sim-svg" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          {/* clear fluid: no blue, it reads through its edges and the light on it */}
+          <linearGradient id="bagFluid" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.58" />
+            <stop offset="0.22" stopColor="#e2ebef" stopOpacity="0.55" />
+            <stop offset="0.55" stopColor="#eff6f9" stopOpacity="0.42" />
+            <stop offset="0.82" stopColor="#e4edf1" stopOpacity="0.52" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="0.62" />
+          </linearGradient>
+        </defs>
         {/* IV pole: chrome, a hook crown, a base with castors. Ours, because the learner
             has to hang things on it. */}
         <g className="sim-pole">
@@ -74,39 +84,47 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
           onKeyDown={bagAttached ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onBagClick?.(); } } : undefined}
         >
           {/* hit area: at least 44 by 44 CSS px on a phone, wider than the drawing */}
-          <rect x="2.5" y="15.0" width="16" height="21.5" fill="transparent" />
-          {/* the hanger */}
-          <path d="M8.2 16.9 h5.4" stroke="#cfe6f0" strokeWidth="0.34" fill="none" />
-          <rect x="10.3" y="16.5" width="1.3" height="1.0" rx="0.25" fill="#dfeef4" opacity="0.95" />
-          {/* the bag: clear film, then the fluid inside it */}
-          <rect x="6.4" y="17.3" width="9.0" height="15.4" rx="1.6" className="sim-bag-body" />
-          <rect
-            x="6.9"
-            y={31.6 - 12.2 * bagFill}
-            width="8.0"
-            height={12.2 * bagFill}
-            rx="1.2"
-            className="sim-bag-fluid"
-          />
-          <path d={`M6.9 ${31.6 - 12.2 * bagFill} h8.0`} stroke="#f2fbff" strokeWidth="0.36" opacity="0.95" />
-          {/* label: a real bag carries one, so this one has a label band, not invented text */}
-          <rect x="7.4" y="23.0" width="7.0" height="4.8" rx="0.35" fill="#f4fbfd" opacity="0.96" />
-          <path d="M7.9 24.3 h3.6 M7.9 25.3 h4.8 M7.9 26.3 h2.8" stroke="#25454f" strokeWidth="0.22" opacity="0.78" />
+          <rect x="-3.2" y="15.6" width="16.4" height="21.4" fill="transparent" />
+          {/* the hanger eye, over the hook */}
+          <path d="M5.2 15.9 v1.5" stroke="#dfeef4" strokeWidth="0.32" fill="none" />
+          <ellipse cx="5.2" cy="17.1" rx="0.95" ry="0.62" fill="none" stroke="#e8f4fa" strokeWidth="0.26" opacity="0.9" />
+          {/* the bag: clear film with a tapered body, wider at the top, then the fluid inside it */}
+          <path d="M1.3 18.7 q0-0.9 0.9-0.9 h6.0 q0.9 0 0.9 0.9 l-0.7 13.2 q0 0.7-0.7 0.7 h-5.7 q-0.7 0-0.7-0.7 z"
+            className="sim-bag-body" />
+          <clipPath id="bagClip">
+            <path d="M1.3 18.7 q0-0.9 0.9-0.9 h6.0 q0.9 0 0.9 0.9 l-0.7 13.2 q0 0.7-0.7 0.7 h-5.7 q-0.7 0-0.7-0.7 z" />
+          </clipPath>
+          <g clipPath="url(#bagClip)">
+            <rect x="0.6" y={32.6 - 13.2 * bagFill} width="9.2" height={13.2 * bagFill} fill="url(#bagFluid)" />
+          </g>
+          {/* the meniscus: the line the fluid surface makes against the film */}
+          <ellipse cx="5.2" cy={32.6 - 13.2 * bagFill} rx="3.4" ry="0.34" className="sim-bag-meniscus" />
+          <path d={`M2.0 ${32.0 - 12.4 * bagFill} q-0.15 ${6.2 * bagFill} 0.35 ${12.0 * bagFill}`} stroke="#ffffff" strokeWidth="0.22" opacity="0.5" fill="none" />
+          {/* label: a real bag carries one, so this one has real words on it, small enough
+              to read as print rather than as a paragraph */}
+          <rect x="1.9" y="21.3" width="6.6" height="6.2" rx="0.25" fill="#fbfeff" opacity="0.96" />
+          <g className="sim-bag-label">
+            <text x="2.25" y="22.85">Sodium</text>
+            <text x="2.25" y="23.95">chloride</text>
+            <text x="2.25" y="25.05">0.9%</text>
+            <text x="2.25" y="26.65">500 mL</text>
+            <path d="M2.25 26.95 h5.9" stroke="#1d3b45" strokeWidth="0.16" opacity="0.45" />
+          </g>
           {/* drip chamber and a falling drop */}
-          <rect x="10.3" y="32.8" width="1.5" height="3.6" rx="0.5" className="sim-bag-chamber" />
-          <circle cx="11.05" cy="34.6" r="0.28" className="sim-bag-drop" />
+          <rect x="4.65" y="32.9" width="1.1" height="3.4" rx="0.4" className="sim-bag-chamber" />
+          <circle cx="5.2" cy="34.6" r="0.24" className="sim-bag-drop" />
         </g>
 
         {/* where a bag goes */}
         <g ref={hookRef} className="sim-hook">
-          <circle cx="10.9" cy="17.6" r="2.2" />
+          <circle cx="5.2" cy="17.1" r="2.0" />
         </g>
 
         {/* the line: a tube from the drip chamber to the cannula, with a sag and a highlight */}
         {lineAttached && (
           <g className={'sim-line' + (flowing ? ' flowing' : '')}>
-            <path d="M11.05 36.6 C 11.6 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-core" />
-            <path d="M11.05 36.6 C 11.6 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-hi" />
+            <path d="M5.2 36.4 C 7.4 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-core" />
+            <path d="M5.2 36.4 C 7.4 47, 16.4 63, 26.5 78.5" fill="none" className="sim-line-hi" />
           </g>
         )}
 

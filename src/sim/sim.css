@@ -211,6 +211,7 @@
 }
 .sim-callbtn:hover { border-color: rgba(122, 200, 220, .8); color: #e6f7fb; }
 .sim-callbtn.done { border-color: rgba(120, 220, 170, .55); color: #b7ecd4; }
+.sim-soundbtn.on { border-color: rgba(120, 220, 170, .6); color: #b7ecd4; background: rgba(120, 220, 170, .12); }
 
 .sim-call {
   position: absolute; left: 2%; right: 2%; bottom: 2%;
@@ -264,10 +265,11 @@
 .sim-bag.on{opacity:1;cursor:pointer}
 .sim-bag.on:hover{filter:drop-shadow(0 0 1.2px var(--sim-accent,#7fd1e8))}
 .sim-bag.on:focus-visible{outline:none;filter:drop-shadow(0 0 2px var(--sim-accent,#7fd1e8))}
-.sim-bag-body{fill:#e8f4f9;opacity:.72;stroke:#f4fbff;stroke-width:.3}
-.sim-bag-chamber{fill:#eaf6fb;opacity:.85;stroke:#dff1f8;stroke-width:.2}
-.sim-bag-fluid{fill:#9fc9de;opacity:.95}
-.sim-bag-drop{stroke:#bfe0ee;stroke-width:.3;fill:none}
+.sim-bag-body{fill:rgba(255,255,255,.10);stroke:rgba(255,255,255,.92);stroke-width:.26}
+.sim-bag-chamber{fill:rgba(244,252,255,.28);stroke:rgba(255,255,255,.62);stroke-width:.18}
+.sim-bag-meniscus{fill:rgba(255,255,255,.72);stroke:rgba(186,222,238,.9);stroke-width:.12}
+.sim-bag-label text{fill:#17323b;opacity:.9;font-size:1.05px;font-weight:700;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.sim-bag-drop{stroke:rgba(255,255,255,.7);stroke-width:.22;fill:rgba(255,255,255,.55)}
 .sim-hook circle{fill:none;stroke:rgba(160,215,235,.5);stroke-width:.4;stroke-dasharray:1.2 1.2}
 .sim-hook{opacity:.9}
 .sim-line-core{stroke:#dff0f7;stroke-width:.62;opacity:.9}
@@ -359,3 +361,29 @@
 @media (max-width:520px){
   .sim-monctl{padding-left:0; width:100%; justify-content:flex-start}
 }
+
+/* While something is being dragged the cupboard's drop targets come up as a sheet
+   over the bottom of the page, so the bay stays visible and the target is named.
+   The container takes no pointer events; only the zones do, so a drag passes over it. */
+.sim-sheet{position:fixed; left:0; right:0; bottom:0; z-index:120; padding:10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  display:flex; flex-direction:column; gap:8px; pointer-events:none;
+  background:linear-gradient(to top, rgba(5,13,17,.98) 40%, rgba(5,13,17,.86));
+  border-top:1px solid rgba(122,200,220,.3); box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.sim-sheet-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; color:#e6f7fb; font-size:var(--fs-meta)}
+.sim-sheet-h b{font-size:var(--fs-small)}
+.sim-sheet-h span{opacity:.7}
+.sim-sheet-z{display:flex; gap:8px; flex-wrap:wrap}
+.sim-zone{pointer-events:auto; flex:1 1 140px; min-height:56px; padding:8px 10px; border-radius:12px;
+  border:1px dashed rgba(122,200,220,.5); background:rgba(12,26,32,.72); color:#d6eef6;
+  display:flex; flex-direction:column; justify-content:center; gap:2px}
+.sim-zone b{font-size:var(--fs-small); font-weight:700}
+.sim-zone i{font-style:normal; font-size:var(--fs-meta); opacity:.75}
+.sim-zone.over{border-color:#7fd1e8; border-style:solid; background:rgba(19,148,135,.4); box-shadow:inset 0 0 0 2px rgba(127,209,232,.45)}
+.sim-zone-none{margin:0; color:#d6eef6; opacity:.8; font-size:var(--fs-small)}
+
+/* a thumb is not a mouse: nothing in the header may be shorter than 44 px on a phone */
+@media (max-width: 520px) {
+  .sim-head-r .sim-guidebtn, .sim-head-r .sim-callbtn, .sim-head-r .sim-speed button { min-height:44px; min-width:44px; }
+  .sim-soundbtn{ min-height:44px; }
+}
+.sim-soundbtn{ min-height:44px; }

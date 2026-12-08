@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './sim.css';
 import { Sim as Engine } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
@@ -8,6 +9,7 @@ import { Bay } from './Bay';
 import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
 import { Monitor } from './Monitor';
 import { World, accessReady, loadedDrug, type Place } from './objects';
+import { SimAudio } from './audio';
 
 const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
 
@@ -21,6 +23,9 @@ export function SimPage() {
   const bagRef = useRef<SVGGElement | null>(null);
   const pumpRef = useRef<HTMLDivElement | null>(null);
   const alarmRef = useRef<HTMLDivElement | null>(null);
+  /* sound is built lazily: a browser will not let a page make noise before a gesture */
+  const audioRef = useRef<SimAudio | null>(null);
+  const [sound, setSound] = useState(false);
 
   const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0, limits: { mapLo: 65, spo2Lo: 92, hrHi: 130, rrHi: 30 }, silenced: false, nibpRunning: false });
   /* the bay is a world of objects with places; the page only draws where they are */
@@ -47,6 +52,7 @@ export function SimPage() {
   const [prebrief, setPrebrief] = useState(true);
   const [debrief, setDebrief] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
   const [call, setCall] = useState<any>({ open: false, stage: 'ask', picked: null, done: false, line: '', asks: 0 });
@@ -77,6 +83,17 @@ export function SimPage() {
         s.step(dt);
         s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
+        const au = audioRef.current;
+        if (au && au.enabled) {
+          /* danger is the priority that is not ignorable; warn is advisory */
+          au.update({
+            spo2: s.v.spo2,
+            hr: s.v.hr,
+            silenced: s.silenced,
+            alarms: s.alarms.map((a: any) => ({ tone: a.tone === 'danger' ? 'high' : 'advisory' })),
+          });
+          au.tick(now);
+        }
         const st = stageRef.current;
         if (st) {
           const breath = 0.5 + 0.5 * Math.sin((s.t * s.v.rr / 60) * Math.PI * 2);
@@ -96,7 +113,29 @@ export function SimPage() {
     return () => cancelAnimationFrame(raf);
   }, [prebrief, debrief]);
 
+  /* what this patient will accept for the thing in the nurse's hand */
+  const dragTargets = useMemo(() => {
+    if (!drag) return [] as { key: string; label: string; sub: string }[];
+    const it = ITEMS.find((i) => i.id === drag.id);
+    if (!it) return [];
+    if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand', sub: 'Site the cannula' }];
+    if (it.kind === 'fluid') return [{ key: 'hook', label: 'IV hook', sub: 'Hang the bag' }];
+    if (it.drugId) return [{ key: 'pump', label: 'Channel A', sub: 'Load the drug' }];
+    return [];
+  }, [drag]);
+
   const say = (m: string) => { setToast(m); window.setTimeout(() => setToast((t) => (t === m ? null : t)), 2600); };
+
+  /* the one control that starts sound. It has to be a real gesture, so it is a
+     button and not something that starts on its own. */
+  const toggleSound = async () => {
+    if (!audioRef.current) audioRef.current = new SimAudio();
+    const a = audioRef.current;
+    if (a.enabled) { a.disable(); setSound(false); say('Sound off.'); return; }
+    const ok = await a.enable();
+    setSound(ok);
+    say(ok ? 'Sound on: the pulse tone follows saturation, and the alarms sound above it.' : 'This browser would not start sound.');
+  };
 
   // ---- drag from the shelf into the bay --------------------------------
   const startDrag = (e: React.PointerEvent, id: string) => {
@@ -106,12 +145,23 @@ export function SimPage() {
        use, and saying so is better than letting a drag start that can never land */
     if (item.kind === 'device' && item.id !== 'cannula') { say('That one is already in use on this patient.'); return; }
     try { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); } catch { /* a synthetic pointer has no capture to take */ }
+    /* bring the bay back into view so the nurse can see the hand she is aiming at, and
+       so the drop sheet at the bottom does not have to cover it */
+    stageRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     setDrag({ id, x: e.clientX, y: e.clientY });
+  };
+
+  /* which named drop zone is under the pointer, if any */
+  const zoneAt = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y) as HTMLElement | null;
+    return el?.closest?.('[data-drop]')?.getAttribute('data-drop') || null;
   };
 
   const moveDrag = (e: React.PointerEvent) => {
     if (!drag) return;
     setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY } : d));
+    const z = zoneAt(e.clientX, e.clientY);
+    if (z !== overZone) setOverZone(z);
   };
 
   const over = (ref: React.RefObject<any>, x: number, y: number, pad = 54) => {
@@ -125,12 +175,19 @@ export function SimPage() {
   const endDrag = (e: React.PointerEvent) => {
     const d = drag;
     setDrag(null);
+    setOverZone(null);
     if (!d) return;
-    const item = ITEMS.find((i) => i.id === d.id)!;
+    dropOn(d.id, zoneAt(e.clientX, e.clientY), e.clientX, e.clientY);
+  };
+
+  /* one place decides what a drop does, whether it landed on a named zone in the sheet
+     or on the thing itself in the bay */
+  const dropOn = (id: string, zone: string | null, x: number, y: number) => {
+    const item = ITEMS.find((i) => i.id === id)!;
     const s = simRef.current;
     if (!s) return;
     if (item.id === 'cannula') {
-      if (over(hubRef, e.clientX, e.clientY, 70)) {
+      if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
         say('Cannula sited in the back of the hand. Access is in.');
       } else say('Site the cannula in the back of the hand.');
@@ -142,7 +199,7 @@ export function SimPage() {
       return;
     }
     if (item.kind === 'fluid') {
-      if (over(hookRef, e.clientX, e.clientY, 90)) {
+      if (zone === 'hook' || over(hookRef, x, y, 90)) {
         if (!cannulaOn) { say('No access. Site a cannula before you hang the bag.'); return; }
         // placing the bag starts the infusion; the set follows it down
         if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
@@ -151,7 +208,7 @@ export function SimPage() {
       } else say('Hang the bag on the hook above the bed.');
       return;
     }
-    if (item.drugId && over(pumpRef, e.clientX, e.clientY, 90)) {
+    if (item.drugId && (zone === 'pump' || over(pumpRef, x, y, 90))) {
       if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
       if (!lineOn) { say('No line. Hang a bag so the giving set reaches the cannula.'); return; }
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
@@ -228,6 +285,13 @@ export function SimPage() {
           </button>
           <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
             {SUPERVISOR.callLabel}
+          </button>
+          <button
+            className={'sim-callbtn sim-soundbtn' + (sound ? ' on' : '')}
+            onClick={toggleSound}
+            aria-pressed={sound}
+          >
+            {sound ? 'Sound on' : 'Sound off'}
           </button>
           <div className="sim-speed" role="group" aria-label="Simulation speed">
             {[1, 2, 4].map((x) => (
@@ -409,6 +473,28 @@ export function SimPage() {
         </div>
       </div>
 
+      {/* The sheet goes on the body: an ancestor of this page carries a transform, and a
+          fixed element inside a transformed box is positioned against that box, not the
+          screen, which put it below the fold. */}
+      {drag && typeof document !== 'undefined' && createPortal(
+        <div className="sim-sheet" role="region" aria-label="Where it goes">
+          <div className="sim-sheet-h">
+            <b>{ITEMS.find((i) => i.id === drag.id)?.name}</b>
+            <span>Where does it go?</span>
+          </div>
+          <div className="sim-sheet-z">
+            {dragTargets.map((t) => (
+              <div key={t.key} data-drop={t.key} className={'sim-zone' + (overZone === t.key ? ' over' : '')}>
+                <b>{t.label}</b>
+                <i>{t.sub}</i>
+              </div>
+            ))}
+            {dragTargets.length === 0 && <p className="sim-zone-none">Nothing on this patient takes that.</p>}
+          </div>
+        </div>,
+        document.body
+      )}
+
       {selItem && (
         <div className="sim-card">
           <div className="sim-card-h">
@@ -478,6 +564,8 @@ export function SimPage() {
               <p>Nothing you do here can harm anyone, and there is no penalty for trying something that turns out wrong.
                 The numbers on the monitor are computed from a physiological model, and every drug on the shelf carries
                 its dose and its source. When you are ready, hang the fluid, load the pump, and watch what the patient does.</p>
+              <p>There is sound: a pulse tone that follows the saturation, and alarms in two priorities. It starts
+                when you turn it on in the header, because no browser will make noise until you ask it to.</p>
               <p>{FICTION_NOTICE}</p>
             </div>
             <ul className="sim-objs">
