@@ -118,13 +118,14 @@
     "batch-116.json",
     "batch-117.json",
     "batch-118.json",
-    "batch-119.json"
+    "batch-119.json",
+    "batch-120.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
       "adult": 649,
-      "maternal_child": 515,
+      "maternal_child": 519,
       "fundamentals": 337,
       "management": 166
     },
@@ -562,7 +563,7 @@
         "child_fever": 1,
         "paediatric_fluid_calculation": 1,
         "fetal_distress": 1,
-        "newborn_assessment": 1,
+        "newborn_assessment": 5,
         "breastfeeding": 2,
         "breastfeeding_action": 1,
         "breastfeeding_evaluate": 1,
@@ -2402,7 +2403,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1503,
+      "mcq": 1507,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2420,19 +2421,19 @@
     }
   },
   "totals": {
-    "gulf": 1667,
+    "gulf": 1671,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3421,
+    "items": 3425,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1627,
+    "gulf": 1631,
     "nclex": 1544
   },
   "casesByTrack": {
