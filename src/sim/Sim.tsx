@@ -542,6 +542,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                 <button className="sim-vent-circuit sim-vent-suction" onClick={() => simRef.current?.suction()}>Suction the tube</button>
               </div>
               <p className="sim-vent-note">
+                PEEP buys oxygenation and costs preload: raise it and the saturation climbs
+                while the pressure falls. The drier the patient, the more it costs.
+              </p>
+              <p className="sim-vent-note">
                 {vent.mode === 'VC'
                   ? 'Volume control: the set rate and volume take over the patient\'s own breathing. Plateau is measured with a half-second pause.'
                   : 'Pressure support: the patient triggers every breath and sets the volume; the rate here is the backup.'}
