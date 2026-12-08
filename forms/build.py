@@ -398,6 +398,22 @@ def stage_probe():
             print(f"  probe {r.get('status')} {r.get('first')} {d['title'][:50]}", file=sys.stderr)
 
 
+def sweep_stamp(probe, st):
+    """The time the page calls its last sweep, or None when nothing has ever been checked.
+
+    A probe's own finish time when a probe ran; otherwise the newest verification already in
+    state, because a bare emit re-derives the page from state and must not re-date it. The last
+    resort is None, not this run's clock: `ts` used to end this chain, and a first emit on an empty
+    tree would then print its own build time as the sweep. render_page() turns None into "never
+    swept" rather than a borrowed date.
+
+    Its own function so the rule can be exercised without running an emit: see forms/test_stamp.py.
+    """
+    return (probe.get('at')
+            or max((d.get('last_verified') or '' for d in st.get('documents', {}).values()), default='')
+            or None)
+
+
 def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
@@ -418,10 +434,7 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
-    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
-    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                      default='') or ts
+    probe_at = sweep_stamp(probe, st)
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -899,9 +912,13 @@ def render_page(m):
         f'<span class="fg-detail">{esc(e.get("detail"))}</span></li>'
         for e in m['log'][:24])
 
+    # "last sweep <date>" only when a sweep happened. when() returns "never" for an absent value,
+    # and "last sweep never" is a sentence nobody should have to read: say it plainly instead.
+    swept = (f'last sweep {when(m["probe_at"])}' if m.get('probe_at')
+             else 'never swept, every date below is the publisher\'s own')
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions · '
-             f'last sweep {when(m.get("probe_at") or m["generated_at"])}')
+             f'{swept}')
 
     return '''<!doctype html>
 <html lang="en">
