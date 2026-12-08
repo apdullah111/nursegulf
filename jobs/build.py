@@ -541,7 +541,7 @@ def amh():
     for t in items:
         if not NURSE.search(t): continue
         out.append(dict(title=t,employer='American Mission Hospital',city="A'ali / Manama",country='BH',
-            url=AMH_URL,posted=None,deadline=None,source='AMH',sector='hospital',
+            url=AMH_URL,posted=None,deadline=None,source='AMH',sector='hospital',apply_email='hr@amh.org.bh',
             description=f"{t} at King Hamad American Mission Hospital, A'ali and Manama. {AMH_REQ}",min_years=5))
     return out
 
@@ -819,7 +819,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
-        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type')} for r in js]}
+        c={'code':code,'name':name,'name_ar':ar,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
@@ -865,7 +865,7 @@ def emit(rows,probe=False):
             sm=summarise(full)
             if sm: r['summary']=sm
             if isinstance(r.get('skills'),list): r['skills']=r['skills'][:4]
-            for k in ('deadline','min_years','skills','employment_type','summary'):
+            for k in ('deadline','min_years','skills','employment_type','summary','apply_email'):
                 if r.get(k) in (None,'',[],{}): r.pop(k,None)
             if full: d[r['id']]=full
         if d: desc_out[c['code']]=d

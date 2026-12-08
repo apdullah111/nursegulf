@@ -106,7 +106,11 @@ Always present, on every row:
 
 `salary` object: `{ "min": n, "max": n, "currency": "SAR", "period": "year"|"month"|"hour", "estimated": true|false }`. `estimated: true` means derived from a named published national scale, not stated by the employer; false means the employer published the range.
 
-Optional, omitted when empty: `summary` (plain text, 180 characters max, 2,622 rows), `deadline` (YYYY-MM-DD), `min_years` (int), `skills` (array, at most 4 strings), `employment_type` (string).
+Optional, omitted when empty: `summary` (plain text, 180 characters max), `deadline` (YYYY-MM-DD), `min_years` (int), `skills` (array, at most 4 strings), `employment_type` (string), `apply_email` (string).
+
+`apply_email` is set when the employer publishes one page listing several vacancies instead of a page per posting, and the application route is an email address stated on that page. Today that is American Mission Hospital in Bahrain (hr@amh.org.bh, eight nursing vacancies on one page).
+
+Consumer rule for those rows: the link is the board, not the vacancy. Show the address on the card (`apply_email`) so a nurse can act from it, and do not label the action as if it opens one specific posting. Where `apply_email` is present the action should read as "see the vacancies and apply" and the card should make clear the list is on the employer's page. Every other row keeps the direct posting link and the current label.
 
 `description` is no longer in any list payload. It lives only in the desc parts.
 
