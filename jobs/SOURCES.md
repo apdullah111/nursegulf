@@ -444,7 +444,14 @@ a county, replacing the single IE row the feed carried before. robots.txt allows
 22 postings read one at a time by the Gulf agent, one request each with a pause, each confirmed
 live with a full posting page: SEHA 18 (Abu Dhabi 10, Al Ain 8, dates 2026-09-25 to 2026-11-23),
 Mediclinic Middle East 3 (Dubai, 2026-11-26 and 2026-12-04), Bahrain Specialist Hospital 1.
-The rows are carried exactly as read. The Bahrain Specialist Hospital row has no posted date and
-no city because its page gives neither, so both stay blank: an undated real vacancy is better than
-a filled-in guess. Baseline for the first time: 22 rows read, 22 live, 0 dead, 0 unjudgeable.
+The rows are carried exactly as read. Bahrain Specialist Hospital now carries three rows
+(Registered Nurse (Dialysis), Registered Nurse, Director of Nursing (Arabic speaking)), all on the
+employer's own site and all undated, with city blank on all three because their pages say Bahrain
+and never name a city. An undated real vacancy is better than a filled-in guess. Running total:
+25 rows read, 25 live, 0 dead, 0 unjudgeable.
+
+## Doors that did not open, 8 December 2026
+Mouwasat (SA) and Sultan Qaboos (OM): each failed twice at a slow rate, so both are recorded as
+blocked at their end, not as an employer with no vacancies. An empty country must never be read as
+a country without jobs.
 Files: jobs/inbound/{seha,mediclinic,bsh}.json, merged by the gulfinbound stage.
