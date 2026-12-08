@@ -74,6 +74,7 @@
 .iv-asked-h{margin:0 0 var(--sp-2);font:650 var(--fs-meta)/1.4 var(--ff-head);color:var(--ink-3);letter-spacing:.02em}
 .iv-asked-list{margin:0;padding-left:1.15em;display:grid;gap:10px}
 .iv-asked-q{font:400 var(--fs-small)/1.6 var(--ff-body);color:var(--ink)}
+.iv-asked-model{display:block;margin-top:6px;font:400 var(--fs-small)/1.6 var(--ff-body);color:var(--ink-3)}
 .iv-asked-a{margin-top:6px;padding:8px 11px;border:1px solid var(--line);border-radius:var(--r-3);background:var(--surface)}
 .iv-asked-a summary{cursor:pointer;font:600 var(--fs-meta)/1.5 var(--ff-head);color:var(--c-accent-ink)}
 .iv-asked-a[open] summary{margin-bottom:6px}

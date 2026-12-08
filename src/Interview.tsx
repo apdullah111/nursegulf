@@ -166,7 +166,13 @@ const ReportedQuestions = ({ c }: { c: Collection }) => {
           {g.title ? <h3 className="iv-asked-h">{g.title}</h3> : null}
           <ol className="iv-asked-list">
             {g.questions.map((q, qi) => (
-              <li className="iv-asked-q" key={`${gi}-${qi}`}>{q.text}</li>
+              <li className="iv-asked-q" key={`${gi}-${qi}`}>
+                {q.text}
+                {/* The written answer sits under the question, unlabelled: no heading, no tag, no
+                    source line, nothing that turns it into a citation. A question with no answer
+                    yet renders as the question alone rather than an empty frame. */}
+                {q.answer ? <span className="iv-asked-model">{q.answer}</span> : null}
+              </li>
             ))}
           </ol>
         </div>

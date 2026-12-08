@@ -50,7 +50,7 @@ export type PhotoRec = { src: string; caption?: string; alt?: string; credit?: s
  * asked is only useful to a reader if it is the thing they will hear. `items` is a pointer, not a
  * claim that the item is the whole answer, and it is absent where the bank has nothing to point at.
  */
-export type ReportedQuestion = { text: string; items?: string[] };
+export type ReportedQuestion = { text: string; items?: string[]; answer?: string };
 
 /** A hospital's reported questions, grouped the way the report grouped them: by subject, or by
  *  stage where the interview had stages. */
