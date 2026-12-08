@@ -505,8 +505,10 @@
     var error = formError();
     var btn = submitBtn('Create account');
 
-    var foot = h('div', { class: 'ng-foot' }, [consentWrap, error, btn]);
-    var form = h('form', { novalidate: true, autocomplete: 'on' }, [name.node, email.node, phone.node, pw.node, keyid.node, foot]);
+    /* The consent line scrolls with the fields. Pinned with the button it sat on
+       top of the last field on a phone and hid the field's own helper text. */
+    var foot = h('div', { class: 'ng-foot' }, [error, btn]);
+    var form = h('form', { novalidate: true, autocomplete: 'on' }, [name.node, email.node, phone.node, pw.node, keyid.node, consentWrap, foot]);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -1200,42 +1202,41 @@
 
   function paintAllowance() {
     /* Someone who has signed up and is waiting for the hand-sent code needs a
-       way back into the code step from anywhere, not only from a gated click. */
+       way back into the code step, not only from a gated click. */
     var waiting = !!(state.session && !state.verified);
-    var show = waiting || (!(state.session && state.verified) && routeName() === 'practice');
+    var slot = document.querySelector('[data-free-slot]');
+    var show = !!slot && (waiting || (!(state.session && state.verified) && routeName() === 'practice'));
     if (!show) {
       if (freeBadge) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
       return;
     }
     var left = allowanceLeft();
     var spent = left === 0;
+    /* The count lives in the question header row, as part of the question. It
+       never floats over content. React leaves this empty slot alone. */
+    if (freeBadge && freeBadge.parentNode !== slot) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
     if (!freeBadge) {
       freeBadge = h('button', { class: 'ng-free ng-root', type: 'button' });
-      /* Corner, not centre: the practice card is centred and a pill across the
-         middle of it covers the very line it is counting. */
-      var low = (window.innerWidth || 0) < 760;
-      freeBadge.style.cssText = 'position:fixed;left:14px;bottom:' + (low ? 70 : 14) + 'px;z-index:60;' +
-        'border:1px solid rgba(45,212,191,.45);background:rgba(7,13,16,.92);color:#e7fffb;' +
-        'font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.01em;padding:8px 12px;border-radius:999px;' +
-        'box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer';
       freeBadge.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
         if (state.session && !state.verified) { openDialog('code'); return; }
         openDialog('signup', { offer: allowanceLeft() === 0 });
       });
-      document.body.appendChild(freeBadge);
+      slot.appendChild(freeBadge);
     }
     var said = waiting
-      ? 'Finish setting up - enter your code'
+      ? 'Enter your code'
       : spent
-        ? 'Free items used - create an account'
-        : left + ' of ' + FREE_ITEMS + ' free items left';
+        ? 'Free items used - sign up'
+        : left + ' of ' + FREE_ITEMS + ' free';
+    var tone = spent || waiting ? 'amber' : 'teal';
     if (said !== freeSaid) {
       freeSaid = said;
       freeBadge.textContent = said;
-      freeBadge.style.borderColor = spent ? 'rgba(251,191,36,.65)' : 'rgba(45,212,191,.45)';
+      freeBadge.setAttribute('data-tone', tone);
+      freeBadge.setAttribute('aria-label', waiting ? 'Enter your activation code' : spent ? 'Free items used. Create an account to keep your answers' : left + ' of ' + FREE_ITEMS + ' free items left');
     }
-    if (spent) promptOnce();
+    if (spent && !waiting) promptOnce();
   }
 
   /* At ten the offer appears once, by itself. Not on every later render. */
@@ -1253,6 +1254,14 @@
   window.addEventListener('hashchange', function () { setTimeout(paintAllowance, 80); });
   window.addEventListener('popstate', function () { setTimeout(paintAllowance, 80); });
   setInterval(paintAllowance, 1200);
+  /* The question row is re-created as the app moves between screens; follow it. */
+  try {
+    var pending = 0;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = requestAnimationFrame(function () { pending = 0; paintAllowance(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) { /* the interval still repaints */ }
 
   /* ---------------------------------------------------------------- boot */
 

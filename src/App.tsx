@@ -1184,6 +1184,7 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
         <div>
           <span className="qhead-n">Question {i + 1} of {set.length}</span>
           <span className="tag level">{q.difficulty}</span>
+          <span data-free-slot="" />
         </div>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
       </div>
