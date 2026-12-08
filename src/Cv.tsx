@@ -4,7 +4,8 @@ import {
 } from '@tabler/icons-react';
 import { Bar, Counter, Tilt, reducedMotion } from './motion';
 import { parseCV, type ParsedCV } from './cv/parse';
-import { evaluate, rankPostings, type CvProfile, type Evaluation, type Ranking, type ReqFile } from './cv/score';
+import { CANNOT_KNOW, evaluate, rankPostings, type CvProfile, type Evaluation, type Ranking, type ReqFile } from './cv/score';
+import { readGeneral } from './cv/general';
 import { DESTINATIONS } from './cv/requirements';
 import { extractFile } from './cv/extract';
 import { loadJobs, type Job } from './jobs';
@@ -77,7 +78,9 @@ function FindingRow({ f, i }: { f: Evaluation['findings'][number]; i: number }) 
 }
 
 export function Cv() {
-  const [dest, setDest] = useState('SA');
+  // No country to start with: the first reading is the CV on its own, and a country is an overlay
+  // the visitor asks for rather than the frame everything is read through.
+  const [dest, setDest] = useState<string | null>(null);
   const [text, setText] = useState('');
   const [fileName, setFileName] = useState('');
   const [problem, setProblem] = useState('');
@@ -100,10 +103,10 @@ export function Cv() {
     return () => { live = false; };
   }, []);
 
-  const destInfo = DESTINATIONS.find((d) => d.code === dest) || DESTINATIONS[0];
+  const destInfo = DESTINATIONS.find((d) => d.code === dest) || null;
 
   useEffect(() => {
-    if (!parsed || !RANKABLE.has(dest)) { setReq(null); setReqState('idle'); return; }
+    if (!parsed || !dest || !RANKABLE.has(dest)) { setReq(null); setReqState('idle'); return; }
     let live = true;
     setReqState('loading');
     fetch(`${BASE}cv/req-${dest}.json`, { cache: 'no-store' })
@@ -118,7 +121,7 @@ export function Cv() {
   }, [dest, !!parsed]);
 
   useEffect(() => {
-    if (!parsed) return;
+    if (!parsed || !dest) return;
     let live = true;
     setFeedState('loading');
     loadJobs()
@@ -134,9 +137,10 @@ export function Cv() {
     return () => { live = false; };
   }, [dest, !!parsed]);
 
-  const evaluation = useMemo(() => (parsed ? evaluate(parsed, dest, profile) : null), [parsed, dest, profile]);
+  const general = useMemo(() => (parsed ? readGeneral(parsed) : null), [parsed]);
+  const evaluation = useMemo(() => (parsed && dest ? evaluate(parsed, dest, profile) : null), [parsed, dest, profile]);
   const ranking: Ranking | null = useMemo(
-    () => (parsed && jobs && RANKABLE.has(dest) ? rankPostings(parsed, jobs, req, dest) : null),
+    () => (parsed && jobs && dest && RANKABLE.has(dest) ? rankPostings(parsed, jobs, req, dest) : null),
     [parsed, jobs, req, dest],
   );
 
@@ -180,20 +184,11 @@ export function Cv() {
         <span className="eyebrow"><span className="dot" />CV check</span>
         <h1>What your CV already proves</h1>
         <p className="sub">
-          Your CV is read against the requirements the postings in this feed actually state, and,
-          for Saudi Arabia, against the SCFHS classification file this site documents. Every line
-          below names what it came from. Nothing here guesses.
+          First the CV on its own: what a reader sees in the first ten seconds, what is missing, and
+          what is vague. Then, if you are applying to a particular country, what that country's
+          postings ask for. Every line below names what it came from. Nothing here guesses.
         </p>
       </header>
-
-      <div className="cv-dest" role="group" aria-label="Where you are applying">
-        <span className="cv-dest-label">Applying to</span>
-        {DESTINATIONS.map((d) => (
-          <button key={d.code} className={'cv-chip' + (d.code === dest ? ' on' : '')} onClick={() => setDest(d.code)}>
-            {d.name}
-          </button>
-        ))}
-      </div>
 
       <div className="card pad cv-input">
         <div className="cv-input-head">
@@ -235,7 +230,88 @@ export function Cv() {
 
       <div ref={outRef} className="cv-out" />
 
-      {evaluation && (
+      {parsed && general && (
+        <>
+          <div className="card pad cv-verdict">
+            <div className="cv-verdict-top">
+              <div className="cv-verdict-num">
+                <Ring pct={general.percent} />
+                <div className="cv-verdict-mid">
+                  <strong className={`${general.met}/${general.total}`.length > 4 ? 'long' : ''}><Counter value={general.met} /><span>/{general.total}</span></strong>
+                  <em>checks</em>
+                </div>
+              </div>
+              <div className="cv-verdict-copy">
+                <h2>{general.headline}</h2>
+                <p>
+                  {general.met} of {general.total} things any reader of a nursing CV looks for, decided
+                  from your own text. No country is applied to this part.
+                </p>
+                <p className="cv-verdict-fine">
+                  The ring is the share of these checks that passed, weighted by how much each one
+                  matters. It is not a mark out of ten and it does not predict an employer's answer.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {general.findings.length > 0 && (
+            <section className="cv-block">
+              <h2 className="cv-h2">What to change</h2>
+              <ul className="cv-finds">
+                {general.findings.map((f, i) => <FindingRow key={f.id} f={f} i={i} />)}
+              </ul>
+            </section>
+          )}
+
+          {parsed.certificates.length > 0 && (
+            <section className="cv-block">
+              <h2 className="cv-h2">Recognised on the CV</h2>
+              <p className="cv-h-sub">Read from the text, with the date printed beside each one. Nothing was assumed.</p>
+              <div className="cv-certs">
+                {parsed.certificates.map((c) => (
+                  <div className={'cv-cert' + (c.expired ? ' dead' : '')} key={c.id}>
+                    <IconCircleCheck size={15} stroke={2.2} />
+                    <span>{c.label}</span>
+                    <em>{c.expires ? `valid to ${monthLabel(c.expires)}` : c.year ? `issued ${c.year}` : 'no date on it'}</em>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="cv-block cv-cannot">
+            <h2 className="cv-h2">What this cannot tell you</h2>
+            <ul>
+              {CANNOT_KNOW.map((c) => <li key={c}>{c}</li>)}
+            </ul>
+          </section>
+        </>
+      )}
+
+      <section className="cv-block cv-country">
+        <h2 className="cv-h2">Against a country, if you are applying to one</h2>
+        <p className="cv-h-sub">
+          Optional. The reading above is the CV on its own. Pick a country to add what its own
+          postings ask for, and where this CV falls short of them.
+        </p>
+
+        <div className="cv-dest" role="group" aria-label="Where you are applying">
+          <span className="cv-dest-label">Applying to</span>
+          {DESTINATIONS.map((d) => (
+            <button
+              key={d.code}
+              className={'cv-chip' + (d.code === dest ? ' on' : '')}
+              aria-pressed={d.code === dest}
+              onClick={() => setDest(dest === d.code ? null : d.code)}
+            >
+              {d.name}
+            </button>
+          ))}
+          {dest && <button className="cv-chip cv-chip-clear" onClick={() => setDest(null)}>Clear</button>}
+        </div>
+
+      {dest && evaluation && (
         <>
           <div className="card pad cv-verdict">
             <div className="cv-verdict-top">
@@ -254,7 +330,7 @@ export function Cv() {
                     ? `All ${evaluation.total} checks pass.`
                     : `${evaluation.met} of ${evaluation.total} checks pass. ${evaluation.findings.length} open, worst first.`}
                 </h2>
-                <p>{destInfo.note}</p>
+                <p>{destInfo?.note}</p>
                 <p className="cv-verdict-fine">
                   The ring is the share of these checks that passed, weighted by how much each one matters.
                   It is not a mark out of ten and it does not predict an employer's answer.
@@ -272,22 +348,6 @@ export function Cv() {
             </section>
           )}
 
-          {parsed && parsed.certificates.length > 0 && (
-            <section className="cv-block">
-              <h2 className="cv-h2">Recognised on the CV</h2>
-              <p className="cv-h-sub">Read from the text, with the date printed beside each one. Nothing was assumed.</p>
-              <div className="cv-certs">
-                {parsed.certificates.map((c) => (
-                  <div className={'cv-cert' + (c.expired ? ' dead' : '')} key={c.id}>
-                    <IconCircleCheck size={15} stroke={2.2} />
-                    <span>{c.label}</span>
-                    <em>{c.expires ? `valid to ${monthLabel(c.expires)}` : c.year ? `issued ${c.year}` : 'no date on it'}</em>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
           <section className="cv-block">
             <h2 className="cv-h2">Postings you match most closely</h2>
             <p className="cv-h-sub">
@@ -296,14 +356,14 @@ export function Cv() {
               It is not a chance of being hired, and nobody can know that before you apply.
             </p>
 
-            {!RANKABLE.has(dest) && (
+            {dest && !RANKABLE.has(dest) && (
               <div className="card pad cv-empty">
                 <IconInfoCircle size={18} stroke={1.8} />
-                <p>Nothing in the feed carries readable requirements for {destInfo.name} yet, so nothing there can be ranked.</p>
+                <p>Nothing in the feed carries readable requirements for {destInfo?.name} yet, so nothing there can be ranked.</p>
               </div>
             )}
 
-            {RANKABLE.has(dest) && ranking && (
+            {dest && RANKABLE.has(dest) && ranking && (
               <>
                 {top.length > 0 ? (
                   <ul className="cv-matches">
@@ -339,27 +399,20 @@ export function Cv() {
                     <IconInfoCircle size={18} stroke={1.8} />
                     <p>
                       {ranking.unrankable
-                        ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo.name} says what it requires in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
-                        : `No postings in ${destInfo.name} are in the feed today.`}
+                        ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo?.name} says what it requires in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
+                        : `No postings in ${destInfo?.name} are in the feed today.`}
                     </p>
                   </div>
                 )}
                 {top.length > 0 && ranking.unrankable > 0 && (
                   <p className="cv-h-sub cv-unranked">
-                    {ranking.unrankable} more postings in {destInfo.name} are left out because nothing readable says what they require.
+                    {ranking.unrankable} more postings in {destInfo?.name} are left out because nothing readable says what they require.
                     {ranking.belowLevel > 0 ? ` Another ${ranking.belowLevel} are aide or assistant posts, below the qualification on this CV.` : ''}
                     {ranking.source ? ` Requirement text came from ${ranking.source}.` : ''}
                   </p>
                 )}
               </>
             )}
-          </section>
-
-          <section className="cv-block cv-cannot">
-            <h2 className="cv-h2">What this cannot tell you</h2>
-            <ul>
-              {evaluation.cannotKnow.map((c) => <li key={c}>{c}</li>)}
-            </ul>
           </section>
 
           {evaluation.notes.length > 0 && (
@@ -372,6 +425,7 @@ export function Cv() {
           )}
         </>
       )}
+      </section>
     </section>
   );
 }
