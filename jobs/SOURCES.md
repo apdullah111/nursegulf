@@ -239,3 +239,10 @@ Oman is not a documented zero. Nothing here says Oman has no nursing vacancies; 
 ### Lead worth wiring next
 - **Muscat Private Hospital** - https://www.muscatprivatehospital.com/careers answers and lists at least one nursing vacancy ("Staff Nurse - Maternity"); robots.txt allows everything except /api/, /wp-admin/ and /wp-json/. A plain urllib fetch of that URL returns a 308 redirect that our `get()` does not follow, so the next step is to fetch the redirect target (the apex host) and parse the listing. This is the most promising fetchable Oman route found so far.
 
+## Ibn Al-Nafees Hospital (Bahrain) - SHIPPING 2026-12-08
+
+- Page: https://www.ibnalnafees.com/careers. Server-rendered WordPress/Elementor, fetched by the builder with urllib (143 KB, no challenge), robots.txt disallows only /wp-admin/ (and allows /wp-admin/admin-ajax.php).
+- One board-level nursing vacancy block, in the page's own words: 20 experienced staff nurses for medical and surgical wards, pediatric emergency, gynecology and ICU; bachelor or diploma degree in nursing; preference to registered nurses in Bahrain and GCC; a ready data-flow verification report is considered; 3 years' experience in medical and surgical wards; preference for immediate joiners; apply by filling their online career form with the subject line "Nurses".
+- No posted date and no page per posting, so the row is board-level: `listing_page: true`, `url` is the careers page, `min_years: 3`, `city` empty (the page names no city), no `apply_email` (none is published). The summary is the page's own requirement text.
+- Row: `bh-ibn-al-nafee-8ab58442d8`, Staff Nurses, Ibn Al-Nafees Hospital, BH. Bahrain goes 8 to 9; feed 5,545 to 5,546; index.json 349 KB gzipped.
+- The stage raises if the "staff nurses" block or the "career online form" sentence disappears, so a changed page fails loudly instead of returning zero rows.

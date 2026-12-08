@@ -546,6 +546,27 @@ def amh():
     return out
 
 
+# ---------------- Ibn Al-Nafees Hospital (Bahrain) ----------------
+# Server-rendered WordPress/Elementor careers page: one board-level nursing vacancy block, apply by their online form.
+INN_URL='https://www.ibnalnafees.com/careers'
+def ibnalnafees():
+    s=get(INN_URL)
+    txt=html.unescape(re.sub(r'\s+',' ',re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>',' ',s)))
+    i=txt.lower().find('staff nurses')
+    if i<0 or 'career online form' not in txt.lower():
+        raise RuntimeError('Ibn Al-Nafees careers page no longer carries the nurses block')
+    block=strip(txt[max(0,i-120):i+700])
+    j=block.find('Career Form')
+    if j>0: block=block[:j]
+    block=block.strip()
+    if not NURSE.search(block): raise RuntimeError('Ibn Al-Nafees nurses block lost its title')
+    out=[dict(title='Staff Nurses',employer='Ibn Al-Nafees Hospital',city='',country='BH',
+        url=INN_URL,posted=None,deadline=None,source='Ibn Al-Nafees',sector='hospital',
+        listing_page=True,min_years=3,
+        description=re.sub(r'^Ibn Al-?\s*Nafees Hospital,\s*','',block)[:1500])]
+    return out
+
+
 # ---------------- LAU Medical Center - Rizk Hospital (Lebanon) ----------------
 # Server-rendered listing: date, title, More link, per-posting Apply link with its own id.
 LAU_URL='https://www.laumcrh.com/careers/current-job-listings'
@@ -997,7 +1018,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','ibnalnafees','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
