@@ -579,17 +579,26 @@
    ],
    "explanation_correct": "Frequent urine contact, already reddened skin and loose stool all raise the risk of moisture damage and breakdown.",
    "explanations_wrong": {
-    "0": "Low fluid intake makes the urine more concentrated but is not the main skin insult here.",
+    "0": "Low fluid intake is a nutrition and hydration finding, not a moisture one. It does not change how much urine or stool sits on the skin, so it is not one of the moisture risk factors this item asks for.",
     "2": "A pad changed regularly limits exposure and lowers the risk.",
     "4": "Being able to turn himself reduces, rather than raises, his risk."
    },
-   "key_point": "Moisture risk: incontinence frequency, reddened skin, low intake, loose stool.",
+   "key_point": "Moisture risk: how often urine or stool sits on the skin, and skin that is already reddened. Low fluid intake is a nutrition finding, not a moisture one.",
    "correct_index": 3,
    "correct_indices": [
     1,
     3,
     5
    ],
+   "source": {
+    "title": "Prognostic factors for the development of incontinence-associated dermatitis (IAD): A systematic review (International Wound Journal 21(7):e14962)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11253026/",
+    "section": "Results - prognostic factors for IAD",
+    "licence": "CC BY-NC 4.0",
+    "noncommercial": true,
+    "grounds": "The review reports increased stool frequency, limited mobility and friction or shear as risk factors for incontinence-associated dermatitis, in its summary of prognostic findings.",
+    "adaptation": "The tested fact is the review's finding that stool frequency and limited mobility are risk factors for IAD. The item states the mobility finding in reverse, as a client who can turn himself, and offers low fluid intake as a decoy because the review does not list intake among the moisture risk factors. Nothing here is quoted: the grounds paraphrase the review in our own words. Checked by me, not by the build: the article text states stool frequency and limited mobility as prognostic factors (section Results), and its licence statement reads CC BY-NC 4.0. The build does not fetch cited URLs, so that match is not machine-checked. A permissive source was looked for first and did not turn up: the candidates I found for this fact were this CC BY-NC review, a critical review whose full text would not load, and a Wounds International best-practice document under conventional copyright, so the NC fallback is deliberate and recorded here."
+   },
    "id": "nclex-1511"
   },
   {
