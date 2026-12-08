@@ -785,6 +785,41 @@ def saudihosp(limit=40):
             description=desc[:4000]))
     return out
 
+# ---------------- Jordan University Hospital ----------------
+# Server-rendered announcement list: every entry has its own detail page, a start
+# date and an end date. Today it carries intern intake only; the stage exists so a
+# nursing announcement lands in the feed the day it is published.
+JUH_LIST='https://hospital.ju.edu.jo/Lists/hosp_job/all_job.aspx'
+JUH_BASE='https://hospital.ju.edu.jo/Lists/hosp_job/'
+def juh():
+    s=get(JUH_LIST)
+    out=[]; today=datetime.date.today().isoformat()
+    for tr in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>',s):
+        m=re.search(r'job_details\.aspx\?ID=(\d+)',tr)
+        if not m: continue
+        t=strip(html.unescape(re.sub(r'<[^>]+>',' ',tr)))
+        d0=re.search(r'(\d{4}-\d{2}-\d{2})',t); d1=re.findall(r'(\d{4}-\d{2}-\d{2})',t)
+        posted=d0.group(1) if d0 else None
+        deadline=d1[-1] if len(d1)>1 else None
+        title=re.sub(r'^.*?\d{4}-\d{2}-\d{2}','',t)
+        title=re.sub(r'\d{4}-\d{2}-\d{2}','',title)
+        title=re.sub(r'(بداية الاعلان|نهاية الاعلان|التفاصيل|اعلان)','',title).strip(' :|')
+        title=re.sub(r'\s+',' ',title).strip()
+        if not title or not NURSE.search(title): continue
+        if deadline and deadline<today: continue
+        url=JUH_BASE+'job_details.aspx?ID='+m.group(1)
+        desc=''
+        try:
+            dp=get(url)
+            dt=strip(html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>',' ',dp))))
+            desc=dt[:2500]
+        except Exception:
+            pass
+        out.append(dict(title=title,employer='Jordan University Hospital',city='Amman',country='JO',
+            url=url,posted=posted,deadline=deadline,source='Jordan University Hospital',sector='hospital',
+            listing_page=False,description=desc))
+    return out
+
 def muscat():
     s=get(MPH_URL)
     if 'Current Openings' not in s or 'job-row' not in s: raise RuntimeError('Muscat Private Hospital careers page lost its openings block')
@@ -1283,7 +1318,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','jojobhub','saudihosp','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):

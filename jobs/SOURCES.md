@@ -441,3 +441,12 @@ Hospital) and one door that is shut for maintenance (KHCC/Akhtaboot).
 Also noted: King Hussein Cancer Center's portal (`jobs.khcc.jo`) was an Akhtaboot
 maintenance page at 07:00 on 2026-12-08. A re-check is scheduled for 11:00 the same
 day; if it is still in maintenance that is the answer for now.
+
+**Status of the three above, for whoever sweeps Jordan next.** Jordan University
+Hospital is now a stage in the daily build (`juh`). It parses the announcement list
+into title, start date, end date and detail URL, and yields 0 rows on the day it
+was added because both live announcements are intern intake. Nothing to report on
+the quiet days; the day a nursing announcement appears, it ships with real dates
+straight from the hospital's own page. Specialty Hospital and Islamic Hospital are
+closed: both publish an application form and no vacancy list, so do not re-probe
+them.
