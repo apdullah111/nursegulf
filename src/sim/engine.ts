@@ -391,8 +391,14 @@ export class Sim {
     const spo2 = clamp(this.spo2Lag * 100 + noise, 45, 100);
 
     // ---- perfusion ---------------------------------------------------------
-    // pleth amplitude and lactate clearance follow flow, not pressure
-    const perfusion = clamp((co / 5.2) * (9 / Math.max(4, svr)), 0.12, 1.5);
+    /* Perfusion is flow reaching tissue, and flow needs a pressure head to reach it: a warm
+       septic circulation can run a high cardiac output and still under-perfuse because the
+       pressure is too low to drive it. Modelling it as flow alone made the bedside report a
+       shocked patient as well perfused - 1 s cap refill and 90 mL of urine at a MAP of 54 -
+       which teaches a learner to believe the monitor over the patient. The head is empty
+       below about 40 mmHg and full by about 75; between those it scales the flow. */
+    const pressureHead = clamp((map - 40) / 32, 0, 1.25);
+    const perfusion = clamp((co / 5.2) * pressureHead, 0.05, 1.4);
 
     /* Airway pressures. Compliance falls as shunt rises (a stiff, consolidated lung) and
        as the chest fills with volume; the peak carries a resistive term on top of the
@@ -542,7 +548,10 @@ export class Sim {
           why: 'sedation ' + v.sedation.toFixed(2) + ', MAP ' + v.map.toFixed(0) };
       }
       case 'mottling': {
-        const mottled = s.svr > 9.5 && v.perfusion < 0.55;
+        /* mottling is a skin-perfusion sign, not a tone sign: a warm septic patient with a low
+           SVR still mottles when the skin stops being perfused, so this keys on perfusion and
+           leaves skin temperature to carry the tone */
+        const mottled = v.perfusion < 0.35;
         return { label: 'Skin', value: mottled ? 'Mottled to the knees' : 'No mottling',
           why: 'SVR ' + s.svr.toFixed(1) + ', perfusion ' + v.perfusion.toFixed(2) };
       }
