@@ -9,6 +9,10 @@ const Heart3D = React.lazy(() => {
     with pointer parallax. Nothing is drawn in its place before it arrives. */
 export function Heart() {
   const ref = useRef<HTMLDivElement | null>(null);
+  /* A still of the frame the canvas draws first. It lives here, not inside Heart3D,
+     because Heart3D mounts a frame after load and this has to be on screen from the
+     hero's first paint. It fades out on the canvas's first painted frame. */
+  const posterRef = useRef<HTMLImageElement | null>(null);
   // the model and its loader are their own chunks: mount after first paint
   const [mount3d, setMount3d] = useState(false);
   useEffect(() => {
@@ -67,7 +71,14 @@ export function Heart() {
       <div className="heart-3d">
         {/* nothing stands in for the model: the hero stays empty until the
             anatomical heart itself is on screen, so no other heart is ever seen */}
-        {mount3d && <React.Suspense fallback={null}><Heart3D /></React.Suspense>}
+        <img
+          ref={posterRef}
+          className="heart-poster"
+          src={((import.meta as any).env?.BASE_URL || '/') + 'models/heart-poster.webp'}
+          alt=""
+          decoding="async"
+        />
+        {mount3d && <React.Suspense fallback={null}><Heart3D onFirstFrame={() => posterRef.current?.classList.add('is-gone')} /></React.Suspense>}
       </div>
       <div className="heart-sparks">
         {Array.from({ length: 9 }).map((_, i) => <i key={i} style={{ ['--i' as any]: i }} />)}
