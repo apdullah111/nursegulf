@@ -34,5 +34,13 @@ the loader will read the change as a regression the first time Start feels slow.
 3. Split the error path: a failed bank chunk -> "a chunk failed, retry"; chunkFailureScreen()/reload-once stays for genuine stale deploys (vite:preloadError on a route).
 4. Independent defect, same file: any single chunk failure kills the whole practice page because one rejection poisons the shared promise.
 
+## Baseline warning (read before you run the gate)
+A clean build of this source does not reproduce the bytes live serves. Unmodified source at e4a0ee4
+builds to assets/index-D3Rt9OdT.js; the site serves assets/index-DOIEJb1s.js. They are different builds
+of the same tree, so the live bytes are not a baseline: a before/after that straddles them measures the
+build environment as much as the change, and it will read clean and confident and be wrong.
+Before = unmodified source build. After = changed source build. Same machine, same serving, same profile,
+three runs each, spread reported. The live site is a sanity check that the build behaves like it, nothing more.
+
 ## Gate (unchanged)
 12 rows (gulf: adult, maternal_child, fundamentals, management; nclex: physiological_adaptation, pharm, risk_potential, safety_infection_control, management_of_care, health_promotion, psychosocial, basic_care) each a question on screen or a fail; usable-question median over 3 runs, same profile (390x844, DPR3, mobile, Slow 4G 1.6/0.75, 150ms, cache off, 4x CPU); picker-ready vs chunk wave; failed-chunk message test; stale-deploy message test.
