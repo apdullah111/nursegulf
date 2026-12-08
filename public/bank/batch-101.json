@@ -992,10 +992,10 @@
     "The nurse cleans hands again before touching the client",
     "The nurse wears the mask around the neck after leaving"
    ],
-   "explanation_correct": "Hand hygiene before the mask, covering the nose and mouth, hand hygiene before contact and removing the mask by the front are all correct.",
+   "explanation_correct": "Hand hygiene before putting the mask on, covering the nose and mouth, and hand hygiene again before touching the client are the correct steps here.",
    "explanations_wrong": {
     "0": "A mask is not reused for another client.",
-    "3": "Removing by the front surface with hand hygiene is the correct final step rather than an error.",
+    "3": "The front of the mask is contaminated, so removing it by the front surface is not correct practice; the mask comes off by its ties.",
     "5": "A mask worn around the neck is contaminated and useless."
    },
    "key_point": "Droplet precautions: mask over nose and mouth, hand hygiene before contact, new mask each time.",
@@ -1005,7 +1005,15 @@
     2,
     4
    ],
-   "id": "nclex-1753"
+   "id": "nclex-1753",
+   "source": {
+    "title": "Sequence for Putting On and Removing Personal Protective Equipment (PPE) (CDC)",
+    "url": "https://www.cdc.gov/healthcare-associated-infections/media/pdfs/ppe-sequence-p.pdf",
+    "section": "How to safely remove PPE, step 4: mask or respirator",
+    "licence": "Public domain (US federal government work, CDC/ATSDR; attribution required)",
+    "grounds": "Grasp bottom ties or elastics of the mask/respirator, then the ones at the top, and remove without touching the front",
+    "adaptation": "Item written for this bank from the cited fact; the fact, not the wording, came from the source."
+   }
   },
   {
    "track": "nclex",
