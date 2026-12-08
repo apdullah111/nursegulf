@@ -11,8 +11,8 @@ export const usPage: Page = {
   kicker: 'United States · NCLEX-RN',
   title: 'The U.S. licence, from the state board to the visa: what actually gates you',
   lede:
-    'There is no federal nursing licence, no NCLEX centre in Egypt, and one number decides whether you can apply at all: a Social Security Number. This is the whole path with the gates in the order you meet them.',
-  checked: '7 December 2026',
+    'There is no federal nursing licence, no NCLEX centre in Egypt, and one number decides whether you can apply at all: a Social Security Number. The licence itself is finishable in 9 to 18 months. The immigrant visa at the end is a queue of years, and it is on this page before the fees rather than after them.',
+  checked: '8 December 2026',
   sections: [
     {
       id: 'board',
@@ -62,6 +62,7 @@ export const usPage: Page = {
               ['Ohio', 'Required by state and federal law on the application', 'TOEFL iBT 84 as printed on a 2021 form: old scale, treat as stale'],
               ['Georgia', 'SSN appears on the checklist', 'TOEFL where required'],
               ['Virginia', 'Not addressed; the board says contact it before filing if you have no SSN', 'Yes, and it republishes the federal table'],
+              ['Texas', 'Not required to apply or test; the board publishes a fingerprint route for applicants with no SSN', 'Yes, if the programme was not conducted in English'],
             ],
           },
           list: [
@@ -73,8 +74,9 @@ export const usPage: Page = {
             { t: 'Ohio', d: 'USD 75 plus a transaction fee. Evaluation: CES Professional Report, sent by TruMerit to the board.' },
             { t: 'Georgia', d: 'USD 40. Evaluation: TruMerit.' },
             { t: 'Virginia', d: 'Fee not verified. Evaluation: a board-approved independent review.' },
+            { t: 'Texas', d: 'Fee not verified. Evaluation: a CES Full Education Professional report dated within one year, plus a verification of licensure from every country where you are licensed. The jurisprudence exam comes before the authorisation to test.' },
           ],
-          facts: [{ k: 'Read from', v: 'Each board\'s own page on 7 December 2026', src: [S.nysedFaq, S.nysedPath5, S.flEdu, S.ncbon, S.miGuide, S.ilAffidavit, S.ohSample, S.gaGuide, S.vaIntl] }],
+          facts: [{ k: 'Read from', v: 'Each board\'s own page, on 7 and 8 December 2026', src: [S.nysedFaq, S.nysedPath5, S.flEdu, S.ncbon, S.miGuide, S.ilAffidavit, S.ohSample, S.gaGuide, S.vaIntl, S.txExam, S.txNoSsn] }],
         },
         {
           n: '4',
@@ -99,6 +101,7 @@ export const usPage: Page = {
           list: [
             { t: 'New York', d: 'The cheapest and cleanest door with no SSN and no English test: USD 143, and TruMerit\'s New York service at USD 425 replaces the general evaluation. Not a compact state, so the licence is good in New York only.' },
             { t: 'Florida and North Carolina', d: 'The practical choices if the plan is a high-volume hospital system in the South. Both require an English test and both withhold the licence until an SSN exists.' },
+            { t: 'Texas', d: 'Open to an applicant with no SSN, and the only board here that publishes the fingerprint workaround in full: service code 11G64G, prints on an FBI FD-258 card taken by a law enforcement agency, USD 10 plus USD 29.75. Strictest on documents: the jurisprudence exam before the authorisation to test, a CES report dated within one year, and a first-time international applicant must be within four years of graduation.' },
             { t: 'Anywhere else', d: 'Do not pick a state you do not intend to work in. Endorsement to a second state is another application and another fee.' },
           ],
         },
@@ -229,6 +232,16 @@ export const usPage: Page = {
         },
         {
           n: '14',
+          title: 'What the tests cost in Egypt',
+          list: [
+            { t: 'IELTS, through the British Council in Egypt', d: 'EGP 10,200 for IELTS on computer, Academic or General Training. IELTS for UK Visas and Immigration is EGP 11,500, and IELTS for UKVI Life Skills EGP 6,900.' },
+            { t: 'TOEFL iBT, PTE Academic and OET', d: 'No Egypt price is published on a page that can be read. ETS shows the TOEFL fee only after you pick a testing location, Pearson shows the PTE price only after you pick where you will take it, and the OET fee page did not load. Check all three at booking.' },
+          ],
+          facts: [{ k: 'The one cost that is published', v: 'EGP 10,200 for IELTS Academic, on computer, in Egypt', checked: '8 December 2026', src: [S.bcIelts] }],
+          gap: 'This page prints no TOEFL, PTE or OET fee for Egypt, because none of the three is published outside a booking flow. Budget from the IELTS figure and take the rest at booking.',
+        },
+        {
+          n: '15',
           title: 'The four traps',
           list: [
             { t: 'The scale changed', d: 'TOEFL changed its scoring in January 2026. Boards still printing 84 or 76 are quoting the old scale, while the federal figure is now 4.5. Comparing a new score to an old threshold is how people book the wrong exam.' },
@@ -244,7 +257,7 @@ export const usPage: Page = {
       title: 'The NCLEX: registration, the fee rise, and the seat',
       steps: [
         {
-          n: '15',
+          n: '16',
           title: 'The order, and what can overlap',
           list: [
             { t: '1', d: 'Apply to the state board for licensure.' },
@@ -261,7 +274,7 @@ export const usPage: Page = {
           facts: [{ k: 'Source', v: 'Candidate bulletin, and NYSED pathway 5', checked: '7 December 2026', src: [S.nclexBulletin, S.nysedPath5] }],
         },
         {
-          n: '16',
+          n: '17',
           title: 'The fee, and the date it changes',
           table: {
             head: ['Item', 'Now', 'From 1 February 2027'],
@@ -279,18 +292,19 @@ export const usPage: Page = {
           facts: [{ k: 'Fee rise', v: 'Announced by NCSBN; registrations completed before the date are charged the current fee', checked: '7 December 2026', src: [S.nclexFees, S.nclexFeeChange] }],
         },
         {
-          n: '17',
+          n: '18',
           title: 'The mechanics that decide whether you lose the fee',
           facts: [
             { k: 'Program code', v: 'Required at registration; it is the board\'s code, from a list linked off the registration page', checked: '7 December 2026', src: [S.nclexReg, S.nclexCodes] },
             { k: 'Registration lifetime', v: '365 days waiting for the board to make you eligible; if eligibility never comes, the fee is forfeited', checked: '7 December 2026', src: [S.nclexBulletin] },
             { k: 'Two open registrations', v: 'Not allowed for the same exam', checked: '7 December 2026', src: [S.nclexBulletin] },
-            { k: 'Authorization to Test', v: 'Valid for the period the board sets, 90 days on average, 180 in North Carolina; it cannot be extended', checked: '7 December 2026', src: [S.nclexBulletin, S.ncbon] },
+            { k: 'Authorization to Test', v: 'Valid for the period the board sets, 90 days on average, and it cannot be extended. Texas publishes 75 days, North Carolina 180; New York and Florida publish no number', checked: '8 December 2026', src: [S.nclexBulletin, S.ncbon, S.txExam] },
+            { k: 'If it expires', v: 'You re-register and pay again; there is no extension for any reason', checked: '8 December 2026', src: [S.ncsbnAtt] },
             { k: 'Appointment offer', v: 'Within 30 days for a first-time candidate, 45 days for a repeat candidate', checked: '7 December 2026', src: [S.nclexBulletin] },
           ],
         },
         {
-          n: '18',
+          n: '19',
           title: 'Where the exam can be sat, and why the two lists disagree',
           body: [
             'There is no NCLEX centre in Egypt, and none in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain or Oman. That is true on both lists.',
@@ -304,7 +318,7 @@ export const usPage: Page = {
           gap: 'Where the two lists disagree the booking system is the final word: a centre you cannot select when scheduling does not exist for you, whatever a list says. Check Jordan in the scheduling system before planning around it.',
         },
         {
-          n: '19',
+          n: '20',
           title: 'Why India is the practical choice',
           list: [
             { t: 'Capacity', d: '20 centres in 15 cities, more than any country on the list except Canada and the United Kingdom. More seats means a better chance of an appointment inside the window.' },
@@ -320,7 +334,7 @@ export const usPage: Page = {
           ],
         },
         {
-          n: '20',
+          n: '21',
           title: 'Who can be refused at a centre',
           list: [
             { t: 'Identification', d: 'At an international centre the only acceptable ID is a passport book or card: physical, unexpired, in Roman characters, with a photograph and signature, matching the registration exactly. A mismatch means being turned away and paying again.' },
@@ -332,7 +346,7 @@ export const usPage: Page = {
           ],
         },
         {
-          n: '21',
+          n: '22',
           title: 'The exam itself',
           facts: [
             { k: 'Length', v: '85 to 150 items, computer-adaptive', checked: '7 December 2026', src: [S.nclexBulletin] },
@@ -343,7 +357,7 @@ export const usPage: Page = {
           note: 'The 145-item maximum you will read in older guides is the pre-2023 figure.',
         },
         {
-          n: '22',
+          n: '23',
           title: 'Failing, and rebooking',
           facts: [
             { k: 'Between attempts', v: 'At least 45 test-free days', checked: '7 December 2026', src: [S.nclexBulletin] },
@@ -352,7 +366,7 @@ export const usPage: Page = {
           ],
         },
         {
-          n: '23',
+          n: '24',
           title: 'The traps at this stage',
           list: [
             { t: 'Name mismatch', d: 'Passport, registration and board application must be identical. Egyptian passports carry Arabic and Roman forms: use the Roman form everywhere, consistently.' },
@@ -368,7 +382,7 @@ export const usPage: Page = {
       title: 'VisaScreen, the federal certificate',
       steps: [
         {
-          n: '24',
+          n: '25',
           title: 'What it is, and what it is not',
           body: [
             'VisaScreen is a federal screening certificate, issued by TruMerit as the ICHP certificate, required by section 343 of the 1996 immigration law for health care workers seeking an occupational visa. It is not a licence and it does not let anyone work. It is what the consulate and the border look at.',
@@ -383,7 +397,7 @@ export const usPage: Page = {
           facts: [{ k: 'Sources', v: 'TruMerit and USCIS', checked: '7 December 2026', src: [S.trumeritVisa, S.uscisHealth] }],
         },
         {
-          n: '25',
+          n: '26',
           title: 'What it costs and how long it takes',
           table: {
             head: ['Item', 'Fee (USD)'],
@@ -399,7 +413,7 @@ export const usPage: Page = {
           facts: [{ k: 'Published speed', v: '90 percent within 3.5 business days of full documentation; half same-day', checked: '7 December 2026', src: [S.trumeritVisa] }],
         },
         {
-          n: '26',
+          n: '27',
           title: 'Two things people get wrong',
           list: [
             { t: 'Treating it as the last step before flying', d: 'It must be valid at the visa interview and at each admission to the United States. Expiring mid-process means a USD 475 renewal.' },
@@ -413,7 +427,7 @@ export const usPage: Page = {
       title: 'The immigration step',
       steps: [
         {
-          n: '27',
+          n: '28',
           title: 'The categories in play',
           body: ['This is not legal advice, and the employer\'s attorney files the paperwork. What matters for you is knowing which category is being used and what depends on you.'],
           list: [
@@ -425,7 +439,7 @@ export const usPage: Page = {
           facts: [{ k: 'Schedule A', v: 'Group I, no normal labour market test', checked: '7 December 2026', src: [S.uscisEb3, S.uscisPolicyE, S.dolEta] }],
         },
         {
-          n: '28',
+          n: '29',
           title: 'Who does what, and the wait',
           list: [
             { t: 'The employer', d: 'Obtains a prevailing wage determination, files the uncertified ETA-9089 with Form I-140, pays the I-140 fee and any premium processing, and provides the permanent full-time offer and notice of filing.' },
@@ -434,7 +448,41 @@ export const usPage: Page = {
           facts: [
             { k: 'Where the wait is published', v: 'The monthly Visa Bulletin, by country and category', checked: '7 December 2026', src: [S.visaBulletin, S.travelStateEb] },
           ],
-          gap: 'The current Egypt EB-3 cut-off is not shown here. The bulletin index I opened on 7 December 2026 listed October 2026 as current, which looks stale, and a date from a page that may not have refreshed is worse than no date. Read the bulletin itself on the day.',
+          gap: 'The dates in the next step move every month, and USCIS decides each month whether the filing chart may be used instead of the final action chart. Read the bulletin for the month you are in before planning around a date.',
+        },
+        {
+          n: '30',
+          title: 'The queue, which decides the plan',
+          table: {
+            head: ['Category', 'Final action date', 'Date for filing'],
+            rows: [
+              ['EB-3, professionals and skilled workers', '15 June 2024', '1 August 2024'],
+              ['EB-3, Other Workers', '1 June 2022', '1 July 2022'],
+            ],
+          },
+          body: [
+            'Egypt is not listed as a separate country on the bulletin, so an Egyptian applicant falls in the column headed "All Chargeability Areas Except Those Listed". Those are the figures above, on the December 2026 bulletin, read on 8 December 2026.',
+            'A visa number can be issued only to an applicant whose priority date, the date the employer petition was accepted, falls before the printed date. In December 2026 the line stood at 15 June 2024, so a petition filed in 2027 joins behind everyone already waiting, and the line moves forward and backward month by month.',
+          ],
+          facts: [
+            { k: 'EB-3 for Egypt, December 2026', v: 'Final action 15 June 2024; filing 1 August 2024', checked: '8 December 2026', src: [S.visaBulletinDec] },
+            { k: 'What the licence takes', v: '9 to 18 months, and the visa wait starts after it', checked: '8 December 2026' },
+            { k: 'What the visa takes', v: 'Years, on the December 2026 bulletin. It is a queue, not a processing time', checked: '8 December 2026', src: [S.visaBulletinDec] },
+          ],
+          gap: 'The dates move every month, and USCIS decides each month whether the filing chart may be used instead of the final action chart. Read the bulletin for the month you are in before planning around a date.',
+        },
+        {
+          n: '31',
+          title: 'What to start now, and what is years out',
+          list: [
+            { t: 'Start now: the Egyptian licence and the credential evaluation', d: 'They are what tell you whether a U.S. board will accept your education at all. Where a board wants the CES report dated within one year, order it when the board application is close rather than years ahead.' },
+            { t: 'Start now, but time it: the English test', d: 'Scores are valid two years, so take it when the board application is in sight, not first.' },
+            { t: 'Finishable: the NCLEX and the licence', d: 'The exam result does not expire, and the queue does not waste it. A licence has to be renewed while you wait, which is a fee and some continuing education, not another application.' },
+            { t: 'Years out: the immigrant visa', d: 'Nothing on this path puts a nurse to work in the United States within a year. The licence is 9 to 18 months; the visa is the years after that.' },
+          ],
+          body: [
+            'The Gulf route has no queue. The Saudi pathway on this site is employer-led and begins when a hospital hires you. The United States route ends in a line that is years long whatever your qualifications. A nurse who reads both and still chooses the United States is making a real choice; a nurse who was never told is being misled.',
+          ],
         },
       ],
     },
@@ -443,7 +491,7 @@ export const usPage: Page = {
       title: 'The licence at the end, and renewal',
       steps: [
         {
-          n: '29',
+          n: '32',
           title: 'A state licence number and a registration to renew',
           body: [
             'What arrives is a state licence number and a registration, not a federal nursing licence. Anyone can verify it through Nursys, and employers will.',
@@ -462,7 +510,7 @@ export const usPage: Page = {
       title: 'Every fee and duration, in one table',
       steps: [
         {
-          n: '30',
+          n: '33',
           title: 'What this path costs, stage by stage',
           table: {
             head: ['Step', 'Cost', 'Realistic duration'],
@@ -470,15 +518,17 @@ export const usPage: Page = {
               ['State board application', 'USD 40 Georgia to USD 750 California; USD 143 New York', '1 to 8 weeks'],
               ['TruMerit CES Professional Report', 'USD 485, plus USD 125 if the board wants the English report, plus USD 175 per extra recipient', '7 business days at TruMerit; 1 to 4 months in practice'],
               ['TruMerit CVS for New York, the alternative', 'USD 425', 'Same shape as the CES'],
-              ['English test', 'Set locally by the provider; not published by TruMerit or the boards', 'Test date plus 3 to 13 days for results'],
+              ['English test', 'IELTS in Egypt: EGP 10,200 on computer. TOEFL, PTE and OET are priced at booking', 'Test date plus 3 to 13 days for results'],
               ['NCLEX registration', 'USD 350 today at an international centre, USD 500 from 1 February 2027', 'Authorization averages 90 days after eligibility'],
               ['Retake', 'Another USD 350', 'Earliest 45 test-free days later'],
               ['VisaScreen', 'USD 740', '3.5 business days at TruMerit once documents arrive'],
-              ['Immigration', 'Employer pays the I-140; you pay the visa fee, the medical exam and travel', 'Months to years'],
+              ['Immigration', 'Employer pays the I-140: USD 715 paper or USD 665 online, plus a USD 600 asylum programme fee and USD 2,965 under Public Law 119-21 for an EB-3 filing. You pay USD 345 for the immigrant visa, plus the medical examination and travel', 'Years. The EB-3 line for Egypt stood at 15 June 2024 in December 2026'],
               ['Licence issue and renewal', 'State fee, then renewal fees', 'After the NCLEX pass, and after an SSN where the board requires one'],
             ],
           },
-          facts: [{ k: 'End to end', v: '9 to 18 months to a licence for someone starting from zero, then the visa queue on top', checked: '7 December 2026', src: [S.trumeritFee, S.nclexFees, S.hrsa], note: 'Arithmetic on the published service times, not a promise by any body. The two things that break it: a document rejected by TruMerit, each rejection restarting a round trip to Egypt, and no NCLEX seat before the authorization expires.' }],
+          facts: [
+            { k: 'Immigration fees', v: 'I-140 USD 715 paper or USD 665 online, plus a USD 600 asylum programme fee and USD 2,965 under Public Law 119-21; immigrant visa USD 345 per person', checked: '8 December 2026', src: [S.uscisG1055, S.dosFees] },
+            { k: 'End to end', v: '9 to 18 months to a licence for someone starting from zero, then a visa wait of years', checked: '8 December 2026', src: [S.trumeritFee, S.nclexFees, S.hrsa], note: 'Arithmetic on the published service times, not a promise by any body. The two things that break it: a document rejected by TruMerit, each rejection restarting a round trip to Egypt, and no NCLEX seat before the authorization expires.' }],
         },
       ],
     },
@@ -487,7 +537,7 @@ export const usPage: Page = {
       title: 'Rejection reasons, grouped by stage',
       steps: [
         {
-          n: '31',
+          n: '34',
           title: 'What actually goes wrong',
           list: [
             { t: 'State board', d: 'Applying to a board that needs an SSN you do not have; choosing a board whose English requirement you cannot meet after paying for the evaluation; a board that does not accept the evaluation you bought; an application left to go stale.' },
@@ -505,7 +555,7 @@ export const usPage: Page = {
       title: 'The Egyptian documents, and who sends each one',
       steps: [
         {
-          n: '32',
+          n: '35',
           title: 'The licence you may not hold yet',
           body: [
             'Since Law 12 of 2022 and its executive regulations of October 2023, practising nursing in Egypt requires passing a qualification exam run by the Egyptian Health Council, separate from the university degree. As the Council publishes it: 100 multiple-choice questions in three hours, taken online with a webcam, and each round contains three sittings of which one must be passed.',
@@ -515,7 +565,7 @@ export const usPage: Page = {
           facts: [{ k: 'Exam and registration rules', v: 'Egyptian Health Council', checked: '7 December 2026', src: [S.ehc] }],
         },
         {
-          n: '33',
+          n: '36',
           title: 'The document list, with who sends it and whether it carries a seal',
           table: {
             head: ['Document', 'Issued by', 'Goes to', 'Seal or signature'],
@@ -536,7 +586,7 @@ export const usPage: Page = {
           facts: [{ k: 'Forms', v: 'NYSED form library and TruMerit required documents', checked: '7 December 2026', src: [S.nysedForms, S.trumeritRequired] }],
         },
         {
-          n: '34',
+          n: '37',
           title: 'The attestation question, split into the two questions it really is',
           body: [
             'One question is what the U.S. Embassy in Cairo offers. The other is what the U.S. nursing route asks for. They are different questions and the answer to the first is not the answer to the second.',
@@ -550,6 +600,23 @@ export const usPage: Page = {
             { k: 'What the licensure steps contain', v: 'No embassy, ministry or apostille step in NCSBN\'s manual for internationally educated nurses', checked: '7 December 2026', src: [S.ncsbnIenManual] },
           ],
         },
+        {
+          n: '38',
+          title: 'What the Egyptian documents actually require',
+          body: [
+            'Two different things are being asked for, and mixing them up is where the months go. The U.S. side asks for direct verification, not a stamp. TruMerit requires licences, registrations and university diplomas to be sent to it directly by the issuing authority, with that authority signature dated within the last three years. Your job is to get the Egyptian authority to answer TruMerit, not to carry paper to a window.',
+            'The Egyptian side has its own document lists, and they are published by the syndicate rather than the ministry. The Ministry of Health publishes no procedure page for the practice licence, and the appointment booking site did not respond when checked, so the counter remains the only reliable description of the steps.',
+          ],
+          list: [
+            { t: 'Syndicate registration', d: 'Copy of the qualification with the original for inspection, a criminal record certificate addressed to the Ministry of Health, national ID copy with the original, two recent photographs in uniform, the syndicate fee, Egyptian nationality, and good conduct.' },
+            { t: 'Ministry of Health practice licence', d: 'The syndicate fee receipt, the original qualification, the original criminal record certificate addressed to the Ministry, the ID copy with the original, six photographs in uniform, the original birth certificate, and a marriage certificate for married applicants.' },
+          ],
+          facts: [
+            { k: 'Direct verification', v: 'Sent to TruMerit by the issuing authority, with the authority signature dated within the last three years', checked: '8 December 2026', src: [S.trumeritCes] },
+            { k: 'The document lists', v: 'Published by the statutory Nursing Syndicate, not by the Ministry', checked: '8 December 2026', src: [S.egyptSyndicate] },
+          ],
+          gap: 'The Ministry counter steps, fees and turnaround are published nowhere official. Confirm the list and the fee at the counter rather than trusting any guide, including this one.',
+        },
       ],
     },
     {
@@ -557,7 +624,7 @@ export const usPage: Page = {
       title: 'The forms register',
       steps: [
         {
-          n: '35',
+          n: '39',
           title: 'What you download, and what is generated inside an account',
           list: [
             { t: 'New York', d: 'RN Applicant Checklist (PDF, reference only); Online Form 1 for licensure, USD 143; Online Form 5 for a limited permit, USD 35; Form 2F, completed and mailed by the university; Form 3F, completed and mailed by the licensing authority; Form 5CS for a limited permit supervisor.' },
@@ -576,7 +643,7 @@ export const usPage: Page = {
       title: 'Notices worth reading before you pay anyone',
       steps: [
         {
-          n: '36',
+          n: '40',
           title: 'The official warnings',
           list: [
             { t: 'The fee rises on 1 February 2027', d: 'Registration goes to USD 350 in the United States and Australia; registrations completed before that date pay the current fee.' },
@@ -597,7 +664,7 @@ export const usPage: Page = {
       title: 'What is not confirmed here, and why',
       steps: [
         {
-          n: '37',
+          n: '41',
           title: 'Every open item, with the kind of gap it is',
           intro:
             'Two kinds of gap are mixed together on this path: something the source does not publish, and something the reader of the source missed. They are labelled separately because they mean different things for how much you should trust the rest.',
@@ -605,23 +672,23 @@ export const usPage: Page = {
             head: ['Item', 'Kind of gap', 'Status'],
             rows: [
               ['Test centres outside the U.S.', 'A reading error in the research file', 'Fixed: India, Jordan and Türkiye are all on the lists'],
-              ['Texas board SSN rule', 'Source gap', 'The board states its requirements inside the online application; no static page to cite'],
+              ['Texas board SSN rule', 'Closed 8 December 2026', 'The board publishes both the rule and the workaround: no SSN needed to apply or test, and the fingerprint check has a mail route with service code 11G64G, ORI TX923672Z, USD 10 plus USD 29.75'],
               ['Illinois and Maryland SSN rules', 'A reading error', 'Fixed: Illinois publishes an SSN affidavit; Maryland returns applications without a number'],
               ['The other 30-plus boards', 'Coverage gap', '12 boards verified. Do not read this as a 50-state survey'],
-              ['English test fees in Egypt', 'Source gap', 'Neither the boards nor TruMerit publish them'],
-              ['Egyptian licence issuance and validation procedure', 'Source gap, plus a language barrier', 'Only the Health Council exam page is citable'],
+              ['English test fees in Egypt', 'Partly closed 8 December 2026', 'IELTS is published at EGP 10,200. TOEFL, PTE and OET show no Egypt price outside a booking flow, so this page prints no number for them'],
+              ['Egyptian licence issuance and validation procedure', 'Stays open, narrowed 8 December 2026', 'The Ministry publishes no counter procedure. The syndicate document lists and the Health Council regulations are citable; the counter steps, fees and timing are not'],
               ['TruMerit per-state requirement mapping', 'Partly a reading error', 'The page exists; its content does not render to a fetch'],
-              ['I-140 and immigrant visa fee amounts', 'Unread, not unpublished', 'Both are published; the figures were not extracted'],
-              ['Authorization to Test validity per board', 'Source gap', 'NCSBN publishes an average of 90 days; boards set their own'],
+              ['I-140 and immigrant visa fee amounts', 'Closed 8 December 2026', 'USD 345 per person for the immigrant visa; I-140 USD 715 paper or USD 665 online, plus the asylum programme fee and USD 2,965 under Public Law 119-21 for an EB-3 filing'],
+              ['Authorization to Test validity per board', 'Closed as a rule, partly published', 'The board sets the window, 90 days on average, and it cannot be extended. Texas publishes 75 days, North Carolina 180; New York and Florida publish no number'],
               ['Renewal cycles beyond New York and Florida', 'Coverage gap', 'Published per board, not compiled'],
-              ['Whether the Syndicate or the Ministry of Health is the validating authority TruMerit expects', 'Source gap', 'Needs an Egyptian source, not a U.S. one'],
+              ['Whether the Syndicate or the Ministry of Health is the validating authority TruMerit expects', 'Narrowed 8 December 2026', 'TruMerit asks the issuing authority: the Ministry for the practice licence, the university for the diploma. Whether a syndicate registration counts as a licence validation is not stated'],
               ['The NCLEX program code list', 'A reading error', 'Fixed: it is a PDF updated November 2026, linked from the registration page'],
-              ['The Egypt EB-3 cut-off date', 'Source access', 'The bulletin index looked stale; read the bulletin on the day'],
+              ['The Egypt EB-3 cut-off date', 'Closed 8 December 2026', 'December 2026 bulletin: EB-3 final action 15 June 2024, filing 1 August 2024'],
               ['Indian visa processing time', 'Source gap', 'Not stated on the embassy pages'],
             ],
           },
           body: [
-            'What this means for the rest of the page: every fee, exam rule, board rule and form link above came off the page cited, on 7 December 2026. The two errors the research found were failures to read a source it already held, not invented facts, and both are corrected here rather than quietly dropped.',
+            'What this means for the rest of the page: every fee, exam rule, board rule and form link above came off the page cited, on 7 or 8 December 2026. The two errors the research found were failures to read a source it already held, not invented facts, and both are corrected here rather than quietly dropped.',
           ],
         },
       ],
@@ -635,5 +702,6 @@ export const usPage: Page = {
     S.ncsbnList, S.ncsbnAnyCentre, S.ncsbnScam,
     S.uscisHealth, S.uscisEb3, S.uscisPolicyE, S.uscisI140, S.uscisScams, S.dolEta, S.travelStateEb, S.visaBulletin, S.ofac,
     S.ehc, S.visa, S.visaFees, S.indianEvisa,
+    S.txExam, S.txNoSsn, S.ncsbnAtt, S.bcIelts, S.visaBulletinDec, S.dosFees, S.uscisG1055, S.egyptSyndicate,
   ],
 };
