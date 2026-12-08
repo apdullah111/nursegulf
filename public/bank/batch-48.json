@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Every catheter day adds infection risk, so it is removed as soon as it is no longer needed rather than kept for convenience.",
-   "explanations_wrong": [
-    "Leaving it in place increases the risk of infection and immobility.",
-    "Changing the bag does not remove the risk.",
-    "Clamping does not remove the device and can cause retention."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving it in place increases the risk of infection and immobility.",
+    "2": "Changing the bag does not remove the risk.",
+    "3": "Clamping does not remove the device and can cause retention."
+   },
    "key_point": "Catheter: remove it as soon as it is not needed.",
    "id": "gulf-0859"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Cultures taken before the first dose identify the organism, while treatment still starts promptly when the patient is unwell.",
-   "explanations_wrong": [
-    "Cultures after antibiotics are less likely to grow the organism.",
-    "Waiting for results delays treatment in a sick patient.",
-    "A partial dose is not a substitute for the prescribed regimen."
-   ],
+   "explanations_wrong": {
+    "1": "Cultures after antibiotics are less likely to grow the organism.",
+    "2": "Waiting for results delays treatment in a sick patient.",
+    "3": "A partial dose is not a substitute for the prescribed regimen."
+   },
    "key_point": "Antibiotics: cultures first, then treat promptly.",
    "id": "gulf-0860"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Behavioural signs such as grimacing, guarding and restlessness indicate pain in patients who cannot report it, and a validated observational tool helps.",
-   "explanations_wrong": [
-    "Silence does not mean the absence of pain.",
-    "Relying on the family delays relief.",
-    "Waiting for crying out means pain is treated late."
-   ],
+   "explanations_wrong": {
+    "1": "Silence does not mean the absence of pain.",
+    "2": "Relying on the family delays relief.",
+    "3": "Waiting for crying out means pain is treated late."
+   },
    "key_point": "Non-verbal pain: look at behaviour, use an observational tool.",
    "id": "gulf-0861"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Fluids, fibre, activity and a review of constipating drugs address the cause, with prescribed laxatives if needed.",
-   "explanations_wrong": [
-    "Laxatives without review may not address the cause.",
-    "Fluid restriction makes stool harder.",
-    "Bed rest worsens constipation."
-   ],
+   "explanations_wrong": {
+    "1": "Laxatives without review may not address the cause.",
+    "2": "Fluid restriction makes stool harder.",
+    "3": "Bed rest worsens constipation."
+   },
    "key_point": "Constipation: fluids, fibre, movement, review drugs.",
    "id": "gulf-0862"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "A quieter, darker night with clustered care supports natural sleep, which aids recovery.",
-   "explanations_wrong": [
-    "Hourly waking prevents the sleep the patient needs.",
-    "Long daytime naps reduce night-time sleep.",
-    "Sedatives require a prescription and carry risks."
-   ],
+   "explanations_wrong": {
+    "1": "Hourly waking prevents the sleep the patient needs.",
+    "2": "Long daytime naps reduce night-time sleep.",
+    "3": "Sedatives require a prescription and carry risks."
+   },
    "key_point": "Sleep: cut noise and light, cluster care at night.",
    "id": "gulf-0863"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Screening identifies malnutrition risk so dietetic support, food fortification and monitoring start early.",
-   "explanations_wrong": [
-    "Waiting allows further decline and delayed healing.",
-    "Supplements without assessment may not meet the need.",
-    "Skipping meals worsens intake."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting allows further decline and delayed healing.",
+    "2": "Supplements without assessment may not meet the need.",
+    "3": "Skipping meals worsens intake."
+   },
    "key_point": "Weight loss: screen for malnutrition and refer.",
    "id": "gulf-0864"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Frequent small sips of rehydration solution replace water and electrolytes without provoking vomiting.",
-   "explanations_wrong": [
-    "Large volumes of plain water at once worsen vomiting and do not replace electrolytes.",
-    "Avoiding fluids worsens dehydration.",
-    "Caffeine increases fluid loss."
-   ],
+   "explanations_wrong": {
+    "1": "Large volumes of plain water at once worsen vomiting and do not replace electrolytes.",
+    "2": "Avoiding fluids worsens dehydration.",
+    "3": "Caffeine increases fluid loss."
+   },
    "key_point": "Mild dehydration: small frequent sips of rehydration solution.",
    "id": "gulf-0865"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "C. difficile spores survive alcohol gel, so soap and water hand washing with contact precautions and isolation prevents spread.",
-   "explanations_wrong": [
-    "Alcohol gel does not kill the spores.",
-    "It does not spread by the airborne route.",
-    "A side room alone does not cover contact transmission."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol gel does not kill the spores.",
+    "2": "It does not spread by the airborne route.",
+    "3": "A side room alone does not cover contact transmission."
+   },
    "key_point": "C. difficile: soap and water, contact precautions, isolate.",
    "id": "gulf-0866"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "MRSA spreads by contact, so gloves, apron, hand hygiene and cleaning shared equipment prevent transmission to vulnerable patients.",
-   "explanations_wrong": [
-    "It is not spread by the airborne route.",
-    "Colonisation can cause infection in wounds and lines.",
-    "Uncleaned shared equipment spreads the organism."
-   ],
+   "explanations_wrong": {
+    "1": "It is not spread by the airborne route.",
+    "2": "Colonisation can cause infection in wounds and lines.",
+    "3": "Uncleaned shared equipment spreads the organism."
+   },
    "key_point": "MRSA: contact precautions, hand hygiene, clean equipment.",
    "id": "gulf-0867"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Bleeding in the tubing or loss of suction means the therapy is not working or the wound is bleeding, which needs prompt review.",
-   "explanations_wrong": [
-    "A gentle bubbling at the edge can occur with a working seal.",
-    "A firm wrinkled dressing shows suction is being maintained.",
-    "Serous fluid in the canister is expected."
-   ],
+   "explanations_wrong": {
+    "1": "A gentle bubbling at the edge can occur with a working seal.",
+    "2": "A firm wrinkled dressing shows suction is being maintained.",
+    "3": "Serous fluid in the canister is expected."
+   },
    "key_point": "Negative pressure dressing: bleeding or lost suction means report.",
    "id": "gulf-0868"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Bowel function returns gradually, so the diet is advanced as prescribed and absent flatus with distension is reported for review.",
-   "explanations_wrong": [
-    "A large meal increases distension and vomiting.",
-    "Laxatives are unsafe before bowel function returns.",
-    "Fizzy drinks increase gas and distension."
-   ],
+   "explanations_wrong": {
+    "1": "A large meal increases distension and vomiting.",
+    "2": "Laxatives are unsafe before bowel function returns.",
+    "3": "Fizzy drinks increase gas and distension."
+   },
    "key_point": "After surgery: advance diet as prescribed, report no flatus with distension.",
    "id": "gulf-0869"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "A blackout has many causes, including arrhythmia, postural drop and hypoglycaemia, so assessment and reporting come before reassurance.",
-   "explanations_wrong": [
-    "Dismissing syncope can miss a serious cardiac cause.",
-    "Standing quickly increases the risk of another event.",
-    "Walking alone after a blackout risks a fall."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing syncope can miss a serious cardiac cause.",
+    "2": "Standing quickly increases the risk of another event.",
+    "3": "Walking alone after a blackout risks a fall."
+   },
    "key_point": "Syncope: assess for injury and cause, then report.",
    "id": "gulf-0870"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "Correct positioning and cuff size give a reading that can be compared over the pregnancy, which matters for detecting hypertension.",
-   "explanations_wrong": [
-    "A dependent arm raises the reading falsely.",
-    "Lying flat can compress the vena cava and alter the reading.",
-    "Measuring after exertion raises the pressure."
-   ],
+   "explanations_wrong": {
+    "1": "A dependent arm raises the reading falsely.",
+    "2": "Lying flat can compress the vena cava and alter the reading.",
+    "3": "Measuring after exertion raises the pressure."
+   },
    "key_point": "Antenatal blood pressure: seated, arm supported, right cuff.",
    "id": "gulf-0871"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "Maternal observations detect infection, dehydration and hypertension during labour, alongside fetal monitoring.",
-   "explanations_wrong": [
-    "Fetal monitoring alone misses maternal deterioration.",
-    "Hourly weighing is not part of intrapartum care.",
-    "The blood group is known and does not need repeating."
-   ],
+   "explanations_wrong": {
+    "1": "Fetal monitoring alone misses maternal deterioration.",
+    "2": "Hourly weighing is not part of intrapartum care.",
+    "3": "The blood group is known and does not need repeating."
+   },
    "key_point": "Labour: maternal pulse, pressure, temperature and urine output.",
    "id": "gulf-0872"
   },
@@ -411,11 +411,11 @@
     0
    ],
    "explanation_correct": "An incomplete placenta suggests retained fragments, which cause bleeding and infection, so completeness is checked and reported.",
-   "explanations_wrong": [
-    "Weight is recorded but completeness is the clinical reason.",
-    "Feeding choice is unrelated to the placenta.",
-    "The placenta does not indicate labour length."
-   ],
+   "explanations_wrong": {
+    "1": "Weight is recorded but completeness is the clinical reason.",
+    "2": "Feeding choice is unrelated to the placenta.",
+    "3": "The placenta does not indicate labour length."
+   },
    "key_point": "Check the placenta for completeness.",
    "id": "gulf-0873"
   },
@@ -437,11 +437,11 @@
     0
    ],
    "explanation_correct": "Early skin-to-skin contact stabilises the baby's temperature and glucose and supports breastfeeding, when the condition of both allows it.",
-   "explanations_wrong": [
-    "Separation delays bonding and thermoregulation.",
-    "Waiting until discharge removes the early benefit.",
-    "Formula before contact interferes with establishing breastfeeding."
-   ],
+   "explanations_wrong": {
+    "1": "Separation delays bonding and thermoregulation.",
+    "2": "Waiting until discharge removes the early benefit.",
+    "3": "Formula before contact interferes with establishing breastfeeding."
+   },
    "key_point": "Well mother and baby: skin to skin as soon as it is safe.",
    "id": "gulf-0874"
   },
@@ -463,11 +463,11 @@
     0
    ],
    "explanation_correct": "Night feeding is important for milk supply and the baby's intake, and practical support makes it manageable.",
-   "explanations_wrong": [
-    "Newborns need feeds through the night.",
-    "Water does not meet nutritional needs and risks low intake.",
-    "Stopping breastfeeding is a bigger change than the problem requires."
-   ],
+   "explanations_wrong": {
+    "1": "Newborns need feeds through the night.",
+    "2": "Water does not meet nutritional needs and risks low intake.",
+    "3": "Stopping breastfeeding is a bigger change than the problem requires."
+   },
    "key_point": "Night feeds matter for supply; offer practical support.",
    "id": "gulf-0875"
   },
@@ -489,11 +489,11 @@
     0
    ],
    "explanation_correct": "White patches that do not wipe off with sore nipples suggest thrush, and both are treated together to prevent reinfection.",
-   "explanations_wrong": [
-    "Milk residue wipes away easily.",
-    "Persistent patches with nipple pain are not a normal finding.",
-    "Dehydration does not cause white oral patches."
-   ],
+   "explanations_wrong": {
+    "1": "Milk residue wipes away easily.",
+    "2": "Persistent patches with nipple pain are not a normal finding.",
+    "3": "Dehydration does not cause white oral patches."
+   },
    "key_point": "White patches plus sore nipples: thrush, treat both.",
    "id": "gulf-0876"
   },
@@ -515,11 +515,11 @@
     0
    ],
    "explanation_correct": "Pelvic floor training improves stress incontinence, and persistent symptoms need review by a physiotherapist or clinician.",
-   "explanations_wrong": [
-    "Reducing fluids concentrates urine and does not treat the cause.",
-    "Avoiding exercise harms general health.",
-    "Waiting a year delays effective treatment."
-   ],
+   "explanations_wrong": {
+    "1": "Reducing fluids concentrates urine and does not treat the cause.",
+    "2": "Avoiding exercise harms general health.",
+    "3": "Waiting a year delays effective treatment."
+   },
    "key_point": "Postnatal leaking: pelvic floor exercises, review if it persists.",
    "id": "gulf-0877"
   },
@@ -541,11 +541,11 @@
     0
    ],
    "explanation_correct": "Informed, involved partners help the woman cope, and the nurse supports them to give practical comfort.",
-   "explanations_wrong": [
-    "Excluding the partner removes useful support.",
-    "Sending the partner away increases the woman's distress.",
-    "Silence does not help the woman cope."
-   ],
+   "explanations_wrong": {
+    "1": "Sending the partner away increases the woman's distress.",
+    "2": "Excluding the partner removes useful support.",
+    "3": "Silence does not help the woman cope."
+   },
    "key_point": "Birth partner: explain and suggest practical help.",
    "id": "gulf-0878"
   },
@@ -567,11 +567,11 @@
     0
    ],
    "explanation_correct": "Frequent changes, gentle cleaning and a barrier cream keep the skin dry and protected, and persistent rash needs review.",
-   "explanations_wrong": [
-    "Strong antiseptics irritate the skin.",
-    "Frequent nappy-free time helps, not weekly.",
-    "Talcum powder cakes and can be inhaled."
-   ],
+   "explanations_wrong": {
+    "1": "Strong antiseptics irritate the skin.",
+    "2": "Frequent nappy-free time helps, not weekly.",
+    "3": "Talcum powder cakes and can be inhaled."
+   },
    "key_point": "Nappy rash: frequent changes, gentle cleaning, barrier cream.",
    "id": "gulf-0879"
   },
@@ -593,11 +593,11 @@
     0
    ],
    "explanation_correct": "Alcohol gel does not destroy C. difficile spores, so soap and water washing is required.",
-   "explanations_wrong": [
-    "Alcohol gel is suitable for routine hand hygiene before patient contact.",
-    "Gel is acceptable after glove removal in most situations.",
-    "Gel is fine when entering a clean area."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol gel is suitable for routine hand hygiene before patient contact.",
+    "2": "Gel is acceptable after glove removal in most situations.",
+    "3": "Gel is fine when entering a clean area."
+   },
    "key_point": "Spore-forming infections: soap and water, not gel.",
    "id": "gulf-0880"
   },
@@ -619,11 +619,11 @@
     0
    ],
    "explanation_correct": "Removing the most contaminated items first, saving the mask for last, reduces self-contamination, with hand hygiene at the end.",
-   "explanations_wrong": [
-    "Removing the mask first contaminates the face and hair.",
-    "Removing the apron first spreads contamination to the hands.",
-    "Order matters because contamination is concentrated on gloves and apron."
-   ],
+   "explanations_wrong": {
+    "1": "Removing the mask first contaminates the face and hair.",
+    "2": "Removing the apron first spreads contamination to the hands.",
+    "3": "Order matters because contamination is concentrated on gloves and apron."
+   },
    "key_point": "PPE off: gloves, apron, facial protection, then wash hands.",
    "id": "gulf-0881"
   },
@@ -645,11 +645,11 @@
     0
    ],
    "explanation_correct": "Blood-stained waste is clinical waste and is disposed of in the colour-coded stream to prevent exposure and infection.",
-   "explanations_wrong": [
-    "Household waste exposes handlers to blood.",
-    "Recycling is not for clinical waste.",
-    "Leaving it on the trolley risks exposure to others."
-   ],
+   "explanations_wrong": {
+    "1": "Household waste exposes handlers to blood.",
+    "2": "Recycling is not for clinical waste.",
+    "3": "Leaving it on the trolley risks exposure to others."
+   },
    "key_point": "Blood-stained waste: clinical waste stream.",
    "id": "gulf-0882"
   },
@@ -671,11 +671,11 @@
     0
    ],
    "explanation_correct": "Bagging at the bedside without shaking prevents organisms being dispersed into the air and onto surfaces.",
-   "explanations_wrong": [
-    "Shaking spreads contamination.",
-    "Linen on the floor contaminates the area.",
-    "Carrying against the uniform spreads contamination."
-   ],
+   "explanations_wrong": {
+    "1": "Shaking spreads contamination.",
+    "2": "Linen on the floor contaminates the area.",
+    "3": "Carrying against the uniform spreads contamination."
+   },
    "key_point": "Soiled linen: bag at the bedside, never shake.",
    "id": "gulf-0883"
   },
@@ -697,11 +697,11 @@
     0
    ],
    "explanation_correct": "An upright position improves swallowing and appetite, and eating at a table supports dignity and independence.",
-   "explanations_wrong": [
-    "Staffing needs are not the reason.",
-    "Bed making is not the purpose.",
-    "Nutrition assessment is still required."
-   ],
+   "explanations_wrong": {
+    "1": "Staffing needs are not the reason.",
+    "2": "Bed making is not the purpose.",
+    "3": "Nutrition assessment is still required."
+   },
    "key_point": "Meals: sit the patient up for safety and dignity.",
    "id": "gulf-0884"
   },
@@ -723,11 +723,11 @@
     0
    ],
    "explanation_correct": "A full minute with attention to depth and rhythm detects abnormalities that a short count and multiplication would miss.",
-   "explanations_wrong": [
-    "Multiplying a short count magnifies errors.",
-    "Thirty seconds is not sufficient for irregular breathing.",
-    "A monitor may not reflect the true respiratory pattern."
-   ],
+   "explanations_wrong": {
+    "1": "Multiplying a short count magnifies errors.",
+    "2": "Thirty seconds is not sufficient for irregular breathing.",
+    "3": "A monitor may not reflect the true respiratory pattern."
+   },
    "key_point": "Respiratory rate: count for a full minute, note depth and rhythm.",
    "id": "gulf-0885"
   },
@@ -749,11 +749,7 @@
     0
    ],
    "explanation_correct": "A colleague who may be impaired is an immediate patient safety risk, so the concern goes to the person in charge straight away.",
-   "explanations_wrong": [
-    "Covering for an impaired colleague exposes patients to harm.",
-    "Silence leaves patients at risk.",
-    "Gathering opinions delays action that is needed now."
-   ],
+   "explanations_wrong": {},
    "key_point": "Suspected impairment: report immediately.",
    "id": "gulf-0886"
   },
@@ -775,11 +771,11 @@
     0
    ],
    "explanation_correct": "Recovery needs coordinated therapy for movement, daily function and swallowing or communication, arranged early in the admission.",
-   "explanations_wrong": [
-    "Dietetic input alone does not address mobility or swallowing.",
-    "Waiting until discharge loses the benefit of early rehabilitation.",
-    "Therapy is provided by trained professionals, not the family."
-   ],
+   "explanations_wrong": {
+    "1": "Dietetic input alone does not address mobility or swallowing.",
+    "2": "Waiting until discharge loses the benefit of early rehabilitation.",
+    "3": "Therapy is provided by trained professionals, not the family."
+   },
    "key_point": "Stroke: early physio, occupational and speech therapy.",
    "id": "gulf-0887"
   },
@@ -801,11 +797,11 @@
     0
    ],
    "explanation_correct": "Cohorting patients with the same organism in one area with dedicated equipment limits spread and frees isolation rooms.",
-   "explanations_wrong": [
-    "Placing them near vulnerable patients increases transmission.",
-    "Moving patients to the corridor is unsafe and undignified.",
-    "Uncleaned shared equipment spreads the organism."
-   ],
+   "explanations_wrong": {
+    "1": "Placing them near vulnerable patients increases transmission.",
+    "2": "Moving patients to the corridor is unsafe and undignified.",
+    "3": "Uncleaned shared equipment spreads the organism."
+   },
    "key_point": "Same organism: cohort with dedicated equipment.",
    "id": "gulf-0888"
   }

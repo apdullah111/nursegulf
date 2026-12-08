@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -46,11 +46,11 @@
     0
    ],
    "explanation_correct": "ST elevation with ongoing pain needs reperfusion as fast as possible. Troponin confirms damage but must not delay treatment in a clear STEMI.",
-   "explanations_wrong": [
-    "A routine cardiology appointment ignores the emergency of ST elevation with 40 minutes of chest pain.",
-    "Giving a nitrate and sending him home if the pain settles is dangerous with ST elevation.",
-    "Waiting for the troponin result wastes the reperfusion window in ST elevation myocardial infarction."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for the troponin result wastes the reperfusion window in ST elevation myocardial infarction.",
+    "2": "Giving a nitrate and sending him home if the pain settles is dangerous with ST elevation.",
+    "3": "A routine cardiology appointment ignores the emergency of ST elevation with 40 minutes of chest pain."
+   },
    "key_point": "STEMI: reperfuse fast; do not wait for troponin.",
    "id": "gulf-0100"
   },
@@ -72,11 +72,11 @@
     1
    ],
    "explanation_correct": "Severe hypertension with neurologic symptoms is a hypertensive emergency needing controlled intravenous reduction and monitoring, not a rapid drop to normal.",
-   "explanations_wrong": [
-    "An oral antihypertensive and discharge is unsafe with a pressure of 214/124, headache and blurred vision.",
-    "A fast drop to normal risks cerebral and coronary hypoperfusion.",
-    "Rechecking in two hours leaves a hypertensive emergency untreated and risks stroke or organ damage."
-   ],
+   "explanations_wrong": {
+    "0": "Rechecking in two hours leaves a hypertensive emergency untreated and risks stroke or organ damage.",
+    "2": "A fast drop to normal risks cerebral and coronary hypoperfusion.",
+    "3": "An oral antihypertensive and discharge is unsafe with a pressure of 214/124, headache and blurred vision."
+   },
    "key_point": "Hypertensive emergency: controlled IV reduction, not a rapid normalisation.",
    "id": "gulf-0101"
   },
@@ -98,11 +98,11 @@
     0
    ],
    "explanation_correct": "Rising CO2 with acidosis and drowsiness means ventilatory failure. Non-invasive ventilation supports breathing while the exacerbation is treated.",
-   "explanations_wrong": [
-    "Increasing to 15 L/min by mask can worsen the hypercapnia in a patient already drowsy with a PaCO2 of 62 mmHg.",
-    "Sedation depresses respiration further in a patient retaining CO2.",
-    "Leaving him to sleep and rechecking the gas in four hours allows respiratory failure to progress."
-   ],
+   "explanations_wrong": {
+    "1": "Sedation depresses respiration further in a patient retaining CO2.",
+    "2": "Leaving him to sleep and rechecking the gas in four hours allows respiratory failure to progress.",
+    "3": "Increasing to 15 L/min by mask can worsen the hypercapnia in a patient already drowsy with a PaCO2 of 62 mmHg."
+   },
    "key_point": "COPD with rising CO2 and drowsiness: non-invasive ventilation, not more oxygen.",
    "id": "gulf-0102"
   },
@@ -124,11 +124,11 @@
     0
    ],
    "explanation_correct": "Long-term oxygen improves survival when used at the prescribed flow for the prescribed number of hours, usually at least 15 hours a day.",
-   "explanations_wrong": [
-    "Using it only for breathlessness does not deliver the survival benefit.",
-    "Increasing the flow whenever he feels tired is self-adjusting a prescribed oxygen rate.",
-    "Oxygen is continued to the prescribed target, not stopped at a single reading."
-   ],
+   "explanations_wrong": {
+    "1": "Oxygen is continued to the prescribed target, not stopped at a single reading.",
+    "2": "Using it only for breathlessness does not deliver the survival benefit.",
+    "3": "Increasing the flow whenever he feels tired is self-adjusting a prescribed oxygen rate."
+   },
    "key_point": "Long-term oxygen: prescribed flow, prescribed hours, every day.",
    "id": "gulf-0103"
   },
@@ -150,11 +150,11 @@
     2
    ],
    "explanation_correct": "Migrating pain with rebound tenderness suggests appendicitis. The patient is kept nil by mouth with analgesia and prepared for appendicectomy, avoiding anything that could rupture the appendix.",
-   "explanations_wrong": [
-    "A warm compress and walking increase the risk of appendiceal rupture before surgery.",
-    "An enema can rupture an inflamed appendix and is contraindicated in suspected appendicitis.",
-    "Oral fluids and a light diet worsen the pain and complicate surgery in appendicitis."
-   ],
+   "explanations_wrong": {
+    "0": "Oral fluids and a light diet worsen the pain and complicate surgery in appendicitis.",
+    "1": "A warm compress and walking increase the risk of appendiceal rupture before surgery.",
+    "3": "An enema can rupture an inflamed appendix and is contraindicated in suspected appendicitis."
+   },
    "key_point": "Appendicitis: nil by mouth, analgesia, theatre.",
    "id": "gulf-0104"
   },
@@ -176,11 +176,11 @@
     2
    ],
    "explanation_correct": "Acute cholecystitis needs rest of the gallbladder, analgesia, antibiotics when prescribed and monitoring for complications such as perforation or cholangitis.",
-   "explanations_wrong": [
-    "A fatty meal provokes further gallbladder contraction and pain in acute cholecystitis.",
-    "Heat and discharge with antacids misses the acute cholecystitis suggested by fever and Murphy's sign.",
-    "A strong opioid and sending a febrile patient home is unsafe with suspected acute cholecystitis."
-   ],
+   "explanations_wrong": {
+    "0": "A fatty meal provokes further gallbladder contraction and pain in acute cholecystitis.",
+    "1": "Heat and discharge with antacids misses the acute cholecystitis suggested by fever and Murphy's sign.",
+    "3": "A strong opioid and sending a febrile patient home is unsafe with suspected acute cholecystitis."
+   },
    "key_point": "Cholecystitis: nil by mouth, analgesia, watch for complications.",
    "id": "gulf-0105"
   },
@@ -202,11 +202,11 @@
     1
    ],
    "explanation_correct": "A rigid abdomen with fever in diverticulitis suggests perforation and peritonitis, which needs urgent surgical assessment.",
-   "explanations_wrong": [
-    "A high-fibre diet is avoided in acute diverticulitis and worsens the pain and inflammation.",
-    "Antidiarrhoeals can worsen the condition and delay recognition.",
-    "A hot water bottle can mask and worsen an acute abdomen with a rigid abdomen and fever."
-   ],
+   "explanations_wrong": {
+    "0": "A high-fibre diet is avoided in acute diverticulitis and worsens the pain and inflammation.",
+    "2": "A hot water bottle can mask and worsen an acute abdomen with a rigid abdomen and fever.",
+    "3": "Antidiarrhoeals can worsen the condition and delay recognition."
+   },
    "key_point": "Diverticulitis with a rigid abdomen: suspect perforation and escalate.",
    "id": "gulf-0106"
   },
@@ -228,11 +228,11 @@
     2
    ],
    "explanation_correct": "High-output ileostomies lose large volumes of water and sodium, so fluid and electrolyte balance is the priority, with dietary advice and monitoring.",
-   "explanations_wrong": [
-    "High fibre can obstruct a new stoma and does not correct losses.",
-    "Restricting fluids in a patient losing 1,500 mL a day from an ileostomy deepens dehydration and electrolyte loss.",
-    "Output above about 1,000 to 1,500 mL a day is high and needs attention."
-   ],
+   "explanations_wrong": {
+    "0": "High fibre can obstruct a new stoma and does not correct losses.",
+    "1": "Output above about 1,000 to 1,500 mL a day is high and needs attention.",
+    "3": "Restricting fluids in a patient losing 1,500 mL a day from an ileostomy deepens dehydration and electrolyte loss."
+   },
    "key_point": "High-output ileostomy: watch fluids and electrolytes.",
    "id": "gulf-0107"
   },
@@ -254,11 +254,11 @@
     1
    ],
    "explanation_correct": "Radioactive iodine is excreted in body fluids for a period, so close prolonged contact with pregnant women and young children is avoided as advised.",
-   "explanations_wrong": [
-    "Stopping all thyroid medication without telling anyone is not the nurse's decision and risks a thyroid crisis.",
-    "Towels and cutlery should not be shared during the advised period.",
-    "Daily blood tests for a week are not part of radioiodine treatment and mean unnecessary venepuncture."
-   ],
+   "explanations_wrong": {
+    "0": "Towels and cutlery should not be shared during the advised period.",
+    "2": "Stopping all thyroid medication without telling anyone is not the nurse's decision and risks a thyroid crisis.",
+    "3": "Daily blood tests for a week are not part of radioiodine treatment and mean unnecessary venepuncture."
+   },
    "key_point": "Radioactive iodine: limit close contact with pregnant women and small children.",
    "id": "gulf-0108"
   },
@@ -280,11 +280,11 @@
     2
    ],
    "explanation_correct": "Large volumes of dilute urine with thirst after pituitary surgery suggest diabetes insipidus from lack of antidiuretic hormone, needing accurate fluid balance and prescribed desmopressin.",
-   "explanations_wrong": [
-    "Restricting fluids in diabetes insipidus worsens the hypernatraemia and is dangerous.",
-    "Desmopressin needs a prescriber's order and a confirmed diagnosis; giving it unadvised risks water retention and hyponatraemia.",
-    "Delayed reporting risks severe dehydration and hypernatraemia."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting fluids in diabetes insipidus worsens the hypernatraemia and is dangerous.",
+    "1": "Desmopressin needs a prescriber's order and a confirmed diagnosis; giving it unadvised risks water retention and hyponatraemia.",
+    "3": "Delayed reporting risks severe dehydration and hypernatraemia."
+   },
    "key_point": "Post-pituitary dilute urine with thirst: diabetes insipidus, report and monitor.",
    "id": "gulf-0109"
   },
@@ -306,11 +306,11 @@
     3
    ],
    "explanation_correct": "Fever, neck stiffness and a non-blanching rash suggest meningococcal disease, which is a notifiable emergency needing isolation, immediate antibiotics and urgent assessment.",
-   "explanations_wrong": [
-    "An analgesic and dimmed lights delays the antibiotics needed for suspected meningococcal sepsis.",
-    "Oral fluids and reassessment in two hours risks rapid deterioration with a non-blanching rash.",
-    "Lumbar puncture is a medical procedure and is not the first action."
-   ],
+   "explanations_wrong": {
+    "0": "Oral fluids and reassessment in two hours risks rapid deterioration with a non-blanching rash.",
+    "1": "An analgesic and dimmed lights delays the antibiotics needed for suspected meningococcal sepsis.",
+    "2": "Lumbar puncture is a medical procedure and is not the first action."
+   },
    "key_point": "Non-blanching rash with meningitis signs: isolate and escalate at once.",
    "id": "gulf-0110"
   },
@@ -332,11 +332,11 @@
     2
    ],
    "explanation_correct": "A falling vital capacity signals respiratory muscle weakness in Guillain-Barre, and ventilation may be needed before hypoxia appears.",
-   "explanations_wrong": [
-    "Vigorous coughing and ambulation increases fatigue in a patient whose vital capacity is falling.",
-    "A sedative can mask and worsen the respiratory failure as his vital capacity falls to 700 mL.",
-    "Reassessing the vital capacity the next morning risks respiratory arrest in Guillain-Barre syndrome."
-   ],
+   "explanations_wrong": {
+    "0": "Vigorous coughing and ambulation increases fatigue in a patient whose vital capacity is falling.",
+    "1": "A sedative can mask and worsen the respiratory failure as his vital capacity falls to 700 mL.",
+    "3": "Reassessing the vital capacity the next morning risks respiratory arrest in Guillain-Barre syndrome."
+   },
    "key_point": "Guillain-Barre: falling vital capacity is the early warning of respiratory failure.",
    "id": "gulf-0111"
   },
@@ -358,11 +358,11 @@
     3
    ],
    "explanation_correct": "New or worsening neurologic symptoms over days suggest a relapse, which is assessed and may be treated with corticosteroids, with attention to infection as a trigger.",
-   "explanations_wrong": [
-    "New symptoms are not automatically permanent and need assessment.",
-    "Strenuous exercise during a relapse worsens the fatigue and does not rebuild strength.",
-    "Stopping his disease-modifying therapy without advice is not the nurse's decision and risks a relapse."
-   ],
+   "explanations_wrong": {
+    "0": "Strenuous exercise during a relapse worsens the fatigue and does not rebuild strength.",
+    "1": "Stopping his disease-modifying therapy without advice is not the nurse's decision and risks a relapse.",
+    "2": "New symptoms are not automatically permanent and need assessment."
+   },
    "key_point": "New MS symptoms over days: report for relapse assessment.",
    "id": "gulf-0112"
   },
@@ -384,11 +384,11 @@
     3
    ],
    "explanation_correct": "Dry cough, exertional breathlessness and hypoxia in advanced HIV suggest Pneumocystis pneumonia, treated with co-trimoxazole and steroids when hypoxic.",
-   "explanations_wrong": [
-    "Streptococcal pharyngitis does not cause the dry cough, exertional breathlessness and hypoxia in HIV.",
-    "A urinary infection does not present with hypoxia and dry cough.",
-    "Cellulitis is a skin infection and does not explain dry cough, exertional breathlessness and hypoxia in advanced HIV."
-   ],
+   "explanations_wrong": {
+    "0": "Streptococcal pharyngitis does not cause the dry cough, exertional breathlessness and hypoxia in HIV.",
+    "1": "Cellulitis is a skin infection and does not explain dry cough, exertional breathlessness and hypoxia in advanced HIV.",
+    "2": "A urinary infection does not present with hypoxia and dry cough."
+   },
    "key_point": "HIV with dry cough and hypoxia: think Pneumocystis pneumonia.",
    "id": "gulf-0113"
   },
@@ -410,11 +410,11 @@
     0
    ],
    "explanation_correct": "This is anaphylaxis. Stopping the trigger and giving intramuscular adrenaline into the outer thigh are the immediate life-saving steps, followed by oxygen and fluids.",
-   "explanations_wrong": [
-    "Slowing the infusion still exposes the patient to the allergen.",
-    "Continuing an infusion during anaphylaxis keeps delivering the allergen and can be fatal.",
-    "Intravenous fluids and waiting for the provider wastes the minutes that matter in anaphylaxis."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing an infusion during anaphylaxis keeps delivering the allergen and can be fatal.",
+    "2": "Slowing the infusion still exposes the patient to the allergen.",
+    "3": "Intravenous fluids and waiting for the provider wastes the minutes that matter in anaphylaxis."
+   },
    "key_point": "Anaphylaxis: stop the drug, call for help, IM adrenaline.",
    "id": "gulf-0114"
   },
@@ -436,11 +436,11 @@
     3
    ],
    "explanation_correct": "New confusion with fever in an older catheterised patient suggests urinary sepsis, which needs assessment, a proper specimen and prompt treatment.",
-   "explanations_wrong": [
-    "Changing the catheter and reassessing tomorrow does not treat the urinary sepsis causing her confusion.",
-    "Fluids and an antipyretic alone treat the fever but delay the antibiotics she needs for urosepsis.",
-    "New confusion in an older adult is a sign of illness, not automatically dementia."
-   ],
+   "explanations_wrong": {
+    "0": "Fluids and an antipyretic alone treat the fever but delay the antibiotics she needs for urosepsis.",
+    "1": "New confusion in an older adult is a sign of illness, not automatically dementia.",
+    "2": "Changing the catheter and reassessing tomorrow does not treat the urinary sepsis causing her confusion."
+   },
    "key_point": "Catheter, fever and new confusion: suspect urosepsis.",
    "id": "gulf-0115"
   },
@@ -462,11 +462,11 @@
     0
    ],
    "explanation_correct": "Thrombocytopenia raises bleeding risk, so trauma is avoided: soft toothbrush, minimal punctures, no rectal temperatures and prompt reporting of new bleeding.",
-   "explanations_wrong": [
-    "Aspirin further impairs platelet function in a patient already bleeding with a low platelet count.",
-    "Vigorous exercise increases the bleeding risk when the platelet count is low.",
-    "A rectal temperature can cause mucosal bleeding in a patient with a low platelet count."
-   ],
+   "explanations_wrong": {
+    "1": "Vigorous exercise increases the bleeding risk when the platelet count is low.",
+    "2": "Aspirin further impairs platelet function in a patient already bleeding with a low platelet count.",
+    "3": "A rectal temperature can cause mucosal bleeding in a patient with a low platelet count."
+   },
    "key_point": "Low platelets: protect from trauma and report new bleeding.",
    "id": "gulf-0116"
   },
@@ -488,11 +488,11 @@
     2
    ],
    "explanation_correct": "Sudden focal back pain after minimal lifting with tenderness over the spine in an older woman with height loss suggests an osteoporotic compression fracture, confirmed by imaging.",
-   "explanations_wrong": [
-    "Gradual weight gain does not suggest a vertebral fracture in a woman with height loss and back pain.",
-    "Bilateral knee swelling points to a joint problem, not to a vertebral fracture.",
-    "Pain that eases on walking is not the pattern of a vertebral fracture, which worsens with movement."
-   ],
+   "explanations_wrong": {
+    "0": "Pain that eases on walking is not the pattern of a vertebral fracture, which worsens with movement.",
+    "1": "Bilateral knee swelling points to a joint problem, not to a vertebral fracture.",
+    "3": "Gradual weight gain does not suggest a vertebral fracture in a woman with height loss and back pain."
+   },
    "key_point": "Height loss plus sudden focal back pain after lifting: suspect compression fracture.",
    "id": "gulf-0117"
   },
@@ -514,11 +514,11 @@
     3
    ],
    "explanation_correct": "Persistent tachycardia with falling haemoglobin and continuing blood loss means crystalloid alone is not restoring oxygen-carrying capacity, and blood products are required.",
-   "explanations_wrong": [
-    "A urine output of 50 mL/hour suggests the resuscitation is working, so it is not the concerning finding.",
-    "Warm dry skin and clear lungs suggest improvement, not the need for blood.",
-    "A rising systolic pressure with a falling pulse suggests he is responding to the fluid."
-   ],
+   "explanations_wrong": {
+    "0": "Warm dry skin and clear lungs suggest improvement, not the need for blood.",
+    "1": "A rising systolic pressure with a falling pulse suggests he is responding to the fluid.",
+    "2": "A urine output of 50 mL/hour suggests the resuscitation is working, so it is not the concerning finding."
+   },
    "key_point": "Crystalloid is not enough when bleeding continues and haemoglobin falls: give blood.",
    "id": "gulf-0118"
   },
@@ -540,11 +540,11 @@
     2
    ],
    "explanation_correct": "Neuropathic and ischaemic ulcers heal only with pressure relief, protection and specialist care, alongside glycaemic control and infection monitoring.",
-   "explanations_wrong": [
-    "Soaking the foot in hot water can burn insensate skin and macerate the ulcer.",
-    "Walking barefoot risks further injury to a foot that cannot feel pain.",
-    "Cutting away the callus with scissors risks infection and injury to a foot with poor perfusion."
-   ],
+   "explanations_wrong": {
+    "0": "Cutting away the callus with scissors risks infection and injury to a foot with poor perfusion.",
+    "1": "Walking barefoot risks further injury to a foot that cannot feel pain.",
+    "3": "Soaking the foot in hot water can burn insensate skin and macerate the ulcer."
+   },
    "key_point": "Diabetic foot ulcer: offload, protect, specialist review.",
    "id": "gulf-0119"
   },
@@ -566,11 +566,11 @@
     3
    ],
    "explanation_correct": "Cord prolapse is an obstetric emergency. Knee-chest or Trendelenburg position and elevation of the presenting part relieve compression while immediate delivery is arranged.",
-   "explanations_wrong": [
-    "Pushing the cord back into the vagina increases cord spasm and compression.",
-    "Asking her to push compresses the prolapsed cord further and worsens fetal hypoxia.",
-    "Clamping the cord cuts the fetal blood supply and must not be done before delivery."
-   ],
+   "explanations_wrong": {
+    "0": "Asking her to push compresses the prolapsed cord further and worsens fetal hypoxia.",
+    "1": "Clamping the cord cuts the fetal blood supply and must not be done before delivery.",
+    "2": "Pushing the cord back into the vagina increases cord spasm and compression."
+   },
    "key_point": "Cord prolapse: knee-chest, lift the presenting part, deliver now.",
    "id": "gulf-0120"
   },
@@ -592,11 +592,11 @@
     0
    ],
    "explanation_correct": "Before 34 weeks, antenatal corticosteroids reduce neonatal respiratory problems, and tocolysis buys time while mother and fetus are monitored.",
-   "explanations_wrong": [
-    "Delivery is not automatic at 31 weeks without an indication.",
-    "A cervical examination every hour increases the infection risk in preterm labour with intact membranes.",
-    "Speeding labour is not the aim when prolonging pregnancy is safe."
-   ],
+   "explanations_wrong": {
+    "1": "Speeding labour is not the aim when prolonging pregnancy is safe.",
+    "2": "A cervical examination every hour increases the infection risk in preterm labour with intact membranes.",
+    "3": "Delivery is not automatic at 31 weeks without an indication."
+   },
    "key_point": "Preterm labour before 34 weeks: steroids and tocolysis with monitoring.",
    "id": "gulf-0121"
   },
@@ -618,11 +618,11 @@
     2
    ],
    "explanation_correct": "Contractions this frequent with late decelerations indicate tachysystole with fetal compromise. Stopping the oxytocin and repositioning restores placental perfusion.",
-   "explanations_wrong": [
-    "More oxytocin worsens the tachysystole and further reduces placental blood flow.",
-    "Continuing the infusion while decelerations persist risks progressive fetal hypoxia.",
-    "An analgesic does not address the uterine overactivity causing the hyperstimulation and decelerations."
-   ],
+   "explanations_wrong": {
+    "0": "More oxytocin worsens the tachysystole and further reduces placental blood flow.",
+    "1": "Continuing the infusion while decelerations persist risks progressive fetal hypoxia.",
+    "3": "An analgesic does not address the uterine overactivity causing the hyperstimulation and decelerations."
+   },
    "key_point": "Tachysystole with late decelerations: stop oxytocin, reposition.",
    "id": "gulf-0122"
   },
@@ -644,11 +644,11 @@
     2
    ],
    "explanation_correct": "Epidural anaesthesia causes vasodilation and hypotension, which reduces placental perfusion. Lateral positioning, fluids and oxygen correct it quickly.",
-   "explanations_wrong": [
-    "Sitting her upright worsens the hypotension after the epidural and increases the risk of collapse.",
-    "The next epidural bolus deepens the sympathetic block that has dropped her pressure to 88/50 mmHg.",
-    "Leaving a hypotensive woman unmonitored risks fetal compromise."
-   ],
+   "explanations_wrong": {
+    "0": "The next epidural bolus deepens the sympathetic block that has dropped her pressure to 88/50 mmHg.",
+    "1": "Sitting her upright worsens the hypotension after the epidural and increases the risk of collapse.",
+    "3": "Leaving a hypotensive woman unmonitored risks fetal compromise."
+   },
    "key_point": "Epidural hypotension: lateral position, fluids, oxygen.",
    "id": "gulf-0123"
   },
@@ -670,11 +670,11 @@
     3
    ],
    "explanation_correct": "Early decelerations mirror the contraction and reflect head compression as the fetus descends. They are benign and need observation, not intervention.",
-   "explanations_wrong": [
-    "Uteroplacental insufficiency produces late, not early, decelerations.",
-    "Cord compression produces variable decelerations, not early ones that mirror contractions.",
-    "Maternal fever produces fetal tachycardia rather than early decelerations."
-   ],
+   "explanations_wrong": {
+    "0": "Maternal fever produces fetal tachycardia rather than early decelerations.",
+    "1": "Uteroplacental insufficiency produces late, not early, decelerations.",
+    "2": "Cord compression produces variable decelerations, not early ones that mirror contractions."
+   },
    "key_point": "Early decelerations are normal head compression.",
    "id": "gulf-0124"
   },
@@ -696,11 +696,11 @@
     3
    ],
    "explanation_correct": "An effective latch takes a large mouthful of breast, with the chin touching, lips flanged and comfortable feeding rather than nipple pain.",
-   "explanations_wrong": [
-    "Sharp pain throughout the feed suggests a poor latch rather than an effective one.",
-    "Nipple-only attachment causes trauma and poor milk transfer.",
-    "A baby who feeds for one minute and falls asleep is not draining the breast effectively."
-   ],
+   "explanations_wrong": {
+    "0": "Nipple-only attachment causes trauma and poor milk transfer.",
+    "1": "Sharp pain throughout the feed suggests a poor latch rather than an effective one.",
+    "2": "A baby who feeds for one minute and falls asleep is not draining the breast effectively."
+   },
    "key_point": "Good latch: wide mouth, flanged lips, chin to breast, no pain.",
    "id": "gulf-0125"
   },
@@ -722,11 +722,11 @@
     2
    ],
    "explanation_correct": "A clean, dry cord left exposed falls off safely in one to three weeks. Signs of infection such as redness, discharge or a foul smell need reporting.",
-   "explanations_wrong": [
-    "Routine alcohol or dressings are not needed and can delay separation.",
-    "Covering the cord with plastic wrap traps moisture and encourages infection.",
-    "Pulling the cord off once it loosens can cause bleeding and infection; it should drop off on its own."
-   ],
+   "explanations_wrong": {
+    "0": "Pulling the cord off once it loosens can cause bleeding and infection; it should drop off on its own.",
+    "1": "Routine alcohol or dressings are not needed and can delay separation.",
+    "3": "Covering the cord with plastic wrap traps moisture and encourages infection."
+   },
    "key_point": "Cord care: clean, dry, natural separation; report redness or discharge.",
    "id": "gulf-0126"
   },
@@ -748,11 +748,11 @@
     2
    ],
    "explanation_correct": "Fever with poor feeding and lethargy in a neonate can indicate sepsis, which deteriorates quickly. Urgent assessment is needed.",
-   "explanations_wrong": [
-    "Waiting until the next day and offering extra feeds risks rapid deterioration in a febrile newborn.",
-    "Paracetamol masks the fever and delays the assessment a 5-day-old with a temperature of 38.0 C needs.",
-    "Switching to formula does not address the possible infection behind the poor feeding and fever."
-   ],
+   "explanations_wrong": {
+    "0": "Switching to formula does not address the possible infection behind the poor feeding and fever.",
+    "1": "Paracetamol masks the fever and delays the assessment a 5-day-old with a temperature of 38.0 C needs.",
+    "3": "Waiting until the next day and offering extra feeds risks rapid deterioration in a febrile newborn."
+   },
    "key_point": "Newborn fever with poor feeding: urgent assessment.",
    "id": "gulf-0127"
   },
@@ -774,11 +774,11 @@
     0
    ],
    "explanation_correct": "Small frequent amounts of oral rehydration solution are absorbed despite vomiting, and breastfeeding continues. Fruit juice and plain water are not suitable.",
-   "explanations_wrong": [
-    "Large volumes of fruit juice have a high sugar load that worsens the diarrhoea.",
-    "Stopping all fluids in a toddler with diarrhoea and vomiting causes dehydration and hypoglycaemia.",
-    "Plain water alone lacks the electrolytes a child with diarrhoea and vomiting needs."
-   ],
+   "explanations_wrong": {
+    "1": "Plain water alone lacks the electrolytes a child with diarrhoea and vomiting needs.",
+    "2": "Stopping all fluids in a toddler with diarrhoea and vomiting causes dehydration and hypoglycaemia.",
+    "3": "Large volumes of fruit juice have a high sugar load that worsens the diarrhoea."
+   },
    "key_point": "Mild dehydration: small frequent ORS sips, keep breastfeeding.",
    "id": "gulf-0128"
   },
@@ -800,11 +800,11 @@
     1
    ],
    "explanation_correct": "Bronchiolitis in an infant with recession and hypoxia needs oxygen, feeding support and monitoring for respiratory failure.",
-   "explanations_wrong": [
-    "An oral antibiotic does not treat the viral bronchiolitis causing his recession and low saturation, and sending him home is unsafe.",
-    "Cough suppressants are unsafe in infants and do not treat the hypoxia of bronchiolitis.",
-    "Fewer feeds and water remove the calories and fluid this infant needs to recover from bronchiolitis."
-   ],
+   "explanations_wrong": {
+    "0": "Cough suppressants are unsafe in infants and do not treat the hypoxia of bronchiolitis.",
+    "2": "An oral antibiotic does not treat the viral bronchiolitis causing his recession and low saturation, and sending him home is unsafe.",
+    "3": "Fewer feeds and water remove the calories and fluid this infant needs to recover from bronchiolitis."
+   },
    "key_point": "Infant with recession and hypoxia: oxygen and bronchiolitis assessment.",
    "id": "gulf-0129"
   },
@@ -826,11 +826,11 @@
     1
    ],
    "explanation_correct": "Projectile non-bilious vomiting with hunger and an olive mass suggests pyloric stenosis, which needs fluid and electrolyte correction and surgery.",
-   "explanations_wrong": [
-    "Larger feeds increase the vomiting in pyloric stenosis and worsen the weight loss.",
-    "An antiemetic and discharge is unsafe for a 6-week-old who has lost weight with projectile vomiting.",
-    "Burping more often does not relieve the narrowed pylorus causing the projectile vomiting."
-   ],
+   "explanations_wrong": {
+    "0": "Larger feeds increase the vomiting in pyloric stenosis and worsen the weight loss.",
+    "2": "Burping more often does not relieve the narrowed pylorus causing the projectile vomiting.",
+    "3": "An antiemetic and discharge is unsafe for a 6-week-old who has lost weight with projectile vomiting."
+   },
    "key_point": "Projectile vomiting plus olive mass: pyloric stenosis, nil by mouth and refer.",
    "id": "gulf-0130"
   },
@@ -852,11 +852,11 @@
     1
    ],
    "explanation_correct": "Colicky pain with drawing up of the legs and redcurrant-jelly stools suggests intussusception, which risks bowel ischaemia and needs urgent reduction.",
-   "explanations_wrong": [
-    "An enema may be part of treatment but only under medical direction.",
-    "Waiting risks bowel ischaemia and necrosis, which may need resection.",
-    "A warm compress and an analgesic mask the picture of intussusception and delay the care he needs."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting risks bowel ischaemia and necrosis, which may need resection.",
+    "2": "An enema may be part of treatment but only under medical direction.",
+    "3": "A warm compress and an analgesic mask the picture of intussusception and delay the care he needs."
+   },
    "key_point": "Colic with redcurrant-jelly stools: intussusception, escalate now.",
    "id": "gulf-0131"
   },
@@ -878,11 +878,11 @@
     3
    ],
    "explanation_correct": "Ketoacidosis needs intravenous fluid resuscitation first, then an insulin infusion with electrolyte monitoring, and treatment of the precipitating cause.",
-   "explanations_wrong": [
-    "A subcutaneous long-acting insulin dose alone does not correct the ketoacidosis causing the deep breathing.",
-    "Oral fluids cannot correct the dehydration and acidosis of ketoacidosis at a glucose of 420 mg/dL.",
-    "Oral hypoglycaemic agents are not used in type 1 diabetes and do not treat ketoacidosis."
-   ],
+   "explanations_wrong": {
+    "0": "Oral fluids cannot correct the dehydration and acidosis of ketoacidosis at a glucose of 420 mg/dL.",
+    "1": "Oral hypoglycaemic agents are not used in type 1 diabetes and do not treat ketoacidosis.",
+    "2": "A subcutaneous long-acting insulin dose alone does not correct the ketoacidosis causing the deep breathing."
+   },
    "key_point": "Paediatric DKA: fluids first, then insulin infusion, monitor electrolytes.",
    "id": "gulf-0132"
   },
@@ -904,11 +904,11 @@
     1
    ],
    "explanation_correct": "Acute otitis media is managed with analgesia and, when prescribed, a full course of antibiotics, with follow-up if symptoms persist.",
-   "explanations_wrong": [
-    "Cotton buds can injure the ear canal and push the discharge inwards against the drum.",
-    "Stopping antibiotics as soon as the fever settles risks treatment failure of the ear infection.",
-    "Placing the child flat when feeding increases Eustachian tube pressure and the ear pain."
-   ],
+   "explanations_wrong": {
+    "0": "Placing the child flat when feeding increases Eustachian tube pressure and the ear pain.",
+    "2": "Cotton buds can injure the ear canal and push the discharge inwards against the drum.",
+    "3": "Stopping antibiotics as soon as the fever settles risks treatment failure of the ear infection."
+   },
    "key_point": "Otitis media: analgesia plus the full antibiotic course.",
    "id": "gulf-0133"
   },
@@ -930,11 +930,11 @@
     0
    ],
    "explanation_correct": "Cooling the burn, removing loose clothing and assessing the airway come first, because airway swelling and inhalation injury are the immediate threats.",
-   "explanations_wrong": [
-    "Ice causes vasoconstriction and deepens the tissue injury in a fresh burn.",
-    "Rupturing the blisters removes the barrier that protects the burn from infection.",
-    "A thick ointment traps heat in the burn and makes the wound harder to assess."
-   ],
+   "explanations_wrong": {
+    "1": "A thick ointment traps heat in the burn and makes the wound harder to assess.",
+    "2": "Ice causes vasoconstriction and deepens the tissue injury in a fresh burn.",
+    "3": "Rupturing the blisters removes the barrier that protects the burn from infection."
+   },
    "key_point": "Burn first aid: stop the burning, cool, airway first; no ice.",
    "id": "gulf-0134"
   },
@@ -956,11 +956,11 @@
     3
    ],
    "explanation_correct": "Hot or cold drinks change the oral reading, so the nurse waits about 15 to 30 minutes or uses another route.",
-   "explanations_wrong": [
-    "Taking an oral temperature immediately after a hot drink gives a falsely high reading.",
-    "Five minutes is too short for the mouth to return to baseline.",
-    "Waiting two hours after a hot drink is unnecessarily long and delays the assessment."
-   ],
+   "explanations_wrong": {
+    "0": "Taking an oral temperature immediately after a hot drink gives a falsely high reading.",
+    "1": "Five minutes is too short for the mouth to return to baseline.",
+    "2": "Waiting two hours after a hot drink is unnecessarily long and delays the assessment."
+   },
    "key_point": "Wait 15 to 30 minutes after a hot or cold drink before an oral temperature.",
    "id": "gulf-0135"
   },
@@ -982,11 +982,11 @@
     0
    ],
    "explanation_correct": "Hand hygiene is required at the point of care: before patient contact, before an aseptic task, after body fluid exposure, after patient contact and after contact with the patient's surroundings.",
-   "explanations_wrong": [
-    "Visible dirt is not the only trigger for hand hygiene; organisms are present when hands look clean.",
-    "Hand hygiene only at the end of a shift leaves the nurse carrying organisms between patients all day.",
-    "Gloves do not replace hand hygiene, which is needed before and after."
-   ],
+   "explanations_wrong": {
+    "1": "Visible dirt is not the only trigger for hand hygiene; organisms are present when hands look clean.",
+    "2": "Gloves do not replace hand hygiene, which is needed before and after.",
+    "3": "Hand hygiene only at the end of a shift leaves the nurse carrying organisms between patients all day."
+   },
    "key_point": "Clean hands at the point of care, every time.",
    "id": "gulf-0136"
   },
@@ -1008,11 +1008,11 @@
     2
    ],
    "explanation_correct": "Least restrictive measures come first: observation, a low bed, alarms, orientation and involving family. Restraints are a last resort with an order and monitoring.",
-   "explanations_wrong": [
-    "Wrist restraints are a last resort, need an order and are not the first action for a patient climbing out of bed.",
-    "Raised rails can increase injury if the patient climbs over them.",
-    "A sedative without an order is not the first response to a confused patient trying to climb out of bed."
-   ],
+   "explanations_wrong": {
+    "0": "A sedative without an order is not the first response to a confused patient trying to climb out of bed.",
+    "1": "Raised rails can increase injury if the patient climbs over them.",
+    "3": "Wrist restraints are a last resort, need an order and are not the first action for a patient climbing out of bed."
+   },
    "key_point": "Try least restrictive measures before any restraint.",
    "id": "gulf-0137"
   },
@@ -1034,11 +1034,11 @@
     3
    ],
    "explanation_correct": "An early-morning deep-cough specimen after mouth rinsing gives the best sample and reduces contamination with oral flora.",
-   "explanations_wrong": [
-    "Saliva does not reflect the lower airway and gives a useless sputum culture.",
-    "A specimen after eating is more likely to be contaminated with food.",
-    "A mouth swab samples saliva and oral flora, not sputum from the lower airway."
-   ],
+   "explanations_wrong": {
+    "0": "Saliva does not reflect the lower airway and gives a useless sputum culture.",
+    "1": "A specimen after eating is more likely to be contaminated with food.",
+    "2": "A mouth swab samples saliva and oral flora, not sputum from the lower airway."
+   },
    "key_point": "Sputum: early morning, rinse first, deep cough.",
    "id": "gulf-0138"
   },
@@ -1060,11 +1060,11 @@
     1
    ],
    "explanation_correct": "A dependent drainage bag prevents urine from flowing back into the bladder, and a closed system is maintained to limit organisms entering.",
-   "explanations_wrong": [
-    "Tap water introduces organisms into the closed drainage system and increases the infection risk.",
-    "Disconnecting the tubing breaks the closed system and lets organisms enter the bladder.",
-    "Routine catheter changes every 48 hours increase trauma and infection rather than reducing them."
-   ],
+   "explanations_wrong": {
+    "0": "Tap water introduces organisms into the closed drainage system and increases the infection risk.",
+    "2": "Routine catheter changes every 48 hours increase trauma and infection rather than reducing them.",
+    "3": "Disconnecting the tubing breaks the closed system and lets organisms enter the bladder."
+   },
    "key_point": "Catheter care: closed system, bag below the bladder.",
    "id": "gulf-0139"
   },
@@ -1086,11 +1086,11 @@
     0
    ],
    "explanation_correct": "Left lateral with knees flexed follows the direction of the descending colon and helps the solution reach the bowel.",
-   "explanations_wrong": [
-    "The prone position is uncomfortable, does not follow the colon and does not aid the flow of an enema.",
-    "High Fowler positioning makes it difficult to retain the enema fluid long enough for it to work.",
-    "The supine position with the legs straight does not follow the path of the colon during an enema."
-   ],
+   "explanations_wrong": {
+    "1": "The supine position with the legs straight does not follow the path of the colon during an enema.",
+    "2": "High Fowler positioning makes it difficult to retain the enema fluid long enough for it to work.",
+    "3": "The prone position is uncomfortable, does not follow the colon and does not aid the flow of an enema."
+   },
    "key_point": "Enema position: left lateral, knees flexed.",
    "id": "gulf-0140"
   },
@@ -1112,11 +1112,11 @@
     2
    ],
    "explanation_correct": "Aseptic technique uses sterile supplies and cleans from the least contaminated area, the wound centre, outwards, with a new swab for each stroke.",
-   "explanations_wrong": [
-    "Cleaning from the wound edges towards the centre drags contamination into the wound.",
-    "Using the same gauze to clean and then dry transfers organisms back onto the wound.",
-    "Changing the dressing without cleaning leaves exudate and organisms on the wound."
-   ],
+   "explanations_wrong": {
+    "0": "Using the same gauze to clean and then dry transfers organisms back onto the wound.",
+    "1": "Changing the dressing without cleaning leaves exudate and organisms on the wound.",
+    "3": "Cleaning from the wound edges towards the centre drags contamination into the wound."
+   },
    "key_point": "Clean from the centre out, with sterile supplies.",
    "id": "gulf-0141"
   },
@@ -1138,11 +1138,11 @@
     1
    ],
    "explanation_correct": "A 45 to 90 degree angle into pinched subcutaneous tissue delivers the dose correctly, and rotating sites prevents lipohypertrophy.",
-   "explanations_wrong": [
-    "A 15 degree angle is too shallow for a subcutaneous insulin injection and may deliver it into the dermis.",
-    "Massaging the site after insulin alters the absorption rate and is not recommended.",
-    "Repeated use of one site causes lipohypertrophy and erratic absorption."
-   ],
+   "explanations_wrong": {
+    "0": "Repeated use of one site causes lipohypertrophy and erratic absorption.",
+    "2": "A 15 degree angle is too shallow for a subcutaneous insulin injection and may deliver it into the dermis.",
+    "3": "Massaging the site after insulin alters the absorption rate and is not recommended."
+   },
    "key_point": "Insulin: pinch, 45 to 90 degrees, rotate sites, no massage.",
    "id": "gulf-0142"
   },
@@ -1164,11 +1164,11 @@
     1
    ],
    "explanation_correct": "A hoist with trained staff and a checked sling protects both patient and nurse from injury when the patient cannot bear weight.",
-   "explanations_wrong": [
-    "Pulling by the arms injures the patient's shoulders and the nurse's back.",
-    "Asking a patient who cannot bear weight to stand and pivot without assistance is unsafe.",
-    "Lifting the patient with a sheet held by two staff is unsafe for both the patient and the nurses."
-   ],
+   "explanations_wrong": {
+    "0": "Lifting the patient with a sheet held by two staff is unsafe for both the patient and the nurses.",
+    "2": "Pulling by the arms injures the patient's shoulders and the nurse's back.",
+    "3": "Asking a patient who cannot bear weight to stand and pivot without assistance is unsafe."
+   },
    "key_point": "Non-weight-bearing transfer: hoist, trained help, check the sling.",
    "id": "gulf-0143"
   },
@@ -1190,11 +1190,11 @@
     3
    ],
    "explanation_correct": "Swelling, coolness and pain indicate infiltration. The infusion is stopped, the cannula removed and a new site chosen, with the area elevated as needed.",
-   "explanations_wrong": [
-    "Flushing an infiltrated cannula pushes more fluid and drug into the surrounding tissue.",
-    "Slowing the infusion and applying warmth does not treat the infiltration causing the swelling and pain.",
-    "Continuing the infusion after infiltration worsens the tissue damage at the site."
-   ],
+   "explanations_wrong": {
+    "0": "Slowing the infusion and applying warmth does not treat the infiltration causing the swelling and pain.",
+    "1": "Flushing an infiltrated cannula pushes more fluid and drug into the surrounding tissue.",
+    "2": "Continuing the infusion after infiltration worsens the tissue damage at the site."
+   },
    "key_point": "Infiltration: stop, remove, restart elsewhere.",
    "id": "gulf-0144"
   },
@@ -1216,11 +1216,11 @@
     3
    ],
    "explanation_correct": "Pain is subjective and the patient's self-report is the most reliable measure, guiding reassessment and treatment.",
-   "explanations_wrong": [
-    "Disputing the report undermines trust and leaves pain untreated.",
-    "Behaviour can support assessment but does not replace self-report when the patient can communicate.",
-    "Pain assessment applies to all patients, not only surgical ones."
-   ],
+   "explanations_wrong": {
+    "0": "Disputing the report undermines trust and leaves pain untreated.",
+    "1": "Behaviour can support assessment but does not replace self-report when the patient can communicate.",
+    "2": "Pain assessment applies to all patients, not only surgical ones."
+   },
    "key_point": "Pain is what the patient says it is.",
    "id": "gulf-0145"
   },
@@ -1242,11 +1242,11 @@
     0
    ],
    "explanation_correct": "Safe staffing matches the skill mix to patient acuity and dependency, with supervision and escalation available.",
-   "explanations_wrong": [
-    "Equal numbers of patients ignore the differences in acuity between them.",
-    "Giving the newest staff the most complex patients gives them neither the support nor the stable workload they need.",
-    "Planning staffing from the previous week's census alone misses how sick the patients are today."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the newest staff the most complex patients gives them neither the support nor the stable workload they need.",
+    "2": "Equal numbers of patients ignore the differences in acuity between them.",
+    "3": "Planning staffing from the previous week's census alone misses how sick the patients are today."
+   },
    "key_point": "Staff to acuity and skill mix, not just numbers.",
    "id": "gulf-0146"
   },
@@ -1268,11 +1268,11 @@
     2
    ],
    "explanation_correct": "Near-miss reporting is how systems catch hazards before a patient is harmed, and it is a core part of a safety culture.",
-   "explanations_wrong": [
-    "Waiting for an error before reporting defeats the purpose of reporting a near miss.",
-    "Moving the medicine quietly leaves the underlying storage problem in place for the next nurse.",
-    "Informal mentions do not reach the people who can change the system."
-   ],
+   "explanations_wrong": {
+    "0": "Informal mentions do not reach the people who can change the system.",
+    "1": "Moving the medicine quietly leaves the underlying storage problem in place for the next nurse.",
+    "3": "Waiting for an error before reporting defeats the purpose of reporting a near miss."
+   },
    "key_point": "Report near misses so the hazard is fixed before harm.",
    "id": "gulf-0147"
   },
@@ -1294,11 +1294,11 @@
     2
    ],
    "explanation_correct": "Specific feedback with practical help builds competence and confidence, and keeps the record accurate.",
-   "explanations_wrong": [
-    "Reporting before offering support is premature and does not address the documentation problem.",
-    "Doing it for her prevents learning and may misrepresent care.",
-    "Telling her that everyone struggles and leaving her to it leaves the documentation problem in place."
-   ],
+   "explanations_wrong": {
+    "0": "Telling her that everyone struggles and leaving her to it leaves the documentation problem in place.",
+    "1": "Reporting before offering support is premature and does not address the documentation problem.",
+    "3": "Doing it for her prevents learning and may misrepresent care."
+   },
    "key_point": "Support new staff with specific feedback and prioritisation help.",
    "id": "gulf-0148"
   },
@@ -1320,11 +1320,11 @@
     3
    ],
    "explanation_correct": "Opening only what is needed, checking expiry and avoiding waste keeps costs down without risking sterility or safety.",
-   "explanations_wrong": [
-    "Opening several dressing packs in case extras are needed wastes sterile supplies.",
-    "Expired sterile items may no longer be sterile and should not be used to avoid waste.",
-    "Single-use items are designed for one use only and cannot be safely reused after wiping."
-   ],
+   "explanations_wrong": {
+    "0": "Opening several dressing packs in case extras are needed wastes sterile supplies.",
+    "1": "Single-use items are designed for one use only and cannot be safely reused after wiping.",
+    "2": "Expired sterile items may no longer be sterile and should not be used to avoid waste."
+   },
    "key_point": "Open what you need, check expiry, never reuse single-use items.",
    "id": "gulf-0149"
   }

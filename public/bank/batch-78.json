@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -68,11 +68,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Soaked bedding with clots, a rising pulse and a haemoglobin that has dropped from 11.2 to 8.1 g/dL are the cues that show significant blood loss.",
-   "explanations_wrong": [
-    "A normal temperature and a mildly raised respiratory rate do not show blood loss.",
-    "An intact perineum does not exclude bleeding from the uterus.",
-    "Thirty millilitres of urine in an hour is low but does not itself show blood loss."
-   ],
+   "explanations_wrong": {
+    "1": "A normal temperature and a mildly raised respiratory rate do not show blood loss.",
+    "2": "An intact perineum does not exclude bleeding from the uterus.",
+    "3": "Thirty millilitres of urine in an hour is low but does not itself show blood loss."
+   },
    "key_point": "Bleeding after birth: soaked pads, tachycardia, falling haemoglobin.",
    "case_id": "gulf-case-005",
    "cj_step": "recognize cues",
@@ -96,11 +96,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A soft uterus sitting high and displaced to the right is the picture of uterine atony, which is the commonest cause of heavy bleeding after birth.",
-   "explanations_wrong": [
-    "The perineum is documented as intact, so a tear does not explain the loss.",
-    "Oxytocin contracts the uterus; it does not cause atony.",
-    "Blood-stained urine from a catheter does not account for soaked bedding and clots."
-   ],
+   "explanations_wrong": {
+    "1": "The perineum is documented as intact, so a tear does not explain the loss.",
+    "2": "Oxytocin contracts the uterus; it does not cause atony.",
+    "3": "Blood-stained urine from a catheter does not account for soaked bedding and clots."
+   },
    "key_point": "Atony: soft, high, displaced fundus is the usual cause of heavy loss.",
    "case_id": "gulf-case-005",
    "cj_step": "analyze cues",
@@ -124,11 +124,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "The cool clammy skin, tachycardia and falling pressure show the circulation is already compromised, so restoring volume and stopping the bleeding come first.",
-   "explanations_wrong": [
-    "Anxiety matters but does not threaten her life in the next minutes.",
-    "An appointment can be arranged once she is stable.",
-    "Blood-stained urine is noted and reported, but it follows the circulation priority."
-   ],
+   "explanations_wrong": {
+    "1": "Anxiety matters but does not threaten her life in the next minutes.",
+    "2": "An appointment can be arranged once she is stable.",
+    "3": "Blood-stained urine is noted and reported, but it follows the circulation priority."
+   },
    "key_point": "Priority in haemorrhage: circulating volume and perfusion.",
    "case_id": "gulf-case-005",
    "cj_step": "prioritize hypotheses",
@@ -152,11 +152,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Fundal massage, bladder emptying and the prescribed uterotonic treat atony, and the team is called because blood products may be needed.",
-   "explanations_wrong": [
-    "Perineal pressure does not treat a bleeding uterus and delay is dangerous.",
-    "Stopping oxytocin removes the drug that contracts the uterus.",
-    "A hot drink and sitting up do not address atony or the empty bladder."
-   ],
+   "explanations_wrong": {
+    "1": "Perineal pressure does not treat a bleeding uterus and delay is dangerous.",
+    "2": "Stopping oxytocin removes the drug that contracts the uterus.",
+    "3": "A hot drink and sitting up do not address atony or the empty bladder."
+   },
    "key_point": "Atony plan: massage, empty bladder, oxytocin, call the team.",
    "case_id": "gulf-case-005",
    "cj_step": "generate solutions",
@@ -180,11 +180,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Fundal massage starts controlling the bleeding at once, and calling for help in the same moment brings the drugs and blood products that may be needed.",
-   "explanations_wrong": [
-    "Rechecking in thirty minutes allows further loss.",
-    "Changing bedding does not stop the bleeding and delays treatment.",
-    "Oral iron takes weeks to affect the haemoglobin and does nothing now."
-   ],
+   "explanations_wrong": {
+    "1": "Rechecking in thirty minutes allows further loss.",
+    "2": "Changing bedding does not stop the bleeding and delays treatment.",
+    "3": "Oral iron takes weeks to affect the haemoglobin and does nothing now."
+   },
    "key_point": "Bleeding now: massage the fundus and call for help together.",
    "case_id": "gulf-case-005",
    "cj_step": "take action",
@@ -208,11 +208,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A firm fundus at the umbilicus, a lightly stained pad and a falling pulse show the atony is responding, and close observation continues because bleeding can return.",
-   "explanations_wrong": [
-    "Routine observation intervals are too far apart after this loss.",
-    "Whether she needs blood is decided on the haemoglobin and her condition, not on the fundus alone.",
-    "A pulse of 98/min is close to normal and does not suggest heavy ongoing bleeding."
-   ],
+   "explanations_wrong": {
+    "1": "Routine observation intervals are too far apart after this loss.",
+    "2": "Whether she needs blood is decided on the haemoglobin and her condition, not on the fundus alone.",
+    "3": "A pulse of 98/min is close to normal and does not suggest heavy ongoing bleeding."
+   },
    "key_point": "Responding atony: firm fundus, less loss, pulse settling, keep watching.",
    "case_id": "gulf-case-005",
    "cj_step": "evaluate outcomes",
@@ -239,11 +239,11 @@
     0
    ],
    "explanation_correct": "Sitting prevents the faint that the spray can cause, one dose under the tongue is the starting point and pain that persists needs emergency help.",
-   "explanations_wrong": [
-    "Standing with a nitrate can cause a sudden drop in pressure and a fall.",
-    "Repeated doses at once are not the advised first step, and carrying on ignores a warning sign.",
-    "Warmth degrades the spray, so it is kept cool."
-   ],
+   "explanations_wrong": {
+    "1": "Standing with a nitrate can cause a sudden drop in pressure and a fall.",
+    "2": "Repeated doses at once are not the advised first step, and carrying on ignores a warning sign.",
+    "3": "Warmth degrades the spray, so it is kept cool."
+   },
    "key_point": "Angina spray: sit, one dose under the tongue, call for help if pain persists.",
    "id": "gulf-1126"
   },
@@ -265,11 +265,11 @@
     0
    ],
    "explanation_correct": "Abrupt withdrawal can cause rebound angina, a rise in blood pressure and rhythm disturbance, so any change is made gradually with the prescriber.",
-   "explanations_wrong": [
-    "Feeling better is the effect of the medicine, not a reason to stop it.",
-    "Rest does not replace the medicine's protective effect.",
-    "Stopping a beta blocker tends to raise the blood pressure, not lower it."
-   ],
+   "explanations_wrong": {
+    "1": "Feeling better is the effect of the medicine, not a reason to stop it.",
+    "2": "Rest does not replace the medicine's protective effect.",
+    "3": "Stopping a beta blocker tends to raise the blood pressure, not lower it."
+   },
    "key_point": "Never stop a beta blocker abruptly; reduce it with advice.",
    "id": "gulf-1127"
   },
@@ -291,11 +291,11 @@
     0
    ],
    "explanation_correct": "A staged check catches the drop in pressure that follows bed rest, and two staff with an aid prevent a fall on the first stand.",
-   "explanations_wrong": [
-    "Standing quickly invites a faint and a fall.",
-    "Walking alone on the first mobilisation risks a fall.",
-    "Early mobilisation is planned, not left until he asks."
-   ],
+   "explanations_wrong": {
+    "1": "Standing quickly invites a faint and a fall.",
+    "2": "Walking alone on the first mobilisation risks a fall.",
+    "3": "Early mobilisation is planned, not left until he asks."
+   },
    "key_point": "First mobilisation: check the pressure, stand with help and an aid.",
    "id": "gulf-1128"
   },
@@ -317,11 +317,11 @@
     0
    ],
    "explanation_correct": "New confusion in an older client with infection is a common presentation and needs supervision and treatment, with a review once the infection clears.",
-   "explanations_wrong": [
-    "Assuming dementia misses a treatable cause and is unsafe.",
-    "Sedation increases confusion and the risk of falls.",
-    "Fluid restriction worsens the infection and dehydration."
-   ],
+   "explanations_wrong": {
+    "1": "Assuming dementia misses a treatable cause and is unsafe.",
+    "2": "Sedation increases confusion and the risk of falls.",
+    "3": "Fluid restriction worsens the infection and dehydration."
+   },
    "key_point": "Older client with infection: new confusion is a sign of it.",
    "id": "gulf-1129"
   },
@@ -343,11 +343,11 @@
     0
    ],
    "explanation_correct": "An empty stomach and a consistent time give steady absorption, and calcium and iron reduce it if taken together.",
-   "explanations_wrong": [
-    "Calcium with the dose reduces absorption.",
-    "It is a daily replacement, not a medicine for bad days.",
-    "Doubling a missed dose can cause palpitations and agitation."
-   ],
+   "explanations_wrong": {
+    "1": "Calcium with the dose reduces absorption.",
+    "2": "It is a daily replacement, not a medicine for bad days.",
+    "3": "Doubling a missed dose can cause palpitations and agitation."
+   },
    "key_point": "Levothyroxine: empty stomach, same time, away from calcium and iron.",
    "id": "gulf-1130"
   },
@@ -369,11 +369,11 @@
     0
    ],
    "explanation_correct": "Smaller meals, staying upright after eating and raising the head of the bed all reduce the reflux of acid into the oesophagus.",
-   "explanations_wrong": [
-    "A large late meal increases reflux at night.",
-    "Lying flat after eating lets acid run back.",
-    "Coffee relaxes the valve and worsens reflux."
-   ],
+   "explanations_wrong": {
+    "1": "A large late meal increases reflux at night.",
+    "2": "Lying flat after eating lets acid run back.",
+    "3": "Coffee relaxes the valve and worsens reflux."
+   },
    "key_point": "Reflux: smaller meals, stay upright, raise the bed head.",
    "id": "gulf-1131"
   },
@@ -395,11 +395,11 @@
     0
    ],
    "explanation_correct": "A caught stone can be analysed, which shows its composition and guides the advice that reduces the chance of another.",
-   "explanations_wrong": [
-    "Volume is measured in the usual way, not by straining.",
-    "Colour is noted without needing a strainer.",
-    "A culture needs a clean sample, not the whole volume."
-   ],
+   "explanations_wrong": {
+    "1": "Volume is measured in the usual way, not by straining.",
+    "2": "Colour is noted without needing a strainer.",
+    "3": "A culture needs a clean sample, not the whole volume."
+   },
    "key_point": "Renal colic: strain the urine to catch the stone.",
    "id": "gulf-1132"
   },
@@ -421,11 +421,11 @@
     0
    ],
    "explanation_correct": "Parkinson's medicines work on a tight schedule, and a late dose can leave the client unable to move, so timing is part of the treatment.",
-   "explanations_wrong": [
-    "The delivery schedule is not the clinical reason.",
-    "The medicines are effective through the day when timed properly.",
-    "Exact timing does not reduce the number of tablets; it keeps control steady."
-   ],
+   "explanations_wrong": {
+    "1": "The delivery schedule is not the clinical reason.",
+    "2": "The medicines are effective through the day when timed properly.",
+    "3": "Exact timing does not reduce the number of tablets; it keeps control steady."
+   },
    "key_point": "Parkinson's medicines: exact timing or mobility is lost.",
    "id": "gulf-1133"
   },
@@ -447,11 +447,11 @@
     0
    ],
    "explanation_correct": "Fat triggers gallbladder contraction, so small low-fat meals reduce the pain while the inflammation settles.",
-   "explanations_wrong": [
-    "Fried food provokes the pain by making the gallbladder contract.",
-    "A month of fluids alone is unnecessary and poorly tolerated.",
-    "Extra fat makes the symptoms worse."
-   ],
+   "explanations_wrong": {
+    "1": "Fried food provokes the pain by making the gallbladder contract.",
+    "2": "A month of fluids alone is unnecessary and poorly tolerated.",
+    "3": "Extra fat makes the symptoms worse."
+   },
    "key_point": "Cholecystitis: small low-fat meals, avoid fried food.",
    "id": "gulf-1134"
   },
@@ -473,11 +473,11 @@
     0
    ],
    "explanation_correct": "Colour, warmth, sensation, movement, capillary refill and disproportionate pain detect impaired circulation and compartment problems early.",
-   "explanations_wrong": [
-    "Length and colour alone miss the circulation and nerve signs.",
-    "Room temperature and pulse do not assess the limb.",
-    "Weight and dressing size do not assess perfusion."
-   ],
+   "explanations_wrong": {
+    "1": "Length and colour alone miss the circulation and nerve signs.",
+    "2": "Room temperature and pulse do not assess the limb.",
+    "3": "Weight and dressing size do not assess perfusion."
+   },
    "key_point": "Neurovascular checks: colour, warmth, sensation, movement, pain.",
    "id": "gulf-1135"
   },
@@ -499,11 +499,11 @@
     0
    ],
    "explanation_correct": "Reduced movements can be the first sign of a compromised baby, so the mother is seen the same day for monitoring.",
-   "explanations_wrong": [
-    "Movements do not normally reduce towards term, and this belief delays care.",
-    "A week of counting is far too long.",
-    "Waiting for the next appointment risks missing a deteriorating baby."
-   ],
+   "explanations_wrong": {
+    "1": "Movements do not normally reduce towards term, and this belief delays care.",
+    "2": "A week of counting is far too long.",
+    "3": "Waiting for the next appointment risks missing a deteriorating baby."
+   },
    "key_point": "Reduced movements: same-day assessment, do not wait.",
    "id": "gulf-1136"
   },
@@ -525,11 +525,11 @@
     0
    ],
    "explanation_correct": "Small frequent amounts keep the stomach from being empty, which is what triggers much of the nausea, and a slow start to the day helps.",
-   "explanations_wrong": [
-    "An empty stomach makes the nausea worse.",
-    "Large volumes taken quickly increase nausea and vomiting.",
-    "Any medicine in pregnancy is discussed with the maternity team first."
-   ],
+   "explanations_wrong": {
+    "1": "An empty stomach makes the nausea worse.",
+    "2": "Large volumes taken quickly increase nausea and vomiting.",
+    "3": "Any medicine in pregnancy is discussed with the maternity team first."
+   },
    "key_point": "Early pregnancy nausea: small frequent amounts, get up slowly.",
    "id": "gulf-1137"
   },
@@ -551,11 +551,11 @@
     0
    ],
    "explanation_correct": "Newborns have low vitamin K, which is needed for clotting, so the injection prevents a rare but serious bleeding disorder.",
-   "explanations_wrong": [
-    "Weight gain is not the reason for vitamin K.",
-    "Iron stores are separate and not replaced by vitamin K.",
-    "Vitamin K does not prevent jaundice."
-   ],
+   "explanations_wrong": {
+    "1": "Weight gain is not the reason for vitamin K.",
+    "2": "Iron stores are separate and not replaced by vitamin K.",
+    "3": "Vitamin K does not prevent jaundice."
+   },
    "key_point": "Newborn vitamin K: prevents a serious bleeding disorder.",
    "id": "gulf-1138"
   },
@@ -577,11 +577,11 @@
     0
    ],
    "explanation_correct": "The time, colour and amount help the assessment, and going in allows the baby and the risk of infection to be checked.",
-   "explanations_wrong": [
-    "Waiting at home after membrane rupture risks infection.",
-    "A tampon introduces infection.",
-    "A bath after rupture is not advised and waiting delays assessment."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting at home after membrane rupture risks infection.",
+    "2": "A tampon introduces infection.",
+    "3": "A bath after rupture is not advised and waiting delays assessment."
+   },
    "key_point": "Ruptured membranes: note time and colour, pad, go in.",
    "id": "gulf-1139"
   },
@@ -603,11 +603,11 @@
     0
    ],
    "explanation_correct": "The spores survive alcohol, so mechanical washing with soap and water is what removes them from the hands.",
-   "explanations_wrong": [
-    "Alcohol gel does not remove C. difficile spores.",
-    "Gel then a wipe still leaves the spores on the hands.",
-    "Water without soap does not remove the spores effectively."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol gel does not remove C. difficile spores.",
+    "2": "Gel then a wipe still leaves the spores on the hands.",
+    "3": "Water without soap does not remove the spores effectively."
+   },
    "key_point": "C. difficile: soap and water, not alcohol gel.",
    "id": "gulf-1140"
   },
@@ -629,11 +629,11 @@
     0
    ],
    "explanation_correct": "Disposing at the point of use without recapping removes the handling that causes needlestick injuries.",
-   "explanations_wrong": [
-    "Recapping is the step most often associated with needlestick injury.",
-    "General waste puts staff and cleaners at risk.",
-    "Leaving it on a trolley puts the next person at risk."
-   ],
+   "explanations_wrong": {
+    "1": "Recapping is the step most often associated with needlestick injury.",
+    "2": "General waste puts staff and cleaners at risk.",
+    "3": "Leaving it on a trolley puts the next person at risk."
+   },
    "key_point": "Sharps: straight into the container, never recap.",
    "id": "gulf-1141"
   },
@@ -655,11 +655,11 @@
     0
    ],
    "explanation_correct": "Recording and securing the medicines prevents duplication and interactions, and only the prescribed hospital supply is given.",
-   "explanations_wrong": [
-    "Taking his own alongside ward medicines risks double dosing.",
-    "Disposing of them without a record loses information and is not the nurse's decision.",
-    "Open access in a locker risks errors and theft."
-   ],
+   "explanations_wrong": {
+    "1": "Taking his own alongside ward medicines risks double dosing.",
+    "2": "Disposing of them without a record loses information and is not the nurse's decision.",
+    "3": "Open access in a locker risks errors and theft."
+   },
    "key_point": "Own medicines: record, secure, give hospital stock only.",
    "id": "gulf-1142"
   },
@@ -681,11 +681,11 @@
     0
    ],
    "explanation_correct": "Washing and encouraging bleeding, then immediate reporting, starts the risk assessment and any post-exposure treatment within the window that matters.",
-   "explanations_wrong": [
-    "Finishing the round delays assessment and any preventive treatment.",
-    "Alcohol gel on an open wound is not the recommended first step.",
-    "Waiting for symptoms is far too late for prevention."
-   ],
+   "explanations_wrong": {
+    "1": "Finishing the round delays assessment and any preventive treatment.",
+    "2": "Alcohol gel on an open wound is not the recommended first step.",
+    "3": "Waiting for symptoms is far too late for prevention."
+   },
    "key_point": "Needlestick: wash, encourage bleeding, report immediately.",
    "id": "gulf-1143"
   },
@@ -707,10 +707,10 @@
     "A urinary output of 60 mL in the last hour"
    ],
    "explanation_correct": "Restlessness and confusion, accessory muscle use with tachypnoea, central cyanosis and a saturation below the target all show inadequate oxygenation and need immediate action. A bounding pulse with warm skin and a normal urine output do not.",
-   "explanations_wrong": [
-    "A bounding pulse with warm dry skin does not indicate hypoxia.",
-    "An output of 60 mL in an hour is normal and does not indicate hypoxia."
-   ],
+   "explanations_wrong": {
+    "4": "A bounding pulse with warm dry skin does not indicate hypoxia.",
+    "5": "An output of 60 mL in an hour is normal and does not indicate hypoxia."
+   },
    "key_point": "Hypoxia: restlessness, accessory muscles, cyanosis, low saturation.",
    "correct_index": 0,
    "correct_indices": [
@@ -739,11 +739,11 @@
     "Sending the notes after the client has gone to theatre"
    ],
    "explanation_correct": "Consent, fasting, removal of items that interfere with monitoring or diathermy, and identity with allergy status are the checks that make the operation safe. A meal close to surgery risks aspiration, and the notes travel with the client.",
-   "explanations_wrong": [
-    "A meal two hours before surgery risks aspiration during anaesthesia.",
-    "Rings left on can cause injury when the limb swells and can interfere with diathermy.",
-    "Notes that follow the client arrive too late for the theatre team to use them."
-   ],
+   "explanations_wrong": {
+    "3": "A meal two hours before surgery risks aspiration during anaesthesia.",
+    "4": "Rings left on can cause injury when the limb swells and can interfere with diathermy.",
+    "5": "Notes that follow the client arrive too late for the theatre team to use them."
+   },
    "key_point": "Theatre prep: consent, fasting, jewellery off, identity and allergies.",
    "correct_index": 0,
    "correct_indices": [
@@ -768,11 +768,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Angioedema of the lips and tongue, a new persistent cough and a raised potassium are the recognised reasons to stop and report an ACE inhibitor, while a stable blood pressure without symptoms is expected on treatment.",
-   "explanations_wrong": [
-    "Angioedema is an emergency and the medicine must be stopped at once.",
-    "A new dry cough is the commonest reason the drug is changed.",
-    "A potassium of 6.1 mEq/L is dangerous and needs the drug held and reported."
-   ],
    "key_point": "ACE inhibitor: stop and report for angioedema, cough or high potassium.",
    "interaction": {
     "kind": "matrix",
@@ -799,7 +794,12 @@
      }
     ]
    },
-   "id": "gulf-1146"
+   "id": "gulf-1146",
+   "row_notes": [
+    "Angioedema is an emergency and the medicine must be stopped at once.",
+    "A new dry cough is the commonest reason the drug is changed.",
+    "A potassium of 6.1 mEq/L is dangerous and needs the drug held and reported."
+   ]
   }
  ]
 }

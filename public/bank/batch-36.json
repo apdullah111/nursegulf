@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -135,11 +135,11 @@
     "A peak flow below his personal best"
    ],
    "explanation_correct": "Hypoxaemia with tachypnoea and purulent sputum indicates an infective exacerbation that needs oxygen and bronchodilators now. The low-grade temperature, the tachycardia and the peak flow are supporting findings rather than the cue that demands the fastest action.",
-   "explanations_wrong": [
-    "A temperature of 37.8 C supports infection and is not the immediate threat to oxygenation.",
-    "Tachycardia is a compensatory response to hypoxia and improves as oxygenation improves.",
-    "A peak flow below personal best confirms obstruction and does not redirect care on its own."
-   ],
+   "explanations_wrong": {
+    "0": "A temperature of 37.8 C supports infection and is not the immediate threat to oxygenation.",
+    "1": "Tachycardia is a compensatory response to hypoxia and improves as oxygenation improves.",
+    "3": "A peak flow below personal best confirms obstruction and does not redirect care on its own."
+   },
    "key_point": "COPD exacerbation: hypoxia and purulent sputum drive treatment.",
    "case_id": "gulf-case-001",
    "cj_step": "recognize cues",
@@ -163,11 +163,11 @@
     "Acute on chronic respiratory acidosis from the exacerbation"
    ],
    "explanation_correct": "A low pH with a raised carbon dioxide and a bicarbonate that is raised but not enough to correct the pH shows an acute exacerbation of chronic carbon dioxide retention, which needs controlled oxygen and bronchodilators rather than high-flow oxygen.",
-   "explanations_wrong": [
-    "A metabolic acidosis would show a low bicarbonate with a normal or low carbon dioxide.",
-    "Respiratory alkalosis would show a high pH with a low carbon dioxide.",
-    "These values are abnormal even for a client with chronic retention, because the pH has fallen."
-   ],
+   "explanations_wrong": {
+    "0": "A metabolic acidosis would show a low bicarbonate with a normal or low carbon dioxide.",
+    "1": "These values are abnormal even for a client with chronic retention, because the pH has fallen.",
+    "2": "Respiratory alkalosis would show a high pH with a low carbon dioxide."
+   },
    "key_point": "COPD with low pH and high CO2: acute on chronic respiratory acidosis.",
    "case_id": "gulf-case-001",
    "cj_step": "analyze cues",
@@ -191,11 +191,11 @@
     "Lying him flat and encouraging him to sleep"
    ],
    "explanation_correct": "Controlled oxygen in the target range, nebulised bronchodilators and systemic steroids treat the exacerbation while avoiding carbon dioxide retention. High-flow oxygen can suppress his respiratory drive, lying flat worsens ventilation, and waiting for imaging delays relief of bronchospasm.",
-   "explanations_wrong": [
-    "High-flow oxygen in a client with carbon dioxide retention can worsen hypercapnia and respiratory failure.",
-    "Lying flat reduces lung expansion and makes breathing harder for a client using accessory muscles.",
-    "Waiting for the X-ray delays the bronchodilator that relieves the obstruction now."
-   ],
+   "explanations_wrong": {
+    "0": "High-flow oxygen in a client with carbon dioxide retention can worsen hypercapnia and respiratory failure.",
+    "2": "Waiting for the X-ray delays the bronchodilator that relieves the obstruction now.",
+    "3": "Lying flat reduces lung expansion and makes breathing harder for a client using accessory muscles."
+   },
    "key_point": "COPD: controlled oxygen 88% to 92%, nebuliser, steroid.",
    "case_id": "gulf-case-001",
    "cj_step": "take action",
@@ -219,11 +219,11 @@
     "The saturation of 91% means the oxygen should be increased to 100%"
    ],
    "explanation_correct": "A saturation in the target range with a falling respiratory rate and better speech shows the treatment is working, and it continues with a repeat blood gas. Stopping oxygen or the steroid and pushing the saturation higher would undo that improvement.",
-   "explanations_wrong": [
-    "Stopping oxygen at this point removes the support he still needs during the exacerbation.",
-    "Raising the saturation towards 100% risks carbon dioxide retention in a client with chronic hypercapnia.",
-    "Stopping the steroid early allows the airway inflammation to return."
-   ],
+   "explanations_wrong": {
+    "0": "Stopping oxygen at this point removes the support he still needs during the exacerbation.",
+    "2": "Stopping the steroid early allows the airway inflammation to return.",
+    "3": "Raising the saturation towards 100% risks carbon dioxide retention in a client with chronic hypercapnia."
+   },
    "key_point": "Responding COPD exacerbation: keep the treatment and the target range.",
    "case_id": "gulf-case-001",
    "cj_step": "evaluate outcomes",
@@ -247,11 +247,11 @@
     "A heart rate of 98/min"
    ],
    "explanation_correct": "Chest pain with ST elevation in the inferior leads is an ST-elevation myocardial infarction and drives immediate reperfusion. The pressure, the glucose and the heart rate are important for management but are not the cue that defines the emergency.",
-   "explanations_wrong": [
-    "A pressure of 148/92 mmHg needs attention and does not define the emergency.",
-    "A glucose of 158 mg/dL is mildly raised and is managed alongside the acute event.",
-    "A heart rate of 98/min is a compensatory finding rather than the defining cue."
-   ],
+   "explanations_wrong": {
+    "0": "A glucose of 158 mg/dL is mildly raised and is managed alongside the acute event.",
+    "1": "A pressure of 148/92 mmHg needs attention and does not define the emergency.",
+    "3": "A heart rate of 98/min is a compensatory finding rather than the defining cue."
+   },
    "key_point": "ST elevation with chest pain: reperfusion now.",
    "case_id": "gulf-case-002",
    "cj_step": "recognize cues",
@@ -275,11 +275,11 @@
     "He can wait for the troponin result before any treatment"
    ],
    "explanation_correct": "With symptom onset inside the reperfusion window and ST elevation on the ECG, the priority is opening the artery quickly, and treatment does not wait for the troponin result. Waiting, expecting spontaneous resolution or sending him home all lose myocardium.",
-   "explanations_wrong": [
-    "Waiting for the troponin delays reperfusion while heart muscle is being lost.",
-    "ST elevation in this setting does not resolve without reperfusion.",
-    "Sending a client with ST elevation home after the pain settles risks a completed infarction."
-   ],
+   "explanations_wrong": {
+    "0": "ST elevation in this setting does not resolve without reperfusion.",
+    "1": "Sending a client with ST elevation home after the pain settles risks a completed infarction.",
+    "3": "Waiting for the troponin delays reperfusion while heart muscle is being lost."
+   },
    "key_point": "ST elevation: open the artery, do not wait for troponin.",
    "case_id": "gulf-case-002",
    "cj_step": "analyze cues",
@@ -303,11 +303,11 @@
     "Give a prescribed sedative and repeat the ECG in an hour"
    ],
    "explanation_correct": "Chewed aspirin, monitoring, IV access and preparation for the catheter laboratory are the steps that support reperfusion. Sedating and repeating the ECG later delays treatment, routine high-flow oxygen is not indicated at a saturation of 95%, and walking a client with an evolving infarction is unsafe.",
-   "explanations_wrong": [
-    "Sedating and repeating the ECG in an hour delays reperfusion in an evolving infarction.",
-    "Routine high-flow oxygen is not indicated when the saturation is 95% and can be harmful.",
-    "Walking a client with an evolving infarction risks dysrhythmia and collapse."
-   ],
+   "explanations_wrong": {
+    "0": "Walking a client with an evolving infarction risks dysrhythmia and collapse.",
+    "1": "Routine high-flow oxygen is not indicated when the saturation is 95% and can be harmful.",
+    "3": "Sedating and repeating the ECG in an hour delays reperfusion in an evolving infarction."
+   },
    "key_point": "STEMI: aspirin, monitor, IV access, catheter laboratory.",
    "case_id": "gulf-case-002",
    "cj_step": "take action",
@@ -331,11 +331,11 @@
     "The absence of pain means no further monitoring is needed"
    ],
    "explanation_correct": "Resolved pain with ST segments back to baseline shows reperfusion, and the priorities become monitoring for bleeding and teaching him why the antiplatelet drugs must continue. Stopping them risks stent thrombosis, and prolonged bed rest is not indicated after a successful procedure.",
-   "explanations_wrong": [
-    "Stopping dual antiplatelet therapy after stenting risks acute stent thrombosis.",
-    "Monitoring continues after reperfusion because dysrhythmias and bleeding can still occur.",
-    "A week of strict bed rest is not indicated and increases the risk of thromboembolism."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping dual antiplatelet therapy after stenting risks acute stent thrombosis.",
+    "2": "A week of strict bed rest is not indicated and increases the risk of thromboembolism.",
+    "3": "Monitoring continues after reperfusion because dysrhythmias and bleeding can still occur."
+   },
    "key_point": "After reperfusion: watch for bleeding, keep the antiplatelets.",
    "case_id": "gulf-case-002",
    "cj_step": "evaluate outcomes",
@@ -359,11 +359,11 @@
     "A shallow latch with clicking during feeds and cracked nipples"
    ],
    "explanation_correct": "A shallow latch with clicking and damaged nipples explains both the pain and the poor milk transfer, and it is what must be corrected. The weight needs tracking, the pressure is normal, and the nappy count is a sign of intake that will improve with the latch.",
-   "explanations_wrong": [
-    "The weight needs daily tracking and is not the cue that identifies the cause.",
-    "A maternal pressure of 118/74 mmHg is normal and does not explain the poor feeding.",
-    "Six wet nappies in 48 hours is low, and it reflects the poor transfer caused by the latch."
-   ],
+   "explanations_wrong": {
+    "0": "The weight needs daily tracking and is not the cue that identifies the cause.",
+    "1": "A maternal pressure of 118/74 mmHg is normal and does not explain the poor feeding.",
+    "2": "Six wet nappies in 48 hours is low, and it reflects the poor transfer caused by the latch."
+   },
    "key_point": "Sore nipples and clicking mean a shallow latch.",
    "case_id": "gulf-case-003",
    "cj_step": "recognize cues",
@@ -387,11 +387,11 @@
     "The weight loss is unrelated to feeding"
    ],
    "explanation_correct": "A 300 g loss with short feeds and a shallow latch means intake is inadequate, so the plan needs a corrected latch, more frequent feeds and review today. The loss is directly related to feeding, water displaces milk, and stopping breastfeeding is not the answer to a fixable latch problem.",
-   "explanations_wrong": [
-    "The weight loss tracks the poor milk transfer rather than being unrelated to it.",
-    "Water between feeds reduces milk intake and does not address the transfer problem.",
-    "A latch problem is correctable, so stopping breastfeeding is not indicated."
-   ],
+   "explanations_wrong": {
+    "0": "A latch problem is correctable, so stopping breastfeeding is not indicated.",
+    "1": "Water between feeds reduces milk intake and does not address the transfer problem.",
+    "3": "The weight loss tracks the poor milk transfer rather than being unrelated to it."
+   },
    "key_point": "Weight loss plus short feeds means transfer is inadequate.",
    "case_id": "gulf-case-003",
    "cj_step": "analyze cues",
@@ -415,11 +415,11 @@
     "Giving the baby a bottle and advising her to stop breastfeeding"
    ],
    "explanation_correct": "Observing a feed, correcting the latch, increasing feed frequency and involving the lactation consultant address the cause and protect the supply. Restricted feeding reduces supply, a bottle substitutes for the breast, and dismissing the pain allows damage to continue.",
-   "explanations_wrong": [
-    "Feeding only every four hours reduces milk supply and does not heal a damaged latch.",
-    "A bottle reduces the stimulation the breast needs and does not correct the latch.",
-    "Pain with cracked nipples is not a normal finding and needs correction rather than reassurance."
-   ],
+   "explanations_wrong": {
+    "0": "Feeding only every four hours reduces milk supply and does not heal a damaged latch.",
+    "2": "Pain with cracked nipples is not a normal finding and needs correction rather than reassurance.",
+    "3": "A bottle reduces the stimulation the breast needs and does not correct the latch."
+   },
    "key_point": "Fix the latch, feed often, involve the lactation consultant.",
    "case_id": "gulf-case-003",
    "cj_step": "take action",
@@ -443,11 +443,11 @@
     "The mother can now reduce feeds to four a day"
    ],
    "explanation_correct": "Healing nipples, a longer effective feed without clicking and a weight gain show the plan is working, and it continues with weight checks and support. Stopping checks, reducing feeds or ignoring the latch would undo the progress.",
-   "explanations_wrong": [
-    "Weight checks continue until feeding is established and the weight is trending up.",
-    "Reducing feeds to four a day would reduce supply and intake again.",
-    "The corrected latch is what produced the gain, so it still matters."
-   ],
+   "explanations_wrong": {
+    "0": "Weight checks continue until feeding is established and the weight is trending up.",
+    "1": "The corrected latch is what produced the gain, so it still matters.",
+    "3": "Reducing feeds to four a day would reduce supply and intake again."
+   },
    "key_point": "Effective feeding: keep the plan and the weight checks.",
    "case_id": "gulf-case-003",
    "cj_step": "evaluate outcomes",
@@ -471,11 +471,11 @@
     "A temperature of 38.1 C"
    ],
    "explanation_correct": "New confusion with a distended bladder and looped tubing points to retention as a reversible cause of her agitation, which must be corrected. The fever supports infection, the tachycardia is compensatory and the falls history shapes precautions rather than explaining the change tonight.",
-   "explanations_wrong": [
-    "A temperature of 38.1 C supports the infection and is not the cue that explains the agitation.",
-    "A heart rate of 96/min is a mild compensatory response to infection and not the cause of the confusion.",
-    "The falls history shapes her precautions and does not explain the new confusion."
-   ],
+   "explanations_wrong": {
+    "0": "A heart rate of 96/min is a mild compensatory response to infection and not the cause of the confusion.",
+    "1": "The falls history shapes her precautions and does not explain the new confusion.",
+    "3": "A temperature of 38.1 C supports the infection and is not the cue that explains the agitation."
+   },
    "key_point": "New confusion with retention: relieve the bladder.",
    "case_id": "gulf-case-004",
    "cj_step": "recognize cues",
@@ -499,11 +499,11 @@
     "The confusion is an expected part of ageing"
    ],
    "explanation_correct": "A looped tube prevents drainage, and the retained urine distends the bladder and worsens agitation and infection risk, so correcting the tubing is the first step. The scan is a valid measure, sedation masks the cause, and new confusion in an older adult is never dismissed as ageing.",
-   "explanations_wrong": [
-    "A bladder scan is a valid measure of retained volume even with a catheter in place.",
-    "Sedation would mask a treatable cause and increase her fall risk.",
-    "New confusion in an older adult is a change that needs a cause, not a normal part of ageing."
-   ],
+   "explanations_wrong": {
+    "1": "Sedation would mask a treatable cause and increase her fall risk.",
+    "2": "A bladder scan is a valid measure of retained volume even with a catheter in place.",
+    "3": "New confusion in an older adult is a change that needs a cause, not a normal part of ageing."
+   },
    "key_point": "Loop tubing plus retention equals a blocked catheter.",
    "case_id": "gulf-case-004",
    "cj_step": "analyze cues",
@@ -527,11 +527,11 @@
     "Giving a prescribed sedative before checking the catheter"
    ],
    "explanation_correct": "Relieving the obstruction, keeping the bed low with the call bell in reach and supervising her address the cause and the immediate fall risk. Restraints, isolation and sedation before checking the catheter all add risk without treating the retention.",
-   "explanations_wrong": [
-    "Restraints increase injury, agitation and delirium and do not treat the retention.",
-    "Leaving her alone with the door closed removes the supervision she needs.",
-    "Sedating before checking the catheter masks the cause and increases her fall risk."
-   ],
+   "explanations_wrong": {
+    "0": "Leaving her alone with the door closed removes the supervision she needs.",
+    "1": "Restraints increase injury, agitation and delirium and do not treat the retention.",
+    "3": "Sedating before checking the catheter masks the cause and increases her fall risk."
+   },
    "key_point": "Relieve the catheter, supervise, keep the bed low.",
    "case_id": "gulf-case-004",
    "cj_step": "take action",
@@ -555,11 +555,11 @@
     "Her orientation means the earlier confusion was not real"
    ],
    "explanation_correct": "Resolution after relieving the retention and treating the infection shows the cause was found and corrected, and fall precautions continue because she is still unsteady. Stopping precautions, leaving the catheter long term or dismissing the episode all risk harm.",
-   "explanations_wrong": [
-    "Fall precautions continue while she remains unsteady on her feet.",
-    "A catheter is removed as soon as it is no longer needed because of infection risk.",
-    "The earlier confusion was a real change that resolved once the cause was treated."
-   ],
+   "explanations_wrong": {
+    "1": "Fall precautions continue while she remains unsteady on her feet.",
+    "2": "A catheter is removed as soon as it is no longer needed because of infection risk.",
+    "3": "The earlier confusion was a real change that resolved once the cause was treated."
+   },
    "key_point": "Resolved confusion: keep precautions and review the catheter daily.",
    "case_id": "gulf-case-004",
    "cj_step": "evaluate outcomes",

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,7 @@
     0
    ],
    "explanation_correct": "Finding out what he knows and wants lets the provider give the information at his pace.",
-   "explanations_wrong": [
-    "A sudden full account may be more than he is asking for.",
-    "Avoiding the question leaves him alone with his fear.",
-    "A false promise destroys trust."
-   ],
+   "explanations_wrong": {},
    "key_point": "Prognosis: ask what he knows and wants, then involve the provider.",
    "id": "nclex-1169"
   },
@@ -77,11 +73,11 @@
     0
    ],
    "explanation_correct": "He must be safe to wait, with what he needs and a way to call for help.",
-   "explanations_wrong": [
-    "Entertainment is not a safety check.",
-    "Transport delays are common and do not change his needs.",
-    "Another client cannot be responsible for him."
-   ],
+   "explanations_wrong": {
+    "1": "Entertainment is not a safety check.",
+    "2": "Transport delays are common and do not change his needs.",
+    "3": "Another client cannot be responsible for him."
+   },
    "key_point": "Discharge lounge: stable, informed, able to call for help.",
    "id": "nclex-1170"
   },
@@ -103,11 +99,11 @@
     0
    ],
    "explanation_correct": "Stepwise practice with feedback builds competence and confidence together.",
-   "explanations_wrong": [
-    "Unsupervised first attempts put clients at risk.",
-    "Watching without feedback does not teach the skill.",
-    "Anxiety needs support and practice, not time alone."
-   ],
+   "explanations_wrong": {
+    "1": "Unsupervised first attempts put clients at risk.",
+    "2": "Watching without feedback does not teach the skill.",
+    "3": "Anxiety needs support and practice, not time alone."
+   },
    "key_point": "New skill: break it down, supervise, give feedback.",
    "id": "nclex-1171"
   },
@@ -129,11 +125,11 @@
     0
    ],
    "explanation_correct": "Consent can be withdrawn at any time before the procedure, and the team must be told at once.",
-   "explanations_wrong": [
-    "A signed form does not remove the right to change his mind.",
-    "Persuasion undermines a free decision.",
-    "The family cannot overrule a competent adult."
-   ],
+   "explanations_wrong": {
+    "1": "A signed form does not remove the right to change his mind.",
+    "2": "Persuasion undermines a free decision.",
+    "3": "The family cannot overrule a competent adult."
+   },
    "key_point": "Withdrawn consent: stop, tell the team, document.",
    "id": "nclex-1172"
   },
@@ -155,11 +151,11 @@
     0
    ],
    "explanation_correct": "The dentist needs to know so the procedure can be planned, and the anticoagulant is never stopped without advice.",
-   "explanations_wrong": [
-    "Stopping without advice risks a clot.",
-    "An extra dose increases bleeding.",
-    "Dental extraction does cause bleeding."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping without advice risks a clot.",
+    "2": "An extra dose increases bleeding.",
+    "3": "Dental extraction does cause bleeding."
+   },
    "key_point": "Warfarin and dental work: tell the dentist, never self stop.",
    "id": "nclex-1173"
   },
@@ -181,11 +177,7 @@
     0
    ],
    "explanation_correct": "A short gap stops the second drop washing the first out of the eye.",
-   "explanations_wrong": [
-    "Back to back, the second drop dilutes and displaces the first.",
-    "Mixing drops is unsafe and unsterile.",
-    "One drop in each eye does not treat the eye that needs both."
-   ],
+   "explanations_wrong": {},
    "key_point": "Two eye drops: space them apart.",
    "id": "nclex-1174"
   },
@@ -207,11 +199,11 @@
     0
    ],
    "explanation_correct": "It works by coating the ulcer, which needs an empty stomach, and it binds other drugs if taken together.",
-   "explanations_wrong": [
-    "Food reduces the coating effect.",
-    "Antacids interfere with the coating it forms.",
-    "It is taken regularly, not only for night pain."
-   ],
+   "explanations_wrong": {
+    "1": "Food reduces the coating effect.",
+    "2": "Antacids interfere with the coating it forms.",
+    "3": "It is taken regularly, not only for night pain."
+   },
    "key_point": "Sucralfate: empty stomach, apart from other drugs.",
    "id": "nclex-1175"
   },
@@ -233,11 +225,11 @@
     0
    ],
    "explanation_correct": "Clearing the nose and staying tilted lets the drops reach the mucosa, and sniffing hard sends them to the throat.",
-   "explanations_wrong": [
-    "Lying flat tends to send the drops down the throat.",
-    "Hard sniffing carries the drug away from the nose.",
-    "An open bottle becomes contaminated."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat tends to send the drops down the throat.",
+    "2": "Hard sniffing carries the drug away from the nose.",
+    "3": "An open bottle becomes contaminated."
+   },
    "key_point": "Nose drops: clear the nose, tilt back, stay briefly.",
    "id": "nclex-1176"
   },
@@ -259,11 +251,11 @@
     0
    ],
    "explanation_correct": "Gloves are single use, so the supply is replaced rather than stretched by reuse.",
-   "explanations_wrong": [
-    "Washing does not restore a glove's barrier.",
-    "One pair for a round spreads organisms between clients.",
-    "Gloves are chosen by task, not by appearance."
-   ],
+   "explanations_wrong": {
+    "1": "Washing does not restore a glove's barrier.",
+    "2": "One pair for a round spreads organisms between clients.",
+    "3": "Gloves are chosen by task, not by appearance."
+   },
    "key_point": "Gloves: single use, replace the supply, never reuse.",
    "id": "nclex-1177"
   },
@@ -285,11 +277,11 @@
     0
    ],
    "explanation_correct": "Children put toys in their mouths, so cleaning between children and removing porous items limits spread.",
-   "explanations_wrong": [
-    "Weekly cleaning leaves every child in between exposed.",
-    "Soft toys cannot be cleaned reliably.",
-    "Damp storage lets organisms multiply."
-   ],
+   "explanations_wrong": {
+    "1": "Weekly cleaning leaves every child in between exposed.",
+    "2": "Soft toys cannot be cleaned reliably.",
+    "3": "Damp storage lets organisms multiply."
+   },
    "key_point": "Shared toys: clean between children, remove porous ones.",
    "id": "nclex-1178"
   },
@@ -311,11 +303,11 @@
     0
    ],
    "explanation_correct": "A date shows how long the vial has been in use, and the policy limit prevents contamination reaching clients.",
-   "explanations_wrong": [
-    "An unlabelled vial cannot be tracked.",
-    "Appearance does not show contamination.",
-    "Refrigeration without a date gives no information."
-   ],
+   "explanations_wrong": {
+    "1": "An unlabelled vial cannot be tracked.",
+    "2": "Appearance does not show contamination.",
+    "3": "Refrigeration without a date gives no information."
+   },
    "key_point": "Multi-dose vials: date on opening, discard per policy.",
    "id": "nclex-1179"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "Prompt cooling with running water limits the depth of the burn and eases the pain.",
-   "explanations_wrong": [
-    "Ice can cause further tissue damage.",
-    "A thick dressing without cooling traps the heat.",
-    "Oil and butter hold heat in and risk infection."
-   ],
+   "explanations_wrong": {
+    "1": "Ice can cause further tissue damage.",
+    "2": "A thick dressing without cooling traps the heat.",
+    "3": "Oil and butter hold heat in and risk infection."
+   },
    "key_point": "Scald: cool with running water first.",
    "id": "nclex-1180"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "A simple blockage or a bag above the bladder explains many dry periods and is checked before anything invasive.",
-   "explanations_wrong": [
-    "Irrigation needs an order and a reason.",
-    "Changing the catheter is not the first step.",
-    "Waiting a whole shift risks retention and discomfort."
-   ],
+   "explanations_wrong": {
+    "1": "Irrigation needs an order and a reason.",
+    "2": "Changing the catheter is not the first step.",
+    "3": "Waiting a whole shift risks retention and discomfort."
+   },
    "key_point": "No catheter output: check kinks, bag position, bladder.",
    "id": "nclex-1181"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "Timing depends on the site and healing, and it is decided by the team rather than by appearance alone.",
-   "explanations_wrong": [
-    "A dry surface does not mean the wound is strong enough.",
-    "Self removal risks the wound opening.",
-    "Six weeks is far longer than most sites need."
-   ],
+   "explanations_wrong": {
+    "1": "A dry surface does not mean the wound is strong enough.",
+    "2": "Self removal risks the wound opening.",
+    "3": "Six weeks is far longer than most sites need."
+   },
    "key_point": "Sutures: removed at the advised time for that site.",
    "id": "nclex-1182"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "Severe hypothyroidism with drowsiness, slow pulse and low temperature is a medical emergency.",
-   "explanations_wrong": [
-    "A hot drink and delay risk deterioration.",
-    "Exercise is unsafe in this state.",
-    "Waiting for a routine test is too slow."
-   ],
+   "explanations_wrong": {
+    "1": "A hot drink and delay risk deterioration.",
+    "2": "Exercise is unsafe in this state.",
+    "3": "Waiting for a routine test is too slow."
+   },
    "key_point": "Drowsy, cold, slow pulse in hypothyroidism: emergency.",
    "id": "nclex-1183"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Increasing weakness with swallowing difficulty can be a crisis, which needs urgent review.",
-   "explanations_wrong": [
-    "A delay could allow the airway to be affected.",
-    "A large meal is unsafe with poor swallowing.",
-    "This degree of change is not ordinary tiredness."
-   ],
+   "explanations_wrong": {
+    "1": "A delay could allow the airway to be affected.",
+    "2": "A large meal is unsafe with poor swallowing.",
+    "3": "This degree of change is not ordinary tiredness."
+   },
    "key_point": "Worsening weakness with poor swallowing: urgent review.",
    "id": "nclex-1184"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "Waste products building up cause nausea, itching, tiredness and confusion as kidney function falls.",
-   "explanations_wrong": [
-    "Appetite usually falls rather than rises.",
-    "Advanced disease reduces output and raises creatinine.",
-    "Blood results change as the kidneys fail."
-   ],
+   "explanations_wrong": {
+    "1": "Appetite usually falls rather than rises.",
+    "2": "Advanced disease reduces output and raises creatinine.",
+    "3": "Blood results change as the kidneys fail."
+   },
    "key_point": "Advanced kidney disease: nausea, itch, tiredness, confusion.",
    "id": "nclex-1185"
   },
@@ -493,11 +485,7 @@
     0
    ],
    "explanation_correct": "Gradual increase with extra fluid prevents the bloating and worsening constipation that a sudden change causes.",
-   "explanations_wrong": [
-    "A sudden large increase causes wind and discomfort.",
-    "Less fluid with more fibre makes constipation worse.",
-    "Fibre works best as a regular part of the diet."
-   ],
+   "explanations_wrong": {},
    "key_point": "Fibre: increase slowly, drink more fluid.",
    "id": "nclex-1186"
   },
@@ -519,11 +507,11 @@
     0
    ],
    "explanation_correct": "Stopping at any point reduces the risks, and structured support makes it more likely to succeed.",
-   "explanations_wrong": [
-    "Cutting down helps but stopping gives the most benefit.",
-    "Smoke crosses the placenta and affects the baby.",
-    "Stopping before birth protects the pregnancy."
-   ],
+   "explanations_wrong": {
+    "1": "Cutting down helps but stopping gives the most benefit.",
+    "2": "Smoke crosses the placenta and affects the baby.",
+    "3": "Stopping before birth protects the pregnancy."
+   },
    "key_point": "Pregnancy and smoking: stopping helps at any stage.",
    "id": "nclex-1187"
   },
@@ -545,11 +533,11 @@
     0
    ],
    "explanation_correct": "Simple truth, routine and open questions help a child understand and grieve safely.",
-   "explanations_wrong": [
-    "Saying the person is asleep makes the child afraid of sleep.",
-    "Silence leaves the child to imagine worse.",
-    "Telling a child not to cry teaches him to hide grief."
-   ],
+   "explanations_wrong": {
+    "1": "Saying the person is asleep makes the child afraid of sleep.",
+    "2": "Silence leaves the child to imagine worse.",
+    "3": "Telling a child not to cry teaches him to hide grief."
+   },
    "key_point": "Children and grief: simple truth, routine, questions welcome.",
    "id": "nclex-1188"
   },
@@ -571,11 +559,11 @@
     0
    ],
    "explanation_correct": "Most hospital confusion improves when the cause is treated and he is oriented by familiar people and things.",
-   "explanations_wrong": [
-    "Delirium is not the same as dementia.",
-    "Family presence usually helps orientation.",
-    "Firm correction adds distress without helping."
-   ],
+   "explanations_wrong": {
+    "1": "Delirium is not the same as dementia.",
+    "2": "Family presence usually helps orientation.",
+    "3": "Firm correction adds distress without helping."
+   },
    "key_point": "Delirium: usually temporary, orient him, familiar calm visits.",
    "id": "nclex-1189"
   },
@@ -597,11 +585,11 @@
     0
    ],
    "explanation_correct": "Moisture trapped in skin folds causes breakdown and infection, so they are washed and dried thoroughly.",
-   "explanations_wrong": [
-    "Damp skin breaks down quickly.",
-    "Thick powder cakes and adds to the irritation.",
-    "Alcohol dries and damages the skin."
-   ],
+   "explanations_wrong": {
+    "1": "Damp skin breaks down quickly.",
+    "2": "Thick powder cakes and adds to the irritation.",
+    "3": "Alcohol dries and damages the skin."
+   },
    "key_point": "Skin folds: wash and dry carefully.",
    "id": "nclex-1190"
   },
@@ -623,11 +611,11 @@
     0
    ],
    "explanation_correct": "Soaking softens the nail and straight cutting avoids injury, with referral when the nails need specialist care.",
-   "explanations_wrong": [
-    "Cutting the corners causes ingrowing nails.",
-    "A blade risks cutting the skin.",
-    "Overgrown nails cause pressure and walking problems."
-   ],
+   "explanations_wrong": {
+    "1": "Cutting the corners causes ingrowing nails.",
+    "2": "A blade risks cutting the skin.",
+    "3": "Overgrown nails cause pressure and walking problems."
+   },
    "key_point": "Older nails: soak, cut straight, refer if too thick.",
    "id": "nclex-1191"
   },
@@ -649,11 +637,11 @@
     0
    ],
    "explanation_correct": "The hand above the elbow reduces swelling, and checking the fingers shows the circulation is not restricted.",
-   "explanations_wrong": [
-    "A dependent hand swells and becomes painful.",
-    "A knot at the back of the neck presses on the spine.",
-    "Excessive tightness impairs circulation."
-   ],
+   "explanations_wrong": {
+    "1": "A dependent hand swells and becomes painful.",
+    "2": "A knot at the back of the neck presses on the spine.",
+    "3": "Excessive tightness impairs circulation."
+   },
    "key_point": "Sling: hand higher than elbow, check the fingers.",
    "id": "nclex-1192"
   }

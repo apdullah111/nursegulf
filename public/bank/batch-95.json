@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Readiness to learn shows in wanting to learn and being able to repeat the steps, which is when teaching is most likely to stick.",
-   "explanations_wrong": [
-    "A rushed discharge with a busy ward is the wrong moment for teaching.",
-    "A relative doing everything leaves him unable to manage alone.",
-    "Avoiding looking at the pouch shows he is not ready yet."
-   ],
+   "explanations_wrong": {
+    "1": "A rushed discharge with a busy ward is the wrong moment for teaching.",
+    "2": "A relative doing everything leaves him unable to manage alone.",
+    "3": "Avoiding looking at the pouch shows he is not ready yet."
+   },
    "key_point": "Teach when the client wants to learn and can repeat the steps back.",
    "id": "nclex-1540"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Explaining risks and obtaining consent belong to the person performing the procedure, and the nurse's role is to support understanding and witness the signature.",
-   "explanations_wrong": [
-    "Giving the risk explanation is outside the nursing role here.",
-    "Calling the form routine pressures him to sign without understanding.",
-    "A relative cannot consent for a competent adult."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the risk explanation is outside the nursing role here.",
+    "2": "Calling the form routine pressures him to sign without understanding.",
+    "3": "A relative cannot consent for a competent adult."
+   },
    "key_point": "Consent: the prescriber explains risks; the nurse supports and witnesses.",
    "id": "nclex-1541"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Handover that carries the current state, the change, the actions and the pending risks lets the next nurse act safely.",
-   "explanations_wrong": [
-    "Social history is in the record and is not the priority in a deterioration.",
-    "A task list does not convey what is changing.",
-    "Personal opinion does not belong in a clinical handover."
-   ],
+   "explanations_wrong": {
+    "1": "Social history is in the record and is not the priority in a deterioration.",
+    "2": "A task list does not convey what is changing.",
+    "3": "Personal opinion does not belong in a clinical handover."
+   },
    "key_point": "Handover a deterioration: current findings, change, actions, what to watch.",
    "id": "nclex-1542"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "The safe response is to check the client, inform the prescriber and report the error so the cause can be examined.",
-   "explanations_wrong": [
-    "Waiting for harm to appear leaves the client unassessed.",
-    "Falsifying the time is a serious record violation.",
-    "Asking a colleague to conceal it puts the client at risk."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for harm to appear leaves the client unassessed.",
+    "2": "Falsifying the time is a serious record violation.",
+    "3": "Asking a colleague to conceal it puts the client at risk."
+   },
    "key_point": "After a medicine error: assess, tell the prescriber, report it honestly.",
    "id": "nclex-1543"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "A valid written directive refusing resuscitation is honoured, and the nurse stays with the client while the team is called to confirm and support the family.",
-   "explanations_wrong": [
-    "Ignoring a valid directive goes against the client's expressed wishes.",
-    "Waiting with no action is not the plan set out in the directive.",
-    "Compressions contradict the documented refusal."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting with no action is not the plan set out in the directive.",
+    "2": "Ignoring a valid directive goes against the client's expressed wishes.",
+    "3": "Compressions contradict the documented refusal."
+   },
    "key_point": "A valid refusal of resuscitation is honoured; call the team and support the family.",
    "id": "nclex-1544"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "Raising the concern through the chain of command, with documentation, is how an unsafe assignment is addressed.",
-   "explanations_wrong": [
-    "Silently accepting it leaves the risk unmanaged.",
-    "Withdrawing care altogether endangers clients.",
-    "An informal swap does not address the underlying risk."
-   ],
+   "explanations_wrong": {
+    "1": "Silently accepting it leaves the risk unmanaged.",
+    "2": "Withdrawing care altogether endangers clients.",
+    "3": "An informal swap does not address the underlying risk."
+   },
    "key_point": "Unsafe assignment: raise it through the charge nurse and document it.",
    "id": "nclex-1545"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "Intravenous potassium is diluted, given at a controlled rate and monitored, because a rapid rise can cause dangerous rhythm changes.",
-   "explanations_wrong": [
-    "Undiluted potassium is never pushed.",
-    "A bolus can cause a fatal arrhythmia.",
-    "Adding it to a running bag without a check risks an uncontrolled dose."
-   ],
+   "explanations_wrong": {
+    "1": "Undiluted potassium is never pushed.",
+    "2": "A bolus can cause a fatal arrhythmia.",
+    "3": "Adding it to a running bag without a check risks an uncontrolled dose."
+   },
    "key_point": "IV potassium: dilute, controlled rate, on a monitor.",
    "id": "nclex-1546"
   },
@@ -233,11 +233,11 @@
     0
    ],
    "explanation_correct": "Nitrates with a recent dose of that medicine can cause a profound drop in blood pressure, so the dose is withheld and the prescriber told.",
-   "explanations_wrong": [
-    "Giving it risks severe hypotension.",
-    "A half dose still carries the interaction.",
-    "Severity of pain does not remove the interaction."
-   ],
+   "explanations_wrong": {
+    "1": "Giving it risks severe hypotension.",
+    "2": "A half dose still carries the interaction.",
+    "3": "Severity of pain does not remove the interaction."
+   },
    "key_point": "Recent erectile dysfunction medicine plus nitroglycerin: hold and tell the prescriber.",
    "id": "nclex-1547"
   },
@@ -259,11 +259,11 @@
     0
    ],
    "explanation_correct": "Contrast can affect kidney function, so the plan for holding and restarting metformin is checked and the prescriber told.",
-   "explanations_wrong": [
-    "Continuing through the scan without review is not correct.",
-    "Doubling a dose is never done.",
-    "Permanent stopping is a prescriber decision."
-   ],
+   "explanations_wrong": {
+    "1": "Doubling a dose is never done.",
+    "2": "Continuing through the scan without review is not correct.",
+    "3": "Permanent stopping is a prescriber decision."
+   },
    "key_point": "Metformin plus contrast: confirm the hold and restart plan with the prescriber.",
    "id": "nclex-1548"
   },
@@ -285,11 +285,11 @@
     0
    ],
    "explanation_correct": "Slow inhalation with a held breath after pressing lets the medicine reach the airways.",
-   "explanations_wrong": [
-    "Pressing and breathing out at once blows the medicine away.",
-    "A preventer inhaler is used regularly, not only in severe attacks.",
-    "A spacer is left to air dry, not stored wet."
-   ],
+   "explanations_wrong": {
+    "1": "Pressing and breathing out at once blows the medicine away.",
+    "2": "A preventer inhaler is used regularly, not only in severe attacks.",
+    "3": "A spacer is left to air dry, not stored wet."
+   },
    "key_point": "Inhaler with spacer: shake, breathe out, breathe in slowly, hold the breath.",
    "id": "nclex-1549"
   },
@@ -311,11 +311,11 @@
     0
    ],
    "explanation_correct": "Bruises in different stages with a description of a relative's anger need private assessment, careful documentation and reporting through the safeguarding process.",
-   "explanations_wrong": [
-    "Confronting the son in front of her risks her safety.",
-    "An easy bruising explanation does not fit bruises of different ages.",
-    "Blaming her does nothing to make her safe."
-   ],
+   "explanations_wrong": {
+    "1": "Confronting the son in front of her risks her safety.",
+    "2": "An easy bruising explanation does not fit bruises of different ages.",
+    "3": "Blaming her does nothing to make her safe."
+   },
    "key_point": "Suspected elder abuse: assess privately, document, report.",
    "id": "nclex-1550"
   },
@@ -337,11 +337,11 @@
     0
    ],
    "explanation_correct": "Gates, socket covers and removing small objects address the mobility and mouthing risks of a nine month old.",
-   "explanations_wrong": [
-    "Walkers are linked to injuries and are not recommended.",
-    "Soft bedding raises the risk of suffocation.",
-    "Medicines are kept locked and out of reach."
-   ],
+   "explanations_wrong": {
+    "1": "Walkers are linked to injuries and are not recommended.",
+    "2": "Soft bedding raises the risk of suffocation.",
+    "3": "Medicines are kept locked and out of reach."
+   },
    "key_point": "Nine month old: stair gates, socket covers, small objects away from reach.",
    "id": "nclex-1551"
   },
@@ -363,11 +363,11 @@
     0
    ],
    "explanation_correct": "Supervised walking with the bell in reach limits falls, and checking for bleeding afterwards matters because of the anticoagulant.",
-   "explanations_wrong": [
-    "Walking alone raises the chance of a fall with serious bleeding.",
-    "Stopping the drug is a prescriber decision.",
-    "Bed rest causes its own harms and is not required."
-   ],
+   "explanations_wrong": {
+    "1": "Walking alone raises the chance of a fall with serious bleeding.",
+    "2": "Stopping the drug is a prescriber decision.",
+    "3": "Bed rest causes its own harms and is not required."
+   },
    "key_point": "Anticoagulated and unsteady: supervise walking, bell in reach, check after a bump.",
    "id": "nclex-1552"
   },
@@ -389,11 +389,11 @@
     0
    ],
    "explanation_correct": "An unresponsive client cannot take anything by mouth, so intravenous glucose or glucagon is used and the glucose rechecked.",
-   "explanations_wrong": [
-    "Oral gel in an unresponsive client risks aspiration.",
-    "Waiting leaves the brain without glucose.",
-    "Insulin would lower the glucose further."
-   ],
+   "explanations_wrong": {
+    "1": "Oral gel in an unresponsive client risks aspiration.",
+    "2": "Waiting leaves the brain without glucose.",
+    "3": "Insulin would lower the glucose further."
+   },
    "key_point": "Unresponsive hypoglycaemia: IV glucose or glucagon, then recheck.",
    "id": "nclex-1553"
   },
@@ -415,11 +415,11 @@
     0
    ],
    "explanation_correct": "Resting the pancreas with nothing by mouth, treating the pain and tracking the score is the core nursing care in acute pancreatitis.",
-   "explanations_wrong": [
-    "Fatty food stimulates the pancreas and worsens pain.",
-    "Withholding analgesia leaves severe pain untreated.",
-    "Large volumes by mouth worsen vomiting."
-   ],
+   "explanations_wrong": {
+    "1": "Fatty food stimulates the pancreas and worsens pain.",
+    "2": "Withholding analgesia leaves severe pain untreated.",
+    "3": "Large volumes by mouth worsen vomiting."
+   },
    "key_point": "Acute pancreatitis: nil by mouth, analgesia, track the pain score.",
    "id": "nclex-1554"
   },
@@ -441,11 +441,11 @@
     0
    ],
    "explanation_correct": "Daily morning weights give early warning of fluid build up, and a rapid gain is reported.",
-   "explanations_wrong": [
-    "Monthly weights miss the early change.",
-    "Large fluid intake worsens heart failure.",
-    "Stopping the diuretic on his own is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Monthly weights miss the early change.",
+    "2": "Large fluid intake worsens heart failure.",
+    "3": "Stopping the diuretic on his own is unsafe."
+   },
    "key_point": "Heart failure: daily morning weight, report a fast gain.",
    "id": "nclex-1555"
   },
@@ -467,11 +467,11 @@
     0
    ],
    "explanation_correct": "Treating pain first makes deep breathing possible, which is what keeps the lungs clear after abdominal surgery.",
-   "explanations_wrong": [
-    "Skipping the exercises raises the risk of atelectasis.",
-    "Telling him they do not matter removes his cooperation.",
-    "Suppressing cough works against clearing secretions."
-   ],
+   "explanations_wrong": {
+    "1": "Skipping the exercises raises the risk of atelectasis.",
+    "2": "Telling him they do not matter removes his cooperation.",
+    "3": "Suppressing cough works against clearing secretions."
+   },
    "key_point": "After abdominal surgery: analgesia first, then deep breathing and spirometry.",
    "id": "nclex-1556"
   },
@@ -493,11 +493,11 @@
     0
    ],
    "explanation_correct": "The needle goes straight into the sharps container at the point of use, and recapping is avoided because that is when sticks happen.",
-   "explanations_wrong": [
-    "Two handed recapping is the main cause of needlesticks.",
-    "General waste exposes cleaning staff to injury.",
-    "Leaving it on a tray exposes everyone who handles the tray."
-   ],
+   "explanations_wrong": {
+    "1": "Two handed recapping is the main cause of needlesticks.",
+    "2": "General waste exposes cleaning staff to injury.",
+    "3": "Leaving it on a tray exposes everyone who handles the tray."
+   },
    "key_point": "Used needles: straight into the sharps bin, never recapped.",
    "id": "nclex-1557"
   },
@@ -519,11 +519,7 @@
     0
    ],
    "explanation_correct": "Hand hygiene belongs between clients, at the point of contact, and not only when hands look soiled.",
-   "explanations_wrong": [
-    "Once a shift leaves the hands contaminated between every contact.",
-    "Organisms are not visible, so appearance is not the trigger.",
-    "Cleaning only after the second client exposes him."
-   ],
+   "explanations_wrong": {},
    "key_point": "Hand hygiene between every client contact, not only when hands look dirty.",
    "id": "nclex-1558"
   },
@@ -545,11 +541,11 @@
     0
    ],
    "explanation_correct": "Bathing is the best moment to check pressure areas, and redness that does not fade needs to be reported.",
-   "explanations_wrong": [
-    "Hot water dries and damages the skin.",
-    "The pressure areas are exactly where inspection matters.",
-    "Wet skin breaks down more easily."
-   ],
+   "explanations_wrong": {
+    "1": "Hot water dries and damages the skin.",
+    "2": "The pressure areas are exactly where inspection matters.",
+    "3": "Wet skin breaks down more easily."
+   },
    "key_point": "Bath time: inspect pressure areas and report redness that does not fade.",
    "id": "nclex-1559"
   },
@@ -571,11 +567,11 @@
     0
    ],
    "explanation_correct": "Breast awareness means knowing the normal pattern and reporting any new change, including lumps, skin changes and discharge.",
-   "explanations_wrong": [
-    "Once a year misses changes that appear in between.",
-    "Avoiding checks delays the discovery of a change.",
-    "Many cancers are not painful, so pain alone is not the sign."
-   ],
+   "explanations_wrong": {
+    "1": "Once a year misses changes that appear in between.",
+    "2": "Avoiding checks delays the discovery of a change.",
+    "3": "Many cancers are not painful, so pain alone is not the sign."
+   },
    "key_point": "Breast awareness: know your normal and report any new change.",
    "id": "nclex-1560"
   },
@@ -597,11 +593,11 @@
     0
    ],
    "explanation_correct": "Naming the experience as a normal part of early grief and leaving the door open to talk supports her without pushing.",
-   "explanations_wrong": [
-    "Telling her to move on dismisses her grief.",
-    "Avoiding his name removes the support she needs.",
-    "Sedating normal grief is not the answer."
-   ],
+   "explanations_wrong": {
+    "1": "Telling her to move on dismisses her grief.",
+    "2": "Avoiding his name removes the support she needs.",
+    "3": "Sedating normal grief is not the answer."
+   },
    "key_point": "Early grief: normalise the experience and stay available to talk.",
    "id": "nclex-1561"
   },
@@ -622,11 +618,11 @@
     "A client whose family is waiting to speak to the nurse"
    ],
    "explanation_correct": "New confusion with fever and new chest pain are both acute changes that need assessment first.",
-   "explanations_wrong": [
-    "Help to the toilet can be given after the acute clients are seen.",
-    "A sleeping tablet request is not urgent.",
-    "A waiting family member can be spoken to once the acute clients are safe."
-   ],
+   "explanations_wrong": {
+    "2": "Help to the toilet can be given after the acute clients are seen.",
+    "3": "A sleeping tablet request is not urgent.",
+    "4": "A waiting family member can be spoken to once the acute clients are safe."
+   },
    "key_point": "First: new confusion with fever and new chest pain.",
    "correct_index": 0,
    "correct_indices": [
@@ -653,10 +649,10 @@
     "I will keep the same injection site for every dose"
    ],
    "explanation_correct": "Rapid acting insulin is timed with food, the long acting one is given at a steady time, and mixing depends on the products, so it is only done as instructed.",
-   "explanations_wrong": [
-    "Skipping a mealtime dose is a decision made with the prescriber, not on impulse.",
-    "Using the same site causes lumps and changes absorption."
-   ],
+   "explanations_wrong": {
+    "4": "Skipping a mealtime dose is a decision made with the prescriber, not on impulse.",
+    "5": "Using the same site causes lumps and changes absorption."
+   },
    "key_point": "Rapid acting with meals, long acting at a set time, rotate sites.",
    "correct_index": 0,
    "correct_indices": [
@@ -685,10 +681,10 @@
     "Adjust the flow rate whenever you feel breathless"
    ],
    "explanation_correct": "Oxygen safety at home covers fire risk, cylinder storage, telling the utility suppliers and tubing and skin care.",
-   "explanations_wrong": [
-    "Petroleum products are flammable and must not be used near oxygen.",
-    "The flow rate is set by the prescriber, not adjusted at will."
-   ],
+   "explanations_wrong": {
+    "4": "Petroleum products are flammable and must not be used near oxygen.",
+    "5": "The flow rate is set by the prescriber, not adjusted at will."
+   },
    "key_point": "Home oxygen: no flames, cylinders upright, tell suppliers, protect skin.",
    "correct_index": 0,
    "correct_indices": [
@@ -717,10 +713,10 @@
     "Take antibiotics left over from a previous illness"
    ],
    "explanation_correct": "Hand hygiene, avoiding crowds and infection, reporting a fever quickly and safe food handling protect a client with a low white count.",
-   "explanations_wrong": [
-    "Cat litter carries organisms and is handled with gloves or avoided.",
-    "Leftover antibiotics are not taken without advice."
-   ],
+   "explanations_wrong": {
+    "4": "Cat litter carries organisms and is handled with gloves or avoided.",
+    "5": "Leftover antibiotics are not taken without advice."
+   },
    "key_point": "Low white count: hand hygiene, avoid crowds, report fever, safe food.",
    "correct_index": 0,
    "correct_indices": [
@@ -749,10 +745,10 @@
     "Give a sedative before meals so he is calm"
    ],
    "explanation_correct": "Upright positioning, denture fit, small frequent meals, familiar choices and intake records all improve eating in an older client.",
-   "explanations_wrong": [
-    "A tray out of reach means he cannot eat independently.",
-    "Sedation before meals reduces intake."
-   ],
+   "explanations_wrong": {
+    "4": "A tray out of reach means he cannot eat independently.",
+    "5": "Sedation before meals reduces intake."
+   },
    "key_point": "Poor intake: position, dentures, small meals, familiar food, record intake.",
    "correct_index": 0,
    "correct_indices": [
@@ -781,10 +777,10 @@
     "Skip warm up and go straight into fast activity"
    ],
    "explanation_correct": "Gradual walking, strength work, balance practice and knowing when to stop make up safe activity advice for an older adult.",
-   "explanations_wrong": [
-    "Long runs from the start risk injury.",
-    "Skipping a warm up raises the chance of strain."
-   ],
+   "explanations_wrong": {
+    "4": "Long runs from the start risk injury.",
+    "5": "Skipping a warm up raises the chance of strain."
+   },
    "key_point": "Older adult activity: gradual walking, strength, balance, know when to stop.",
    "correct_index": 0,
    "correct_indices": [
@@ -809,11 +805,11 @@
     "Record the concern and take no further action"
    ],
    "explanation_correct": "Escalating up the chain of command is the expected route when the prescriber cannot be reached about a deterioration.",
-   "explanations_wrong": [
-    "Waiting until the round delays care for a deteriorating client.",
-    "Asking the family to chase the doctor shifts a clinical duty to them.",
-    "Recording without action leaves the client unmanaged."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting until the round delays care for a deteriorating client.",
+    "2": "Asking the family to chase the doctor shifts a clinical duty to them.",
+    "3": "Recording without action leaves the client unmanaged."
+   },
    "key_point": "Cannot reach the prescriber: escalate up the chain of command.",
    "correct_index": 0,
    "correct_indices": [
@@ -835,11 +831,11 @@
     "A reason to cancel the operation"
    ],
    "explanation_correct": "Repeated questions before an operation usually express anxiety, and clear information with reassurance addresses it.",
-   "explanations_wrong": [
-    "There is no acute confusion or fluctuation here.",
-    "Ignoring him leaves the anxiety unaddressed.",
-    "Anxiety is not a reason to cancel surgery."
-   ],
+   "explanations_wrong": {
+    "1": "There is no acute confusion or fluctuation here.",
+    "2": "Ignoring him leaves the anxiety unaddressed.",
+    "3": "Anxiety is not a reason to cancel surgery."
+   },
    "key_point": "Repeated questions before surgery usually mean anxiety: inform and reassure.",
    "correct_index": 0,
    "correct_indices": [
@@ -863,11 +859,11 @@
     "Capillary refill is under two seconds"
    ],
    "explanation_correct": "A weak fast pulse, low urine output and dry mucous membranes all point to a fluid deficit.",
-   "explanations_wrong": [
-    "Being alert and orientated does not indicate a fluid deficit.",
-    "Warm dry skin is not a sign of a deficit; cool clammy skin would be.",
-    "A brisk capillary refill is a normal finding rather than a deficit sign."
-   ],
+   "explanations_wrong": {
+    "3": "Being alert and orientated does not indicate a fluid deficit.",
+    "4": "Warm dry skin is not a sign of a deficit; cool clammy skin would be.",
+    "5": "A brisk capillary refill is a normal finding rather than a deficit sign."
+   },
    "key_point": "Fluid deficit: fast weak pulse, low urine output, dry mucous membranes.",
    "correct_index": 0,
    "correct_indices": [
@@ -893,11 +889,11 @@
     "The assistant will change a sterile wound dressing"
    ],
    "explanation_correct": "Stable vital signs, help with mobility and reporting a refusal all fit the assistant's role.",
-   "explanations_wrong": [
-    "Deciding on a stronger pain dose is a nursing judgement.",
-    "Teaching injection technique is not delegated to the assistant.",
-    "A sterile dressing change needs a licensed nurse."
-   ],
+   "explanations_wrong": {
+    "3": "Deciding on a stronger pain dose is a nursing judgement.",
+    "4": "Teaching injection technique is not delegated to the assistant.",
+    "5": "A sterile dressing change needs a licensed nurse."
+   },
    "key_point": "Assistant: stable vitals, mobility help, reporting changes.",
    "correct_index": 0,
    "correct_indices": [
@@ -921,11 +917,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A routine due dose is given; an unclear abbreviation and a dose that looks double both need clarification before anything is given.",
-   "explanations_wrong": [
-    "A dose that looks twice the usual amount is clarified, never given on assumption.",
-    "An abbreviation on the do not use list is clarified before giving.",
-    "The routine vitamin dose is the one that can be given as ordered."
-   ],
    "key_point": "Give due routine doses; clarify unclear abbreviations and unusual doses.",
    "interaction": {
     "kind": "matrix",
@@ -948,7 +939,12 @@
      }
     ]
    },
-   "id": "nclex-1572"
+   "id": "nclex-1572",
+   "row_notes": [
+    "A dose that looks twice the usual amount is clarified, never given on assumption.",
+    "An abbreviation on the do not use list is clarified before giving.",
+    "The routine vitamin dose is the one that can be given as ordered."
+   ]
   },
   {
    "track": "nclex",
@@ -978,11 +974,11 @@
     5
    ],
    "explanation_correct": "A low bed with help for transfers, a gait review, lying and standing pressures, steadiness on standing and watching for injury after a fall make up the plan.",
-   "explanations_wrong": [
-    "Restraints increase agitation and injury and are not a falls measure.",
-    "A high bed makes a fall more likely and more serious.",
-    "Unaided walking for a client who has already fallen is unsafe."
-   ],
+   "explanations_wrong": {
+    "6": "Restraints increase agitation and injury and are not a falls measure.",
+    "7": "A high bed makes a fall more likely and more serious.",
+    "8": "Unaided walking for a client who has already fallen is unsafe."
+   },
    "key_point": "Falls plan: low bed, assist transfers, gait review, standing pressures, watch for injury.",
    "interaction": {
     "kind": "bowtie",

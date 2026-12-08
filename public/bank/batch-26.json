@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -122,11 +122,11 @@
     "A blood pressure of 108/66 mmHg on admission"
    ],
    "explanation_correct": "Colicky pain, bilious vomiting, distension and absolute constipation are the classic picture of a small bowel obstruction.",
-   "explanations_wrong": [
-    "A near normal temperature and a soft abdomen do not indicate obstruction.",
-    "The respiratory rate and clear lungs are not the obstruction findings.",
-    "A pressure of 108/66 mmHg is low but not a diagnostic sign of obstruction."
-   ],
+   "explanations_wrong": {
+    "1": "A near normal temperature and a soft abdomen do not indicate obstruction.",
+    "2": "The respiratory rate and clear lungs are not the obstruction findings.",
+    "3": "A pressure of 108/66 mmHg is low but not a diagnostic sign of obstruction."
+   },
    "key_point": "Small bowel obstruction: colicky pain, bilious vomiting, distension, no flatus.",
    "case_id": "nclex-case-044",
    "cj_step": "recognize cues",
@@ -150,11 +150,11 @@
     "These values are normal and do not need attention"
    ],
    "explanation_correct": "Prolonged vomiting loses hydrogen and chloride, which raises the bicarbonate and lowers the potassium, the hypochloraemic hypokalaemic alkalosis of obstruction.",
-   "explanations_wrong": [
-    "A metabolic acidosis would show a low bicarbonate, not a raised one.",
-    "The potassium is low, which is the opposite of retention.",
-    "A chloride of 92 with a bicarbonate of 30 is not normal."
-   ],
+   "explanations_wrong": {
+    "1": "A metabolic acidosis would show a low bicarbonate, not a raised one.",
+    "2": "The potassium is low, which is the opposite of retention.",
+    "3": "A chloride of 92 with a bicarbonate of 30 is not normal."
+   },
    "key_point": "Vomiting in obstruction: hypochloraemic hypokalaemic metabolic alkalosis.",
    "case_id": "nclex-case-044",
    "cj_step": "analyze cues",
@@ -178,11 +178,11 @@
     "The need to plan his diet for after discharge"
    ],
    "explanation_correct": "A vomiting client with a distended abdomen is losing fluid and electrolytes and is at risk of aspirating, which comes before comfort and planning.",
-   "explanations_wrong": [
-    "Tube discomfort matters but is not the immediate threat.",
-    "Anxiety is real but is not the priority here.",
-    "Diet planning comes after the obstruction is treated."
-   ],
+   "explanations_wrong": {
+    "1": "Tube discomfort matters but is not the immediate threat.",
+    "2": "Anxiety is real but is not the priority here.",
+    "3": "Diet planning comes after the obstruction is treated."
+   },
    "key_point": "Obstruction priority: fluid and electrolyte deficit plus aspiration risk.",
    "case_id": "nclex-case-044",
    "cj_step": "prioritize hypotheses",
@@ -206,11 +206,11 @@
     "Encourage a light diet to see whether it passes through"
    ],
    "explanation_correct": "Bowel rest with decompression, prescribed intravenous replacement and accurate output recording is the plan while the obstruction is assessed.",
-   "explanations_wrong": [
-    "Sips of fluid work against bowel rest and add to vomiting.",
-    "Clamping the tube leaves the stomach distended and raises aspiration risk.",
-    "Food in a blocked bowel worsens pain and vomiting."
-   ],
+   "explanations_wrong": {
+    "1": "Sips of fluid work against bowel rest and add to vomiting.",
+    "2": "Clamping the tube leaves the stomach distended and raises aspiration risk.",
+    "3": "Food in a blocked bowel worsens pain and vomiting."
+   },
    "key_point": "Obstruction plan: nil by mouth, tube to suction, fluids, record outputs.",
    "case_id": "nclex-case-044",
    "cj_step": "generate solutions",
@@ -234,11 +234,11 @@
     "Document the change and continue the current plan"
    ],
    "explanation_correct": "Sudden constant pain with a rigid abdomen suggests perforation, which needs immediate surgical review rather than routine measures.",
-   "explanations_wrong": [
-    "Analgesia and an hours wait delay care for a perforation.",
-    "Raising suction does not treat a perforation.",
-    "Documenting without escalation leaves a surgical emergency untreated."
-   ],
+   "explanations_wrong": {
+    "1": "Analgesia and an hours wait delay care for a perforation.",
+    "2": "Raising suction does not treat a perforation.",
+    "3": "Documenting without escalation leaves a surgical emergency untreated."
+   },
    "key_point": "Rigid abdomen with sudden severe pain: call the surgical team at once.",
    "case_id": "nclex-case-044",
    "cj_step": "take action",
@@ -262,11 +262,11 @@
     "Nothing has changed, because flatus is not a useful sign"
    ],
    "explanation_correct": "Passing flatus with falling output and a softer abdomen shows the bowel is starting to move again.",
-   "explanations_wrong": [
-    "A full diet and removing the tube are prescriber decisions made step by step.",
-    "Less output with a softer abdomen points to recovery, not a blocked tube.",
-    "Flatus is one of the most useful signs of returning bowel function."
-   ],
+   "explanations_wrong": {
+    "1": "A full diet and removing the tube are prescriber decisions made step by step.",
+    "2": "Less output with a softer abdomen points to recovery, not a blocked tube.",
+    "3": "Flatus is one of the most useful signs of returning bowel function."
+   },
    "key_point": "Resolving obstruction: flatus, falling tube output, softer abdomen.",
    "case_id": "nclex-case-044",
    "cj_step": "evaluate outcomes",
@@ -290,11 +290,11 @@
     "Ankle swelling that is unchanged from last week"
    ],
    "explanation_correct": "Nausea, visual halos and bradycardia are the classic triad of digoxin toxicity and need immediate action. A normal pressure, unchanged ankle swelling and a small weight change do not point to toxicity.",
-   "explanations_wrong": [
-    "A pressure of 132/78 mmHg is acceptable and not the priority finding.",
-    "Unchanged ankle oedema is her chronic baseline rather than a new problem.",
-    "A weight gain of 0.3 kg is within daily variation and is not the urgent cue."
-   ],
+   "explanations_wrong": {
+    "0": "A weight gain of 0.3 kg is within daily variation and is not the urgent cue.",
+    "2": "A pressure of 132/78 mmHg is acceptable and not the priority finding.",
+    "3": "Unchanged ankle oedema is her chronic baseline rather than a new problem."
+   },
    "key_point": "Nausea, halos and bradycardia equal digoxin toxicity.",
    "case_id": "nclex-case-045",
    "cj_step": "recognize cues",
@@ -318,11 +318,11 @@
     "Potassium has no relationship to digoxin effect"
    ],
    "explanation_correct": "Digoxin and potassium compete at the same receptor site, so a low potassium leaves more receptors available to digoxin and produces toxicity at lower levels, which is why furosemide-induced hypokalaemia is dangerous with digoxin. Potassium does not protect the heart here and does not make the assay falsely high.",
-   "explanations_wrong": [
-    "A low potassium intensifies rather than protects against digoxin effect.",
-    "Potassium and digoxin act at the same site, so their relationship is central to toxicity.",
-    "The assay measures digoxin directly; a low potassium does not make the level falsely high."
-   ],
+   "explanations_wrong": {
+    "0": "The assay measures digoxin directly; a low potassium does not make the level falsely high.",
+    "1": "A low potassium intensifies rather than protects against digoxin effect.",
+    "3": "Potassium and digoxin act at the same site, so their relationship is central to toxicity."
+   },
    "key_point": "Low potassium amplifies digoxin toxicity.",
    "case_id": "nclex-case-045",
    "cj_step": "analyze cues",
@@ -346,11 +346,11 @@
     "Risk of falls related to dizziness"
    ],
    "explanation_correct": "Bradycardia from digoxin toxicity can progress to heart block and ventricular dysrhythmias, so cardiac stability comes first. Teaching, fall risk and nutrition follow once the rhythm is safe.",
-   "explanations_wrong": [
-    "Teaching about digoxin matters for the long term but does not address the current rhythm risk.",
-    "Fall risk is real and is managed alongside cardiac monitoring, not before it.",
-    "Poor appetite is part of the toxicity and will improve with treatment."
-   ],
+   "explanations_wrong": {
+    "1": "Poor appetite is part of the toxicity and will improve with treatment.",
+    "2": "Teaching about digoxin matters for the long term but does not address the current rhythm risk.",
+    "3": "Fall risk is real and is managed alongside cardiac monitoring, not before it."
+   },
    "key_point": "Toxicity: stabilise the rhythm first.",
    "case_id": "nclex-case-045",
    "cj_step": "prioritize hypotheses",
@@ -374,11 +374,11 @@
     "Give an antidysrhythmic without telling the provider"
    ],
    "explanation_correct": "Digoxin is held, the provider is notified, the client goes on a monitor and potassium is replaced as ordered, with digoxin immune Fab available if toxicity is severe. Continuing the drug deepens the toxicity, and an antidysrhythmic needs an order and a rhythm assessment.",
-   "explanations_wrong": [
-    "Giving another dose of digoxin with a level of 2.8 ng/mL and a pulse of 46/min worsens the toxicity.",
-    "Holding only the diuretic leaves the toxic digoxin level in place.",
-    "Giving an antidysrhythmic without an order or rhythm assessment is unsafe and outside nursing practice."
-   ],
+   "explanations_wrong": {
+    "0": "Holding only the diuretic leaves the toxic digoxin level in place.",
+    "1": "Giving another dose of digoxin with a level of 2.8 ng/mL and a pulse of 46/min worsens the toxicity.",
+    "3": "Giving an antidysrhythmic without an order or rhythm assessment is unsafe and outside nursing practice."
+   },
    "key_point": "Digoxin toxicity: hold, monitor, replace potassium, notify.",
    "case_id": "nclex-case-045",
    "cj_step": "generate solutions",
@@ -402,11 +402,11 @@
     "Stopping the monitor because the heart rate has improved"
    ],
    "explanation_correct": "Improvement with a normalising potassium means the treatment is working, and the nurse continues monitoring and reports the trend so the provider can decide about restarting at a lower dose. Restarting on her own initiative or stopping the monitor removes the safeguards while the level is still elevated.",
-   "explanations_wrong": [
-    "Restarting digoxin without an order and while the level may still be high risks recurrent toxicity.",
-    "Stopping monitoring while the digoxin level is still elevated removes the warning for a dysrhythmia.",
-    "Potassium is a drug that requires an order and a level; giving more without either is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Potassium is a drug that requires an order and a level; giving more without either is unsafe.",
+    "2": "Restarting digoxin without an order and while the level may still be high risks recurrent toxicity.",
+    "3": "Stopping monitoring while the digoxin level is still elevated removes the warning for a dysrhythmia."
+   },
    "key_point": "Improvement does not mean restart the drug; report and keep monitoring.",
    "case_id": "nclex-case-045",
    "cj_step": "take action",
@@ -430,11 +430,11 @@
     "The potassium of 4.2 mEq/L shows she is now hyperkalaemic"
    ],
    "explanation_correct": "A therapeutic level with a normal rate, normal potassium and returned appetite shows resolution, and the priority becomes teaching about early symptoms and regular potassium checks with a loop diuretic. No further teaching would leave her at risk of a repeat, 1.1 ng/mL is therapeutic, and 4.2 mEq/L is normal.",
-   "explanations_wrong": [
-    "Assuming no further teaching is needed leaves the client unable to recognise early toxicity next time.",
-    "A level of 1.1 ng/mL is within the therapeutic range, so the drug can be restarted at the ordered dose.",
-    "A potassium of 4.2 mEq/L is within the normal range, not hyperkalaemia."
-   ],
+   "explanations_wrong": {
+    "1": "Assuming no further teaching is needed leaves the client unable to recognise early toxicity next time.",
+    "2": "A level of 1.1 ng/mL is within the therapeutic range, so the drug can be restarted at the ordered dose.",
+    "3": "A potassium of 4.2 mEq/L is within the normal range, not hyperkalaemia."
+   },
    "key_point": "After toxicity: teach the early signs and keep checking potassium.",
    "case_id": "nclex-case-045",
    "cj_step": "evaluate outcomes",
@@ -458,11 +458,11 @@
     "Fever with chills and hypotension in a client with a central line"
    ],
    "explanation_correct": "Fever with rigors and hypotension in a client with a central line suggests a catheter-related bloodstream infection, which needs cultures and treatment at once. The line alone, a normal white count and mild redness are not the urgent picture.",
-   "explanations_wrong": [
-    "The presence of a central line is a risk factor, not a finding that requires action on its own.",
-    "A white cell count of 9,800/mm3 is within the normal range and does not point to a bloodstream infection in this client.",
-    "Mild redness at the dressing edge is a local finding and less urgent than systemic sepsis signs."
-   ],
+   "explanations_wrong": {
+    "0": "A white cell count of 9,800/mm3 is within the normal range and does not point to a bloodstream infection in this client.",
+    "1": "The presence of a central line is a risk factor, not a finding that requires action on its own.",
+    "2": "Mild redness at the dressing edge is a local finding and less urgent than systemic sepsis signs."
+   },
    "key_point": "Fever and rigors with a central line: think bloodstream infection.",
    "case_id": "nclex-case-046",
    "cj_step": "recognize cues",
@@ -486,11 +486,11 @@
     "Dehydration from the parenteral nutrition"
    ],
    "explanation_correct": "A raised lactate with oliguria shows hypoperfusion from a systemic infection, which is why antibiotics and fluids cannot wait. Dehydration does not produce a lactate of 2.9 mmol/L in this setting, and a local infection does not cause systemic signs.",
-   "explanations_wrong": [
-    "Parenteral nutrition provides fluid; dehydration is not the explanation for a lactate of 2.9 mmol/L.",
-    "A local exit site infection does not produce hypotension and a raised lactate.",
-    "Neither a raised lactate nor oliguria is an expected response to parenteral nutrition."
-   ],
+   "explanations_wrong": {
+    "0": "Neither a raised lactate nor oliguria is an expected response to parenteral nutrition.",
+    "1": "A local exit site infection does not produce hypotension and a raised lactate.",
+    "3": "Parenteral nutrition provides fluid; dehydration is not the explanation for a lactate of 2.9 mmol/L."
+   },
    "key_point": "Lactate plus oliguria equals systemic infection with hypoperfusion.",
    "case_id": "nclex-case-046",
    "cj_step": "analyze cues",
@@ -514,11 +514,11 @@
     "Impaired skin integrity at the catheter site"
    ],
    "explanation_correct": "Perfusion is compromised by the infection, so cultures, antibiotics and fluids come first. Glucose control, site care and anxiety are all managed during the same period but are not the immediate threat.",
-   "explanations_wrong": [
-    "Hyperglycaemia needs management and is not the immediate cause of the hypotension.",
-    "Site integrity matters for prevention and does not address the systemic infection now.",
-    "Anxiety will ease once the client's condition is stabilised."
-   ],
+   "explanations_wrong": {
+    "1": "Anxiety will ease once the client's condition is stabilised.",
+    "2": "Hyperglycaemia needs management and is not the immediate cause of the hypotension.",
+    "3": "Site integrity matters for prevention and does not address the systemic infection now."
+   },
    "key_point": "Suspected line sepsis: perfusion first.",
    "case_id": "nclex-case-046",
    "cj_step": "prioritize hypotheses",
@@ -542,11 +542,11 @@
     "Remove the central line immediately without an order"
    ],
    "explanation_correct": "Cultures from the line and a peripheral site, prompt antibiotics and fluid resuscitation are the standard response while the team decides about line removal. Stopping all nutrition and waiting, removing a line without an order, or cleaning the site and waiting four hours all delay treatment of a septic client.",
-   "explanations_wrong": [
-    "Withholding all fluids and nutrition while waiting for cultures leaves a hypotensive client untreated.",
-    "Removing a central line is a provider decision and not a nursing action on this client.",
-    "Cleaning the site and waiting four hours delays antibiotics in a client with a raised lactate."
-   ],
+   "explanations_wrong": {
+    "0": "Cleaning the site and waiting four hours delays antibiotics in a client with a raised lactate.",
+    "1": "Withholding all fluids and nutrition while waiting for cultures leaves a hypotensive client untreated.",
+    "3": "Removing a central line is a provider decision and not a nursing action on this client."
+   },
    "key_point": "Line sepsis: cultures from both sites, antibiotics, fluids.",
    "case_id": "nclex-case-046",
    "cj_step": "generate solutions",
@@ -570,11 +570,11 @@
     "Stopping the alcohol hand rub before line care because the skin looks clean"
    ],
    "explanation_correct": "Once the client stabilises, preventing another infection depends on hub disinfection, dressing care and hand hygiene before every access. Skipping antisepsis, leaving a soiled dressing in place and using the line for every draw all add contamination risk.",
-   "explanations_wrong": [
-    "Skipping hand antisepsis before line care is a direct route to another bloodstream infection.",
-    "Dressings are changed on a schedule or when soiled or loose, not only when they fall off.",
-    "Using a central line for routine draws adds access events, and each one is a chance for contamination."
-   ],
+   "explanations_wrong": {
+    "0": "Using a central line for routine draws adds access events, and each one is a chance for contamination.",
+    "1": "Dressings are changed on a schedule or when soiled or loose, not only when they fall off.",
+    "3": "Skipping hand antisepsis before line care is a direct route to another bloodstream infection."
+   },
    "key_point": "Prevention: scrub the hub, care for the dressing, clean hands.",
    "case_id": "nclex-case-046",
    "cj_step": "take action",
@@ -598,11 +598,11 @@
     "The positive culture means the line must be removed today without discussion"
    ],
    "explanation_correct": "A responding client with a planned course needs continued line care and monitoring, with escalation if fever or hypotension returns. Line removal is a team decision weighed against access needs, stopping antibiotics early risks relapse, and follow-up cultures may be needed to confirm clearance.",
-   "explanations_wrong": [
-    "Line removal is a team decision based on the organism, the response and the access needs, not an automatic step.",
-    "Stopping antibiotics because the lactate normalised allows the bloodstream infection to return.",
-    "Repeat cultures may be needed to confirm the infection has cleared, especially with S. aureus."
-   ],
+   "explanations_wrong": {
+    "1": "Repeat cultures may be needed to confirm the infection has cleared, especially with S. aureus.",
+    "2": "Stopping antibiotics because the lactate normalised allows the bloodstream infection to return.",
+    "3": "Line removal is a team decision based on the organism, the response and the access needs, not an automatic step."
+   },
    "key_point": "Responding line infection: keep caring for the line, finish the course.",
    "case_id": "nclex-case-046",
    "cj_step": "evaluate outcomes",

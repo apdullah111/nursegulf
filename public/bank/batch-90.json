@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -71,11 +71,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A shortened externally rotated leg with hip pain and the inability to bear weight is the classic presentation of a fractured neck of femur.",
-   "explanations_wrong": [
-    "The confusion is relevant to the fall but not to the fracture itself.",
-    "A pulse of 96/min and a low grade temperature do not indicate a fracture.",
-    "A wet pad is a falls risk factor, not a sign of fracture."
-   ],
+   "explanations_wrong": {
+    "1": "The confusion is relevant to the fall but not to the fracture itself.",
+    "2": "A pulse of 96/min and a low grade temperature do not indicate a fracture.",
+    "3": "A wet pad is a falls risk factor, not a sign of fracture."
+   },
    "key_point": "Hip fracture: shortened, externally rotated leg, cannot weight bear.",
    "case_id": "nclex-case-061",
    "cj_step": "recognize cues",
@@ -99,11 +99,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Delirium in the evening, sedation that adds to it, a full bladder and climbing over the rail together explain the fall, and all of them can be changed.",
-   "explanations_wrong": [
-    "Pneumonia is a contributing illness, not an inevitable cause of falling.",
-    "The rail is one factor; the confusion, sedation and bladder were others.",
-    "Falls in older adults are not unavoidable and can be reduced."
-   ],
+   "explanations_wrong": {
+    "1": "Pneumonia is a contributing illness, not an inevitable cause of falling.",
+    "2": "The rail is one factor; the confusion, sedation and bladder were others.",
+    "3": "Falls in older adults are not unavoidable and can be reduced."
+   },
    "key_point": "Falls: delirium, sedation, bladder and rails combine.",
    "case_id": "nclex-case-061",
    "cj_step": "analyze cues",
@@ -127,11 +127,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "An unstable fracture needs immobilisation and pain control first, because movement can worsen the injury and the pain.",
-   "explanations_wrong": [
-    "The incident form is completed after the immediate care.",
-    "Discharge planning comes after treatment.",
-    "The family are informed once he is being treated."
-   ],
+   "explanations_wrong": {
+    "1": "The incident form is completed after the immediate care.",
+    "2": "Discharge planning comes after treatment.",
+    "3": "The family are informed once he is being treated."
+   },
    "key_point": "After a fall with a suspected fracture: immobilise and control pain.",
    "case_id": "nclex-case-061",
    "cj_step": "prioritize hypotheses",
@@ -155,11 +155,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Close observation, prescribed analgesia, fasting for a possible operation and a safer bed setup address his immediate needs.",
-   "explanations_wrong": [
-    "More sedation increases confusion and the risk of a further fall.",
-    "Four rails can be climbed and do not replace supervision.",
-    "Waiting for the morning delays a diagnosis that needs urgent treatment."
-   ],
+   "explanations_wrong": {
+    "1": "More sedation increases confusion and the risk of a further fall.",
+    "2": "Four rails can be climbed and do not replace supervision.",
+    "3": "Waiting for the morning delays a diagnosis that needs urgent treatment."
+   },
    "key_point": "After a fall: observe, treat pain, keep him fasting, make the bed safer.",
    "case_id": "nclex-case-061",
    "cj_step": "generate solutions",
@@ -183,11 +183,7 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Keeping him still protects the fracture, help is needed to move him safely and the prescribed analgesia relieves the pain.",
-   "explanations_wrong": [
-    "Moving him without support can displace the fracture.",
-    "He is nil by mouth for a possible operation.",
-    "Testing whether he can walk risks further injury."
-   ],
+   "explanations_wrong": {},
    "key_point": "Suspected fracture: keep still, call for help, give analgesia.",
    "case_id": "nclex-case-061",
    "cj_step": "take action",
@@ -211,11 +207,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Recovery after surgery does not remove the confusion and medication risks that caused the fall, so prevention continues.",
-   "explanations_wrong": [
-    "The risks that caused the fall have not gone away.",
-    "Bed rest causes weakness and other complications.",
-    "Falls can be reduced, so the plan still matters."
-   ],
+   "explanations_wrong": {
+    "1": "Falls can be reduced, so the plan still matters.",
+    "2": "Bed rest causes weakness and other complications.",
+    "3": "The risks that caused the fall have not gone away."
+   },
    "key_point": "After a fall: keep the prevention plan going through recovery.",
    "case_id": "nclex-case-061",
    "cj_step": "evaluate outcomes",
@@ -242,11 +238,11 @@
     0
    ],
    "explanation_correct": "A client with capacity may decide to leave, so the risks are explained, understanding is checked and the policy is followed.",
-   "explanations_wrong": [
-    "Locking the doors is unlawful detention.",
-    "The family cannot decide for a client with capacity.",
-    "Threatening a bill is coercion."
-   ],
+   "explanations_wrong": {
+    "1": "Locking the doors is unlawful detention.",
+    "2": "The family cannot decide for a client with capacity.",
+    "3": "Threatening a bill is coercion."
+   },
    "key_point": "Leaving against advice: explain the risks, check understanding, follow policy.",
    "id": "nclex-1430"
   },
@@ -268,11 +264,11 @@
     0
    ],
    "explanation_correct": "A professional interpreter makes sure he understands the information he needs to consent, which a relative may not convey accurately.",
-   "explanations_wrong": [
-    "A relative may not translate accurately and may filter the information.",
-    "A leaflet alone does not allow questions.",
-    "Shortening the explanation leaves him without the information to decide."
-   ],
+   "explanations_wrong": {
+    "1": "A relative may not translate accurately and may filter the information.",
+    "2": "A leaflet alone does not allow questions.",
+    "3": "Shortening the explanation leaves him without the information to decide."
+   },
    "key_point": "Language barrier: use a professional interpreter.",
    "id": "nclex-1431"
   },
@@ -294,11 +290,11 @@
     0
    ],
    "explanation_correct": "Handover is given where it cannot be overheard, because the information is confidential and belongs only to those caring for the client.",
-   "explanations_wrong": [
-    "Bedside handover needs the client's agreement and is not for confidential detail in earshot of others.",
-    "A corridor can be overheard by visitors and other clients.",
-    "A lift is a public space where anyone may overhear the handover."
-   ],
+   "explanations_wrong": {
+    "1": "Bedside handover needs the client's agreement and is not for confidential detail in earshot of others.",
+    "2": "A corridor can be overheard by visitors and other clients.",
+    "3": "A lift is a public space where anyone may overhear the handover."
+   },
    "key_point": "Handover: private area, not overheard.",
    "id": "nclex-1432"
   },
@@ -320,11 +316,11 @@
     0
    ],
    "explanation_correct": "Capacity is assessed for the specific decision with support that suits the person, and a learning disability does not by itself remove it.",
-   "explanations_wrong": [
-    "Assuming incapacity because of a disability is wrong.",
-    "A carer cannot consent for an adult who can decide.",
-    "Consent is needed whatever the size of the procedure."
-   ],
+   "explanations_wrong": {
+    "1": "Assuming incapacity because of a disability is wrong.",
+    "2": "A carer cannot consent for an adult who can decide.",
+    "3": "Consent is needed whatever the size of the procedure."
+   },
    "key_point": "Capacity: support understanding, assess for this decision.",
    "id": "nclex-1433"
   },
@@ -346,11 +342,11 @@
     0
    ],
    "explanation_correct": "Staying within the recommended limits with alcohol free days reduces harm, and heavy single sessions carry their own risks.",
-   "explanations_wrong": [
-    "Driving is not the measure of safe drinking.",
-    "A heavy session carries risks even with abstinence on other days.",
-    "Alcohol has clear health risks that limits address."
-   ],
+   "explanations_wrong": {
+    "1": "Driving is not the measure of safe drinking.",
+    "2": "A heavy session carries risks even with abstinence on other days.",
+    "3": "Alcohol has clear health risks that limits address."
+   },
    "key_point": "Alcohol: within recommended limits, with alcohol free days.",
    "id": "nclex-1434"
   },
@@ -372,11 +368,11 @@
     0
    ],
    "explanation_correct": "Brushing twice daily with fluoride and reducing sugary snacks are the measures that prevent decay, with regular check ups.",
-   "explanations_wrong": [
-    "Weekly brushing with a hard brush damages the gums and leaves plaque.",
-    "Sugary sweets feed the bacteria that cause decay.",
-    "Check ups catch problems before pain begins."
-   ],
+   "explanations_wrong": {
+    "1": "Weekly brushing with a hard brush damages the gums and leaves plaque.",
+    "2": "Sugary sweets feed the bacteria that cause decay.",
+    "3": "Check ups catch problems before pain begins."
+   },
    "key_point": "Dental care: brush twice daily with fluoride, limit sugar.",
    "id": "nclex-1435"
   },
@@ -398,11 +394,11 @@
     0
    ],
    "explanation_correct": "Screening is offered on a schedule to those in the eligible age range to find changes before symptoms appear, and vaccination does not replace it.",
-   "explanations_wrong": [
-    "Waiting for symptoms misses the point of screening.",
-    "Screening is repeated at intervals.",
-    "Vaccination reduces risk but does not remove the need for screening."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for symptoms misses the point of screening.",
+    "2": "Screening is repeated at intervals.",
+    "3": "Vaccination reduces risk but does not remove the need for screening."
+   },
    "key_point": "Cervical screening: offered on schedule, symptoms or not.",
    "id": "nclex-1436"
   },
@@ -424,11 +420,11 @@
     0
    ],
    "explanation_correct": "Frequent feeding helps clear bilirubin, and the signs of worsening jaundice are what parents can watch for at home.",
-   "explanations_wrong": [
-    "Some jaundice needs treatment, so review is arranged.",
-    "Stopping breastfeeding is not advised for jaundice.",
-    "Sunlight is not a reliable treatment and risks burns."
-   ],
+   "explanations_wrong": {
+    "1": "Some jaundice needs treatment, so review is arranged.",
+    "2": "Stopping breastfeeding is not advised for jaundice.",
+    "3": "Sunlight is not a reliable treatment and risks burns."
+   },
    "key_point": "Jaundice at home: feed often, watch for sleepiness and spread.",
    "id": "nclex-1437"
   },
@@ -450,11 +446,11 @@
     0
    ],
    "explanation_correct": "Many anxiety medicines build their effect over weeks, and stopping when he feels better risks a return of symptoms.",
-   "explanations_wrong": [
-    "Most of these medicines do not act within minutes.",
-    "It is taken regularly rather than only when anxious.",
-    "Talking therapies and support remain valuable alongside it."
-   ],
+   "explanations_wrong": {
+    "1": "Most of these medicines do not act within minutes.",
+    "2": "It is taken regularly rather than only when anxious.",
+    "3": "Talking therapies and support remain valuable alongside it."
+   },
    "key_point": "Anxiety medicine: takes weeks, keep taking it, report side effects.",
    "id": "nclex-1438"
   },
@@ -476,11 +472,11 @@
     0
    ],
    "explanation_correct": "Direct questions about plans and means, staying with him and arranging urgent assessment are what keep him safe.",
-   "explanations_wrong": [
-    "A promise of secrecy prevents the help he needs.",
-    "Telling him not to think like that closes the conversation.",
-    "A note alone leaves him without support."
-   ],
+   "explanations_wrong": {
+    "1": "A promise of secrecy prevents the help he needs.",
+    "2": "Telling him not to think like that closes the conversation.",
+    "3": "A note alone leaves him without support."
+   },
    "key_point": "Suicidal thoughts: ask directly, stay, arrange urgent assessment.",
    "id": "nclex-1439"
   },
@@ -502,11 +498,11 @@
     0
    ],
    "explanation_correct": "A used patch still contains active drug, so it is folded and disposed of safely, away from children and pets.",
-   "explanations_wrong": [
-    "A patch on a bedside table can be picked up by a child.",
-    "Flushing is not the disposal route for patches.",
-    "A pocket puts the drug within reach of others."
-   ],
+   "explanations_wrong": {
+    "1": "A patch on a bedside table can be picked up by a child.",
+    "2": "Flushing is not the disposal route for patches.",
+    "3": "A pocket puts the drug within reach of others."
+   },
    "key_point": "Used patches: fold and dispose of safely.",
    "id": "nclex-1440"
   },
@@ -528,11 +524,11 @@
     0
    ],
    "explanation_correct": "An oral syringe or the supplied cup measured at eye level gives the accurate dose, while household spoons vary widely.",
-   "explanations_wrong": [
-    "A household teaspoon is not a standard measure.",
-    "Estimating the volume in a cup loses accuracy.",
-    "Injection equipment is not used for oral medicines."
-   ],
+   "explanations_wrong": {
+    "1": "A household teaspoon is not a standard measure.",
+    "2": "Estimating the volume in a cup loses accuracy.",
+    "3": "Injection equipment is not used for oral medicines."
+   },
    "key_point": "Liquid medicines: oral syringe or cup, eye level.",
    "id": "nclex-1441"
   },
@@ -554,11 +550,11 @@
     0
    ],
    "explanation_correct": "Upright positioning with small slow mouthfuls and a check after each one protects the airway in a client with a weak swallow.",
-   "explanations_wrong": [
-    "Lying back makes aspiration more likely.",
-    "A straw makes the flow harder to control.",
-    "Mixed textures are harder to manage than a single consistency."
-   ],
+   "explanations_wrong": {
+    "1": "Lying back makes aspiration more likely.",
+    "2": "A straw makes the flow harder to control.",
+    "3": "Mixed textures are harder to manage than a single consistency."
+   },
    "key_point": "Weak swallow: upright, small slow mouthfuls, check the swallow.",
    "id": "nclex-1442"
   },
@@ -580,11 +576,11 @@
     0
    ],
    "explanation_correct": "Daytime fluids with help to the toilet before bed meets his hydration needs without the night-time trips he dreads.",
-   "explanations_wrong": [
-    "Restricting fluids worsens the dehydration risk.",
-    "A large evening volume causes the night-time trips he wants to avoid.",
-    "A fixed large target is not individualised and may be unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Restricting fluids worsens the dehydration risk.",
+    "2": "A large evening volume causes the night-time trips he wants to avoid.",
+    "3": "A fixed large target is not individualised and may be unsafe."
+   },
    "key_point": "Reluctant drinker: fluids during the day, toilet before bed.",
    "id": "nclex-1443"
   },
@@ -606,11 +602,11 @@
     "Store the prepared syringe for the next meal"
    ],
    "explanation_correct": "Clear before cloudy, a double check and giving the dose at the right time in relation to the meal are the points that make a mixed dose safe. Vigorous shaking damages the insulin, and a prepared syringe is not stored for later.",
-   "explanations_wrong": [
-    "Vigorous shaking damages the insulin molecule.",
-    "Cloudy insulin drawn first contaminates the clear vial.",
-    "Prepared syringes are not stored for a later meal."
-   ],
+   "explanations_wrong": {
+    "3": "Vigorous shaking damages the insulin molecule.",
+    "4": "Cloudy insulin drawn first contaminates the clear vial.",
+    "5": "Prepared syringes are not stored for a later meal."
+   },
    "key_point": "Mixed insulin: clear first, double check, give at the right time.",
    "correct_index": 0,
    "correct_indices": [
@@ -638,11 +634,11 @@
     "Leaving the television on for company"
    ],
    "explanation_correct": "Clustered care, toileting before settling with a lit route, and pain control in a quiet dim room support sleep. Unnecessary waking, routine sedation and background noise do not.",
-   "explanations_wrong": [
-    "Unnecessary hourly waking breaks the sleep he needs.",
-    "Routine sedation increases confusion and falls.",
-    "A television on all night disturbs sleep."
-   ],
+   "explanations_wrong": {
+    "3": "Unnecessary hourly waking breaks the sleep he needs.",
+    "4": "Routine sedation increases confusion and falls.",
+    "5": "A television on all night disturbs sleep."
+   },
    "key_point": "Night care: cluster, toilet before settling, quiet and dim.",
    "correct_index": 0,
    "correct_indices": [
@@ -670,11 +666,11 @@
     "Using a slide sheet only when the client asks"
    ],
    "explanation_correct": "Checking equipment and ability, explaining and getting help, and working at the right height with a close load protect both people. Twisting and pulling by the arms injure staff and clients, and a slide sheet is used whenever it is needed.",
-   "explanations_wrong": [
-    "Twisting while moving is a common cause of back injury.",
-    "Pulling a client by the arms can injure his shoulders and the nurse's back.",
-    "A slide sheet is used whenever the move calls for it."
-   ],
+   "explanations_wrong": {
+    "3": "Twisting while moving is a common cause of back injury.",
+    "4": "Pulling a client by the arms can injure his shoulders and the nurse's back.",
+    "5": "A slide sheet is used whenever the move calls for it."
+   },
    "key_point": "Safe transfer: check, explain, get help, right height, load close.",
    "correct_index": 0,
    "correct_indices": [
@@ -702,11 +698,7 @@
     "The nurse feels the doctor should have come sooner"
    ],
    "explanation_correct": "Times with what was seen, said and done are the entries that make a usable record. Labels, speculation and opinions about colleagues do not belong.",
-   "explanations_wrong": [
-    "Calling a client difficult is a judgement, not an observation.",
-    "Speculation about a diagnosis is not a record of fact.",
-    "An opinion about a colleague does not belong in the record."
-   ],
+   "explanations_wrong": {},
    "key_point": "Records: times, observations, actions. No labels or speculation.",
    "correct_index": 0,
    "correct_indices": [
@@ -732,11 +724,11 @@
     "Drinks alcohol within recommended limits"
    ],
    "explanation_correct": "Smoking, a raised blood pressure and a high cholesterol are the modifiable risks to work on first. Regular walking and alcohol within limits are protective, and a family history matters but cannot be changed.",
-   "explanations_wrong": [
-    "Walking 30 minutes most days lowers his risk rather than raising it.",
-    "Drinking within recommended limits is not the main risk here.",
-    "A family history is a fixed risk factor, not one to act on first."
-   ],
+   "explanations_wrong": {
+    "3": "Walking 30 minutes most days lowers his risk rather than raising it.",
+    "4": "A family history is a fixed risk factor, not one to act on first.",
+    "5": "Drinking within recommended limits is not the main risk here."
+   },
    "key_point": "Heart risk: smoking, blood pressure and cholesterol are the modifiable ones.",
    "correct_index": 0,
    "correct_indices": [

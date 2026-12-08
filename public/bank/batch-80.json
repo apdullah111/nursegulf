@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -68,11 +68,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Sunken eyes, slow skin pinch, cold mottled extremities and delayed refill are the signs of reduced circulating volume in a child, and they are what guides the treatment.",
-   "explanations_wrong": [
-    "A temperature and active bowel sounds show the infection, not the degree of dehydration.",
-    "A soft abdomen is reassuring, and the sodium is at the low end of normal.",
-    "A single weight means little until it is compared with a recent weight."
-   ],
+   "explanations_wrong": {
+    "1": "A temperature and active bowel sounds show the infection, not the degree of dehydration.",
+    "2": "A soft abdomen is reassuring, and the sodium is at the low end of normal.",
+    "3": "A single weight means little until it is compared with a recent weight."
+   },
    "key_point": "Child dehydration: eyes, skin pinch, cold mottled limbs, delayed refill.",
    "case_id": "gulf-case-007",
    "cj_step": "recognize cues",
@@ -96,11 +96,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A kilogram of body weight is about a litre of fluid, so a fall from 12 kg to 11 kg suggests a loss of roughly a litre, which is a large deficit in a small child.",
-   "explanations_wrong": [
-    "Four kilograms would be a third of his body weight and is not supported by the weights recorded.",
-    "Weight change is the most useful estimate available.",
-    "Urine output alone does not show the deficit that has already built up."
-   ],
+   "explanations_wrong": {
+    "1": "Four kilograms would be a third of his body weight and is not supported by the weights recorded.",
+    "2": "Weight change is the most useful estimate available.",
+    "3": "Urine output alone does not show the deficit that has already built up."
+   },
    "key_point": "Weight loss in kilograms approximates fluid lost in litres.",
    "case_id": "gulf-case-007",
    "cj_step": "analyze cues",
@@ -124,11 +124,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Cold mottled limbs, a delayed refill and a rising pulse mean the circulation is failing, which is what must be corrected first.",
-   "explanations_wrong": [
-    "The fever is treated, but it does not threaten him in the same way as the poor perfusion.",
-    "The stool sample is important but can follow the resuscitation.",
-    "The mother's concern is addressed once the child is being treated."
-   ],
+   "explanations_wrong": {
+    "1": "The fever is treated, but it does not threaten him in the same way as the poor perfusion.",
+    "2": "The stool sample is important but can follow the resuscitation.",
+    "3": "The mother's concern is addressed once the child is being treated."
+   },
    "key_point": "Priority in paediatric dehydration: restore the circulation.",
    "case_id": "gulf-case-007",
    "cj_step": "prioritize hypotheses",
@@ -152,11 +152,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A child with poor perfusion needs the prescribed bolus and then careful rehydration with hourly reassessment, because both under- and over-replacement are dangerous in children.",
-   "explanations_wrong": [
-    "Small sips of water do not correct a significant deficit and lack the electrolytes needed.",
-    "Withholding all intake for a day is unnecessary and prolongs the deficit.",
-    "Fruit juice has a high sugar load that can worsen diarrhoea."
-   ],
+   "explanations_wrong": {
+    "1": "Small sips of water do not correct a significant deficit and lack the electrolytes needed.",
+    "2": "Withholding all intake for a day is unnecessary and prolongs the deficit.",
+    "3": "Fruit juice has a high sugar load that can worsen diarrhoea."
+   },
    "key_point": "Paediatric rehydration: bolus as prescribed, then reassess hourly.",
    "case_id": "gulf-case-007",
    "cj_step": "generate solutions",
@@ -180,11 +180,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "An accurate weight, a fluid chart and the prescribed rate with observation are what make a paediatric bolus safe, because the margin between too little and too much is narrow.",
-   "explanations_wrong": [
-    "Consent for emergency treatment is not withheld while the child is shocked.",
-    "Running it as fast as possible risks fluid overload in a small child.",
-    "Four hours is far too long between assessments."
-   ],
+   "explanations_wrong": {
+    "1": "Consent for emergency treatment is not withheld while the child is shocked.",
+    "2": "Running it as fast as possible risks fluid overload in a small child.",
+    "3": "Four hours is far too long between assessments."
+   },
    "key_point": "Paediatric bolus: weight, prescribed rate, close observation.",
    "case_id": "gulf-case-007",
    "cj_step": "take action",
@@ -208,11 +208,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Alertness, urine output and a normal capillary refill show the circulation has been restored, and oral rehydration continues while the balance is watched.",
-   "explanations_wrong": [
-    "These findings are those of adequate rehydration, not overload.",
-    "Advice on continuing fluids at home is part of a safe discharge.",
-    "Urine output shows perfusion is restored, not that the deficit is fully replaced."
-   ],
+   "explanations_wrong": {
+    "1": "These findings are those of adequate rehydration, not overload.",
+    "2": "Advice on continuing fluids at home is part of a safe discharge.",
+    "3": "Urine output shows perfusion is restored, not that the deficit is fully replaced."
+   },
    "key_point": "Rehydration working: alert, passing urine, refill normal, continue oral fluids.",
    "case_id": "gulf-case-007",
    "cj_step": "evaluate outcomes",
@@ -239,11 +239,11 @@
     0
    ],
    "explanation_correct": "A reduced level of consciousness with slow breathing and pinpoint pupils is opioid toxicity, so airway support and naloxone are the immediate actions.",
-   "explanations_wrong": [
-    "Stimulants and walking do not reverse opioid depression of breathing.",
-    "Waiting risks respiratory arrest.",
-    "More opioid deepens the toxicity."
-   ],
+   "explanations_wrong": {
+    "1": "Stimulants and walking do not reverse opioid depression of breathing.",
+    "2": "Waiting risks respiratory arrest.",
+    "3": "More opioid deepens the toxicity."
+   },
    "key_point": "Opioid toxicity: support breathing and give naloxone.",
    "id": "gulf-1180"
   },
@@ -265,11 +265,11 @@
     0
    ],
    "explanation_correct": "A high ileostomy output loses water and sodium, so dehydration and low sodium are the risks to monitor.",
-   "explanations_wrong": [
-    "Constipation is not the risk with a high output ileostomy.",
-    "Sodium rather than potassium is lost in the largest amount.",
-    "The risk is weight loss from fluid, not gain."
-   ],
+   "explanations_wrong": {
+    "1": "Constipation is not the risk with a high output ileostomy.",
+    "2": "Sodium rather than potassium is lost in the largest amount.",
+    "3": "The risk is weight loss from fluid, not gain."
+   },
    "key_point": "High ileostomy output: watch for dehydration and low sodium.",
    "id": "gulf-1181"
   },
@@ -291,11 +291,11 @@
     0
    ],
    "explanation_correct": "Floating the heels removes the pressure that causes damage, with regular skin checks to catch any change.",
-   "explanations_wrong": [
-    "Ring cushions concentrate pressure on the surrounding tissue.",
-    "Firm massage over a pressure area can cause further damage.",
-    "Sustained pressure on the mattress is what causes the injury."
-   ],
+   "explanations_wrong": {
+    "1": "Ring cushions concentrate pressure on the surrounding tissue.",
+    "2": "Firm massage over a pressure area can cause further damage.",
+    "3": "Sustained pressure on the mattress is what causes the injury."
+   },
    "key_point": "Heels: float them off the bed, check the skin.",
    "id": "gulf-1182"
   },
@@ -317,11 +317,11 @@
     0
    ],
    "explanation_correct": "An upright leaning forward position with the arms supported lets the accessory muscles work and the diaphragm move, which eases the effort of breathing.",
-   "explanations_wrong": [
-    "Lying flat reduces the space for the diaphragm and worsens breathlessness.",
-    "A head-low position pushes the diaphragm up and makes breathing harder.",
-    "Knees to the chest restricts the movement of the diaphragm."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat reduces the space for the diaphragm and worsens breathlessness.",
+    "2": "A head-low position pushes the diaphragm up and makes breathing harder.",
+    "3": "Knees to the chest restricts the movement of the diaphragm."
+   },
    "key_point": "Breathless client: sit upright, lean forward, arms supported.",
    "id": "gulf-1183"
   },
@@ -343,11 +343,11 @@
     0
    ],
    "explanation_correct": "The pre-meal reading is what the dose is matched against, and a low reading means treating the hypoglycaemia before any insulin.",
-   "explanations_wrong": [
-    "The clinical decision is the reason, not an audit.",
-    "Insulin does not work better for being measured; the dose is what changes.",
-    "The reading does not replace the meal."
-   ],
+   "explanations_wrong": {
+    "1": "The clinical decision is the reason, not an audit.",
+    "2": "Insulin does not work better for being measured; the dose is what changes.",
+    "3": "The reading does not replace the meal."
+   },
    "key_point": "Pre-meal glucose: it decides the dose and flags hypoglycaemia.",
    "id": "gulf-1184"
   },
@@ -369,11 +369,11 @@
     0
    ],
    "explanation_correct": "Timing the analgesia so it is working at the change is the measure that makes the procedure tolerable.",
-   "explanations_wrong": [
-    "Speed without preparation increases pain and distress.",
-    "Waiting for the analgesia to wear off makes it worse.",
-    "Breath holding does not relieve pain."
-   ],
+   "explanations_wrong": {
+    "1": "Speed without preparation increases pain and distress.",
+    "2": "Waiting for the analgesia to wear off makes it worse.",
+    "3": "Breath holding does not relieve pain."
+   },
    "key_point": "Painful dressing: give analgesia in good time first.",
    "id": "gulf-1185"
   },
@@ -395,11 +395,11 @@
     0
    ],
    "explanation_correct": "A trial without the catheter shows whether normal voiding has returned, which avoids an unnecessary re-catheterisation and its infection risk.",
-   "explanations_wrong": [
-    "The purpose is to confirm emptying rather than to measure precisely.",
-    "The catheter is only replaced if emptying fails.",
-    "The bladder does not shrink permanently within hours."
-   ],
+   "explanations_wrong": {
+    "1": "The purpose is to confirm emptying rather than to measure precisely.",
+    "2": "The catheter is only replaced if emptying fails.",
+    "3": "The bladder does not shrink permanently within hours."
+   },
    "key_point": "After catheter removal: confirm the bladder empties.",
    "id": "gulf-1186"
   },
@@ -421,11 +421,11 @@
     0
    ],
    "explanation_correct": "An anticoagulant turns a simple fall into a bleeding risk, so reducing the chance of falling addresses the danger at its source.",
-   "explanations_wrong": [
-    "Stopping the drug is a prescribing decision with its own risks.",
-    "Bed rest causes weakness and other complications.",
-    "Relying on the family does not remove the causes of the falls."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping the drug is a prescribing decision with its own risks.",
+    "2": "Bed rest causes weakness and other complications.",
+    "3": "Relying on the family does not remove the causes of the falls."
+   },
    "key_point": "Anticoagulant plus falls: reduce the falls risk.",
    "id": "gulf-1187"
   },
@@ -447,11 +447,11 @@
     0
    ],
    "explanation_correct": "The features of an underactive thyroid are slowing: tiredness, weight gain, constipation and intolerance of cold.",
-   "explanations_wrong": [
-    "Weight loss with palpitations suggests too much thyroid hormone, not too little.",
-    "Tremor and diarrhoea point to an overactive thyroid.",
-    "A fast pulse and increased appetite are not features of hypothyroidism."
-   ],
+   "explanations_wrong": {
+    "1": "Weight loss with palpitations suggests too much thyroid hormone, not too little.",
+    "2": "Tremor and diarrhoea point to an overactive thyroid.",
+    "3": "A fast pulse and increased appetite are not features of hypothyroidism."
+   },
    "key_point": "Hypothyroidism: slow, cold, constipated, weight gain.",
    "id": "gulf-1188"
   },
@@ -473,11 +473,11 @@
     0
    ],
    "explanation_correct": "Weight loss with a preserved appetite, heat intolerance and tremor are the features of an overactive thyroid.",
-   "explanations_wrong": [
-    "An underactive thyroid causes weight gain and feeling cold.",
-    "Anaemia causes tiredness and pallor, not heat intolerance and tremor.",
-    "A urinary infection does not produce this pattern."
-   ],
+   "explanations_wrong": {
+    "1": "An underactive thyroid causes weight gain and feeling cold.",
+    "2": "Anaemia causes tiredness and pallor, not heat intolerance and tremor.",
+    "3": "A urinary infection does not produce this pattern."
+   },
    "key_point": "Overactive thyroid: weight loss with good appetite, heat, tremor.",
    "id": "gulf-1189"
   },
@@ -499,11 +499,11 @@
     0
    ],
    "explanation_correct": "Babies of mothers with diabetes and babies who are small for dates have limited stores and a high insulin drive, so their glucose falls in the first hours.",
-   "explanations_wrong": [
-    "A term baby of average weight with no other risk is at low risk.",
-    "Feeding well in the first hour protects against a low glucose.",
-    "A normal glucose tolerance test in the mother reduces the risk."
-   ],
+   "explanations_wrong": {
+    "1": "A term baby of average weight with no other risk is at low risk.",
+    "2": "Feeding well in the first hour protects against a low glucose.",
+    "3": "A normal glucose tolerance test in the mother reduces the risk."
+   },
    "key_point": "Neonatal hypoglycaemia risk: infant of a diabetic mother, small for dates.",
    "id": "gulf-1190"
   },
@@ -525,11 +525,11 @@
     0
    ],
    "explanation_correct": "Continued drainage of the breast is part of the treatment, and stopping feeds lets the milk stagnate and the infection worsen.",
-   "explanations_wrong": [
-    "Stopping the affected side allows the blockage to persist.",
-    "Stopping altogether reduces supply and does not treat the infection.",
-    "Discarding the milk removes the drainage that helps it heal."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping the affected side allows the blockage to persist.",
+    "2": "Stopping altogether reduces supply and does not treat the infection.",
+    "3": "Discarding the milk removes the drainage that helps it heal."
+   },
    "key_point": "Mastitis: keep feeding, start on the affected side, take the antibiotic.",
    "id": "gulf-1191"
   },
@@ -551,11 +551,11 @@
     0
    ],
    "explanation_correct": "Early cues such as rooting and hands to the mouth are the calmest point to start a feed, and crying is a late sign.",
-   "explanations_wrong": [
-    "Waiting for loud crying makes the feed harder for both of them.",
-    "A strict schedule ignores the baby's cues.",
-    "A dummy in place of a feed leaves the baby hungry."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for loud crying makes the feed harder for both of them.",
+    "2": "A strict schedule ignores the baby's cues.",
+    "3": "A dummy in place of a feed leaves the baby hungry."
+   },
    "key_point": "Feeding cues: root, hands to mouth, lips smacking, before crying.",
    "id": "gulf-1192"
   },
@@ -577,11 +577,11 @@
     0
    ],
    "explanation_correct": "Blood in the urine without symptoms still needs review and investigation, so the result is reported and recorded.",
-   "explanations_wrong": [
-    "Absence of symptoms does not make the finding unimportant.",
-    "Repeating until negative hides a finding that needs review.",
-    "Explaining it away as exercise is not the nurse's judgement to make."
-   ],
+   "explanations_wrong": {
+    "1": "Absence of symptoms does not make the finding unimportant.",
+    "2": "Repeating until negative hides a finding that needs review.",
+    "3": "Explaining it away as exercise is not the nurse's judgement to make."
+   },
    "key_point": "Symptomless haematuria: report and record.",
    "id": "gulf-1193"
   },
@@ -603,11 +603,11 @@
     0
    ],
    "explanation_correct": "Rails used with the client's agreement for a clinical purpose are safe, and the reason is recorded so the decision can be reviewed.",
-   "explanations_wrong": [
-    "Rails used because of staffing levels restrict a client without a clinical reason.",
-    "Routine use by age is not justified.",
-    "A client who has asked for them down must be part of the decision."
-   ],
+   "explanations_wrong": {
+    "1": "Rails used because of staffing levels restrict a client without a clinical reason.",
+    "2": "Routine use by age is not justified.",
+    "3": "A client who has asked for them down must be part of the decision."
+   },
    "key_point": "Bed rails: with agreement, for a clinical reason, recorded.",
    "id": "gulf-1194"
   },
@@ -629,11 +629,11 @@
     0
    ],
    "explanation_correct": "A swab taken before the first dose identifies the organism and its sensitivities, which is what allows the antibiotic to be targeted.",
-   "explanations_wrong": [
-    "The dressing order does not depend on the swab.",
-    "Wound size is measured, not swabbed.",
-    "A swab does not replace wound care."
-   ],
+   "explanations_wrong": {
+    "1": "The dressing order does not depend on the swab.",
+    "2": "Wound size is measured, not swabbed.",
+    "3": "A swab does not replace wound care."
+   },
    "key_point": "Wound swab before antibiotics so the organism is identified.",
    "id": "gulf-1195"
   },
@@ -655,11 +655,11 @@
     0
    ],
    "explanation_correct": "Taking the observations, assessing the client and telling the charge nurse deals with the clinical risk and the gap in care at once.",
-   "explanations_wrong": [
-    "Inventing values is falsifying the record and dangerous.",
-    "Waiting for the next scheduled round adds to the gap in his care.",
-    "A handover note alone leaves the client unassessed now."
-   ],
+   "explanations_wrong": {
+    "1": "Inventing values is falsifying the record and dangerous.",
+    "2": "Waiting for the next scheduled round adds to the gap in his care.",
+    "3": "A handover note alone leaves the client unassessed now."
+   },
    "key_point": "Missed observations: assess now, report the gap.",
    "id": "gulf-1196"
   },
@@ -681,11 +681,11 @@
     "A temperature of 37.2 C"
    ],
    "explanation_correct": "Cool skin, lethargy with poor feeding and slow grunting breathing are the signs of a cold newborn, who does not shiver but becomes quiet and unwell. Warm pink extremities with active movements and a normal temperature are reassuring.",
-   "explanations_wrong": [
-    "Pink warm hands and feet with a normal temperature do not indicate cold stress.",
-    "A strong cry with active movements does not suggest a cold baby.",
-    "A temperature of 37.2 C with warm skin is a normal finding in a newborn."
-   ],
+   "explanations_wrong": {
+    "3": "Pink warm hands and feet with a normal temperature do not indicate cold stress.",
+    "4": "A strong cry with active movements does not suggest a cold baby.",
+    "5": "A temperature of 37.2 C with warm skin is a normal finding in a newborn."
+   },
    "key_point": "Cold newborn: cool, lethargic, feeding poorly, grunting.",
    "correct_index": 0,
    "correct_indices": [
@@ -713,11 +713,11 @@
     "The temperature of the room"
    ],
    "explanation_correct": "Dose against intake, a missed meal after a dose and a change in kidney function are the common causes of repeated hypoglycaemia in a treated client. Urine colour, visitors and room temperature do not explain it.",
-   "explanations_wrong": [
-    "Urine colour does not explain a low glucose reading.",
-    "The number of visitors has no effect on the glucose level.",
-    "Room temperature does not change the blood glucose."
-   ],
+   "explanations_wrong": {
+    "3": "Urine colour does not explain a low glucose reading.",
+    "4": "The number of visitors has no effect on the glucose level.",
+    "5": "Room temperature does not change the blood glucose."
+   },
    "key_point": "Repeated hypoglycaemia: check dose, meals and kidney function.",
    "correct_index": 0,
    "correct_indices": [
@@ -741,11 +741,11 @@
     "16"
    ],
    "explanation_correct": "Half a unit for each of 80 kilograms gives 40 units for the day.",
-   "explanations_wrong": [
-    "20 units would be a quarter of a unit per kilogram.",
-    "80 units would be a whole unit per kilogram, double the prescription.",
-    "16 units would be 0.2 units per kilogram, well below the prescription."
-   ],
+   "explanations_wrong": {
+    "1": "20 units would be a quarter of a unit per kilogram.",
+    "2": "80 units would be a whole unit per kilogram, double the prescription.",
+    "3": "16 units would be 0.2 units per kilogram, well below the prescription."
+   },
    "key_point": "Units per kilogram times weight gives the daily total.",
    "correct_index": 0,
    "correct_indices": [
@@ -769,11 +769,11 @@
     "Fetal movements normal"
    ],
    "explanation_correct": "A persistent headache, visual disturbance and right upper quadrant pain are the features that mark pre-eclampsia as severe and needing urgent treatment. The blood pressure is raised but is one reading, ankle swelling is common in pregnancy, and normal fetal movements are reassuring.",
-   "explanations_wrong": [
-    "A single raised reading matters but does not by itself define severity.",
-    "Ankle swelling alone is common in late pregnancy.",
-    "Normal fetal movements are a reassuring finding."
-   ],
+   "explanations_wrong": {
+    "3": "A single raised reading matters but does not by itself define severity.",
+    "4": "Ankle swelling alone is common in late pregnancy.",
+    "5": "Normal fetal movements are a reassuring finding."
+   },
    "key_point": "Severe pre-eclampsia: headache, visual change, right upper quadrant pain.",
    "correct_index": 0,
    "correct_indices": [
@@ -798,11 +798,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A rising pulse with cool skin and falling urine output, and a dressing soaked with fresh blood, both mean active deterioration and are seen at once, while pain relief is seen within the hour.",
-   "explanations_wrong": [
-    "A soaked dressing with fresh blood can mean ongoing bleeding and cannot wait.",
-    "Pain that is not controlled needs attention within the hour rather than later.",
-    "A discharge discussion can wait for a routine review."
-   ],
    "key_point": "Surgical ward: bleeding and poor perfusion come before comfort and admin.",
    "interaction": {
     "kind": "matrix",
@@ -830,7 +825,12 @@
      }
     ]
    },
-   "id": "gulf-1201"
+   "id": "gulf-1201",
+   "row_notes": [
+    "A soaked dressing with fresh blood can mean ongoing bleeding and cannot wait.",
+    "Pain that is not controlled needs attention within the hour rather than later.",
+    "A discharge discussion can wait for a routine review."
+   ]
   }
  ]
 }

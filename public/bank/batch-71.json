@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Escalation exists for exactly this situation, and monitoring continues while the concern is raised higher.",
-   "explanations_wrong": [
-    "A recorded concern that changes nothing leaves the client at risk.",
-    "Waiting for a scheduled review may be too late.",
-    "Asking the family to complain is not the professional route."
-   ],
+   "explanations_wrong": {
+    "1": "A recorded concern that changes nothing leaves the client at risk.",
+    "2": "Waiting for a scheduled review may be too late.",
+    "3": "Asking the family to complain is not the professional route."
+   },
    "key_point": "Concern dismissed: escalate and keep monitoring.",
    "id": "nclex-1193"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "A complete form names the procedure and carries a valid signature, with understanding confirmed by the nurse.",
-   "explanations_wrong": [
-    "Ink is not the check that matters.",
-    "The order of signatures does not make consent informed.",
-    "A relative's signature is not needed for a competent adult."
-   ],
+   "explanations_wrong": {
+    "1": "Ink is not the check that matters.",
+    "2": "The order of signatures does not make consent informed.",
+    "3": "A relative's signature is not needed for a competent adult."
+   },
    "key_point": "Consent: procedure named, signed, dated, understood.",
    "id": "nclex-1194"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "A disclosure of harm or financial abuse is documented and referred, because the client may not be able to protect herself.",
-   "explanations_wrong": [
-    "Advising her to confront him may increase the danger.",
-    "Safeguarding referral is not a breach of confidentiality.",
-    "Waiting leaves her at continuing risk."
-   ],
+   "explanations_wrong": {
+    "1": "Advising her to confront him may increase the danger.",
+    "2": "Safeguarding referral is not a breach of confidentiality.",
+    "3": "Waiting leaves her at continuing risk."
+   },
    "key_point": "Safeguarding concern: document and refer.",
    "id": "nclex-1195"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "Prompt isolation and notification limit an outbreak, and the infection team decides the wider measures.",
-   "explanations_wrong": [
-    "Dispersing them spreads the problem across the ward.",
-    "Waiting for results lets the outbreak grow.",
-    "End of shift cleaning is too late."
-   ],
+   "explanations_wrong": {
+    "1": "Dispersing them spreads the problem across the ward.",
+    "2": "Waiting for results lets the outbreak grow.",
+    "3": "End of shift cleaning is too late."
+   },
    "key_point": "Suspected outbreak: isolate, precautions, notify.",
    "id": "nclex-1196"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "Timing the dose so the tissue level peaks at incision is what prevents surgical site infection.",
-   "explanations_wrong": [
-    "Sedation is not the reason for the timing.",
-    "It does not affect the anaesthetic in that way.",
-    "Pharmacy preparation is unrelated to the timing."
-   ],
+   "explanations_wrong": {
+    "1": "Sedation is not the reason for the timing.",
+    "2": "It does not affect the anaesthetic in that way.",
+    "3": "Pharmacy preparation is unrelated to the timing."
+   },
    "key_point": "Prophylaxis: given so levels peak at incision.",
    "id": "nclex-1197"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "Good pain control before activity lets him move and breathe properly, which is what the session is for.",
-   "explanations_wrong": [
-    "Sleeping through the session defeats its purpose.",
-    "It does not reduce the dose needed later.",
-    "Speed is not the aim of the session."
-   ],
+   "explanations_wrong": {
+    "1": "Sleeping through the session defeats its purpose.",
+    "2": "It does not reduce the dose needed later.",
+    "3": "Speed is not the aim of the session."
+   },
    "key_point": "Analgesia before activity: he can take part.",
    "id": "nclex-1198"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "The advised time matches how the drug works, and unexplained muscle pain needs reporting.",
-   "explanations_wrong": [
-    "Changing the time without advice is not the teaching.",
-    "Cholesterol control needs continuing treatment.",
-    "It is taken daily, not only with fatty meals."
-   ],
+   "explanations_wrong": {
+    "1": "Changing the time without advice is not the teaching.",
+    "2": "Cholesterol control needs continuing treatment.",
+    "3": "It is taken daily, not only with fatty meals."
+   },
    "key_point": "Statin: take at the advised time, report muscle pain.",
    "id": "nclex-1199"
   },
@@ -233,11 +233,11 @@
     0
    ],
    "explanation_correct": "Dairy and antacids bind tetracycline and reduce absorption, so it is taken with water away from them.",
-   "explanations_wrong": [
-    "Milk reduces how much is absorbed.",
-    "An antacid has the same effect.",
-    "Iron reduces the absorption of this antibiotic too."
-   ],
+   "explanations_wrong": {
+    "1": "Milk reduces how much is absorbed.",
+    "2": "An antacid has the same effect.",
+    "3": "Iron reduces the absorption of this antibiotic too."
+   },
    "key_point": "Tetracycline: water only, away from dairy, antacids and iron.",
    "id": "nclex-1200"
   },
@@ -259,11 +259,11 @@
     0
    ],
    "explanation_correct": "Entering and leaving follow the precautions, and the tray is removed as policy directs so organisms do not leave the room.",
-   "explanations_wrong": [
-    "Leaving trays allows them to build up and attract pests.",
-    "Bare hands carry organisms out of the room.",
-    "The client should not be asked to handle contaminated items."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving trays allows them to build up and attract pests.",
+    "2": "Bare hands carry organisms out of the room.",
+    "3": "The client should not be asked to handle contaminated items."
+   },
    "key_point": "Isolation tray: precautions on entry and exit, remove per policy.",
    "id": "nclex-1201"
   },
@@ -285,11 +285,11 @@
     0
    ],
    "explanation_correct": "Expiry, dryness and intact packaging are what show the contents are still sterile.",
-   "explanations_wrong": [
-    "Weight says nothing about sterility.",
-    "Colour coding does not confirm sterility.",
-    "Shelf height does not protect the pack."
-   ],
+   "explanations_wrong": {
+    "1": "Weight says nothing about sterility.",
+    "2": "Colour coding does not confirm sterility.",
+    "3": "Shelf height does not protect the pack."
+   },
    "key_point": "Sterile pack: in date, dry, undamaged.",
    "id": "nclex-1202"
   },
@@ -311,11 +311,7 @@
     0
    ],
    "explanation_correct": "Using a tray avoids hand to hand transfer, which is how sharps injuries happen.",
-   "explanations_wrong": [
-    "Hand to hand transfer risks injury to both people.",
-    "Blade first is even more dangerous.",
-    "Leaving a blade loose endangers everyone."
-   ],
+   "explanations_wrong": {},
    "key_point": "Sharps: pass on a tray, never hand to hand.",
    "id": "nclex-1203"
   },
@@ -337,11 +333,11 @@
     0
    ],
    "explanation_correct": "Supporting the skin and pulling the tape parallel to it prevents the skin tearing away with the tape.",
-   "explanations_wrong": [
-    "Pulling up quickly strips fragile skin.",
-    "Alcohol dries and damages fragile skin.",
-    "A blade risks cutting the skin."
-   ],
+   "explanations_wrong": {
+    "1": "Pulling up quickly strips fragile skin.",
+    "2": "Alcohol dries and damages fragile skin.",
+    "3": "A blade risks cutting the skin."
+   },
    "key_point": "Fragile skin: support it and pull the tape along the surface.",
    "id": "nclex-1204"
   },
@@ -363,11 +359,11 @@
     0
    ],
    "explanation_correct": "Upright positioning, deep breathing and mobility improve lung volumes, which are reduced by abdominal weight.",
-   "explanations_wrong": [
-    "Lying flat reduces lung volumes further.",
-    "Oxygen is given on assessment, not on request.",
-    "Fluid restriction does not address the breathing risk."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat reduces lung volumes further.",
+    "2": "Oxygen is given on assessment, not on request.",
+    "3": "Fluid restriction does not address the breathing risk."
+   },
    "key_point": "Higher BMI: sit up, deep breathe, mobilise early.",
    "id": "nclex-1205"
   },
@@ -389,11 +385,11 @@
     0
    ],
    "explanation_correct": "Reduced clearance means standard doses can accumulate, so a pharmacist review is the safe step.",
-   "explanations_wrong": [
-    "Standard doses may accumulate to toxic levels.",
-    "Changing doses without advice is outside nursing practice.",
-    "Withholding all medicines leaves conditions untreated."
-   ],
+   "explanations_wrong": {
+    "1": "Standard doses may accumulate to toxic levels.",
+    "2": "Changing doses without advice is outside nursing practice.",
+    "3": "Withholding all medicines leaves conditions untreated."
+   },
    "key_point": "Kidney impairment: ask for a prescription review.",
    "id": "nclex-1206"
   },
@@ -415,11 +411,11 @@
     0
    ],
    "explanation_correct": "A sodium this low can cause seizures and swelling of the brain, so it needs urgent review and precautions.",
-   "explanations_wrong": [
-    "More water lowers the sodium further.",
-    "A snack does not correct a severe fall.",
-    "Routine care risks missing a seizure."
-   ],
+   "explanations_wrong": {
+    "1": "More water lowers the sodium further.",
+    "2": "A snack does not correct a severe fall.",
+    "3": "Routine care risks missing a seizure."
+   },
    "key_point": "Very low sodium with drowsiness: report and protect from seizure.",
    "id": "nclex-1207"
   },
@@ -441,11 +437,11 @@
     0
    ],
    "explanation_correct": "Pallor, coldness, pain and an absent pulse mean the limb is not being perfused and need urgent review.",
-   "explanations_wrong": [
-    "Warmth and elevation do not restore arterial flow.",
-    "Analgesia and delay risk losing the limb.",
-    "Massage does not restore blood supply."
-   ],
+   "explanations_wrong": {
+    "1": "Warmth and elevation do not restore arterial flow.",
+    "2": "Analgesia and delay risk losing the limb.",
+    "3": "Massage does not restore blood supply."
+   },
    "key_point": "Pale, cold, pulseless limb: urgent report.",
    "id": "nclex-1208"
   },
@@ -467,11 +463,11 @@
     0
    ],
    "explanation_correct": "A low glucose can look exactly like a stroke in an older client, and a reading settles the question in seconds.",
-   "explanations_wrong": [
-    "Waiting risks harm if the cause is low glucose.",
-    "Giving a drink is unsafe before checking and if he cannot swallow.",
-    "An hour's delay is too long for either cause."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting risks harm if the cause is low glucose.",
+    "2": "Giving a drink is unsafe before checking and if he cannot swallow.",
+    "3": "An hour's delay is too long for either cause."
+   },
    "key_point": "Sudden confusion in diabetes: check the glucose first.",
    "id": "nclex-1209"
   },
@@ -493,11 +489,11 @@
     0
    ],
    "explanation_correct": "Most salt comes from processed food, so reducing it there and in cooking lowers the blood pressure.",
-   "explanations_wrong": [
-    "Salt at the table still adds to the total.",
-    "Salt substitutes contain potassium and need advice first.",
-    "Hidden salt in processed food counts too."
-   ],
+   "explanations_wrong": {
+    "1": "Salt at the table still adds to the total.",
+    "2": "Salt substitutes contain potassium and need advice first.",
+    "3": "Hidden salt in processed food counts too."
+   },
    "key_point": "Blood pressure: cut salt in cooking and processed food.",
    "id": "nclex-1210"
   },
@@ -519,11 +515,11 @@
     0
    ],
    "explanation_correct": "Exploring the concern and answering it honestly is what allows an informed decision.",
-   "explanations_wrong": [
-    "Blame closes the conversation.",
-    "Giving it without discussion removes consent.",
-    "Agreeing with a false claim is not honest."
-   ],
+   "explanations_wrong": {
+    "1": "Blame closes the conversation.",
+    "2": "Giving it without discussion removes consent.",
+    "3": "Agreeing with a false claim is not honest."
+   },
    "key_point": "Vaccine concern: ask, answer honestly, allow time.",
    "id": "nclex-1211"
   },
@@ -545,11 +541,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the fear without confirming or arguing about the belief keeps him calm and keeps him eating.",
-   "explanations_wrong": [
-    "Arguing about the belief increases his distress.",
-    "Agreeing reinforces the belief.",
-    "Forcing him to eat escalates the situation."
-   ],
+   "explanations_wrong": {
+    "1": "Arguing about the belief increases his distress.",
+    "2": "Agreeing reinforces the belief.",
+    "3": "Forcing him to eat escalates the situation."
+   },
    "key_point": "Suspicious belief: acknowledge the feeling, do not argue.",
    "id": "nclex-1212"
   },
@@ -571,11 +567,7 @@
     0
    ],
    "explanation_correct": "Early waking is part of the picture in depression, so it is recorded and reported rather than treated casually.",
-   "explanations_wrong": [
-    "Unprescribed sedation is unsafe.",
-    "Staying in bed awake increases frustration.",
-    "It is a clinical sign worth reporting."
-   ],
+   "explanations_wrong": {},
    "key_point": "Early waking: record it and report it.",
    "id": "nclex-1213"
   },
@@ -597,11 +589,11 @@
     0
    ],
    "explanation_correct": "Frequent small offers with a record keep his intake up when he cannot manage it alone.",
-   "explanations_wrong": [
-    "A jug within reach does not help a client who needs assistance.",
-    "Fluids with medicines only are not enough.",
-    "Waiting for him to ask risks dehydration."
-   ],
+   "explanations_wrong": {
+    "1": "A jug within reach does not help a client who needs assistance.",
+    "2": "Fluids with medicines only are not enough.",
+    "3": "Waiting for him to ask risks dehydration."
+   },
    "key_point": "Fluids: offer small amounts often and record them.",
    "id": "nclex-1214"
   },
@@ -623,11 +615,11 @@
     0
    ],
    "explanation_correct": "Warmth and exposing one part at a time prevent chilling during the bath.",
-   "explanations_wrong": [
-    "Open windows chill the client.",
-    "Washing everything before covering causes chilling.",
-    "Cold water is uncomfortable and causes shivering."
-   ],
+   "explanations_wrong": {
+    "1": "Open windows chill the client.",
+    "2": "Washing everything before covering causes chilling.",
+    "3": "Cold water is uncomfortable and causes shivering."
+   },
    "key_point": "Bed bath: warm room, expose one part at a time.",
    "id": "nclex-1215"
   },
@@ -649,11 +641,11 @@
     0
    ],
    "explanation_correct": "Moisture between the toes softens the skin and allows fungal growth, so careful drying prevents it.",
-   "explanations_wrong": [
-    "Nail cutting is not affected by drying.",
-    "Drying does not change how warm the feet feel.",
-    "Shoe fit is unrelated to this care."
-   ],
+   "explanations_wrong": {
+    "1": "Nail cutting is not affected by drying.",
+    "2": "Drying does not change how warm the feet feel.",
+    "3": "Shoe fit is unrelated to this care."
+   },
    "key_point": "Feet: dry carefully between the toes.",
    "id": "nclex-1216"
   }

@@ -85,11 +85,17 @@ export function normalizeItem(raw: any, index: number): Item {
   const correctIndex = ci >= 0 ? ci : correctIndices[0] ?? 0;
   const itemType = normalizeType(raw.item_type ?? raw.itemType, correctIndices.length);
 
-  // explanations_wrong lists the wrong options in order
-  const wrongTexts = arr(raw.explanations_wrong ?? raw.explanationsWrong).map((t: any) => str(t));
-  const wrongExplanations = itemType !== 'matrix'
-    ? mapWrongExplanations(wrongTexts, options, correctIndices.length ? correctIndices : [correctIndex])
-    : {};
+  /* explanations_wrong is keyed by option index: {"1": "...", "3": "..."}. It used to be a bare
+     array that this loader mapped onto the wrong options in order, which printed the wrong reason
+     under the wrong option wherever the array was not written in option order (gulf-0215 in
+     batch-08 was one). A key says which option a reason argues against, so nothing is inferred
+     from position any more, and an array is refused rather than renumbered. A matrix item's notes
+     are one per row, not per option, and travel separately in row_notes. */
+  const wrongExplanations = readWrongExplanations(
+    raw.explanations_wrong ?? raw.explanationsWrong,
+    options,
+    correctIndices.length ? correctIndices : [correctIndex],
+  );
 
   return {
     id: str(raw.id, `item-${index}`),
@@ -105,7 +111,7 @@ export function normalizeItem(raw: any, index: number): Item {
     correctIndices: correctIndices.length ? correctIndices : [correctIndex],
     explanationCorrect: str(raw.explanation_correct ?? raw.explanationCorrect ?? raw.why),
     wrongExplanations,
-    rowNotes: itemType === 'matrix' ? wrongTexts : undefined,
+    rowNotes: itemType === 'matrix' ? arr(raw.row_notes ?? raw.rowNotes).map((t: any) => str(t)) : undefined,
     keyPoint: str(raw.key_point ?? raw.keyPoint),
     interaction: raw.interaction ?? null,
     caseId: raw.case_id ? str(raw.case_id) : undefined,
@@ -232,20 +238,32 @@ export function onReviewReady(fn: () => void) {
   return () => { reviewListeners.delete(fn); };
 }
 
-/* explanations_wrong arrives as an array of reasons in the order of the wrong options, and it is
-   written onto the item by two different writers: the bank as it assembles, and the review payload
-   when it lands afterwards. Assigning the array straight onto the item keys it 0, 1, 2, and the
-   renderer reads option numbers, so the wrong-option block listed options 0, 1, 2 with the reasons
-   for options 1, 2, 3: a correct answer printed as wrong, under another option's reasoning. One
-   mapping, used by both writers. */
-function mapWrongExplanations(raw: any, options: string[], correctIndices: number[]): Record<number, string> {
-  const texts = arr(raw).map((t: any) => str(t));
+/* Reads a wrong-option reason block into the shape the renderer uses, keyed by option index. Both
+   writers go through here - the bank as it assembles, and the review payload when it lands
+   afterwards - so the data is read one way and never by position.
+
+   The bank used to store these as an array in the order of the wrong options, and this function
+   used to number them 0, 1, 2. For the third of the bank whose array was not in option order that
+   printed one option's reason under another, and the correct answer could appear in the wrong
+   list. Now a key carries the option number. An array is rejected instead of being renumbered,
+   because renumbering is the guess that caused the defect; a key outside the option range, or one
+   naming a correct option, is dropped. */
+export function readWrongExplanations(raw: any, options: string[], correctIndices: number[]): Record<number, string> {
   const out: Record<number, string> = {};
-  let w = 0;
-  options.forEach((_, i) => {
+  if (Array.isArray(raw)) {
+    if (raw.length) {
+      console.warn('bank: explanations_wrong is an array; it must be an object keyed by option index. '
+        + 'Withholding the wrong-option reasons for that item rather than guessing their options.');
+    }
+    return out;
+  }
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach((k) => {
+    const i = Number(k);
+    if (!Number.isInteger(i) || i < 0 || i >= options.length) return;
     if (correctIndices.includes(i)) return;
-    if (texts[w]) out[i] = texts[w];
-    w += 1;
+    const t = str(raw[k]);
+    if (t) out[i] = t;
   });
   return out;
 }
@@ -262,9 +280,10 @@ function attachReview(bank: Bank) {
     if (!r) return;
     if (r.e) it.explanationCorrect = r.e;
     if (r.w) {
-      const mapped = mapWrongExplanations(r.w, it.options, it.correctIndices);
+      const mapped = readWrongExplanations(r.w, it.options, it.correctIndices);
       if (Object.keys(mapped).length) it.wrongExplanations = mapped;
     }
+    if (r.n) it.rowNotes = arr(r.n).map((t: any) => str(t));
     if (r.k) it.keyPoint = r.k;
   });
 }

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "A nurse involved in an error is often upset and isolated, and support helps her keep working safely while the facts are established.",
-   "explanations_wrong": [
-    "Suspension before the facts are known is not the response to every error.",
-    "Telling her not to speak prevents her getting help.",
-    "Supporting the nurse and examining the error are not in conflict."
-   ],
+   "explanations_wrong": {
+    "1": "Suspension before the facts are known is not the response to every error.",
+    "2": "Telling her not to speak prevents her getting help.",
+    "3": "Supporting the nurse and examining the error are not in conflict."
+   },
    "key_point": "Error: investigate the facts and support the nurse.",
    "id": "nclex-1145"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "A trained interpreter conveys the meaning accurately, and teach back shows whether the client understood.",
-   "explanations_wrong": [
-    "Relatives may edit the message and it breaches privacy.",
-    "Volume does not overcome a language difference.",
-    "Instructions he cannot read do not teach him anything."
-   ],
+   "explanations_wrong": {
+    "1": "Relatives may edit the message and it breaches privacy.",
+    "2": "Volume does not overcome a language difference.",
+    "3": "Instructions he cannot read do not teach him anything."
+   },
    "key_point": "Language: trained interpreter, speak to the client, teach back.",
    "id": "nclex-1146"
   },
@@ -103,11 +103,7 @@
     0
    ],
    "explanation_correct": "Policy decides, and where it allows a witness, a staff member supports the relative and keeps the area safe.",
-   "explanations_wrong": [
-    "Some units support witnessed resuscitation rather than refusing it.",
-    "An unsupported relative may faint or interfere.",
-    "Waiting without support leaves the family alone at the worst moment."
-   ],
+   "explanations_wrong": {},
    "key_point": "Witnessed resuscitation: policy first, then a staff escort.",
    "id": "nclex-1147"
   },
@@ -129,11 +125,11 @@
     0
    ],
    "explanation_correct": "The donation service makes the assessment, and referral happens alongside, not instead of, care for the family.",
-   "explanations_wrong": [
-    "Referral happens before death in most policies.",
-    "Suitability is the donation service's decision.",
-    "Avoiding the topic removes a choice families often value."
-   ],
+   "explanations_wrong": {
+    "1": "Referral happens before death in most policies.",
+    "2": "Suitability is the donation service's decision.",
+    "3": "Avoiding the topic removes a choice families often value."
+   },
    "key_point": "Donation: refer to the service, keep supporting the family.",
    "id": "nclex-1148"
   },
@@ -155,11 +151,11 @@
     0
    ],
    "explanation_correct": "Antidepressant effects build over weeks, and early in treatment the nurse watches for worsening mood or thoughts of harm.",
-   "explanations_wrong": [
-    "A day or two is too soon for the full effect.",
-    "Stopping early risks relapse and withdrawal.",
-    "It is taken daily, not only on bad days."
-   ],
+   "explanations_wrong": {
+    "1": "A day or two is too soon for the full effect.",
+    "2": "Stopping early risks relapse and withdrawal.",
+    "3": "It is taken daily, not only on bad days."
+   },
    "key_point": "Sertraline: weeks to work, take it daily, report distressing thoughts.",
    "id": "nclex-1149"
   },
@@ -181,11 +177,11 @@
     0
    ],
    "explanation_correct": "The oral route only works if he can swallow and his gut absorbs the drug, which is what the nurse confirms.",
-   "explanations_wrong": [
-    "Cost is not the clinical criterion.",
-    "A redundant line adds infection risk.",
-    "Doses are set by the prescriber, not adjusted by the nurse."
-   ],
+   "explanations_wrong": {
+    "1": "Cost is not the clinical criterion.",
+    "2": "A redundant line adds infection risk.",
+    "3": "Doses are set by the prescriber, not adjusted by the nurse."
+   },
    "key_point": "Route change: confirm he can swallow and absorb.",
    "id": "nclex-1150"
   },
@@ -207,11 +203,11 @@
     0
    ],
    "explanation_correct": "Calcium is absorbed better with food, and it binds other medicines, so they are spaced apart.",
-   "explanations_wrong": [
-    "Iron and calcium taken together reduce absorption of both.",
-    "Calcium reduces levothyroxine absorption.",
-    "An antacid adds to the interference."
-   ],
+   "explanations_wrong": {
+    "1": "Iron and calcium taken together reduce absorption of both.",
+    "2": "Calcium reduces levothyroxine absorption.",
+    "3": "An antacid adds to the interference."
+   },
    "key_point": "Calcium: with meals, away from iron and levothyroxine.",
    "id": "nclex-1151"
   },
@@ -233,11 +229,11 @@
     0
    ],
    "explanation_correct": "A falling platelet count can be the first sign of a heparin induced immune reaction with clotting risk.",
-   "explanations_wrong": [
-    "Heparin does not raise the count in the way described.",
-    "The clotting tests guide the dose, not the platelet count.",
-    "The count is directly relevant to this treatment."
-   ],
+   "explanations_wrong": {
+    "1": "The clotting tests guide the dose, not the platelet count.",
+    "2": "The count is directly relevant to this treatment.",
+    "3": "Heparin does not raise the count in the way described."
+   },
    "key_point": "Heparin: a falling platelet count needs review.",
    "id": "nclex-1152"
   },
@@ -259,11 +255,7 @@
     0
    ],
    "explanation_correct": "A mask works only while it covers the nose and mouth and stays dry, because moisture lets organisms through.",
-   "explanations_wrong": [
-    "A mask round the neck protects nothing.",
-    "Standard precautions apply whatever the client's status.",
-    "A damp mask loses its barrier function."
-   ],
+   "explanations_wrong": {},
    "key_point": "Masks: cover nose and mouth, change when damp.",
    "id": "nclex-1153"
   },
@@ -285,11 +277,11 @@
     0
    ],
    "explanation_correct": "Cleaning and drying after each use removes organisms and stops them multiplying in residual moisture.",
-   "explanations_wrong": [
-    "A water rinse leaves organisms behind.",
-    "Sharing without cleaning between clients spreads infection.",
-    "Leaving a soiled commode beside the bed exposes everyone nearby."
-   ],
+   "explanations_wrong": {
+    "1": "A water rinse leaves organisms behind.",
+    "2": "Sharing without cleaning between clients spreads infection.",
+    "3": "Leaving a soiled commode beside the bed exposes everyone nearby."
+   },
    "key_point": "Commode: clean and dry after each use.",
    "id": "nclex-1154"
   },
@@ -311,11 +303,11 @@
     0
    ],
    "explanation_correct": "Controlled drugs need a witnessed disposal recorded according to policy, and they never go into the sink or general waste.",
-   "explanations_wrong": [
-    "Sinks and drains are not an approved route.",
-    "General waste allows the drug to be misused.",
-    "A partly used bottle cannot be given to another client."
-   ],
+   "explanations_wrong": {
+    "1": "Sinks and drains are not an approved route.",
+    "2": "General waste allows the drug to be misused.",
+    "3": "A partly used bottle cannot be given to another client."
+   },
    "key_point": "Controlled drugs: witnessed disposal per policy.",
    "id": "nclex-1155"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "The prescribed regimen and dignified timing reduce the odour and the distress it causes him.",
-   "explanations_wrong": [
-    "Ignoring it leaves him embarrassed and isolated.",
-    "Strong disinfectants damage healing tissue.",
-    "Darkness does not address the problem he raised."
-   ],
+   "explanations_wrong": {
+    "1": "Ignoring it leaves him embarrassed and isolated.",
+    "2": "Strong disinfectants damage healing tissue.",
+    "3": "Darkness does not address the problem he raised."
+   },
    "key_point": "Odour: prescribed dressings and dignified timing.",
    "id": "nclex-1156"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "Frequent emptying prevents the weight pulling on the seal, and night drainage keeps the skin dry while he sleeps.",
-   "explanations_wrong": [
-    "Once a day means a heavy pouch and leaks.",
-    "The stoma produces urine continuously.",
-    "A pouch without a tap cannot be emptied easily."
-   ],
+   "explanations_wrong": {
+    "1": "Once a day means a heavy pouch and leaks.",
+    "2": "The stoma produces urine continuously.",
+    "3": "A pouch without a tap cannot be emptied easily."
+   },
    "key_point": "Urostomy: empty often, night drainage bag.",
    "id": "nclex-1157"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "Worsening agitation in the evening responds to orienting cues, familiar objects and a calm, adequately lit environment.",
-   "explanations_wrong": [
-    "Darkness increases disorientation.",
-    "Staying in bed removes activity and worsens restlessness.",
-    "Routine sedation masks the problem and raises risk."
-   ],
+   "explanations_wrong": {
+    "1": "Darkness increases disorientation.",
+    "2": "Staying in bed removes activity and worsens restlessness.",
+    "3": "Routine sedation masks the problem and raises risk."
+   },
    "key_point": "Sundowning: calm, lit, orienting, familiar.",
    "id": "nclex-1158"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "Excess antidiuretic hormone holds water, which dilutes the sodium and adds weight.",
-   "explanations_wrong": [
-    "Diabetes insipidus gives large dilute urine output.",
-    "Dehydration concentrates the urine but does not add weight.",
-    "The sodium here is low, not raised by salt loading."
-   ],
+   "explanations_wrong": {
+    "1": "Diabetes insipidus gives large dilute urine output.",
+    "2": "Dehydration concentrates the urine but does not add weight.",
+    "3": "The sodium here is low, not raised by salt loading."
+   },
    "key_point": "Low sodium, concentrated urine, weight gain: excess ADH.",
    "id": "nclex-1159"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Without antidiuretic hormone the kidneys cannot concentrate urine, so output is large and dilute and he becomes thirsty.",
-   "explanations_wrong": [
-    "Excess hormone concentrates urine and retains water.",
-    "Low output is the opposite of this picture.",
-    "Infection causes frequency with smaller volumes."
-   ],
+   "explanations_wrong": {
+    "1": "Excess hormone concentrates urine and retains water.",
+    "2": "Low output is the opposite of this picture.",
+    "3": "Infection causes frequency with smaller volumes."
+   },
    "key_point": "Large dilute output with thirst: lack of ADH.",
    "id": "nclex-1160"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "Paradoxical movement means a flail segment, which impairs breathing and needs oxygen and urgent review.",
-   "explanations_wrong": [
-    "Circumferential bandaging restricts breathing further.",
-    "Deep breathing without analgesia will not be effective.",
-    "This is not an expected finding."
-   ],
+   "explanations_wrong": {
+    "1": "Circumferential bandaging restricts breathing further.",
+    "2": "Deep breathing without analgesia will not be effective.",
+    "3": "This is not an expected finding."
+   },
    "key_point": "Paradoxical chest movement: oxygen and urgent report.",
    "id": "nclex-1161"
   },
@@ -493,11 +485,11 @@
     0
    ],
    "explanation_correct": "Family-wide changes work better than restricting one child, and they protect his relationship with food.",
-   "explanations_wrong": [
-    "A strict diet for a child alone is hard to keep and can harm growth.",
-    "Removing all snacks is not sustainable.",
-    "Early habits are easier to change than later ones."
-   ],
+   "explanations_wrong": {
+    "1": "A strict diet for a child alone is hard to keep and can harm growth.",
+    "2": "Removing all snacks is not sustainable.",
+    "3": "Early habits are easier to change than later ones."
+   },
    "key_point": "Child weight: change the family's habits together.",
    "id": "nclex-1162"
   },
@@ -519,11 +511,11 @@
     0
    ],
    "explanation_correct": "Lifestyle measures help, and the decision about treatment belongs with her and her provider.",
-   "explanations_wrong": [
-    "Dismissing real symptoms damages trust.",
-    "Activity usually helps sleep and wellbeing.",
-    "Choosing a dose is not the nurse's decision."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing real symptoms damages trust.",
+    "2": "Activity usually helps sleep and wellbeing.",
+    "3": "Choosing a dose is not the nurse's decision."
+   },
    "key_point": "Menopause: lifestyle measures plus a discussion of options.",
    "id": "nclex-1163"
   },
@@ -545,11 +537,11 @@
     0
    ],
    "explanation_correct": "Refeeding can shift electrolytes and fluid quickly, so new weakness or confusion needs urgent review.",
-   "explanations_wrong": [
-    "Slow weight gain is expected early on.",
-    "Appetite return is a goal rather than a risk.",
-    "Bowel sounds returning is reassuring."
-   ],
+   "explanations_wrong": {
+    "1": "Slow weight gain is expected early on.",
+    "2": "Appetite return is a goal rather than a risk.",
+    "3": "Bowel sounds returning is reassuring."
+   },
    "key_point": "Refeeding: watch for weakness and fluid shifts.",
    "id": "nclex-1164"
   },
@@ -571,11 +563,11 @@
     0
    ],
    "explanation_correct": "Goals set by the client are what recovery is built on, with the team supporting rather than directing.",
-   "explanations_wrong": [
-    "Goals imposed on him are less likely to be followed.",
-    "Medicines are one part of recovery, not the whole of it.",
-    "Excluding him from the decision removes his ownership."
-   ],
+   "explanations_wrong": {
+    "1": "Excluding him from the decision removes his ownership.",
+    "2": "Medicines are one part of recovery, not the whole of it.",
+    "3": "Goals imposed on him are less likely to be followed."
+   },
    "key_point": "Recovery: goals set by the client.",
    "id": "nclex-1165"
   },
@@ -597,11 +589,7 @@
     0
    ],
    "explanation_correct": "A correctly taped pad keeps the eye closed and protected, with the skin and vision checked as directed.",
-   "explanations_wrong": [
-    "A loose pad does not keep the eye closed.",
-    "Frequent removal defeats the purpose of the pad.",
-    "Opening the eye under a pad rubs the lashes and the dressing."
-   ],
+   "explanations_wrong": {},
    "key_point": "Eye pad: taped closed, skin and vision checked.",
    "id": "nclex-1166"
   },
@@ -623,11 +611,11 @@
     0
    ],
    "explanation_correct": "Putting the garment on the weak side first gives more control, and taking it off the strong side first does the same.",
-   "explanations_wrong": [
-    "Leading with the strong arm makes the sleeve harder to get on.",
-    "Doing both at once is awkward and slower.",
-    "Leaving him alone risks frustration and injury."
-   ],
+   "explanations_wrong": {
+    "1": "Leading with the strong arm makes the sleeve harder to get on.",
+    "2": "Doing both at once is awkward and slower.",
+    "3": "Leaving him alone risks frustration and injury."
+   },
    "key_point": "Hemiplegia: dress the weak side first, undress it last.",
    "id": "nclex-1167"
   },
@@ -649,11 +637,11 @@
     0
    ],
    "explanation_correct": "Reduced sensation, common in diabetes and after a stroke, means a client cannot feel water that is too hot.",
-   "explanations_wrong": [
-    "Speed is not the reason for the check.",
-    "Cold water is uncomfortable rather than dangerous.",
-    "Soap works whatever the temperature."
-   ],
+   "explanations_wrong": {
+    "1": "Speed is not the reason for the check.",
+    "2": "Cold water is uncomfortable rather than dangerous.",
+    "3": "Soap works whatever the temperature."
+   },
    "key_point": "Bath water: check the temperature, sensation may be reduced.",
    "id": "nclex-1168"
   }

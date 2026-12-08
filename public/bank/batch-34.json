@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -45,10 +45,10 @@
     "Applying a tight compression bandage to reduce swelling"
    ],
    "explanation_correct": "Arterial ulcers need perfusion, so the leg is kept dependent, the foot protected, rest pain reported because it signals critical ischaemia and the skin inspected daily. Elevation reduces arterial flow further, and compression is used for venous disease and can be dangerous in arterial disease.",
-   "explanations_wrong": [
-    "Elevating the leg above the heart reduces arterial perfusion to a foot that already has poor blood supply.",
-    "Compression bandaging in arterial disease can further reduce blood flow and cause tissue necrosis."
-   ],
+   "explanations_wrong": {
+    "2": "Elevating the leg above the heart reduces arterial perfusion to a foot that already has poor blood supply.",
+    "5": "Compression bandaging in arterial disease can further reduce blood flow and cause tissue necrosis."
+   },
    "key_point": "Arterial ulcer: keep the leg down, protect the foot, report rest pain.",
    "correct_index": 0,
    "correct_indices": [
@@ -81,10 +81,10 @@
     "Starting the ordered fluids and antibiotics without delay"
    ],
    "explanation_correct": "New confusion with fever, tachypnoea and hypotension in a client with a wound is sepsis and needs immediate escalation, cultures, prompt fluids and antibiotics, and hourly monitoring. Waiting for the ward round or treating only the fever delays treatment of a client who can deteriorate quickly.",
-   "explanations_wrong": [
-    "Treating the fever alone and rechecking in four hours leaves the hypotension and hypoperfusion untreated.",
-    "Waiting for the ward round delays antibiotics and fluids in a client who already meets sepsis criteria."
-   ],
+   "explanations_wrong": {
+    "0": "Treating the fever alone and rechecking in four hours leaves the hypotension and hypoperfusion untreated.",
+    "4": "Waiting for the ward round delays antibiotics and fluids in a client who already meets sepsis criteria."
+   },
    "key_point": "Wound plus confusion plus hypotension: sepsis, escalate now.",
    "correct_index": 1,
    "correct_indices": [
@@ -117,10 +117,10 @@
     "Applying ice to the joint as ordered and resting it"
    ],
    "explanation_correct": "Ice, rest, the prescribed anti-inflammatory, fluids and awareness that urate-lowering therapy can trigger an attack at the start are the measures that help in acute gout. Vigorous massage increases pain and inflammation, and a high-purine diet raises urate.",
-   "explanations_wrong": [
-    "A high-purine diet raises uric acid and works against the treatment.",
-    "Massaging an inflamed joint increases pain and inflammation."
-   ],
+   "explanations_wrong": {
+    "2": "A high-purine diet raises uric acid and works against the treatment.",
+    "4": "Massaging an inflamed joint increases pain and inflammation."
+   },
    "key_point": "Acute gout: ice, rest, anti-inflammatory, fluids, avoid purines.",
    "correct_index": 0,
    "correct_indices": [
@@ -153,10 +153,10 @@
     "Monitoring intake, output and daily weight"
    ],
    "explanation_correct": "Oral rehydration in small frequent amounts, fluid balance monitoring, electrolyte checks and reporting low urine output treat and track dehydration safely. Large volumes of plain water quickly can cause vomiting and dilute sodium, and an antidiarrhoeal does not correct the deficit.",
-   "explanations_wrong": [
-    "Large volumes of plain water taken quickly often cause vomiting and can dilute serum sodium.",
-    "An antidiarrhoeal does not replace the fluid and electrolytes already lost and is not the first step."
-   ],
+   "explanations_wrong": {
+    "0": "Large volumes of plain water taken quickly often cause vomiting and can dilute serum sodium.",
+    "3": "An antidiarrhoeal does not replace the fluid and electrolytes already lost and is not the first step."
+   },
    "key_point": "Dehydration: small frequent oral rehydration, track balance, check electrolytes.",
    "correct_index": 1,
    "correct_indices": [
@@ -189,10 +189,10 @@
     "Irrigating the tube routinely with sterile water"
    ],
    "explanation_correct": "Gravity drainage, securement, output recording and reporting a stop in drainage with pain protect kidney function. Clamping the tube at night causes urine to back up and can cause infection or kidney injury, and routine irrigation is not done without a specific order.",
-   "explanations_wrong": [
-    "Clamping a nephrostomy tube allows urine to back up into the kidney and can cause infection and injury.",
-    "Routine irrigation of a nephrostomy is not performed without a specific order and risks introducing infection."
-   ],
+   "explanations_wrong": {
+    "0": "Clamping a nephrostomy tube allows urine to back up into the kidney and can cause infection and injury.",
+    "5": "Routine irrigation of a nephrostomy is not performed without a specific order and risks introducing infection."
+   },
    "key_point": "Nephrostomy: bag below the kidney, keep it patent, report stopped drainage.",
    "correct_index": 1,
    "correct_indices": [
@@ -225,10 +225,10 @@
     "Using pursed-lip breathing during exertion"
    ],
    "explanation_correct": "A shower chair, pacing, keeping items within reach and pursed-lip breathing reduce the oxygen cost of daily activity. Holding the breath during exertion increases breathlessness, and avoiding all activity leads to deconditioning.",
-   "explanations_wrong": [
-    "Holding the breath during exertion worsens breathlessness rather than helping it.",
-    "Avoiding all activity causes deconditioning and makes breathlessness worse over time."
-   ],
+   "explanations_wrong": {
+    "3": "Holding the breath during exertion worsens breathlessness rather than helping it.",
+    "4": "Avoiding all activity causes deconditioning and makes breathlessness worse over time."
+   },
    "key_point": "COPD: pace, sit, keep things close, purse the lips.",
    "correct_index": 0,
    "correct_indices": [
@@ -261,10 +261,10 @@
     "Stopping the iron once she feels less tired"
    ],
    "explanation_correct": "Vitamin C improves absorption, tea and milk reduce it, dark stools are expected and black tarry stools or severe constipation need reporting. Tea with the dose blocks absorption, and stopping when energy returns leaves the anaemia untreated.",
-   "explanations_wrong": [
-    "Tea contains tannins that reduce iron absorption and should not be taken with the dose.",
-    "Stopping iron when energy improves leaves the stores depleted and the anaemia untreated."
-   ],
+   "explanations_wrong": {
+    "3": "Tea contains tannins that reduce iron absorption and should not be taken with the dose.",
+    "5": "Stopping iron when energy improves leaves the stores depleted and the anaemia untreated."
+   },
    "key_point": "Antenatal iron: vitamin C with it, no tea, dark stools expected.",
    "correct_index": 0,
    "correct_indices": [
@@ -297,10 +297,10 @@
     "Contractions felt in the lower back radiating to the abdomen"
    ],
    "explanation_correct": "True labour contractions get longer, stronger and closer, are not relieved by rest and come with a bloody show and cervical change. Contractions that stop with rest or remain irregular are more typical of false labour.",
-   "explanations_wrong": [
-    "Irregular pains relieved by activity are typical of false labour.",
-    "Contractions that stop when she lies down suggest false labour rather than established labour."
-   ],
+   "explanations_wrong": {
+    "1": "Irregular pains relieved by activity are typical of false labour.",
+    "4": "Contractions that stop when she lies down suggest false labour rather than established labour."
+   },
    "key_point": "True labour: regular, stronger, not relieved by rest, with cervical change.",
    "correct_index": 0,
    "correct_indices": [
@@ -333,10 +333,10 @@
     "Bathing the baby immediately after birth in cold water"
    ],
    "explanation_correct": "Drying and covering the head, skin-to-skin contact, avoiding draughts and routine temperature checks prevent the hypothermia that increases oxygen consumption in a newborn. Early cold bathing and an unwrapped cot near a window both cause heat loss.",
-   "explanations_wrong": [
-    "An unwrapped baby near an open window loses heat quickly through convection.",
-    "Bathing a newborn immediately after birth causes rapid heat loss and is avoided."
-   ],
+   "explanations_wrong": {
+    "2": "An unwrapped baby near an open window loses heat quickly through convection.",
+    "5": "Bathing a newborn immediately after birth causes rapid heat loss and is avoided."
+   },
    "key_point": "Newborn warmth: dry, skin to skin, cover the head, avoid draughts.",
    "correct_index": 0,
    "correct_indices": [
@@ -369,10 +369,10 @@
     "Shaking the inhaler and giving one puff at a time into the spacer"
    ],
    "explanation_correct": "One puff at a time with several breaths, a short wait between puffs and regular cleaning keep the dose effective, and a spacer is what makes the drug reach the lungs in a young child. Multiple puffs at once and inhaler use without a spacer both reduce delivery.",
-   "explanations_wrong": [
-    "A young child cannot coordinate inhaler use without a spacer, so most of the drug lands in the mouth.",
-    "Giving several puffs at once into the spacer does not deliver the drug effectively to the lungs."
-   ],
+   "explanations_wrong": {
+    "2": "A young child cannot coordinate inhaler use without a spacer, so most of the drug lands in the mouth.",
+    "3": "Giving several puffs at once into the spacer does not deliver the drug effectively to the lungs."
+   },
    "key_point": "Spacer: one puff, several breaths, wait, clean weekly.",
    "correct_index": 0,
    "correct_indices": [
@@ -405,10 +405,10 @@
     "Bring the child back if the fever lasts more than the number of days the clinic advised"
    ],
    "explanation_correct": "The return triggers are persistent fever, meningism or a non-blanching rash, breathing difficulty, drowsiness, poor drinking and no urine, with correct weight-based antipyretic dosing. Aspirin is avoided in young children, and waiting for a set temperature ignores how the child looks.",
-   "explanations_wrong": [
-    "Waiting for a specific temperature ignores the child's behaviour, which matters more than the number.",
-    "Aspirin is avoided in young children because of the risk of Reye syndrome."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting for a specific temperature ignores the child's behaviour, which matters more than the number.",
+    "2": "Aspirin is avoided in young children because of the risk of Reye syndrome."
+   },
    "key_point": "Fever advice: how the child looks, not just the number; never aspirin.",
    "correct_index": 1,
    "correct_indices": [
@@ -441,10 +441,10 @@
     "Preparing medicines for several clients at once to save time"
    ],
    "explanation_correct": "Two identifiers, the prescription details, allergy status and an explanation of the purpose are the checks that prevent error and support the client's right to know. Preparing several clients' medicines together invites a mix-up, and a client's memory is not a verification source.",
-   "explanations_wrong": [
-    "A client's memory cannot verify a dose; the prescription and the label are the sources.",
-    "Preparing medicines for several clients at once is a recognised cause of wrong-client errors."
-   ],
+   "explanations_wrong": {
+    "2": "A client's memory cannot verify a dose; the prescription and the label are the sources.",
+    "5": "Preparing medicines for several clients at once is a recognised cause of wrong-client errors."
+   },
    "key_point": "Check identity, prescription, allergy and explain the medicine.",
    "correct_index": 0,
    "correct_indices": [
@@ -477,10 +477,10 @@
     "Using a small soft brush and small amounts of fluid"
    ],
    "explanation_correct": "Side-lying positioning with the head turned, small amounts of fluid, suction ready and inspection each time protect a client who cannot swallow. A large rinse that must be spat out and a flat position both risk aspiration.",
-   "explanations_wrong": [
-    "A large volume that the client must rinse and spit cannot be managed when swallowing is unsafe.",
-    "Lying flat allows fluid to pool at the back of the throat and be aspirated."
-   ],
+   "explanations_wrong": {
+    "0": "A large volume that the client must rinse and spit cannot be managed when swallowing is unsafe.",
+    "2": "Lying flat allows fluid to pool at the back of the throat and be aspirated."
+   },
    "key_point": "Unsafe swallow: side-lying, small volumes, suction ready.",
    "correct_index": 1,
    "correct_indices": [
@@ -513,10 +513,10 @@
     "Using a hoist or sliding sheet with a colleague"
    ],
    "explanation_correct": "Equipment with help, the bed at working height, explanation and keeping the load close without twisting protect both people. Pulling by the arms with a bent back and moving alone are the actions that cause injury.",
-   "explanations_wrong": [
-    "Moving a dependent client alone is the commonest cause of a back injury to the nurse.",
-    "Pulling a dependent client by the arms with a bent back strains the nurse's spine and can injure the client's shoulders."
-   ],
+   "explanations_wrong": {
+    "1": "Moving a dependent client alone is the commonest cause of a back injury to the nurse.",
+    "2": "Pulling a dependent client by the arms with a bent back strains the nurse's spine and can injure the client's shoulders."
+   },
    "key_point": "Move dependent clients with equipment, help and no twisting.",
    "correct_index": 0,
    "correct_indices": [
@@ -549,10 +549,10 @@
     "Arranging a home nursing referral for wound care"
    ],
    "explanation_correct": "Client involvement, home nursing, medicine access and transport with support in the first days are what make a discharge safe for someone living alone. A plan the client does not know about and an assumption about family support both fail at home.",
-   "explanations_wrong": [
-    "Discharging without telling the client the plan leaves him unable to follow it.",
-    "Assuming the family will help without asking them risks a client going home unsupported."
-   ],
+   "explanations_wrong": {
+    "1": "Discharging without telling the client the plan leaves him unable to follow it.",
+    "2": "Assuming the family will help without asking them risks a client going home unsupported."
+   },
    "key_point": "Discharge: involve the client, arrange support, check medicines and transport.",
    "correct_index": 0,
    "correct_indices": [
@@ -585,10 +585,10 @@
     "Only the diagnosis, with no observations or concerns"
    ],
    "explanation_correct": "Observations and trends, treatment and response, pending results and the nurse's concerns are what let the next shift continue safely. Personal opinions about the family are not clinical information, and a diagnosis alone tells the next nurse nothing about the current state.",
-   "explanations_wrong": [
-    "An opinion about the family is not clinical information and does not belong in handover.",
-    "A diagnosis without observations or concerns leaves the next shift unable to judge the client's condition."
-   ],
+   "explanations_wrong": {
+    "2": "An opinion about the family is not clinical information and does not belong in handover.",
+    "5": "A diagnosis without observations or concerns leaves the next shift unable to judge the client's condition."
+   },
    "key_point": "Handover: observations, trend, treatment and response, pending results, concerns.",
    "correct_index": 0,
    "correct_indices": [

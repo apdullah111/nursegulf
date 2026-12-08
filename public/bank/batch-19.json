@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -50,11 +50,11 @@
     0
    ],
    "explanation_correct": "New confusion with fever suggests acute infection or sepsis and needs immediate assessment.",
-   "explanations_wrong": [
-    "A request for help with a shower can wait until the unstable patient is seen.",
-    "Choosing a menu is not urgent and can wait until the unstable patient has been seen.",
-    "A family wanting an update can be scheduled after the patient who needs to be seen first."
-   ],
+   "explanations_wrong": {
+    "1": "A request for help with a shower can wait until the unstable patient is seen.",
+    "2": "Choosing a menu is not urgent and can wait until the unstable patient has been seen.",
+    "3": "A family wanting an update can be scheduled after the patient who needs to be seen first."
+   },
    "key_point": "New confusion and fever come first.",
    "id": "nclex-0402"
   },
@@ -76,11 +76,11 @@
     1
    ],
    "explanation_correct": "Valid consent requires explanation before signature, so the process pauses until the surgeon completes it.",
-   "explanations_wrong": [
-    "Proceeding because the form is signed is not valid consent without explanation.",
-    "Explaining the operation personally is the surgeon's duty, not the nurse's.",
-    "Asking the patient to sign again without discussion does not fix the problem."
-   ],
+   "explanations_wrong": {
+    "0": "Asking the patient to sign again without discussion does not fix the problem.",
+    "2": "Explaining the operation personally is the surgeon's duty, not the nurse's.",
+    "3": "Proceeding because the form is signed is not valid consent without explanation."
+   },
    "key_point": "No valid consent without explanation.",
    "id": "nclex-0403"
   },
@@ -102,11 +102,11 @@
     0
    ],
    "explanation_correct": "A newly returned, drowsy postoperative patient needs nursing assessment, not assistant care.",
-   "explanations_wrong": [
-    "A patient who needs help with a bed bath is within the assistant's scope.",
-    "A patient who needs help with toileting is within the assistant's scope.",
-    "A patient who needs a water jug refilled is within the assistant's scope."
-   ],
+   "explanations_wrong": {
+    "1": "A patient who needs help with a bed bath is within the assistant's scope.",
+    "2": "A patient who needs help with toileting is within the assistant's scope.",
+    "3": "A patient who needs a water jug refilled is within the assistant's scope."
+   },
    "key_point": "Fresh postoperative patients need a nurse.",
    "id": "nclex-0404"
   },
@@ -128,11 +128,11 @@
     2
    ],
    "explanation_correct": "Clinical need with a transparent escalation policy is the defensible basis for allocating a scarce resource.",
-   "explanations_wrong": [
-    "Choosing the patient who arrived first is not a clinical criterion.",
-    "Choosing the patient with the loudest family is not a clinical criterion.",
-    "Choosing the patient with the longest stay is not a clinical criterion."
-   ],
+   "explanations_wrong": {
+    "0": "Choosing the patient with the longest stay is not a clinical criterion.",
+    "1": "Choosing the patient who arrived first is not a clinical criterion.",
+    "3": "Choosing the patient with the loudest family is not a clinical criterion."
+   },
    "key_point": "Scarce resources: clinical need plus policy.",
    "id": "nclex-0405"
   },
@@ -154,11 +154,11 @@
     1
    ],
    "explanation_correct": "Immediate, respectful intervention prevents the error from reaching the patient.",
-   "explanations_wrong": [
-    "Reporting it to the manager afterwards does not prevent this medication error.",
-    "Saying nothing because it is not their patient allows a preventable medication error.",
-    "Waiting to see whether the patient reacts is unsafe when the identity check has already been skipped."
-   ],
+   "explanations_wrong": {
+    "0": "Saying nothing because it is not their patient allows a preventable medication error.",
+    "2": "Reporting it to the manager afterwards does not prevent this medication error.",
+    "3": "Waiting to see whether the patient reacts is unsafe when the identity check has already been skipped."
+   },
    "key_point": "Speak up before the medicine goes in.",
    "id": "nclex-0406"
   },
@@ -180,11 +180,11 @@
     0
    ],
    "explanation_correct": "Patients have a right of access, and the nurse explains the correct process.",
-   "explanations_wrong": [
-    "Patients have a legal right of access to their records, so refusing is wrong.",
-    "Showing the record without an explanation risks breaching other patients' information.",
-    "Asking the family to request access delays what the patient can request directly."
-   ],
+   "explanations_wrong": {
+    "1": "Showing the record without an explanation risks breaching other patients' information.",
+    "2": "Patients have a legal right of access to their records, so refusing is wrong.",
+    "3": "Asking the family to request access delays what the patient can request directly."
+   },
    "key_point": "Patients may see their records: explain the route.",
    "id": "nclex-0407"
   },
@@ -206,11 +206,11 @@
     0
    ],
    "explanation_correct": "Immediate life-saving intervention with a good chance of survival takes priority in triage.",
-   "explanations_wrong": [
-    "A patient with a minor laceration is lower priority in a mass casualty incident.",
-    "A patient who is deceased is not treated in triage during a mass casualty incident.",
-    "Unsurvivable injuries are given lower priority in a mass casualty setting."
-   ],
+   "explanations_wrong": {
+    "1": "A patient who is deceased is not treated in triage during a mass casualty incident.",
+    "2": "Unsurvivable injuries are given lower priority in a mass casualty setting.",
+    "3": "A patient with a minor laceration is lower priority in a mass casualty incident."
+   },
    "key_point": "Triage: save those who can be saved, fastest first.",
    "id": "nclex-0408"
   },
@@ -232,11 +232,11 @@
     1
    ],
    "explanation_correct": "Objective, factual entries with time and signature are defensible and useful.",
-   "explanations_wrong": [
-    "Describing the patient as rude and demanding is judgemental and subjective.",
-    "Writing that you think the doctor is wrong does not belong in the clinical record.",
-    "Writing that the patient probably drank alcohol again is speculation and does not belong in the record."
-   ],
+   "explanations_wrong": {
+    "0": "Describing the patient as rude and demanding is judgemental and subjective.",
+    "2": "Writing that you think the doctor is wrong does not belong in the clinical record.",
+    "3": "Writing that the patient probably drank alcohol again is speculation and does not belong in the record."
+   },
    "key_point": "Record facts, not opinions.",
    "id": "nclex-0409"
   },
@@ -258,11 +258,11 @@
     3
    ],
    "explanation_correct": "Short, plain steps with teach-back build understanding for patients with low literacy.",
-   "explanations_wrong": [
-    "A long leaflet overwhelms a patient with low health literacy and is often unread.",
-    "Using technical terms reduces understanding in a patient with low health literacy.",
-    "Asking the family to read it does not confirm the patient understood."
-   ],
+   "explanations_wrong": {
+    "0": "Using technical terms reduces understanding in a patient with low health literacy.",
+    "1": "A long leaflet overwhelms a patient with low health literacy and is often unread.",
+    "2": "Asking the family to read it does not confirm the patient understood."
+   },
    "key_point": "Plain language, one step, teach-back.",
    "id": "nclex-0410"
   },
@@ -284,11 +284,11 @@
     3
    ],
    "explanation_correct": "Completing the course eradicates the organism and limits resistance.",
-   "explanations_wrong": [
-    "The infection is not cured once the fever settles; the full course is needed.",
-    "Antibiotics should not be stopped whenever the patient feels better; the full course clears the infection.",
-    "Every dose contributes to clearing the infection, not just the first."
-   ],
+   "explanations_wrong": {
+    "0": "The infection is not cured once the fever settles; the full course is needed.",
+    "1": "Every dose contributes to clearing the infection, not just the first.",
+    "2": "Antibiotics should not be stopped whenever the patient feels better; the full course clears the infection."
+   },
    "key_point": "Finish the antibiotic course.",
    "id": "nclex-0411"
   },
@@ -310,11 +310,11 @@
     1
    ],
    "explanation_correct": "Regular background analgesia with breakthrough doses controls cancer pain.",
-   "explanations_wrong": [
-    "Increasing the interval allows the pain to break through between doses.",
-    "Stopping the regular medicine withdraws the pain control he depends on.",
-    "A placebo for breakthrough pain is unethical in cancer pain management."
-   ],
+   "explanations_wrong": {
+    "0": "Stopping the regular medicine withdraws the pain control he depends on.",
+    "2": "Increasing the interval allows the pain to break through between doses.",
+    "3": "A placebo for breakthrough pain is unethical in cancer pain management."
+   },
    "key_point": "Background dose plus breakthrough dose.",
    "id": "nclex-0412"
   },
@@ -336,11 +336,11 @@
     0
    ],
    "explanation_correct": "A falling platelet count on heparin suggests heparin-induced thrombocytopenia, which needs urgent review.",
-   "explanations_wrong": [
-    "Giving the next heparin dose risks thrombotic complications from the falling platelets.",
-    "Reassuring that platelet counts fluctuate ignores a halving of the count on heparin.",
-    "Increasing the heparin dose worsens the fall in platelets caused by heparin-induced thrombocytopenia."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the next heparin dose risks thrombotic complications from the falling platelets.",
+    "2": "Reassuring that platelet counts fluctuate ignores a halving of the count on heparin.",
+    "3": "Increasing the heparin dose worsens the fall in platelets caused by heparin-induced thrombocytopenia."
+   },
    "key_point": "Falling platelets on heparin: report at once.",
    "id": "nclex-0413"
   },
@@ -362,11 +362,11 @@
     2
    ],
    "explanation_correct": "Rotating within one area keeps absorption predictable and prevents lipohypertrophy.",
-   "explanations_wrong": [
-    "Using the same spot every time causes lumps and erratic insulin absorption.",
-    "Insulin can be injected at all approved sites, not only the thigh.",
-    "Massaging an injection site alters the absorption rate of the insulin."
-   ],
+   "explanations_wrong": {
+    "0": "Using the same spot every time causes lumps and erratic insulin absorption.",
+    "1": "Massaging an injection site alters the absorption rate of the insulin.",
+    "3": "Insulin can be injected at all approved sites, not only the thigh."
+   },
    "key_point": "Rotate within the area, do not massage.",
    "id": "nclex-0414"
   },
@@ -388,11 +388,11 @@
     2
    ],
    "explanation_correct": "Maintenance therapy is taken regularly, with a separate reliever for acute symptoms.",
-   "explanations_wrong": [
-    "Using the long-acting bronchodilator only when breathless is not how maintenance therapy works.",
-    "Using two inhalers at once for rescue is unsafe and not how a long-acting bronchodilator works.",
-    "Stopping the long-acting bronchodilator when breathing improves allows the symptoms to return."
-   ],
+   "explanations_wrong": {
+    "0": "Using the long-acting bronchodilator only when breathless is not how maintenance therapy works.",
+    "1": "Stopping the long-acting bronchodilator when breathing improves allows the symptoms to return.",
+    "3": "Using two inhalers at once for rescue is unsafe and not how a long-acting bronchodilator works."
+   },
    "key_point": "Maintenance regularly, reliever for rescue.",
    "id": "nclex-0415"
   },
@@ -414,11 +414,11 @@
     0
    ],
    "explanation_correct": "Rapid correction of severe hyponatraemia can cause osmotic demyelination, so the rate must be controlled.",
-   "explanations_wrong": [
-    "Careful fluid restriction is a standard measure for a sodium of 118 mEq/L.",
-    "Neurological observations are appropriate for a confused patient with a sodium of 118 mEq/L.",
-    "Slow correction with frequent checks is the safe approach to a sodium of 118 mEq/L."
-   ],
+   "explanations_wrong": {
+    "1": "Neurological observations are appropriate for a confused patient with a sodium of 118 mEq/L.",
+    "2": "Careful fluid restriction is a standard measure for a sodium of 118 mEq/L.",
+    "3": "Slow correction with frequent checks is the safe approach to a sodium of 118 mEq/L."
+   },
    "key_point": "Correct sodium slowly, never fast.",
    "id": "nclex-0416"
   },
@@ -440,11 +440,11 @@
     1
    ],
    "explanation_correct": "Tinnitus can signal vancomycin toxicity, so levels are checked and the prescriber informed.",
-   "explanations_wrong": [
-    "Reassuring that ringing is harmless is wrong with vancomycin, which is ototoxic.",
-    "Increasing the vancomycin infusion rate increases the toxicity causing the tinnitus.",
-    "Giving the next vancomycin dose early raises the level further and worsens the toxicity."
-   ],
+   "explanations_wrong": {
+    "0": "Increasing the vancomycin infusion rate increases the toxicity causing the tinnitus.",
+    "2": "Giving the next vancomycin dose early raises the level further and worsens the toxicity.",
+    "3": "Reassuring that ringing is harmless is wrong with vancomycin, which is ototoxic."
+   },
    "key_point": "Vancomycin and tinnitus: check levels.",
    "id": "nclex-0417"
   },
@@ -466,11 +466,11 @@
     1
    ],
    "explanation_correct": "Bradycardia with nausea suggests digoxin toxicity, so the dose is withheld and reported.",
-   "explanations_wrong": [
-    "Giving more digoxin to a patient with bradycardia and nausea worsens the toxicity.",
-    "A second dose increases the digoxin level that is already too high.",
-    "Encouraging activity does not address digoxin toxicity or the bradycardia."
-   ],
+   "explanations_wrong": {
+    "0": "A second dose increases the digoxin level that is already too high.",
+    "2": "Encouraging activity does not address digoxin toxicity or the bradycardia.",
+    "3": "Giving more digoxin to a patient with bradycardia and nausea worsens the toxicity."
+   },
    "key_point": "Digoxin: slow pulse and nausea means hold and report.",
    "id": "nclex-0418"
   },
@@ -492,11 +492,11 @@
     1
    ],
    "explanation_correct": "Palpitations with weight loss suggest over-replacement, which needs review and adjustment.",
-   "explanations_wrong": [
-    "Reassuring that this shows correct treatment is wrong; the symptoms suggest excess.",
-    "Doubling the levothyroxine dose worsens the excess that is causing the palpitations.",
-    "Stopping the levothyroxine permanently is not the correct action for these symptoms."
-   ],
+   "explanations_wrong": {
+    "0": "Stopping the levothyroxine permanently is not the correct action for these symptoms.",
+    "2": "Doubling the levothyroxine dose worsens the excess that is causing the palpitations.",
+    "3": "Reassuring that this shows correct treatment is wrong; the symptoms suggest excess."
+   },
    "key_point": "Levothyroxine excess: palpitations and weight loss.",
    "id": "nclex-0419"
   },
@@ -518,11 +518,11 @@
     0
    ],
    "explanation_correct": "Proton pump inhibitors work best taken before the first meal, when pumps are activated.",
-   "explanations_wrong": [
-    "Taking a proton pump inhibitor with the evening meal is less effective than before breakfast.",
-    "An antacid at bedtime does not replace the correct timing of the proton pump inhibitor.",
-    "Taking the proton pump inhibitor only when symptoms occur is less effective for healing."
-   ],
+   "explanations_wrong": {
+    "1": "Taking a proton pump inhibitor with the evening meal is less effective than before breakfast.",
+    "2": "Taking the proton pump inhibitor only when symptoms occur is less effective for healing.",
+    "3": "An antacid at bedtime does not replace the correct timing of the proton pump inhibitor."
+   },
    "key_point": "PPI: before breakfast.",
    "id": "nclex-0420"
   },
@@ -544,11 +544,11 @@
     2
    ],
    "explanation_correct": "Urine output is the standard bedside guide to adequate resuscitation in burns.",
-   "explanations_wrong": [
-    "A heart rate of 130/min after a 20% burn suggests under-resuscitation.",
-    "A rising haematocrit suggests haemoconcentration from fluid loss.",
-    "Confusion that is improving slowly suggests inadequate perfusion rather than recovery."
-   ],
+   "explanations_wrong": {
+    "0": "Confusion that is improving slowly suggests inadequate perfusion rather than recovery.",
+    "1": "A rising haematocrit suggests haemoconcentration from fluid loss.",
+    "3": "A heart rate of 130/min after a 20% burn suggests under-resuscitation."
+   },
    "key_point": "Burns: titrate fluids to urine output.",
    "id": "nclex-0421"
   },
@@ -570,11 +570,11 @@
     1
    ],
    "explanation_correct": "Neurogenic shock from cervical injury causes bradycardia and hypotension, treated with fluids and atropine as prescribed.",
-   "explanations_wrong": [
-    "Sitting the patient upright worsens the hypotension of neurogenic shock.",
-    "A diuretic reduces the circulating volume further in neurogenic shock.",
-    "Oral fluids, let alone a hot drink, are inadequate in neurogenic shock."
-   ],
+   "explanations_wrong": {
+    "0": "A diuretic reduces the circulating volume further in neurogenic shock.",
+    "2": "Sitting the patient upright worsens the hypotension of neurogenic shock.",
+    "3": "Oral fluids, let alone a hot drink, are inadequate in neurogenic shock."
+   },
    "key_point": "Cervical injury plus bradycardia: neurogenic shock.",
    "id": "nclex-0422"
   },
@@ -596,11 +596,11 @@
     3
    ],
    "explanation_correct": "Upright positioning reduces pressure on the diaphragm and eases breathing.",
-   "explanations_wrong": [
-    "A flat supine position increases abdominal pressure on the diaphragm.",
-    "The Trendelenburg position worsens the breathlessness of ascites.",
-    "Prone positioning is not used for a patient with ascites and a distended abdomen."
-   ],
+   "explanations_wrong": {
+    "0": "Prone positioning is not used for a patient with ascites and a distended abdomen.",
+    "1": "A flat supine position increases abdominal pressure on the diaphragm.",
+    "2": "The Trendelenburg position worsens the breathlessness of ascites."
+   },
    "key_point": "Ascites: sit the patient up.",
    "id": "nclex-0423"
   },
@@ -622,11 +622,11 @@
     0
    ],
    "explanation_correct": "Drowsiness with hypoventilation indicates impending respiratory failure, needing ventilatory support and urgent review.",
-   "explanations_wrong": [
-    "A high-flow oxygen mask alone can worsen carbon dioxide retention.",
-    "Encouraging the patient to sleep in this state is deterioration, not rest.",
-    "A sedative worsens the hypoventilation that is already raising the carbon dioxide."
-   ],
+   "explanations_wrong": {
+    "1": "Encouraging the patient to sleep in this state is deterioration, not rest.",
+    "2": "A sedative worsens the hypoventilation that is already raising the carbon dioxide.",
+    "3": "A high-flow oxygen mask alone can worsen carbon dioxide retention."
+   },
    "key_point": "Rising CO2 with drowsiness: support breathing, escalate.",
    "id": "nclex-0424"
   },
@@ -648,11 +648,11 @@
     2
    ],
    "explanation_correct": "High stoma output loses water, sodium and potassium, so hydration and electrolytes are monitored.",
-   "explanations_wrong": [
-    "A high-output stoma loses potassium rather than retaining it, so hypokalaemia is the risk.",
-    "Output reduces circulating volume rather than causing overload.",
-    "Constipation is the opposite of the high stoma output he is having."
-   ],
+   "explanations_wrong": {
+    "0": "Output reduces circulating volume rather than causing overload.",
+    "1": "Constipation is the opposite of the high stoma output he is having.",
+    "3": "A high-output stoma loses potassium rather than retaining it, so hypokalaemia is the risk."
+   },
    "key_point": "High stoma output: watch fluid and electrolytes.",
    "id": "nclex-0425"
   },
@@ -674,11 +674,11 @@
     2
    ],
    "explanation_correct": "Rapid weight gain with oedema indicates fluid retention in renal impairment.",
-   "explanations_wrong": [
-    "A fall in blood pressure suggests loss of volume rather than fluid retention.",
-    "Clear pale urine does not suggest fluid retention in chronic kidney disease.",
-    "A raised appetite does not reflect fluid balance in chronic kidney disease."
-   ],
+   "explanations_wrong": {
+    "0": "Clear pale urine does not suggest fluid retention in chronic kidney disease.",
+    "1": "A raised appetite does not reflect fluid balance in chronic kidney disease.",
+    "3": "A fall in blood pressure suggests loss of volume rather than fluid retention."
+   },
    "key_point": "Renal fluid retention: weight up, oedema present.",
    "id": "nclex-0426"
   },
@@ -700,11 +700,11 @@
     2
    ],
    "explanation_correct": "A painless black area suggests tissue necrosis from poor perfusion and neuropathy, needing urgent review.",
-   "explanations_wrong": [
-    "A fasting glucose of 130 mg/dL is slightly high but not an emergency.",
-    "Dry skin on the shins is common in diabetes and is not the finding that needs urgent reporting.",
-    "An intact callus on the sole needs care but is not the finding for urgent reporting."
-   ],
+   "explanations_wrong": {
+    "0": "An intact callus on the sole needs care but is not the finding for urgent reporting.",
+    "1": "Dry skin on the shins is common in diabetes and is not the finding that needs urgent reporting.",
+    "3": "A fasting glucose of 130 mg/dL is slightly high but not an emergency."
+   },
    "key_point": "Black painless tissue on a diabetic foot: report.",
    "id": "nclex-0427"
   },
@@ -726,11 +726,11 @@
     0
    ],
    "explanation_correct": "Black stools with dizziness suggest gastrointestinal bleeding and need urgent assessment.",
-   "explanations_wrong": [
-    "A small bruise on the forearm is common on anticoagulation and not the urgent finding.",
-    "An INR of 2.4 is within the usual therapeutic range for warfarin.",
-    "Gum bleeding after brushing should be noted but is not the priority."
-   ],
+   "explanations_wrong": {
+    "1": "Gum bleeding after brushing should be noted but is not the priority.",
+    "2": "An INR of 2.4 is within the usual therapeutic range for warfarin.",
+    "3": "A small bruise on the forearm is common on anticoagulation and not the urgent finding."
+   },
    "key_point": "Warfarin plus black stools and dizziness: report.",
    "id": "nclex-0428"
   },
@@ -752,11 +752,11 @@
     1
    ],
    "explanation_correct": "A swollen painful calf after surgery suggests deep vein thrombosis, which needs urgent assessment and no massage.",
-   "explanations_wrong": [
-    "Massaging the calf can dislodge the clot in a suspected deep vein thrombosis.",
-    "Encouraging brisk walking may mobilise the clot and cause a pulmonary embolism.",
-    "A hot pack does not treat the clot and may increase swelling."
-   ],
+   "explanations_wrong": {
+    "0": "Massaging the calf can dislodge the clot in a suspected deep vein thrombosis.",
+    "2": "A hot pack does not treat the clot and may increase swelling.",
+    "3": "Encouraging brisk walking may mobilise the clot and cause a pulmonary embolism."
+   },
    "key_point": "Postoperative calf swelling: DVT, do not massage.",
    "id": "nclex-0429"
   },
@@ -778,11 +778,11 @@
     1
    ],
    "explanation_correct": "Previous reactions raise the risk of recurrence, so extra vigilance is required.",
-   "explanations_wrong": [
-    "A first transfusion carries lower risk than a repeat after reaction.",
-    "A patient with well-controlled hypertension is not at the highest risk of a transfusion reaction.",
-    "Previous pregnancy can increase sensitisation risk, so this is not the highest risk."
-   ],
+   "explanations_wrong": {
+    "0": "Previous pregnancy can increase sensitisation risk, so this is not the highest risk.",
+    "2": "A first transfusion carries lower risk than a repeat after reaction.",
+    "3": "A patient with well-controlled hypertension is not at the highest risk of a transfusion reaction."
+   },
    "key_point": "Prior reaction: highest transfusion risk.",
    "id": "nclex-0430"
   },
@@ -804,11 +804,11 @@
     0
    ],
    "explanation_correct": "These findings meet sepsis criteria, and prompt cultures and antibiotics within the hour are the priority.",
-   "explanations_wrong": [
-    "An antipyretic and reassessment delays the antibiotics needed for the pneumonia.",
-    "Documenting the findings and observing allows progression to septic shock.",
-    "Oral fluids and observation do not treat sepsis in a patient who is already confused."
-   ],
+   "explanations_wrong": {
+    "1": "An antipyretic and reassessment delays the antibiotics needed for the pneumonia.",
+    "2": "Documenting the findings and observing allows progression to septic shock.",
+    "3": "Oral fluids and observation do not treat sepsis in a patient who is already confused."
+   },
    "key_point": "Pneumonia plus confusion: sepsis, act fast.",
    "id": "nclex-0431"
   },
@@ -830,11 +830,11 @@
     2
    ],
    "explanation_correct": "Anticipating nocturia with assistance and lighting prevents night-time falls.",
-   "explanations_wrong": [
-    "Restricting fluids after lunch without an order is not appropriate.",
-    "Restraints at night increase the risk of injury rather than reducing falls.",
-    "Raising all four side rails is a restraint and is unsafe for her."
-   ],
+   "explanations_wrong": {
+    "0": "Raising all four side rails is a restraint and is unsafe for her.",
+    "1": "Restricting fluids after lunch without an order is not appropriate.",
+    "3": "Restraints at night increase the risk of injury rather than reducing falls."
+   },
    "key_point": "Night diuretics: assist to the toilet, light the way.",
    "id": "nclex-0432"
   },
@@ -856,11 +856,11 @@
     0
    ],
    "explanation_correct": "Regular repositioning with the right surface relieves pressure before injury develops.",
-   "explanations_wrong": [
-    "Massaging reddened bony prominences damages the tissue further.",
-    "Keeping the head of the bed raised at a high angle increases shear.",
-    "Warm packs do not relieve pressure over a bony prominence and can damage the skin further."
-   ],
+   "explanations_wrong": {
+    "1": "Massaging reddened bony prominences damages the tissue further.",
+    "2": "Warm packs do not relieve pressure over a bony prominence and can damage the skin further.",
+    "3": "Keeping the head of the bed raised at a high angle increases shear."
+   },
    "key_point": "Pressure injury: reposition and redistribute.",
    "id": "nclex-0433"
   },
@@ -882,11 +882,11 @@
     2
    ],
    "explanation_correct": "The five moments include before patient contact and after exposure risk among others.",
-   "explanations_wrong": [
-    "Hand hygiene is needed before contact with the patient, not only after.",
-    "There are more moments for hand hygiene than just before a sterile procedure.",
-    "Leaving the ward is not one of the five moments for hand hygiene."
-   ],
+   "explanations_wrong": {
+    "0": "Hand hygiene is needed before contact with the patient, not only after.",
+    "1": "There are more moments for hand hygiene than just before a sterile procedure.",
+    "3": "Leaving the ward is not one of the five moments for hand hygiene."
+   },
    "key_point": "Five moments: before contact, after risk, and more.",
    "id": "nclex-0434"
   },
@@ -908,11 +908,11 @@
     2
    ],
    "explanation_correct": "Correct fit with a water-based lubricant relieves irritation without fire risk.",
-   "explanations_wrong": [
-    "Petroleum jelly is flammable when oxygen is running near the face.",
-    "Increasing the oxygen flow does not help a sore nose and may dry the mucosa further.",
-    "Taping the oxygen tubing tightly to the nose causes skin injury and pressure damage."
-   ],
+   "explanations_wrong": {
+    "0": "Taping the oxygen tubing tightly to the nose causes skin injury and pressure damage.",
+    "1": "Increasing the oxygen flow does not help a sore nose and may dry the mucosa further.",
+    "3": "Petroleum jelly is flammable when oxygen is running near the face."
+   },
    "key_point": "Oxygen: check fit, water-based lubricant only.",
    "id": "nclex-0435"
   },
@@ -934,11 +934,11 @@
     1
    ],
    "explanation_correct": "A competent refusal is respected, explored and documented, with the prescriber informed.",
-   "explanations_wrong": [
-    "Hiding medicine in food is deceptive and breaches the patient's right to refuse.",
-    "Giving it intramuscularly instead against his refusal is battery.",
-    "Telling the patient they have no choice removes his right to refuse."
-   ],
+   "explanations_wrong": {
+    "0": "Telling the patient they have no choice removes his right to refuse.",
+    "2": "Hiding medicine in food is deceptive and breaches the patient's right to refuse.",
+    "3": "Giving it intramuscularly instead against his refusal is battery."
+   },
    "key_point": "Refusal: respect, explore, document.",
    "id": "nclex-0436"
   },
@@ -960,11 +960,11 @@
     3
    ],
    "explanation_correct": "Immediate disposal in a sharps container prevents injury to staff and cleaners.",
-   "explanations_wrong": [
-    "Disposing of it in the general waste bin causes needlestick injuries.",
-    "Leaving it in a bag at the nurses' station risks injury on the way.",
-    "The patient's bin is not a sharps container and puts others at risk."
-   ],
+   "explanations_wrong": {
+    "0": "Disposing of it in the general waste bin causes needlestick injuries.",
+    "1": "Leaving it in a bag at the nurses' station risks injury on the way.",
+    "2": "The patient's bin is not a sharps container and puts others at risk."
+   },
    "key_point": "Sharps go straight into the sharps bin.",
    "id": "nclex-0437"
   },
@@ -986,11 +986,11 @@
     3
    ],
    "explanation_correct": "Droplet precautions require a surgical mask on entry to the room because large droplets travel only a short distance from the patient.",
-   "explanations_wrong": [
-    "An N95 respirator belongs to airborne precautions, not to droplet precautions.",
-    "Even a brief entry to a droplet precaution room needs a mask.",
-    "A gown alone does not protect against the droplets of a respiratory infection."
-   ],
+   "explanations_wrong": {
+    "0": "A gown alone does not protect against the droplets of a respiratory infection.",
+    "1": "Even a brief entry to a droplet precaution room needs a mask.",
+    "2": "An N95 respirator belongs to airborne precautions, not to droplet precautions."
+   },
    "key_point": "Droplet: surgical mask on entry.",
    "id": "nclex-0438"
   },
@@ -1012,11 +1012,11 @@
     1
    ],
    "explanation_correct": "New stoma surgery with weight loss needs dietetic support to prevent malnutrition.",
-   "explanations_wrong": [
-    "A patient who dislikes hospital food does not need a dietitian referral most.",
-    "A patient asking about vegetarian options has a preference, not a referral need.",
-    "A patient who prefers smaller portions can be accommodated without referral."
-   ],
+   "explanations_wrong": {
+    "0": "A patient asking about vegetarian options has a preference, not a referral need.",
+    "2": "A patient who dislikes hospital food does not need a dietitian referral most.",
+    "3": "A patient who prefers smaller portions can be accommodated without referral."
+   },
    "key_point": "Stoma plus weight loss: dietitian.",
    "id": "nclex-0439"
   },
@@ -1038,11 +1038,11 @@
     3
    ],
    "explanation_correct": "Frequent moisture relieves thirst and dry mouth without aspiration risk.",
-   "explanations_wrong": [
-    "Encouraging a large glass of water risks aspiration in a dying patient.",
-    "Suctioning the mouth hourly causes discomfort and does not relieve a dry mouth in a dying patient.",
-    "Alcohol-based mouthwash dries the mouth of a dying patient further."
-   ],
+   "explanations_wrong": {
+    "0": "Encouraging a large glass of water risks aspiration in a dying patient.",
+    "1": "Alcohol-based mouthwash dries the mouth of a dying patient further.",
+    "2": "Suctioning the mouth hourly causes discomfort and does not relieve a dry mouth in a dying patient."
+   },
    "key_point": "Dying patient: frequent small moisture.",
    "id": "nclex-0440"
   },
@@ -1064,11 +1064,11 @@
     1
    ],
    "explanation_correct": "Pre-emptive analgesia before sleep prevents pain waking the patient.",
-   "explanations_wrong": [
-    "Giving the analgesia only when pain is severe means he wakes in pain.",
-    "Keeping bright lights on through the night disrupts the patient's sleep.",
-    "Waking the patient hourly to assess fragments sleep and worsens the night-time pain problem."
-   ],
+   "explanations_wrong": {
+    "0": "Waking the patient hourly to assess fragments sleep and worsens the night-time pain problem.",
+    "2": "Giving the analgesia only when pain is severe means he wakes in pain.",
+    "3": "Keeping bright lights on through the night disrupts the patient's sleep."
+   },
    "key_point": "Night pain: premedicate before sleep.",
    "id": "nclex-0441"
   },
@@ -1090,11 +1090,11 @@
     1
    ],
    "explanation_correct": "A new amputation needs assessment and prosthetic or transfer training from physiotherapy.",
-   "explanations_wrong": [
-    "A patient who already walks with a stick can usually mobilise without referral.",
-    "A patient asking to sit in a chair does not need a physiotherapy referral.",
-    "A patient who prefers to use a commode does not need physiotherapy."
-   ],
+   "explanations_wrong": {
+    "0": "A patient who already walks with a stick can usually mobilise without referral.",
+    "2": "A patient asking to sit in a chair does not need a physiotherapy referral.",
+    "3": "A patient who prefers to use a commode does not need physiotherapy."
+   },
    "key_point": "New amputation: physiotherapy first.",
    "id": "nclex-0442"
   },
@@ -1116,11 +1116,11 @@
     0
    ],
    "explanation_correct": "Removing at night with the battery out protects the device and keeps it safe.",
-   "explanations_wrong": [
-    "Washing a hearing aid in water damages its electronics and stops it working.",
-    "Leaving the hearing aid in during bathing damages the device.",
-    "A hearing aid wrapped in a tissue is easily thrown away by mistake."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving the hearing aid in during bathing damages the device.",
+    "2": "Washing a hearing aid in water damages its electronics and stops it working.",
+    "3": "A hearing aid wrapped in a tissue is easily thrown away by mistake."
+   },
    "key_point": "Hearing aid: out at night, battery out, stored safely.",
    "id": "nclex-0443"
   },
@@ -1142,11 +1142,11 @@
     3
    ],
    "explanation_correct": "Change in a mole is a red flag for melanoma and needs prompt assessment.",
-   "explanations_wrong": [
-    "A new grey hair is a normal ageing change and is not a cancer warning sign.",
-    "Dry skin in winter is common and is not a warning sign of cancer.",
-    "A craving for sweet food is not a recognised warning sign of cancer."
-   ],
+   "explanations_wrong": {
+    "0": "Dry skin in winter is common and is not a warning sign of cancer.",
+    "1": "A new grey hair is a normal ageing change and is not a cancer warning sign.",
+    "2": "A craving for sweet food is not a recognised warning sign of cancer."
+   },
    "key_point": "Changing mole: get it checked.",
    "id": "nclex-0444"
   },
@@ -1168,11 +1168,11 @@
     1
    ],
    "explanation_correct": "Modest weight loss with activity and a balanced diet reduces progression to diabetes.",
-   "explanations_wrong": [
-    "Skipping breakfast every day does not prevent type 2 diabetes.",
-    "Drinking only fruit juice adds sugar without the fibre that whole fruit provides.",
-    "Avoiding all carbohydrates permanently is unnecessary and hard to sustain."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding all carbohydrates permanently is unnecessary and hard to sustain.",
+    "2": "Skipping breakfast every day does not prevent type 2 diabetes.",
+    "3": "Drinking only fruit juice adds sugar without the fibre that whole fruit provides."
+   },
    "key_point": "Diabetes prevention: modest weight loss and activity.",
    "id": "nclex-0445"
   },
@@ -1194,11 +1194,11 @@
     0
    ],
    "explanation_correct": "Emergency contraception is most effective when taken as early as possible.",
-   "explanations_wrong": [
-    "Emergency contraception does not work only after two weeks; it is most effective when taken early.",
-    "Emergency contraception does not protect against sexually transmitted infection.",
-    "Emergency contraception is for emergencies and cannot replace regular contraception."
-   ],
+   "explanations_wrong": {
+    "1": "Emergency contraception is for emergencies and cannot replace regular contraception.",
+    "2": "Emergency contraception does not protect against sexually transmitted infection.",
+    "3": "Emergency contraception does not work only after two weeks; it is most effective when taken early."
+   },
    "key_point": "Emergency contraception: sooner is better.",
    "id": "nclex-0446"
   },
@@ -1220,11 +1220,11 @@
     2
    ],
    "explanation_correct": "Removing trip hazards with lighting and rails reduces falls at home.",
-   "explanations_wrong": [
-    "Waxing the floors for cleanliness makes them slippery and increases falls.",
-    "Socks without soles increase slipping on smooth floors and do not reduce fall risk.",
-    "Keeping frequently used items on high shelves encourages climbing and falls."
-   ],
+   "explanations_wrong": {
+    "0": "Socks without soles increase slipping on smooth floors and do not reduce fall risk.",
+    "1": "Keeping frequently used items on high shelves encourages climbing and falls.",
+    "3": "Waxing the floors for cleanliness makes them slippery and increases falls."
+   },
    "key_point": "Home falls: no rugs, good lighting, grab rails.",
    "id": "nclex-0447"
   },
@@ -1246,11 +1246,11 @@
     3
    ],
    "explanation_correct": "Honest, calm repetition reduces anxiety and builds trust before surgery.",
-   "explanations_wrong": [
-    "Telling an anxious patient to stop worrying dismisses the concern without reducing it.",
-    "Avoiding the questions until the surgeon arrives increases the patient's uncertainty.",
-    "Giving a sedative without an order is not acceptable before surgery."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding the questions until the surgeon arrives increases the patient's uncertainty.",
+    "1": "Telling an anxious patient to stop worrying dismisses the concern without reducing it.",
+    "2": "Giving a sedative without an order is not acceptable before surgery."
+   },
    "key_point": "Preoperative anxiety: answer honestly and calmly.",
    "id": "nclex-0448"
   },
@@ -1272,11 +1272,11 @@
     1
    ],
    "explanation_correct": "Alcohol withdrawal can progress to seizures and delirium tremens, which are life threatening.",
-   "explanations_wrong": [
-    "Hyperglycaemia and polyuria are not the main risk of alcohol withdrawal.",
-    "Withdrawal causes tachycardia rather than bradycardia and hypothermia.",
-    "Renal stones are unrelated to alcohol withdrawal and are not a risk."
-   ],
+   "explanations_wrong": {
+    "0": "Hyperglycaemia and polyuria are not the main risk of alcohol withdrawal.",
+    "2": "Renal stones are unrelated to alcohol withdrawal and are not a risk.",
+    "3": "Withdrawal causes tachycardia rather than bradycardia and hypothermia."
+   },
    "key_point": "Alcohol withdrawal: anticipate seizures and DTs.",
    "id": "nclex-0449"
   },
@@ -1298,11 +1298,11 @@
     1
    ],
    "explanation_correct": "Repeated vomiting depletes potassium and risks dangerous dysrhythmias.",
-   "explanations_wrong": [
-    "Increased appetite is not the concern with a potassium of 3.0 mEq/L in bulimia.",
-    "Blood pressure is usually not raised in bulimia with a low potassium.",
-    "Weight is often normal in bulimia, so weight gain is not the finding to watch for."
-   ],
+   "explanations_wrong": {
+    "0": "Increased appetite is not the concern with a potassium of 3.0 mEq/L in bulimia.",
+    "2": "Blood pressure is usually not raised in bulimia with a low potassium.",
+    "3": "Weight is often normal in bulimia, so weight gain is not the finding to watch for."
+   },
    "key_point": "Bulimia with low potassium: watch the heart.",
    "id": "nclex-0450"
   },
@@ -1324,11 +1324,11 @@
     2
    ],
    "explanation_correct": "Chronic lung disease increases the risk of severe pneumococcal infection, so vaccination is recommended.",
-   "explanations_wrong": [
-    "Adults with chronic disease are a key group for this vaccine.",
-    "It does not replace the annual influenza vaccine in a chronic lung condition.",
-    "A chronic lung condition is a reason to vaccinate, not to avoid vaccination."
-   ],
+   "explanations_wrong": {
+    "0": "It does not replace the annual influenza vaccine in a chronic lung condition.",
+    "1": "A chronic lung condition is a reason to vaccinate, not to avoid vaccination.",
+    "3": "Adults with chronic disease are a key group for this vaccine."
+   },
    "key_point": "Chronic lung disease: pneumococcal vaccine recommended.",
    "id": "nclex-0451"
   }

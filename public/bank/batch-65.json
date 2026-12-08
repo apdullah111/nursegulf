@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Client information is shared only with those involved in his care, and a corridor is not a place to discuss it.",
-   "explanations_wrong": [
-    "Discussing it quietly still breaches confidentiality.",
-    "Working on the ward does not make the colleague part of this client's care.",
-    "Discharge does not remove the duty of confidentiality."
-   ],
+   "explanations_wrong": {
+    "1": "Discussing it quietly still breaches confidentiality.",
+    "2": "Working on the ward does not make the colleague part of this client's care.",
+    "3": "Discharge does not remove the duty of confidentiality."
+   },
    "key_point": "Confidentiality: no discussion outside the care team.",
    "id": "nclex-1049"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Direct supervision with a check before administration keeps the client safe while the student learns.",
-   "explanations_wrong": [
-    "Unsupervised practice puts the client at risk.",
-    "Another student cannot provide supervision.",
-    "Watching alone does not let the student develop the skill."
-   ],
+   "explanations_wrong": {
+    "1": "Unsupervised practice puts the client at risk.",
+    "2": "Another student cannot provide supervision.",
+    "3": "Watching alone does not let the student develop the skill."
+   },
    "key_point": "Students: supervise directly and check before giving.",
    "id": "nclex-1050"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Two people checking identity, unit, prescription and expiry at the bedside catches the errors that cause reactions.",
-   "explanations_wrong": [
-    "Name and unit number alone are not enough identifiers.",
-    "Colour is not a check and the pressure is monitored after starting.",
-    "A desk check does not confirm the client at the bedside."
-   ],
+   "explanations_wrong": {
+    "1": "Name and unit number alone are not enough identifiers.",
+    "2": "Colour is not a check and the pressure is monitored after starting.",
+    "3": "A desk check does not confirm the client at the bedside."
+   },
    "key_point": "Transfusion: two-person bedside check before starting.",
    "id": "nclex-1051"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "A written list he can read at home prevents confusion and duplication between old and new medicines.",
-   "explanations_wrong": [
-    "A bag without instructions invites errors.",
-    "Verbal instructions are forgotten quickly.",
-    "The chart is not a client document for home use."
-   ],
+   "explanations_wrong": {
+    "1": "A bag without instructions invites errors.",
+    "2": "Verbal instructions are forgotten quickly.",
+    "3": "The chart is not a client document for home use."
+   },
    "key_point": "Discharge: a written medicine list.",
    "id": "nclex-1052"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "Contrast can affect kidney function, so holding metformin around the scan protects against a build up of the drug.",
-   "explanations_wrong": [
-    "Doubling the dose increases the risk.",
-    "Ignoring the interaction is unsafe if kidney function drops.",
-    "The scan is not automatically cancelled."
-   ],
+   "explanations_wrong": {
+    "1": "Doubling the dose increases the risk.",
+    "2": "Ignoring the interaction is unsafe if kidney function drops.",
+    "3": "The scan is not automatically cancelled."
+   },
    "key_point": "Metformin and contrast: expect a planned hold.",
    "id": "nclex-1053"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "A fast heart rate is an expected effect of this reliever, and troublesome palpitations should be reviewed.",
-   "explanations_wrong": [
-    "Stopping the reliever leaves the airway untreated.",
-    "An extra dose would increase the heart rate.",
-    "Denying the link loses his trust and misses review."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping the reliever leaves the airway untreated.",
+    "2": "An extra dose would increase the heart rate.",
+    "3": "Denying the link loses his trust and misses review."
+   },
    "key_point": "Salbutamol: fast heart rate is expected, report if troublesome.",
    "id": "nclex-1054"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "Long courses suppress the body's own steroid production, so a gradual reduction prevents an adrenal crisis.",
-   "explanations_wrong": [
-    "Swallowing is not the reason for tapering.",
-    "Expiry has nothing to do with stopping suddenly.",
-    "Packaging does not govern how the drug is stopped."
-   ],
+   "explanations_wrong": {
+    "1": "Swallowing is not the reason for tapering.",
+    "2": "Expiry has nothing to do with stopping suddenly.",
+    "3": "Packaging does not govern how the drug is stopped."
+   },
    "key_point": "Steroids: taper, never stop suddenly.",
    "id": "nclex-1055"
   },
@@ -233,11 +233,11 @@
     0
    ],
    "explanation_correct": "Removing the old patch prevents an accidental extra dose, and rotating sites prevents skin irritation.",
-   "explanations_wrong": [
-    "Layering patches gives an uncontrolled dose.",
-    "Broken skin absorbs unpredictably and becomes irritated.",
-    "One fixed site becomes sore and absorbs less reliably."
-   ],
+   "explanations_wrong": {
+    "1": "One fixed site becomes sore and absorbs less reliably.",
+    "2": "Broken skin absorbs unpredictably and becomes irritated.",
+    "3": "Layering patches gives an uncontrolled dose."
+   },
    "key_point": "Nitrate patch: remove the old one, rotate the site.",
    "id": "nclex-1056"
   },
@@ -259,11 +259,11 @@
     0
    ],
    "explanation_correct": "These findings suggest a reaction, and stopping the blood immediately limits the amount that reaches the client.",
-   "explanations_wrong": [
-    "Slowing it keeps the reaction going.",
-    "Continuing risks a severe reaction.",
-    "Restarting the same unit repeats the cause."
-   ],
+   "explanations_wrong": {
+    "1": "Slowing it keeps the reaction going.",
+    "2": "Continuing risks a severe reaction.",
+    "3": "Restarting the same unit repeats the cause."
+   },
    "key_point": "Transfusion reaction: stop the blood first.",
    "id": "nclex-1057"
   },
@@ -285,11 +285,11 @@
     0
    ],
    "explanation_correct": "Going straight into the sharps bin removes the handling that causes needlestick injuries.",
-   "explanations_wrong": [
-    "Two handed recapping is the commonest cause of needlestick injury.",
-    "Leaving it loose endangers everyone nearby.",
-    "General waste puts staff and cleaners at risk."
-   ],
+   "explanations_wrong": {
+    "1": "Two handed recapping is the commonest cause of needlestick injury.",
+    "2": "Leaving it loose endangers everyone nearby.",
+    "3": "General waste puts staff and cleaners at risk."
+   },
    "key_point": "Needles: straight into the sharps bin, no recapping.",
    "id": "nclex-1058"
   },
@@ -311,11 +311,11 @@
     0
    ],
    "explanation_correct": "Removing the most contaminated items first keeps the hands and face from touching them.",
-   "explanations_wrong": [
-    "Removing the mask first brings contaminated gloves near the face.",
-    "Removing the gown first spreads organisms from the gloves.",
-    "Removing gloves and mask together risks contaminating the face."
-   ],
+   "explanations_wrong": {
+    "1": "Removing the mask first brings contaminated gloves near the face.",
+    "2": "Removing the gown first spreads organisms from the gloves.",
+    "3": "Removing gloves and mask together risks contaminating the face."
+   },
    "key_point": "PPE off: gloves, gown, eye protection, mask.",
    "id": "nclex-1059"
   },
@@ -337,11 +337,11 @@
     0
    ],
    "explanation_correct": "Epidural analgesia can affect sensation, movement and blood pressure, so all three are monitored.",
-   "explanations_wrong": [
-    "Pain alone does not show motor or pressure effects.",
-    "Urine and temperature are not the main checks for this infusion.",
-    "The rate alone misses the client's response."
-   ],
+   "explanations_wrong": {
+    "1": "Pain alone does not show motor or pressure effects.",
+    "2": "Urine and temperature are not the main checks for this infusion.",
+    "3": "The rate alone misses the client's response."
+   },
    "key_point": "Epidural: monitor sensation, movement, pain and pressure.",
    "id": "nclex-1060"
   },
@@ -363,11 +363,11 @@
     0
    ],
    "explanation_correct": "Reversible causes such as pain, low oxygen, a full bladder or constipation explain most post-operative confusion.",
-   "explanations_wrong": [
-    "Sedation masks the cause and increases risk.",
-    "Restraints increase agitation and injury.",
-    "Leaving him alone in the dark increases disorientation."
-   ],
+   "explanations_wrong": {
+    "1": "Sedation masks the cause and increases risk.",
+    "2": "Restraints increase agitation and injury.",
+    "3": "Leaving him alone in the dark increases disorientation."
+   },
    "key_point": "Post-operative confusion: look for a physical cause first.",
    "id": "nclex-1061"
   },
@@ -389,11 +389,11 @@
     0
    ],
    "explanation_correct": "Fluids and early normal voiding after removal reduce retention and infection.",
-   "explanations_wrong": [
-    "Night removal disrupts sleep and makes monitoring harder.",
-    "Prolonged clamping is not routine practice.",
-    "Waiting for him to ask delays the plan."
-   ],
+   "explanations_wrong": {
+    "1": "Night removal disrupts sleep and makes monitoring harder.",
+    "2": "Prolonged clamping is not routine practice.",
+    "3": "Waiting for him to ask delays the plan."
+   },
    "key_point": "Catheter removal: explain, fluids, encourage normal voiding.",
    "id": "nclex-1062"
   },
@@ -415,11 +415,11 @@
     0
    ],
    "explanation_correct": "Loss of circulating volume produces restlessness, cool clammy skin, tachycardia and low urine output.",
-   "explanations_wrong": [
-    "These findings are not those of volume loss.",
-    "Flushing with a bounding pulse does not fit.",
-    "A slow pulse with high pressure is the opposite pattern."
-   ],
+   "explanations_wrong": {
+    "1": "These findings are not those of volume loss.",
+    "2": "Flushing with a bounding pulse does not fit.",
+    "3": "A slow pulse with high pressure is the opposite pattern."
+   },
    "key_point": "Hypovolaemia: restless, cool, fast pulse, low urine.",
    "id": "nclex-1063"
   },
@@ -441,11 +441,11 @@
     0
    ],
    "explanation_correct": "New confusion with urinary symptoms in an older client commonly means infection, which needs a specimen.",
-   "explanations_wrong": [
-    "Assuming dementia leaves an infection untreated.",
-    "Dehydration may contribute but does not explain the urinary symptoms.",
-    "A room change does not cause frequency."
-   ],
+   "explanations_wrong": {
+    "1": "Assuming dementia leaves an infection untreated.",
+    "2": "Dehydration may contribute but does not explain the urinary symptoms.",
+    "3": "A room change does not cause frequency."
+   },
    "key_point": "New confusion plus urinary symptoms: suspect infection.",
    "id": "nclex-1064"
   },
@@ -467,11 +467,11 @@
     0
    ],
    "explanation_correct": "Dehiscence can progress to evisceration, so the wound is protected with a moist sterile dressing and reported at once.",
-   "explanations_wrong": [
-    "Pressing on the wound can worsen the separation.",
-    "Air drying leaves the tissue exposed and infected.",
-    "Coughing increases the pressure on a failing wound."
-   ],
+   "explanations_wrong": {
+    "1": "Pressing on the wound can worsen the separation.",
+    "2": "Air drying leaves the tissue exposed and infected.",
+    "3": "Coughing increases the pressure on a failing wound."
+   },
    "key_point": "Dehiscence: moist sterile cover, call the provider.",
    "id": "nclex-1065"
   },
@@ -493,11 +493,11 @@
     0
    ],
    "explanation_correct": "Repeated blood exposure and shared equipment raise the risk, so vaccination protects the client.",
-   "explanations_wrong": [
-    "A vaccine prevents rather than cures infection.",
-    "Standard precautions are still required.",
-    "Clients on dialysis are offered it too."
-   ],
+   "explanations_wrong": {
+    "1": "A vaccine prevents rather than cures infection.",
+    "2": "Standard precautions are still required.",
+    "3": "Clients on dialysis are offered it too."
+   },
    "key_point": "Dialysis: hepatitis B vaccination lowers the risk.",
    "id": "nclex-1066"
   },
@@ -519,11 +519,11 @@
     0
    ],
    "explanation_correct": "Gradual change with habits he can sustain is what keeps the weight off.",
-   "explanations_wrong": [
-    "Very rapid loss is mostly fluid and is rarely maintained.",
-    "Skipping breakfast often leads to overeating later.",
-    "Replacing all food is not sustainable."
-   ],
+   "explanations_wrong": {
+    "1": "Very rapid loss is mostly fluid and is rarely maintained.",
+    "2": "Skipping breakfast often leads to overeating later.",
+    "3": "Replacing all food is not sustainable."
+   },
    "key_point": "Weight: gradual loss with changes he can keep.",
    "id": "nclex-1067"
   },
@@ -545,11 +545,11 @@
     0
    ],
    "explanation_correct": "Denial is an early response, and small amounts of information let him take it in without a confrontation.",
-   "explanations_wrong": [
-    "Insisting invites a power struggle.",
-    "Family pressure often hardens the denial.",
-    "Discharge avoids the care he needs."
-   ],
+   "explanations_wrong": {
+    "1": "Insisting invites a power struggle.",
+    "2": "Family pressure often hardens the denial.",
+    "3": "Discharge avoids the care he needs."
+   },
    "key_point": "Denial: go slowly, small pieces of information.",
    "id": "nclex-1068"
   },
@@ -571,11 +571,11 @@
     0
    ],
    "explanation_correct": "Naming the strain and bringing in respite and support services protects both the carer and the client.",
-   "explanations_wrong": [
-    "Telling her she must continue adds guilt without help.",
-    "Stopping visits leaves the father without care.",
-    "Ignoring it leaves a carer heading for collapse."
-   ],
+   "explanations_wrong": {
+    "1": "Telling her she must continue adds guilt without help.",
+    "2": "Stopping visits leaves the father without care.",
+    "3": "Ignoring it leaves a carer heading for collapse."
+   },
    "key_point": "Carer strain: offer respite and support services.",
    "id": "nclex-1069"
   },
@@ -597,11 +597,11 @@
     0
    ],
    "explanation_correct": "A raised head and a pad make the position comfortable and protect the bedding from spills.",
-   "explanations_wrong": [
-    "A flat bed makes the position awkward and unsafe.",
-    "Asking him to lift himself risks a fall or strain.",
-    "Leaving him alone for that long is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A flat bed makes the position awkward and unsafe.",
+    "2": "Asking him to lift himself risks a fall or strain.",
+    "3": "Leaving him alone for that long is unsafe."
+   },
    "key_point": "Bedpan: raise the head, pad underneath.",
    "id": "nclex-1070"
   },
@@ -623,11 +623,11 @@
     0
    ],
    "explanation_correct": "Warmth and protection of the bed prevent chilling and spills while the client stays comfortable.",
-   "explanations_wrong": [
-    "Medicated shampoo is not needed for routine care.",
-    "Very hot water can burn a client with reduced sensation.",
-    "Cutting the hair is not part of routine care."
-   ],
+   "explanations_wrong": {
+    "1": "Medicated shampoo is not needed for routine care.",
+    "2": "Very hot water can burn a client with reduced sensation.",
+    "3": "Cutting the hair is not part of routine care."
+   },
    "key_point": "Bed hair wash: warmth, protection, comfort.",
    "id": "nclex-1071"
   },
@@ -649,11 +649,11 @@
     0
    ],
    "explanation_correct": "The route has to give a reliable reading and be safe for that client, for example avoiding the mouth after surgery on it.",
-   "explanations_wrong": [
-    "Speed alone does not give a valid reading.",
-    "Proximity of equipment has no bearing on accuracy.",
-    "That is only one of the factors and not the deciding one."
-   ],
+   "explanations_wrong": {
+    "1": "Speed alone does not give a valid reading.",
+    "2": "Proximity of equipment has no bearing on accuracy.",
+    "3": "That is only one of the factors and not the deciding one."
+   },
    "key_point": "Temperature: choose a safe route that suits the client.",
    "id": "nclex-1072"
   }

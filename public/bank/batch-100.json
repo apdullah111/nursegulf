@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -72,11 +72,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Severe pain in the missing limb is real pain that needs treating, because uncontrolled pain blocks sleep, movement and recovery.",
-   "explanations_wrong": [
-    "These observations are close to normal for day three.",
-    "A clean wound with clips and no spreading redness is reassuring.",
-    "The glucose readings are above target but are not the most pressing issue tonight."
-   ],
+   "explanations_wrong": {
+    "1": "These observations are close to normal for day three.",
+    "2": "A clean wound with clips and no spreading redness is reassuring.",
+    "3": "The glucose readings are above target but are not the most pressing issue tonight."
+   },
    "key_point": "Phantom pain is real pain and is treated, not dismissed.",
    "case_id": "nclex-case-067",
    "cj_step": "recognize cues",
@@ -100,11 +100,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Phantom sensation comes from cut nerve endings that keep signalling, and the brain interprets those signals as the missing part.",
-   "explanations_wrong": [
-    "A tight dressing would cause stump pain rather than pain in the missing foot.",
-    "The pain is real and is not imagined.",
-    "Infection would show in the wound and in his temperature."
-   ],
+   "explanations_wrong": {
+    "1": "A tight dressing would cause stump pain rather than pain in the missing foot.",
+    "2": "The pain is real and is not imagined.",
+    "3": "Infection would show in the wound and in his temperature."
+   },
    "key_point": "Phantom pain comes from cut nerves still signalling, and it is real.",
    "case_id": "nclex-case-067",
    "cj_step": "analyze cues",
@@ -128,11 +128,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Pain at 8 out of 10 blocks sleep, movement and participation, so it is treated before the psychological and rehabilitation work can succeed.",
-   "explanations_wrong": [
-    "Refusal to look at the stump matters but follows pain control.",
-    "His belief about walking is addressed once he is comfortable and has a plan.",
-    "The referral is arranged in parallel but is not the first need."
-   ],
+   "explanations_wrong": {
+    "1": "Refusal to look at the stump matters but follows pain control.",
+    "2": "His belief about walking is addressed once he is comfortable and has a plan.",
+    "3": "The referral is arranged in parallel but is not the first need."
+   },
    "key_point": "Treat the pain first; the rest of the plan depends on it.",
    "case_id": "nclex-case-067",
    "cj_step": "prioritize hypotheses",
@@ -156,11 +156,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Analgesia before activity, the prescribed exercises and gradual contact with the stump all move him towards rehabilitation.",
-   "explanations_wrong": [
-    "Complete rest loses strength and delays shaping of the stump.",
-    "Waiting for severe pain makes it harder to control.",
-    "The stump is checked each shift and exercised as taught."
-   ],
+   "explanations_wrong": {
+    "1": "Complete rest loses strength and delays shaping of the stump.",
+    "2": "Waiting for severe pain makes it harder to control.",
+    "3": "The stump is checked each shift and exercised as taught."
+   },
    "key_point": "Amputation care: analgesia before activity, exercises, gradual contact with the stump.",
    "case_id": "nclex-case-067",
    "cj_step": "generate solutions",
@@ -184,11 +184,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A hot wound with redness beyond the edge, new discharge and a fever suggests infection in the stump, which needs prompt reporting and a swab.",
-   "explanations_wrong": [
-    "Changing the dressing more often does not treat an infection.",
-    "A warm compress and an open wound add risk.",
-    "Analgesia does not address an infection."
-   ],
+   "explanations_wrong": {
+    "1": "Changing the dressing more often does not treat an infection.",
+    "2": "A warm compress and an open wound add risk.",
+    "3": "Analgesia does not address an infection."
+   },
    "key_point": "Stump infection: hot wound, spreading redness, discharge and fever means report it.",
    "case_id": "nclex-case-067",
    "cj_step": "take action",
@@ -212,11 +212,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A healed wound, contact with the stump and mobilising with a frame show the goals are being met, with prosthetic fitting next.",
-   "explanations_wrong": [
-    "Occasional phantom pain does not mean rehabilitation has failed.",
-    "Exercises continue as the stump is shaped for a prosthesis.",
-    "Adjustment is ongoing and support continues."
-   ],
+   "explanations_wrong": {
+    "1": "Occasional phantom pain does not mean rehabilitation has failed.",
+    "2": "Exercises continue as the stump is shaped for a prosthesis.",
+    "3": "Adjustment is ongoing and support continues."
+   },
    "key_point": "Healed wound plus engagement plus a frame means rehabilitation is on track.",
    "case_id": "nclex-case-067",
    "cj_step": "evaluate outcomes",
@@ -243,11 +243,11 @@
     0
    ],
    "explanation_correct": "Acuity is assessed first so the escalation describes the real risk, and the manager decides on replacement or reallocation.",
-   "explanations_wrong": [
-    "Hoping for a quiet shift leaves the risk unmanaged.",
-    "Giving more clients to the least experienced nurse adds risk.",
-    "Cancelling breaks increases fatigue and error."
-   ],
+   "explanations_wrong": {
+    "1": "Hoping for a quiet shift leaves the risk unmanaged.",
+    "2": "Giving more clients to the least experienced nurse adds risk.",
+    "3": "Cancelling breaks increases fatigue and error."
+   },
    "key_point": "Staffing gap: assess acuity, escalate to the manager.",
    "id": "nclex-1692"
   },
@@ -269,11 +269,11 @@
     0
    ],
    "explanation_correct": "A colleague who may be impaired is a direct risk to clients and is reported at once so they are taken out of care.",
-   "explanations_wrong": [
-    "A public confrontation does not remove the risk.",
-    "Watching for several shifts leaves clients exposed.",
-    "Silence puts clients in danger."
-   ],
+   "explanations_wrong": {
+    "1": "A public confrontation does not remove the risk.",
+    "2": "Watching for several shifts leaves clients exposed.",
+    "3": "Silence puts clients in danger."
+   },
    "key_point": "Suspected impairment: report at once through the proper channel.",
    "id": "nclex-1693"
   },
@@ -295,11 +295,11 @@
     0
    ],
    "explanation_correct": "Even without names, details and pictures can identify a client, so the employer policy and confidentiality rules apply.",
-   "explanations_wrong": [
-    "Removing names does not make a story unidentifiable.",
-    "A ward photo can identify the unit and the people in it.",
-    "A private group is still a disclosure."
-   ],
+   "explanations_wrong": {
+    "1": "Removing names does not make a story unidentifiable.",
+    "2": "A ward photo can identify the unit and the people in it.",
+    "3": "A private group is still a disclosure."
+   },
    "key_point": "Social media: no identifying detail, and follow the employer policy.",
    "id": "nclex-1694"
   },
@@ -321,11 +321,11 @@
     0
    ],
    "explanation_correct": "Several products can contain paracetamol, and taken together they can exceed the safe daily amount and damage the liver.",
-   "explanations_wrong": [
-    "The products do not cancel each other.",
-    "The cold remedy does not block the paracetamol.",
-    "Being available over the counter does not make an overdose safe."
-   ],
+   "explanations_wrong": {
+    "1": "The products do not cancel each other.",
+    "2": "The cold remedy does not block the paracetamol.",
+    "3": "Being available over the counter does not make an overdose safe."
+   },
    "key_point": "Check every product for paracetamol to avoid an accidental overdose.",
    "id": "nclex-1695"
   },
@@ -347,11 +347,11 @@
     0
    ],
    "explanation_correct": "A trough is drawn just before the next dose at the protocol time, because that is when the level is interpreted.",
-   "explanations_wrong": [
-    "A level straight after the dose is a peak, not a trough.",
-    "Timing during the infusion gives a meaningless result.",
-    "Levels are needed even when the client looks well."
-   ],
+   "explanations_wrong": {
+    "1": "A level straight after the dose is a peak, not a trough.",
+    "2": "Timing during the infusion gives a meaningless result.",
+    "3": "Levels are needed even when the client looks well."
+   },
    "key_point": "Vancomycin trough: draw before the next dose at the protocol time.",
    "id": "nclex-1696"
   },
@@ -373,11 +373,11 @@
     0
    ],
    "explanation_correct": "Beta blockers can lower the pressure on standing, so rising slowly prevents falls.",
-   "explanations_wrong": [
-    "A slower pulse is expected and is not a reason to stop without advice.",
-    "The medicine is taken every day, not only when unwell.",
-    "A missed dose is not replaced by doubling."
-   ],
+   "explanations_wrong": {
+    "1": "A slower pulse is expected and is not a reason to stop without advice.",
+    "2": "The medicine is taken every day, not only when unwell.",
+    "3": "A missed dose is not replaced by doubling."
+   },
    "key_point": "Beta blocker: rise slowly, take it daily, never double a missed dose.",
    "id": "nclex-1697"
   },
@@ -399,11 +399,11 @@
     0
    ],
    "explanation_correct": "A shower with an unlocked door and staff aware is the safest compromise for a client with epilepsy.",
-   "explanations_wrong": [
-    "A locked bathroom door means nobody can reach him if he seizes.",
-    "Showering without telling anyone leaves him unwitnessed.",
-    "Avoiding washing altogether is not necessary."
-   ],
+   "explanations_wrong": {
+    "1": "A locked bathroom door means nobody can reach him if he seizes.",
+    "2": "Showering without telling anyone leaves him unwitnessed.",
+    "3": "Avoiding washing altogether is not necessary."
+   },
    "key_point": "Epilepsy: shower not bathe, door unlocked, tell a nurse first.",
    "id": "nclex-1698"
   },
@@ -425,11 +425,11 @@
     0
    ],
    "explanation_correct": "Testing the aspirate pH with the local policy is the reliable way to confirm a fine bore tube is in the stomach.",
-   "explanations_wrong": [
-    "The whoosh test is not reliable for confirming position.",
-    "How the tube feels does not confirm placement.",
-    "Starting the feed to see what happens risks aspiration."
-   ],
+   "explanations_wrong": {
+    "1": "The whoosh test is not reliable for confirming position.",
+    "2": "How the tube feels does not confirm placement.",
+    "3": "Starting the feed to see what happens risks aspiration."
+   },
    "key_point": "Confirm tube position with aspirate pH and policy, never the whoosh test.",
    "id": "nclex-1699"
   },
@@ -451,11 +451,11 @@
     0
    ],
    "explanation_correct": "Medication reconciliation compares what he takes at home with what is prescribed and settles any difference before doses are given.",
-   "explanations_wrong": [
-    "Giving a different version without checking risks error.",
-    "Stopping everything can cause harm from withdrawal or untreated disease.",
-    "The family cannot decide his prescriptions."
-   ],
+   "explanations_wrong": {
+    "1": "Giving a different version without checking risks error.",
+    "2": "Stopping everything can cause harm from withdrawal or untreated disease.",
+    "3": "The family cannot decide his prescriptions."
+   },
    "key_point": "Reconcile home medicines against the prescription before giving anything.",
    "id": "nclex-1700"
   },
@@ -477,11 +477,11 @@
     0
    ],
    "explanation_correct": "Pursed lip breathing slows the breath out and keeps the airways open longer, which reduces breathlessness.",
-   "explanations_wrong": [
-    "Rapid shallow breathing increases the work of breathing.",
-    "Breath holding does not help and adds distress.",
-    "Fast mouth breathing does not keep the airways open."
-   ],
+   "explanations_wrong": {
+    "1": "Rapid shallow breathing increases the work of breathing.",
+    "2": "Breath holding does not help and adds distress.",
+    "3": "Fast mouth breathing does not keep the airways open."
+   },
    "key_point": "COPD breathlessness: breathe in through the nose, out through pursed lips.",
    "id": "nclex-1701"
   },
@@ -503,11 +503,11 @@
     0
    ],
    "explanation_correct": "A low potassium flattens the T wave and provokes extra beats and irregular rhythms.",
-   "explanations_wrong": [
-    "Tall peaked T waves fit a high potassium.",
-    "A flat trace would mean no cardiac output, not a low potassium.",
-    "A fast narrow rhythm is not the typical low potassium change."
-   ],
+   "explanations_wrong": {
+    "1": "Tall peaked T waves fit a high potassium.",
+    "2": "A flat trace would mean no cardiac output, not a low potassium.",
+    "3": "A fast narrow rhythm is not the typical low potassium change."
+   },
    "key_point": "Low potassium: flattened T waves and extra or irregular beats.",
    "id": "nclex-1702"
   },
@@ -529,11 +529,11 @@
     0
    ],
    "explanation_correct": "Spreading the allowance and counting items that are liquid at room temperature is how a restriction is actually kept.",
-   "explanations_wrong": [
-    "Drinking it all at once leaves the rest of the day dry and uncomfortable.",
-    "Ignoring the restriction worsens the heart failure.",
-    "Tea and soup count towards the allowance."
-   ],
+   "explanations_wrong": {
+    "1": "Drinking it all at once leaves the rest of the day dry and uncomfortable.",
+    "2": "Ignoring the restriction worsens the heart failure.",
+    "3": "Tea and soup count towards the allowance."
+   },
    "key_point": "Fluid restriction: spread it out and count anything liquid at room temperature.",
    "id": "nclex-1703"
   },
@@ -555,11 +555,7 @@
     0
    ],
    "explanation_correct": "A sample comes from the sampling port with a sterile syringe after cleaning, which keeps the system closed.",
-   "explanations_wrong": [
-    "Urine in the bag has sat there and is not a reliable sample.",
-    "Disconnecting the system lets organisms in.",
-    "The bag outlet is not a sterile sampling point."
-   ],
+   "explanations_wrong": {},
    "key_point": "Catheter sample: sterile syringe from the cleaned sampling port.",
    "id": "nclex-1704"
   },
@@ -581,11 +577,11 @@
     0
    ],
    "explanation_correct": "Dedicated equipment kept in the room stops organisms being carried to other clients.",
-   "explanations_wrong": [
-    "A shared cuff carries organisms to the next client.",
-    "Taking an uncleaned cuff to another room spreads contamination.",
-    "Skipping observations leaves the client unmonitored."
-   ],
+   "explanations_wrong": {
+    "1": "A shared cuff carries organisms to the next client.",
+    "2": "Taking an uncleaned cuff to another room spreads contamination.",
+    "3": "Skipping observations leaves the client unmonitored."
+   },
    "key_point": "Contact precautions: dedicated equipment that stays in the room.",
    "id": "nclex-1705"
   },
@@ -607,11 +603,11 @@
     0
    ],
    "explanation_correct": "Daily checks and straight nail cutting prevent the small injuries that become ulcers in diabetes.",
-   "explanations_wrong": [
-    "Cutting corners can lead to an ingrown nail.",
-    "Hot water can burn feet that have reduced sensation.",
-    "Walking barefoot risks injury to feet with poor sensation."
-   ],
+   "explanations_wrong": {
+    "1": "Cutting corners can lead to an ingrown nail.",
+    "2": "Hot water can burn feet that have reduced sensation.",
+    "3": "Walking barefoot risks injury to feet with poor sensation."
+   },
    "key_point": "Diabetic feet: check daily, cut nails straight across, never barefoot.",
    "id": "nclex-1706"
   },
@@ -633,11 +629,11 @@
     0
    ],
    "explanation_correct": "Clean areas are washed first and the perineal area last, which keeps the wash water as clean as possible.",
-   "explanations_wrong": [
-    "Starting with the perineal area spreads organisms to the rest of the wash.",
-    "Starting at the back and ending at the face reverses the correct order.",
-    "Feet carry organisms and are washed after the face and body."
-   ],
+   "explanations_wrong": {
+    "1": "Starting with the perineal area spreads organisms to the rest of the wash.",
+    "2": "Starting at the back and ending at the face reverses the correct order.",
+    "3": "Feet carry organisms and are washed after the face and body."
+   },
    "key_point": "Bed bath: face and eyes first, perineal area last.",
    "id": "nclex-1707"
   },
@@ -659,11 +655,11 @@
     0
    ],
    "explanation_correct": "A single slip is common and is best handled by examining the trigger and continuing, because the quit is not lost.",
-   "explanations_wrong": [
-    "Telling him he has failed damages the effort that is working.",
-    "One cigarette does not erase three weeks of not smoking.",
-    "Putting it off for a year gives up the progress made."
-   ],
+   "explanations_wrong": {
+    "1": "Telling him he has failed damages the effort that is working.",
+    "2": "One cigarette does not erase three weeks of not smoking.",
+    "3": "Putting it off for a year gives up the progress made."
+   },
    "key_point": "A slip is not a failure: look at the trigger and keep going.",
    "id": "nclex-1708"
   },
@@ -685,10 +681,10 @@
     "Take it at bedtime to help you sleep"
    ],
    "explanation_correct": "Morning dosing with food, no sudden stop, a steroid alert card and reporting the known effects are the correct instructions.",
-   "explanations_wrong": [
-    "Stopping suddenly can cause a dangerous adrenal crisis.",
-    "Bedtime dosing disturbs sleep."
-   ],
+   "explanations_wrong": {
+    "4": "Stopping suddenly can cause a dangerous adrenal crisis.",
+    "5": "Bedtime dosing disturbs sleep."
+   },
    "key_point": "Steroids: morning with food, never stop suddenly, carry an alert card.",
    "correct_index": 0,
    "correct_indices": [
@@ -717,10 +713,10 @@
     "Decide whether a client needs a stronger painkiller"
    ],
    "explanation_correct": "Observations, hygiene, fluid balance recording and observing a dressing change are all appropriate with supervision.",
-   "explanations_wrong": [
-    "A blood transfusion is not given by a student alone.",
-    "Deciding on analgesia is a registered nurse judgement."
-   ],
+   "explanations_wrong": {
+    "4": "A blood transfusion is not given by a student alone.",
+    "5": "Deciding on analgesia is a registered nurse judgement."
+   },
    "key_point": "Student scope: observations, hygiene, recording, observing - not transfusions or decisions.",
    "correct_index": 0,
    "correct_indices": [
@@ -749,10 +745,10 @@
     "Give insulin in case the glucose is high"
    ],
    "explanation_correct": "Checking the glucose first, treating a low reading with fast sugar and rechecking are the correct steps, because hypoglycaemia can mimic a stroke.",
-   "explanations_wrong": [
-    "Waiting for the team without checking the glucose delays treatment.",
-    "Insulin would deepen a low glucose."
-   ],
+   "explanations_wrong": {
+    "4": "Waiting for the team without checking the glucose delays treatment.",
+    "5": "Insulin would deepen a low glucose."
+   },
    "key_point": "Confusion with slurred speech in diabetes: check glucose first, it can mimic stroke.",
    "correct_index": 0,
    "correct_indices": [
@@ -781,10 +777,10 @@
     "Advise her to keep it to herself so her family do not worry"
    ],
    "explanation_correct": "Asking about sleep and thoughts of harm, listening, asking about support and explaining the difference between early low mood and depression are all appropriate.",
-   "explanations_wrong": [
-    "Telling her everyone feels fine dismisses her experience.",
-    "Telling her to keep it quiet removes the support she needs."
-   ],
+   "explanations_wrong": {
+    "4": "Telling her everyone feels fine dismisses her experience.",
+    "5": "Telling her to keep it quiet removes the support she needs."
+   },
    "key_point": "Postnatal low mood: ask about sleep and self harm, listen, check support.",
    "correct_index": 0,
    "correct_indices": [
@@ -809,11 +805,11 @@
     "The pain is only from the fracture itself"
    ],
    "explanation_correct": "Pain on passive stretch with a tense compartment is the sign of raised pressure inside the compartment, which threatens the limb.",
-   "explanations_wrong": [
-    "A healed fracture would not give this picture.",
-    "A loose cast does not cause this pain pattern.",
-    "Fracture pain alone does not worsen on passive stretch in this way."
-   ],
+   "explanations_wrong": {
+    "1": "A healed fracture would not give this picture.",
+    "2": "A loose cast does not cause this pain pattern.",
+    "3": "Fracture pain alone does not worsen on passive stretch in this way."
+   },
    "key_point": "Pain on passive stretch with a tense compartment means raised pressure.",
    "correct_index": 0,
    "correct_indices": [
@@ -835,11 +831,11 @@
     "Blood glucose"
    ],
    "explanation_correct": "The INR measures how long the blood takes to clot and is used to adjust warfarin.",
-   "explanations_wrong": [
-    "aPTT is used to monitor heparin.",
-    "A full blood count shows the cells, not the clotting effect.",
-    "Blood glucose is unrelated to warfarin."
-   ],
+   "explanations_wrong": {
+    "1": "aPTT is used to monitor heparin.",
+    "2": "A full blood count shows the cells, not the clotting effect.",
+    "3": "Blood glucose is unrelated to warfarin."
+   },
    "key_point": "Warfarin is monitored with the INR.",
    "correct_index": 0,
    "correct_indices": [
@@ -863,11 +859,11 @@
     "The blood pressure is stable"
    ],
    "explanation_correct": "A falling potassium, drowsiness with deep breathing and very low urine output all need action during treatment of ketoacidosis.",
-   "explanations_wrong": [
-    "A steadily falling glucose is the expected response to treatment.",
-    "Drinking well and a stable pressure are reassuring rather than concerning.",
-    "A stable blood pressure does not need action in itself."
-   ],
+   "explanations_wrong": {
+    "3": "A steadily falling glucose is the expected response to treatment.",
+    "4": "Drinking well and a stable pressure are reassuring rather than concerning.",
+    "5": "A stable blood pressure does not need action in itself."
+   },
    "key_point": "In DKA treatment, watch the potassium, the conscious level and the urine output.",
    "correct_index": 0,
    "correct_indices": [
@@ -893,11 +889,11 @@
     "The nurse asks the client to breathe onto the pot"
    ],
    "explanation_correct": "Rinsing the mouth, collecting a deep chest sample and labelling at the bedside are correct practice for a sputum specimen.",
-   "explanations_wrong": [
-    "Saliva is not sputum and gives a useless result.",
-    "Leaving the pot on a locker risks contamination and loss.",
-    "Breathing onto the pot does not collect a specimen."
-   ],
+   "explanations_wrong": {
+    "3": "Saliva is not sputum and gives a useless result.",
+    "4": "Leaving the pot on a locker risks contamination and loss.",
+    "5": "Breathing onto the pot does not collect a specimen."
+   },
    "key_point": "Sputum sample: rinse, deep cough, label at the bedside, send promptly.",
    "correct_index": 0,
    "correct_indices": [
@@ -921,11 +917,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "New severe pain with a rigid abdomen after surgery needs immediate review, while pain that responds to analgesia and pain on movement are expected.",
-   "explanations_wrong": [
-    "Pain that falls after analgesia shows the treatment is working.",
-    "Wound pain that worsens on movement is a normal finding.",
-    "The rigid abdomen with new severe pain is the finding that cannot wait."
-   ],
    "key_point": "After surgery: a rigid abdomen with new severe pain needs immediate review.",
    "interaction": {
     "kind": "matrix",
@@ -948,7 +939,12 @@
      }
     ]
    },
-   "id": "nclex-1717"
+   "id": "nclex-1717",
+   "row_notes": [
+    "Pain that falls after analgesia shows the treatment is working.",
+    "Wound pain that worsens on movement is a normal finding.",
+    "The rigid abdomen with new severe pain is the finding that cannot wait."
+   ]
   }
  ]
 }

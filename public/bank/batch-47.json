@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Excess thyroid hormone raises the metabolic rate, producing weight loss despite appetite, heat intolerance, tremor and tachycardia.",
-   "explanations_wrong": [
-    "Weight gain with cold intolerance and bradycardia fits hypothyroidism.",
-    "Constipation with dry skin and bradycardia is also hypothyroid.",
-    "Weight gain with hair loss and hoarseness suggests hypothyroidism."
-   ],
+   "explanations_wrong": {
+    "1": "Weight gain with cold intolerance and bradycardia fits hypothyroidism.",
+    "2": "Constipation with dry skin and bradycardia is also hypothyroid.",
+    "3": "Weight gain with hair loss and hoarseness suggests hypothyroidism."
+   },
    "key_point": "Hyperthyroid: weight loss, heat intolerance, tremor, tachycardia.",
    "id": "gulf-0829"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Long-term steroids cause Cushing's features with central obesity, moon face, thin skin and hyperglycaemia, which need review and tapering rather than abrupt stopping.",
-   "explanations_wrong": [
-    "Addison's causes low blood pressure and weight loss, not central obesity.",
-    "These features are not a normal finding and need review.",
-    "Hypothyroidism does not cause this pattern."
-   ],
+   "explanations_wrong": {
+    "1": "Addison's causes low blood pressure and weight loss, not central obesity.",
+    "2": "These features are not a normal finding and need review.",
+    "3": "Hypothyroidism does not cause this pattern."
+   },
    "key_point": "Steroids: moon face and central weight gain mean Cushing's, report.",
    "id": "gulf-0830"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Low cortisol causes hypotension, fatigue and pigmentation, so replacement steroid and fluids are needed and the prescriber informed.",
-   "explanations_wrong": [
-    "Withholding steroid in adrenal insufficiency is dangerous.",
-    "A diuretic worsens the hypovolaemia.",
-    "Salt restriction worsens the electrolyte loss."
-   ],
+   "explanations_wrong": {
+    "1": "Withholding steroid in adrenal insufficiency is dangerous.",
+    "2": "A diuretic worsens the hypovolaemia.",
+    "3": "Salt restriction worsens the electrolyte loss."
+   },
    "key_point": "Addison's: report, give steroid and fluids.",
    "id": "gulf-0831"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Pressure on a neuropathic ulcer prevents healing, so offloading is essential alongside wound care and glucose control.",
-   "explanations_wrong": [
-    "Barefoot walking increases trauma and infection risk.",
-    "Compression is not used on a diabetic foot ulcer.",
-    "Prolonged standing increases pressure on the ulcer."
-   ],
+   "explanations_wrong": {
+    "1": "Barefoot walking increases trauma and infection risk.",
+    "2": "Compression is not used on a diabetic foot ulcer.",
+    "3": "Prolonged standing increases pressure on the ulcer."
+   },
    "key_point": "Diabetic foot ulcer: offload the pressure.",
    "id": "gulf-0832"
   },
@@ -151,11 +151,7 @@
     0
    ],
    "explanation_correct": "A silent chest with a falling respiratory rate means air movement is so poor that wheezing cannot be heard, which is a pre-arrest sign.",
-   "explanations_wrong": [
-    "This is deterioration, not recovery.",
-    "A silent chest does not mean the airways have opened.",
-    "A cough suppressant does not address the obstruction."
-   ],
+   "explanations_wrong": {},
    "key_point": "Silent chest in asthma: life-threatening, get help now.",
    "id": "gulf-0833"
   },
@@ -177,11 +173,11 @@
     0
    ],
    "explanation_correct": "Chronic hypoxia raises pulmonary pressures and loads the right heart, causing oedema and raised venous pressure, which need review and treatment.",
-   "explanations_wrong": [
-    "New oedema and raised venous pressure are not normal findings.",
-    "Dehydration does not cause oedema and raised venous pressure.",
-    "A urinary infection does not produce this pattern."
-   ],
+   "explanations_wrong": {
+    "1": "New oedema and raised venous pressure are not normal findings.",
+    "2": "Dehydration does not cause oedema and raised venous pressure.",
+    "3": "A urinary infection does not produce this pattern."
+   },
    "key_point": "COPD with oedema and raised JVP: right heart failure.",
    "id": "gulf-0834"
   },
@@ -203,11 +199,11 @@
     0
    ],
    "explanation_correct": "Anticoagulation treats the clot, and avoiding massage prevents dislodgement while bleeding is monitored.",
-   "explanations_wrong": [
-    "Massage can dislodge the clot and cause an embolism.",
-    "Complete immobility increases stasis and complication risk.",
-    "Heat does not treat the clot and can increase swelling."
-   ],
+   "explanations_wrong": {
+    "1": "Massage can dislodge the clot and cause an embolism.",
+    "2": "Complete immobility increases stasis and complication risk.",
+    "3": "Heat does not treat the clot and can increase swelling."
+   },
    "key_point": "DVT: anticoagulation, no massage, watch for bleeding.",
    "id": "gulf-0835"
   },
@@ -229,11 +225,11 @@
     0
    ],
    "explanation_correct": "Traumatic bleeding after insertion can be significant, so it is reported and monitored, and the bladder is not clamped.",
-   "explanations_wrong": [
-    "Clamping retains blood and causes distension.",
-    "Vigorous irrigation without reporting hides a developing problem.",
-    "This finding needs reporting, not just recording."
-   ],
+   "explanations_wrong": {
+    "1": "Clamping retains blood and causes distension.",
+    "2": "Vigorous irrigation without reporting hides a developing problem.",
+    "3": "This finding needs reporting, not just recording."
+   },
    "key_point": "Bleeding after catheterisation: report and monitor.",
    "id": "gulf-0836"
   },
@@ -255,11 +251,11 @@
     0
    ],
    "explanation_correct": "Perioperative hypothermia causes shivering, bleeding and cardiac strain, so active warming and warm fluids are used.",
-   "explanations_wrong": [
-    "A cold drink lowers the core temperature further.",
-    "Leaving him uncovered increases heat loss.",
-    "Ice packs would make the hypothermia worse rather than correct it."
-   ],
+   "explanations_wrong": {
+    "1": "A cold drink lowers the core temperature further.",
+    "2": "Leaving him uncovered increases heat loss.",
+    "3": "Ice packs would make the hypothermia worse rather than correct it."
+   },
    "key_point": "Post-operative hypothermia: warm actively.",
    "id": "gulf-0837"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "A rising sensory block with arm numbness and breathing difficulty suggests the local anaesthetic is spreading too high, which is an emergency.",
-   "explanations_wrong": [
-    "More local anaesthetic worsens the block.",
-    "Sitting him up and giving a drink does not address the rising block.",
-    "A 30-minute delay risks respiratory arrest."
-   ],
+   "explanations_wrong": {
+    "1": "More local anaesthetic worsens the block.",
+    "2": "Sitting him up and giving a drink does not address the rising block.",
+    "3": "A 30-minute delay risks respiratory arrest."
+   },
    "key_point": "Epidural: high block with breathing difficulty is an emergency.",
    "id": "gulf-0838"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Crackles with raised venous pressure indicate fluid overload, so the infusion is reviewed, the patient sat up and the finding reported.",
-   "explanations_wrong": [
-    "More fluid worsens pulmonary oedema.",
-    "Lying flat worsens breathlessness in overload.",
-    "Another bolus increases the overload."
-   ],
+   "explanations_wrong": {
+    "1": "More fluid worsens pulmonary oedema.",
+    "2": "Lying flat worsens breathlessness in overload.",
+    "3": "Another bolus increases the overload."
+   },
    "key_point": "Crackles and raised JVP: fluid overload, slow the infusion and report.",
    "id": "gulf-0839"
   },
@@ -333,11 +329,7 @@
     0
    ],
    "explanation_correct": "Loop diuretics increase potassium loss, and low potassium causes weakness, cramps and dysrhythmias, so the level is checked and reported.",
-   "explanations_wrong": [
-    "Loop diuretics lower rather than raise the potassium.",
-    "Sodium loss rather than excess is the diuretic effect.",
-    "Calcium is not the electrolyte most affected by loop diuretics."
-   ],
+   "explanations_wrong": {},
    "key_point": "Loop diuretics: watch for low potassium with weakness and dysrhythmia.",
    "id": "gulf-0840"
   },
@@ -359,11 +351,11 @@
     0
    ],
    "explanation_correct": "A loose cord is slipped over the head, and a tight one is clamped and cut so the birth can proceed without restricting the baby.",
-   "explanations_wrong": [
-    "Pulling tightens the cord and compromises the blood supply.",
-    "Delivering against a tight cord can cause fetal hypoxia.",
-    "Pushing the head back risks injury and delays birth."
-   ],
+   "explanations_wrong": {
+    "1": "Pulling tightens the cord and compromises the blood supply.",
+    "2": "Delivering against a tight cord can cause fetal hypoxia.",
+    "3": "Pushing the head back risks injury and delays birth."
+   },
    "key_point": "Nuchal cord: slip it over the head, or clamp and cut if tight.",
    "id": "gulf-0841"
   },
@@ -385,11 +377,11 @@
     0
    ],
    "explanation_correct": "Overdistension from twins and a long labour fatigue the uterus, which raises the risk of atony and postpartum haemorrhage.",
-   "explanations_wrong": [
-    "A straightforward single birth is a lower-risk pattern.",
-    "A short second stage does not increase the risk of atony.",
-    "Breastfeeding helps involution rather than causing atony."
-   ],
+   "explanations_wrong": {
+    "1": "A straightforward single birth is a lower-risk pattern.",
+    "2": "A short second stage does not increase the risk of atony.",
+    "3": "Breastfeeding helps involution rather than causing atony."
+   },
    "key_point": "Atony risk: overdistension and prolonged labour.",
    "id": "gulf-0842"
   },
@@ -411,11 +403,11 @@
     0
    ],
    "explanation_correct": "Caput is oedema of the scalp that crosses sutures and settles in days, while a cephalhaematoma is a subperiosteal bleed confined by sutures and takes weeks to resolve.",
-   "explanations_wrong": [
-    "A firm swelling limited by sutures describes a cephalhaematoma.",
-    "A cephalhaematoma does not cross sutures and lasts longer.",
-    "The two are distinguished by their relation to the sutures."
-   ],
+   "explanations_wrong": {
+    "1": "A cephalhaematoma does not cross sutures and lasts longer.",
+    "2": "A firm swelling limited by sutures describes a cephalhaematoma.",
+    "3": "The two are distinguished by their relation to the sutures."
+   },
    "key_point": "Caput crosses sutures; cephalhaematoma does not.",
    "id": "gulf-0843"
   },
@@ -437,11 +429,11 @@
     0
    ],
    "explanation_correct": "Fibre, fluids and perineal support make bowel movements easier and reduce fear and straining, and stool softeners may be prescribed.",
-   "explanations_wrong": [
-    "Avoiding the bowels leads to impaction.",
-    "Strong laxatives cause urgency and can strain the repair.",
-    "Less fluid worsens constipation."
-   ],
+   "explanations_wrong": {
+    "1": "Avoiding the bowels leads to impaction.",
+    "2": "Strong laxatives cause urgency and can strain the repair.",
+    "3": "Less fluid worsens constipation."
+   },
    "key_point": "After perineal repair: fibre, fluids, support the perineum.",
    "id": "gulf-0844"
   },
@@ -463,11 +455,11 @@
     0
    ],
    "explanation_correct": "Cracked nipples usually come from a poor latch, so position is corrected, and gentle care with expressed milk supports healing.",
-   "explanations_wrong": [
-    "Stopping feeds worsens engorgement and reduces supply.",
-    "Soap dries the skin and removes protective oils.",
-    "A tight bra increases friction and moisture."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping feeds worsens engorgement and reduces supply.",
+    "2": "Soap dries the skin and removes protective oils.",
+    "3": "A tight bra increases friction and moisture."
+   },
    "key_point": "Sore nipples: fix the latch, gentle care, keep feeding.",
    "id": "gulf-0845"
   },
@@ -489,11 +481,11 @@
     0
    ],
    "explanation_correct": "Wound dehiscence with discharge suggests infection or breakdown, which needs review and hygiene rather than reassurance.",
-   "explanations_wrong": [
-    "Dehiscence is not a normal healing pattern.",
-    "A tight dressing traps moisture and hides the problem.",
-    "Prolonged sitting increases pressure on the repair."
-   ],
+   "explanations_wrong": {
+    "1": "Dehiscence is not a normal healing pattern.",
+    "2": "A tight dressing traps moisture and hides the problem.",
+    "3": "Prolonged sitting increases pressure on the repair."
+   },
    "key_point": "Perineal repair opening with discharge: report it.",
    "id": "gulf-0846"
   },
@@ -515,11 +507,11 @@
     0
    ],
    "explanation_correct": "A sustained fetal bradycardia needs immediate intrauterine resuscitation with repositioning, stopping oxytocin, oxygen and urgent reporting.",
-   "explanations_wrong": [
-    "Pushing does not correct fetal hypoxia.",
-    "More oxytocin worsens fetal compromise.",
-    "A ten-minute wait risks fetal injury."
-   ],
+   "explanations_wrong": {
+    "1": "Pushing does not correct fetal hypoxia.",
+    "2": "More oxytocin worsens fetal compromise.",
+    "3": "A ten-minute wait risks fetal injury."
+   },
    "key_point": "Sustained bradycardia: reposition, stop oxytocin, oxygen, report.",
    "id": "gulf-0847"
   },
@@ -541,11 +533,11 @@
     0
    ],
    "explanation_correct": "Wiping from the inner to the outer corner with a separate swab for each eye prevents transferring organisms between eyes.",
-   "explanations_wrong": [
-    "One swab for both eyes can spread infection.",
-    "Strong antiseptics irritate the newborn's eyes.",
-    "Discharge needs cleaning and reporting, not delay."
-   ],
+   "explanations_wrong": {
+    "1": "One swab for both eyes can spread infection.",
+    "2": "Strong antiseptics irritate the newborn's eyes.",
+    "3": "Discharge needs cleaning and reporting, not delay."
+   },
    "key_point": "Newborn eyes: separate swabs, inner to outer.",
    "id": "gulf-0848"
   },
@@ -567,11 +559,11 @@
     0
    ],
    "explanation_correct": "Some anticonvulsants carry fetal risks, so the regimen is reviewed before conception to balance seizure control against those risks.",
-   "explanations_wrong": [
-    "Stopping suddenly risks seizures that harm mother and fetus.",
-    "An unreviewed dose may not be the safest option in pregnancy.",
-    "Waiting until the second trimester misses the period of organ formation."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping suddenly risks seizures that harm mother and fetus.",
+    "2": "An unreviewed dose may not be the safest option in pregnancy.",
+    "3": "Waiting until the second trimester misses the period of organ formation."
+   },
    "key_point": "Epilepsy and pregnancy: specialist review before conception.",
    "id": "gulf-0849"
   },
@@ -593,11 +585,11 @@
     0
    ],
    "explanation_correct": "Hourly measurement shows trends, so oliguria is recognised early and reported, which matters in acute illness.",
-   "explanations_wrong": [
-    "Observations are still needed alongside output measurement.",
-    "Fluid orders are set by the prescriber.",
-    "Hourly volumes still need recording on the balance chart."
-   ],
+   "explanations_wrong": {
+    "1": "Observations are still needed alongside output measurement.",
+    "2": "Fluid orders are set by the prescriber.",
+    "3": "Hourly volumes still need recording on the balance chart."
+   },
    "key_point": "Urometer: hourly volumes show oliguria early.",
    "id": "gulf-0850"
   },
@@ -619,11 +611,11 @@
     0
    ],
    "explanation_correct": "Comparing lying and standing pressures with symptoms detects the fall that causes falls on mobilisation.",
-   "explanations_wrong": [
-    "A standing reading alone gives nothing to compare.",
-    "One sitting reading does not show a postural change.",
-    "Exercise alters the reading and is not part of the test."
-   ],
+   "explanations_wrong": {
+    "1": "A standing reading alone gives nothing to compare.",
+    "2": "One sitting reading does not show a postural change.",
+    "3": "Exercise alters the reading and is not part of the test."
+   },
    "key_point": "Postural drop: lying then standing, ask about dizziness.",
    "id": "gulf-0851"
   },
@@ -645,11 +637,11 @@
     0
    ],
    "explanation_correct": "Less restrictive measures are tried first because restraints carry risks and are used only when other measures fail.",
-   "explanations_wrong": [
-    "Earlier restraint increases risk without trying safer options.",
-    "Sedation without a prescription is not permitted.",
-    "Isolation increases confusion and does not address the risk."
-   ],
+   "explanations_wrong": {
+    "1": "Earlier restraint increases risk without trying safer options.",
+    "2": "Sedation without a prescription is not permitted.",
+    "3": "Isolation increases confusion and does not address the risk."
+   },
    "key_point": "Restraint: try supervision and diversion first.",
    "id": "gulf-0852"
   },
@@ -671,11 +663,11 @@
     0
    ],
    "explanation_correct": "A non-rebreather with a reservoir delivers a high fraction of inspired oxygen, which is used in emergencies such as severe hypoxia.",
-   "explanations_wrong": [
-    "Low-flow humidified oxygen is given by nasal cannula.",
-    "The mask does not measure saturation.",
-    "Nebulised drugs use a different mask."
-   ],
+   "explanations_wrong": {
+    "1": "Low-flow humidified oxygen is given by nasal cannula.",
+    "2": "The mask does not measure saturation.",
+    "3": "Nebulised drugs use a different mask."
+   },
    "key_point": "Non-rebreather: high concentration oxygen in an emergency.",
    "id": "gulf-0853"
   },
@@ -697,11 +689,11 @@
     0
    ],
    "explanation_correct": "Moving early improves lung expansion, venous return and muscle function, which reduces complications.",
-   "explanations_wrong": [
-    "Anaesthetic recovery is not shortened by walking.",
-    "Analgesia is still needed for comfort and movement.",
-    "Breathing exercises remain important alongside walking."
-   ],
+   "explanations_wrong": {
+    "1": "Anaesthetic recovery is not shortened by walking.",
+    "2": "Analgesia is still needed for comfort and movement.",
+    "3": "Breathing exercises remain important alongside walking."
+   },
    "key_point": "Early walking: fewer chest infections, clots and weakness.",
    "id": "gulf-0854"
   },
@@ -723,11 +715,11 @@
     0
    ],
    "explanation_correct": "Privacy, minimal exposure and explanation respect dignity, which affects how the patient experiences personal care.",
-   "explanations_wrong": [
-    "An open door exposes the patient to others.",
-    "Full exposure at once removes privacy and comfort.",
-    "Clearing other patients without explanation is disruptive and undignified."
-   ],
+   "explanations_wrong": {
+    "1": "An open door exposes the patient to others.",
+    "2": "Full exposure at once removes privacy and comfort.",
+    "3": "Clearing other patients without explanation is disruptive and undignified."
+   },
    "key_point": "Personal care: privacy, cover, explain.",
    "id": "gulf-0855"
   },
@@ -749,11 +741,11 @@
     0
    ],
    "explanation_correct": "Skill mix must match patient acuity, and the concern is escalated so staffing or workload can be adjusted and risk managed.",
-   "explanations_wrong": [
-    "Assistants cannot take on assessment and clinical judgement.",
-    "Reducing observations hides deterioration.",
-    "Unrecorded delays disrupt care across the hospital."
-   ],
+   "explanations_wrong": {
+    "1": "Assistants cannot take on assessment and clinical judgement.",
+    "2": "Reducing observations hides deterioration.",
+    "3": "Unrecorded delays disrupt care across the hospital."
+   },
    "key_point": "Skill mix: escalate and match staff to risk.",
    "id": "gulf-0856"
   },
@@ -775,11 +767,11 @@
     0
    ],
    "explanation_correct": "Objective entries record what is seen, measured and reported by the patient, which is accurate and defensible.",
-   "explanations_wrong": [
-    "Being difficult is a judgement about the patient.",
-    "Exaggerating is an opinion, not an observation.",
-    "Looks like is an interpretation rather than a measured finding."
-   ],
+   "explanations_wrong": {
+    "1": "Being difficult is a judgement about the patient.",
+    "2": "Exaggerating is an opinion, not an observation.",
+    "3": "Looks like is an interpretation rather than a measured finding."
+   },
    "key_point": "Documentation: describe what you see and measure.",
    "id": "gulf-0857"
   },
@@ -801,11 +793,11 @@
     0
    ],
    "explanation_correct": "Specific feedback that explains the reason and checks improvement addresses the gap while keeping the record reliable.",
-   "explanations_wrong": [
-    "Formal action before any feedback is disproportionate and misses a learning opportunity.",
-    "Covering the gap silently leaves the practice unchanged.",
-    "Reassignment without explanation does not correct the practice."
-   ],
+   "explanations_wrong": {
+    "1": "Formal action before any feedback is disproportionate and misses a learning opportunity.",
+    "2": "Covering the gap silently leaves the practice unchanged.",
+    "3": "Reassignment without explanation does not correct the practice."
+   },
    "key_point": "Feedback: explain why, show the gap, check progress.",
    "id": "gulf-0858"
   }

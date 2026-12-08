@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Noisy breathing with tongue swelling suggests airway obstruction, which is the highest priority.",
-   "explanations_wrong": [
-    "Pain relief is important but not immediately life threatening.",
-    "Discharge paperwork can wait until the urgent assessments are done.",
-    "A routine dressing change is not urgent."
-   ],
+   "explanations_wrong": {
+    "1": "Pain relief is important but not immediately life threatening.",
+    "2": "Discharge paperwork can wait until the urgent assessments are done.",
+    "3": "A routine dressing change is not urgent."
+   },
    "key_point": "Airway problem: assess first.",
    "id": "nclex-0956"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "A stable client with routine care needs matches the practical nurse's scope with supervision available.",
-   "explanations_wrong": [
-    "New confusion with fever needs nursing assessment.",
-    "A recent catheterisation needs close monitoring.",
-    "A new tracheostomy needs advanced airway skills."
-   ],
+   "explanations_wrong": {
+    "1": "New confusion with fever needs nursing assessment.",
+    "2": "A recent catheterisation needs close monitoring.",
+    "3": "A new tracheostomy needs advanced airway skills."
+   },
    "key_point": "Practical nurse: stable clients, routine care.",
    "id": "nclex-0781"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Asking the client and involving the dietitian respects his practice while meeting nutritional needs.",
-   "explanations_wrong": [
-    "Refusing to accommodate ignores a legitimate need.",
-    "Assumptions may be wrong for this individual.",
-    "Food brought from home needs discussion of safety and nutrition."
-   ],
+   "explanations_wrong": {
+    "1": "Refusing to accommodate ignores a legitimate need.",
+    "2": "Assumptions may be wrong for this individual.",
+    "3": "Food brought from home needs discussion of safety and nutrition."
+   },
    "key_point": "Cultural diet: ask the client, involve the dietitian.",
    "id": "nclex-0782"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "A valid advance directive guides care when the client cannot speak, so it is honoured and communicated to the team.",
-   "explanations_wrong": [
-    "Intubation against a valid directive disregards the client's wishes.",
-    "The document, not the family's immediate preference, records his decision.",
-    "Waiting for a court order is unnecessary when a valid directive exists."
-   ],
+   "explanations_wrong": {
+    "1": "Intubation against a valid directive disregards the client's wishes.",
+    "2": "The document, not the family's immediate preference, records his decision.",
+    "3": "Waiting for a court order is unnecessary when a valid directive exists."
+   },
    "key_point": "Advance directive: honour it and inform the team.",
    "id": "nclex-0783"
   },
@@ -155,11 +155,7 @@
     0
    ],
    "explanation_correct": "Client safety requires the concern to be raised directly and then formally if the practice continues.",
-   "explanations_wrong": [
-    "Silence leaves clients exposed to infection.",
-    "Discussing it with others does not correct the practice.",
-    "Taking over the task hides the problem."
-   ],
+   "explanations_wrong": {},
    "key_point": "Unsafe practice: raise it, then report it.",
    "id": "nclex-0784"
   },
@@ -181,11 +177,7 @@
     0
    ],
    "explanation_correct": "The hold parameter is met, so the dose is withheld and the prescriber informed.",
-   "explanations_wrong": [
-    "Giving the drug against the parameter risks symptomatic bradycardia.",
-    "Halving the dose is not what the prescription says.",
-    "Food does not change the effect on the heart rate."
-   ],
+   "explanations_wrong": {},
    "key_point": "Hold parameter met: withhold and notify.",
    "id": "nclex-0785"
   },
@@ -207,11 +199,11 @@
     0
    ],
    "explanation_correct": "Cross-reactivity is possible, so the documented allergy is verified and the prescriber consulted before administration.",
-   "explanations_wrong": [
-    "Assuming no cross-reactivity is unsafe.",
-    "A test dose is not given without a prescribed protocol.",
-    "Recording an allergy after a dose misses the risk."
-   ],
+   "explanations_wrong": {
+    "1": "Assuming no cross-reactivity is unsafe.",
+    "2": "A test dose is not given without a prescribed protocol.",
+    "3": "Recording an allergy after a dose misses the risk."
+   },
    "key_point": "Penicillin allergy: clarify before a cephalosporin.",
    "id": "nclex-0786"
   },
@@ -233,11 +225,11 @@
     0
    ],
    "explanation_correct": "Opioids slow the bowel, so preventive bowel care is started at the same time as the opioid.",
-   "explanations_wrong": [
-    "Laxatives do not increase analgesia.",
-    "Laxatives do not prevent dependence.",
-    "Fluids and fibre still matter alongside the laxative."
-   ],
+   "explanations_wrong": {
+    "1": "Laxatives do not increase analgesia.",
+    "2": "Laxatives do not prevent dependence.",
+    "3": "Fluids and fibre still matter alongside the laxative."
+   },
    "key_point": "Opioids: prevent constipation from the start.",
    "id": "nclex-0787"
   },
@@ -259,11 +251,11 @@
     0
    ],
    "explanation_correct": "A conscious client who can swallow is treated with fast carbohydrate and the glucose rechecked, repeating if still low.",
-   "explanations_wrong": [
-    "Insulin would lower the glucose further.",
-    "Protein alone acts too slowly.",
-    "Waiting an hour risks severe hypoglycaemia."
-   ],
+   "explanations_wrong": {
+    "1": "Insulin would lower the glucose further.",
+    "2": "Protein alone acts too slowly.",
+    "3": "Waiting an hour risks severe hypoglycaemia."
+   },
    "key_point": "Hypoglycaemia: 15 g fast carbohydrate, recheck.",
    "id": "nclex-0788"
   },
@@ -285,11 +277,11 @@
     0
    ],
    "explanation_correct": "Supplies at the door allow correct donning and doffing without contaminating the corridor.",
-   "explanations_wrong": [
-    "Personal clothing in the corridor is not appropriate storage.",
-    "Shared equipment spreads organisms.",
-    "Medications are not stored inside an isolation room."
-   ],
+   "explanations_wrong": {
+    "1": "Personal clothing in the corridor is not appropriate storage.",
+    "2": "Shared equipment spreads organisms.",
+    "3": "Medications are not stored inside an isolation room."
+   },
    "key_point": "Contact precautions: supplies at the door.",
    "id": "nclex-0789"
   },
@@ -311,11 +303,11 @@
     0
    ],
    "explanation_correct": "The rights of administration are checked against the written order at the time of giving.",
-   "explanations_wrong": [
-    "A colleague confirming from memory is an unreliable check.",
-    "Preparing in advance increases errors and labelling mistakes.",
-    "Medicines left at the bedside can be taken incorrectly."
-   ],
+   "explanations_wrong": {
+    "1": "A colleague confirming from memory is an unreliable check.",
+    "2": "Preparing in advance increases errors and labelling mistakes.",
+    "3": "Medicines left at the bedside can be taken incorrectly."
+   },
    "key_point": "Medication: check the rights against the order.",
    "id": "nclex-0790"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "Oxygen enriches the surrounding air, so flames and smoking are kept away.",
-   "explanations_wrong": [
-    "Petroleum products increase fire risk.",
-    "The flow is set by prescription.",
-    "Cylinders must be secured upright."
-   ],
+   "explanations_wrong": {
+    "1": "Petroleum products increase fire risk.",
+    "2": "The flow is set by prescription.",
+    "3": "Cylinders must be secured upright."
+   },
    "key_point": "Oxygen: no flames, no smoking.",
    "id": "nclex-0791"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "Sweating, tremor and confusion reflect the adrenergic and neurological response to a low glucose.",
-   "explanations_wrong": [
-    "Polyuria and thirst suggest hyperglycaemia.",
-    "Flushed dry skin with deep breathing suggests another metabolic state.",
-    "Bradycardia with hypertension is not typical of hypoglycaemia."
-   ],
+   "explanations_wrong": {
+    "1": "Polyuria and thirst suggest hyperglycaemia.",
+    "2": "Flushed dry skin with deep breathing suggests another metabolic state.",
+    "3": "Bradycardia with hypertension is not typical of hypoglycaemia."
+   },
    "key_point": "Hypoglycaemia: sweating, tremor, confusion.",
    "id": "nclex-0792"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "Dry membranes, concentrated urine and rising urea reflect a fluid deficit, which is common and easily missed in older clients.",
-   "explanations_wrong": [
-    "A bounding pulse with crackles suggests fluid excess.",
-    "Weight gain with oedema suggests overload.",
-    "A raised venous pressure suggests overload."
-   ],
+   "explanations_wrong": {
+    "1": "A bounding pulse with crackles suggests fluid excess.",
+    "2": "Weight gain with oedema suggests overload.",
+    "3": "A raised venous pressure suggests overload."
+   },
    "key_point": "Dehydration: dry mouth, concentrated urine, rising urea.",
    "id": "nclex-0793"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "Cyanosis appears late, when oxygen saturation has fallen considerably, so earlier signs must be acted on first.",
-   "explanations_wrong": [
-    "Restlessness is an early sign.",
-    "Tachycardia appears early as the body compensates.",
-    "Confusion is early rather than late."
-   ],
+   "explanations_wrong": {
+    "1": "Restlessness is an early sign.",
+    "2": "Tachycardia appears early as the body compensates.",
+    "3": "Confusion is early rather than late."
+   },
    "key_point": "Cyanosis is a late sign of hypoxia.",
    "id": "nclex-0794"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Knowing her normal and reporting persistent changes covers lumps, skin and nipple changes without unnecessary testing.",
-   "explanations_wrong": [
-    "Rigid monthly timing alone misses changes noticed at other times.",
-    "Skin and nipple changes are important too.",
-    "Monthly imaging is not recommended."
-   ],
+   "explanations_wrong": {
+    "1": "Rigid monthly timing alone misses changes noticed at other times.",
+    "2": "Skin and nipple changes are important too.",
+    "3": "Monthly imaging is not recommended."
+   },
    "key_point": "Breast awareness: know your normal, report persistent change.",
    "id": "nclex-0795"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "Reviewing the record identifies gaps so missing doses can be offered on schedule.",
-   "explanations_wrong": [
-    "School attendance is not the clinical purpose.",
-    "The record supports rather than replaces parental responsibility.",
-    "Comparison with other children is not the aim."
-   ],
+   "explanations_wrong": {
+    "1": "School attendance is not the clinical purpose.",
+    "2": "The record supports rather than replaces parental responsibility.",
+    "3": "Comparison with other children is not the aim."
+   },
    "key_point": "Well visit: check the immunisation record for gaps.",
    "id": "nclex-0796"
   },
@@ -493,11 +485,11 @@
     0
    ],
    "explanation_correct": "Fluids and frequent mouth care relieve dryness caused by oxygen, while harsh rinses and suction cause further irritation.",
-   "explanations_wrong": [
-    "Fluid restriction worsens dryness.",
-    "Hourly strong antiseptic irritates the mucosa.",
-    "Routine suctioning dries and damages the mouth."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid restriction worsens dryness.",
+    "2": "Hourly strong antiseptic irritates the mucosa.",
+    "3": "Routine suctioning dries and damages the mouth."
+   },
    "key_point": "Dry mouth: sips and mouth care.",
    "id": "nclex-0797"
   },
@@ -519,11 +511,11 @@
     0
    ],
    "explanation_correct": "Daily washing and drying with skin checks and heel offloading prevents maceration and pressure injury.",
-   "explanations_wrong": [
-    "Lotion between the toes encourages fungal growth.",
-    "Daily nail cutting risks injury.",
-    "Wet socks macerate the skin and encourage fungal infection."
-   ],
+   "explanations_wrong": {
+    "1": "Lotion between the toes encourages fungal growth.",
+    "2": "Daily nail cutting risks injury.",
+    "3": "Wet socks macerate the skin and encourage fungal infection."
+   },
    "key_point": "Bed-bound feet: wash, dry, check, offload the heels.",
    "id": "nclex-0798"
   },
@@ -545,11 +537,11 @@
     0
    ],
    "explanation_correct": "A stroke with a weak cough impairs airway protection during swallowing, which raises aspiration risk.",
-   "explanations_wrong": [
-    "A wrist fracture does not affect swallowing.",
-    "Hypertension does not impair swallowing.",
-    "Knee surgery does not affect airway protection."
-   ],
+   "explanations_wrong": {
+    "1": "A wrist fracture does not affect swallowing.",
+    "2": "Hypertension does not impair swallowing.",
+    "3": "Knee surgery does not affect airway protection."
+   },
    "key_point": "Weak cough after stroke: high aspiration risk.",
    "id": "nclex-0799"
   },
@@ -571,11 +563,11 @@
     0
    ],
    "explanation_correct": "Movement, compression and prescribed prophylaxis reduce venous stasis after surgery.",
-   "explanations_wrong": [
-    "Prolonged bed rest increases venous stasis in the legs.",
-    "Crossing the legs obstructs venous return.",
-    "Massage can dislodge an existing clot."
-   ],
+   "explanations_wrong": {
+    "1": "Prolonged bed rest increases venous stasis in the legs.",
+    "2": "Crossing the legs obstructs venous return.",
+    "3": "Massage can dislodge an existing clot."
+   },
    "key_point": "After surgery: mobilise, compress, give prophylaxis.",
    "id": "nclex-0800"
   },
@@ -597,11 +589,11 @@
     0
    ],
    "explanation_correct": "A latex-free environment with clear signage prevents accidental exposure, which can cause a severe reaction.",
-   "explanations_wrong": [
-    "Brief exposure can still trigger a reaction.",
-    "Powdered gloves disperse latex particles.",
-    "Even mild allergy can escalate with repeated exposure."
-   ],
+   "explanations_wrong": {
+    "1": "Brief exposure can still trigger a reaction.",
+    "2": "Powdered gloves disperse latex particles.",
+    "3": "Even mild allergy can escalate with repeated exposure."
+   },
    "key_point": "Latex allergy: latex-free room and supplies.",
    "id": "nclex-0801"
   },
@@ -623,11 +615,7 @@
     0
    ],
    "explanation_correct": "Presence and acknowledgement allow the client to express feelings without being shut down.",
-   "explanations_wrong": [
-    "False reassurance closes the conversation.",
-    "Redirecting avoids the client's feelings.",
-    "Telling him to be grateful dismisses his grief."
-   ],
+   "explanations_wrong": {},
    "key_point": "Grief: sit, listen, do not offer false reassurance.",
    "id": "nclex-0802"
   },
@@ -649,11 +637,11 @@
     0
    ],
    "explanation_correct": "Slow breathing and a simple focus reduce physiological arousal, which helps the client regain control.",
-   "explanations_wrong": [
-    "Flooding with every fear increases anxiety.",
-    "Leaving him alone removes the support that helps him settle.",
-    "Telling someone to stop feeling anxious does not help."
-   ],
+   "explanations_wrong": {
+    "1": "Flooding with every fear increases anxiety.",
+    "2": "Leaving him alone removes the support that helps him settle.",
+    "3": "Telling someone to stop feeling anxious does not help."
+   },
    "key_point": "Anxiety: slow breathing and a simple focus.",
    "id": "nclex-0803"
   }

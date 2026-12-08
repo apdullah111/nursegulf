@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -72,11 +72,7 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A cough for weeks with blood streaked sputum, night sweats and weight loss is the classic presentation, and the history adds to the risk.",
-   "explanations_wrong": [
-    "A low grade temperature and a modest pulse support the picture but are not specific.",
-    "These observations are close to normal and do not point to the diagnosis.",
-    "The social history raises risk but is not a clinical finding of the disease."
-   ],
+   "explanations_wrong": {},
    "key_point": "Tuberculosis: weeks of cough, blood streaked sputum, night sweats, weight loss.",
    "case_id": "nclex-case-065",
    "cj_step": "recognize cues",
@@ -100,11 +96,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Tuberculosis spreads through small airborne particles that remain suspended and are inhaled into the lung, which is why airborne precautions start before confirmation.",
-   "explanations_wrong": [
-    "Contact spread is not how pulmonary tuberculosis passes between people.",
-    "Airborne precautions protect others from him rather than the other way round.",
-    "Precautions start on suspicion, not on confirmation."
-   ],
+   "explanations_wrong": {
+    "1": "Contact spread is not how pulmonary tuberculosis passes between people.",
+    "2": "Airborne precautions protect others from him rather than the other way round.",
+    "3": "Precautions start on suspicion, not on confirmation."
+   },
    "key_point": "Suspected tuberculosis: airborne precautions start before confirmation.",
    "case_id": "nclex-case-065",
    "cj_step": "analyze cues",
@@ -128,11 +124,7 @@
    ],
    "correct_index": 0,
    "explanation_correct": "He has been in a shared bay, so stopping airborne spread is the immediate action that protects everyone on the ward.",
-   "explanations_wrong": [
-    "Nutrition matters but does not come before containing the spread.",
-    "Anxiety is real but is not the immediate risk.",
-    "Follow up is arranged once the acute issues are managed."
-   ],
+   "explanations_wrong": {},
    "key_point": "Suspected tuberculosis: contain the spread first.",
    "case_id": "nclex-case-065",
    "cj_step": "prioritize hypotheses",
@@ -156,11 +148,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A negative pressure room, a mask for the move and airborne precautions for staff are what stop transmission while the tests are pending.",
-   "explanations_wrong": [
-    "Curtains do not contain airborne particles.",
-    "A nebuliser in a shared bay spreads particles widely.",
-    "Waiting for the result leaves others exposed."
-   ],
+   "explanations_wrong": {
+    "1": "Curtains do not contain airborne particles.",
+    "2": "A nebuliser in a shared bay spreads particles widely.",
+    "3": "Waiting for the result leaves others exposed."
+   },
    "key_point": "Tuberculosis plan: negative pressure room, mask for transfer, airborne precautions.",
    "case_id": "nclex-case-065",
    "cj_step": "generate solutions",
@@ -184,11 +176,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "The mask is replaced at once and the move completed quickly with as few people exposed as possible.",
-   "explanations_wrong": [
-    "Continuing while he is unmasked exposes everyone in the corridor.",
-    "Returning him to the shared bay defeats the purpose.",
-    "Nasal cannula oxygen does not contain his cough."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing while he is unmasked exposes everyone in the corridor.",
+    "2": "Returning him to the shared bay defeats the purpose.",
+    "3": "Nasal cannula oxygen does not contain his cough."
+   },
    "key_point": "Unmasked during transfer: stop, replace the mask, finish the move fast.",
    "case_id": "nclex-case-065",
    "cj_step": "take action",
@@ -212,11 +204,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Negative smears on treatment allow the precautions to end, while the full course and contact tracing continue.",
-   "explanations_wrong": [
-    "A full course is needed even when he feels better.",
-    "Negative results on treatment do not mean the diagnosis was wrong.",
-    "Sputum is checked again during treatment."
-   ],
+   "explanations_wrong": {
+    "1": "A full course is needed even when he feels better.",
+    "2": "Negative results on treatment do not mean the diagnosis was wrong.",
+    "3": "Sputum is checked again during treatment."
+   },
    "key_point": "Precautions end with negative smears; treatment and tracing continue.",
    "case_id": "nclex-case-065",
    "cj_step": "evaluate outcomes",
@@ -243,11 +235,11 @@
     0
    ],
    "explanation_correct": "A professional interpreter protects accuracy and confidentiality, and the nurse speaks to the client directly.",
-   "explanations_wrong": [
-    "A child should not carry medical interpreting.",
-    "Gestures risk serious misunderstanding of treatment.",
-    "Another client must not hear his private information."
-   ],
+   "explanations_wrong": {
+    "1": "A child should not carry medical interpreting.",
+    "2": "Gestures risk serious misunderstanding of treatment.",
+    "3": "Another client must not hear his private information."
+   },
    "key_point": "Use a professional interpreter and speak to the client.",
    "id": "nclex-1632"
   },
@@ -269,11 +261,11 @@
     0
    ],
    "explanation_correct": "A single room with the right ventilation is a clinical need for a suspected airborne infection, which outranks preferences for quiet or privacy.",
-   "explanations_wrong": [
-    "A quiet room is a comfort request, not a clinical need.",
-    "Family privacy is a preference rather than a clinical requirement.",
-    "A routine test does not need a single room."
-   ],
+   "explanations_wrong": {
+    "1": "A quiet room is a comfort request, not a clinical need.",
+    "2": "Family privacy is a preference rather than a clinical requirement.",
+    "3": "A routine test does not need a single room."
+   },
    "key_point": "Single room goes to the clinical need: suspected airborne infection.",
    "id": "nclex-1633"
   },
@@ -295,11 +287,11 @@
     0
    ],
    "explanation_correct": "The next nurse needs the clinical state, the concern and what has already been done to address it.",
-   "explanations_wrong": [
-    "A task list does not convey what the next nurse must handle.",
-    "Personal views about relatives do not belong in a report.",
-    "Employment history is in the record and is not the priority."
-   ],
+   "explanations_wrong": {
+    "1": "A task list does not convey what the next nurse must handle.",
+    "2": "Personal views about relatives do not belong in a report.",
+    "3": "Employment history is in the record and is not the priority."
+   },
    "key_point": "Report the clinical picture, the concern and what has been tried.",
    "id": "nclex-1634"
   },
@@ -321,11 +313,11 @@
     0
    ],
    "explanation_correct": "Vitamin C improves absorption of oral iron, and dark stools are a harmless effect.",
-   "explanations_wrong": [
-    "Tea and coffee reduce iron absorption.",
-    "Iron is absorbed better on an empty stomach where it is tolerated.",
-    "Iron is continued until the stores are replaced, not until he feels better."
-   ],
+   "explanations_wrong": {
+    "1": "Tea and coffee reduce iron absorption.",
+    "2": "Iron is absorbed better on an empty stomach where it is tolerated.",
+    "3": "Iron is continued until the stores are replaced, not until he feels better."
+   },
    "key_point": "Oral iron: vitamin C helps, dark stools are expected, continue the course.",
    "id": "nclex-1635"
   },
@@ -347,11 +339,11 @@
     0
    ],
    "explanation_correct": "A pulse this slow with symptoms needs the dose held and the prescriber told, because the drug slows the heart further.",
-   "explanations_wrong": [
-    "A pulse of 50 with dizziness is not a target effect.",
-    "Splitting a prescribed dose is not a nursing decision.",
-    "Lying down does not address the cause."
-   ],
+   "explanations_wrong": {
+    "1": "A pulse of 50 with dizziness is not a target effect.",
+    "2": "Splitting a prescribed dose is not a nursing decision.",
+    "3": "Lying down does not address the cause."
+   },
    "key_point": "Beta blocker with a slow pulse and dizziness: hold and report.",
    "id": "nclex-1636"
   },
@@ -373,11 +365,11 @@
     0
    ],
    "explanation_correct": "Completing the prescribed course reduces relapse and resistance, and leftover antibiotics are never saved.",
-   "explanations_wrong": [
-    "Stopping early risks relapse and resistance.",
-    "Leftover antibiotics are not kept for later use.",
-    "Doubling doses is unsafe and is not a substitute."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping early risks relapse and resistance.",
+    "2": "Leftover antibiotics are not kept for later use.",
+    "3": "Doubling doses is unsafe and is not a substitute."
+   },
    "key_point": "Finish the antibiotic course; never save leftovers.",
    "id": "nclex-1637"
   },
@@ -399,11 +391,11 @@
     0
    ],
    "explanation_correct": "A low bed with supervision and alarms addresses the climbing, while raising all four rails or tying him down are restraint and injury risks.",
-   "explanations_wrong": [
-    "Four raised rails are a restraint and a serious injury risk.",
-    "Tying with a sheet is unsafe restraint and can cause injury.",
-    "Family members should not physically hold a confused client."
-   ],
+   "explanations_wrong": {
+    "1": "Four raised rails are a restraint and a serious injury risk.",
+    "2": "Tying with a sheet is unsafe restraint and can cause injury.",
+    "3": "Family members should not physically hold a confused client."
+   },
    "key_point": "Climbing over rails: low bed, rails down, supervision and alarms.",
    "id": "nclex-1638"
   },
@@ -425,11 +417,11 @@
     0
    ],
    "explanation_correct": "Cooling starts immediately with the observations checked, because heat illness can progress quickly.",
-   "explanations_wrong": [
-    "A hot drink adds heat to a body that is already too hot.",
-    "Resting in the sun keeps him hot.",
-    "Sending him back to work after heat illness is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A hot drink adds heat to a body that is already too hot.",
+    "2": "Resting in the sun keeps him hot.",
+    "3": "Sending him back to work after heat illness is unsafe."
+   },
    "key_point": "Heat illness: cool first, then assess and rehydrate.",
    "id": "nclex-1639"
   },
@@ -451,11 +443,11 @@
     0
    ],
    "explanation_correct": "Deep breathing, effective coughing with pain controlled and early movement are what re-expand the bases after surgery.",
-   "explanations_wrong": [
-    "Lying flat keeps the bases collapsed.",
-    "Suppressing the cough keeps secretions in place.",
-    "Fluid restriction thickens secretions."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat keeps the bases collapsed.",
+    "2": "Suppressing the cough keeps secretions in place.",
+    "3": "Fluid restriction thickens secretions."
+   },
    "key_point": "After surgery: deep breathe, cough with analgesia, mobilise.",
    "id": "nclex-1640"
   },
@@ -477,11 +469,11 @@
     0
    ],
    "explanation_correct": "A fever with tachycardia, low pressure and warm flushed skin fits the vasodilation of sepsis rather than simple dehydration.",
-   "explanations_wrong": [
-    "Dehydration usually brings cool skin and a high urine concentration rather than flushing.",
-    "A cold environment would give cool skin and a low temperature.",
-    "A reaction from the previous day would not present this way now."
-   ],
+   "explanations_wrong": {
+    "1": "Dehydration usually brings cool skin and a high urine concentration rather than flushing.",
+    "2": "A cold environment would give cool skin and a low temperature.",
+    "3": "A reaction from the previous day would not present this way now."
+   },
    "key_point": "Fever, tachycardia, low pressure, warm flushed skin: think sepsis.",
    "id": "nclex-1641"
   },
@@ -503,11 +495,11 @@
     0
    ],
    "explanation_correct": "Output this low needs a report and a check for obstruction or a fluid problem.",
-   "explanations_wrong": [
-    "120 mL over six hours is well below an adequate output.",
-    "A diuretic would worsen a fluid deficit.",
-    "Restricting fluids lowers the output further."
-   ],
+   "explanations_wrong": {
+    "1": "120 mL over six hours is well below an adequate output.",
+    "2": "A diuretic would worsen a fluid deficit.",
+    "3": "Restricting fluids lowers the output further."
+   },
    "key_point": "Low urine output: report it and look for obstruction or dehydration.",
    "id": "nclex-1642"
   },
@@ -529,11 +521,11 @@
     0
    ],
    "explanation_correct": "Cultures taken before antibiotics give the best chance of identifying the organism, as long as treatment is not delayed.",
-   "explanations_wrong": [
-    "Waiting for results delays antibiotics in sepsis.",
-    "Cultures are taken from separate sites as well as any line.",
-    "Antibiotics first reduce the chance of a positive culture."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for results delays antibiotics in sepsis.",
+    "2": "Cultures are taken from separate sites as well as any line.",
+    "3": "Antibiotics first reduce the chance of a positive culture."
+   },
    "key_point": "Sepsis: cultures before antibiotics if that does not delay treatment.",
    "id": "nclex-1643"
   },
@@ -555,11 +547,11 @@
     0
    ],
    "explanation_correct": "Dentures are removed for mouth care, cleaned and kept in water so they do not warp, and the mouth itself is cleaned.",
-   "explanations_wrong": [
-    "Leaving them in all the time causes sores and infection.",
-    "Hot water warps dentures so they no longer fit.",
-    "A tissue on a locker is how dentures are lost or broken."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving them in all the time causes sores and infection.",
+    "2": "Hot water warps dentures so they no longer fit.",
+    "3": "A tissue on a locker is how dentures are lost or broken."
+   },
    "key_point": "Dentures: remove, clean, store in water, and clean the mouth too.",
    "id": "nclex-1644"
   },
@@ -581,11 +573,11 @@
     0
    ],
    "explanation_correct": "The honest answer is that no level is completely safe and the advice depends on his conditions and medicines.",
-   "explanations_wrong": [
-    "A fixed daily amount is not appropriate advice for everyone.",
-    "Driving is a separate risk from health harm.",
-    "Feeling drunk is not how harm is measured."
-   ],
+   "explanations_wrong": {
+    "1": "A fixed daily amount is not appropriate advice for everyone.",
+    "2": "Driving is a separate risk from health harm.",
+    "3": "Feeling drunk is not how harm is measured."
+   },
    "key_point": "Alcohol: no completely safe level; advice depends on his health and medicines.",
    "id": "nclex-1645"
   },
@@ -607,11 +599,11 @@
     0
    ],
    "explanation_correct": "Shade, clothing and reapplied sunscreen are what protect the skin, and a tan is itself a sign of damage.",
-   "explanations_wrong": [
-    "Sunscreen wears off and needs reapplying.",
-    "A tan does not protect against further damage.",
-    "Sunbeds add to skin cancer risk."
-   ],
+   "explanations_wrong": {
+    "1": "Sunscreen wears off and needs reapplying.",
+    "2": "A tan does not protect against further damage.",
+    "3": "Sunbeds add to skin cancer risk."
+   },
    "key_point": "Sun protection: shade, cover up, reapply sunscreen.",
    "id": "nclex-1646"
   },
@@ -633,10 +625,10 @@
     "Take the dose at bedtime so it works overnight"
    ],
    "explanation_correct": "Morning dosing, daily weights, reporting dizziness and reporting cramps all fit safe diuretic use.",
-   "explanations_wrong": [
-    "Stopping the tablet on his own is unsafe.",
-    "Bedtime dosing means he is up all night passing urine."
-   ],
+   "explanations_wrong": {
+    "4": "Stopping the tablet on his own is unsafe.",
+    "5": "Bedtime dosing means he is up all night passing urine."
+   },
    "key_point": "Diuretic: morning dose, daily weights, report dizziness and cramps.",
    "correct_index": 0,
    "correct_indices": [
@@ -665,10 +657,10 @@
     "Bring other children in to cheer him up"
    ],
    "explanation_correct": "Hand hygiene, the mask the staff advise, checking in first and staying away when unwell are the right instructions for visitors.",
-   "explanations_wrong": [
-    "Sharing a water jug spreads infection.",
-    "Bringing children into a room with a droplet infection adds risk."
-   ],
+   "explanations_wrong": {
+    "4": "Sharing a water jug spreads infection.",
+    "5": "Bringing children into a room with a droplet infection adds risk."
+   },
    "key_point": "Droplet precautions: hand hygiene, mask as advised, check in, stay away if unwell.",
    "correct_index": 0,
    "correct_indices": [
@@ -697,10 +689,10 @@
     "The details of another client's argument with a relative"
    ],
    "explanation_correct": "Allergies, precautions, pending results and resuscitation status are all safety critical at handover.",
-   "explanations_wrong": [
-    "Personal views are not part of a clinical handover.",
-    "Another client's private conflict does not belong in this handover."
-   ],
+   "explanations_wrong": {
+    "4": "Personal views are not part of a clinical handover.",
+    "5": "Another client's private conflict does not belong in this handover."
+   },
    "key_point": "Handover must carry allergies, precautions, pending results and resuscitation status.",
    "correct_index": 0,
    "correct_indices": [
@@ -729,10 +721,10 @@
     "A pulse of 68/min lying and sitting"
    ],
    "explanation_correct": "Postural pulse rise, dark small volume urine, dry mouth, reduced turgor and new confusion all fit dehydration in an older adult.",
-   "explanations_wrong": [
-    "Clear pale urine in large volumes suggests good hydration.",
-    "A steady pulse on sitting is not the dehydration pattern."
-   ],
+   "explanations_wrong": {
+    "4": "Clear pale urine in large volumes suggests good hydration.",
+    "5": "A steady pulse on sitting is not the dehydration pattern."
+   },
    "key_point": "Older adult dehydration: postural pulse rise, dark urine, dry mouth, confusion.",
    "correct_index": 0,
    "correct_indices": [
@@ -761,10 +753,10 @@
     "Suggest she just tries harder to cope"
    ],
    "explanation_correct": "Exploring her day, offering practical support, asking about help and normalising her exhaustion all support a carer.",
-   "explanations_wrong": [
-    "Telling her to be grateful dismisses her exhaustion.",
-    "Telling her to try harder adds blame without help."
-   ],
+   "explanations_wrong": {
+    "4": "Telling her to be grateful dismisses her exhaustion.",
+    "5": "Telling her to try harder adds blame without help."
+   },
    "key_point": "Carer support: explore the day, offer respite, normalise exhaustion.",
    "correct_index": 0,
    "correct_indices": [
@@ -789,11 +781,11 @@
     "A kidney stone"
    ],
    "explanation_correct": "Clear pale yellow urine with good volume is the appearance of normal hydration.",
-   "explanations_wrong": [
-    "Infection usually brings cloudy or offensive urine.",
-    "A high glucose does not turn urine this colour.",
-    "A stone does not change the colour in this way."
-   ],
+   "explanations_wrong": {
+    "1": "Infection usually brings cloudy or offensive urine.",
+    "2": "A high glucose does not turn urine this colour.",
+    "3": "A stone does not change the colour in this way."
+   },
    "key_point": "Clear pale urine with good volume means normal hydration.",
    "correct_index": 0,
    "correct_indices": [
@@ -815,11 +807,7 @@
     "D"
    ],
    "explanation_correct": "Vitamin K is the one that affects clotting and interacts with warfarin, so intake is kept steady rather than stopped.",
-   "explanations_wrong": [
-    "Vitamin C does not affect warfarin clotting.",
-    "Vitamin B12 is not the interacting vitamin.",
-    "Vitamin D is not the interacting vitamin."
-   ],
+   "explanations_wrong": {},
    "key_point": "Warfarin interacts with vitamin K, so keep greens steady.",
    "correct_index": 0,
    "correct_indices": [
@@ -843,11 +831,11 @@
     "The nurse opens the window and leaves the door open"
    ],
    "explanation_correct": "A fit tested respirator, a closed door and a surgical mask on the client for any movement are the airborne precautions that matter.",
-   "explanations_wrong": [
-    "A surgical mask does not protect the nurse from airborne particles.",
-    "A shared bathroom exposes other clients.",
-    "Leaving the door open defeats the ventilation control."
-   ],
+   "explanations_wrong": {
+    "3": "A surgical mask does not protect the nurse from airborne particles.",
+    "4": "A shared bathroom exposes other clients.",
+    "5": "Leaving the door open defeats the ventilation control."
+   },
    "key_point": "Tuberculosis: respirator, door closed, client masked for any movement.",
    "correct_index": 0,
    "correct_indices": [
@@ -873,11 +861,11 @@
     "The practical nurse assesses a new chest pain"
    ],
    "explanation_correct": "Recording a stable fluid balance, reporting a change and a simple dressing all sit within the assistant's or practical nurse's role.",
-   "explanations_wrong": [
-    "Deciding on oxygen is a nursing assessment.",
-    "Teaching an inhaler technique is not delegated to the assistant.",
-    "A new chest pain needs the registered nurse."
-   ],
+   "explanations_wrong": {
+    "3": "Deciding on oxygen is a nursing assessment.",
+    "4": "Teaching an inhaler technique is not delegated to the assistant.",
+    "5": "A new chest pain needs the registered nurse."
+   },
    "key_point": "Match the task to the role: recording and reporting yes, assessment and teaching no.",
    "correct_index": 0,
    "correct_indices": [
@@ -901,11 +889,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A potassium of 3.0 after insulin has started needs immediate action because it can cause dangerous rhythms, while a falling glucose and a rising bicarbonate show the treatment is working.",
-   "explanations_wrong": [
-    "A falling glucose during treatment is the expected response.",
-    "A rising bicarbonate shows the acidosis is correcting.",
-    "The low potassium is the finding that cannot wait."
-   ],
    "key_point": "In DKA treatment, a falling potassium needs action; falling glucose is expected.",
    "interaction": {
     "kind": "matrix",
@@ -928,7 +911,12 @@
      }
     ]
    },
-   "id": "nclex-1656"
+   "id": "nclex-1656",
+   "row_notes": [
+    "A falling glucose during treatment is the expected response.",
+    "A rising bicarbonate shows the acidosis is correcting.",
+    "The low potassium is the finding that cannot wait."
+   ]
   }
  ]
 }

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Bleeding or haematoma at the arterial puncture and loss of the distal pulse are the complications that matter most in the hours after the procedure.",
-   "explanations_wrong": [
-    "Hair and skin condition is not the relevant check.",
-    "Urine colour alone does not detect a vascular complication.",
-    "Appetite does not reflect the puncture site."
-   ],
+   "explanations_wrong": {
+    "1": "Hair and skin condition is not the relevant check.",
+    "2": "Urine colour alone does not detect a vascular complication.",
+    "3": "Appetite does not reflect the puncture site."
+   },
    "key_point": "After femoral catheterisation: check the site and distal pulses.",
    "id": "gulf-0917"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Stable angina is predictable, provoked by exertion and relieved by rest or a nitrate, whereas infarction pain is prolonged and occurs at rest.",
-   "explanations_wrong": [
-    "Infarction pain usually lasts longer and does not settle with rest.",
-    "Pericarditis pain is pleuritic and positional.",
-    "Embolism causes sudden breathlessness and pleuritic pain."
-   ],
+   "explanations_wrong": {
+    "1": "Infarction pain usually lasts longer and does not settle with rest.",
+    "2": "Pericarditis pain is pleuritic and positional.",
+    "3": "Embolism causes sudden breathlessness and pleuritic pain."
+   },
    "key_point": "Pain on exertion relieved by rest: stable angina.",
    "id": "gulf-0918"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "A cold pale foot without a pulse suggests the graft has occluded, which threatens the limb and needs immediate review.",
-   "explanations_wrong": [
-    "A warm pink foot with a pulse shows the graft is working.",
-    "Mild ankle swelling is common after surgery.",
-    "A small groin bruise is an expected finding."
-   ],
+   "explanations_wrong": {
+    "1": "A warm pink foot with a pulse shows the graft is working.",
+    "2": "Mild ankle swelling is common after surgery.",
+    "3": "A small groin bruise is an expected finding."
+   },
    "key_point": "Bypass graft: cold pulseless foot means report now.",
    "id": "gulf-0919"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Phantom pain is a real phenomenon after amputation and is treated with prescribed analgesia and other measures rather than dismissed.",
-   "explanations_wrong": [
-    "Dismissing the pain damages trust and leaves it untreated.",
-    "Phantom pain is well recognised after amputation.",
-    "Withholding analgesia causes avoidable suffering."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing the pain damages trust and leaves it untreated.",
+    "2": "Phantom pain is well recognised after amputation.",
+    "3": "Withholding analgesia causes avoidable suffering."
+   },
    "key_point": "Phantom pain is real: acknowledge it and treat it.",
    "id": "gulf-0920"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "Cool running water removes heat from the tissue and limits the depth of the burn, while ice and home remedies cause further damage.",
-   "explanations_wrong": [
-    "Ice causes vasoconstriction and can deepen the injury.",
-    "Butter and oil trap heat and risk infection.",
-    "Blisters protect the wound and should be left intact."
-   ],
+   "explanations_wrong": {
+    "1": "Ice causes vasoconstriction and can deepen the injury.",
+    "2": "Butter and oil trap heat and risk infection.",
+    "3": "Blisters protect the wound and should be left intact."
+   },
    "key_point": "Burn: cool running water, no ice, leave blisters.",
    "id": "gulf-0921"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Heat stroke is a medical emergency needing rapid cooling and urgent support, because the temperature itself causes organ damage.",
-   "explanations_wrong": [
-    "Warming him worsens the hyperthermia.",
-    "Paracetamol does not treat heat stroke and delays cooling.",
-    "Walking increases heat production."
-   ],
+   "explanations_wrong": {
+    "1": "Warming him worsens the hyperthermia.",
+    "2": "Paracetamol does not treat heat stroke and delays cooling.",
+    "3": "Walking increases heat production."
+   },
    "key_point": "Heat stroke: cool rapidly and get urgent help.",
    "id": "gulf-0922"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Sitting forward prevents blood running down the throat, and pinching the soft part applies pressure to the bleeding point.",
-   "explanations_wrong": [
-    "Tilting back causes blood to be swallowed and may cause vomiting.",
-    "Lying flat does not control the bleeding point.",
-    "Blowing forcefully dislodges the clot."
-   ],
+   "explanations_wrong": {
+    "1": "Tilting back causes blood to be swallowed and may cause vomiting.",
+    "2": "Lying flat does not control the bleeding point.",
+    "3": "Blowing forcefully dislodges the clot."
+   },
    "key_point": "Nosebleed: sit forward, pinch the soft part.",
    "id": "gulf-0923"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "An unresponsive patient who is not breathing normally needs immediate help and chest compressions, because delay reduces survival.",
-   "explanations_wrong": [
-    "Glucose checking delays the start of resuscitation.",
-    "Prolonged pulse checks delay compressions.",
-    "Waiting for the team without starting compressions wastes critical time."
-   ],
+   "explanations_wrong": {
+    "1": "Glucose checking delays the start of resuscitation.",
+    "2": "Prolonged pulse checks delay compressions.",
+    "3": "Waiting for the team without starting compressions wastes critical time."
+   },
    "key_point": "Not breathing: call for help and start compressions.",
    "id": "gulf-0924"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "An effective cough moves air and can clear the obstruction, so the patient is encouraged to cough while the nurse stays ready to intervene.",
-   "explanations_wrong": [
-    "Thrusts are used when the cough becomes ineffective.",
-    "Water risks worsening the obstruction.",
-    "Compressions are for an unresponsive patient."
-   ],
+   "explanations_wrong": {
+    "1": "Thrusts are used when the cough becomes ineffective.",
+    "2": "Water risks worsening the obstruction.",
+    "3": "Compressions are for an unresponsive patient."
+   },
    "key_point": "Effective cough: encourage coughing, stay with him.",
    "id": "gulf-0925"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "High glucose causes osmotic diuresis with thirst, dehydration and blurred vision, unlike the adrenergic signs of hypoglycaemia.",
-   "explanations_wrong": [
-    "Sweating, tremor and hunger suggest hypoglycaemia.",
-    "Bradycardia with warm dry skin does not fit hyperglycaemia.",
-    "Pallor with a slow pulse suggests another cause."
-   ],
+   "explanations_wrong": {
+    "1": "Sweating, tremor and hunger suggest hypoglycaemia.",
+    "2": "Bradycardia with warm dry skin does not fit hyperglycaemia.",
+    "3": "Pallor with a slow pulse suggests another cause."
+   },
    "key_point": "Hyperglycaemia: polyuria, thirst, blurred vision.",
    "id": "gulf-0926"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Evisceration is a surgical emergency: the tissue is covered with a sterile moist dressing and urgent help is summoned without attempting to replace it.",
-   "explanations_wrong": [
-    "Pushing tissue back causes injury and infection.",
-    "Walking is unsafe in this condition.",
-    "A tight binder damages the exposed tissue."
-   ],
+   "explanations_wrong": {
+    "1": "Pushing tissue back causes injury and infection.",
+    "2": "Walking is unsafe in this condition.",
+    "3": "A tight binder damages the exposed tissue."
+   },
    "key_point": "Evisceration: sterile moist cover, urgent help, do not push it back.",
    "id": "gulf-0927"
   },
@@ -333,11 +333,7 @@
     0
    ],
    "explanation_correct": "Upright and changing positions improve comfort and progress, with monitoring adapted to her choice.",
-   "explanations_wrong": [
-    "Lying on the back for the whole labour reduces comfort and can compress the vena cava.",
-    "Stillness is not required and reduces coping.",
-    "Restricting her to standing ignores her comfort and safety."
-   ],
+   "explanations_wrong": {},
    "key_point": "Labour: encourage comfortable, changing positions.",
    "id": "gulf-0928"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "A first bath waits until the baby is stable and warm, because bathing too early causes heat loss and interferes with feeding and bonding.",
-   "explanations_wrong": [
-    "Cold water at birth causes rapid heat loss.",
-    "Waiting for cord separation is unnecessary and delays hygiene.",
-    "Bathing before the first feed can cause cooling and low glucose."
-   ],
+   "explanations_wrong": {
+    "1": "Cold water at birth causes rapid heat loss.",
+    "2": "Waiting for cord separation is unnecessary and delays hygiene.",
+    "3": "Bathing before the first feed can cause cooling and low glucose."
+   },
    "key_point": "First bath: when stable and warm, keep the cord dry.",
    "id": "gulf-0929"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "A vaginal examination assesses progress and the presenting part, which guides decisions about labour.",
-   "explanations_wrong": [
-    "Blood group is known from antenatal bloods.",
-    "Temperature is measured another way.",
-    "Feeding method is unrelated to this examination."
-   ],
+   "explanations_wrong": {
+    "1": "Blood group is known from antenatal bloods.",
+    "2": "Temperature is measured another way.",
+    "3": "Feeding method is unrelated to this examination."
+   },
    "key_point": "Vaginal examination: dilatation, position, station.",
    "id": "gulf-0930"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "Pregnancy changes the gums and makes them bleed more easily, so good hygiene and dental review protect the mother's oral health.",
-   "explanations_wrong": [
-    "Necessary dental treatment can be provided in pregnancy.",
-    "Stopping brushing worsens gum disease.",
-    "Removing teeth is not a preventive measure."
-   ],
+   "explanations_wrong": {
+    "1": "Necessary dental treatment can be provided in pregnancy.",
+    "2": "Stopping brushing worsens gum disease.",
+    "3": "Removing teeth is not a preventive measure."
+   },
    "key_point": "Pregnancy: keep brushing, see the dentist, report gum bleeding.",
    "id": "gulf-0931"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "Back pain in labour responds to position changes, massage or counter-pressure and warmth, alongside prescribed analgesia.",
-   "explanations_wrong": [
-    "Lying on the back increases back pain and reduces progress.",
-    "Stillness reduces coping and progress.",
-    "Breath holding reduces oxygenation."
-   ],
+   "explanations_wrong": {
+    "1": "Lying on the back increases back pain and reduces progress.",
+    "2": "Stillness reduces coping and progress.",
+    "3": "Breath holding reduces oxygenation."
+   },
    "key_point": "Back labour: change position, counter-pressure, warmth.",
    "id": "gulf-0932"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "Possetting is normal when the baby is otherwise well and gaining weight, and winding and upright positioning afterwards help.",
-   "explanations_wrong": [
-    "Weight gain and good feeding suggest it is not serious.",
-    "Reducing feeds risks poor intake.",
-    "Water does not provide nutrition."
-   ],
+   "explanations_wrong": {
+    "1": "Weight gain and good feeding suggest it is not serious.",
+    "2": "Reducing feeds risks poor intake.",
+    "3": "Water does not provide nutrition."
+   },
    "key_point": "Small possets with good weight gain: normal.",
    "id": "gulf-0933"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Breastfeeding is still the best feeding choice, and reducing smoke exposure by not smoking indoors or near the baby protects him.",
-   "explanations_wrong": [
-    "Smoke exposure harms the baby even when breastfeeding.",
-    "Stopping breastfeeding removes benefits without removing the smoke risk.",
-    "Smoking near the baby increases respiratory illness risk."
-   ],
+   "explanations_wrong": {
+    "1": "Smoke exposure harms the baby even when breastfeeding.",
+    "2": "Stopping breastfeeding removes benefits without removing the smoke risk.",
+    "3": "Smoking near the baby increases respiratory illness risk."
+   },
    "key_point": "Smoking: support stopping, never smoke near the baby.",
    "id": "gulf-0934"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "Frequent feeding helps bilirubin excretion and the arranged review detects any rise before it becomes dangerous.",
-   "explanations_wrong": [
-    "Stopping feeds reduces intake and worsens jaundice.",
-    "Water does not help and reduces milk intake.",
-    "Waiting until the baby is very sleepy delays treatment."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping feeds reduces intake and worsens jaundice.",
+    "2": "Water does not help and reduces milk intake.",
+    "3": "Waiting until the baby is very sleepy delays treatment."
+   },
    "key_point": "Jaundice at discharge: feed often, attend the review.",
    "id": "gulf-0935"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "Gentle, gradual activity helps recovery, and pain or bleeding are reasons to slow down and seek review.",
-   "explanations_wrong": [
-    "Six months is an unnecessary delay for most women.",
-    "High-intensity training too early can cause problems.",
-    "Appropriate exercise strengthens rather than harms the pelvic floor."
-   ],
+   "explanations_wrong": {
+    "1": "Six months is an unnecessary delay for most women.",
+    "2": "High-intensity training too early can cause problems.",
+    "3": "Appropriate exercise strengthens rather than harms the pelvic floor."
+   },
    "key_point": "After birth: build activity up gradually.",
    "id": "gulf-0936"
   },
@@ -567,11 +563,11 @@
     0
    ],
    "explanation_correct": "Valuables are documented and stored securely per policy so they are not lost and the patient knows where they are.",
-   "explanations_wrong": [
-    "A pocket is not a secure record.",
-    "Giving valuables to another patient risks loss.",
-    "Rings can cause injury or ischaemia during surgery."
-   ],
+   "explanations_wrong": {
+    "1": "A pocket is not a secure record.",
+    "2": "Giving valuables to another patient risks loss.",
+    "3": "Rings can cause injury or ischaemia during surgery."
+   },
    "key_point": "Valuables: document, store securely, tell the patient.",
    "id": "gulf-0937"
   },
@@ -593,11 +589,11 @@
     0
    ],
    "explanation_correct": "Recording the site, stage and size at admission shows the injury was present before this episode of care and guides treatment.",
-   "explanations_wrong": [
-    "Recording only its presence gives no baseline.",
-    "Recording it as new would be inaccurate.",
-    "The patient's opinion is not a wound assessment."
-   ],
+   "explanations_wrong": {
+    "1": "Recording only its presence gives no baseline.",
+    "2": "Recording it as new would be inaccurate.",
+    "3": "The patient's opinion is not a wound assessment."
+   },
    "key_point": "Admission: document any existing pressure injury in full.",
    "id": "gulf-0938"
   },
@@ -619,11 +615,11 @@
     0
    ],
    "explanation_correct": "A correct, undamaged and properly attached sling prevents falls and injury during the lift.",
-   "explanations_wrong": [
-    "Recent eating does not affect hoist safety.",
-    "The model does not matter if the equipment is safe.",
-    "Two staff are usually needed for a hoist transfer."
-   ],
+   "explanations_wrong": {
+    "1": "Recent eating does not affect hoist safety.",
+    "2": "The model does not matter if the equipment is safe.",
+    "3": "Two staff are usually needed for a hoist transfer."
+   },
    "key_point": "Hoist: check sling type, size, condition and attachment.",
    "id": "gulf-0939"
   },
@@ -645,11 +641,11 @@
     0
    ],
    "explanation_correct": "Each test pad has its own reading time, and reading too late gives false results.",
-   "explanations_wrong": [
-    "A dried strip cannot be read reliably.",
-    "Delaying the reading changes the colours.",
-    "An hour is far too long for most pads."
-   ],
+   "explanations_wrong": {
+    "1": "A dried strip cannot be read reliably.",
+    "2": "An hour is far too long for most pads.",
+    "3": "Delaying the reading changes the colours."
+   },
    "key_point": "Dipstick: read each pad at its stated time.",
    "id": "gulf-0940"
   },
@@ -671,11 +667,11 @@
     0
    ],
    "explanation_correct": "Hip precautions limit flexion, rotation and crossing the legs, so positioning must respect those limits to prevent dislocation.",
-   "explanations_wrong": [
-    "Bending forward beyond the limit risks dislocation.",
-    "Twisting the hip risks dislocation.",
-    "Squatting exceeds the flexion limit."
-   ],
+   "explanations_wrong": {
+    "1": "Bending forward beyond the limit risks dislocation.",
+    "2": "Twisting the hip risks dislocation.",
+    "3": "Squatting exceeds the flexion limit."
+   },
    "key_point": "Hip precautions: no deep flexion, no twisting.",
    "id": "gulf-0941"
   },
@@ -697,11 +693,7 @@
     0
    ],
    "explanation_correct": "Unrelieved pain is a clinical concern, so the nurse reassesses and escalates rather than leaving the patient to wait or acting outside the prescription.",
-   "explanations_wrong": [
-    "Leaving him in pain overnight is not acceptable.",
-    "Giving an unprescribed dose is unsafe.",
-    "Recording false relief misrepresents the patient's state."
-   ],
+   "explanations_wrong": {},
    "key_point": "Uncontrolled pain: reassess and escalate.",
    "id": "gulf-0942"
   },
@@ -723,11 +715,11 @@
     0
    ],
    "explanation_correct": "Prompt assessment, prescriber notification and an incident report protect the patient and allow the process to be reviewed.",
-   "explanations_wrong": [
-    "Waiting for an effect delays assessment.",
-    "Altering the record is falsification.",
-    "Handover alone delays the response and the reporting."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for an effect delays assessment.",
+    "2": "Altering the record is falsification.",
+    "3": "Handover alone delays the response and the reporting."
+   },
    "key_point": "Wrong time: assess, inform, report.",
    "id": "gulf-0943"
   },
@@ -749,11 +741,11 @@
     0
    ],
    "explanation_correct": "Fatigue impairs judgement and increases errors, so breaks are part of safe practice and staffing gaps are escalated.",
-   "explanations_wrong": [
-    "Working without breaks is not a marker of good practice.",
-    "Breaks are a safety requirement, not optional.",
-    "Fatigue worsens rather than improves performance."
-   ],
+   "explanations_wrong": {
+    "1": "Working without breaks is not a marker of good practice.",
+    "2": "Breaks are a safety requirement, not optional.",
+    "3": "Fatigue worsens rather than improves performance."
+   },
    "key_point": "Fatigue: take breaks, escalate staffing.",
    "id": "gulf-0944"
   }

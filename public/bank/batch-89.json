@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -49,11 +49,11 @@
     0
    ],
    "explanation_correct": "Removing the gloves so the contaminated surface is contained, then cleaning the hands, is what stops the transfer of organisms.",
-   "explanations_wrong": [
-    "Pulling by the fingers contaminates the hands.",
-    "Gloves are single use and are never washed for reuse.",
-    "Gloves are removed before leaving the clinical area."
-   ],
+   "explanations_wrong": {
+    "1": "Pulling by the fingers contaminates the hands.",
+    "2": "Gloves are single use and are never washed for reuse.",
+    "3": "Gloves are removed before leaving the clinical area."
+   },
    "key_point": "Gloves: peel off inside out, then clean the hands.",
    "id": "nclex-1393"
   },
@@ -75,11 +75,11 @@
     0
    ],
    "explanation_correct": "A container is closed and replaced before it is overfilled, because overfilling causes needlestick injuries.",
-   "explanations_wrong": [
-    "Pressing the contents down is how injuries happen.",
-    "Using it until full risks a spill or an injury.",
-    "Sharps never go into general waste."
-   ],
+   "explanations_wrong": {
+    "1": "Pressing the contents down is how injuries happen.",
+    "2": "Using it until full risks a spill or an injury.",
+    "3": "Sharps never go into general waste."
+   },
    "key_point": "Sharps container: close and replace at three quarters full.",
    "id": "nclex-1394"
   },
@@ -101,11 +101,11 @@
     0
    ],
    "explanation_correct": "The order of removal keeps the contaminated items from touching the face, with hand hygiene at the steps policy sets out.",
-   "explanations_wrong": [
-    "Removing the mask first risks contamination of the face.",
-    "Cleaning hands only at the end of the shift leaves hours of exposure.",
-    "Protective equipment is not taken home."
-   ],
+   "explanations_wrong": {
+    "1": "Removing the mask first risks contamination of the face.",
+    "2": "Cleaning hands only at the end of the shift leaves hours of exposure.",
+    "3": "Protective equipment is not taken home."
+   },
    "key_point": "Doffing: gloves and gown first, mask last, hands cleaned at the steps.",
    "id": "nclex-1395"
   },
@@ -127,11 +127,11 @@
     0
    ],
    "explanation_correct": "A catheter adds an infection risk, so it is avoided when the client can void with help and has no retention.",
-   "explanations_wrong": [
-    "Incontinence with an open wound is a recognised reason for a catheter.",
-    "Comfort at the end of life is a valid reason.",
-    "Acute retention needs a catheter."
-   ],
+   "explanations_wrong": {
+    "1": "Incontinence with an open wound is a recognised reason for a catheter.",
+    "2": "Comfort at the end of life is a valid reason.",
+    "3": "Acute retention needs a catheter."
+   },
    "key_point": "Avoid catheters when the client can void with help.",
    "id": "nclex-1396"
   },
@@ -153,11 +153,11 @@
     0
    ],
    "explanation_correct": "Removing leftovers prevents pests and the growth of bacteria that can cause infection, especially on a ward with vulnerable clients.",
-   "explanations_wrong": [
-    "The reason is infection control rather than ownership.",
-    "Food kept at room temperature is not safe to eat later.",
-    "Space is not the clinical reason."
-   ],
+   "explanations_wrong": {
+    "1": "The reason is infection control rather than ownership.",
+    "2": "Food kept at room temperature is not safe to eat later.",
+    "3": "Space is not the clinical reason."
+   },
    "key_point": "Remove food trays promptly: pests and bacterial growth.",
    "id": "nclex-1397"
   },
@@ -179,11 +179,11 @@
     0
    ],
    "explanation_correct": "Visitors who are unwell can bring organisms a client without defences cannot fight, so they are asked to stay away.",
-   "explanations_wrong": [
-    "A mask does not replace keeping unwell visitors away.",
-    "A cough means the visitor may be infectious.",
-    "Sharing a room with others increases exposure."
-   ],
+   "explanations_wrong": {
+    "1": "A mask does not replace keeping unwell visitors away.",
+    "2": "A cough means the visitor may be infectious.",
+    "3": "Sharing a room with others increases exposure."
+   },
    "key_point": "Low white count: no unwell visitors.",
    "id": "nclex-1398"
   },
@@ -205,11 +205,11 @@
     0
    ],
    "explanation_correct": "Clean linen is kept covered and away from the floor and soiled items so it stays clean until it is used.",
-   "explanations_wrong": [
-    "Holding linen in the mouth contaminates it.",
-    "Linen on the floor is contaminated.",
-    "Storing clean linen next to soiled linen risks contamination."
-   ],
+   "explanations_wrong": {
+    "1": "Holding linen in the mouth contaminates it.",
+    "2": "Linen on the floor is contaminated.",
+    "3": "Storing clean linen next to soiled linen risks contamination."
+   },
    "key_point": "Clean linen: covered, off the floor, away from soiled items.",
    "id": "nclex-1399"
   },
@@ -231,11 +231,11 @@
     0
    ],
    "explanation_correct": "Blood soaked dressings are clinical waste and are disposed of according to policy, which keeps staff and the environment safe.",
-   "explanations_wrong": [
-    "General waste is not for blood soaked items.",
-    "Dressings are not flushed down the toilet.",
-    "Recycling is never used for clinical waste."
-   ],
+   "explanations_wrong": {
+    "1": "General waste is not for blood soaked items.",
+    "2": "Dressings are not flushed down the toilet.",
+    "3": "Recycling is never used for clinical waste."
+   },
    "key_point": "Blood soaked dressings: clinical waste per policy.",
    "id": "nclex-1400"
   },
@@ -257,11 +257,11 @@
     0
    ],
    "explanation_correct": "Changes the whole family makes together, with fewer sweet drinks and more activity, are what support a healthy weight without harming a growing child.",
-   "explanations_wrong": [
-    "Strict dieting alone can affect growth and set up disordered eating.",
-    "Removing all snacks without alternatives is hard to sustain.",
-    "Daily weighing with comments harms the child's body image."
-   ],
+   "explanations_wrong": {
+    "1": "Strict dieting alone can affect growth and set up disordered eating.",
+    "2": "Removing all snacks without alternatives is hard to sustain.",
+    "3": "Daily weighing with comments harms the child's body image."
+   },
    "key_point": "Child weight: whole family changes, water instead of sweet drinks, active play.",
    "id": "nclex-1401"
   },
@@ -283,11 +283,11 @@
     0
    ],
    "explanation_correct": "Folic acid and vitamin D are recommended, while high dose vitamin A can harm the developing baby.",
-   "explanations_wrong": [
-    "High dose vitamin A can cause birth defects.",
-    "Folic acid and vitamin D are recommended in pregnancy.",
-    "Iron is taken when needed through pregnancy, not only at the end."
-   ],
+   "explanations_wrong": {
+    "1": "High dose vitamin A can cause birth defects.",
+    "2": "Folic acid and vitamin D are recommended in pregnancy.",
+    "3": "Iron is taken when needed through pregnancy, not only at the end."
+   },
    "key_point": "Pregnancy: folic acid and vitamin D, avoid high dose vitamin A.",
    "id": "nclex-1402"
   },
@@ -309,11 +309,11 @@
     0
    ],
    "explanation_correct": "Shade and clothing protect a young baby, whose skin is very sensitive and who should not be in direct sun.",
-   "explanations_wrong": [
-    "Sunscreen is not the first choice for a very young baby; shade and clothing are.",
-    "Sunbathing a baby risks burns.",
-    "Direct sun on a baby is not advised."
-   ],
+   "explanations_wrong": {
+    "1": "Sunscreen is not the first choice for a very young baby; shade and clothing are.",
+    "2": "Sunbathing a baby risks burns.",
+    "3": "Direct sun on a baby is not advised."
+   },
    "key_point": "Babies: shade and clothing, no direct sun.",
    "id": "nclex-1403"
   },
@@ -335,11 +335,11 @@
     0
    ],
    "explanation_correct": "Early identification means support and language development can begin at the time it matters most, and later checks continue.",
-   "explanations_wrong": [
-    "The test detects problems present now, not future ones.",
-    "Later checks are still needed.",
-    "Screening is offered to all babies."
-   ],
+   "explanations_wrong": {
+    "1": "The test detects problems present now, not future ones.",
+    "2": "Later checks are still needed.",
+    "3": "Screening is offered to all babies."
+   },
    "key_point": "Newborn hearing test: early identification supports language.",
    "id": "nclex-1404"
   },
@@ -361,11 +361,11 @@
     0
    ],
    "explanation_correct": "Wholegrains, pulses and fruit with enough fluid increase fibre without the bloating a sudden change causes.",
-   "explanations_wrong": [
-    "A sudden increase without fluid causes bloating and constipation.",
-    "Supplements alone do not replace a balanced diet.",
-    "Fruit and vegetables are sources of fibre."
-   ],
+   "explanations_wrong": {
+    "1": "A sudden increase without fluid causes bloating and constipation.",
+    "2": "Supplements alone do not replace a balanced diet.",
+    "3": "Fruit and vegetables are sources of fibre."
+   },
    "key_point": "Fibre: wholegrains and pulses, increase gradually with fluids.",
    "id": "nclex-1405"
   },
@@ -387,11 +387,11 @@
     0
    ],
    "explanation_correct": "A time critical antibiotic for a client with sepsis comes before administrative and stock tasks.",
-   "explanations_wrong": [
-    "Paperwork can follow the clinical tasks.",
-    "Restocking the trolley can wait until the clinical tasks are done.",
-    "A routine call to a relative can wait until the clinical tasks are done."
-   ],
+   "explanations_wrong": {
+    "1": "Paperwork can follow the clinical tasks.",
+    "2": "Restocking the trolley can wait until the clinical tasks are done.",
+    "3": "A routine call to a relative can wait until the clinical tasks are done."
+   },
    "key_point": "Prioritise time critical clinical tasks over administration.",
    "id": "nclex-1406"
   },
@@ -413,11 +413,11 @@
     0
    ],
    "explanation_correct": "Reporting at once protects clients and gets the colleague the help they need, which is what the escalation process exists for.",
-   "explanations_wrong": [
-    "Silence leaves clients exposed.",
-    "Quietly taking over does not address the risk to other clients.",
-    "Waiting for a mistake risks harm."
-   ],
+   "explanations_wrong": {
+    "1": "Silence leaves clients exposed.",
+    "2": "Quietly taking over does not address the risk to other clients.",
+    "3": "Waiting for a mistake risks harm."
+   },
    "key_point": "Impaired colleague: report immediately.",
    "id": "nclex-1407"
   },
@@ -439,11 +439,11 @@
     0
    ],
    "explanation_correct": "Reviewing the plan against progress keeps it current, which is what makes it useful for the next shift.",
-   "explanations_wrong": [
-    "The plan is updated rather than rewritten.",
-    "The plan is a nursing document.",
-    "The clinical reason comes before the audit."
-   ],
+   "explanations_wrong": {
+    "1": "The plan is updated rather than rewritten.",
+    "2": "The plan is a nursing document.",
+    "3": "The clinical reason comes before the audit."
+   },
    "key_point": "Care plan: review against progress each shift and update.",
    "id": "nclex-1408"
   },
@@ -465,11 +465,11 @@
     0
    ],
    "explanation_correct": "A direct conversation addresses the behaviour at once, and if it continues the proper channel protects clients and is fair to the colleague.",
-   "explanations_wrong": [
-    "Involving a family member breaches confidentiality and is not the process.",
-    "Silence leaves clients at risk.",
-    "Posting on social media breaches confidentiality and professionalism."
-   ],
+   "explanations_wrong": {
+    "1": "Involving a family member breaches confidentiality and is not the process.",
+    "2": "Silence leaves clients at risk.",
+    "3": "Posting on social media breaches confidentiality and professionalism."
+   },
    "key_point": "Practice concern: speak directly, then report through the channel.",
    "id": "nclex-1409"
   },
@@ -491,11 +491,11 @@
     0
    ],
    "explanation_correct": "Personal care is a chance to inspect the skin and pick up changes early, which is why it is more than a task.",
-   "explanations_wrong": [
-    "Time saving is not the clinical purpose.",
-    "Checking the client's belongings is not the focus of personal care.",
-    "Discharge decisions need the team, not the bath."
-   ],
+   "explanations_wrong": {
+    "1": "Time saving is not the clinical purpose.",
+    "2": "Checking the client's belongings is not the focus of personal care.",
+    "3": "Discharge decisions need the team, not the bath."
+   },
    "key_point": "Personal care: inspect the skin and ask about discomfort.",
    "id": "nclex-1410"
   },
@@ -517,11 +517,11 @@
     0
    ],
    "explanation_correct": "Consistent emptying and measurement give a record that shows changes in output, and the appearance is noted at the same time.",
-   "explanations_wrong": [
-    "An estimate loses the detail needed to track output.",
-    "Leaving it a shift loses the timing of any change.",
-    "Adding water changes the measurement."
-   ],
+   "explanations_wrong": {
+    "1": "An estimate loses the detail needed to track output.",
+    "2": "Leaving it a shift loses the timing of any change.",
+    "3": "Adding water changes the measurement."
+   },
    "key_point": "Urinal: measure at set intervals, record volume and appearance.",
    "id": "nclex-1411"
   },
@@ -543,11 +543,11 @@
     0
    ],
    "explanation_correct": "Floating the heels removes the pressure that causes damage, with the skin checked regularly.",
-   "explanations_wrong": [
-    "A ring cushion concentrates pressure around the heel.",
-    "Firm rubbing damages fragile tissue.",
-    "A hot water bottle can burn skin with reduced sensation."
-   ],
+   "explanations_wrong": {
+    "1": "A ring cushion concentrates pressure around the heel.",
+    "2": "Firm rubbing damages fragile tissue.",
+    "3": "A hot water bottle can burn skin with reduced sensation."
+   },
    "key_point": "Heels: float them off the mattress.",
    "id": "nclex-1412"
   },
@@ -569,11 +569,11 @@
     0
    ],
    "explanation_correct": "Daytime fluids with help to the toilet before bed meets his hydration needs without the night-time trips he dreads.",
-   "explanations_wrong": [
-    "Restricting fluids worsens the dehydration risk.",
-    "A large evening volume causes the night-time trips he wants to avoid.",
-    "A fixed large target is not individualised and may be unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Restricting fluids worsens the dehydration risk.",
+    "2": "A large evening volume causes the night-time trips he wants to avoid.",
+    "3": "A fixed large target is not individualised and may be unsafe."
+   },
    "key_point": "Reluctant drinker: fluids during the day, toilet before bed.",
    "id": "nclex-1413"
   },
@@ -595,11 +595,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the loss and involving him gradually in care supports adjustment without dismissing what he feels.",
-   "explanations_wrong": [
-    "Telling him to get over it dismisses the loss.",
-    "Changing the subject closes the conversation.",
-    "Comparing him to others adds shame."
-   ],
+   "explanations_wrong": {
+    "1": "Telling him to get over it dismisses the loss.",
+    "2": "Changing the subject closes the conversation.",
+    "3": "Comparing him to others adds shame."
+   },
    "key_point": "New stoma: acknowledge the feeling, involve him gradually.",
    "id": "nclex-1414"
   },
@@ -621,11 +621,11 @@
     0
    ],
    "explanation_correct": "Arranging the visit he has asked for respects his beliefs and is part of holistic end of life care.",
-   "explanations_wrong": [
-    "Dismissing the request ignores his needs.",
-    "Sharing her own beliefs is not the same as meeting his.",
-    "Waiting for the family ignores his own request."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing the request ignores his needs.",
+    "2": "Sharing her own beliefs is not the same as meeting his.",
+    "3": "Waiting for the family ignores his own request."
+   },
    "key_point": "Spiritual request: arrange it as he wishes.",
    "id": "nclex-1415"
   },
@@ -647,10 +647,10 @@
     "After removing gloves that were worn for a procedure"
    ],
    "explanation_correct": "Before contact, before an aseptic procedure, after body fluid exposure and after removing gloves are all moments that require hand hygiene. Hands are cleaned at each moment, not only at the shift ends or when visibly dirty.",
-   "explanations_wrong": [
-    "Cleaning hands only at shift start and end misses every moment between.",
-    "Hands are cleaned even when they look clean, at each of the moments above."
-   ],
+   "explanations_wrong": {
+    "3": "Cleaning hands only at shift start and end misses every moment between.",
+    "4": "Hands are cleaned even when they look clean, at each of the moments above."
+   },
    "key_point": "Hand hygiene at every moment of care, gloves or not.",
    "correct_index": 0,
    "correct_indices": [
@@ -679,11 +679,11 @@
     "Using the same gloves to clean the wound and then to touch the clean dressing"
    ],
    "explanation_correct": "Hand hygiene and a prepared field, sterile handling with cleaning from clean to dirty, and keeping items above waist and in view all protect the field. Touching the pack inside, reaching over with a used swab and reusing gloves break sterility.",
-   "explanations_wrong": [
-    "Touching the inside of the pack with bare hands contaminates it.",
-    "Reaching across the field with a used swab contaminates it.",
-    "Used gloves contaminate the clean dressing."
-   ],
+   "explanations_wrong": {
+    "3": "Touching the inside of the pack with bare hands contaminates it.",
+    "4": "Reaching across the field with a used swab contaminates it.",
+    "5": "Used gloves contaminate the clean dressing."
+   },
    "key_point": "Sterile technique: prepare, handle with sterile items, keep in view.",
    "correct_index": 0,
    "correct_indices": [
@@ -711,11 +711,11 @@
     "Keeping all windows closed all day"
    ],
    "explanation_correct": "Tissues, hand hygiene, clean surfaces and ventilation reduce the spread of respiratory infection. Sharing items, coughing into hands and closed rooms all increase it.",
-   "explanations_wrong": [
-    "Sharing cups and cutlery spreads the infection.",
-    "Coughing into the hands then handling food spreads it.",
-    "Closed rooms concentrate the organisms in the air."
-   ],
+   "explanations_wrong": {
+    "3": "Sharing cups and cutlery spreads the infection.",
+    "4": "Coughing into the hands then handling food spreads it.",
+    "5": "Closed rooms concentrate the organisms in the air."
+   },
    "key_point": "Respiratory infection: tissues, hand hygiene, clean surfaces, ventilation.",
    "correct_index": 0,
    "correct_indices": [
@@ -743,11 +743,11 @@
     "Teaching a client how to use a new inhaler"
    ],
    "explanation_correct": "Routine measurement, personal care and recording intake are within the assistive role, while assessment, wound evaluation and teaching need the nurse.",
-   "explanations_wrong": [
-    "Assessment of new breathlessness needs the nurse.",
-    "Deciding whether a wound is infected needs nursing judgement.",
-    "Teaching a new skill is a nursing responsibility."
-   ],
+   "explanations_wrong": {
+    "3": "Assessment of new breathlessness needs the nurse.",
+    "4": "Deciding whether a wound is infected needs nursing judgement.",
+    "5": "Teaching a new skill is a nursing responsibility."
+   },
    "key_point": "Delegate routine tasks; keep assessment, judgement and teaching.",
    "correct_index": 0,
    "correct_indices": [
@@ -771,11 +771,11 @@
     "25"
    ],
    "explanation_correct": "300 mL over 180 minutes is about 1.67 mL per minute, and multiplying by 20 gives about 33 drops per minute.",
-   "explanations_wrong": [
-    "17 drops per minute would give about 150 mL over the three hours.",
-    "50 drops per minute would give about 450 mL, half as much again as ordered.",
-    "25 drops per minute would give about 225 mL, short of the order."
-   ],
+   "explanations_wrong": {
+    "1": "17 drops per minute would give about 150 mL over the three hours.",
+    "2": "50 drops per minute would give about 450 mL, half as much again as ordered.",
+    "3": "25 drops per minute would give about 225 mL, short of the order."
+   },
    "key_point": "Drops per minute: volume divided by minutes, times the drop factor.",
    "correct_index": 0,
    "correct_indices": [
@@ -799,11 +799,11 @@
     "Able to walk to the kitchen"
    ],
    "explanation_correct": "Drinking only with meals, living alone and a daily diuretic all raise the risk of a fluid deficit at home, which is what the discharge advice should address. Pale urine, a steady weight and being able to reach the kitchen are reassuring.",
-   "explanations_wrong": [
-    "Pale yellow urine suggests good hydration today.",
-    "A steady weight is reassuring.",
-    "Being able to walk to the kitchen means he can reach fluids."
-   ],
+   "explanations_wrong": {
+    "3": "Pale yellow urine suggests good hydration today.",
+    "4": "A steady weight is reassuring.",
+    "5": "Being able to walk to the kitchen means he can reach fluids."
+   },
    "key_point": "Dehydration risk at home: few drinks, lives alone, diuretic.",
    "correct_index": 0,
    "correct_indices": [
@@ -828,11 +828,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A new tracheostomy change with coughing and a client with new chest pain and a rising score need experienced assessment, while personal care and a routine dressing change can be done by any trained member of staff.",
-   "explanations_wrong": [
-    "Help with a shower is personal care within the trained role.",
-    "A routine dressing change on a clean wound is within the trained role.",
-    "A tracheostomy change with new coughing needs airway assessment by an experienced nurse."
-   ],
    "key_point": "Assign experience to airway risk and new chest pain.",
    "interaction": {
     "kind": "matrix",
@@ -859,7 +854,12 @@
      }
     ]
    },
-   "id": "nclex-1422"
+   "id": "nclex-1422",
+   "row_notes": [
+    "Help with a shower is personal care within the trained role.",
+    "A routine dressing change on a clean wound is within the trained role.",
+    "A tracheostomy change with new coughing needs airway assessment by an experienced nurse."
+   ]
   },
   {
    "track": "nclex",
@@ -889,11 +889,11 @@
     5
    ],
    "explanation_correct": "This is a catheter associated urinary infection with possible sepsis. Escalating on the pathway with cultures and a timely antibiotic are the actions, temperature, heart rate, urine output and pressure are what to monitor, and kidney injury and confusion are the complications to anticipate.",
-   "explanations_wrong": [
-    "Removing the catheter without a specimen loses the organism.",
-    "Waiting a shift delays treatment that is time critical.",
-    "An infection with these signs does not settle without treatment."
-   ],
+   "explanations_wrong": {
+    "6": "Removing the catheter without a specimen loses the organism.",
+    "7": "Waiting a shift delays treatment that is time critical.",
+    "8": "An infection with these signs does not settle without treatment."
+   },
    "key_point": "Catheter infection with sepsis signs: escalate, culture, antibiotic in time, watch perfusion.",
    "interaction": {
     "kind": "bowtie",

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "A headache that peaks within a minute can be a subarachnoid haemorrhage and needs urgent assessment.",
-   "explanations_wrong": [
-    "An hour's delay risks missing a bleed.",
-    "Rest in a dark room does not address the cause.",
-    "Labelling it a migraine without assessment is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "An hour's delay risks missing a bleed.",
+    "2": "Rest in a dark room does not address the cause.",
+    "3": "Labelling it a migraine without assessment is unsafe."
+   },
    "key_point": "Sudden worst-ever headache: emergency.",
    "id": "gulf-1001"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Blood in the sputum needs investigation, and the amount and a specimen help establish the cause.",
-   "explanations_wrong": [
-    "Blood streaked sputum is not a normal finding.",
-    "Suppressing the cough does not address the bleeding.",
-    "Waiting for a routine appointment delays the investigation."
-   ],
+   "explanations_wrong": {
+    "1": "Blood streaked sputum is not a normal finding.",
+    "2": "Suppressing the cough does not address the bleeding.",
+    "3": "Waiting for a routine appointment delays the investigation."
+   },
    "key_point": "Haemoptysis: report, sample, record the amount.",
    "id": "gulf-1002"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Difficulty swallowing with weight loss needs prompt endoscopy rather than a trial of remedies.",
-   "explanations_wrong": [
-    "A month of antacids delays diagnosis.",
-    "Age does not make these features benign.",
-    "Dietary advice alone leaves the alarm features unexplored."
-   ],
+   "explanations_wrong": {
+    "1": "A month of antacids delays diagnosis.",
+    "2": "Age does not make these features benign.",
+    "3": "Dietary advice alone leaves the alarm features unexplored."
+   },
    "key_point": "Dysphagia with weight loss: urgent investigation.",
    "id": "gulf-1003"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Saddle numbness with urinary difficulty suggests cord compression, which needs emergency assessment.",
-   "explanations_wrong": [
-    "Bed rest delays the treatment window.",
-    "Physiotherapy later risks permanent deficit.",
-    "These features are not the usual pattern of simple back pain."
-   ],
+   "explanations_wrong": {
+    "1": "Bed rest delays the treatment window.",
+    "2": "Physiotherapy later risks permanent deficit.",
+    "3": "These features are not the usual pattern of simple back pain."
+   },
    "key_point": "Saddle numbness with urinary symptoms: emergency.",
    "id": "gulf-1004"
   },
@@ -151,11 +151,7 @@
     0
    ],
    "explanation_correct": "Company, gentle redirection and a safe calm area reduce the distress that drives wandering.",
-   "explanations_wrong": [
-    "Locking doors without explanation increases agitation.",
-    "Blunt reminders of the death cause fresh grief.",
-    "A simple instruction will not settle his distress."
-   ],
+   "explanations_wrong": {},
    "key_point": "Wandering: stay with him, redirect, keep the area safe.",
    "id": "gulf-1005"
   },
@@ -177,11 +173,11 @@
     0
    ],
    "explanation_correct": "Low mood with withdrawal after a stroke is common and treatable, and asking about harm is part of assessment.",
-   "explanations_wrong": [
-    "Pressure to attend does not treat the depression.",
-    "Waiting leaves a treatable condition unmanaged.",
-    "More sessions do not address the reason for stopping."
-   ],
+   "explanations_wrong": {
+    "1": "Pressure to attend does not treat the depression.",
+    "2": "Waiting leaves a treatable condition unmanaged.",
+    "3": "More sessions do not address the reason for stopping."
+   },
    "key_point": "After a stroke: ask about mood, assess, refer.",
    "id": "gulf-1006"
   },
@@ -203,11 +199,11 @@
     0
    ],
    "explanation_correct": "Vaccination reduces the chance of severe pneumococcal illness in people at higher risk.",
-   "explanations_wrong": [
-    "It does not cure chronic lung disease.",
-    "It does not prevent every chest infection.",
-    "Influenza vaccination is still advised."
-   ],
+   "explanations_wrong": {
+    "1": "It does not cure chronic lung disease.",
+    "2": "It does not prevent every chest infection.",
+    "3": "Influenza vaccination is still advised."
+   },
    "key_point": "Older adult with lung disease: pneumococcal vaccination lowers risk.",
    "id": "gulf-1007"
   },
@@ -229,11 +225,11 @@
     0
    ],
    "explanation_correct": "Long-term steroids thin the bone, so activity, calcium and vitamin D and reporting back pain protect him.",
-   "explanations_wrong": [
-    "Stopping suddenly can cause an adrenal crisis.",
-    "Avoiding dairy removes a source of calcium.",
-    "Extra doses are not his to take."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping suddenly can cause an adrenal crisis.",
+    "2": "Avoiding dairy removes a source of calcium.",
+    "3": "Extra doses are not his to take."
+   },
    "key_point": "Long-term steroids: protect the bones and report back pain.",
    "id": "gulf-1008"
   },
@@ -255,11 +251,11 @@
     0
    ],
    "explanation_correct": "Recommended vaccines in pregnancy protect both mother and newborn, with timing set by the provider.",
-   "explanations_wrong": [
-    "Some vaccines are recommended in pregnancy.",
-    "Waiting leaves both unprotected through the pregnancy.",
-    "Antibodies cross the placenta and protect the newborn."
-   ],
+   "explanations_wrong": {
+    "1": "Some vaccines are recommended in pregnancy.",
+    "2": "Waiting leaves both unprotected through the pregnancy.",
+    "3": "Antibodies cross the placenta and protect the newborn."
+   },
    "key_point": "Pregnancy: discuss recommended vaccines and timing.",
    "id": "gulf-1009"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "Gestational diabetes usually resolves but raises later risk, so follow up testing is part of her care.",
-   "explanations_wrong": [
-    "The risk persists after the birth.",
-    "Most women do not need long-term insulin.",
-    "Testing is needed before any further pregnancy."
-   ],
+   "explanations_wrong": {
+    "1": "Testing is needed before any further pregnancy.",
+    "2": "Most women do not need long-term insulin.",
+    "3": "The risk persists after the birth."
+   },
    "key_point": "After gestational diabetes: follow up glucose testing.",
    "id": "gulf-1010"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Breathlessness with pallor after birth suggests blood loss anaemia, which needs investigation.",
-   "explanations_wrong": [
-    "This degree of breathlessness is not a normal finding.",
-    "Rest and fluids do not correct anaemia.",
-    "Waiting for the routine visit delays treating the anaemia."
-   ],
+   "explanations_wrong": {
+    "1": "This degree of breathlessness is not a normal finding.",
+    "2": "Rest and fluids do not correct anaemia.",
+    "3": "Waiting for the routine visit delays treating the anaemia."
+   },
    "key_point": "Postnatal breathlessness with pallor: report and check haemoglobin.",
    "id": "gulf-1011"
   },
@@ -333,11 +329,11 @@
     0
    ],
    "explanation_correct": "Starting around six months with single new foods lets the baby learn to eat and shows up any reaction.",
-   "explanations_wrong": [
-    "Starting at three months is too early for swallowing skills.",
-    "Milk remains the main source of nutrition at first.",
-    "Salt is not added to infant food."
-   ],
+   "explanations_wrong": {
+    "1": "Starting at three months is too early for swallowing skills.",
+    "2": "Milk remains the main source of nutrition at first.",
+    "3": "Salt is not added to infant food."
+   },
    "key_point": "Solids: around six months, one new food at a time, milk continues.",
    "id": "gulf-1012"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "Planning expression and storage keeps her supply and lets breastfeeding continue after she returns.",
-   "explanations_wrong": [
-    "An abrupt switch is not necessary.",
-    "Dropping night feeds reduces supply.",
-    "Expressed milk needs proper storage, not a day at room temperature."
-   ],
+   "explanations_wrong": {
+    "1": "An abrupt switch is not necessary.",
+    "2": "Dropping night feeds reduces supply.",
+    "3": "Expressed milk needs proper storage, not a day at room temperature."
+   },
    "key_point": "Returning to work: plan expression and storage.",
    "id": "gulf-1013"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "Fluid, fibre and unhurried toilet time after meals treat simple constipation, with review if it persists.",
-   "explanations_wrong": [
-    "Removing fruit and vegetables reduces fibre.",
-    "Enemas at home need medical advice.",
-    "Waiting allows the problem to become chronic."
-   ],
+   "explanations_wrong": {
+    "1": "Removing fruit and vegetables reduces fibre.",
+    "2": "Enemas at home need medical advice.",
+    "3": "Waiting allows the problem to become chronic."
+   },
    "key_point": "Child constipation: fluid, fibre, toilet routine, review.",
    "id": "gulf-1014"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "Warmth, left lateral position and slow instillation let the solution reach the colon and be retained.",
-   "explanations_wrong": [
-    "Cold solution causes cramping and expulsion.",
-    "Right side and fast instillation reduce retention.",
-    "Standing makes retention impossible."
-   ],
+   "explanations_wrong": {
+    "1": "Cold solution causes cramping and expulsion.",
+    "2": "Right side and fast instillation reduce retention.",
+    "3": "Standing makes retention impossible."
+   },
    "key_point": "Enema: body temperature, left side, instil slowly.",
    "id": "gulf-1015"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "A rise in respiratory rate from 16 to 24 in one client is a warning even though both values look acceptable.",
-   "explanations_wrong": [
-    "The trend is what guides the response, not just the record.",
-    "Normal ranges hide a significant change for that client.",
-    "Comparison does not replace measurement."
-   ],
+   "explanations_wrong": {
+    "1": "The trend is what guides the response, not just the record.",
+    "2": "Normal ranges hide a significant change for that client.",
+    "3": "Comparison does not replace measurement."
+   },
    "key_point": "Observations: the trend from his baseline matters most.",
    "id": "gulf-1016"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "A strike-through dressing needs reinforcing and reporting, because it may hide continuing bleeding.",
-   "explanations_wrong": [
-    "Frequent changes disturb the wound and do not stop bleeding.",
-    "Leaving it delays recognition of blood loss.",
-    "Heat increases the bleeding rather than stopping it."
-   ],
+   "explanations_wrong": {
+    "1": "Frequent changes disturb the wound and do not stop bleeding.",
+    "2": "Leaving it delays recognition of blood loss.",
+    "3": "Heat increases the bleeding rather than stopping it."
+   },
    "key_point": "Strike-through: reinforce, observe, report.",
    "id": "gulf-1017"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Some tablets are designed to release slowly or protect the stomach, so each one is checked before crushing.",
-   "explanations_wrong": [
-    "Crushing everything can release a whole dose at once.",
-    "Hot liquid can damage some formulations.",
-    "A larger drink does not solve the swallowing problem."
-   ],
+   "explanations_wrong": {
+    "1": "Crushing everything can release a whole dose at once.",
+    "2": "Hot liquid can damage some formulations.",
+    "3": "A larger drink does not solve the swallowing problem."
+   },
    "key_point": "Before crushing: check each tablet with the pharmacist.",
    "id": "gulf-1018"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "A structured debrief settles the team, captures learning early and keeps care safe for the rest of the shift.",
-   "explanations_wrong": [
-    "Silence leaves staff guessing and anxious.",
-    "Waiting weeks leaves the tension unresolved.",
-    "Public blame stops people reporting future incidents."
-   ],
+   "explanations_wrong": {
+    "1": "Silence leaves staff guessing and anxious.",
+    "2": "Waiting weeks leaves the tension unresolved.",
+    "3": "Public blame stops people reporting future incidents."
+   },
    "key_point": "After an incident: debrief the team on facts and learning.",
    "id": "gulf-1019"
   },
@@ -541,11 +537,7 @@
     0
    ],
    "explanation_correct": "Training based on real gaps in practice improves care, and it is what audits and appraisals are for.",
-   "explanations_wrong": [
-    "Preference is not evidence of need.",
-    "Repeating without review wastes time and misses gaps.",
-    "Individual choice alone leaves shared gaps unfilled."
-   ],
+   "explanations_wrong": {},
    "key_point": "Training: base it on incidents, audits and appraisals.",
    "id": "gulf-1020"
   },
@@ -567,10 +559,10 @@
     "Leaving him alone so he can rest"
    ],
    "explanation_correct": "An alert client who can swallow is treated with fast acting carbohydrate, then rechecked, observed and the episode reported so the cause is addressed. Giving insulin early lowers the glucose further, and leaving him alone risks him deteriorating unnoticed.",
-   "explanations_wrong": [
-    "More insulin at this point would drive the glucose lower.",
-    "Leaving him alone risks a further fall in glucose without anyone noticing."
-   ],
+   "explanations_wrong": {
+    "4": "More insulin at this point would drive the glucose lower.",
+    "5": "Leaving him alone risks a further fall in glucose without anyone noticing."
+   },
    "key_point": "Hypoglycaemia with a safe swallow: fast carbohydrate, recheck, report.",
    "correct_index": 0,
    "correct_indices": [
@@ -599,10 +591,10 @@
     "Raising the head of the bed as high as possible for long periods"
    ],
    "explanation_correct": "Repositioning, skin care, inspection and a pressure redistributing surface prevent further damage, and reporting a change allows early treatment. Firm massage over a reddened area damages tissue, and a high sitting angle increases shear over the sacrum.",
-   "explanations_wrong": [
-    "Firm massage over a reddened area damages tissue that is already compromised.",
-    "A high sitting angle increases shear and pressure over the sacrum."
-   ],
+   "explanations_wrong": {
+    "4": "Firm massage over a reddened area damages tissue that is already compromised.",
+    "5": "A high sitting angle increases shear and pressure over the sacrum."
+   },
    "key_point": "Pressure injury: reposition, protect the skin, inspect, offload.",
    "correct_index": 0,
    "correct_indices": [
@@ -631,10 +623,10 @@
     "Waiting an hour to see whether the bleeding settles"
    ],
    "explanation_correct": "Fundal massage, observations, bladder emptying and prescribed fluids address the common causes of primary postpartum haemorrhage while help is arranged. A hot drink and walking do nothing for a bleeding uterus, and waiting allows serious blood loss.",
-   "explanations_wrong": [
-    "Warm drinks and walking do not contract the uterus or replace lost volume.",
-    "Waiting an hour allows the blood loss to become dangerous."
-   ],
+   "explanations_wrong": {
+    "4": "Warm drinks and walking do not contract the uterus or replace lost volume.",
+    "5": "Waiting an hour allows the blood loss to become dangerous."
+   },
    "key_point": "Boggy uterus with heavy bleeding: massage, observe, report, empty the bladder.",
    "correct_index": 0,
    "correct_indices": [
@@ -663,10 +655,10 @@
     "Deciding whether a client needs a stronger analgesic"
    ],
    "explanation_correct": "Routine personal care, fluid records and bed making are within the assistant's training, and reporting a change to the nurse is exactly what the assistant should do. Assessment and decisions about analgesia are nursing responsibilities.",
-   "explanations_wrong": [
-    "New chest pain needs assessment by the nurse, not the assistant.",
-    "Deciding about analgesia is a clinical decision outside the assistant's scope."
-   ],
+   "explanations_wrong": {
+    "4": "New chest pain needs assessment by the nurse, not the assistant.",
+    "5": "Deciding about analgesia is a clinical decision outside the assistant's scope."
+   },
    "key_point": "Assistant: routine care and reporting changes; assessment stays with the nurse.",
    "correct_index": 0,
    "correct_indices": [
@@ -692,11 +684,6 @@
    ],
    "correct_index": 2,
    "explanation_correct": "Tuberculosis spreads by airborne droplet nuclei, so it needs a negative pressure room and a fit tested respirator. C. difficile and resistant wound organisms spread by contact, and influenza by droplets.",
-   "explanations_wrong": [
-    "C. difficile spreads by contact, so gloves and gown with soap and water hand hygiene are used.",
-    "Influenza spreads by droplets, so a surgical mask and eye protection within a metre are used.",
-    "A resistant wound organism spreads by contact, so gloves and gown are used for care."
-   ],
    "key_point": "Match the precaution to the route: TB airborne, flu droplet, C. difficile contact.",
    "interaction": {
     "kind": "matrix",
@@ -724,7 +711,12 @@
      }
     ]
    },
-   "id": "gulf-1025"
+   "id": "gulf-1025",
+   "row_notes": [
+    "C. difficile spreads by contact, so gloves and gown with soap and water hand hygiene are used.",
+    "Influenza spreads by droplets, so a surgical mask and eye protection within a metre are used.",
+    "A resistant wound organism spreads by contact, so gloves and gown are used for care."
+   ]
   },
   {
    "track": "gulf",
@@ -740,11 +732,11 @@
     "Half a litre"
    ],
    "explanation_correct": "A loss of 1 kg of body weight after fluid loss represents about 1 litre, so a 3 kg fall is approximately a 3 litre deficit.",
-   "explanations_wrong": [
-    "One litre would match a 1 kg fall, not 3 kg.",
-    "Seven litres would need a 7 kg fall, which is not what the weights show.",
-    "Half a litre would need a 0.5 kg fall, far less than this."
-   ],
+   "explanations_wrong": {
+    "1": "One litre would match a 1 kg fall, not 3 kg.",
+    "2": "Seven litres would need a 7 kg fall, which is not what the weights show.",
+    "3": "Half a litre would need a 0.5 kg fall, far less than this."
+   },
    "key_point": "Weight loss of 1 kg after fluid loss is about 1 litre.",
    "correct_index": 0,
    "correct_indices": [
@@ -766,11 +758,11 @@
     "no history of seizures"
    ],
    "explanation_correct": "The time the symptoms began is what decides whether thrombolysis can be given, so the onset time is the key finding.",
-   "explanations_wrong": [
-    "Blood pressure is important for management but does not set the treatment window.",
-    "The glucose excludes hypoglycaemia but does not give the onset time.",
-    "The absence of seizures is reassuring but not the deciding finding."
-   ],
+   "explanations_wrong": {
+    "1": "Blood pressure is important for management but does not set the treatment window.",
+    "2": "The glucose excludes hypoglycaemia but does not give the onset time.",
+    "3": "The absence of seizures is reassuring but not the deciding finding."
+   },
    "key_point": "Stroke: the time symptoms started decides the treatment window.",
    "correct_index": 0,
    "correct_indices": [

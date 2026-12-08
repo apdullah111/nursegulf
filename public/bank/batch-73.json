@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "The infusion is stopped safely and replaced, because an unchecked rate or a silent gap can harm the client.",
-   "explanations_wrong": [
-    "Counting drops without a prescribed rate is unsafe.",
-    "Catching up can deliver far too much.",
-    "A silent restart leaves the record wrong."
-   ],
+   "explanations_wrong": {
+    "1": "Counting drops without a prescribed rate is unsafe.",
+    "2": "Catching up can deliver far too much.",
+    "3": "A silent restart leaves the record wrong."
+   },
    "key_point": "Pump failure: stop safely, keep the line, replace the pump.",
    "id": "nclex-1241"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "A chaperone, an explanation and cover support dignity and safety during an intimate examination.",
-   "explanations_wrong": [
-    "Leaving them alone removes the offer of a chaperone.",
-    "A form is not what protects dignity here.",
-    "An open door does not protect privacy."
-   ],
+   "explanations_wrong": {
+    "1": "An open door does not protect privacy.",
+    "2": "A form is not what protects dignity here.",
+    "3": "Leaving them alone removes the offer of a chaperone."
+   },
    "key_point": "Intimate examination: offer a chaperone, explain, keep covered.",
    "id": "nclex-1242"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "A record of the advice and the understanding protects the client and shows what was said.",
-   "explanations_wrong": [
-    "Advice is care and needs a record.",
-    "A bare note of the call leaves the content unknown.",
-    "The nurse is responsible for the record."
-   ],
+   "explanations_wrong": {
+    "1": "Advice is care and needs a record.",
+    "2": "The nurse is responsible for the record.",
+    "3": "A bare note of the call leaves the content unknown."
+   },
    "key_point": "Telephone advice: record the advice and the understanding.",
    "id": "nclex-1243"
   },
@@ -129,11 +129,7 @@
     0
    ],
    "explanation_correct": "Seeking a second opinion is the client's right, and the nurse supports him in raising it openly.",
-   "explanations_wrong": [
-    "Delay is not a reason to discourage him.",
-    "Protecting reputation is not a reason to limit his choice.",
-    "Arranging it secretly undermines the team."
-   ],
+   "explanations_wrong": {},
    "key_point": "Second opinion: support the request through the provider.",
    "id": "nclex-1244"
   },
@@ -155,11 +151,7 @@
     0
    ],
    "explanation_correct": "A fresh needle keeps the dose accurate and the injection sterile, and leaving it on allows air in.",
-   "explanations_wrong": [
-    "Reusing a needle blunts it and risks infection.",
-    "A needle left on lets air into the cartridge.",
-    "Rinsing does not make a needle reusable."
-   ],
+   "explanations_wrong": {},
    "key_point": "Insulin pen: new needle each time, remove after use.",
    "id": "nclex-1245"
   },
@@ -181,11 +173,11 @@
     0
    ],
    "explanation_correct": "Heat increases absorption from the patch and can cause a dangerous overdose.",
-   "explanations_wrong": [
-    "Heat over the patch can raise the dose absorbed sharply.",
-    "A heating pad at night carries the same risk.",
-    "Hot baths can release too much drug at once."
-   ],
+   "explanations_wrong": {
+    "1": "Heat over the patch can raise the dose absorbed sharply.",
+    "2": "A heating pad at night carries the same risk.",
+    "3": "Hot baths can release too much drug at once."
+   },
    "key_point": "Opioid patch: no heat over it.",
    "id": "nclex-1246"
   },
@@ -207,11 +199,11 @@
     0
    ],
    "explanation_correct": "A thin line in the lower lid spreads with blinking, and the tip never touches the eye.",
-   "explanations_wrong": [
-    "A blob on the eyeball is uncomfortable and blurs vision.",
-    "Skin application does not treat the eye.",
-    "Touching the tip contaminates the tube."
-   ],
+   "explanations_wrong": {
+    "1": "A blob on the eyeball is uncomfortable and blurs vision.",
+    "2": "Skin application does not treat the eye.",
+    "3": "Touching the tip contaminates the tube."
+   },
    "key_point": "Eye ointment: thin line in the lower lid, tip never touching.",
    "id": "nclex-1247"
   },
@@ -233,11 +225,11 @@
     0
    ],
    "explanation_correct": "Shaking distributes the drug evenly, and a proper measure gives the dose that was prescribed.",
-   "explanations_wrong": [
-    "A household spoon varies and gives the wrong dose.",
-    "Suspensions settle even when they look fine.",
-    "Estimating the volume is not accurate."
-   ],
+   "explanations_wrong": {
+    "1": "A household spoon varies and gives the wrong dose.",
+    "2": "Suspensions settle even when they look fine.",
+    "3": "Estimating the volume is not accurate."
+   },
    "key_point": "Suspensions: shake well, measure accurately.",
    "id": "nclex-1248"
   },
@@ -259,11 +251,11 @@
     0
    ],
    "explanation_correct": "Covering with a tissue or elbow and cleaning the hands stops droplets reaching others and surfaces.",
-   "explanations_wrong": [
-    "Coughing into the hands spreads droplets to everything touched.",
-    "Suppressing a cough does not stop transmission.",
-    "Coughing towards others spreads infection."
-   ],
+   "explanations_wrong": {
+    "1": "Coughing into the hands spreads droplets to everything touched.",
+    "2": "Suppressing a cough does not stop transmission.",
+    "3": "Coughing towards others spreads infection."
+   },
    "key_point": "Cough: tissue or elbow, then clean the hands.",
    "id": "nclex-1249"
   },
@@ -285,11 +277,11 @@
     0
    ],
    "explanation_correct": "Bagging inside the room and following the policy keeps staff outside the room from contact with contaminated waste.",
-   "explanations_wrong": [
-    "Loose waste contaminates everything it touches.",
-    "A client should not handle clinical waste.",
-    "Storing waste for days allows organisms to multiply."
-   ],
+   "explanations_wrong": {
+    "1": "Loose waste contaminates everything it touches.",
+    "2": "A client should not handle clinical waste.",
+    "3": "Storing waste for days allows organisms to multiply."
+   },
    "key_point": "Isolation waste: bag inside the room, follow policy.",
    "id": "nclex-1250"
   },
@@ -311,11 +303,11 @@
     0
    ],
    "explanation_correct": "Immediate rinsing reduces the exposure, and reporting starts the process that decides whether prophylaxis is needed.",
-   "explanations_wrong": [
-    "Wiping does not remove the blood from the surface.",
-    "Waiting allows more time for transmission.",
-    "Trolley drops are not the right response."
-   ],
+   "explanations_wrong": {
+    "1": "Wiping does not remove the blood from the surface.",
+    "2": "Waiting allows more time for transmission.",
+    "3": "Trolley drops are not the right response."
+   },
    "key_point": "Mucous membrane exposure: rinse at once and report.",
    "id": "nclex-1251"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "A side lying position lets secretions drain, with monitoring and suction ready if vomiting occurs.",
-   "explanations_wrong": [
-    "Lying flat on the back allows vomit into the airway.",
-    "Drinking while sedated risks aspiration.",
-    "Leaving him alone misses any deterioration."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat on the back allows vomit into the airway.",
+    "2": "Drinking while sedated risks aspiration.",
+    "3": "Leaving him alone misses any deterioration."
+   },
    "key_point": "Sedated client: side lying, observe, suction ready.",
    "id": "nclex-1252"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "Splinting the wound supports the tissue, so he can cough properly with less pain and less strain.",
-   "explanations_wrong": [
-    "The aim is a more effective cough, not a weaker one.",
-    "Coughing is still needed to clear the lungs.",
-    "Splinting does not prevent infection."
-   ],
+   "explanations_wrong": {
+    "1": "The aim is a more effective cough, not a weaker one.",
+    "2": "Coughing is still needed to clear the lungs.",
+    "3": "Splinting does not prevent infection."
+   },
    "key_point": "Splint the wound when coughing.",
    "id": "nclex-1253"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "Bowel preparation can cause significant fluid loss, especially in older clients, so the signs of dehydration are watched for.",
-   "explanations_wrong": [
-    "Raised pressure with a full bladder is not the expected change.",
-    "Fever is not the main risk here.",
-    "Weight falls rather than rises with fluid loss."
-   ],
+   "explanations_wrong": {
+    "1": "Raised pressure with a full bladder is not the expected change.",
+    "2": "Fever is not the main risk here.",
+    "3": "Weight falls rather than rises with fluid loss."
+   },
    "key_point": "Bowel prep: watch for dehydration.",
    "id": "nclex-1254"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "Exertional syncope with a murmur can signal severe aortic stenosis, which is dangerous and needs urgent review.",
-   "explanations_wrong": [
-    "Advice to sit more often does not address the cause.",
-    "Fainting on exertion is not normal.",
-    "Harder exercise could be fatal."
-   ],
+   "explanations_wrong": {
+    "1": "Advice to sit more often does not address the cause.",
+    "2": "Fainting on exertion is not normal.",
+    "3": "Harder exercise could be fatal."
+   },
    "key_point": "Exertional syncope with a murmur: urgent assessment.",
    "id": "nclex-1255"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Sedation causes airway obstruction and reduced breathing, so the airway and oxygen come first with help on the way.",
-   "explanations_wrong": [
-    "Waiting allows hypoxia to worsen.",
-    "Waiting for the round delays treatment.",
-    "More sedative deepens the problem."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting allows hypoxia to worsen.",
+    "2": "Waiting for the round delays treatment.",
+    "3": "More sedative deepens the problem."
+   },
    "key_point": "Low saturation after sedation: airway, oxygen, help.",
    "id": "nclex-1256"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "Checking before driving and treating first prevents a low glucose at the wheel, when reaction times are impaired.",
-   "explanations_wrong": [
-    "Treating while driving means driving while impaired.",
-    "Symptoms may come too late, especially with reduced awareness.",
-    "Sweets in the boot cannot be reached while driving."
-   ],
+   "explanations_wrong": {
+    "1": "Treating while driving means driving while impaired.",
+    "2": "Symptoms may come too late, especially with reduced awareness.",
+    "3": "Sweets in the boot cannot be reached while driving."
+   },
    "key_point": "Driving: check the glucose, treat a low before setting off.",
    "id": "nclex-1257"
   },
@@ -493,11 +485,11 @@
     0
    ],
    "explanation_correct": "Several portions a day from any of these forms gives the fibre and vitamins he needs.",
-   "explanations_wrong": [
-    "Frozen vegetables keep their value.",
-    "One portion falls well short of the advice.",
-    "Juice lacks the fibre of the whole fruit."
-   ],
+   "explanations_wrong": {
+    "1": "Frozen vegetables keep their value.",
+    "2": "One portion falls well short of the advice.",
+    "3": "Juice lacks the fibre of the whole fruit."
+   },
    "key_point": "Fruit and vegetables: several portions daily, fresh or frozen.",
    "id": "nclex-1258"
   },
@@ -519,11 +511,11 @@
     0
    ],
    "explanation_correct": "Resting, correct arm position and repeated readings give numbers he and his provider can rely on.",
-   "explanations_wrong": [
-    "Activity raises the reading and gives a false picture.",
-    "A cuff over clothing gives an inaccurate reading.",
-    "One reading is not representative."
-   ],
+   "explanations_wrong": {
+    "1": "Activity raises the reading and gives a false picture.",
+    "2": "A cuff over clothing gives an inaccurate reading.",
+    "3": "One reading is not representative."
+   },
    "key_point": "Home blood pressure: rest, arm supported, two readings.",
    "id": "nclex-1259"
   },
@@ -545,11 +537,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the distress without arguing about the voices, then offering a coping activity, is what helps most.",
-   "explanations_wrong": [
-    "Arguing about reality increases distress.",
-    "Agreeing reinforces a damaging belief.",
-    "Arguing back is not a reliable strategy."
-   ],
+   "explanations_wrong": {
+    "1": "Arguing about reality increases distress.",
+    "2": "Agreeing reinforces a damaging belief.",
+    "3": "Arguing back is not a reliable strategy."
+   },
    "key_point": "Voices: acknowledge the distress, offer a coping activity.",
    "id": "nclex-1260"
   },
@@ -571,11 +563,11 @@
     0
    ],
    "explanation_correct": "Preparing for the ending and reviewing what he has gained helps him leave with confidence and a plan.",
-   "explanations_wrong": [
-    "Avoidance leaves the ending to hit him unprepared.",
-    "A personal promise crosses a professional boundary.",
-    "Sudden withdrawal leaves him unsupported."
-   ],
+   "explanations_wrong": {
+    "1": "Avoidance leaves the ending to hit him unprepared.",
+    "2": "A personal promise crosses a professional boundary.",
+    "3": "Sudden withdrawal leaves him unsupported."
+   },
    "key_point": "Ending the relationship: prepare for it and plan the support.",
    "id": "nclex-1261"
   },
@@ -597,11 +589,11 @@
     0
    ],
    "explanation_correct": "Tubing presses on the same spots for hours, so the skin behind the ears and on the cheeks is checked regularly.",
-   "explanations_wrong": [
-    "The flow rate alone does not show skin damage.",
-    "Outlet colour does not indicate skin problems.",
-    "Tubing length is not the concern here."
-   ],
+   "explanations_wrong": {
+    "1": "The flow rate alone does not show skin damage.",
+    "2": "Outlet colour does not indicate skin problems.",
+    "3": "Tubing length is not the concern here."
+   },
    "key_point": "Nasal cannula: check the skin behind the ears and cheeks.",
    "id": "nclex-1262"
   },
@@ -623,11 +615,11 @@
     0
    ],
    "explanation_correct": "Clippers cause fewer skin breaks than a razor, and breaks in the skin raise the risk of infection.",
-   "explanations_wrong": [
-    "A razor leaves small cuts where organisms grow.",
-    "Shaving close to surgery leaves cuts that cannot settle.",
-    "Depilatory cream can irritate the skin."
-   ],
+   "explanations_wrong": {
+    "1": "A razor leaves small cuts where organisms grow.",
+    "2": "Shaving close to surgery leaves cuts that cannot settle.",
+    "3": "Depilatory cream can irritate the skin."
+   },
    "key_point": "Pre-operative hair removal: clippers, per policy.",
    "id": "nclex-1263"
   },
@@ -649,11 +641,11 @@
     0
    ],
    "explanation_correct": "Separating the toes removes pressure between them, which is where moisture and pressure cause ulcers.",
-   "explanations_wrong": [
-    "Warmth is not the purpose of the padding.",
-    "Padding does not change the shape of the toes.",
-    "It does not affect nail growth."
-   ],
+   "explanations_wrong": {
+    "1": "Warmth is not the purpose of the padding.",
+    "2": "Padding does not change the shape of the toes.",
+    "3": "It does not affect nail growth."
+   },
    "key_point": "Toes: pad between them to stop pressure.",
    "id": "nclex-1264"
   }

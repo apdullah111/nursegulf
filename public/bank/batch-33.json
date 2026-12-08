@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -45,10 +45,10 @@
     "Encouraging him to walk barefoot at home to let the air reach the ulcer"
    ],
    "explanation_correct": "Offloading, prescribed wound care, glucose control and daily inspection are the measures that let a diabetic foot ulcer heal, because pressure and high glucose both prevent it. Walking barefoot adds injury and infection risk, and a tight bandage reduces perfusion to a foot that already has poor circulation.",
-   "explanations_wrong": [
-    "A tight bandage reduces blood flow to a foot with already impaired circulation and can cause more tissue damage.",
-    "Walking barefoot on a foot with reduced sensation invites further injury and infection."
-   ],
+   "explanations_wrong": {
+    "2": "A tight bandage reduces blood flow to a foot with already impaired circulation and can cause more tissue damage.",
+    "5": "Walking barefoot on a foot with reduced sensation invites further injury and infection."
+   },
    "key_point": "Diabetic foot ulcer: offload, treat, control glucose, inspect daily.",
    "correct_index": 0,
    "correct_indices": [
@@ -81,10 +81,10 @@
     "Wearing a fit-tested respirator when entering the room"
    ],
    "explanation_correct": "Suspected pulmonary tuberculosis needs airborne precautions: a negative-pressure room, a fit-tested respirator for staff, a surgical mask on the client when moving outside the room, and sputum collection before treatment. A surgical mask does not protect the nurse from airborne particles, and an open door defeats the ventilation.",
-   "explanations_wrong": [
-    "An open door allows air to escape into the corridor and removes the effect of negative pressure.",
-    "A surgical mask does not filter airborne droplet nuclei, so it does not protect the nurse during close care."
-   ],
+   "explanations_wrong": {
+    "1": "An open door allows air to escape into the corridor and removes the effect of negative pressure.",
+    "3": "A surgical mask does not filter airborne droplet nuclei, so it does not protect the nurse during close care."
+   },
    "key_point": "Suspected TB: negative pressure, respirator, mask the client, sputum first.",
    "correct_index": 0,
    "correct_indices": [
@@ -117,10 +117,10 @@
     "Taking the prescribed preventer inhaler every day even when well"
    ],
    "explanation_correct": "Early reliever use, daily preventer therapy, mouth rinsing after corticosteroids and a written action plan are the core of asthma self-management. Stopping the preventer allows airway inflammation to return, and frequent reliever use signals poor control that must be reported.",
-   "explanations_wrong": [
-    "Needing the reliever more than four times a day means control is poor and the plan needs review, not silent overuse.",
-    "Stopping the preventer once symptoms settle lets the inflammation return and leads to another attack."
-   ],
+   "explanations_wrong": {
+    "1": "Needing the reliever more than four times a day means control is poor and the plan needs review, not silent overuse.",
+    "3": "Stopping the preventer once symptoms settle lets the inflammation return and leads to another attack."
+   },
    "key_point": "Asthma: preventer daily, reliever early, rinse, follow the action plan.",
    "correct_index": 0,
    "correct_indices": [
@@ -153,10 +153,10 @@
     "Stopping the medicines when he feels back to normal"
    ],
    "explanation_correct": "Adherence to the prescribed medicines, knowing when to seek help for chest pain, graded activity with rehabilitation and follow-up are what reduce the risk of a second event. Stopping medicines and returning to heavy work early both raise that risk sharply.",
-   "explanations_wrong": [
-    "Heavy lifting in the first week places sudden strain on a healing myocardium.",
-    "Stopping secondary prevention medicines after an infarction raises the risk of another event."
-   ],
+   "explanations_wrong": {
+    "3": "Heavy lifting in the first week places sudden strain on a healing myocardium.",
+    "5": "Stopping secondary prevention medicines after an infarction raises the risk of another event."
+   },
    "key_point": "After an MI: medicines, know the warning signs, graded activity, follow-up.",
    "correct_index": 0,
    "correct_indices": [
@@ -188,10 +188,10 @@
     "Drowsiness with slow, slurred speech"
    ],
    "explanation_correct": "Confusion with asterixis, drowsiness with slowed speech and fetor hepaticus are the features of hepatic encephalopathy, which is often triggered by constipation, infection or bleeding. A soft abdomen with normal bowel sounds and stable vital signs are not features of encephalopathy.",
-   "explanations_wrong": [
-    "A temperature of 36.8 C with a heart rate of 76/min is normal and does not indicate encephalopathy.",
-    "A firm non-tender abdomen with normal bowel sounds is not a sign of encephalopathy."
-   ],
+   "explanations_wrong": {
+    "0": "A temperature of 36.8 C with a heart rate of 76/min is normal and does not indicate encephalopathy.",
+    "2": "A firm non-tender abdomen with normal bowel sounds is not a sign of encephalopathy."
+   },
    "key_point": "Encephalopathy: confusion, asterixis, fetor, look for the trigger.",
    "correct_index": 1,
    "correct_indices": [
@@ -223,10 +223,10 @@
     "Involving her in checking her blood pressure at home"
    ],
    "explanation_correct": "Understanding her reasons, explaining the silent nature of hypertension, simplifying the routine and involving her in monitoring are the approaches that build adherence. Threatening her damages trust, and agreeing to stop leaves the blood pressure untreated.",
-   "explanations_wrong": [
-    "Agreeing that stopping is reasonable leaves untreated hypertension damaging her organs silently.",
-    "Threatening a stroke uses fear rather than understanding and usually reduces trust and adherence."
-   ],
+   "explanations_wrong": {
+    "1": "Agreeing that stopping is reasonable leaves untreated hypertension damaging her organs silently.",
+    "2": "Threatening a stroke uses fear rather than understanding and usually reduces trust and adherence."
+   },
    "key_point": "Adherence: find the reason, explain the silence, simplify the routine.",
    "correct_index": 0,
    "correct_indices": [
@@ -259,10 +259,10 @@
     "Epigastric or right upper quadrant pain"
    ],
    "explanation_correct": "Severe headache with visual change, epigastric pain, a pressure of 168/110 mmHg and new breathlessness with crackles all point to severe pre-eclampsia, eclampsia risk or pulmonary oedema, and each needs immediate reporting. A normal pressure with a normal pulse and expected lochia with a firm fundus are reassuring.",
-   "explanations_wrong": [
-    "Moderate lochia rubra with a firm fundus is an expected postnatal finding.",
-    "A pressure of 128/78 mmHg with a pulse of 76/min is within normal limits."
-   ],
+   "explanations_wrong": {
+    "1": "Moderate lochia rubra with a firm fundus is an expected postnatal finding.",
+    "2": "A pressure of 128/78 mmHg with a pulse of 76/min is within normal limits."
+   },
    "key_point": "Postnatal pre-eclampsia: headache, visual change, epigastric pain, high pressure.",
    "correct_index": 0,
    "correct_indices": [
@@ -295,10 +295,10 @@
     "Bringing the baby back if the jaundice deepens or spreads to the palms and soles"
    ],
    "explanation_correct": "Frequent feeding supports bilirubin excretion, and deepening jaundice, poor feeding, sleepiness and reduced wet nappies are the signs that need review, with the arranged bilirubin check kept. Direct sunlight risks burns and is not a treatment, and water supplements displace milk.",
-   "explanations_wrong": [
-    "Water between feeds replaces breast milk and reduces the intake that clears bilirubin.",
-    "Direct sunlight can burn a newborn's skin and is not a safe substitute for phototherapy."
-   ],
+   "explanations_wrong": {
+    "0": "Water between feeds replaces breast milk and reduces the intake that clears bilirubin.",
+    "3": "Direct sunlight can burn a newborn's skin and is not a safe substitute for phototherapy."
+   },
    "key_point": "Neonatal jaundice: feed often, watch for deepening and poor feeding, keep follow-up.",
    "correct_index": 1,
    "correct_indices": [
@@ -331,10 +331,10 @@
     "Reassuring her that reduced movement is normal at this stage of pregnancy"
    ],
    "explanation_correct": "A structured count on the left side with same-day assessment if the count is low, questions about bleeding or fluid loss and immediate review if movements stop are the response that could detect fetal compromise. Calling reduced movement normal at 36 weeks or waiting a week delays assessment of a baby who may be unwell.",
-   "explanations_wrong": [
-    "Waiting until the next routine appointment risks missing fetal compromise.",
-    "Reduced fetal movement is not a normal finding at 36 weeks and needs assessment."
-   ],
+   "explanations_wrong": {
+    "3": "Waiting until the next routine appointment risks missing fetal compromise.",
+    "5": "Reduced fetal movement is not a normal finding at 36 weeks and needs assessment."
+   },
    "key_point": "Reduced movement at 36 weeks: count, assess today, never wait.",
    "correct_index": 0,
    "correct_indices": [
@@ -367,10 +367,10 @@
     "Sunken eyes with no tears when crying"
    ],
    "explanation_correct": "Sunken eyes with absent tears, delayed capillary refill, lethargy with a weak pulse and almost no urine indicate severe dehydration that needs urgent fluid resuscitation. Moist membranes with active play and normal turgor with tears indicate mild or no dehydration.",
-   "explanations_wrong": [
-    "Normal skin turgor with tears on crying suggests mild dehydration at most.",
-    "Moist mucous membranes with active play indicate that the child is not severely dehydrated."
-   ],
+   "explanations_wrong": {
+    "3": "Normal skin turgor with tears on crying suggests mild dehydration at most.",
+    "4": "Moist mucous membranes with active play indicate that the child is not severely dehydrated."
+   },
    "key_point": "Severe dehydration: sunken eyes, no tears, slow refill, lethargy, no urine.",
    "correct_index": 0,
    "correct_indices": [
@@ -403,10 +403,10 @@
     "After contact with a client's body fluids"
    ],
    "explanation_correct": "Hand hygiene is required before touching a client, before an aseptic task, after body fluid exposure and after contact with the client's surroundings, and gloves do not replace it. Limiting hand hygiene to visibly soiled gloves or known infection misses the routine moments that prevent transmission.",
-   "explanations_wrong": [
-    "Gloves are not a substitute for hand hygiene; hands must be cleaned after removal even when the gloves look clean.",
-    "Every client contact carries organisms, so hand hygiene does not depend on whether the previous client had a known infection."
-   ],
+   "explanations_wrong": {
+    "1": "Gloves are not a substitute for hand hygiene; hands must be cleaned after removal even when the gloves look clean.",
+    "2": "Every client contact carries organisms, so hand hygiene does not depend on whether the previous client had a known infection."
+   },
    "key_point": "Hand hygiene at every moment, and gloves never replace it.",
    "correct_index": 0,
    "correct_indices": [
@@ -439,10 +439,10 @@
     "Ensuring adequate protein and fluid intake with a dietitian review"
    ],
    "explanation_correct": "Scheduled repositioning, skin checks with moisture control, a pressure-redistributing surface with heel offloading and adequate nutrition are the measures that prevent pressure injury. Massaging reddened skin causes damage, and sitting at 60 degrees for long periods concentrates pressure on the sacrum and heels.",
-   "explanations_wrong": [
-    "Massaging reddened skin damages tissue that is already under pressure.",
-    "A head-up position of 60 degrees for long periods increases shear and pressure over the sacrum."
-   ],
+   "explanations_wrong": {
+    "0": "Massaging reddened skin damages tissue that is already under pressure.",
+    "4": "A head-up position of 60 degrees for long periods increases shear and pressure over the sacrum."
+   },
    "key_point": "Prevent pressure injury: reposition, keep dry, offload, feed well.",
    "correct_index": 1,
    "correct_indices": [
@@ -474,10 +474,10 @@
     "Measuring and recording routine vital signs on stable clients"
    ],
    "explanation_correct": "Routine observations on stable clients, hygiene and fluid balance records are predictable tasks within the assistant's training. Assessment of new chest pain and decisions about a client's clinical findings need nursing judgement and stay with the nurse.",
-   "explanations_wrong": [
-    "Deciding whether a reading needs repeating is a clinical judgement and cannot be delegated.",
-    "New chest pain requires assessment and judgement that only the nurse can provide."
-   ],
+   "explanations_wrong": {
+    "0": "Deciding whether a reading needs repeating is a clinical judgement and cannot be delegated.",
+    "3": "New chest pain requires assessment and judgement that only the nurse can provide."
+   },
    "key_point": "Delegate predictable tasks; keep assessment and judgement.",
    "correct_index": 1,
    "correct_indices": [
@@ -509,10 +509,10 @@
     "Documenting the fall, the findings and the actions taken in the medical record"
    ],
    "explanation_correct": "Assessment, notification, factual documentation and an incident report are the response to a fall, even without visible injury, because harm can appear later. Referring to the incident report in the medical record is not appropriate, and an unreported fall removes the chance to prevent the next one.",
-   "explanations_wrong": [
-    "An unreported fall hides a risk that will injure another client and leaves this client unmonitored for later harm.",
-    "Mentioning the incident report in the medical record mixes a quality document with the clinical record and is not done."
-   ],
+   "explanations_wrong": {
+    "2": "An unreported fall hides a risk that will injure another client and leaves this client unmonitored for later harm.",
+    "3": "Mentioning the incident report in the medical record mixes a quality document with the clinical record and is not done."
+   },
    "key_point": "After a fall: assess, report, document facts, file an incident report.",
    "correct_index": 0,
    "correct_indices": [

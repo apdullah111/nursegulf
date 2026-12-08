@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -49,10 +49,10 @@
     "Pending laboratory results and the last dose of antibiotic given"
    ],
    "explanation_correct": "Handoff must carry what the receiving nurse needs to continue safe care: current and trending vitals, the oxygen requirement and its response, pending results, drugs already given, code status and allergies. Room preferences and an identifier without clinical information do not help the receiving team.",
-   "explanations_wrong": [
-    "An identifier alone tells the receiving nurse nothing about the client's condition or the treatment already given.",
-    "Meal and television preferences are not clinically relevant to the transfer and take time from information that changes care."
-   ],
+   "explanations_wrong": {
+    "3": "An identifier alone tells the receiving nurse nothing about the client's condition or the treatment already given.",
+    "4": "Meal and television preferences are not clinically relevant to the transfer and take time from information that changes care."
+   },
    "key_point": "Handoff: vitals and trend, treatment response, pending results, code status.",
    "correct_index": 0,
    "correct_indices": [
@@ -84,10 +84,10 @@
     "Reading the biopsy result to the daughter because she is family"
    ],
    "explanation_correct": "The nurse may share health information only with people the client has authorised, so the first step is to check the authorisation and then offer to relay the request. Reading results to an unauthorised caller breaches confidentiality, and inviting her to read the chart breaches it further.",
-   "explanations_wrong": [
-    "Inviting a family member to read the chart gives access to the whole record, far beyond the question asked.",
-    "Reading results to a caller who is not authorised by the client discloses protected health information without consent."
-   ],
+   "explanations_wrong": {
+    "3": "Inviting a family member to read the chart gives access to the whole record, far beyond the question asked.",
+    "4": "Reading results to a caller who is not authorised by the client discloses protected health information without consent."
+   },
    "key_point": "Confirm authorisation before sharing any health information.",
    "correct_index": 0,
    "correct_indices": [
@@ -119,10 +119,10 @@
     "Asking for help before performing an unfamiliar procedure"
    ],
    "explanation_correct": "A floated nurse is accountable for competence, so the safe path is to declare gaps, learn the equipment, agree on a matched assignment and ask for help before unfamiliar procedures. Silence about gaps endangers clients, and refusing everything leaves the unit without the help it needs.",
-   "explanations_wrong": [
-    "Accepting unfamiliar work without declaring gaps puts clients at risk and leaves the nurse accountable for care outside competence.",
-    "Refusing the whole assignment is not the answer; the nurse accepts work within competence and asks for support with the rest."
-   ],
+   "explanations_wrong": {
+    "1": "Accepting unfamiliar work without declaring gaps puts clients at risk and leaves the nurse accountable for care outside competence.",
+    "2": "Refusing the whole assignment is not the answer; the nurse accepts work within competence and asks for support with the rest."
+   },
    "key_point": "Float: declare gaps, learn the equipment, match the assignment.",
    "correct_index": 0,
    "correct_indices": [
@@ -155,10 +155,10 @@
     "Nurses working consecutive overtime shifts"
    ],
    "explanation_correct": "Fatigue from overtime, interruptions, unfamiliar temporary staff and look-alike names all raise error risk because they break attention and continuity. A standardised handoff and planned breaks with coverage are controls that reduce risk.",
-   "explanations_wrong": [
-    "Scheduled breaks with coverage protect attention and reduce error risk.",
-    "A standardised handoff tool supports continuity of information and reduces rather than raises error risk."
-   ],
+   "explanations_wrong": {
+    "1": "Scheduled breaks with coverage protect attention and reduce error risk.",
+    "4": "A standardised handoff tool supports continuity of information and reduces rather than raises error risk."
+   },
    "key_point": "Error risk rises with fatigue, interruption and unfamiliar staff.",
    "correct_index": 0,
    "correct_indices": [
@@ -191,10 +191,10 @@
     "Documenting the client's stated reason for leaving and the teaching given"
    ],
    "explanation_correct": "A competent client may leave, so the nurse notifies the provider, explains the risk clearly, documents the conversation and gives the client the means to continue care. Restraining or withholding belongings is false imprisonment.",
-   "explanations_wrong": [
-    "Withholding belongings to force compliance is coercive and unlawful.",
-    "Blocking the client from leaving is false imprisonment; a competent adult cannot be detained for refusing treatment."
-   ],
+   "explanations_wrong": {
+    "1": "Withholding belongings to force compliance is coercive and unlawful.",
+    "3": "Blocking the client from leaving is false imprisonment; a competent adult cannot be detained for refusing treatment."
+   },
    "key_point": "Leaving against advice: notify, explain risk, document, support follow-up.",
    "correct_index": 0,
    "correct_indices": [
@@ -227,10 +227,10 @@
     "Asking whether the client has taken a phosphodiesterase inhibitor for erectile dysfunction"
    ],
    "explanation_correct": "Nitroglycerin drops the pressure, so the nurse screens for a phosphodiesterase inhibitor because the combination causes profound hypotension, positions the client safely, reassesses after each dose and tells the client when to seek emergency help. Standing dosing invites syncope, and stacking doses faster than the prescribed interval causes hypotension.",
-   "explanations_wrong": [
-    "Waiting only 30 seconds and repeating ignores the prescribed interval and can cause severe hypotension.",
-    "Standing for a nitroglycerin dose risks syncope from the drop in blood pressure."
-   ],
+   "explanations_wrong": {
+    "2": "Waiting only 30 seconds and repeating ignores the prescribed interval and can cause severe hypotension.",
+    "4": "Standing for a nitroglycerin dose risks syncope from the drop in blood pressure."
+   },
    "key_point": "Nitroglycerin: screen for ED drugs, sit down, reassess each dose.",
    "correct_index": 0,
    "correct_indices": [
@@ -263,10 +263,10 @@
     "Infusing the dose over the time the pharmacy specifies"
    ],
    "explanation_correct": "Vancomycin must run over the specified time, the infusion reaction of flushing and itching is managed by slowing the rate, trough levels guide dosing and creatinine is monitored because the drug can damage the kidneys. Rapid infusion causes the reaction, and ignoring creatinine risks undetected injury.",
-   "explanations_wrong": [
-    "Rapid infusion causes vancomycin flushing reaction with hypotension and rash.",
-    "Vancomycin can raise creatinine; ignoring the trend risks acute kidney injury."
-   ],
+   "explanations_wrong": {
+    "2": "Rapid infusion causes vancomycin flushing reaction with hypotension and rash.",
+    "4": "Vancomycin can raise creatinine; ignoring the trend risks acute kidney injury."
+   },
    "key_point": "Vancomycin: run slow, trough levels, watch creatinine.",
    "correct_index": 0,
    "correct_indices": [
@@ -299,10 +299,10 @@
     "Take the dose at bedtime to avoid daytime urination"
    ],
    "explanation_correct": "Morning dosing keeps the diuresis in waking hours, daily weights detect fluid gain early, and weakness, cramps and palpitations may signal the hypokalaemia a loop diuretic causes. Bedtime dosing destroys sleep, and salt substitutes are potassium based, so they need approval when potassium is being monitored.",
-   "explanations_wrong": [
-    "Salt substitutes contain potassium and can cause hyperkalaemia when added without checking the potassium level.",
-    "Bedtime dosing causes nocturia and broken sleep; morning dosing is recommended."
-   ],
+   "explanations_wrong": {
+    "2": "Salt substitutes contain potassium and can cause hyperkalaemia when added without checking the potassium level.",
+    "5": "Bedtime dosing causes nocturia and broken sleep; morning dosing is recommended."
+   },
    "key_point": "Furosemide: morning dose, daily weight, watch potassium.",
    "correct_index": 0,
    "correct_indices": [
@@ -335,10 +335,10 @@
     "Take an extra dose of each product at night for better sleep"
    ],
    "explanation_correct": "Hidden acetaminophen in several cold products is the usual route to accidental liver injury, so the client must read every label, keep the daily total within the limit, avoid alcohol and report signs of liver injury. Doubling doses and trusting a natural label both risk overdose.",
-   "explanations_wrong": [
-    "A natural label does not guarantee the absence of acetaminophen; the ingredient list must be read.",
-    "Taking extra doses of several products at once can push the total acetaminophen above the safe daily amount."
-   ],
+   "explanations_wrong": {
+    "2": "A natural label does not guarantee the absence of acetaminophen; the ingredient list must be read.",
+    "5": "Taking extra doses of several products at once can push the total acetaminophen above the safe daily amount."
+   },
    "key_point": "Hidden acetaminophen in combination products causes liver injury.",
    "correct_index": 0,
    "correct_indices": [
@@ -371,10 +371,10 @@
     "Skipping all insulin because the client is not eating"
    ],
    "explanation_correct": "A client with type 1 diabetes needs insulin even when fasting, but the dose must be adjusted by the provider for the NPO state, with glucose checks, documentation and monitoring for hypoglycaemia. Giving the full correction dose without adjustment risks hypoglycaemia during the procedure, and withholding insulin entirely risks ketoacidosis.",
-   "explanations_wrong": [
-    "Giving the full correction dose to a fasting client can cause hypoglycaemia during the procedure.",
-    "Skipping insulin in type 1 diabetes allows ketones to rise and can precipitate ketoacidosis."
-   ],
+   "explanations_wrong": {
+    "3": "Giving the full correction dose to a fasting client can cause hypoglycaemia during the procedure.",
+    "5": "Skipping insulin in type 1 diabetes allows ketones to rise and can precipitate ketoacidosis."
+   },
    "key_point": "Fasting type 1 client: check glucose, adjust with the provider, never omit.",
    "correct_index": 0,
    "correct_indices": [
@@ -407,10 +407,10 @@
     "Applying oxygen and positioning the client upright"
    ],
    "explanation_correct": "Sudden dyspnoea with absent breath sounds and tracheal shift indicates a tension pneumothorax, so oxygen, upright positioning, immediate notification, preparation for a chest tube and continuous monitoring are required. Lying flat worsens ventilation, and leaving the client alone risks a cardiac arrest unobserved.",
-   "explanations_wrong": [
-    "Lying flat reduces ventilation in a client who already has a collapsed lung and rising pressure.",
-    "Leaving an acutely deteriorating client alone delays recognition of arrest."
-   ],
+   "explanations_wrong": {
+    "0": "Lying flat reduces ventilation in a client who already has a collapsed lung and rising pressure.",
+    "4": "Leaving an acutely deteriorating client alone delays recognition of arrest."
+   },
    "key_point": "Tension pneumothorax: oxygen, upright, notify, prepare the chest tube.",
    "correct_index": 1,
    "correct_indices": [
@@ -443,10 +443,10 @@
     "Providing the prescribed analgesic and reassessing pain"
    ],
    "explanation_correct": "Acute pancreatitis is managed by resting the pancreas with NPO status, replacing fluids, controlling pain and tracking fluid balance. A high-fat meal stimulates enzyme secretion and worsens pain, and free oral fluids contradict the NPO order.",
-   "explanations_wrong": [
-    "Oral fluids are held while the pancreas is rested; the client receives IV fluid instead.",
-    "Fat stimulates pancreatic enzyme release and increases pain in acute pancreatitis."
-   ],
+   "explanations_wrong": {
+    "0": "Oral fluids are held while the pancreas is rested; the client receives IV fluid instead.",
+    "2": "Fat stimulates pancreatic enzyme release and increases pain in acute pancreatitis."
+   },
    "key_point": "Pancreatitis: NPO, IV fluids, analgesia, fluid balance.",
    "correct_index": 1,
    "correct_indices": [
@@ -479,10 +479,10 @@
     "Applying oxygen and preparing for possible early intubation"
    ],
    "explanation_correct": "Airway comes first when there is hoarseness and soot because oedema can close it quickly, followed by oxygen, fluid resuscitation and analgesia. Ice causes further tissue injury and vasoconstriction, and an unsterile ointment contaminates the wound and hides its extent.",
-   "explanations_wrong": [
-    "An unsterile home remedy contaminates the wound and obscures the assessment of burn depth and extent.",
-    "Ice on a burn causes vasoconstriction and deepens the injury, and it can cause hypothermia in a large burn."
-   ],
+   "explanations_wrong": {
+    "3": "An unsterile home remedy contaminates the wound and obscures the assessment of burn depth and extent.",
+    "4": "Ice on a burn causes vasoconstriction and deepens the injury, and it can cause hypothermia in a large burn."
+   },
    "key_point": "Burns with hoarseness and soot: airway first, then fluids and pain.",
    "correct_index": 0,
    "correct_indices": [
@@ -515,10 +515,10 @@
     "Gastrointestinal bleeding two days ago"
    ],
    "explanation_correct": "Uncontrolled severe hypertension, recent gastrointestinal bleeding, hypoglycaemia mimicking stroke and a low platelet count are all exclusions for thrombolysis, and the glucose must be corrected before the deficit is attributed to stroke. A clear onset inside the window and a CT without haemorrhage are the conditions that allow treatment.",
-   "explanations_wrong": [
-    "A CT without haemorrhage is the required finding before thrombolysis, not a contraindication.",
-    "A clear onset time of 90 minutes is within the treatment window and supports rather than prevents thrombolysis."
-   ],
+   "explanations_wrong": {
+    "1": "A CT without haemorrhage is the required finding before thrombolysis, not a contraindication.",
+    "2": "A clear onset time of 90 minutes is within the treatment window and supports rather than prevents thrombolysis."
+   },
    "key_point": "Thrombolysis exclusions: severe BP, recent bleeding, low platelets, hypoglycaemia.",
    "correct_index": 0,
    "correct_indices": [
@@ -551,10 +551,10 @@
     "New shortness of breath with bibasilar crackles"
    ],
    "explanation_correct": "Hyperkalaemia, fluid overload, falling urine output and encephalopathy with asterixis all indicate that kidney failure is advancing and treatment needs to change urgently. A stable mild anaemia and a controlled pressure are expected in chronic kidney disease and need routine management, not urgent escalation.",
-   "explanations_wrong": [
-    "A haemoglobin of 11.2 g/dL with stable fatigue is expected in chronic kidney disease and is managed routinely.",
-    "A blood pressure of 132/78 mmHg on a stable regimen is controlled and needs no urgent change."
-   ],
+   "explanations_wrong": {
+    "2": "A haemoglobin of 11.2 g/dL with stable fatigue is expected in chronic kidney disease and is managed routinely.",
+    "3": "A blood pressure of 132/78 mmHg on a stable regimen is controlled and needs no urgent change."
+   },
    "key_point": "Advanced kidney disease: hyperkalaemia, overload, oliguria, encephalopathy.",
    "correct_index": 0,
    "correct_indices": [
@@ -587,10 +587,10 @@
     "Removing the allergy from the record because the reaction was years ago"
    ],
    "explanation_correct": "A history of mucosal swelling after latex contact is a true allergy that can escalate, so the record is flagged, the team is told, latex-free supplies are confirmed and the client is scheduled first. Brief contact with latex gloves can trigger a reaction, and removing a documented allergy is unsafe.",
-   "explanations_wrong": [
-    "Latex gloves in brief contact can still trigger a reaction, including anaphylaxis in a sensitised client.",
-    "Removing a documented allergy from the record risks re-exposure and a severe reaction."
-   ],
+   "explanations_wrong": {
+    "2": "Latex gloves in brief contact can still trigger a reaction, including anaphylaxis in a sensitised client.",
+    "5": "Removing a documented allergy from the record risks re-exposure and a severe reaction."
+   },
    "key_point": "Latex allergy: flag it, latex-free supplies, schedule first.",
    "correct_index": 0,
    "correct_indices": [
@@ -622,10 +622,10 @@
     "Checking two identifiers against the armband before drawing"
    ],
    "explanation_correct": "Two identifiers checked at the bedside and labelling at the bedside in the client's presence keep the specimen tied to the right person. Pre-labelling or labelling later breaks that link and can produce a result that belongs to another client.",
-   "explanations_wrong": [
-    "Pre-labelled tubes can be filled from the wrong client and produce a result attributed to the wrong person.",
-    "Labelling at the desk at the end of a round leaves several tubes unidentified at once and invites a mix-up."
-   ],
+   "explanations_wrong": {
+    "0": "Pre-labelled tubes can be filled from the wrong client and produce a result attributed to the wrong person.",
+    "2": "Labelling at the desk at the end of a round leaves several tubes unidentified at once and invites a mix-up."
+   },
    "key_point": "Label specimens at the bedside, never in advance.",
    "correct_index": 1,
    "correct_indices": [
@@ -657,10 +657,10 @@
     "Organising care so the time spent close to the client is limited"
    ],
    "explanation_correct": "Time, distance and shielding limit exposure, and a dosimeter and consistent assignment track and limit dose. Pregnant staff should not be assigned, and disposable items contaminated by a sealed source are handled according to the radiation safety protocol rather than left to accumulate.",
-   "explanations_wrong": [
-    "Soiled items are handled under the radiation safety protocol and surveyed before disposal, not left in the room.",
-    "Pregnant staff are more vulnerable to radiation effects and are not assigned to this client."
-   ],
+   "explanations_wrong": {
+    "0": "Soiled items are handled under the radiation safety protocol and surveyed before disposal, not left in the room.",
+    "1": "Pregnant staff are more vulnerable to radiation effects and are not assigned to this client."
+   },
    "key_point": "Radiation: time, distance, shielding, dosimeter.",
    "correct_index": 2,
    "correct_indices": [
@@ -693,10 +693,10 @@
     "Increasing the rate of the bolus to finish quickly"
    ],
    "explanation_correct": "Head elevation, confirmed placement, residual checks and stopping when the abdomen is distended or the client vomits are the measures that keep formula out of the lungs. Flat positioning removes gravity's protection, and a faster bolus exceeds what the stomach can empty.",
-   "explanations_wrong": [
-    "Lying flat during a tube feeding allows formula to reflux and be aspirated.",
-    "A rapid bolus overfills the stomach and increases the chance of regurgitation and aspiration."
-   ],
+   "explanations_wrong": {
+    "2": "Lying flat during a tube feeding allows formula to reflux and be aspirated.",
+    "5": "A rapid bolus overfills the stomach and increases the chance of regurgitation and aspiration."
+   },
    "key_point": "Tube feeding: head up, confirm placement, check residual.",
    "correct_index": 0,
    "correct_indices": [
@@ -729,10 +729,10 @@
     "Thick yellow drainage from the wound"
    ],
    "explanation_correct": "Fever, warmth, redness, purulent drainage and a rising white count together indicate a surgical site infection that needs prompt assessment and treatment. A dry intact incision with mild tenderness and unchanged serous drainage are expected after surgery.",
-   "explanations_wrong": [
-    "Unchanged serous drainage in the days after surgery does not suggest infection.",
-    "A dry intact incision with mild tenderness is a normal healing finding after abdominal surgery."
-   ],
+   "explanations_wrong": {
+    "0": "Unchanged serous drainage in the days after surgery does not suggest infection.",
+    "2": "A dry intact incision with mild tenderness is a normal healing finding after abdominal surgery."
+   },
    "key_point": "Surgical site infection: fever, redness, purulent drainage, rising white count.",
    "correct_index": 1,
    "correct_indices": [
@@ -765,10 +765,10 @@
     "Monitoring the glucose hourly and adding dextrose when it reaches the level the protocol specifies"
    ],
    "explanation_correct": "Insulin drives potassium into cells and can cause dangerous hypokalaemia, so potassium is checked and replaced, glucose is tracked with dextrose added at the protocol threshold so the insulin can continue, and the anion gap, bicarbonate, neuro status and urine output show whether the acidosis is closing. Stopping insulin at a glucose of 250 lets ketogenesis resume, and routine bicarbonate is not indicated.",
-   "explanations_wrong": [
-    "Routine bicarbonate is not recommended in diabetic ketoacidosis and can worsen potassium shifts and cerebral oedema.",
-    "Stopping the insulin at a glucose of 250 mg/dL removes the treatment for the ketosis and allows the acidosis to worsen."
-   ],
+   "explanations_wrong": {
+    "2": "Routine bicarbonate is not recommended in diabetic ketoacidosis and can worsen potassium shifts and cerebral oedema.",
+    "4": "Stopping the insulin at a glucose of 250 mg/dL removes the treatment for the ketosis and allows the acidosis to worsen."
+   },
    "key_point": "DKA: potassium, hourly glucose with dextrose, gap and bicarbonate.",
    "correct_index": 0,
    "correct_indices": [
@@ -801,10 +801,10 @@
     "Reporting the findings to the provider for a depression assessment"
    ],
    "explanation_correct": "Hopeless statements after a fracture need a direct suicide question, small achievable nutritional steps, an invitation to talk and a provider referral for assessment. Cheerful reassurance dismisses the client, and a busy schedule is overwhelming for someone this withdrawn.",
-   "explanations_wrong": [
-    "A busy activity schedule overwhelms a withdrawn client and does not address the underlying depression.",
-    "Telling a hopeless client to cheer up dismisses the feeling and closes the conversation."
-   ],
+   "explanations_wrong": {
+    "1": "A busy activity schedule overwhelms a withdrawn client and does not address the underlying depression.",
+    "4": "Telling a hopeless client to cheer up dismisses the feeling and closes the conversation."
+   },
    "key_point": "Hopelessness: ask about self-harm, feed small, refer for assessment.",
    "correct_index": 0,
    "correct_indices": [
@@ -837,10 +837,10 @@
     "Documenting the injuries objectively, using the client's own words"
    ],
    "explanation_correct": "The nurse believes the client, assesses immediate safety, offers resources, documents objectively and respects her decisions. Contacting the partner endangers her, and ordering her to leave ignores the risk of leaving and her right to decide.",
-   "explanations_wrong": [
-    "Telling a client she must leave ignores that leaving is the most dangerous time and removes her choice.",
-    "Contacting the partner discloses the disclosure and can escalate the danger to the client."
-   ],
+   "explanations_wrong": {
+    "0": "Telling a client she must leave ignores that leaving is the most dangerous time and removes her choice.",
+    "1": "Contacting the partner discloses the disclosure and can escalate the danger to the client."
+   },
    "key_point": "Domestic abuse: believe, assess safety, offer resources, document objectively.",
    "correct_index": 2,
    "correct_indices": [
@@ -873,10 +873,10 @@
     "Waking the client every two hours for routine vital signs"
    ],
    "explanation_correct": "Clustered care, a quiet darkened room, comfort measures and no evening caffeine all support sleep after surgery. Routine two-hourly waking and a television left on fragment the sleep the client needs to heal.",
-   "explanations_wrong": [
-    "A television on all night adds light and noise that prevent deep sleep.",
-    "Waking a stable client every two hours for routine observations fragments sleep and is not required."
-   ],
+   "explanations_wrong": {
+    "2": "A television on all night adds light and noise that prevent deep sleep.",
+    "5": "Waking a stable client every two hours for routine observations fragments sleep and is not required."
+   },
    "key_point": "Protect sleep: cluster care, quiet and dark, comfort, no caffeine.",
    "correct_index": 0,
    "correct_indices": [
@@ -909,10 +909,10 @@
     "Giving thin fluids through a straw because they are easier to swallow"
    ],
    "explanation_correct": "Upright positioning, food placed on the stronger side, small bites with a mouth check and suction at the bedside all reduce aspiration with thickened liquids. Straws speed the flow of thin liquid into the airway, and rushing a client with dysphagia increases the risk.",
-   "explanations_wrong": [
-    "Eating quickly prevents the client from chewing and swallowing safely, which raises aspiration risk.",
-    "A straw delivers a fast stream that a client with dysphagia cannot control, and thin fluids are not permitted on a thickened liquid order."
-   ],
+   "explanations_wrong": {
+    "3": "Eating quickly prevents the client from chewing and swallowing safely, which raises aspiration risk.",
+    "5": "A straw delivers a fast stream that a client with dysphagia cannot control, and thin fluids are not permitted on a thickened liquid order."
+   },
    "key_point": "Dysphagia meals: upright, strong side, small bites, suction ready.",
    "correct_index": 0,
    "correct_indices": [
@@ -945,10 +945,10 @@
     "Encouraging deep breathing and coughing"
    ],
    "explanation_correct": "Range of motion, foot positioning, scheduled turning and breathing exercises prevent contracture, foot drop, pressure injury and atelectasis. A pillow under the knees encourages venous stasis and a flexion contracture, and a permanently flat head raises the risk of aspiration and pneumonia.",
-   "explanations_wrong": [
-    "A pillow under the knees for long periods promotes venous stasis and a flexion contracture of the hip and knee.",
-    "Keeping the head flat at all times increases aspiration risk and does not prevent atelectasis."
-   ],
+   "explanations_wrong": {
+    "0": "A pillow under the knees for long periods promotes venous stasis and a flexion contracture of the hip and knee.",
+    "2": "Keeping the head flat at all times increases aspiration risk and does not prevent atelectasis."
+   },
    "key_point": "Immobility: range of motion, foot position, turning, breathing exercises.",
    "correct_index": 1,
    "correct_indices": [
@@ -981,10 +981,10 @@
     "Skip breakfast to settle the stomach"
    ],
    "explanation_correct": "Small frequent meals, dry food before rising, avoiding triggers and separating fluids from food all reduce pregnancy nausea, and the weight loss means the provider should also know. Skipping meals worsens nausea, and an unregulated herbal remedy may not be safe in pregnancy.",
-   "explanations_wrong": [
-    "An unregulated herbal remedy has no safety data in pregnancy and should not be started without the provider.",
-    "Skipping meals leaves the stomach empty, which usually makes pregnancy nausea worse."
-   ],
+   "explanations_wrong": {
+    "1": "An unregulated herbal remedy has no safety data in pregnancy and should not be started without the provider.",
+    "5": "Skipping meals leaves the stomach empty, which usually makes pregnancy nausea worse."
+   },
    "key_point": "Pregnancy nausea: small frequent meals, dry food before rising, avoid triggers.",
    "correct_index": 0,
    "correct_indices": [
@@ -1017,10 +1017,10 @@
     "Staying on bed rest to avoid a fracture"
    ],
    "explanation_correct": "Weight-bearing activity, calcium with vitamin D, stopping smoking, limiting alcohol and reducing fall hazards all protect bone density and prevent fracture. Bed rest accelerates bone loss, and calcium absorption depends on vitamin D.",
-   "explanations_wrong": [
-    "Calcium absorption depends on vitamin D, so calcium alone is less effective.",
-    "Bed rest accelerates bone loss and increases fracture risk rather than protecting the skeleton."
-   ],
+   "explanations_wrong": {
+    "2": "Calcium absorption depends on vitamin D, so calcium alone is less effective.",
+    "5": "Bed rest accelerates bone loss and increases fracture risk rather than protecting the skeleton."
+   },
    "key_point": "Bone health: weight-bearing exercise, calcium with vitamin D, no smoking, fall-proof home.",
    "correct_index": 0,
    "correct_indices": [
@@ -1053,10 +1053,10 @@
     "Stopping the antimalarial as soon as the trip ends"
    ],
    "explanation_correct": "Prophylaxis must start before exposure, repellent and covering skin reduce bites, a treated net protects sleep and any fever after travel needs prompt assessment. Starting on arrival leaves the first days unprotected, and stopping at the end of the trip misses the incubation period.",
-   "explanations_wrong": [
-    "Starting prophylaxis on arrival leaves travellers unprotected during the first days of exposure.",
-    "Stopping at the end of the trip leaves the incubation period uncovered, which is when malaria can appear."
-   ],
+   "explanations_wrong": {
+    "1": "Starting prophylaxis on arrival leaves travellers unprotected during the first days of exposure.",
+    "5": "Stopping at the end of the trip leaves the incubation period uncovered, which is when malaria can appear."
+   },
    "key_point": "Malaria prevention: start before travel, repellent, net, report fever.",
    "correct_index": 0,
    "correct_indices": [
@@ -1088,10 +1088,10 @@
     "Obtaining a replacement pump from unit supply"
    ],
    "explanation_correct": "A frayed, warm cord is a fire and shock hazard, so the pump comes out of use, a replacement is obtained and the fault is reported so the device is repaired and not returned to service. Taping a damaged cord does not remove the hazard, and daisy-chaining adapters increases the electrical load on a faulty device.",
-   "explanations_wrong": [
-    "Taping a frayed cord hides the damage and leaves a shock and fire risk at the bedside.",
-    "An adapter chain on a damaged device adds load and heat and is not a safe way to keep equipment running."
-   ],
+   "explanations_wrong": {
+    "0": "Taping a frayed cord hides the damage and leaves a shock and fire risk at the bedside.",
+    "3": "An adapter chain on a damaged device adds load and heat and is not a safe way to keep equipment running."
+   },
    "key_point": "Damaged equipment: remove from use, tag, report.",
    "correct_index": 1,
    "correct_indices": [

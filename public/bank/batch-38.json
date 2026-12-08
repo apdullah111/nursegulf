@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Speaking in single words with a peak flow at 35% of best is a severe attack, so the immediate action is upright positioning with oxygen and the prescribed nebulised bronchodilator, with escalation for further treatment.",
-   "explanations_wrong": [
-    "Lying her flat reduces lung expansion and increases the work of breathing in a severe attack.",
-    "Waiting for the blood gas delays the bronchodilator she needs within minutes.",
-    "A sedative suppresses the respiratory drive in a client who is already exhausted."
-   ],
+   "explanations_wrong": {
+    "1": "Lying her flat reduces lung expansion and increases the work of breathing in a severe attack.",
+    "2": "Waiting for the blood gas delays the bronchodilator she needs within minutes.",
+    "3": "A sedative suppresses the respiratory drive in a client who is already exhausted."
+   },
    "key_point": "Severe asthma: sit up, oxygen, nebulised bronchodilator at once.",
    "id": "gulf-0563"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "A pressure above 180/120 mmHg with headache and visual change is a hypertensive emergency, so the nurse reports at once and prepares controlled IV treatment while monitoring for complications.",
-   "explanations_wrong": [
-    "An oral dose from his usual prescription acts too slowly for a hypertensive emergency.",
-    "Rechecking the pressure in an hour leaves a client with visual symptoms untreated.",
-    "Restarting his tablets tomorrow does not treat the emergency in front of the nurse."
-   ],
+   "explanations_wrong": {
+    "1": "An oral dose from his usual prescription acts too slowly for a hypertensive emergency.",
+    "2": "Rechecking the pressure in an hour leaves a client with visual symptoms untreated.",
+    "3": "Restarting his tablets tomorrow does not treat the emergency in front of the nurse."
+   },
    "key_point": "Very high pressure with symptoms: report and treat with IV drugs.",
    "id": "gulf-0564"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "In ketoacidosis with hypotension the circulating volume is depleted, so fluid resuscitation comes first and the insulin infusion follows, with potassium checked before insulin is started.",
-   "explanations_wrong": [
-    "Insulin before fluid replacement worsens the hypotension by shifting fluid out of the circulation.",
-    "Oral fluids in a drowsy client risk aspiration and cannot correct the deficit.",
-    "Waiting for the potassium before any fluid delays resuscitation in a hypotensive client."
-   ],
+   "explanations_wrong": {
+    "1": "Insulin before fluid replacement worsens the hypotension by shifting fluid out of the circulation.",
+    "2": "Oral fluids in a drowsy client risk aspiration and cannot correct the deficit.",
+    "3": "Waiting for the potassium before any fluid delays resuscitation in a hypotensive client."
+   },
    "key_point": "DKA with low pressure: fluids first, then insulin.",
    "id": "gulf-0565"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "A large haematemesis with tachycardia and hypotension threatens both the airway and the circulation, so airway protection, large-bore access and preparation for volume and blood replacement come together and first.",
-   "explanations_wrong": [
-    "An oral antacid does not stop the bleeding and delays resuscitation.",
-    "Sitting him up to drink water risks aspiration while he is vomiting blood.",
-    "Waiting for the endoscopy before fluids leaves him hypotensive."
-   ],
+   "explanations_wrong": {
+    "1": "An oral antacid does not stop the bleeding and delays resuscitation.",
+    "2": "Sitting him up to drink water risks aspiration while he is vomiting blood.",
+    "3": "Waiting for the endoscopy before fluids leaves him hypotensive."
+   },
    "key_point": "Haematemesis with shock: airway, access, blood.",
    "id": "gulf-0566"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "Acute urinary retention with 900 mL and severe pain needs relief by catheterisation as prescribed, with the cause investigated, and the nurse reports and prepares rather than waiting.",
-   "explanations_wrong": [
-    "More oral fluids increase the distension and pain without relieving the retention.",
-    "A warm compress does not empty a bladder holding 900 mL.",
-    "Waiting until the next shift allows further distension and risks injury."
-   ],
+   "explanations_wrong": {
+    "1": "More oral fluids increase the distension and pain without relieving the retention.",
+    "2": "A warm compress does not empty a bladder holding 900 mL.",
+    "3": "Waiting until the next shift allows further distension and risks injury."
+   },
    "key_point": "Retention with pain: relieve it with a catheter, as prescribed.",
    "id": "gulf-0567"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "A shrinking area of erythema with a settling temperature shows the infection is responding, while spreading redness, a new fever and a rising white count would suggest it is not.",
-   "explanations_wrong": [
-    "A spreading red area indicates the infection is worsening rather than responding.",
-    "A new fever after 48 hours of treatment suggests the antibiotic is not effective.",
-    "A rising white cell count shows the infection is not controlled."
-   ],
+   "explanations_wrong": {
+    "1": "A spreading red area indicates the infection is worsening rather than responding.",
+    "2": "A new fever after 48 hours of treatment suggests the antibiotic is not effective.",
+    "3": "A rising white cell count shows the infection is not controlled."
+   },
    "key_point": "Cellulitis responding: less redness, normal temperature.",
    "id": "gulf-0568"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Advanced kidney disease needs limits on potassium, sodium and often protein, set by the dietitian, because the kidneys can no longer excrete potassium and the waste products of protein.",
-   "explanations_wrong": [
-    "Extra potassium risks hyperkalaemia, which can cause a fatal dysrhythmia.",
-    "A high-protein diet increases urea and the workload on failing kidneys.",
-    "Adding salt worsens fluid retention and blood pressure."
-   ],
+   "explanations_wrong": {
+    "1": "Extra potassium risks hyperkalaemia, which can cause a fatal dysrhythmia.",
+    "2": "A high-protein diet increases urea and the workload on failing kidneys.",
+    "3": "Adding salt worsens fluid retention and blood pressure."
+   },
    "key_point": "Kidney disease: limit potassium, sodium and often protein.",
    "id": "gulf-0569"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Facial weakness with a hoarse voice suggests dysphagia, so he stays nil by mouth until a swallow screen confirms it is safe, because aspiration can cause pneumonia.",
-   "explanations_wrong": [
-    "A soft diet before the swallow is assessed still risks aspiration.",
-    "Thin fluids through a straw increase aspiration risk in an unassessed swallow.",
-    "Eating quickly prevents safe chewing and swallowing and is not an assessment."
-   ],
+   "explanations_wrong": {
+    "1": "A soft diet before the swallow is assessed still risks aspiration.",
+    "2": "Thin fluids through a straw increase aspiration risk in an unassessed swallow.",
+    "3": "Eating quickly prevents safe chewing and swallowing and is not an assessment."
+   },
    "key_point": "Stroke with facial weakness: nil by mouth until the swallow is screened.",
    "id": "gulf-0570"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "Levothyroxine is taken on an empty stomach in the morning for consistent absorption, and palpitations or weight loss suggest the dose is too high and must be reported.",
-   "explanations_wrong": [
-    "Taking it with breakfast reduces absorption and makes the level unpredictable.",
-    "Stopping when energy returns allows the hypothyroidism to return.",
-    "Doubling the dose can cause palpitations and atrial fibrillation."
-   ],
+   "explanations_wrong": {
+    "1": "Taking it with breakfast reduces absorption and makes the level unpredictable.",
+    "2": "Stopping when energy returns allows the hypothyroidism to return.",
+    "3": "Doubling the dose can cause palpitations and atrial fibrillation."
+   },
    "key_point": "Levothyroxine: morning, empty stomach, report over-replacement signs.",
    "id": "gulf-0571"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Unrelieved fracture pain raises the risk of delirium and complications, so the prescribed analgesia is given and its effect reassessed, with neurovascular checks alongside.",
-   "explanations_wrong": [
-    "Withholding analgesia causes avoidable distress and increases the risk of delirium.",
-    "Distraction does not treat severe fracture pain.",
-    "Waiting for the next round leaves her in severe pain for hours."
-   ],
+   "explanations_wrong": {
+    "1": "Withholding analgesia causes avoidable distress and increases the risk of delirium.",
+    "2": "Distraction does not treat severe fracture pain.",
+    "3": "Waiting for the next round leaves her in severe pain for hours."
+   },
    "key_point": "Fracture pain: give the prescribed analgesia and reassess.",
    "id": "gulf-0572"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Tremor, sweating, anxiety and tachycardia appear within the first day or two and are the early signs that allow treatment before seizures or delirium tremens develop.",
-   "explanations_wrong": [
-    "A seizure can occur later in withdrawal and is not the earliest sign.",
-    "Hallucinations usually appear after the early tremor and autonomic signs.",
-    "Deep sleep is not a feature; insomnia and agitation are."
-   ],
+   "explanations_wrong": {
+    "1": "A seizure can occur later in withdrawal and is not the earliest sign.",
+    "2": "Hallucinations usually appear after the early tremor and autonomic signs.",
+    "3": "Deep sleep is not a feature; insomnia and agitation are."
+   },
    "key_point": "Withdrawal: tremor, sweating and tachycardia come first.",
    "id": "gulf-0573"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "Tachycardia with concentrated scanty urine shows she is significantly dehydrated and needs intravenous fluids, with electrolytes checked for the hypokalaemia that prolonged vomiting causes.",
-   "explanations_wrong": [
-    "A food craving is unrelated to her fluid state.",
-    "Sleeping more is not the most urgent finding here.",
-    "Mild nausea that settles does not indicate dehydration."
-   ],
+   "explanations_wrong": {
+    "1": "A food craving is unrelated to her fluid state.",
+    "2": "Sleeping more is not the most urgent finding here.",
+    "3": "Mild nausea that settles does not indicate dehydration."
+   },
    "key_point": "Hyperemesis: tachycardia and scanty dark urine mean dehydration.",
    "id": "gulf-0574"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "Cord prolapse compromises fetal blood flow, so help is called, the hips are raised and pressure on the cord relieved while preparations for immediate delivery are made.",
-   "explanations_wrong": [
-    "Sitting her upright increases pressure on the cord and worsens fetal hypoxia.",
-    "Replacing the cord by hand can cause vasospasm and is not done.",
-    "Waiting for a heart check wastes the minutes that matter."
-   ],
+   "explanations_wrong": {
+    "1": "Sitting her upright increases pressure on the cord and worsens fetal hypoxia.",
+    "2": "Replacing the cord by hand can cause vasospasm and is not done.",
+    "3": "Waiting for a heart check wastes the minutes that matter."
+   },
    "key_point": "Cord prolapse: call for help, hips up, relieve cord pressure.",
    "id": "gulf-0575"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "Shoulder dystocia is an emergency: help is called, the manoeuvre to release the impacted anterior shoulder is used and fundal pressure is avoided while the team prepares for further measures.",
-   "explanations_wrong": [
-    "Strong traction on the head can injure the brachial plexus and does not free the shoulder.",
-    "Fundal pressure increases impaction and can cause uterine rupture.",
-    "Waiting for the next contraction without acting allows hypoxia to progress."
-   ],
+   "explanations_wrong": {
+    "1": "Strong traction on the head can injure the brachial plexus and does not free the shoulder.",
+    "2": "Fundal pressure increases impaction and can cause uterine rupture.",
+    "3": "Waiting for the next contraction without acting allows hypoxia to progress."
+   },
    "key_point": "Shoulder dystocia: call for help, free the shoulder, never push the fundus.",
    "id": "gulf-0576"
   },
@@ -411,11 +411,11 @@
     0
    ],
    "explanation_correct": "Fever with uterine tenderness and offensive lochia after birth indicates infection of the uterine lining, which needs cultures and antibiotics.",
-   "explanations_wrong": [
-    "Decreasing lochia rubra is an expected finding in the first days.",
-    "Afterpains that ease with analgesia are normal involution pain.",
-    "A healed incision without redness does not suggest a uterine infection."
-   ],
+   "explanations_wrong": {
+    "1": "Decreasing lochia rubra is an expected finding in the first days.",
+    "2": "Afterpains that ease with analgesia are normal involution pain.",
+    "3": "A healed incision without redness does not suggest a uterine infection."
+   },
    "key_point": "Postnatal fever with a tender uterus: endometritis.",
    "id": "gulf-0577"
   },
@@ -437,11 +437,11 @@
     0
    ],
    "explanation_correct": "A warm swollen calf after birth suggests a deep vein thrombosis, so the nurse reports it and avoids massage or mobilisation that could dislodge a clot while anticoagulation is arranged.",
-   "explanations_wrong": [
-    "Massaging the calf can dislodge a thrombus and cause a pulmonary embolism.",
-    "Brisk walking increases the risk of embolisation before treatment.",
-    "Heat and tight wrapping do not treat the clot and can worsen swelling."
-   ],
+   "explanations_wrong": {
+    "1": "Massaging the calf can dislodge a thrombus and cause a pulmonary embolism.",
+    "2": "Brisk walking increases the risk of embolisation before treatment.",
+    "3": "Heat and tight wrapping do not treat the clot and can worsen swelling."
+   },
    "key_point": "Postnatal calf pain: report, do not massage.",
    "id": "gulf-0578"
   },
@@ -463,11 +463,11 @@
     0
    ],
    "explanation_correct": "Infants of diabetic mothers are at risk of hypoglycaemia, so jitteriness and poor feeding prompt a glucose check and early feeding per protocol, with intravenous glucose if the level is low.",
-   "explanations_wrong": [
-    "Water does not raise the glucose and delays treatment.",
-    "Wrapping and waiting allows hypoglycaemia to worsen and can cause seizures.",
-    "A sedative masks the signs and does not treat the low glucose."
-   ],
+   "explanations_wrong": {
+    "1": "Water does not raise the glucose and delays treatment.",
+    "2": "Wrapping and waiting allows hypoglycaemia to worsen and can cause seizures.",
+    "3": "A sedative masks the signs and does not treat the low glucose."
+   },
    "key_point": "Jittery baby of a diabetic mother: check glucose, feed early.",
    "id": "gulf-0579"
   },
@@ -489,11 +489,11 @@
     0
    ],
    "explanation_correct": "Neonatal sepsis presents with non-specific signs: unstable temperature, poor feeding, lethargy and respiratory grunting, which need urgent cultures and antibiotics.",
-   "explanations_wrong": [
-    "A brief startle to noise is a normal reflex in a newborn.",
-    "Mild jaundice with good feeding needs monitoring rather than urgent cultures.",
-    "Meconium in the first day is an expected finding."
-   ],
+   "explanations_wrong": {
+    "1": "A brief startle to noise is a normal reflex in a newborn.",
+    "2": "Mild jaundice with good feeding needs monitoring rather than urgent cultures.",
+    "3": "Meconium in the first day is an expected finding."
+   },
    "key_point": "Newborn sepsis: temperature instability, poor feeding, lethargy, grunting.",
    "id": "gulf-0580"
   },
@@ -515,11 +515,11 @@
     0
    ],
    "explanation_correct": "A barking cough with a hoarse voice and no stridor at rest fits mild croup, which is managed by keeping the child calm and upright, with return if stridor appears at rest or he struggles to breathe.",
-   "explanations_wrong": [
-    "Examining the throat with a spatula risks provoking obstruction.",
-    "A cough suppressant does not treat the airway swelling of croup.",
-    "Crying worsens the stridor and the obstruction."
-   ],
+   "explanations_wrong": {
+    "1": "Examining the throat with a spatula risks provoking obstruction.",
+    "2": "A cough suppressant does not treat the airway swelling of croup.",
+    "3": "Crying worsens the stridor and the obstruction."
+   },
    "key_point": "Croup: keep calm and upright; stridor at rest means return.",
    "id": "gulf-0581"
   },
@@ -541,11 +541,11 @@
     0
    ],
    "explanation_correct": "A febrile convulsion is managed by protecting the child from injury, positioning to keep the airway clear and timing the seizure, with antipyretics afterwards and assessment of the cause of the fever.",
-   "explanations_wrong": [
-    "An object in the mouth can break teeth and obstruct the airway.",
-    "Restraining the limbs during a seizure can cause injury.",
-    "Oral antipyretics during the seizure risk aspiration."
-   ],
+   "explanations_wrong": {
+    "1": "An object in the mouth can break teeth and obstruct the airway.",
+    "2": "Restraining the limbs during a seizure can cause injury.",
+    "3": "Oral antipyretics during the seizure risk aspiration."
+   },
    "key_point": "Febrile seizure: protect, position, time it, nothing in the mouth.",
    "id": "gulf-0582"
   },
@@ -567,11 +567,11 @@
     0
    ],
    "explanation_correct": "Preparing an infusion is an aseptic task, so hand hygiene is performed immediately before it to prevent organisms entering the line or the fluid.",
-   "explanations_wrong": [
-    "Cleaning only afterwards leaves the aseptic procedure unprotected.",
-    "Gloves do not replace hand hygiene.",
-    "Cleaning at the start of the shift does not cover each aseptic task."
-   ],
+   "explanations_wrong": {
+    "1": "Cleaning only afterwards leaves the aseptic procedure unprotected.",
+    "2": "Gloves do not replace hand hygiene.",
+    "3": "Cleaning at the start of the shift does not cover each aseptic task."
+   },
    "key_point": "Hand hygiene immediately before every aseptic task.",
    "id": "gulf-0583"
   },
@@ -593,11 +593,11 @@
     0
    ],
    "explanation_correct": "Partial-thickness loss with a blister is a stage 2 pressure injury, which needs offloading and a dressing that supports healing.",
-   "explanations_wrong": [
-    "A stage 1 injury shows intact skin with non-blanching redness.",
-    "A stage 3 injury is full thickness with fat visible.",
-    "A stage 4 injury exposes muscle, tendon or bone."
-   ],
+   "explanations_wrong": {
+    "1": "A stage 1 injury shows intact skin with non-blanching redness.",
+    "2": "A stage 3 injury is full thickness with fat visible.",
+    "3": "A stage 4 injury exposes muscle, tendon or bone."
+   },
    "key_point": "Blister or partial-thickness loss: stage 2.",
    "id": "gulf-0584"
   },
@@ -619,11 +619,11 @@
     0
    ],
    "explanation_correct": "750 mg divided by 250 mg per tablet is 3 tablets, which is checked against the prescription before administration.",
-   "explanations_wrong": [
-    "1 tablet would give only 250 mg, a third of the prescribed dose.",
-    "2 tablets would give 500 mg, short of the prescription.",
-    "4 tablets would give 1,000 mg, more than prescribed."
-   ],
+   "explanations_wrong": {
+    "1": "1 tablet would give only 250 mg, a third of the prescribed dose.",
+    "2": "2 tablets would give 500 mg, short of the prescription.",
+    "3": "4 tablets would give 1,000 mg, more than prescribed."
+   },
    "key_point": "Dose ordered divided by dose per tablet gives the number of tablets.",
    "id": "gulf-0585"
   },
@@ -645,11 +645,11 @@
     0
    ],
    "explanation_correct": "500 mL over 240 minutes is 2.08 mL per minute, and multiplying by 20 gives about 42 drops per minute.",
-   "explanations_wrong": [
-    "21 drops per minute would deliver only about 250 mL over the four hours.",
-    "63 drops per minute would deliver about 750 mL, half as much again as ordered.",
-    "84 drops per minute would deliver about 1,000 mL, twice the order."
-   ],
+   "explanations_wrong": {
+    "1": "21 drops per minute would deliver only about 250 mL over the four hours.",
+    "2": "63 drops per minute would deliver about 750 mL, half as much again as ordered.",
+    "3": "84 drops per minute would deliver about 1,000 mL, twice the order."
+   },
    "key_point": "mL per minute times the drop factor gives drops per minute.",
    "id": "gulf-0586"
   },
@@ -671,11 +671,11 @@
     0
    ],
    "explanation_correct": "A hot drink warms the mouth, so the nurse waits before an oral reading or uses another route, otherwise the result will be falsely high.",
-   "explanations_wrong": [
-    "An immediate oral reading records the drink's heat, not the body temperature.",
-    "Averaging two false readings gives another false reading.",
-    "Recording a previous value instead of measuring leaves the patient unmonitored."
-   ],
+   "explanations_wrong": {
+    "1": "An immediate oral reading records the drink's heat, not the body temperature.",
+    "2": "Averaging two false readings gives another false reading.",
+    "3": "Recording a previous value instead of measuring leaves the patient unmonitored."
+   },
    "key_point": "Hot drink: wait before an oral temperature.",
    "id": "gulf-0587"
   },
@@ -697,11 +697,11 @@
     0
    ],
    "explanation_correct": "The record states that the medicine was refused, what the nurse explained, and that the prescriber was informed, so the decision and the follow-up are both visible.",
-   "explanations_wrong": [
-    "Writing that the dose was given when it was not is falsification.",
-    "A blank chart leaves no record of the refusal or the notification.",
-    "Describing the patient as uncooperative is opinion, not a record of the event."
-   ],
+   "explanations_wrong": {
+    "1": "Writing that the dose was given when it was not is falsification.",
+    "2": "A blank chart leaves no record of the refusal or the notification.",
+    "3": "Describing the patient as uncooperative is opinion, not a record of the event."
+   },
    "key_point": "Refusal: document it, the explanation, and the prescriber notification.",
    "id": "gulf-0588"
   },
@@ -723,11 +723,11 @@
     0
    ],
    "explanation_correct": "New breathlessness with tachypnoea signals a deteriorating patient and is assessed before routine requests.",
-   "explanations_wrong": [
-    "A request for a blanket can wait and does not indicate deterioration.",
-    "A question about visiting hours is not a clinical need.",
-    "A dressing due in two hours is planned care, not an emergency."
-   ],
+   "explanations_wrong": {
+    "1": "A request for a blanket can wait and does not indicate deterioration.",
+    "2": "A question about visiting hours is not a clinical need.",
+    "3": "A dressing due in two hours is planned care, not an emergency."
+   },
    "key_point": "New breathlessness comes before routine requests.",
    "id": "gulf-0589"
   },
@@ -749,11 +749,11 @@
     0
    ],
    "explanation_correct": "Oral analgesia to a stable patient is a predictable task within the LPN's scope, while assessment and care planning stay with the registered nurse.",
-   "explanations_wrong": [
-    "New chest pain needs nursing judgement and stays with the registered nurse.",
-    "Care planning for a complex patient requires registered nurse judgement.",
-    "Deciding about oxygen flow is a clinical decision, not a delegated task."
-   ],
+   "explanations_wrong": {
+    "1": "New chest pain needs nursing judgement and stays with the registered nurse.",
+    "2": "Care planning for a complex patient requires registered nurse judgement.",
+    "3": "Deciding about oxygen flow is a clinical decision, not a delegated task."
+   },
    "key_point": "LPN: predictable tasks. RN: assessment and planning.",
    "id": "gulf-0590"
   },
@@ -775,11 +775,11 @@
     0
    ],
    "explanation_correct": "A delayed dose is a medication error, so the nurse assesses the patient, informs the prescriber and files an incident report, while documenting the facts in the clinical record.",
-   "explanations_wrong": [
-    "Recording the dose as given on time hides the error and prevents learning from it.",
-    "Saying nothing leaves the prescriber unaware of a possible glucose problem.",
-    "Referring to the incident report in the clinical notes mixes a quality document with the record."
-   ],
+   "explanations_wrong": {
+    "1": "Recording the dose as given on time hides the error and prevents learning from it.",
+    "2": "Saying nothing leaves the prescriber unaware of a possible glucose problem.",
+    "3": "Referring to the incident report in the clinical notes mixes a quality document with the record."
+   },
    "key_point": "Medication error: assess, inform, report, document facts.",
    "id": "gulf-0591"
   }

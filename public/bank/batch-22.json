@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -48,10 +48,10 @@
     "A client with a new tracheostomy who needs the plan of care revised"
    ],
    "explanation_correct": "LPN assignment fits clients whose condition is stable and whose care follows an established plan, so scheduled IV antibiotics, a routine dressing change and a client ready for discharge are appropriate. A new admission with undiagnosed dyspnoea and a client whose plan of care needs revision both need RN assessment and judgment.",
-   "explanations_wrong": [
-    "A client admitted an hour ago with new shortness of breath has not been assessed or had a plan set, so the RN keeps this assignment.",
-    "Revising the plan of care for a new tracheostomy requires RN judgment and cannot be handed to the LPN."
-   ],
+   "explanations_wrong": {
+    "2": "A client admitted an hour ago with new shortness of breath has not been assessed or had a plan set, so the RN keeps this assignment.",
+    "4": "Revising the plan of care for a new tracheostomy requires RN judgment and cannot be handed to the LPN."
+   },
    "key_point": "Assign stable, plan-driven clients to the LPN.",
    "correct_index": 0,
    "correct_indices": [
@@ -83,10 +83,10 @@
     "Withholding the dose as written"
    ],
    "explanation_correct": "IV push potassium can cause cardiac arrest, so the nurse does not give the order as written, seeks a corrected order, documents the concern and escalates when the provider will not revise it. Following an order that is unsafe is not a defence, and passing it to the LPN spreads the harm.",
-   "explanations_wrong": [
-    "Handing an unsafe order to another nurse does not make it safe and makes the nurse who does it responsible for the outcome.",
-    "Potassium is never given by IV push at any dose; the low level is treated with a diluted, rate-controlled infusion."
-   ],
+   "explanations_wrong": {
+    "1": "Handing an unsafe order to another nurse does not make it safe and makes the nurse who does it responsible for the outcome.",
+    "3": "Potassium is never given by IV push at any dose; the low level is treated with a diluted, rate-controlled infusion."
+   },
    "key_point": "Never give IV push potassium; clarify and escalate.",
    "correct_index": 0,
    "correct_indices": [
@@ -118,10 +118,10 @@
     "Confirming the refusal with the client and documenting it in his own words"
    ],
    "explanation_correct": "A competent adult may refuse any treatment, so the nurse confirms and documents the refusal, tells the provider and ensures the whole team knows before surgery so alternatives can be arranged. Transfusing against a documented refusal is battery, and the family cannot consent over the client's decision.",
-   "explanations_wrong": [
-    "The family cannot override the decision of a competent adult client; asking them to sign is not a valid consent.",
-    "Giving blood to a client who has refused it in writing is a battery, regardless of the haemoglobin or the order."
-   ],
+   "explanations_wrong": {
+    "0": "The family cannot override the decision of a competent adult client; asking them to sign is not a valid consent.",
+    "2": "Giving blood to a client who has refused it in writing is a battery, regardless of the haemoglobin or the order."
+   },
    "key_point": "A competent refusal is binding; document it and plan alternatives.",
    "correct_index": 1,
    "correct_indices": [
@@ -152,10 +152,10 @@
     "Physical therapy for gait training on stairs"
    ],
    "explanation_correct": "A new ileostomy needs pouch and skin teaching, dietary guidance to manage output and hydration, and help with the cost and delivery of supplies. Inhaler teaching and stair training do not match this client's needs unless a separate problem exists.",
-   "explanations_wrong": [
-    "Respiratory therapy is not indicated here; the client has no respiratory problem or inhaler in this scenario.",
-    "Gait training on stairs is not part of ileostomy discharge teaching and would only be indicated if the client had a mobility problem."
-   ],
+   "explanations_wrong": {
+    "2": "Respiratory therapy is not indicated here; the client has no respiratory problem or inhaler in this scenario.",
+    "4": "Gait training on stairs is not part of ileostomy discharge teaching and would only be indicated if the client had a mobility problem."
+   },
    "key_point": "Match each referral to the client's actual deficit.",
    "correct_index": 0,
    "correct_indices": [
@@ -186,11 +186,11 @@
     "A 58-year-old with crushing chest pain radiating to the jaw"
    ],
    "explanation_correct": "Chest pain radiating to the jaw suggests acute myocardial infarction and a glucose of 38 mg/dL with drowsiness is severe hypoglycaemia, so both need immediate treatment. The ankle injury, the prescription request and the long-standing cough can safely wait.",
-   "explanations_wrong": [
-    "A sprained ankle with swelling since morning is painful but not immediately life threatening.",
-    "A dry cough for three weeks needs assessment but is not an emergency today.",
-    "A repeat prescription request is not urgent and can be handled after the emergencies."
-   ],
+   "explanations_wrong": {
+    "0": "A sprained ankle with swelling since morning is painful but not immediately life threatening.",
+    "2": "A dry cough for three weeks needs assessment but is not an emergency today.",
+    "3": "A repeat prescription request is not urgent and can be handled after the emergencies."
+   },
    "key_point": "Triage by threat to life, not by arrival order.",
    "correct_index": 1,
    "correct_indices": [
@@ -220,10 +220,10 @@
     "Asking the client in her own language whether she understands and agrees"
    ],
    "explanation_correct": "Consent must be informed and understood, which requires a qualified interpreter rather than a family member who may soften or omit information. The nurse confirms understanding in the client's language and documents the interpreter's use.",
-   "explanations_wrong": [
-    "A family member is not a qualified interpreter; using the son risks a consent the client did not truly understand.",
-    "Asking for a signature with no interpreter present repeats the same defect and does not establish understanding."
-   ],
+   "explanations_wrong": {
+    "1": "A family member is not a qualified interpreter; using the son risks a consent the client did not truly understand.",
+    "2": "Asking for a signature with no interpreter present repeats the same defect and does not establish understanding."
+   },
    "key_point": "Use a qualified interpreter for consent, not a family member.",
    "correct_index": 0,
    "correct_indices": [
@@ -255,10 +255,10 @@
     "Holding the infusion per the heparin protocol"
    ],
    "explanation_correct": "A supratherapeutic aPTT with new bleeding means the infusion is held under protocol, the provider is told, and the nurse looks for hidden bleeding and heparin-induced thrombocytopenia. Increasing the rate adds to the anticoagulation, and vitamin K reverses warfarin, not heparin.",
-   "explanations_wrong": [
-    "Raising the rate of a heparin infusion in a client who is already over-anticoagulated increases the risk of major bleeding.",
-    "Vitamin K reverses warfarin; the antidote for heparin is protamine, which the provider would order."
-   ],
+   "explanations_wrong": {
+    "1": "Raising the rate of a heparin infusion in a client who is already over-anticoagulated increases the risk of major bleeding.",
+    "2": "Vitamin K reverses warfarin; the antidote for heparin is protamine, which the provider would order."
+   },
    "key_point": "High aPTT plus bleeding: hold heparin, assess, notify.",
    "correct_index": 0,
    "correct_indices": [
@@ -291,10 +291,10 @@
     "Giving the next dose with an antihistamine premedication"
    ],
    "explanation_correct": "Itching, hives and falling blood pressure during a first dose indicate anaphylaxis, so the drug stops, the line is kept patent with saline for emergency drugs, epinephrine is prepared, and the reaction is documented and the allergy recorded. Continuing or rechallenging the drug risks a worse reaction.",
-   "explanations_wrong": [
-    "Slowing the rate continues to deliver the drug that is causing anaphylaxis.",
-    "Premedicating and repeating the dose after an anaphylactic reaction is dangerous and is never a nurse's decision."
-   ],
+   "explanations_wrong": {
+    "1": "Slowing the rate continues to deliver the drug that is causing anaphylaxis.",
+    "5": "Premedicating and repeating the dose after an anaphylactic reaction is dangerous and is never a nurse's decision."
+   },
    "key_point": "Anaphylaxis: stop the drug, saline line, epinephrine.",
    "correct_index": 0,
    "correct_indices": [
@@ -327,10 +327,10 @@
     "Reassuring the client that metformin will be restarted once renal function is confirmed"
    ],
    "explanation_correct": "Contrast can temporarily reduce renal function, and metformin accumulation in that setting risks lactic acidosis, so the drug is held, renal function is checked and the provider is informed, with restart once function is confirmed. Doubling the dose or continuing the drug through the study ignores that risk.",
-   "explanations_wrong": [
-    "Continuing metformin through a contrast study without informing the provider leaves the client exposed to lactic acidosis.",
-    "Doubling the dose after contrast raises the risk of lactic acidosis if renal function has dropped."
-   ],
+   "explanations_wrong": {
+    "2": "Continuing metformin through a contrast study without informing the provider leaves the client exposed to lactic acidosis.",
+    "3": "Doubling the dose after contrast raises the risk of lactic acidosis if renal function has dropped."
+   },
    "key_point": "Hold metformin around contrast, check renal function.",
    "correct_index": 0,
    "correct_indices": [
@@ -362,10 +362,10 @@
     "Documenting the teaching and the client's response"
    ],
    "explanation_correct": "The PCA button exists so a sedated client cannot dose himself, which is the safety feature that prevents overdose, so only the client presses it and the nurse teaches the family and documents. A family member pressing for a sleeping client can cause respiratory depression, and switching to a continuous infusion does not correct the problem.",
-   "explanations_wrong": [
-    "A family member pressing the button for a sleeping client bypasses the safeguard and can cause opioid overdose.",
-    "A continuous infusion adds opioid without addressing who controls the dosing, so it does not solve the safety problem."
-   ],
+   "explanations_wrong": {
+    "0": "A family member pressing the button for a sleeping client bypasses the safeguard and can cause opioid overdose.",
+    "3": "A continuous infusion adds opioid without addressing who controls the dosing, so it does not solve the safety problem."
+   },
    "key_point": "Only the client presses the PCA button.",
    "correct_index": 1,
    "correct_indices": [
@@ -396,10 +396,10 @@
     "Follow the tapering schedule exactly and do not stop suddenly"
    ],
    "explanation_correct": "Morning dosing with food limits insomnia and gastric irritation, tapering prevents adrenal insufficiency, and weight gain, hyperglycaemia and infection are effects the client must report. Bedtime dosing disturbs sleep, and stopping abruptly can cause an adrenal crisis.",
-   "explanations_wrong": [
-    "Stopping prednisone abruptly after a course can precipitate adrenal insufficiency, so the taper must be followed.",
-    "Bedtime dosing of prednisone commonly causes insomnia; morning dosing matches the body's own cortisol rhythm."
-   ],
+   "explanations_wrong": {
+    "0": "Stopping prednisone abruptly after a course can precipitate adrenal insufficiency, so the taper must be followed.",
+    "3": "Bedtime dosing of prednisone commonly causes insomnia; morning dosing matches the body's own cortisol rhythm."
+   },
    "key_point": "Prednisone: morning with food, taper, report effects.",
    "correct_index": 1,
    "correct_indices": [
@@ -430,10 +430,10 @@
     "Encouraging the client to lie flat and rest to reduce incisional pain"
    ],
    "explanation_correct": "Frequent incentive spirometry, splinting for cough and upright positioning all expand the bases and help clear secretions after abdominal surgery. Lying flat worsens atelectasis, and sedating the client before breathing exercises reduces the effort that prevents it.",
-   "explanations_wrong": [
-    "Sedating before breathing exercises lowers respiratory effort and cough, which works against clearing the bases.",
-    "Lying flat reduces lung expansion and promotes the atelectasis that is already developing."
-   ],
+   "explanations_wrong": {
+    "1": "Sedating before breathing exercises lowers respiratory effort and cough, which works against clearing the bases.",
+    "4": "Lying flat reduces lung expansion and promotes the atelectasis that is already developing."
+   },
    "key_point": "After abdominal surgery: spirometry, splinting, upright position.",
    "correct_index": 0,
    "correct_indices": [
@@ -465,10 +465,10 @@
     "Speaking in single words only"
    ],
    "explanation_correct": "Inability to speak in sentences, accessory muscle use, a silent chest from poor air movement and hypoxaemia are markers of a severe or life-threatening attack. Full sentences, easy ambulation and an improving peak flow indicate a milder episode.",
-   "explanations_wrong": [
-    "Speaking in full sentences and walking comfortably indicate adequate air movement rather than a severe attack.",
-    "An improving peak flow after treatment shows response, which points away from a severe exacerbation."
-   ],
+   "explanations_wrong": {
+    "1": "Speaking in full sentences and walking comfortably indicate adequate air movement rather than a severe attack.",
+    "2": "An improving peak flow after treatment shows response, which points away from a severe exacerbation."
+   },
    "key_point": "Severe asthma: single words, retractions, silent chest, hypoxia.",
    "correct_index": 0,
    "correct_indices": [
@@ -501,10 +501,10 @@
     "Giving the next scheduled dose of insulin early to stabilise the level"
    ],
    "explanation_correct": "An alert client with hypoglycaemia gets 15 g of fast carbohydrate, a recheck in 15 minutes, a protein-and-carbohydrate snack once the level rises, and provider notification if it does not correct. Insulin lowers glucose further, and diet soda has no carbohydrate to raise it.",
-   "explanations_wrong": [
-    "Diet soda contains no sugar, so it does not treat hypoglycaemia.",
-    "Giving insulin to a hypoglycaemic client drives the glucose lower and can cause seizures or coma."
-   ],
+   "explanations_wrong": {
+    "2": "Diet soda contains no sugar, so it does not treat hypoglycaemia.",
+    "5": "Giving insulin to a hypoglycaemic client drives the glucose lower and can cause seizures or coma."
+   },
    "key_point": "Hypoglycaemia: 15 g fast carb, recheck in 15 minutes.",
    "correct_index": 0,
    "correct_indices": [
@@ -536,10 +536,10 @@
     "Tall, peaked T waves"
    ],
    "explanation_correct": "Hyperkalaemia produces tall peaked T waves, QRS widening that can progress to a sine wave, and muscle weakness with paraesthesias. Prominent U waves and flat T waves with a long QT are features of hypokalaemia, not hyperkalaemia.",
-   "explanations_wrong": [
-    "Flat or inverted T waves with a prolonged QT belong to hypokalaemia and hypomagnesaemia patterns.",
-    "Prominent U waves are a sign of low potassium, not a high level."
-   ],
+   "explanations_wrong": {
+    "1": "Flat or inverted T waves with a prolonged QT belong to hypokalaemia and hypomagnesaemia patterns.",
+    "3": "Prominent U waves are a sign of low potassium, not a high level."
+   },
    "key_point": "Hyperkalaemia: peaked T waves, wide QRS, weakness.",
    "correct_index": 0,
    "correct_indices": [
@@ -571,10 +571,10 @@
     "Checking circulation, sensation and skin under the restraint every 15 minutes"
    ],
    "explanation_correct": "Restraints require a current provider order with the required face-to-face evaluation, frequent checks of circulation and skin, release and repositioning at intervals, and attachment to the bed frame with a quick-release knot. A standing PRN order is not acceptable, and attaching to the side rail can injure the client when the rail moves.",
-   "explanations_wrong": [
-    "Attaching a restraint to the side rail risks injury when the rail is lowered or raised.",
-    "A PRN restraint order is not permitted; restraints need a time-limited order that is renewed as required."
-   ],
+   "explanations_wrong": {
+    "0": "Attaching a restraint to the side rail risks injury when the rail is lowered or raised.",
+    "4": "A PRN restraint order is not permitted; restraints need a time-limited order that is renewed as required."
+   },
    "key_point": "Restraints: time-limited order, frequent checks, bed frame knot.",
    "correct_index": 1,
    "correct_indices": [
@@ -607,10 +607,10 @@
     "Keep the oxygen at least the recommended distance from open flames and heaters"
    ],
    "explanation_correct": "Home oxygen safety means tanks upright and secured, no oil-based products near the face, distance from flames and heat, and a smoke detector with an outage plan. A water-based lubricant is acceptable because it is not flammable, but a spare tank lying on its side in a cupboard is unsafe.",
-   "explanations_wrong": [
-    "A water-based lubricant is safe for dry nasal passages; the danger is oil-based products, so this instruction is correct rather than an error.",
-    "Storing a tank on its side in an enclosed cupboard risks it falling, leaking or rupturing."
-   ],
+   "explanations_wrong": {
+    "0": "A water-based lubricant is safe for dry nasal passages; the danger is oil-based products, so this instruction is correct rather than an error.",
+    "3": "Storing a tank on its side in an enclosed cupboard risks it falling, leaking or rupturing."
+   },
    "key_point": "Oxygen: upright tank, no oil, away from flame.",
    "correct_index": 1,
    "correct_indices": [
@@ -643,10 +643,10 @@
     "Reporting the exposure immediately to the designated service"
    ],
    "explanation_correct": "Washing with soap and water, immediate reporting, source testing through the protocol and prompt evaluation for prophylaxis are the steps that reduce the risk of transmission. Squeezing the site and applying caustic agents damage tissue without reducing risk, and delay costs the hours in which prophylaxis works best.",
-   "explanations_wrong": [
-    "Bleach or alcohol on a puncture wound damages tissue and does not reduce transmission; delaying the report loses the window for prophylaxis.",
-    "Milking the wound does not remove virus and can increase tissue injury."
-   ],
+   "explanations_wrong": {
+    "2": "Bleach or alcohol on a puncture wound damages tissue and does not reduce transmission; delaying the report loses the window for prophylaxis.",
+    "4": "Milking the wound does not remove virus and can increase tissue injury."
+   },
    "key_point": "Needlestick: wash, report at once, evaluate prophylaxis.",
    "correct_index": 0,
    "correct_indices": [
@@ -679,10 +679,10 @@
     "Placing a padded tongue blade in the mouth at the start of a seizure"
    ],
    "explanation_correct": "A low bed with padding, bedside suction and oxygen, timing the event with its onset pattern and protecting the head are the measures that keep a seizing client safe and give the provider the information needed. Nothing goes in the mouth, and restraining limbs during a seizure causes injury.",
-   "explanations_wrong": [
-    "Restraining the limbs during a seizure can cause fractures and soft tissue injury.",
-    "An object in the mouth can break teeth, injure the tongue and obstruct the airway."
-   ],
+   "explanations_wrong": {
+    "2": "Restraining the limbs during a seizure can cause fractures and soft tissue injury.",
+    "5": "An object in the mouth can break teeth, injure the tongue and obstruct the airway."
+   },
    "key_point": "During a seizure: protect the head, nothing in the mouth, no restraint.",
    "correct_index": 0,
    "correct_indices": [
@@ -715,10 +715,10 @@
     "Systolic blood pressure of 86 mmHg"
    ],
    "explanation_correct": "Fever, tachypnoea, hypotension, a raised lactate and new confusion together meet sepsis criteria and need immediate escalation for fluids and antibiotics. A normal heart rate and temperature and an adequate urine output are not part of that picture.",
-   "explanations_wrong": [
-    "Urine output of 50 mL per hour is adequate and does not suggest hypoperfusion.",
-    "A heart rate of 78/min with a normal temperature does not support sepsis on its own."
-   ],
+   "explanations_wrong": {
+    "0": "Urine output of 50 mL per hour is adequate and does not suggest hypoperfusion.",
+    "2": "A heart rate of 78/min with a normal temperature does not support sepsis on its own."
+   },
    "key_point": "Sepsis: fever, tachypnoea, hypotension, high lactate, confusion.",
    "correct_index": 1,
    "correct_indices": [
@@ -751,10 +751,10 @@
     "Heart rate rising from 78 to 122/min"
    ],
    "explanation_correct": "Bleeding after thyroid surgery can be hidden in the neck, so a saturated dressing, rising heart rate, falling pressure and neck tightness with difficulty swallowing all point to a haematoma that can obstruct the airway. A dry dressing with a normal heart rate and a request for ice chips do not suggest bleeding.",
-   "explanations_wrong": [
-    "Requesting ice chips reflects a dry mouth, which is common after surgery and not a sign of bleeding.",
-    "A dry dressing with a heart rate of 76/min does not suggest haemorrhage."
-   ],
+   "explanations_wrong": {
+    "1": "Requesting ice chips reflects a dry mouth, which is common after surgery and not a sign of bleeding.",
+    "4": "A dry dressing with a heart rate of 76/min does not suggest haemorrhage."
+   },
    "key_point": "Neck tightness and dropping pressure after thyroidectomy: report now.",
    "correct_index": 0,
    "correct_indices": [
@@ -787,10 +787,10 @@
     "Sit on the edge of the bed for a minute before standing"
    ],
    "explanation_correct": "Orthostatic hypotension after a new antihypertensive is managed by rising in stages, steadying, reporting symptoms and keeping the prescribed schedule so the effect is predictable. Hot baths dilate vessels and worsen the drop, and stopping the drug without advice leaves the blood pressure untreated.",
-   "explanations_wrong": [
-    "Stopping an antihypertensive on his own leaves the blood pressure untreated; the provider adjusts the regimen instead.",
-    "A hot bath dilates peripheral vessels and makes the drop in pressure on standing worse."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping an antihypertensive on his own leaves the blood pressure untreated; the provider adjusts the regimen instead.",
+    "2": "A hot bath dilates peripheral vessels and makes the drop in pressure on standing worse."
+   },
    "key_point": "New antihypertensive: rise in stages, report dizziness, do not self-stop.",
    "correct_index": 0,
    "correct_indices": [
@@ -823,10 +823,10 @@
     "Saturating a perineal pad in 15 minutes"
    ],
    "explanation_correct": "A boggy uterus, rapid pad saturation, tachycardia with pale cool skin and large clots indicate ongoing blood loss from uterine atony. A firm fundus with moderate lochia and a normal pulse and pressure are reassuring findings.",
-   "explanations_wrong": [
-    "A pressure of 118/74 mmHg with a pulse of 76/min does not suggest significant blood loss.",
-    "A firm fundus at the umbilicus with moderate lochia shows the uterus is contracting and bleeding is expected."
-   ],
+   "explanations_wrong": {
+    "2": "A pressure of 118/74 mmHg with a pulse of 76/min does not suggest significant blood loss.",
+    "4": "A firm fundus at the umbilicus with moderate lochia shows the uterus is contracting and bleeding is expected."
+   },
    "key_point": "Boggy uterus plus rapid pad saturation: postpartum haemorrhage.",
    "correct_index": 0,
    "correct_indices": [
@@ -859,10 +859,10 @@
     "Telling the client to calm down because the procedure is minor"
    ],
    "explanation_correct": "Presence, calm short sentences, a quieter environment and a breathing exercise lower arousal in an acutely anxious client. Telling him to calm down dismisses the feeling, and asking why he is overreacting judges him and closes the conversation.",
-   "explanations_wrong": [
-    "Asking why he is overreacting is a judgmental response that damages trust and gives no help.",
-    "Telling an anxious client to calm down dismisses his experience and usually increases arousal."
-   ],
+   "explanations_wrong": {
+    "3": "Asking why he is overreacting is a judgmental response that damages trust and gives no help.",
+    "5": "Telling an anxious client to calm down dismisses his experience and usually increases arousal."
+   },
    "key_point": "Acute anxiety: presence, short sentences, less stimulation.",
    "correct_index": 0,
    "correct_indices": [
@@ -895,10 +895,10 @@
     "Encouraging her to leave quickly so the room can be prepared"
    ],
    "explanation_correct": "Presence, a simple acknowledgment of the loss, an offer of support and open questions that follow her lead support a newly bereaved person. Clichés that explain the death and rushing her out of the room dismiss her grief.",
-   "explanations_wrong": [
-    "Telling a grieving person the death was for the best minimises the loss and is a cliché that closes conversation.",
-    "Hurrying her out of the room to prepare it treats the body as a task and removes the time she needs."
-   ],
+   "explanations_wrong": {
+    "0": "Telling a grieving person the death was for the best minimises the loss and is a cliché that closes conversation.",
+    "5": "Hurrying her out of the room to prepare it treats the body as a task and removes the time she needs."
+   },
    "key_point": "New grief: presence, simple acknowledgment, follow her lead.",
    "correct_index": 1,
    "correct_indices": [
@@ -931,10 +931,10 @@
     "Scheduling rest periods and protecting them from interruption"
    ],
    "explanation_correct": "A manic client needs calories and fluid he can take while moving, brief interactions with calm limit setting, low stimulation and protected rest. Long group sessions overload him, and matching his rapid speech escalates the mania.",
-   "explanations_wrong": [
-    "Long group therapy adds stimulation a manic client cannot filter and increases agitation.",
-    "Matching rapid speech reinforces the acceleration rather than helping him settle."
-   ],
+   "explanations_wrong": {
+    "0": "Long group therapy adds stimulation a manic client cannot filter and increases agitation.",
+    "4": "Matching rapid speech reinforces the acceleration rather than helping him settle."
+   },
    "key_point": "Mania: finger foods, brief contacts, low stimulation, rest.",
    "correct_index": 1,
    "correct_indices": [
@@ -967,10 +967,10 @@
     "Repositioning every two hours and offloading the sacrum"
    ],
    "explanation_correct": "Repositioning with offloading, skin care, adequate protein and a pressure-redistributing surface are the measures that let a pressure injury heal. Massaging reddened tissue damages it further, and a ring cushion concentrates pressure on the surrounding tissue.",
-   "explanations_wrong": [
-    "Massaging reddened or broken skin causes further tissue damage and is never done over a pressure injury.",
-    "A ring cushion concentrates pressure at its edges and impairs perfusion to the area."
-   ],
+   "explanations_wrong": {
+    "3": "Massaging reddened or broken skin causes further tissue damage and is never done over a pressure injury.",
+    "4": "A ring cushion concentrates pressure at its edges and impairs perfusion to the area."
+   },
    "key_point": "Pressure injury: offload, keep dry, feed protein, redistribute pressure.",
    "correct_index": 0,
    "correct_indices": [
@@ -1003,10 +1003,10 @@
     "Inspecting the mouth for lesions and debris"
    ],
    "explanation_correct": "Side-lying positioning lets fluid drain, small volumes with a soft brush limit aspiration, suction must be ready and the mouth is inspected each time. Flat positioning and large volumes of fluid put an unconscious client at risk of aspiration.",
-   "explanations_wrong": [
-    "A large volume of mouthwash cannot be controlled by an unconscious client and is easily aspirated.",
-    "Lying flat on the back allows fluid to pool at the back of the throat and be aspirated."
-   ],
+   "explanations_wrong": {
+    "0": "A large volume of mouthwash cannot be controlled by an unconscious client and is easily aspirated.",
+    "4": "Lying flat on the back allows fluid to pool at the back of the throat and be aspirated."
+   },
    "key_point": "Unconscious mouth care: side-lying, small volumes, suction ready.",
    "correct_index": 1,
    "correct_indices": [
@@ -1039,10 +1039,10 @@
     "Keep the scheduled appointment and mention the change in movement"
    ],
    "explanation_correct": "Reduced fetal movement is assessed with a left-side movement count and an immediate visit if the count is low, and bleeding or fluid loss needs immediate attention. Waiting two weeks ignores a possible sign of fetal compromise.",
-   "explanations_wrong": [
-    "Waiting until a visit two weeks away delays assessment of a possible sign of fetal compromise.",
-    "A sugary drink does not replace a structured movement count and the advice to be assessed."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting until a visit two weeks away delays assessment of a possible sign of fetal compromise.",
+    "3": "A sugary drink does not replace a structured movement count and the advice to be assessed."
+   },
    "key_point": "Reduced fetal movement: count on the left side, be assessed if low.",
    "correct_index": 1,
    "correct_indices": [
@@ -1075,10 +1075,10 @@
     "Reduce sodium intake and follow a diet rich in fruit, vegetables and low-fat dairy"
    ],
    "explanation_correct": "Sodium reduction with a produce-rich diet, regular activity, home readings and continuing the medication are the behaviours that control blood pressure. Stopping when readings normalise removes the control, and an unregulated supplement is not a substitute for prescribed treatment.",
-   "explanations_wrong": [
-    "An unregulated herbal supplement is not a substitute for prescribed antihypertensive treatment and may interact with it.",
-    "Stopping the medication when readings are normal removes the effect that made them normal."
-   ],
+   "explanations_wrong": {
+    "2": "An unregulated herbal supplement is not a substitute for prescribed antihypertensive treatment and may interact with it.",
+    "3": "Stopping the medication when readings are normal removes the effect that made them normal."
+   },
    "key_point": "Hypertension: diet, activity, home readings, keep the drug.",
    "correct_index": 0,
    "correct_indices": [

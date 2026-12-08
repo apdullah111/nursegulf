@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Nitrates combined with sildenafil cause a severe drop in blood pressure, so the combination must be avoided and the prescriber informed.",
-   "explanations_wrong": [
-    "Aspirin is part of the standard treatment for suspected infarction.",
-    "Oxygen is safe and appropriate for a hypoxic patient.",
-    "Paracetamol does not interact dangerously with sildenafil."
-   ],
+   "explanations_wrong": {
+    "1": "Aspirin is part of the standard treatment for suspected infarction.",
+    "2": "Oxygen is safe and appropriate for a hypoxic patient.",
+    "3": "Paracetamol does not interact dangerously with sildenafil."
+   },
    "key_point": "Sildenafil within 24 hours: no nitrates.",
    "id": "gulf-0740"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "A restriction works when the allowance is spread out and every fluid, including ice, soup and drinks, is measured and recorded.",
-   "explanations_wrong": [
-    "Drinking it all at once leaves him thirsty for the rest of the day.",
-    "Tea and soup count as fluid and must be included.",
-    "Ice melts into fluid and counts toward the allowance."
-   ],
+   "explanations_wrong": {
+    "1": "Drinking it all at once leaves him thirsty for the rest of the day.",
+    "2": "Tea and soup count as fluid and must be included.",
+    "3": "Ice melts into fluid and counts toward the allowance."
+   },
    "key_point": "Fluid restriction: spread the allowance, count every fluid.",
    "id": "gulf-0741"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Standing, a full inspiration and a maximal forced expiration give the reading, and the best of three attempts is recorded for comparison with his personal best.",
-   "explanations_wrong": [
-    "Blowing slowly does not measure peak flow.",
-    "Regular readings, not only when unwell, show the trend.",
-    "One reading is unreliable and is not the best of three."
-   ],
+   "explanations_wrong": {
+    "1": "Blowing slowly does not measure peak flow.",
+    "2": "Regular readings, not only when unwell, show the trend.",
+    "3": "One reading is unreliable and is not the best of three."
+   },
    "key_point": "Peak flow: stand, full breath, blast out, best of three.",
    "id": "gulf-0742"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Pacing, sitting for tasks and resting between steps reduce oxygen demand so he can complete activities without severe breathlessness.",
-   "explanations_wrong": [
-    "Breath holding increases breathlessness and air trapping.",
-    "Doing everything at once causes exhaustion and distress.",
-    "Complete inactivity causes weakness and worsens function."
-   ],
+   "explanations_wrong": {
+    "1": "Breath holding increases breathlessness and air trapping.",
+    "2": "Doing everything at once causes exhaustion and distress.",
+    "3": "Complete inactivity causes weakness and worsens function."
+   },
    "key_point": "Breathless patient: pace, sit, rest between steps.",
    "id": "gulf-0743"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "Illness raises glucose even when the patient is not eating, so insulin continues, glucose and ketones are monitored and medical advice is sought if ketones rise.",
-   "explanations_wrong": [
-    "Stopping insulin in type 1 diabetes risks ketoacidosis.",
-    "Doubling the dose without monitoring risks hypoglycaemia.",
-    "Water without insulin allows ketones to build up."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping insulin in type 1 diabetes risks ketoacidosis.",
+    "2": "Doubling the dose without monitoring risks hypoglycaemia.",
+    "3": "Water without insulin allows ketones to build up."
+   },
    "key_point": "Sick days: keep the insulin, monitor glucose and ketones.",
    "id": "gulf-0744"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Contrast can affect kidney function, and metformin may need to be paused and restarted after renal function is checked, following the local protocol.",
-   "explanations_wrong": [
-    "Doubling the dose increases the risk of lactic acidosis.",
-    "Fluid restriction around contrast increases kidney risk.",
-    "Taking metformin with contrast is not appropriate."
-   ],
+   "explanations_wrong": {
+    "1": "Doubling the dose increases the risk of lactic acidosis.",
+    "2": "Fluid restriction around contrast increases kidney risk.",
+    "3": "Taking metformin with contrast is not appropriate."
+   },
    "key_point": "Metformin and contrast: check whether it should be paused.",
    "id": "gulf-0745"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Weight-bearing exercise, calcium and vitamin D support bone strength, and removing trip hazards reduces the falls that cause fractures.",
-   "explanations_wrong": [
-    "Bed rest accelerates bone loss and weakens muscles.",
-    "High-impact exercise increases fracture risk in fragile bones.",
-    "Avoiding dairy reduces calcium intake."
-   ],
+   "explanations_wrong": {
+    "1": "Bed rest accelerates bone loss and weakens muscles.",
+    "2": "High-impact exercise increases fracture risk in fragile bones.",
+    "3": "Avoiding dairy reduces calcium intake."
+   },
    "key_point": "Osteoporosis: weight-bearing exercise, calcium and vitamin D, prevent falls.",
    "id": "gulf-0746"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Compression is effective for venous ulcers but dangerous if arterial supply is poor, so pulses and ankle pressure are checked first.",
-   "explanations_wrong": [
-    "A dry ulcer is not the deciding factor for compression.",
-    "Clothing tolerance does not indicate arterial supply.",
-    "Prolonged elevation beforehand is not the safety check."
-   ],
+   "explanations_wrong": {
+    "1": "A dry ulcer is not the deciding factor for compression.",
+    "2": "Clothing tolerance does not indicate arterial supply.",
+    "3": "Prolonged elevation beforehand is not the safety check."
+   },
    "key_point": "Compression: confirm arterial circulation first.",
    "id": "gulf-0747"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "New or worsening neurological symptoms suggest a relapse, which needs medical review, and heat and fatigue can worsen symptoms in multiple sclerosis.",
-   "explanations_wrong": [
-    "Some relapse symptoms improve with treatment, so reassurance of permanence is wrong.",
-    "Vigorous exercise during a relapse increases fatigue.",
-    "Heat commonly worsens symptoms in multiple sclerosis."
-   ],
+   "explanations_wrong": {
+    "1": "Some relapse symptoms improve with treatment, so reassurance of permanence is wrong.",
+    "2": "Vigorous exercise during a relapse increases fatigue.",
+    "3": "Heat commonly worsens symptoms in multiple sclerosis."
+   },
    "key_point": "MS: new symptoms mean report, avoid heat and fatigue.",
    "id": "gulf-0748"
   },
@@ -281,11 +281,7 @@
     0
    ],
    "explanation_correct": "Tingling and cramping after thyroid surgery suggest hypocalcaemia from parathyroid disturbance, which can progress to tetany and needs urgent calcium assessment.",
-   "explanations_wrong": [
-    "Tingling can be the first sign of a dangerous calcium drop.",
-    "A delay allows tetany or a seizure to develop.",
-    "Massage does not correct the calcium level."
-   ],
+   "explanations_wrong": {},
    "key_point": "Post-thyroidectomy tingling: check calcium, report.",
    "id": "gulf-0749"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Redness, warmth, purulent discharge and fever at day five indicate a surgical site infection, which needs assessment and a wound culture.",
-   "explanations_wrong": [
-    "A tight dressing hides the wound and does not treat infection.",
-    "Spreading redness with pus and fever is not a normal finding.",
-    "Removing sutures without an order can cause dehiscence."
-   ],
+   "explanations_wrong": {
+    "1": "A tight dressing hides the wound and does not treat infection.",
+    "2": "Spreading redness with pus and fever is not a normal finding.",
+    "3": "Removing sutures without an order can cause dehiscence."
+   },
    "key_point": "Wound infection: report, swab as prescribed.",
    "id": "gulf-0750"
   },
@@ -333,11 +329,11 @@
     0
    ],
    "explanation_correct": "Regular analgesia controls background pain while a separate prescribed breakthrough dose covers episodes, and frequent breakthrough use prompts review of the regular regimen.",
-   "explanations_wrong": [
-    "Changing the regular dose without review is not the nurse's decision.",
-    "Routine timing does not treat a spike that happens between doses.",
-    "Distraction alone does not treat severe cancer pain."
-   ],
+   "explanations_wrong": {
+    "1": "Changing the regular dose without review is not the nurse's decision.",
+    "2": "Routine timing does not treat a spike that happens between doses.",
+    "3": "Distraction alone does not treat severe cancer pain."
+   },
    "key_point": "Cancer pain: regular doses plus prescribed breakthrough doses.",
    "id": "gulf-0751"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "An eclamptic seizure is managed by protecting her from injury, left lateral positioning to improve placental flow and summoning help for magnesium treatment.",
-   "explanations_wrong": [
-    "An object in the mouth can break teeth and obstruct the airway.",
-    "Oral medication cannot be given safely during a seizure.",
-    "Restraint causes injury and does not stop the seizure."
-   ],
+   "explanations_wrong": {
+    "1": "An object in the mouth can break teeth and obstruct the airway.",
+    "2": "Oral medication cannot be given safely during a seizure.",
+    "3": "Restraint causes injury and does not stop the seizure."
+   },
    "key_point": "Eclampsia: protect, left lateral, call for help.",
    "id": "gulf-0752"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "After rupture the fetal heart is checked for decelerations and the fluid is inspected, because meconium staining or bleeding changes the plan.",
-   "explanations_wrong": [
-    "Appetite does not indicate fetal wellbeing.",
-    "Pad numbers do not reflect the fluid's character.",
-    "Meal times are irrelevant to this check."
-   ],
+   "explanations_wrong": {
+    "1": "Appetite does not indicate fetal wellbeing.",
+    "2": "Pad numbers do not reflect the fluid's character.",
+    "3": "Meal times are irrelevant to this check."
+   },
    "key_point": "Rupture of membranes: check the fetal heart and the fluid.",
    "id": "gulf-0753"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "Thick meconium suggests fetal distress and the risk of meconium aspiration, so it is reported and monitoring increased with preparation for paediatric support.",
-   "explanations_wrong": [
-    "Thick meconium is not normal and needs review.",
-    "Monitoring becomes more important, not less.",
-    "Pushing harder is not a treatment for fetal compromise."
-   ],
+   "explanations_wrong": {
+    "1": "Thick meconium is not normal and needs review.",
+    "2": "Monitoring becomes more important, not less.",
+    "3": "Pushing harder is not a treatment for fetal compromise."
+   },
    "key_point": "Thick meconium: report and increase monitoring.",
    "id": "gulf-0754"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "Labelling with date and time and following the unit's storage guidance keeps milk safe and ensures the oldest is used first.",
-   "explanations_wrong": [
-    "Milk left out all day is unsafe.",
-    "Unlabelled milk cannot be safely identified.",
-    "Boiling water damages the milk's protective properties."
-   ],
+   "explanations_wrong": {
+    "1": "Milk left out all day is unsafe.",
+    "2": "Unlabelled milk cannot be safely identified.",
+    "3": "Boiling water damages the milk's protective properties."
+   },
    "key_point": "Expressed milk: label date and time, store as advised.",
    "id": "gulf-0755"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "The uterus contracts down about a fingerbreadth a day after the first day, so by day three it is a few fingerbreadths below the umbilicus and firm.",
-   "explanations_wrong": [
-    "A fundus at the xiphisternum would be abnormally high.",
-    "A high soft fundus suggests atony or retained tissue.",
-    "A fundus that cannot be felt may indicate a full bladder pushing it up."
-   ],
+   "explanations_wrong": {
+    "1": "A fundus at the xiphisternum would be abnormally high.",
+    "2": "A high soft fundus suggests atony or retained tissue.",
+    "3": "A fundus that cannot be felt may indicate a full bladder pushing it up."
+   },
    "key_point": "Day three: fundus about three fingers below the umbilicus.",
    "id": "gulf-0756"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Loss beyond about 10% needs assessment of feeding and output and medical review, because it may indicate inadequate intake or dehydration.",
-   "explanations_wrong": [
-    "Up to about 10% is common, but 11% needs review rather than reassurance alone.",
-    "Water between feeds reduces milk intake and does not help.",
-    "Changing feeding without assessment can undermine breastfeeding."
-   ],
+   "explanations_wrong": {
+    "1": "Up to about 10% is common, but 11% needs review rather than reassurance alone.",
+    "2": "Water between feeds reduces milk intake and does not help.",
+    "3": "Changing feeding without assessment can undermine breastfeeding."
+   },
    "key_point": "Weight loss over 10%: assess feeding and report.",
    "id": "gulf-0757"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "The blood spot test is taken around day five, when feeding is established, so results reflect normal metabolism rather than the first hours after birth.",
-   "explanations_wrong": [
-    "Testing in the first hour gives unreliable results.",
-    "Six weeks is too late for the screening window.",
-    "Screening is offered to all babies, not only those who appear unwell."
-   ],
+   "explanations_wrong": {
+    "1": "Testing in the first hour gives unreliable results.",
+    "2": "Six weeks is too late for the screening window.",
+    "3": "Screening is offered to all babies, not only those who appear unwell."
+   },
    "key_point": "Newborn blood spot: around day five.",
    "id": "gulf-0758"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "Regular gentle pelvic floor exercises begun soon after birth strengthen the muscles and reduce incontinence.",
-   "explanations_wrong": [
-    "A long delay allows weakness to persist.",
-    "Exercises are not done with a full bladder.",
-    "Holding without rest causes fatigue; sets with rest are more effective."
-   ],
+   "explanations_wrong": {
+    "1": "A long delay allows weakness to persist.",
+    "2": "Exercises are not done with a full bladder.",
+    "3": "Holding without rest causes fatigue; sets with rest are more effective."
+   },
    "key_point": "Pelvic floor: start gently, practise regularly.",
    "id": "gulf-0759"
   },
@@ -567,11 +563,11 @@
     0
    ],
    "explanation_correct": "The booking visit establishes baseline observations, blood group, history and risk factors that guide the rest of the pregnancy.",
-   "explanations_wrong": [
-    "Waiting to 20 weeks misses early risk assessment.",
-    "Moderate exercise is encouraged in uncomplicated pregnancy.",
-    "Induction dates are not set at booking."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting to 20 weeks misses early risk assessment.",
+    "2": "Moderate exercise is encouraged in uncomplicated pregnancy.",
+    "3": "Induction dates are not set at booking."
+   },
    "key_point": "Booking visit: baseline observations, bloods and full history.",
    "id": "gulf-0760"
   },
@@ -593,11 +589,11 @@
     0
    ],
    "explanation_correct": "Two independent identifiers checked against the patient's own record prevent wrong-patient errors.",
-   "explanations_wrong": [
-    "Bed numbers change and do not identify a person.",
-    "A yes or no answer to a leading question can be given by anyone.",
-    "Name boards can be out of date or over the wrong bed."
-   ],
+   "explanations_wrong": {
+    "1": "Bed numbers change and do not identify a person.",
+    "2": "A yes or no answer to a leading question can be given by anyone.",
+    "3": "Name boards can be out of date or over the wrong bed."
+   },
    "key_point": "Identity: two identifiers checked against the record.",
    "id": "gulf-0761"
   },
@@ -619,11 +615,11 @@
     0
    ],
    "explanation_correct": "Poor perfusion, cold extremities and nail varnish interfere with light transmission, so the reading may not reflect the true saturation.",
-   "explanations_wrong": [
-    "Warm well-perfused fingers give reliable readings.",
-    "Rest improves the reliability of the reading.",
-    "A clean dry finger gives the best signal."
-   ],
+   "explanations_wrong": {
+    "1": "Warm well-perfused fingers give reliable readings.",
+    "2": "Rest improves the reliability of the reading.",
+    "3": "A clean dry finger gives the best signal."
+   },
    "key_point": "Oximetry: poor perfusion and nail varnish distort the reading.",
    "id": "gulf-0762"
   },
@@ -645,11 +641,11 @@
     0
    ],
    "explanation_correct": "Washing and drying removes sugar residues, and the side of the fingertip is less painful and well supplied with blood.",
-   "explanations_wrong": [
-    "Sugar on the skin falsely raises the reading.",
-    "Alcohol and moisture dilute the sample and alter the result.",
-    "The thumb is not preferred and is more painful."
-   ],
+   "explanations_wrong": {
+    "1": "Sugar on the skin falsely raises the reading.",
+    "2": "Alcohol and moisture dilute the sample and alter the result.",
+    "3": "The thumb is not preferred and is more painful."
+   },
    "key_point": "Glucose: wash, dry, side of the fingertip.",
    "id": "gulf-0763"
   },
@@ -671,11 +667,11 @@
     0
    ],
    "explanation_correct": "Rectal readings are avoided when there is diarrhoea, rectal surgery, bleeding risk or a low platelet count because of the risk of injury and infection.",
-   "explanations_wrong": [
-    "An alert cooperative patient can have a rectal reading if it is the best option.",
-    "A cold drink affects oral readings, not rectal ones.",
-    "A wrist fracture does not prevent a rectal reading."
-   ],
+   "explanations_wrong": {
+    "1": "An alert cooperative patient can have a rectal reading if it is the best option.",
+    "2": "A cold drink affects oral readings, not rectal ones.",
+    "3": "A wrist fracture does not prevent a rectal reading."
+   },
    "key_point": "No rectal temperature with diarrhoea or bleeding risk.",
    "id": "gulf-0764"
   },
@@ -697,11 +693,11 @@
     0
    ],
    "explanation_correct": "Explaining first, working at a safe height and staying with the patient prevent falls and respect dignity.",
-   "explanations_wrong": [
-    "Leaving the patient alone on a raised bed risks a fall.",
-    "Standing unsupported risks a fall in a dependent patient.",
-    "Shaking linen spreads dust and organisms near the patient."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving the patient alone on a raised bed risks a fall.",
+    "2": "Standing unsupported risks a fall in a dependent patient.",
+    "3": "Shaking linen spreads dust and organisms near the patient."
+   },
    "key_point": "Occupied bed: explain, safe height, never leave the patient.",
    "id": "gulf-0765"
   },
@@ -723,11 +719,11 @@
     0
    ],
    "explanation_correct": "Explaining results is the responsibility of the clinician, so the nurse finds out what the patient understands and arranges a proper explanation without abandoning the question.",
-   "explanations_wrong": [
-    "Interpreting a report is outside the nurse's role and can mislead.",
-    "Dismissing the question denies the patient information he is entitled to.",
-    "Changing the subject leaves him anxious and uninformed."
-   ],
+   "explanations_wrong": {
+    "1": "Interpreting a report is outside the nurse's role and can mislead.",
+    "2": "Dismissing the question denies the patient information he is entitled to.",
+    "3": "Changing the subject leaves him anxious and uninformed."
+   },
    "key_point": "Results: nurse supports, clinician explains.",
    "id": "gulf-0766"
   },
@@ -749,11 +745,11 @@
     0
    ],
    "explanation_correct": "Recognising the limits of competence and escalating protects the patient, and the nurse states what she can do while help is arranged.",
-   "explanations_wrong": [
-    "Accepting care beyond competence puts the patient at risk.",
-    "Delegating to someone less qualified increases the risk.",
-    "Leaving the shift removes a nurse from the ward without resolving the gap."
-   ],
+   "explanations_wrong": {
+    "1": "Accepting care beyond competence puts the patient at risk.",
+    "2": "Delegating to someone less qualified increases the risk.",
+    "3": "Leaving the shift removes a nurse from the ward without resolving the gap."
+   },
    "key_point": "Beyond competence: say so, ask for support, keep the patient safe.",
    "id": "gulf-0767"
   },
@@ -775,11 +771,11 @@
     0
    ],
    "explanation_correct": "A root cause analysis looks at the system, such as staffing, storage and checking processes, so the same error is less likely to happen again.",
-   "explanations_wrong": [
-    "Blaming an individual does not correct the system that allowed the error.",
-    "Documentation is necessary but is not the purpose of the review.",
-    "Concealing the event from the family is not acceptable."
-   ],
+   "explanations_wrong": {
+    "1": "Blaming an individual does not correct the system that allowed the error.",
+    "2": "Documentation is necessary but is not the purpose of the review.",
+    "3": "Concealing the event from the family is not acceptable."
+   },
    "key_point": "Root cause analysis: fix the system, not just the person.",
    "id": "gulf-0768"
   }
