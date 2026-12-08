@@ -1254,7 +1254,51 @@ def liveness(budget=None,workers=10):
     cc=Counter(res[u].get('c') for u in urls if u in res)
     print(f'liveness_status {dict(cc)}')
     print(f'liveness_remaining {len([u for u in todo if u not in res or res[u].get("t")!=today.isoformat()])}')
+    try: khcc_check()
+    except Exception as e: print('khcc_portal check failed',type(e).__name__,file=sys.stderr)
     return res
+
+KHCC_STATE='/downloads/nursegulf/khcc_state.json'
+def khcc_check(force=False):
+    """Weekly look at the King Hussein Cancer Center portal.
+
+    On 2026-12-08 both jobs.khcc.jo and its Jordan listing served an Akhtaboot
+    "Scheduled Maintenance" page with noindex all day. A portal that is down and an
+    employer with no vacancies look identical in a row count, and only one of them is a
+    fact about the market, so this check reports which one it is rather than a number.
+    The day it stops being maintenance the run prints a loud line and the rows get built
+    properly; nothing is emitted from here.
+    """
+    import datetime as _dt
+    today=_dt.date.today()
+    try: st=json.load(open(KHCC_STATE))
+    except Exception: st={}
+    if not force:
+        try:
+            last=_dt.date.fromisoformat(st.get('last',''))
+            if (today-last).days<7: return st
+        except Exception: pass
+    urls=['https://jobs.khcc.jo/','https://jobs.khcc.jo/en/jordan/jobs/']
+    state='unknown'; nurse_links=0; size=0
+    for u in urls:
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=20)
+            b=r.read().decode('utf-8','replace'); size=len(b)
+            if 'Scheduled Maintenance' in b or size<3000:
+                state='maintenance'
+            else:
+                state='live'
+                nurse_links+=len(re.findall(r'(?i)nurs|ممرض|تمريض',b))
+                break
+        except Exception as e:
+            print(f'khcc_portal error {type(e).__name__}',file=sys.stderr)
+    print(f'khcc_portal {state} bytes {size}',file=sys.stderr)
+    if state=='live':
+        print(f'KHCC PORTAL IS BACK: build the nursing rows now ({nurse_links} nurse mentions on the page)',file=sys.stderr)
+    st={'last':today.isoformat(),'state':state,'bytes':size}
+    try: json.dump(st,open(KHCC_STATE,'w'))
+    except Exception: pass
+    return st
 
 def dead_urls():
     try: res=json.load(open(LIVENESS))

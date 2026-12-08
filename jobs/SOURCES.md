@@ -508,3 +508,8 @@ Maintenance" page with noindex, exactly as at 07:00. No postings, no nursing vac
 job links. That is the answer for today: the door is shut, not the employer empty. Jordan
 keeps its four rows from Saudi Hospital Amman and KHCC stays unprobed until the portal
 comes back on its own.
+
+The KHCC portal is now checked once a week from inside the liveness stage, not watched
+daily: the run prints `khcc_portal maintenance` while it is down and a loud line the day
+it comes back, so nobody has to remember to look. No row is ever emitted from that check;
+it only tells us which kind of nothing Jordan is looking at.
