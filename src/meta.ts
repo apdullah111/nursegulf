@@ -69,7 +69,13 @@ const SIM: Meta = {
   desc: 'A simulated ICU patient whose monitor is computed from physiology, with the drug cupboard, the pump and the line, and every dose cited to its label.',
 };
 
+const NOT_FOUND: Meta = {
+  title: 'Page not found · NurseGulf',
+  desc: 'That address does not match a page on NurseGulf.',
+};
+
 export function metaOf(route: { name: string; arg?: string }): Meta {
+  if (route.name === 'notfound') return NOT_FOUND;
   if (route.name === 'sim') return SIM;
   if (route.name === 'pathways') return PATHS.hub;
   if (PATHS[route.name]) return PATHS[route.name];
@@ -91,4 +97,15 @@ export function applyRouteMeta(route: { name: string; arg?: string }) {
     document.head.appendChild(el);
   }
   if (el.getAttribute('content') !== desc) el.setAttribute('content', desc);
+  /* a not-found page must never be indexed, and the tag has to leave again when the visitor
+     navigates to a real page in the same session */
+  let robots = document.querySelector('meta[name="robots"]');
+  if (route.name === 'notfound') {
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.setAttribute('name', 'robots');
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute('content', 'noindex');
+  } else if (robots) robots.remove();
 }

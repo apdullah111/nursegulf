@@ -682,6 +682,8 @@ export function App() {
         return <SimPage onLeave={() => go('home')} />;
       case 'results':
         return <Results bank={bank} result={result} go={go} />;
+      case 'notfound':
+        return <NotFound path={route.arg || ''} go={go} />;
       default:
         return <Home bank={bank} track={track} setTrack={setTrack} go={go} counts={counts} store={store} />;
     }
@@ -802,6 +804,14 @@ function pathFor(name: string, arg?: string) {
   return `${BASE}${name}${arg ? '/' + arg : ''}/`;
 }
 
+/* Every route the app renders. An address outside this list is not a page, and it used to fall
+   through to the landing page: a typo in a link somebody pasted into a lecture slide looked exactly
+   like the site working. */
+const ROUTE_NAMES = new Set([
+  'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
+  'jobs', 'cv', 'scholarships', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam',
+]);
+
 function parsePath(): Route {
   const root = BASE.replace(/\/$/, '');
   let p = location.pathname;
@@ -811,6 +821,9 @@ function parsePath(): Route {
   /* /study/ was never a route of this app, but it is the word in the nav and the one a visitor
      types or bookmarks. It used to fall through to the home page; it is Study. */
   const alias = name === 'study' ? 'learn' : name;
+  if (alias && !ROUTE_NAMES.has(alias)) return { name: 'notfound', arg: p };
+  /* /pathway/ carries its page in the next segment: a made-up one is not the hub, it is nothing */
+  if (alias === 'pathway' && arg && !pathwayById(arg)) return { name: 'notfound', arg: p };
   return { name: alias || 'home', arg: arg || undefined };
 }
 
@@ -847,6 +860,27 @@ function clipWords(text: string, budget: number): string {
   const FUNC = /(?:^|\s)(and|but|or|the|a|an|of|to|in|on|at|is|was|were|are|be|been|being|has|have|had|do|does|did|will|would|can|could|should|may|might|must|not|he|she|it|they|we|you|with|for|his|her|their|our|as|by|that|this|which|who|from|into|over|than|then|so|if|when|while|because|about|after|before|during|very|too|also|just|only|\d+)$/i;
   for (let i = 0; i < 3; i++) cut = cut.replace(FUNC, '');
   return cut.replace(/[\s,;:.\-]+$/, '') + '\u2026';
+}
+
+// -------------------------------------------------------------- not found
+
+/** What a visitor gets at an address that is not a page. The host already answers with a 404, so
+    this only has to say so plainly and offer the three ways back into the site. */
+export function NotFound({ path, go }: { path: string; go: (name: string, arg?: string) => void }) {
+  return (
+    <section className="sec">
+      <div className="sec-head"><h1>Page not found</h1></div>
+      <p className="sub">
+        There is nothing at <b>/{path.replace(/\/+$/, '')}</b>. The address may be mistyped, or the
+        page may have moved.
+      </p>
+      <div className="actions">
+        <button className="btn p" onClick={() => go('home')}>Home</button>
+        <button className="btn s" onClick={() => go('practice')}>Practise questions</button>
+        <button className="btn s" onClick={() => go('pathways')}>Pathways</button>
+      </div>
+    </section>
+  );
 }
 
 // ------------------------------------------------------------------ home
@@ -1195,6 +1229,10 @@ function Practice({ bank, track, sectionId, store, setStore, go }: any) {
 
   return (
     <>
+      {/* the practice screen had no heading at all: a screen reader got no page name, and the
+          heading order started at the item stem. The section name is deliberately not repeated
+          here, because it is already in the chooser directly below. */}
+      <h1 className="sr-only">{sectionId === 'all' ? 'Practice questions' : 'Practice questions · ' + meta.name}</h1>
       {chooser}
       {/* The section name was repeated here and in the chooser directly above it, and the item type
           was the raw field value ("mcq", "sata"), which reads as a database dump. The row now says
