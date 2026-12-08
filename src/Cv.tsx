@@ -230,7 +230,7 @@ export function Cv() {
         </div>
         <p className="cv-hint cv-pick-fallback">
           If that button does not open your files, paste the text above instead. It is read the same
-          way. <span lang="ar" dir="rtl">لو الزرار مش بيفتح الملفات، الصق نص الـ CV في الخانة اللي فوق.</span>
+          way.
         </p>
         {problem && <p className="cv-problem"><IconAlertTriangle size={15} stroke={2} />{problem}</p>}
         {/* section warnings are about the reading that was skipped when the script is not covered */}

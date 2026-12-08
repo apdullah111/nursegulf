@@ -41,6 +41,8 @@ export type Hiring = { source?: Source; lines?: string[] };
 
 export type Report = { text: string; source?: Source };
 
+export type PhotoRec = { src: string; caption?: string; alt?: string; credit?: string; section?: string };
+
 export type Collection = {
   id: string;
   kind: 'general' | 'hospital';
@@ -57,6 +59,8 @@ export type Collection = {
   /** a real photograph of the hospital, self-hosted, with the page it came from */
   photo?: string | null;
   photo_source?: string | null;
+  /** every photograph of the hospital the roster recorded, self-hosted, in its own order */
+  photos?: PhotoRec[];
   /** a published listing the hospital appears in, shown as a link under the heading */
   listed?: { label: string; url: string } | null;
   /** one plain line about what this hospital is, when that is not obvious from the name */
@@ -144,6 +148,52 @@ export const photoSrcSet = (c: Collection): string => {
   const offers = PHOTO_WIDTHS_BY_PHOTO[rel];
   if (!offers || !offers.length) return '';
   return offers.map(([w, file]) => `${BASE}interview/${file} ${w}w`).join(', ');
+};
+
+/** The same map, addressed by a photograph's own path instead of by a collection: the card, the
+    hero and the strip all hold a photograph, not a collection. */
+export const photoFileHref = (src?: string | null, width = 0): string => {
+  if (!src) return '';
+  const rel = String(src).replace(/^\.?\//, '');
+  const offers = PHOTO_WIDTHS_BY_PHOTO[rel] || [];
+  const hit = width ? offers.find(([w]) => w === width) : offers[offers.length - 1];
+  return BASE + 'interview/' + (hit ? hit[1] : rel);
+};
+
+export const photoFileSrcSet = (src?: string | null): string => {
+  if (!src) return '';
+  const rel = String(src).replace(/^\.?\//, '');
+  const offers = PHOTO_WIDTHS_BY_PHOTO[rel] || [];
+  return offers.length > 1 ? offers.map(([w, file]) => `${BASE}interview/${file} ${w}w`).join(', ') : '';
+};
+
+/** A photograph is used only when the widest file that exists can fill the slot. Below this floor
+    the page or the tile is type only: a stretched picture reads as a broken one. */
+export const PHOTO_FLOOR = 480;
+
+export const photoMaxWidth = (src?: string | null): number => {
+  if (!src) return 0;
+  const offers = PHOTO_WIDTHS_BY_PHOTO[String(src).replace(/^\.?\//, '')] || [];
+  return offers.length ? Math.max(...offers.map(([w]) => w)) : 0;
+};
+
+/** A source that is not an image is not a photograph: Cleopatra's is the annual report PDF. */
+export const isImageUrl = (url?: string | null): boolean =>
+  !!url && /^https?:\/\//i.test(url) && !/\.pdf(?:[?#]|$)/i.test(url);
+
+/** The hospital's own main photograph, and the interiors beside it. The main one is the picture the
+    hospital publishes as itself; the rest keep the order the hospital presents them in. A hospital
+    whose source is not an image has no photograph at all rather than a borrowed one. */
+export const mainPhoto = (c: Collection): PhotoRec | null => {
+  const ps = c.photos || [];
+  if (!ps.length || !isImageUrl(c.photo_source)) return null;
+  return ps.find((p) => p.src === `photos/${c.id}.webp`) || ps[0];
+};
+
+export const otherPhotos = (c: Collection): PhotoRec[] => {
+  const main = mainPhoto(c);
+  if (!main) return [];
+  return (c.photos || []).filter((p) => p !== main);
 };
 
 export const hostOf = (url?: string | null): string =>

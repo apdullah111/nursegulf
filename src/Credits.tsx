@@ -15,6 +15,8 @@
    what licence it is under, and where it came from.
    ========================================================================== */
 
+import ASSETS from '../public/credits/assets.json';
+
 type Entry = {
   what: string;
   who: string;
@@ -57,72 +59,54 @@ export const ENTRIES: Entry[] = [
 /* The hospital photographs and logos on the interview pages are the hospitals' own published
    images, not stock. No credit line sits on those pages, so the attribution lives here with the
    rest of it: one entry per hospital, naming the image and where it came from. */
-const HOSPITAL_IMAGES: Entry[] = [
-  {
-    what: 'Hospital photograph and logo',
-    who: 'Aswan Heart Centre — Magdi Yacoub Foundation',
-    licence: 'Published by the hospital',
-    href: 'https://myf-egypt.org/uploads/MainSlider/8newbannerdesktop.jpg',
-    linkText: 'myf-egypt.org',
-    note: 'The photograph and the logo on the Magdi Yacoub interview page are from the foundation\u2019s own site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'Al Nas Hospital',
-    licence: 'Published by the hospital',
-    href: 'https://alnas-hospital.com/storage/1131/01M5CQ3YHAZBFXWKNF1KSXX82H.jpg',
-    linkText: 'alnas-hospital.com',
-    note: 'The photograph and the logo on the Al Nas interview page are from the hospital\u2019s own site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'Saudi German Hospital — Cairo',
-    licence: 'Published by the hospital',
-    href: 'https://sgheg.com/images/about/Cairo-min_result.webp',
-    linkText: 'sgheg.com',
-    note: 'The photograph and the logo on the Saudi German interview page are from the hospital group\u2019s own site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'Dar Al Fouad Hospital',
-    licence: 'Published by the hospital',
-    href: 'https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2024/02/DSC_3077-1-scaled.jpg',
-    linkText: 'daralfouadnasrcity.alameda-hc.com',
-    note: 'The photograph and the logo on the Dar Al Fouad interview page are from the hospital\u2019s own site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'Cleopatra Hospital — Heliopolis',
-    licence: 'Published by the hospital group',
-    href: 'https://cleopatrahospitals.com/media/qcxjlaq4/chg-irp-fy2025.pdf',
-    linkText: 'cleopatrahospitals.com',
-    note: 'The photograph on the Cleopatra interview page is from the group\u2019s published annual report, and the logo from its site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'King Faisal Specialist Hospital & Research Centre',
-    licence: 'Published by the hospital',
-    href: 'https://www.kfshrc.edu.sa/-/media/kfsh-media-team/doubles-robotic-surgeries.jpeg',
-    linkText: 'kfshrc.edu.sa',
-    note: 'The photograph and the logo on the KFSH&RC page are from the hospital\u2019s own site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'King Fahad Medical City',
-    licence: 'Published by the hospital',
-    href: 'https://www.kfmc.med.sa/EN/HomeSlider/12.jpg',
-    linkText: 'kfmc.med.sa',
-    note: 'The photograph and the logo on the King Fahad Medical City page are from the hospital\u2019s own site.',
-  },
-  {
-    what: 'Hospital photograph and logo',
-    who: 'As-Salam International Hospital',
-    licence: 'Published by the hospital',
-    href: 'https://assalammaadi.alameda-hc.com/wp-content/uploads/sites/11/2024/03/760.jpg',
-    linkText: 'assalammaadi.alameda-hc.com',
-    note: 'The photograph and the logo on the As-Salam interview page are from the hospital\u2019s own site.',
-  },
-];
+/* The hospital images on the interview pages are the hospitals' own published pictures, not stock,
+   and the roster keeps the record of every one of them: what it is, which page it came from, what
+   kind of source that page is, and whether it is still cleared to show. The page reads that record
+   directly instead of holding a second, hand-written copy of it, so a withdrawn image leaves this
+   page the moment the record drops it. Grouped by the domain it came from, because a reader
+   checking a picture wants to know whose site it was on, not which page of ours it appears on. */
+type Asset = {
+  hospital: string;
+  kind?: string;
+  source_type?: string | null;
+  source_url?: string | null;
+  carries_image?: boolean;
+};
+
+const TYPE_LABEL: Record<string, string> = {
+  hospital: 'the hospital\u2019s own site',
+  operator: 'the operator\u2019s site',
+  government: 'a government source',
+  news: 'a news source',
+  repository: 'a media repository',
+};
+
+const KIND_LABEL: Record<string, string> = {
+  photo: 'Photograph',
+  logo: 'Logo',
+  logo_alt: 'Logo',
+  interior: 'Interior photograph',
+};
+
+/* A Wikimedia page is a repository whatever the record's source_type says: the record is the
+   roster's and it types those rows news, which is the nearest of its four values and not true. The
+   page says what the host is, and the roster is free to retype the row without this changing. */
+const isRepository = (host: string): boolean => /(^|\.)wikimedia\.org$|(^|\.)wikipedia\.org$/.test(host);
+
+const hostOf = (url?: string | null): string =>
+  url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
+
+const IMAGES = (ASSETS as Asset[])
+  .filter((a) => a.carries_image && a.source_url)
+  .map((a) => ({ ...a, host: hostOf(a.source_url) }))
+  .sort((a, b) => a.host.localeCompare(b.host) || a.hospital.localeCompare(b.hospital));
+
+const BY_HOST: { host: string; rows: typeof IMAGES }[] = [];
+for (const row of IMAGES) {
+  const last = BY_HOST[BY_HOST.length - 1];
+  if (last && last.host === row.host) last.rows.push(row);
+  else BY_HOST.push({ host: row.host, rows: [row] });
+}
 
 export function Credits() {
   return (
@@ -152,19 +136,25 @@ export function Credits() {
       </ul>
 
       <h2 className="credit-sec">Hospital images on the interview pages</h2>
-      <ul className="credit-list">
-        {HOSPITAL_IMAGES.map((e) => (
-          <li key={e.who} className="ui-card credit">
-            <p className="credit-what">{e.what}</p>
-            <h3 className="credit-who">{e.who}</h3>
-            <p className="credit-licence">{e.licence}</p>
-            {e.note && <p className="credit-note">{e.note}</p>}
-            <a className="credit-link" href={e.href} target="_blank" rel="noopener noreferrer">
-              {e.linkText}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {BY_HOST.map((g) => (
+        <section key={g.host} className="credit-src">
+          <h3 className="credit-host">{g.host}</h3>
+          <ul className="credit-list">
+            {g.rows.map((a) => (
+              <li key={a.hospital + a.kind} className="ui-card credit">
+                <p className="credit-what">{KIND_LABEL[a.kind || ''] || 'Image'}</p>
+                <h4 className="credit-who">{a.hospital}</h4>
+                <p className="credit-licence">
+                  {isRepository(g.host) ? 'a media repository' : TYPE_LABEL[a.source_type || ''] || 'a published source'}
+                </p>
+                <a className="credit-link" href={a.source_url as string} target="_blank" rel="noopener noreferrer">
+                  {g.host}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <p className="ui-note">
         The question bank, the pathway pages, the illustrations and the figures on the empty states

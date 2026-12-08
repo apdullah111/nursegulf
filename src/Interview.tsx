@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR } from './interview';
+import { HospitalHero } from './photos';
 import './interview.css';
 
 /**
@@ -62,6 +63,51 @@ const Tile = ({ c, big }: { c: Collection; big?: boolean }) => (
     )}
   </span>
 );
+
+/* A hospital on the hub: its own photograph at 4:5 with the name on a scrim, or - when it has
+   no photograph of itself - the name and the city in the same 4:5 slot, in type. The slot is the
+   same height either way, so a partial set of photographs never leaves a hole in the grid and
+   never reflows it. No logo stands in for a photograph: a mark in a picture slot reads as a page
+   that failed to load its picture, which is a worse thing to say than "no picture yet". */
+const hasPhotograph = (c: Collection): boolean => {
+  const main = mainPhoto(c);
+  return !!main && photoMaxWidth(main.src) >= PHOTO_FLOOR;
+};
+
+const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
+  const n = itemsOf(c).length;
+  const meta = [c.city, n ? `${n} questions` : 'Hiring route'].filter(Boolean).join(' · ');
+  const main = mainPhoto(c);
+  const shown = main && photoMaxWidth(main.src) >= PHOTO_FLOOR ? main : null;
+  return (
+    <button className="ph-tile ui-card" onClick={() => go('interview', c.id)}>
+      {shown ? (
+        <>
+          <span className="ph-shot">
+            <img
+              className="ph-img"
+              src={photoFileHref(shown.src, 320)}
+              srcSet={photoFileSrcSet(shown.src) || undefined}
+              sizes="(min-width: 1100px) calc((100vw - 100px) / 3), (min-width: 720px) calc((100vw - 50px) / 2), calc(100vw - 42px)"
+              alt={shown.alt || c.name}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span className="ph-scrim">
+            <span className="ph-name">{c.name}</span>
+            <span className="ph-city">{meta}</span>
+          </span>
+        </>
+      ) : (
+        <span className="ph-shot ph-shot--text">
+          <span className="ph-name">{c.name}</span>
+          <span className="ph-city">{meta}</span>
+        </span>
+      )}
+    </button>
+  );
+};
 
 const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
   const n = itemsOf(c).length;
@@ -232,6 +278,11 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
 const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string }) => {
   const tab = mode === 'test' ? 'test' : 'read';
   const n = itemsOf(c).length;
+  /* A photograph is used only when the file on disk is wide enough to fill the slot without
+     stretching. Below that the page is type only, with no hero and no strip. */
+  const wide = (p: PhotoRec) => photoMaxWidth(p.src) >= PHOTO_FLOOR;
+  const main = (() => { const p = mainPhoto(c); return p && wide(p) ? p : null; })();
+  const inside = otherPhotos(c).filter(wide);
   return (
     <div className="iv-wrap">
       <button className="iv-back" onClick={() => go('interview')}>
@@ -253,6 +304,16 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
         </figure>
       ) : null}
 
+      {main ? (
+        <HospitalHero
+          src={photoFileHref(main.src, 640)}
+          srcSet={photoFileSrcSet(main.src)}
+          sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)"
+          alt={main.alt || c.name}
+          maxWidth={photoMaxWidth(main.src)}
+        />
+      ) : null}
+
       <header className="iv-hero">
         <Tile c={c} big />
         <div className="iv-hero-txt">
@@ -262,6 +323,25 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
           </p>
         </div>
       </header>
+
+      {inside.length ? (
+        <div className={'ph-strip' + (inside.length === 1 ? ' ph-strip--single' : '')}>
+          {inside.map((p) => (
+            <span className="ph-strip-item" key={p.src}>
+              <img
+                className="ph-img"
+                src={photoFileHref(p.src, 320)}
+                srcSet={photoFileSrcSet(p.src) || undefined}
+                sizes={inside.length === 1 ? '(min-width: 1140px) 1064px, calc(100vw - 42px)' : '(min-width: 720px) 420px, 86vw'}
+                alt={p.alt ?? ''}
+                loading="lazy"
+                decoding="async"
+                style={inside.length === 1 ? { maxWidth: `${photoMaxWidth(p.src)}px`, marginInline: 'auto' } : undefined}
+              />
+            </span>
+          ))}
+        </div>
+      ) : null}
 
       {c.note ? <p className="iv-note">{c.note}</p> : null}
       {c.listed ? (
@@ -382,7 +462,11 @@ export const Interview = ({
         <section className="iv-country" key={country}>
           <h2 className="iv-country-name">{country}</h2>
           <div className="iv-grid">
-            {hospitals.filter((c) => (c.country || 'Other') === country).map((c) => <Card c={c} go={go} key={c.id} />)}
+            {hospitals
+              .filter((c) => (c.country || 'Other') === country)
+              .slice()
+              .sort((a, b) => Number(hasPhotograph(b)) - Number(hasPhotograph(a)))
+              .map((c) => <HospitalCard c={c} go={go} key={c.id} />)}
           </div>
         </section>
       ))}

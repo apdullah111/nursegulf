@@ -41,6 +41,23 @@ export function PhotoImage({ photo, sizes = TILE_SIZES, eager = false }: { photo
 }
 
 /**
+ * The photograph at the top of a hospital page: the frame holds whatever the photograph is, at its
+ * own proportions, and never grows past the widest file that exists. A 512 photograph on a 1062px
+ * page is shown at 512 in the middle rather than stretched to twice its pixels. Nothing renders
+ * when there is no photograph: the page is finished without one, not incomplete.
+ */
+export function HospitalHero({ src, srcSet, sizes, alt, credit, maxWidth }: {
+  src: string; srcSet?: string; sizes?: string; alt: string; credit?: ReactNode; maxWidth?: number;
+}) {
+  return (
+    <figure className="ph-hero" style={maxWidth ? { maxWidth: `${maxWidth}px`, marginInline: 'auto' } : undefined}>
+      <img className="ph-hero-img" src={src} srcSet={srcSet || undefined} sizes={srcSet ? sizes : undefined}
+        alt={alt} loading="eager" decoding="async" />
+    </figure>
+  );
+}
+
+/**
  * One collection on the hub: a photograph as the card's face with the name on a
  * scrim, its logo on the light chip when there is no photograph, and type in the
  * same slot when there is neither. A link, so a tile can be opened in a new tab

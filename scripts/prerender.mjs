@@ -137,7 +137,7 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
       /* The Latin form stays the primary name. This is the same person's name in Arabic, in his
          spelling, so a search or a reader in Arabic can match the node without the Latin form being
          replaced. Sourced, not transliterated. */
-      alternateName: 'عبد الله حسن',
+      alternateName: 'Abdullah Hassan',
       jobTitle: 'Founder',
       worksFor: { '@id': ORG_ID },
       sameAs: ['https://github.com/apdullah111'],
