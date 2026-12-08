@@ -135,12 +135,56 @@ const pageTags = (meta, canonical) =>
 // so the copy is checked: the prerenderer fails loudly if a route has no entry.
 const META = JSON.parse(fs.readFileSync(path.join('scripts', 'route-meta.json'), 'utf8'));
 
+/* A description must not carry a hand-written count. The count changes whenever the data does, and
+   the description is the version of the claim most people meet first, in a search result or a link
+   preview, so a stale number there is the worst place to keep one. A description that needs a number
+   carries {questions}, and the number is computed here from the collection by the same rule the page
+   uses: the items plus the questions reported from interviews. A collection with nothing to count
+   loses the clause rather than publishing a zero, and {answers} is dropped the same way, so a page
+   cannot go on claiming an answer under every question after the answers have gone. */
+const INTERVIEW_BANK = JSON.parse(fs.readFileSync(path.join('public', 'interview', 'bank.json'), 'utf8'));
+const countedQuestions = (c) =>
+  (c.items || []).length +
+  (c.reported || []).reduce((n, g) => n + (g.questions || []).filter((q) => String(q?.text || '').trim()).length, 0);
+/* The answer clause is derived the same way, never written by hand. A page with no answers loses the
+   clause entirely rather than promising one under every question, and a page with answers on only
+   some of its questions says how many, because "under each question" is a claim the data can falsify. */
+const countedAnswers = (c) =>
+  (c.reported || []).reduce((n, g) => n + (g.questions || []).filter((q) => String(q?.answer || '').trim()).length, 0);
+const answerClause = (answers, questions) => {
+  if (!answers) return '';
+  if (answers >= questions) return ', with a model answer under each question';
+  return `, with a model answer under ${answers} of them`;
+};
+const descFor = (id, desc) => {
+  if (!desc.includes('{questions}')) return desc;
+  const m = /^interview\/(.+)$/.exec(id);
+  const c = m ? (INTERVIEW_BANK.collections || []).find((x) => x.id === m[1]) : null;
+  const n = c ? countedQuestions(c) : 0;
+  if (!n) {
+    /* A page whose collection is not in the bank yet, or has nothing to count, still needs a sentence
+       that reads. Dropping the tokens can leave a colon with nothing after it, so the colon goes too. */
+    return desc
+      .replace(/\{answers\}/g, '')
+      .replace(/:\s*\{questions\}\s*and\s*/g, ', and ')
+      .replace(/:\s*\{questions\}\s*/g, ': ')
+      .replace(/\s*\{questions\}\s*/g, ' ')
+      .replace(/\s*:\s*(?=[.,])/g, '')
+      .replace(/\s*:\s*$/, '')
+      .trim();
+  }
+  return desc
+    .replace(/\{questions\}/g, `${n} question${n === 1 ? '' : 's'}`)
+    .replace(/\{answers\}/g, answerClause(c ? countedAnswers(c) : 0, n));
+};
+
 let written = 0;
 for (const { id, path: rel } of PRERENDER_ROUTES) {
   const body = renderRoute(id, summary);
   if (!body) throw new Error(`prerender: no markup for route ${id}`);
   const meta = META[id];
   if (!meta) throw new Error(`prerender: no title for route ${id} in scripts/route-meta.json`);
+  meta.desc = descFor(id, meta.desc);
 
   const canonical = rel ? `${SITE_URL}${rel}/` : SITE_URL;
   let html = shell

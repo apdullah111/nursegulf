@@ -47,7 +47,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Aswan Heart Centre — Magdi Yacoub Foundation",
@@ -63,7 +64,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Al Nas Hospital",
@@ -79,7 +81,8 @@
     "decision": "Confirmed in the browser on 8 December 2026: the photograph is on the hospital's own home page, in the rendered page.",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Al Nas Hospital",
@@ -95,7 +98,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Saudi German Hospital — Cairo",
@@ -111,7 +115,8 @@
     "decision": "The exact page was not confirmed on 8 December 2026. The site is a script-rendered single-page app that returns a 4.8 KB shell to every request and rendered no images in a browser on its home or About routes, so the home page is named.",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Saudi German Hospital — Cairo",
@@ -128,7 +133,8 @@
     "checked_at": "2026-12-08",
     "variant": "dark",
     "carries_image": true,
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Dar Al Fouad Hospital",
@@ -144,7 +150,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Dar Al Fouad Hospital",
@@ -161,7 +168,8 @@
     "checked_at": "2026-12-08",
     "variant": "dark",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Cleopatra Hospital — Heliopolis",
@@ -178,7 +186,8 @@
     "checked_at": "2026-12-08",
     "variant": "dark",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Cleopatra Hospital — Heliopolis",
@@ -212,7 +221,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "King Faisal Specialist Hospital & Research Centre",
@@ -228,7 +238,8 @@
     "decision": "Confirmed in the browser on 8 December 2026: the photograph is on the hospital's own news page.",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": true
   },
   {
     "hospital": "King Fahad Medical City",
@@ -244,7 +255,8 @@
     "decision": "cleared",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "King Fahad Medical City",
@@ -261,7 +273,8 @@
     "checked_at": "2026-12-08",
     "variant": "dark",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "As-Salam International Hospital",
@@ -277,7 +290,8 @@
     "decision": "cleared - image URL fetched from the operator's domain; 1080x760",
     "checked_at": "2026-12-08",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "As-Salam International Hospital",
@@ -294,7 +308,8 @@
     "checked_at": "2026-12-08",
     "variant": "dark",
     "carries_image": true,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Al Nahdha Hospital",
@@ -445,26 +460,6 @@
     "source_type": null
   },
   {
-    "hospital": "Nizwa Hospital",
-    "collection": "nizwa-hospital",
-    "country": "Oman",
-    "kind": "interior",
-    "source_url": "https://www.omanobserver.om/article/1143742/oman/health/expansion-of-nizwa-hospital-costs-ro-30-million",
-    "source_label": "Oman Observer, \"Expansion of Nizwa Hospital costs RO 30 million\", the CT room photograph",
-    "image_url": "https://www.omanobserver.om/omanobserver/uploads/images/2023/10/04/2455097.jpeg",
-    "licence": "news publisher image",
-    "line": null,
-    "page_path": "/interview/nizwa-hospital/",
-    "what": "CT scanner room in the new expansion",
-    "decision": "used as the interior: the Oman Observer piece on the Nizwa Hospital expansion names the hospital and its gallery includes this room; 1000x646 cropped to 4:5 at 517x646",
-    "checked_at": "2026-12-08",
-    "carries_image": true,
-    "reason": null,
-    "variant": null,
-    "source_kind": "credible news article naming the hospital",
-    "source_type": "news"
-  },
-  {
     "hospital": "Kasr Al Ainy — Cairo University Hospitals",
     "collection": "kasr-al-ainy",
     "country": "Egypt",
@@ -505,7 +500,8 @@
     "variant": null,
     "source_kind": "hospital or operator site",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Children's Cancer Hospital Egypt 57357",
@@ -547,7 +543,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Nasser Institute for Research and Treatment",
@@ -568,7 +565,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": true
   },
   {
     "hospital": "Al-Hussein University Hospital — Al-Azhar University",
@@ -610,7 +608,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Muscat Private Hospital",
@@ -653,7 +652,8 @@
     "variant": null,
     "source_kind": "hospital or operator site",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "King Abdullah Medical City",
@@ -674,7 +674,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": true
   },
   {
     "hospital": "King Fahad Specialist Hospital Dammam",
@@ -695,7 +696,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Cleveland Clinic Abu Dhabi",
@@ -716,7 +718,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": "https://www.clevelandclinicabudhabi.ae/en/about-us/facts-and-figures",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Sheikh Shakhbout Medical City",
@@ -737,7 +740,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": "https://ssmc.ae/",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": true
   },
   {
     "hospital": "Tawam Hospital",
@@ -758,7 +762,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": "https://tawam.seha.ae/",
-    "source_type": "government"
+    "source_type": "government",
+    "people": true
   },
   {
     "hospital": "Dubai Hospital",
@@ -779,7 +784,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": "https://dubaihealth.ae/facility/hospital/dubai-hospital",
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Mediclinic City Hospital",
@@ -800,7 +806,8 @@
     "variant": null,
     "source_kind": "hospital or operator site",
     "naming_page": "https://www.mediclinic.ae/en/city-hospital/about-us.html",
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Rashid Hospital",
@@ -821,7 +828,8 @@
     "variant": null,
     "source_kind": null,
     "naming_page": "https://dubaihealth.ae/facility/hospital/rashid-hospital",
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Kasr Al Ainy — Cairo University Hospitals",
@@ -883,7 +891,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "repository"
+    "source_type": "repository",
+    "people": false
   },
   {
     "hospital": "Children's Cancer Hospital Egypt 57357",
@@ -903,7 +912,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "repository"
+    "source_type": "repository",
+    "people": false
   },
   {
     "hospital": "National Cancer Institute — Cairo University",
@@ -923,7 +933,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Nasser Institute for Research and Treatment",
@@ -943,7 +954,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Al-Hussein University Hospital — Al-Azhar University",
@@ -963,7 +975,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "repository"
+    "source_type": "repository",
+    "people": false
   },
   {
     "hospital": "Alexandria University Hospitals",
@@ -983,7 +996,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Abu El Rish Children's Hospital (Cairo University Specialized Pediatric Hospital)",
@@ -1003,7 +1017,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Al Khor Hospital",
@@ -1023,7 +1038,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Al Wakra Hospital",
@@ -1043,7 +1059,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Doha Clinic Hospital",
@@ -1063,7 +1080,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Hamad General Hospital",
@@ -1083,7 +1101,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Heart Hospital",
@@ -1103,7 +1122,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Rumailah Hospital",
@@ -1123,7 +1143,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Women's Wellness and Research Center",
@@ -1143,7 +1164,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "King Abdulaziz Medical City — Ministry of National Guard Health Affairs",
@@ -1163,7 +1185,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "King Saud University Medical City",
@@ -1183,7 +1206,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "King Abdullah Medical City",
@@ -1203,7 +1227,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Dr Sulaiman Al Habib Medical Group",
@@ -1223,7 +1248,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": null,
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Cleveland Clinic Abu Dhabi",
@@ -1243,7 +1269,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://www.clevelandclinicabudhabi.ae/en/about-us/facts-and-figures",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Sheikh Shakhbout Medical City",
@@ -1263,7 +1290,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://ssmc.ae/",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Tawam Hospital",
@@ -1283,7 +1311,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://tawam.seha.ae/",
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "American Hospital Dubai",
@@ -1303,7 +1332,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://www.ahdubai.com/about-us",
-    "source_type": "hospital"
+    "source_type": "hospital",
+    "people": false
   },
   {
     "hospital": "Dubai Hospital",
@@ -1323,7 +1353,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://dubaihealth.ae/facility/hospital/dubai-hospital",
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Mediclinic City Hospital",
@@ -1343,7 +1374,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://www.mediclinic.ae/en/city-hospital/about-us.html",
-    "source_type": "operator"
+    "source_type": "operator",
+    "people": false
   },
   {
     "hospital": "Rashid Hospital",
@@ -1363,7 +1395,8 @@
     "reason": null,
     "variant": "logo",
     "naming_page": "https://dubaihealth.ae/facility/hospital/rashid-hospital",
-    "source_type": "government"
+    "source_type": "government",
+    "people": false
   },
   {
     "hospital": "Alexandria University Hospitals",
@@ -1497,7 +1530,8 @@
     "reason": null,
     "variant": null,
     "source_type": "hospital",
-    "naming_page": "https://alkindihospital.com/en/"
+    "naming_page": "https://alkindihospital.com/en/",
+    "people": false
   },
   {
     "hospital": "Al Kindi Hospital",
@@ -1517,7 +1551,8 @@
     "reason": null,
     "variant": null,
     "source_type": "hospital",
-    "naming_page": "https://alkindihospital.com/en/"
+    "naming_page": "https://alkindihospital.com/en/",
+    "people": false
   },
   {
     "hospital": "American Mission Hospital",
@@ -1537,7 +1572,8 @@
     "reason": null,
     "variant": null,
     "source_type": "hospital",
-    "naming_page": "https://www.amh.org.bh/"
+    "naming_page": "https://www.amh.org.bh/",
+    "people": false
   },
   {
     "hospital": "Bahrain Specialist Hospital",
@@ -1557,7 +1593,8 @@
     "reason": null,
     "variant": null,
     "source_type": "hospital",
-    "naming_page": "https://bahrainspecialisthospital.com/"
+    "naming_page": "https://bahrainspecialisthospital.com/",
+    "people": false
   },
   {
     "hospital": "Ibn Al Nafees Hospital",
@@ -1577,7 +1614,8 @@
     "reason": null,
     "variant": null,
     "source_type": "hospital",
-    "naming_page": "https://ibnalnafees.com/"
+    "naming_page": "https://ibnalnafees.com/",
+    "people": false
   },
   {
     "hospital": "Ibn Al Nafees Hospital",
@@ -1597,7 +1635,8 @@
     "reason": null,
     "variant": null,
     "source_type": "hospital",
-    "naming_page": "https://ibnalnafees.com/"
+    "naming_page": "https://ibnalnafees.com/",
+    "people": false
   },
   {
     "hospital": "Al Salam International Hospital",
@@ -1610,7 +1649,7 @@
     "source_label": "the hospital's own logo, from its own site",
     "source_type": "hospital",
     "what": "the hospital mark",
-    "decision": "Added 8 December 2026.",
+    "decision": "Added 8 December 2026. Street address as the hospital publishes it: Bneid Al Gar.",
     "carries_image": true,
     "people": false
   },
@@ -1670,7 +1709,7 @@
     "source_label": "New Mowasat Hospital, own site, the share image of its About page",
     "source_type": "hospital",
     "what": "the New Mowasat Clinics building with its \"Now Open\" banner on the frontage",
-    "decision": "Added 8 December 2026, from the hospital's own site.",
+    "decision": "Added 8 December 2026, from the hospital's own site. Street address as the hospital publishes it: Yousef Ben Hamoud Street, Salmiya.",
     "carries_image": true,
     "people": false
   },
@@ -1689,7 +1728,7 @@
     "people": false,
     "reason": null,
     "checked_at": "2026-12-08",
-    "decision": "Added 8 December 2026: the only image of the building on the hospital's own site is its home-page banner, 2000x807; the building was cropped to the right two-thirds at 4:5, 646x807, resized to 480x600."
+    "decision": "Added 8 December 2026: the only image of the building on the hospital's own site is its home-page banner, 2000x807; the building was cropped to the right two-thirds at 4:5, 646x807, resized to 480x600. Street address as the hospital publishes it: Sabah Al-Salem, Block 3, Street 3."
   },
   {
     "hospital": "Royale Hayat Hospital",
@@ -1757,6 +1796,90 @@
     "people": false,
     "reason": null,
     "checked_at": "2026-12-08",
-    "decision": "Added 8 December 2026. The home-page banner was opened at full size and the flags in front of the building zoomed: the white flag carries the clinic's own mark with its name beneath it, matching the logo on the clinic's own site, which is the evidence the earlier hold asked for. The news photograph on the same site showing a US Army emergency clinic was rejected earlier and is recorded separately. Source 1920x1167, cropped at 4:5 to 933x1167, shipped 640x800 and 480x600."
+    "decision": "Added 8 December 2026. The home-page banner was opened at full size and the flags in front of the building zoomed: the white flag carries the clinic's own mark with its name beneath it, matching the logo on the clinic's own site, which is the evidence the earlier hold asked for. The news photograph on the same site showing a US Army emergency clinic was rejected earlier and is recorded separately. Source 1920x1167, cropped at 4:5 to 933x1167, shipped 640x800 and 480x600. Street address as the hospital publishes it: Jabriya, Block 8, Building 16, Street 110."
+  },
+  {
+    "hospital": "Al Salam International Hospital",
+    "collection": "al-salam-international-hospital",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": null,
+    "image_url": null,
+    "source_label": null,
+    "source_type": null,
+    "what": "no photograph: the hospital's own site carries none of the building at any size, only product tiles, doctor posts and branch thumbnails",
+    "page_path": "/interview/al-salam-international-hospital/",
+    "carries_image": false,
+    "people": false,
+    "reason": "no_photograph",
+    "checked_at": "2026-12-08",
+    "decision": "Checked 8 December 2026 in a browser at 1440 with lazy loading triggered: 246 images on the page, the largest a 1920x722 pharmacy advertisement, then 700x700 product tiles, doctor post images at 500x669 and three branch thumbnails at 535x475. No photograph of the building or the wards at any size. Street address as the hospital publishes it: Bneid Al Gar.",
+    "licence": "n/a - no image is used on the card"
+  },
+  {
+    "hospital": "Al Seef Hospital",
+    "collection": "al-seef-hospital",
+    "country": "Kuwait",
+    "kind": "photo",
+    "source_url": null,
+    "image_url": null,
+    "source_label": null,
+    "source_type": null,
+    "what": "no photograph: the hospital's own site could not be located; alseefhospital.com is a parked domain",
+    "page_path": "/interview/al-seef-hospital/",
+    "carries_image": false,
+    "people": false,
+    "reason": "no_photograph",
+    "checked_at": "2026-12-08",
+    "decision": "Checked 8 December 2026 in a browser: alseefhospital.com is a parked domain, redirecting to a /lander page with no hospital content, so the site we had been reading is not the hospital's. The careers page sits on a different domain, alseef-hospital.com. No official photograph found; the hospital's current official site needs locating first. Street address as its own contact page gave it earlier: Salmiya, Belajat Street.",
+    "licence": "n/a - no image is used on the card"
+  },
+  {
+    "hospital": "Baheya Hospital — Sheikh Zayed",
+    "collection": "baheya",
+    "kind": "photo",
+    "image_url": "https://baheya.org/new-uploads/hospitals/53801717676414.jpg",
+    "source_url": "https://baheya.org/ar/hospital/1",
+    "source_label": "baheya.org, Sheikh Zayed hospital page",
+    "what": "the Sheikh Zayed hospital building from outside, BAHEYA HOSPITAL on the facade",
+    "licence": "No reuse statement on the page. The hospital's own photograph, published by it.",
+    "people": false,
+    "carries_image": false,
+    "decision": "Verified 9 December 2026 for the card cover and gallery; card not yet published.",
+    "reason": "cleared",
+    "source_type": "hospital",
+    "checked_at": "2026-12-09"
+  },
+  {
+    "hospital": "Baheya Hospital — Haram centre",
+    "collection": "baheya",
+    "kind": "photo",
+    "image_url": "https://baheya.org/new-uploads/hospitals/100441719303847.jpg",
+    "source_url": "https://baheya.org/ar/hospital/2",
+    "source_label": "baheya.org, Haram hospital page",
+    "what": "the Haram centre building from outside, its sign on the facade",
+    "licence": "No reuse statement on the page. The hospital's own photograph, published by it.",
+    "people": false,
+    "carries_image": false,
+    "decision": "Verified 9 December 2026 (1600x934) for the gallery; card not yet published.",
+    "reason": "cleared",
+    "source_type": "hospital",
+    "checked_at": "2026-12-09"
+  },
+  {
+    "hospital": "Baheya Hospital — Haram centre",
+    "collection": "baheya",
+    "kind": "interior",
+    "image_url": "https://baheya.org/new-uploads/hospitals/147861719326036.png",
+    "source_url": "https://baheya.org/ar/hospital/2",
+    "source_label": "baheya.org, Haram hospital page",
+    "what": "a radiotherapy treatment room with the linear accelerator, no people",
+    "licence": "No reuse statement on the page. The hospital's own photograph, published by it.",
+    "people": false,
+    "carries_image": false,
+    "decision": "Verified 9 December 2026 (1600x934) for the gallery; card not yet published.",
+    "reason": "cleared",
+    "source_type": "hospital",
+    "checked_at": "2026-12-09"
   }
 ]
