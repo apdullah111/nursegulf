@@ -821,6 +821,9 @@
   }
 
   function openDialog(view, opts) {
+    /* Where the keyboard was before the dialog took over. Closing used to leave focus on <body>,
+       so a keyboard user who opened Sign in had to tab in from the top of the page again. */
+    state.lastFocus = document.activeElement;
     state.view = view || 'signup';
     state.offer = !!(opts && opts.offer);
     ui.overlay.hidden = false;
@@ -837,6 +840,11 @@
     state.pending = null;
     setTimeout(function () {
       if (!ui.overlay.getAttribute('data-open')) ui.overlay.hidden = true;
+      var back = state.lastFocus;
+      state.lastFocus = null;
+      if (back && back.focus && document.contains(back)) {
+        try { back.focus({ preventScroll: true }); } catch (e) { try { back.focus(); } catch (e2) {} }
+      }
     }, 180);
   }
 
