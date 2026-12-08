@@ -54,6 +54,50 @@
     resendAt: 0
   };
 
+  /* What this module knows, and what the page is allowed to say.
+
+     phase is 'unknown' until the stored session has actually been probed. A page that paints
+     "signed out" while that probe is in flight shows a signed-in person the wrong state, and it
+     did: for the first seconds of every load they got the sign-up note and a dead answer button
+     next to their own avatar. There are three states, not two, and only one of them means signed
+     out.
+
+     progressReady says the account's saved answers have been read into this browser. Until it is
+     true, a number on the analytics screen would be this device's copy presented as the account's. */
+  var phase = 'unknown';
+  var progressReady = false;
+  var progressState = 'idle';   /* idle | loading | ready | failed */
+
+  function announce() {
+    try { window.dispatchEvent(new Event('ng:auth')); } catch (e) { /* no window yet */ }
+  }
+
+  function setPhase(next) {
+    if (phase !== next) phase = next;
+    announce();
+  }
+
+  function setProgressState(next) {
+    progressState = next;
+    progressReady = next === 'ready';
+    announce();
+  }
+
+  /* A click that lands before the session probe answers is held, not decided: signed in, it is
+     replayed at the control the person aimed at; signed out, it opens the account dialog. */
+  function whenSettled(fn) {
+    if (phase !== 'unknown') { fn(); return; }
+    var done = false;
+    var go = function () {
+      if (done) return;
+      done = true;
+      window.removeEventListener('ng:auth', go);
+      fn();
+    };
+    window.addEventListener('ng:auth', go);
+    setTimeout(go, 5000);
+  }
+
   var ui = {};
 
   /* ---------------------------------------------------------------- utils */
@@ -176,8 +220,12 @@
      8 Dec, so an account is usable the moment it is signed in; state.verified
      keeps its name because a dozen call sites read it, but it now means
      exactly "this session may use the site". */
+  /* A session is a usable session: there is no code to wait for. The phase is set here, the moment
+     the session is known, and not after the profile read - the profile is a name for the chip, and
+     waiting for it was most of the window in which a signed-in reader was told they were not. */
   function syncVerified() {
     state.verified = !!state.session;
+    setPhase(state.verified ? 'in' : 'out');
     return state.verified;
   }
 
@@ -599,8 +647,9 @@
     render();
     toast('Signed in as ' + (firstName(displayName()) || state.email));
     /* Take this device's progress up to the account, and bring the account's
-       progress down to this device. */
-    pullProgress().then(function (changed) { if (changed) syncOnBoot(); });
+       progress down to this device. The merge is announced so the screens already on
+       screen re-read it: a write to localStorage alone is invisible to them. */
+    pullProgress().then(function (changed) { if (changed) announceStore(); });
     loadEntitlement();
   }
 
@@ -608,11 +657,23 @@
     var pending = state.pending;
     state.pending = null;
     closeDialog();
-    if (pending && pending.isConnected) {
-      state.replay = true;
-      try { pending.click(); } catch (e) { /* element went away */ }
-      setTimeout(function () { state.replay = false; }, 60);
-    }
+    replay(pending);
+  }
+
+  /* What the person aimed at, done now that they are signed in. One implementation, so the
+     control that was held during the session probe and the control held behind the card behave
+     the same way when the card closes. */
+  function replay(el) {
+    if (!el || !el.isConnected) return;
+    state.replay = true;
+    try { el.click(); } catch (e) { /* element went away */ }
+    setTimeout(function () { state.replay = false; }, 60);
+  }
+
+  function replayPending() {
+    var pending = state.pending;
+    state.pending = null;
+    replay(pending);
   }
 
   function openDialog(view, opts) {
@@ -723,14 +784,7 @@
     ui.menu.appendChild(metaRow);
     ui.menu.appendChild(h('button', {
       type: 'button', role: 'menuitem', text: 'Sign out',
-      onclick: async function () {
-        closeMenu();
-        await client.auth.signOut();
-        state.session = null; state.profile = null; state.verified = false;
-        renderChip();
-        paintAllowance();
-        toast('Signed out');
-      }
+      onclick: function () { closeMenu(); doSignOut(); }
     }));
     ui.menu.hidden = false;
     placeMenu(chip);
@@ -780,6 +834,19 @@
     if (ui.menuWatch) { ui.menuWatch.disconnect(); ui.menuWatch = null; }
     if (ui.menu) ui.menu.hidden = true;
     if (ui.chip) ui.chip.setAttribute('aria-expanded', 'false');
+  }
+
+  /* The one sign-out, run by the account chip's menu and by the Account row in the More sheet, so
+     the two cannot drift apart: the session goes, the account's copy stops being this browser's
+     label, and every screen that reads the account state hears about it at once. */
+  async function doSignOut() {
+    await client.auth.signOut();
+    state.session = null; state.profile = null; state.verified = false;
+    progressReady = false; progressState = 'idle';
+    setPhase('out');
+    renderChip();
+    paintAllowance();
+    toast('Signed out');
   }
 
   function toast(text) {
@@ -838,7 +905,12 @@
       var local = answers[id];
       if (!local) { answers[id] = cloud; return; }
       if (!cloud.ok && local.ok) { answers[id] = local; return; }
-      answers[id] = cloud;
+      /* The account wins a tie. The chosen option is kept from whichever copy has one: it is what
+         lets an item open on its graded state, and an older copy that lacks it is not a better
+         record, only an earlier one. */
+      answers[id] = (cloud.pick == null && local.pick != null)
+        ? { ok: cloud.ok, at: cloud.at, pick: local.pick }
+        : cloud;
     });
     out.answers = answers;
 
@@ -876,7 +948,7 @@
     return out;
   }
 
-  async function pushProgress() {
+  async function pushProgress(attempt) {
     if (!state.session || !state.verified) return;
     var uid = state.session.user.id;
     var owner = readOwner();
@@ -890,8 +962,23 @@
       data: data,
       updated_at: new Date().toISOString()
     }, { onConflict: 'user_id' });
-    if (res.error) { if (window.console) console.warn('[NurseGulf] progress save failed', res.error.message); return; }
+    if (res.error) {
+      if (window.console) console.warn('[NurseGulf] progress save failed', res.error.message);
+      /* One retry: an answer that failed to save on a bad moment is still an
+         answer the person believes was saved. */
+      if ((attempt || 0) < 1) setTimeout(function () { pushProgress((attempt || 0) + 1); }, 4000);
+      return;
+    }
     writeOwner(uid);
+  }
+
+  /* The screens draw from the store in memory, so a merge that only wrote
+     localStorage stayed invisible until the next reload. That was the whole of
+     the defect this replaces: the account held the answers and the page went on
+     drawing the empty copy it had been born with, on the same device and on a
+     second one. The merge is announced now and the screens re-read it. */
+  function announceStore() {
+    try { window.dispatchEvent(new Event('ng:store-external')); } catch (e) { /* no window */ }
   }
 
   /* A store left behind by a different account is kept, not merged and not
@@ -906,9 +993,13 @@
   async function pullProgress() {
     if (!state.session || !state.verified) return false;
     var uid = state.session.user.id;
+    setProgressState('loading');
     var res = await client.from('progress').select('data').eq('user_id', uid).maybeSingle();
     if (res.error) {
       if (window.console) console.warn('[NurseGulf] progress read failed', res.error.message);
+      /* The account could not be read. This device's copy still works, and the
+         analytics screen keeps saying so rather than labelling it the account's. */
+      setProgressState('failed');
       return false;
     }
     var cloud = res.data && res.data.data;
@@ -928,6 +1019,7 @@
         if (foreign) writeLocalStore(blankStore());
         writeOwner(uid);
       }
+      setProgressState('ready');
       return false;
     }
     var merged = mergeStore(local, cloud);
@@ -936,12 +1028,25 @@
     writeLocalStore(merged);
     writeOwner(uid);
     await pushProgress();
+    setProgressState('ready');
     return before !== after;
+  }
+
+  /* A save that is still waiting when the tab goes away is a save the person
+     believes happened, and a hidden tab's timers are throttled to a crawl. So
+     the queue is flushed on the way out, not left to a timer that will not run. */
+  function flushPush() {
+    if (!pushTimer) return;
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    pushProgress();
   }
 
   function queuePush() {
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushProgress, 2500);
+    /* 800ms, not 2.5s: an answer followed by a tap on another page is the
+       ordinary way through this site, and the wait was most of what got lost. */
+    pushTimer = setTimeout(function () { pushTimer = null; pushProgress(); }, 800);
   }
 
   /* The app saves through localStorage.setItem, so one wrapper is enough to
@@ -956,18 +1061,10 @@
     } catch (e) { /* storage blocked */ }
   })();
 
-  /* A merge only reaches the app after it reads the store again, so reload once
-     per tab, and never in a loop. */
-  async function syncOnBoot() {
-    var changed = await pullProgress();
-    if (!changed) return;
-    var uid = state.session && state.session.user && state.session.user.id;
-    try {
-      if (sessionStorage.getItem('ng.synced.' + uid)) return;
-      sessionStorage.setItem('ng.synced.' + uid, '1');
-    } catch (e) { return; }
-    location.reload();
-  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flushPush();
+  });
+  window.addEventListener('pagehide', flushPush);
 
   /* ------------------------------------------------------------ interaction gate */
 
@@ -1073,7 +1170,15 @@
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     state.pending = hit;
-    openDialog('signup');
+    /* Every control asks the same way, on the card's Create account face: pressing an answer option
+       and pressing an interview "Test yourself" tab are the same wish to start practising, so one
+       ask serves both. The click is held until the session probe answers, never decided before it:
+       settled and signed in it is replayed at the control the person aimed at, settled and signed
+       out they get the card. */
+    whenSettled(function () {
+      if (hasAccess()) { replayPending(); return; }
+      openDialog('signup');
+    });
   }
 
   document.addEventListener('click', gate, true);
@@ -1150,6 +1255,9 @@
   client.auth.onAuthStateChange(function (event, session) {
     var wasSignedIn = !!state.session;
     state.session = session || null;
+    /* The session is the phase, not the profile read that follows it: waiting for the profile is
+       what left a signed-in reader looking signed out for seconds after every load. */
+    state.verified = !!state.session;
     if (session) {
       state.email = session.user.email || state.email;
       if (!wasSignedIn) loadProfile().then(renderChip);
@@ -1157,7 +1265,9 @@
     } else {
       state.profile = null;
       renderChip();
+      if (wasSignedIn) { progressReady = false; progressState = 'idle'; }
     }
+    setPhase(state.verified ? 'in' : 'out');
     /* The badge is painted from the same state as the gate; without this repaint it could still
        read "Enter your code" while the gate believed nobody was signed in. */
     paintAllowance();
@@ -1170,17 +1280,20 @@
        console is identifiable as this rather than as a fault. */
     if (!session) {
       try { console.info('[ng-auth] no session (expected for a signed-out visitor; a 401 here is this call)'); } catch (e) {}
+      setPhase('out');
+      if (deepLink()) openDialog('signup');
+      return;
     }
-    if (session) {
-      state.session = session;
-      state.email = session.user.email || '';
-      return loadProfile().then(function () {
-        renderChip();
-        syncOnBoot();
-        loadEntitlement();
-      });
-    }
-    if (deepLink()) openDialog('signup');
+    state.session = session;
+    state.verified = true;
+    state.email = session.user.email || '';
+    setPhase('in');
+    return loadProfile().then(function () {
+      renderChip();
+      /* The account's copy is read before anything draws a zero that only means "not read yet". */
+      pullProgress().then(function (changed) { if (changed) announceStore(); });
+      loadEntitlement();
+    });
   });
 
   /* The site opens on its landing pages. A link that drops someone straight
@@ -1209,7 +1322,16 @@
     isVerified: function () { return state.verified; },
     getEntitlement: function () { return state.entitlement; },
     hasAccess: hasAccess,
+    /* 'unknown' until the stored session has been probed, then 'in' or 'out'. A page must not
+       read 'unknown' as 'out': that is the state that used to draw the sign-up card in front of
+       a signed-in reader. */
+    phase: function () { return phase; },
+    /* true once the account's saved answers have been read into this browser */
+    progressReady: function () { return progressReady; },
+    /* idle | loading | ready | failed. 'failed' matters: the account could not be read, so the
+       screens keep this device's copy and must label it as this device's. */
+    progressState: function () { return progressState; },
     open: openDialog,
-    signOut: function () { return client.auth.signOut(); }
+    signOut: function () { return doSignOut(); }
   };
 })();

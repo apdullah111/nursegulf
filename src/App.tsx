@@ -276,17 +276,12 @@ function setNavHeight() {
     the site works fully without an account, and this only opens the account dialog. It renders
     nothing once a session exists, because the account chip takes its place. */
 function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }) {
-  const [session, setSession] = useState<any>(null);
-  useEffect(() => {
-    const read = () => {
-      const a = (window as any).NurseGulfAuth;
-      setSession(a && a.getSession ? a.getSession() : null);
-    };
-    read();
-    const id = setInterval(read, 1500);
-    return () => clearInterval(id);
-  }, []);
-  if (session) return null;
+  /* Read through the same account state as everything else on the page. This used to poll the
+     session once every 1.5 seconds, so a signed-in reader kept a "Sign in" link in the header for
+     the first seconds of every load, beside their own avatar. Nothing is drawn until the account
+     layer can answer, and nothing is drawn once it says somebody is signed in. */
+  const phase = useAuth().phase;
+  if (phase !== 'out') return null;
   const open = () => {
     if (onDone) onDone();
     const a = (window as any).NurseGulfAuth;
@@ -312,34 +307,109 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
   return <button className="signin-link" onClick={open}>Sign in</button>;
 }
 
+/** Signed in, the More sheet says who is signed in and offers the way out. The account chip on the
+    page already does this, but it is a small floating avatar on a phone and a person looking for
+    "sign out" looks in the menu, not at a circle. Nothing here changes behaviour: the same sign-out
+    the chip runs, one row for the name and the address it is on. */
+function AccountEntry({ onDone }: { onDone?: () => void }) {
+  const phase = useAuth().phase;
+  if (phase !== 'in') return null;
+  const a = authApi();
+  const profile = a && a.getProfile ? a.getProfile() : null;
+  const session = a && a.getSession ? a.getSession() : null;
+  const meta = (session && session.user && session.user.user_metadata) || {};
+  const name = (profile && profile.full_name) || meta.full_name || '';
+  const email = (profile && profile.email) || (session && session.user && session.user.email) || '';
+  const signOut = () => {
+    if (onDone) onDone();
+    const b = (window as any).NurseGulfAuth;
+    if (b && b.signOut) b.signOut();
+  };
+  return (
+    <div className="more-group acct-group">
+      <h4>Account</h4>
+      <div className="more-item acct-who">
+        <span className="more-ic"><IconUser size={18} stroke={1.8} /></span>
+        <span className="more-txt">
+          <b>{name || 'Signed in'}</b>
+          <em className="acct-mail" title={email}>{email}</em>
+        </span>
+      </div>
+      <button className="more-item acct-out" onClick={signOut}>
+        <span className="more-txt"><b>Sign out</b></span>
+        <IconChevronRight size={16} stroke={2} />
+      </button>
+    </div>
+  );
+}
+
 /** Signed out, a tap on an answer opens the account dialog instead of selecting, so a reader who
     follows "click to highlight the three findings" meets a sign-up form. The gate is right; the
     card said nothing about it, so the first tap read as a broken control. This says what will
     happen before the tap, and why, and offers the way in. It renders nothing once a session exists
     and it changes nothing about the gate itself. */
 /* One reader of the account state, used by the note above the item and by the item itself: the note
-   says why answering needs an account, and the item stops looking tappable while it does. */
-function useSignedOut() {
-  const [signedOut, setSignedOut] = useState(false);
+   says why answering needs an account, and the item stops looking tappable while it does.
+
+   The account layer arms after load, then probes the stored session. Until that probe answers,
+   nothing here knows whether anyone is signed in, and 'unknown' is the only honest state: reading
+   "no session yet" as "signed out" put the sign-up note and a dead item in front of a signed-in
+   reader for the first seconds of every page load, next to their own avatar. So the three states
+   are kept apart, and the signed-out surface is drawn only in the one that means it. */
+type AuthPhase = 'unknown' | 'out' | 'in';
+
+/* The account layer is a browser script, so it does not exist where the pages are prerendered: that
+   pass renders this tree in node, with no window at all. Every read of it goes through here, and the
+   answer without a browser is the same one a browser gives before the layer arms. */
+function authApi(): any {
+  return typeof window === 'undefined' ? null : (window as any).NurseGulfAuth;
+}
+
+function readAuth(): { phase: AuthPhase; ready: boolean; state: string } {
+  const a = authApi();
+  if (!a || typeof a.phase !== 'function') return { phase: 'unknown', ready: false, state: 'idle' };
+  const p = a.phase();
+  const phase: AuthPhase = p === 'in' ? 'in' : p === 'out' ? 'out' : 'unknown';
+  const state = typeof a.progressState === 'function' ? String(a.progressState()) : (a.progressReady && a.progressReady() ? 'ready' : 'idle');
+  return { phase, ready: phase === 'in' && state === 'ready', state };
+}
+
+const authSubs = new Set<() => void>();
+let authTicker: any = null;
+let authBound = false;
+function subscribeAuth(fn: () => void) {
+  authSubs.add(fn);
+  if (!authBound) {
+    authBound = true;
+    window.addEventListener('ng:auth', () => authSubs.forEach((f) => f()));
+  }
+  /* the interval is the backstop for an account bundle that fails to load at all */
+  if (!authTicker) authTicker = setInterval(() => authSubs.forEach((f) => f()), 1000);
+  return () => {
+    authSubs.delete(fn);
+    if (!authSubs.size && authTicker) { clearInterval(authTicker); authTicker = null; }
+  };
+}
+
+function useAuth() {
+  const [snap, setSnap] = useState(readAuth);
   useEffect(() => {
-    const read = () => {
-      const a = (window as any).NurseGulfAuth;
-      /* Before the account bundle is armed there is no session to read, and assuming one is absent
-         would put a sign-up note in front of a signed-in reader. Nothing shows until it can say. */
-      setSignedOut(!!(a && a.getSession) && !a.getSession());
-    };
+    const read = () => setSnap((prev) => {
+      const next = readAuth();
+      return next.phase === prev.phase && next.ready === prev.ready && next.state === prev.state ? prev : next;
+    });
     read();
     /* The account bundle arms on load plus idle, which on a slow phone can land after the first
-       paint. Until it answers, a signed-out reader would see nothing where the note belongs, so the
-       card asks for it directly and reads again the moment it is armed. The interval is the backstop
-       for a bundle that fails to load at all. */
+       paint. Ask for it directly and read again the moment it is armed. */
     const load = (window as any).__ngLoadAuth;
     if (load && !(window as any).NurseGulfAuth) load().then(read).catch(() => {});
-    const id = setInterval(read, 1500);
-    window.addEventListener('ng:progress', read);
-    return () => { clearInterval(id); window.removeEventListener('ng:progress', read); };
+    return subscribeAuth(read);
   }, []);
-  return signedOut;
+  return snap;
+}
+
+function useSignedOut() {
+  return useAuth().phase === 'out';
 }
 
 /* Some stems end by telling the reader to click. Signed out nothing is clickable, and a page that
@@ -408,6 +478,9 @@ export function App() {
   const [bank, setBank] = useState<Bank | null>(() => readInlineSummary());
   const [error, setError] = useState<string | null>(null);
   const [store, setStore] = useState<Store>(() => readStore());
+  /* Whether the account layer has answered yet, and whether the account's saved progress has been
+     read into this browser. Both the label on the analytics screen and the store below follow it. */
+  const auth = useAuth();
   const [route, setRoute] = useState<Route>(() => { migrateLegacyHash(); return parsePath(); });
   // An attempt reopens by itself only when it is live, the route is the mock route and this load
   // was a reload. Leaving the exam, or coming back by the back or forward button, cannot silently
@@ -691,6 +764,20 @@ export function App() {
   }, [bank, !!exam, route.name, practiceSection, store.track]);
 
   useEffect(() => { writeStore(store); }, [store]);
+  /* The account layer reads the account's copy at boot and at sign-in, merges it with this
+     browser's, and writes the result to the same key. That write used to be invisible to a page
+     that was already mounted: the store in memory kept the empty copy it was born with, so a
+     second device signed in to an account with answers still read "No answers on this device yet"
+     until someone reloaded by hand. The merge is announced; this is the listener that makes the
+     screens re-read it. Nothing is written back here - writeStore above owns that. */
+  useEffect(() => {
+    const onExternal = () => {
+      const next = readStore();
+      setStore((cur) => (JSON.stringify(cur) === JSON.stringify(next) ? cur : next));
+    };
+    window.addEventListener('ng:store-external', onExternal);
+    return () => window.removeEventListener('ng:store-external', onExternal);
+  }, []);
   // the exam shell owns the whole screen: page chrome that floats over it must stand down
   useEffect(() => {
     document.body.classList.toggle('exam-live', !!exam);
@@ -890,7 +977,7 @@ export function App() {
       case 'mock':
         return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} />;
       case 'progress':
-        return <Analytics bank={bank} store={store} go={go} startExam={startExam} />;
+        return <Analytics bank={bank} store={store} go={go} startExam={startExam} account={auth.phase === 'in' && auth.ready} pending={auth.phase === 'in' && (auth.state === 'loading' || auth.state === 'idle')} />;
       case 'mistakes':
         return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
       case 'pathways':
@@ -1060,6 +1147,7 @@ export function App() {
                   ))}
                 </div>
               ))}
+              <AccountEntry onDone={() => setMoreOpen(false)} />
               <SignInEntry where="sheet" onDone={() => setMoreOpen(false)} />
             </div>
           </div>
@@ -1470,6 +1558,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     const fresh = poolRef.current;
     setSet(askedItems ? askedItems.slice(0, 10) : pickMixed(fresh, 10));
     setI(0); setGiven({}); setCorrectCount(0);
+    restored.current.clear();
   }, [poolKey, poolEmpty]);
 
   useEffect(() => { if (set.length) markSeen([set[0].id]); }, [set]);
@@ -1483,6 +1572,22 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
 
   const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
   const q = set[i];
+
+  /* An item this person has already answered opens on its graded state: the option they chose,
+     marked right or wrong, with the explanation. That is what "your answers stay with your
+     account" has to look like when someone comes back to the item; before, the card was blank
+     with a disabled "Choose an answer", which reads as the answer never having been kept.
+     Only an answer recorded since picks started being saved can be drawn: an older record still
+     counts in the analytics, and its item opens ungraded rather than guessing which option it was. */
+  const restored = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!q) return;
+    const rec = (store.answers || {})[q.id];
+    if (!rec || rec.pick == null || restored.current.has(q.id)) return;
+    restored.current.add(q.id);
+    setGiven((g) => (g[i] ? g : { ...g, [i]: { pick: rec.pick as Answer, checked: true } }));
+    if (rec.ok) setCorrectCount((c) => c + 1);
+  }, [q?.id, i, store.answers]);
 
   // The section chooser lives on the practice page itself: without it the only way to practise one
   // section was a "Practise this section" button buried on a Study page.
@@ -1587,7 +1692,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     const ok = isCorrect(q, pick);
     setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
     setCorrectCount((c) => c + (ok ? 1 : 0));
-    setStore((s: Store) => ({ ...s, last: { track, section: sectionId }, answers: { ...s.answers, [q.id]: { ok, at: Date.now() } }, mistakes: trackAnswer(s.mistakes || {}, q, ok, Date.now()) }));
+    setStore((s: Store) => ({ ...s, last: { track, section: sectionId }, answers: { ...s.answers, [q.id]: { ok, at: Date.now(), pick } }, mistakes: trackAnswer(s.mistakes || {}, q, ok, Date.now()) }));
   };
 
   const advance = () => {

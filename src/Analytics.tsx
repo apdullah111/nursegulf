@@ -1,7 +1,9 @@
 /**
  * Analytics: where the candidate stands, against the published blueprint.
  *
- * Everything on this screen is arithmetic over answers saved on this device (see progress.ts).
+ * Everything on this screen is arithmetic over the answers the app holds (see progress.ts): the
+ * account's copy when someone is signed in, this device's copy when nobody is. Which one it is has
+ * to be said on the screen, because the two read the same and mean different things.
  * The readiness number is blueprint-weighted and discounted for coverage, so it cannot be moved
  * by ten lucky questions; the last card says exactly what it cannot know.
  *
@@ -22,8 +24,8 @@ type Go = (route: string, arg?: string) => void;
 const pct = (v: number | null) => (v === null ? null : Math.round(v * 100));
 
 export function Analytics({
-  bank, store, go, startExam,
-}: { bank: Bank; store: Store; go: Go; startExam: (items: Item[], title: string, minutes: number) => void }) {
+  bank, store, go, startExam, account, pending,
+}: { bank: Bank; store: Store; go: Go; startExam: (items: Item[], title: string, minutes: number) => void; account?: boolean; pending?: boolean }) {
   const track = store.track;
   const snap = useMemo(() => snapshotOf(store), [store]);
   const a = useMemo(() => computeAnalytics(snap, bank.items || [], track), [snap, bank.items, track]);
@@ -37,7 +39,7 @@ export function Analytics({
   /* The batches arrive after first paint. Before they do, every count derived from bank.items is a
      zero that means "not loaded", not "nothing answered", so the grid waits and says so. The row
      above it is always rendered at a fixed height, so the page never jumps when the bank lands. */
-  const ready = (bank.items?.length || 0) > 0;
+  const ready = (bank.items?.length || 0) > 0 && !pending;
   const empty = !a.hasData;
 
   return (
@@ -52,7 +54,7 @@ export function Analytics({
         </div>
         <p className="ana-where">
           <span className="ana-dot" aria-hidden="true" />
-          {progressSource.label}
+          {account ? 'On your account' : progressSource.label}
         </p>
       </header>
 
@@ -79,7 +81,7 @@ export function Analytics({
 
       {!ready ? (
         <div className="ana-card ana-card--wide ana-loading">
-          <p className="ana-quiet">Reading your answers on this device…</p>
+          <p className="ana-quiet">{account ? 'Reading your answers from your account…' : 'Reading your answers on this device…'}</p>
         </div>
       ) : (
       <section className="ana-grid">
@@ -95,7 +97,7 @@ export function Analytics({
             <div className="ana-readiness-side">
               {empty ? (
                 <>
-                  <p className="ana-band">No answers on this device yet</p>
+                  <p className="ana-band">{account ? 'No answers on your account yet' : 'No answers on this device yet'}</p>
                   <p className="ana-band-note">
                     The ring fills once you have answered in each area. Ten questions in an area starts it moving.
                   </p>
@@ -246,8 +248,10 @@ export function Analytics({
           </header>
           <ul className="ana-caveats">
             <li>
-              <b>It is computed from {a.answered ? `${a.answered} answers` : 'your answers'} on this device.</b>{' '}
-              Nothing is sent anywhere, and nothing follows you to another device yet.
+              <b>It is computed from {a.answered ? `${a.answered} answer${a.answered === 1 ? '' : 's'}` : 'your answers'} {account ? 'saved to your account' : 'on this device'}.</b>{' '}
+              {account
+                ? 'Those are the same answers on every device you sign in on.'
+                : 'Nothing is sent anywhere, and nothing follows you to another device yet.'}
             </li>
             <li>
               <b>It weights the areas the way the exam does</b> ({a.areas.map((x) => x.weight).join('/')}), and discounts an

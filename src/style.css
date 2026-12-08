@@ -79,6 +79,13 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .more-item .more-txt b{font:650 var(--fs-body) 'Inter Variable';letter-spacing:-.01em}
 .more-item .more-txt em{font-style:normal;font-size:var(--fs-meta);line-height:1.35;color:var(--ink-3)}
 .more-item > svg{color:var(--ink-3);flex:none}
+/* The account rows: who is signed in, and the way out. The address is one line cut with an ellipsis
+   and never wrapped, because a real address is longer than the sheet and wrapping it changes the
+   sheet's height after it has been laid out. The row that only shows who you are is not a control,
+   so it does not light up under the pointer like the rows that go somewhere. */
+.more-item.acct-who{cursor:default}
+.more-item.acct-who:hover{background:var(--surface);border-color:var(--line)}
+.more-item .acct-mail{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes moreUp{from{transform:translateY(14px);opacity:.6}to{transform:translateY(0);opacity:1}}
 @keyframes moreFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.more-sheet,.more-scrim{animation:none}}

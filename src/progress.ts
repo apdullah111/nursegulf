@@ -2,12 +2,21 @@
  * The one module that owns saved progress.
  *
  * Everything the app knows about a candidate - answers, mock results, the mistakes collection -
- * is read and written here and nowhere else. Today that store is this browser's localStorage, so
- * a number on the analytics screen is true for this device and no other.
+ * is read and written here and nowhere else.
  *
- * When per-user sync lands, this file gains a second implementation of ProgressSource and
- * `progressSource` points at it. No screen changes: they read through the interface.
+ * Who owns the copy on screen:
+ *
+ * - signed in, the account owns it. The account layer (public/auth/ng-auth.js) reads the account's
+ *   row at boot and at sign-in, merges it with what this browser already holds, writes the result
+ *   to localStorage and announces it (`ng:store-external`), and the screens re-read. From then on
+ *   every answer is pushed back to the account. The store here is the account's copy on this
+ *   device, not a separate record that happens to sit next to it.
+ * - signed out, this device owns it, and it is the only copy: nothing is sent anywhere.
+ *
+ * A screen must never draw one of those and label it as the other. `progressSource.label` is the
+ * device wording; the analytics screen takes the signed-in wording from the account layer.
  */
+import type { Answer } from './bank';
 import type { TrackId } from './taxonomy';
 
 export type Mistake = {
@@ -21,7 +30,15 @@ export type Mistake = {
   firstAt: number;
 };
 
-export type AnswerRecord = { ok: boolean; at: number };
+export type AnswerRecord = {
+  ok: boolean;
+  at: number;
+  /* The option(s) the person actually chose. Saved so an item they have already answered opens on
+     its graded state - their choice marked, right or wrong, with the explanation - instead of a
+     blank card that reads as the answer never having been kept. Older records have no pick: they
+     still count in the analytics, and the item opens ungraded rather than pretending. */
+  pick?: Answer;
+};
 
 export type MockRecord = {
   at: number;
