@@ -1,0 +1,35 @@
+src/Analytics.tsx(18,8): error TS2882: Cannot find module or type declarations for side-effect import of './analytics.css'.
+src/App.tsx(915,26): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/Cv.tsx(12,8): error TS2882: Cannot find module or type declarations for side-effect import of './cv.css'.
+src/NclexExam.tsx(6,8): error TS2882: Cannot find module or type declarations for side-effect import of './nclex.css'.
+src/SiteFooter.tsx(15,26): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/SnleExam.tsx(5,8): error TS2882: Cannot find module or type declarations for side-effect import of './snle.css'.
+src/bank.ts(213,33): error TS2339: Property 'glob' does not exist on type 'ImportMeta'.
+src/bank.ts(214,35): error TS2339: Property 'glob' does not exist on type 'ImportMeta'.
+src/bank.ts(286,11): error TS2339: Property 'n' does not exist on type '{ e: string; w: Record<string, string>; k: string; }'.
+src/bank.ts(286,34): error TS2339: Property 'n' does not exist on type '{ e: string; w: Record<string, string>; k: string; }'.
+src/cv/extract.ts(17,36): error TS2307: Cannot find module 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url' or its corresponding type declarations.
+src/jobs.ts(268,82): error TS2353: Object literal may only specify known properties, and 'total' does not exist in type 'Feed'.
+src/main.tsx(10,8): error TS2882: Cannot find module or type declarations for side-effect import of './tokens.css'.
+src/main.tsx(11,8): error TS2882: Cannot find module or type declarations for side-effect import of './base.css'.
+src/main.tsx(12,8): error TS2882: Cannot find module or type declarations for side-effect import of './style.css'.
+src/main.tsx(13,8): error TS2882: Cannot find module or type declarations for side-effect import of './ui.css'.
+src/main.tsx(14,8): error TS2882: Cannot find module or type declarations for side-effect import of './fig.css'.
+src/main.tsx(15,8): error TS2882: Cannot find module or type declarations for side-effect import of './exam.css'.
+src/main.tsx(16,8): error TS2882: Cannot find module or type declarations for side-effect import of './motion.css'.
+src/main.tsx(17,8): error TS2882: Cannot find module or type declarations for side-effect import of './scene/scene.css'.
+src/main.tsx(18,8): error TS2882: Cannot find module or type declarations for side-effect import of './hero/hero.css'.
+src/main.tsx(19,8): error TS2882: Cannot find module or type declarations for side-effect import of './bg/bg.css'.
+src/main.tsx(5,8): error TS2882: Cannot find module or type declarations for side-effect import of '@mantine/core/styles.css'.
+src/pathways-us.ts(357,11): error TS2353: Object literal may only specify known properties, and 'note' does not exist in type 'Step'.
+src/pathways-us.ts(669,11): error TS2353: Object literal may only specify known properties, and 'intro' does not exist in type 'Step'.
+src/pathways.tsx(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './pathways.css'.
+src/prerender.tsx(20,26): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/scene/quality.ts(17,23): error TS2339: Property 'getExtension' does not exist on type 'RenderingContext'.
+src/sim/Bay.tsx(2,22): error TS2307: Cannot find module './bay-photo-room.webp' or its corresponding type declarations.
+src/sim/Bay.tsx(3,23): error TS2307: Cannot find module './floor-refl.webp' or its corresponding type declarations.
+src/sim/Sim.tsx(1,8): error TS2300: Duplicate identifier 'SimLoading'.
+src/sim/Sim.tsx(10,8): error TS2300: Duplicate identifier 'SimLoading'.
+src/sim/Sim.tsx(11,22): error TS2307: Cannot find module './bay-photo-room.webp' or its corresponding type declarations.
+src/sim/Sim.tsx(290,13): error TS2339: Property 'nibp' does not exist on type 'Vitals'.
+src/sim/Sim.tsx(4,8): error TS2882: Cannot find module or type declarations for side-effect import of './sim.css'.
