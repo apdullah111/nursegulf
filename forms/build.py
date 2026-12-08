@@ -902,6 +902,8 @@ def render_page(m):
 </section>
 
 <p class="pw-note-block">Files are re-checked every five hours with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
+
+<p class="pw-note-block">The manifest behind this page is public and machine-readable: <a href="manifest.json">manifest.json</a> lists every document, the day we last read it, its hash and where the publisher keeps it, so anyone can build on the mirror or check it without scraping this page.</p>
 </div>
 </body>
 </html>
