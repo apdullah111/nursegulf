@@ -147,21 +147,29 @@
   background: var(--nc-blue);
   display: flex;
   align-items: flex-start;
-  padding: 0;
+  /* 4px so the bordered pause control is not flush against the screen edge */
+  padding: 0 0 0 4px;
 }
-/* ours, not the capture's: kept, but quiet enough not to read as one of the client's controls */
+/* Ours, not the capture's. It used to be 11px at rgba(255,255,255,.45), which is 2.33:1 on the
+   footer blue: that reads as disabled text, and it was the only labelled way out of an exam.
+   Solid white on #006DAA is 5.57:1, the box and the weight make it read as a control, and the
+   padding takes the target from 18.5px to 24px. */
 .nc-pause {
   align-self: center;
   margin-right: auto;
   background: none;
-  border: 0;
-  color: rgba(255, 255, 255, .45);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 2px;
+  color: #fff;
   font: inherit;
   font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
-  padding: 2px 10px;
+  padding: 3px 10px;
+  min-height: 24px;
 }
-.nc-pause:hover { color: #fff; }
+.nc-pause:hover { background: rgba(255, 255, 255, .16); }
+.nc-pause:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 /* Next, measured: 1px white box 67x26 at x1835 y962, 21px white "Next" plus a solid arrow,
    with the full-height white rule 7px to its left */
 .nc-next {
@@ -245,6 +253,26 @@
   cursor: pointer;
 }
 .nc-dlg-ok:hover { background: rgba(255, 255, 255, .16); }
+/* The leave dialog. Two directions, both named: leaving keeps the attempt, abandoning throws it
+   away, and the sentence above the buttons says what each one costs. */
+.nc-dlg-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.nc-dlg-btn {
+  background: none;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 4px 12px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.nc-dlg-btn:hover { background: rgba(255, 255, 255, .16); }
+.nc-dlg-btn.primary { background: #fff; border-color: #fff; color: #0a4f7a; font-weight: 700; }
+.nc-dlg-btn.primary:hover { background: #e6f2fa; }
+.nc-dlg-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 700; }
+.nc-dlg-btn.danger:hover { background: #8f1d17; border-color: #8f1d17; }
+.nc-dlg-bd p.nc-dlg-note { display: block; margin: 0 0 16px; font-size: 12.5px; line-height: 1.5; color: #fff; font-weight: 600; }
 
 /* ---------- narrow screens: the real client is desktop only, so this is our adaptation ---------- */
 @media (max-width: 700px) {
@@ -261,7 +289,7 @@
   .nc-mark { left: 0; top: 3px; width: 14px; height: 14px; }
   .nc-num { left: 19px; font-size: 14px; }
   .nc-foot { height: 34px; }
-  .nc-pause { font-size: 10px; padding: 2px 6px; }
+  .nc-pause { font-size: 11px; padding: 3px 8px; }
   .nc-next { width: 56px; height: 24px; font-size: 15px; margin: 3px 8px 6px 0; }
   .nc-next::before { left: -7px; top: -3px; bottom: -6px; }
 }

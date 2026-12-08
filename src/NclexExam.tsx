@@ -29,6 +29,8 @@ type Props = {
   onPersist: (state: ExamState) => void;
   onFinish: (result: ExamResult) => void;
   onExit: () => void;
+  /** leaving keeps the attempt: App stores it paused and the mock screen offers it back */
+  onLeave?: () => void;
 };
 
 const CANDIDATE = 'Practice candidate';
@@ -80,7 +82,7 @@ const HelpMark = () => (
   </svg>
 );
 
-export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }: Props) {
+export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Props) {
   const items = useMemo(
     () => initial.itemIds.map((id) => bank.items.find((i) => i.id === id)).filter(Boolean) as Item[],
     [bank, initial.itemIds],
@@ -89,6 +91,7 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
   const [index, setIndex] = useState(initial.index || 0);
   const [answers, setAnswers] = useState<Record<string, Answer>>(initial.answers || {});
   const [noAnswer, setNoAnswer] = useState(false);
+  const [leaveOpen, setLeaveOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const [tab, setTab] = useState(0);
   // the calculator in the real client is a plain four-function one; it has to actually work
@@ -268,7 +271,7 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
       </div>
 
       <div className="nc-foot">
-        <button className="nc-pause" onClick={onExit}>Pause and exit</button>
+        <button className="nc-pause" onClick={() => setLeaveOpen(true)}>Pause and exit</button>
         <button className="nc-next" onClick={next}>Next<NextArrow /></button>
       </div>
 
@@ -307,6 +310,23 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit }
             <div className="nc-dlg-bd">
               <p><span className="nc-umbrella" aria-hidden="true">&#9730;</span> You cannot continue with this question unanswered.</p>
               <button className="nc-dlg-ok" onClick={() => setNoAnswer(false)}>OK</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {leaveOpen && (
+        <div className="nc-overlay" role="dialog" aria-modal="true" aria-labelledby="nc-leave">
+          <div className="nc-dlg">
+            <div className="nc-dlg-hd" id="nc-leave">Leave the exam?</div>
+            <div className="nc-dlg-bd">
+              <p>Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you, with the time you had left on the clock.</p>
+              <p className="nc-dlg-note">Exit and abandon instead, and nothing you have answered is scored: the attempt is not saved and cannot be resumed.</p>
+              <div className="nc-dlg-row">
+                <button className="nc-dlg-btn" onClick={() => setLeaveOpen(false)}>Return to the exam</button>
+                <button className="nc-dlg-btn danger" onClick={() => { setLeaveOpen(false); onExit(); }}>Exit and abandon this attempt</button>
+                <button className="nc-dlg-btn primary" onClick={() => { setLeaveOpen(false); (onLeave ?? onExit)(); }}>Leave and save my place</button>
+              </div>
             </div>
           </div>
         </div>

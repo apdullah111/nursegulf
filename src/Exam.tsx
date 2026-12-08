@@ -207,7 +207,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
   if (snle && item.itemType !== 'mcq') {
     return (
       <div className="ex-shell">
-        <div className="ex-top"><button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice Exam</button></div>
+        <div className="ex-top"><button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">NurseGulf Practice Exam</button><button className="ex-exit" onClick={() => setDialog('exit')}>Pause and exit</button></div>
         <div className="ex-sub"><span className="ex-chip">Practice</span></div>
         <div className="ex-main"><p>This question type is not part of the SNLE exam.</p></div>
         <div className="ex-foot"><span className="ex-note">Independent practice tool, not the official exam</span></div>
@@ -251,6 +251,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
     <div className="ex-shell">
       <div className="ex-top">
         <button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">{state.title || 'NurseGulf Practice Exam'}</button>
+        <button className="ex-exit" onClick={() => setDialog('exit')}>Pause and exit</button>
       </div>
       <div className="ex-sub">{mid}</div>
       <div className="ex-body">
@@ -284,6 +285,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
       <div className="ex-shell">
         <div className="ex-top">
           <button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">{state.title || 'NurseGulf Practice Exam'}</button>
+          <button className="ex-exit" onClick={() => setDialog('exit')}>Pause and exit</button>
         </div>
         <div className="ex-sub"><span className="ex-chip">Practice</span></div>
         <div className="ex-body">
@@ -306,7 +308,10 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
         {dialog === 'exit' && (
           <Dialog title="Leave the exam?" onClose={() => setDialog(null)}
             body="Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you."
-            ok={() => leave()} okLabel="Leave the exam" cancel={() => setDialog(null)} />
+            note="Exit and abandon instead, and nothing you have answered is scored: the attempt is not saved and cannot be resumed."
+            ok={() => leave()} okLabel="Leave and save my place"
+            danger={{ label: 'Exit and abandon this attempt', onClick: () => onExit() }}
+            cancel={() => setDialog(null)} />
         )}
       </div>
     );
@@ -316,6 +321,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
     <div className="ex-shell">
       <div className="ex-top">
         <button className="ex-brand" onClick={() => setDialog('exit')} title="Leave the exam">{state.title || 'NurseGulf Practice Exam'}</button>
+        <button className="ex-exit" onClick={() => setDialog('exit')}>Pause and exit</button>
       </div>
       <div className="ex-sub">
         <button className="ex-calc" onClick={() => setCalc((v) => !v)} aria-pressed={calc}>
@@ -404,14 +410,18 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
       {dialog === 'exit' && (
         <Dialog title="Leave the exam?" onClose={() => setDialog(null)}
           body="Your progress is saved and you can resume from where you stopped. The mock exam screen will offer this attempt back to you."
-          ok={() => leave()} okLabel="Leave the exam" cancel={() => setDialog(null)} />
+          note="Exit and abandon instead, and nothing you have answered is scored: the attempt is not saved and cannot be resumed."
+          ok={() => leave()} okLabel="Leave and save my place"
+          danger={{ label: 'Exit and abandon this attempt', onClick: () => onExit() }}
+          cancel={() => setDialog(null)} />
       )}
     </div>
   );
 }
 
-function Dialog({ title, body, ok, okLabel, cancel, onClose }: {
-  title: string; body: string; ok: () => void; okLabel?: string; cancel?: () => void; onClose: () => void;
+function Dialog({ title, body, note, ok, okLabel, danger, cancel, onClose }: {
+  title: string; body: string; note?: string; ok: () => void; okLabel?: string;
+  danger?: { label: string; onClick: () => void }; cancel?: () => void; onClose: () => void;
 }) {
   return (
     <div className="ex-overlay" role="dialog" aria-modal="true" aria-label={title}>
@@ -419,8 +429,10 @@ function Dialog({ title, body, ok, okLabel, cancel, onClose }: {
         <div className="ex-dialog-hd"><span aria-hidden="true">ⓘ</span> {title}</div>
         <div className="ex-dialog-bd">
           <p>{body}</p>
+          {note && <p className="ex-dialog-note">{note}</p>}
           <div className="ex-dialog-row">
             {cancel && <button className="ex-btn" onClick={cancel}>Return to the exam</button>}
+            {danger && <button className="ex-btn danger" onClick={danger.onClick}>{danger.label}</button>}
             <button className="ex-btn primary" onClick={ok}>{okLabel ?? 'OK'}</button>
           </div>
         </div>

@@ -308,7 +308,10 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       )}
       <button className="sn-exit" onClick={() => setDialog('exit')} title="Exit the exam" aria-label="Exit the exam">
         <Cross s={11} />
-        <span>Exit exam</span>
+        <span className="sn-exit-long">Exit exam</span>
+        {/* the phone header has no room for the full label, so the word shortens rather than
+            disappearing, which is what it used to do below 560px */}
+        <span className="sn-exit-short">Exit</span>
       </button>
     </div>
   );

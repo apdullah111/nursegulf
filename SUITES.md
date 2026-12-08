@@ -1,0 +1,45 @@
+# Test suites
+
+Browser-driven checks, run against a built `dist`. They are not part of the build; they exist to
+prove the exam shells behave the way the real clients do.
+
+## Running them
+
+    npm run build:site
+    rm -rf /tmp/liveB && cp -a dist /tmp/liveB
+    NO_GATE=1 ROOT=/tmp/liveB node .swapserver.mjs &      # serves /nursegulf/ on :4180
+    node .nclex.mjs                                       # and the rest, one at a time
+
+Refresh `/tmp/liveB` after **every** build. It is a copy of `dist`, not a symlink, so a stale copy
+will make these suites lie about code you just wrote.
+
+## The account gate, and why NO_GATE is not a workaround for a bug
+
+The site arms its account gate for every visitor, signed in or not: an anonymous click on Start
+opens the signup dialog instead of an exam. **The exam shells are therefore unreachable to an
+anonymous visitor by design.** These suites test the shells, not the gate, so `NO_GATE=1` makes the
+test server serve `auth/ng-auth.js` and `auth/ng-redeem.js` empty, which leaves clicks reaching the
+page as they did before the gate was armed. The app guards `window.NurseGulfAuth`, so it runs fine
+without them. Nothing about this switch ships: it lives in `.swapserver.mjs`, a test-only file.
+
+## What each suite covers
+
+| File | Covers |
+| --- | --- |
+| `.nclex.mjs` | the NCLEX driver: geometry, counter, gutter, Next-only navigation, the Response Required guard, 360 fit |
+| `.suite2.mjs` | the SNLE shell, resume/reload behaviour, exam-route overlay absence, separation between the two shells |
+| `.nclexcase.mjs` | case sets inside the NCLEX driver: case chip, exhibit tabs, counter, 360 fit |
+| `.calctest.mjs` | the on-screen calculator |
+| `.practice.mjs` | the practice drill: answering, Next/Previous, section chooser |
+| `.finishreal.mjs` | Finish Section through both confirms to the break, at 360 |
+| `.pauseexit3.mjs` | leaving a running exam: the control, its contrast and target, the confirm, pause-vs-abandon, from a mock and from a case |
+| `.leavecheck.mjs` | the confirm copy in both shells, read from the elements rather than a truncated blob |
+
+## Two ways a probe lies, both seen here
+
+- **`textContent` reads hidden text.** A label that is `display:none` still appears in
+  `textContent`, so it reports things like "Exit examExit". Use `innerText`, and check the measured
+  box, before believing a label is duplicated.
+- **A truncated blob cannot prove a sentence is missing.** Reading the dialog's `innerText` cut to
+  200 characters put the abandonment sentence past the cut and made it look absent. Read the
+  element that holds the sentence.

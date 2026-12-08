@@ -24,6 +24,15 @@
 }
 .ex-brand { font: 400 15px Tahoma, Arial, sans-serif; color: #fff; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-decoration: none; }
 .ex-brand:hover { text-decoration: underline; }
+/* The way out has to be a control, not a title that happens to be tappable: at 360 the only exit
+   from this shell was 242x15px of title text. White on #006DAA is 5.57:1. */
+.ex-exit {
+  margin-left: auto; flex: none; display: inline-flex; align-items: center;
+  height: 26px; padding: 0 10px; background: none; border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 2px; color: #fff; font: 600 13px Tahoma, Arial, sans-serif; cursor: pointer;
+}
+.ex-exit:hover { background: rgba(255, 255, 255, .16); }
+.ex-exit:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .ex-cand { margin-left: auto; font-size: 13px; color: #dceaf5; white-space: nowrap; }
 
 /* ---------- secondary bar ---------- */
@@ -173,6 +182,11 @@
 .ex-dialog-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .ex-dialog .ex-btn { border-color: #7f8f9c; color: #1b1b1b; }
 .ex-dialog .ex-btn.primary { background: #006daa; border-color: #006daa; color: #fff; }
+/* the destructive choice is its own button, in its own colour, so it cannot be mistaken for the
+   safe one: white on #b3261e is 6.54:1 */
+.ex-dialog .ex-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 700; }
+.ex-dialog .ex-btn.danger:hover:not(:disabled) { background: #8f1d17; border-color: #8f1d17; }
+.ex-dialog-bd p.ex-dialog-note { color: #8a1c17; font-weight: 600; }
 
 /* ---------- calculator panel (geometry only; the vendor name is not reproduced) ---------- */
 .ex-calcpanel { position: fixed; right: 24px; top: 92px; z-index: 215; width: 232px; background: #6e7f8c; border: 1px solid #46545f; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
