@@ -417,7 +417,7 @@
     return field({
       id: 'ng-keyid', name: 'keyid', label: 'Activation code (optional)', type: 'text',
       autocomplete: 'off', placeholder: 'Paste your activation code',
-      hint: "The activation code from your email. Leave it empty if you don't have one."
+      hint: "The activation code we send you by hand. Leave it empty if you don't have one yet."
     });
   }
 
@@ -705,7 +705,7 @@
     var sent = h('div', { class: 'ng-sent' }, [
       document.createTextNode('Going to '),
       h('b', { text: state.email }),
-      document.createTextNode('. It is sent by hand, so check back; check spam too.')
+      document.createTextNode('. It is sent by hand, so check back.')
     ]);
 
     function value() { return boxes.map(function (b) { return b.value; }).join(''); }
@@ -965,9 +965,22 @@
     var rect = chip.getBoundingClientRect();
     var w = 214;
     var left = Math.min(Math.max(8, rect.right - w), window.innerWidth - w - 8);
-    var top = rect.bottom + 8;
+    /* The panel is measured, not guessed at. A fixed box placed from an offset
+       that assumes a height lands off the screen on the phone it was not
+       measured on: at 800 tall the old code left the last row at y=836, under
+       the bottom edge, where a fixed element cannot be scrolled into reach.
+       So it is placed under the chip when there is room and above it when
+       there is not, then clamped into the visual viewport. */
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    var gap = 8;
+    ui.menu.style.maxHeight = Math.max(120, vh - gap * 2) + 'px';
+    var mh = ui.menu.getBoundingClientRect().height;
+    var below = rect.bottom + gap;
+    var above = rect.top - mh - gap;
+    var top = (below + mh <= vh - gap || above < gap) ? below : above;
+    top = Math.min(Math.max(gap, top), Math.max(gap, vh - mh - gap));
     ui.menu.style.left = left + 'px';
-    ui.menu.style.top = Math.min(top, window.innerHeight - 120) + 'px';
+    ui.menu.style.top = top + 'px';
     chip.setAttribute('aria-expanded', 'true');
   }
 

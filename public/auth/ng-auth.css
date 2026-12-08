@@ -370,6 +370,9 @@
   border-radius: 12px;
   background: linear-gradient(180deg, #0e191d, #0b1417);
   box-shadow: 0 22px 50px -18px rgba(0, 0, 0, 0.85);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .ng-menu[hidden] { display: none; }
 .ng-menu-meta {
