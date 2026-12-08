@@ -813,3 +813,9 @@
 .sim-loading-spin{width:28px; height:28px; border-radius:50%; border:2px solid rgba(120,200,225,.25); border-top-color:var(--c-accent-line); animation:sim-spin .9s linear infinite}
 @keyframes sim-spin{to{transform:rotate(360deg)}}
 .sim-empty{margin:0; padding:10px 2px; font-size:var(--fs-meta); color:var(--c-ink-3); line-height:1.45}
+
+/* A refusal a learner can miss is not a refusal. The toast marks the tap; this holds the
+   blocking reason until the condition that caused it clears. */
+.sim-blocker{position:absolute; left:12px; right:12px; bottom:64px; z-index:6; background:rgba(64,26,16,.96); border:1px solid rgba(255,168,120,.55); color:#ffdcc6; padding:10px 14px; border-radius:14px; font-size:var(--fs-meta); display:flex; flex-direction:column; gap:2px}
+.sim-blocker b{font-weight:600}
+.sim-blocker span{opacity:.72; font-size:var(--fs-meta)}

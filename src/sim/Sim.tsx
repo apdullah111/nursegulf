@@ -156,6 +156,12 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  /* A refusal that only exists for 2.6 s is a refusal a learner can miss. The toast still
+     marks the moment of the tap; this holds the blocking reason until the condition that
+     caused it is gone, so a student who taps and then looks at the monitor still finds out
+     why nothing happened. */
+  const [blocker, setBlocker] = useState<{ key: string; text: string } | null>(null);
+  const refuse = (key: string, m: string) => { say(m); setBlocker({ key, text: m }); };
   const [speed, setSpeed] = useState(1);
   /* the alarm limits are two 44 px steppers each; inline in the strip they were 18 px, so they
      live behind one 44 px control instead of being aimed at */
@@ -402,7 +408,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const s = simRef.current;
     if (!s) return;
     if (item.drugId && byId(item.drugId)?.bolus) {
-      if (!cannulaOn) { say('No access. Site a cannula before a push.'); return; }
+      if (!cannulaOn) { refuse('access', 'No access. Site a cannula before a push.'); return; }
       if (s.pushBolus(item.drugId, 0.5)) {
         say(item.name + ' 0.5 mg IV. Watch the rate, and watch the pressure behind it.');
         if (item.drugId === 'atropine') atropineRef.current.push({ t: s.t, dose: 0.5, hr: s.v?.hr ?? 0, map: s.v?.map ?? 0 });
@@ -412,21 +418,22 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     if (item.id === 'cannula') {
       if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
+        setBlocker(null);
         say('Cannula sited in the back of the hand. Access is in.');
-      } else say('Site the cannula in the back of the hand.');
+      } else refuse('access', 'Site the cannula in the back of the hand.');
       return;
     }
     if (item.id === 'givingset') {
-      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
+      if (!cannulaOn) { refuse('access', 'No access. Site a cannula first.'); return; }
       say('The giving set comes with the bag: hang the bag and it runs down to the cannula.');
       return;
     }
     if (item.kind === 'fluid') {
       if (zone === 'hook' || over(hookRef, x, y, 90)) {
-        if (!cannulaOn) { say('No access. Site a cannula before you hang the bag.'); return; }
+        if (!cannulaOn) { refuse('access', 'No access. Site a cannula before you hang the bag.'); return; }
         // placing the bag starts the infusion; the set follows it down
-        if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
-        window.setTimeout(() => put('line', 'patient'), 700);
+        if (!put('crystalloid', 'patient')) { refuse('access', 'No access. Site a cannula before you hang the bag.'); return; }
+        window.setTimeout(() => { put('line', 'patient'); setBlocker(null); }, 700);
         say('Bag hung, pressure bag wide open: 500 mL in about two minutes through a 20 G. The giving set follows down to the cannula.');
       } else say('Hang the bag on the hook above the bed.');
       return;
@@ -436,8 +443,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         zone === 'pumpA' ? 'A' : zone === 'pumpB' ? 'B'
         : over(pumpRefA, x, y, 90) ? 'A' : over(pumpRefB, x, y, 90) ? 'B' : null;
       if (!ch) { say('Drop it on a channel of the pump.'); return; }
-      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
-      if (!lineOn) { say('No line. Hang a bag so the giving set reaches the cannula.'); return; }
+      if (!cannulaOn) { refuse('access', 'No access. Site a cannula first.'); return; }
+      if (!lineOn) { refuse('line', 'No line. Hang a bag so the giving set reaches the cannula.'); return; }
       const occupant = drugIn(ch);
       if (occupant) {
         const held = DRUGS.find((x) => x.id === occupant)!;
@@ -447,6 +454,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
       if (!put(drug.id, pumpPlace(ch))) { say('Channel ' + ch + ' is in use. Nothing was replaced.'); return; }
       setPump(ch, { rate: drug.start.lo, running: false });
+      setBlocker(null);
       say(drug.name + ' on channel ' + ch + '. Set the rate, then start it.');
       return;
     }
@@ -636,6 +644,12 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           </div>
         )}
 
+        {blocker && (
+          <div className="sim-blocker" role="status" aria-live="polite">
+            <b>{blocker.text}</b>
+            <span>This stays here until it is sorted.</span>
+          </div>
+        )}
         {toast && <div className="sim-toast">{toast}</div>}
 
         {guide && (

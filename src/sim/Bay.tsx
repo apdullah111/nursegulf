@@ -92,7 +92,7 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
           ref={bagRef}
           className={'sim-bag' + (bagAttached ? ' on' : '')}
           role={bagAttached ? 'button' : undefined}
-          aria-label={bagAttached ? 'Fluid bag running through the cannula, take it down' : undefined}
+          aria-label={bagAttached ? 'Pressure bag wide open, running at 15,000 mL/h, roughly a litre in four minutes. Take it down.' : undefined}
           tabIndex={bagAttached ? 0 : undefined}
           onClick={bagAttached ? onBagClick : undefined}
           onKeyDown={bagAttached ? (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onBagClick?.(); } } : undefined}
