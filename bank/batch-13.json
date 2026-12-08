@@ -371,21 +371,21 @@
    "item_type": "bowtie",
    "stem": "A 62-year-old man on the surgical ward has received intravenous morphine for pain. He is now difficult to rouse, his respiratory rate is 6/min and his oxygen saturation is 86% on room air. Complete the grid: select the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
    "options": [
-    "Stop the opioid and give the prescribed naloxone",
-    "Apply oxygen and support ventilation as needed",
-    "Respiratory rate and depth",
+    "Anticipate hypercalcaemia as the main complication",
     "Level of consciousness and sedation score",
+    "Stop the opioid and give the prescribed naloxone",
     "Aspiration pneumonia",
-    "Cardiac arrest from hypoxia",
-    "Give another dose of the opioid and reassess",
     "Monitor blood pressure every four hours",
-    "Anticipate hypercalcaemia as the main complication"
+    "Respiratory rate and depth",
+    "Apply oxygen and support ventilation as needed",
+    "Give another dose of the opioid and reassess",
+    "Cardiac arrest from hypoxia"
    ],
    "explanation_correct": "Opioid-induced respiratory depression is treated by stopping the drug and giving naloxone while oxygen and ventilation are supported. Respiratory rate and depth with the sedation score track recovery, and aspiration and hypoxic cardiac arrest are the complications to anticipate.",
    "explanations_wrong": {
-    "6": "Another dose of the opioid deepens the respiratory depression he is showing.",
-    "7": "Four-hourly blood pressure monitoring is far too infrequent for a patient this unwell.",
-    "8": "Hypercalcaemia is not the complication that follows opioid-induced hypoventilation."
+    "0": "Hypercalcaemia is not the complication that follows opioid-induced hypoventilation.",
+    "4": "Four-hourly blood pressure monitoring is far too infrequent for a patient this unwell.",
+    "7": "Another dose of the opioid deepens the respiratory depression he is showing."
    },
    "key_point": "Opioid depression: stop the drug, naloxone, oxygen; watch breathing and sedation.",
    "interaction": {
@@ -399,34 +399,34 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       2,
+       6
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       1,
+       5
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       3,
+       8
       ]
      }
     ]
    },
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
     2,
     3,
-    4,
-    5
+    5,
+    6,
+    8
    ],
    "id": "nclex-0263"
   },

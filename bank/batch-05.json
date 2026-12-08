@@ -236,31 +236,31 @@
    "item_type": "bowtie",
    "stem": "A 68-year-old man arrives 60 minutes after the sudden onset of right-sided weakness and slurred speech. Blood pressure is 178/96 mmHg, glucose 132 mg/dL, and he is awake and protecting his airway. Complete the grid: select the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
    "options": [
-    "Activate the stroke pathway and send him for urgent brain imaging",
-    "Establish the exact time he was last known well",
-    "Neurological status and NIH stroke scale",
-    "Blood pressure",
     "Haemorrhagic transformation",
     "Cerebral oedema",
-    "Give aspirin 325 mg by mouth now",
     "Lower the blood pressure to 120/80 mmHg within the hour",
-    "Anticipate hypoglycaemia as the main risk"
+    "Give aspirin 325 mg by mouth now",
+    "Neurological status and NIH stroke scale",
+    "Anticipate hypoglycaemia as the main risk",
+    "Activate the stroke pathway and send him for urgent brain imaging",
+    "Blood pressure",
+    "Establish the exact time he was last known well"
    ],
    "explanation_correct": "Rapid imaging decides whether reperfusion is possible, and the time last known well determines eligibility. Neurological status and blood pressure guide treatment, and bleeding into the infarct and cerebral oedema are the complications to watch for.",
    "explanations_wrong": {
-    "6": "Aspirin is withheld until haemorrhage has been excluded by imaging.",
-    "7": "Lowering the pressure aggressively before imaging can worsen perfusion to the ischaemic brain.",
-    "8": "Hypoglycaemia is not the expected complication here; his glucose is normal."
+    "2": "Lowering the pressure aggressively before imaging can worsen perfusion to the ischaemic brain.",
+    "3": "Aspirin is withheld until haemorrhage has been excluded by imaging.",
+    "5": "Hypoglycaemia is not the expected complication here; his glucose is normal."
    },
    "key_point": "Acute stroke: image fast, document last known well, watch neuro status and BP.",
-   "correct_index": 0,
+   "correct_index": 6,
    "correct_indices": [
     0,
     1,
-    2,
-    3,
     4,
-    5
+    6,
+    7,
+    8
    ],
    "id": "nclex-0057",
    "interaction": {
@@ -274,22 +274,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       6,
+       8
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       4,
+       7
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       0,
+       1
       ]
      }
     ]

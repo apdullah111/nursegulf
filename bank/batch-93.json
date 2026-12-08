@@ -738,30 +738,30 @@
    "item_type": "bowtie",
    "stem": "A client has a new tracheostomy after a neck operation. Complete the plan of care by choosing the actions, the parameters to monitor and the complications to watch for.",
    "options": [
-    "Keep suction and a spare tracheostomy tube at the bedside",
-    "Provide humidified air and teach the client to cover the stoma when coughing",
-    "Monitor respiratory rate, depth and oxygen saturation",
-    "Monitor the stoma site for bleeding and subcutaneous emphysema",
-    "Watch for tube dislodgement or obstruction",
     "Watch for infection at the stoma",
+    "Watch for tube dislodgement or obstruction",
+    "Monitor the stoma site for bleeding and subcutaneous emphysema",
+    "Keep the client flat and supine for the first two days",
+    "Keep suction and a spare tracheostomy tube at the bedside",
+    "Monitor respiratory rate, depth and oxygen saturation",
     "Deflate the cuff every hour to rest the tissue",
     "Change the tracheostomy tube daily as routine care",
-    "Keep the client flat and supine for the first two days"
+    "Provide humidified air and teach the client to cover the stoma when coughing"
    ],
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
     0,
     1,
     2,
-    3,
     4,
-    5
+    5,
+    8
    ],
    "explanation_correct": "A new tracheostomy needs emergency equipment and humidification, close monitoring of breathing and the stoma, and vigilance for dislodgement, obstruction and infection.",
    "explanations_wrong": {
+    "3": "Lying flat raises the work of breathing and is not required.",
     "6": "Routine hourly cuff deflation is not correct care for a new tracheostomy.",
-    "7": "Routine daily tube changes are not standard and risk the airway.",
-    "8": "Lying flat raises the work of breathing and is not required."
+    "7": "Routine daily tube changes are not standard and risk the airway."
    },
    "key_point": "New tracheostomy: equipment ready, humidify, monitor breathing and stoma, watch dislodgement and infection.",
    "interaction": {
@@ -775,22 +775,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       4,
+       8
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
        2,
-       3
+       5
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       0,
+       1
       ]
      }
     ]

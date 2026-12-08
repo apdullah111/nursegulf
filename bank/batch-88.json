@@ -817,30 +817,30 @@
    "item_type": "bowtie",
    "stem": "A client with cancer pain has been started on a higher dose of oral morphine. He is now drowsy with a respiratory rate of 7/min and pinpoint pupils. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two problems to anticipate.",
    "options": [
-    "Stop the opioid and support his breathing",
-    "Give the prescribed naloxone",
-    "Respiratory rate and depth",
-    "Level of consciousness",
     "Return of pain as the reversal wears off",
-    "Constipation from the opioid",
+    "Stop the opioid and support his breathing",
     "Give the next scheduled opioid dose on time",
-    "Check his pupils once a shift",
-    "Anticipate that he will need a higher dose tomorrow"
+    "Respiratory rate and depth",
+    "Constipation from the opioid",
+    "Give the prescribed naloxone",
+    "Level of consciousness",
+    "Anticipate that he will need a higher dose tomorrow",
+    "Check his pupils once a shift"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
     0,
     1,
-    2,
     3,
     4,
-    5
+    5,
+    6
    ],
    "explanation_correct": "This is opioid toxicity. Stopping the drug and supporting breathing with naloxone are the actions, respiratory rate and consciousness are what to monitor, and the return of pain and constipation are what to anticipate as the reversal wears off.",
    "explanations_wrong": {
-    "6": "Giving the next opioid dose would deepen the toxicity.",
-    "7": "Checking pupils once a shift is far too infrequent for this client.",
-    "8": "A higher dose tomorrow is not the anticipated problem; the pain returning is."
+    "2": "Giving the next opioid dose would deepen the toxicity.",
+    "7": "A higher dose tomorrow is not the anticipated problem; the pain returning is.",
+    "8": "Checking pupils once a shift is far too infrequent for this client."
    },
    "key_point": "Opioid toxicity: stop the drug, support breathing, naloxone, watch breathing and consciousness.",
    "interaction": {
@@ -854,22 +854,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       1,
+       5
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       3,
+       6
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       0,
+       4
       ]
      }
     ]

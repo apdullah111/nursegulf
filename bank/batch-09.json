@@ -236,21 +236,21 @@
    "item_type": "bowtie",
    "stem": "A patient has a 35% burn to the chest and both arms after a house fire, with singed nasal hair and a hoarse voice. Complete the grid: select the two actions to take, the two parameters to monitor and the two complications to anticipate.",
    "options": [
-    "Assess the airway and prepare for early intubation",
-    "Start the prescribed fluid resuscitation",
-    "Urine output",
-    "Airway patency and voice quality",
+    "Anticipate hyperglycaemia as the main complication",
     "Airway oedema",
+    "Assess the airway and prepare for early intubation",
     "Circumferential chest burns restricting ventilation",
-    "Give oral fluids to replace losses",
+    "Airway patency and voice quality",
     "Monitor temperature every eight hours",
-    "Anticipate hyperglycaemia as the main complication"
+    "Give oral fluids to replace losses",
+    "Start the prescribed fluid resuscitation",
+    "Urine output"
    ],
    "explanation_correct": "Airway burns with a hoarse voice predict rapid oedema, so securing the airway and starting fluid resuscitation come first. Urine output and airway patency are the parameters, and airway oedema and restrictive chest burns are the complications.",
    "explanations_wrong": {
-    "6": "Oral fluids cannot replace the losses from a 35% burn and risk aspiration.",
-    "7": "Eight-hourly temperature monitoring is far too infrequent in a major burn.",
-    "8": "Hyperglycaemia can occur but is not the complication this presentation points to."
+    "0": "Hyperglycaemia can occur but is not the complication this presentation points to.",
+    "5": "Eight-hourly temperature monitoring is far too infrequent in a major burn.",
+    "6": "Oral fluids cannot replace the losses from a 35% burn and risk aspiration."
    },
    "key_point": "Burns with hoarse voice: secure the airway, fluids, watch urine and airway.",
    "interaction": {
@@ -264,34 +264,34 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       2,
+       7
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       4,
+       8
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       1,
+       3
       ]
      }
     ]
    },
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
     2,
     3,
     4,
-    5
+    7,
+    8
    ],
    "id": "nclex-0157"
   },

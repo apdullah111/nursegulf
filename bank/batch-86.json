@@ -975,30 +975,30 @@
    "item_type": "bowtie",
    "stem": "A 62-year-old man is one day after an open cholecystectomy. He is breathing shallowly, has a temperature of 38.1 C, reduced air entry at both bases and a saturation of 92% on room air. Complete the grid by selecting the two actions to take, the two parameters to monitor and the two conditions to anticipate.",
    "options": [
+    "Pneumonia",
+    "Breath sounds at both bases",
+    "Anticipate a pulmonary embolism as the first complication",
+    "Monitor the temperature once a day",
+    "Keep him flat and encourage him to rest quietly",
+    "Respiratory rate and oxygen saturation",
     "Help him sit up and cough with supported deep breaths",
     "Give the prescribed analgesia so he can breathe deeply",
-    "Respiratory rate and oxygen saturation",
-    "Breath sounds at both bases",
-    "Pneumonia",
-    "Respiratory failure",
-    "Keep him flat and encourage him to rest quietly",
-    "Monitor the temperature once a day",
-    "Anticipate a pulmonary embolism as the first complication"
+    "Respiratory failure"
    ],
-   "correct_index": 0,
+   "correct_index": 6,
    "correct_indices": [
     0,
     1,
-    2,
-    3,
-    4,
-    5
+    5,
+    6,
+    7,
+    8
    ],
    "explanation_correct": "This is atelectasis after abdominal surgery. Upright coughing with analgesia opens the bases; breathing rate, saturation and breath sounds track the response; pneumonia and respiratory failure are the complications to watch for.",
    "explanations_wrong": {
-    "6": "Lying flat and resting quietly allows the bases to collapse further.",
-    "7": "Daily temperature monitoring is too infrequent for a client who is deteriorating.",
-    "8": "A pulmonary embolism is a possible complication of surgery but not the one these findings point to first."
+    "2": "A pulmonary embolism is a possible complication of surgery but not the one these findings point to first.",
+    "3": "Daily temperature monitoring is too infrequent for a client who is deteriorating.",
+    "4": "Lying flat and resting quietly allows the bases to collapse further."
    },
    "key_point": "Atelectasis: sit up, cough with analgesia, watch breathing and saturation.",
    "interaction": {
@@ -1012,22 +1012,22 @@
      {
       "bucket": "actions_to_take",
       "correct_indices": [
-       0,
-       1
+       6,
+       7
       ]
      },
      {
       "bucket": "parameters_to_monitor",
       "correct_indices": [
-       2,
-       3
+       1,
+       5
       ]
      },
      {
       "bucket": "potential_complications",
       "correct_indices": [
-       4,
-       5
+       0,
+       8
       ]
      }
     ]
