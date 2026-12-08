@@ -86,16 +86,10 @@ export function normalizeItem(raw: any, index: number): Item {
   const itemType = normalizeType(raw.item_type ?? raw.itemType, correctIndices.length);
 
   // explanations_wrong lists the wrong options in order
-  const wrongExplanations: Record<number, string> = {};
   const wrongTexts = arr(raw.explanations_wrong ?? raw.explanationsWrong).map((t: any) => str(t));
-  let w = 0;
-  if (itemType !== 'matrix') {
-    options.forEach((_, i) => {
-      if (correctIndices.includes(i)) return;
-      if (wrongTexts[w]) wrongExplanations[i] = wrongTexts[w];
-      w += 1;
-    });
-  }
+  const wrongExplanations = itemType !== 'matrix'
+    ? mapWrongExplanations(wrongTexts, options, correctIndices.length ? correctIndices : [correctIndex])
+    : {};
 
   return {
     id: str(raw.id, `item-${index}`),
@@ -238,6 +232,24 @@ export function onReviewReady(fn: () => void) {
   return () => { reviewListeners.delete(fn); };
 }
 
+/* explanations_wrong arrives as an array of reasons in the order of the wrong options, and it is
+   written onto the item by two different writers: the bank as it assembles, and the review payload
+   when it lands afterwards. Assigning the array straight onto the item keys it 0, 1, 2, and the
+   renderer reads option numbers, so the wrong-option block listed options 0, 1, 2 with the reasons
+   for options 1, 2, 3: a correct answer printed as wrong, under another option's reasoning. One
+   mapping, used by both writers. */
+function mapWrongExplanations(raw: any, options: string[], correctIndices: number[]): Record<number, string> {
+  const texts = arr(raw).map((t: any) => str(t));
+  const out: Record<number, string> = {};
+  let w = 0;
+  options.forEach((_, i) => {
+    if (correctIndices.includes(i)) return;
+    if (texts[w]) out[i] = texts[w];
+    w += 1;
+  });
+  return out;
+}
+
 /* Every Bank built on this page. A section load builds its own Bank and never writes bankCache, so
    re-attaching the rationale only to the cached bank left the practice screen's items with an empty
    explanation for good: the heading rendered, the paragraph under it never had text. */
@@ -249,7 +261,10 @@ function attachReview(bank: Bank) {
     const r = reviewMap!.get(it.id);
     if (!r) return;
     if (r.e) it.explanationCorrect = r.e;
-    if (r.w && Object.keys(r.w).length) it.wrongExplanations = r.w;
+    if (r.w) {
+      const mapped = mapWrongExplanations(r.w, it.options, it.correctIndices);
+      if (Object.keys(mapped).length) it.wrongExplanations = mapped;
+    }
     if (r.k) it.keyPoint = r.k;
   });
 }
