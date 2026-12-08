@@ -2293,17 +2293,17 @@
           "origin": "generic",
           "prompt": "What does a patient need to be taught before discharge after sternotomy?",
           "options": [
-            "Nothing specific",
-            "Sternal precautions: no lifting, pushing or pulling with the arms, how to brace when coughing, and what to report",
-            "To rest completely in bed",
-            "To return to work in a week"
+            "That he must not lift, push or pull with his arms for six weeks, and must keep to that limit whatever he feels able to do",
+            "That there is no set weight limit, that he should use both arms together and keep his upper arms close to his body when lifting or pushing, brace the incision when coughing, and report clicking, instability or increasing wound pain",
+            "That he can return to heavy lifting as soon as the wound looks healed, with no particular technique to follow",
+            "That the sternum is fully united by the time he leaves hospital, so no precautions apply at home"
           ],
           "correct": 1,
-          "why": "The sternum takes weeks to unite. Precautions, bracing and the warning signs of instability are the discharge teaching that prevents readmission.",
+          "why": "Sternal precautions have changed. The current patient education no longer sets a weight limit; it teaches moving with both arms together and the upper arms kept close to the body, bracing the incision when coughing, and reporting signs of instability. Older guidance that restricted lifting, pushing and pulling is still widely repeated and is what the wrong options describe.",
           "source": {
             "kind": "document",
-            "label": "Memorial Sloan Kettering patient education, how to protect your sternum after median sternotomy (all rights owned and reserved by MSKCC): splint the incision with a pillow when coughing or sneezing, keep the upper arms close to the body when lifting, pushing or pulling, and do not lift or carry more than 10 pounds; read 8 Dec 2026",
-            "url": "https://www.mskcc.org/cancer-care/patient-education/how-protect-your-sternum-after-surgery"
+            "label": "UW Medicine patient education, movement recommendations and precautions after thoracic surgery with a sternal incision, and University Hospitals Southampton cardiac surgery patient information (hospital patient information, no reuse terms stated): there is no weight restriction after sternotomy, and the advice is to use both arms together and keep the upper arms close to the body when lifting, pushing or pulling, and to support the incision when coughing; both note that the older restriction on lifting has been withdrawn; read 8 Dec 2026",
+            "url": "https://healthonline.washington.edu/sites/default/files/record_pdfs/Movement-Recommendations-Precautions-Thoracic-Surgery-Sternal-Incision_01-2024_a11y.pdf"
           },
           "basis": "general"
         },
@@ -2932,19 +2932,19 @@
         {
           "id": "daf-14",
           "origin": "generic",
-          "prompt": "What is included in sternal precautions at discharge?",
+          "prompt": "A patient three days after sternotomy asks whether he can lift a kettle and carry shopping bags. What do you tell him?",
           "options": [
-            "No restrictions at all, because the sternum has healed by the time the patient goes home",
-            "No lifting, pushing or pulling with the arms, bracing when coughing, and the warning signs to report",
-            "Bed rest for the first six weeks at home so that the sternum can heal completely without strain",
-            "Only avoiding driving for the first six weeks, with no other restrictions at all at home"
+            "No, nothing heavier than a cup until the surgeon reviews him at six weeks",
+            "Yes, there is no set weight limit, but use both arms together, keep the upper arms close to the body, and stop if it causes pain or the chest feels unstable",
+            "Yes, and he can go back to the gym as soon as he feels ready, since the bone is already stable",
+            "Only if someone else is in the house, because the sternum cannot take any load at all in the first month"
           ],
           "correct": 1,
-          "why": "The sternum takes weeks to unite. Precautions and warning signs prevent dehiscence and readmission.",
+          "why": "The current advice is that there is no weight restriction after sternotomy, and that the safe technique is what matters: both arms together, upper arms kept close to the body, and stopping if it hurts or the chest feels unstable. The old rule that he may not lift, push or pull at all has been withdrawn, and telling him that is both out of date and needlessly restrictive.",
           "source": {
             "kind": "document",
-            "label": "Memorial Sloan Kettering patient education, how to protect your sternum after median sternotomy (all rights owned and reserved by MSKCC): splint the incision with a pillow when coughing or sneezing, keep the upper arms close to the body when lifting, pushing or pulling, and do not lift or carry more than 10 pounds; read 8 Dec 2026",
-            "url": "https://www.mskcc.org/cancer-care/patient-education/how-protect-your-sternum-after-surgery"
+            "label": "UW Medicine patient education, movement recommendations and precautions after thoracic surgery with a sternal incision, and University Hospitals Southampton cardiac surgery patient information (hospital patient information, no reuse terms stated): there is no weight restriction after sternotomy, and the advice is to use both arms together and keep the upper arms close to the body when lifting, pushing or pulling, and to support the incision when coughing; both note that the older restriction on lifting has been withdrawn; read 8 Dec 2026",
+            "url": "https://healthonline.washington.edu/sites/default/files/record_pdfs/Movement-Recommendations-Precautions-Thoracic-Surgery-Sternal-Incision_01-2024_a11y.pdf"
           },
           "basis": "general"
         },
