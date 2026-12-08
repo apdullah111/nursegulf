@@ -590,3 +590,13 @@ state, which is the only place a real reading is recorded, and a row nobody has 
 A row is stamped only when a request actually fetched its page. First pass: 1,215 rows stamped
 2026-12-08, 0 dead, 29 could-not-judge (the KFSHRC shell and the two aggregators). The rest are
 unread, and say so.
+
+## Sources skipped because robots.txt forbids the fetch, 8 December 2026
+The unit that goes is the host and the path, not the rows that happened to sit there, so the
+collector cannot quietly re-add them:
+- career2.successfactors.eu /career - Dar Al Shifa's own SuccessFactors listing, 12 rows removed.
+- thumbay.mua.hrdepartment.com /hr - Thumbay Hospital's ATS posting, 1 row removed.
+Both were read by linkhealth/check.py, which fetches robots.txt before every request and refuses the
+path. A row we are not allowed to verify has no place in a feed that promises verification. Feed
+6,038 -> 6,025 as a consequence, and no country is left without a source: Saudi Arabia keeps four
+employers (Fakeeh, KFSHRC, HMG, JHAH), the UAE keeps six, and Lebanon's other rows are unaffected.

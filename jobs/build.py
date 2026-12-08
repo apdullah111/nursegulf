@@ -1398,6 +1398,20 @@ def hmg(limit=200):
     print('hmg rows',len(out),file=sys.stderr)
     return out
 
+# Sources whose robots.txt disallows the path we would fetch. The owner's rule (day one): skip
+# sources whose robots or terms forbid it, and say which. The unit that goes is the host and path,
+# not the rows that happen to sit there today, so the collector cannot quietly re-add them.
+# Checked 2026-12-08 by linkhealth/check.py, which reads robots.txt before every fetch:
+#   career2.successfactors.eu  /career  - Dar Al Shifa's own SuccessFactors listing (12 rows)
+#   thumbay.mua.hrdepartment.com /hr    - Thumbay Hospital's ATS posting (1 row)
+ROBOTS_SKIP=[('career2.successfactors.eu','/career'),('thumbay.mua.hrdepartment.com','/hr')]
+def robots_skipped(u):
+    h=re.sub(r'^https?://([^/]+).*',r'\1',u or '')
+    pth=re.sub(r'^https?://[^/]+','',u or '')
+    for hh,pp in ROBOTS_SKIP:
+        if h==hh and pth.startswith(pp): return True
+    return False
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('LB','Lebanon','لبنان'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
@@ -1716,6 +1730,12 @@ def emit(rows,probe=False):
             except Exception: continue
     CHECKED={v['url']:v.get('last_check') for k,v in (_lh or {}).items() if k.startswith('jobs:') and v.get('url')}
     print('last_checked: %d rows carry a real reading'%len(CHECKED),file=sys.stderr)
+    _rb=[r for r in rows if robots_skipped(r.get('url'))]
+    if _rb:
+        _bysrc={}
+        for r in _rb: _bysrc[r.get('source','?')]=_bysrc.get(r.get('source','?'),0)+1
+        print(f'robots_skip: dropping {len(_rb)} rows {_bysrc}',file=sys.stderr)
+    rows=[r for r in rows if not robots_skipped(r.get('url'))]
     rows=verify_live(rows,probe=probe)
     seen=set(); ded=[]; url_seen=set(); dup_url_dropped=[]
     today=datetime.date.today().isoformat()
