@@ -5661,6 +5661,15 @@
           },
           "basis": "standards"
         }
+      ],
+      "photos": [
+        {
+          "src": "photos/kasr-al-ainy.webp",
+          "caption": "The hospital from the street",
+          "alt": "The Kasr Al Ainy facade and clock tower, seen from the street",
+          "credit": "the hospital's page on the Cairo University Faculty of Medicine site",
+          "section": "Overview"
+        }
       ]
     },
     {
@@ -6227,7 +6236,6 @@
       "items": [],
       "finding": "Profile facts, the second hospital and its size come from the group's own About page and the chief executive's message. The careers page exists with a Nurse filter; no nursing interview account found. No bed count for the Bneid Al Gar hospital is published on the page read.",
       "notes": [],
-      "assets_pending": true,
       "rank": 1,
       "logo": "logos/al-salam-international-hospital.png",
       "logo_source": "https://dec35x714wl62.cloudfront.net/assets/uploads/default/_300xAUTO_crop_center-center_none/241199/al-salam-hospital-logo.webp",
@@ -6303,7 +6311,6 @@
       "items": [],
       "finding": "Founded date, size and department list come from the hospital's own pages. The Work With Us page exists but its content is script-rendered and no vacancy list could be read.",
       "notes": [],
-      "assets_pending": true,
       "rank": 2,
       "photo": "photos/royale-hayat-hospital.webp",
       "photo_source": "https://royal-hayat.s3.eu-central-1.amazonaws.com/department/Department+Photos/Department+Photos/Anesthesia/1.JPG",
@@ -6311,14 +6318,25 @@
       "photo_what": "an anaesthetist at work beside a patient",
       "photos": [
         {
+          "src": "photos/royale-hayat-hospital.webp",
+          "caption": "An anaesthetist at work",
+          "alt": "An anaesthetist at work beside a patient",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
           "src": "photos/royale-hayat-hospital-g2.webp",
           "caption": "A corridor inside the hospital",
-          "credit": "the hospital's own website"
+          "alt": "A wood-panelled corridor with a seating alcove",
+          "credit": "the hospital's own website",
+          "section": "Overview"
         },
         {
           "src": "photos/royale-hayat-hospital-g3.webp",
           "caption": "A surgical team at work",
-          "credit": "the hospital's own website"
+          "alt": "A surgical team at work in an operating theatre",
+          "credit": "the hospital's own website",
+          "section": "The wards"
         }
       ]
     },
@@ -6394,7 +6412,6 @@
       "items": [],
       "finding": "Founded date, status and department list from the clinic's own pages. Its street address is published on its home page (Jabriya, Block 8). No bed count and no vacancy list read.",
       "notes": [],
-      "assets_pending": true,
       "rank": 3,
       "logo": "logos/hadi-clinic.png",
       "logo_source": "https://www.hadiclinic.com.kw/public/front-asset/favicon/android-icon-192x192.png",
@@ -6402,7 +6419,16 @@
       "photo": "photos/hadi-clinic.webp",
       "photo_source": "https://www.hadiclinic.com.kw/public/assets/images/banners/1733399104.webp",
       "photo_page": "https://www.hadiclinic.com.kw/",
-      "photo_what": "the clinic building, with the Kuwaiti flag and the clinic's own flag bearing its mark in front of it"
+      "photo_what": "the clinic building, with the Kuwaiti flag and the clinic's own flag bearing its mark in front of it",
+      "photos": [
+        {
+          "src": "photos/hadi-clinic.webp",
+          "caption": "The clinic building",
+          "alt": "The Hadi Clinic building, with the Kuwaiti flag and the clinic's own flag in front of it",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
     },
     {
       "id": "kuwait-hospital",
@@ -6476,7 +6502,6 @@
       "items": [],
       "finding": "The vacancies page is the strongest hiring evidence of the seven Kuwaiti sites read: named units and a stated experience bar. No founding year or bed count published.",
       "notes": [],
-      "assets_pending": true,
       "rank": 4,
       "logo": "logos/kuwait-hospital.png",
       "logo_source": "https://kuwaithospital.com.kw/wp-content/uploads/2025/12/KH-logo-for-back-side1-e1766726845612.png",
@@ -6554,7 +6579,6 @@
       "items": [],
       "finding": "Origin story, founder and the site's own counters come from its About page; the nursing post comes from its careers subdomain. No bed count published.",
       "notes": [],
-      "assets_pending": true,
       "rank": 5,
       "logo": "logos/taiba-hospital.png",
       "logo_source": "https://www.taibahospital.com/wp-content/uploads/2022/05/Header-Logo.png",
@@ -6562,7 +6586,16 @@
       "photo": "photos/taiba-hospital.webp",
       "photo_source": "https://www.taibahospital.com/wp-content/uploads/2026/11/Taiba_Hospital_Banner_EN@1x-1-Topaz-Gigapixel-1.jpg",
       "photo_page": "https://www.taibahospital.com/",
-      "photo_what": "the hospital building, cropped from the hospital's own banner photograph"
+      "photo_what": "the hospital building, cropped from the hospital's own banner photograph",
+      "photos": [
+        {
+          "src": "photos/taiba-hospital.webp",
+          "caption": "The hospital building",
+          "alt": "The Taiba Hospital building",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
     },
     {
       "id": "al-seef-hospital",
@@ -6634,7 +6667,6 @@
       "items": [],
       "finding": "Founded year and workforce numbers come from the hospital's own pages. The careers page is values-led, with no live vacancy list read. No bed count published.",
       "notes": [],
-      "assets_pending": true,
       "rank": 6
     },
     {
@@ -6708,13 +6740,21 @@
       "items": [],
       "finding": "Bed count, ownership and the hiring route all come from the hospital's own pages. The Staff Nurse post gives the clearest application mechanic of the seven: email a CV and certificates.",
       "notes": [],
-      "assets_pending": true,
       "rank": 7,
       "photo": "photos/new-mowasat-hospital.webp",
       "photo_source": "https://www.newmowasat.com/uploads/default/_1200x630_crop_center-center_82_none/New-Mowasat-Clinics.jpg",
       "photo_page": "https://www.newmowasat.com/about-us/introduction",
       "photo_taken": "2026-12-08",
-      "photo_what": "the New Mowasat Clinics building with its \"Now Open\" banner on the frontage"
+      "photo_what": "the New Mowasat Clinics building with its \"Now Open\" banner on the frontage",
+      "photos": [
+        {
+          "src": "photos/new-mowasat-hospital.webp",
+          "caption": "The New Mowasat Clinics building",
+          "alt": "The New Mowasat Clinics building, with its Now Open banner on the frontage",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
     },
     {
       "id": "al-nahdha-hospital",
@@ -6791,7 +6831,6 @@
       "items": [],
       "finding": "Facts come from the ministry's own hospital page. No photograph of the hospital is published on it. No current bed count and no vacancies page.",
       "notes": [],
-      "assets_pending": true,
       "rank": 1
     },
     {
@@ -6869,7 +6908,6 @@
       "items": [],
       "finding": "Everything comes from the ministry's own page. No photograph of the hospital is published on it.",
       "notes": [],
-      "assets_pending": true,
       "rank": 2
     },
     {
@@ -6951,7 +6989,6 @@
       "items": [],
       "finding": "Facts from the ministry page. No photograph of the hospital published there.",
       "notes": [],
-      "assets_pending": true,
       "rank": 3
     },
     {
@@ -7026,7 +7063,6 @@
       "items": [],
       "finding": "Profile and hiring from the hospital's own site. Photographs: an exterior of the outpatient building and an interior of the main lobby, both published by the hospital.",
       "notes": [],
-      "assets_pending": true,
       "photo": "photos/muscat-private-hospital.webp",
       "photo_source": "https://backend.muscatprivatehospital.com/wp-content/uploads/2026/10/mph-outpatient-building.jpg",
       "photo_page": "https://muscatprivatehospital.com/en/",
@@ -7036,7 +7072,16 @@
       "interior_source": "https://backend.muscatprivatehospital.com/wp-content/uploads/2026/09/mph-specialties-menu-lobby.jpg",
       "interior_page": "https://muscatprivatehospital.com/en/",
       "interior_what": "main lobby",
-      "rank": 4
+      "rank": 4,
+      "photos": [
+        {
+          "src": "photos/muscat-private-hospital.webp",
+          "caption": "The outpatient building",
+          "alt": "The outpatient building at Muscat Private Hospital, seen from the street",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
     },
     {
       "id": "royal-hospital",
@@ -7109,7 +7154,6 @@
       "items": [],
       "finding": "Facts from the ministry page. No photograph of the hospital is published on it.",
       "notes": [],
-      "assets_pending": true,
       "rank": 5
     },
     {
@@ -7188,7 +7232,6 @@
       "items": [],
       "finding": "The ministry page gives beds, ICU types and history. No photograph of the hospital is published on it.",
       "notes": [],
-      "assets_pending": true,
       "rank": 6,
       "photo": null,
       "photo_source": null,
@@ -7269,13 +7312,21 @@
       "items": [],
       "finding": "Group facts from its own site. No usable photograph of this hospital came back from the pages read.",
       "notes": [],
-      "assets_pending": true,
       "rank": 7,
       "photo": "photos/badr-al-samaa-hospital.webp",
       "photo_source": "https://ruwi.badralsamaahospitals.com/",
       "photo_page": "https://ruwi.badralsamaahospitals.com/",
       "photo_taken": "2026-12-08",
-      "photo_what": "the Ruwi hospital building from the street, the Badr Al Samaa sign across the frontage"
+      "photo_what": "the Ruwi hospital building from the street, the Badr Al Samaa sign across the frontage",
+      "photos": [
+        {
+          "src": "photos/badr-al-samaa-hospital.webp",
+          "caption": "The Ruwi hospital from the street",
+          "alt": "The Badr Al Samaa hospital building in Ruwi, with the hospital's sign across the frontage",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        }
+      ]
     },
     {
       "id": "sultan-qaboos-hospital",
@@ -7355,7 +7406,6 @@
       "items": [],
       "finding": "Facts from the ministry page. No photograph of the hospital is published on it.",
       "notes": [],
-      "assets_pending": true,
       "rank": 8
     }
   ]
