@@ -26,6 +26,16 @@ let SITE_GRAPH_OUT = null;
 const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
 
+/* prerender is not idempotent: a second run on the same dist takes the previous run's landing page
+   as its shell and grows every app page by about 18 KB. It must run once on a fresh vite build,
+   which build:site does, so a second run is a mistake worth stopping for rather than inflating. */
+if (fs.existsSync(path.join(DIST, 'sim', 'index.html'))) {
+  throw new Error(
+    'prerender: dist/sim/index.html already exists. prerender runs once on a fresh vite build; a ' +
+      'second run would use the previous run as its shell and grow every app page by ~18 KB.'
+  );
+}
+
 /* The drug fragments are source, not pages. vite copies public/ wholesale, so they land in dist and
    the sitemap coverage check below would read them as served pages with no sitemap entry. They are
    removed here, before any check runs; the documents that replace them are assembled at the end. */
@@ -335,6 +345,10 @@ if (empty.length) {
 /* The floor and the reading are in scripts/page-text.mjs, with the reasoning that belongs to them:
    149 is /credits/ measured, a proxy fitted to today's shortest page, and the honest response to a
    thin page that passes is to look at the page rather than raise the floor. */
+/* Blind spot, recorded so nobody reads an exclusion as a statement about the page: this gate walks
+   the app routes and reads their rendered body, so a static file copied into the build is measured
+   as 0 characters however much text it carries. /privacy.html/ is excluded from the sitemap for
+   that reason, not because the page is empty. */
 const thin = [];
 for (const r of APP_ROUTES_WITH_CONTENT) {
   const file = path.join(DIST, r.path, 'index.html');
