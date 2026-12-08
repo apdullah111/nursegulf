@@ -529,6 +529,59 @@ def orc2(): return orc(ORC_TENANTS[1][0])
 def orc3(): return orc(ORC_TENANTS[2][0])
 
 
+# ---------------- Aster DM Healthcare, Oman + Qatar (reopened 2026-12-08) ----------------
+# Same Oracle tenant as orc3, but the description gate is the public posting page, not the API detail call.
+# These requisitions carry no description text at all (API fields empty, public page shows title, category,
+# posting date, locations, schedule and Apply, no prose), so rows ship without a summary and say so in SOURCES.md.
+ASTER_HOST='hcdt.fa.us2.oraclecloud.com'; ASTER_SITE='CX'
+ASTER_GULF_CC={'OM','QA'}
+def astergulf():
+    reqs={}
+    for kw in ORC_KW:
+        u=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+           f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={ASTER_SITE},limit=200,keyword={kw},sortBy=POSTING_DATES_DESC')
+        j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
+        for r in ((j.get('items') or [{}])[0].get('requisitionList') or []):
+            if r.get('Id'): reqs[str(r['Id'])]=r
+    if not reqs:
+        raise RuntimeError('Aster tenant returned no requisitions at all - endpoint or site number changed')
+    out=[]
+    for jid,lr in reqs.items():
+        raw=(lr.get('Title') or '').strip()
+        role=raw.split('.Nursing Services.')[0].strip()
+        if not NURSE.search(role): continue
+        du=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
+            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_SITE}%22')
+        it={}
+        try:
+            dj=_orc_json(urllib.parse.quote(du,safe=':/?=&;,%"'),tries=2)
+            it=(dj.get('items') or [{}])[0] or {}
+        except Exception:
+            it={}
+        cc=(it.get('PrimaryLocationCountry') or lr.get('PrimaryLocationCountry') or '').upper()
+        if cc not in ASTER_GULF_CC: continue
+        loc=(it.get('PrimaryLocation') or lr.get('PrimaryLocation') or '')
+        city=loc.split(',')[0].strip()
+        if city.lower() in ('oman','qatar'): city=''
+        facility=''
+        if '.Nursing Services.' in raw:
+            facility=raw.split('.Nursing Services.',1)[1].strip()
+        title=role if not facility else f'{role} - {facility}'
+        posted=((it.get('ExternalPostedStartDate') or lr.get('PostedDate') or '')[:10]) or None
+        end=((it.get('ExternalPostedEndDate') or lr.get('PostingEndDate') or '')[:10]) or None
+        if posted:
+            try:
+                if (TODAY-datetime.date.fromisoformat(posted)).days>ORC_MAX_AGE_DAYS: continue   # standing age cap
+            except Exception: pass
+        out.append(dict(title=title,employer='Aster DM Healthcare',city=city,country=cc,
+            url=f'https://{ASTER_HOST}/hcmUI/CandidateExperience/en/sites/{ASTER_SITE}/job/{jid}',
+            posted=posted,deadline=end,source='Aster DM Healthcare',sector='hospital',
+            employment_type=it.get('JobSchedule') or lr.get('JobSchedule') or None,
+            description=None))
+    print('astergulf rows',len(out),file=sys.stderr)
+    return out
+
+
 # ---------------- American Mission Hospital (Bahrain) ----------------
 # Server-rendered careers page: vacancies are plain <li><p> titles, one page, apply by email.
 AMH_URL='https://www.amh.org.bh/careers'
@@ -1047,7 +1100,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
