@@ -20,6 +20,10 @@ export type Doc = {
   download?: string | null;
   url: string;
   publishing_page?: string | null;
+  /** 'guides' rows sit in their own group: reference, not paperwork to print and sign. */
+  section?: string | null;
+  /** true when the publisher refuses automated fetches, so there is no mirrored copy here. */
+  link_only?: boolean | null;
 };
 
 export type DocumentsState =
@@ -40,6 +44,7 @@ export const PURPOSE_LABEL: Record<string, string> = {
   leave: 'Leave and insurance',
   academic: 'Academic and training',
   clinical: 'Clinical and ward paperwork',
+  travel: 'Travel and access',
 };
 
 const PURPOSE_ORDER = Object.keys(PURPOSE_LABEL);
@@ -52,7 +57,7 @@ export const purposeRank = (p: string) => {
 
 /** A file we can hand over. Anything else is a row that explains why it cannot. */
 export const downloadable = (d: Doc) =>
-  (d.status === 'ok' || d.status === 'unverified') && !!d.download;
+  !d.link_only && (d.status === 'ok' || d.status === 'unverified') && !!d.download;
 
 export const fmtSize = (bytes?: number | null) =>
   bytes ? `${Math.round(bytes / 1024)} KB` : '';
@@ -101,7 +106,10 @@ export async function loadDocuments(): Promise<DocumentsState> {
   }
   return {
     kind: 'ok',
-    documents: raw.documents as Doc[],
+    /* A row with status 'link' is a document the publisher will not let a script read: there is no
+       copy here, so the card must not offer a download. Derived here as well as in the build so the
+       two paths cannot disagree. */
+    documents: (raw.documents as Doc[]).map((d) => ({ ...d, link_only: d.link_only ?? d.status === 'link' })),
     counts: (raw.counts || {}) as Record<string, number>,
     probeAt: String(raw.probe_at || raw.generated_at || ''),
   };

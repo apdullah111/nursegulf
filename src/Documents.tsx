@@ -55,9 +55,17 @@ const Card = ({ doc }: { doc: Doc }) => {
   ];
   const shown = rows.filter(([, v]) => v);
   return (
-    <article className="doc-card">
+    /* A stable address per document, so a pathway step can send a reader to the exact card
+       instead of the top of a long page: /documents/#d-<id>. */
+    <article className="doc-card" id={'d-' + doc.id}>
       <h4 className="doc-title">{doc.title}</h4>
-      {downloadable(doc) ? (
+      {doc.link_only ? (
+        /* No mirrored copy: the publisher refuses automated fetches. The control says where the file
+           opens rather than offering a download that would fail. */
+        <a className="doc-btn doc-btn-out" href={doc.url} target="_blank" rel="noopener noreferrer">
+          Open on {hostOf(doc.url)}
+        </a>
+      ) : downloadable(doc) ? (
         <Button doc={doc} />
       ) : (
         <p className="doc-off">
@@ -105,6 +113,33 @@ export const Documents = () => {
 
   useEffect(() => { load(); }, [load]);
 
+  /* A link from a pathway step arrives as /documents/#d-<id>. The browser scrolls to it before the
+     app has hydrated, and the first-visit intro holds the page still while it is up, so the anchor
+     lands at the top instead of on the card. Scroll again once, after the intro has had its moment. */
+  useEffect(() => {
+    const m = /^#d-(.+)$/.exec(window.location.hash);
+    if (!m) return;
+    /* Scrolling once is not enough: the intro holds the page, and rows above the target settle as
+       their own layout lands, so a single scroll can end hundreds of pixels off. Repeat until the
+       card sits at the top, then stop. */
+    const el = document.getElementById('d-' + m[1]);
+    if (!el) return;
+    const timers: number[] = [];
+    const go = () => {
+      const top = el.getBoundingClientRect().top;
+      if (Math.abs(top) > 8) el.scrollIntoView({ block: 'start' });
+    };
+    for (const ms of [0, 350, 900, 1600, 2600]) timers.push(window.setTimeout(go, ms));
+    /* A second anchor on the same page is a fragment change, not a mount: the app does not remount,
+       so the effect above never runs again and the reader stays where they were. */
+    const onHash = () => { if (window.location.hash === '#d-' + m[1]) go(); };
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener('hashchange', onHash);
+    };
+  }, []);
+
   const documents = state.kind === 'ok' ? state.documents : [];
   const q = query.trim().toLowerCase();
 
@@ -112,9 +147,14 @@ export const Documents = () => {
     () => documents.filter((d) => !q || `${d.title} ${d.authority || ''} ${d.country} ${d.line || ''} ${purposeLabel(d.purpose)}`.toLowerCase().includes(q)),
     [documents, q],
   );
-  const countries = countryGroups(matches);
+  /* Paperwork first, then the reference shelf: a station lift list is not a form, and the section
+     holds both without pretending otherwise. */
+  const forms = matches.filter((d) => (d.section || 'forms') !== 'guides');
+  const guides = matches.filter((d) => d.section === 'guides');
+  const countries = countryGroups(forms);
   const total = state.kind === 'ok' ? state.documents.length : 0;
   const verified = state.kind === 'ok' ? state.counts.ok || 0 : 0;
+  const links = state.kind === 'ok' ? state.counts.link || 0 : 0;
 
   return (
     <div className="doc-wrap">
@@ -123,7 +163,7 @@ export const Documents = () => {
         <h1>Every official form, ready to print</h1>
         <p className="doc-lede">The forms a nurse actually has to print, sign and hand in, fetched from the authority that publishes each one and served from this site. Print it, fill it in, hand it over.</p>
         {state.kind === 'ok' && (
-          <p className="doc-stamp">{total} documents · {verified === total ? 'all verified' : `${verified} verified`} · last sweep {fmtChecked(state.probeAt)}</p>
+          <p className="doc-stamp">{total} documents · {verified} verified{links ? ` · ${links} open on the publisher's site` : ''} · last sweep {fmtChecked(state.probeAt)}</p>
         )}
       </header>
 
@@ -163,7 +203,7 @@ export const Documents = () => {
       )}
 
       {countries.map((country) => {
-        const rows = matches.filter((d) => (d.country || 'Other') === country);
+        const rows = forms.filter((d) => (d.country || 'Other') === country);
         const purposes = Array.from(new Set(rows.map((d) => d.purpose || 'licensure'))).sort((a, b) => purposeRank(a) - purposeRank(b));
         return (
           <section className="doc-country" key={country} id={`doc-${country.replace(/[^a-z]+/gi, '-').toLowerCase()}`}>
@@ -183,6 +223,16 @@ export const Documents = () => {
           </section>
         );
       })}
+
+      {guides.length > 0 && (
+        <section className="doc-country" id="doc-guides">
+          <h2>Guides and reference</h2>
+          <p className="doc-count">{guides.length} document{guides.length === 1 ? '' : 's'}</p>
+          <div className="doc-grid">
+            {guides.slice().sort((a, b) => a.title.localeCompare(b.title)).map((d) => <Card key={d.id} doc={d} />)}
+          </div>
+        </section>
+      )}
 
       <p className="doc-note doc-foot">Every address is re-checked every five hours. A file that changes at the publisher is taken down at once and stays down until the new version has survived a whole sweep, so nothing here is offered on trust. A publisher that refuses automated checks never takes a file down; the date behind Details is the last time we did read it.</p>
     </div>

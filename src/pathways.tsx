@@ -44,6 +44,7 @@ export type Page = {
 // ------------------------------------------------------------------ sources
 
 import { S } from './pathways-sources';
+import { DOC_LINKS } from './generated/documents';
 import { egyptPage } from './pathways-egypt';
 import { snlePage } from './pathways-snle';
 import { usPage } from './pathways-us';
@@ -369,6 +370,16 @@ export const pathwayById = (id?: string) => PATHWAY_PAGES.find((p) => p.id === i
 
 // ------------------------------------------------------------------ components
 
+/* A pathway page hands out no files. Every source that is a document on this site resolves to its
+   card in Documents, so the reader lands on the form itself, with the publisher and the date beside
+   it, instead of downloading a copy from here. A source that is a page (not a document) keeps its
+   own address. */
+const BASE_PATH = (import.meta as any).env?.BASE_URL || '/';
+const docsHref = (url: string) => {
+  const id = DOC_LINKS[url];
+  return id ? `${BASE_PATH}documents/#d-${id}` : null;
+};
+
 function SrcLinks({ src }: { src?: Src[] }) {
   if (!src?.length) return null;
   return (
@@ -376,7 +387,11 @@ function SrcLinks({ src }: { src?: Src[] }) {
       {src.map((s, i) => (
         <span key={s.url}>
           {i > 0 && ' · '}
-          <a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+          {docsHref(s.url) ? (
+            <a href={docsHref(s.url)!}>{s.label}</a>
+          ) : (
+            <a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+          )}
         </span>
       ))}
     </span>
@@ -488,7 +503,13 @@ export function PathwayPage({ page, go }: { page: Page; go: (n: string, a?: stri
         <p className="pw-intro">Every link below goes to the body that owns the fact, not to a summary of it.</p>
         <ul className="pw-sources">
           {page.sources.map((s) => (
-            <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>
+            <li key={s.url}>
+              {docsHref(s.url) ? (
+                <a href={docsHref(s.url)!}>{s.label}</a>
+              ) : (
+                <a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+              )}
+            </li>
           ))}
         </ul>
       </section>

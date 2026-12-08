@@ -693,6 +693,34 @@ STEP_FALLBACK = {0: 'Before anything U.S.', 1: 'State board of nursing',
                  6: 'Immigration', 7: 'Licence, verification and renewal'}
 
 
+def documents_map():
+    """sha256 -> the Documents card that holds this file, and url -> card for rows without a hash.
+
+    The two catalogues share the hashes because they are the same bytes, so the hash is a real
+    identity rather than a title match. A pathway page hands out no files any more: each row sends
+    the reader to its card in Documents.
+    """
+    by_sha, by_url = {}, {}
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, '..', 'documents', 'manifest.json')
+    try:
+        m = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return by_sha, by_url
+    for d in m.get('documents', []):
+        if d.get('sha256'):
+            by_sha[d['sha256']] = d['id']
+        if d.get('url'):
+            by_url[d['url']] = d['id']
+        for alt in d.get('also_at') or []:
+            by_url[alt] = d['id']
+    return by_sha, by_url
+
+
+DOCS_BY_SHA, DOCS_BY_URL = documents_map()
+DOCS_HREF = '/nursegulf/documents/#d-'
+
+
 def row(e):
     st = e['status']
     sup = '<span class="fg-chip fg-chip-sup">Superseded</span>' if e['superseded'] else ''
@@ -706,10 +734,13 @@ def row(e):
     fmt = f'<span class="fg-badge fg-b-{e["format"].replace("-", "")}">{esc(FMT_LABEL.get(e["format"], e["format"]))}</span>'
     kb = f'{e["bytes"]//1024} KB' if e.get('bytes') else ''
 
-    if st in ('ok', 'unverified') and e['download']:
+    card = DOCS_BY_SHA.get(e.get('sha256') or '') or DOCS_BY_URL.get(e['url'])
+    if st in ('ok', 'unverified') and card:
         extra = 'could not re-check' if st == 'unverified' else f'sha256 {esc((e["sha256"] or "")[:12])}'
-        dl = (f'<a class="fg-dl" href="{esc(e["download"])}" download>Download'
+        dl = (f'<a class="fg-dl" href="{DOCS_HREF}{esc(card)}">Get it in Documents'
               f'<span class="fg-note">{kb} · {extra}</span></a>')
+    elif st in ('ok', 'unverified') and e['download']:
+        dl = '<span class="fg-none">Not in Documents yet</span>'
     elif st in ('changed', 'missing', 'retired'):
         dl = '<span class="fg-none">Taken down</span>'
     else:
@@ -741,7 +772,7 @@ def row(e):
             f'<td class="fg-f" data-label="Format">{fmt}</td>'
             f'<td class="fg-v" data-label="Last verified">{ver}</td>'
             f'<td class="fg-a" data-label="From NurseGulf">{dl}</td>'
-            f'<td class="fg-o" data-label="Publisher"><a href="{esc(e["url"])}" target="_blank" rel="noopener">Official original</a></td>'
+            f'<td class="fg-o" data-label="Publisher">{esc(host_of(e["url"]))}</td>'
             f'</tr>')
 
 
@@ -835,6 +866,15 @@ th{font-size:var(--fs-meta);text-transform:uppercase;letter-spacing:.06em;color:
 </style>"""
 
 
+def notice_link(n):
+    """A notice whose source is a document on this site points at its card, not at the file."""
+    card = DOCS_BY_URL.get(n.get('url') or '')
+    if card:
+        return f'<a href="{DOCS_HREF}{esc(card)}">Read it in Documents</a>'
+    return (f'<a href="{esc(n.get("url") or "")}" target="_blank" rel="noopener">'
+            f'Read it at the publisher</a>')
+
+
 def render_page(m):
     docs = list(m['documents'])
     pages = list(m['pages'])
@@ -867,10 +907,8 @@ def render_page(m):
                 body += row(it) if 'status' in it else page_row(it)
         label = f'Step {step}' if step is not None else 'Also'
         nfiles, nlinks = len(rows), len(links)
-        meta = f'{nfiles} file{"s" if nfiles != 1 else ""}' + (
+        meta = f'{nfiles} document{"s" if nfiles != 1 else ""}' + (
             f' · {nlinks} link{"s" if nlinks != 1 else ""}' if nlinks else '')
-        if not nfiles:
-            meta += ' · nothing to download on this step'
         return (f'<article class="pw-step" id="{pathway}-step-{step}">'
                 f'<div class="pw-step-head"><span class="pw-n">{esc(label)}</span>'
                 f'<h3>{esc(title)}</h3></div>'
@@ -883,8 +921,9 @@ def render_page(m):
         blocks = ''.join(step_block(pid, s) for s in steps)
         n = len([d for d in docs if d['pathway'] == pid])
         return (f'<section class="pw-sec" id="{pid}"><h2>{esc(name)}</h2>'
-                f'<p class="fg-intro">{n} documents on this path, each served from this site and each '
-                f'linked to the body that publishes it. {esc(blurb)}</p>{blocks}</section>')
+                f'<p class="fg-intro">{n} documents on this path. Each one sits in '
+                f'<a href="/nursegulf/documents/">Documents</a>, served from this site, with the body '
+                f'that publishes it and the day it was last read. {esc(blurb)}</p>{blocks}</section>')
 
     notice_cards = []
     for n in m['notices']:
@@ -902,7 +941,7 @@ def render_page(m):
             f'<article class="fg-notice"><div class="fg-nhead">{datebit}'
             f'<span class="fg-src">{esc(n.get("source"))}</span></div>'
             f'<h4>{esc(n["title"])}</h4><p>{esc(n.get("summary"))}</p>'
-            f'<div class="fg-nfoot"><a href="{esc(n["url"])}" target="_blank" rel="noopener">Read it at the publisher</a>'
+            f'<div class="fg-nfoot">{notice_link(n)}'
             f'<span class="fg-seen">{esc(seen)}</span></div></article>')
 
     log_rows = ''.join(
@@ -939,8 +978,8 @@ def render_page(m):
 <div class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
-<h1>Every official form, served here and dated</h1>
-<p class="pw-lede">These are the documents the Saudi and US regulators actually publish, downloaded from their own sites and served from this one. Each row shows the day we last checked it and links to the original, so if you are holding an older copy you can see that a newer one exists.</p>
+<h1>The paperwork, in the order it is asked for</h1>
+<p class="pw-lede">These are the documents the Saudi and US regulators actually publish. Every one of them is held in <a href="/nursegulf/documents/">Documents</a>, with the day we last read it and the address it came from, so there is one place to get a form and one date behind it. This page is the order to do them in: each step names the documents it needs and sends you to them.</p>
 <p class="pw-stamp">''' + esc(stamp) + '''</p>
 </header>
 

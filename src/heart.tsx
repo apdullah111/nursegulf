@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from './motion';
+import { detectTier } from './scene/quality';
 const Heart3D = React.lazy(() => {
   try { performance.mark('ng:import-start'); } catch (e) {}
   return import('./Heart3D').then((m) => { try { performance.mark('ng:import-done'); } catch (e) {} return { default: m.Heart3D }; });
@@ -15,9 +16,15 @@ export function Heart() {
   const posterRef = useRef<HTMLImageElement | null>(null);
   // the model and its loader are their own chunks: mount after first paint
   const [mount3d, setMount3d] = useState(false);
+  /* tier 2 is a coarse pointer without the cores or the memory to draw this: the same
+     poster the model itself paints while it loads, and no WebGL context at all. Mounting
+     the scene there cost the landing page 1 frame per second for its first eight seconds
+     on a 4x-throttled mobile profile, so the hero never appeared to respond. */
+  const [posterOnly, setPosterOnly] = useState(false);
   useEffect(() => {
     /* ?lite=1 leaves the page without any 3D: the escape hatch for a slow device */
     if (/(?:^|[?&])lite=1/.test(window.location.hash || window.location.search)) return;
+    if (detectTier() === 2) { setPosterOnly(true); return; }
     /* The model is the heaviest thing on the page. It mounts once the page has loaded and one
        frame has been painted, so its download and its first frame never sit in front of the text.
        Deliberately NOT requestIdleCallback: the field's own animation loop means the browser never
@@ -67,7 +74,7 @@ export function Heart() {
 
   return (
     <div className="heart-stage" ref={ref} aria-hidden>
-      <div className="heart-halo" />
+      <div className="heart-halo" style={posterOnly ? { animation: 'none' } : undefined} />
       <div className="heart-3d">
         {/* nothing stands in for the model: the hero stays empty until the
             anatomical heart itself is on screen, so no other heart is ever seen */}
@@ -80,9 +87,11 @@ export function Heart() {
         />
         {mount3d && <React.Suspense fallback={null}><Heart3D onFirstFrame={() => posterRef.current?.classList.add('is-gone')} /></React.Suspense>}
       </div>
-      <div className="heart-sparks">
-        {Array.from({ length: 9 }).map((_, i) => <i key={i} style={{ ['--i' as any]: i }} />)}
-      </div>
+      {!posterOnly && (
+        <div className="heart-sparks">
+          {Array.from({ length: 9 }).map((_, i) => <i key={i} style={{ ['--i' as any]: i }} />)}
+        </div>
+      )}
     </div>
   );
 }

@@ -31,7 +31,16 @@ const U_PULSE = { value: 0 };
    rim that stands in for light carried through the wall, and one virtual light circling in
    front of the specimen so the highlight travels as it beats. The model is an atlas scan with
    baked per-structure colours, so none of this can come from a texture. */
-function paletteMaterial(name: string, dim: number) {
+function paletteMaterial(name: string, dim: number, cheap = false) {
+  /* the microrelief costs two more evaluations of the value noise on every fragment: four in
+     total, thirty-two sin() per pixel. On a phone the grain alone carries the surface, so the
+     normal perturbation is the part that goes. */
+  const relief = cheap
+    ? ''
+    : `float e = 0.0025;
+          float gx = ngNoise((vObjPos + vec3(e, 0.0, 0.0)) * 190.0) - g1;
+          float gy = ngNoise((vObjPos + vec3(0.0, e, 0.0)) * 190.0) - g1;
+          nW = normalize(nW + vec3(gx, gy, 0.0) * 9.0);`;
   const make = (hex: number, rough: number, metal: number, em: number, coat = 1) => {
     const mat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(hex).multiplyScalar(dim),
@@ -71,10 +80,7 @@ function paletteMaterial(name: string, dim: number) {
           float g1 = ngNoise(vObjPos * 190.0);
           float g2 = ngNoise(vObjPos * 62.0);
           float grain = 0.68 * g1 + 0.32 * g2;
-          float e = 0.0025;
-          float gx = ngNoise((vObjPos + vec3(e, 0.0, 0.0)) * 190.0) - g1;
-          float gy = ngNoise((vObjPos + vec3(0.0, e, 0.0)) * 190.0) - g1;
-          nW = normalize(nW + vec3(gx, gy, 0.0) * 9.0);
+          ${relief}
 
           /* light carried through the wall: a wrapped diffuse plus a red-shifted edge */
           float wrap = clamp(dot(nW, vW) * 0.5 + 0.5, 0.0, 1.0);
@@ -256,7 +262,7 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
 
         for (const m of parts) {
           const name = (m.name || '').toLowerCase();
-          const mat = paletteMaterial(name, state.dim);
+          const mat = paletteMaterial(name, state.dim, tier >= 1);
           /* the specimen carries six per-structure colours (artery, pulmonary, vein,
              muscle, atrium, valve). Repainting by mesh name would flatten them into one
              tissue tone, so the loaded colour wins and the palette only supplies the
@@ -332,9 +338,21 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
         state.ready = true;
         const r = el.getBoundingClientRect();
         if (r.bottom > 0 && r.top < window.innerHeight) hold();
-        onReady?.();
-        draw(0);
-        if (!still) loop();
+        /* Compile before the first frame, asynchronously: the program is large and compiling it
+           inside draw() stalls the main thread for the whole compile, which is the second half of
+           the landing page's opening freeze. */
+        const firstFrame = () => {
+          if (disposed) return;
+          onReady?.();
+          draw(0);
+          if (!still) loop();
+        };
+        const asyncCompile = renderer as unknown as { compileAsync?: (s: THREE.Scene, c: THREE.Camera) => Promise<unknown> };
+        if (typeof asyncCompile.compileAsync === 'function') {
+          asyncCompile.compileAsync(scene, camera).then(firstFrame).catch(firstFrame);
+        } else {
+          firstFrame();
+        }
       },
       undefined,
       () => {
