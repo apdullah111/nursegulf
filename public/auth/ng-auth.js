@@ -946,7 +946,16 @@
      account and merges back whatever is already there, so a new device opens
      with the person's history instead of an empty page. */
   var PROGRESS_KEY = 'ng.store.v2';
+  /* Which account the local store belongs to. No value means the answers were
+     recorded on this browser before anyone signed in. It is what stops two
+     accounts on one browser from ever seeing or receiving each other's work. */
+  var OWNER_KEY = 'ng.store.owner';
   var pushTimer = null;
+
+  function readOwner() { try { return localStorage.getItem(OWNER_KEY) || ''; } catch (e) { return ''; } }
+  function writeOwner(uid) {
+    try { if (uid) localStorage.setItem(OWNER_KEY, uid); else localStorage.removeItem(OWNER_KEY); } catch (e) {}
+  }
 
   function readLocalStore() {
     try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null'); } catch (e) { return null; }
@@ -960,14 +969,21 @@
     var a = local || {}, b = cloud || {};
     var out = { track: a.track || b.track || 'gulf', answers: {}, mocks: [], mistakes: {}, last: a.last || b.last || null };
 
+    /* The answer that is further along wins, and the account wins a tie.
+       A correct answer beats a wrong attempt whatever the clock says, an
+       answer beats no answer, and a local answer never replaces an account
+       answer that is already at least as good as it. That last part is what
+       makes signing in twice on the same browser safe: the second sign-in can
+       only ever move an answer forward. */
     var answers = {};
-    [b.answers, a.answers].forEach(function (src) {
-      Object.keys(src || {}).forEach(function (id) {
-        var v = src[id];
-        if (!v) return;
-        var have = answers[id];
-        if (!have || (v.at || 0) > (have.at || 0)) answers[id] = v;
-      });
+    Object.keys(a.answers || {}).forEach(function (id) { if (a.answers[id]) answers[id] = a.answers[id]; });
+    Object.keys(b.answers || {}).forEach(function (id) {
+      var cloud = b.answers[id];
+      if (!cloud) return;
+      var local = answers[id];
+      if (!local) { answers[id] = cloud; return; }
+      if (!cloud.ok && local.ok) { answers[id] = local; return; }
+      answers[id] = cloud;
     });
     out.answers = answers;
 
@@ -1007,31 +1023,64 @@
 
   async function pushProgress() {
     if (!state.session || !state.verified) return;
+    var uid = state.session.user.id;
+    var owner = readOwner();
+    /* Another account's answers are never sent up, not even in the moment
+       between signing in and the handover finishing. */
+    if (owner && owner !== uid) return;
     var data = readLocalStore();
     if (!data) return;
     var res = await client.from('progress').upsert({
-      user_id: state.session.user.id,
+      user_id: uid,
       data: data,
       updated_at: new Date().toISOString()
     }, { onConflict: 'user_id' });
-    if (res.error && window.console) console.warn('[NurseGulf] progress save failed', res.error.message);
+    if (res.error) { if (window.console) console.warn('[NurseGulf] progress save failed', res.error.message); return; }
+    writeOwner(uid);
   }
+
+  /* A store left behind by a different account is kept, not merged and not
+     deleted, in case that person signs back in on this browser. */
+  function holdAside(owner, store) {
+    if (!store) return;
+    try { localStorage.setItem('ng.store.held.' + owner, JSON.stringify(store)); } catch (e) { /* storage blocked */ }
+  }
+
+  function blankStore() { return { track: 'gulf', answers: {}, mocks: [], mistakes: {} }; }
 
   async function pullProgress() {
     if (!state.session || !state.verified) return false;
-    var res = await client.from('progress').select('data').eq('user_id', state.session.user.id).maybeSingle();
+    var uid = state.session.user.id;
+    var res = await client.from('progress').select('data').eq('user_id', uid).maybeSingle();
     if (res.error) {
       if (window.console) console.warn('[NurseGulf] progress read failed', res.error.message);
       return false;
     }
     var cloud = res.data && res.data.data;
+    var owner = readOwner();
     var local = readLocalStore();
-    if (!cloud) { pushProgress(); return false; }
+    var foreign = !!(owner && owner !== uid);
+    if (foreign) {
+      holdAside(owner, local);
+      local = null;
+    }
+    if (!cloud) {
+      if (local) {
+        /* Answers recorded here before sign-in move into the account. */
+        writeOwner(uid);
+        await pushProgress();
+      } else {
+        if (foreign) writeLocalStore(blankStore());
+        writeOwner(uid);
+      }
+      return false;
+    }
     var merged = mergeStore(local, cloud);
     var before = JSON.stringify(local || null);
     var after = JSON.stringify(merged);
     writeLocalStore(merged);
-    pushProgress();
+    writeOwner(uid);
+    await pushProgress();
     return before !== after;
   }
 
