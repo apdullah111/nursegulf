@@ -476,8 +476,9 @@
           "correct": 1,
           "why": "This is a hypercyanotic spell. Squatting or knee-chest increases systemic resistance, oxygen and calming reduce demand, and morphine and fluids buy time before anaesthesia.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Tetralogy of Fallot, StatPearls (CC BY-NC-ND 4.0): a tet spell is treated with knee-chest positioning to raise systemic vascular resistance and force blood into the pulmonary artery, with oxygen, morphine, fluid boluses and sometimes beta-blockade; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/"
           },
           "basis": "general"
         },
@@ -494,8 +495,9 @@
           "correct": 1,
           "why": "In duct-dependent lesions the duct is the only route for blood to reach the lungs or the body. An interrupted infusion can close the duct and kill the child.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Transposition of the Great Arteries, StatPearls (CC BY-NC-ND 4.0): initial management is aimed at adequate oxygenation, and prostaglandin E1 keeps the ductus arteriosus patent until mixing or repair; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK538434/"
           },
           "basis": "general"
         },
@@ -512,8 +514,9 @@
           "correct": 1,
           "why": "Tachycardia, hypotension, poor perfusion and significant drain loss point to bleeding or tamponade. Drain output in a child is judged against weight and time, and this is an emergency call.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Postoperative Bleeding Definitions as the Foundation of Hemostasis in Pediatric Cardiac Surgery, PMC13164272 (CC BY 4.0): bleeding in children after bypass is defined on weight-indexed chest tube output, such as 7 mL/kg/h for two consecutive hours, together with markers of physiological compromise; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13164272/"
           },
           "basis": "general"
         },
@@ -530,8 +533,9 @@
           "correct": 1,
           "why": "100 mL/kg for the first 10 kg, so 1000 mL a day, which is about 40 mL an hour. The next 10 kg adds 50 mL/kg/day.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Pediatric Fluid Management, StatPearls (CC BY-NC-ND 4.0): maintenance is 100 mL/kg/day for the first 10 kg, 50 mL/kg/day for the next 10 kg and 20 mL/kg/day thereafter; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK560540/"
           },
           "basis": "general"
         },
@@ -547,11 +551,8 @@
           ],
           "correct": 1,
           "why": "15 x 12 = 180 mg. Weight-based calculation is checked independently by a second nurse, and the weight used is the one measured today, not the admission weight.",
-          "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. A weight-based dose calculation is arithmetic, and the systematic review of double checking reports that its effect on medication error is unclear, so there is nothing to cite here that would support the practice rather than argue with it; this rests on standard practice."
         },
         {
           "id": "myf-06",
@@ -566,8 +567,9 @@
           "correct": 1,
           "why": "Early feeding is encouraged once the airway and circulation are stable, but low cardiac output and gut hypoperfusion are reasons to wait. Feeding too early in a low-output child risks necrotising enterocolitis.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "The Impact of Early Enteral Nutrition on Post-operative Hospital Stay and Complications in Infants Undergoing Congenital Cardiac Surgery, PMC10131162 (CC BY-NC 4.0): infants were started on enteral feeding early once circulatory function had recovered and haemodynamics were stable, and early feeding was associated with fewer complications; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10131162/"
           },
           "basis": "general"
         },
@@ -584,8 +586,9 @@
           "correct": 1,
           "why": "In a shunt-dependent circulation, excess oxygen lowers pulmonary vascular resistance and can steal systemic flow. The target range is prescribed and the team is told before it is changed.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Single Ventricle and Anesthesia Management, StatPearls (CC BY-NC-ND 4.0): a systemic saturation between 75% and 85% is a reliable marker of balanced circulation, and saturations above that range indicate excessive pulmonary blood flow and systemic hypoperfusion; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK585068/"
           },
           "basis": "general"
         },
@@ -602,8 +605,9 @@
           "correct": 0,
           "why": "Opioid-induced respiratory depression is the risk being watched for. Sedation score and respiratory rate are assessed together, and naloxone is the reversal if prescribed.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Opioid Toxicity, StatPearls (CC BY-NC-ND 4.0): opioid overdose causes central nervous system and respiratory depression that can progress to arrest, naloxone is the antagonist, and patients on opioids are monitored for these effects; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/"
           },
           "basis": "general"
         },
@@ -620,8 +624,9 @@
           "correct": 1,
           "why": "Warfarin education is a discharge safety issue: the target range, the monitoring schedule, bleeding signs and the drugs and foods that interact.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Warfarin, StatPearls (CC BY-NC-ND 4.0): close monitoring of prothrombin time and INR is essential to maintain effectiveness and limit bleeding, and the chapter sets out the drug interactions and the effect of dietary vitamin K; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK470313/"
           },
           "basis": "general"
         },
@@ -638,8 +643,9 @@
           "correct": 1,
           "why": "Prophylaxis is reserved for the highest-risk groups: prosthetic material, previous endocarditis, and certain congenital lesions. Current guidance defines the list and it changes, so it is checked rather than recalled.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Infective Endocarditis Prophylaxis, StatPearls (CC BY-NC-ND 4.0): prophylaxis before dental procedures is now reserved for the highest-risk groups, including prosthetic valves, previous endocarditis and certain congenital lesions; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK532983/"
           },
           "basis": "general"
         },
@@ -656,8 +662,9 @@
           "correct": 1,
           "why": "Temporary epicardial wires allow pacing or overdrive pacing without a new procedure. They are secured, labelled and their removal is planned and supervised.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Junctional Ectopic Tachycardia, StatPearls (CC BY-NC-ND 4.0): postoperative JET is managed with supportive measures, antiarrhythmics and sometimes temporary pacing, and the same patients can develop complete heart block; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK560851/"
           },
           "basis": "general"
         },
@@ -673,11 +680,8 @@
           ],
           "correct": 1,
           "why": "Honest, specific answers about how pain is assessed and treated build the trust that makes the parents report changes early.",
-          "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. What to tell a parent about postoperative pain, and how to bring them into the assessment, is a communication standard rather than a published finding; this rests on standard practice."
         },
         {
           "id": "myf-13",
@@ -692,8 +696,9 @@
           "correct": 1,
           "why": "Post-operative fever with tachycardia and a rising white count is investigated as infection until proven otherwise. Cultures before antibiotics, where the protocol allows.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Postoperative Fever, StatPearls (CC BY-NC-ND 4.0): fever on the third postoperative day is investigated as unresolved atelectasis going on to pneumonia, with cultures and antibiotics, while wound infection is the later picture; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK482299/"
           },
           "basis": "general"
         },
@@ -709,11 +714,8 @@
           ],
           "correct": 1,
           "why": "Trend matters more than a single value. Same scale, same conditions, charted, because daily weight is how fluid overload and underperfusion are detected in an infant.",
-          "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. Weighing an infant on the same calibrated scale, at the same time of day, naked and charted, is ward practice; this rests on standard practice."
         },
         {
           "id": "myf-15",
@@ -1069,11 +1071,8 @@
           ],
           "correct": 1,
           "why": "The interviewer is testing whether you understand the model. Honest answers about motive and about working within limits are stronger than enthusiasm alone.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-34",
@@ -1087,11 +1086,8 @@
           ],
           "correct": 1,
           "why": "Disagreement is raised privately and through the proper line. Immediate patient safety overrides deference; everything else is handled out of earshot.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-35",
@@ -1105,11 +1101,8 @@
           ],
           "correct": 1,
           "why": "The interviewer wants the reflection and the change, not the confession. An answer with no mistake in it reads as either inexperience or dishonesty.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-36",
@@ -1123,11 +1116,8 @@
           ],
           "correct": 1,
           "why": "Privacy, listening and a concrete next step de-escalate. Security is for a genuine threat, not for distress.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-37",
@@ -1141,11 +1131,8 @@
           ],
           "correct": 1,
           "why": "Triage by physiology, and escalate the workload so it is visible. Telling the coordinator is part of the answer, not an afterthought.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-38",
@@ -1159,11 +1146,8 @@
           ],
           "correct": 1,
           "why": "Upper Egypt posts lose staff to distance, and interviewers ask because retention is the real question. A considered answer about your own arrangements is the one that lands.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-39",
@@ -1177,11 +1161,8 @@
           ],
           "correct": 1,
           "why": "Stop the error first, then check together, then escalate the prescription if it is wrong. This is the same speak-up standard the regulator expects.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-40",
@@ -1195,11 +1176,8 @@
           ],
           "correct": 1,
           "why": "A specific, plausible direction tied to the unit's specialty is what a specialist centre wants to hear; it also shows you know what development it offers.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-41",
@@ -1213,11 +1191,8 @@
           ],
           "correct": 1,
           "why": "The interviewer is testing whether you escalate and whether you can describe it calmly. Detail about the outcome is what shows it was real.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-42",
@@ -1231,11 +1206,8 @@
           ],
           "correct": 1,
           "why": "An answer grounded in the unit's actual need and evidenced by an example is the only version that is not a claim about your own excellence.",
-          "source": {
-            "label": "General nursing interview preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. This is an interview question about judgement and motive, and no published document states the right answer; this rests on standard practice."
         },
         {
           "id": "myf-43",
@@ -1250,8 +1222,9 @@
           "correct": 1,
           "why": "Infant fasting intervals differ by feed type and are set locally against national guidance. Prolonged fasting in an infant risks hypoglycaemia and dehydration, so the policy is checked rather than assumed.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Pediatric Preoperative Anesthesia Evaluation and Management, StatPearls (CC BY-NC-ND 4.0): no clear liquids for 2 hours, no breast milk for 4 hours, no formula or light snack for 6 hours and no solids for 8 hours before surgery; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK559198/"
           },
           "basis": "general"
         },
@@ -1268,8 +1241,9 @@
           "correct": 1,
           "why": "A blocked, kinked or dislodged drain in a child can cause tamponade or pneumothorax within minutes. Clamping is a medical decision, never routine.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Chest Tube, StatPearls (CC BY-NC-ND 4.0): the drainage system sits below chest level to prevent backflow, the tube is secured with nonabsorbable sutures, patency is monitored, and a sudden change in drainage volume or character signals a complication; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK556088/"
           },
           "basis": "general"
         },
@@ -1286,8 +1260,9 @@
           "correct": 1,
           "why": "Jitteriness and sweating in a neonate are hypoglycaemia until proven otherwise, and cardiac babies are at particular risk because they feed poorly.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Neonatal Hypoglycemia, StatPearls (CC BY-NC-ND 4.0): infants with congenital heart disease have increased metabolic requirements and are at risk of hypoglycaemia, and very low glucose can cause irritability, lethargy, apnoea and seizures; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK537105/"
           },
           "basis": "general"
         },
@@ -1303,11 +1278,8 @@
           ],
           "correct": 1,
           "why": "Feeding is work for a baby in heart failure. Small volumes with rests, and an accurate weight trend, are how intake is judged and how the team decides about escalation.",
-          "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. The ventricular septal defect chapter carries heart failure and growth failure as the reason for intervention, but not the feeding technique of small frequent feeds with rest breaks, and a citation that does not make the key point would be worse than none; this rests on standard practice."
         },
         {
           "id": "myf-47",
@@ -1322,8 +1294,9 @@
           "correct": 1,
           "why": "Rewarming too fast causes vasodilation, hypotension and arrhythmia. It is done slowly and monitored, with sedation and analgesia to prevent shivering.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Cardiopulmonary Bypass, StatPearls (CC BY-NC-ND 4.0): rewarming through the circuit heat exchanger is slower than cooling and must not be done too quickly; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK482190/"
           },
           "basis": "general"
         },
@@ -1339,11 +1312,8 @@
           ],
           "correct": 1,
           "why": "Infants with congenital heart disease tolerate respiratory illness badly. Positioning, suction and physiotherapy protect the small respiratory reserve.",
-          "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
-          },
-          "basis": "general"
+          "basis": "standards",
+          "no_source_note": "No document behind this item. Chest physiotherapy and positioning for infants with congenital heart disease are unit practice, and no permissive document found states it; this rests on standard practice."
         },
         {
           "id": "myf-49",
@@ -1358,8 +1328,9 @@
           "correct": 1,
           "why": "The femoral access site can bleed or occlude, and a child cannot be relied on to report it. Distal perfusion is checked against the documented baseline.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Cardiac Catheterization Risks and Complications, StatPearls (CC BY-NC-ND 4.0): after the procedure the nurse ensures the access site is not bleeding and the distal pulses are intact, and monitors urine output for the effect of contrast; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK531461/"
           },
           "basis": "general"
         },
@@ -1376,8 +1347,9 @@
           "correct": 1,
           "why": "Infants compensate by vasoconstricting, so the blood pressure is the last thing to fall. Perfusion signs and urine output are what show it first.",
           "source": {
-            "label": "General paediatric cardiac preparation",
-            "url": null
+            "kind": "document",
+            "label": "Capillary Refill Time, StatPearls (CC BY-NC-ND 4.0): capillary refill time is a quick bedside measure of peripheral perfusion in adults and children, with under 3 seconds the upper limit of normal; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK557753/"
           },
           "basis": "general"
         }
@@ -1560,7 +1532,11 @@
           ],
           "correct": 1,
           "why": "Perfusion is the thing being watched. Colour, temperature and capillary refill are checked and compared with the documented baseline.",
-          "source": {"kind": "document", "label": "Free flap monitoring fact sheet, Brighton and Sussex University Hospitals (hospital patient information, no reuse terms stated): free flaps are monitored from immediately after surgery for at least three days, and a change in colour is one of the first signs of flap compromise, with temperature also observed; read 8 Dec 2026", "url": "https://www.bsuh.nhs.uk/library/wp-content/uploads/sites/8/2020/10/Free-Flap-Fact-Sheet.pdf"},
+          "source": {
+            "kind": "document",
+            "label": "Free flap monitoring fact sheet, Brighton and Sussex University Hospitals (hospital patient information, no reuse terms stated): free flaps are monitored from immediately after surgery for at least three days, and a change in colour is one of the first signs of flap compromise, with temperature also observed; read 8 Dec 2026",
+            "url": "https://www.bsuh.nhs.uk/library/wp-content/uploads/sites/8/2020/10/Free-Flap-Fact-Sheet.pdf"
+          },
           "basis": "general"
         },
         {
@@ -1594,7 +1570,11 @@
           ],
           "correct": 1,
           "why": "New neurological deficit after neurointervention is a vascular event until excluded, and time is brain.",
-          "source": {"kind": "document", "label": "British Association of Neuroscience Nurses, frequency of recording neurological observations (professional nursing standard, no reuse terms stated): any alteration or deterioration from the patient's baseline is escalated for urgent medical review, specifically a new limb weakness, pupil inequality or asymmetry of limb or facial movement, vomiting, and a falling level of consciousness; read 8 Dec 2026", "url": "https://bann.org.uk/wp-content/uploads/2024/06/Frequency-of-Recording-Neurological-Observations-2nd-edn-1.pdf"},
+          "source": {
+            "kind": "document",
+            "label": "British Association of Neuroscience Nurses, frequency of recording neurological observations (professional nursing standard, no reuse terms stated): any alteration or deterioration from the patient's baseline is escalated for urgent medical review, specifically a new limb weakness, pupil inequality or asymmetry of limb or facial movement, vomiting, and a falling level of consciousness; read 8 Dec 2026",
+            "url": "https://bann.org.uk/wp-content/uploads/2024/06/Frequency-of-Recording-Neurological-Observations-2nd-edn-1.pdf"
+          },
           "basis": "general"
         },
         {
@@ -1625,7 +1605,11 @@
           ],
           "correct": 1,
           "why": "Adaptation takes days and is not a compliance failure. The specialist nurse and a staged approach are the evidence-based route.",
-          "source": {"kind": "document", "label": "Systematic review and qualitative meta-synthesis of body image change in adult stoma patients (CC BY 4.0): body image concerns are highly prevalent and limit quality of life, and adjustment runs through two phases, immediately after surgery and living with the stoma; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658926/"},
+          "source": {
+            "kind": "document",
+            "label": "Systematic review and qualitative meta-synthesis of body image change in adult stoma patients (CC BY 4.0): body image concerns are highly prevalent and limit quality of life, and adjustment runs through two phases, immediately after surgery and living with the stoma; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658926/"
+          },
           "basis": "general"
         },
         {
@@ -1675,7 +1659,11 @@
           ],
           "correct": 1,
           "why": "A promise about cost that turns out wrong destroys trust faster than any delay. Route it to the people who decide.",
-          "source": {"kind": "policy", "label": "Hospital patient affairs and complaints policy: questions about what a treatment includes, what it costs and what is free are routed to patient affairs rather than answered at the bedside", "url": null},
+          "source": {
+            "kind": "policy",
+            "label": "Hospital patient affairs and complaints policy: questions about what a treatment includes, what it costs and what is free are routed to patient affairs rather than answered at the bedside",
+            "url": null
+          },
           "basis": "general"
         },
         {
@@ -2032,7 +2020,11 @@
           ],
           "correct": 1,
           "why": "A blocked or displaced tracheostomy kills in minutes. Suction, a spare cannula, humidification and a bag-valve mask are the minimum at the bedside.",
-          "source": {"kind": "document", "label": "St George's University Hospitals tracheostomy guidelines, emergency equipment (hospital clinical guideline, no reuse terms stated): the bedside list includes functioning suction with appropriately sized catheters, a bag-valve-mask with reservoir, and spare tracheostomy tubes one of the same size and one a size smaller; read 8 Dec 2026", "url": "https://www.stgeorges.nhs.uk/gps-and-clinicians/tracheostomy-guidelines/emergency-equipment/"},
+          "source": {
+            "kind": "document",
+            "label": "St George's University Hospitals tracheostomy guidelines, emergency equipment (hospital clinical guideline, no reuse terms stated): the bedside list includes functioning suction with appropriately sized catheters, a bag-valve-mask with reservoir, and spare tracheostomy tubes one of the same size and one a size smaller; read 8 Dec 2026",
+            "url": "https://www.stgeorges.nhs.uk/gps-and-clinicians/tracheostomy-guidelines/emergency-equipment/"
+          },
           "basis": "general"
         },
         {
@@ -2047,7 +2039,11 @@
           ],
           "correct": 1,
           "why": "Major burns drive a sustained hypermetabolic state. Energy and protein requirements rise, and early feeding protects the gut and the wound.",
-          "source": {"kind": "document", "label": "Nutrition considerations for burn patients, review (CC BY 4.0): the hypermetabolic and hypercatabolic response to a severe burn puts nutrition support at the forefront of treatment, and untreated needs bring severe weight loss, more infection and impaired wound healing; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11571818/"},
+          "source": {
+            "kind": "document",
+            "label": "Nutrition considerations for burn patients, review (CC BY 4.0): the hypermetabolic and hypercatabolic response to a severe burn puts nutrition support at the forefront of treatment, and untreated needs bring severe weight loss, more infection and impaired wound healing; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11571818/"
+          },
           "basis": "general"
         },
         {
@@ -2062,7 +2058,11 @@
           ],
           "correct": 1,
           "why": "Children have less reserve and different surface-area-to-weight ratios. Weight-based calculation with hourly output is the standard, and the rate is reviewed, not fixed.",
-          "source": {"kind": "document", "label": "StatPearls, Parkland Formula (CC BY-NC-ND 4.0): the formula is calculated from body weight and burn surface area for the first 24 hours, and urine output is the most reliable indicator of adequate resuscitation, so the rate is titrated against it rather than fixed; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK537190/"},
+          "source": {
+            "kind": "document",
+            "label": "StatPearls, Parkland Formula (CC BY-NC-ND 4.0): the formula is calculated from body weight and burn surface area for the first 24 hours, and urine output is the most reliable indicator of adequate resuscitation, so the rate is titrated against it rather than fixed; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK537190/"
+          },
           "basis": "general"
         },
         {
@@ -2131,7 +2131,11 @@
           ],
           "correct": 1,
           "why": "Sternal instability can progress to mediastinitis or cardiac exposure. Immediate escalation, positioning and support of the wound are the actions.",
-          "source": {"kind": "document", "label": "Society for Cardiothoracic Surgery in Great Britain and Ireland, sternotomy and sternal wound complications (professional society patient information, no reuse terms stated): dehiscence and deep sternal wound infection are uncommon but serious complications of median sternotomy, recognised early and treated surgically with rewiring or plating; read 8 Dec 2026", "url": "https://www.cardiacsurgery.org.uk/sternotomy-and-sternal-wound-complications.html"},
+          "source": {
+            "kind": "document",
+            "label": "Society for Cardiothoracic Surgery in Great Britain and Ireland, sternotomy and sternal wound complications (professional society patient information, no reuse terms stated): dehiscence and deep sternal wound infection are uncommon but serious complications of median sternotomy, recognised early and treated surgically with rewiring or plating; read 8 Dec 2026",
+            "url": "https://www.cardiacsurgery.org.uk/sternotomy-and-sternal-wound-complications.html"
+          },
           "basis": "general"
         },
         {
@@ -2146,7 +2150,11 @@
           ],
           "correct": 1,
           "why": "Family presence is supported where there is someone assigned to them. An unexplained refusal is what families remember as cruelty.",
-          "source": {"kind": "document", "label": "Australian and New Zealand Committee on Resuscitation, Guideline 10.6 Family Presence during Resuscitation (guideline, no reuse terms stated): family members should be offered the option to be present during in-hospital or out-of-hospital resuscitation, with institutional guidance to support staff and manage communication and care; read 8 Dec 2026", "url": "https://www.anzcor.org/home/education-and-implementation/guideline-10-6-family-presence-during-resuscitation"},
+          "source": {
+            "kind": "document",
+            "label": "Australian and New Zealand Committee on Resuscitation, Guideline 10.6 Family Presence during Resuscitation (guideline, no reuse terms stated): family members should be offered the option to be present during in-hospital or out-of-hospital resuscitation, with institutional guidance to support staff and manage communication and care; read 8 Dec 2026",
+            "url": "https://www.anzcor.org/home/education-and-implementation/guideline-10-6-family-presence-during-resuscitation"
+          },
           "basis": "general"
         },
         {
@@ -2161,7 +2169,11 @@
           ],
           "correct": 1,
           "why": "Burns sepsis presents this way and the wound often changes first. It is escalated for cultures and treatment rather than observed.",
-          "source": {"kind": "document", "label": "Diagnosis and treatment of infections in the burn patient, review (CC BY 4.0): burn sepsis criteria raise the fever threshold to 39C and include progressive tachycardia above 110 beats a minute in adults, tachypnoea and thrombocytopenia, with early recognition and treatment improving survival; read 8 Dec 2026", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544804/"},
+          "source": {
+            "kind": "document",
+            "label": "Diagnosis and treatment of infections in the burn patient, review (CC BY 4.0): burn sepsis criteria raise the fever threshold to 39C and include progressive tachycardia above 110 beats a minute in adults, tachypnoea and thrombocytopenia, with early recognition and treatment improving survival; read 8 Dec 2026",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544804/"
+          },
           "basis": "general"
         },
         {
@@ -2176,7 +2188,11 @@
           ],
           "correct": 1,
           "why": "Positioning and splinting begin on the unit and continue for months. The nurse is the person who holds the position of function through the day.",
-          "source": {"kind": "document", "label": "New South Wales Agency for Clinical Innovation, burn physiotherapy and occupational therapy guide (state health guideline, no reuse terms stated): position of comfort is position of contracture, and regular stretching, splinting and positioning are required to prevent burn contracture, because burned skin and active scar contract over hours rather than weeks; read 8 Dec 2026", "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0018/236151/ACI-Burn-physiotherapy-and-occupational-therapy-guide.pdf"},
+          "source": {
+            "kind": "document",
+            "label": "New South Wales Agency for Clinical Innovation, burn physiotherapy and occupational therapy guide (state health guideline, no reuse terms stated): position of comfort is position of contracture, and regular stretching, splinting and positioning are required to prevent burn contracture, because burned skin and active scar contract over hours rather than weeks; read 8 Dec 2026",
+            "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0018/236151/ACI-Burn-physiotherapy-and-occupational-therapy-guide.pdf"
+          },
           "basis": "general"
         },
         {
@@ -2302,7 +2318,11 @@
           ],
           "correct": 1,
           "why": "Missed doses cause rejection and the signs are subtle. Teaching covers timing, avoidance, warning signs and the contact route, and it is checked by teach-back.",
-          "source": {"kind": "document", "label": "Cambridge University Hospitals kidney transplant guide for patients after a transplant (hospital patient information, no reuse terms stated): the guide sets out the medicines and their timing, the vaccines that are safe and those to ask the transplant team about, and the signs to report; read 8 Dec 2026", "url": "https://www.cuh.nhs.uk/patient-information/kidney-transplant-guide-information-for-patients-after-a-kidney-transplant/"},
+          "source": {
+            "kind": "document",
+            "label": "Cambridge University Hospitals kidney transplant guide for patients after a transplant (hospital patient information, no reuse terms stated): the guide sets out the medicines and their timing, the vaccines that are safe and those to ask the transplant team about, and the signs to report; read 8 Dec 2026",
+            "url": "https://www.cuh.nhs.uk/patient-information/kidney-transplant-guide-information-for-patients-after-a-kidney-transplant/"
+          },
           "basis": "general"
         },
         {
@@ -2317,7 +2337,11 @@
           ],
           "correct": 1,
           "why": "Contrast reactions can progress to anaphylaxis within minutes. Immediate recognition and the unit's anaphylaxis pathway are what save the airway.",
-          "source": {"kind": "document", "label": "StatPearls, Anaphylaxis (CC BY-NC-ND 4.0): epinephrine is the treatment, given intramuscularly at 0.3 to 0.5 mL of 1:1000, with an isotonic crystalloid bolus for the distributive shock, and the reaction may begin as a mild allergic picture before progressing; read 8 Dec 2026", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/"},
+          "source": {
+            "kind": "document",
+            "label": "StatPearls, Anaphylaxis (CC BY-NC-ND 4.0): epinephrine is the treatment, given intramuscularly at 0.3 to 0.5 mL of 1:1000, with an isotonic crystalloid bolus for the distributive shock, and the reaction may begin as a mild allergic picture before progressing; read 8 Dec 2026",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/"
+          },
           "basis": "general"
         },
         {
