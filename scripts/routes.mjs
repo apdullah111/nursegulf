@@ -11,19 +11,33 @@
  * priority   sitemap hint only
  * changefreq sitemap hint only
  */
+import fs from 'node:fs';
+
+/* The interview section is data, not a list. public/interview/bank.json holds the collections and
+   the hub renders every one of them, so the pages have to be every one of them as well. Deriving it
+   here is what stops this being a second copy of the bank that somebody has to remember to edit: the
+   'general' collection sat in the bank with 24 items and a tile on /interview/ and had no page,
+   because this list and the prerender's were both filtered to kind === 'hospital', and the two
+   agreed with each other. The section is heading for forty or fifty collections, so this is a loop.
+   If the bank is missing, this throws here rather than quietly listing fewer pages. */
+const INTERVIEW_COLLECTIONS = JSON.parse(
+  fs.readFileSync(new URL('../public/interview/bank.json', import.meta.url), 'utf8'),
+).collections || [];
+
+const interviewRoutes = () =>
+  INTERVIEW_COLLECTIONS.map((c) => ({
+    id: `interview/${c.id}`,
+    path: `interview/${c.id}`,
+    priority: '0.8',
+    changefreq: 'monthly',
+  }));
+
 export const ROUTES = [
   { id: 'home', path: '', priority: '1.0', changefreq: 'weekly' },
   { id: 'pathways', path: 'pathways', priority: '0.9', changefreq: 'monthly' },
   { id: 'documents', path: 'documents', priority: '0.9', changefreq: 'weekly' },
   { id: 'interview', path: 'interview', priority: '0.9', changefreq: 'monthly' },
-  { id: 'interview/magdi-yacoub', path: 'interview/magdi-yacoub', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/al-nas', path: 'interview/al-nas', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/saudi-german', path: 'interview/saudi-german', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/dar-al-fouad', path: 'interview/dar-al-fouad', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/cleopatra', path: 'interview/cleopatra', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/kfshrc', path: 'interview/kfshrc', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/kfmc', path: 'interview/kfmc', priority: '0.8', changefreq: 'monthly' },
-  { id: 'interview/al-salam', path: 'interview/al-salam', priority: '0.8', changefreq: 'monthly' },
+  ...interviewRoutes(),
   { id: 'jobs', path: 'jobs', priority: '0.7', changefreq: 'weekly' },
   { id: 'scholarships', path: 'scholarships', priority: '0.7', changefreq: 'weekly' },
   { id: 'courses', path: 'courses', priority: '0.6', changefreq: 'monthly' },

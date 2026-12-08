@@ -216,11 +216,13 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
   { id: 'pathways', path: 'pathways' },
   { id: 'documents', path: 'documents' },
   { id: 'interview', path: 'interview' },
-  /* One page per hospital: someone searching "Magdi Yacoub interview questions" should land on
-     that hospital, not on a hub they have to click through. */
-  ...(INTERVIEW_BANK as any).collections
-    .filter((c: any) => c.kind === 'hospital')
-    .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
+  /* One page per collection, not one per hospital: someone searching "Magdi Yacoub interview
+     questions" should land on that hospital, not on a hub they have to click through, and the same
+     is true of the questions that are not about any one hospital. The hub renders every collection
+     in the bank, so this list has to be every collection too - the filter here used to be
+     kind === 'hospital', which left 'general' with 24 items, a tile on /interview/, and a 404
+     behind it. A page that exists but is not in this list is a link that dies on reload. */
+  ...(INTERVIEW_BANK as any).collections.map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
 ];

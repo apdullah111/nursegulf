@@ -125,12 +125,18 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
      Organization and WebSite rather than only the landing page carrying them at all. The ids come
      from SITE_URL, so the domain move changes them in one place. Claims kept to what the site can
      support: jobTitle is Founder, the sameAs list holds only profiles that exist and carry the name,
-     and there is no address, founding date, staff count, rating or price. */
+     and there is no address, founding date, staff count, rating or price. The Arabic name is his own
+     spelling of his own name, given on 8 December 2026 alongside his bio line; it is not a
+     transliteration this site invented, and it should not be "corrected" to a different spelling. */
   const SITE_GRAPH = [
     {
       '@type': 'Person',
       '@id': PERSON_ID,
       name: 'Abdullah Hassan',
+      /* The Latin form stays the primary name. This is the same person's name in Arabic, in his
+         spelling, so a search or a reader in Arabic can match the node without the Latin form being
+         replaced. Sourced, not transliterated. */
+      alternateName: 'عبد الله حسن',
       jobTitle: 'Founder',
       worksFor: { '@id': ORG_ID },
       sameAs: ['https://github.com/apdullah111'],
