@@ -373,7 +373,7 @@ function AnswerGate() {
   };
   return (
     <div className="ans-gate" role="note">
-      <p><b>Answering needs an account.</b> Sign in to answer; your progress is kept on this device.</p>
+      <p><b>Answering needs an account.</b> Sign in and your answers and progress stay with your account, on any device.</p>
       <button type="button" className="btn s" onClick={open}>Create an account</button>
     </div>
   );
