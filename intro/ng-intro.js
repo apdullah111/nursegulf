@@ -1,13 +1,16 @@
 /* ==========================================================================
    NurseGulf opening screen  ·  ng-intro.js
 
-   One idea, three acts, 7.0s from the first frame:
-     0.0 - 2.0  GATHER   dust converges and becomes the sentence; each line's
-                         neon resolves as its particles arrive and settle
-     2.0 - 5.0  HOLD     dead still. No breath, no flicker, no drift. The dust
+   One idea, three acts, 5.6s from the first frame (it was 7.0s; nothing here
+   is longer than what it replaced):
+     0.0 - 1.5  ARRIVE   dust converges and becomes the credit; the line
+                         settles out of a small rise, and the room lights as
+                         the letters land
+     1.5 - 3.9  HOLD     dead still. No breath, no flicker, no drift. The dust
                          canvas is not drawn at all during this act
-     5.0 - 7.0  SCATTER  the lit letters break into dust and fall away while the
-                         site comes through underneath
+     3.9 - 5.6  LEAVE    the lit letters break into dust and fall, the line
+                         lets go, and the dark field lifts so the site comes
+                         through underneath
 
    Rules it is built to:
    - Never delays the app. The site is parsed and hydrating behind the overlay;
@@ -42,10 +45,10 @@
   if (!sign) { finish(); return; }
 
   /* Timeline, ms. */
-  var GATHER = 2000, HOLD = 3000, SCATTER = 2000;
-  var HOLD_END = GATHER + HOLD;          /* 5000 */
-  var END = HOLD_END + SCATTER;          /* 7000 */
-  if (reduce) { GATHER = 320; HOLD = 1250; SCATTER = 460; HOLD_END = GATHER + HOLD; END = HOLD_END + SCATTER; }
+  var ARRIVE = 1500, HOLD = 2400, LEAVE = 1700;
+  var HOLD_END = ARRIVE + HOLD;          /* 3900 */
+  var END = HOLD_END + LEAVE;            /* 5600 */
+  if (reduce) { ARRIVE = 340; HOLD = 1250; LEAVE = 520; HOLD_END = ARRIVE + HOLD; END = HOLD_END + LEAVE; }
 
   var t0 = 0, last = 0, raf = 0, ended = false, built = false;
   var bgFade = -1;
@@ -53,6 +56,9 @@
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function smooth(a, b, t) { var x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+  /* a real arrival curve: fast out of the gate, long slow landing */
+  function easeOut(x) { return 1 - Math.pow(1 - x, 4); }
+  function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
 
   /* ---------- reading the sign off the page ------------------------------- */
 
@@ -62,19 +68,27 @@
   function measure() {
     var cs = window.getComputedStyle(sign);
     var dir = cs.direction === 'rtl' ? 'rtl' : 'ltr';
-    var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var lineFont = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     var walker = document.createTreeWalker(sign, NodeFilter.SHOW_TEXT, null, false);
     var node, chars = [];
     while ((node = walker.nextNode())) {
       var data = node.nodeValue;
+      /* the face of the run this text node sits in, not the face of the
+         paragraph: the name is set in a serif, and the dust has to land on
+         the glyphs that are actually painted or it hangs off their edges */
+      var cfont = lineFont;
+      try {
+        var pcs = window.getComputedStyle(node.parentElement || sign);
+        cfont = pcs.fontStyle + ' ' + pcs.fontWeight + ' ' + pcs.fontSize + ' ' + pcs.fontFamily;
+      } catch (e) {}
       for (var i = 0; i < data.length; i++) {
         var ch = data.charAt(i);
         var rng = document.createRange();
         rng.setStart(node, i); rng.setEnd(node, i + 1);
         var rects = rng.getClientRects();
-        if (!rects.length) { chars.push({ ch: ch }); continue; }
+        if (!rects.length) { chars.push({ ch: ch, font: cfont }); continue; }
         var rc = rects[0];
-        chars.push({ ch: ch, l: rc.left, r: rc.right, t: rc.top, b: rc.bottom, h: rc.height });
+        chars.push({ ch: ch, font: cfont, l: rc.left, r: rc.right, t: rc.top, b: rc.bottom, h: rc.height });
       }
     }
     var lines = [], cur = null;
@@ -82,7 +96,7 @@
       var c = chars[k];
       if (c.l === undefined) { if (cur) cur.text += c.ch; continue; }
       if (!cur || Math.abs(c.t - cur.t) > Math.max(5, c.h * 0.4)) {
-        cur = { text: '', t: c.t, b: c.b, l: c.l, r: c.r, chars: [] };
+        cur = { text: '', t: c.t, b: c.b, l: c.l, r: c.r, chars: [], font: c.font || lineFont };
         lines.push(cur);
       }
       cur.text += c.ch;
@@ -94,7 +108,7 @@
     for (var j = 0; j < lines.length; j++) {
       var ln = lines[j];
       ln.text = ln.text.replace(/\s+/g, ' ').trim();
-      ln.font = font; ln.dir = dir;
+      ln.dir = dir;
     }
     return lines.filter(function (l) { return l.text; });
   }
@@ -108,10 +122,10 @@
     ctx.fillStyle = '#fff';
     for (var i = 0; i < lines.length; i++) {
       var ln = lines[i];
-      ctx.font = ln.font;
       ctx.direction = ln.dir;
       var y = (ln.t + ln.b) / 2 - oy;
       if (ln.dir === 'rtl') {
+        ctx.font = ln.font;
         ctx.textAlign = 'right';
         ctx.fillText(ln.text, ln.r - ox, y);
       } else {
@@ -119,6 +133,7 @@
         for (var k = 0; k < ln.chars.length; k++) {
           var c = ln.chars[k];
           if (c.ch === ' ') continue;
+          ctx.font = c.font || ln.font;
           ctx.fillText(c.ch, c.l - ox, (c.t + c.b) / 2 - oy);
         }
       }
@@ -205,12 +220,12 @@
       var rad = 40 + Math.pow(Math.random(), 0.7) * 150;
       sx[p] = Math.cos(ang) * rad * 1.5;
       sy[p] = Math.sin(ang) * rad * 0.85 - 20;
-      arc[p] = (Math.random() - 0.5) * 40;
+      arc[p] = (Math.random() - 0.5) * 26;
 
       /* each line assembles in its own beat */
-      var lineBase = 100 + pl * 200;
-      delay[p] = lineBase + Math.random() * 520 + (px / spanX) * 80;
-      dur[p] = 620 + Math.random() * 340;
+      var lineBase = 40 + pl * 150;
+      delay[p] = lineBase + Math.random() * 320 + (px / spanX) * 60;
+      dur[p] = 520 + Math.random() * 300;
 
       vx[p] = (Math.random() - .5) * 46 + (px - cx) / spanX * 30 + 8;
       vy[p] = (Math.random() - .5) * 32 - 3;
@@ -218,7 +233,7 @@
       if (ember) { vy[p] = -18 - Math.random() * 26; vx[p] *= .6; }
       /* lives stretched a little so the dust is still settling when the dark
          field lifts at 6.1s and the site comes up through it */
-      life[p] = ((ember ? 1.45 : .62) + Math.random() * (ember ? .9 : .78)) * 1.3;
+      life[p] = ((ember ? 1.45 : .62) + Math.random() * (ember ? .9 : .78)) * 1.15;
       sdelay[p] = (px / spanX) * 70 + Math.random() * 90;
 
       sz[p] = (Math.random() < .55 ? 2 : 1);
@@ -282,7 +297,7 @@
       if (gp <= 0 || gp >= 1) continue;
 
       var travel = gp / 0.58;
-      var e = travel >= 1 ? 1 : 1 - Math.pow(1 - travel, 3);
+      var e = travel >= 1 ? 1 : 1 - Math.pow(1 - travel, 4);
       var off = 1 - e;
       var x = d.tx[i] + d.sx[i] * off + off * 2;
       var y = d.ty[i] + d.sy[i] * off + Math.sin(e * 3.14159) * d.arc[i];
@@ -326,40 +341,61 @@
     var t = now - t0;
     if (document.visibilityState === 'visible') painted = true;
 
-    if (t < GATHER) {
-      /* dust becomes the words; the neon resolves as the dust lands */
-      if (!built) { built = true; if (!reduce) { try { build(); } catch (e) { dust = null; } } }
-      if (dust) gatherFrame(t);
-      sign.style.opacity = smooth(GATHER * 0.50, GATHER * 0.92, t);
-      spill.style.opacity = 0.62 * smooth(GATHER * 0.3, GATHER, t);
-      hint.style.opacity = 0.9 * smooth(420, 900, t);
+    if (t < HOLD_END) {
+      /* ARRIVE, then HOLD */
+      if (!built) {
+        built = true;
+        if (!reduce) {
+          /* the mask is measured against the sign where it will come to rest,
+             so the settle must not be applied while the glyphs are measured */
+          var tf0 = sign.style.transform;
+          sign.style.transform = 'none';
+          try { build(); } catch (e) { dust = null; }
+          sign.style.transform = tf0;
+        }
+      }
+      if (t < ARRIVE) {
+        if (dust) gatherFrame(t);
+        var g = clamp(t / ARRIVE, 0, 1);
+        var ge = easeOut(g);
+        /* the line is made of the dust until it lands, then it settles: it
+           rises the last few pixels and comes up to full strength */
+        sign.style.opacity = (0.95 * easeOut(clamp((g - 0.26) / 0.58, 0, 1))).toFixed(3);
+        if (!reduce) sign.style.transform = 'translate3d(0,' + ((1 - ge) * 18).toFixed(2) + 'px,0) scale(' + (0.988 + 0.012 * ge).toFixed(4) + ')';
+        /* the room lights a beat after the letters do */
+        spill.style.opacity = (0.62 * easeOut(clamp((g - 0.52) / 0.48, 0, 1))).toFixed(3);
+        hint.style.opacity = (0.85 * easeOut(clamp((t - 420) / 620, 0, 1))).toFixed(3);
 
-    } else if (t < HOLD_END) {
-      /* dead still: nothing is written, nothing is drawn */
-      if (sign.style.opacity !== '1') sign.style.opacity = 1;
-      if (spill.style.opacity !== '0.62') spill.style.opacity = 0.62;
-      if (hint.style.opacity !== '0.9') hint.style.opacity = 0.9;
-      if (cvs.style.display !== 'none') cvs.style.display = 'none';
+      } else {
+        /* dead still: nothing is written, nothing is drawn */
+        if (sign.style.opacity !== '1') sign.style.opacity = 1;
+        if (!reduce && sign.style.transform !== 'none') sign.style.transform = 'none';
+        if (spill.style.opacity !== '0.62') spill.style.opacity = 0.62;
+        if (hint.style.opacity !== '0.85') hint.style.opacity = 0.85;
+        if (cvs.style.display !== 'none') cvs.style.display = 'none';
+      }
 
     } else {
-      /* the words let go */
+      /* LEAVE: the letters let go first, the line lifts away over a real
+         curve rather than cutting, and the dark field lifts last */
       var s = t - HOLD_END;
       if (cvs.style.display === 'none') cvs.style.display = '';
-      stage.style.opacity = 1 - smooth(0, 170, s);
-      hint.style.opacity = 0.9 * (1 - smooth(0, 160, s));
-      spill.style.opacity = 0.62 * (1 - smooth(0, 320, s));
+      var lo = 1 - easeInOut(clamp(s / (LEAVE * 0.42), 0, 1));
+      stage.style.opacity = lo.toFixed(3);
+      if (!reduce) stage.style.transform = 'translate3d(0,' + (-10 * (1 - lo)).toFixed(2) + 'px,0) scale(' + (1 + 0.012 * (1 - lo)).toFixed(4) + ')';
+      hint.style.opacity = (0.85 * (1 - smooth(0, 220, s))).toFixed(3);
+      spill.style.opacity = (0.62 * (1 - smooth(0, 620, s))).toFixed(3);
       if (dust) {
         var dt = Math.min(0.05, (now - last) / 1000) || 0.016;
         scatterFrame(s, dt);
       }
-      var pb = clamp(s / 900, 0, 1);
-      bloom.style.opacity = Math.sin(pb * Math.PI) * 0.8;
+      var pb = clamp(s / 1000, 0, 1);
+      bloom.style.opacity = Math.sin(pb * Math.PI) * 0.55;
       bloom.style.transform = 'translate(-50%,-50%) scale(' + (0.5 + 1.0 * (1 - Math.pow(1 - pb, 3))) + ')';
-      bg.style.opacity = 1 - smooth(260, 1150, s);
-      /* the dark field goes last, after the letters have broken (s=1100 is
-         6.1s), so the site comes up through the settling dust rather than
-         cutting in behind it. gone by s=1900, 6.9s. */
-      var fa = 1 - smooth(1100, 1900, s);
+      bg.style.opacity = 1 - smooth(120, 900, s);
+      /* the dark field goes last, after the letters have broken, so the site
+         comes up through the settling dust rather than cutting in behind it */
+      var fa = 1 - smooth(700, 1500, s);
       if (bgFade !== fa) {
         bgFade = fa;
         el.style.backgroundColor = 'rgba(7,13,16,' + fa.toFixed(3) + ')';

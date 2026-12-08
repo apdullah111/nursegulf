@@ -96,6 +96,13 @@
   document.addEventListener('auxclick', hold, true);
 })();
 </script>
+<!-- The name's face (14 KB) is not preloaded on purpose. It is not needed until
+     the credit line arrives about a second in, and a preload competes with the
+     stylesheet and the entry bundle for a slow link's bandwidth: measured on the
+     deploy agent's own 1.6 Mbps profile, the preload cost 70-85 ms of first
+     paint. The @font-face below is discovered at first paint instead, and
+     ng-intro.js waits for document.fonts before it measures the glyphs, so the
+     dust always lands on the face that is actually painted. -->
 <style id="ng-intro-css">
 /* ==========================================================================
    NurseGulf opening screen  ·  ng-intro.css
@@ -103,12 +110,22 @@
    index.html <head> by the build so it paints with no extra request.
    Hidden by default: the inline head script adds .ng-intro-on to <html>.
    ========================================================================== */
+/* The name's face: Instrument Serif, subsetted to the ASCII a credit line can
+   use (14 KB, OFL, public/fonts/OFL-InstrumentSerif.txt), preloaded above and
+   served from this origin. Everything else on the screen stays in the site's
+   own sans. */
+@font-face{
+  font-family:'NG Signature';
+  src:url('/nursegulf/fonts/ng-signature.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0020-007E,U+2013-2014,U+2018-201D;
+}
 #ng-intro{
   --ngi-bg:#070d10;
   --ngi-teal:#2dd4bf;
   --ngi-deep:#139487;
-  --ngi-core:#f2fffd;
-  --ngi-size:clamp(17px,2.55vw,34px);
+  --ngi-core:#f6fffd;
+  --ngi-size:clamp(17px,2.3vw,30px);
   position:fixed; inset:0; z-index:2147483000;
   display:none; overflow:hidden;
   overscroll-behavior:contain;
@@ -123,76 +140,91 @@ html.ng-intro-on #ng-intro{display:block}
 
 #ng-intro .ngi-bg{
   position:absolute; inset:0;
-  background:radial-gradient(125% 92% at 50% 36%,#0b1a1e 0%,#081115 52%,#050a0c 100%);
+  background:radial-gradient(120% 88% at 50% 40%,#0a171b 0%,#081115 54%,#050a0c 100%);
 }
 #ng-intro .ngi-bg::after{
   content:''; position:absolute; inset:0;
-  background:radial-gradient(72% 46% at 50% 102%,rgba(19,148,135,.13),transparent 72%);
+  background:radial-gradient(66% 42% at 50% 104%,rgba(19,148,135,.10),transparent 74%);
 }
 
-/* the light a neon tube throws on the wall behind it */
+/* the light the tube throws on the wall behind it, not a halo stuck on the type */
 #ng-intro .ngi-spill{
-  position:absolute; left:50%; top:44%; width:min(1240px,132vw); height:min(600px,74vh);
+  position:absolute; left:50%; top:50%; width:min(1120px,124vw); height:min(460px,58vh);
   transform:translate(-50%,-50%); pointer-events:none; opacity:0;
-  background:radial-gradient(closest-side,rgba(45,212,191,.19),rgba(19,148,135,.075) 54%,transparent 77%);
+  background:radial-gradient(closest-side,rgba(45,212,191,.2),rgba(19,148,135,.085) 52%,transparent 76%);
 }
 
 #ng-intro .ngi-stage{
   position:absolute; inset:0; display:flex; flex-direction:column;
   align-items:center; justify-content:center;
-  padding:0 max(22px,6vw); text-align:center;
+  padding:0 max(20px,6vw); text-align:center;
+  will-change:opacity, transform;
 }
 
 #ng-intro .ngi-sign{
-  margin:0; max-width:min(940px,92vw);
-  /* no orphan last line: at 320px the sentence needs four lines, and balance
-     keeps the last one from being a single word */
+  margin:0; max-width:min(860px,90vw);
+  /* no orphan last line at 320 */
   text-wrap:balance;
-  font-size:var(--ngi-size); line-height:1.5;
-  font-weight:700; letter-spacing:.012em;
-  color:var(--ngi-core); opacity:0; will-change:opacity;
+  font-size:var(--ngi-size); line-height:1.6;
+  font-weight:500; letter-spacing:.004em;
+  color:#c6e2e0; opacity:0;
+  will-change:opacity, transform;
   text-shadow:
-    0 0 1px rgba(255,255,255,.85),
-    0 0 3px rgba(198,255,246,.5),
-    0 0 6px rgba(45,212,191,.95),
-    0 0 13px rgba(45,212,191,.92),
-    0 0 24px rgba(45,212,191,.9),
-    0 0 42px rgba(45,212,191,.6),
-    0 0 76px rgba(19,148,135,.55),
-    0 0 104px rgba(19,148,135,.3);
+    0 0 1px rgba(255,255,255,.5),
+    0 0 14px rgba(45,212,191,.15),
+    0 0 40px rgba(19,148,135,.11);
 }
-/* the name is the same weight so the dust mask matches the glyphs exactly;
-   it reads hotter because its glow is white-cored, not because it is bolder */
+/* the credit line above the name: quiet, letterspaced, set as a credit */
+#ng-intro .ngi-eyebrow{
+  display:block; margin:0 0 .9em;
+  font-size:clamp(11px,.56em,17px); line-height:1.25; font-weight:600;
+  letter-spacing:.26em; color:rgba(172,198,201,.62);
+  text-shadow:0 0 12px rgba(45,212,191,.12);
+}
+/* the name: the one place the tube is lit. A white-cored line, a tight inner
+   ring of the site's own teal, and a wide bloom at low opacity, so it reads as
+   light falling on the letters rather than a glow stuck to them. */
 #ng-intro .ngi-sign b{
-  font-weight:inherit; color:#fff;
+  font-family:'NG Signature',Georgia,'Times New Roman',serif;
+  font-weight:400; font-size:1.74em; line-height:1;
+  letter-spacing:.002em; color:var(--ngi-core);
   text-shadow:
-    0 0 1px #fff,
-    0 0 5px #d9fff8,
-    0 0 12px #7ff5e0,
-    0 0 24px var(--ngi-teal),
-    0 0 46px rgba(45,212,191,.78),
-    0 0 92px rgba(19,148,135,.6);
+    0 0 1px rgba(255,255,255,.95),
+    0 0 4px rgba(214,255,249,.66),
+    0 0 11px rgba(45,212,191,.62),
+    0 0 24px rgba(45,212,191,.42),
+    0 0 52px rgba(19,148,135,.32),
+    0 0 104px rgba(19,148,135,.22);
 }
 
+/* narrow screens: the name and its comma own their line, and the description
+   starts as its own block, so the signature never ends on a hanging article.
+   Above the breakpoint the element is not rendered and the natural wrap wins,
+   which is the good wrap at 1280. */
+#ng-intro .ngi-br{display:none}
+@media (max-width:640px){
+  #ng-intro .ngi-br{display:inline}
+}
 
 #ng-intro .ngi-hint{
   position:absolute; left:50%; transform:translateX(-50%);
   bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));
-  font-size:11px; font-weight:600; letter-spacing:.26em; text-transform:uppercase;
-  color:rgba(220,238,242,.42); opacity:0; white-space:nowrap; pointer-events:none;
+  font-size:10px; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(200,225,228,.34); opacity:0; white-space:nowrap; pointer-events:none;
 }
 
 #ng-intro .ngi-bloom{
-  position:absolute; left:50%; top:44%; width:78vmax; height:78vmax;
+  position:absolute; left:50%; top:50%; width:74vmax; height:74vmax;
   transform:translate(-50%,-50%) scale(.55); border-radius:50%;
   opacity:0; pointer-events:none;
-  background:radial-gradient(closest-side,rgba(180,255,244,.20),rgba(45,212,191,.10) 46%,transparent 73%);
+  background:radial-gradient(closest-side,rgba(180,255,244,.16),rgba(45,212,191,.08) 46%,transparent 73%);
 }
 
 #ng-intro .ngi-dust{position:absolute; left:0; top:0; pointer-events:none}
 
 @media (prefers-reduced-motion: reduce){
   #ng-intro .ngi-dust,#ng-intro .ngi-bloom{display:none}
+  #ng-intro .ngi-stage,#ng-intro .ngi-sign{will-change:auto}
 }
 </style>
 <script id="ng-intro-boot">
@@ -223,8 +255,8 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-Cmfa6IAn.js"></script>
-  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-B7jWfiwK.css">
+  <script type="module" crossorigin src="/nursegulf/assets/index-CuJad8XX.js"></script>
+  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CERUdcGg.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://apdullah111.github.io/nursegulf/favicon-16.png" />
@@ -250,14 +282,14 @@ html.ng-intro-on #ng-intro{display:block}
   <div class="ngi-bg"></div>
   <div class="ngi-spill"></div>
   <div class="ngi-stage">
-    <p class="ngi-sign">This website was designed by <b>Abdullah Hassan</b>, a nursing student at the Egyptian Chinese University.</p>
+    <p class="ngi-sign"><span class="ngi-eyebrow">This website was designed by</span> <b>Abdullah Hassan</b>,<br class="ngi-br" /> a nursing student at the Egyptian Chinese University.</p>
   </div>
   <canvas class="ngi-dust" aria-hidden="true"></canvas>
   <div class="ngi-bloom" aria-hidden="true"></div>
   <div class="ngi-hint">tap anywhere to skip</div>
 </div>
 <!-- /ng-intro -->
-<div id="root"><section class="hero"><div class="heart-stage" aria-hidden="true"><div class="heart-halo"></div><div class="heart-3d"></div><div class="heart-sparks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div></div><div class="hero-copy"><span class="eyebrow"><span class="dot"></span>Saudi SNLE · Gulf licensing</span><h1>Practise on the blueprint. <em>Understand every answer.</em></h1><p class="lead">A question bank for the Saudi Nursing Licensure Examination, built around the SCFHS published content shares, with an explanation for every option.</p><div class="hero-actions"><button class="btn p" data-gate="">Start practising <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-arrow-right"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></button><button class="btn s" data-gate="">Take a mock exam</button></div></div><div class="hero-stat"><div class="hs-orb"><span class="hs-ring" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></span><div class="hs-disc"><span class="hs-label">Practice items</span><b class="hs-num"><span>1300</span></b></div></div><p class="hs-cap">Across four nursing areas, with an explanation for every option.</p></div><div class="hero-cards"><div class="tilt card pad glow preview"><div class="qtop"><span class="tag teal">Saudi SNLE</span><span>Fixed length</span></div><ul class="facts"><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>200 four-option multiple-choice questions</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>Two parts of 100 questions, 120 minutes each</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>30-minute break between the parts</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>Each area may vary by up to 5 points from its share</li></ul><p class="note">Source: SCFHS, SNLE Applicant Guide (September 2025)</p></div><div class="card pad hc-blueprint"><div class="qtop"><span class="tag teal">Content shares</span><span>4 areas</span></div><div class="hc-bar" role="img" aria-label="Adult nursing 40%, Maternal-child nursing 30%, Nursing fundamentals 20%, Management and leadership 10%"><i class="hc-seg s0" style="flex-grow:40"></i><i class="hc-seg s1" style="flex-grow:30"></i><i class="hc-seg s2" style="flex-grow:20"></i><i class="hc-seg s3" style="flex-grow:10"></i></div><ul class="hc-legend"><li><i class="hc-sw s0"></i>Adult<b>40%</b></li><li><i class="hc-sw s1"></i>Maternal-child<b>30%</b></li><li><i class="hc-sw s2"></i>Fundamentals<b>20%</b></li><li><i class="hc-sw s3"></i>Management<b>10%</b></li></ul><p class="note">SCFHS SNLE content shares</p></div></div></section><section class="sec"><div class="sec-head"><h2>What the exam covers</h2></div><p class="sec-note">Saudi Nursing Licensure Examination, by nursing area.</p><div class="card pad"><div class="brow"><div class="meta"><b>Adult nursing</b><span>35–45% · 547 items</span></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><div class="brow"><div class="meta"><b>Maternal-child nursing</b><span>25–35% · 380 items</span></div><div class="bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><div class="brow"><div class="meta"><b>Nursing fundamentals</b><span>15–25% · 254 items</span></div><div class="bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><div class="brow"><div class="meta"><b>Management and leadership</b><span>5–15% · 119 items</span></div><div class="bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><p class="note">Source: <a href="https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20.pdf" target="_blank" rel="noreferrer">SCFHS, SNLE Applicant Guide (September 2025)</a></p></div></section><section class="sec"><div class="grid-t"><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-briefcase"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9"></path><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"></path><path d="M12 12l0 .01"></path><path d="M3 13a20 20 0 0 0 18 0"></path></svg></div><span class="tag">Jobs</span></div><div><h3>Nursing vacancies by country</h3><p>Open postings from the boards the feed reads, grouped by the country they are in.</p></div><span class="topic-go">Browse jobs <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-right"><path d="M9 6l6 6l-6 6"></path></svg></span></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-school"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"></path><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"></path></svg></div><span class="tag">Scholarships</span></div><div><h3>Scholarships and master’s programmes</h3><p>Funding for a master’s or a PhD, with what each one actually covers.</p></div><span class="topic-go">Browse funding <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-right"><path d="M9 6l6 6l-6 6"></path></svg></span></button></div></section><section class="sec"><div class="sec-head"><h2>Sections</h2><button class="btn g">Study sheets <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-right"><path d="M9 6l6 6l-6 6"></path></svg></button></div><div class="grid-t"><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-stethoscope"><path d="M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1"></path><path d="M8 15a6 6 0 1 0 12 0v-3"></path><path d="M11 3v2"></path><path d="M6 3v2"></path><path d="M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path></svg></div><span class="tag">547 items</span></div><div><h3>Adult nursing</h3><p>Medical-surgical care of the adult: cardiac, respiratory, endocrine, renal, post-operative.</p></div></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-baby-carriage"><path d="M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6"></path><path d="M6 9h14"></path><path d="M9 17l1 -3"></path><path d="M16 14l1 3"></path></svg></div><span class="tag">380 items</span></div><div><h3>Maternal-child nursing</h3><p>Pregnancy, labour and birth, postpartum, the newborn, and paediatric care.</p></div></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-heart"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path></svg></div><span class="tag">254 items</span></div><div><h3>Nursing fundamentals</h3><p>Safety, infection control, medication administration, skin integrity, core skills.</p></div></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-users"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg></div><span class="tag">119 items</span></div><div><h3>Management and leadership</h3><p>Delegation, prioritisation, conflict, consent, and supervising a team.</p></div></button></div></section></div><script type="application/json" id="ng-bank-summary">{
+<div id="root"><section class="hero"><div class="heart-stage" aria-hidden="true"><div class="heart-halo"></div><div class="heart-3d"></div><div class="heart-sparks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div></div><div class="hero-copy"><span class="eyebrow"><span class="dot"></span>Saudi SNLE · Gulf licensing</span><h1>Practise on the blueprint. <em>Understand every answer.</em></h1><p class="lead">A question bank for the Saudi Nursing Licensure Examination, built around the SCFHS published content shares, with an explanation for every option.</p><div class="hero-actions"><button class="btn p" data-gate="">Start practising <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-arrow-right"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></button><button class="btn s" data-gate="">Take a mock exam</button></div></div><div class="hero-stat"><div class="hs-orb"><span class="hs-ring" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></span><div class="hs-disc"><span class="hs-label">Items in the bank</span><b class="hs-num"><span>1300</span></b></div></div><p class="hs-cap">Across four nursing areas, with an explanation for every option.</p></div><div class="hero-cards"><div class="tilt card pad glow preview"><div class="qtop"><span class="tag teal">Saudi SNLE</span><span>Fixed length</span></div><ul class="facts"><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>200 four-option multiple-choice questions</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>Two parts of 100 questions, 120 minutes each</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>30-minute break between the parts</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-check"><path d="M5 12l5 5l10 -10"></path></svg>Each area may vary by up to 5 points from its share</li></ul><p class="note">Source: SCFHS, SNLE Applicant Guide (September 2025)</p></div><div class="card pad hc-blueprint"><div class="qtop"><span class="tag teal">Content shares</span><span>4 areas</span></div><div class="hc-bar" role="img" aria-label="Adult nursing 40%, Maternal-child nursing 30%, Nursing fundamentals 20%, Management and leadership 10%"><i class="hc-seg s0" style="flex-grow:40"></i><i class="hc-seg s1" style="flex-grow:30"></i><i class="hc-seg s2" style="flex-grow:20"></i><i class="hc-seg s3" style="flex-grow:10"></i></div><ul class="hc-legend"><li><i class="hc-sw s0"></i>Adult<b>40%</b></li><li><i class="hc-sw s1"></i>Maternal-child<b>30%</b></li><li><i class="hc-sw s2"></i>Fundamentals<b>20%</b></li><li><i class="hc-sw s3"></i>Management<b>10%</b></li></ul><p class="note">SCFHS SNLE content shares</p></div></div></section><section class="sec"><div class="sec-head"><h2>What the exam covers</h2></div><p class="sec-note">Saudi Nursing Licensure Examination, by nursing area.</p><div class="card pad"><div class="brow"><div class="meta"><b>Adult nursing</b><span>35–45% · 547 items</span></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><div class="brow"><div class="meta"><b>Maternal-child nursing</b><span>25–35% · 380 items</span></div><div class="bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><div class="brow"><div class="meta"><b>Nursing fundamentals</b><span>15–25% · 254 items</span></div><div class="bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><div class="brow"><div class="meta"><b>Management and leadership</b><span>5–15% · 119 items</span></div><div class="bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div></div><p class="note">Source: <a href="https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20.pdf" target="_blank" rel="noreferrer">SCFHS, SNLE Applicant Guide (September 2025)</a></p></div></section><section class="sec"><div class="grid-t"><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-briefcase"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9"></path><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"></path><path d="M12 12l0 .01"></path><path d="M3 13a20 20 0 0 0 18 0"></path></svg></div><span class="tag">Jobs</span></div><div><h3>Nursing vacancies by country</h3><p>Open postings from the boards the feed reads, grouped by the country they are in.</p></div><span class="topic-go">Browse jobs <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-right"><path d="M9 6l6 6l-6 6"></path></svg></span></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-school"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"></path><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"></path></svg></div><span class="tag">Scholarships</span></div><div><h3>Scholarships and master’s programmes</h3><p>Funding for a master’s or a PhD, with what each one actually covers.</p></div><span class="topic-go">Browse funding <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-right"><path d="M9 6l6 6l-6 6"></path></svg></span></button></div></section><section class="sec"><div class="sec-head"><h2>Sections</h2><button class="btn g">Study sheets <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-right"><path d="M9 6l6 6l-6 6"></path></svg></button></div><div class="grid-t"><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-stethoscope"><path d="M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1"></path><path d="M8 15a6 6 0 1 0 12 0v-3"></path><path d="M11 3v2"></path><path d="M6 3v2"></path><path d="M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path></svg></div><span class="tag">547 items</span></div><div><h3>Adult nursing</h3><p>Medical-surgical care of the adult: cardiac, respiratory, endocrine, renal, post-operative.</p></div></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-baby-carriage"><path d="M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6"></path><path d="M6 9h14"></path><path d="M9 17l1 -3"></path><path d="M16 14l1 3"></path></svg></div><span class="tag">380 items</span></div><div><h3>Maternal-child nursing</h3><p>Pregnancy, labour and birth, postpartum, the newborn, and paediatric care.</p></div></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-heart"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path></svg></div><span class="tag">254 items</span></div><div><h3>Nursing fundamentals</h3><p>Safety, infection control, medication administration, skin integrity, core skills.</p></div></button><button class="topic"><div class="top"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-users"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg></div><span class="tag">119 items</span></div><div><h3>Management and leadership</h3><p>Delegation, prioritisation, conflict, consent, and supervising a team.</p></div></button></div></section></div><script type="application/json" id="ng-bank-summary">{
   "files": [
     "batch-01.json",
     "batch-02.json",

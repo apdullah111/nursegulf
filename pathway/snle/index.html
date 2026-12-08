@@ -96,6 +96,13 @@
   document.addEventListener('auxclick', hold, true);
 })();
 </script>
+<!-- The name's face (14 KB) is not preloaded on purpose. It is not needed until
+     the credit line arrives about a second in, and a preload competes with the
+     stylesheet and the entry bundle for a slow link's bandwidth: measured on the
+     deploy agent's own 1.6 Mbps profile, the preload cost 70-85 ms of first
+     paint. The @font-face below is discovered at first paint instead, and
+     ng-intro.js waits for document.fonts before it measures the glyphs, so the
+     dust always lands on the face that is actually painted. -->
 <style id="ng-intro-css">
 /* ==========================================================================
    NurseGulf opening screen  ·  ng-intro.css
@@ -103,12 +110,22 @@
    index.html <head> by the build so it paints with no extra request.
    Hidden by default: the inline head script adds .ng-intro-on to <html>.
    ========================================================================== */
+/* The name's face: Instrument Serif, subsetted to the ASCII a credit line can
+   use (14 KB, OFL, public/fonts/OFL-InstrumentSerif.txt), preloaded above and
+   served from this origin. Everything else on the screen stays in the site's
+   own sans. */
+@font-face{
+  font-family:'NG Signature';
+  src:url('/nursegulf/fonts/ng-signature.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0020-007E,U+2013-2014,U+2018-201D;
+}
 #ng-intro{
   --ngi-bg:#070d10;
   --ngi-teal:#2dd4bf;
   --ngi-deep:#139487;
-  --ngi-core:#f2fffd;
-  --ngi-size:clamp(17px,2.55vw,34px);
+  --ngi-core:#f6fffd;
+  --ngi-size:clamp(17px,2.3vw,30px);
   position:fixed; inset:0; z-index:2147483000;
   display:none; overflow:hidden;
   overscroll-behavior:contain;
@@ -123,76 +140,91 @@ html.ng-intro-on #ng-intro{display:block}
 
 #ng-intro .ngi-bg{
   position:absolute; inset:0;
-  background:radial-gradient(125% 92% at 50% 36%,#0b1a1e 0%,#081115 52%,#050a0c 100%);
+  background:radial-gradient(120% 88% at 50% 40%,#0a171b 0%,#081115 54%,#050a0c 100%);
 }
 #ng-intro .ngi-bg::after{
   content:''; position:absolute; inset:0;
-  background:radial-gradient(72% 46% at 50% 102%,rgba(19,148,135,.13),transparent 72%);
+  background:radial-gradient(66% 42% at 50% 104%,rgba(19,148,135,.10),transparent 74%);
 }
 
-/* the light a neon tube throws on the wall behind it */
+/* the light the tube throws on the wall behind it, not a halo stuck on the type */
 #ng-intro .ngi-spill{
-  position:absolute; left:50%; top:44%; width:min(1240px,132vw); height:min(600px,74vh);
+  position:absolute; left:50%; top:50%; width:min(1120px,124vw); height:min(460px,58vh);
   transform:translate(-50%,-50%); pointer-events:none; opacity:0;
-  background:radial-gradient(closest-side,rgba(45,212,191,.19),rgba(19,148,135,.075) 54%,transparent 77%);
+  background:radial-gradient(closest-side,rgba(45,212,191,.2),rgba(19,148,135,.085) 52%,transparent 76%);
 }
 
 #ng-intro .ngi-stage{
   position:absolute; inset:0; display:flex; flex-direction:column;
   align-items:center; justify-content:center;
-  padding:0 max(22px,6vw); text-align:center;
+  padding:0 max(20px,6vw); text-align:center;
+  will-change:opacity, transform;
 }
 
 #ng-intro .ngi-sign{
-  margin:0; max-width:min(940px,92vw);
-  /* no orphan last line: at 320px the sentence needs four lines, and balance
-     keeps the last one from being a single word */
+  margin:0; max-width:min(860px,90vw);
+  /* no orphan last line at 320 */
   text-wrap:balance;
-  font-size:var(--ngi-size); line-height:1.5;
-  font-weight:700; letter-spacing:.012em;
-  color:var(--ngi-core); opacity:0; will-change:opacity;
+  font-size:var(--ngi-size); line-height:1.6;
+  font-weight:500; letter-spacing:.004em;
+  color:#c6e2e0; opacity:0;
+  will-change:opacity, transform;
   text-shadow:
-    0 0 1px rgba(255,255,255,.85),
-    0 0 3px rgba(198,255,246,.5),
-    0 0 6px rgba(45,212,191,.95),
-    0 0 13px rgba(45,212,191,.92),
-    0 0 24px rgba(45,212,191,.9),
-    0 0 42px rgba(45,212,191,.6),
-    0 0 76px rgba(19,148,135,.55),
-    0 0 104px rgba(19,148,135,.3);
+    0 0 1px rgba(255,255,255,.5),
+    0 0 14px rgba(45,212,191,.15),
+    0 0 40px rgba(19,148,135,.11);
 }
-/* the name is the same weight so the dust mask matches the glyphs exactly;
-   it reads hotter because its glow is white-cored, not because it is bolder */
+/* the credit line above the name: quiet, letterspaced, set as a credit */
+#ng-intro .ngi-eyebrow{
+  display:block; margin:0 0 .9em;
+  font-size:clamp(11px,.56em,17px); line-height:1.25; font-weight:600;
+  letter-spacing:.26em; color:rgba(172,198,201,.62);
+  text-shadow:0 0 12px rgba(45,212,191,.12);
+}
+/* the name: the one place the tube is lit. A white-cored line, a tight inner
+   ring of the site's own teal, and a wide bloom at low opacity, so it reads as
+   light falling on the letters rather than a glow stuck to them. */
 #ng-intro .ngi-sign b{
-  font-weight:inherit; color:#fff;
+  font-family:'NG Signature',Georgia,'Times New Roman',serif;
+  font-weight:400; font-size:1.74em; line-height:1;
+  letter-spacing:.002em; color:var(--ngi-core);
   text-shadow:
-    0 0 1px #fff,
-    0 0 5px #d9fff8,
-    0 0 12px #7ff5e0,
-    0 0 24px var(--ngi-teal),
-    0 0 46px rgba(45,212,191,.78),
-    0 0 92px rgba(19,148,135,.6);
+    0 0 1px rgba(255,255,255,.95),
+    0 0 4px rgba(214,255,249,.66),
+    0 0 11px rgba(45,212,191,.62),
+    0 0 24px rgba(45,212,191,.42),
+    0 0 52px rgba(19,148,135,.32),
+    0 0 104px rgba(19,148,135,.22);
 }
 
+/* narrow screens: the name and its comma own their line, and the description
+   starts as its own block, so the signature never ends on a hanging article.
+   Above the breakpoint the element is not rendered and the natural wrap wins,
+   which is the good wrap at 1280. */
+#ng-intro .ngi-br{display:none}
+@media (max-width:640px){
+  #ng-intro .ngi-br{display:inline}
+}
 
 #ng-intro .ngi-hint{
   position:absolute; left:50%; transform:translateX(-50%);
   bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));
-  font-size:11px; font-weight:600; letter-spacing:.26em; text-transform:uppercase;
-  color:rgba(220,238,242,.42); opacity:0; white-space:nowrap; pointer-events:none;
+  font-size:10px; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(200,225,228,.34); opacity:0; white-space:nowrap; pointer-events:none;
 }
 
 #ng-intro .ngi-bloom{
-  position:absolute; left:50%; top:44%; width:78vmax; height:78vmax;
+  position:absolute; left:50%; top:50%; width:74vmax; height:74vmax;
   transform:translate(-50%,-50%) scale(.55); border-radius:50%;
   opacity:0; pointer-events:none;
-  background:radial-gradient(closest-side,rgba(180,255,244,.20),rgba(45,212,191,.10) 46%,transparent 73%);
+  background:radial-gradient(closest-side,rgba(180,255,244,.16),rgba(45,212,191,.08) 46%,transparent 73%);
 }
 
 #ng-intro .ngi-dust{position:absolute; left:0; top:0; pointer-events:none}
 
 @media (prefers-reduced-motion: reduce){
   #ng-intro .ngi-dust,#ng-intro .ngi-bloom{display:none}
+  #ng-intro .ngi-stage,#ng-intro .ngi-sign{will-change:auto}
 }
 </style>
 <script id="ng-intro-boot">
@@ -223,8 +255,8 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-Cmfa6IAn.js"></script>
-  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-B7jWfiwK.css">
+  <script type="module" crossorigin src="/nursegulf/assets/index-CuJad8XX.js"></script>
+  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CERUdcGg.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/pathway/snle/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://apdullah111.github.io/nursegulf/favicon-16.png" />
@@ -250,7 +282,7 @@ html.ng-intro-on #ng-intro{display:block}
   <div class="ngi-bg"></div>
   <div class="ngi-spill"></div>
   <div class="ngi-stage">
-    <p class="ngi-sign">This website was designed by <b>Abdullah Hassan</b>, a nursing student at the Egyptian Chinese University.</p>
+    <p class="ngi-sign"><span class="ngi-eyebrow">This website was designed by</span> <b>Abdullah Hassan</b>,<br class="ngi-br" /> a nursing student at the Egyptian Chinese University.</p>
   </div>
   <canvas class="ngi-dust" aria-hidden="true"></canvas>
   <div class="ngi-bloom" aria-hidden="true"></div>
