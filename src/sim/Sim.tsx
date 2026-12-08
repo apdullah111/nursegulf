@@ -66,7 +66,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [running, setRunning] = useState(false);
   /* the ventilator panel's own copy of its settings; the engine is the source of truth for
      what they do, this only holds what the nurse has set */
-  const [vent, setVentUi] = useState({ on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16 });
+  const [vent, setVentUi] = useState({ on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true });
   const setVent = (patch: Partial<typeof vent>) => {
     setVentUi((v) => ({ ...v, ...patch }));
     simRef.current?.setVent(patch);
@@ -524,6 +524,17 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                   </div>
                 </>
               )}
+              {/* the circuit is a thing the learner can take apart, so the low-pressure
+                  alarm has a cause rather than a script */}
+              <div className="sim-vent-row">
+                <span>Circuit</span>
+                <button
+                  className={'sim-vent-circuit' + (vent.circuit ? '' : ' off')}
+                  onClick={() => setVent({ circuit: !vent.circuit })}
+                >
+                  {vent.circuit ? 'Disconnect at the patient end' : 'Reconnect'}
+                </button>
+              </div>
               <p className="sim-vent-note">
                 {vent.mode === 'VC'
                   ? 'Volume control: the set rate and volume take over the patient\'s own breathing. Plateau is measured with a half-second pause.'

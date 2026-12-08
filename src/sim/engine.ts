@@ -118,7 +118,7 @@ export class Sim {
      FiO2 drives alveolar oxygen (already modelled), PEEP recruits collapsed lung and
      lowers shunt, and the set volume and rate take over ventilation. Every number the
      panel shows is derived here; nothing is a display-only value. */
-  vent = { on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16 };
+  vent = { on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true };
 
   /** last computed vitals, so the reflex terms read them without recursing */
   v!: Vitals;
@@ -126,6 +126,10 @@ export class Sim {
   private spo2Lag = 0.97;
   /** the last step's dt, so the oximeter lag is a time constant and not a frame count */
   private dtLast = 1 / 60;
+  /** gas held in the lung when the circuit is open: alveolar oxygen and CO2 as they were,
+      carried forward at the rate a body actually uses them up */
+  private heldPao2 = 100;
+  private heldPaco2 = 40;
   private pendingFluid: { ml: number; left: number }[] = [];
   // A hung bag is a running infusion, not a bolus: it gives at a rate and it
   // stops when the bag comes down. Wide-open gravity is ~999 mL/h.
@@ -248,20 +252,37 @@ export class Sim {
     const drive = clamp(1 + acidDrive + co2Drive + hypoxDrive, 0.25, 3.2);
     /* Volume control takes the rate and the volume away from the patient's own drive;
        pressure support leaves the drive in charge and only holds the airway open. */
+    /* A circuit that has come apart is not a display state: no pressure reaches the
+       patient and no breath reaches the lung, so the pressures read near zero, the CO2
+       climbs and the saturation falls while the ventilator goes on cycling happily. */
+    const disconnected = this.vent.on && !this.vent.circuit;
     const vc = this.vent.on && this.vent.mode === 'VC';
     const rr = vc ? clamp(this.vent.rate, 6, 40) : clamp(14 * drive, 6, 44);
     const vt = vc ? clamp(this.vent.vt, 200, 850) : clamp(450 / (0.85 + 0.15 * drive), 120, 700);
     const dead = 130 * (s.shunt > 0.15 ? 1.1 : 1);
-    const va = Math.max(0.35, (rr * Math.max(30, vt - dead)) / 1000); // L/min
-    const paco2 = clamp((0.863 * vco2) / va, 18, 95);
+    const va = disconnected ? 0.35 : Math.max(0.35, (rr * Math.max(30, vt - dead)) / 1000); // L/min
+    let paco2 = clamp((0.863 * vco2) / va, 18, 95);
 
     // ---- oxygenation ------------------------------------------------------
     const fio2 = this.vent.on ? this.vent.fio2 : s.fio2;
-    const pao2Alv = Math.max(20, fio2 * (760 - 47) - paco2 / 0.8);
+    /* With the circuit open nothing is exchanged, so the alveolar gas is not at equilibrium:
+       the oxygen already in the lung is used up over about a minute and the CO2 the body is
+       still making goes into it at roughly 6 mmHg a minute, which is what apnoea looks like
+       on a monitor. Instantaneous equilibrium here would desaturate a patient in seconds. */
+    let pao2Alv = Math.max(20, fio2 * (760 - 47) - paco2 / 0.8);
+    if (disconnected) {
+      this.heldPao2 = Math.max(25, this.heldPao2 - (this.heldPao2 - 25) * Math.min(0.5, this.dtLast / 45));
+      this.heldPaco2 = Math.min(95, this.heldPaco2 + 6 * (this.dtLast / 60));
+      pao2Alv = this.heldPao2;
+      paco2 = this.heldPaco2;
+    } else {
+      this.heldPao2 = pao2Alv;
+      this.heldPaco2 = paco2;
+    }
     /* PEEP recruits collapsed lung: the effect saturates, because the units that will
        open have opened and more pressure only overdistends the rest. Five cmH2O is the
        floor the ARDSNet protocol uses, so recruitment is measured from there. */
-    const recruit = this.vent.on ? 1 - Math.exp(-Math.max(0, this.vent.peep - 5) / 6) : 0;
+    const recruit = this.vent.on && !disconnected ? 1 - Math.exp(-Math.max(0, this.vent.peep - 5) / 6) : 0;
     const shunt = clamp(s.shunt * shuntFactor * (1 - 0.5 * recruit), 0, 0.6);
     const hb = 11.5;
     const cc = 1.34 * hb * satFromPo2(pao2Alv) + 0.003 * pao2Alv;
@@ -289,8 +310,8 @@ export class Sim {
        as the chest fills with volume; the peak carries a resistive term on top of the
        plateau, which is what separates an airway problem from a lung problem. */
     const compliance = clamp(58 - 70 * shunt - Math.max(0, s.vol - 1) * 10, 10, 90);
-    const plateau = this.vent.on ? this.vent.peep + vt / compliance : 0;
-    const peak = this.vent.on ? plateau + 6 * (vt / 450) : 0;
+    const plateau = this.vent.on && !disconnected ? this.vent.peep + vt / compliance : 0;
+    const peak = this.vent.on && !disconnected ? plateau + 6 * (vt / 450) : 0;
 
     return {
       hr, sbp, dbp, map, spo2, rr, temp: s.temp,
@@ -417,7 +438,10 @@ export class Sim {
        something is wrong; the plateau beside it says where. High peak with a high plateau
        is the lung or the chest wall; high peak with a plateau that is normal is the airway.
        The reason travels with the alarm into the log, because the number is the easy part. */
-    if (this.vent.on && v.peak >= 35) {
+    if (this.vent.on && !this.vent.circuit) {
+      list.push({ id: 'lowpeak', text: 'Low pressure', tone: 'danger', since: this.t,
+        why: 'peak ' + Math.round(v.peak) + ' — the circuit has come apart or the tube is out: look at the patient before the machine' });
+    } else if (this.vent.on && v.peak >= 35) {
       const why = v.plateau >= 30
         ? 'plateau ' + Math.round(v.plateau) + ' — the lung or the chest wall: oedema, collapse, a pneumothorax, or a tube in too far'
         : 'plateau ' + Math.round(v.plateau) + ' — the airway: secretions, a blocked or kinked tube, bronchospasm, biting';
@@ -504,7 +528,7 @@ export class Sim {
 
   /* The ventilator, as a device: every setter writes a log line, because what was set and
      when is part of the record. Nothing here is a display value. */
-  setVent(patch: Partial<{ on: boolean; mode: 'VC' | 'PS'; fio2: number; peep: number; vt: number; rate: number }>) {
+  setVent(patch: Partial<{ on: boolean; mode: 'VC' | 'PS'; fio2: number; peep: number; vt: number; rate: number; circuit: boolean }>) {
     const before = { ...this.vent };
     Object.assign(this.vent, patch);
     const v = this.vent;
@@ -515,6 +539,8 @@ export class Sim {
     if (patch.peep !== undefined && patch.peep !== before.peep) this.push('act', 'PEEP set to ' + v.peep + ' cmH2O');
     if (patch.vt !== undefined && patch.vt !== before.vt) this.push('act', 'Tidal volume set to ' + Math.round(v.vt) + ' mL (' + this.vtPerKg.toFixed(1) + ' mL/kg predicted)');
     if (patch.rate !== undefined && patch.rate !== before.rate) this.push('act', 'Rate set to ' + v.rate + '/min');
+    if (patch.circuit === false && before.circuit) this.push('event', 'The circuit has come apart at the patient end');
+    if (patch.circuit === true && !before.circuit) this.push('event', 'Circuit reconnected');
   }
 
   startFluid(mlH: number, bagMl = 1000) {
