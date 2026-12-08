@@ -30,12 +30,19 @@ export type Vitals = {
   spo2: number; rr: number; temp: number;
   co: number; sv: number; svr: number; etco2: number;
   lactate: number; perfusion: number; fio2: number; pao2: number; paco2: number; sao2: number;
+  /** the beds the bedside reads: each is driven by its own terms, not by the systemic number */
+  cutaneous: number; renal: number; cerebral: number;
+  /** sympathetic tone: the baroreflex and the catecholamines in the line, 0 to 1 */
+  tone: number;
   /** airway pressures, only meaningful when the ventilator is running */
   peak: number; plateau: number;
   /** the rhythm the monitor is showing: organised, or fibrillating */
   rhythm: 'sinus' | 'vf';
   /** depth of sedation, 0 awake and 1 with no respiratory drive of its own */
   sedation: number;
+  /** the last cuff reading, carried on the vitals so a draw function can print it without
+      reaching back into the engine mid-frame */
+  nibp?: { sbp: number; dbp: number; at: number } | null;
 };
 
 export type Pump = {
@@ -52,7 +59,19 @@ export type Pump = {
   totalGiven: number;    // label unit x minutes
 };
 
-export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string };
+/* `act` is what the action WAS, not what its sentence happened to start with: the debrief used
+   to derive "what you did" from the first word of each log line, so a siting logged as a toast
+   and a fluid logged as "Crystalloid hanging" both came back as "you never did that". */
+/** One sample of the state terms that actually moved the numbers, every five seconds. The
+    debrief reads this recording instead of reconstructing a story from the log's prose: prose
+    written after the fact drifts from the model, a recording cannot. */
+export type Trace = {
+  t: number; map: number; hr: number; spo2: number; lac: number;
+  vol: number; svr: number; contr: number; sed: number;
+  norad: number; adr: number; infMlH: number;
+};
+
+export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string; act?: string };
 export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number; why?: string };
 
 /** The raw physiological state. Nothing here is a vital sign; vitals are computed. */
@@ -112,6 +131,13 @@ export class Sim {
   st: Physio;
   pumps: Record<string, Pump> = {};
   log: LogEntry[] = [];
+  /** how hard the septic insult is pressing, 0..1, written by the case's decline each frame.
+      Lactate production reads it, so the number climbs because the patient is still septic and
+      not because a timer said so. */
+  sepsisLoad = 0;
+  /** the state terms per five seconds, for the debrief to read back */
+  trace: Trace[] = [];
+  private lastSampleAt = -1;
   alarms: Alarm[] = [];
 
   /* ---- monitor controls -------------------------------------------------
@@ -179,13 +205,13 @@ export class Sim {
     this.limits = {
       mapLo: scenario.targets.map,
       spo2Lo: scenario.targets.spo2,
-      hrHi: scenario.targets.hrMax,
+      hrHi: scenario.targets.hrHi,
       rrHi: 30,
     };
     this.scenario = scenario;
     this.st = { ...scenario.initial };
     for (const d of DRUGS) {
-      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0, lastChange: null };
+      this.pumps[d.id] = { drugId: d.id, rate: (d.start ?? d.bolus!).lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0, lastChange: null };
     }
     /* Two passes: the first settles the respiratory and oxygenation state, the
        second runs with the oximeter already tracking it. Seeding the lag with 0
@@ -197,8 +223,11 @@ export class Sim {
     this.push('note', scenario.openingLine);
   }
 
-  private push(kind: LogEntry['kind'], text: string) {
-    this.log.push({ t: this.t, kind, text });
+  /** an action with a stable name, so nothing has to parse the sentence to know what happened */
+  logAct(text: string, act: string) { this.push('act', text, act); }
+
+  private push(kind: LogEntry['kind'], text: string, act?: string) {
+    this.log.push({ t: this.t, kind, text, act });
     if (this.log.length > 120) this.log.shift();
   }
 
@@ -211,6 +240,12 @@ export class Sim {
   }
 
   /** Weight-adjusted rate in mcg/min, because adrenaline is dosed per kg. */
+  /** the rate a pump is actually delivering: zero unless it is running */
+  private infusing(id: string): number {
+    const p = this.pumps[id];
+    return p && p.running ? p.rate : 0;
+  }
+
   private mcgMin(drug: Drug): number {
     const p = this.pumps[drug.id];
     return perMinute(drug.unit, p.rate, this.scenario.weightKg);
@@ -231,6 +266,8 @@ export class Sim {
         spo2: clamp(this.spo2Lag * 100, 45, 100), rr: 0, temp: s.temp,
         co: this.cpr ? 1.6 : 0.2, sv: 0, svr: 9, etco2: this.cpr ? 12 : 4,
         lactate: s.lactate, perfusion: this.cpr ? 0.35 : 0.12,
+        cutaneous: this.cpr ? 0.12 : 0.04, renal: this.cpr ? 0.08 : 0.02,
+        cerebral: this.cpr ? 0.10 : 0.02, tone: 1, nibp: this.lastNibp,
         fio2: this.vent.on ? this.vent.fio2 : s.fio2,
         pao2: 40, paco2: 60, sao2: 0.55,
         peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
@@ -242,7 +279,7 @@ export class Sim {
 
     // ---- drug effects on the state -------------------------------------
     let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
-    let sedFactor = 0, preloadDrag = 0;
+    let sedFactor = 0, preloadDrag = 0, reflexScale = 1;
     for (const d of DRUGS) {
       const e = this.effect(d);
       const p = this.pumps[d.id];
@@ -257,6 +294,7 @@ export class Sim {
       shuntFactor *= 1 + d.pd.shunt * e;
       sedFactor += (d.pd.sedation || 0) * e;
       preloadDrag += (d.pd.preload || 0) * e;
+      if (d.pd.reflex !== undefined) reflexScale = Math.min(reflexScale, 1 - (1 - d.pd.reflex) * e);
     }
     const svr = Math.max(2.5, s.svr * svrFactor);
 
@@ -287,7 +325,10 @@ export class Sim {
          map = ((A - g*map) * sv/1000) * svr + cvp   =>   map = (A*k + cvp)/(1 + g*k) */
     const hypoxic = Math.max(0, 94 - spo2Prev) * 1.6;
     const g = 1.15, cvp = 3, setPoint = 85;
-    const reflex = 1 - clamp(s.block, 0, 1);
+    /* the AV block takes the reflex away in complete heart block; a drug can take part of it
+       away too, which is how a direct alpha-2 bradycardia is kept from summoning a reflex
+       tachycardia the drug never causes */
+    const reflex = (1 - clamp(s.block, 0, 1)) * reflexScale;
     const A = s.hrSet + hrAdd + hypoxic * reflex + g * setPoint * reflex;
     const k = (sv * svr) / 1000;
     let map = (A * k + cvp) / (1 + g * reflex * k);
@@ -362,8 +403,65 @@ export class Sim {
     const spo2 = clamp(this.spo2Lag * 100 + noise, 45, 100);
 
     // ---- perfusion ---------------------------------------------------------
-    // pleth amplitude and lactate clearance follow flow, not pressure
-    const perfusion = clamp((co / 5.2) * (9 / Math.max(4, svr)), 0.12, 1.5);
+    /* Perfusion is flow reaching tissue, and flow needs a pressure head to reach it: a warm
+       septic circulation can run a high cardiac output and still under-perfuse because the
+       pressure is too low to drive it. Modelling it as flow alone made the bedside report a
+       shocked patient as well perfused - 1 s cap refill and 90 mL of urine at a MAP of 54 -
+       which teaches a learner to believe the monitor over the patient.
+
+       This one is the systemic number and it stays systemic, because it drives lactate
+       clearance, which is whole-body. The bedside does not read it. Six findings off one
+       scalar cannot disagree with each other, and their disagreement is the reason to look at
+       the patient at all, so each bed below carries its own terms. */
+    const pressureHead = clamp((map - 40) / 32, 0, 1.25);
+    const perfusion = clamp((co / 5.2) * pressureHead, 0.05, 1.4);
+
+    /* Renal bed. Autoregulated across 80-180 mmHg, where renal blood flow and GFR are held
+       flat against perfusion pressure, and capped at the top rather than rising: a plateau
+       that rewards a higher pressure turns the model into an argument for over-pressurising,
+       which is the opposite of what the room should teach. Below 80 the head falls in
+       proportion to pressure, which is how the fall is described below the lower limit of
+       autoregulation ("renal autoregulation only operates at a renal perfusion pressure of
+       greater than 65-75 mm Hg, and renal blood flow decreases in proportion to renal
+       perfusion pressure below this critical threshold", Gastroenterology 2007, Figure 1A,
+       doi:10.1053/j.gastro.2007.10.055; the 80-180 plateau is stated in the abstract of
+       Physiological Reviews 2013, "Renal Autoregulation in Health and Disease",
+       doi:10.1152/physrev.00042.2012).
+
+       The extrapolation below 65 mmHg is the model's own. The source describes the fall as
+       proportional and prints no zero point, so this runs proportional to zero rather than
+       inventing an intercept: a labelled extrapolation, not a measured curve.
+
+       What the plateau's start means for the case is not an accident: at the MAP 65 this
+       scenario targets, renal perfusion is already off the plateau and falling. That is why a
+       nurse watches the urine rather than trusting a MAP of 65. */
+    const renalHead = map >= 80 ? 1 : Math.max(0, map) / 80;
+    const renalPerfusion = clamp((co / 5.2) * renalHead, 0.02, 1.4);
+
+    /* Cutaneous bed. Skin flow is not autoregulated: it is sympathetic, and the baroreflex and
+       the circulating catecholamines cut it early and hard as a compensatory response, which
+       is why a patient can be mottled to the knees with a MAP of 65 (adrenergic control of the
+       human cutaneous circulation, doi:10.1139/H09-076; mottling as heterogeneous cutaneous
+       vasoconstriction in septic shock, Ait-Oufella, Intensive Care Med 2011,
+       doi:10.1007/s00134-011-2163-y). The weights are model behaviour and carry no citation:
+       they set how fast the skin shuts down against a pressure deficit, the septic load and
+       the vasopressor in the line. */
+    const noradRate = this.infusing('noradrenaline');
+    const adrRate = this.infusing('adrenaline');
+    /* The baroreflex term carries the compensation and the septic load only nudges it: at the
+       start of warm septic shock the skin is warm and flushed with a low pressure, because the
+       tone has not come up yet. Weighting the load heavily pinned the tone at 1 from the first
+       second and mottled a patient who should look warm. */
+    const tone = clamp(0.55 * (90 - map) / 40 + 0.12 * this.sepsisLoad + 0.35 * (noradRate + adrRate), 0, 1);
+    const cutaneousPerfusion = clamp((co / 5.2) * (1 - 0.8 * tone), 0.04, 1.4);
+
+    /* Cerebral bed. Flat across 60-160 mmHg, falling below 60 in proportion to pressure.
+       Lassen's curve is the usual reference and its limits are an extrapolation rather than a
+       measured curve, which Physiological Reviews 2020 says plainly
+       (doi:10.1152/physrev.00022.2020). Glucose is not a state in this model, so mentation
+       carries cerebral flow and sedation and nothing else. */
+    const cerebralHead = map >= 60 ? 1 : Math.max(0, map) / 60;
+    const cerebralPerfusion = clamp((co / 5.2) * cerebralHead, 0.02, 1.4);
 
     /* Airway pressures. Compliance falls as shunt rises (a stiff, consolidated lung) and
        as the chest fills with volume; the peak carries a resistive term on top of the
@@ -381,6 +479,8 @@ export class Sim {
       rhythm: s.rhythm,
       sedation,
       lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
+      cutaneous: cutaneousPerfusion, renal: renalPerfusion, cerebral: cerebralPerfusion, tone,
+      nibp: this.lastNibp,
     };
   }
 
@@ -457,13 +557,34 @@ export class Sim {
     }
 
     // ---- slow drifts ------------------------------------------------------
+    /* Two mechanisms pull on one number, which is the teaching point: production from the
+       insult and from the catecholamine load, clearance from perfusion. Production is
+       accelerated glycolysis and regional hypoperfusion; the catecholamine term is why a
+       vasopressor can hold the pressure while the lactate keeps climbing. */
     const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
-    s.lactate = clamp(s.lactate - clearance * dm, 0.4, 15);
+    /* A pump that is loaded but not running is not delivering anything. Reading `rate` alone
+       counted the label's starting rate as if it were in the line: a noradrenaline syringe set
+       up at 8 mcg/min and left stopped added the catecholamine term to lactate production and
+       to sympathetic tone from the first second of the scenario. */
+    const noradR = this.infusing('noradrenaline');
+    const adrR = this.infusing('adrenaline');
+    const productionPerMin = 0.16 * this.sepsisLoad + 0.078 * clamp(noradR, 0, 2) + 0.096 * clamp(adrR, 0, 2);
+    s.lactate = clamp(s.lactate + (productionPerMin - clearance) * dm, 0.4, 15);
     s.temp = lerp(s.temp, 37.4, 0.004 * dm);
 
     this.lactateTrace.push({ t: this.t, v: s.lactate });
     if (this.lactateTrace.length > 400) this.lactateTrace.shift();
     this.v = this.compute();
+    if (this.t - this.lastSampleAt >= 5) {
+      this.lastSampleAt = this.t;
+      this.trace.push({
+        t: Math.round(this.t), map: this.v.map, hr: this.v.hr, spo2: this.v.spo2, lac: s.lactate,
+        vol: s.vol, svr: s.svr, contr: s.contractility, sed: this.v.sedation,
+        norad: this.pumps['noradrenaline']?.rate || 0, adr: this.pumps['adrenaline']?.rate || 0,
+        infMlH: this.infusionMlH,
+      });
+      if (this.trace.length > 360) this.trace.shift();
+    }
     this.checkAlarms();
     this.fireTimeline();
   }
@@ -474,6 +595,56 @@ export class Sim {
       this.fired.add(ev.id);
       if (ev.apply) ev.apply(this.st, this);
       this.push('event', ev.text);
+    }
+  }
+
+  /** What a nurse finds by looking at the patient rather than at the monitor. Every finding is
+      derived from the same state the numbers come from, which is the point: two patients can
+      share a MAP and need opposite things, and only the bedside tells them apart. `why` is the
+      state behind the finding, for the debrief to read rather than guess. */
+  assess(kind: 'capRefill' | 'mentation' | 'mottling' | 'urine' | 'chest' | 'skin'):
+    { label: string; value: string; why: string } {
+    const v = this.v, s = this.st;
+    const cap = clamp(4.5 - v.cutaneous * 4, 1, 6);
+    switch (kind) {
+      case 'capRefill':
+        return { label: 'Capillary refill', value: cap.toFixed(0) + ' s', why: 'skin flow ' + v.cutaneous.toFixed(2) };
+      case 'mentation': {
+        const drowsy = v.sedation > 0.5;
+        const confused = !drowsy && v.cerebral < 0.55;
+        return { label: 'Mentation',
+          value: drowsy ? 'Rousable only to a shout' : confused ? 'Confused, slow to answer' : 'Alert and orientated',
+          why: 'sedation ' + v.sedation.toFixed(2) + ', cerebral flow ' + v.cerebral.toFixed(2) };
+      }
+      case 'mottling': {
+        /* mottling is a skin finding, and skin flow is the body's own compensatory response,
+           so this reads the cutaneous term rather than the systemic one: a patient on a
+           vasopressor can be mottled to the knees with a MAP of 65, and that is the patient
+           this panel exists to show. */
+        const mottled = v.cutaneous < 0.35;
+        return { label: 'Skin', value: mottled ? 'Mottled to the knees' : 'No mottling',
+          why: 'skin flow ' + v.cutaneous.toFixed(2) + ', SVR ' + s.svr.toFixed(1) };
+      }
+      case 'urine': {
+        /* renal flow, then the hormonal response: hypoperfusion concentrates the urine through
+           ADH and the renin-angiotensin-aldosterone axis, so the same renal flow makes less
+           urine in a squeezed patient than in a warm one (urine output in critical illness,
+           PMC3224471). The 0.35 is model behaviour, not a measured number. */
+        const mlh = Math.round(clamp((v.renal - 0.35) * 90 * (1 - 0.35 * v.tone), 0, 90));
+        return { label: 'Urine', value: mlh < 5 ? 'Nothing in the bag this hour' : mlh + ' mL in the last hour',
+          why: 'renal flow ' + v.renal.toFixed(2) + ', tone ' + v.tone.toFixed(2) };
+      }
+      case 'chest': {
+        const wet = s.vol > 0.95;
+        return { label: 'Chest', value: wet ? 'Fine crackles at both bases' : 'Clear, equal both sides',
+          why: 'volume ' + s.vol.toFixed(2) + ' L' };
+      }
+      case 'skin': {
+        const cold = v.cutaneous < 0.35, flushed = v.cutaneous > 0.9;
+        return { label: 'Skin temperature',
+          value: cold ? 'Cool to the elbow' : flushed ? 'Warm, flushed' : 'Warm peripherally',
+          why: 'skin flow ' + v.cutaneous.toFixed(2) + ', SVR ' + s.svr.toFixed(1) };
+      }
     }
   }
 
@@ -607,11 +778,12 @@ export class Sim {
     const d = DRUGS.find((x) => x.id === drugId);
     if (!d) return;
     const p = this.pumps[drugId];
+    if (!d.pumpRange) return; // a push drug has no rate to set
     p.rate = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     p.running = true;
     p.startedAt = this.t;
     p.lastChange = this.t;
-    this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate));
+    this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate), 'drug');
   }
 
   /** A push: the dose lands in the effect-site compartment at once and comes off with the
@@ -620,17 +792,22 @@ export class Sim {
     const d = DRUGS.find((x) => x.id === drugId);
     if (!d || !d.bolus) return false;
     const p = this.pumps[drugId];
+    /* a record in mg/kg is dosed per kilo, and the compartment stays in the record's own unit
+       so its PD curve still reads; only the absolute milligram figure - the ceiling and the log
+       line - needs the patient's weight */
+    const perKg = d.unit === 'mg/kg';
     const amount = clamp(dose, d.bolus.lo, d.bolus.hi);
+    const amountMg = perKg ? amount * this.scenario.weightKg : amount;
     /* the label's own ceiling for this indication: past 3 mg the answer is pacing, not more drug */
-    if (p.totalGiven + amount > 3 + 1e-9) {
+    if (!perKg && p.totalGiven + amountMg > 3 + 1e-9) {
       this.push('note', 'Atropine ' + p.totalGiven + ' mg has gone in. The maximum for this indication is 3 mg: the next step is pacing, not another milligram.');
       return false;
     }
     p.c += amount;
     p.ce += amount;
-    p.totalGiven += amount;
+    p.totalGiven += amountMg;
     p.lastChange = this.t;
-    this.push('act', d.name + ' ' + amount + ' mg IV');
+    this.push('act', d.name + ' ' + (Math.round(amountMg * 100) / 100) + ' mg IV' + (perKg ? ' (' + amount + ' mg/kg)' : ''));
     return true;
   }
 
@@ -638,6 +815,7 @@ export class Sim {
     const d = DRUGS.find((x) => x.id === drugId);
     if (!d) return;
     const p = this.pumps[drugId];
+    if (!d.pumpRange) return; // a push drug has no rate to set
     const next = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     if (Math.abs(next - p.rate) < 1e-9) return;
     const early = this.adjustHold(drugId);
@@ -776,7 +954,7 @@ export class Sim {
   startFluid(mlH: number, bagMl = 1000) {
     this.bagMl = bagMl;
     this.infusionMlH = mlH;
-    this.push('act', 'Crystalloid hanging, running at ' + mlH + ' mL/h');
+    this.push('act', 'Crystalloid: pressure bag wide open, about 500 mL in two minutes (' + Math.round(mlH / 1000) + ' L/h)', 'fluid');
   }
 
   setFluidRate(mlH: number) {

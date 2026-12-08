@@ -29,7 +29,9 @@
      the top right, and a way out must not cover the thing a nurse is reading */
   /* the way out keeps its own strip at rest, so it never sits on the patient's name, and
      sticks under the site header once you scroll past it */
-  .sim-leave-bar{position:sticky; top:60px; z-index:35; justify-content:flex-start; pointer-events:none; padding:2px 0 4px}
+  /* in the flow, not over the monitor: a sticky way out sat on the alarm row and swallowed
+     taps aimed at the MAP chip. A way out of the bay is not needed at the thumb mid-drug. */
+  .sim-leave-bar{position:static; justify-content:flex-start; padding:2px 0 4px}
   .sim-leave{pointer-events:auto; margin:0 0 0 2px; background:#0a161b; box-shadow:0 10px 24px -12px #000}
 }
 .sim-verdict{font-size:var(--fs-meta); font-weight:700; padding:6px 12px; border-radius:var(--r-pill); border:1px solid var(--c-line); background:var(--c-surface); color:var(--c-ink-2); max-width:46ch; text-align:left}
@@ -213,12 +215,18 @@
     border:1px solid rgba(160,205,220,.24);
     box-shadow:0 -12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   }
-  .sim-shelf.open{max-height:min(34vh, 272px); overflow:hidden}
-/* the drawer keeps the patient's face in view: the thing he watches is the deterioration, and
-   a panel that covers the patient is a panel over the lesson. The four numbers that used to be
-   repeated here are on the monitor above, which is where a nurse looks; the strip stays in the
-   DOM for the live refs and is not drawn. */
-.sim-shelf.open .sim-cab-vitals{display:none}
+  /* a wrapped grid of categories is taller than a strip: at 34vh the list of items was left
+     12 px of room, so the drawer grows when it is open rather than hiding the shelf it exists
+     to show. The items keep their own scroll inside whatever room is left. */
+  .sim-shelf.open{max-height:min(58vh, 460px); overflow:hidden}
+/* the drawer used to leave these numbers out because the monitor stayed visible above it. At
+   58vh the drawer covers the monitor, so the numbers come back inside the drawer: with the
+   shelf open the student must still be able to read the pressure. */
+.sim-shelf.open .sim-cab-vitals{
+  display:flex; gap:14px; padding:0 14px 6px; font-size:10px; color:var(--c-ink-3);
+  letter-spacing:.04em; text-transform:uppercase; font-weight:700;
+}
+.sim-shelf.open .sim-cab-vitals b{font-size:15px; color:#eaf6f9; margin-right:4px; font-variant-numeric:tabular-nums; letter-spacing:0}
   .sim-cabtab{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     width:100%; min-height:46px; padding:0 14px; cursor:pointer;
@@ -230,8 +238,16 @@
     letter-spacing:.04em; text-transform:uppercase; font-weight:700;
   }
   .sim-cab-vitals b{font-size:15px; color:#eaf6f9; margin-right:4px; font-variant-numeric:tabular-nums; letter-spacing:0}
-  .sim-cats{overflow-x:auto; scrollbar-width:none; mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
-  .sim-cats::-webkit-scrollbar{display:none}
+  /* every category visible without scrolling sideways: the strip measured 1,268 px inside a
+     274 px window, so seven of eight categories sat off the right edge with nothing to say so,
+     and a student who did not already know the word "cannula" could not reach the siting */
+  .sim-cats{display:grid; grid-template-columns:1fr 1fr; gap:6px; overflow:visible; mask-image:none; padding:2px 0 0}
+  .sim-cats button{
+    border-radius:3px; padding:8px 9px 8px 11px; font-size:10px; min-width:0;
+    justify-content:space-between; text-align:left; white-space:normal; line-height:1.25; overflow:hidden;
+    background:linear-gradient(180deg,#1e323a,#152730); border:1px solid rgba(160,205,220,.16);
+  }
+  .sim-cats-wrap::before,.sim-cats-wrap::after{display:none}
   .sim-shelf-h, .sim-cats, .sim-items{padding-inline:10px}
   /* the tab already says what this is; the panel does not need to say it twice, and on a
      phone the search box gives up its room to the patient */
@@ -561,7 +577,11 @@
     content:''; position:absolute; top:12px; left:50%; transform:translateX(-50%);
     width:22px; height:3px; border-radius:2px; background:rgba(190,225,235,.28);
   }
-  .sim-items{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); position:relative; padding-bottom:16px}
+  /* The Examine control floats above the cupboard (z 8 against the shelf's 7), so the last row
+     of tiles has to clear it or the button sits on top of the row and cuts its label off. 16 px
+     was the space before the button was lifted; the padding now carries the button's own height
+     plus the gap it needs. */
+  .sim-items{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); position:relative; padding-bottom:72px}
   .sim-items::after{
     content:''; position:absolute; left:0; right:0; bottom:0; height:7px; border-radius:2px;
     background:linear-gradient(180deg,#28414a,#182a31 70%,#101d23);
@@ -778,7 +798,9 @@
 .sim-page[data-emph="map"] .nm.map span,
 .sim-page[data-emph="hr"] .nm.hr span,
 .sim-page[data-emph="spo2"] .nm.spo2 span{color:#eaf9ff}
-.sim-shelf.open .sim-cab-vitals{display:none !important}
+/* measured: with the drawer at 58vh the monitor is fully covered, so these numbers have to be
+   in the drawer or the student works a drug with no pressure reading at all */
+.sim-shelf.open .sim-cab-vitals{display:flex !important; gap:14px; padding:0 14px 6px; font-size:10px; color:var(--c-ink-3); letter-spacing:.04em; text-transform:uppercase; font-weight:700}
 .sim-cats-wrap::before,.sim-cats-wrap::after{z-index:3}
 .sim-cats{padding-inline:0 !important}
 .sim-cats-wrap[data-fade="end"] .sim-cats,.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
@@ -843,3 +865,28 @@
 .sim-did{margin:6px 0 0; padding-left:18px; font-size:var(--fs-meta); line-height:1.6}
 .sim-did span{opacity:.7; margin-right:6px}
 .sim-missed{margin-top:8px; color:#ffd9c2}
+
+/* Leave the bay is sticky; without a ground of its own it reads as an overlay on whatever
+   scrolls under it */
+/* A way out of the bay is not a control a student needs at their thumb while working a drug,
+   and it has no business floating over a monitor: it sits in the flow at the top of the page. */
+.sim-leave{position:static; background:rgba(10,20,26,.94)}
+
+/* the values follow the student down the page; the alarm chips do not */
+.sim-vstrip{position:static; display:flex; align-items:baseline; gap:14px; padding:8px 12px; background:rgba(8,16,20,.96); backdrop-filter:blur(8px); border-bottom:1px solid rgba(220,238,242,.14); font-size:var(--fs-meta); color:#dceef2}
+.sim-vstrip b{font-size:15px; font-weight:700; margin-right:3px}
+.sim-vstrip-alarms{margin-left:auto; opacity:.8}
+
+/* the bedside: on the bed, small, and never a step the run makes you take */
+.sim-examine{position:absolute; left:3%; bottom:16%; z-index:8; display:flex; align-items:center; gap:6px;
+  min-height:36px; padding:6px 12px; border-radius:var(--r-pill); cursor:pointer; font:inherit; font-size:var(--fs-meta); font-weight:700;
+  color:#dceef2; background:rgba(8,16,20,.82); border:1px solid rgba(160,205,220,.22); backdrop-filter:blur(6px)}
+.sim-examine:hover{border-color:var(--c-accent-line); color:var(--c-accent-ink)}
+.sim-exam{position:absolute; left:3%; right:3%; bottom:calc(16% + 46px); z-index:9; padding:10px 12px 8px;
+  border-radius:12px; background:rgba(8,16,20,.95); border:1px solid rgba(160,205,220,.18); backdrop-filter:blur(10px); color:#dceef2}
+.sim-exam-h{display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8fb0bb; margin-bottom:6px}
+.sim-exam-h button{background:none; border:0; color:#8fb0bb; font-size:16px; line-height:1; cursor:pointer; padding:0 2px}
+.sim-exam-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:4px 0; border-top:1px solid rgba(160,205,220,.10); font-size:var(--fs-meta)}
+.sim-exam-row span{color:#9fbcc6}
+.sim-exam-row b{font-weight:700; text-align:right}
+.sim-exam-note{margin:6px 0 0; font-size:10px; color:#7f9aa4}

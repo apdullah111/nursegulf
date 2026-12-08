@@ -74,6 +74,24 @@ export type PD = {
   tauOff: number;
   /** fitted: the label value this set of parameters reproduces */
   fitted: string;
+  /** MODEL PARAMETER, not a sourced constant: how much of the baroreflex this drug leaves
+      intact at full effect, 1 = untouched, missing = 1. A drug whose bradycardia is direct
+      needs less than 1, or the model answers its own rate drop with a reflex tachycardia the
+      drug does not cause in a patient.
+
+      Dexmedetomidine carries 0.3, agreed with the drug library and defended there: the label
+      reports hypotension and bradycardia together and warns the bradycardia may need
+      intervention, so the net effect must be a fall in rate; zero would be wrong too, because
+      a real patient mounts some response and hypovolaemia is exactly the state where the label
+      says both worsen.
+
+      HOW TO RE-DERIVE IT, so the number is inherited with its test and not as a habit: run the
+      record at 0.7 mcg/kg/hour, the top of its labelled band, and compare the model's net
+      heart-rate change against the rate the label reports. No fall at all means 0.3 is too high
+      and the value comes down; a fall larger than the label's means it is too low. The field is
+      visible in the loop - the same drug at reflex 1 and at reflex 0.3 gives two different
+      rates - which is the check that it is wired rather than decoration. */
+  reflex?: number;
   /** sedation depth this drug produces at full effect, 0..1. Optional: only sedatives
       have it, and the engine treats a missing value as none. */
   sedation?: number;
@@ -86,18 +104,23 @@ export type PD = {
 /** Every unit a pump can run, as the label writes it. Bolus doses stay mg-only: a push in
     units would need its own conversion and nothing has asked for one yet. */
 export type DoseUnit =
-  | 'mcg/min' | 'mcg/kg/min' | 'mg'
+  | 'mcg/min' | 'mcg/kg/min' | 'mg' | 'mg/kg'
   | 'units/min' | 'units/hour' | 'units/kg/hour'
   | 'ng/kg/min'
   /* the sedatives: dexmedetomidine mcg/kg/hour, midazolam and lorazepam mg/hour,
      thiopental mg/kg/hour. Expressing these in mcg/kg/min would put the conversion on
      the nurse at the pump, which is the arithmetic this closed list exists to prevent. */
-  | 'mg/hour' | 'mcg/kg/hour' | 'mg/kg/hour';
+  | 'mg/hour' | 'mcg/kg/hour' | 'mg/kg/hour'
+  /* the rate tier's own units, added when the library needed them: a potassium ceiling is
+     written in mEq/hour and a phenytoin ceiling in mg/min, and neither can be expressed in
+     the units above without putting a conversion on the nurse. */
+  | 'mEq/hour' | 'mEq' | 'g/hour' | 'g' | 'mg/min' | 'g/kg' | 'mL/hour';
 
 export const UNIT_LABEL: Record<DoseUnit, string> = {
   'mcg/min': 'mcg/min',
   'mcg/kg/min': 'mcg/kg/min',
   mg: 'mg',
+  'mg/kg': 'mg/kg',
   'units/min': 'units/min',
   'units/hour': 'units/hour',
   'units/kg/hour': 'units/kg/hour',
@@ -105,6 +128,13 @@ export const UNIT_LABEL: Record<DoseUnit, string> = {
   'mg/hour': 'mg/hour',
   'mcg/kg/hour': 'mcg/kg/hour',
   'mg/kg/hour': 'mg/kg/hour',
+  'mEq/hour': 'mEq/hour',
+  mEq: 'mEq',
+  'g/hour': 'g/hour',
+  g: 'g',
+  'mg/min': 'mg/min',
+  'g/kg': 'g/kg',
+  'mL/hour': 'mL/hour',
 };
 
 /** how many decimals a rate is shown with, so a 0.01 units/min vasopressin rate is not
@@ -113,6 +143,7 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mcg/min': 1,
   'mcg/kg/min': 2,
   mg: 1,
+
   'units/min': 2,
   'units/hour': 1,
   'units/kg/hour': 2,
@@ -120,6 +151,14 @@ export const UNIT_DECIMALS: Record<DoseUnit, number> = {
   'mg/hour': 2,
   'mcg/kg/hour': 2,
   'mg/kg/hour': 2,
+  'mg/kg': 2,
+  'mEq/hour': 1,
+  mEq: 1,
+  'g/hour': 2,
+  g: 2,
+  'mg/min': 1,
+  'g/kg': 2,
+  'mL/hour': 0,
 };
 
 /** A sensible default pump step per unit, for a record that does not set its own: 1 mg/hour
@@ -128,6 +167,7 @@ export const UNIT_STEP: Record<DoseUnit, number> = {
   'mcg/min': 0.5,
   'mcg/kg/min': 0.01,
   mg: 0.5,
+  'mg/kg': 0.05,
   'units/min': 0.01,
   'units/hour': 0.5,
   'units/kg/hour': 0.01,
@@ -135,6 +175,13 @@ export const UNIT_STEP: Record<DoseUnit, number> = {
   'mg/hour': 0.5,
   'mcg/kg/hour': 0.05,
   'mg/kg/hour': 0.05,
+  'mEq/hour': 1,
+  mEq: 1,
+  'g/hour': 0.5,
+  g: 0.5,
+  'mg/min': 0.5,
+  'g/kg': 0.05,
+  'mL/hour': 5,
 };
 
 /** The dose per minute in the label's own unit. This is what the effect model reads, so a
@@ -157,6 +204,20 @@ export function perMinute(unit: DoseUnit, rate: number, weightKg: number): numbe
       return rate / 60;
     case 'mg':
       return rate;
+    /* the rate tier's units. No engine block reads these: the records that carry them have a
+       cited ceiling and no kinetics, so nothing here feeds an effect model. They are converted
+       anyway, so that a record which later grows a mechanism divides by sixty in one place
+       instead of two. */
+    case 'mg/min':
+    case 'mEq':
+    case 'g':
+      return rate;
+    case 'g/kg':
+      return rate * weightKg;
+    case 'mEq/hour':
+    case 'g/hour':
+    case 'mL/hour':
+      return rate / 60;
   }
 }
 
@@ -174,7 +235,9 @@ export type Drug = {
       to parse rather than run at the wrong rate, which is the whole reason this is a union. */
   unit: DoseUnit;
   strength: string;
-  start: { lo: number; hi: number; cite: Cite };
+  /** the infusion band the pump starts on. REQUIRED for a record that runs on a channel,
+      ABSENT for a push record - its band is in `bolus`, and one fact does not get two homes. */
+  start?: { lo: number; hi: number; cite: Cite };
   maintenance?: { lo: number; hi: number; cite: Cite };
   kinetics: { steadyState: string; halfLife: string; offset: string; onset: string; cite: Cite };
   mechanism: { text: string; cite: Cite };
@@ -182,11 +245,17 @@ export type Drug = {
   pd: PD;
   /** a push dose in mg: this drug is given as a bolus, not run on a pump, so it has no rate */
   bolus?: { lo: number; hi: number; cite: Cite };
-  /** the pump's allowed range, from the same label */
-  pumpRange: [number, number];
+  /** the pump's allowed range, from the same label. REQUIRED on a record that runs on a
+      channel, ABSENT on a push record: a bolus drug can never reach a channel, because
+      `destsFor` routes any record carrying `bolus` to a single IV push destination and the drop
+      handler tests for a bolus before it looks at a pump zone. So this field on a push record
+      would be dead data that looks alive - leave it off, and the shape of the record says which
+      kind of drug it is rather than leaving a reader to infer it. */
+  pumpRange?: [number, number];
   /** the label's own minimum interval between rate changes, where it sets one */
   adjustMin?: { minutes: number; cite: Cite };
-  pumpStep: number;
+  /** how far one tap of the rate stepper moves the pump; absent with `pumpRange` */
+  pumpStep?: number;
   /** The site's own class palette, not a standard. BS ISO 26825 and its equivalents are not
       publicly readable, so no hex here is claimed to match one; the card identifies the drug
       by name and class in words and the colour is decoration. If the standard ever becomes
@@ -512,10 +581,6 @@ export const ATROPINE: Drug = {
   route: 'IV push',
   unit: 'mg',
   strength: '1 mg in 10 mL (0.1 mg/mL)',
-  start: {
-    lo: 0.5, hi: 1,
-    cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' },
-  },
   /* Only one sentence in this label speaks to kinetics: the heart-rate effect is delayed by
      7 to 8 minutes after an intravenous dose. Half-life, steady state and offset are not
      stated for atropine, so they say so rather than carrying a fitted number in a sourced
@@ -546,8 +611,7 @@ export const ATROPINE: Drug = {
     sedation: 0, preload: 0,
   },
   bolus: { lo: 0.5, hi: 1, cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' } },
-  pumpRange: [0.5, 1],
-  pumpStep: 0.5,
+
   colour: '#9b7bd4',
   why: 'A slow heart with a pressure falling behind it',
 };

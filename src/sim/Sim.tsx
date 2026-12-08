@@ -7,7 +7,6 @@ import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
 import { gaugeOf, setCannulaGauge } from './gauges';
 import { byId } from './pharmacology';
-import SimLoading from './SimLoading';
 import bayPhoto from './bay-photo-room.webp';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
@@ -142,6 +141,30 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
      gate on mount or on the card would put the overlay over an empty bay; decode() resolves
      when the pixels are ready to paint, which is the only signal that means what is needed. */
   const [photoReady, setPhotoReady] = useState(false);
+  /* Whether the reading is on screen is not a question about the element's box alone: the
+     drawer opens over the monitor, and an element covered by an opaque panel intersects the
+     viewport exactly as much as one in plain sight. So the test is the one a student makes -
+     is the monitor the thing at that point on the glass - and it runs on scroll, on resize and
+     on a slow poll, because the drawer opens on a state change with no scroll event. */
+  useEffect(() => {
+    const check = () => {
+      const mon = document.querySelector('.sim-mon');
+      if (!mon) { setMonOut(false); return; }
+      const r = mon.getBoundingClientRect();
+      const off = r.bottom <= 8 || r.top >= window.innerHeight - 8;
+      const x = Math.min(Math.max(r.left + r.width / 2, 1), window.innerWidth - 1);
+      const y = Math.min(Math.max(r.top + r.height / 2, 1), window.innerHeight - 1);
+      const at = document.elementFromPoint(x, y);
+      const covered = !at || !(at === mon || mon.contains(at));
+      setMonOut(off || covered);
+    };
+    check();
+    const id = window.setInterval(check, 300);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.clearInterval(id); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [prebrief]);
+
   useEffect(() => {
     let live = true;
     const img = new Image();
@@ -158,6 +181,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
   const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
   const stableForRef = useRef(0);
+  /* The teaching point is watching a number move while you do something, and at 360 the dock
+     and the monitor are never on screen together. This pins the same three values, and the
+     count of live alarms as a number only - a second set of chips would be a second alarm row
+     to reconcile, and one of them would eventually disagree. */
+  const [monOut, setMonOut] = useState(false);
+  /* the bedside: what a nurse can find by looking, opened by touching the patient rather than
+     announced as a step. Nothing in the run requires it; everything in the run is easier with it. */
+  const [exam, setExam] = useState(false);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -208,6 +239,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // written by the same per-frame callback that paints the monitor, so the two can never
   // show different values for the same patient in the same frame
   const vitalEls = useRef<Record<string, HTMLElement | null>>({});
+  const stripEls = useRef<Record<string, HTMLElement | null>>({});
   useEffect(() => {
     let alive = true;
     const done = () => { if (alive) setReady(true); };
@@ -221,14 +253,25 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return () => { alive = false; cancelAnimationFrame(raf); };
   }, []);
 
+  /* Every repeated number is copied from the monitor's own cell rather than recomputed, so a
+     copy cannot drift from the original by a rounding step: measured, the strip read MAP 55
+     while the monitor read 54, which is two numbers on one screen disagreeing. */
   useEffect(() => register((v: any) => {
-    const put = (k: string, n: number) => {
-      const el = vitalEls.current[k];
-      if (!el) return;
-      const txt = String(Math.round(n));
-      if (el.textContent !== txt) el.textContent = txt;
+    const mon = document.querySelector('.sim-mon');
+    const monText = (lbl: string) => {
+      if (!mon) return '';
+      const s = [...mon.querySelectorAll('span')].find((x) => (x.textContent || '').trim().endsWith(lbl) && x.querySelector('b'));
+      return (s?.querySelector('b')?.textContent || '').trim();
     };
-    put('hr', v.hr); put('spo2', v.spo2); put('map', v.map); put('rr', v.rr);  }), [register]);
+    const put = (k: string, n: number, lbl: string) => {
+      const txt = monText(lbl) || String(Math.round(n));
+      for (const bag of [vitalEls.current, stripEls.current]) {
+        const el = bag[k];
+        if (el && el.textContent !== txt) el.textContent = txt;
+      }
+    };
+    put('hr', v.hr, 'HR'); put('spo2', v.spo2, 'SpO₂'); put('map', v.map, 'MAP'); put('rr', v.rr, 'RR');
+  }), [register]);
 
   // a new patient every time the scenario changes
   useEffect(() => {
@@ -287,7 +330,6 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             }
           } else stableForRef.current = 0;
         }
-        s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
         const au = audioRef.current;
         if (au && au.enabled) {
@@ -312,7 +354,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         if (st) {
           const breath = chestMotion(s.t, s.v.rr);
           st.style.setProperty('--breath', breath.toFixed(3));
-          st.style.setProperty('--perf', String(Math.min(1.2, s.v.perfusion)));
+          st.style.setProperty('--perf', String(Math.min(1.2, s.v.cutaneous)));
           st.style.setProperty('--glow', (0.75 + 0.25 * Math.sin(s.t * 2.1)).toFixed(3));
         }
         acc += dt;
@@ -440,6 +482,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
         setBlocker(null);
+        s.logAct('Cannula sited in the back of the hand. Access is in.', 'access');
         say('Cannula sited in the back of the hand. Access is in.');
       } else refuse('access', 'Site the cannula in the back of the hand.');
       return;
@@ -474,8 +517,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       }
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
       if (!put(drug.id, pumpPlace(ch))) { say('Channel ' + ch + ' is in use. Nothing was replaced.'); return; }
-      setPump(ch, { rate: drug.start.lo, running: false });
+      setPump(ch, { rate: (drug.start ?? drug.bolus!).lo, running: false });
       setBlocker(null);
+      /* loading is the act the debrief names, so it is recorded when it happens, not when the
+         pump is started: a student who loaded a drug onto a channel did load it */
+      s.logAct(drug.name + ' on channel ' + ch + ', rate to set', 'drug');
       say(drug.name + ' on channel ' + ch + '. Set the rate, then start it.');
       return;
     }
@@ -515,7 +561,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const drugId = drugIn(ch);
     if (!s || !drugId) return;
     const drug = DRUGS.find((x) => x.id === drugId)!;
-    const next = Math.max(drug.pumpRange[0], Math.min(drug.pumpRange[1], +(pumpUi[ch].rate + d).toFixed(2)));
+    const band = drug.pumpRange;
+    if (!band) return;
+    const next = Math.max(band[0], Math.min(band[1], +(pumpUi[ch].rate + d).toFixed(2)));
     const wait = s.adjustHold(drugId);
     if (wait > 0) { setHold({ ch, until: snap.t + wait }); return; }
     setHold(null);
@@ -638,6 +686,32 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
 
         <Monitor register={register} alarmRef={alarmRef} />
 
+        {/* the patient is the source of truth, so the patient is the control: this sits on the
+            bed, not in the toolbar, and the run is winnable without ever touching it */}
+        <button
+          className={'sim-examine' + (exam ? ' on' : '')}
+          onClick={() => setExam((v) => !v)}
+          aria-expanded={exam}
+          aria-label="Examine the patient"
+        >
+          Examine
+        </button>
+        {exam && (
+          <div className="sim-exam" role="region" aria-label="Bedside findings">
+            <div className="sim-exam-h"><b>At the bedside</b><button onClick={() => setExam(false)} aria-label="Close the bedside findings">&times;</button></div>
+            {(['capRefill', 'mentation', 'mottling', 'urine', 'chest', 'skin'] as const).map((k) => {
+              const f = simRef.current?.assess(k);
+              return f ? (
+                <div key={k} className="sim-exam-row">
+                  <span>{f.label}</span>
+                  <b>{f.value}</b>
+                </div>
+              ) : null;
+            })}
+            <p className="sim-exam-note">The monitor shows what is measured. This is what you can see.</p>
+          </div>
+        )}
+
 
         {call.open && (
           <div className="sim-call" role="region" aria-label={'Call ' + SUPERVISOR.name + ', ' + SUPERVISOR.role}>
@@ -699,6 +773,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       </div>
 
       <div className="sim-dock">
+        {/* the values sit with the controls, in the flow, so they never cover the alarm row */}
+        {monOut && !prebrief && !debrief && (
+          <div className="sim-vstrip" role="status" aria-label="Live values">
+            <span><b ref={(e) => { stripEls.current.map = e; }}>--</b> MAP</span>
+            <span><b ref={(e) => { stripEls.current.hr = e; }}>--</b> HR</span>
+            <span><b ref={(e) => { stripEls.current.spo2 = e; }}>--</b> SpO₂</span>
+            <span className="sim-vstrip-alarms">{snap.alarms.length} alarm{snap.alarms.length === 1 ? '' : 's'}</span>
+          </div>
+        )}
         {(['A', 'B'] as PumpChannel[]).map((ch) => {
           const drugId = drugIn(ch);
           const d = drugId ? DRUGS.find((x) => x.id === drugId)! : null;
@@ -741,15 +824,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                           The effect site is still catching up.</p>
                         <div className="sim-pump-hold-b">
                           <button onClick={() => setHold(null)}>Wait</button>
-                          <button onClick={() => { const nx = Math.max(d.pumpRange[0], Math.min(d.pumpRange[1], +(ui.rate + d.pumpStep).toFixed(2))); applyRate(ch, nx); setHold(null); }}>Change anyway</button>
+                          <button onClick={() => { const band = d.pumpRange; if (!band) return; const nx = Math.max(band[0], Math.min(band[1], +(ui.rate + (d.pumpStep || 0.5)).toFixed(2))); applyRate(ch, nx); setHold(null); }}>Change anyway</button>
                         </div>
                       </div>
                     )}
                     {/* the dose on this panel carries the source the engine reads: same record,
                         so the panel cannot drift from what the model is doing */}
-                    <a className="sim-pump-src" href={d.start.cite.src.url} target="_blank" rel="noreferrer"
-                      title={d.start.cite.src.title}>{d.start.cite.src.org.split(' · ')[0]}
-                      {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
+                    <a className="sim-pump-src" href={(d.start ?? d.bolus!).cite.src.url} target="_blank" rel="noreferrer"
+                      title={(d.start ?? d.bolus!).cite.src.title}>{(d.start ?? d.bolus!).cite.src.org.split(' · ')[0]}
+                      {((d.start ?? d.bolus!).cite.src.updated || '').match(/\d{4}/) ? ' · ' + ((d.start ?? d.bolus!).cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
                   </>
                 ) : (
                   <p className="sim-pump-hint">{armedDrug ? 'Tap to load ' + armedDrug.name : 'Nothing infusing'}</p>
@@ -931,7 +1014,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             Limits
           </button>
 
-      
+
           {limOpen && (
             <div className="sim-limits" id="sim-limits">
               <div className="sim-lim-row">
@@ -966,9 +1049,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         {/* with the drawer over the bay the monitor is behind it, so the numbers travel with
             the drawer and stay live: the same values, not a copy of a snapshot */}
         <div className="sim-cab-vitals" aria-label="Live monitor values">
+          {/* the same order as the strip in the dock, MAP first: a student glancing between the
+              two should re-read the number, not re-find it */}
+          <span><b ref={(e) => { vitalEls.current.map = e; }}>--</b>MAP</span>
           <span><b ref={(e) => { vitalEls.current.hr = e; }}>--</b>HR</span>
           <span><b ref={(e) => { vitalEls.current.spo2 = e; }}>--</b>SpO₂</span>
-          <span><b ref={(e) => { vitalEls.current.map = e; }}>--</b>MAP</span>
           <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
         </div>
         <div className="sim-shelf-h">
@@ -1031,6 +1116,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       const dr = d.getBoundingClientRect(), br = box.getBoundingClientRect();
                       if (dr.bottom > br.bottom - 8) box.scrollTop += dr.bottom - br.bottom + 12;
                       else if (dr.top < br.top + 8) box.scrollTop -= br.top - dr.top + 12;
+                      /* the drawer's viewport is not the only one: at 360 the destination row
+                         landed at 856-900 px in an 800 px window, so a student had to scroll the
+                         page after tapping Site. An option below the fold is an option that is
+                         not there, and "site first" was true in the DOM and absent in the room. */
+                      const wr = d.getBoundingClientRect();
+                      const vh = window.innerHeight;
+                      if (wr.bottom > vh - 12) window.scrollBy(0, Math.min(wr.bottom - vh + 16, 240));
+                      else if (wr.top < 8) window.scrollBy(0, wr.top - 12);
                     };
                     window.setTimeout(bring, 60);
                     window.setTimeout(bring, 220);
@@ -1132,7 +1225,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-card-lead">{selDrug.why}</p>
             <dl className="sim-dl">
               <dt>Form</dt><dd>{selItem.form}</dd>
-              <dt>Start</dt><dd>{selDrug.start.lo}–{selDrug.start.hi} {selDrug.unit}<cite>{selDrug.start.cite.quote} <a href={selDrug.start.cite.src.url} target="_blank" rel="noreferrer">{selDrug.start.cite.src.org}</a></cite></dd>
+              {/* a push record has no start rate: its dose band lives in `bolus`, and the sheet
+                  reads whichever the record actually carries rather than a field that would be
+                  duplicated for the sake of a uniform shape */}
+              <dt>{selDrug.bolus ? 'Dose' : 'Start'}</dt><dd>{(selDrug.bolus || selDrug.start!).lo}–{(selDrug.bolus || selDrug.start!).hi} {selDrug.unit}<cite>{(selDrug.bolus || selDrug.start!).cite.quote} <a href={(selDrug.bolus || selDrug.start!).cite.src.url} target="_blank" rel="noreferrer">{(selDrug.bolus || selDrug.start!).cite.src.org}</a></cite></dd>
               <dt>Onset</dt><dd>{selDrug.kinetics.onset}<cite>{selDrug.kinetics.cite.quote} <a href={selDrug.kinetics.cite.src.url} target="_blank" rel="noreferrer">{selDrug.kinetics.cite.src.org}</a></cite></dd>
               <dt>Steady state</dt><dd>{selDrug.kinetics.steadyState} · half-life {selDrug.kinetics.halfLife}</dd>
               <dt>Offset</dt><dd>{selDrug.kinetics.offset}</dd>
@@ -1247,12 +1343,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-lead">Run lasted {fmtDuration(outcome ? outcome.at : snap.t)}.
               Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
             {(() => {
+              /* one source: the act name the action wrote when it happened. Nothing here reads
+                 the prose of the log line, because the prose is written for a nurse to read and
+                 changes whenever the wording does. */
               const acts = (simRef.current?.log || []).filter((l: any) => l.kind === 'act');
-              const did = new Set(acts.map((l: any) => l.text.split(' ')[0].toLowerCase()));
+              const did = new Set(acts.map((l: any) => l.act).filter(Boolean));
               const missing: string[] = [];
-              if (!did.has('cannula')) missing.push('you never sited access');
-              if (!acts.some((l: any) => /bag hung|fluid/i.test(l.text))) missing.push('you never gave fluid');
-              if (!acts.some((l: any) => /channel [ab]/i.test(l.text))) missing.push('you never loaded a drug onto a channel');
+              if (!did.has('access')) missing.push('you never sited access');
+              if (!did.has('fluid')) missing.push('you never gave fluid');
+              if (!did.has('drug')) missing.push('you never loaded a drug onto a channel');
               if (!call.done) missing.push('you never called ' + SUPERVISOR.name);
               return (
                 <div className="sim-contract">
@@ -1267,6 +1366,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                     </ul>
                   )}
                   {missing.length > 0 && <p className="sim-missed">And what you never did: {missing.join('; ')}.</p>}
+                  {outcome?.kind === 'lost' && acts.some((l: any) => /noradrenaline|adrenaline|vasopressin/i.test(l.text))
+                    && declineRef.current && (simRef.current?.fluidMl || 0) < declineRef.current.targetMl * 0.9 && (
+                    <p className="sim-missed">
+                      You supported the pressure without filling the circulation: a vasopressor ran while
+                      {' '}{Math.round(simRef.current?.fluidMl || 0)} mL of the {declineRef.current.targetMl} mL this
+                      patient's weight calls for had gone in. A vasopressor holds the number for a few minutes and
+                      then loses, because there is nothing in the tank to squeeze.
+                    </p>
+                  )}
                 </div>
               );
             })()}

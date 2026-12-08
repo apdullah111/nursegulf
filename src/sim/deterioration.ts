@@ -73,9 +73,9 @@ export function septicDecline(weightKg: number): Decline {
     const clamped = Math.max(TONE_FLOOR, Math.min(baseline, next));
     lost += Math.max(0, s.st.svr - clamped);
     s.st.svr = clamped;
-    s.st.lactate = frac < 1
-      ? Math.min(15, s.st.lactate + LACTATE_RISE_PER_SEC * (1 - frac) * dt)
-      : Math.max(0.4, s.st.lactate - LACTATE_FALL_PER_SEC * dt);
+    /* the insult's intensity is handed to the engine rather than mutating lactate here: the
+       engine owns the two-term balance, so one place decides the number */
+    s.sepsisLoad = Math.max(0, 1 - frac);
   };
 
   return { targetMl, adequacy, step, toneLost: () => +lost.toFixed(2) };

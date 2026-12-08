@@ -73,6 +73,15 @@ export const CLASSES: ClassCode[] = [
     'Fluids are covered by the separate national labelling standard for injectable medicines, fluids and lines, not by the syringe label colours above.'),
   cls('device', 'Device', 'No class colour', '#9aa8ac', '#0b1a1f',
     'Devices carry no class colour under this standard.'),
+  /* Two classes this site adds. Neither has a colour in the standard we can read, so neither
+     claims one: the note says so, and the ink is white on both fills for contrast at chip size
+     (5.9:1 and 5.8:1 against white). Magenta and brown are the two hue families the thirteen
+     above leave unused, which is what keeps these apart from vasopressor's violet and the
+     benzodiazepine orange at a glance. */
+  cls('inotrope', 'Inotrope', 'Magenta', '#b0326f', '#ffffff',
+    'Inotropes — Magenta. This class has no colour in the standard this palette is built from, so none is claimed: the palette is this site\'s own.'),
+  cls('alpha2', 'Alpha-2 sedative', 'Brown', '#8a5a3b', '#ffffff',
+    'Alpha-2 sedatives — Brown. This class has no colour in the standard this palette is built from, so none is claimed: the palette is this site\'s own.'),
 ];
 
 export const classById = (id: string) => CLASSES.find((c) => c.id === id)!;
