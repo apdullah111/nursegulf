@@ -82,7 +82,11 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 @keyframes moreUp{from{transform:translateY(14px);opacity:.6}to{transform:translateY(0);opacity:1}}
 @keyframes moreFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.more-sheet,.more-scrim{animation:none}}
-.wrap{max-width:1120px;margin:0 auto;padding:24px 20px max(40px, calc(var(--nav-h, 0px) + var(--sp-4)))}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:24px 20px max(40px, calc(var(--nav-h, 0px) + var(--sp-4)))}
+/* .app is a flex column, and a flex item's min-width is auto, so a wide child - the jobs filter row,
+   the section tabs - stretched main.wrap to 382px at a 320px viewport while overflow-x:clip hid the
+   right 62px with no way to scroll to it. The column is fluid; its children are told so here. */
+main.wrap,.ui-head{min-width:0}
 @media(min-width:820px){.wrap{padding:40px 28px 56px}}
 
 /* ---------- type ---------- */
