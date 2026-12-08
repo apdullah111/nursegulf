@@ -301,3 +301,16 @@ What the fetch route can see, recorded for information and **not shipped**, beca
 - **Middle East Hospital** - mehospital.com/careers closes the connection (RemoteDisconnected through urllib, curl gets nothing). Unreachable from here.
 - **Bahrain Defence Force Hospital** - bdf.mil.bh does not resolve. Unreachable from here.
 - **middleeasthospital.com** - network unreachable from here.
+
+## Jordan, employers not on the akhtaboot platform, 2026-12-08 06:55
+
+Probed from the builder (urllib, Chrome UA, 12-25s timeouts):
+
+- **Jordan University Hospital** - hospital.ju.edu.jo answers and has a vacancies section at /Lists/hosp_job/all_job.aspx with three postings (IDs 31, 149, 147). But the list rows carry only the word "التفاصيل", the detail pages are SharePoint forms whose text is rendered client-side, and the SharePoint REST API (`/_api/web/lists/getbytitle('hosp_job')/items`) returns 401. Opened ID 149 in the cloud browser: it is a dental-intern announcement (أطباء الامتياز الأسنان), not a nursing vacancy. So the section exists, publishes announcements rather than a nursing list, and is unreadable by the builder in any case.
+- **juh.jo** - does not resolve. **kauh.jo** and **kauh.edu.jo** (King Abdullah University Hospital) - connection timeout. **csc.gov.jo** (civil service bureau) and **jrms.jo** (Royal Medical Services) - do not resolve.
+- **khalidihospital.com, ihh.jo, alessrahospital.com** - do not resolve from our network.
+- **amc.jo** - answers, but it is an agrochemicals company ("Agrochemicals solutions farmer helping tools in Jordan"), not the Arab Medical Center. Do not use it as a hospital source.
+- **moh.gov.jo** - answers (489 KB) with no careers or vacancies path in its markup.
+- **istiklalhospital.com** - answers (117 KB) with no careers or vacancies link in its markup.
+
+Net for Jordan: still zero rows, and every route is either unreachable from here, publishes no nursing list, or sits on the akhtaboot platform that filters our egress address. Jordan is not a documented zero; it is a country we cannot read yet.
