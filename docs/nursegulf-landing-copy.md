@@ -22,7 +22,7 @@ Secondary button: `Take a mock exam` → unchanged.
 
 Honesty line, placed immediately under the button row, small text, no border, no box:
 
-> Every figure on this page comes from the SCFHS SNLE Applicant Guide (September 2025). Where the regulator publishes no number, we say so instead of estimating.
+> Every figure on this page comes from the SCFHS SNLE Applicant Guide (September 2025). Where the regulator publishes no number, the page says so instead of estimating.
 
 This line is currently in the footer. Move it up. It is the product argument in one sentence and nobody reads the footer.
 
