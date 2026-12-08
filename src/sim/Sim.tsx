@@ -74,6 +74,9 @@ export function SimPage() {
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
+  // on a phone the cupboard is a drawer that comes up inside the bay, so the site's own
+  // bottom bar is never between the patient and the drugs
+  const [cabOpen, setCabOpen] = useState(false);
   const [call, setCall] = useState<any>({ open: false, stage: 'ask', picked: null, done: false, line: '', asks: 0 });
   const drawFns = useRef<((v: any, dt: number) => void)[]>([]);
   const register = useCallback((fn: (v: any, dt: number) => void) => {
@@ -320,6 +323,7 @@ export function SimPage() {
         </div>
       </div>
 
+      <div className="sim-room">
       <div className="sim-stage" ref={stageRef}>
         <Bay
           bagRef={bagRef}
@@ -449,7 +453,17 @@ export function SimPage() {
 
       </div>
 
-      <div className="sim-shelf">
+      <div className="sim-log" role="log" aria-label="Run log">
+        <span className="sim-log-h">Run log</span>
+        {snap.log.slice(-4).map((l: any, i) => (
+          <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
+        ))}
+      </div>
+
+      <div className={'sim-shelf' + (cabOpen ? ' open' : '')}>
+        <button className="sim-cabtab" onClick={() => setCabOpen((v) => !v)} aria-expanded={cabOpen}>
+          <b>The cupboard</b><i>{cabOpen ? 'Close' : 'Open'}</i>
+        </button>
         <div className="sim-shelf-h">
           <b>The cupboard</b>
           <span>{ITEMS.length} stocked · the same cabinet in every case</span>
@@ -484,13 +498,11 @@ export function SimPage() {
             null
           ))}
         </div>
+        {/* the rest of the cupboard: closed doors under the open shelf, so it stands
+            as a unit in the room instead of stopping in mid-air */}
+        <div className="sim-cab-void" aria-hidden="true"><span /><span /></div>
 
-        <div className="sim-log" role="log" aria-label="Run log">
-          <span className="sim-log-h">Run log</span>
-          {snap.log.slice(-4).map((l: any, i) => (
-            <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
-          ))}
-        </div>
+      </div>
       </div>
 
       {/* The sheet goes on the body: an ancestor of this page carries a transform, and a
