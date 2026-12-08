@@ -155,7 +155,7 @@ export const egyptPage: Page = {
             'The practical order is card first, licence second. The Ministry\'s document list for the licence includes the syndicate fee receipt (إيصال سداد رسوم النقابة), and a copy of the syndicate card appears in its second-copy list. The card is a prerequisite document, never an alternative to the licence.',
             'One provenance note on that list: the Ministry publishes no page of its own for it, and what is on this page reached me through a press report of the Ministry\'s July 2026 announcement. It is the best account available, and it is not the Ministry speaking in its own voice, so use it as a checklist to confirm at the counter rather than as a quotation.',
           ],
-          gap: 'The syndicate\'s own requirements and fees are published by the syndicate. Its website, egynursingsyndicate.org, returned a server error when I checked on 7 December 2026, so nothing on this page is quoted from it. Ask at your branch for the current document list and the current fee.',
+          gap: 'The syndicate\'s own requirements and fees are published by the syndicate. It publishes no requirements page we could verify, so nothing on this page is quoted from it. Ask at your branch for the current document list and the current fee.',
         },
         {
           n: '10',

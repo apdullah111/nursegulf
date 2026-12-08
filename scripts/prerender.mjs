@@ -170,9 +170,17 @@ for (const rel of APP_PATHS || []) {
     .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(meta.title) + '</title>')
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, '<meta name="description" content="' + esc(meta.desc) + '" />')
     .replace('</head>', head + '\n</head>');
+  /* The 3D anatomy models are CC BY, and an attribution that exists only inside the JS is not an
+     attribution a crawler can read. /credits/ is a client-rendered shell, so the licence line goes
+     into the served HTML as well. It sits inside #root, so React replaces it on mount and a reader
+     never sees it twice. */
+  const license = rel === 'credits'
+    ? '<div class="wrap" style="padding:24px 0"><h1>Credits</h1><p>3D anatomy models: BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>.</p></div>'
+    : '';
+  const out = license ? html.replace('<div id="root"></div>', '<div id="root">' + license + '</div>') : html;
   const dir = path.join(DIST, rel);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  fs.writeFileSync(path.join(dir, 'index.html'), out);
   appPages++;
 }
 
