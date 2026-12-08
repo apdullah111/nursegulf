@@ -11,7 +11,7 @@ export function webglAvailable(): boolean {
   if (webglProbe !== null) return webglProbe;
   try {
     const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    const gl = (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
     webglProbe = Boolean(gl);
     if (gl) {
       const lose = gl.getExtension('WEBGL_lose_context');

@@ -217,7 +217,10 @@ const DEV = !!(import.meta as any).env?.DEV;
    picker preloads them the moment it mounts, which is what makes Start a read instead of a fetch.
    One promise, shared, so a preload and a Start never parse the bank twice. */
 const bankModules = import.meta.glob('./generated/bank/exam-group-*.ts') as Record<string, () => Promise<{ default: { file: string; data: any }[] }>>;
-const reviewModules = import.meta.glob('./generated/bank/review-group-*.ts') as Record<string, () => Promise<{ default: [string, { e: string; w: Record<string, string>; k: string }][] }>>;
+/* The generated review groups carry a fourth field, n, for per-row notes. The type predated that
+   work, which is why reading it was a type error against data that is correct. */
+type ReviewGroup = { e: string; w: Record<string, string>; k: string; n?: string | string[] };
+const reviewModules = import.meta.glob('./generated/bank/review-group-*.ts') as Record<string, () => Promise<{ default: [string, ReviewGroup][] }>>;
 let bundled: Promise<{ file: string; data: any }[]> | null = null;
 
 export function preloadBank() {
@@ -231,7 +234,7 @@ export function preloadBank() {
 /* The rationale is not part of what a question needs on screen: it is a second payload, streamed
    after the exam payload and attached by item id. Until it lands the review screen shows the
    question and its answer, with one quiet line where the rationale goes. */
-let reviewMap: Map<string, { e: string; w: Record<string, string>; k: string }> | null = null;
+let reviewMap: Map<string, ReviewGroup> | null = null;
 /* One entry per load, not one for the whole set: a practice section only needs its own review
    group, and memoising that separately is what stops a second section's load from being answered
    by the first section's promise. */
@@ -309,7 +312,7 @@ export function preloadReview(track?: TrackId, section?: string) {
     .then((mods) => {
       /* groups are disjoint by item id, so merging into whatever is already loaded is safe and
          lets a second section add its own group without discarding the first */
-      const map = reviewMap ?? new Map<string, { e: string; w: Record<string, string>; k: string }>();
+      const map = reviewMap ?? new Map<string, ReviewGroup>();
       mods.forEach((m) => m.default.forEach(([id, r]) => map.set(id, r)));
       reviewMap = map;
       liveBanks.forEach((b) => attachReview(b));

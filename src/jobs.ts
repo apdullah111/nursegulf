@@ -49,6 +49,7 @@ export type Country = {
 export type Feed = {
   generatedAt: string | null;
   countries: Country[];
+  total?: number;
 };
 
 export type JobsState =

@@ -1,9 +1,3 @@
-src/bank.ts: error TS2339: Property 'n' does not exist on type '{ e: string; w: Record<string, string>; k: string; }'.
-src/bank.ts: error TS2339: Property 'n' does not exist on type '{ e: string; w: Record<string, string>; k: string; }'.
-src/jobs.ts: error TS2353: Object literal may only specify known properties, and 'total' does not exist in type 'Feed'.
-src/pathways-us.ts: error TS2353: Object literal may only specify known properties, and 'intro' does not exist in type 'Step'.
-src/pathways-us.ts: error TS2353: Object literal may only specify known properties, and 'note' does not exist in type 'Step'.
-src/scene/quality.ts: error TS2339: Property 'getExtension' does not exist on type 'RenderingContext'.
 src/sim/Sim.tsx: error TS2300: Duplicate identifier 'SimLoading'.
 src/sim/Sim.tsx: error TS2300: Duplicate identifier 'SimLoading'.
 src/sim/Sim.tsx: error TS2339: Property 'nibp' does not exist on type 'Vitals'.

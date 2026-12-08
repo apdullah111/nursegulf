@@ -26,6 +26,9 @@ export type Step = {
   say?: string;
   gap?: string;
   attributed?: string;
+  /* the counter-list steps carry these; the type was written before the Ministry list landed */
+  intro?: string;
+  note?: string;
 };
 export type Section = { id: string; title: string; intro?: string; steps?: Step[]; note?: string };
 export type Page = {
