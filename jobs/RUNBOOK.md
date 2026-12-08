@@ -118,3 +118,15 @@ Optional, omitted when empty: `summary` (plain text, 180 characters max, 2,622 r
 
 ### Guarantees
 `emit` is the only writer, and it writes atomically (`*.tmp` then rename), so a failed or killed run leaves the previous complete file in place. `generated_at` is the only freshness signal. Duplicate ids and URLs are refused at emit time, and so is any row whose URL host is `*.oraclecloud.com`.
+
+## Row rules (apply to every source, decided 2026-12-08)
+
+**What a row must have.** Title, employer, country and a URL that opens on a phone. That is the floor, on every source.
+
+**Description text depends on what the source publishes.**
+- Where a source publishes description text, a row with none is dropped. A requisition with no job text is not a job. This is what happened with the Oracle tenants' Qatar and Oman requisitions: listed in the API, dated 2022-2024, body empty, so they were dropped and the countries reported as zero with that reason.
+- Where a source publishes no description at all (US, CA, IT and others), the row ships with the fields it has. Title, employer, city, salary range, posted date and a link that opens the real posting is a card worth showing, and fetching thousands of descriptions a run would be slow and rude to that source for text a nurse can read by tapping through.
+
+**Age.** Oracle requisitions are capped at 365 days (`ORC_MAX_AGE_DAYS`, env-tunable). The cap exists because a stale requisition dressed as open is worse than a zero, not because old is wrong: SSMC's rows are months old, full of text, still listed by the tenant's own board, and their posted date is printed on the card. Do not tighten the cap without the owner's say.
+
+**A country at zero is reported with its reason**: what was probed, what it returned, and what the next route would be. A bare zero is not a report.
