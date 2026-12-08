@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Answer, Item, bowtieBuckets, bowtieColumns, isCorrect, matrixColumns, matrixRows } from './bank';
+import { Answer, Item, bowtieBuckets, bowtieColumns, highlightAsked, isCorrect, matrixColumns, matrixRows } from './bank';
 
 type Props = {
   item: Item;
@@ -227,6 +227,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
   if (type === 'highlight') {
     const { parts, found } = segments(item.stem, item.options);
     const picked = Array.isArray(answer) ? (answer as number[]) : [];
+    const asked = highlightAsked(item);
     const hits = item.correctIndices.filter((x: number) => picked.includes(x)).length;
     const toggle = (i: number) => {
       if (disabled) return;
@@ -277,6 +278,9 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, hideC
               ),
             )}
           </p>
+          {!reveal && (asked !== null || picked.length > 0) && (
+            <p className="iv-hl-count" aria-live="polite">{asked !== null ? `${picked.length} of ${asked} selected` : `${picked.length} selected`}</p>
+          )}
           {reveal && correctSet.size > 0 && (
             <p className="iv-hl-score" role="status">
               {hits} of {correctSet.size} findings

@@ -372,6 +372,10 @@ header.top .more-btn::after {
 .iv-app .iv-hl-seg.ok:not(.sel){background:rgba(52,211,153,.2);border-bottom:2px dashed rgba(52,211,153,.95);box-shadow:inset 0 0 0 1px rgba(52,211,153,.6);color:inherit}
 .iv-app .iv-hl-score{margin:12px 0 0;font:600 var(--fs-small)/1.5 'Inter Variable';color:var(--ink-2)}
 .iv-app .iv-hl-seg.bad{background:rgba(248,113,113,.38);border-bottom:2px solid rgba(248,113,113,.95);color:#ffecec}
+.iv-app .iv-hl-count{margin:10px 0 0;font:600 var(--fs-small)/1.5 'Inter Variable';color:var(--ink-2)}
+.qcard .ans-gate{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:10px 14px;border:1px solid rgba(245,183,97,.42);border-radius:var(--r-2);background:rgba(245,183,97,.1)}
+.qcard .ans-gate p{margin:0;font:400 var(--fs-small)/1.55 'Inter Variable';color:var(--ink-2);max-width:56ch}
+.qcard .ans-gate b{color:var(--ink);font-weight:600}
 .iv-app .iv-select{font:400 var(--fs-body) 'Inter Variable';color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line-strong);border-radius:var(--r-2);padding:8px 10px;min-width:140px;max-width:100%}
 .iv-app .iv-select option{background:#0d1416;color:var(--ink)}
 .iv-app .iv-select.ok{border-color:rgba(52,211,153,.6)}

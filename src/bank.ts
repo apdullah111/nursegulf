@@ -823,6 +823,23 @@ export function isCorrect(item: Item, answer: Answer): boolean {
   }
 }
 
+/* A highlight item either states how many findings to pick or it does not. That stated number is
+   the only total this screen may print: correctIndices.length is the size of the answer, and showing
+   it on an item whose stem never says the count hands the reader the size of the key before they
+   start. Read from the instruction sentence only, so a number in the case details cannot be mistaken
+   for the requirement, and null where the stem names no number at all. */
+const COUNT_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+export function highlightAsked(item: Item): number | null {
+  const sentences = (item.stem || '').split(/(?<=[.!?])\s+/);
+  const ask = sentences.find((x) => /\b(highlight|select|identify|tap|choose|mark)\b/i.test(x)) || sentences[sentences.length - 1] || '';
+  const m = ask.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/i);
+  if (!m) return null;
+  const word = m[1].toLowerCase();
+  const n = /^\d+$/.test(word) ? parseInt(word, 10) : COUNT_WORDS[word];
+  return n && n > 0 ? n : null;
+}
+
 export function answeredCount(answers: Record<string, Answer>) {
   return Object.values(answers).filter((a) => a !== null && (!Array.isArray(a) || a.some((x) => x >= 0))).length;
 }

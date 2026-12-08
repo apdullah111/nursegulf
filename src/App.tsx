@@ -7,7 +7,7 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
-import { Answer, Bank, emptyAnswer, getSataRule, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
@@ -307,6 +307,46 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
     );
   }
   return <button className="signin-link" onClick={open}>Sign in</button>;
+}
+
+/** Signed out, a tap on an answer opens the account dialog instead of selecting, so a reader who
+    follows "click to highlight the three findings" meets a sign-up form. The gate is right; the
+    card said nothing about it, so the first tap read as a broken control. This says what will
+    happen before the tap, and why, and offers the way in. It renders nothing once a session exists
+    and it changes nothing about the gate itself. */
+function AnswerGate() {
+  const [signedOut, setSignedOut] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      const a = (window as any).NurseGulfAuth;
+      /* Before the account bundle is armed there is no session to read, and assuming one is absent
+         would put a sign-up note in front of a signed-in reader. Nothing shows until it can say. */
+      setSignedOut(!!(a && a.getSession) && !a.getSession());
+    };
+    read();
+    /* The account bundle arms on load plus idle, which on a slow phone can land after the first
+       paint. Until it answers, a signed-out reader would see nothing where the note belongs, so the
+       card asks for it directly and reads again the moment it is armed. The interval is the backstop
+       for a bundle that fails to load at all. */
+    const load = (window as any).__ngLoadAuth;
+    if (load && !(window as any).NurseGulfAuth) load().then(read).catch(() => {});
+    const id = setInterval(read, 1500);
+    window.addEventListener('ng:progress', read);
+    return () => { clearInterval(id); window.removeEventListener('ng:progress', read); };
+  }, []);
+  if (!signedOut) return null;
+  const open = () => {
+    const a = (window as any).NurseGulfAuth;
+    if (a && a.open) { a.open('signup'); return; }
+    const load = (window as any).__ngLoadAuth;
+    if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open('signup'); });
+  };
+  return (
+    <div className="ans-gate" role="note">
+      <p><b>Answering needs an account.</b> Your answers and progress stay with your account, on any device.</p>
+      <button type="button" className="btn s" onClick={open}>Create an account</button>
+    </div>
+  );
 }
 
 /* One route throwing must never take the header and the rest of the site with it. Without a
@@ -1514,6 +1554,12 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   const cur = given[i] || { pick: emptyAnswer(q), checked: false };
   const pick = cur.pick;
   const checked = cur.checked;
+  /* The card states the requirement, so the button honours it: where the stem says how many
+     findings to pick, checking waits for that many; where it names no number, one selection is
+     enough, exactly as before. The total comes from the stem, never from the answer. */
+  const need = q.itemType === 'highlight' ? highlightAsked(q) : null;
+  const pickedN = Array.isArray(pick) ? pick.length : 0;
+  const short = need !== null && pickedN < need;
   const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
 
   const check = () => {
@@ -1555,6 +1601,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
       </div>
       <div className="card pad qcard">
+        <AnswerGate />
         <ItemView item={q} answer={pick} onChange={setPick} mode="app" disabled={checked} reveal={checked} />
         {q.itemType === 'sata' && (
           <div className="sata-rule" role="group" aria-label="Scoring rule for multiple-response items">
@@ -1568,7 +1615,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
-            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0))} onClick={check}>{pick === null ? 'Choose an answer' : 'Check answer'}</button>
+            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={check}>{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
         </div>
       </div>
