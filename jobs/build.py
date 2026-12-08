@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
-import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib,socket,time
+import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib,socket,time,os
 socket.setdefaulttimeout(25)
 from concurrent.futures import ThreadPoolExecutor
 
@@ -459,6 +459,7 @@ ORC_TENANTS=[('NMC Healthcare','eiby.fa.em2.oraclecloud.com','CX_1','hospital'),
              ('Aster DM Healthcare','hcdt.fa.us2.oraclecloud.com','CX','hospital')]
 ORC_SCOPE={'AE','SA','QA','KW','OM','BH','JO','LB','EG'}
 ORC_KW=['nurse','nursing','midwife']
+ORC_MAX_AGE_DAYS=int(os.environ.get('ORC_MAX_AGE_DAYS','365'))  # a requisition older than this is not shipped as open
 MOBILE_UA={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1','Accept':'application/json'}
 
 def _orc_json(u,tries=3):
@@ -508,6 +509,11 @@ def orc(only=None):
             posted=((it.get('ExternalPostedStartDate') or lr.get('PostedDate') or '')[:10]) or None
             end=((it.get('ExternalPostedEndDate') or lr.get('PostingEndDate') or '')[:10]) or None
             desc=' '.join(x for x in [_orc_text(it.get('ExternalDescriptionStr')),_orc_text(it.get('ExternalResponsibilitiesStr')),_orc_text(it.get('ExternalQualificationsStr'))] if x)
+            if not desc: return None                      # no summary, no card: drop the row
+            if posted:
+                try:
+                    if (TODAY-datetime.date.fromisoformat(posted)).days>ORC_MAX_AGE_DAYS: return None
+                except Exception: pass
             return dict(title=strip(title),employer=employer,city=city,country=cc,
                 url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{jid}',
                 posted=posted,deadline=end,source=employer,sector=sector,description=desc[:4000] or None)
