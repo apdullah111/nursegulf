@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { photoFileHref, photoFileSrcSet } from './interview';
 import './photos.css';
 
 /**
@@ -138,5 +139,30 @@ function PhotoViewer({ photos, index, name, onClose }: { photos: Photo[]; index:
       {photo ? <img className="ph-dialog-img" src={photo.large} alt={photo.alt ?? ''} decoding="async" /> : null}
       {photo?.credit ? <p className="ph-credit">{photo.credit}</p> : null}
     </dialog>
+  );
+}
+
+/** The wall on the landing page: the hospitals' own photographs, one each, no captions and no
+    names. The pictures are the claim; the interview hub is where each one is named. A hospital
+    with no photograph on disk simply is not in the list the wall is built from. */
+export function PhotoWall({ items }: { items: { id: string; name: string; photo: string; alt: string }[] }) {
+  if (!items.length) return null;
+  const base = (import.meta as any).env?.BASE_URL || '/';
+  return (
+    <div className="ph-wall">
+      {items.map((p) => (
+        <a className="ph-wall-item" key={p.id} href={`${base}interview/${p.id}/`} aria-label={p.name}>
+          <img
+            className="ph-img"
+            src={photoFileHref(p.photo, 320)}
+            srcSet={photoFileSrcSet(p.photo) || undefined}
+            sizes="(min-width: 1000px) 20vw, (min-width: 640px) 33vw, 50vw"
+            alt={p.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ))}
+    </div>
   );
 }

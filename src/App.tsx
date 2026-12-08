@@ -1,4 +1,6 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PhotoWall } from './photos';
+import { PHOTO_WALL } from './generated/photo-wall';
 import {
   IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
   IconBriefcase, IconChartBar, IconFileCheck, IconFileText, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
@@ -1200,6 +1202,10 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
             Source: <a href={spec.source.url} target="_blank" rel="noreferrer">{spec.source.label}</a>
           </p>
         </div>
+      </section>
+      <section className="sec">
+        <div className="sec-head"><h2>The hospitals in the bank</h2></div>
+        <PhotoWall items={PHOTO_WALL} />
       </section>
 
       {last && (
