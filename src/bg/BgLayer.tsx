@@ -13,7 +13,11 @@ export function BgLayer({ variant = 'section', lift = false }: { variant?: 'hero
     const host = hostRef.current;
     if (!host) return;
     /* escape hatch, the same one the hero uses: ?nofield=1 leaves the page exactly as it was */
-    if (/(?:^|[?&])nofield=1/.test(window.location.search)) return;
+    if (/(?:^|[?&])nofield=1/.test(window.location.search)) {
+      /* the escape hatch leaves the page exactly as it was, poster included */
+      document.getElementById('ng-poster')?.remove();
+      return;
+    }
     let handle: { destroy?: () => void } | null = null;
     try {
       handle = createLivingBackground(host, { variant });

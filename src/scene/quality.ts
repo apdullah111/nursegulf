@@ -2,13 +2,24 @@ import { DENSITY, Density } from './settings';
 
 export type Tier = 0 | 1 | 2;
 
+let webglProbe: boolean | null = null;
+
 export function webglAvailable(): boolean {
   if (typeof window === 'undefined') return false;
+  /* One probe per page, and the throwaway context is released immediately: creating a real
+     context is the expensive half of this check, so it is never paid twice and never kept. */
+  if (webglProbe !== null) return webglProbe;
   try {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-    return Boolean(gl);
+    webglProbe = Boolean(gl);
+    if (gl) {
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    }
+    return webglProbe;
   } catch {
+    webglProbe = false;
     return false;
   }
 }

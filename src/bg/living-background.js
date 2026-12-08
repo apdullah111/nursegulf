@@ -26,7 +26,7 @@ const STYLE_ID = 'ng-bg-style';
 const CSS = `
 [data-ng-bg]{
   position:fixed; inset:0; z-index:0; pointer-events:none;
-  background:#050d0e; overflow:hidden; contain:strict;
+  background:transparent; overflow:hidden; contain:strict;
 }
 [data-ng-bg] canvas{
   position:absolute; left:50%; top:50%;
@@ -35,7 +35,11 @@ const CSS = `
   display:block;
   will-change:transform;
   backface-visibility:hidden;
+  opacity:0;
+  transition:opacity .55s ease;
 }
+[data-ng-bg].ng-bg-live canvas{ opacity:1; }
+[data-ng-bg].ng-bg-paused.ng-bg-drift canvas{ animation-play-state:paused; }
 [data-ng-bg].ng-bg-drift canvas{
   animation:ng-bg-drift 150s ease-in-out infinite alternate;
 }
@@ -51,6 +55,7 @@ const CSS = `
 }
 @media (prefers-reduced-motion: reduce){
   [data-ng-bg].ng-bg-drift canvas{ animation:none; }
+  [data-ng-bg] canvas{ transition:none; }
 }
 `;
 
@@ -394,6 +399,21 @@ export function createLivingBackground(host, options = {}) {
   el.classList.add('ng-bg');
   if (!el.hasAttribute('data-ng-bg')) el.setAttribute('data-ng-bg', variant);
 
+  /* The poster is the field's own still frame, painted by index.html with the first paint. The
+     live canvas replaces it only once it is drawing something lit, never when the element exists:
+     a poster that is swapped for a black canvas is worse than no poster at all. */
+  const poster = document.getElementById('ng-poster');
+  let live = false;
+  const goLive = () => {
+    if (live) return;
+    live = true;
+    el.classList.add('ng-bg-live');
+    el.setAttribute('data-ng-bg-live', String(Math.round(performance.now())));
+    if (!poster) return;
+    poster.classList.add('ng-poster-out');
+    window.setTimeout(() => { if (poster.parentNode) poster.parentNode.removeChild(poster); }, 800);
+  };
+
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:absolute;left:50%;top:50%;width:112%;height:112%;transform:translate(-50%,-50%);display:block';
@@ -414,6 +434,7 @@ export function createLivingBackground(host, options = {}) {
 
   if (!gl) {
     el.classList.add('ng-bg-fallback');
+    el.style.background = 'transparent'; /* the poster stays: it is the fallback */
     state.fallback = true;
     state.ready = true;
     if (opts.onReady) opts.onReady(state);
@@ -595,8 +616,12 @@ export function createLivingBackground(host, options = {}) {
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
     last = now;
     elapsed += dt;
-    const intro = Math.min(1, elapsed / 1.6);
+    /* The intro is a duration, not a frame count: on a phone that draws four frames a second the
+       accumulated step made a 1.6s entrance last sixteen seconds. Wall clock, so it lands when it
+       is meant to, and the poster can hand over on time. */
+    const intro = Math.min(1, (now - startedAt) / 1600);
     draw(elapsed, intro);
+    if (intro >= 1) goLive();
 
     /* Probes count only once the page has finished loading. On a heavy page the first seconds are
        the page's own work, and measuring them made the field step down - or give up entirely - for
@@ -646,6 +671,7 @@ export function createLivingBackground(host, options = {}) {
   if (still) {
     draw(2.4, 1);
     state.settled = true;
+    goLive();
   } else {
     start();
   }
@@ -663,6 +689,7 @@ export function createLivingBackground(host, options = {}) {
   window.addEventListener('resize', onResize);
 
   const onVisibility = () => {
+    el.classList.toggle('ng-bg-paused', !!document.hidden);
     if (document.hidden) {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
