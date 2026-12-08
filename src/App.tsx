@@ -595,7 +595,16 @@ export function App() {
           /* the rest of the bank arrives after the first question is readable, not before it:
              a mixed session only needs a pool, and nobody should wait on twelve groups to see
              question one. Kept off the critical path, and a failure here changes nothing. */
-          window.setTimeout(() => { preloadBank().catch(() => {}); }, 6000);
+          /* The rest of the bank lands after the first question is readable, and it updates the
+             page when it does. Warming the cache without telling the page is what left the mock
+             cards gated on a first-pass pool of 60 while the bank held thousands: a card greys
+             itself out from that pool, so it stayed greyed out for the whole visit. */
+          window.setTimeout(() => {
+            preloadBank()
+              .then(() => loadBank())
+              .then((whole) => setBank((prev: any) => ({ ...whole, counts: prev.counts, topics: prev.topics, types: prev.types, totals: prev.totals, summary: prev.summary })))
+              .catch(() => {});
+          }, 6000);
         })
       /* A section loads only its own groups. Items already in memory are kept: opening a second
          section should not throw the first one away, and All sections still asks for everything. */
@@ -1700,7 +1709,13 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
         {options.map((o) => {
           const loading = o.items === null;
           const n = o.items ?? 0;
-          const short = !loading && !(o as any).caseId && itemsReady && pool.length < n;
+          /* One number for how big the bank is, the same one the readiness line further down
+             prints: the manifest's total for the track, which is in hand at first paint. The pool is
+             what a set draws from, and it only binds once the whole track is in memory. Gating on a
+             first-pass pool told a visitor the bank held 60 when the bank held 1,669. */
+          const bankSize = trackTotal(bank, track);
+          const poolComplete = bank.items.filter((i: Item) => i.track === track).length >= bankSize;
+          const short = !loading && !(o as any).caseId && itemsReady && (bankSize < n || (poolComplete && pool.length < n));
           const disabled = loading || n === 0 || short;
           const label = loading ? 'Loading the bank…'
             : n === 0 ? 'No items for this set in the bank yet'
@@ -1718,7 +1733,7 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
                 {!loading && splitInTwo(o) && (
                   <p className="note">Two blocks of {Math.ceil(n / 2)}, {Math.round(o.minutes / 2)} minutes each.</p>
                 )}
-                {short && <p className="note">This set needs {n} items; the bank holds {pool.length}.</p>}
+                {short && <p className="note">This set needs {n} items; the bank holds {bankSize}.</p>}
               </div>
               <button className="btn p" data-gate="" disabled={disabled} onClick={async () => {
                 if (loading) return;
@@ -1728,7 +1743,10 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
                 if (starting) return;
                 setStarting(o.id);
                 try {
-                  const ready = bank.items.length ? bank : await loadBank();
+                  /* Load the rest before drawing a set the first pass cannot fill. The shard
+                     carries 60 items and a full simulation needs 200, so drawing from the pool as it
+                     stands would hand back a short paper under a card that promised the real length. */
+                  const ready = pool.length >= n ? bank : await loadBank();
                   const rpool = ready.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
                   const rcases = ready.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
                   const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
