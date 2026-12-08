@@ -162,3 +162,9 @@ A site sweep at 03:55 found 27 Lifepoint postings returning HTTP 410 Gone. Rule 
 careers.jhah.com is a TalentBrew careers site and answers a plain HTTP fetch, no browser and no key:
   https://careers.jhah.com/search/?q=nurse   (also nursing, icu, midwife)
 Posting pages are /job/<City>-<Title>/<id>/ and carry class="jobdescription", a Posted meta timestamp and the location in the results row. 3 nursing postings tonight (Dhahran, Al-Hasa), all with descriptions and posted dates. The same TalentBrew pattern is worth checking on other Gulf groups: the /search/?q= results page and /job/ detail pages are server-rendered.
+
+## Oracle Recruiting Cloud tenants (2026-12-08) - verified, shipping
+The earlier "*.oraclecloud.com is WAF-blocked, never ship" call was wrong: a plain HTTP fetch returns a 3.8 KB SPA shell, which was misread as a block. Opened in a real Chrome on 2026-12-08, three tenants render their posting pages fully (title, location, description): eiby.fa.em2 (NMC Healthcare), fa-eutv-saasfaprod1 (Sheikh Shakhbout Medical City), hcdt.fa.us2 (Aster DM Healthcare).
+Per tenant: listing GET https://<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=<site>,limit=200,keyword=<nurse|nursing|midwife>,sortBy=POSTING_DATES_DESC, then details .../recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id="<id>",siteNumber="<site>" for description, posted date, apply-by date, job function and location. Posting link https://<host>/hcmUI/CandidateExperience/en/sites/<site>/job/<id>.
+Filter: JobFunctionCode starting "Nursing" or a nursing title, country from each posting's PrimaryLocationCountry, not from the tenant (Aster posts in AE, QA and OM from one tenant). Hosts not verified in a browser stay dropped by emit.
+Yields 2026-12-08: NMC 19 (AE), SSMC 68 (AE), Aster 33 (AE 11, QA 11, OM 11), 95 with full descriptions.

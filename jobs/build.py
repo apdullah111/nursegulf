@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
-import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib,socket
+import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib,socket,time
 socket.setdefaulttimeout(25)
 from concurrent.futures import ThreadPoolExecutor
 
@@ -449,6 +449,79 @@ def kfshrc(limit=5000):
             posted=None,deadline=r.get('deadline'),source='KFSHRC',sector='hospital',country='SA'))
     return out
 
+
+# ---------------- Oracle Recruiting Cloud tenants (Gulf) ----------------
+# Every host below was opened in a real browser on 2026-12-08 and rendered its posting
+# page (title, location, full description). Hosts not listed stay dropped in emit().
+ORC_VERIFIED={'eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com'}
+ORC_TENANTS=[('NMC Healthcare','eiby.fa.em2.oraclecloud.com','CX_1','hospital'),
+             ('Sheikh Shakhbout Medical City','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','hospital'),
+             ('Aster DM Healthcare','hcdt.fa.us2.oraclecloud.com','CX','hospital')]
+ORC_SCOPE={'AE','SA','QA','KW','OM','BH','JO','LB','EG'}
+ORC_KW=['nurse','nursing','midwife']
+MOBILE_UA={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1','Accept':'application/json'}
+
+def _orc_json(u,tries=3):
+    last=None
+    for i in range(tries):
+        try: return json.loads(get(u,hdr=MOBILE_UA))
+        except Exception as e:
+            last=e; time.sleep(1.5*(i+1))
+    raise last
+
+def _orc_text(h):
+    if not h: return ''
+    return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h))).strip()
+
+def orc(only=None):
+    out=[]
+    for employer,host,site,sector in ORC_TENANTS:
+        if only and employer!=only: continue
+        if host not in ORC_VERIFIED:
+            print('orc skip unverified host',host,file=sys.stderr); continue
+        reqs={}
+        for kw in ORC_KW:
+            u=(f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+               f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},limit=200,keyword={kw},sortBy=POSTING_DATES_DESC')
+            try: j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
+            except Exception as e:
+                print('orc list fail',employer,kw,type(e).__name__,file=sys.stderr); continue
+            for r in ((j.get('items') or [{}])[0].get('requisitionList') or []):
+                if r.get('Id'): reqs[str(r['Id'])]=r
+        cand=[(jid,lr) for jid,lr in reqs.items() if NURSE.search(lr.get('Title') or '')][:200]
+        tried=len(cand)
+        def _detail(pair):
+            jid,lr=pair
+            du=(f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
+                f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{site}%22')
+            try: dj=_orc_json(urllib.parse.quote(du,safe=':/?=&;,%"'),tries=2)
+            except Exception: return None
+            it=(dj.get('items') or [None])[0]
+            if not it: return None
+            title=it.get('Title') or lr.get('Title') or ''
+            jf=(it.get('JobFunctionCode') or '')
+            if not (jf.lower().startswith('nursing') or NURSE.search(title)): return None
+            cc=(it.get('PrimaryLocationCountry') or lr.get('PrimaryLocationCountry') or '').upper()
+            if cc not in ORC_SCOPE: return None
+            loc=(it.get('PrimaryLocation') or lr.get('PrimaryLocation') or '')
+            city=loc.split(',')[0].strip()
+            posted=((it.get('ExternalPostedStartDate') or lr.get('PostedDate') or '')[:10]) or None
+            end=((it.get('ExternalPostedEndDate') or lr.get('PostingEndDate') or '')[:10]) or None
+            desc=' '.join(x for x in [_orc_text(it.get('ExternalDescriptionStr')),_orc_text(it.get('ExternalResponsibilitiesStr')),_orc_text(it.get('ExternalQualificationsStr'))] if x)
+            return dict(title=strip(title),employer=employer,city=city,country=cc,
+                url=f'https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{jid}',
+                posted=posted,deadline=end,source=employer,sector=sector,description=desc[:4000] or None)
+        kept=0
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            for r in ex.map(_detail,cand):
+                if r: out.append(r); kept+=1
+        print('orc',employer,'listed',len(reqs),'tried',tried,'kept',kept,file=sys.stderr)
+    return out
+
+def orc1(): return orc(ORC_TENANTS[0][0])
+def orc2(): return orc(ORC_TENANTS[1][0])
+def orc3(): return orc(ORC_TENANTS[2][0])
+
 COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates','الإمارات'),('QA','Qatar','قطر'),('KW','Kuwait','الكويت'),
  ('OM','Oman','عُمان'),('JO','Jordan','الأردن'),('BH','Bahrain','البحرين'),('GB','United Kingdom','المملكة المتحدة'),('IE','Ireland','أيرلندا'),
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
@@ -637,7 +710,10 @@ def emit(rows,probe=False):
     seen=set(); ded=[]
     today=datetime.date.today().isoformat()
     for r in rows:
-        if 'oraclecloud.com' in (r.get('url') or ''): continue
+        u0=r.get('url') or ''
+        if 'oraclecloud.com' in u0:
+            h0=re.sub(r'^https?://([^/]+).*',r'\1',u0)
+            if h0 not in ORC_VERIFIED: continue
         dl=r.get('deadline')
         if dl and dl<today: continue
         k1=r['url']; k2=(r['title'].lower().strip(),r['employer'].lower().strip(),r['city'].lower().strip(),r['source'],r['url'])
@@ -770,7 +846,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
