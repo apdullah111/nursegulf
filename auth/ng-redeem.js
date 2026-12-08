@@ -40,6 +40,15 @@
     return a && typeof a.getSession === 'function' ? a.getSession() : null;
   }
 
+  /* A raw session, verified or not. The redeem call needs a session, not a
+     verified one: an account that signed up a minute ago and typed its code is
+     allowed to redeem, and that redemption is what marks it verified. */
+  function liveSession() {
+    var c = client();
+    if (!c || !c.auth || typeof c.auth.getSession !== 'function') return null;
+    try { return c.auth.getSession(); } catch (e) { return null; }
+  }
+
   function h(tag, attrs, kids) {
     var node = document.createElement(tag);
     if (attrs) {
@@ -81,7 +90,7 @@
       case 'revoked':      return 'This code has been withdrawn. Ask for a new one.';
       case 'expired':      return 'This code has expired. Ask for a new one.';
       case 'rate_limited': return 'Too many tries on this account. Wait a few minutes, then try again.';
-      case 'signed_out':   return 'Sign in first, then paste your Key ID.';
+      case 'signed_out':   return 'Sign in first, then paste your activation code.';
       default:             return 'Something went wrong. Try again in a moment.';
     }
   }
@@ -116,12 +125,15 @@
       if (v && v.plan) { state.ent = v; return Promise.resolve(v); }
     }
     var c = client();
-    if (!c || !session()) { state.ent = null; return Promise.resolve(null); }
-    return c.from('entitlements').select('plan, granted_at').maybeSingle().then(function (res) {
-      var row = res && res.data;
-      state.ent = row && row.plan ? row : null;
-      return state.ent;
-    }, function () { return null; });
+    if (!c) { state.ent = null; return Promise.resolve(null); }
+    return Promise.resolve(liveSession()).then(function (sess) {
+      if (!sess) { state.ent = null; return null; }
+      return c.from('entitlements').select('plan, granted_at').maybeSingle().then(function (res) {
+        var row = res && res.data;
+        state.ent = row && row.plan ? row : null;
+        return state.ent;
+      }, function () { return null; });
+    });
   }
 
   /* ------------------------------------------------------------------- ui */
@@ -155,11 +167,11 @@
       class: 'ng-submit', type: 'button', onclick: submitDialog
     }, ['Activate lifetime access']);
 
-    ui.hint = h('p', { class: 'ng-hint', id: 'ngr-help', text: 'Each Key ID is a code that works once, on one account.' });
+    ui.hint = h('p', { class: 'ng-hint', id: 'ngr-help', text: 'Each code works once, on one account.' });
 
     ui.form = h('div', { class: 'ngr-form' }, [
       h('div', { class: 'ng-form-field' }, [
-        h('label', { for: 'ngr-code', text: 'Key ID' }),
+        h('label', { for: 'ngr-code', text: 'Activation code' }),
         ui.input,
         ui.err,
         ui.hint
@@ -170,8 +182,8 @@
     ui.done = h('div', { class: 'ng-done', hidden: true });
     ui.body = h('div', { class: 'ngr-body' }, [ui.form, ui.done]);
 
-    ui.title = h('h2', { id: 'ngr-title', text: 'Add your Key ID' });
-    ui.sub = h('p', { text: 'Key ID is the activation code from your email. Paste it here. It is yours alone.' });
+    ui.title = h('h2', { id: 'ngr-title', text: 'Add your activation code' });
+    ui.sub = h('p', { text: 'Paste the activation code from your email. It is yours alone.' });
 
     ui.card = h('div', {
       class: 'ng-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ngr-title',
@@ -238,8 +250,8 @@
     if (prefill !== undefined) ui.input.value = prefill ? norm(prefill) : '';
     ui.form.hidden = false;
     ui.done.hidden = true;
-    ui.title.textContent = 'Add your Key ID';
-    ui.sub.textContent = 'Key ID is the activation code from your email. Paste it here. It is yours alone.';
+    ui.title.textContent = 'Add your activation code';
+    ui.sub.textContent = 'Paste the activation code from your email. It is yours alone.';
     showError('');
     busy(false);
     try { ui.input.focus({ preventScroll: true }); } catch (e) { ui.input.focus(); }
@@ -296,28 +308,35 @@
     if (state.busy) return;
     var v = norm(ui.input.value);
     if (!complete(v)) {
-      showError('That is not a full Key ID yet. It reads NG-XXXX-XXXX, as it appears in the email.');
+      showError('That is not a full activation code yet. It reads NG-XXXX-XXXX, as it appears in the email.');
       return;
     }
     var c = client();
     if (!c) { showError('The account tools are still loading. Try again in a second.'); return; }
-    if (!session()) { showError('Sign in first, then paste your Key ID.'); return; }
-
-    busy(true);
-    showError('');
-    c.rpc('redeem_code', { p_code: v }).then(function (res) {
-      if (res && res.error) { busy(false); showError(networkMessage(res.error)); return; }
-      var out = res && res.data;
-      if (out && out.ok) {
-        readEntitlement().then(refreshMenuItem);
-        showSuccess(out.reason === 'already');
+    /* a session, verified or not: the redemption is what marks an account
+       verified, so an account that signed up a minute ago must be able to
+       spend its code right here */
+    return Promise.resolve(liveSession()).then(function (live) {
+      if (!(live && live.data && live.data.session)) {
+        showError('Sign in first, then paste your activation code.');
         return;
       }
-      busy(false);
-      showError(messageFor(out && out.reason));
-    }, function (err) {
-      busy(false);
-      showError(networkMessage(err));
+      busy(true);
+      showError('');
+      return c.rpc('redeem_code', { p_code: v }).then(function (res) {
+        if (res && res.error) { busy(false); showError(networkMessage(res.error)); return; }
+        var out = res && res.data;
+        if (out && out.ok) {
+          readEntitlement().then(refreshMenuItem);
+          showSuccess(out.reason === 'already');
+          return;
+        }
+        busy(false);
+        showError(messageFor(out && out.reason));
+      }, function (err) {
+        busy(false);
+        showError(networkMessage(err));
+      });
     });
   }
 
@@ -325,7 +344,7 @@
 
   function menuLabel() {
     if (state.ent && state.ent.plan === 'lifetime') return 'Lifetime access \u00b7 active';
-    return 'Add a Key ID';
+    return 'Add an activation code';
   }
 
   function makeMenuItem() {
@@ -454,53 +473,42 @@
     if (!v || v === 'NG-') return Promise.resolve(done(false, 'empty', ''));
     if (!complete(v)) {
       return Promise.resolve(done(false, 'malformed',
-        'That is not a full Key ID. It reads NG-XXXX-XXXX, as it appears in the email.'));
+        'That is not a full activation code. It reads NG-XXXX-XXXX, as it appears in the email.'));
     }
 
     var c = client();
     if (!c) {
       remember(v, true);
       return Promise.resolve(done(false, 'unavailable',
-        'We could not check the Key ID just now. It is saved and will be tried again.'));
+        'We could not check the activation code just now. It is saved and will be tried again.'));
     }
-    if (!session()) {
-      remember(v, true);
-      /* Two states look the same from here: nobody is signed in, or the
-         account exists and is still waiting for its email code. Say the right
-         one, in the site's own words, so a doctor is never told to sign in
-         when they are already in. */
-      var liveSession = null;
-      try {
-        liveSession = c.auth && typeof c.auth.getSession === 'function'
-          ? c.auth.getSession() : null;
-      } catch (e) { liveSession = null; }
-      return Promise.resolve(liveSession).then(function (res) {
-        var live = res && res.data && res.data.session;
-        return done(false, 'pending', live
-          ? 'Saved. Your Key ID will be applied once you have entered the code we sent you.'
-          : 'Saved. Your Key ID will be applied as soon as you are signed in.');
-      }, function () {
+    /* A session is what the redeem call needs, not a verified one. Asking
+       NurseGulfAuth would report an unverified account as signed out, and the
+       code would be kept for later instead of spent, so ask the auth client
+       directly and let the redemption be the thing that grants the plan. */
+    return Promise.resolve(liveSession()).then(function (live) {
+      if (!(live && live.data && live.data.session)) {
+        remember(v, true);
         return done(false, 'pending',
-          'Saved. Your Key ID will be applied as soon as you are signed in.');
-      });
-    }
-
-    return c.rpc('redeem_code', { p_code: v }).then(function (res) {
-      if (res && res.error) {
+          'Saved. Your activation code will be applied as soon as you are signed in.');
+      }
+      return c.rpc('redeem_code', { p_code: v }).then(function (res) {
+        if (res && res.error) {
+          remember(v, true);
+          return done(false, 'network',
+            'We could not check the activation code just now. It is saved and will be tried again.');
+        }
+        var out = res && res.data;
+        if (out && out.ok) {
+          clearPending();
+          return done(true, out.reason, 'Activation code accepted. Lifetime access is on your account.');
+        }
+        return done(false, (out && out.reason) || 'error', messageFor(out && out.reason));
+      }, function () {
         remember(v, true);
         return done(false, 'network',
-          'We could not check the Key ID just now. It is saved and will be tried again.');
-      }
-      var out = res && res.data;
-      if (out && out.ok) {
-        clearPending();
-        return done(true, out.reason, 'Key ID accepted. Lifetime access is on your account.');
-      }
-      return done(false, (out && out.reason) || 'error', messageFor(out && out.reason));
-    }, function () {
-      remember(v, true);
-      return done(false, 'network',
-        'We could not check the Key ID just now. It is saved and will be tried again.');
+          'We could not check the activation code just now. It is saved and will be tried again.');
+      });
     });
   }
 
@@ -539,8 +547,16 @@
     if (state.autoTried || state.opened) return;
     var code = pendingCode();
     if (!code) return;
-    if (!session()) return;
     var silent = pendingSilent();
+    if (session()) { startAutoOpen(code, silent); return; }
+    /* an account that has not verified yet can still spend its code, so do not
+       give up just because NurseGulfAuth reports it as signed out */
+    Promise.resolve(liveSession()).then(function (res) {
+      if (res && res.data && res.data.session) startAutoOpen(code, silent);
+    });
+  }
+
+  function startAutoOpen(code, silent) {
     /* let the accounts dialog finish closing before this one opens */
     var waited = 0;
     var tick = setInterval(function () {
@@ -578,7 +594,15 @@
   }
 
   function maybeTakeStored() {
-    if (state.storedTried || !session()) return;
+    if (state.storedTried) return;
+    if (session()) { takeStored(); return; }
+    Promise.resolve(liveSession()).then(function (res) {
+      if (res && res.data && res.data.session) takeStored();
+    });
+  }
+
+  function takeStored() {
+    if (state.storedTried) return;
     var v = storedKeyId();
     if (!v) return;
     state.storedTried = true;
