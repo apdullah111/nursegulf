@@ -423,3 +423,21 @@ Jordanian employers were then probed one by one. Results:
 Net for Jordan on 2026-12-08: one shipping source, Saudi Hospital Amman, 4 rows,
 plus one employer that answers with a vacancy we cannot turn into a card (Amman
 Hospital) and one door that is shut for maintenance (KHCC/Akhtaboot).
+
+## Jordan, three more employer sites probed (2026-12-08)
+
+- **Jordan University Hospital** (`hospital.ju.edu.jo/Lists/hosp_job/all_job.aspx`) is
+  the best-shaped Jordanian source found so far: a server-rendered announcement
+  list where every entry has its own detail page, a start date and an end date.
+  Today it carries two announcements, both intern intake for 2026/2027 (dental
+  interns, medical interns), running to 2026-12-31. No nursing vacancy. The
+  structure is right, so this one is worth a re-check whenever the sweep runs: if
+  a nursing announcement appears, it is a clean row with real dates.
+- **Specialty Hospital** (`specialty-hospital.com/ar/careers/`) answers with an
+  application form (attach CV, pick sex, send). No vacancy list. No rows.
+- **Islamic Hospital** (`islamic-hospital.org`) answers with an employment
+  application form that posts back to itself. No vacancy list. No rows.
+
+Also noted: King Hussein Cancer Center's portal (`jobs.khcc.jo`) was an Akhtaboot
+maintenance page at 07:00 on 2026-12-08. A re-check is scheduled for 11:00 the same
+day; if it is still in maintenance that is the answer for now.
