@@ -332,6 +332,17 @@
   transform:scaleY(calc(1 + (var(--breath, .5) * .012)));
   will-change:transform;
 }
+/* Perfusion, seen on the patient: the skin greys out when the pressure is too low to
+   perfuse it and warms as the drug brings it back. One layer, opacity only, driven by the
+   --perf the engine loop already writes - no filter, no repaint. */
+.sim-perf{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(42% 26% at 37% 33%, rgba(150,172,184,.85), transparent 70%),
+    radial-gradient(38% 22% at 47% 56%, rgba(150,172,184,.70), transparent 72%);
+  opacity:clamp(0, calc((var(--perf, 1) - .9) * 1.4), .8);
+}
+
 /* the floor, lit by the bed and the monitor: one composited image, no runtime mask */
 .sim-refl{
   position:absolute; left:0; right:0; bottom:0; height:16%;

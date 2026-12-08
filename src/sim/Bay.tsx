@@ -37,6 +37,9 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
       {/* the floor takes the bed's light: the bottom of the photograph, mirrored, squashed
           and faded inside the asset itself, so no mask and no filter is composited at run time */}
       <div className="sim-refl" aria-hidden="true" style={{ backgroundImage: `url(${floorRefl})` }} />
+      {/* the patient's colour follows the circulation: grey and washed out while the
+          pressure is too low to perfuse skin, warmer as it comes back. Opacity only. */}
+      <div className="sim-perf" aria-hidden="true" />
 
       <svg className="sim-svg" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
         <defs>

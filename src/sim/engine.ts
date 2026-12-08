@@ -123,6 +123,14 @@ export class Sim {
   private fired = new Set<string>();
   private lastAlarmKey = '';
   private alarmSaid = new Map<string, number>();
+  /** which side of the MAP target the patient was on at the last check */
+  private onTarget: boolean | null = null;
+  /** when the last target-crossing line was written, so a pressure sitting on the line
+      cannot fill the log with a crossing every few seconds */
+  private lastCrossAt = -999;
+  /** a side of the target that is waiting to hold long enough to be worth writing */
+  private pendingSide: boolean | null = null;
+  private pendingSince = 0;
   paused = false;
   speed = 1;
 
@@ -386,6 +394,29 @@ export class Sim {
       const prev = this.alarms.find((x) => x.id === a.id);
       return { ...a, since: prev ? prev.since : this.t };
     });
+
+    /* The log records what the pressure did, not only what was given. A line each time
+       the MAP crosses its target, naming whatever was running at the time, is what makes
+       a drug's effect readable afterwards: it went up on noradrenaline, and it came back
+       down when the noradrenaline came off. */
+    /* What the pressure did, not only what was given. A crossing has to hold for 8 s
+       before it is written, and a band of 0.5 mmHg plus a 20 s guard keeps a MAP sitting
+       on the target from filling the log with a crossing every few seconds. */
+    const atTarget = v.map >= g.mapLo;
+    if (this.onTarget === null) this.onTarget = atTarget;
+    else {
+      const side = this.onTarget === false ? v.map >= g.mapLo + 0.5 : v.map >= g.mapLo - 0.5;
+      if (side === this.onTarget) this.pendingSide = null;
+      else if (this.pendingSide !== side) { this.pendingSide = side; this.pendingSince = this.t; }
+      else if (this.t - this.pendingSince >= 8 && this.t - this.lastCrossAt > 20) {
+        this.onTarget = side;
+        this.lastCrossAt = this.t;
+        this.pendingSide = null;
+        const running = DRUGS.filter((d) => this.pumps[d.id].running).map((d) => d.name);
+        const on = running.length ? ' on ' + running.join(' + ') : '';
+        this.push('event', 'MAP ' + Math.round(v.map) + (side ? ' — target reached' : ' — back below target') + on);
+      }
+    }
   }
 
   // ---- actions -----------------------------------------------------------
