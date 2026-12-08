@@ -64,3 +64,57 @@ If the job dies at any point, index.json still holds the last complete feed: emi
 - `jobs/countries/<CC>.json`: one country's jobs, same job objects. Gzipped: SA 2 KB, GB 46 KB, US 90 KB, SG 214 KB, IT 4 KB, rest 1 KB or less.
 - `jobs/desc/<CC>-<n>.json`: full description text keyed by job id, 250 entries per part in list order, so part = floor(position / 250) + 1. Largest part 264 KB gzipped (GB), SG parts 74 KB. Fetch one part only when a card is opened.
 - Rule: full description text never goes back into index.json. Summaries are trimmed from the same text at emit time.
+
+## Feed payload contract (authoritative, 2026-12-08)
+
+Everything is published under `jobs/` in the repo. Shapes below are the contract; no shape change ships without the consumer being told in the same window.
+
+### 1. `jobs/index.json` - the whole list, all countries inline
+Top level is an OBJECT, and has been since the first published file (commit 0d645b6, 2026-12-06T22:16Z):
+```
+{ "generated_at": "2026-12-08T03:23:43+00:00",
+  "countries": [ { "code":"SA", "name":"Saudi Arabia", "name_ar":"السعودية", "count":27, "jobs":[ <job>, ... ] }, ... ] }
+```
+- `countries` always has all 18 entries in this fixed order: SA, AE, QA, KW, OM, JO, BH, GB, IE, CA, AU, US, DE, CH, SG, EG, IN, IT. A country with no jobs is `count: 0, jobs: []`.
+- Jobs inside a country are sorted by `posted` descending.
+- Cold-load size: 2.74 MB raw, 378 KB gzipped on the CDN. A consumer that needs one country should not fetch this.
+
+### 2. `jobs/manifest.json` - 501 bytes, for the country picker
+```
+{ "generated_at": "...", "total": 5431,
+  "countries": [ { "code":"SA", "name":"...", "name_ar":"...", "count":27,
+                   "file":"countries/SA.json", "file_gz_kb":2,
+                   "desc_parts":["desc/SA-1.json"], "desc_chunk":250, "desc_gz_kb":9 }, ... ] }
+```
+Only non-zero countries appear. `desc_parts` is absent when the country has no description text.
+
+### 3. `jobs/countries/<CC>.json` - one country's list
+```
+{ "generated_at": "...", "code":"SA", "name":"...", "name_ar":"...", "count":27, "jobs":[ <job>, ... ] }
+```
+Same job objects and same order as that country inside index.json.
+
+### 4. `jobs/desc/<CC>-<n>.json` - full description text, fetched only when a card opens
+```
+{ "<job id>": "full plain-text description", ... }
+```
+250 entries per part, in the same order as that country's `jobs` array, so for a job at index `i`: `part = floor(i / desc_chunk) + 1`, file `desc/<CC>-<part>.json`. Only SA (1 part), GB (3 parts) and SG (9 parts) exist today. Largest part 264 KB gzipped.
+
+### Job row keys
+Always present, on every row:
+`id` unique and stable, `<cc>-<source-slug>-<md5(url)[:10]>`; `title`; `employer`; `city` (may be empty string); `country` (2-letter code); `url` (absolute http(s), opens on a phone); `posted` (YYYY-MM-DD or null); `source`; `sector`; `level` (entry | advanced | specialist); `salary` (object or null).
+
+`salary` object: `{ "min": n, "max": n, "currency": "SAR", "period": "year"|"month"|"hour", "estimated": true|false }`. `estimated: true` means derived from a named published national scale, not stated by the employer; false means the employer published the range.
+
+Optional, omitted when empty: `summary` (plain text, 180 characters max, 2,622 rows), `deadline` (YYYY-MM-DD), `min_years` (int), `skills` (array, at most 4 strings), `employment_type` (string).
+
+`description` is no longer in any list payload. It lives only in the desc parts.
+
+### Consumer flow
+1. Fetch `manifest.json`, draw the country picker from `count`.
+2. On pick, fetch `countries/<CC>.json`, draw cards from `summary`, `employer`, `city`, `posted`, `salary`, `level`.
+3. On card open, if that country has `desc_parts`, fetch the one part containing the job and show `desc[job.id]`.
+4. Apply button goes to `job.url` (the employer's own posting).
+
+### Guarantees
+`emit` is the only writer, and it writes atomically (`*.tmp` then rename), so a failed or killed run leaves the previous complete file in place. `generated_at` is the only freshness signal. Duplicate ids and URLs are refused at emit time, and so is any row whose URL host is `*.oraclecloud.com`.
