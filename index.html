@@ -4,6 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0f766e" />
+<!-- Poster frame: the field's own still frame, painted with the first paint so the hero is never
+     a flat colour while the shaders compile and the scene builds. The live canvas fades in over
+     it when it is actually drawing (see goLive in src/bg/living-background.js), and if WebGL is
+     unavailable the poster simply stays. Two files, ~6 KB each, same origin, preloaded by media. -->
+<link rel="preload" as="image" href="%BASE_URL%bg-poster-phone.webp" media="(max-width: 899px)" />
+<link rel="preload" as="image" href="%BASE_URL%bg-poster-wide.webp" media="(min-width: 900px)" />
+<style>
+  #ng-poster{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:#050d0e url('%BASE_URL%bg-poster-phone.webp') center/cover no-repeat;
+    transition:opacity .55s ease}
+  @media (min-width:900px){#ng-poster{background-image:url('%BASE_URL%bg-poster-wide.webp')}}
+  #ng-poster.ng-poster-out{opacity:0}
+  @media (prefers-reduced-motion: reduce){#ng-poster{transition:none}}
+</style>
     <title>NurseGulf Practice · Gulf nursing licensing exam question bank</title>
 <meta name="description" content="Practice questions with clear explanations and timed mock exams for nurses preparing for Gulf nursing licensing exams." />
 <script>
@@ -279,6 +293,7 @@ html.ng-intro-on #ng-intro{display:block}
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
 </head>
 <body>
+<div id="ng-poster" aria-hidden="true"></div>
 <div id="ng-intro" data-lang="en" role="note">
   <div class="ngi-bg"></div>
   <div class="ngi-spill"></div>
