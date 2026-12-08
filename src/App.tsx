@@ -201,7 +201,7 @@ function Backdrop({ motion, quiet = false, scene = false }: { motion?: boolean; 
       {/* The field is site-wide and replaces both the 2D dot canvas and the home-page 3D scene:
           one lit, rendered surface behind every route instead of particles, and one WebGL context
           in the page rather than two. */}
-      <Suspense fallback={null}><BgLayer variant="section" /></Suspense>
+      <Suspense fallback={null}><BgLayer variant="section" lift={!quiet} /></Suspense>
       <div className="grid" /><div className="grain" /><div className="veil" />
     </div>
   );
