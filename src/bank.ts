@@ -217,6 +217,7 @@ const DEV = !!(import.meta as any).env?.DEV;
    picker preloads them the moment it mounts, which is what makes Start a read instead of a fetch.
    One promise, shared, so a preload and a Start never parse the bank twice. */
 const bankModules = import.meta.glob('./generated/bank/exam-group-*.ts') as Record<string, () => Promise<{ default: { file: string; data: any }[] }>>;
+const shardModules = import.meta.glob('./generated/bank/shard-*.ts') as Record<string, () => Promise<{ default: any[] }>>;
 /* The generated review groups carry a fourth field, n, for per-row notes. The type predated that
    work, which is why reading it was a type error against data that is correct. */
 type ReviewGroup = { e: string; w: Record<string, string>; k: string; n?: string | string[] };
@@ -454,14 +455,22 @@ export function firstPassGroups(track: TrackId): number[] {
 }
 
 export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
-  const keys = Object.keys(bankModules).sort();
-  const wanted = firstPassGroups(track).map((n) => keys[n - 1]).filter(Boolean) as string[];
+  (window as any).__ngBankBusy = true;
+  try {
   const results: { f: string; data?: any; error?: string }[] = [];
-  const mods = await Promise.all(wanted.map((k) => bankModules[k]().catch(() => null)));
-  mods.forEach((m, i) => {
-    if (m && (m as any).default) results.push(...((m as any).default as any[]));
-    else results.push({ f: wanted[i], error: 'Could not read this section\'s questions.' });
-  });
+  const shardKey = './generated/bank/shard-' + track + '.ts';
+  const shard = shardModules[shardKey] ? await shardModules[shardKey]().catch(() => null) : null;
+  if (shard && (shard as any).default) {
+    results.push({ f: 'shard', data: { items: (shard as any).default, cases: [] } });
+  } else {
+    const keys = Object.keys(bankModules).sort();
+    const wanted = firstPassGroups(track).map((n) => keys[n - 1]).filter(Boolean) as string[];
+    const mods = await Promise.all(wanted.map((k) => bankModules[k]().catch(() => null)));
+    mods.forEach((m, i) => {
+      if (m && (m as any).default) results.push(...((m as any).default as any[]));
+      else results.push({ f: wanted[i], error: 'Could not read this section\'s questions.' });
+    });
+  }
   const bank = assembleBank(results);
   try {
     const summary = await loadBankSummary();
@@ -474,6 +483,7 @@ export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
     bank.summary = summary.summary;
   } catch { /* the manifest is a nicety here, not a requirement */ }
   return bank;
+  } finally { (window as any).__ngBankBusy = false; }
 }
 
 export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank> {
@@ -583,6 +593,33 @@ export function unseenCount(items: Item[]) {
  * Prefer items this device has never shown. Least-seen first, then random,
  * so a section only recycles once its pool is used up.
  */
+/* A mixed session has to actually be mixed: one item per section in turn, so every section the
+   pool holds is in the session. */
+export function pickMixed(items: Item[], count: number, seed = Date.now()): Item[] {
+  const by = new Map<string, Item[]>();
+  for (const it of items) {
+    const k = String((it as any).section || '');
+    if (!by.has(k)) by.set(k, []);
+    by.get(k)!.push(it);
+  }
+  const seen = readSeen();
+  const order = (list: Item[]) => [...list]
+    .map((item) => ({ item, r: pseudoRandom(seed, item.id) }))
+    .sort((a, b) => (seen[a.item.id] || 0) - (seen[b.item.id] || 0) || a.r - b.r)
+    .map((x) => x.item);
+  const queues = [...by.values()].map(order);
+  const out: Item[] = [];
+  for (let round = 0; out.length < count; round += 1) {
+    let took = false;
+    for (const q of queues) {
+      const next = q[round];
+      if (next && out.length < count) { out.push(next); took = true; }
+    }
+    if (!took) break;
+  }
+  return out;
+}
+
 export function pickItems(items: Item[], count: number, seed = Date.now()): Item[] {
   const seen = readSeen();
   const shuffled = [...items]

@@ -5,7 +5,7 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
-import { Answer, Bank, emptyAnswer, getSataRule, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, emptyAnswer, getSataRule, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
@@ -595,7 +595,10 @@ export function App() {
        section, and the results screen reviews whatever that attempt held, so those still take the
        whole set. */
     if (route.name === 'practice') {
-      preloadReview(store.track, practiceSection && practiceSection !== 'all' ? practiceSection : undefined);
+      /* A section route needs its own review group. All sections used to fall back to every
+         review module, twelve chunks of explanations a mixed session mostly will not open. The
+         sections the session actually drew are preloaded below, once the set exists. */
+      if (practiceSection && practiceSection !== 'all') preloadReview(store.track, practiceSection);
       return;
     }
     if (exam || route.name === 'results') preloadReview();
@@ -1334,7 +1337,7 @@ function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go
     return itemsForSection(bank, track, sectionId);
   }, [bank, track, sectionId, askedItems, collection]);
 
-  const [set, setSet] = useState<Item[]>(() => (askedItems ? askedItems.slice(0, 10) : pickItems(pool, 10)));
+  const [set, setSet] = useState<Item[]>(() => (askedItems ? askedItems.slice(0, 10) : pickMixed(pool, 10)));
   const [i, setI] = useState(0);
   /** answer and checked state per item, so Previous brings the item back as it was left */
   const [given, setGiven] = useState<Record<number, { pick: Answer; checked: boolean }>>({});
@@ -1342,12 +1345,30 @@ function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go
   const [rule, setRule] = useState<SataRule>(() => getSataRule());
   const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
 
+  /* The pool grows under a running session: the rest of the bank arrives after the first question
+     is readable. Keyed on the pool, this effect re-dealt the set every time a late group landed and
+     sent the learner back to question one. The deal is frozen per section instead, and the pool is
+     read through a ref so a bigger bank only changes the next set, never this one. */
+  const poolRef = useRef(pool);
+  poolRef.current = pool;
+  const poolKey = `${track}|${sectionId}|${collection ? collection.id : ''}|${askedItems ? 'asked' : ''}`;
+  /* Depends on whether the pool has arrived, not on its size: the first non-empty pool deals the
+     set once, and the later groups that grow the bank leave the running session alone. */
+  const poolEmpty = pool.length === 0;
   useEffect(() => {
-    setSet(askedItems ? askedItems.slice(0, 10) : pickItems(pool, 10));
+    const fresh = poolRef.current;
+    setSet(askedItems ? askedItems.slice(0, 10) : pickMixed(fresh, 10));
     setI(0); setGiven({}); setCorrectCount(0);
-  }, [pool]);
+  }, [poolKey, poolEmpty]);
 
   useEffect(() => { if (set.length) markSeen([set[0].id]); }, [set]);
+  /* Explanations for the items actually dealt, and only those: a session that drew four sections
+     preloads four review groups, not twelve, and one that drew one section preloads one. */
+  useEffect(() => {
+    if (!set.length) return;
+    const secs = [...new Set(set.map((it: any) => String(it.section || '')).filter(Boolean))];
+    secs.forEach((sec) => preloadReview(track, sec));
+  }, [set, track]);
 
   const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
   const q = set[i];
@@ -1416,7 +1437,7 @@ function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go
         <h3>Set finished</h3>
         <p>{correctCount} of {set.length} right. A fresh set pulls items you have not seen before.</p>
         <div className="actions" style={{ justifyContent: 'center' }}>
-          <button className="btn p" data-gate="" onClick={() => { setSet(pickItems(pool, 10)); setI(0); setGiven({}); setCorrectCount(0); }}>New set</button>
+          <button className="btn p" data-gate="" onClick={() => { setSet(pickMixed(pool, 10)); setI(0); setGiven({}); setCorrectCount(0); }}>New set</button>
           <button className="btn s" onClick={() => go('progress')}>See your analytics</button>
         </div>
       </div>
