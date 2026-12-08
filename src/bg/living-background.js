@@ -309,6 +309,22 @@ const VARIANTS = {
       far: [0.05, 0.22, 0.36],
     },
   },
+  /* The same grammar, one step louder: the strands should read as a material behind
+     headings and in the gutters on the content pages, without becoming texture behind
+     body copy. The home hero keeps `section` at the values that were approved. */
+  sectionDeep: {
+    density: 10.5,
+    calm: 1.0,
+    thick: 1.05,
+    ceil: 0.24,
+    palette: {
+      base: [0.019, 0.052, 0.053],
+      key: [0.14, 0.44, 0.44],
+      near: [0.12, 0.56, 0.54],
+      mid: [0.09, 0.40, 0.44],
+      far: [0.05, 0.22, 0.36],
+    },
+  },
 };
 
 function hexToRgb(hex) {
