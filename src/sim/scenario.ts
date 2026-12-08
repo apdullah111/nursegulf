@@ -12,7 +12,12 @@
 
 import { Physio, Sim } from './engine';
 
-export type Target = { map: number; spo2: number; hrMax: number };
+/* The case's own limits: the MAP and saturation it is aiming at, and the heart rate above
+   which the monitor is meant to alarm. hrHi is an alarm threshold, not a physiological
+   bound - the patient is allowed to run past it, and a compensatory tachycardia that crosses
+   it is the alarm doing its job. It was called hrMax, which read like a ceiling the engine
+   was supposed to respect, and a reader had no way to tell the difference. */
+export type Target = { map: number; spo2: number; hrHi: number };
 
 export type Scenario = {
   id: string;
@@ -62,7 +67,7 @@ export const SEPTIC: Scenario = {
     { label: 'Urine', value: '15 mL in 2 h' },
     { label: 'O₂', value: 'Nasal cannula 4 L/min' },
   ],
-  targets: { map: 65, spo2: 92, hrMax: 130 },
+  targets: { map: 65, spo2: 92, hrHi: 130 },
   initial: {
     ...base,
     vol: 0.80,          // vasodilated and under-filled: the septic circulation
@@ -126,7 +131,7 @@ export const BLEED: Scenario = {
     { label: 'Drain', value: '600 mL / h' },
     { label: 'O₂', value: 'Nasal cannula 2 L/min' },
   ],
-  targets: { map: 65, spo2: 92, hrMax: 130 },
+  targets: { map: 65, spo2: 92, hrHi: 130 },
   initial: {
     ...base,
     vol: 0.52,          // blood loss: the tank is empty, the pipes are tight
@@ -178,7 +183,7 @@ export const BRADY: Scenario = {
     { label: 'Rhythm', value: 'Complete heart block' },
     { label: 'O₂', value: 'Nasal cannula 2 L/min' },
   ],
-  targets: { map: 65, spo2: 92, hrMax: 130 },
+  targets: { map: 65, spo2: 92, hrHi: 130 },
   initial: {
     ...base,
     vol: 0.95,

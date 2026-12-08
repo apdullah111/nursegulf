@@ -205,7 +205,7 @@ export class Sim {
     this.limits = {
       mapLo: scenario.targets.map,
       spo2Lo: scenario.targets.spo2,
-      hrHi: scenario.targets.hrMax,
+      hrHi: scenario.targets.hrHi,
       rrHi: 30,
     };
     this.scenario = scenario;
