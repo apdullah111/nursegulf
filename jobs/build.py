@@ -1692,6 +1692,30 @@ def verify_live(rows,probe=False):
     return [r for r in rows if (r.get('url') or '') not in dead]
 
 def emit(rows,probe=False):
+    global CHECKED
+    CHECKED={}
+    _lh=None
+    if os.environ.get('LINKHEALTH_STATE'):
+        try: _lh=json.load(open(os.environ['LINKHEALTH_STATE'])).get('records') or {}
+        except Exception: _lh=None
+    try:
+        if _lh: raise StopIteration
+        # the checker owns the readings, so ask it rather than guessing at its file
+        sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import linkhealth.check as _lhc
+        _lh=_lhc.state().get('records') or {}
+    except StopIteration:
+        pass
+    except Exception:
+        for _c in (os.environ.get('LINKHEALTH_STATE'),
+                   os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'linkhealth','state.json'),
+                   '/tmp/ng/repo/linkhealth/state.json'):
+            try:
+                _lh=json.load(open(_c)).get('records') or {}
+                if _lh: break
+            except Exception: continue
+    CHECKED={v['url']:v.get('last_check') for k,v in (_lh or {}).items() if k.startswith('jobs:') and v.get('url')}
+    print('last_checked: %d rows carry a real reading'%len(CHECKED),file=sys.stderr)
     rows=verify_live(rows,probe=probe)
     seen=set(); ded=[]; url_seen=set(); dup_url_dropped=[]
     today=datetime.date.today().isoformat()
@@ -1720,6 +1744,11 @@ def emit(rows,probe=False):
             r['id']=_b if _uc[r['url']]==1 else _b+'-'+hashlib.md5(r['title'].lower().strip().encode('utf8')).hexdigest()[:6]
         for r in js:
             r['level']=level_of(r.get('title'))
+            # The card says when the vacancy was last read, so the row has to carry that date.
+            # It comes from the link-health state, which is the only place a real reading is
+            # recorded; a row nobody has read carries null rather than today's build date,
+            # because a build is not a check.
+            r['last_checked']=CHECKED.get(r.get('url'))
         try:
             SAL=json.load(open('/downloads/nursegulf/salaries.json'))
         except Exception:
@@ -1754,7 +1783,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
-        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','cities','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page')} for r in js]}
+        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','cities','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page','last_checked')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}

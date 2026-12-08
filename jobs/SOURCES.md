@@ -581,3 +581,12 @@ That last number is the finding: ten rows out of 6,038 cannot be traced to the e
 of them sits on an Arabic-language aggregator rather than a national system. The feed is otherwise
 first-party. These rows are kept and labelled rather than deleted, because a Wuzzuf listing is usually
 a real vacancy and a weaker source clearly labelled is better than a stronger claim that is not true.
+
+## last_checked: a build is not a check, 8 December 2026
+The job card shows when a vacancy was last read, and the field it reads was live on the client with
+nothing behind it: the collector never wrote `last_checked`, so every card said "not recorded". Fixed
+at the source rather than by stamping the build date - emit() now takes the date from the link-health
+state, which is the only place a real reading is recorded, and a row nobody has read carries null.
+A row is stamped only when a request actually fetched its page. First pass: 1,215 rows stamped
+2026-12-08, 0 dead, 29 could-not-judge (the KFSHRC shell and the two aggregators). The rest are
+unread, and say so.
