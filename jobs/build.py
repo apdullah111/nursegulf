@@ -843,6 +843,14 @@ def emit(rows,probe=False):
             e['desc_parts']=parts; e['desc_chunk']=CH; e['desc_gz_kb']=round(biggest/1024)
         e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
         man['countries'].append(e)
+    # a country that dropped to zero must not keep serving its old file
+    written={e['file'] for e in man['countries']}|{p for e in man['countries'] for p in e.get('desc_parts',[])}
+    for sub in ('countries','desc'):
+        for fn in os.listdir(os.path.join(base,sub)):
+            rel=f'{sub}/{fn}'
+            if rel not in written:
+                try: os.remove(os.path.join(base,rel))
+                except OSError: pass
     wjson(os.path.join(base,'manifest.json'),man)
     idx=os.path.join(base,'index.json')
     print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),
