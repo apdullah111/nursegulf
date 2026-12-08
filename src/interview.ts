@@ -7,7 +7,8 @@
  *  Two things every item carries, because this section is about a real interview at a real hospital:
  *  `origin` says whether the item comes from a published account of that hospital's interview
  *  ('account') or is general preparation ('generic'), and `source` says where it came from. An item
- *  with no source is a bug, not a shortcut.
+ *  with no source is either a defect or a decision, and a decision carries `no_source_note` saying
+ *  why: the page shows that line where the source line would be, so a reader is never left to guess.
  */
 
 export type Source = { label: string; url?: string | null };
@@ -27,6 +28,10 @@ export type Item = {
    *  to assume the document says more than it does. */
   judgment?: string;
   source?: Source;
+  /** An item with no document behind it says so here, in one line, and the page shows it where the
+   *  source line would be. It is not a substitute for a source: it is what stands there when the
+   *  nearest document carries part of the item and not enough of it to be cited. */
+  no_source_note?: string;
 };
 
 export type Hiring = { source?: Source; lines?: string[] };

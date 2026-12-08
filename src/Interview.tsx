@@ -70,6 +70,7 @@ const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
     {item.why ? <p className="iv-why">{item.why}</p> : null}
     {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
     {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
+    {!item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
   </article>
 );
 
@@ -196,6 +197,7 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
           {item.why ? <p className="iv-why">{item.why}</p> : null}
           {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
           {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
+          {!item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
           <button className="btn s" onClick={next}>{at + 1 >= items.length ? 'See the result' : 'Next question'}</button>
         </div>
       ) : null}
