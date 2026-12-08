@@ -100,6 +100,8 @@ export type Drug = {
   pd: PD;
   /** the pump's allowed range, from the same label */
   pumpRange: [number, number];
+  /** the label's own minimum interval between rate changes, where it sets one */
+  adjustMin?: { minutes: number; cite: Cite };
   pumpStep: number;
   colour: string;
   /** one line, the reason a nurse reaches for it */
@@ -383,6 +385,15 @@ export const PROPOFOL: Drug = {
     fitted: 'modelled, not sourced: at 25 mcg/kg/min the pressure falls by about a sixth and the patient stops triggering the ventilator',
   },
   pumpRange: [5, 50],
+  /* the label's own number, not a habit: a rate changed sooner than this is changed before
+     the effect site has caught up, and the panel says so rather than refusing silently */
+  adjustMin: {
+    minutes: 5,
+    cite: {
+      src: PROPOFOL_LABEL,
+      quote: 'During maintenance of anesthesia or sedation, the rate of administration should be adjusted according to the patient\'s response, with a minimum period of 5 minutes between adjustments.',
+    },
+  },
   pumpStep: 5,
   colour: '#94a3b8',
   why: 'A ventilated patient who is fighting the tube, or one who needs to be still for a procedure.',

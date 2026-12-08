@@ -691,3 +691,17 @@
   line-height:1.15; font-size:10.5px}
 .sim-pump-off{width:20px; height:20px; font-size:13px}
 .sim-pump-top{padding:4px 7px}
+/* the interval, said before it is broken: the reason, the time left, and a way through */
+.sim-pump-hold{flex:1 1 100%; border-radius:8px; padding:7px 8px; background:rgba(250,204,21,.1);
+  border:1px solid rgba(250,204,21,.35)}
+.sim-pump-hold p{margin:0 0 6px; font-size:10px; line-height:1.4; color:#fde68a}
+.sim-pump-hold p b{color:#fef3c7}
+.sim-pump-hold-b{display:flex; gap:6px}
+.sim-pump-hold-b button{flex:1; font:inherit; font-size:10px; font-weight:700; padding:6px 4px; border-radius:6px;
+  border:1px solid rgba(250,204,21,.4); background:rgba(8,18,22,.6); color:#fde68a; cursor:pointer}
+.sim-pump-hold-b button:last-child{background:rgba(250,204,21,.2)}
+/* the channels are two instruments on one rail: they line up at the top, and the interval
+   block is one short line rather than a paragraph in a 138 px card */
+.sim-dock{align-items:flex-start}
+.sim-pump-hold p{font-size:9.5px}
+.sim-pump-hold-b button{font-size:9.5px; white-space:nowrap; padding:6px 2px}

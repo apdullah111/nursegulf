@@ -68,6 +68,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [pumpUi, setPumpUi] = useState<Record<PumpChannel, { rate: number; running: boolean }>>({
     A: { rate: 0, running: false }, B: { rate: 0, running: false },
   });
+  /* a rate changed inside the label's interval is a rule the learner can break, and the
+     panel's job is to say why it matters before it happens, not to lock the control */
+  const [hold, setHold] = useState<{ ch: PumpChannel; until: number } | null>(null);
   const setPump = (ch: PumpChannel, patch: Partial<{ rate: number; running: boolean }>) =>
     setPumpUi((p) => ({ ...p, [ch]: { ...p[ch], ...patch } }));
   const drugIn = (ch: PumpChannel) => loadedDrug(worldRef.current!, ch);
@@ -306,14 +309,24 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     say(d.name + ' off channel ' + ch + '. The infusion stops with it.');
   };
 
+  const applyRate = (ch: PumpChannel, next: number) => {
+    const s = simRef.current;
+    const drugId = drugIn(ch);
+    if (!s || !drugId) return;
+    setPump(ch, { rate: next });
+    s.setRate(drugId, next);
+  };
+
   const nudge = (ch: PumpChannel, d: number) => {
     const s = simRef.current;
     const drugId = drugIn(ch);
     if (!s || !drugId) return;
     const drug = DRUGS.find((x) => x.id === drugId)!;
     const next = Math.max(drug.pumpRange[0], Math.min(drug.pumpRange[1], +(pumpUi[ch].rate + d).toFixed(2)));
-    setPump(ch, { rate: next });
-    s.setRate(drugId, next);
+    const wait = s.adjustHold(drugId);
+    if (wait > 0) { setHold({ ch, until: snap.t + wait }); return; }
+    setHold(null);
+    applyRate(ch, next);
   };
 
   const items = useMemo(() => {
@@ -507,6 +520,17 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       <button onClick={() => nudge(ch, d.pumpStep)} aria-label={'Increase rate, channel ' + ch}>+</button>
                     </div>
                     <button className={'sim-pump-go' + (ui.running ? ' stop' : '')} onClick={() => toggleRun(ch)}>{ui.running ? 'Stop' : 'Start'}</button>
+                    {hold && hold.ch === ch && (
+                      <div className="sim-pump-hold" role="status">
+                        <p><b>{d.adjustMin ? d.adjustMin.minutes + ' minutes between adjustments.' : 'Hold.'}</b>{' '}
+                          {Math.floor(Math.max(0, hold.until - snap.t) / 60)}:{String(Math.round(Math.max(0, hold.until - snap.t) % 60)).padStart(2, '0')} to go.
+                          The effect site is still catching up.</p>
+                        <div className="sim-pump-hold-b">
+                          <button onClick={() => setHold(null)}>Wait</button>
+                          <button onClick={() => { const nx = Math.max(d.pumpRange[0], Math.min(d.pumpRange[1], +(ui.rate + d.pumpStep).toFixed(2))); applyRate(ch, nx); setHold(null); }}>Change anyway</button>
+                        </div>
+                      </div>
+                    )}
                     {/* the dose on this panel carries the source the engine reads: same record,
                         so the panel cannot drift from what the model is doing */}
                     <a className="sim-pump-src" href={d.start.cite.src.url} target="_blank" rel="noreferrer"

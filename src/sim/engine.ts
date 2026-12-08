@@ -46,6 +46,8 @@ export type Pump = {
   c: number;
   /** effect-site concentration */
   ce: number;
+  /** when the rate was last set, in sim seconds: the label's interval is measured from it */
+  lastChange: number | null;
   startedAt: number | null;
   totalGiven: number;    // label unit x minutes
 };
@@ -180,7 +182,7 @@ export class Sim {
     this.scenario = scenario;
     this.st = { ...scenario.initial };
     for (const d of DRUGS) {
-      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0 };
+      this.pumps[d.id] = { drugId: d.id, rate: d.start.lo, running: false, c: 0, ce: 0, startedAt: null, totalGiven: 0, lastChange: null };
     }
     /* Two passes: the first settles the respiratory and oxygenation state, the
        second runs with the oximeter already tracking it. Seeding the lag with 0
@@ -582,6 +584,7 @@ export class Sim {
     p.rate = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     p.running = true;
     p.startedAt = this.t;
+    p.lastChange = this.t;
     this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate));
   }
 
@@ -591,8 +594,22 @@ export class Sim {
     const p = this.pumps[drugId];
     const next = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     if (Math.abs(next - p.rate) < 1e-9) return;
+    const early = this.adjustHold(drugId);
     p.rate = next;
+    p.lastChange = this.t;
     this.push('act', d.name + (p.running ? ' titrated to ' : ' set to ') + this.rateLabel(d, next));
+    /* a rule the learner can break is a lesson, provided the record says what was broken */
+    if (early > 0 && d.adjustMin) {
+      this.push('note', d.name + ' adjusted ' + Math.floor(early / 60) + ' min ' + String(Math.round(early % 60)).padStart(2, '0') + ' s inside the ' + d.adjustMin.minutes + '-minute interval the label asks for: the effect site has not caught up, so the rate now reads higher than the effect');
+    }
+  }
+
+  /** seconds still to wait before this drug may be adjusted again; 0 when it may */
+  adjustHold(drugId: string): number {
+    const d = DRUGS.find((x) => x.id === drugId);
+    const p = this.pumps[drugId];
+    if (!d || !p || !d.adjustMin || p.lastChange == null) return 0;
+    return Math.max(0, p.lastChange + d.adjustMin.minutes * 60 - this.t);
   }
 
   stopPump(drugId: string) {
