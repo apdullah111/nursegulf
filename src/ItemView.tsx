@@ -592,6 +592,25 @@ export function Explanations({ item }: { item: Item }) {
           <p>{kp}</p>
         </section>
       )}
+      {/* Where this item came from, when it came from somewhere: one quiet line under the
+          explanation, because the reader wants the answer first and the provenance second. An item
+          with no source renders nothing here at all - no empty line, no placeholder - since a gap
+          printed on every unsourced item would announce an unfinished bank on every question.
+          The shape and the licence rule live in scripts/source-line.mjs. */}
+      {(item.sources || []).map((s, i) => (
+        <p className="note expl-src" key={i}>
+          {item.sources!.length > 1 ? `Source ${i + 1}: ` : 'Source: '}
+          {s.url ? (
+            <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.fullTitle !== s.title ? s.fullTitle : undefined}>
+              {s.title}
+            </a>
+          ) : (
+            s.title
+          )}
+          {s.section ? `, ${s.section}` : ''}
+          {s.licence ? ` (${s.licence})` : ''}
+        </p>
+      ))}
     </div>
   );
 }

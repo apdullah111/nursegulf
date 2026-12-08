@@ -1,6 +1,9 @@
 // Bank loader. Reads a manifest, merges any number of batch files by item id,
 // and never needs a rebuild when a new file is added: drop the file in and list it.
 
+// @ts-ignore - a plain ESM module shared with scripts/source-line-test.mjs, so the rule the test
+// asserts and the rule the loader applies cannot drift into two rules.
+import { sourceLines } from '../scripts/source-line.mjs';
 import type { TrackId } from './taxonomy';
 import { sectionMeta } from './taxonomy';
 import { GROUP_OF_SECTION } from './generated/bank/groups';
@@ -8,6 +11,8 @@ import { GROUP_OF_SECTION } from './generated/bank/groups';
 export type ItemType = 'mcq' | 'sata' | 'cloze' | 'highlight' | 'matrix' | 'bowtie' | 'case_study';
 
 export type Exhibit = { label: string; body: string };
+
+export type SourceLine = { title: string; fullTitle: string; url: string; section: string; licence: string; line: string };
 
 export type Item = {
   id: string;
@@ -31,6 +36,10 @@ export type Item = {
   caseId?: string;
   cjStep?: string;
   tags: string[];
+  /** the published texts this item was written from: none, one, or a grid item's two. Each becomes
+      one line under the explanation. Shaped by scripts/source-line.mjs, which is what
+      scripts/source-line-test.mjs asserts over the whole bank. */
+  sources?: SourceLine[];
   /** set only on an item copied from another track's item: the source id it was copied from */
   copiedFrom?: string;
   /** the date the copy was made, so two copies of one question can be traced and kept in step */
@@ -121,6 +130,10 @@ export function normalizeItem(raw: any, index: number): Item {
     caseId: raw.case_id ? str(raw.case_id) : undefined,
     cjStep: raw.cj_step ? str(raw.cj_step) : undefined,
     tags: arr(raw.tags).map((t: any) => str(t)),
+    // No citation gives an empty list and the view renders nothing at all; a citation that cannot
+    // become a line is a defect the test names, not something to print half of. Both shapes the
+    // bank uses are read here: `source` on ordinary items, `sources` on grid items.
+    sources: sourceLines(raw).length ? sourceLines(raw) : undefined,
     copiedFrom: raw.copied_from ? str(raw.copied_from) : undefined,
     copiedAt: raw.copied_at ? str(raw.copied_at) : undefined,
   };

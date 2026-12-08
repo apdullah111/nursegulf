@@ -19,7 +19,8 @@ import { Interview } from './Interview';
 import INTERVIEW_BANK from '../public/interview/bank.json';
 import { SiteFooter } from './SiteFooter';
 import { Books } from './Books';
-import { sectionCounts } from './bank';
+import { normalizeItem, sectionCounts } from './bank';
+import { Explanations } from './ItemView';
 import { SECTIONS } from './taxonomy';
 
 const noop = () => {};
@@ -92,6 +93,17 @@ const FOOT = renderToStaticMarkup(<SiteFooter />);
  * title in the served HTML, so a crawler reads the library instead of an empty #root, and the smoke
  * check has an h1 to find. React replaces the block on mount, so nobody reads it twice.
  */
+/** The explanation block for one bank item, rendered exactly as the app renders it.
+ *
+ * This exists for one check. scripts/source-line-test.mjs counts the source lines in this output and
+ * compares them with the source blocks the item's data declares, so the guard measures the page
+ * rather than the rule that was supposed to produce it. That distinction is the whole point: the
+ * rule passed for a week while nothing rendered, because the loader dropped the field between the
+ * data and the component. */
+export function renderExplanations(rawItem: any): string {
+  return renderToStaticMarkup(<Explanations item={normalizeItem(rawItem, 0)} />);
+}
+
 export function appRouteBlock(id: string): string | null {
   if (id === 'books') return renderToStaticMarkup(<Books />);
   return null;
