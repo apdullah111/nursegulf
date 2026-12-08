@@ -116,13 +116,14 @@
     "batch-114.json",
     "batch-115.json",
     "batch-116.json",
-    "batch-117.json"
+    "batch-117.json",
+    "batch-118.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
       "adult": 649,
-      "maternal_child": 499,
+      "maternal_child": 505,
       "fundamentals": 337,
       "management": 166
     },
@@ -767,7 +768,7 @@
         "newborn_findings_matrix": 1,
         "paediatric_surgical": 62,
         "gynecology": 40,
-        "paediatric_medical": 17
+        "paediatric_medical": 23
       },
       "fundamentals": {
         "acid_base": 10,
@@ -2400,7 +2401,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1487,
+      "mcq": 1493,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2418,19 +2419,19 @@
     }
   },
   "totals": {
-    "gulf": 1651,
+    "gulf": 1657,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3405,
+    "items": 3411,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1611,
+    "gulf": 1617,
     "nclex": 1544
   },
   "casesByTrack": {
