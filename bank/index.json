@@ -112,15 +112,19 @@
     "batch-110.json",
     "batch-111.json",
     "batch-112.json",
-    "batch-113.json"
+    "batch-113.json",
+    "batch-114.json",
+    "batch-115.json",
+    "batch-116.json",
+    "batch-117.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
       "adult": 649,
-      "maternal_child": 487,
-      "fundamentals": 325,
-      "management": 154
+      "maternal_child": 499,
+      "fundamentals": 337,
+      "management": 166
     },
     "nclex": {
       "physiological_adaptation": 278,
@@ -761,7 +765,7 @@
         "postnatal_exercise_advice": 1,
         "newborn_infection_findings": 1,
         "newborn_findings_matrix": 1,
-        "paediatric_surgical": 50,
+        "paediatric_surgical": 62,
         "gynecology": 40,
         "paediatric_medical": 17
       },
@@ -773,7 +777,7 @@
         "infection_control": 10,
         "wound_care": 6,
         "positioning": 4,
-        "physical_assessment": 20,
+        "physical_assessment": 32,
         "documentation": 4,
         "pharmacology": 32,
         "vital_signs": 8,
@@ -972,7 +976,7 @@
         "delegation": 8,
         "prioritisation": 4,
         "legal_ethical": 1,
-        "quality_safety": 2,
+        "quality_safety": 10,
         "leadership": 5,
         "conflict": 2,
         "discharge_planning": 3,
@@ -1063,7 +1067,7 @@
         "student_nurse_supervision": 1,
         "handover_content": 1,
         "responding_to_complaint": 1,
-        "nursing_informatics": 21,
+        "nursing_informatics": 25,
         "research_ebp": 14
       }
     },
@@ -2396,7 +2400,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1451,
+      "mcq": 1487,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2414,19 +2418,19 @@
     }
   },
   "totals": {
-    "gulf": 1615,
+    "gulf": 1651,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3369,
+    "items": 3405,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1575,
+    "gulf": 1611,
     "nclex": 1544
   },
   "casesByTrack": {
