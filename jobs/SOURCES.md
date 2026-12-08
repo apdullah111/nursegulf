@@ -501,3 +501,10 @@ one careers URL, so the row is titled "Registered Nurses, multiple specialties" 
 eight specialties, as the hospital words them, are in the detail. The earlier version
 carried the first specialty as the title, which a dialysis nurse in Bahrain would have
 scrolled past.
+
+**KHCC re-check, 11:00 on 2026-12-08: still maintenance.** Both `https://jobs.khcc.jo/` and
+`https://jobs.khcc.jo/en/jordan/jobs/` return the same 2,480-byte Akhtaboot "Scheduled
+Maintenance" page with noindex, exactly as at 07:00. No postings, no nursing vacancies, no
+job links. That is the answer for today: the door is shut, not the employer empty. Jordan
+keeps its four rows from Saudi Hospital Amman and KHCC stays unprobed until the portal
+comes back on its own.
