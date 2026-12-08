@@ -530,17 +530,23 @@ export function PathwaysHub({ go }: { go: (n: string, a?: string) => void }) {
         </li>
       </ol>
 
-      <div className="pw-cards">
+      {/* The four destinations are choices, not steps, so they carry no numeral and no card.
+          They sit indented under step 02, in the same row rhythm as the steps, which is what
+          makes the page read as "two steps, and under the second one, four routes". */}
+      <ul className="pw-choose">
         {routes.map((r) => (
-          <article className={'pw-card' + (r.live ? '' : ' pw-card-off')} key={r.id}>
-            <h3>{r.t}</h3>
-            <p>{r.d}</p>
-            {r.live
-              ? <button className="pw-link" onClick={() => go('pathway', r.id)}>Open <IconArrowRight size={15} /></button>
-              : <span className="pw-soon">In build</span>}
-          </article>
+          <li key={r.id} className={r.live ? undefined : 'pw-choose-off'}>
+            <span className="pw-choose-m" aria-hidden="true" />
+            <div>
+              <h3>{r.t}</h3>
+              <p>{r.d}</p>
+              {r.live
+                ? <button className="pw-link" onClick={() => go('pathway', r.id)}>Open <IconArrowRight size={15} /></button>
+                : <span className="pw-soon">In build</span>}
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <p className="pw-note-block">
         <IconMapPin size={14} stroke={2} /> There is no NCLEX test centre in Egypt. The India page is the trip to the
