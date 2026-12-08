@@ -1036,10 +1036,12 @@
     return true;
   }
 
-  /* What counts as browsing rather than use: the chrome that moves a person
-     between pages, links out, and the footer. Everything else - a question
-     option, a mock, a filter, a form - asks for an account. */
-  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href]';
+  /* Browsing is free. Reading the site never asks for an account: the chrome that
+     moves a person between pages, links out, the footer, and the jobs board's
+     country grid. What asks is the thing that needs an account to work at all -
+     a question option, a timed mock that has to be resumed, a form, a code to
+     redeem. A wall in front of the reading loses the reader. */
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid';
 
 
   function gate(e) {
