@@ -128,6 +128,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
         <div className="sch-fact wide">
           <h4>Who can apply</h4>
           {stated(entry.eligibility) ? <p>{entry.eligibility}</p> : <p className="sch-dash">{DASH}</p>}
+          {entry.stageQuote && <p className="sch-dead-note">The page states: {entry.stageQuote}</p>}
         </div>
         <div className="sch-fact wide sch-elig-card">
           <h4>Egyptian-applicant check</h4>
@@ -213,6 +214,7 @@ export function Scholarships() {
   // and the filter pill always carry the same number. A closed entry is told apart by its badge
   // and its closed date, never by being moved to a group of its own
   const matchedCounts = counts(matched);
+  const matchedStage = counts(matched);
 
   const byFunding = useMemo(
     () => FUNDING.map((f) => ({ ...f, rows: matched.filter((e) => e.funding === f.key) })),
@@ -297,6 +299,11 @@ export function Scholarships() {
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
+        </span>
+        <span>
+          {matchedStage.openToStudents} open to students · {matchedStage.needsDegree} need a completed degree ·{' '}
+          {matchedStage.noStatedMinimum} the page does not state a minimum
+          {matchedStage.stageUnchecked > 0 && <> · {matchedStage.stageUnchecked} not checked</>}
         </span>
       </div>
 

@@ -48,6 +48,14 @@ export type Entry = {
       unparsed, date_mismatch or quote_missing. A blocked or unreadable page keeps its last
       confirmed date and stops moving its "Page checked" line, and the count line says how many. */
   checkStatus: string;
+  /** the requirement sentence the entry's own page states, word for word, and the page it came
+      from. A stage is never inferred from the degree level, a cycle or a previous round. */
+  stage: string;
+  stageQuote: string;
+  stageSource: string;
+  /** stated: the page states a minimum and stageQuote carries it. none_stated: the page was read
+      and states no minimum. unverified: the page could not be read this time. */
+  stageState: string;
 };
 
 export type Deadline =
@@ -193,6 +201,10 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       url,
       sourceChecked: str(e?.source_checked),
       checkStatus: str(e?.check_status),
+      stage: str(e?.stage),
+      stageQuote: str(e?.stage_quote),
+      stageSource: str(e?.stage_source),
+      stageState: str(e?.stage_state),
     });
   }
   return { feed: { generatedAt: str(raw?.generated_at) || null, entries }, skipped };
@@ -233,6 +245,12 @@ export const counts = (entries: Entry[]) => ({
   usable: entries.filter((e) => e.eligible !== 'no').length,
   /** entries whose cited page could not be re-read on the last sweep */
   unverified: entries.filter((e) => e.checkStatus === 'blocked' || e.checkStatus === 'unreachable' || e.checkStatus === 'unparsed').length,
+  /** what the entry's own page says an applicant must already hold. Three groups over the file:
+      no completed degree needed, a completed degree needed, and the page states no minimum. */
+  openToStudents: entries.filter((e) => e.stage === 'final_year_bachelor').length,
+  needsDegree: entries.filter((e) => ['bachelor', 'master', 'registration', 'experience', 'phd_admission'].includes(e.stage)).length,
+  noStatedMinimum: entries.filter((e) => e.stageState === 'none_stated').length,
+  stageUnchecked: entries.filter((e) => e.stageState === 'unverified').length,
 });
 
 /** how many of one funding group he can actually use, versus the true file count */
