@@ -28,6 +28,28 @@
   var BRAND = CFG.brandName || 'NurseGulf';
   var SUPPORT = CFG.supportEmail || '';
   var STORE_KEY = 'nursegulf-auth';
+  /* A person who signed up and is waiting for the hand-sent code loses the session the moment the
+     access token expires and the refresh is rejected: Supabase drops it, and the gate then met them
+     with a second signup form, which reads as "your account does not exist". The account does exist,
+     so this browser keeps one fact about it - that a signup was started here, and the address it was
+     started with - and the gate sends that visitor to the code step. No token, no password, nothing
+     that could sign anyone in; the code itself is still checked on the server. */
+  var WAIT_KEY = 'nursegulf-waiting';
+  var WAIT_DAYS = 30;
+  function readWaiting() {
+    try {
+      var w = JSON.parse(localStorage.getItem(WAIT_KEY) || 'null');
+      if (!w || !w.at) return null;
+      if (Date.now() - w.at > WAIT_DAYS * 86400000) { clearWaiting(); return null; }
+      return w;
+    } catch (e) { return null; }
+  }
+  function writeWaiting(email) {
+    try { localStorage.setItem(WAIT_KEY, JSON.stringify({ email: email || '', at: Date.now() })); } catch (e) { /* storage blocked */ }
+  }
+  function clearWaiting() {
+    try { localStorage.removeItem(WAIT_KEY); } catch (e) { /* storage blocked */ }
+  }
   /* Both default to false: the project runs without an email step. See the
    * comments in config.js for how to switch emailed codes back on. */
   var EMAIL_CODES = CFG.emailCodesEnabled === true;
@@ -47,6 +69,7 @@
     session: null,
     profile: null,
     verified: false,
+    waitingLocal: false,  /* a signup was started on this device and the code has not been entered */
     entitlement: null,
     keyId: '',
     view: 'signup',       /* signup | signin | code | recover | newpass | done */
@@ -180,6 +203,13 @@
 
   function syncVerified() {
     state.verified = !!(state.profile && state.profile.verified_at);
+    if (state.verified) {
+      state.waitingLocal = false;
+      clearWaiting();
+    } else if (state.session) {
+      state.waitingLocal = false;
+      writeWaiting(state.email || (state.session.user && state.session.user.email));
+    }
     return state.verified;
   }
 
@@ -925,7 +955,9 @@
         closeMenu();
         await client.auth.signOut();
         state.session = null; state.profile = null; state.verified = false;
+        state.waitingLocal = false; clearWaiting();
         renderChip();
+        paintAllowance();
         toast('Signed out');
       }
     }));
@@ -1218,7 +1250,7 @@
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     state.pending = hit;
-    if (state.session) {
+    if (state.session || state.waitingLocal) {
       /* Signed up, still waiting for the code: show the code step, not a
          second signup, and leave the code already on its way alone. */
       openDialog('code');
@@ -1241,7 +1273,7 @@
   function paintAllowance() {
     /* Someone who has signed up and is waiting for the hand-sent code needs a
        way back into the code step, not only from a gated click. */
-    var waiting = !!(state.session && !state.verified);
+    var waiting = !!((state.session && !state.verified) || state.waitingLocal);
     var slot = document.querySelector('[data-free-slot]');
     var show = !!slot && (waiting || (ANON_FREE_CAP && !(state.session && state.verified) && routeName() === 'practice'));
     if (!show) {
@@ -1257,7 +1289,7 @@
       freeBadge = h('button', { class: 'ng-free ng-root', type: 'button' });
       freeBadge.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
-        if (state.session && !state.verified) { openDialog('code'); return; }
+        if ((state.session && !state.verified) || state.waitingLocal) { openDialog('code'); return; }
         openDialog('signup', { offer: allowanceLeft() === 0 });
       });
       slot.appendChild(freeBadge);
@@ -1315,8 +1347,16 @@
       else renderChip();
     } else {
       state.profile = null;
+      /* Signed out by the server rather than by the person - an expired token it could not
+         refresh - leaves the record in place, so the next gated click offers the code step.
+         An explicit Sign out clears it in the menu handler. */
+      var w = readWaiting();
+      if (w) { state.waitingLocal = true; state.email = w.email || state.email; }
       renderChip();
     }
+    /* The badge is painted from the same state as the gate; without this repaint it could still
+       read "Enter your code" while the gate believed nobody was signed in. */
+    paintAllowance();
   });
 
   client.auth.getSession().then(function (res) {
@@ -1324,7 +1364,13 @@
     /* A signed-out visitor is the ordinary case, and Supabase answers the session probe
        with 401 when a stored token has expired. Say so in one marked line so a 401 in a
        console is identifiable as this rather than as a fault. */
-    if (!session) { try { console.info('[ng-auth] no session (expected for a signed-out visitor; a 401 here is this call)'); } catch (e) {} }
+    if (!session) {
+      try { console.info('[ng-auth] no session (expected for a signed-out visitor; a 401 here is this call)'); } catch (e) {}
+      /* A signup started here whose session the server has since dropped is still a person
+         waiting for their code, not a stranger. */
+      var w = readWaiting();
+      if (w) { state.waitingLocal = true; state.email = w.email || state.email; paintAllowance(); }
+    }
     if (session) {
       state.session = session;
       state.email = session.user.email || '';
@@ -1340,7 +1386,7 @@
         }
       });
     }
-    if (deepLink()) openDialog('signup');
+    if (deepLink()) openDialog(state.waitingLocal ? 'code' : 'signup');
   });
 
   /* The site opens on its landing pages. A link that drops someone straight
