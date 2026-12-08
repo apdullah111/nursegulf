@@ -693,7 +693,11 @@ export function App() {
           there: two helices and a stethoscope behind one headline is clutter, not atmosphere */}
       <Backdrop motion={motion} quiet={route.name === 'home'} scene={route.name === 'home'} />
       <div className="app">
-        <header className="top">
+        {/* The simulator is a place, not a page: the tab bar is already suppressed on it, and the
+            header goes with it. A nurse mid-scenario could otherwise switch exam track from inside
+            the bay, which loses the run, and it costs 60 of 740px on the phone that matters most.
+            "Leave the bay" is the way out. */}
+        <header className={'top' + (route.name === 'sim' ? ' is-off' : '')}>
           <div className="top-in">
             <button className="logo" onClick={() => go('home')} aria-label="Home">
               <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
