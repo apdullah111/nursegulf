@@ -49,6 +49,11 @@
      this fires and disarm() clears the timer, so the normal path is untouched. */
   var POSTER_WAIT_MS = 12000;
   var root = null, obs = null, timer = null, posterTimer = null, done = false, retried = false;
+  /* Armed at parse, not inside watch(). A module script that never executes blocks
+     DOMContentLoaded, so a deadline attached to that event never fires in exactly the case it was
+     written for: the bundle answers and hangs. mounted() reads an attribute and failOpen() reads the
+     DOM, so both are safe this early, and disarm() still clears this the moment the app mounts. */
+  posterTimer = setTimeout(function () { if (!mounted()) failOpen(); }, POSTER_WAIT_MS);
   function el() { if (!root) root = document.getElementById('root'); return root; }
   /* The prerendered HTML fills #root before any script runs, so a child count says nothing about
      whether the app is alive. The bundle sets data-ng-app on <html> once it has rendered; that, and
@@ -133,7 +138,6 @@
     obs = new MutationObserver(function () { if (mounted()) disarm(); });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ng-app'] });
     timer = setTimeout(function () { if (!mounted()) { failOpen(); screen(); } }, EMPTY_WAIT_MS);
-    posterTimer = setTimeout(function () { if (!mounted()) failOpen(); }, POSTER_WAIT_MS);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
   else watch();
