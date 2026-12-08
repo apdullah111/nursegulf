@@ -1754,6 +1754,16 @@ def emit(rows,probe=False):
     print(json.dumps([{'code':c['code'],'count':c['count']} for c in countries if c['count']]),sum(c['count'] for c in countries),
           'index_gz_kb',round(gzsize(idx)/1024),'raw_mb',round(os.path.getsize(idx)/1048576,2),file=sys.stderr)
     print('manifest_gz_kb',round(gzsize(os.path.join(base,'manifest.json'))/1024),file=sys.stderr)
+    # Employers, not rows, are the thing that compounds (owner, 2026-12-08): a feed of 5,000 rows from
+    # nine employers is worth less to a nurse than 500 from ninety, so every run prints the shape.
+    for c in countries:
+        if not c['jobs']: continue
+        emp={}
+        for r in c['jobs']:
+            k=(r.get('employer') or '').strip() or '(none)'
+            emp[k]=emp.get(k,0)+1
+        top=', '.join(f'{n}x {e}' for e,n in sorted(emp.items(),key=lambda kv:(-kv[1],kv[0]))[:8])
+        print(f"employers {c['code']} rows={len(c['jobs'])} distinct={len(emp)} :: {top}",file=sys.stderr)
     return doc
 
 import os,time

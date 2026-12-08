@@ -400,4 +400,15 @@ The national route: one source for the whole country instead of one city at a ti
 
 So we do not build it, and Germany keeps its three employer routes. robots.txt would have allowed the fetch
 (`Allow: /`), but robots governs crawling, not republication; the terms govern the republication.
-If the national route is wanted later: ask the BA for written permission, or use a board whose terms allow reuse.
+If the national route is wanted later: ask the BA for written permission (Impressum names zentrale@arbeitsagentur.de
+as the contact), or use a board whose terms allow reuse. The owner's decision on 2026-12-08 was not to write
+yet - a letter from a person to a German federal agency about a site still on a github.io address would be
+sent too early - so this is parked, not refused, and the contact and the two clauses are here so it can be
+revisited rather than rediscovered.
+
+## Counting the shape of a country (owner, 2026-12-08)
+
+Every emit prints one line per country with rows, distinct employers and the largest employers. The point is
+to see whether a new city adds employers or only more rows from the same ones: 5,000 rows from nine employers
+is worth less to a nurse than 500 from ninety. Baseline at 2026-12-08: GB 759 rows / 347 employers, US 2,449 /
+many, DE 207 / 3, SA 27 / 3. Germany is the case to watch - it has the thinnest employer base in the feed.
