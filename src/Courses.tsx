@@ -3,7 +3,7 @@ import {
   IconArrowLeft, IconCalendarEvent, IconClock, IconExternalLink, IconRefresh, IconSearch, IconX,
 } from '@tabler/icons-react';
 import {
-  Course, DASH, EventItem, Loaded, byPrestige, cardIssuer, dateRange, feeChip, fmtDay, fmtStamp, issuerName, levelLabel,
+  Course, DASH, EventItem, Loaded, seedCourses, seedEvents, seedDiplomas, byPrestige, cardIssuer, dateRange, feeChip, fmtDay, fmtStamp, issuerName, levelLabel,
   loadCourses, loadDiplomas, loadEvents, stated,
 } from './courses';
 import { Empty, feedEmptyCopy } from './Empty';
@@ -27,11 +27,20 @@ function Fact({ label, value, wide }: { label: string; value: string; wide?: boo
 const keyLineOf = (c: Course) => [c.duration, c.certificate].filter(Boolean).join(' · ');
 
 
+/** The row says its own price. Free is the only value worth a chip; anything else
+    keeps the file's own words, shortened, so a paid course cannot be shown as free. */
+function costTag(cost: string) {
+  const c = (cost || '').trim();
+  if (!c) return '';
+  if (/^free\b/i.test(c)) return 'Free';
+  return c.length <= 24 ? c : '';
+}
+
 function CourseCard({ course, onOpen }: { course: Course; onOpen: () => void }) {
   const keyLine = keyLineOf(course);
   const issuer = cardIssuer(course);
   return (
-    <button className="sch-card" onClick={onOpen}>
+    <button className="sch-card" data-browse onClick={onOpen}>
       <div className="sch-card-top">
         <h3>{course.title}</h3>
         <span className="tag level">{levelLabel(course.level) || 'Course'}</span>
@@ -39,6 +48,7 @@ function CourseCard({ course, onOpen }: { course: Course; onOpen: () => void }) 
       <div className="sch-card-line">
         <span className="sch-where">{course.provider}</span>
         <span className="tag level">{course.online ? ON : course.country || ON}</span>
+        {costTag(course.cost) && <span className="tag pay">{costTag(course.cost)}</span>}
       </div>
       {keyLine && (
         <span className="sch-dead text plain">
@@ -55,7 +65,7 @@ function EventCard({ event, onOpen }: { event: EventItem; onOpen: () => void }) 
   const when = dateRange(event.starts, event.ends) || event.dateText;
   const place = event.city ? `${event.country} · ${event.city}` : event.country;
   return (
-    <button className="sch-card" onClick={onOpen}>
+    <button className="sch-card" data-browse onClick={onOpen}>
       <div className="sch-card-top">
         <h3>{event.title}</h3>
         <span className="tag level">{event.mode === 'online' ? ON : 'In person'}</span>
@@ -76,8 +86,8 @@ function EventCard({ event, onOpen }: { event: EventItem; onOpen: () => void }) 
 
 function CourseDetail({ course, kind, onBack }: { course: Course; kind: 'course' | 'diploma'; onBack: () => void }) {
   return (
-    <section className="sch-detail">
-      <button className="jobs-back" onClick={onBack}>
+    <section className="sch-detail" data-browse>
+      <button className="jobs-back" data-browse onClick={onBack}>
         <IconArrowLeft size={16} stroke={2} />{kind === 'diploma' ? 'All diplomas' : 'All courses'}
       </button>
       <div className="sch-badges">
@@ -112,8 +122,8 @@ function CourseDetail({ course, kind, onBack }: { course: Course; kind: 'course'
 
 function EventDetail({ event, onBack }: { event: EventItem; onBack: () => void }) {
   return (
-    <section className="sch-detail">
-      <button className="jobs-back" onClick={onBack}><IconArrowLeft size={16} stroke={2} />All events</button>
+    <section className="sch-detail" data-browse>
+      <button className="jobs-back" data-browse onClick={onBack}><IconArrowLeft size={16} stroke={2} />All events</button>
       <div className="sch-badges">
         <span className="tag level">{event.mode === 'online' ? ON : 'In person'}</span>
         <span className="tag level">{event.city ? `${event.country} · ${event.city}` : event.country || ON}</span>
@@ -141,8 +151,10 @@ function EventDetail({ event, onBack }: { event: EventItem; onBack: () => void }
 }
 
 
-function useFeed<T>(loader: () => Promise<Loaded<T>>) {
-  const [state, setState] = useState<Loaded<T>>({ kind: 'ok', rows: [], generatedAt: null });
+function useFeed<T>(loader: () => Promise<Loaded<T>>, seed?: () => Loaded<T> | null) {
+  /* Seeded, not fetched: a page that shipped its feed gets the same rows on the first render that
+     the server rendered, which is what keeps the two in step. */
+  const [state, setState] = useState<Loaded<T>>(() => seed?.() ?? { kind: 'ok', rows: [], generatedAt: null });
   const load = useCallback(() => { loader().then(setState); }, [loader]);
   useEffect(() => { load(); }, [load]);
   return [state, load] as const;
@@ -161,15 +173,25 @@ const WHAT: Record<Part, string> = {
 };
 
 const SUBS: Record<Part, string> = {
-  courses: 'Courses from accredited US nursing education providers, in English. The certificate comes from the provider and is free wherever the row says so; much of the catalogue behind these rows is paid.',
+  courses: 'Courses from accredited US nursing education providers, in English. The price is on each row, and the certificate comes from the provider.',
   diplomas: 'Free accredited nursing diplomas. The certificate comes from the provider.',
   events: 'Nursing conferences and events, in person and online.',
 };
 
+/** The sentence follows the feed, so it cannot promise a distinction the list does not
+    show: every row free reads as one thing, anything else reads as the neutral line. */
+function coursesSub(feed: Loaded<Course>) {
+  const rows = feed.kind === 'ok' ? feed.rows : [];
+  const allFree = rows.length > 0 && rows.every((c) => /^free\b/i.test((c.cost || '').trim()));
+  return allFree
+    ? 'Courses from accredited US nursing education providers, in English. Every course here is free, and the certificate comes from the provider.'
+    : 'Courses from accredited US nursing education providers, in English. The price is on each row, and the certificate comes from the provider.';
+}
+
 export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => void }) {
-  const [courses, reloadCourses] = useFeed(loadCourses);
-  const [diplomas, reloadDiplomas] = useFeed(loadDiplomas);
-  const [events, reloadEvents] = useFeed(loadEvents);
+  const [courses, reloadCourses] = useFeed(loadCourses, seedCourses);
+  const [diplomas, reloadDiplomas] = useFeed(loadDiplomas, seedDiplomas);
+  const [events, reloadEvents] = useFeed(loadEvents, seedEvents);
   const [openId, setOpenId] = useState<string | null>(null);
 
   const [level, setLevel] = useState('all');
@@ -254,10 +276,10 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
     <>
       <div className="ui-head">
         <h1 className="ui-title">{TITLES[part]}</h1>
-        <p className="ui-lede">{SUBS[part]}</p>
+        <p className="ui-lede">{part === 'courses' ? coursesSub(courses) : SUBS[part]}</p>
       </div>
 
-      <div className="sec-tabs" role="tablist" aria-label="Courses, diplomas and events">
+      <div className="sec-tabs" data-browse role="tablist" aria-label="Courses, diplomas and events">
         {/* All three stay on the row when a feed is empty. The tab is how the
             section is reached, so hiding it on a zero count left a visitor
             looking at a blank strip with no way across to the other two. */}
@@ -283,7 +305,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
         />
       ) : (
         <>
-          <div className="jobs-filters">
+          <div className="jobs-filters" data-browse>
             <label className="jobs-field jobs-field-kw">
               <IconSearch size={16} stroke={1.9} />
               <input
@@ -292,7 +314,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
                 placeholder={isEvents ? 'Search an event or organiser' : part === 'diplomas' ? 'Search a diploma or provider' : 'Search a course or provider'}
                 aria-label={isEvents ? 'Search events' : part === 'diplomas' ? 'Search diplomas' : 'Search courses'}
               />
-              {q && <button className="jobs-clear" onClick={() => setQ('')} aria-label="Clear search"><IconX size={14} stroke={2.2} /></button>}
+              {q && <button className="jobs-clear" data-browse onClick={() => setQ('')} aria-label="Clear search"><IconX size={14} stroke={2.2} /></button>}
             </label>
             {!isEvents ? (
               <>
@@ -321,7 +343,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
             )}
           </div>
 
-          <div className="fund-row" role="group" aria-label={isEvents ? 'Format' : 'Level'}>
+          <div className="fund-row" data-browse role="group" aria-label={isEvents ? 'Format' : 'Level'}>
             {!isEvents ? (
               <>
                 <button className={'fund-pill level' + (level === 'all' ? ' on' : '')} onClick={() => setLevel('all')}>
@@ -351,7 +373,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
           {filtering && (
             <p className="jobs-count">
               {`${matched} of ${total} ${matched === 1 ? 'matches' : 'match'}`}
-              <button className="jobs-clear-all" onClick={clear}>Clear filters</button>
+              <button className="jobs-clear-all" data-browse onClick={clear}>Clear filters</button>
             </p>
           )}
 
@@ -365,7 +387,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
               actions={<button className="btn s" onClick={clear}>Clear filters</button>}
             />
           ) : (
-            <div className="sch-list">
+            <div className="sch-list" data-browse>
               {isEvents
                 ? eventShown.map((e) => <EventCard key={e.id} event={e} onOpen={() => setOpenId(e.id)} />)
                 : courseShown.map((c) => <CourseCard key={c.id} course={c} onOpen={() => setOpenId(c.id)} />)}

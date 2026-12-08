@@ -49,7 +49,7 @@ export function Empty({ kind, title, body, kicker, foot, actions, inline, level 
       {kicker && <p className="ui-empty-kicker">{kicker}</p>}
       <H className="ui-empty-title">{title}</H>
       {body && <p className="ui-empty-body">{body}</p>}
-      {actions && <div className="ui-empty-actions">{actions}</div>}
+      {actions && <div className="ui-empty-actions" data-browse>{actions}</div>}
       {foot && <p className="ui-empty-foot">{foot}</p>}
     </div>
   );
@@ -59,14 +59,13 @@ export function Empty({ kind, title, body, kicker, foot, actions, inline, level 
 export function feedEmptyCopy(kind: 'missing' | 'error' | 'empty', what: string) {
   if (kind === 'missing') {
     return {
-      title: `No ${what} published yet`,
-      body: `The ${what} list is a file the site reads when the page opens. It has not been published for this section yet, so there is nothing to show rather than nothing to find.`,
+      title: `No ${what}s yet`,
     };
   }
   if (kind === 'error') {
     return {
-      title: `The ${what} list could not be read`,
-      body: `The file is there but it did not load properly. Trying again is worth one attempt; if it fails twice the feed needs a fix on our side, not a reload on yours.`,
+      title: `The ${what} list did not load`,
+      body: `Try again in a moment.`,
     };
   }
   return {

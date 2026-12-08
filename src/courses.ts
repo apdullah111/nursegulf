@@ -195,11 +195,57 @@ function feedIsPublished(path: string): Promise<boolean> {
   return publishedFeeds.then((set) => !set || set.has(path.split('/')[0]));
 }
 
+/* The catalogue page carries its own feed in the page (scripts/courses-inline.mjs). A seed read
+   synchronously here means the first render already has the rows, so the client's first render
+   matches the server's markup and a crawler reads a real catalogue. The fetch below stays the
+   refresh path and the only path on every other page. */
+let seededFeeds: Record<string, any> | null = null;
+
+/** Server side (scripts/prerender.tsx): hand the same feed the page will carry. */
+export function setInlineFeed(path: string, raw: any) {
+  (seededFeeds ||= {})[path] = raw;
+}
+
+function inlineFeed(path: string): any | null {
+  if (seededFeeds && seededFeeds[path]) return seededFeeds[path];
+  if (typeof document === 'undefined') return null;
+  const el = document.getElementById('ng-courses-feed');
+  if (!el) return null;
+  try {
+    const map = JSON.parse(el.textContent || 'null');
+    return map && typeof map === 'object' ? (map[path] ?? null) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The first-render value for a feed, or null when the page did not ship one. */
+export function seedFeed<T>(path: string, normalise: (raw: any) => T[]): Loaded<T> | null {
+  const raw = inlineFeed(path);
+  if (!raw) return null;
+  /* A feed that is not published yet is seeded as absent rather than as an empty list, so the
+     served page says "No events yet" instead of painting an empty catalogue and then correcting
+     itself on the client. */
+  if (raw.__missing) return { kind: 'missing' };
+  return { kind: 'ok', rows: normalise(raw), generatedAt: str(raw?.generated_at) || null };
+}
+
 async function read<T>(path: string, normalise: (raw: any) => T[]): Promise<Loaded<T>> {
   const hit = cache.get(path);
   if (hit) return hit as Loaded<T>;
   const running = inflight.get(path);
   if (running) return running as Promise<Loaded<T>>;
+  const seeded = inlineFeed(path);
+  if (seeded) {
+    /* The page said the feed is not published. Say the same thing on the refresh, or the first
+       paint says "no events yet" and the settle replaces it with "the list is empty" - two
+       different claims about one page. */
+    const value: Loaded<T> = seeded.__missing
+      ? { kind: 'missing' }
+      : { kind: 'ok', rows: normalise(seeded), generatedAt: str(seeded?.generated_at) || null };
+    cache.set(path, value);
+    return value;
+  }
   const job = (async (): Promise<Loaded<T>> => {
     if (!(await feedIsPublished(path))) return { kind: 'missing' };
     let res: Response;
@@ -226,6 +272,9 @@ async function read<T>(path: string, normalise: (raw: any) => T[]): Promise<Load
 }
 
 export const loadCourses = () => read(COURSES_PATH, normaliseCourses);
+export const seedCourses = () => seedFeed(COURSES_PATH, normaliseCourses);
+export const seedEvents = () => seedFeed(EVENTS_PATH, normaliseEvents);
+export const seedDiplomas = () => seedFeed(DIPLOMAS_PATH, normaliseCourses);
 export const loadDiplomas = () => read(DIPLOMAS_PATH, normaliseCourses);
 export const loadEvents = () => read(EVENTS_PATH, normaliseEvents);
 

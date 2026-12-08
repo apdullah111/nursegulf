@@ -19,7 +19,10 @@ const BASE = SITE_URL;
 const today = new Date().toISOString().slice(0, 10);
 const all = SITEMAP_ROUTES;
 const body = all.map((r) => {
-  const loc = r.path ? `${BASE}${r.path}/` : BASE;
+  /* A path that names a file keeps its name: the drug library serves drugs/<slug>.html, and a
+     trailing slash would advertise a directory the build never writes. */
+  const suffix = !r.path || r.path.endsWith('.html') ? '' : '/';
+  const loc = r.path ? `${BASE}${r.path}${suffix}` : BASE;
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`;
 }).join('\n');
 

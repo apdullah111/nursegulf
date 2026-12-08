@@ -1806,6 +1806,7 @@ function Cases({ bank, track, go, startExam, pace }: any) {
     return (
       <>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+        <div className="sec-head"><h1>Case studies: clinical judgment in six steps</h1></div>
         <Empty
           kind="list"
           title="No case studies in the bank yet"

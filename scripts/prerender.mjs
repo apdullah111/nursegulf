@@ -16,6 +16,7 @@ import { pageBlock } from './page-blocks.mjs';
 import { inlineSummaryTag } from './bank-inline.mjs';
 import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
 import { notFoundDocument } from './not-found.mjs';
+import { injectCoursesTag } from './courses-inline.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
    nodes, so the last one built is kept here rather than duplicated. */
@@ -36,6 +37,18 @@ const shell = fs
   .replace('</body>', `${summaryTag}</body>`);
 
 const mod = await import('../dist-ssr/prerender.mjs');
+
+/* The catalogue's three tabs render from feeds. Hand the server the same data the page will carry,
+   or a marker that the feed is not published, before any page is rendered - otherwise the served
+   HTML and the client's first render disagree, which is a hydration mismatch. */
+{
+  const feeds = {};
+  for (const rel of ['courses/index.json', 'events/index.json', 'diplomas/index.json']) {
+    const full = path.join(DIST, rel);
+    feeds[rel] = fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, 'utf8')) : { __missing: true };
+  }
+  mod.setCatalogueFeeds(feeds);
+}
 const summary = fs.existsSync(path.join(DIST, 'bank', 'index.json'))
   ? JSON.parse(fs.readFileSync(path.join(DIST, 'bank', 'index.json'), 'utf8'))
   : null;
@@ -273,6 +286,21 @@ for (const rel of APP_PATHS || []) {
    title. It gets its own, and noindex, so a soft 404 can never be indexed. Everything else about it
    is unchanged: it is still the app shell, because a deep link that arrives before its page exists
    has to boot the app rather than show the host's own error. */
+/* The catalogue page carries its feed in the page: without it the served HTML is a heading and
+   nothing else, which is invisible to a crawler and empty on the first frame. */
+const coursesPage = path.join(DIST, 'courses', 'index.html');
+if (fs.existsSync(coursesPage)) {
+  const inlined = injectCoursesTag(coursesPage);
+  if (inlined.rows) console.log(`courses-inline: ${inlined.rows} rows, ${inlined.bytes} bytes in ${inlined.path}`);
+}
+for (const rel of ['events/index.json', 'diplomas/index.json']) {
+  const page = path.join(DIST, rel.split('/')[0], 'index.html');
+  if (fs.existsSync(page) && !fs.existsSync(path.join(DIST, rel))) {
+    const m = injectCoursesTag(page, { missing: rel });
+    if (m.bytes === 0) console.log(`courses-inline: ${rel} is not published, the page says so`);
+  }
+}
+
 fs.writeFileSync(path.join(DIST, '404.html'), notFoundDocument(shellWithTags));
 
 /* A route that is in the sitemap and produced an empty #root is the defect this whole step exists to
@@ -401,3 +429,9 @@ if (!fs.existsSync(sitemapFile) || unlisted.length) {
 
 console.log(`prerender: ${written} page(s) written, ${appPages} app route page(s), 404.html copied`);
 console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${coverage.listed} in the sitemap, ${coverage.excluded} excluded with a reason`);
+
+/* The catalogue containers this pass just wrote have to carry the mark the gate reads. The gate
+   exempts [data-browse], so a container that lost it would put a wall back in front of the
+   reading; the check runs on the artefact in the pass that produced it, which is why it lives
+   here rather than as another step on the build line. */
+await import('./check-browse-marks.mjs');

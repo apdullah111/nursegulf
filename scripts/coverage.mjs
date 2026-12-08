@@ -29,7 +29,10 @@ export function servedPages(distDir) {
       const r = rel ? `${rel}/${ent.name}` : ent.name;
       if (ent.isDirectory()) walk(abs, r);
       else if (ent.name === 'index.html') out.push(rel);
-      else if (!rel && ent.name.endsWith('.html')) out.push(ent.name);
+      /* A nested .html file is a page too: the drug library writes drugs/<slug>.html, and before
+         this every one of those pages was invisible to this walk, so the sitemap could list them
+         and coverage would still report them as pages the build never wrote. */
+      else if (ent.name.endsWith('.html')) out.push(r);
     }
   };
   walk(distDir, '');

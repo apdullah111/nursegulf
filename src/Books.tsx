@@ -68,7 +68,7 @@ export function Books() {
         </span>
       </div>
 
-      <div className="books-filters">
+      <div className="books-filters" data-browse>
         <label className="jobs-field jobs-field-kw">
           <IconSearch size={16} stroke={1.9} />
           <input

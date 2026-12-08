@@ -18,6 +18,8 @@ import { Interview } from './Interview';
    /interview/ carries every hospital and every question without a second copy existing. */
 import INTERVIEW_BANK from '../public/interview/bank.json';
 import { SiteFooter } from './SiteFooter';
+import { Courses } from './Courses';
+import { setInlineFeed } from './courses';
 import { Books } from './Books';
 import { normalizeItem, sectionCounts } from './bank';
 import { Explanations } from './ItemView';
@@ -106,7 +108,19 @@ export function renderExplanations(rawItem: any): string {
 
 export function appRouteBlock(id: string): string | null {
   if (id === 'books') return renderToStaticMarkup(<Books />);
+  /* The catalogue's three tabs render here for the same reason books does: their rows live in a
+     feed, and a page whose HTML is a heading and nothing else is invisible to a crawler. The feed
+     is seeded by setCatalogueFeeds below, so this render has the rows the client will have. */
+  if (id === 'courses') return renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
+  if (id === 'events') return renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
+  if (id === 'diplomas') return renderToStaticMarkup(<Courses part="diplomas" onPart={() => {}} />);
   return null;
+}
+
+/** Called by scripts/prerender.mjs before any page is rendered: the same feed the page will carry,
+ *  or a marker that the feed is not published, so the served HTML and the client agree. */
+export function setCatalogueFeeds(feeds: Record<string, any>) {
+  for (const [path, raw] of Object.entries(feeds || {})) setInlineFeed(path, raw);
 }
 
 /** Route id (the last path segment) to rendered markup, with the footer every page carries. */
@@ -117,6 +131,11 @@ export function renderRoute(id: string, summary?: any): string | null {
 
 function routeBody(id: string, summary?: any): string | null {
   if (id === 'home') return home(summary);
+  /* The catalogue's three tabs render from feeds. Their rows are seeded by setCatalogueFeeds, so
+     this is the same component with the same data the client gets on its first render. */
+  if (id === 'courses' || id === 'events' || id === 'diplomas') {
+    return staticNav(id) + renderToStaticMarkup(<Courses part={id as any} onPart={noop} />);
+  }
   if (FEED_PAGES[id]) {
     return staticNav(id) + renderToStaticMarkup(
       <main className="wrap">
