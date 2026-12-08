@@ -151,7 +151,7 @@ export function Analytics({
           <Sweep />
           <header className="ana-card-head">
             <p className="ana-eyebrow">Blueprint coverage</p>
-            <span className="ana-pill">Accuracy, with the exam's weight marked</span>
+            <span className="ana-pill">Accuracy by area, with each area's share of the exam</span>
           </header>
           <ul className="ana-areas">
             {a.areas.map((area, i) => {
@@ -166,7 +166,7 @@ export function Analytics({
                       <em> · {area.weight}% of the exam</em>
                     </span>
                   </div>
-                  <GrowBar value={area.accuracy ?? 0} tone={thin ? 'amber' : 'teal'} delay={i * 70} marker={area.weight / 100} />
+                  <GrowBar value={area.accuracy ?? 0} tone={thin ? 'amber' : 'teal'} delay={i * 70} />
                   <p className="ana-area-note">
                     {area.seen === 0
                       ? `Not measured yet · ${area.target} items is one exam's worth`

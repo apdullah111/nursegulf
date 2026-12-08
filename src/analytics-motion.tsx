@@ -175,10 +175,17 @@ export function Gauge({
   );
 }
 
-/** A bar that grows from its left edge. `marker` puts the exam's weight on the same scale. */
+/**
+ * A bar that grows from its left edge.
+ *
+ * It used to carry a second mark showing the area's share of the exam, drawn on the same axis as the
+ * accuracy. Those are different quantities - how well you do in an area says nothing about how much
+ * of the exam it is worth - so putting them on one scale invited a comparison that does not exist
+ * ("I am past the mark"), and the weight is already stated in words beside the number.
+ */
 export function GrowBar({
-  value, tone = 'teal', delay = 0, marker,
-}: { value: number; tone?: 'teal' | 'amber' | 'red'; delay?: number; marker?: number }) {
+  value, tone = 'teal', delay = 0,
+}: { value: number; tone?: 'teal' | 'amber' | 'red'; delay?: number }) {
   const reduced = useReducedMotion();
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   const v = Math.max(0, Math.min(1, value));
@@ -191,9 +198,6 @@ export function GrowBar({
           transition: reduced ? 'none' : `transform ${MOTION.bar}ms ${MOTION.ease} ${delay}ms`,
         }}
       />
-      {typeof marker === 'number' && (
-        <i className="ana-mark" style={{ left: `${Math.max(0, Math.min(100, marker * 100))}%` }} aria-hidden="true" />
-      )}
     </div>
   );
 }
