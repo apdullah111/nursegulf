@@ -90,7 +90,9 @@ const treeIdentity = () => {
 /* ---------------------------------------------------------------- the targets */
 
 /* A route list entry becomes the path it is served at. '' is the landing page. */
-const routePath = (p) => (p ? BASE + p + '/' : BASE);
+/* A path that names a file keeps its name: the drug library writes drugs/<slug>.html, and a
+   trailing slash asks the tree for a directory it never writes. Same rule as scripts/sitemap.mjs. */
+const routePath = (p) => (p ? BASE + p + (p.endsWith('.html') ? '' : '/') : BASE);
 
 const targets = new Map(); // path -> where it came from
 const add = (path, from) => {
