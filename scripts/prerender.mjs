@@ -16,6 +16,7 @@ import { pageBlock } from './page-blocks.mjs';
 import { inlineSummaryTag } from './bank-inline.mjs';
 import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
 import { notFoundDocument } from './not-found.mjs';
+import { build as buildDrugLibrary } from './drug-shell.mjs';
 import { injectCoursesTag } from './courses-inline.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
@@ -24,6 +25,11 @@ let SITE_GRAPH_OUT = null;
 
 const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
+
+/* The drug fragments are source, not pages. vite copies public/ wholesale, so they land in dist and
+   the sitemap coverage check below would read them as served pages with no sitemap entry. They are
+   removed here, before any check runs; the documents that replace them are assembled at the end. */
+fs.rmSync(path.join(DIST, 'drugs', 'fragments'), { recursive: true, force: true });
 /* The bank's counts travel inside the page: the landing then paints on the first frame instead of
    waiting for a fetch. Only the keys something reads travel with them - scripts/bank-inline.mjs
    says which and why. The whole manifest was 78,817 bytes on every page, 57,424 of them a topic
@@ -435,3 +441,17 @@ console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${cover
    reading; the check runs on the artefact in the pass that produced it, which is why it lives
    here rather than as another step on the build line. */
 await import('./check-browse-marks.mjs');
+
+/* The ICU drug library: the library's generator owns each page body, this owns the document around
+   it. The stylesheet is emitted from the site's own tokens plus the drug shapes, so the section
+   cannot drift away from the palette the rest of the site uses. */
+try {
+  const css = fs.readFileSync(path.join('src', 'tokens.css'), 'utf8') + '\n' + fs.readFileSync(path.join('src', 'drugs.css'), 'utf8');
+  const drugs = buildDrugLibrary({ css });
+  console.log(drugs.missing
+    ? 'drug-shell: no fragments in the tree, nothing to assemble'
+    : `drug-shell: ${drugs.pages} drug page(s) assembled with the site shell and one stylesheet`);
+} catch (err) {
+  console.error('drug-shell: ' + err.message);
+  process.exit(1);
+}

@@ -1,0 +1,114 @@
+/* ==========================================================================
+   ICU drug library  ·  drugs.css
+
+   The shell and the content shapes for the drug pages. The fragments carry the site's class names
+   and nothing else, so this file is the whole of how a drug page looks: the dark surface, the site's
+   type scale, the header and footer, and the shapes the pages actually use. It reads the tokens from
+   tokens.css, which is emitted above it, so a change to the palette reaches these pages without
+   anyone editing them.
+   ========================================================================== */
+
+html { background: var(--c-bg); }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ header */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(7, 13, 16, .88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-line);
+}
+.top-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 12px 18px; }
+.wordmark { color: var(--c-ink); font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+.nav-d { display: flex; gap: 16px; margin-left: auto; flex-wrap: wrap; }
+.nav-d a { color: var(--c-ink-2); text-decoration: none; font-size: 14px; }
+.nav-d a:hover, .nav-d a[aria-current="page"] { color: var(--c-accent-ink); }
+@media (max-width: 720px) {
+  .top-in { flex-wrap: wrap; gap: 8px 14px; padding: 10px 14px; }
+  .nav-d { gap: 12px; margin-left: 0; }
+  .nav-d a { font-size: 13px; }
+}
+
+/* ------------------------------------------------------------------ the page */
+.ng-drug { max-width: 820px; margin: 0 auto; padding: 30px 18px 64px; }
+.ng-drug h1 { font-size: clamp(26px, 4.4vw, 34px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
+.ng-drug .sub { font-size: 17px; color: var(--c-ink-2); margin: 0 0 8px; font-weight: 600; }
+.ng-drug p { margin: 0 0 12px; }
+/* a table followed straight by its prose needs the gap the paragraph margin cannot give it */
+.ng-drug table + p, .ng-drug table + p.basis { margin-top: 12px; }
+.ng-drug a { color: var(--c-accent-ink); text-decoration: none; border-bottom: 1px solid var(--c-accent-line); }
+.ng-drug a:hover { border-bottom-color: var(--c-accent-bright); }
+
+/* The class line. On most pages it is a label, but on a thin page it is the sentence that says what
+   the record does and does not contain, so it is set at reading size and the tier badge is a small
+   marker inside that sentence rather than the subject of it. */
+.ng-drug .klass { font-size: 15px; line-height: 1.6; color: var(--c-ink-2); margin: 0 0 18px; }
+
+.ng-drug h2 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--c-ink-3); font-weight: 700;
+  margin: 30px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--c-line);
+  /* the header is sticky, so an in-page jump must land below it rather than under it */
+  scroll-margin-top: 72px;
+}
+
+.ng-drug ul { margin: 8px 0 0; padding-left: 20px; }
+.ng-drug li { margin: 6px 0; }
+
+/* the paragraph that says why this drug is on the page */
+.ng-drug .why { border-left: 3px solid var(--c-accent-line); padding: 2px 0 2px 14px; color: var(--c-ink-2); margin: 0 0 18px; }
+
+/* the one thing to get right */
+.ng-drug .keyharm {
+  background: var(--c-danger-soft); border: 1px solid var(--c-danger-line);
+  border-left: 4px solid var(--c-danger); border-radius: 10px;
+  padding: 12px 14px; margin: 0 0 18px;
+}
+.ng-drug .keyharm strong { color: var(--c-danger-ink); }
+
+/* A guideline dose is one citation. The document line comes first and stays in the same block as
+   the statement it supports, so a reader who reads only the first line knows which document the
+   dose came from. The generator may emit the document line as its own paragraph; the shell folds
+   the two together at render time (see foldGuidelineCitations). */
+.ng-drug .guideline { border-left: 3px solid var(--c-accent-line); padding-left: 14px; margin: 0 0 16px; }
+.ng-drug .gcite { font-size: 14px; line-height: 1.55; color: var(--c-ink-2); margin: 0 0 8px; }
+/* a retrieval date is one token: it must not break across the hyphen */
+.ng-drug .gret { white-space: nowrap; }
+.ng-drug .gstat { margin: 0; }
+
+/* tables: dose, sources, comparison */
+.ng-drug table { border-collapse: collapse; width: 100%; margin: 10px 0 0; font-size: 14px; }
+.ng-drug th, .ng-drug td { border-bottom: 1px solid var(--c-line); text-align: left; padding: 8px; vertical-align: top; }
+.ng-drug th { color: var(--c-ink-3); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.ng-drug table.dose td:first-child { width: 34%; color: var(--c-ink-3); }
+.ng-drug table.sources { font-size: 13px; }
+.ng-drug table.sources td:first-child { color: var(--c-ink-3); white-space: nowrap; }
+.ng-drug table.compare { font-size: 12.5px; }
+.ng-drug table.compare th, .ng-drug table.compare td { padding: 7px 6px; }
+
+/* a citation marker, the quote beside a source, and the tier badge */
+.ng-drug .s { color: var(--c-ink-3); font-size: 12px; white-space: nowrap; }
+.ng-drug .q { color: var(--c-ink-2); }
+.ng-drug .badge {
+  display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  border: 1px solid var(--c-line-strong); border-radius: 6px; padding: 0 6px;
+  color: var(--c-ink-3); margin: 0 4px; vertical-align: 1px;
+}
+
+/* the list of drugs the library does not carry, and why */
+.ng-drug ul.omissions li { color: var(--c-ink-2); }
+.ng-drug ul.omissions strong { color: var(--c-ink); }
+
+/* ------------------------------------------------------------------ footer */
+.foot { border-top: 1px solid var(--c-line); margin-top: 40px; }
+.foot-in { max-width: 1080px; margin: 0 auto; padding: 22px 18px; color: var(--c-ink-3); font-size: 13px; }
+.foot-in p { margin: 0 0 6px; }
+.foot-founder { color: var(--c-ink-2); }
+.foot-links a { color: var(--c-ink-3); text-decoration: none; margin-right: 14px; border-bottom: 1px solid var(--c-line); }
+.foot-links a:hover { color: var(--c-accent-ink); }
