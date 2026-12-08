@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "zip": "sh build-zip.sh",
-    "build:site": "node scripts/check-bank-explanations.mjs && node scripts/check-reasons.mjs && node scripts/bank-counts.mjs && node scripts/bank-bundle.mjs && node scripts/sitemap.mjs && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs"
+    "build:site": "node scripts/jobs-guard.mjs && node scripts/check-bank-explanations.mjs && node scripts/check-reasons.mjs && node scripts/bank-counts.mjs && node scripts/bank-bundle.mjs && node scripts/sitemap.mjs && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
+    "guard:jobs": "node scripts/jobs-guard.mjs"
   },
   "keywords": [],
   "author": "",
