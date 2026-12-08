@@ -625,6 +625,12 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  const retryItems = () => {
+    setItemsError(null);
+    setLoadedFor(null);
+    setRetryTick((t) => t + 1);
+  };
+
   const setTrack = (track: TrackId) => {
     setStore((s) => ({ ...s, track }));
     /* A section id belongs to one track: adult and management are gulf, the nclex sections are
@@ -776,12 +782,23 @@ export function App() {
             <Empty
               kind="down"
               title="This section's questions did not load"
-              body={`${itemsError} Your account and your progress are unaffected. One retry is worth trying before anything else.`}
-              actions={<button className="btn s" onClick={() => { setItemsError(null); setLoadedFor(null); setRetryTick((t) => t + 1); }}>Try again</button>}
+              body="The question batch for this section did not arrive. Your account and progress are unaffected. Try again."
+              actions={<button className="btn s" onClick={retryItems}>Try again</button>}
             />
           );
         }
-        return <Practice bank={bank} track={track} sectionId={route.arg || 'all'} itemId={practiceItem} loading={itemsLoading} store={store} setStore={setStore} go={go} />;
+        return <Practice
+          bank={bank}
+          track={track}
+          sectionId={route.arg || 'all'}
+          itemId={practiceItem}
+          loading={itemsLoading}
+          expectedCount={route.arg?.startsWith('c:') ? undefined : route.arg ? counts.get(route.arg) : bank.standalone?.[track]}
+          onRetry={retryItems}
+          store={store}
+          setStore={setStore}
+          go={go}
+        />;
       case 'cases':
         return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
       case 'mock':
@@ -1304,7 +1321,7 @@ function SataSummary({ item, answer, rule }: { item: Item; answer: Answer; rule:
   );
 }
 
-function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go }: any) {
+function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRetry, store, setStore, go }: any) {
   const collection = sectionId.startsWith('c:') ? COLLECTIONS.find((c) => c.id === sectionId.slice(2)) : null;
   /* A question opened by id. This used to be read only when import.meta.env.DEV was true, so in a
      production build the parameter was read and thrown away and the runner drew whatever it liked:
@@ -1415,13 +1432,29 @@ function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go
   }
 
   if (!set.length) {
+    if (loading) {
+      return <div className="card pad empty"><h3>Loading questions</h3><p>The questions for this selection are on their way.</p></div>;
+    }
+    if (expectedCount !== 0) {
+      return (
+        <>
+          <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+          <Empty
+            kind="down"
+            title="Questions did not load"
+            body="The question batch for this selection did not arrive. Try again."
+            actions={<button className="btn s" onClick={onRetry}>Try again</button>}
+          />
+        </>
+      );
+    }
     return (
       <>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
         <Empty
           kind="list"
-          title="No items in this section yet"
-          body="This section is waiting for its first batch. Everything else in the bank is ready to practise."
+          title="No questions in this section yet"
+          body="The question bank currently lists no questions for this section."
           actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Practise all items</button>}
         />
       </>
