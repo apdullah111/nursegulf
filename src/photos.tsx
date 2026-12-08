@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import './photos.css';
+
+/**
+ * Photographs of hospitals: the tile on the hub, the strip on a hospital page and
+ * the full-screen view.
+ *
+ * Two sizes per photograph, 320w and 640w, derived from one path by suffix, and the
+ * browser picks by the space the tile actually has. 640w is what a 288px tile needs
+ * at 2x on the narrowest phone, so the largest tile is sharp and the small ones do
+ * not download it.
+ */
+export type Photo = { small: string; large: string; alt?: string; credit?: string };
+
+/** photos/dar-al-fouad.jpg -> { small: photos/dar-al-fouad-320.jpg, large: ...-640.jpg } */
+export function photoSet(url: string, alt?: string): Photo {
+  const m = /^(.*)\.([a-z0-9]+)$/i.exec(url);
+  if (!m) return { small: url, large: url, alt };
+  return { small: `${m[1]}-320.${m[2]}`, large: `${m[1]}-640.${m[2]}`, alt };
+}
+
+/** The widths the tiles are laid out at, so `sizes` describes the slot, not the device. */
+const TILE_SIZES = '(min-width: 1000px) 240px, (min-width: 720px) 210px, (min-width: 360px) 158px, 288px';
+const STRIP_SIZES = '(min-width: 720px) 420px, 86vw';
+
+export function PhotoImage({ photo, sizes = TILE_SIZES, eager = false }: { photo: Photo; sizes?: string; eager?: boolean }) {
+  return (
+    <img
+      className="ph-img"
+      src={photo.small}
+      srcSet={`${photo.small} 320w, ${photo.large} 640w`}
+      sizes={sizes}
+      alt={photo.alt ?? ''}
+      width={640}
+      height={800}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  );
+}
+
+/**
+ * One collection on the hub: a photograph as the card's face with the name on a
+ * scrim, its logo on the light chip when there is no photograph, and type in the
+ * same slot when there is neither. A link, so a tile can be opened in a new tab
+ * and a crawler can follow it.
+ */
+export function HospitalTile({ href, name, meta, photo, logo, wide, onClick }: {
+  href: string; name: string; meta?: string; photo?: Photo | null; logo?: string; wide?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const body = photo ? (
+    <>
+      <span className="ph-shot"><PhotoImage photo={photo} /></span>
+      <span className="ph-scrim">
+        <span className="ph-name">{name}</span>
+        {meta ? <span className="ph-city">{meta}</span> : null}
+      </span>
+    </>
+  ) : (
+    <span className={'ph-shot' + (logo ? ' ph-shot--logo' : ' ph-shot--text')}>
+      {logo ? <span className="ph-logo-chip"><img className="ph-logo" src={logo} alt="" loading="lazy" decoding="async" /></span> : (
+        <>
+          <span className="ph-name">{name}</span>
+          {meta ? <span className="ph-city">{meta}</span> : null}
+        </>
+      )}
+    </span>
+  );
+  return (
+    <a className={'ph-tile ui-card' + (wide ? ' ph-tile--general' : '')} href={href} onClick={onClick}>
+      {body}
+      {logo && photo ? null : null}
+    </a>
+  );
+}
+
+/**
+ * The photographs on a hospital page: a row that snaps, one item at a time. With a
+ * single photograph it is one full-width image and there is nothing to swipe, which
+ * is why the same treatment is correct at one and at six.
+ */
+export function PhotoStrip({ photos, name, credit }: { photos: Photo[]; name: string; credit?: ReactNode }) {
+  const [open, setOpen] = useState<number | null>(null);
+  if (photos.length === 0) return null;
+  return (
+    <>
+      <div className={'ph-strip' + (photos.length === 1 ? ' ph-strip--single' : '')}>
+        {photos.map((p, i) => (
+          <button
+            key={p.large}
+            type="button"
+            className="ph-strip-item"
+            onClick={() => setOpen(i)}
+            aria-label={photos.length === 1 ? `Open the photograph of ${name}` : `Open photograph ${i + 1} of ${photos.length} of ${name}`}
+          >
+            <PhotoImage photo={p} sizes={STRIP_SIZES} eager={i === 0} />
+          </button>
+        ))}
+      </div>
+      {credit}
+      <PhotoViewer photos={photos} index={open} name={name} onClose={() => setOpen(null)} />
+    </>
+  );
+}
+
+/** The photograph at full screen. Native dialog: Escape, the backdrop and the focus trap are the browser's. */
+function PhotoViewer({ photos, index, name, onClose }: { photos: Photo[]; index: number | null; name: string; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement | null>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (index !== null && !d.open) d.showModal();
+    if (index === null && d.open) d.close();
+  }, [index]);
+  const photo = index === null ? null : photos[index];
+  return (
+    <dialog ref={ref} className="ph-dialog" aria-label={photo?.alt || `Photograph of ${name}`} onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+      {photo ? <img className="ph-dialog-img" src={photo.large} alt={photo.alt ?? ''} decoding="async" /> : null}
+      {photo?.credit ? <p className="ph-credit">{photo.credit}</p> : null}
+    </dialog>
+  );
+}

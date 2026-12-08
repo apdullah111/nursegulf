@@ -1,0 +1,147 @@
+/**
+ * Destination requirements, taken from this site's own pathway research.
+ *
+ * Each one names the authority it comes from, because the finding shown to the reader cites it.
+ * A destination the site has not documented has no requirement set, and the evaluator says so
+ * rather than inventing one.
+ */
+import type { ParsedCV } from './parse';
+
+export type Destination = {
+  code: string;
+  name: string;
+  route: string;
+  documented: boolean;
+  note: string;
+};
+
+export const DESTINATIONS: Destination[] = [
+  { code: 'SA', name: 'Saudi Arabia', route: 'SCFHS classification, then the SNLE', documented: true,
+    note: 'Scored against the SCFHS classification file as this site documents it, and against what the postings we can read actually ask for.' },
+  { code: 'AE', name: 'United Arab Emirates', route: 'DHA or DOH licensing', documented: false,
+    note: 'DHA and DOH licensing is not documented on this site yet, so the licensing checks do not run. Everything else is scored against what the UAE postings we can read actually ask for.' },
+  { code: 'QA', name: 'Qatar', route: 'QCHP registration', documented: false,
+    note: 'QCHP licensing is not documented on this site yet, so the licensing checks do not run.' },
+  { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
+    note: 'No pathway page yet. Scored against what the UK postings in the feed actually ask for.' },
+  { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
+    note: 'No pathway page yet. Scored against what the Singapore postings in the feed actually ask for.' },
+];
+
+export type Requirement = {
+  id: string;
+  label: string;
+  severity: 'blocker' | 'gap' | 'minor';
+  test: (p: ParsedCV) => boolean;
+  missing: (p: ParsedCV) => string[];
+  where: string;
+  citation: string;
+  why: string;
+};
+
+export const SA_REQUIREMENTS: Requirement[] = [
+  {
+    id: 'sa_qualification_line',
+    label: 'The nursing qualification, with graduation date and specialisation',
+    severity: 'blocker',
+    test: (p) => p.education.hasDegree && p.education.hasGraduationDate && p.education.hasSpecialisation,
+    missing: (p) => {
+      const parts: string[] = [];
+      if (!p.education.hasDegree) parts.push('the degree itself, with the awarding university');
+      if (!p.education.hasGraduationDate) parts.push('the graduation date');
+      if (!p.education.hasSpecialisation) parts.push('the title and specialisation of the degree');
+      return parts;
+    },
+    where: 'Education',
+    citation: 'SCFHS classification file: the official qualification with date of issue, graduation date, title and specialisation.',
+    why: 'This is the line DataFlow verifies first. If the date or the exact degree title is missing, the verification stops before it starts.',
+  },
+  {
+    id: 'sa_academic_record',
+    label: 'Clinical training detail from the nursing programme',
+    severity: 'gap',
+    test: (p) => p.education.hasClinicalTraining,
+    missing: () => ['a line on the clinical placements or supervised practice hours in the programme'],
+    where: 'Education',
+    citation: 'SCFHS classification file: the academic record, including a programme description with clinical training detail.',
+    why: 'Classification cannot run on the certificate alone. The clinical training detail is what makes the academic record complete.',
+  },
+  {
+    id: 'sa_home_licence',
+    label: 'Home-country practice licence, with its number',
+    severity: 'blocker',
+    test: (p) => p.certificates.some((c) => c.id === 'reg_moh_eg') || /\blicen[cs]e\s*(no|number|#)/i.test(p.text),
+    missing: () => ['the Egyptian practice licence: issuing body, licence number, issue and expiry dates'],
+    where: 'Licences',
+    citation: 'SCFHS classification file: the home-country licence with a verification letter. DataFlow verifies the licence inside the nursing package.',
+    why: 'Without it the file runs as the fresh-graduate, degree-only DataFlow package, which costs more and proves less. If you hold no licence yet, say that in one line instead of leaving the section out.',
+  },
+  {
+    id: 'sa_experience_year',
+    label: 'At least one year of professional experience, shown with dates',
+    severity: 'blocker',
+    test: (p) => p.experience.months >= 12,
+    missing: (p) => [p.experience.months > 0
+      ? `the rest of the year: the CV dates about ${p.experience.months} months, and classification for non-Saudis needs twelve`
+      : 'a dated experience section: employer, job title, and month and year for start and end'],
+    where: 'Experience',
+    citation: 'SCFHS professional classification: at least one year of professional experience for non-Saudis, evidenced by an experience letter.',
+    why: 'This is the one hard gate on experience in the Saudi route. The SNLE can be sat before it; classification cannot.',
+  },
+  {
+    id: 'sa_employer_dates',
+    label: 'Every employer with month-level dates and a job title',
+    severity: 'gap',
+    test: (p) => p.experience.employers.length > 0 && p.experience.employers.every((e) => e.hasMonthDates && e.hasTitle),
+    missing: (p) => {
+      if (!p.experience.employers.length) return ['one entry per employer, each with a job title and month and year dates'];
+      const bad = p.experience.employers.filter((e) => !e.hasMonthDates || !e.hasTitle);
+      return bad.slice(0, 4).map((e) => `month-level dates and a job title for "${e.heading.slice(0, 60)}"`);
+    },
+    where: 'Experience',
+    citation: 'SCFHS asks for an experience letter and an employment identification letter issued within three months; both are drawn from the CV record.',
+    why: 'Year-only dates force the employer to guess, and the letter has to match the CV exactly.',
+  },
+  {
+    id: 'sa_specialty_shown',
+    label: 'A named clinical area that matches the role you want',
+    severity: 'gap',
+    test: (p) => p.experience.clusters.length > 0,
+    missing: () => ['the clinical area in the job title or the first line of each role, for example "Staff Nurse, Medical ICU"'],
+    where: 'Experience',
+    citation: 'SCFHS classifies into a category and a specialty, and the employment letter has to name the specialty.',
+    why: 'Four years of "Staff Nurse" with no area gives the classifier nothing to place.',
+  },
+  {
+    id: 'sa_name_consistency',
+    label: 'Name written once, in full, the way the passport writes it',
+    severity: 'minor',
+    test: (p) => Boolean(p.identity.name) && p.identity.nameConsistent,
+    missing: () => ['the full name at the top of the CV in the same form as the passport, with no shortened version'],
+    where: 'Header',
+    citation: 'Prometric admits a candidate only when the scheduling permit and the passport match exactly; DataFlow treats a name mismatch as a discrepancy.',
+    why: 'A name mismatch is a documented DataFlow discrepancy, and at the test centre it means no admission.',
+  },
+  {
+    id: 'sa_contact',
+    label: 'Email and a phone number in international form',
+    severity: 'gap',
+    test: (p) => Boolean(p.identity.email) && p.identity.phoneInternational,
+    missing: (p) => {
+      const out: string[] = [];
+      if (!p.identity.email) out.push('a professional email address');
+      if (!p.identity.phoneInternational) out.push('the phone number in international form, +20 for an Egyptian number');
+      return out;
+    },
+    where: 'Header',
+    citation: 'Practical requirement: a licensing body and an employer outside the country both have to reach the candidate.',
+    why: 'A number written 01xxxxxxxxx cannot be dialled from Riyadh.',
+  },
+];
+
+export const SA_NOTES: string[] = [
+  'SCFHS does not list IELTS, TOEFL, OET or STEP as a condition of classification, registration, eligibility or the SNLE. Do not add an English certificate for SCFHS. If an employer asks for one, that is the employer asking.',
+  'DataFlow does not require attested or apostilled documents for primary source verification. Embassy legalisation belongs to the visa stage, not to the SCFHS file.',
+  'The verification report has to be in the file before classification. It cannot be promised for later.',
+  'Registration, the licence itself, needs lawful residence in the Kingdom. It comes after the job offer, not before.',
+];

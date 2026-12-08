@@ -1,0 +1,1930 @@
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
+  IconBriefcase, IconChartBar, IconFileCheck, IconFileText, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
+  IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
+  IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
+} from '@tabler/icons-react';
+import { Answer, Bank, emptyAnswer, getSataRule, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { pickExamSet } from './examSet';
+import type { ExamResult, ExamState } from './Exam';
+/* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
+   the shared parts, not the exam shells and the three feed pages. */
+const Exam = React.lazy(() => import('./Exam').then((m) => ({ default: m.Exam })));
+const SnleExam = React.lazy(() => import('./SnleExam').then((m) => ({ default: m.SnleExam })));
+const NclexExam = React.lazy(() => import('./NclexExam'));
+const Review = React.lazy(() => import('./Review').then((m) => ({ default: m.Review })));
+const Jobs = React.lazy(() => import('./Jobs').then((m) => ({ default: m.Jobs })));
+const Cv = React.lazy(() => import('./Cv').then((m) => ({ default: m.Cv })));
+const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
+const Books = React.lazy(() => import('./Books').then((m) => ({ default: m.Books })));
+const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
+const Documents = React.lazy(() => import('./Documents').then((m) => ({ default: m.Documents })));
+const Interview = React.lazy(() => import('./Interview').then((m) => ({ default: m.Interview })));
+import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
+import { probeSection } from './courses';
+import { Explanations, ItemView } from './ItemView';
+import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
+import { Bar, Counter, Tilt } from './motion';
+import { readStore, writeStore, type Mistake, type Store } from './progress';
+import { Heart, Ring } from './heart';
+import { HeroHelix } from './hero/HeroHelix';
+import { HeroStat } from './hero/HeroStat';
+import { useMotionPref } from './scene/motionPref';
+import { applyRouteMeta } from './meta';
+import { Empty } from './Empty';
+import { Credits } from './Credits';
+import { SiteFooter } from './SiteFooter';
+import { SimPage } from './sim/Sim';
+import { Analytics } from './Analytics';
+
+/** the field lives in its own chunk so first paint never waits for it */
+const BgLayer = React.lazy(() => import('./bg/BgLayer'));
+
+const ICONS: Record<string, any> = {
+  stethoscope: IconStethoscope, baby: IconBabyCarriage, heart: IconHeart, users: IconUsers, pill: IconPill,
+  activity: IconActivity, shield: IconShieldCheck, alert: IconAlertTriangle, brain: IconBrain, leaf: IconLeaf,
+  droplet: IconDroplet, target: IconTarget, layers: IconLayersLinked, book: IconBook, notes: IconNotes,
+  chart: IconChartBar, check: IconListCheck,
+};
+const Icon = ({ name, size = 20 }: { name: string; size?: number }) => {
+  const C = ICONS[name] || IconBook;
+  return <C size={size} stroke={1.8} />;
+};
+
+// ------------------------------------------------------------------ storage
+
+/* Saved progress is owned by ./progress: it holds the shape, the storage key and the source
+   the screens read from, so the day per-user sync lands only that file changes. */
+const EXAM_KEY = 'ng.exam.v2';
+const RESULT_KEY = 'ng.result.v2';
+
+/** One convention for every count on the site: an item is counted once, case-study items included.
+    Case sets are counted per item, never as one set, so the practice total and the mock page agree. */
+const trackTotal = (bank: Bank, track: TrackId) =>
+  bank.totals && typeof bank.totals[track] === 'number' ? bank.totals[track] : bank.items.filter((i) => i.track === track).length;
+
+// Routes that show nothing but counts, so they never need a batch file. Everything else asks for
+// the bank when you open it, which is what keeps the landing page down to one small manifest.
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
+const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
+
+const dayKey = (ts: number) => {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+/** An item clears only after two correct answers on two different days, with no miss in between.
+    A miss wipes the streak, so a mastered item that goes wrong again comes straight back. */
+function trackAnswer(mistakes: Record<string, Mistake>, item: Item, ok: boolean, at: number): Record<string, Mistake> {
+  const next = { ...mistakes };
+  const m = next[item.id];
+  if (ok) {
+    if (!m) return next;
+    const days = Array.from(new Set([...m.days, dayKey(at)]));
+    if (days.length >= 2) delete next[item.id];
+    else next[item.id] = { ...m, days, lastCorrectAt: at };
+  } else {
+    next[item.id] = {
+      track: item.track,
+      wrong: (m?.wrong ?? 0) + 1,
+      days: [],
+      lastCorrectAt: 0,
+      lastWrongAt: at,
+      firstAt: m?.firstAt ?? at,
+    };
+  }
+  return next;
+}
+
+function readResult(): ExamResult | null {
+  try { return JSON.parse(localStorage.getItem(RESULT_KEY) || 'null'); } catch { return null; }
+}
+function writeResult(r: ExamResult | null) {
+  try { r ? localStorage.setItem(RESULT_KEY, JSON.stringify(r)) : localStorage.removeItem(RESULT_KEY); } catch { /* ignore */ }
+}
+function readExam(): ExamState | null {
+  try { return JSON.parse(localStorage.getItem(EXAM_KEY) || 'null'); } catch { return null; }
+}
+/**
+ * Was this document loaded by a reload?
+ * Only a reload may reopen a live attempt by itself. Back and forward arrive as other navigation
+ * types, so they can never drop a candidate back into a running clock.
+ */
+function loadedByReload(): boolean {
+  try {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav && nav.type) return nav.type === 'reload';
+  } catch { /* navigation timing unavailable */ }
+  return (performance as any).navigation?.type === 1;
+}
+
+function writeExam(s: ExamState | null) {
+  try { s ? localStorage.setItem(EXAM_KEY, JSON.stringify(s)) : localStorage.removeItem(EXAM_KEY); } catch { /* ignore */ }
+}
+
+// ------------------------------------------------------------------ backdrop
+
+function Backdrop({ motion, quiet = false, scene = false }: { motion?: boolean; quiet?: boolean; scene?: boolean }) {
+  const ref = useRef<HTMLCanvasElement | null>(null);
+  const [sceneState, setSceneState] = useState<'idle' | 'ready' | 'gone'>('idle');
+  const [showScene, setShowScene] = useState(false);
+  /** the old 2D dots stay as the fallback: no WebGL, or the scene failed to start */
+  const dotsOn = sceneState !== 'ready';
+
+  useEffect(() => {
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    let timer = 0;
+    if (typeof idle === 'function') idle(() => setShowScene(true), { timeout: 2500 });
+    else timer = window.setTimeout(() => setShowScene(true), 1400);
+    return () => { if (timer) window.clearTimeout(timer); };
+  }, []);
+
+  useEffect(() => {
+    if (!dotsOn) return;
+    const canvas = ref.current;
+    if (!canvas) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !motion;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let raf = 0;
+    let w = 0;
+    let h = 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dots: { x: number; y: number; vx: number; vy: number; r: number }[] = [];
+    const resize = () => {
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const target = Math.max(18, Math.min(52, Math.round((w * h) / 34000)));
+      dots.length = 0;
+      for (let i = 0; i < target; i++) {
+        dots.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, r: Math.random() * 1.5 + 0.7 });
+      }
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        if (!reduce) { d.x += d.vx; d.y += d.vy; }
+        if (d.x < 0 || d.x > w) d.vx *= -1;
+        if (d.y < 0 || d.y > h) d.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(94,234,212,0.42)';
+        ctx.fill();
+      }
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.strokeStyle = `rgba(45,212,191,${0.09 * (1 - dist / 130)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    };
+    draw();
+    const onVis = () => { if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) { raf = requestAnimationFrame(draw); } };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [dotsOn, motion]);
+  return (
+    <div className="bg" aria-hidden>
+      <div className="aurora a1" /><div className="aurora a2" /><div className="aurora a3" />
+      {/* The field is site-wide and replaces both the 2D dot canvas and the home-page 3D scene:
+          one lit, rendered surface behind every route instead of particles, and one WebGL context
+          in the page rather than two. */}
+      <Suspense fallback={null}><BgLayer variant="section" lift={!quiet} /></Suspense>
+      <div className="grid" /><div className="grain" /><div className="veil" />
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ app
+
+type Route = { name: string; arg?: string; item?: string; /** the third segment: read|test on /interview/<id>/read/ */ mode?: string };
+
+/**
+ * The bottom bar is data: five destinations plus More. Adding a section later is a change to
+ * this list (or to MORE_GROUPS below), never a layout change in the bar.
+ */
+const TABS: { key: string; label: string; Icon: any; aria: string }[] = [
+  { key: 'home', label: 'Home', Icon: IconHeartbeat, aria: 'Home' },
+  { key: 'learn', label: 'Study', Icon: IconNotes, aria: 'Study' },
+  { key: 'practice', label: 'Practice', Icon: IconListCheck, aria: 'Practice' },
+  { key: 'mock', label: 'Mock exam', Icon: IconClock, aria: 'Mock exam' },
+  /* Jobs gives up its slot to Analytics. The bar is six columns and the labels only fit at this
+     width; Jobs keeps a card and a button on the home page and its own row in the More sheet, so
+     it is one tap from the landing, while analytics is the surface a candidate returns to. */
+  { key: 'progress', label: 'Analytics', Icon: IconChartBar, aria: 'Analytics' },
+];
+
+/** everything not in the bar, grouped. A new section is one entry here. */
+const moreGroups = (hasSection: boolean): { title: string; items: { key: string; label: string; desc: string; Icon: any }[] }[] => [
+  {
+    title: 'Your progress',
+    items: [
+      { key: 'progress', label: 'Analytics', desc: 'Readiness on the blueprint, weak topics and every mock you have taken', Icon: IconChartBar },
+      { key: 'mistakes', label: 'Mistakes', desc: 'Every item you have got wrong, ready to retry', Icon: IconRotate },
+    ],
+  },
+  {
+    title: 'Explore',
+    items: [
+      { key: 'jobs', label: 'Jobs', desc: 'Nursing vacancies in every country the feed covers', Icon: IconBriefcase },
+      { key: 'sim', label: 'ICU simulator', desc: 'A patient in a bed, a monitor that computes, and every drug on the shelf', Icon: IconHeartbeat },
+      { key: 'cv', label: 'CV check', desc: 'What your CV already proves, and what to add, read against the feed', Icon: IconFileCheck },
+      { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
+      { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
+      ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free courses, certificates, conferences and events', Icon: IconBook }] : []),
+    ],
+  },
+  {
+    title: 'About',
+    items: [
+      { key: 'credits', label: 'Credits', desc: 'The models, typefaces and icons this site is built on', Icon: IconInfoCircle },
+    ],
+  },
+];
+
+/** measured from the real bar, never guessed: drives every page's bottom padding */
+function setNavHeight() {
+  const el = document.querySelector('.tabbar');
+  const h = el ? Math.round(el.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--nav-h', `${h}px`);
+}
+
+/** A quiet way in for anyone who wants their progress on another device. It never gates anything:
+    the site works fully without an account, and this only opens the account dialog. It renders
+    nothing once a session exists, because the account chip takes its place. */
+function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }) {
+  const [session, setSession] = useState<any>(null);
+  useEffect(() => {
+    const read = () => {
+      const a = (window as any).NurseGulfAuth;
+      setSession(a && a.getSession ? a.getSession() : null);
+    };
+    read();
+    const id = setInterval(read, 1500);
+    return () => clearInterval(id);
+  }, []);
+  if (session) return null;
+  const open = () => {
+    if (onDone) onDone();
+    const a = (window as any).NurseGulfAuth;
+    if (a && a.open) { a.open('signin'); return; }
+    // the account bundle loads on demand: a click is the first thing that needs it
+    const load = (window as any).__ngLoadAuth;
+    if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open('signin'); });
+  };
+  if (where === 'sheet') {
+    return (
+      <div className="more-group">
+        <h4>Account</h4>
+        <button className="more-item signin-sheet" onClick={open}>
+          <span className="more-ic"><IconUser size={18} stroke={1.8} /></span>
+          <span className="more-txt">
+            <b>Sign in</b>
+          </span>
+          <IconChevronRight size={16} stroke={2} />
+        </button>
+      </div>
+    );
+  }
+  return <button className="signin-link" onClick={open}>Sign in</button>;
+}
+
+/* One route throwing must never take the header and the rest of the site with it. Without a
+   boundary, React unmounts the whole tree and leaves the flat page background, which is exactly
+   what a visitor reads as "the site is broken" with no way out. */
+class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
+  state = { error: null as any };
+  static getDerivedStateFromError(error: any) { return { error }; }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="card pad" role="alert">
+          <h3>This page could not load</h3>
+          <p className="sub">The rest of the site is fine. Reload the page, or pick another section from the menu.</p>
+          <button className="btn p" onClick={() => location.reload()}>Reload the page</button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+/* A boundary catches what its children throw, never what it throws itself: the route has to be a
+   component below the boundary, not a call the boundary makes in its own render. */
+const RouteBody = ({ render }: { render: () => any }) => render();
+
+export function App() {
+  // the landing's counts are written into the HTML at build time: the first paint has them
+  const [bank, setBank] = useState<Bank | null>(() => readInlineSummary());
+  const [error, setError] = useState<string | null>(null);
+  const [store, setStore] = useState<Store>(() => readStore());
+  const [route, setRoute] = useState<Route>(() => { migrateLegacyHash(); return parsePath(); });
+  // An attempt reopens by itself only when it is live, the route is the mock route and this load
+  // was a reload. Leaving the exam, or coming back by the back or forward button, cannot silently
+  // drop a candidate into a timed exam; the mock screen still offers the attempt back.
+  const [exam, setExam] = useState<ExamState | null>(() => {
+    const e = readExam();
+    if (!e || e.paused || !e.live) return null;
+    return parsePath().name === 'mock' && loadedByReload() ? e : null;
+  });
+  const [result, setResult] = useState<ExamResult | null>(() => readResult());
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [motion, setMotion] = useMotionPref();
+  // the courses section only exists on the site once its data files do: a nav item leading to an
+  // empty page is worse than no nav item, so the entry is built from what the files contain
+  const [hasSection, setHasSection] = useState(false);
+  const roRef = useRef<ResizeObserver | null>(null);
+
+  useEffect(() => { probeSection().then((a) => setHasSection(a.courses || a.events || a.diplomas)); }, []);
+
+  // The bar's real height, safe-area inset included, becomes --nav-h. Page bottom padding is
+  // built from that number, so no page can end up under the bar whatever the labels do.
+  const tabRef = useCallback((el: HTMLElement | null) => {
+    roRef.current?.disconnect();
+    roRef.current = null;
+    if (!el) return;
+    setNavHeight();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => setNavHeight());
+      ro.observe(el);
+      roRef.current = ro;
+    }
+  }, []);
+
+  useEffect(() => {
+    setNavHeight();
+    const on = () => setNavHeight();
+    window.addEventListener('resize', on);
+    window.addEventListener('orientationchange', on);
+    return () => {
+      roRef.current?.disconnect();
+      window.removeEventListener('resize', on);
+      window.removeEventListener('orientationchange', on);
+    };
+  }, []);
+
+  useEffect(() => { setMoreOpen(false); }, [route.name, route.arg]);
+
+  // Title and description follow the route: one shared title for every page is a defect on its own.
+  useEffect(() => { applyRouteMeta(route); }, [route.name, route.arg]);
+
+  const go = useCallback((name: string, arg?: string, mode?: string) => {
+    const url = pathFor(name, arg, mode);
+    if (location.pathname !== url) history.pushState({}, '', url);
+    setRoute({ name, arg, mode });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  // leaving an exam keeps the saved attempt, so the persist effect must not erase it on the way out
+  const keepSaved = useRef(false);
+  const leaveExam = useCallback(() => {
+    keepSaved.current = true;
+    const now = Date.now();
+    setExam((current) => {
+      if (current) {
+        writeExam({
+          ...current,
+          paused: true,
+          live: false,
+          // leaving is not supposed to cost exam time: keep exactly what was left on the clock
+          remainingMs: Math.max(0, current.deadline - now),
+          breakRemainingMs: current.phase === 'break' ? Math.max(0, (current.breakEndsAt ?? 0) - now) : undefined,
+        });
+      }
+      return null;
+    });
+    go('mock');
+  }, [go]);
+
+  /** resume is deliberate: the candidate picks the attempt back up from the mock screen */
+  const resumeExam = useCallback(() => {
+    const saved = readExam();
+    if (!saved) return;
+    const now = Date.now();
+    // The confirm promises they resume where they stopped, so the clock is rebuilt from the time
+    // they had left. An attempt paused past its old deadline still resumes with the time it had.
+    const remaining = saved.remainingMs ?? Math.max(0, saved.deadline - now);
+    setExam({
+      ...saved,
+      paused: false,
+      live: true,
+      deadline: now + remaining,
+      breakEndsAt: saved.phase === 'break' ? now + (saved.breakRemainingMs ?? 0) : saved.breakEndsAt,
+      remainingMs: undefined,
+      breakRemainingMs: undefined,
+    });
+  }, []);
+
+  // Back leaves the exam instead of trapping him in it. A dialog on the back button is the trap,
+  // so the attempt is kept and the mock screen offers it back to him when he wants it.
+  useEffect(() => {
+    if (!exam) return;
+    const guard = () => leaveExam();
+    window.addEventListener('popstate', guard);
+    return () => window.removeEventListener('popstate', guard);
+  }, [exam, leaveExam]);
+  useEffect(() => {
+    if (!moreOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    /* The sheet is a dialog, so it behaves like one for a keyboard: focus moves into it when it
+       opens, Tab and Shift+Tab stay inside it, Escape closes it, and focus goes back to the control
+       that opened it. Without this, Tab walked into the page behind the sheet and the person who
+       opened it with the keyboard was left at the top of the document when it closed. */
+    const opener = document.activeElement as HTMLElement | null;
+    const sheet = document.querySelector('.more-sheet') as HTMLElement | null;
+    const focusables = () => sheet
+      ? Array.from(sheet.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+          .filter((el) => !(el as HTMLButtonElement).disabled && el.offsetParent !== null)
+      : [];
+    const first = focusables()[0];
+    if (first) first.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMoreOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const list = focusables();
+      if (!list.length) return;
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === list.length - 1)) { e.preventDefault(); list[0].focus(); }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey, true);
+      if (opener && document.contains(opener)) opener.focus();
+    };
+  }, [moreOpen]);
+
+  /* Development-only switches. A production URL must not be able to swap in fixture items or
+     dictate which questions a run uses; both were conveniences from building the app. */
+  const dev = !!(import.meta as any).env?.DEV;
+  const fixtures = dev && /fixtures=1/.test(location.search);
+
+  useEffect(() => {
+    if (fixtures || !readInlineSummary()) {
+      loadBankSummary().then(setBank).catch((e) => setError(String(e?.message || e)));
+      return;
+    }
+    /* The counts are already in the page, so nothing waits for them. But they were written at build
+       time: if the bank changed since, the page would keep showing an old number and nothing on it
+       would say so. Once the page is idle, read the manifest again and correct the numbers in place
+       if they moved. Silent when they match, which is every ordinary visit. */
+    let cancelled = false;
+    const recheck = () => loadBankSummary({ fresh: true })
+      .then((fresh) => {
+        if (cancelled || !fresh || !fresh.counts) return;
+        setBank((cur) => {
+          if (!cur) return fresh;
+          const same = JSON.stringify(cur.counts) === JSON.stringify(fresh.counts)
+            && JSON.stringify(cur.totals) === JSON.stringify(fresh.totals);
+          if (same) return cur;
+          return { ...cur, counts: fresh.counts, topics: fresh.topics, types: fresh.types, totals: fresh.totals, summary: fresh.summary };
+        });
+      })
+      .catch(() => { /* the page is already correct as built; a failed recheck changes nothing */ });
+    const w = window as any;
+    const id = w.requestIdleCallback ? w.requestIdleCallback(recheck, { timeout: 6000 }) : window.setTimeout(recheck, 4000);
+    return () => {
+      cancelled = true;
+      if (w.cancelIdleCallback && w.requestIdleCallback) w.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, [fixtures]);
+
+  // Items arrive when a screen needs them, not before: the landing only reads the manifest.
+  // A restored attempt needs them on any route: reloading in the middle of an exam must not leave
+  // the shell with no items behind it.
+  /* A path that does not exist is not a screen that needs the bank. Without this the not-found
+     page still pulled every exam group, so a mistyped address cost a student the whole bank. */
+  const needsItems = (!COUNT_ONLY.has(route.name) && route.name !== 'notfound') || !!exam;
+  const [itemsLoading, setItemsLoading] = useState(false);
+  /* What the items in memory actually cover: 'all', or one section of one track. Without this a
+     section's items would look like the whole bank and a later All sections view would answer from
+     a twelfth of it. */
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  /* A section's groups failing is its own failure: the screen names it and offers a retry of that
+     module, rather than telling the learner the site was updated. */
+  const [itemsError, setItemsError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
+  const practiceSection = route.name === 'practice' ? (route.arg || 'all') : null;
+  /* A question named by id can belong to any section, and a section load only fetches its own
+     groups, so a deep link asks for the whole bank rather than failing to find an item that exists. */
+  const practiceItem = route.name === 'practice' && route.item ? route.item : null;
+  /* store.track, not the `track` const: that one is declared further down the component, so reading
+     it here is a temporal-dead-zone throw that takes the whole route down. */
+  const want = practiceItem ? 'all' : practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
+  useEffect(() => {
+    if (!needsItems || !bank || itemsLoading) return;
+    if (loadedFor === want && (bank.items.length || want !== 'all')) return;
+    if (want === 'all' && loadedFor === 'all' && bank.items.length) return;
+    setItemsLoading(true);
+    setItemsError(null);
+    const job = want === 'all'
+      /* An id is a name the whole bank answers to. The first-pass pool decides what a session
+         draws, which is a different question, so a deep link loads the bank and resolves against
+         all of it. Loading the pool here narrowed the address space to whatever happened to be in
+         it, and every id outside it opened the not-found card. */
+      ? (practiceItem ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
+          setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
+          setLoadedFor('all');
+          /* the rest of the bank arrives after the first question is readable, not before it:
+             a mixed session only needs a pool, and nobody should wait on twelve groups to see
+             question one. Kept off the critical path, and a failure here changes nothing. */
+          window.setTimeout(() => { preloadBank().catch(() => {}); }, 6000);
+        })
+      /* A section loads only its own groups. Items already in memory are kept: opening a second
+         section should not throw the first one away, and All sections still asks for everything. */
+      : loadBankSection(store.track, practiceSection as string).then((part) => {
+          setBank((prev: any) => {
+            const byId = new Map(prev.items.map((i: any) => [i.id, i]));
+            part.items.forEach((i) => byId.set(i.id, i));
+            const cases = [...prev.cases];
+            part.cases.forEach((c) => { if (!cases.some((x: any) => x.id === c.id)) cases.push(c); });
+            return { ...prev, items: [...byId.values()], cases, errors: [...(prev.errors || []), ...(part.errors || [])] };
+          });
+          setLoadedFor(want);
+          /* part.errors, not bank.errors: `bank` here is the value from before this load, so a
+             section that just failed would read as clean. */
+          const errs = (part.errors || []).filter((x: string) => /section|group/i.test(x));
+          /* the bank's own list is prefixed with the section id for diagnosis; the screen reads
+             better without it */
+          if (errs.length) setItemsError(errs[0].replace(/^[^:()]{1,40}:\s*/, ''));
+        });
+    job
+      .catch((e) => setItemsError(String(e?.message || e)))
+      .finally(() => setItemsLoading(false));
+  }, [needsItems, bank, itemsLoading, fixtures, want, practiceSection, loadedFor, retryTick]);
+
+  /* the rationale streams in after the questions, and the screen that shows it has to re-render
+     when it lands rather than waiting for the next click */
+  /* The exam route is its own chunk and used to be imported at the moment of the tap: the data was
+     in memory but the shell code was not, which is most of the 752 ms between tap and question. */
+  useEffect(() => {
+    if (route.name !== 'mock' && route.name !== 'cases' && !exam) return;
+    import('./Exam');
+    import('./SnleExam');
+  }, [route.name, !!exam]);
+
+  const [, setReviewTick] = useState(0);
+  useEffect(() => onReviewReady(() => setReviewTick((v) => v + 1)), []);
+  /* The rationale payload is a third of the bank. It is only read on a review screen or after
+     checking an answer, so it starts loading when one of those is on screen - never on the picker,
+     where it would compete with the questions the candidate is waiting for. */
+  useEffect(() => {
+    if (!bank || !bank.items.length) return;
+    if (route.name === 'notfound') return;
+    /* A practice section needs its own review group and no other; an attempt can span every
+       section, and the results screen reviews whatever that attempt held, so those still take the
+       whole set. */
+    if (route.name === 'practice') {
+      /* A section route needs its own review group. All sections used to fall back to every
+         review module, twelve chunks of explanations a mixed session mostly will not open. The
+         sections the session actually drew are preloaded below, once the set exists. */
+      if (practiceSection && practiceSection !== 'all') preloadReview(store.track, practiceSection);
+      return;
+    }
+    if (exam || route.name === 'results') preloadReview();
+  }, [bank, !!exam, route.name, practiceSection, store.track]);
+
+  useEffect(() => { writeStore(store); }, [store]);
+  // the exam shell owns the whole screen: page chrome that floats over it must stand down
+  useEffect(() => {
+    document.body.classList.toggle('exam-live', !!exam);
+    return () => document.body.classList.remove('exam-live');
+  }, [exam]);
+  const firstWrite = useRef(true);
+  useEffect(() => {
+    // the first run must not write: on a boot with a paused attempt it would erase the very
+    // attempt the mock screen is about to offer back
+    if (firstWrite.current) { firstWrite.current = false; return; }
+    if (keepSaved.current) { keepSaved.current = false; return; }
+    writeExam(exam);
+  }, [exam]);
+
+  useEffect(() => {
+    const onPop = () => setRoute(parsePath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const retryItems = () => {
+    setItemsError(null);
+    setLoadedFor(null);
+    setRetryTick((t) => t + 1);
+  };
+
+  const setTrack = (track: TrackId) => {
+    setStore((s) => ({ ...s, track }));
+    /* A section id belongs to one track: adult and management are gulf, the nclex sections are
+       named differently. Carrying the id across a track change lands on a section that does not
+       exist on the new track, which renders "No items in this section yet" and, because that
+       state has no picker, leaves no way back but the browser. Fall back to All sections here. */
+    if (route.name === 'practice' && route.arg) {
+      /* replace, not push: pushing would leave the old section's URL one Back press away, and Back
+         would land on it with the new track still selected, which is the same dead state again. */
+      const url = pathFor('practice');
+      if (location.pathname !== url) history.replaceState({}, '', url);
+      setRoute({ name: 'practice' });
+    }
+  };
+
+  /* A section id belongs to exactly one track (taxonomy SECTIONS), and a URL carries the section but
+     never the track. Without this, a visitor who arrived on /learn/pharmacology/ or
+     /practice/basic_care/ with the other track stored was shown "No study sheet for this section
+     yet" until they found the track switch, and the same page with the matching track stored shows
+     the whole section. A search result lands on a URL, not on a session, so the URL has to be enough:
+     the section decides the track, and the switch stays a visible control rather than a prerequisite
+     for content. setStore directly, not setTrack, because setTrack also rewrites the URL and the URL
+     is already the thing that asked for this. */
+  const routeSectionTrack = route.name === 'practice' || route.name === 'learn'
+    ? SECTIONS.find((s) => s.id === route.arg)?.track
+    : undefined;
+  useEffect(() => {
+    if (!routeSectionTrack) return;
+    setStore((s) => (s.track === routeSectionTrack ? s : { ...s, track: routeSectionTrack }));
+  }, [routeSectionTrack]);
+
+  if (error) {
+    return (
+      <>
+        <Backdrop motion={motion} />
+        <div className="app"><div className="wrap"><div className="card pad"><h2>Could not load the question bank</h2><p className="sub">{error}</p></div></div></div>
+      </>
+    );
+  }
+  if (!bank) {
+    return (
+      <>
+        <Backdrop />
+        <div className="app"><div className="wrap"><div className="loading"><span className="spinner" />Loading the bank…</div></div></div>
+      </>
+    );
+  }
+
+  if (exam) {
+    const which = exam.shell ?? (exam.track === 'gulf' ? 'snle' : 'app');
+    const ExamShell = which === 'snle' ? SnleExam : which === 'nclex' ? NclexExam : Exam;
+    return (
+      <React.Suspense fallback={null}><ExamShell
+        bank={bank}
+        initial={exam}
+        onPersist={(s) => setExam(s)}
+        onFinish={(r) => {
+          const score = r.itemIds.filter((id) => {
+            const it = bank.items.find((i) => i.id === id);
+            return it ? isCorrect(it, r.answers[id] ?? null) : false;
+          }).length;
+          const record = {
+            ...store,
+            answers: { ...store.answers },
+            mocks: [...store.mocks, { at: r.finishedAt, score, total: r.itemIds.length, secs: Math.round((r.finishedAt - r.startedAt) / 1000), label: r.title, track: r.track }],
+          };
+          let mistakes = record.mistakes || {};
+          r.itemIds.forEach((id) => {
+            const it = bank.items.find((i) => i.id === id);
+            if (it) {
+              const ok = isCorrect(it, r.answers[id] ?? null);
+              record.answers[id] = { ok, at: r.finishedAt };
+              mistakes = trackAnswer(mistakes, it, ok, r.finishedAt);
+            }
+          });
+          record.mistakes = mistakes;
+          setStore(record);
+          setExam(null);
+          writeResult(r);
+          setResult(r);
+          go('results');
+        }}
+        onExit={() => {
+          // abandoning means the attempt is gone now, not after the next render: clear the
+          // stored exam before leaving, so the mock screen cannot offer to resume it
+          try { localStorage.removeItem(EXAM_KEY); } catch { /* storage blocked */ }
+          setExam(null);
+          go('mock');
+        }}
+        onLeave={leaveExam}
+      /></React.Suspense>
+    );
+  }
+
+  const track = store.track;
+  const spec = SPECS[track];
+  const sections = trackSections(track);
+  const counts = sectionCounts(bank, track);
+
+  const startExam = (rawList: Item[], title: string, minutes: number) => {
+    // Hard gate: an exam may only contain items from its own track, and the SNLE track is
+    // four-option MCQ only. This runs after every caller, so no pin, collection or case
+    // study can put a bowtie, matrix, cloze or case item into the SNLE shell.
+    // A case set is not the simulation: its items are case_study screens, so they are allowed
+    // through on the Gulf track and run in the general exam shell, which is the one built for
+    // them. Only an all-MCQ Gulf attempt opens the SNLE shell.
+    const itemList = rawList.filter((i) => i.track === track && (track !== 'gulf' || i.itemType === 'mcq' || !!i.caseId));
+    if (!itemList.length) return;
+    const shell: 'snle' | 'nclex' | 'app' = track === 'gulf' && itemList.every((i) => i.itemType === 'mcq' && !i.caseId) ? 'snle' : track === 'nclex' ? 'nclex' : 'app';
+    // A short attempt must never call itself a full simulation, however it was started.
+    const honestTitle = /full simulation/i.test(title) && itemList.length < spec.minItems
+      ? `Simulation · ${itemList.length} items`
+      : title;
+    // The SNLE shell runs every attempt as two blocks, so its clock is per block: the attempt's
+    // own minutes split in half, not the whole session on the first block.
+    const blockMinutes = shell === 'snle' && itemList.length > 1 ? Math.max(1, Math.round(minutes / 2)) : undefined;
+    const state: ExamState = {
+      key: 'exam-' + Date.now(),
+      track,
+      title: honestTitle,
+      itemIds: itemList.map((i) => i.id),
+      index: 0,
+      answers: {},
+      flags: {},
+      startedAt: Date.now(),
+      deadline: Date.now() + (blockMinutes ?? minutes) * 60000,
+      breakUsed: false,
+      phase: 'exam',
+      part: 0,
+      shell,
+      live: true,
+      blockMinutes,
+    };
+    markSeen(state.itemIds);
+    setExam(state);
+  };
+
+  const body = () => {
+    switch (route.name) {
+      case 'learn':
+        return route.arg
+          ? <Recap bank={bank} track={track} sectionId={route.arg} go={go} store={store} />
+          : <Learn bank={bank} track={track} go={go} counts={counts} />;
+      case 'practice':
+        /* A section whose file did not arrive says so, names the failure, and retries that module.
+           It must not read as a stale deploy: the student's progress and account are untouched. */
+        if (itemsError) {
+          return (
+            <Empty
+              kind="down"
+              title="This section's questions did not load"
+              body="The question batch for this section did not arrive. Your account and progress are unaffected. Try again."
+              actions={<button className="btn s" onClick={retryItems}>Try again</button>}
+            />
+          );
+        }
+        return <Practice
+          bank={bank}
+          track={track}
+          sectionId={route.arg || 'all'}
+          itemId={practiceItem}
+          loading={itemsLoading}
+          expectedCount={route.arg?.startsWith('c:') ? undefined : route.arg ? counts.get(route.arg) : bank.standalone?.[track]}
+          onRetry={retryItems}
+          store={store}
+          setStore={setStore}
+          go={go}
+        />;
+      case 'cases':
+        return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
+      case 'mock':
+        return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} />;
+      case 'progress':
+        return <Analytics bank={bank} store={store} go={go} startExam={startExam} />;
+      case 'mistakes':
+        return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
+      case 'pathways':
+        return <PathwaysHub go={go} />;
+      case 'pathway': {
+        const pw = pathwayById(route.arg);
+        return pw ? <PathwayPage page={pw} go={go} /> : <PathwaysHub go={go} />;
+      }
+      case 'jobs':
+        return <Jobs />;
+      case 'documents':
+        return <Documents />;
+      case 'interview':
+        return <Interview go={go} id={route.arg} mode={route.mode} />;
+      case 'cv':
+        return <Cv />;
+      case 'scholarships':
+        return <Scholarships />;
+      case 'books':
+        return <Books />;
+      case 'courses':
+      case 'events':
+      case 'diplomas':
+        return <Courses part={route.name as 'courses' | 'events' | 'diplomas'} onPart={(p) => go(p)} />;
+      case 'credits':
+        return <Credits />;
+      case 'sim':
+        return <SimPage onLeave={() => go('home')} />;
+      case 'results':
+        return <Results bank={bank} result={result} go={go} />;
+      case 'notfound':
+        return <NotFound path={route.arg || ''} go={go} />;
+      default:
+        return <Home bank={bank} track={track} setTrack={setTrack} go={go} counts={counts} store={store} />;
+    }
+  };
+
+  return (
+    <>
+      {/* the landing carries the hero helix, so the backdrop drops its own DNA, instruments and ECG
+          there: two helices and a stethoscope behind one headline is clutter, not atmosphere */}
+      <Backdrop motion={motion} quiet={route.name === 'home'} scene={route.name === 'home'} />
+      <div className="app">
+        {/* The simulator is a place, not a page: the tab bar is already suppressed on it, and the
+            header goes with it. A nurse mid-scenario could otherwise switch exam track from inside
+            the bay, which loses the run, and it costs 60 of 740px on the phone that matters most.
+            "Leave the bay" is the way out. */}
+        <header className={'top' + (route.name === 'sim' ? ' is-off' : '')}>
+          <div className="top-in">
+            <button className="logo" onClick={() => go('home')} aria-label="Home">
+              <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
+            </button>
+            <nav className="nav-d" aria-label="Main">
+              {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['sim', 'ICU simulator'], ['documents', 'Documents'], ['books', 'Books']] as [string, string][]).map(([k, n]) => (
+                <button key={k} className={route.name === k ? 'on' : ''} onClick={() => go(k)}>{n}</button>
+              ))}
+              {/* The secondary items need about 1100 px to sit beside the track switch and Sign in.
+                  Below that they fold into the More sheet, which the phone already has, instead of
+                  pushing the last one past the edge: it was still painted there, under the clip, and
+                  no longer clickable. */}
+              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+                <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
+              ))}
+              <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
+            </nav>
+            <div className="track-switch" role="group" aria-label="Exam track">
+              <button className={track === 'gulf' ? 'on' : ''} onClick={() => setTrack('gulf')}>Saudi SNLE</button>
+              <button className={track === 'nclex' ? 'on' : ''} onClick={() => setTrack('nclex')}>NCLEX-RN</button>
+            </div>
+            <SignInEntry />
+          </div>
+        </header>
+        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
+        </main>
+        {/* the simulator is a place, not a page: the bar would sit between the patient and
+            his drugs on a phone, so it steps aside there. The sticky site header, and the
+            bay's own Leave control, are the way out. The footer steps aside for the same
+            reason: the bay is the whole screen. */}
+        {route.name !== 'sim' && <SiteFooter />}
+        <nav className={'tabbar' + (route.name === 'sim' ? ' is-off' : '')} aria-label="Main" ref={tabRef}>
+          {TABS.map((t) => (
+            <button
+              key={t.key}
+              className={route.name === t.key ? 'on' : ''}
+              onClick={() => go(t.key)}
+              aria-label={t.aria}
+              aria-current={route.name === t.key ? 'page' : undefined}
+            >
+              <span className="ic"><t.Icon size={19} stroke={1.9} /></span>
+              <span className="lbl">{t.label}</span>
+            </button>
+          ))}
+          <button
+            className={'more-btn' + (moreOpen ? ' on' : '')}
+            onClick={() => setMoreOpen((v) => !v)}
+            aria-label="More sections"
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+          >
+            <span className="ic"><IconDots size={19} stroke={2.1} /></span>
+            <span className="lbl">More</span>
+          </button>
+        </nav>
+
+        {moreOpen && (
+          <div className="more-wrap" role="dialog" aria-modal="true" aria-label="More sections">
+            <button className="more-scrim" onClick={() => setMoreOpen(false)} aria-label="Close menu" tabIndex={-1} />
+            <div className="more-sheet">
+              <div className="more-head">
+                <div>
+                  <h3>More</h3>
+                </div>
+                <button className="more-x" onClick={() => setMoreOpen(false)} aria-label="Close menu">
+                  <IconX size={18} stroke={2.2} />
+                </button>
+              </div>
+              {/* A section asked for by name sits above the groups, not inside one we made up. */}
+              <div className="more-group">
+                <button
+                  className={'more-item' + (route.name === 'documents' ? ' on' : '')}
+                  onClick={() => { setMoreOpen(false); go('documents'); }}
+                >
+                  <span className="more-ic"><IconFileText size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>Documents</b>
+                    <em>Every official form a nurse has to print and sign</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </button>
+                <button
+                  className={'more-item' + (route.name === 'books' ? ' on' : '')}
+                  onClick={() => { setMoreOpen(false); go('books'); }}
+                >
+                  <span className="more-ic"><IconBook size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>Books</b>
+                    <em>Complete nursing textbooks, free to download, with the licence on every card</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </button>
+                <button
+                  className={'more-item' + (route.name === 'interview' ? ' on' : '')}
+                  onClick={() => { setMoreOpen(false); go('interview'); }}
+                >
+                  <span className="more-ic"><IconUsers size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>Interview bank</b>
+                    <em>What each hospital asks at interview, with the answer explained</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </button>
+              </div>
+              {moreGroups(hasSection).map((g) => (
+                <div className="more-group" key={g.title}>
+                  <h4>{g.title}</h4>
+                  {g.items.map((it) => (
+                    <button
+                      key={it.key}
+                      className={'more-item' + (route.name === it.key || (it.key === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')}
+                      onClick={() => { setMoreOpen(false); go(it.key); }}
+                    >
+                      <span className="more-ic"><it.Icon size={18} stroke={1.8} /></span>
+                      <span className="more-txt">
+                        <b>{it.label}</b>
+                        <em>{it.desc}</em>
+                      </span>
+                      <IconChevronRight size={16} stroke={2} />
+                    </button>
+                  ))}
+                </div>
+              ))}
+              <SignInEntry where="sheet" onDone={() => setMoreOpen(false)} />
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
+
+/** The URL a route is served at. Home is the base itself, so the site's root is the home page. */
+function pathFor(name: string, arg?: string, mode?: string) {
+  if (name === 'home') return BASE;
+  /* /practice/ and /practice/all/ are the same screen: route.arg defaults to 'all' in the loader and
+     again in the screen, so the section id 'all' and no section id render identically. Only
+     /practice/ exists as a file. The app used to push /practice/all/ from four buttons and from the
+     stored "last section" state, so the product handed people a URL the host answers with its 404
+     page - it looked fine on a hard reload because 404.html is the app shell, while every crawler,
+     link preview and uptime monitor saw a 404 on a URL we were asking Google to trust.
+     The fix belongs here and not at the call sites: two of the seven callers pass a section id out
+     of state, so they can produce 'all' without ever naming it. */
+  if (name === 'practice' && (!arg || arg === 'all')) return `${BASE}practice/`;
+  // The trailing slash is the form a static host serves from a directory, and the form the
+  // prerendered files and the canonical links use, so the app pushes exactly that.
+  return `${BASE}${name}${arg ? '/' + arg : ''}${mode ? '/' + mode : ''}/`;
+}
+
+/* Every route the app renders. An address outside this list is not a page, and it used to fall
+   through to the landing page: a typo in a link somebody pasted into a lecture slide looked exactly
+   like the site working. */
+const ROUTE_NAMES = new Set([
+  'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
+  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam', 'interview',
+]);
+
+function parsePath(): Route {
+  const root = BASE.replace(/\/$/, '');
+  let p = location.pathname;
+  if (root && p.startsWith(root)) p = p.slice(root.length);
+  p = p.replace(/^\/+/, '').replace(/\/+$/, '');
+  const [name, arg, third] = p.split('/');
+  /* /study/ was never a route of this app, but it is the word in the nav and the one a visitor
+     types or bookmarks. It used to fall through to the home page; it is Study. */
+  const alias = name === 'study' ? 'learn' : name;
+  if (alias && !ROUTE_NAMES.has(alias)) return { name: 'notfound', arg: p };
+  /* /pathway/ carries its page in the next segment: a made-up one is not the hub, it is nothing */
+  if (alias === 'pathway' && arg && !pathwayById(arg)) return { name: 'notfound', arg: p };
+  const route: Route = { name: alias || 'home', arg: arg || undefined };
+  /* One question, opened by id. Read here rather than inside the runner, because the address is the
+     thing people share: ?item=, ?id= and ?itemId= all mean the same thing, and /practice/item/<id>
+     is the same request written as a path. Accepting the three spellings is not politeness, it is
+     the difference between a link working and a link quietly opening a different question. */
+  /* /interview/<hospital>/<read|test>/: the third segment is which of the two ways in; anything
+     else falls back to reading, so a stray segment is not a page that does not exist. */
+  if (route.name === 'interview') {
+    route.mode = third === 'test' ? 'test' : third === 'read' ? 'read' : undefined;
+  }
+  if (route.name === 'practice') {
+    const asked = new URLSearchParams(location.search);
+    const id = asked.get('item') || asked.get('itemId') || asked.get('id');
+    if (id && id.trim()) route.item = id.trim();
+    else if (arg === 'item' && third) { route.item = third; route.arg = undefined; }
+  }
+  return route;
+}
+
+/**
+ * Old links carry the route in the fragment (#/pathway/snle). A fragment is not a page to a
+ * crawler and not a page to GitHub Pages, so the fragment form is retired: anything that arrives
+ * with one is moved to the real path before the router reads the URL, and the entry is replaced so
+ * the back button does not bounce through the old form.
+ */
+function migrateLegacyHash() {
+  if (!location.hash.startsWith('#/')) return;
+  const legacy = location.hash.slice(2).replace(/^\/+/, '');
+  const [name, arg] = legacy.split('/');
+  const url = pathFor(name || 'home', arg);
+  try { history.replaceState({}, '', url); } catch { /* ignore */ }
+}
+
+/**
+ * Cut a summary at the last whole word before a character budget, then let the CSS clamp hold
+ * the height. -webkit-line-clamp truncates at the last character that fits, so a card that only
+ * clamped cut words in half ("the bab...", "independe..."). The budget is what three lines hold at
+ * the narrowest width the site serves (360px), so the text never reaches the clamp; the clamp stays
+ * as a guard for a summary that is one very long word.
+ */
+function clipWords(text: string, budget: number): string {
+  const t = (text || '').trim();
+  if (t.length <= budget) return t;
+  let cut = t.slice(0, budget);
+  const space = cut.lastIndexOf(' ');
+  if (space > budget * 0.6) cut = cut.slice(0, space);
+  /* A word can be whole and still leave a thought hanging: "She lives alone and..." reads like a
+     sentence that ran out. Dropping a trailing function word costs three characters and makes the
+     summary read as deliberate. Two passes, because "one of the" ends in two of them. */
+  const FUNC = /(?:^|\s)(and|but|or|the|a|an|of|to|in|on|at|is|was|were|are|be|been|being|has|have|had|do|does|did|will|would|can|could|should|may|might|must|not|he|she|it|they|we|you|with|for|his|her|their|our|as|by|that|this|which|who|from|into|over|than|then|so|if|when|while|because|about|after|before|during|very|too|also|just|only|\d+)$/i;
+  for (let i = 0; i < 3; i++) cut = cut.replace(FUNC, '');
+  return cut.replace(/[\s,;:.\-]+$/, '') + '\u2026';
+}
+
+// -------------------------------------------------------------- not found
+
+/** What a visitor gets at an address that is not a page. The host already answers with a 404, so
+    this only has to say so plainly and offer the three ways back into the site. */
+export function NotFound({ path, go }: { path: string; go: (name: string, arg?: string) => void }) {
+  return (
+    <section className="sec">
+      <div className="sec-head"><h1>Page not found</h1></div>
+      <p className="sub">
+        There is nothing at <b>/{path.replace(/\/+$/, '')}</b>. The address may be mistyped, or the
+        page may have moved.
+      </p>
+      <div className="actions">
+        <button className="btn p" onClick={() => go('home')}>Home</button>
+        <button className="btn s" onClick={() => go('practice')}>Practise questions</button>
+        <button className="btn s" onClick={() => go('pathways')}>Pathways</button>
+      </div>
+    </section>
+  );
+}
+
+// ------------------------------------------------------------------ home
+
+export function Home({ bank, track, setTrack, go, counts, store }: any) {
+  const spec = SPECS[track as TrackId];
+  const sections = trackSections(track);
+  const total = trackTotal(bank, track);
+  /* Two counts, both the bank's own: every item in the track, and the standalone items a practice
+     set can draw. The difference is the items that only exist inside a case set, and it is named
+     here rather than left for a visitor to notice that the dial and the practice page disagree. */
+  const standaloneTotal = typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : total;
+  const caseTotal = Math.max(0, total - standaloneTotal);
+  const last = store.last;
+  return (
+    <>
+      <section className="hero">
+        <HeroHelix />
+        {/* The heart is a swappable node, not part of the scene: the hero only places <Heart /> in the
+            .heart-stage column. Mesh, materials and lights live in Heart3D.tsx and the model in
+            public/models/heart.glb, so replacing the heart is a change in those two files and nothing
+            in the hero layout or the helix knows about it. */}
+        <Heart />
+        <div className="hero-copy">
+          <span className="eyebrow"><span className="dot" />{track === 'gulf' ? 'Saudi SNLE · Gulf licensing' : 'NCLEX-RN · 2026 test plan'}</span>
+          <h1>Practise on the blueprint. <em>Understand every answer.</em></h1>
+          <p className="lead">
+            {track === 'gulf'
+              ? 'A question bank for the Saudi Nursing Licensure Examination, built around the SCFHS published content shares, with an explanation for every option.'
+              : 'An NCLEX-RN bank built around the 2026 test plan, including clinical-judgment case studies in the same six-step format as the exam.'}
+          </p>
+          <div className="hero-actions">
+            <button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising <IconArrowRight size={18} /></button>
+            <button className="btn s" data-gate="" onClick={() => go('mock')}>Take a mock exam</button>
+          </div>
+          {/* quiet, under the call to action rather than beside it: the person who needs this is
+              returning, not shopping, and it must not compete with the thing the page asks for */}
+          <p className="hero-signin">Already have an account? <SignInEntry /></p>
+        </div>
+        {/* the count belongs under the heart: it gives the left column a composition of its own
+            instead of one small object floating in a void */}
+        <HeroStat
+          value={total}
+          label="Items in the bank"
+          caption={track === 'gulf'
+            ? `Across four nursing areas${caseTotal ? `, including ${caseTotal} case-study items` : ''}, with an explanation for every option.`
+            : `Across nine NCLEX categories${caseTotal ? `, including ${caseTotal} case-study items` : ''}, with an explanation for every option.`}
+        />
+        <div className="hero-cards">
+          <Tilt className="card pad glow preview" max={7}>
+            <div className="qtop"><span className="tag teal">{spec.name}</span><span>{spec.adaptive ? 'Computer adaptive' : 'Fixed length'}</span></div>
+            <ul className="facts">
+              {spec.facts.map((f: string) => <li key={f}><IconCheck size={15} />{f}</li>)}
+            </ul>
+            <p className="note">Source: {spec.source.label}</p>
+          </Tilt>
+          <div className="card pad hc-blueprint">
+            <div className="qtop"><span className="tag teal">Content shares</span><span>{sections.length} areas</span></div>
+            <div className="hc-bar" role="img" aria-label={sections.map((s: any) => `${s.name} ${s.weight}%`).join(', ')}>
+              {sections.map((s: any, i: number) => <i key={s.id} className={'hc-seg s' + (i % 4)} style={{ flexGrow: s.weight }} />)}
+            </div>
+            <ul className="hc-legend">
+              {[...sections].sort((a: any, b: any) => b.weight - a.weight).slice(0, 4).map((s: any) => (
+                <li key={s.id}><i className={'hc-sw s' + (sections.indexOf(s) % 4)} />{s.short}<b>{s.weight}%</b></li>
+              ))}
+            </ul>
+            <p className="note">{track === 'gulf' ? 'SCFHS SNLE content shares' : 'NCLEX-RN 2026 test plan shares'}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-head"><h2>What the exam covers</h2></div>
+        <p className="sec-note">
+          {track === 'gulf' ? 'Saudi Nursing Licensure Examination, by nursing area.' : 'NCLEX-RN 2026 test plan, by category.'}
+        </p>
+        <div className="card pad">
+          {sections.map((s) => {
+            const n = counts.get(s.id) || 0;
+            const shown = s.weight;
+            return (
+              <div key={s.id} className="brow">
+                <div className="meta">
+                  <b>{s.name}</b>
+                  <span>{s.range ? `${s.range[0]}–${s.range[1]}%` : `${s.weight}%`} · {n} items</span>
+                </div>
+                <Bar pct={(shown / 40) * 100} />
+              </div>
+            );
+          })}
+          <p className="note">
+            Source: <a href={spec.source.url} target="_blank" rel="noreferrer">{spec.source.label}</a>
+          </p>
+        </div>
+      </section>
+
+      {last && (
+        <section className="sec">
+          <div className="card pad resume">
+            <div>
+              <span className="tag teal">Continue</span>
+              <h3>{sectionMeta(last.track, last.section).name}</h3>
+            </div>
+            <button className="btn p" data-gate="" onClick={() => go('practice', last.section)}>Continue <IconArrowRight size={18} /></button>
+          </div>
+        </section>
+      )}
+
+      <section className="sec">
+        <div className="grid-t">
+          {/* The two promo cards are the same card as the section cards below them,
+              because they are the same thing: a way into a section. The old version
+              was a card with a button inside it, sat directly above cards that are
+              themselves the button, which is two interaction models in one screen. */}
+          <button className="topic" onClick={() => go('jobs')}>
+            <div className="top"><div className="ic"><IconBriefcase size={20} stroke={1.8} /></div><span className="tag">Jobs</span></div>
+            <div><h3>Nursing vacancies by country</h3><p>Open postings from the boards the feed reads, grouped by the country they are in.</p></div>
+            <span className="topic-go">Browse jobs <IconChevronRight size={16} /></span>
+          </button>
+          <button className="topic" onClick={() => go('scholarships')}>
+            <div className="top"><div className="ic"><IconSchool size={20} stroke={1.8} /></div><span className="tag">Scholarships</span></div>
+            <div><h3>Scholarships and master&rsquo;s programmes</h3><p>Funding for a master&rsquo;s or a PhD, with what each one actually covers.</p></div>
+            <span className="topic-go">Browse funding <IconChevronRight size={16} /></span>
+          </button>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-head"><h2>Sections</h2><button className="btn g" onClick={() => go('learn')}>Study sheets <IconChevronRight size={16} /></button></div>
+        <div className="grid-t">
+          {sections.slice(0, 6).map((s) => (
+            <button key={s.id} className="topic" onClick={() => go('practice', s.id)}>
+              <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
+              <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
+            </button>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ learn
+
+function Learn({ bank, track, go, counts }: any) {
+  const sections = trackSections(track);
+  const collections = trackCollections(track);
+  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  return (
+    <>
+      <div style={{ marginBottom: 18 }}>
+        <h1>Study</h1>
+        <p className="sub">One screen per section.</p>
+      </div>
+      <div className="grid-t">
+        {sections.map((s: SectionMeta) => (
+          <button key={s.id} className="topic" onClick={() => go('learn', s.id)}>
+            <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
+            <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
+          </button>
+        ))}
+      </div>
+
+      {collections.length > 0 && (
+        <section className="sec">
+          <div className="sec-head"><h2>Focused practice</h2></div>
+          <p className="sub">Sets that cut across the categories.</p>
+          <div className="grid-t">
+            {collections.map((c: any) => {
+              const n = c.cases ? cases.length : bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length;
+              return (
+                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'c:' + c.id))}>
+                  <div className="top"><div className="ic"><Icon name={c.icon} /></div><span className="tag">{n} {c.cases ? 'cases' : 'items'}</span></div>
+                  <div><h3>{c.name}</h3><p>{c.blurb}</p></div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+function Recap({ bank, track, sectionId, go, store }: any) {
+  const [notes, setNotes] = useState<any[] | null>(null);
+  const meta = sectionMeta(track, sectionId);
+  useEffect(() => {
+    fetch(((import.meta as any).env?.BASE_URL || '/') + 'bank/notes.json', { cache: 'no-store' })
+      .then((r) => r.json()).then((d) => setNotes(d.sections || [])).catch(() => setNotes([]));
+  }, []);
+  const note = (notes || []).find((n) => n.track === track && sectionMeta(track, n.section).id === meta.id);
+  /* This route is count-only: it never loads a batch file, so counting bank.items always said zero
+     and the page told every visitor the section had no items. The counts are written into the
+     manifest at build time, which is where the Study list already reads them. */
+  const n = sectionCounts(bank, track).get(meta.id) ?? 0;
+  return (
+    <>
+      <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+      <div className="recap">
+        <span className="tag teal">{track === 'gulf' ? 'SNLE' : 'NCLEX-RN'}</span>
+        <h1>{meta.name}</h1>
+        <p className="sub">{note?.intro || meta.blurb}</p>
+        {notes === null && <p className="note">Loading the study sheet…</p>}
+        {notes !== null && !note && <div className="card pad"><p className="sub" style={{ margin: 0 }}>No study sheet for this section yet.</p></div>}
+        {note && (
+          <ul className="sheet">
+            {note.bullets.map((b: string) => <li key={b}>{b}</li>)}
+          </ul>
+        )}
+        <div className="actions">
+          <button className="btn p" data-gate="" onClick={() => go('practice', meta.id)}>Practise this section <IconArrowRight size={18} /></button>
+          {n === 0 && <span className="note">Items for this section are still being written.</span>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ practice
+
+/**
+ * The credit a multiple-response answer earned, at a glance: what was right, what was picked
+ * that cost, and whether the item counts. The rule is switchable, the items are not.
+ */
+function SataSummary({ item, answer, rule }: { item: Item; answer: Answer; rule: SataRule }) {
+  const s = scoreSata(item, answer, rule);
+  return (
+    <div className={'sata-sum' + (s.correct ? ' ok' : ' bad')}>
+      <div className="sata-sum-row">
+        <b>{s.hits} of {s.correctCount} right</b>
+        {s.misses > 0 && <span className="sata-sum-cost">{s.misses} wrong {s.misses === 1 ? 'pick' : 'picks'}</span>}
+        <span className="sata-sum-credit">credit {s.credit} of {s.correctCount}</span>
+        <span className="sata-sum-verdict">{s.correct ? 'Counts as correct' : 'Counts as wrong'}</span>
+      </div>
+      <div className="sata-sum-bar" aria-hidden="true">
+        <i style={{ width: `${Math.round(s.fraction * 100)}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRetry, store, setStore, go }: any) {
+  const collection = sectionId.startsWith('c:') ? COLLECTIONS.find((c) => c.id === sectionId.slice(2)) : null;
+  /* A question opened by id. This used to be read only when import.meta.env.DEV was true, so in a
+     production build the parameter was read and thrown away and the runner drew whatever it liked:
+     a tester could not tell a working id from an ignored one, because both put a valid question on
+     the screen. That is the failure this replaces. An id that does not resolve is now said out loud
+     below instead of being substituted, and nothing is filtered out of an explicitly named set - a
+     filter that silently drops the item somebody asked for is the same lie one layer down. */
+  const asked = useMemo(
+    () => (itemId ? String(itemId).split(',').map((s: string) => s.trim()).filter(Boolean) : null),
+    [itemId],
+  );
+  const askedItems = useMemo(
+    () => (asked ? asked.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) : null),
+    [asked, bank.items],
+  );
+  const askedMissing = useMemo(
+    () => (asked ? asked.filter((id: string) => !(askedItems || []).some((i: Item) => i.id === id)) : []),
+    [asked, askedItems],
+  );
+  /* The question decides the track. A shared link should open what it names, not whatever this
+     browser practised last. */
+  useEffect(() => {
+    const t = askedItems && askedItems.length ? (askedItems[0] as Item).track : null;
+    if (t && t !== track) setStore((s: any) => ({ ...s, track: t }));
+  }, [askedItems, track]);
+  const pool = useMemo(() => {
+    if (askedItems) return askedItems;
+    if (collection) return bank.items.filter((i: Item) => i.track === track && !i.caseId && collection.match(i));
+    if (sectionId === 'all') return bank.items.filter((i: Item) => i.track === track && !i.caseId);
+    return itemsForSection(bank, track, sectionId);
+  }, [bank, track, sectionId, askedItems, collection]);
+
+  const [set, setSet] = useState<Item[]>(() => (askedItems ? askedItems.slice(0, 10) : pickMixed(pool, 10)));
+  const [i, setI] = useState(0);
+  /** answer and checked state per item, so Previous brings the item back as it was left */
+  const [given, setGiven] = useState<Record<number, { pick: Answer; checked: boolean }>>({});
+  const [correctCount, setCorrectCount] = useState(0);
+  const [rule, setRule] = useState<SataRule>(() => getSataRule());
+  const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
+
+  /* The pool grows under a running session: the rest of the bank arrives after the first question
+     is readable. Keyed on the pool, this effect re-dealt the set every time a late group landed and
+     sent the learner back to question one. The deal is frozen per section instead, and the pool is
+     read through a ref so a bigger bank only changes the next set, never this one. */
+  const poolRef = useRef(pool);
+  poolRef.current = pool;
+  const poolKey = `${track}|${sectionId}|${collection ? collection.id : ''}|${askedItems ? 'asked' : ''}`;
+  /* Depends on whether the pool has arrived, not on its size: the first non-empty pool deals the
+     set once, and the later groups that grow the bank leave the running session alone. */
+  const poolEmpty = pool.length === 0;
+  useEffect(() => {
+    const fresh = poolRef.current;
+    setSet(askedItems ? askedItems.slice(0, 10) : pickMixed(fresh, 10));
+    setI(0); setGiven({}); setCorrectCount(0);
+  }, [poolKey, poolEmpty]);
+
+  useEffect(() => { if (set.length) markSeen([set[0].id]); }, [set]);
+  /* Explanations for the items actually dealt, and only those: a session that drew four sections
+     preloads four review groups, not twelve, and one that drew one section preloads one. */
+  useEffect(() => {
+    if (!set.length) return;
+    const secs = [...new Set(set.map((it: any) => String(it.section || '')).filter(Boolean))];
+    secs.forEach((sec) => preloadReview(track, sec));
+  }, [set, track]);
+
+  const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
+  const q = set[i];
+
+  // The section chooser lives on the practice page itself: without it the only way to practise one
+  // section was a "Practise this section" button buried on a Study page.
+  const chooser = (
+    <div className="practice-bar">
+      <label>
+        <span>Section</span>
+        <select value={sectionId} onChange={(e) => go('practice', e.target.value)} aria-label="Choose a practice section">
+          <option value="all">All sections</option>
+          {trackSections(track).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          {collection && <option value={sectionId}>{collection.name}</option>}
+        </select>
+      </label>
+      <span className="note">
+        {sectionId === 'all'
+          ? `${(typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : pool.length).toLocaleString('en-US')} standalone ${(typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : pool.length) === 1 ? 'item' : 'items'} available`
+          : `${pool.length.toLocaleString('en-US')} ${pool.length === 1 ? 'item' : 'items'} available`}
+      </span>
+    </div>
+  );
+
+  /* An id the bank does not have is answered here, by name, rather than with a different question.
+     While the bank is still arriving this says so instead of claiming the id does not exist. */
+  if (asked && askedMissing.length) {
+    /* The bank arrives asynchronously. Until it holds any items at all, "no such id" would be a
+       guess, so this says what it is doing rather than guessing wrong on the first paint. */
+    if (loading || !bank.items.length) {
+      return <div className="card pad empty"><p>Opening {asked.join(', ')}…</p></div>;
+    }
+    return (
+      <>
+        <button className="back" onClick={() => go('practice')}><IconArrowLeft size={16} /> Practice</button>
+        <Empty
+          kind="list"
+          title={askedMissing.length === 1 ? `No question with the id ${askedMissing[0]}` : `No questions with these ids: ${askedMissing.join(', ')}`}
+          body="Item ids look like nclex-0001. This address names an id the bank does not have, so it says that rather than opening a different question."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice')}>Open the practice index</button>}
+        />
+      </>
+    );
+  }
+
+  if (!set.length) {
+    if (loading) {
+      return <div className="card pad empty"><h3>Loading questions</h3><p>The questions for this selection are on their way.</p></div>;
+    }
+    if (expectedCount !== 0) {
+      return (
+        <>
+          <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+          <Empty
+            kind="down"
+            title="Questions did not load"
+            body="The question batch for this selection did not arrive. Try again."
+            actions={<button className="btn s" onClick={onRetry}>Try again</button>}
+          />
+        </>
+      );
+    }
+    return (
+      <>
+        <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+        <Empty
+          kind="list"
+          title="No questions in this section yet"
+          body="The question bank currently lists no questions for this section."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Practise all items</button>}
+        />
+      </>
+    );
+  }
+
+  if (!q) {
+    return (
+      <>
+      {chooser}
+      <div className="card pad empty">
+        <div className="ic"><IconCheck size={26} /></div>
+        <h3>Set finished</h3>
+        <p>{correctCount} of {set.length} right. A fresh set pulls items you have not seen before.</p>
+        <div className="actions" style={{ justifyContent: 'center' }}>
+          <button className="btn p" data-gate="" onClick={() => { setSet(pickMixed(pool, 10)); setI(0); setGiven({}); setCorrectCount(0); }}>New set</button>
+          <button className="btn s" onClick={() => go('progress')}>See your analytics</button>
+        </div>
+      </div>
+      </>
+    );
+  }
+
+  const cur = given[i] || { pick: emptyAnswer(q), checked: false };
+  const pick = cur.pick;
+  const checked = cur.checked;
+  const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
+
+  const check = () => {
+    const ok = isCorrect(q, pick);
+    setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
+    setCorrectCount((c) => c + (ok ? 1 : 0));
+    setStore((s: Store) => ({ ...s, last: { track, section: sectionId }, answers: { ...s.answers, [q.id]: { ok, at: Date.now() } }, mistakes: trackAnswer(s.mistakes || {}, q, ok, Date.now()) }));
+  };
+
+  const advance = () => {
+    const nx = i + 1;
+    setI(nx);
+    if (set[nx]) markSeen([set[nx].id]);
+  };
+
+  const back = () => {
+    const pv = i - 1;
+    if (pv < 0) return;
+    setI(pv);
+    if (set[pv]) markSeen([set[pv].id]);
+  };
+
+  return (
+    <>
+      {/* the practice screen had no heading at all: a screen reader got no page name, and the
+          heading order started at the item stem. The section name is deliberately not repeated
+          here, because it is already in the chooser directly below. */}
+      <h1 className="sr-only">{sectionId === 'all' ? 'Practice questions' : 'Practice questions · ' + meta.name}</h1>
+      {chooser}
+      {/* The section name was repeated here and in the chooser directly above it, and the item type
+          was the raw field value ("mcq", "sata"), which reads as a database dump. The row now says
+          where you are in the set, how hard the item is, and what kind of item it is, in words. */}
+      <div className="qhead">
+        <div>
+          <span className="qhead-n">Question {i + 1} of {set.length}</span>
+          <span className="tag level">{q.difficulty}</span>
+          <span data-free-slot="" />
+        </div>
+        <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+      </div>
+      <div className="card pad qcard">
+        <ItemView item={q} answer={pick} onChange={setPick} mode="app" disabled={checked} reveal={checked} />
+        {q.itemType === 'sata' && (
+          <div className="sata-rule" role="group" aria-label="Scoring rule for multiple-response items">
+            <span>Scoring</span>
+            <button className={rule === 'partial' ? 'on' : ''} onClick={() => pickRule('partial')}>Partial credit</button>
+            <button className={rule === 'all' ? 'on' : ''} onClick={() => pickRule('all')}>All or nothing</button>
+          </div>
+        )}
+        {checked && q.itemType === 'sata' && <SataSummary item={q} answer={pick} rule={rule} />}
+        {checked && <Explanations item={q} />}
+        <div className="actions">
+          <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
+          {!checked
+            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0))} onClick={check}>{pick === null ? 'Choose an answer' : 'Check answer'}</button>
+            : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ mock
+
+/* The SNLE paper is built to the blueprint: 40/30/20/10, with each section allowed to move by five
+   points. The full simulation is assembled to those shares instead of drawn flat from the pool,
+   because a flat draw put some section outside its band on one run in three. */
+const GULF_WEIGHTS = SECTIONS.filter((s: SectionMeta) => s.track === 'gulf').map((s: SectionMeta) => ({ id: s.id, weight: s.weight }));
+
+function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
+  const spec = SPECS[track as TrackId];
+  const [starting, setStarting] = useState<string | null>(null);
+  // The SNLE simulation is four-option single-best-answer only. Varied gulf types live in
+  // practice, never here, so no mock can carry a cloze, matrix or case screen into the exam shell.
+  // one counting convention: every item of the track, case-study items included, is counted everywhere.
+  // A case item only makes sense inside its six-screen set, so the mock draws from the standalone
+  // items; the Gulf simulation stays four-option single-best-answer, which is what keeps it at 200.
+  const pool = bank.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
+  /* The SNLE paper has no case sets, so the Gulf mock page must not offer one: a card there is the
+     site telling a candidate the mock contains something it does not. The Gulf case sets stay in
+     the bank and are reached from Study, where they are practice and are labelled as such. */
+  const cases = track === 'gulf' ? [] : bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  const full = spec.minItems;
+  // the exam's own minutes, without the scheduled break: the break is not exam time and the card
+  // must not count it as if it were
+  const examMinutes = spec.parts.reduce((n, p) => n + p.minutes, 0);
+  // the SNLE shell runs every attempt as two blocks, so its card says so: the exam's own counter is
+  // per block, and a card promising twenty items over a header reading "of 10" reads as a short-change
+  const splitInTwo = (o: any) => track === 'gulf' && !o.caseId && (o.items || 0) > 1;
+  /* The batches arrive long after the first paint - 101 files, minutes on a phone - so a number
+     derived from bank.items is a zero that means "not loaded", not "not there". Until the items
+     are in, the same numbers come from the manifest the page already holds; while even that is
+     missing the card says it is loading rather than showing a zero. */
+  const itemsReady = bank.items.length > 0;
+  const poolCount: number | null = itemsReady ? pool.length
+    : typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : null;
+  const caseScreens: number | null = itemsReady ? (cases[0]?.items.length || 0)
+    : bank.casesByTrack?.[track]?.first?.screens ?? null;
+  const options = [
+    { id: 'quick', title: track === 'nclex' ? 'Quick practice run' : 'Quick mock', items: poolCount == null ? null : Math.min(20, poolCount), minutes: Math.round(20 * spec.paceMinutes), blurb: track === 'nclex' ? 'Twenty items in the app\u2019s own practice interface. Practice, not the exam, and it does not wear the exam chrome.' : 'A short timed set across every section, to check your pace.' },
+    { id: 'case', title: 'Case study set', items: caseScreens, minutes: Math.round(((caseScreens || 6) * spec.paceMinutes)),
+      /* The sentence has to describe the set the button will actually open: it said "six linked
+         screens" while the Gulf sets are four, which is the kind of prose that goes stale the moment
+         a set is written to a different step count. The badge was already generated; this now is. */
+      blurb: caseScreens
+        ? `One full case study: ${caseScreens} linked screens, one per clinical-judgment step.`
+        : 'One full case study, one screen per clinical-judgment step.',
+      caseId: cases[0]?.id },
+    { id: 'half', title: 'Half mock', items: poolCount == null ? null : Math.min(Math.round(full / 2), poolCount), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
+    { id: 'full', title: 'Full simulation', items: full, minutes: examMinutes, blurb: track === 'nclex' ? `${full} items, the official minimum, up to ${Math.round(examMinutes / 60)} hours: the real exam adapts between ${spec.minItems} and ${spec.maxItems} items inside that clock.` : `${full} items, ${Math.round(examMinutes / 60)} hours, the real interface and the real clock.` },
+  /* The case card used to be hidden on the Gulf track because the SNLE simulation is four-option
+     single-best-answer only. A case set never enters that shell: startExam picks the app shell for
+     any list that carries a case item, which is where Gulf case screens belong. So the card shows
+     on whichever track actually holds case sets, and is absent rather than empty on one that does
+     not. */
+  ].filter((o) => o.id !== 'case' || cases.length > 0);
+  return (
+    <>
+      <div style={{ marginBottom: 18 }}>
+        <h1>Mock exam</h1>
+        {/* said before the click, not at the click: the mock is behind the account, and a
+            visitor who is told here signs up; one who is surprised at Start leaves */}
+        <p className="sub" style={{ margin: '8px 0 0' }}>Sitting a mock needs an account. It is free, and it is what keeps your score and your progress.</p>
+      </div>
+
+      {resume && (
+        <div className="card pad resume" style={{ marginBottom: 18 }}>
+          <div>
+            <span className="tag teal">Exam in progress</span>
+            <h3>{resume.title}</h3>
+          </div>
+          <button className="btn p" data-gate="" onClick={() => resumeExam && resumeExam()}>Resume</button>
+        </div>
+      )}
+
+      <div className="grid-t">
+        {options.map((o) => {
+          const loading = o.items === null;
+          const n = o.items ?? 0;
+          const short = !loading && !(o as any).caseId && itemsReady && pool.length < n;
+          const disabled = loading || n === 0 || short;
+          const label = loading ? 'Loading the bank…'
+            : n === 0 ? 'No items for this set in the bank yet'
+            : short ? 'Not enough items in the bank for this set yet'
+            : 'Start';
+          return (
+            <div key={o.id} className="topic" style={{ cursor: 'default' }}>
+              {/* The badge says the size of the set, and nothing else. It used to carry the block
+                  structure too, which turned a badge into a sentence: it wrapped to two lines and
+                  spread into a full-width capsule sitting on top of the clock. A badge is a fact,
+                  a sentence goes in the body. */}
+              <div className="top"><div className="ic"><IconClock /></div><span className="tag">{loading ? 'Loading…'
+                : `${n} items · ${o.minutes} min`}</span></div>
+              <div><h3>{o.title}</h3><p>{o.blurb}</p>
+                {!loading && splitInTwo(o) && (
+                  <p className="note">Two blocks of {Math.ceil(n / 2)}, {Math.round(o.minutes / 2)} minutes each.</p>
+                )}
+                {short && <p className="note">This set needs {n} items; the bank holds {pool.length}.</p>}
+              </div>
+              <button className="btn p" data-gate="" disabled={disabled} onClick={async () => {
+                if (loading) return;
+                /* Start must open the first question, never an empty shell. The picker has been
+                   warming the bank since it mounted, so this is normally already in memory and the
+                   await costs nothing; if it is not, the button says so for the moment it takes. */
+                if (starting) return;
+                setStarting(o.id);
+                try {
+                  const ready = bank.items.length ? bank : await loadBank();
+                  const rpool = ready.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
+                  const rcases = ready.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+                  const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
+                  const list = forcedId ? forcedId.split(',').map((id) => ready.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
+                    : (o as any).caseId ? (rcases.find((c: any) => c.id === (o as any).caseId)?.items || [])
+                      : track === 'gulf' ? pickExamSet(rpool, n, GULF_WEIGHTS, readSeen()) : pickItems(rpool, n);
+                  startExam(list, `${spec.name} · ${o.title}`, o.minutes);
+                } finally { setStarting(null); }
+              }}>
+                {starting === o.id ? 'Starting…' : label}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* The simulation card already describes the real exam's routing. What the candidate still
+          needs at the point of starting is the plain difference between that and what they are
+          about to sit: this mock is fixed length. One line, no hedging, and it does not pretend
+          the mock adapts. */}
+      {track === 'nclex' && (
+        <p className="note">This mock is a fixed length. The real NCLEX-RN adapts to your answers and can stop at {spec.minItems} items or run to {spec.maxItems}, so a fixed set rehearses the items, not the routing.</p>
+      )}
+
+      <section className="sec">
+        <div className="sec-head"><h2>Blueprint readiness</h2></div>
+        <p className="sub">The bank holds {trackTotal(bank, track)} items for this track.</p>
+        <div className="panel">
+          {trackSections(track).map((s: SectionMeta) => (
+            <div key={s.id} style={{ marginBottom: 14 }}>
+              <div className="meta"><b>{s.name}</b><span>{counts.get(s.id) || 0} items</span></div>
+              <Bar pct={Math.min(100, ((counts.get(s.id) || 0) / 25) * 100)} />
+            </div>
+          ))}
+        </div>
+        {cases.length > 0 && <p className="note">{cases.length} case stud{cases.length > 1 ? 'ies' : 'y'} in the bank, {cases.reduce((n: number, c: any) => n + c.items.length, 0)} linked screens.</p>}
+      </section>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ cases
+
+function Cases({ bank, track, go, startExam, pace }: any) {
+  // Each track keeps its own case library: a Gulf visitor sees the Gulf sets, an NCLEX visitor the
+  // NCLEX ones. The sets are written to different step counts, so the line under the title is
+  // worked out from the sets actually on screen rather than hard-coded.
+  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  const perCase = new Set<number>(cases.map((c: any) => c.items.length as number));
+  const firstCount = [...perCase][0];
+  const SCREEN_WORDS: Record<number, string> = { 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven' };
+  const screensLine = perCase.size === 1 && firstCount
+    ? `${SCREEN_WORDS[firstCount] || firstCount} linked screens per case.`
+    : 'One screen per clinical-judgment step.';
+  const [open, setOpen] = useState<string | null>(null);
+  if (!cases.length) {
+    return (
+      <>
+        <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
+        <Empty
+          kind="list"
+          title="No case studies in the bank yet"
+          body="Each case is a set of linked screens that walk the clinical-judgment steps: recognise, analyse, prioritise, plan, act, evaluate."
+        />
+      </>
+    );
+  }
+  const active = cases.find((c: any) => c.id === open);
+  if (active) {
+    return (
+      <>
+        <button className="back" onClick={() => setOpen(null)}><IconArrowLeft size={16} /> Case studies</button>
+        <h1 style={{ marginBottom: 10 }}>{active.title}</h1>
+        <p className="sub">{active.stem}</p>
+        {startExam && active.items.length > 0 && (
+          <div style={{ margin: '0 0 18px' }}>
+            <button
+              className="btn p"
+              data-gate=""
+              onClick={() => startExam(active.items, `Case study · ${active.title}`, Math.round(active.items.length * (pace || 1.4)))}
+            >
+              Practise this case <IconArrowRight size={18} />
+            </button>
+          </div>
+        )}
+        <div className="exhibits">
+          {active.exhibits.map((e: any) => (
+            <div key={e.label} className="card pad exhibit">
+              <h4>{e.label}</h4>
+              {e.body.split('\n').map((l: string, i: number) => <p key={i}>{l}</p>)}
+            </div>
+          ))}
+        </div>
+        <div className="steps">
+          {active.items.map((it: Item, k: number) => (
+            <details key={it.id} className="card pad step">
+              <summary><span className="tag teal">Screen {k + 1}</span><b>{it.cjStep?.replace(/_/g, ' ')}</b></summary>
+              <ItemView item={it} answer={emptyAnswer(it)} onChange={() => {}} mode="app" disabled reveal />
+              <Explanations item={it} />
+            </details>
+          ))}
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <div style={{ marginBottom: 18 }}>
+        <h1>Case studies</h1>
+        <p className="sub">{screensLine}</p>
+      </div>
+      <div className="grid-t">
+        {cases.map((c: any) => (
+          <button key={c.id} className="topic" onClick={() => setOpen(c.id)}>
+            <div className="top"><div className="ic"><IconLayersLinked /></div><span className="tag">{c.items.length} screens</span></div>
+            <div><h3>{c.title}</h3><p className="clamp-3">{clipWords(c.stem, 108)}</p></div>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ mistakes
+
+function Mistakes({ bank, track, store, startExam, go }: any) {
+  const rows = Object.entries(store.mistakes || {})
+    .map(([id, m]: any) => ({ it: bank.items.find((i: Item) => i.id === id) as Item | undefined, m }))
+    .filter((r: any) => r.it && r.it.track === track && (r.m.days || []).length < 2)
+    .sort((a: any, b: any) => b.m.wrong - a.m.wrong || b.m.lastWrongAt - a.m.lastWrongAt);
+  const items = rows.map((r: any) => r.it) as Item[];
+  const count = items.length;
+  const spec = SPECS[track];
+  const minutes = Math.max(10, Math.min(spec.parts.reduce((n: number, p: any) => n + p.minutes, 0), count * 1.5));
+  const reason = (m: any) =>
+    (m.days || []).length === 0 ? 'needs two correct answers, on two different days' : 'needs one more correct, on another day';
+
+  return (
+    <>
+      <h1 style={{ marginBottom: 8 }}>Mistakes</h1>
+      <p className="sub">Every item you have answered wrong on this track.</p>
+
+      {count === 0 ? (
+        <Empty
+          kind="list"
+          title="Nothing in the collection yet"
+          body="Every item you answer wrong in a practice set or a mock lands here, with the section it came from and how many times you have missed it. An item clears once you have answered it correctly twice, on two different days."
+          actions={<button className="btn p" data-gate="" onClick={() => go('practice', 'all')}>Start practising</button>}
+        />
+      ) : (
+        <div className="card pad sheet-in mist-hero">
+          <div>
+            <b className="mist-count">{count}</b>
+            <span className="mist-count-label">{count === 1 ? 'item to clear' : 'items to clear'}</span>
+          </div>
+          <div className="mist-hero-copy">
+            <h3>Drill only what is still wrong</h3>
+          </div>
+          <button className="btn p" data-gate="" onClick={() => startExam(items, 'Mistakes drill', minutes)}>
+            Start the drill
+          </button>
+        </div>
+      )}
+
+      {count > 0 && (
+        <div className="card pad sheet-in" style={{ marginTop: 18 }}>
+          <div className="mist-head">
+            <h3 style={{ margin: 0 }}>What is still in it</h3>
+            <button className="btn s" onClick={() => go('practice', 'all')}>Practise all sections</button>
+          </div>
+          {rows.map((r: any) => (
+            <div className="mist-row" key={r.it.id}>
+              <div className="mist-row-main">
+                <span className={'pill ' + ((r.m.days || []).length ? 'a' : 'r')}>
+                  {(r.m.days || []).length ? 'half way' : 'not yet right'}
+                </span>
+                <span className="mist-stem">{r.it.stem}</span>
+              </div>
+              <div className="mist-row-meta">
+                <span>{sectionMeta(r.it.track, r.it.section).name}</span>
+                <span>missed {r.m.wrong}{r.m.wrong === 1 ? ' time' : ' times'}</span>
+                <span className="mist-reason">{reason(r.m)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ results
+
+function Results({ bank, result, go }: any) {
+  if (!result) {
+    return (
+      <Empty
+        kind="data"
+        title="No exam result yet"
+        body="A mock exam's score and its question-by-question review appear here once you finish one."
+        actions={<button className="btn p" onClick={() => go('mock')}>Take a mock</button>}
+      />
+    );
+  }
+  const items = result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) as Item[];
+  const rows = items.map((it) => ({ it, ok: isCorrect(it, result.answers[it.id] ?? null), a: result.answers[it.id] ?? null }));
+  const score = rows.filter((r) => r.ok).length;
+  const pct = Math.round((score / Math.max(1, rows.length)) * 100);
+  const secs = Math.round((result.finishedAt - result.startedAt) / 1000);
+  // never let a short attempt call itself a full simulation, even from an older saved result
+  const honestTitle = /full simulation/i.test(result.title) && rows.length < SPECS[result.track as TrackId].minItems
+    ? `Simulation · ${rows.length} items`
+    : result.title;
+  const bySection = new Map<string, { n: number; ok: number; name: string }>();
+  rows.forEach((r) => {
+    const meta = sectionMeta(result.track, r.it.section);
+    const cur = bySection.get(meta.id) || { n: 0, ok: 0, name: meta.name };
+    cur.n += 1; cur.ok += r.ok ? 1 : 0;
+    bySection.set(meta.id, cur);
+  });
+  return (
+    <>
+      <h1 style={{ marginBottom: 6 }}>{honestTitle}</h1>
+      <p className="sub">
+        {result.reason === 'timeout' ? 'Time ran out. ' : ''}
+        {secs < 60 ? `Finished in ${secs} seconds.` : `Finished in ${Math.floor(secs / 60)} min ${secs % 60} s.`}
+      </p>
+      <div className="score-hero card pad glow sheet-in">
+        <div className="score-ring">
+          <Ring value={pct} label="score" size={150} />
+          <div className="score-meta">
+            <b>{score} of {rows.length} correct</b>
+            <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
+          </div>
+        </div>
+        <div className="actions" style={{ margin: 0 }}>
+          <button className="btn p" onClick={() => go('mock')}>Another mock</button>
+          <button
+            className="btn s"
+            onClick={() => document.querySelector('.rv')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          >
+            Review every question
+          </button>
+          <button className="btn s" onClick={() => go('mistakes')}>Work on your mistakes</button>
+          <button className="btn s" onClick={() => go('progress')}>See your analytics</button>
+        </div>
+      </div>
+      <Review items={items} answers={result.answers} title={honestTitle} />
+      <div className="card pad sheet-in" style={{ marginTop: 18 }}>
+        <h3 style={{ marginBottom: 14 }}>By section</h3>
+        {[...bySection.values()].map((s) => (
+          <div key={s.name} style={{ marginBottom: 14 }}>
+            <div className="meta"><b>{s.name}</b><span>{s.ok}/{s.n}</span></div>
+            <Bar pct={(s.ok / s.n) * 100} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}

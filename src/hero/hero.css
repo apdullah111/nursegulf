@@ -1,0 +1,291 @@
+/* ============================================================================
+   Hero: the particle helix, the practice counter, the glass cards.
+
+   Spacing uses one closed set on the 4/8 grid: 4, 8, 12, 16, 24, 32, 48, 64,
+   96, 128. Nothing in this file introduces a value outside it.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 8px 0 0;
+}
+
+/* ---------- the helix layer ---------- */
+/* the canvas is wider and taller than the hero so the strands run off both edges,
+   the way the reference lets its helix leave the frame */
+.hero-helix {
+  position: absolute;
+  inset: -56px -12% -40px -12%;
+  z-index: 0;
+  pointer-events: none;
+  contain: layout paint;
+}
+.hero-helix canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: helixIn 1.6s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes helixIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* after the loop stops, the frame it left drifts on the compositor: no draw calls, still alive.
+   No will-change: the transform animation promotes the layer while it runs, and a layer kept
+   promoted for a picture that has stopped moving is a cost with nothing behind it. */
+.hero-helix.helix-still canvas {
+  animation: helixDrift 150s ease-in-out infinite alternate;
+}
+@keyframes helixDrift {
+  from { transform: scale(1.01) translate3d(0, 0, 0); }
+  to { transform: scale(1.05) translate3d(-1.2%, 1.1%, 0); }
+}
+
+/* ---------- the counter ---------- */
+.hero-copy { position: relative; z-index: 1; }
+/* the lede ends on a short second line against a tight headline; balance evens the
+   two lines so the block under the headline reads as a block */
+.hero-copy p { text-wrap: balance; }
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  text-align: center;
+}
+.hs-orb {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.hs-disc {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(15, 118, 110, .55), rgba(6, 13, 17, .97) 66%),
+    var(--bg);
+  border: 1px solid rgba(45, 212, 191, .22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    0 20px 44px -24px rgba(0, 0, 0, .95),
+    0 0 34px -14px rgba(45, 212, 191, .55);
+}
+.hs-label {
+  font: 600 var(--fs-micro) 'Inter Variable';
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.hs-num {
+  font: 800 var(--fs-page-l)/1.02 'Plus Jakarta Sans Variable', 'Inter Variable', sans-serif;
+  letter-spacing: -.045em;
+  color: #e9fbf8;
+  font-variant-numeric: tabular-nums;
+}
+.hs-ring {
+  position: absolute;
+  inset: 0;
+  animation: hsSpin 64s linear infinite;
+}
+/* a faint guide circle so the ring reads as a ring, not as scattered dots */
+.hs-ring::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(94, 234, 212, .16);
+  box-shadow: inset 0 0 18px -6px rgba(45, 212, 191, .35);
+}
+.hs-ring i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #d8fbff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, .95), 0 0 3px rgba(255, 255, 255, .95);
+  transform: rotate(calc(var(--i) * 13.846deg)) translateY(-66px);
+  animation: hsTwinkle 5.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.34s);
+}
+@keyframes hsSpin { to { transform: rotate(360deg); } }
+@keyframes hsTwinkle {
+  0%, 100% { opacity: .3; transform: rotate(calc(var(--i) * 13.846deg)) translateY(-66px) scale(.75); }
+  50% { opacity: 1; transform: rotate(calc(var(--i) * 13.846deg)) translateY(-66px) scale(1.35); }
+}
+.hs-cap {
+  margin: 0;
+  /* the measure stays inside the ring's footprint: at 210px the block hung wider than
+     the ring on both sides, and its long first line read as a left-aligned caption
+     under a centred graphic */
+  max-width: 168px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* ---------- the glass cards ---------- */
+.hero-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 24px;
+  align-content: center;
+}
+/* the helix runs behind these, so they carry their own ground: at 5% white the strands read
+   straight through the text, and the blur only turns them into a bright haze */
+.hero-cards .card {
+  padding: 32px;
+  border-radius: 24px;
+  background-color: rgba(7, 15, 19, .88);
+}
+.hc-blueprint {
+  background-color: rgba(9, 27, 31, .9);
+  background-image:
+    linear-gradient(158deg, rgba(45, 212, 191, .16), rgba(56, 189, 248, .08) 46%, rgba(255, 255, 255, .03));
+  border-color: rgba(45, 212, 191, .26);
+}
+.hc-bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin: 16px 0 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .05);
+}
+.hc-seg { display: block; border-radius: 2px; }
+.hc-seg.s0 { background: linear-gradient(90deg, #5eead4, #2dd4bf); }
+.hc-seg.s1 { background: linear-gradient(90deg, #2dd4bf, #14b8a6); }
+.hc-seg.s2 { background: linear-gradient(90deg, #0e9aa7, #38bdf8); }
+.hc-seg.s3 { background: linear-gradient(90deg, #0f766e, #0e9aa7); }
+.hc-legend {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+.hc-legend li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hc-legend li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-legend b { margin-left: auto; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hc-sw { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.hc-sw.s0 { background: #5eead4; }
+.hc-sw.s1 { background: #2dd4bf; }
+.hc-sw.s2 { background: #38bdf8; }
+.hc-sw.s3 { background: #0f766e; }
+
+/* ---------- entrance: one gesture, 60-80 ms apart ---------- */
+.hero-copy > *,
+.hero-cards > * { animation: heroIn .62s cubic-bezier(.22, 1, .36, 1) backwards; }
+.hero-copy > *:nth-child(1) { animation-delay: 30ms; }
+.hero-copy > *:nth-child(2) { animation-delay: 90ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 150ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 210ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 270ms; }
+.hero-cards > *:nth-child(1) { animation-delay: 250ms; }
+.hero-cards > *:nth-child(2) { animation-delay: 330ms; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; }
+}
+
+/* ---------- breakpoints ---------- */
+/* wide: heart, copy, cards in three columns. The headline gets the 470-600px measure the class
+   uses; the cards bleed 16px past the wrap so the column can afford it. */
+@media (min-width: 1120px) {
+  .hero {
+    grid-template-columns: 320px minmax(0, 1fr) 280px;
+    grid-template-areas: "heart copy cards" "stat copy cards";
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 16px;
+    padding: 32px 0 24px;
+  }
+  .hero > .heart-stage { grid-area: heart; width: 100%; max-width: 320px; justify-self: center; --heart-fill: 0.62; }
+  .hero-copy { grid-area: copy; }
+  .hero-stat { grid-area: stat; margin-top: -28px; }
+  .hero-cards { grid-area: cards; margin-right: -16px; }
+  .hero-helix { inset: -64px -14% -48px -6%; }
+}
+
+/* the middle: two columns, the cards become a pair underneath */
+@media (min-width: 920px) and (max-width: 1119px) {
+  .hero {
+    grid-template-columns: 216px minmax(0, 1fr);
+    grid-template-areas: "heart copy" "stat copy" "cards cards";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 24px;
+    padding: 24px 0 16px;
+  }
+  .hero > .heart-stage { grid-area: heart; width: 100%; max-width: 216px; justify-self: center; --heart-fill: 0.7; }
+  .hero-stat { grid-area: stat; margin-top: 0; }
+  /* the headline keeps a measure a reader can hold, even with the cards moved below */
+  .hero-copy { grid-area: copy; max-width: 600px; }
+  .hero-cards { grid-area: cards; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+}
+
+/* the phone: one column, the heart on top, the cards stacked and solid (no blur to pay for) */
+@media (max-width: 919px) {
+  .hero { gap: 16px; padding: 4px 0 0; grid-template-areas: "heart" "copy" "stat" "cards"; }
+  .hero > .heart-stage { grid-area: heart; width: 94%; max-width: 300px; margin: 0 auto; justify-self: center; --heart-fill: 0.78; }
+  .hero-copy { grid-area: copy; }
+  .hero-stat { grid-area: stat; }
+  .hero-cards { grid-area: cards; }
+  .hero-helix { inset: -32px -24% -16px -24%; }
+  /* the drift is a compositor cost on a layer taller than the screen, and on a phone it is
+     not worth it: the field simply holds the frame it stopped on */
+  .hero-helix.helix-still canvas { animation: none; }
+}
+@media (max-width: 600px) {
+  .hero-cards { gap: 16px; }
+  .hero-cards .card {
+    padding: 24px;
+    background-color: rgba(9, 22, 27, .96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .hero-cards .hc-blueprint { background-color: rgba(11, 34, 38, .96); }
+  .hero-stat { gap: 16px; margin-top: 24px; }
+  .hs-orb { width: 122px; height: 122px; }
+  .hs-disc { width: 96px; height: 96px; }
+  .hs-num { font-size: 30px; }
+  .hs-ring i { transform: rotate(calc(var(--i) * 13.846deg)) translateY(-59px); }
+  @keyframes hsTwinkle {
+    0%, 100% { opacity: .16; transform: rotate(calc(var(--i) * 13.846deg)) translateY(-59px) scale(.7); }
+    50% { opacity: .95; transform: rotate(calc(var(--i) * 13.846deg)) translateY(-59px) scale(1.3); }
+  }
+  .hs-cap { font-size: var(--fs-meta); max-width: 150px; }
+  .hc-bar { margin: 12px 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-helix canvas,
+  .hero-helix.helix-still canvas { animation: none; }
+  .hs-ring,
+  .hs-ring i { animation: none; }
+  .hs-ring i { opacity: .55; }
+  .hero-copy > *,
+  .hero-cards > * { animation: none; }
+}

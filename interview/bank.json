@@ -424,7 +424,8 @@
           }
         }
       ],
-      "country": ""
+      "country": "",
+      "finding": "General nursing interview questions with no hospital attached, marked as general on every item."
     },
     {
       "id": "magdi-yacoub",
@@ -524,7 +525,8 @@
       "country": "Egypt",
       "logo_source": "https://myf-egypt.org/img/logo.png",
       "photo": "photos/magdi-yacoub.webp",
-      "photo_source": "https://myf-egypt.org/uploads/MainSlider/8newbannerdesktop.jpg"
+      "photo_source": "https://myf-egypt.org/uploads/MainSlider/8newbannerdesktop.jpg",
+      "finding": "Official vacancies and an open recruitment day found. No published nursing interview account found in English or Arabic; the questions here are general preparation and say so."
     },
     {
       "id": "al-nas",
@@ -748,7 +750,8 @@
       "country": "Egypt",
       "logo_source": "https://alnas-hospital.com/storage/settings/01KDPWEBGCH01217J2DDVTJSF6.png",
       "photo": "photos/al-nas.webp",
-      "photo_source": "https://alnas-hospital.com/storage/1131/01M5CQ3YHAZBFXWKNF1KSXX82H.jpg"
+      "photo_source": "https://alnas-hospital.com/storage/1131/01M5CQ3YHAZBFXWKNF1KSXX82H.jpg",
+      "finding": "7 questions reported from this hospital's interview, each with its source, plus 4 general. Hiring route from their own careers page."
     },
     {
       "id": "saudi-german",
@@ -890,7 +893,8 @@
       "country": "Egypt",
       "logo_source": "https://sgheg.com/images/logos/SGH-cairo-logo-02-min.webp",
       "photo": "photos/saudi-german.webp",
-      "photo_source": "https://sgheg.com/images/about/Cairo-min_result.webp"
+      "photo_source": "https://sgheg.com/images/about/Cairo-min_result.webp",
+      "finding": "2 questions reported from this hospital's interview, each with its source, plus 4 general. Hiring route from their own careers site."
     },
     {
       "id": "dar-al-fouad",
@@ -1100,7 +1104,8 @@
       "country": "Egypt",
       "logo_source": "https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2025/02/dar-logo.png",
       "photo": "photos/dar-al-fouad.webp",
-      "photo_source": "https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2024/02/DSC_3077-1-scaled.jpg"
+      "photo_source": "https://daralfouadnasrcity.alameda-hc.com/wp-content/uploads/sites/3/2024/02/DSC_3077-1-scaled.jpg",
+      "finding": "6 questions reported from this hospital's interview, each with its source, plus 4 general. Hiring route through the group's careers page."
     },
     {
       "id": "cleopatra",
@@ -1198,7 +1203,8 @@
         }
       ],
       "country": "Egypt",
-      "logo_source": "https://cleopatrahospitals.com/themekit/media/logos/logo_en.png"
+      "logo_source": "https://cleopatrahospitals.com/themekit/media/logos/logo_en.png",
+      "finding": "Official careers page found, no live vacancy list and no published interview account. The questions here are general preparation and say so."
     },
     {
       "id": "kfshrc",
@@ -1300,7 +1306,104 @@
             "label": "General preparation, not this hospital's question"
           }
         }
-      ]
+      ],
+      "finding": "Official careers portal and recruitment process found. No published nursing question set from the hospital or its candidates was found; the preparation here is general and says so."
+    },
+    {
+      "id": "kfmc",
+      "kind": "hospital",
+      "name": "King Fahad Medical City",
+      "short": "KFMC",
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "rank": 2,
+      "logo": "logos/kfmc.png",
+      "logo_source": "https://www.kfmc.med.sa/_catalogs/masterpage/Responsive/images/logo-01.png",
+      "photo": "photos/kfmc.webp",
+      "photo_source": "https://www.kfmc.med.sa/EN/HomeSlider/12.jpg",
+      "listed": {
+        "label": "KFMC careers portal",
+        "url": "https://vacancy.kfmc.med.sa/EN/Vacancies.aspx"
+      },
+      "note": "A large Ministry of Health medical city in Riyadh. It publishes its recruitment journey but no nursing interview questions, so this card gives you the route, what the process looks like and general preparation rather than a question list under its name.",
+      "hiring": {
+        "source": {
+          "label": "KFMC Recruitment Journey (official)",
+          "url": "https://www.kfmc.med.sa/EN/JoinUs/Pages/Recruitment.aspx"
+        },
+        "lines": [
+          "Search the vacancies portal for the post, then apply online: you must register a username and password before you can submit a CV.",
+          "Name exactly as written in your passport, current contact numbers, and the highest degree you hold with the programme dates in month and year.",
+          "List each role separately if you held more than one job in the same organisation, and account for any gap in employment."
+        ]
+      },
+      "items": [
+        {
+          "id": "kfmc-g1",
+          "origin": "generic",
+          "prompt": "How would you prepare a patient for a procedure they are anxious about?",
+          "options": [
+            "Tell them not to worry and get on with it",
+            "Explain what will happen step by step, check what they understood, answer questions and get consent",
+            "Give them the leaflet and leave them to read it",
+            "Ask the doctor to explain everything"
+          ],
+          "correct": 1,
+          "why": "Anxiety drops when the patient knows the sequence and has had a chance to ask. Explaining, checking understanding and confirming consent is the nursing part; the leaflet alone is not.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfmc-g2",
+          "origin": "generic",
+          "prompt": "A colleague asks you to witness a controlled drug check while they are clearly rushed. What do you do?",
+          "options": [
+            "Sign quickly to keep the ward moving",
+            "Do the check properly, count together and confirm the entry before signing",
+            "Refuse to witness at all",
+            "Sign and report it later"
+          ],
+          "correct": 1,
+          "why": "The signature is a legal record that the count happened. Doing it properly takes seconds; doing it fast is how discrepancies and harm begin.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfmc-g3",
+          "origin": "generic",
+          "prompt": "You suspect a patient is being harmed at home. What are your first steps?",
+          "options": [
+            "Ask the family directly and accept their answer",
+            "Assess and document objectively, follow the hospital safeguarding policy and escalate to the named safeguarding lead",
+            "Do nothing without proof",
+            "Tell the patient to call the police"
+          ],
+          "correct": 1,
+          "why": "Suspicion is enough to escalate. Document what you observed in the patient's own words, follow the safeguarding pathway, and do not investigate alone.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        },
+        {
+          "id": "kfmc-g4",
+          "origin": "generic",
+          "prompt": "What would you do in your first month here to become safe on the ward?",
+          "options": [
+            "Wait to be told what to do",
+            "Learn the ward's policies, the emergency trolley, the escalation numbers and who to ask, and ask for a preceptor",
+            "Only do tasks you already know",
+            "Work extra shifts to learn faster"
+          ],
+          "correct": 1,
+          "why": "Safety comes from knowing the local system: policies, equipment location, escalation route and a named person to check with. Say that plainly.",
+          "source": {
+            "label": "General preparation, not this hospital's question"
+          }
+        }
+      ],
+      "finding": "Official recruitment route and process found. No published nursing interview questions from this hospital or its candidates were found, so the questions here are general preparation and say so."
     }
   ]
 }

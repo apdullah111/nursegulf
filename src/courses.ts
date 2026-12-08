@@ -1,0 +1,375 @@
+/* Feed paths are site-root paths, never page-relative: a page at /pathway/egypt/ must ask the
+   site root for its data, not its own folder. */
+const BASE = (import.meta as any).env?.BASE_URL || '/';
+// Courses and events feeds.
+//
+// Two more files written by a collector, fetched at runtime exactly like jobs/index.json:
+// courses/index.json and events/index.json. Nothing here invents a course, an event, a
+// certificate or a date - every row on screen came out of those files. A missing file is not
+// an error a visitor should ever see: the section simply has nothing to show.
+
+export type Course = {
+  id: string;
+  title: string;
+  provider: string;
+  country: string;
+  online: boolean;
+  level: string;
+  language: string;
+  duration: string;
+  durationHours: number | null;
+  topics: string[];
+  certificate: string;
+  /** the collector's own confirmation that the certificate is free from the issuing body */
+  certificateFree: boolean;
+  accreditedBy: string;
+  /** a diploma's awarding body; empty on a course */
+  awardedBy: string;
+  /** the standing of the issuing body, 1 strongest to 5 weakest; null when the file has none */
+  prestige: number | null;
+  covers: string;
+  whoCanApply: string;
+  cost: string;
+  url: string;
+  directLink: string;
+  lastChecked: string;
+};
+
+export type EventItem = {
+  id: string;
+  title: string;
+  organiser: string;
+  mode: string;
+  country: string;
+  city: string;
+  starts: string;
+  ends: string;
+  language: string;
+  level: string;
+  topics: string[];
+  /** the file's own wording for the dates when they are not a single day */
+  dateText: string;
+  recurring: boolean;
+  free: boolean;
+  fee: string;
+  url: string;
+  directLink: string;
+  prestige: number | null;
+  lastChecked: string;
+};
+
+export type Loaded<T> =
+  | { kind: 'ok'; rows: T[]; generatedAt: string | null }
+  | { kind: 'missing' }
+  | { kind: 'error' };
+
+export const COURSES_PATH = 'courses/index.json';
+export const EVENTS_PATH = 'events/index.json';
+export const DIPLOMAS_PATH = 'diplomas/index.json';
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+const httpUrl = (v: unknown) => {
+  const s = str(v);
+  return /^https?:\/\//i.test(s) ? s : '';
+};
+const list = (raw: any, ...keys: string[]) => {
+  for (const k of keys) if (Array.isArray(raw?.[k])) return raw[k];
+  return Array.isArray(raw) ? raw : [];
+};
+
+/** topics arrive as an array or as a comma-separated line */
+const topicsOf = (v: unknown): string[] => {
+  if (Array.isArray(v)) return v.map(str).filter(Boolean);
+  const s = str(v);
+  return s ? s.split(/[,;]/).map((x) => x.trim()).filter(Boolean) : [];
+};
+
+const rank = (v: unknown): number | null => {
+  const n = typeof v === 'number' ? v : typeof v === 'string' ? Number(v) : NaN;
+  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
+};
+
+const num = (v: unknown): number | null => {
+  const n = typeof v === 'number' ? v : typeof v === 'string' ? Number(v) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+
+/** "Online", "Remote" and an explicit `online: true` all mean the same thing */
+const isOnline = (raw: any) => {
+  if (raw?.online === true) return true;
+  const where = `${str(raw?.mode)} ${str(raw?.country)} ${str(raw?.location)}`.toLowerCase();
+  return /\bonline\b|\bremote\b|\bvirtual\b|\bwebinar\b/.test(where);
+};
+
+export function normaliseCourses(raw: any): Course[] {
+  const out: Course[] = [];
+  const seen = new Set<string>();
+  for (const c of list(raw, 'courses', 'diplomas')) {
+    const url = httpUrl(c?.url) || httpUrl(c?.apply_url) || httpUrl(c?.link);
+    const title = str(c?.title) || str(c?.name);
+    const provider = str(c?.provider) || str(c?.issuer) || str(c?.organisation);
+    if (!title || !provider || !url) continue;
+    const id = str(c?.id) || url;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({
+      id,
+      title,
+      provider,
+      country: str(c?.country),
+      online: isOnline(c),
+      level: str(c?.level).toLowerCase(),
+      language: str(c?.language),
+      duration: str(c?.duration),
+      durationHours: num(c?.duration_hours),
+      topics: topicsOf(c?.topics),
+      certificate: str(c?.certificate) || str(c?.certificate_note),
+      certificateFree: c?.certificate_free === true,
+      accreditedBy: str(c?.accredited_by) || str(c?.accreditation),
+      awardedBy: str(c?.awarding_body) || str(c?.awarded_by),
+      prestige: rank(c?.prestige_rank),
+      covers: str(c?.covers) || str(c?.summary),
+      whoCanApply: str(c?.who_can_apply) || str(c?.eligibility),
+      cost: str(c?.cost) || str(c?.fee),
+      url,
+      directLink: httpUrl(c?.direct_link),
+      lastChecked: str(c?.last_checked),
+    });
+  }
+  return out;
+}
+
+export function normaliseEvents(raw: any): EventItem[] {
+  const out: EventItem[] = [];
+  const seen = new Set<string>();
+  for (const e of list(raw, 'events')) {
+    const url = httpUrl(e?.url) || httpUrl(e?.registration_url) || httpUrl(e?.link);
+    const title = str(e?.title) || str(e?.name);
+    const organiser = str(e?.organiser) || str(e?.organizer) || str(e?.provider);
+    if (!title || !organiser || !url) continue;
+    const id = str(e?.id) || url;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({
+      id,
+      title,
+      organiser,
+      mode: str(e?.mode).toLowerCase(),
+      country: str(e?.country),
+      city: str(e?.city),
+      starts: str(e?.starts) || str(e?.start) || str(e?.date),
+      ends: str(e?.ends) || str(e?.end),
+      language: str(e?.language),
+      level: str(e?.level).toLowerCase(),
+      topics: topicsOf(e?.topics),
+      dateText: str(e?.date_text),
+      recurring: e?.recurring === true,
+      free: e?.free === true,
+      fee: str(e?.fee) || str(e?.cost),
+      url,
+      directLink: httpUrl(e?.direct_link),
+      prestige: rank(e?.prestige_rank),
+      lastChecked: str(e?.last_checked),
+    });
+  }
+  return out;
+}
+
+// one fetch per file per page load, shared between the nav probe and the page itself
+const cache = new Map<string, Loaded<any>>();
+const inflight = new Map<string, Promise<Loaded<any>>>();
+
+/* Which feed directories the deploy actually publishes. Those five directories are written on
+   the deploy side, not built here, and diplomas/ has never been published: asking for it painted a
+   404 in the console on every visit to Courses, Events and Diplomas. feeds.json is one small file
+   the deploy job can rewrite in the same run that writes the directories. If it is missing or
+   unreadable nothing is skipped and the old behaviour stands. */
+let publishedFeeds: Promise<Set<string> | null> | null = null;
+function feedIsPublished(path: string): Promise<boolean> {
+  if (!publishedFeeds) {
+    publishedFeeds = fetch(BASE + 'feeds.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((raw: any) => (Array.isArray(raw?.published) ? new Set<string>(raw.published.map(String)) : null))
+      .catch(() => null);
+  }
+  return publishedFeeds.then((set) => !set || set.has(path.split('/')[0]));
+}
+
+async function read<T>(path: string, normalise: (raw: any) => T[]): Promise<Loaded<T>> {
+  const hit = cache.get(path);
+  if (hit) return hit as Loaded<T>;
+  const running = inflight.get(path);
+  if (running) return running as Promise<Loaded<T>>;
+  const job = (async (): Promise<Loaded<T>> => {
+    if (!(await feedIsPublished(path))) return { kind: 'missing' };
+    let res: Response;
+    try {
+      res = await fetch(BASE + path, { cache: 'no-store' });
+    } catch {
+      return { kind: 'missing' };
+    }
+    if (res.status === 404) return { kind: 'missing' };
+    if (!res.ok) return { kind: 'error' };
+    let raw: any;
+    try {
+      raw = await res.json();
+    } catch {
+      return { kind: 'error' };
+    }
+    return { kind: 'ok', rows: normalise(raw), generatedAt: str(raw?.generated_at) || null };
+  })();
+  inflight.set(path, job);
+  const result = await job;
+  inflight.delete(path);
+  cache.set(path, result);
+  return result;
+}
+
+export const loadCourses = () => read(COURSES_PATH, normaliseCourses);
+export const loadDiplomas = () => read(DIPLOMAS_PATH, normaliseCourses);
+export const loadEvents = () => read(EVENTS_PATH, normaliseEvents);
+
+/**
+ * Does the section have anything to show? The nav entry is built from this, so a file that is
+ * not there yet cannot produce a nav item leading to an empty page.
+ */
+let probe: Promise<{ courses: boolean; events: boolean; diplomas: boolean }> | null = null;
+export function probeSection() {
+  if (!probe) {
+    /* This runs on every route. It used to download courses/index.json and events/index.json on
+       /study/, /sim/, /credits/ and everywhere else just to decide whether the Courses tab should
+       exist - two feed downloads per page view on pages that will never show a course. feeds.json
+       is a few hundred bytes and answers exactly that question, so the probe is a decision rather
+       than a download. The row check goes with it: a published feed with no rows would now show the
+       tab, which is the lesser evil against downloading both files on every route to find out. */
+    probe = Promise.all([
+      feedIsPublished('courses/index.json'),
+      feedIsPublished('events/index.json'),
+      feedIsPublished('diplomas/index.json'),
+    ]).then(([courses, events, diplomas]) => ({ courses, events, diplomas }));
+  }
+  return probe;
+}
+
+// ---------------------------------------------------------------- labels
+
+export const LEVEL_LABELS: Record<string, string> = {
+  student: 'Students',
+  nursing_student: 'Students',
+  nurse: 'Nurses',
+  registered_nurse: 'Nurses',
+  advanced: 'Advanced',
+  specialist: 'Advanced',
+  any: 'Any level',
+};
+
+export const levelLabel = (raw: string) => LEVEL_LABELS[raw] || (raw ? raw.replace(/[_-]+/g, ' ') : '');
+
+export const fmtStamp = (iso: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return '';
+  return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
+
+export const fmtDay = (iso: string) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return iso;
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+/** "14–16 Mar 2027" when the two dates share a month and year, "28 Feb – 2 Mar 2027" otherwise */
+export function dateRange(starts: string, ends: string) {
+  const a = starts ? new Date(starts) : null;
+  const b = ends ? new Date(ends) : null;
+  if (!a || Number.isNaN(+a)) return '';
+  if (!b || Number.isNaN(+b) || +b === +a) return fmtDay(starts);
+  const sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+  const tail = b.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return sameMonth
+    ? `${a.getDate()}–${tail}`
+    : `${a.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${tail}`;
+}
+
+/**
+ * The file's issuer field is sometimes a sentence of evidence rather than a name. Only a name is
+ * ever rendered: a leading "Issued by" is dropped and the value is cut at the first full stop or
+ * at the first spaced dash. Nothing here adds anything the file did not say.
+ */
+export function issuerName(raw: string): string {
+  let v = raw.trim();
+  while (/^issued by\s+/i.test(v)) v = v.replace(/^issued by\s+/i, '');
+  const stop = v.search(/\.(\s|$)/);
+  if (stop > 0) v = v.slice(0, stop);
+  const dash = v.search(/\s[-–—]\s/);
+  if (dash > 0) v = v.slice(0, dash);
+  const clean = v.trim().replace(/[.;,:]+$/, '').trim();
+  // a cut sentence can leave a lowercase "the" at the front; a name starts with a capital
+  return /^[a-z]/.test(clean) ? clean.charAt(0).toUpperCase() + clean.slice(1) : clean;
+}
+
+/**
+ * What a card may print as the issuer. A card is a name only: a value carrying a full stop or
+ * running past 60 characters is a sentence of evidence, not a name, and is not printed at all.
+ */
+export const cardIssuer = (row: { accreditedBy: string; awardedBy: string; provider: string }): string => {
+  const raw = (row.accreditedBy || row.awardedBy || '').trim();
+  // a sentence break is a full stop followed by a space, or a value that ends in one; a brand
+  // like "Nurse.com (Relias LLC)" keeps its dot and is still a name
+  if (!raw || /\.\s|\.$/.test(raw) || raw.length > 60) return '';
+  const name = issuerName(raw);
+  return name && name !== row.provider ? name : '';
+};
+
+/** a fact the file did not carry shows a quiet dash, never an empty box */
+/** the card chip carries one short phrase; the full fee text stays on the detail view */
+const FEE_CUR = 'EUR|USD|GBP|EGP|SAR|AED|CHF|CAD|AUD|JPY|INR|PKR|QAR|KWD|OMR|BHD|JOD|MAD|TND|DZD|LYD|SDG|TRY|CNY|HKD|SGD|MYR|IDR|PHP|THB|VND|BRL|MXN|ZAR|NGN|KES|GHS|RUB|PLN|SEK|NOK|DKK|CZK|HUF|RON|UAH|ILS';
+const FEE_AMOUNT = new RegExp(
+  `(${FEE_CUR})\\s?(\\d[\\d,.]*)|(\\d[\\d,.]*)\\s?(${FEE_CUR})|[€$£]\\s?\\d[\\d,.]*|\\d[\\d,.]*\\s?[€$£]`,
+  'gi',
+);
+
+function feeAmounts(fee: string) {
+  const out: { key: string; value: number; text: string }[] = [];
+  for (const m of fee.matchAll(FEE_AMOUNT)) {
+    const text = m[0].replace(/\s+/g, ' ').trim();
+    const key = (m[1] || m[4] || (text.match(/[€$£]/) || [''])[0]).toUpperCase();
+    const value = parseFloat((m[2] || m[3] || text.replace(/[^\d.,]/g, '')).replace(/,/g, ''));
+    if (key && Number.isFinite(value)) out.push({ key, value, text });
+  }
+  return out;
+}
+
+/** a chip never holds more than a short phrase: the one fact a visitor needs to decide */
+export function feeChip(raw: string): string {
+  const fee = (raw || '').replace(/\s+/g, ' ').trim();
+  if (!fee) return '';
+  const head = fee.split(/[;:,]/)[0].trim();
+  const trim = (s: string) => {
+    const four = s.split(' ').slice(0, 4).join(' ');
+    return four.length > 32 ? four.slice(0, 32).replace(/[\s,;:.\-]+$/, '') + '…' : four;
+  };
+  if (/^free/i.test(fee)) return head.length <= 30 ? head : 'Free';
+  if (/^no\s+(fee|cost|charge)/i.test(fee)) return 'Free';
+  const amounts = feeAmounts(fee);
+  if (amounts.length) {
+    const key = amounts[0].key;
+    const same = amounts.filter((a) => a.key === key);
+    const lowest = same.reduce((a, b) => (b.value < a.value ? b : a));
+    return same.length > 1 ? `Paid, from ${lowest.text}` : `Paid, ${lowest.text}`;
+  }
+  if (/paid|fee|cost|charge|price/i.test(fee)) return 'Paid';
+  return trim(head || fee);
+}
+
+export const stated = (v: string) => (v && v.trim() && !/^(n\/?a|none|unknown|-|—)$/i.test(v.trim()) ? v.trim() : '');
+export const DASH = '—';
+
+
+/**
+ * Default order everywhere: strongest issuing body first. Rows the file left unranked go last,
+ * never first. The number itself is never shown - the provider and the awarding body say it.
+ */
+export const prestigeOf = (row: { prestige: number | null }) => (row.prestige === null ? 6 : row.prestige);
+export const byPrestige = (a: { prestige: number | null }, b: { prestige: number | null }) => prestigeOf(a) - prestigeOf(b);

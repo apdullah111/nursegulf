@@ -1,0 +1,376 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
+} from '@tabler/icons-react';
+import { Bank, BankState, Collection, Item, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, hostOf } from './interview';
+import { HospitalTile, PhotoStrip } from './photos';
+
+const BASEURL = (import.meta as any).env?.BASE_URL || '/';
+const pageHref = (c: Collection) => BASEURL + 'interview/' + c.id + '/';
+const photoOf = (c: Collection) => (c.photo ? { small: photoHref(c, 320), large: photoHref(c, 640), alt: 'Photograph of ' + c.name } : null);
+import './interview.css';
+
+/**
+ * The interview bank.
+ *
+ * Two ways in per hospital, which is what the owner asked for: read the questions with the
+ * explanation, or test yourself one at a time. The third thing on every page is the part that keeps
+ * it honest - where each item came from. An item from a published account of that hospital's
+ * interview carries the source next to it; general preparation says so on its face.
+ */
+
+/** The countries in the order a nurse here looks for them; anything else follows alphabetically. */
+const COUNTRY_ORDER = ['Egypt', 'Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
+
+const countryRank = (c: string) => {
+  const i = COUNTRY_ORDER.indexOf(c);
+  return i < 0 ? COUNTRY_ORDER.length : i;
+};
+
+const SourceLine = ({ label, url }: { label?: string; url?: string | null }) => {
+  if (!label) return null;
+  return (
+    <p className="iv-src">
+      {url ? <a href={url} target="_blank" rel="noopener noreferrer">{label}</a> : <span>{label}</span>}
+    </p>
+  );
+};
+
+const Tile = ({ c, big }: { c: Collection; big?: boolean }) => (
+  <span className={big ? 'iv-tile is-lg' : 'iv-tile'}>
+    {c.logo ? (
+      <img src={logoHref(c)} alt="" loading={big ? 'eager' : 'lazy'} decoding="async" />
+    ) : (
+      <IconBook size={big ? 30 : 24} stroke={1.7} />
+    )}
+  </span>
+);
+
+const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
+  const n = itemsOf(c).length;
+  const meta = c.kind === 'general'
+    ? `${n} questions · general, not one hospital's`
+    : [c.city, n ? `${n} questions` : 'Hiring route'].filter(Boolean).join(' · ');
+  return (
+    <HospitalTile wide={c.kind === 'general'}
+      href={pageHref(c)}
+      name={c.name}
+      meta={meta}
+      photo={photoOf(c)}
+      logo={c.logo ? logoHref(c) : undefined}
+      onClick={(e) => { if (!e.metaKey && !e.ctrlKey && e.button === 0) { e.preventDefault(); go('interview', c.id); } }}
+    />
+  );
+};
+
+/* ------------------------------------------------------------------ read */
+
+const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
+  <article className="iv-q">
+    <h3 className="iv-prompt">
+      <span className="iv-qn">{index + 1}</span>
+      {item.prompt}
+    </h3>
+    <p className="iv-answer">{answerOf(item)}</p>
+    {item.why ? <p className="iv-why">{item.why}</p> : null}
+    {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
+  </article>
+);
+
+const Read = ({ c }: { c: Collection }) => {
+  const accounts = accountItems(c);
+  const generic = genericItems(c);
+  const reports = Array.isArray(c.notes) ? c.notes : [];
+  return (
+    <>
+      {c.hiring && (c.hiring.lines?.length || c.hiring.source) ? (
+        <section className="iv-block">
+          <h2>How they hire</h2>
+          <ul className="iv-route">
+            {(c.hiring.lines || []).map((line) => <li key={line}>{line}</li>)}
+          </ul>
+          {c.hiring.source ? <SourceLine label={c.hiring.source.label} url={c.hiring.source.url} /> : null}
+        </section>
+      ) : null}
+
+      {c.kind === 'hospital' ? (
+        <section className="iv-block">
+          <h2>Reported from interviews</h2>
+          {reports.map((r) => (
+            <div className="iv-report" key={r.text}>
+              <p>{r.text}</p>
+              {r.source ? <SourceLine label={r.source.label} url={r.source.url} /> : null}
+            </div>
+          ))}
+          {accounts.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
+          {!accounts.length && !reports.length ? (
+            <p className="iv-plain">No published account of this hospital's interview was found, so nothing here is attributed to it.</p>
+          ) : null}
+        </section>
+      ) : null}
+
+      {generic.length ? (
+        <section className="iv-block">
+          <h2>{c.kind === 'hospital' ? 'General preparation for this job' : 'The questions'}</h2>
+          {c.kind === 'hospital' ? (
+            <p className="iv-tagline">General clinical preparation for a nursing interview. Not this hospital's questions, and not claimed to be.</p>
+          ) : null}
+          {generic.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
+        </section>
+      ) : null}
+    </>
+  );
+};
+
+/* ------------------------------------------------------------------ test */
+
+const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
+  const items = useMemo(() => testable(c), [c]);
+  const [at, setAt] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [right, setRight] = useState(0);
+  const [done, setDone] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+
+  const reset = useCallback(() => { setAt(0); setPicked(null); setRight(0); setDone(false); }, []);
+
+  const next = useCallback(() => {
+    if (at + 1 >= items.length) { setDone(true); return; }
+    setAt(at + 1);
+    setPicked(null);
+    if (top.current) top.current.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [at, items.length]);
+
+  if (!items.length) {
+    return <p className="iv-plain">This set has no questions with options to test yourself on yet. Read them instead.</p>;
+  }
+
+  if (done) {
+    const pct = Math.round((right / items.length) * 100);
+    return (
+      <section className="iv-result">
+        <p className="iv-score">{right} / {items.length}</p>
+        <p className="iv-result-line">{pct}% right. Every answer above is explained, so read the ones you missed.</p>
+        <div className="iv-result-actions">
+          <button className="btn s" onClick={reset}>Test again</button>
+          <button className="btn s ghost" onClick={() => go('interview', c.id, 'read')}>Read the answers</button>
+        </div>
+      </section>
+    );
+  }
+
+  const item = items[at];
+  const answered = picked !== null;
+  const ok = answered && picked === item.correct;
+
+  return (
+    <section className="iv-test" ref={top}>
+      <div className="iv-progress">
+        <span>Question {at + 1} of {items.length}</span>
+        <span className="iv-bar"><i style={{ width: `${((at + (answered ? 1 : 0)) / items.length) * 100}%` }} /></span>
+      </div>
+
+      <h2 className="iv-prompt is-test">{item.prompt}</h2>
+
+      <div className="iv-options">
+        {(item.options || []).map((opt, i) => {
+          const state = !answered ? '' : i === item.correct ? ' is-right' : i === picked ? ' is-wrong' : ' is-dim';
+          return (
+            <button
+              key={opt}
+              className={'iv-opt' + state}
+              disabled={answered}
+              onClick={() => {
+                setPicked(i);
+                if (i === item.correct) setRight((n) => n + 1);
+              }}
+            >
+              <span className="iv-opt-mark">
+                {answered && i === item.correct ? <IconCheck size={15} stroke={2.4} /> : answered && i === picked ? <IconX size={15} stroke={2.4} /> : String.fromCharCode(65 + i)}
+              </span>
+              <span>{opt}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {answered ? (
+        <div className={ok ? 'iv-feedback is-ok' : 'iv-feedback is-no'} aria-live="polite">
+          <p className="iv-verdict">{ok ? 'Correct' : `Not quite. The answer is: ${answerOf(item)}`}</p>
+          {item.why ? <p className="iv-why">{item.why}</p> : null}
+          {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
+          <button className="btn s" onClick={next}>{at + 1 >= items.length ? 'See the result' : 'Next question'}</button>
+        </div>
+      ) : null}
+    </section>
+  );
+};
+
+/* ------------------------------------------------------------------ page */
+
+const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string }) => {
+  const tab = mode === 'test' ? 'test' : 'read';
+  const n = itemsOf(c).length;
+  return (
+    <div className="iv-wrap">
+      <button className="iv-back" onClick={() => go('interview')}>
+        <IconArrowLeft size={16} stroke={2} /> All hospitals
+      </button>
+
+      <header className="iv-hero">
+        <Tile c={c} big />
+        <div className="iv-hero-txt">
+          <h1>{c.name}</h1>
+          <p className="iv-sub">
+            {[c.city, n ? `${n} questions` : 'hiring route'].filter(Boolean).join(' · ')}
+          </p>
+        </div>
+      </header>
+
+      {c.note ? <p className="iv-note">{c.note}</p> : null}
+      {c.listed ? (
+        <a className="iv-badge" href={c.listed.url} target="_blank" rel="noopener noreferrer">
+          {c.listed.label}
+        </a>
+      ) : null}
+      {c.logo_source ? (
+        <p className="iv-credit">
+          Logo from{' '}
+          <a href={c.logo_source} target="_blank" rel="noopener noreferrer">{hostOf(c.logo_source)}</a>
+        </p>
+      ) : null}
+
+      {n ? (
+        <div className="sec-tabs iv-tabs" role="tablist" aria-label="How to use this set">
+          <button
+            role="tab"
+            aria-selected={tab === 'read'}
+            className={tab === 'read' ? 'on' : ''}
+            onClick={() => go('interview', c.id, 'read')}
+          >
+            <IconBook size={16} stroke={1.9} /> Read
+          </button>
+          <button
+            role="tab"
+            aria-selected={tab === 'test'}
+            className={tab === 'test' ? 'on' : ''}
+            onClick={() => go('interview', c.id, 'test')}
+          >
+            <IconTarget size={16} stroke={1.9} /> Test yourself <b>{n}</b>
+          </button>
+        </div>
+      ) : null}
+
+      {c.photo ? (
+        <div className="iv-photo-strip">
+          <PhotoStrip
+            photos={photoOf(c) ? [photoOf(c)!] : []}
+            name={c.name}
+            credit={c.photo_source ? (
+              <p className="iv-credit">
+                Photo from{' '}
+                <a href={c.photo_source} target="_blank" rel="noopener noreferrer">{hostOf(c.photo_source)}</a>
+              </p>
+            ) : null}
+          />
+        </div>
+      ) : null}
+
+
+      {tab === 'test' && n ? <Test c={c} go={go} /> : <Read c={c} />}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ hub */
+
+export const Interview = ({
+  initial, go, id, mode,
+}: {
+  initial?: Bank;
+  go: (n: string, a?: string, m?: string) => void;
+  id?: string;
+  mode?: string;
+}) => {
+  const [state, setState] = useState<BankState>(initial ? { kind: 'ok', bank: initial } : { kind: 'loading' });
+
+  useEffect(() => {
+    let alive = true;
+    loadBank().then((next) => {
+      if (!alive) return;
+      /* The build's snapshot is what the served HTML carries; a live fetch replaces it when it
+         answers, so an edit to bank.json shows up without a rebuild. */
+      if (next.kind === 'ok' || !initial) setState(next);
+    });
+    return () => { alive = false; };
+  }, [initial]);
+
+  const bank = state.kind === 'ok' ? state.bank : null;
+  const list = useMemo(() => (bank ? sortedCollections(bank) : []), [bank]);
+  const current = id ? list.find((c) => c.id === id) : undefined;
+
+  if (id && bank && !current) {
+    return (
+      <div className="iv-wrap">
+        <button className="iv-back" onClick={() => go('interview')}>
+          <IconArrowLeft size={16} stroke={2} /> All hospitals
+        </button>
+        <p className="iv-plain">There is no hospital at that address.</p>
+      </div>
+    );
+  }
+
+  if (current) return <CollectionPage c={current} go={go} mode={mode} />;
+
+  if (state.kind === 'loading') {
+    return <div className="iv-wrap"><p className="iv-plain">Loading the bank…</p></div>;
+  }
+  if (state.kind === 'missing') {
+    return <div className="iv-wrap"><p className="iv-plain">The bank has not been published yet.</p></div>;
+  }
+  if (state.kind === 'error') {
+    return (
+      <div className="iv-wrap">
+        <p className="iv-plain"><IconAlertTriangle size={15} stroke={1.9} /> {state.detail}</p>
+        <button className="btn s" onClick={() => { setState({ kind: 'loading' }); loadBank().then(setState); }}>
+          <IconRefresh size={15} stroke={2} /> Try again
+        </button>
+      </div>
+    );
+  }
+
+  const general = list.filter((c) => c.kind === 'general');
+  const hospitals = list.filter((c) => c.kind !== 'general');
+  const countries = Array.from(new Set(hospitals.map((c) => c.country || 'Other')))
+    .sort((a, b) => countryRank(a) - countryRank(b) || a.localeCompare(b));
+
+  return (
+    <div className="iv-wrap">
+      <header className="iv-head">
+        <span className="iv-kicker">Interview bank</span>
+        <h1>What each hospital asks at interview</h1>
+        <p className="iv-lede">
+          A set per hospital: the questions with the reasoning behind the right answer, and the same
+          set as a test you can take one question at a time. Every item says where it came from.
+        </p>
+      </header>
+
+      {general.length ? (
+        <section className="iv-country">
+          <div className="ui-grid">
+            {general.map((c) => <Card c={c} go={go} key={c.id} />)}
+          </div>
+        </section>
+      ) : null}
+
+      {countries.map((country) => (
+        <section className="iv-country" key={country}>
+          <h2 className="iv-country-name">{country}</h2>
+          <div className="ui-grid">
+            {hospitals.filter((c) => (c.country || 'Other') === country).map((c) => <Card c={c} go={go} key={c.id} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+};

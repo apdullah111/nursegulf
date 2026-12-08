@@ -1,4 +1,4 @@
-name: documents recheck
+name: forms recheck
 
 # /documents/ is a static mirror of the documents SCFHS, DataFlow, NCSBN and the state boards publish.
 # This re-checks all of them, plus the pages the official notices sit on, every five hours and
@@ -45,8 +45,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: documents/cache/notices
-          key: documents-notices-${{ github.run_id }}
-          restore-keys: documents-notices-
+          key: forms-notices-${{ github.run_id }}
+          restore-keys: forms-notices-
 
       - name: what the page says now
         run: |
@@ -81,8 +81,8 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          git config user.name "nursegulf documents bot"
-          git config user.email "documents-bot@users.noreply.github.com"
+          git config user.name "nursegulf forms bot"
+          git config user.email "forms-bot@users.noreply.github.com"
           log_start="$(cat /tmp/log-start.txt)"
           if [ "${{ steps.diff.outputs.reason }}" = "refresh" ]; then
             python3 documents/ci.py message documents/log.jsonl "$log_start" refresh > /tmp/msg.txt

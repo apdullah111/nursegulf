@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+/**
+ * Refuses to build a site around a jobs feed that is missing, tiny or stale.
+ *
+ * Why this exists: the build used to fall back to public/jobs/index.json, which was a two-day-old
+ * snapshot of 234 postings. A build with no real feed then shipped that snapshot's numbers - the CV
+ * page said "234 postings across 15 countries" while the live feed held 5,741 in 17 - and nothing
+ * failed. A fixture that is also a valid input is a loaded gun, so the fixture is gone and this runs
+ * first: no build proceeds on a feed it cannot stand behind.
+ *
+ * Thresholds are deliberately generous. The real feed is ~5,700 rows, the old fixture 234, so 1,000
+ * separates them by a mile. Two days is longer than the daily refresh should ever be late.
+ *
+ * Satisfy it by putting the collector's real output at public/jobs/index.json before the build (the
+ * deploy step copies the repo's jobs/ directory in), or pass --feed <path>. The copy has to happen for
+ * this build: a file left over from an earlier one is exactly what this must not accept.
+ */
+import fs from 'fs';
+import path from 'path';
+
+const MIN_ROWS = 1000;
+const MAX_AGE_HOURS = 48;
+/* Only the file the copy step placed for THIS build. dist/ is deliberately not a candidate: a stale
+   dist from an earlier build holds the real feed and passes both checks, so it would vouch for a feed
+   that has stopped updating while everything reports green. */
+const CANDIDATES = ['public/jobs/index.json'];
+
+const argv = process.argv.slice(2);
+const feedArg = argv.indexOf('--feed');
+const candidates = feedArg >= 0 ? [argv[feedArg + 1]] : CANDIDATES;
+
+let file = null;
+let raw = null;
+for (const p of candidates) {
+  if (!p) continue;
+  try {
+    raw = fs.readFileSync(p, 'utf8');
+    file = p;
+    break;
+  } catch { /* next */ }
+}
+
+if (!file) {
+  console.error(
+    `jobs-guard: no jobs feed to build from.\n` +
+      `  looked for: ${candidates.join(', ')}\n` +
+      `  the collector's output must be copied there first (repo jobs/index.json -> public/jobs/index.json)`
+  );
+  process.exit(1);
+}
+
+let feed;
+try {
+  feed = JSON.parse(raw);
+} catch (e) {
+  console.error(`jobs-guard: ${file} is not readable as JSON (${e.message})`);
+  process.exit(1);
+}
+
+const countries = Array.isArray(feed?.countries) ? feed.countries : [];
+const rows = countries.reduce(
+  (n, c) => n + (Number(c?.count) || (Array.isArray(c?.jobs) ? c.jobs.length : 0)),
+  0
+);
+const withJobs = countries.filter((c) => (Number(c?.count) || 0) > 0).length;
+const generatedAt = typeof feed?.generated_at === 'string' ? feed.generated_at : '';
+const at = Date.parse(generatedAt);
+const ageHours = Number.isNaN(at) ? null : (Date.now() - at) / 36e5;
+
+const facts = `path=${file} rows=${rows} countries=${countries.length} with_jobs=${withJobs} generated_at=${generatedAt || '(none)'} age_hours=${ageHours === null ? 'unknown' : ageHours.toFixed(1)}`;
+
+if (rows < MIN_ROWS) {
+  console.error(`jobs-guard: the feed holds ${rows} rows, under the ${MIN_ROWS} minimum.\n  ${facts}`);
+  process.exit(1);
+}
+if (ageHours === null) {
+  console.error(`jobs-guard: the feed has no usable generated_at.\n  ${facts}`);
+  process.exit(1);
+}
+if (ageHours > MAX_AGE_HOURS) {
+  console.error(`jobs-guard: the feed is ${ageHours.toFixed(1)} hours old, past the ${MAX_AGE_HOURS} hour limit.\n  ${facts}`);
+  process.exit(1);
+}
+
+console.log(`jobs-guard ok: ${facts}`);

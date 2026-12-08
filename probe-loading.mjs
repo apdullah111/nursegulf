@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const DIR='dist';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const b=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(b);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(4926);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.setRequestInterception(true);
+pg.on('request', async (r) => { if (/bay-photo.*\.webp/.test(r.url())) { await wait(1200); r.continue(); } else r.continue(); });
+await pg.goto('http://127.0.0.1:4926/nursegulf/sim/',{waitUntil:'domcontentloaded'});
+await wait(400);
+const during = await pg.evaluate(()=>({loading:!!document.querySelector('.sim-loading'), txt:document.querySelector('.sim-loading')?.textContent?.trim()}));
+console.log('while the bay photo is held back:', JSON.stringify(during));
+await wait(2200);
+const at15 = await pg.evaluate(()=>({loading:!!document.querySelector('.sim-loading'), begin:!!document.querySelector('.sim-begin')}));
+console.log('after the photo arrives:', JSON.stringify(at15));
+await b.close(); srv.close();

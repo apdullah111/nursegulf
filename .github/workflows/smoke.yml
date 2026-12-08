@@ -1,0 +1,45 @@
+# Every push to source builds the site and smokes the BUILT output. Two commits today
+# shipped a dead route behind a green build - a TDZ throw in the practice loader and an
+# auth module that would not parse - and neither would have survived this: the route
+# 404s, or the page falls back to the home title, and the run goes red in seconds.
+#
+# The route set is read from dist: every page the build produced is checked, so a new route cannot
+# ship uncovered. scripts/smoke-routes.txt holds only the exceptions - pages whose content is
+# rendered by the entry chunk on load - and each line there carries its reason. An exception the
+# build no longer writes fails the run. A page that could carry a heading and does not is the
+# defect this caught on /books/, where 98KB of shell had no h1 and no titles for a crawler.
+name: build and smoke
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # build:site starts with scripts/jobs-guard.mjs, which refuses a missing, tiny or stale
+      # jobs feed. The collector's feed lives on main, not in the source tree, so the source build
+      # fetches it here: the same step the deploy runs, so CI checks the same thing the deploy does
+      # instead of skipping the guard.
+      - name: the collector's jobs feed, for the guard
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          mkdir -p public/jobs
+          git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
+          node scripts/jobs-guard.mjs
+      - run: npm run build:site
+      # reports only for now: the tree still carries known type errors, and a red gate that stops
+      # a content patch is worse than no gate. It blocks once scripts/tsc-baseline.txt is empty.
+      - name: type check (reports, does not block yet)
+        continue-on-error: true
+        run: npm run typecheck
+      - name: smoke the built routes
+        run: node scripts/smoke.mjs dist

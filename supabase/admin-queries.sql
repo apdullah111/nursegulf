@@ -1,0 +1,77 @@
+-- NurseGulf - the administrator's saved queries.
+--
+-- Paste these into the Supabase dashboard -> SQL Editor -> New query, then
+-- press Save (Ctrl S) and name the snippet "NurseGulf admin". From then on it
+-- is one click away. Nothing here is reachable from the website: the codes
+-- table is revoked from every site visitor, and these run as the project owner.
+
+-- 1. The numbers. Always returns one row, even on a brand new site.
+--    His own account and the canary test account are left out of every count here, because a signup number
+--    that starts at 1 because it is counting the owner tells him nothing. His
+--    row is reported separately in owner_account so it is never a mystery.
+select
+  (select count(*) from public.profiles
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test'))                                        as signups,
+  (select count(*) from public.profiles
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test') and verified_at is not null)            as verified,
+  (select count(*) from public.profiles
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test') and verified_at is null)                as waiting,
+  (select count(*) from public.profiles
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
+       and created_at >= now() - interval '1 day')                                      as last_24h,
+  (select count(*) from public.profiles
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
+       and created_at >= now() - interval '7 days')                                     as last_7d,
+  (select count(*) from public.profiles
+     where email = 'apdullahhassan8@gmail.com')                                         as owner_account,
+  /* A null email never satisfies `not in (...)`, so every count above silently drops those rows.
+     Reported here rather than filtered in, so the gap shows instead of disappearing. */
+  (select count(*) from public.profiles where email is null)                           as rows_without_email;
+
+-- 2. Who is waiting, newest first, with the code to send by hand.
+--    One line per person: when they signed up, their name, email and phone,
+--    the code, and when it stops working.
+select
+  p.created_at   as signed_up,
+  p.full_name,
+  p.email,
+  p.phone,
+  c.code,
+  c.expires_at,
+  c.attempts
+from public.profiles p
+left join public.signup_codes c
+       on c.user_id = p.id
+      and c.consumed_at is null
+where p.verified_at is null
+order by p.created_at desc;
+
+-- 3. Mark someone verified by hand. Use this when you have sent the code, or
+--    when someone has lost it and you have confirmed who they are another way.
+--    Replace the address, then Run.
+--
+-- update public.profiles set verified_at = now() where email = 'person@example.com';
+
+-- 4. Everyone, verified or not. This is the user list.
+select
+  p.created_at::date as signed_up,
+  p.full_name,
+  p.email,
+  p.phone,
+  p.verified_at,
+  p.last_seen_at
+from public.profiles p
+order by p.created_at desc;
+
+-- 5. Signups per day, last 30 days.
+select date_trunc('day', created_at)::date as day, count(*) as signups
+from public.profiles
+where created_at >= now() - interval '30 days'
+  and email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
+group by 1
+order by 1 desc;
+
+-- 6. Delete one account and everything attached to it (progress, codes and
+--    the profile row all cascade).
+--
+-- delete from auth.users where email = 'person@example.com';

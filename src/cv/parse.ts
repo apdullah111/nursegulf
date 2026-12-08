@@ -1,0 +1,358 @@
+/**
+ * Read a CV's text into the handful of facts the evaluator is allowed to judge.
+ *
+ * Everything here is mechanical: headings, dates, contact lines, certificate names. No model,
+ * no guessing, and no reading of meaning. When something cannot be read it is recorded as
+ * missing rather than filled in, because a filled-in value would make the score a guess.
+ */
+import { ITEMS, clusterOf, itemsIn } from './vocab';
+
+export type Month = number; // year * 12 + (month - 1), month 1..12
+
+export type Interval = { start: Month; end: Month | null; months: number };
+
+export type Employer = {
+  heading: string;
+  hasMonthDates: boolean;
+  hasTitle: boolean;
+  months: number;
+  title: string;
+  /** a clinical placement or internship written under Experience: not a job, and not years of work */
+  isTraining: boolean;
+  /** the entry's own lines, so its dates are read without picking up the next entry's */
+  block: string;
+};
+
+export type CertHit = {
+  id: string;
+  label: string;
+  cat: string;
+  line: string;
+  /** the year printed next to the certificate, if any */
+  year: number | null;
+  /** an expiry the CV states, as ISO, when one could be read */
+  expires: string | null;
+  expired: boolean;
+};
+
+export type ParsedCV = {
+  text: string;
+  wordCount: number;
+  sections: Record<string, string>;
+  sectionOrder: string[];
+  identity: {
+    name: string;
+    email: string;
+    phone: string;
+    phoneInternational: boolean;
+    nameConsistent: boolean;
+    links: string[];
+  };
+  education: {
+    text: string;
+    hasDegree: boolean;
+    hasGraduationDate: boolean;
+    hasSpecialisation: boolean;
+    hasClinicalTraining: boolean;
+    graduationYear: number | null;
+  };
+  experience: {
+    text: string;
+    months: number;
+    /** months of clinical placements listed under Experience, kept out of `months` */
+    trainingMonths: number;
+    intervals: Interval[];
+    employers: Employer[];
+    clusters: string[];
+    gaps: { after: string; months: number }[];
+  };
+  certificates: CertHit[];
+  /** vocabulary ids the CV evidences anywhere in its text */
+  items: string[];
+  quantified: number;
+  hasArabic: boolean;
+  problems: string[];
+};
+
+const MONTHS: Record<string, number> = {
+  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12,
+  يناير: 1, فبراير: 2, مارس: 3, ابريل: 4, أبريل: 4, مايو: 5, يونيو: 6, يوليو: 7, اغسطس: 8, أغسطس: 8,
+  سبتمبر: 9, اكتوبر: 10, أكتوبر: 10, نوفمبر: 11, ديسمبر: 12,
+};
+
+const HEADINGS: { key: string; re: RegExp }[] = [
+  { key: 'summary', re: /^(professional\s+)?(summary|profile|objective|about me|personal statement|الملف الشخصي|نبذة|الهدف)/i },
+  { key: 'experience', re: /^(work\s+|professional\s+|clinical\s+|nursing\s+)?(experience|employment|employment history|career history|work history|الخبرة|الخبرات|الخبرة العملية)/i },
+  { key: 'education', re: /^(education|academic( background| qualifications| history)?|qualifications?|degrees?|التعليم|المؤهلات|المؤهل الدراسي)/i },
+  { key: 'certifications', re: /^(certifications?|certificates?|licen[cs]es?|licen[cs]ures?|credentials|registrations?|training( and certifications)?|الشهادات|التراخيص|التسجيل|الدورات)/i },
+  { key: 'skills', re: /^(clinical\s+)?(skills|competencies|proficiencies|expertise|المهارات)/i },
+  { key: 'languages', re: /^(languages|اللغات)/i },
+  { key: 'references', re: /^(references|المراجع|المعرفون)/i },
+];
+
+const TITLE_RE = /\b(staff nurse|registered nurse|nurse|rn\b|rgn\b|midwife|charge nurse|head nurse|nurse manager|clinical instructor|nurse educator|practitioner|intern|trainee|supervisor|coordinator|specialist|ممرض|ممرضة|رئيسة تمريض)\b/i;
+
+const TOKEN = new RegExp(
+  [
+    '(\\d{1,2})[\\/.]((?:19|20)\\d{2})', // 1: MM/YYYY
+    '(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|يناير|فبراير|مارس|ابريل|أبريل|مايو|يونيو|يوليو|اغسطس|أغسطس|سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر)[a-z\\u0600-\\u06FF]*\\.?\\s*,?\\s*((?:19|20)\\d{2})', // 3: Mon YYYY
+    '(present|current|now|to date|today|الآن|حتى الآن)', // 5
+    '((?:19|20)\\d{2})', // 6: YYYY
+  ].join('|'),
+  'gi',
+);
+
+const SEP = /^\s*(?:[-–—~]|to|until|till|through|الى|إلى)\s*$/i;
+
+type Token = { start: number; end: number; y: number; m: number | null; open: boolean };
+
+function tokens(text: string): Token[] {
+  const out: Token[] = [];
+  let m: RegExpExecArray | null;
+  TOKEN.lastIndex = 0;
+  while ((m = TOKEN.exec(text))) {
+    const s = m.index;
+    const e = s + m[0].length;
+    if (m[1] && m[2]) {
+      const mo = Number(m[1]);
+      if (mo >= 1 && mo <= 12) out.push({ start: s, end: e, y: Number(m[2]), m: mo, open: false });
+    } else if (m[3] && m[4]) {
+      const key = m[3].toLowerCase().slice(0, 4);
+      const mo = MONTHS[key] ?? MONTHS[m[3].toLowerCase()] ?? null;
+      out.push({ start: s, end: e, y: Number(m[4]), m: mo, open: false });
+    } else if (m[5]) {
+      out.push({ start: s, end: e, y: 0, m: null, open: true });
+    } else if (m[6]) {
+      out.push({ start: s, end: e, y: Number(m[6]), m: null, open: false });
+    }
+  }
+  return out;
+}
+
+const monthIndex = (t: Token): Month => t.y * 12 + (t.m ? t.m - 1 : 0);
+const monthEnd = (t: Token): Month => t.y * 12 + (t.m ? t.m - 1 : 11);
+
+/** date ranges in a block of text, as month intervals */
+export function intervalsIn(text: string): Interval[] {
+  const tk = tokens(text);
+  const out: Interval[] = [];
+  for (let i = 0; i < tk.length; i++) {
+    const a = tk[i];
+    const b = tk[i + 1];
+    if (!b) continue;
+    const between = text.slice(a.end, b.start);
+    if (!SEP.test(between)) continue;
+    if (a.open) continue;
+    const start = monthIndex(a);
+    const end = b.open ? null : monthEnd(b);
+    if (end !== null && end < start) continue;
+    const months = (end === null ? monthIndex({ ...a, y: 9999, m: 1 } as Token) : end) - start + 1;
+    out.push({ start, end, months: Math.max(1, months) });
+    i++;
+  }
+  return out;
+}
+
+function merge(intervals: Interval[]): Interval[] {
+  const sorted = [...intervals].sort((x, y) => x.start - y.start);
+  const out: Interval[] = [];
+  for (const iv of sorted) {
+    const last = out[out.length - 1];
+    if (last && iv.start <= (last.end === null ? Infinity : last.end) + 1) {
+      if (last.end !== null) {
+        if (iv.end === null) last.end = null;
+        else if (iv.end > last.end) last.end = iv.end;
+      }
+    } else out.push({ ...iv });
+  }
+  for (const iv of out) {
+    const end = iv.end === null ? nowMonth() : iv.end;
+    iv.months = Math.max(0, end - iv.start + 1);
+  }
+  return out;
+}
+
+function nowMonth(): Month {
+  const d = new Date();
+  return d.getFullYear() * 12 + d.getMonth();
+}
+
+const norm = (s: string) => s.replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+
+
+/**
+ * One entry per dated role. A CV writes the title first and the dates under it, or the dates
+ * first and the title beside them; both are handled by taking the nearest line above the date
+ * range that is not itself a date range.
+ */
+function employersIn(expText: string): Employer[] {
+  if (!expText) return [];
+  const lines = expText.split('\n');
+  const isDateLine = (l: string) => intervalsIn(l).length > 0;
+  const entries: Employer[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (!isDateLine(lines[i])) continue;
+    if (i > 0 && isDateLine(lines[i - 1])) continue; // part of the same block
+    let h = i - 1;
+    while (h >= 0 && !lines[h].trim()) h--;
+    const heading = h >= 0 && !isDateLine(lines[h]) ? lines[h].trim() : lines[i].trim();
+    const end = (() => {
+      for (let j = i + 1; j < lines.length; j++) {
+        if (isDateLine(lines[j])) {
+          let k = j - 1;
+          while (k > i && !lines[k].trim()) k--;
+          return k + 1;
+        }
+      }
+      return lines.length;
+    })();
+    const block = lines.slice(Math.max(0, h), end).join('\n');
+    const iv = intervalsIn(lines[i]);
+    const isTraining = /clinical\s+(training|placement|rotation|attachment|practice)|training|internship|placement|تدريب/i.test(heading)
+      && !/\b(staff|registered|charge|head|senior)\s+nurse\b/i.test(heading);
+    entries.push({
+      heading: heading.slice(0, 90),
+      isTraining,
+      block,
+      hasMonthDates: /(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\/.]\d{4}|يناير|فبراير|مارس|ابريل|أبريل|مايو|يونيو|يوليو|اغسطس|أغسطس|سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر)/i.test(lines[i]),
+      hasTitle: TITLE_RE.test(heading) || TITLE_RE.test(lines[i]),
+      months: merge(iv).reduce((n, x) => n + x.months, 0),
+      title: (block.match(new RegExp(TITLE_RE.source, 'i')) || [''])[0],
+    });
+  }
+  return entries;
+}
+
+export function parseCV(raw: string): ParsedCV {
+  const text = norm(raw);
+  const lines = text.split('\n').map((l) => l.replace(/\s+$/, ''));
+  const problems: string[] = [];
+  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+  if (wordCount < 60) problems.push('The text is very short. If the CV was scanned as an image, the words were never extracted.');
+
+  // ---- sections
+  const sections: Record<string, string> = {};
+  const order: string[] = [];
+  let current = '';
+  for (const line of lines) {
+    const t = line.trim().replace(/[:\s]+$/, '');
+    if (t.length > 0 && t.length <= 60) {
+      const hit = HEADINGS.find((h) => h.re.test(t) && !/[.!?]\s*$/.test(t));
+      if (hit) {
+        current = hit.key;
+        if (!order.includes(current)) order.push(current);
+        if (!sections[current]) sections[current] = '';
+        continue;
+      }
+    }
+    if (current) sections[current] = (sections[current] || '') + line + '\n';
+  }
+  if (!order.includes('experience')) problems.push('No experience section heading was found, so dated roles had to be read from the whole page.');
+  if (!order.includes('education')) problems.push('No education section heading was found.');
+
+  // ---- identity
+  const email = (text.match(/[\w.+-]+@[\w-]+\.[\w.-]{2,}/) || [''])[0];
+  const phoneRaw = (text.match(/(?:\+|00)\s?\d[\d\s\-().]{6,}\d/) || text.match(/\b0\d[\d\s\-().]{7,}\d/) || [''])[0].trim();
+  const phoneInternational = /^(?:\+|00)/.test(phoneRaw);
+  const links = Array.from(new Set(text.match(/(?:https?:\/\/|www\.)[^\s,;)]+/gi) || []));
+  const headerLines = lines.slice(0, 6).map((l) => l.trim()).filter(Boolean);
+  const nameCandidates = headerLines.filter((l) =>
+    l.length >= 5 && l.length <= 48 && !/@|\d{4}|http|www\.|\+\d|curriculum|resume|vitae|سيرة/i.test(l) &&
+    !HEADINGS.some((h) => h.re.test(l)) &&
+    /^[\p{L}][\p{L}\s.'-]+$/u.test(l) && l.split(/\s+/).length >= 2 && l.split(/\s+/).length <= 5);
+  const name = nameCandidates[0] || '';
+  const nameConsistent = nameCandidates.length <= 1 || nameCandidates.every((n) => n.toLowerCase() === nameCandidates[0].toLowerCase());
+
+  // ---- education
+  const eduText = sections.education || '';
+  const eduAll = eduText + '\n' + text.split('\n').filter((l) => /univers|college|institut|جامعة|معهد|كلية/i.test(l)).join('\n');
+  const hasDegree = /bachelor|bsc|b\.?sc|bsn|diploma|master|msn|degree|بكالوريوس|دبلوم|ليسانس/i.test(eduAll);
+  const gradMatch = eduAll.match(/(?:graduat\w*|graduation|class of|تخرج\w*)[^\n]{0,30}?((?:19|20)\d{2})/i)
+    || eduAll.match(/((?:19|20)\d{2})\s*(?:[-–]\s*((?:19|20)\d{2}))?/);
+  const graduationYear = gradMatch ? Number(gradMatch[1]) : null;
+  const hasGraduationDate = Boolean(gradMatch);
+  const hasSpecialisation = hasDegree && /nursing|تمريض/i.test(eduAll);
+  const hasClinicalTraining = /clinical\s+(training|practice|placement|rotation|hours|attachment)|practical\s+training|تدريب\s+سريري|clinical rotations?/i.test(text);
+
+  // ---- experience
+  const expText = sections.experience || '';
+  const expScope = expText || text;
+  const allEntries = employersIn(expText);
+  const employers = allEntries.filter((e) => !e.isTraining);
+  const trainingEntries = allEntries.filter((e) => e.isTraining);
+  // A clinical placement written under Experience is not years of work, so it never counts towards
+  // the total that a licensing gate or a posting's minimum years is measured against.
+  const jobIntervals = employers.flatMap((e) => intervalsIn(e.block));
+  const intervals = merge(jobIntervals.length ? jobIntervals : intervalsIn(expScope));
+  const totalMonths = intervals.reduce((n, iv) => n + iv.months, 0);
+  const trainingMonths = trainingEntries.reduce((n, e) => n + e.months, 0);
+
+  // A clinical rotation is real exposure to a clinical area even though it is not months of work,
+  // so training entries count here while staying out of the years total above.
+  const clusters = Array.from(new Set(
+    allEntries
+      .map((e) => clusterOf(e.isTraining ? e.heading + ' ' + e.title + ' ' + e.block : e.heading + ' ' + e.title))
+      .filter((c) => c !== 'general'),
+  ));
+
+  const gaps: { after: string; months: number }[] = [];
+  for (let i = 1; i < intervals.length; i++) {
+    const prev = intervals[i - 1];
+    const cur = intervals[i];
+    if (prev.end === null) break;
+    const gap = cur.start - prev.end - 1;
+    if (gap >= 6) gaps.push({ after: `role ending ${fmtMonth(prev.end)}`, months: gap });
+  }
+
+  // ---- certificates
+  const certLines = (sections.certifications || '') + '\n' + text;
+  const certificates: CertHit[] = [];
+  for (const it of ITEMS) {
+    if (!['registration', 'certification', 'education'].includes(it.cat)) continue;
+    if (it.cat === 'education') continue;
+    const line = certLines.split('\n').find((l) => it.re.test(l));
+    if (!line) continue;
+    const trimmed = line.trim().slice(0, 160);
+    const yearMatch = trimmed.match(/((?:19|20)\d{2})/);
+    const year = yearMatch ? Number(yearMatch[1]) : null;
+    let expires: string | null = null;
+    let expired = false;
+    const exp = trimmed.match(/(?:valid\s+(?:until|to|till)|expir\w*|renewal|ينتهي|صالح حتى)[^\d]{0,12}(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?((?:19|20)\d{2})/i);
+    if (exp) {
+      const mo = exp[1] ? (MONTHS[exp[1].toLowerCase().slice(0, 4)] || 12) : 12;
+      const y = Number(exp[2]);
+      expires = `${y}-${String(mo).padStart(2, '0')}-01`;
+      expired = y * 12 + mo < nowMonth();
+    }
+    certificates.push({ id: it.id, label: it.label, cat: it.cat, line: trimmed, year, expires, expired });
+  }
+
+  // ---- everything the CV evidences
+  const items = itemsIn(text);
+
+  const expLines = expScope.split('\n').map((l) => l.trim()).filter((l) => l.length > 3);
+  // A numbered line: it carries a figure and something the figure counts. "12-bed bay",
+  // "8 patients per shift" and "4 junior nurses" all count; a date line on its own does not.
+  const numbered = expLines.filter((l) =>
+    /\d/.test(l) && /(?:%|patients?|beds?|cases?|hours?|staff|nurses?|procedures?|deliveries|shifts?|bays?|team)/i.test(l)).length;
+  const quantified = expLines.length ? numbered / expLines.length : 0;
+
+  return {
+    text,
+    wordCount,
+    sections,
+    sectionOrder: order,
+    identity: { name, email, phone: phoneRaw, phoneInternational, nameConsistent, links },
+    education: { text: eduText || eduAll, hasDegree, hasGraduationDate, hasSpecialisation, hasClinicalTraining, graduationYear },
+    experience: { text: expScope, months: totalMonths, trainingMonths, intervals, employers, clusters, gaps },
+    certificates,
+    items,
+    quantified,
+    hasArabic: /[\u0600-\u06FF]/.test(text),
+    problems,
+  };
+}
+
+export const fmtMonth = (m: Month) => `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`;
+
+export const yearsOf = (months: number) => months / 12;

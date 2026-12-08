@@ -1,0 +1,782 @@
+{
+ "batch_id": "batch-74",
+ "generated_at": "2026-12-07T16:05:01+02:00",
+ "title": "NurseBank batch 74",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 11,
+   "fundamentals": 6,
+   "management": 3,
+   "maternal_child": 7
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 27,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "thunderclap_headache",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 45-year-old woman describes a sudden severe headache that reached its worst within a minute. What should the nurse do?",
+   "options": [
+    "Suggest she rests in a dark room",
+    "Give the prescribed analgesic and reassess in an hour",
+    "Record it as a migraine and continue the round",
+    "Treat it as an emergency and report it immediately"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A headache that peaks within a minute can be a subarachnoid haemorrhage and needs urgent assessment.",
+   "explanations_wrong": {
+    "0": "Rest in a dark room does not address the cause.",
+    "1": "An hour's delay risks missing a bleed.",
+    "2": "Labelling it a migraine without assessment is unsafe."
+   },
+   "key_point": "Sudden worst-ever headache: emergency.",
+   "id": "gulf-1001"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "haemoptysis_report",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 60-year-old man with a long smoking history coughs up blood streaked sputum. What should the nurse do?",
+   "options": [
+    "Report it, collect the prescribed sputum sample and record how much blood there was",
+    "Reassure him that a little blood is normal with a cough",
+    "Wait for the next clinic appointment",
+    "Give a cough suppressant and observe"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Blood in the sputum needs investigation, and the amount and a specimen help establish the cause.",
+   "explanations_wrong": {
+    "1": "Blood streaked sputum is not a normal finding.",
+    "2": "Waiting for a routine appointment delays the investigation.",
+    "3": "Suppressing the cough does not address the bleeding."
+   },
+   "key_point": "Haemoptysis: report, sample, record the amount.",
+   "id": "gulf-1002"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "peptic_ulcer_alarm_features",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 38-year-old man with indigestion reports difficulty swallowing and weight loss. What should the nurse do?",
+   "options": [
+    "Report these as alarm features that need urgent investigation",
+    "Advise him to take an antacid for a month first",
+    "Suggest he eats smaller meals and reviews later",
+    "Reassure him that indigestion is common at his age"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Difficulty swallowing with weight loss needs prompt endoscopy rather than a trial of remedies.",
+   "explanations_wrong": {
+    "1": "A month of antacids delays diagnosis.",
+    "2": "Dietary advice alone leaves the alarm features unexplored.",
+    "3": "Age does not make these features benign."
+   },
+   "key_point": "Dysphagia with weight loss: urgent investigation.",
+   "id": "gulf-1003"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "back_pain_red_flags",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 55-year-old man reports back pain with numbness around the groin and difficulty starting to pass urine. What should the nurse do?",
+   "options": [
+    "Suggest physiotherapy in a week",
+    "Report it immediately as possible cord compression",
+    "Reassure him that back pain often causes numbness",
+    "Advise bed rest and analgesia"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Saddle numbness with urinary difficulty suggests cord compression, which needs emergency assessment.",
+   "explanations_wrong": {
+    "0": "Physiotherapy later risks permanent deficit.",
+    "2": "These features are not the usual pattern of simple back pain.",
+    "3": "Bed rest delays the treatment window."
+   },
+   "key_point": "Saddle numbness with urinary symptoms: emergency.",
+   "id": "gulf-1004"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "dementia_wandering",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A 78-year-old man with dementia keeps trying to leave the ward to find his late wife. What should the nurse do?",
+   "options": [
+    "Ask him to sit down and stay there",
+    "Tell him firmly that his wife is dead",
+    "Lock the ward doors and say nothing to him",
+    "Stay with him, redirect him gently and make the area safe and calm"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Company, gentle redirection and a safe calm area reduce the distress that drives wandering.",
+   "explanations_wrong": {
+    "2": "Locking doors without explanation increases agitation.",
+    "1": "Blunt reminders of the death cause fresh grief.",
+    "0": "A simple instruction will not settle his distress."
+   },
+   "key_point": "Wandering: stay with him, redirect, keep the area safe.",
+   "id": "gulf-1005"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "post_stroke_depression",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Six weeks after a stroke a client has stopped attending physiotherapy and says nothing matters. What should the nurse do?",
+   "options": [
+    "Tell him he must attend to recover",
+    "Increase his physiotherapy sessions",
+    "Assume this is a normal reaction and wait",
+    "Ask about his mood and thoughts of harm and refer him for assessment"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Low mood with withdrawal after a stroke is common and treatable, and asking about harm is part of assessment.",
+   "explanations_wrong": {
+    "0": "Pressure to attend does not treat the depression.",
+    "1": "More sessions do not address the reason for stopping.",
+    "2": "Waiting leaves a treatable condition unmanaged."
+   },
+   "key_point": "After a stroke: ask about mood, assess, refer.",
+   "id": "gulf-1006"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pneumonia_vaccine_older",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse offer pneumococcal vaccination to an older adult with chronic lung disease?",
+   "options": [
+    "It cures his chronic lung disease",
+    "It prevents every chest infection",
+    "It replaces the need for annual influenza vaccination",
+    "It lowers the risk of serious pneumococcal infection"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Vaccination reduces the chance of severe pneumococcal illness in people at higher risk.",
+   "explanations_wrong": {
+    "0": "It does not cure chronic lung disease.",
+    "1": "It does not prevent every chest infection.",
+    "2": "Influenza vaccination is still advised."
+   },
+   "key_point": "Older adult with lung disease: pneumococcal vaccination lowers risk.",
+   "id": "gulf-1007"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_steroid_bone",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client takes oral steroids regularly for chronic obstructive pulmonary disease. What does the nurse include in teaching?",
+   "options": [
+    "Stopping the steroid when he feels better",
+    "Avoiding all dairy products",
+    "Weight bearing activity, calcium and vitamin D, and reporting back pain",
+    "Taking extra doses when breathless"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Long-term steroids thin the bone, so activity, calcium and vitamin D and reporting back pain protect him.",
+   "explanations_wrong": {
+    "0": "Stopping suddenly can cause an adrenal crisis.",
+    "1": "Avoiding dairy removes a source of calcium.",
+    "3": "Extra doses are not his to take."
+   },
+   "key_point": "Long-term steroids: protect the bones and report back pain.",
+   "id": "gulf-1008"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antenatal_vaccination",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a pregnant woman about vaccination in pregnancy?",
+   "options": [
+    "No vaccines are safe in pregnancy",
+    "Vaccines in pregnancy only protect the mother",
+    "Recommended vaccines protect her and the baby, and she should discuss timing with her provider",
+    "She should wait until after the birth for every vaccine"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Recommended vaccines in pregnancy protect both mother and newborn, with timing set by the provider.",
+   "explanations_wrong": {
+    "0": "Some vaccines are recommended in pregnancy.",
+    "1": "Antibodies cross the placenta and protect the newborn.",
+    "3": "Waiting leaves both unprotected through the pregnancy."
+   },
+   "key_point": "Pregnancy: discuss recommended vaccines and timing.",
+   "id": "gulf-1009"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "gdm_postnatal_screening",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman who had gestational diabetes has delivered. What does the nurse teach her?",
+   "options": [
+    "The diabetes has gone and needs no further testing",
+    "She needs no testing until she is pregnant again",
+    "She should stay on insulin for life",
+    "She needs follow up glucose testing after the birth because her risk of type 2 diabetes is higher"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Gestational diabetes usually resolves but raises later risk, so follow up testing is part of her care.",
+   "explanations_wrong": {
+    "0": "Testing is needed before any further pregnancy.",
+    "1": "The risk persists after the birth.",
+    "2": "Most women do not need long-term insulin."
+   },
+   "key_point": "After gestational diabetes: follow up glucose testing.",
+   "id": "gulf-1010"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_anaemia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman two days after birth is breathless on walking and looks pale. What should the nurse do?",
+   "options": [
+    "Wait for the routine postnatal visit",
+    "Tell her breathlessness is normal after birth",
+    "Advise her to rest and drink more fluids",
+    "Check her observations, report the findings and expect a haemoglobin check"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Breathlessness with pallor after birth suggests blood loss anaemia, which needs investigation.",
+   "explanations_wrong": {
+    "0": "Waiting for the routine visit delays treating the anaemia.",
+    "1": "This degree of breathlessness is not a normal finding.",
+    "2": "Rest and fluids do not correct anaemia."
+   },
+   "key_point": "Postnatal breathlessness with pallor: report and check haemoglobin.",
+   "id": "gulf-1011"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "weaning_introduction",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a parent about starting solid foods?",
+   "options": [
+    "Start at three months so the baby sleeps longer",
+    "Start around six months alongside breast milk or formula, one new food at a time",
+    "Stop milk feeds once solids begin",
+    "Add salt to make the food tastier"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Starting around six months with single new foods lets the baby learn to eat and shows up any reaction.",
+   "explanations_wrong": {
+    "0": "Starting at three months is too early for swallowing skills.",
+    "2": "Milk remains the main source of nutrition at first.",
+    "3": "Salt is not added to infant food."
+   },
+   "key_point": "Solids: around six months, one new food at a time, milk continues.",
+   "id": "gulf-1012"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breastfeeding_return_to_work",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A breastfeeding mother is returning to work in a month. What does the nurse advise?",
+   "options": [
+    "Switch to formula at once so the baby gets used to it",
+    "Keep the milk at room temperature for the whole day",
+    "Express and store milk in advance and plan where she can express at work",
+    "Stop feeding at night to build up a supply"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Planning expression and storage keeps her supply and lets breastfeeding continue after she returns.",
+   "explanations_wrong": {
+    "0": "An abrupt switch is not necessary.",
+    "1": "Expressed milk needs proper storage, not a day at room temperature.",
+    "3": "Dropping night feeds reduces supply."
+   },
+   "key_point": "Returning to work: plan expression and storage.",
+   "id": "gulf-1013"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "childhood_constipation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A parent says her four-year-old has hard stools and pain when passing them. What does the nurse advise?",
+   "options": [
+    "Give a daily enema at home",
+    "Wait until the child starts school",
+    "More fluid and fibre, regular toilet time after meals and review if it continues",
+    "Stop all fruit and vegetables"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Fluid, fibre and unhurried toilet time after meals treat simple constipation, with review if it persists.",
+   "explanations_wrong": {
+    "0": "Enemas at home need medical advice.",
+    "1": "Waiting allows the problem to become chronic.",
+    "3": "Removing fruit and vegetables reduces fibre."
+   },
+   "key_point": "Child constipation: fluid, fibre, toilet routine, review.",
+   "id": "gulf-1014"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "enema_administration",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse give a prescribed enema to an adult?",
+   "options": [
+    "Give it with the client standing up",
+    "Use cold solution so it works faster",
+    "Warm the solution to body temperature, position him on his left side and instil it slowly",
+    "Position him on his right side and instil quickly"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Warmth, left lateral position and slow instillation let the solution reach the colon and be retained.",
+   "explanations_wrong": {
+    "0": "Standing makes retention impossible.",
+    "1": "Cold solution causes cramping and expulsion.",
+    "3": "Right side and fast instillation reduce retention."
+   },
+   "key_point": "Enema: body temperature, left side, instil slowly.",
+   "id": "gulf-1015"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "vital_signs_baseline_comparison",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse compare a client's observations with his earlier readings?",
+   "options": [
+    "It saves repeating the observation",
+    "Normal ranges are the only thing that matters",
+    "A change from his own baseline can be significant even when the value is within normal limits",
+    "Earlier readings are only for the medical record"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A rise in respiratory rate from 16 to 24 in one client is a warning even though both values look acceptable.",
+   "explanations_wrong": {
+    "0": "Comparison does not replace measurement.",
+    "1": "Normal ranges hide a significant change for that client.",
+    "3": "The trend is what guides the response, not just the record."
+   },
+   "key_point": "Observations: the trend from his baseline matters most.",
+   "id": "gulf-1016"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "dressing_strike_through",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's wound dressing is soaked through with blood. What should the nurse do?",
+   "options": [
+    "Leave it until the routine dressing round",
+    "Apply a hot pack over the dressing",
+    "Change the dressing every hour",
+    "Reinforce it, check the observations and report the bleeding"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A strike-through dressing needs reinforcing and reporting, because it may hide continuing bleeding.",
+   "explanations_wrong": {
+    "0": "Leaving it delays recognition of blood loss.",
+    "1": "Heat increases the bleeding rather than stopping it.",
+    "2": "Frequent changes disturb the wound and do not stop bleeding."
+   },
+   "key_point": "Strike-through: reinforce, observe, report.",
+   "id": "gulf-1017"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "enteric_coated_crushing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client cannot swallow tablets and asks for them to be crushed. What should the nurse do?",
+   "options": [
+    "Crush all of them together in water",
+    "Open the capsules into a hot drink",
+    "Check which tablets can be crushed and ask the pharmacist about the rest",
+    "Give them whole with a larger glass of water"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Some tablets are designed to release slowly or protect the stomach, so each one is checked before crushing.",
+   "explanations_wrong": {
+    "0": "Crushing everything can release a whole dose at once.",
+    "1": "Hot liquid can damage some formulations.",
+    "3": "A larger drink does not solve the swallowing problem."
+   },
+   "key_point": "Before crushing: check each tablet with the pharmacist.",
+   "id": "gulf-1018"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "staff_debrief_after_incident",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "After a serious clinical incident the ward is tense. What should the charge nurse do?",
+   "options": [
+    "Wait for the formal investigation before saying anything",
+    "Ask the staff not to discuss it at work",
+    "Identify the person responsible in front of the team",
+    "Hold a short structured debrief on what happened and what will change"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A structured debrief settles the team, captures learning early and keeps care safe for the rest of the shift.",
+   "explanations_wrong": {
+    "0": "Waiting weeks leaves the tension unresolved.",
+    "1": "Silence leaves staff guessing and anxious.",
+    "2": "Public blame stops people reporting future incidents."
+   },
+   "key_point": "After an incident: debrief the team on facts and learning.",
+   "id": "gulf-1019"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "training_needs_identification",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the charge nurse decide which training the ward staff need?",
+   "options": [
+    "Use incident data, audit findings and staff appraisals to identify the gaps",
+    "Let each staff member choose whatever course they like",
+    "Repeat the same training every year regardless of need",
+    "Choose topics the staff enjoy most"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Training based on real gaps in practice improves care, and it is what audits and appraisals are for.",
+   "explanations_wrong": {
+    "3": "Preference is not evidence of need.",
+    "2": "Repeating without review wastes time and misses gaps.",
+    "1": "Individual choice alone leaves shared gaps unfilled."
+   },
+   "key_point": "Training: base it on incidents, audits and appraisals.",
+   "id": "gulf-1020"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypoglycaemia_actions",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A 62-year-old man with type 2 diabetes on insulin is shaky and sweaty with a capillary glucose of 3.1 mmol/L. He is alert and can swallow. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Rechecking the capillary glucose after the treatment",
+    "Staying with him until the glucose has recovered",
+    "Recording the episode and reporting it so the prescription can be reviewed",
+    "Leaving him alone so he can rest",
+    "Giving a fast acting oral carbohydrate such as glucose tablets",
+    "Giving the next insulin dose early to settle him"
+   ],
+   "explanation_correct": "An alert client who can swallow is treated with fast acting carbohydrate, then rechecked, observed and the episode reported so the cause is addressed. Giving insulin early lowers the glucose further, and leaving him alone risks him deteriorating unnoticed.",
+   "explanations_wrong": {
+    "3": "Leaving him alone risks a further fall in glucose without anyone noticing.",
+    "5": "More insulin at this point would drive the glucose lower."
+   },
+   "key_point": "Hypoglycaemia with a safe swallow: fast carbohydrate, recheck, report.",
+   "correct_index": 4,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "id": "gulf-1021"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pressure_injury_prevention_actions",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A 74-year-old woman has been immobile for three days and has reddened skin over her sacrum. Which nursing actions are appropriate? Select all that apply.",
+   "options": [
+    "Massaging the reddened area firmly to improve the circulation",
+    "Raising the head of the bed as high as possible for long periods",
+    "Keeping the skin clean and dry and using the prescribed barrier product",
+    "Providing the prescribed pressure redistributing support surface",
+    "Repositioning her on the schedule agreed with the team",
+    "Checking the reddened area at every turn and reporting any breakdown"
+   ],
+   "explanation_correct": "Repositioning, skin care, inspection and a pressure redistributing surface prevent further damage, and reporting a change allows early treatment. Firm massage over a reddened area damages tissue, and a high sitting angle increases shear over the sacrum.",
+   "explanations_wrong": {
+    "0": "Firm massage over a reddened area damages tissue that is already compromised.",
+    "1": "A high sitting angle increases shear and pressure over the sacrum."
+   },
+   "key_point": "Pressure injury: reposition, protect the skin, inspect, offload.",
+   "correct_index": 4,
+   "correct_indices": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "id": "gulf-1022"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_haemorrhage_actions",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A woman two hours after a vaginal birth has a boggy uterus and heavy bleeding. Which actions does the nurse take? Select all that apply.",
+   "options": [
+    "Emptying the bladder and recording the output",
+    "Checking the pulse and blood pressure and reporting at once",
+    "Giving a hot drink and encouraging her to walk",
+    "Massaging the fundus as prescribed and checking the lochia",
+    "Waiting an hour to see whether the bleeding settles",
+    "Starting the prescribed intravenous fluid and keeping the pad for estimation"
+   ],
+   "explanation_correct": "Fundal massage, observations, bladder emptying and prescribed fluids address the common causes of primary postpartum haemorrhage while help is arranged. A hot drink and walking do nothing for a bleeding uterus, and waiting allows serious blood loss.",
+   "explanations_wrong": {
+    "2": "Warm drinks and walking do not contract the uterus or replace lost volume.",
+    "4": "Waiting an hour allows the blood loss to become dangerous."
+   },
+   "key_point": "Boggy uterus with heavy bleeding: massage, observe, report, empty the bladder.",
+   "correct_index": 3,
+   "correct_indices": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "id": "gulf-1023"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation_scope_actions",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A registered nurse is working with an assistant. Which tasks can be delegated to the assistant? Select all that apply.",
+   "options": [
+    "Assessing a client who has new chest pain",
+    "Reporting to the nurse that a client has become short of breath",
+    "Deciding whether a client needs a stronger analgesic",
+    "Making an occupied bed for a client who cannot get up",
+    "Recording the fluid intake and output of clients who are eating and drinking",
+    "Helping a stable client to the bathroom"
+   ],
+   "explanation_correct": "Routine personal care, fluid records and bed making are within the assistant's training, and reporting a change to the nurse is exactly what the assistant should do. Assessment and decisions about analgesia are nursing responsibilities.",
+   "explanations_wrong": {
+    "0": "New chest pain needs assessment by the nurse, not the assistant.",
+    "2": "Deciding about analgesia is a clinical decision outside the assistant's scope."
+   },
+   "key_point": "Assistant: routine care and reporting changes; assessment stays with the nurse.",
+   "correct_index": 5,
+   "correct_indices": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "id": "gulf-1024"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "isolation_precautions_matrix",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "For each infection, decide which precautions the nurse uses: contact, droplet or airborne. The matrix marks the infection that needs airborne precautions.",
+   "options": [
+    "Clostridioides difficile diarrhoea",
+    "Influenza with fever and cough",
+    "Pulmonary tuberculosis with a productive cough",
+    "A wound colonised with a resistant organism"
+   ],
+   "correct_index": 2,
+   "explanation_correct": "Tuberculosis spreads by airborne droplet nuclei, so it needs a negative pressure room and a fit tested respirator. C. difficile and resistant wound organisms spread by contact, and influenza by droplets.",
+   "key_point": "Match the precaution to the route: TB airborne, flu droplet, C. difficile contact.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Contact",
+     "Droplet",
+     "Airborne"
+    ],
+    "rows": [
+     {
+      "text": "Clostridioides difficile diarrhoea",
+      "correct_column": "Contact"
+     },
+     {
+      "text": "Influenza with fever and cough",
+      "correct_column": "Droplet"
+     },
+     {
+      "text": "Pulmonary tuberculosis with a productive cough",
+      "correct_column": "Airborne"
+     },
+     {
+      "text": "A wound colonised with a resistant organism",
+      "correct_column": "Contact"
+     }
+    ]
+   },
+   "id": "gulf-1025",
+   "row_notes": [
+    "C. difficile spreads by contact, so gloves and gown with soap and water hand hygiene are used.",
+    "Influenza spreads by droplets, so a surgical mask and eye protection within a metre are used.",
+    "A resistant wound organism spreads by contact, so gloves and gown are used for care."
+   ]
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "fluid_deficit_cloze",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A man has vomited for two days. His weight has fallen from 70 kg to 67 kg and his urine is concentrated. The nurse calculates that his fluid deficit is approximately ___.",
+   "options": [
+    "Half a litre",
+    "One litre",
+    "Three litres",
+    "Seven litres"
+   ],
+   "explanation_correct": "A loss of 1 kg of body weight after fluid loss represents about 1 litre, so a 3 kg fall is approximately a 3 litre deficit.",
+   "explanations_wrong": {
+    "0": "Half a litre would need a 0.5 kg fall, far less than this.",
+    "1": "One litre would match a 1 kg fall, not 3 kg.",
+    "3": "Seven litres would need a 7 kg fall, which is not what the weights show."
+   },
+   "key_point": "Weight loss of 1 kg after fluid loss is about 1 litre.",
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "id": "gulf-1026"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stroke_highlight",
+   "difficulty": "hard",
+   "item_type": "highlight",
+   "stem": "A 68-year-old woman became unwell an hour ago. Blood pressure 168/92 mmHg, pulse 88/min and regular, glucose 6.2 mmol/L. Her husband says her speech became slurred and her right arm went weak at about 10 am. She has no headache and no history of seizures. Highlight the finding that most strongly indicates the time treatment can start.",
+   "options": [
+    "her speech became slurred and her right arm went weak at about 10 am",
+    "Blood pressure 168/92 mmHg",
+    "glucose 6.2 mmol/L",
+    "no history of seizures"
+   ],
+   "explanation_correct": "The time the symptoms began is what decides whether thrombolysis can be given, so the onset time is the key finding.",
+   "explanations_wrong": {
+    "1": "Blood pressure is important for management but does not set the treatment window.",
+    "2": "The glucose excludes hypoglycaemia but does not give the onset time.",
+    "3": "The absence of seizures is reassuring but not the deciding finding."
+   },
+   "key_point": "Stroke: the time symptoms started decides the treatment window.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1027"
+  }
+ ]
+}

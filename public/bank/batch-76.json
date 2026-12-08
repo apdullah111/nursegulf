@@ -1,0 +1,829 @@
+{
+ "batch_id": "batch-76",
+ "generated_at": "2026-12-07T16:09:38+02:00",
+ "title": "NurseBank batch 76",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 15,
+   "fundamentals": 6,
+   "management": 2,
+   "maternal_child": 7
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 30,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "asthma_inhaler_technique_check",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with asthma says his reliever inhaler does not help much. What should the nurse check first?",
+   "options": [
+    "Add a second reliever inhaler to his regimen",
+    "Advise him to stop the inhaler and wait for review",
+    "Watch him use the inhaler and check his technique and timing",
+    "Tell him to use it more often than prescribed"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Poor technique is a common reason a reliever seems ineffective, so watching him use it comes before any change to the prescription.",
+   "explanations_wrong": {
+    "0": "Stopping a reliever leaves him without treatment for an attack.",
+    "1": "Adding another inhaler is a prescribing decision, not a nursing one.",
+    "3": "Using it more often than prescribed risks side effects and does not fix technique."
+   },
+   "key_point": "Reliever not working: watch the technique first.",
+   "id": "gulf-1056"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_smoking_cessation_advice",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A man with COPD who still smokes asks what will help most. What does the nurse tell him?",
+   "options": [
+    "Cutting down to five cigarettes a day is enough",
+    "Nothing he does now will change his lungs",
+    "Stopping smoking is the single change that will slow the decline in his lung function",
+    "Switching to a water pipe removes the risk"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Stopping completely is the measure with the largest effect on the rate of decline, and it is worth offering support at every contact.",
+   "explanations_wrong": {
+    "0": "Cutting down helps a little but complete stopping gives the real benefit.",
+    "1": "The decline can be slowed, so telling him nothing helps is both wrong and discouraging.",
+    "3": "A water pipe carries the same smoke and the same harm."
+   },
+   "key_point": "COPD: stopping smoking is the biggest single gain.",
+   "id": "gulf-1057"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "heart_failure_daily_weight",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse teach a client with heart failure to weigh himself every morning?",
+   "options": [
+    "Weight is only needed at clinic visits",
+    "Weight loss means the diuretic is not working",
+    "A rise of two kilograms in a few days means fluid is building up and should be reported",
+    "Weighing replaces the need for blood tests"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Daily weight is the earliest home sign of fluid retention, and reporting a rapid rise allows treatment before breathlessness worsens.",
+   "explanations_wrong": {
+    "0": "Clinic weights are too far apart to catch a build-up early.",
+    "1": "Weight loss usually means fluid is coming off, not that treatment has failed.",
+    "3": "Weighing does not replace blood tests for electrolytes and kidney function."
+   },
+   "key_point": "Heart failure: daily weight, report a fast rise.",
+   "id": "gulf-1058"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "warfarin_bleeding_advice",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client has started warfarin. Which statement shows he understands the safety advice?",
+   "options": [
+    "I can take aspirin for headaches whenever I need it",
+    "Green vegetables should be cut out of my diet completely",
+    "I will use a soft toothbrush and tell my dentist I take a blood thinner before any treatment",
+    "I should double my dose if I miss one"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Soft brushing and telling the dentist protect against bleeding, and both are part of living safely on an anticoagulant.",
+   "explanations_wrong": {
+    "0": "Aspirin adds bleeding risk and should be discussed with the prescriber first.",
+    "1": "Green vegetables do not need to be avoided; a steady intake is what matters.",
+    "3": "Doubling a missed dose can cause dangerous over-anticoagulation."
+   },
+   "key_point": "Warfarin: bleeding precautions and honest disclosure to other clinicians.",
+   "id": "gulf-1059"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_oxygen_target",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with COPD who is at risk of carbon dioxide retention needs oxygen. What target does the nurse aim for?",
+   "options": [
+    "Give oxygen only when the client is unconscious",
+    "Keep the saturation between 88% and 92% using controlled oxygen",
+    "Keep the saturation above 98% at all times",
+    "Use a tight mask at the highest flow available"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Controlled oxygen to a target of 88% to 92% gives adequate oxygenation while avoiding the risk of carbon dioxide retention in these clients.",
+   "explanations_wrong": {
+    "0": "Waiting for unconsciousness is dangerously late.",
+    "2": "Running above 98% risks carbon dioxide retention in a client at risk of it.",
+    "3": "High-flow oxygen in a tight mask overshoots the target."
+   },
+   "key_point": "COPD at risk of CO2 retention: target 88% to 92%.",
+   "id": "gulf-1060"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "dvt_prevention_mobilisation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client is recovering after a hip replacement. Which measure best reduces the risk of a deep vein thrombosis?",
+   "options": [
+    "Getting him moving and doing the prescribed leg exercises with compression stockings",
+    "Massaging the calves firmly twice a day",
+    "Keeping him on bed rest for the first week",
+    "Giving extra salt with meals"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Movement, exercises and compression all counter the stasis that allows clot formation after major orthopaedic surgery.",
+   "explanations_wrong": {
+    "1": "Firm calf massage can dislodge an existing clot and is not a prevention measure.",
+    "2": "Bed rest increases stasis and the risk of a clot.",
+    "3": "Extra salt does not prevent clots and raises blood pressure."
+   },
+   "key_point": "After hip surgery: mobilise, exercise, compression stockings.",
+   "id": "gulf-1061"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pain_reassessment_after_analgesia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is given intravenous morphine for severe pain. When should the nurse reassess the pain?",
+   "options": [
+    "Within about 15 to 30 minutes and record the effect and any side effects",
+    "After four hours, as with tablets",
+    "Only if the client asks for more",
+    "At the next shift handover"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Intravenous analgesia acts quickly, so reassessment within 15 to 30 minutes shows whether it worked and catches side effects early.",
+   "explanations_wrong": {
+    "1": "Tablet timing does not apply to the intravenous route.",
+    "2": "Waiting for the client to ask again leaves unrelieved pain untreated.",
+    "3": "Handover is far too late to judge the effect of an intravenous dose."
+   },
+   "key_point": "IV analgesia: reassess within 15 to 30 minutes.",
+   "id": "gulf-1062"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "diabetic_hypo_treatment_awake",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with diabetes is sweating and shaky with a capillary glucose of 54 mg/dL, and is awake and able to swallow. What should the nurse give first?",
+   "options": [
+    "A glass of water and observation",
+    "Fifteen grams of fast-acting carbohydrate such as glucose tablets or juice",
+    "His usual insulin dose",
+    "A meal high in fat and protein"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Fast-acting carbohydrate raises the glucose quickly in a client who can swallow, and it is followed by a longer-acting snack.",
+   "explanations_wrong": {
+    "0": "Water does not raise the glucose at all.",
+    "2": "Insulin would lower the glucose further.",
+    "3": "Fat and protein are absorbed too slowly to correct a low glucose now."
+   },
+   "key_point": "Awake hypoglycaemia: fast carbohydrate first.",
+   "id": "gulf-1063"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stoma_care_teaching",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a new colostomy is learning to change the pouch. Which teaching point is correct?",
+   "options": [
+    "Clean the skin with water, dry it fully and check the seal for leaks each time",
+    "Leave the skin damp so the pouch sticks better",
+    "Change the pouch only when it leaks",
+    "Scrub the stoma with antiseptic until it bleeds"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gentle cleaning with water, thorough drying and checking the seal protect the skin around the stoma and prevent leaks.",
+   "explanations_wrong": {
+    "1": "A damp surface stops the pouch sticking.",
+    "2": "Scheduled changes prevent leaks and skin damage.",
+    "3": "The stoma is delicate mucosa and should never be scrubbed."
+   },
+   "key_point": "Stoma care: clean with water, dry fully, check the seal.",
+   "id": "gulf-1064"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "urinary_catheter_bag_position",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Where should the nurse hang the urinary drainage bag for a client in bed?",
+   "options": [
+    "On the bed frame above the bladder",
+    "Below the level of the bladder, without touching the floor",
+    "On the side rail level with the bladder",
+    "On the floor beside the bed"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Below bladder level with the outlet off the floor keeps urine flowing away and stops backflow or contamination.",
+   "explanations_wrong": {
+    "0": "Above the bladder the urine cannot drain and may reflux.",
+    "2": "At bladder level urine can flow back into the bladder.",
+    "3": "The floor carries bacteria and puts the outlet at risk of contamination."
+   },
+   "key_point": "Catheter bag: below the bladder, off the floor.",
+   "id": "gulf-1065"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "gout_attack_joint_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is in an acute gout attack with a hot, swollen great toe. What should the nurse do?",
+   "options": [
+    "Rest the joint, keep it elevated and apply the prescribed anti-inflammatory",
+    "Massage the joint firmly",
+    "Apply a hot pack and encourage walking",
+    "Encourage him to walk to loosen the joint"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Rest, elevation and the prescribed anti-inflammatory reduce pain and inflammation during an attack, and the joint is too tender for weight bearing.",
+   "explanations_wrong": {
+    "1": "Firm massage of an inflamed joint is very painful and can worsen it.",
+    "2": "Heat and walking increase inflammation and pain in an acute attack.",
+    "3": "Walking on the joint makes the attack worse."
+   },
+   "key_point": "Acute gout: rest, elevate, anti-inflammatory.",
+   "id": "gulf-1066"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "blood_transfusion_first_15_minutes",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "The nurse starts a blood transfusion. What is the priority in the first 15 minutes?",
+   "options": [
+    "Set the fastest rate to finish quickly",
+    "Give the premedication late in the transfusion",
+    "Leave to collect the next unit",
+    "Stay with the client and observe closely for a reaction, with a slow rate as ordered"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Most acute reactions show early, so the nurse stays, keeps the rate slow and watches vital signs and the client's symptoms.",
+   "explanations_wrong": {
+    "0": "A fast rate increases the risk and severity of a reaction.",
+    "1": "Premedication is given before the transfusion, not during it.",
+    "2": "Leaving during the highest-risk period delays recognition of a reaction."
+   },
+   "key_point": "Transfusion: stay and watch for the first 15 minutes.",
+   "id": "gulf-1067"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "asthma_action_plan_explanation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse explain when giving a client a written asthma action plan?",
+   "options": [
+    "That it only applies to children",
+    "Which signs mean keep usual treatment, which mean add treatment, and which mean get urgent help",
+    "That it lists the names of the inhalers without instructions",
+    "That it replaces the need for a review appointment"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "An action plan works when the client can match what they feel to the step to take, including when to seek urgent help.",
+   "explanations_wrong": {
+    "0": "Adults need action plans just as children do.",
+    "2": "A list of names without steps gives no guidance on what to do.",
+    "3": "The plan supports care; it does not replace review."
+   },
+   "key_point": "Asthma action plan: match signs to steps and to urgent help.",
+   "id": "gulf-1068"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "cord_care_teaching",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a new mother about the baby's umbilical cord?",
+   "options": [
+    "Cover it with a tight dressing",
+    "Clean it with alcohol at every feed",
+    "Pull it off once it looks loose",
+    "Keep it clean and dry, fold the nappy below it and let it come away by itself"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A clean dry cord that is exposed to air and not covered by the nappy separates naturally and is less likely to become infected.",
+   "explanations_wrong": {
+    "0": "A tight dressing keeps the cord moist and encourages infection.",
+    "1": "Routine alcohol use is not needed and can delay separation.",
+    "2": "Pulling the cord off can cause bleeding and infection."
+   },
+   "key_point": "Cord care: clean, dry, nappy folded below, let it fall off.",
+   "id": "gulf-1069"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breast_engorgement_advice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman three days after birth has hard, painful, swollen breasts and a low fever. What does the nurse advise?",
+   "options": [
+    "Give formula and discard her milk",
+    "Stop breastfeeding until the swelling settles",
+    "Wear a tight binder and restrict fluids",
+    "Feed frequently, express a little before feeds and use a warm compress before and cold afterwards"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Frequent feeding and gentle expression relieve engorgement, and warmth before a feed with cold afterwards eases the pain.",
+   "explanations_wrong": {
+    "0": "Replacing feeds with formula lowers supply and does not relieve the swelling.",
+    "1": "Stopping feeding makes engorgement worse and reduces supply.",
+    "2": "A tight binder and fluid restriction add discomfort without helping."
+   },
+   "key_point": "Engorgement: feed often, express a little, warm then cold.",
+   "id": "gulf-1070"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "gestational_diabetes_diet",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman with gestational diabetes asks how to manage her meals. What does the nurse teach?",
+   "options": [
+    "Eat one large meal in the evening",
+    "Cut out all carbohydrate until the birth",
+    "Skip breakfast to keep the morning glucose low",
+    "Spread carbohydrate through the day and choose wholegrain and high-fibre foods with each meal"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Steady carbohydrate spread with fibre keeps glucose levels even and supports the pregnancy's nutritional needs.",
+   "explanations_wrong": {
+    "0": "One large meal causes a big glucose swing and poor control.",
+    "1": "Cutting carbohydrate completely is not advisable in pregnancy.",
+    "2": "Skipping meals risks hypoglycaemia and erratic control."
+   },
+   "key_point": "Gestational diabetes: spread carbohydrate, choose fibre.",
+   "id": "gulf-1071"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_jaundice_teaching",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A mother is going home with a baby who has mild jaundice. What should she be told to watch for?",
+   "options": [
+    "That sunlight through a window is a reliable treatment",
+    "That jaundice always clears on its own without review",
+    "That she should stop breastfeeding",
+    "Poor feeding, unusual sleepiness and jaundice spreading to the palms or soles, and to seek review"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Poor feeding, drowsiness and jaundice reaching the palms or soles are signs that need review, and they are what parents can see at home.",
+   "explanations_wrong": {
+    "0": "Sunlight is not a reliable treatment and carries a risk of burns.",
+    "1": "Some jaundice needs treatment, so review is not optional.",
+    "2": "Stopping breastfeeding is not advised for jaundice."
+   },
+   "key_point": "Jaundice at home: poor feeding, drowsiness, palms or soles need review.",
+   "id": "gulf-1072"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "group_b_strep_labour",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman in labour is known to carry group B streptococcus. What is the priority nursing action?",
+   "options": [
+    "Give the prescribed intravenous antibiotic in labour and record the timing of each dose",
+    "Tell her she cannot breastfeed afterwards",
+    "Wait until after the birth to give the antibiotic",
+    "Arrange a caesarean birth for everyone who carries it"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Intravenous antibiotics in labour reduce transmission to the baby, and the timing of doses matters for the baby's assessment.",
+   "explanations_wrong": {
+    "1": "Carrying it is not a reason to avoid breastfeeding.",
+    "2": "Antibiotics given after the birth do not prevent transmission during labour.",
+    "3": "Carrying group B streptococcus does not by itself mean a caesarean birth."
+   },
+   "key_point": "GBS in labour: intravenous antibiotics and timing of doses.",
+   "id": "gulf-1073"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "perineal_care_episiotomy",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a woman about caring for an episiotomy at home?",
+   "options": [
+    "Keep the area clean and dry, change pads often and clean front to back",
+    "Avoid passing urine for as long as possible",
+    "Use a strong antiseptic wash several times a day",
+    "Sit in a hot bath for an hour each day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cleaning front to back, keeping the area dry and changing pads often prevent infection and support healing.",
+   "explanations_wrong": {
+    "1": "Holding urine risks retention and infection.",
+    "2": "Strong antiseptics irritate healing tissue.",
+    "3": "Long hot baths soften the tissue and are not advised."
+   },
+   "key_point": "Episiotomy at home: clean, dry, front to back, change pads.",
+   "id": "gulf-1074"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "identity_check_before_medicine",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse check before giving a medicine to a client?",
+   "options": [
+    "Whether the client recognises the tablet",
+    "The client's room number only",
+    "Two identifiers against the prescription and the client's own identification band",
+    "The colour of the client's wristband only"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Two identifiers checked against the prescription and the band confirm that the right person is receiving the medicine.",
+   "explanations_wrong": {
+    "0": "Recognition is not a safe check, especially for a confused client.",
+    "1": "Room numbers change and are not an identifier.",
+    "3": "Band colour is not a unique identifier."
+   },
+   "key_point": "Before medicine: two identifiers against prescription and band.",
+   "id": "gulf-1075"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pressure_area_repositioning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client cannot move himself and is at risk of pressure damage. What does the nurse plan?",
+   "options": [
+    "Rub the reddened areas firmly to improve the blood supply",
+    "Turn him only when he complains of discomfort",
+    "Keep the head of the bed raised at 90 degrees all day",
+    "Reposition at planned intervals, check the skin at each turn and use pressure-relieving support"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Planned turning with skin inspection and pressure relief reduces the time any area is loaded and catches damage early.",
+   "explanations_wrong": {
+    "0": "Firm rubbing damages fragile tissue further.",
+    "1": "A client who cannot feel or report discomfort may never ask.",
+    "2": "A high sitting angle increases pressure and shear over the sacrum."
+   },
+   "key_point": "Pressure risk: turn on a plan, inspect skin, relieve pressure.",
+   "id": "gulf-1076"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "oxygen_safety_teaching",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What safety teaching does the nurse give a client using oxygen at home?",
+   "options": [
+    "No smoking or open flames nearby, and keep the tubing away from heat",
+    "The flow can be increased whenever he feels breathless",
+    "Oxygen makes the air safe to smoke near",
+    "The tubing can be stored near the cooker"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxygen supports combustion, so smoking, flames and heat near the equipment are the key hazards to remove.",
+   "explanations_wrong": {
+    "1": "Changing the flow without advice can be harmful.",
+    "2": "Oxygen makes a fire burn faster, so smoking near it is more dangerous, not less.",
+    "3": "Storing tubing near a cooker puts it next to a heat source."
+   },
+   "key_point": "Home oxygen: no smoking, no flames, keep tubing from heat.",
+   "id": "gulf-1077"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "specimen_label_at_bedside",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse label a blood specimen at the bedside before leaving the client?",
+   "options": [
+    "Because the laboratory requires it by post",
+    "So the label is matched to the client at the moment the sample is taken",
+    "So the labels are used up before they expire",
+    "So the sample can be sent without a request form"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Bedside labelling ties the sample to the client while the identity check is fresh, which is the step that prevents a wrong-patient result.",
+   "explanations_wrong": {
+    "0": "The laboratory's requirement is the safety of the result, not postage.",
+    "2": "The reason is patient safety, not stock control.",
+    "3": "A request form is still needed for the test."
+   },
+   "key_point": "Specimens: label at the bedside, matched to the client.",
+   "id": "gulf-1078"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "falls_risk_environment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which measure best reduces a confused client's risk of falling at night?",
+   "options": [
+    "A low bed, a clear route to the toilet with a light and regular checks",
+    "Giving a sedative every night",
+    "Asking him to call out if he needs help",
+    "Raising the bed rails on both sides and leaving him alone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A low bed, a lit clear route and frequent checks reduce the chance of a fall and its severity.",
+   "explanations_wrong": {
+    "1": "Routine sedation increases confusion and the risk of falling.",
+    "2": "A confused client may not remember or be able to call.",
+    "3": "Rails can be climbed over and are not a substitute for supervision."
+   },
+   "key_point": "Falls at night: low bed, light, clear route, frequent checks.",
+   "id": "gulf-1079"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "discharge_planning_early",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does discharge planning start on the day of admission rather than at the end of the stay?",
+   "options": [
+    "Because the paperwork is easier to complete early",
+    "Because the bed is needed for someone else",
+    "Because the home needs, equipment and follow-up take time to arrange safely",
+    "Because clients change their minds about going home"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Arranging equipment, support and follow-up takes time, and starting early prevents a rushed or unsafe discharge.",
+   "explanations_wrong": {
+    "1": "Bed pressure is not the reason planning starts early.",
+    "0": "Paperwork is a by-product, not the purpose.",
+    "3": "Planning early is about safety, not about second thoughts."
+   },
+   "key_point": "Discharge planning starts at admission.",
+   "id": "gulf-1080"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "delegation_vital_signs_assistant",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which task can the nurse delegate to a trained assistant on a stable ward?",
+   "options": [
+    "Deciding whether a client's breathlessness needs oxygen",
+    "Assessing a client's chest pain",
+    "Measuring and recording the routine observations of stable clients",
+    "Adjusting a client's oxygen flow rate"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Routine measurement and recording on stable clients sits within the assistant's training, with the nurse interpreting the findings.",
+   "explanations_wrong": {
+    "0": "Deciding on oxygen is a clinical judgement for the nurse.",
+    "1": "Assessing chest pain needs nursing assessment.",
+    "3": "Oxygen flow adjustment follows assessment and prescription."
+   },
+   "key_point": "Delegate routine measurement; keep assessment and judgement.",
+   "id": "gulf-1081"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "digoxin_toxicity_signs",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client has taken digoxin for a week and reports feeling sick with a poor appetite. The pulse is 48/min and irregular. Which findings should the nurse report as possible digoxin toxicity? Select all that apply.",
+   "options": [
+    "A dry cough",
+    "Visual disturbance such as seeing yellow halos",
+    "Confusion that is new",
+    "A pulse of 48/min",
+    "Nausea with loss of appetite",
+    "A pulse of 48/min with a regular rhythm only"
+   ],
+   "explanation_correct": "Nausea, anorexia, a slow or irregular pulse, visual changes and new confusion are the recognised features of digoxin toxicity and all need reporting with a potassium level. A dry cough is not part of the picture.",
+   "explanations_wrong": {
+    "0": "A dry cough suggests another cause, such as an ACE inhibitor, rather than digoxin toxicity.",
+    "5": "A regular slow pulse is still a reason to hold and report the dose, so this statement is not a safe alternative."
+   },
+   "key_point": "Digoxin toxicity: nausea, slow irregular pulse, visual change, confusion.",
+   "correct_index": 4,
+   "correct_indices": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "id": "gulf-1082"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "mastitis_signs",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A breastfeeding woman four weeks after birth has a painful red area on one breast. Which findings suggest mastitis and need review? Select all that apply.",
+   "options": [
+    "A hard, tender red wedge on one breast",
+    "Weight loss of 200 g in the baby this week",
+    "Feeding on that side becoming painful when it was not before",
+    "A painless soft area on the other breast",
+    "A temperature of 38.5 C with flu-like aching",
+    "A craving for sweet foods"
+   ],
+   "explanation_correct": "Fever with aching, a tender red wedge and new pain on feeding point to mastitis, which needs review and continued drainage of the breast. The other findings do not indicate infection.",
+   "explanations_wrong": {
+    "1": "A small weight change in the baby does not indicate mastitis in the mother.",
+    "3": "A soft painless area does not suggest infection in the breast.",
+    "5": "Food cravings are unrelated to infection."
+   },
+   "key_point": "Mastitis: fever, tender red wedge, painful feeding.",
+   "correct_index": 4,
+   "correct_indices": [
+    0,
+    2,
+    4
+   ],
+   "id": "gulf-1083"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pressure_injury_stage",
+   "difficulty": "hard",
+   "item_type": "cloze",
+   "stem": "A client has a reddened area over the sacrum that does not blanch when pressed, with the skin still intact. The nurse documents this as a pressure injury at stage ___.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "explanation_correct": "Non-blanching redness with intact skin is a stage 1 pressure injury, and the area must be kept off pressure at once.",
+   "explanations_wrong": {
+    "1": "Stage 2 involves partial loss of the skin layers, which has not happened here.",
+    "2": "Stage 3 involves full thickness loss down to the fat, which is not present.",
+    "3": "Stage 4 exposes muscle or bone, which is not the case in this client."
+   },
+   "key_point": "Non-blanching red with intact skin: stage 1.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1084"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "surgical_site_infection",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A man is five days after a bowel operation. Findings: Wound edges red and warm | Small amount of thick yellow discharge | Temperature 38.3 C | Pain at the site that is worse than yesterday | Abdomen soft | Passing wind normally. Click to highlight the three findings that suggest a wound infection.",
+   "options": [
+    "Wound edges red and warm",
+    "Small amount of thick yellow discharge",
+    "Pain at the site that is worse than yesterday",
+    "Temperature 38.3 C",
+    "Abdomen soft",
+    "Passing wind normally"
+   ],
+   "explanation_correct": "Spreading redness and warmth, purulent discharge and increasing pain at the wound are local signs of infection and need to be reported for a wound review and swab. A modest fever is a general response, and a soft abdomen with passing wind is reassuring.",
+   "explanations_wrong": {
+    "3": "A temperature of 38.3 C is a general sign and less specific than the local wound changes.",
+    "4": "A soft abdomen is a reassuring finding after bowel surgery.",
+    "5": "Passing wind normally suggests the bowel is recovering well."
+   },
+   "key_point": "Wound infection: local redness, discharge and worsening pain.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1085"
+  }
+ ]
+}

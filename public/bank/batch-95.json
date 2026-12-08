@@ -1,0 +1,1021 @@
+{
+ "batch_id": "batch-95",
+ "generated_at": "2026-12-07T16:54:25+02:00",
+ "title": "NurseBank batch 95",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 2,
+   "health_promotion": 2,
+   "management_of_care": 9,
+   "pharm": 6,
+   "physiological_adaptation": 5,
+   "psychosocial": 2,
+   "risk_potential": 5,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 34
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "discharge_teaching_readiness",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is going home with a new colostomy. Which finding shows he is ready to be taught how to change the pouch?",
+   "options": [
+    "His daughter says she will do everything for him",
+    "He says he wants to learn and can repeat the steps back in his own words",
+    "He is being discharged in two hours and the ward is busy",
+    "He keeps his eyes closed whenever the pouch is changed"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Readiness to learn shows in wanting to learn and being able to repeat the steps, which is when teaching is most likely to stick.",
+   "explanations_wrong": {
+    "0": "A relative doing everything leaves him unable to manage alone.",
+    "2": "A rushed discharge with a busy ward is the wrong moment for teaching.",
+    "3": "Avoiding looking at the pouch shows he is not ready yet."
+   },
+   "key_point": "Teach when the client wants to learn and can repeat the steps back.",
+   "id": "nclex-1540"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "informed_consent",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is scheduled for a procedure and the consent form is unsigned. He asks the nurse to explain the risks. What should the nurse do?",
+   "options": [
+    "Answer his questions about nursing care and ask the prescriber to discuss the risks and obtain consent",
+    "Ask the family to sign on his behalf",
+    "Tell him the form is a routine paper and he should sign it now",
+    "Explain all the risks in detail and witness his signature"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Explaining risks and obtaining consent belong to the person performing the procedure, and the nurse's role is to support understanding and witness the signature.",
+   "explanations_wrong": {
+    "1": "A relative cannot consent for a competent adult.",
+    "2": "Calling the form routine pressures him to sign without understanding.",
+    "3": "Giving the risk explanation is outside the nursing role here."
+   },
+   "key_point": "Consent: the prescriber explains risks; the nurse supports and witnesses.",
+   "id": "nclex-1541"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "handover_sbar",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is handing over a deteriorating client at change of shift. Which handover content matters most?",
+   "options": [
+    "The current findings, what has changed, what has been done and what needs watching next",
+    "The client's full social history and family details",
+    "The nurse's opinion of the client's personality",
+    "The list of tasks that were completed during the shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Handover that carries the current state, the change, the actions and the pending risks lets the next nurse act safely.",
+   "explanations_wrong": {
+    "1": "Social history is in the record and is not the priority in a deterioration.",
+    "2": "Personal opinion does not belong in a clinical handover.",
+    "3": "A task list does not convey what is changing."
+   },
+   "key_point": "Handover a deterioration: current findings, change, actions, what to watch.",
+   "id": "nclex-1542"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "just_culture_error",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse realises she gave a medicine an hour late. What should she do?",
+   "options": [
+    "Assess the client, tell the prescriber and report the error through the reporting system",
+    "Record the dose as given at the correct time to avoid trouble",
+    "Ask a colleague to keep quiet about it",
+    "Wait to see whether anything happens before telling anyone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The safe response is to check the client, inform the prescriber and report the error so the cause can be examined.",
+   "explanations_wrong": {
+    "1": "Falsifying the time is a serious record violation.",
+    "2": "Asking a colleague to conceal it puts the client at risk.",
+    "3": "Waiting for harm to appear leaves the client unassessed."
+   },
+   "key_point": "After a medicine error: assess, tell the prescriber, report it honestly.",
+   "id": "nclex-1543"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "advance_directive",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with a life limiting illness has a written directive refusing resuscitation. He is now unresponsive and not breathing. What should the nurse do?",
+   "options": [
+    "Start resuscitation because the directive might be out of date",
+    "Follow the directive, stay with him and call for the team to confirm and support the family",
+    "Wait for the family to arrive before doing anything",
+    "Start chest compressions until the family decides"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A valid written directive refusing resuscitation is honoured, and the nurse stays with the client while the team is called to confirm and support the family.",
+   "explanations_wrong": {
+    "0": "Waiting with no action is not the plan set out in the directive.",
+    "2": "Ignoring a valid directive goes against the client's expressed wishes.",
+    "3": "Compressions contradict the documented refusal."
+   },
+   "key_point": "A valid refusal of resuscitation is honoured; call the team and support the family.",
+   "id": "nclex-1544"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "staffing_concern",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is asked to take a client assignment that she believes is unsafe because of the acuity. What should she do first?",
+   "options": [
+    "Raise the concern with the charge nurse and document that she did",
+    "Accept the assignment and hope the shift settles",
+    "Refuse to give any care until more staff arrive",
+    "Ask a colleague to cover the assignment without telling anyone"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Raising the concern through the chain of command, with documentation, is how an unsafe assignment is addressed.",
+   "explanations_wrong": {
+    "1": "Silently accepting it leaves the risk unmanaged.",
+    "2": "Withdrawing care altogether endangers clients.",
+    "3": "An informal swap does not address the underlying risk."
+   },
+   "key_point": "Unsafe assignment: raise it through the charge nurse and document it.",
+   "id": "nclex-1545"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "potassium_iv_rule",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client has a potassium of 2.9 mEq/L and the prescriber orders intravenous potassium. Which action is correct?",
+   "options": [
+    "Give it as a rapid bolus so the level rises quickly",
+    "Give it diluted and infused at the prescribed rate with the client on a monitor",
+    "Give it undiluted as a slow push over two minutes",
+    "Add it to the existing infusion bag without checking the label"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Intravenous potassium is diluted, given at a controlled rate and monitored, because a rapid rise can cause dangerous rhythm changes.",
+   "explanations_wrong": {
+    "0": "A bolus can cause a fatal arrhythmia.",
+    "2": "Undiluted potassium is never pushed.",
+    "3": "Adding it to a running bag without a check risks an uncontrolled dose."
+   },
+   "key_point": "IV potassium: dilute, controlled rate, on a monitor.",
+   "id": "nclex-1546"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "nitroglycerin_contraindication",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with chest pain reports taking a medicine for erectile dysfunction in the last 24 hours. Nitroglycerin is ordered. What should the nurse do?",
+   "options": [
+    "Give half the dose and watch the blood pressure",
+    "Give the nitroglycerin only if the pain is severe",
+    "Give the nitroglycerin because the chest pain is the bigger risk",
+    "Withhold the nitroglycerin and tell the prescriber about the medicine"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Nitrates with a recent dose of that medicine can cause a profound drop in blood pressure, so the dose is withheld and the prescriber told.",
+   "explanations_wrong": {
+    "0": "A half dose still carries the interaction.",
+    "1": "Severity of pain does not remove the interaction.",
+    "2": "Giving it risks severe hypotension."
+   },
+   "key_point": "Recent erectile dysfunction medicine plus nitroglycerin: hold and tell the prescriber.",
+   "id": "nclex-1547"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "metformin_contrast",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client who takes metformin is booked for a scan with intravenous contrast. What should the nurse do?",
+   "options": [
+    "Double the dose after the scan to catch up",
+    "Stop metformin permanently without telling anyone",
+    "Check the order about holding metformin around the scan and tell the prescriber it is being taken",
+    "Give the usual dose with breakfast as normal"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Contrast can affect kidney function, so the plan for holding and restarting metformin is checked and the prescriber told.",
+   "explanations_wrong": {
+    "0": "Continuing through the scan without review is not correct.",
+    "1": "Permanent stopping is a prescriber decision.",
+    "3": "Doubling a dose is never done."
+   },
+   "key_point": "Metformin plus contrast: confirm the hold and restart plan with the prescriber.",
+   "id": "nclex-1548"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "inhaler_technique_teaching",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with asthma is prescribed a metered dose inhaler with a spacer. Which instruction is correct?",
+   "options": [
+    "Rinse the spacer with soap and store it wet",
+    "Use the inhaler only when the attack is severe",
+    "Press the inhaler twice quickly and breathe out at the same time",
+    "Shake the inhaler, breathe out fully, then breathe in slowly as it is pressed and hold the breath"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Slow inhalation with a held breath after pressing lets the medicine reach the airways.",
+   "explanations_wrong": {
+    "0": "A spacer is left to air dry, not stored wet.",
+    "1": "A preventer inhaler is used regularly, not only in severe attacks.",
+    "2": "Pressing and breathing out at once blows the medicine away."
+   },
+   "key_point": "Inhaler with spacer: shake, breathe out, breathe in slowly, hold the breath.",
+   "id": "nclex-1549"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "elderly_abuse_recognition",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "An older client has bruises in different stages of healing and says her son gets angry when she asks for help. What should the nurse do?",
+   "options": [
+    "Accept her explanation that she bruises easily and move on",
+    "Ask the son in front of her to explain the bruises",
+    "Assess her privately, document the findings and follow the reporting process for suspected abuse",
+    "Tell her she should be more careful at home"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Bruises in different stages with a description of a relative's anger need private assessment, careful documentation and reporting through the safeguarding process.",
+   "explanations_wrong": {
+    "0": "An easy bruising explanation does not fit bruises of different ages.",
+    "1": "Confronting the son in front of her risks her safety.",
+    "3": "Blaming her does nothing to make her safe."
+   },
+   "key_point": "Suspected elder abuse: assess privately, document, report.",
+   "id": "nclex-1550"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "paediatric_safety_home",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Parents of a nine month old ask how to make their home safer. Which advice is correct?",
+   "options": [
+    "Put gates at the stairs, cover sockets and keep small objects out of reach",
+    "Keep medicines in a low cupboard so they are easy to reach",
+    "Put him in a walker so he can move around safely",
+    "Let him sleep with a pillow and a thick quilt"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Gates, socket covers and removing small objects address the mobility and mouthing risks of a nine month old.",
+   "explanations_wrong": {
+    "1": "Medicines are kept locked and out of reach.",
+    "2": "Walkers are linked to injuries and are not recommended.",
+    "3": "Soft bedding raises the risk of suffocation."
+   },
+   "key_point": "Nine month old: stair gates, socket covers, small objects away from reach.",
+   "id": "nclex-1551"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "anticoagulant_fall_risk",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client taking an anticoagulant is unsteady on his feet. Which action matters most for his safety?",
+   "options": [
+    "Restrict him to bed for the whole admission",
+    "Assist him to walk, keep the call bell in reach and check for bleeding after any bump",
+    "Let him walk alone so he keeps his independence",
+    "Stop the anticoagulant until he is steadier"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Supervised walking with the bell in reach limits falls, and checking for bleeding afterwards matters because of the anticoagulant.",
+   "explanations_wrong": {
+    "0": "Bed rest causes its own harms and is not required.",
+    "2": "Walking alone raises the chance of a fall with serious bleeding.",
+    "3": "Stopping the drug is a prescriber decision."
+   },
+   "key_point": "Anticoagulated and unsteady: supervise walking, bell in reach, check after a bump.",
+   "id": "nclex-1552"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypoglycaemia_unconscious",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with diabetes is found unresponsive and sweaty with a glucose of 42 mg/dL. He cannot swallow. What should the nurse do first?",
+   "options": [
+    "Give his usual insulin dose and recheck in an hour",
+    "Give intravenous glucose as prescribed or glucagon per protocol and recheck the glucose",
+    "Wait for him to wake up and then give him a snack",
+    "Squeeze oral glucose gel into his mouth and hold his head back"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "An unresponsive client cannot take anything by mouth, so intravenous glucose or glucagon is used and the glucose rechecked.",
+   "explanations_wrong": {
+    "0": "Insulin would lower the glucose further.",
+    "2": "Waiting leaves the brain without glucose.",
+    "3": "Oral gel in an unresponsive client risks aspiration."
+   },
+   "key_point": "Unresponsive hypoglycaemia: IV glucose or glucagon, then recheck.",
+   "id": "nclex-1553"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "acute_pancreatitis_pain",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with acute pancreatitis has severe epigastric pain radiating to the back with vomiting. Which action should the nurse take?",
+   "options": [
+    "Give a large drink of water to settle the vomiting",
+    "Encourage a fatty meal to test his tolerance",
+    "Keep him nil by mouth, give the prescribed analgesia and monitor the pain score",
+    "Apply heat to the abdomen and withhold analgesia"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Resting the pancreas with nothing by mouth, treating the pain and tracking the score is the core nursing care in acute pancreatitis.",
+   "explanations_wrong": {
+    "0": "Large volumes by mouth worsen vomiting.",
+    "1": "Fatty food stimulates the pancreas and worsens pain.",
+    "3": "Withholding analgesia leaves severe pain untreated."
+   },
+   "key_point": "Acute pancreatitis: nil by mouth, analgesia, track the pain score.",
+   "id": "nclex-1554"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "heart_failure_weight",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with heart failure is being taught to monitor himself at home. Which instruction is most important?",
+   "options": [
+    "Weigh yourself once a month at the clinic",
+    "Drink as much fluid as you can to flush the kidneys",
+    "Weigh yourself each morning after urinating and before eating, and report a gain of two kilograms in three days",
+    "Stop the diuretic when your ankles look normal"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Daily morning weights give early warning of fluid build up, and a rapid gain is reported.",
+   "explanations_wrong": {
+    "0": "Monthly weights miss the early change.",
+    "1": "Large fluid intake worsens heart failure.",
+    "3": "Stopping the diuretic on his own is unsafe."
+   },
+   "key_point": "Heart failure: daily morning weight, report a fast gain.",
+   "id": "nclex-1555"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "post_op_deep_breathing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is one day after abdominal surgery and is reluctant to deep breathe because of pain. Which action is best?",
+   "options": [
+    "Tell him the exercises are not important",
+    "Give the prescribed analgesia, then coach him to deep breathe and use the incentive spirometer",
+    "Let him rest quietly and skip the breathing exercises",
+    "Give a cough suppressant so he stops coughing"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Treating pain first makes deep breathing possible, which is what keeps the lungs clear after abdominal surgery.",
+   "explanations_wrong": {
+    "0": "Telling him they do not matter removes his cooperation.",
+    "2": "Skipping the exercises raises the risk of atelectasis.",
+    "3": "Suppressing cough works against clearing secretions."
+   },
+   "key_point": "After abdominal surgery: analgesia first, then deep breathing and spirometry.",
+   "id": "nclex-1556"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "sharps_disposal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is finishing an injection. Which action follows safe practice for the used needle?",
+   "options": [
+    "Place it in the general waste bin if no container is nearby",
+    "Leave it on the tray until the end of the round",
+    "Drop it into the sharps container at the point of use without recapping",
+    "Recap it with two hands and carry it to the utility room"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "The needle goes straight into the sharps container at the point of use, and recapping is avoided because that is when sticks happen.",
+   "explanations_wrong": {
+    "0": "General waste exposes cleaning staff to injury.",
+    "1": "Leaving it on a tray exposes everyone who handles the tray.",
+    "3": "Two handed recapping is the main cause of needlesticks."
+   },
+   "key_point": "Used needles: straight into the sharps bin, never recapped.",
+   "id": "nclex-1557"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "hand_hygiene_moments",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is about to move from a client's intravenous line to another client. When should hand hygiene happen?",
+   "options": [
+    "After the second client but not between them",
+    "After touching the first client and before touching the second",
+    "Only when the hands look dirty",
+    "Only at the start of the shift"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Hand hygiene belongs between clients, at the point of contact, and not only when hands look soiled.",
+   "explanations_wrong": {
+    "3": "Once a shift leaves the hands contaminated between every contact.",
+    "2": "Organisms are not visible, so appearance is not the trigger.",
+    "0": "Cleaning only after the second client exposes him."
+   },
+   "key_point": "Hand hygiene between every client contact, not only when hands look dirty.",
+   "id": "nclex-1558"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "bed_bath_skin_inspection",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse is giving a bed bath to a client who cannot move independently. Which action adds the most value?",
+   "options": [
+    "Use hot water to improve comfort",
+    "Skip the back and buttocks to save time",
+    "Inspect the skin over bony prominences while washing and report any redness",
+    "Leave the skin wet to keep it cool"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Bathing is the best moment to check pressure areas, and redness that does not fade needs to be reported.",
+   "explanations_wrong": {
+    "0": "Hot water dries and damages the skin.",
+    "1": "The pressure areas are exactly where inspection matters.",
+    "3": "Wet skin breaks down more easily."
+   },
+   "key_point": "Bath time: inspect pressure areas and report redness that does not fade.",
+   "id": "nclex-1559"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "breast_self_awareness",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman asks what she should do about breast awareness. Which advice is best?",
+   "options": [
+    "Rely on pain as the only sign that needs reporting",
+    "Know what is normal for you and report any new lump, skin change or nipple discharge",
+    "Check once a year at your birthday and otherwise ignore changes",
+    "Avoid checking so you do not become anxious"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Breast awareness means knowing the normal pattern and reporting any new change, including lumps, skin changes and discharge.",
+   "explanations_wrong": {
+    "0": "Many cancers are not painful, so pain alone is not the sign.",
+    "2": "Once a year misses changes that appear in between.",
+    "3": "Avoiding checks delays the discovery of a change."
+   },
+   "key_point": "Breast awareness: know your normal and report any new change.",
+   "id": "nclex-1560"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "grief_support",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman whose husband died two days ago says she keeps expecting him to walk in. What is the best response?",
+   "options": [
+    "You need to accept that he is gone and move on",
+    "That expectation is common in early grief, and it can be talked about when she wants",
+    "Let us increase your sedation so you do not feel this",
+    "You should not talk about him because it will upset you"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Naming the experience as a normal part of early grief and leaving the door open to talk supports her without pushing.",
+   "explanations_wrong": {
+    "0": "Telling her to move on dismisses her grief.",
+    "2": "Sedating normal grief is not the answer.",
+    "3": "Avoiding his name removes the support she needs."
+   },
+   "key_point": "Early grief: normalise the experience and stay available to talk.",
+   "id": "nclex-1561"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "prioritisation_multiple_clients",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A nurse has four clients. Which should the nurse see first? Select all that apply.",
+   "options": [
+    "A client whose family is waiting to speak to the nurse",
+    "A client requesting a sleeping tablet",
+    "A client asking for help to the toilet",
+    "A client reporting chest pain that started ten minutes ago",
+    "A client with a new onset of confusion and a temperature of 38.9 C"
+   ],
+   "explanation_correct": "New confusion with fever and new chest pain are both acute changes that need assessment first.",
+   "explanations_wrong": {
+    "0": "A waiting family member can be spoken to once the acute clients are safe.",
+    "1": "A sleeping tablet request is not urgent.",
+    "2": "Help to the toilet can be given after the acute clients are seen."
+   },
+   "key_point": "First: new confusion with fever and new chest pain.",
+   "correct_index": 4,
+   "correct_indices": [
+    3,
+    4
+   ],
+   "id": "nclex-1562"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "insulin_types_onset",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client is prescribed a rapid acting insulin before meals and a long acting insulin at bedtime. Which statements show correct understanding? Select all that apply.",
+   "options": [
+    "I will take the long acting dose at about the same time each night",
+    "I will keep the same injection site for every dose",
+    "I can skip the rapid acting dose whenever I feel like it",
+    "I will eat soon after the rapid acting dose or my sugar may drop",
+    "I will take the rapid acting dose just before I eat",
+    "I will not mix the long acting insulin with the rapid one in the same syringe unless told I can"
+   ],
+   "explanation_correct": "Rapid acting insulin is timed with food, the long acting one is given at a steady time, and mixing depends on the products, so it is only done as instructed.",
+   "explanations_wrong": {
+    "1": "Using the same site causes lumps and changes absorption.",
+    "2": "Skipping a mealtime dose is a decision made with the prescriber, not on impulse."
+   },
+   "key_point": "Rapid acting with meals, long acting at a set time, rotate sites.",
+   "correct_index": 4,
+   "correct_indices": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "id": "nclex-1563"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "oxygen_safety_home",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client is going home on oxygen. Which instructions should the nurse give? Select all that apply.",
+   "options": [
+    "Keep the tubing free of kinks and check the skin behind the ears",
+    "Tell the gas and electricity suppliers that oxygen is used at home",
+    "Adjust the flow rate whenever you feel breathless",
+    "Keep the oxygen away from open flames and do not smoke in the room",
+    "Store the cylinders upright and secure them",
+    "Use petroleum jelly on the nostrils to stop dryness"
+   ],
+   "explanation_correct": "Oxygen safety at home covers fire risk, cylinder storage, telling the utility suppliers and tubing and skin care.",
+   "explanations_wrong": {
+    "2": "The flow rate is set by the prescriber, not adjusted at will.",
+    "5": "Petroleum products are flammable and must not be used near oxygen."
+   },
+   "key_point": "Home oxygen: no flames, cylinders upright, tell suppliers, protect skin.",
+   "correct_index": 3,
+   "correct_indices": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "id": "nclex-1564"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "immunocompromised_precautions",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A client receiving chemotherapy has a low white cell count. Which precautions should the nurse teach? Select all that apply.",
+   "options": [
+    "Cook food well and avoid unpasteurised products",
+    "Avoid crowds and anyone with a cold or a rash",
+    "Report a temperature of 38 C or above at once",
+    "Take antibiotics left over from a previous illness",
+    "Change the cat litter tray without gloves",
+    "Wash hands often and ask visitors to do the same"
+   ],
+   "explanation_correct": "Hand hygiene, avoiding crowds and infection, reporting a fever quickly and safe food handling protect a client with a low white count.",
+   "explanations_wrong": {
+    "3": "Leftover antibiotics are not taken without advice.",
+    "4": "Cat litter carries organisms and is handled with gloves or avoided."
+   },
+   "key_point": "Low white count: hand hygiene, avoid crowds, report fever, safe food.",
+   "correct_index": 5,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "id": "nclex-1565"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "nutrition_older_adult",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "An older client in hospital is eating very little. Which actions help? Select all that apply.",
+   "options": [
+    "Leave the tray out of reach so he has to ask for help",
+    "Ask what foods he usually enjoys and involve him in choices",
+    "Record how much he eats and drinks at each meal",
+    "Sit him upright and check his dentures fit before the meal",
+    "Give a sedative before meals so he is calm",
+    "Offer small frequent meals rather than one large plate"
+   ],
+   "explanation_correct": "Upright positioning, denture fit, small frequent meals, familiar choices and intake records all improve eating in an older client.",
+   "explanations_wrong": {
+    "0": "A tray out of reach means he cannot eat independently.",
+    "4": "Sedation before meals reduces intake."
+   },
+   "key_point": "Poor intake: position, dentures, small meals, familiar food, record intake.",
+   "correct_index": 3,
+   "correct_indices": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "id": "nclex-1566"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "exercise_older_adult",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "An older client wants to stay active. Which advice is sound? Select all that apply.",
+   "options": [
+    "Do balance practice such as standing on one foot holding a counter",
+    "Stop and rest if you get chest pain or severe breathlessness",
+    "Start with long runs to build stamina quickly",
+    "Build up gradually with walking most days",
+    "Skip warm up and go straight into fast activity",
+    "Include strength work such as rising from a chair"
+   ],
+   "explanation_correct": "Gradual walking, strength work, balance practice and knowing when to stop make up safe activity advice for an older adult.",
+   "explanations_wrong": {
+    "2": "Long runs from the start risk injury.",
+    "4": "Skipping a warm up raises the chance of strain."
+   },
+   "key_point": "Older adult activity: gradual walking, strength, balance, know when to stop.",
+   "correct_index": 3,
+   "correct_indices": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "id": "nclex-1567"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "chain_of_command",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "When a nurse cannot reach the prescriber about a deteriorating client, the next step is to:",
+   "options": [
+    "Wait until the next scheduled round",
+    "Escalate up the chain of command until someone responds",
+    "Ask the client's family to call the doctor",
+    "Record the concern and take no further action"
+   ],
+   "explanation_correct": "Escalating up the chain of command is the expected route when the prescriber cannot be reached about a deterioration.",
+   "explanations_wrong": {
+    "0": "Waiting until the round delays care for a deteriorating client.",
+    "2": "Asking the family to chase the doctor shifts a clinical duty to them.",
+    "3": "Recording without action leaves the client unmanaged."
+   },
+   "key_point": "Cannot reach the prescriber: escalate up the chain of command.",
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "id": "nclex-1568"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "anxiety_before_surgery",
+   "difficulty": "easy",
+   "item_type": "cloze",
+   "stem": "A client the night before surgery is pacing and asking the same questions repeatedly. The nurse recognises this behaviour as:",
+   "options": [
+    "Anxiety that needs information and reassurance",
+    "Manipulative behaviour that should be ignored",
+    "A reason to cancel the operation",
+    "A sign of delirium that needs urgent review"
+   ],
+   "explanation_correct": "Repeated questions before an operation usually express anxiety, and clear information with reassurance addresses it.",
+   "explanations_wrong": {
+    "1": "Ignoring him leaves the anxiety unaddressed.",
+    "2": "Anxiety is not a reason to cancel surgery.",
+    "3": "There is no acute confusion or fluctuation here."
+   },
+   "key_point": "Repeated questions before surgery usually mean anxiety: inform and reassure.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "nclex-1569"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "hypovolaemia_findings",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A client has vomited for two days. Findings: Pulse is 112/min and weak. Urine output is 15 mL/hour. Mucous membranes are dry. He is alert and orientated. His skin is warm and dry. Capillary refill is under two seconds. Which findings indicate a fluid volume deficit? Select all that apply.",
+   "options": [
+    "Pulse is 112/min and weak",
+    "Urine output is 15 mL/hour",
+    "Mucous membranes are dry",
+    "He is alert and orientated",
+    "His skin is warm and dry",
+    "Capillary refill is under two seconds"
+   ],
+   "explanation_correct": "A weak fast pulse, low urine output and dry mucous membranes all point to a fluid deficit.",
+   "explanations_wrong": {
+    "3": "Being alert and orientated does not indicate a fluid deficit.",
+    "4": "Warm dry skin is not a sign of a deficit; cool clammy skin would be.",
+    "5": "A brisk capillary refill is a normal finding rather than a deficit sign."
+   },
+   "key_point": "Fluid deficit: fast weak pulse, low urine output, dry mucous membranes.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1570"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "delegation_highlights",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A registered nurse is planning the shift with a nursing assistant. Observations: The assistant will record vital signs on stable clients. The assistant will help a client to the toilet. The assistant will report a client who refuses to eat. The assistant will decide whether a client's pain needs a stronger dose. The assistant will teach a client to inject insulin. The assistant will change a sterile wound dressing. Which observations fit the assistant's role? Select all that apply.",
+   "options": [
+    "The assistant will record vital signs on stable clients",
+    "The assistant will help a client to the toilet",
+    "The assistant will report a client who refuses to eat",
+    "The assistant will decide whether a client's pain needs a stronger dose",
+    "The assistant will teach a client to inject insulin",
+    "The assistant will change a sterile wound dressing"
+   ],
+   "explanation_correct": "Stable vital signs, help with mobility and reporting a refusal all fit the assistant's role.",
+   "explanations_wrong": {
+    "3": "Deciding on a stronger pain dose is a nursing judgement.",
+    "4": "Teaching injection technique is not delegated to the assistant.",
+    "5": "A sterile dressing change needs a licensed nurse."
+   },
+   "key_point": "Assistant: stable vitals, mobility help, reporting changes.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "nclex-1571"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "medication_timing_matrix",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "A nurse is reviewing four medicines for a client on a busy shift. Decide how each should be handled.",
+   "options": [
+    "A routine vitamin dose that is due now",
+    "A dose written in an abbreviation that is on the do not use list",
+    "A dose that is twice the usual amount for this client"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A routine due dose is given; an unclear abbreviation and a dose that looks double both need clarification before anything is given.",
+   "key_point": "Give due routine doses; clarify unclear abbreviations and unusual doses.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Give now as ordered",
+     "Clarify with the prescriber first"
+    ],
+    "rows": [
+     {
+      "text": "A routine vitamin dose that is due now",
+      "correct_column": "Give now as ordered"
+     },
+     {
+      "text": "A dose written in an abbreviation that is on the do not use list",
+      "correct_column": "Clarify with the prescriber first"
+     },
+     {
+      "text": "A dose that is twice the usual amount for this client",
+      "correct_column": "Clarify with the prescriber first"
+     }
+    ]
+   },
+   "id": "nclex-1572",
+   "row_notes": [
+    "A dose that looks twice the usual amount is clarified, never given on assumption.",
+    "An abbreviation on the do not use list is clarified before giving.",
+    "The routine vitamin dose is the one that can be given as ordered."
+   ]
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "falls_bowtie",
+   "difficulty": "hard",
+   "item_type": "bowtie",
+   "stem": "A client with Parkinson's disease is admitted and has fallen twice at home. Complete the plan by choosing the actions, the parameters to monitor and the problems to prevent.",
+   "options": [
+    "Keep the bed low with the call bell in reach and assist with every transfer",
+    "Ask the physiotherapist to review his walking aid and gait",
+    "Monitor his blood pressure lying and standing",
+    "Monitor how steady he is when he first stands up",
+    "Watch for a head injury after any fall",
+    "Watch for a fracture or a loss of confidence that keeps him in bed",
+    "Apply wrist restraints at night to keep him in bed",
+    "Keep the bed at working height so he can reach his things",
+    "Leave him to walk unaided so he keeps his independence"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "explanation_correct": "A low bed with help for transfers, a gait review, lying and standing pressures, steadiness on standing and watching for injury after a fall make up the plan.",
+   "explanations_wrong": {
+    "6": "Restraints increase agitation and injury and are not a falls measure.",
+    "7": "A high bed makes a fall more likely and more serious.",
+    "8": "Unaided walking for a client who has already fallen is unsafe."
+   },
+   "key_point": "Falls plan: low bed, assist transfers, gait review, standing pressures, watch for injury.",
+   "interaction": {
+    "kind": "bowtie",
+    "buckets": [
+     "actions_to_take",
+     "parameters_to_monitor",
+     "potential_complications"
+    ],
+    "rows": [
+     {
+      "bucket": "actions_to_take",
+      "correct_indices": [
+       0,
+       1
+      ]
+     },
+     {
+      "bucket": "parameters_to_monitor",
+      "correct_indices": [
+       2,
+       3
+      ]
+     },
+     {
+      "bucket": "potential_complications",
+      "correct_indices": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "id": "nclex-1573"
+  }
+ ]
+}
