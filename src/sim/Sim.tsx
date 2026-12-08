@@ -1056,6 +1056,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       const dr = d.getBoundingClientRect(), br = box.getBoundingClientRect();
                       if (dr.bottom > br.bottom - 8) box.scrollTop += dr.bottom - br.bottom + 12;
                       else if (dr.top < br.top + 8) box.scrollTop -= br.top - dr.top + 12;
+                      /* the drawer's viewport is not the only one: at 360 the destination row
+                         landed at 856-900 px in an 800 px window, so a student had to scroll the
+                         page after tapping Site. An option below the fold is an option that is
+                         not there, and "site first" was true in the DOM and absent in the room. */
+                      const wr = d.getBoundingClientRect();
+                      const vh = window.innerHeight;
+                      if (wr.bottom > vh - 12) window.scrollBy(0, Math.min(wr.bottom - vh + 16, 240));
+                      else if (wr.top < 8) window.scrollBy(0, wr.top - 12);
                     };
                     window.setTimeout(bring, 60);
                     window.setTimeout(bring, 220);

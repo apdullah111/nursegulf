@@ -215,7 +215,10 @@
     border:1px solid rgba(160,205,220,.24);
     box-shadow:0 -12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   }
-  .sim-shelf.open{max-height:min(34vh, 272px); overflow:hidden}
+  /* a wrapped grid of categories is taller than a strip: at 34vh the list of items was left
+     12 px of room, so the drawer grows when it is open rather than hiding the shelf it exists
+     to show. The items keep their own scroll inside whatever room is left. */
+  .sim-shelf.open{max-height:min(58vh, 460px); overflow:hidden}
 /* the drawer keeps the patient's face in view: the thing he watches is the deterioration, and
    a panel that covers the patient is a panel over the lesson. The four numbers that used to be
    repeated here are on the monitor above, which is where a nurse looks; the strip stays in the
@@ -232,8 +235,16 @@
     letter-spacing:.04em; text-transform:uppercase; font-weight:700;
   }
   .sim-cab-vitals b{font-size:15px; color:#eaf6f9; margin-right:4px; font-variant-numeric:tabular-nums; letter-spacing:0}
-  .sim-cats{overflow-x:auto; scrollbar-width:none; mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
-  .sim-cats::-webkit-scrollbar{display:none}
+  /* every category visible without scrolling sideways: the strip measured 1,268 px inside a
+     274 px window, so seven of eight categories sat off the right edge with nothing to say so,
+     and a student who did not already know the word "cannula" could not reach the siting */
+  .sim-cats{display:grid; grid-template-columns:1fr 1fr; gap:6px; overflow:visible; mask-image:none; padding:2px 0 0}
+  .sim-cats button{
+    border-radius:3px; padding:8px 9px 8px 11px; font-size:10px; min-width:0;
+    justify-content:space-between; text-align:left; white-space:normal; line-height:1.25; overflow:hidden;
+    background:linear-gradient(180deg,#1e323a,#152730); border:1px solid rgba(160,205,220,.16);
+  }
+  .sim-cats-wrap::before,.sim-cats-wrap::after{display:none}
   .sim-shelf-h, .sim-cats, .sim-items{padding-inline:10px}
   /* the tab already says what this is; the panel does not need to say it twice, and on a
      phone the search box gives up its room to the patient */
