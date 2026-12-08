@@ -546,6 +546,35 @@ def amh():
     return out
 
 
+# ---------------- Muscat Private Hospital (Oman) ----------------
+# Server-rendered careers page: <li class="job-row"> with h3 title, p.job-summary and a job-meta list.
+MPH_URL='https://muscatprivatehospital.com/careers/'
+def muscat():
+    s=get(MPH_URL)
+    if 'Current Openings' not in s or 'job-row' not in s: raise RuntimeError('Muscat Private Hospital careers page lost its openings block')
+    out=[]
+    for b in s.split('job-row')[1:]:
+        t=re.search(r'<h3[^>]*>(.*?)</h3>',b,re.S)
+        if not t: continue
+        title=strip(t.group(1))
+        if not NURSE.search(title): continue
+        summ=re.search(r'<p class="job-summary"[^>]*>(.*?)</p>',b,re.S)
+        meta=[strip(x) for x in re.findall(r'<li[^>]*>(.*?)</li>',b,re.S)]
+        city=''; mtype=''; minexp=None
+        for m in meta:
+            if ', Oman' in m or ',Oman' in m: city=m.split(',')[0].strip()
+            if 'time' in m.lower(): mtype=m
+            y=re.search(r'(\d+)\+?\s*year',m)
+            if y: minexp=int(y.group(1))
+        out.append(dict(title=title,employer='Muscat Private Hospital',city=city or 'Muscat',country='OM',
+            url=MPH_URL,posted=None,deadline=None,source='Muscat Private Hospital',sector='hospital',
+            listing_page=True,apply_email='careers@muscatprivatehospital.com',
+            employment_type=mtype or None,min_years=minexp,
+            description=strip(summ.group(1)) if summ else None))
+    # An answered page whose list carries no nursing row is a documented zero, not a failure.
+    return out
+
+
 # ---------------- Ibn Al-Nafees Hospital (Bahrain) ----------------
 # Server-rendered WordPress/Elementor careers page: one board-level nursing vacancy block, apply by their online form.
 INN_URL='https://www.ibnalnafees.com/careers'
@@ -1018,7 +1047,7 @@ def emit(rows,probe=False):
 
 import os,time
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','ibnalnafees','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
+STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):

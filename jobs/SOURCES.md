@@ -236,13 +236,12 @@ Oman is not a documented zero. Nothing here says Oman has no nursing vacancies; 
 - **Ministry of Health Oman** - moh.gov.om answers but publishes health-portal content, not a vacancy feed; /en/web/guest/jobs is 404 (2026-12-08).
 - **Aster Oman** - the Aster Oracle tenant carries 14 Oman nursing requisitions in an old cache (Staff Nurse at Aster Hospital Muscat, Sohar, Ibri, Aster Royal Hospital Muscat, Al Raffah Polyclinic Amerat). They are not shipped: Aster is deliberately out of scope for Oman and Qatar by decision, and the current `orc3` Aster stage returns zero rows anyway.
 
-### Lead worth wiring next
-- **Muscat Private Hospital** - https://www.muscatprivatehospital.com/careers answers and lists at least one nursing vacancy ("Staff Nurse - Maternity"); robots.txt allows everything except /api/, /wp-admin/ and /wp-json/. A plain urllib fetch of that URL returns a 308 redirect that our `get()` does not follow, so the next step is to fetch the redirect target (the apex host) and parse the listing. This is the most promising fetchable Oman route found so far.
+### Shipping: Muscat Private Hospital (Oman) 2026-12-08
+- Page: https://muscatprivatehospital.com/careers/ (note the trailing slash). The www host 301s to the apex, the apex 308s to /careers/, and only the trailing-slash URL returns 200; our `get()` does not follow the 308, which is why the first probe looked broken. robots.txt allows everything except /api/, /wp-admin/ and /wp-json/.
+- The page has a "Current Openings" list, server-rendered as `<li class="job-row">` with the title in `<h3>`, a `<p class="job-summary">` and a job-meta list (department, full time, Muscat Oman, 2+ years). On 2026-12-08 it carried one opening and it is nursing: **Staff Nurse - Maternity**, caring for mothers and newborns on the maternity ward across antenatal, delivery and postnatal care, full time, Muscat, 2+ years.
+- Application route published on the page: the online form on that same page plus `careers@muscatprivatehospital.com`. The row is therefore board-level (`listing_page: true`), carries `apply_email`, `employment_type` "Full time", `min_years` 2, city Muscat, and the page's own summary text. No posted date exists on the page, so none is shipped.
+- Row: `om-muscat-priva-c6950861be`. **Oman goes 0 to 1**; feed 5,546 to 5,547; index.json 349 KB gzipped.
+- Stage `muscat` raises if the openings block disappears entirely; if the page answers but carries no nursing row, it returns nothing and Oman is a documented zero for that day rather than a stale row.
 
-## Ibn Al-Nafees Hospital (Bahrain) - SHIPPING 2026-12-08
-
-- Page: https://www.ibnalnafees.com/careers. Server-rendered WordPress/Elementor, fetched by the builder with urllib (143 KB, no challenge), robots.txt disallows only /wp-admin/ (and allows /wp-admin/admin-ajax.php).
-- One board-level nursing vacancy block, in the page's own words: 20 experienced staff nurses for medical and surgical wards, pediatric emergency, gynecology and ICU; bachelor or diploma degree in nursing; preference to registered nurses in Bahrain and GCC; a ready data-flow verification report is considered; 3 years' experience in medical and surgical wards; preference for immediate joiners; apply by filling their online career form with the subject line "Nurses".
-- No posted date and no page per posting, so the row is board-level: `listing_page: true`, `url` is the careers page, `min_years: 3`, `city` empty (the page names no city), no `apply_email` (none is published). The summary is the page's own requirement text.
-- Row: `bh-ibn-al-nafee-8ab58442d8`, Staff Nurses, Ibn Al-Nafees Hospital, BH. Bahrain goes 8 to 9; feed 5,545 to 5,546; index.json 349 KB gzipped.
-- The stage raises if the "staff nurses" block or the "career online form" sentence disappears, so a changed page fails loudly instead of returning zero rows.
+### Oman routes still open
+Badr Al Samaa stays unreachable from the builder (see above). Sultan Qaboos University Hospital, the Armed Forces Hospital and the MOH remain unread. The Aster tenant's 14 Oman requisitions stay out of scope by decision.
