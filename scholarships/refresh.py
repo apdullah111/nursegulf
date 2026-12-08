@@ -114,6 +114,15 @@ def fetch(url):
 
 
 # -------------------------------------------------------------------- check
+def age_days(iso, today):
+    """How many days ago the page was read, or None when the entry carries no date."""
+    try:
+        d = datetime.date.fromisoformat((iso or '')[:10])
+    except (ValueError, TypeError):
+        return None
+    return (datetime.date.fromisoformat(today) - d).days
+
+
 def check(entry, today):
     """Return the fields this entry should carry after the sweep."""
     url = entry.get('deadline_source') or entry.get('url')
@@ -181,7 +190,14 @@ MONTHS = ('january|february|march|april|may|june|july|august|september|october|n
           '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
 STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experience', 'phd_admission')
 
+# a page read this long ago goes back on the check list, and the site says how many have
+STALE_DAYS = 30
+
 DATEISH = re.compile(r'\b(20\d\d|19\d\d)\b|\b(' + MONTHS + r')\b', re.I)
+
+# an entry whose round is over is the one most likely to reopen, so it is read first: a
+# scholarship that reopened and still reads closed costs someone a year
+CLOSED = re.compile(r'\bclosed\b', re.I)
 
 
 def lint(feed):
@@ -216,7 +232,29 @@ def lint(feed):
                 bad.append((e['id'], 'stage quote with no page it came from', st))
         elif st:
             bad.append((e['id'], 'carries a stage it did not state', st))
+    # an entry with no read date cannot be aged, and a feed whose ages nobody can see rots.
+    for e in feed['entries']:
+        if not e.get('last_checked'):
+            bad.append((e['id'], 'has no date its page was read', ''))
     return bad
+
+
+def is_closed(entry, today):
+    """True when the entry currently reads as closed: a passed date, or the page saying so."""
+    d = (entry.get('deadline_date') or '')[:10]
+    if d and d < today:
+        return True
+    return bool(CLOSED.search(entry.get('deadline_text') or ''))
+
+
+def priority(entry, today):
+    """Closed first, then the ones nobody has re-read in a while, then the rest.
+
+    With PARALLEL workers the first batch is what gets read before anything else, so this is the
+    order that matters when a run is cut short by a slow host or a job timeout.
+    """
+    stale = (age_days(entry.get('last_checked'), today) or 0) > STALE_DAYS
+    return (0 if is_closed(entry, today) else 1, 0 if stale else 1, entry['id'])
 
 
 def main():
@@ -237,7 +275,10 @@ def main():
     today = datetime.date.today().isoformat()
     entries = feed['entries']
     todo = [e for e in entries if not a.only or e['id'] == a.only]
+    todo.sort(key=lambda e: priority(e, today))
 
+    if a.report:
+        print('sweep order: %s' % ', '.join(e['id'] for e in todo[:8]))
     if a.offline:
         results = {}
     else:
@@ -256,6 +297,8 @@ def main():
     counts = {}
     for e in entries:
         counts[e.get('check_status', 'unknown')] = counts.get(e.get('check_status', 'unknown'), 0) + 1
+    # anything not re-read for STALE_DAYS goes back on the check list
+    stale = [x['id'] for x in entries if (age_days(x.get('last_checked'), today) or 0) > STALE_DAYS]
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
     # keep the sweep before this one, so a jump in the unverified count is visible rather than
     # just a number on the page: the count line is what a reader trusts, and a host starting to
@@ -271,6 +314,8 @@ def main():
                          date_mismatch=counts.get('date_mismatch', 0),
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
+                         stale=len(stale),
+                         oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
                          previous=previous)
     if counts.get('verified', 0) or counts.get('no_date', 0):
         feed['generated_at'] = now
@@ -282,6 +327,8 @@ def main():
         print(json.dumps(feed['sweep'], indent=1))
         return 0
 
+    if stale:
+        print('back on the check list, not re-read in %d days: %s' % (STALE_DAYS, ', '.join(stale)))
     json.dump(feed, open(FEED, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     for e in entries:
         print('%-13s %-34s %s' % (e.get('check_status', '?'), e['id'],

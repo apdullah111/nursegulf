@@ -81,3 +81,11 @@ Every entry carries `stage`, `stage_quote`, `stage_source` and `stage_state`.
 
 The count line reports three groups over the file plus, when it is not zero, how many were not
 checked. It describes what entries require, never what the reader qualifies for.
+
+## The order of a sweep
+
+Closed entries are read first, then the ones nobody has re-read in 30 days, then the rest. A
+scholarship that reopened and still reads closed costs someone a year, and with six parallel
+workers the first batch is what gets read before anything else, so the order is what matters when
+a run is cut short by a slow host or a job timeout. `--report` prints the order without writing
+anything.
