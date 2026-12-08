@@ -693,28 +693,37 @@
    "topic": "heart_healthy_diet_highlights",
    "difficulty": "medium",
    "item_type": "highlight",
-   "stem": "A client is learning about a heart healthy diet after a stent. Observations: He grills fish instead of frying it. He adds salt at the table. He reads food labels for saturated fat. He eats porridge most mornings. He drinks two sugary soft drinks daily. He uses olive oil in place of butter. Which three observations show choices that fit the plan?",
+   "stem": "A client is learning about a heart healthy diet after a stent. Observations: He grills fish instead of frying it. He adds salt at the table. He reads food labels for saturated fat. He spreads butter on his bread at lunch. He drinks two sugary soft drinks daily. He uses olive oil in place of butter. Which three observations show choices that fit the plan?",
    "options": [
     "He grills fish instead of frying it",
     "He reads food labels for saturated fat",
-    "He eats porridge most mornings",
+    "He spreads butter on his bread at lunch",
     "He adds salt at the table",
     "He uses olive oil in place of butter",
     "He drinks two sugary soft drinks daily"
    ],
    "explanation_correct": "Grilling, reading labels for saturated fat and using olive oil in place of butter all fit a heart healthy pattern.",
    "explanations_wrong": {
-    "2": "Porridge is a high fibre choice and fits the plan rather than working against it.",
+    "2": "Butter is high in saturated fat, so spreading it on his bread at lunch adds the kind of fat the plan is trying to reduce; olive oil in place of butter is the choice that fits.",
     "3": "Adding salt at the table raises sodium intake and works against the plan.",
     "5": "Sugary drinks add calories and sugar without any benefit."
    },
-   "key_point": "Heart healthy choices: grill, read labels, oats, olive oil instead of butter.",
+   "key_point": "Heart healthy choices: grill, read labels, olive oil instead of butter.",
    "correct_index": 0,
    "correct_indices": [
     0,
     1,
     4
    ],
+   "source": {
+    "title": "Nursing Health Alterations, section 5.7 Coronary Artery Disease (WisTech Open / Open RN, Chippewa Valley Technical College)",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/",
+    "section": "Risk factors; heart-healthy diet",
+    "licence": "CC BY 4.0",
+    "noncommercial": false,
+    "grounds": "The chapter names diets high in saturated fats, trans fats, sodium and refined sugars among the modifiable risk factors for coronary artery disease, and describes a heart-healthy diet as low in saturated fats, trans fats, cholesterol and sodium, with emphasis on fruits, vegetables, whole grains and lean proteins.",
+    "adaptation": "Nothing is quoted; the grounds restate the chapter's own lines in our words. Checked by me, not by the build: the risk-factor sentence and the diet sentence read as described in the fetched page, and the book's home page states a Creative Commons Attribution 4.0 licence. One option was replaced in this item. It previously read 'He eats porridge most mornings' and was keyed as a choice that did not fit the plan, while the key point named oats among the fits and the option's own reason said porridge is a high-fibre choice that fits. The chapter recommends whole grains, so the item was marking a correct answer as a wrong one; a candidate who knew the chapter would have been punished for it. It was replaced with butter at lunch, which the same chapter's saturated-fat line makes a clear failure, and the key point no longer names oats. The build does not fetch cited URLs, so that match is not machine-checked."
+   },
    "id": "nclex-1539"
   }
  ]

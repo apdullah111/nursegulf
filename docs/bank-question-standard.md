@@ -67,7 +67,9 @@ on every one of 3,400 items forever, and the verbatim evidence is not worth owni
 paraphrase checkable.
 
 **The licence gate.** `noncommercial` is `true` for any licence that forbids commercial use,
-whether NC, NC-ND or NC-SA. An item carrying `noncommercial: true` is excluded from anything the
+whether NC, NC-ND or NC-SA. It is a boolean on the source object, and the gate tests
+`source.noncommercial`; nothing parses the licence string, because a string can be spelled
+several ways and a boolean cannot. An item carrying `noncommercial: true` is excluded from anything the
 site charges for until it is re-sourced from a permissive source. Tonight that costs nothing;
 the day a paid tier exists it is the difference between a product and a problem.
 
@@ -75,6 +77,23 @@ the day a paid tier exists it is the difference between a product and a problem.
 verified by hand and how. The build does not fetch cited URLs: `check-sources` walks the book
 snapshots and nothing else, so whether a citation actually says what the block claims is the
 writer's check and not the build's. Write that down instead of leaving it implied.
+
+**Permissive first.** Look for a permissive source before an NC one: CC BY, CC BY-SA, public
+domain, a US federal agency or MedlinePlus, government guidance, an open textbook. Fall back to
+NC only when nothing permissive covers the fact, and record in `adaptation` that the search was
+made, what it turned up and what it did not - the reason travels with the flag, so the debt can
+be re-examined later instead of just being counted.
+
+**A permissive-looking licence can be territorial.** NICE publishes under a UK Open content
+licence: free to reuse inside the United Kingdom, and international use other than personal
+research is subject to a fee and a licensing agreement. The audience here is Egypt and the Gulf,
+so NICE is not available to us however good the document is - and it is usually the best-written
+source on its subject, which is exactly why the jurisdiction has to be part of the licence check
+rather than an afterthought.
+
+**A book's bibliography does not import its sources' licences.** A CC BY chapter that cites a
+paywalled review or an NC guideline licenses its own words, not the things it cites. Grounds are
+written from the chapter's own text.
 
 An item touched for any reason gets a source block before it is done, whatever the reason was.
 That is how the debt below stops growing without a project to pay it down.
