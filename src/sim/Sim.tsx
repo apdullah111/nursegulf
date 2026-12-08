@@ -1,0 +1,649 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import './sim.css';
+import { Sim as Engine } from './engine';
+import { SCENARIOS, scenarioById } from './scenario';
+import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
+import { ItemArt, hasArt, mlOf } from './ItemArt';
+import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
+import { Bay } from './Bay';
+import { SUPERVISOR, FICTION_NOTICE, type CallOption } from './supervisor';
+import { Monitor } from './Monitor';
+import { World, accessReady, loadedDrug, type Place } from './objects';
+import { SimAudio } from './audio';
+
+const INACSL = 'https://www.nursingsimulation.org/article/S1876-1399(21)00093-1/fulltext';
+
+// Durations in the debrief are read by a person, so they read as English:
+// "1 second", "45 seconds", "2 minutes 10 seconds", "1 hour 5 minutes".
+function fmtDuration(totalSeconds: number) {
+  const total = Math.max(0, Math.floor(totalSeconds));
+  const part = (n: number, unit: string) => n + ' ' + unit + (n === 1 ? '' : 's');
+  if (total < 60) return part(total, 'second');
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  if (minutes < 60) return seconds ? part(minutes, 'minute') + ' ' + part(seconds, 'second') : part(minutes, 'minute');
+  const hours = Math.floor(minutes / 60);
+  const restMinutes = minutes % 60;
+  const head = part(hours, 'hour');
+  if (!restMinutes && !seconds) return head;
+  if (!restMinutes) return head + ' ' + part(seconds, 'second');
+  if (!seconds) return head + ' ' + part(restMinutes, 'minute');
+  return head + ' ' + part(restMinutes, 'minute') + ' ' + part(seconds, 'second');
+}
+
+export function SimPage() {
+  const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
+  const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
+  const simRef = useRef<Engine | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const hookRef = useRef<SVGGElement | null>(null);
+  const hubRef = useRef<SVGGElement | null>(null);
+  const bagRef = useRef<SVGGElement | null>(null);
+  const pumpRef = useRef<HTMLDivElement | null>(null);
+  const alarmRef = useRef<HTMLDivElement | null>(null);
+  /* sound is built lazily: a browser will not let a page make noise before a gesture */
+  const audioRef = useRef<SimAudio | null>(null);
+  const [sound, setSound] = useState(false);
+
+  const [snap, setSnap] = useState({ t: 0, v: null as any, alarms: [] as any[], verdict: { text: '', tone: 'warn' as any }, log: [] as any[], bag: 0, limits: { mapLo: 65, spo2Lo: 92, hrHi: 130, rrHi: 30 }, silenced: false, nibpRunning: false });
+  /* the bay is a world of objects with places; the page only draws where they are */
+  const worldRef = useRef<World | null>(null);
+  if (!worldRef.current) worldRef.current = new World(() => simRef.current);
+  const [places, setPlaces] = useState<Record<string, Place>>({ ...worldRef.current.places });
+  const bagOn = places.crystalloid === 'patient';
+  const lineOn = places.line === 'patient';
+  const cannulaOn = places.cannula === 'patient';
+  const pumpDrug = loadedDrug(worldRef.current!);
+  const put = (id: string, to: Place) => {
+    const w = worldRef.current!;
+    if (!w.move(id, to)) return false;
+    setPlaces({ ...w.places });
+    return true;
+  };
+
+  const [rate, setRate] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [cat, setCat] = useState(CATEGORIES[0].id);
+  const [q, setQ] = useState('');
+  const [sel, setSel] = useState<string | null>(null);
+  const [guide, setGuide] = useState(false);
+  const [prebrief, setPrebrief] = useState(true);
+  const [debrief, setDebrief] = useState(false);
+  const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [overZone, setOverZone] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [speed, setSpeed] = useState(1);
+  const [call, setCall] = useState<any>({ open: false, stage: 'ask', picked: null, done: false, line: '', asks: 0 });
+  const drawFns = useRef<((v: any, dt: number) => void)[]>([]);
+  const register = useCallback((fn: (v: any, dt: number) => void) => {
+    drawFns.current.push(fn);
+    return () => { drawFns.current = drawFns.current.filter((f) => f !== fn); };
+  }, []);
+
+  // a new patient every time the scenario changes
+  useEffect(() => {
+    simRef.current = new Engine(scenario);
+    worldRef.current!.clear();
+    setPlaces({ ...worldRef.current!.places });
+    setRunning(false); setRate(0);
+    setSnap({ t: 0, v: simRef.current.v, alarms: [], verdict: simRef.current.verdict(), log: simRef.current.log.slice(), bag: simRef.current.bagMl, limits: simRef.current.limits, silenced: simRef.current.silenced, nibpRunning: simRef.current.nibpRunning });
+  }, [scenario]);
+
+  useEffect(() => { if (simRef.current) simRef.current.speed = speed; }, [speed]);
+
+  useEffect(() => {
+    let raf = 0, last = performance.now(), acc = 0;
+    const loop = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const s = simRef.current;
+      if (s && !prebrief && !debrief) {
+        s.step(dt);
+        s.v.nibp = s.lastNibp;
+        for (const f of drawFns.current) f(s.v, dt);
+        const au = audioRef.current;
+        if (au && au.enabled) {
+          /* danger is the priority that is not ignorable; warn is advisory */
+          au.update({
+            spo2: s.v.spo2,
+            hr: s.v.hr,
+            silenced: s.silenced,
+            alarms: s.alarms.map((a: any) => ({ tone: a.tone === 'danger' ? 'high' : 'advisory' })),
+          });
+          au.tick(now);
+        }
+        const st = stageRef.current;
+        if (st) {
+          const breath = 0.5 + 0.5 * Math.sin((s.t * s.v.rr / 60) * Math.PI * 2);
+          st.style.setProperty('--breath', breath.toFixed(3));
+          st.style.setProperty('--perf', String(Math.min(1.2, s.v.perfusion)));
+          st.style.setProperty('--glow', (0.75 + 0.25 * Math.sin(s.t * 2.1)).toFixed(3));
+        }
+        acc += dt;
+        if (acc > 0.25) {
+          acc = 0;
+          setSnap({ t: s.t, v: s.v, alarms: s.alarms, verdict: s.verdict(), log: s.log.slice(-8), bag: s.bagMl, limits: s.limits, silenced: s.silenced, nibpRunning: s.nibpRunning });
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [prebrief, debrief]);
+
+  /* what this patient will accept for the thing in the nurse's hand */
+  const dragTargets = useMemo(() => {
+    if (!drag) return [] as { key: string; label: string; sub: string }[];
+    const it = ITEMS.find((i) => i.id === drag.id);
+    if (!it) return [];
+    if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand', sub: 'Site the cannula' }];
+    if (it.kind === 'fluid') return [{ key: 'hook', label: 'IV hook', sub: 'Hang the bag' }];
+    if (it.drugId) return [{ key: 'pump', label: 'Channel A', sub: 'Load the drug' }];
+    return [];
+  }, [drag]);
+
+  const say = (m: string) => { setToast(m); window.setTimeout(() => setToast((t) => (t === m ? null : t)), 2600); };
+
+  /* the one control that starts sound. It has to be a real gesture, so it is a
+     button and not something that starts on its own. */
+  const toggleSound = async () => {
+    if (!audioRef.current) audioRef.current = new SimAudio();
+    const a = audioRef.current;
+    if (a.enabled) { a.disable(); setSound(false); say('Sound off.'); return; }
+    const ok = await a.enable();
+    setSound(ok);
+    say(ok ? 'Sound on: the pulse tone follows saturation, and the alarms sound above it.' : 'This browser would not start sound.');
+  };
+
+  // ---- drag from the shelf into the bay --------------------------------
+  const startDrag = (e: React.PointerEvent, id: string) => {
+    const item = ITEMS.find((i) => i.id === id)!;
+    setSel(id);
+    /* the cannula is a device you can site; the rest of the devices are already in
+       use, and saying so is better than letting a drag start that can never land */
+    if (item.kind === 'device' && item.id !== 'cannula') { say('That one is already in use on this patient.'); return; }
+    try { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); } catch { /* a synthetic pointer has no capture to take */ }
+    /* bring the bay back into view so the nurse can see the hand she is aiming at, and
+       so the drop sheet at the bottom does not have to cover it */
+    stageRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    setDrag({ id, x: e.clientX, y: e.clientY });
+  };
+
+  /* which named drop zone is under the pointer, if any */
+  const zoneAt = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y) as HTMLElement | null;
+    return el?.closest?.('[data-drop]')?.getAttribute('data-drop') || null;
+  };
+
+  const moveDrag = (e: React.PointerEvent) => {
+    if (!drag) return;
+    setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY } : d));
+    const z = zoneAt(e.clientX, e.clientY);
+    if (z !== overZone) setOverZone(z);
+  };
+
+  const over = (ref: React.RefObject<any>, x: number, y: number, pad = 54) => {
+    const el = ref.current as any;
+    if (!el) return false;
+    const r = (el.getBoundingClientRect ? el.getBoundingClientRect() : el.getBBox?.()) || null;
+    if (!r) return false;
+    return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
+  };
+
+  const endDrag = (e: React.PointerEvent) => {
+    const d = drag;
+    setDrag(null);
+    setOverZone(null);
+    if (!d) return;
+    dropOn(d.id, zoneAt(e.clientX, e.clientY), e.clientX, e.clientY);
+  };
+
+  /* one place decides what a drop does, whether it landed on a named zone in the sheet
+     or on the thing itself in the bay */
+  const dropOn = (id: string, zone: string | null, x: number, y: number) => {
+    const item = ITEMS.find((i) => i.id === id)!;
+    const s = simRef.current;
+    if (!s) return;
+    if (item.id === 'cannula') {
+      if (zone === 'hand' || over(hubRef, x, y, 70)) {
+        put('cannula', 'patient');
+        say('Cannula sited in the back of the hand. Access is in.');
+      } else say('Site the cannula in the back of the hand.');
+      return;
+    }
+    if (item.id === 'givingset') {
+      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
+      say('The giving set comes with the bag: hang the bag and it runs down to the cannula.');
+      return;
+    }
+    if (item.kind === 'fluid') {
+      if (zone === 'hook' || over(hookRef, x, y, 90)) {
+        if (!cannulaOn) { say('No access. Site a cannula before you hang the bag.'); return; }
+        // placing the bag starts the infusion; the set follows it down
+        if (!put('crystalloid', 'patient')) { say('No access. Site a cannula before you hang the bag.'); return; }
+        window.setTimeout(() => put('line', 'patient'), 700);
+        say('Bag hung, pressure bag wide open: a litre in about four minutes. The giving set follows down to the cannula.');
+      } else say('Hang the bag on the hook above the bed.');
+      return;
+    }
+    if (item.drugId && (zone === 'pump' || over(pumpRef, x, y, 90))) {
+      if (!cannulaOn) { say('No access. Site a cannula first.'); return; }
+      if (!lineOn) { say('No line. Hang a bag so the giving set reaches the cannula.'); return; }
+      const drug = DRUGS.find((x) => x.id === item.drugId)!;
+      if (!put(drug.id, 'pump')) { say('No access. Site a cannula and hang a bag first.'); return; }
+      setRate(drug.start.lo); setRunning(false);
+      say(drug.name + ' loaded. Set the rate, then start it.');
+      return;
+    }
+    if (item.drugId) say('Drop it on the pump to load it.');
+  };
+
+  const toggleRun = () => {
+    const s = simRef.current;
+    if (!s || !pumpDrug) return;
+    if (running) { s.stopPump(pumpDrug); setRunning(false); }
+    else { s.startPump(pumpDrug, rate); setRunning(true); }
+  };
+
+  const nudge = (d: number) => {
+    const s = simRef.current;
+    if (!s || !pumpDrug) return;
+    const drug = DRUGS.find((x) => x.id === pumpDrug)!;
+    const next = Math.max(drug.pumpRange[0], Math.min(drug.pumpRange[1], +(rate + d).toFixed(2)));
+    setRate(next);
+    s.setRate(pumpDrug, next);
+  };
+
+  const items = useMemo(() => {
+    const list = q.trim() ? ITEMS.filter((i) => (i.name + ' ' + (i.generic || '') + ' ' + i.use).toLowerCase().includes(q.toLowerCase())) : itemsIn(CATEGORIES.find((c) => c.id === cat)!);
+    return list;
+  }, [q, cat]);
+
+  const active = CATEGORIES.find((c) => c.id === cat)!;
+  const loaded = pumpDrug ? DRUGS.find((d) => d.id === pumpDrug)! : null;
+  const selItem = sel ? ITEMS.find((i) => i.id === sel) : null;
+  const selDrug = selItem?.drugId ? DRUGS.find((d) => d.id === selItem.drugId) : null;
+  const loading = drag ? ITEMS.find((i) => i.id === drag.id) : null;
+
+  const steps = scenario.guide;
+  const done = {
+    fluid: (simRef.current?.fluidMl || 0) >= 400,
+    pressor: Object.values(simRef.current?.pumps || {}).some((p: any) => p.running),
+    target: (snap.v?.map || 0) >= scenario.targets.map && (snap.v?.spo2 || 0) >= scenario.targets.spo2,
+  };
+
+  const pickOption = (o: CallOption) => {
+    const sim: any = simRef.current;
+    const stable = (snap.v?.map || 0) >= scenario.targets.map;
+    if (o.carries) {
+      const line = stable ? SUPERVISOR.alreadyStable : SUPERVISOR.accepts[0];
+      setCall((c: any) => ({ ...c, stage: 'reply', picked: o.id, done: true, line }));
+      sim?.log?.push({ t: sim.t, kind: 'note', text: `Called ${SUPERVISOR.name} and gave her the picture.` });
+    } else {
+      setCall((c: any) => ({
+        ...c, stage: 'reply', picked: o.id, done: false,
+        line: SUPERVISOR.asksBack[(c.asks || 0) % SUPERVISOR.asksBack.length],
+        asks: (c.asks || 0) + 1,
+      }));
+      sim?.log?.push({ t: sim.t, kind: 'note', text: `Called ${SUPERVISOR.name}. She asked for the numbers.` });
+    }
+  };
+
+  return (
+    <div className="sim-page" onPointerMove={moveDrag} onPointerUp={endDrag}>
+      <div className="sim-head">
+        <div className="sim-scn">
+          <span className="sim-eyebrow">Simulated patient</span>
+          <h1>{scenario.title}</h1>
+        </div>
+        <div className="sim-head-r">
+          <button className={'sim-verdict ' + snap.verdict.tone}>{snap.verdict.text}</button>
+          <button className={'sim-guidebtn' + (guide ? ' on' : '')} onClick={() => setGuide((g) => !g)} aria-expanded={guide}>
+            Guide
+          </button>
+          <button className={'sim-callbtn' + (call.done ? ' done' : '')} onClick={() => setCall((c: any) => ({ ...c, open: true }))}>
+            {SUPERVISOR.callLabel}
+          </button>
+          <button
+            className={'sim-callbtn sim-soundbtn' + (sound ? ' on' : '')}
+            onClick={toggleSound}
+            aria-pressed={sound}
+          >
+            {sound ? 'Sound on' : 'Sound off'}
+          </button>
+          <div className="sim-speed" role="group" aria-label="Simulation speed">
+            {[1, 2, 4].map((x) => (
+              <button key={x} className={speed === x ? 'on' : ''} onClick={() => setSpeed(x)}>{x}×</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="sim-stage" ref={stageRef}>
+        <Bay
+          bagRef={bagRef}
+          hookRef={hookRef}
+          hubRef={hubRef}
+          bagAttached={bagOn}
+          lineAttached={lineOn}
+          cannulaIn={cannulaOn}
+          bagFill={bagOn ? Math.max(0, Math.min(1, (snap.bag || 0) / CRYSTALLOID.bagMl)) : 0}
+          flowing={running || bagOn}
+          onBagClick={() => {
+            // taking the bag away undoes what placing it did, and the set comes with it
+            put('crystalloid', 'room');
+            put('line', 'room');
+            say('Bag down, infusion stopped. The line comes with it.');
+          }}
+        />
+
+        <Monitor register={register} alarmRef={alarmRef} />
+
+
+        {call.open && (
+          <div className="sim-call" role="region" aria-label={'Call ' + SUPERVISOR.name + ', ' + SUPERVISOR.role}>
+            <div className="sim-call-h">
+              <b>{SUPERVISOR.name}</b>
+              <span>{SUPERVISOR.role}</span>
+              <button onClick={() => setCall((c: any) => ({ ...c, open: false }))} aria-label="End call">&times;</button>
+            </div>
+            {call.stage === 'ask' ? (
+              <>
+                <p className="sim-call-say"><b>{SUPERVISOR.name}:</b> {SUPERVISOR.opening}</p>
+                <p className="sim-call-you">You:</p>
+                <div className="sim-call-opts">
+                  {SUPERVISOR.options.map((o) => (
+                    <button key={o.id} onClick={() => pickOption(o)}>{o.say}</button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="sim-call-you"><b>You:</b> {SUPERVISOR.options.find((o) => o.id === call.picked)?.say}</p>
+                <p className="sim-call-say"><b>{SUPERVISOR.name}:</b> {call.line}</p>
+                {call.done ? (
+                  <button className="sim-call-end" onClick={() => setCall((c: any) => ({ ...c, open: false }))}>End call</button>
+                ) : (
+                  <button className="sim-call-end" onClick={() => setCall((c: any) => ({ ...c, stage: 'ask' }))}>Say it again</button>
+                )}
+              </>
+            )}
+            <p className="sim-call-fic">{SUPERVISOR.fiction}</p>
+          </div>
+        )}
+
+        {toast && <div className="sim-toast">{toast}</div>}
+
+        {guide && (
+          <div className="sim-guide" role="region" aria-label="Guide">
+            <div className="sim-guide-h">
+              <b>What good looks like</b>
+              <button onClick={() => setGuide(false)} aria-label="Close guide">×</button>
+            </div>
+            <ol>
+              {steps.map((s, i) => (
+                <li key={i}>
+                  <b>{s.step}</b>
+                  <p>{s.why}</p>
+                  {s.source && <cite>{s.source}</cite>}
+                </li>
+              ))}
+            </ol>
+            <p className="sim-guide-foot">
+              The guide is a reference, not a checklist. Any drug that moves the right variable helps this patient,
+              whichever one it is — and a drug that moves the wrong one will hurt them.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="sim-dock">
+        <div className={'sim-pump' + (pumpDrug ? ' loaded' : '') + (running ? ' running' : '')} ref={pumpRef}>
+          <div className="sim-pump-top">
+            <span className="sim-pump-ch">A</span>
+            <span className="sim-pump-name">{loaded ? loaded.name : 'Channel A'}</span>
+            <span className={'sim-pump-led' + (running ? ' on' : '')} />
+          </div>
+          <div className="sim-pump-body">
+            {loaded ? (
+              <>
+                <div className="sim-pump-rate">
+                  <button onClick={() => nudge(-loaded.pumpStep)} aria-label="Decrease rate">−</button>
+                  <span>{loaded.unit === 'mcg/kg/min' ? rate.toFixed(2) : rate.toFixed(1)}<i>{loaded.unit}</i></span>
+                  <button onClick={() => nudge(loaded.pumpStep)} aria-label="Increase rate">+</button>
+                </div>
+                <button className={'sim-pump-go' + (running ? ' stop' : '')} onClick={toggleRun}>{running ? 'Stop' : 'Start'}</button>
+              </>
+            ) : (
+              <p className="sim-pump-hint">Drag a drug here</p>
+            )}
+          </div>
+        </div>
+
+        <div className="sim-monctl" role="group" aria-label="Monitor controls">
+          <button
+            className={'mc' + (snap.silenced ? ' on' : '')}
+            onClick={() => { simRef.current?.silenceAlarms(120); }}
+            aria-pressed={snap.silenced}
+          >
+            {snap.silenced ? 'Silenced' : 'Silence'}
+          </button>
+          <button
+            className={'mc' + (snap.nibpRunning ? ' on' : '')}
+            onClick={() => { simRef.current?.startNibp(); }}
+          >
+            {snap.nibpRunning ? 'Measuring…' : 'NIBP'}
+          </button>
+          <div className="mc-lim">
+            <span>MAP ≥ {snap.limits.mapLo}</span>
+            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo - 5)} aria-label="Lower the MAP limit">−</button>
+            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo + 5)} aria-label="Raise the MAP limit">+</button>
+          </div>
+          <div className="mc-lim">
+            <span>SpO₂ ≥ {snap.limits.spo2Lo}</span>
+            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.max(70, snap.limits.spo2Lo - 1))} aria-label="Lower the SpO₂ limit">−</button>
+            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.min(100, snap.limits.spo2Lo + 1))} aria-label="Raise the SpO₂ limit">+</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div className="sim-shelf">
+        <div className="sim-shelf-h">
+          <b>The cupboard</b>
+          <span>{ITEMS.length} stocked · the same cabinet in every case</span>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search everything" aria-label="Search the cupboard" />
+        </div>
+        <div className="sim-cats" role="tablist">
+          {CATEGORIES.map((c) => (
+            <button key={c.id} role="tab" aria-selected={cat === c.id && !q} className={cat === c.id && !q ? 'on' : ''} onClick={() => { setCat(c.id); setQ(''); }}>
+              {c.name}<i>{itemsIn(c).length}/{c.bays}</i>
+            </button>
+          ))}
+        </div>
+        <div className="sim-items">
+          {items.map((it) => {
+            const cls = classById(it.classId);
+            return (
+              <button key={it.id} className={'sim-item' + (sel === it.id ? ' on' : '')}
+                onPointerDown={(e) => startDrag(e, it.id)} onFocus={() => setSel(it.id)}>
+                <span className={'sim-vial form-' + it.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: cls.fill, ['--ink' as any]: cls.ink }}>
+                  {!hasArt(it.form) && <i className={'band' + (cls.stripes ? ' stripes' : '') + (cls.reversedBar ? ' rev' : '')} />}
+                  <ItemArt form={it.form} fill={cls.name === 'No class colour' ? null : cls.fill} ink={cls.ink} stripes={cls.stripes} rev={cls.reversedBar} ml={mlOf(it.strength)} />
+                </span>
+                <span className="sim-item-t">
+                  <b>{it.name}</b>
+                  <i>{it.strength}</i>
+                </span>
+                <span className="sim-item-cls" style={{ background: cls.fill, color: cls.ink }}>{cls.name}</span>
+              </button>
+            );
+          })}
+          {!q && Array.from({ length: Math.min(3, Math.max(0, active.bays - items.length)) }).map((_, i) => (
+            null
+          ))}
+        </div>
+
+        <div className="sim-log" role="log" aria-label="Run log">
+          <span className="sim-log-h">Run log</span>
+          {snap.log.slice(-4).map((l: any, i) => (
+            <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* The sheet goes on the body: an ancestor of this page carries a transform, and a
+          fixed element inside a transformed box is positioned against that box, not the
+          screen, which put it below the fold. */}
+      {drag && typeof document !== 'undefined' && createPortal(
+        <div className="sim-sheet" role="region" aria-label="Where it goes">
+          <div className="sim-sheet-h">
+            <b>{ITEMS.find((i) => i.id === drag.id)?.name}</b>
+            <span>Where does it go?</span>
+          </div>
+          <div className="sim-sheet-z">
+            {dragTargets.map((t) => (
+              <div key={t.key} data-drop={t.key} className={'sim-zone' + (overZone === t.key ? ' over' : '')}>
+                <b>{t.label}</b>
+                <i>{t.sub}</i>
+              </div>
+            ))}
+            {dragTargets.length === 0 && <p className="sim-zone-none">Nothing on this patient takes that.</p>}
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {selItem && (
+        <div className="sim-card">
+          <div className="sim-card-h">
+            <span className={'sim-vial big form-' + selItem.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: classById(selItem.classId).fill, ['--ink' as any]: classById(selItem.classId).ink }}>
+              {!hasArt(selItem.form) && <i className={'band' + (classById(selItem.classId).stripes ? ' stripes' : '') + (classById(selItem.classId).reversedBar ? ' rev' : '')} />}
+              <ItemArt form={selItem.form} fill={classById(selItem.classId).name === 'No class colour' ? null : classById(selItem.classId).fill} ink={classById(selItem.classId).ink} stripes={classById(selItem.classId).stripes} rev={classById(selItem.classId).reversedBar} ml={mlOf(selItem.strength)} />
+            </span>
+            <div>
+              <b>{selItem.name}</b>
+              <i>{selItem.generic} · {selItem.strength}</i>
+              <span className="sim-card-cls" style={{ background: classById(selItem.classId).fill, color: classById(selItem.classId).ink }}>
+                {classById(selItem.classId).colourName}
+              </span>
+            </div>
+            <button onClick={() => setSel(null)} aria-label="Close">×</button>
+          </div>
+          {selDrug ? (
+            <dl className="sim-dl">
+              <dt>Form</dt><dd>{selItem.form}</dd>
+              <dt>Start</dt><dd>{selDrug.start.lo}–{selDrug.start.hi} {selDrug.unit}<cite>{selDrug.start.cite.quote} <a href={selDrug.start.cite.src.url} target="_blank" rel="noreferrer">{selDrug.start.cite.src.org}</a></cite></dd>
+              <dt>Onset</dt><dd>{selDrug.kinetics.onset}<cite>{selDrug.kinetics.cite.quote} <a href={selDrug.kinetics.cite.src.url} target="_blank" rel="noreferrer">{selDrug.kinetics.cite.src.org}</a></cite></dd>
+              <dt>Steady state</dt><dd>{selDrug.kinetics.steadyState} · half-life {selDrug.kinetics.halfLife}</dd>
+              <dt>Offset</dt><dd>{selDrug.kinetics.offset}</dd>
+              <dt>Mechanism</dt><dd>{selDrug.mechanism.text}<cite>{selDrug.mechanism.cite.quote}</cite></dd>
+              {selDrug.watch.map((w, i) => (<React.Fragment key={i}><dt>Watch</dt><dd>{w.text}<cite>{w.cite.quote}</cite></dd></React.Fragment>))}
+              <dt>Appearance</dt><dd>{selItem.id === 'noradrenaline' ? 'Clear; the label says discard if pinkish or darker than slightly yellow.' : 'Not yet sourced — no appearance is shown until its label is in hand.'}</dd>
+              <dt>Colour code</dt><dd>{classById(selItem.classId).colourName}<cite>{classById(selItem.classId).cite.quote} <a href={LABEL_STANDARD.url} target="_blank" rel="noreferrer">{LABEL_STANDARD.org}</a></cite></dd>
+            </dl>
+          ) : selItem.id === 'crystalloid' ? (
+            <dl className="sim-dl">
+              <dt>Dose</dt><dd>{CRYSTALLOID.dose.text}<cite>{CRYSTALLOID.dose.cite.quote} <a href={CRYSTALLOID.dose.cite.src.url} target="_blank" rel="noreferrer">{CRYSTALLOID.dose.cite.src.org}</a></cite></dd>
+              <dt>Mechanism</dt><dd>{CRYSTALLOID.mechanism}</dd>
+              <dt>Watch</dt><dd>{CRYSTALLOID.watch.text}<cite>{CRYSTALLOID.watch.cite.quote}</cite></dd>
+            </dl>
+          ) : (
+            <p className="sim-card-p">{selItem.use}. Devices carry no class colour under the labelling standard.</p>
+          )}
+        </div>
+      )}
+
+      <div className="sim-foot">
+        <button className="sim-link" onClick={() => setDebrief(true)}>Debrief this run</button>
+        <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} aria-label="Scenario">
+          {SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.short}</option>)}
+        </select>
+        <span>Built to the INACSL Healthcare Simulation Standards of Best Practice: prebriefing, simulation design, facilitation and debriefing. <a href={INACSL} target="_blank" rel="noreferrer">Standards</a></span>
+      </div>
+
+      {loading && (
+        <div className="sim-ghost" style={{ left: drag!.x, top: drag!.y }} aria-hidden="true">
+          <span className={'sim-vial big form-' + loading.form.replace(/\s/g, '-')} style={{ ['--cls' as any]: classById(loading.classId).fill, ['--ink' as any]: classById(loading.classId).ink }}>
+            {!hasArt(loading.form) && <i className={'band' + (classById(loading.classId).stripes ? ' stripes' : '')} />}
+            <ItemArt form={loading.form} fill={classById(loading.classId).name === 'No class colour' ? null : classById(loading.classId).fill} ink={classById(loading.classId).ink} stripes={classById(loading.classId).stripes} rev={classById(loading.classId).reversedBar} ml={mlOf(loading.strength)} />
+          </span>
+        </div>
+      )}
+
+      {/* On the body, like the drop sheet: an ancestor of this page carries a transform, and a
+          fixed overlay inside a transformed box is laid out against that box, not the screen,
+          which put the card and its button below the fold on a phone. */}
+      {prebrief && typeof document !== 'undefined' && createPortal(
+        <div className="sim-modal">
+          {/* The way in has to be on the first screen of a phone. So the card is a
+              scrolling body with the button pinned under it: the clinical picture is
+              the first thing read, the briefing sits behind a disclosure, and Begin
+              is always reachable without a scroll. */}
+          <div className="sim-modal-in sim-mcard">
+            <div className="sim-mscroll">
+              <span className="sim-eyebrow">Before you begin</span>
+              <h2>{scenario.title}</h2>
+              <p className="sim-lead">{scenario.presentation}</p>
+              <dl className="sim-chart">
+                {scenario.chart.map((c) => (<React.Fragment key={c.label}><dt>{c.label}</dt><dd>{c.value}</dd></React.Fragment>))}
+              </dl>
+              <details className="sim-more">
+                <summary>What you are walking into</summary>
+                <div className="sim-contract">
+                  <b>This is a simulated patient.</b>
+                  <p>Nothing you do here can harm anyone, and there is no penalty for trying something that turns out wrong.
+                    The numbers on the monitor are computed from a physiological model, and every drug on the shelf carries
+                    its dose and its source. When you are ready, hang the fluid, load the pump, and watch what the patient does.</p>
+                  <p>There is sound: a pulse tone that follows the saturation, and alarms in two priorities. It starts
+                    when you turn it on in the header, because no browser will make noise until you ask it to.</p>
+                  <p>{FICTION_NOTICE}</p>
+                </div>
+                <ul className="sim-objs">
+                  <li>Recognise a patient who is not perfusing, and say what is wrong with them.</li>
+                  <li>Choose from the whole cupboard, not from a shortlist.</li>
+                  <li>Watch an effect begin, plateau and wear off, and act again when it does.</li>
+                </ul>
+                <p className="sim-sup">Supervised and maintained by Shaimaa · built to the INACSL Healthcare Simulation Standards of Best Practice (2021): prebriefing, simulation design, facilitation, debriefing · every number and every drug in this section carries its source.</p>
+              </details>
+            </div>
+            <div className="sim-mfoot">
+              <button className="sim-begin" onClick={() => setPrebrief(false)}>Begin</button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {debrief && typeof document !== 'undefined' && createPortal(
+        <div className="sim-modal">
+          <div className="sim-modal-in sim-mcard">
+            <div className="sim-mscroll">
+            <span className="sim-eyebrow">Debrief</span>
+            <h2>What happened, against what should have</h2>
+            <p className="sim-lead">Run lasted {fmtDuration(snap.t)}.
+              Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
+            <ol className="sim-debrief">
+              {steps.map((s, i) => (
+                <li key={i}><b>{s.step}</b><p>{s.why}</p></li>
+              ))}
+            </ol>
+            <p className="sim-lead">{snap.verdict.text}.</p>
+            <div className="sim-contract">
+              <b>{SUPERVISOR.name}, {SUPERVISOR.role.toLowerCase()}</b>
+              <p>{call.done
+                ? 'You called her with the numbers and the ask, so the deterioration had someone coming to it. That is the part of escalation that is hard to practise alone.'
+                : 'You never called her. In the bay that means the deterioration had nobody coming to help with it, however good your own next move was.'}</p>
+            </div>
+            </div>
+            <div className="sim-mfoot">
+              <button className="sim-begin" onClick={() => setDebrief(false)}>Back to the patient</button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+    </div>
+  );
+}

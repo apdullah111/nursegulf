@@ -64,7 +64,13 @@ const PATHS: Record<string, Meta> = {
   },
 };
 
+const SIM: Meta = {
+  title: 'ICU simulator: a virtual patient in the bed · NurseGulf',
+  desc: 'A simulated ICU patient whose monitor is computed from physiology, with the drug cupboard, the pump and the line, and every dose cited to its label.',
+};
+
 export function metaOf(route: { name: string; arg?: string }): Meta {
+  if (route.name === 'sim') return SIM;
   if (route.name === 'pathways') return PATHS.hub;
   if (PATHS[route.name]) return PATHS[route.name];
   if (route.name === 'pathway') {

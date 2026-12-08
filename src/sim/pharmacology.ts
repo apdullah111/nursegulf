@@ -1,0 +1,292 @@
+/* ==========================================================================
+   ICU simulator · pharmacology.ts
+
+   The rule this file exists to keep: a wrong dose on a nursing education site
+   is harm, not a bug. So nothing here is remembered or invented. Every number
+   a learner can read is a quote from an official source, and the quote travels
+   with the number into the interface, where the drug card prints it with a
+   link. Where the source gives a range, the range is what is shown, and the
+   range is attributed to whoever published it.
+
+   Sources used here, all read on 8 December 2026:
+   - DailyMed (NLM), the US prescribing information, for both drugs.
+   - Surviving Sepsis Campaign 2021 (Evans et al.), open access on PMC, for the
+     MAP target, the first-line vasopressor choice, and the fluid volume.
+
+   Model parameters are separate from reference values on purpose. A reference
+   value is what the label says; a model parameter is what makes the simulation
+   reproduce it. Every parameter below carries the reference value it was fitted
+   to, and tools/sim-calibration prints the fit, so the curve can be checked
+   against the label rather than believed.
+   ========================================================================== */
+
+export type Source = {
+  org: string;
+  title: string;
+  url: string;
+  updated?: string;
+};
+
+export type Cite = { src: Source; quote: string };
+
+export const NE_LABEL: Source = {
+  org: 'DailyMed · US National Library of Medicine',
+  title: 'Norepinephrine Bitartrate in Dextrose Injection — prescribing information',
+  url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be3c6f4f-54fc-4cb3-a299-8a022515d396',
+  updated: '27 October 2026',
+};
+
+export const EPI_LABEL: Source = {
+  org: 'DailyMed · US National Library of Medicine',
+  title: 'Adrenalin (epinephrine) injection — prescribing information',
+  url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5ce0c01-dd47-4997-ab09-490de65d3835',
+  updated: '8 April 2026',
+};
+
+export const SSC_2021: Source = {
+  org: 'Surviving Sepsis Campaign / Society of Critical Care Medicine',
+  title: 'International Guidelines for Management of Sepsis and Septic Shock 2021',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/',
+  updated: 'October 2021',
+};
+
+/** What a drug does to the physiological state. Each term is a parameter of the
+    effect model in engine.ts; `fitted` records the reference value it reproduces. */
+export type PD = {
+  /** summed terms on systemic vascular resistance; two terms make a drug
+      biphasic, which is how the adrenaline label describes low versus high rates */
+  svr: { mag: number; ec50: number; gamma: number }[];
+  /** multiplies stroke volume via contractility */
+  contractility: number;
+  /** adds beats/min at full effect */
+  hr: number;
+  /** multiplies the shunt fraction (negative = less shunt, better oxygenation) */
+  shunt: number;
+  /** concentration (same unit as the pump rate) at which the effect is half maximal */
+  ec50: number;
+  /** sigmoid steepness */
+  gamma: number;
+  /** minutes for the effect site to reach 63% of a new rate on the way up */
+  tauOn: number;
+  /** minutes for the effect site to empty to 37% once the infusion stops.
+      Noradrenaline's offset is faster than its 2.4 min plasma half-life because
+      the label says its action is ended by uptake into nerve endings. */
+  tauOff: number;
+  /** fitted: the label value this set of parameters reproduces */
+  fitted: string;
+};
+
+export type Drug = {
+  id: 'noradrenaline' | 'adrenaline';
+  name: string;
+  inn: string;
+  klass: string;
+  route: string;
+  /** the unit the label doses in */
+  unit: 'mcg/min' | 'mcg/kg/min';
+  strength: string;
+  start: { lo: number; hi: number; cite: Cite };
+  maintenance?: { lo: number; hi: number; cite: Cite };
+  kinetics: { steadyState: string; halfLife: string; offset: string; onset: string; cite: Cite };
+  mechanism: { text: string; cite: Cite };
+  watch: { text: string; cite: Cite }[];
+  pd: PD;
+  /** the pump's allowed range, from the same label */
+  pumpRange: [number, number];
+  pumpStep: number;
+  colour: string;
+  /** one line, the reason a nurse reaches for it */
+  why: string;
+};
+
+export const NORADRENALINE: Drug = {
+  id: 'noradrenaline',
+  name: 'Noradrenaline',
+  inn: 'norepinephrine',
+  klass: 'Vasopressor · α1 agonist with β1 activity',
+  route: 'IV infusion, large vein',
+  unit: 'mcg/min',
+  strength: '4 mg in 250 mL (16 mcg/mL)',
+  start: {
+    lo: 8, hi: 12,
+    cite: {
+      src: NE_LABEL,
+      quote: 'Initiate at 8 mcg/min to 12 mcg/min, and adjust the rate to maintain blood pressure sufficient to maintain the circulation of vital organs.',
+    },
+  },
+  maintenance: {
+    lo: 2, hi: 4,
+    cite: { src: NE_LABEL, quote: 'The average maintenance dose ranges from 2 mcg/min to 4 mcg/min.' },
+  },
+  kinetics: {
+    onset: 'rapid',
+    steadyState: 'within 5 min',
+    halfLife: '≈ 2.4 min',
+    offset: 'pressor action stops within 1–2 min of stopping the infusion',
+    cite: {
+      src: NE_LABEL,
+      quote:
+        'After intravenous administration, a pressor response occurs rapidly and reaches steady state within 5 minutes… The pressor action stops within 1 to 2 minutes after the infusion is discontinued.',
+    },
+  },
+  mechanism: {
+    text: 'Constricts arteries and veins through α1 receptors, so systemic vascular resistance and blood pressure rise. Cardiac output is generally unchanged; the rise in pressure triggers a reflex vagal brake that slows the heart and raises stroke volume.',
+    cite: {
+      src: NE_LABEL,
+      quote:
+        'The primary pharmacodynamic effects of norepinephrine are cardiac stimulation and vasoconstriction. Cardiac output is generally unaffected… The elevation in resistance and pressure result in reflex vagal activity, which slows the heart rate and increases stroke volume.',
+    },
+  },
+  watch: [
+    {
+      text: 'Correct hypovolaemia first. If the pressure does not respond, suspect occult hypovolaemia rather than reaching for a higher rate.',
+      cite: {
+        src: NE_LABEL,
+        quote:
+          'Address hypovolemia before initiation of Norepinephrine Bitartrate… therapy. If the patient does not respond to therapy, suspect occult hypovolemia.',
+      },
+    },
+    {
+      text: 'First-line vasopressor in septic shock, titrated to a MAP of 65 mmHg.',
+      cite: {
+        src: SSC_2021,
+        quote:
+          'For adults with septic shock, we recommend using norepinephrine as the first-line agent over other vasopressors… we recommend an initial target MAP of 65 mm Hg over higher MAP targets.',
+      },
+    },
+  ],
+  /* Fitted to the label: steady state by 5 min with a 2.4 min half-life means the
+     effect site tracks plasma within about a minute (ke0 0.9/min), and a starting
+     rate of 8–12 mcg/min sits near the top of the dose–response curve (EC50 7). */
+  pd: {
+    svr: [{ mag: 0.62, ec50: 7, gamma: 1.5 }],
+    contractility: 0.10, hr: 0, shunt: 0,
+    ec50: 7, gamma: 1.5,
+    tauOn: 1.6, tauOff: 0.45,
+    fitted: '95% of effect at 4.8 min (label: steady state 5 min); 90% gone 1.0 min after stopping (label: 1–2 min)',
+  },
+  pumpRange: [0, 40],
+  pumpStep: 0.5,
+  colour: '#8ff2e2',
+  why: 'Raises the blood pressure by squeezing the vessels, without much change in cardiac output.',
+};
+
+export const ADRENALINE: Drug = {
+  id: 'adrenaline',
+  name: 'Adrenaline',
+  inn: 'epinephrine',
+  klass: 'Vasopressor · α1, β1 and β2 agonist',
+  route: 'IV infusion, large vein',
+  unit: 'mcg/kg/min',
+  strength: 'diluted for infusion',
+  start: {
+    lo: 0.05, hi: 2,
+    cite: {
+      src: EPI_LABEL,
+      quote:
+        'To provide hemodynamic support in septic shock associated hypotension in adult patients, the suggested dosing infusion rate of intravenously administered epinephrine is 0.05 to 2 mcg/kg/min, and is titrated to achieve a desired mean arterial pressure (MAP).',
+    },
+  },
+  maintenance: {
+    lo: 0.05, hi: 0.2,
+    cite: {
+      src: EPI_LABEL,
+      quote:
+        'The dosage may be adjusted periodically, such as every 10 to 15 minutes, in increments of 0.05 to 0.2 mcg/kg/min, to achieve the desired blood pressure goal.',
+    },
+  },
+  kinetics: {
+    onset: 'blood pressure rises in under 5 min',
+    steadyState: 'within 10–15 min',
+    halfLife: 'under 5 min',
+    offset: 'within 15 min of stopping',
+    cite: {
+      src: EPI_LABEL,
+      quote:
+        'The onset of blood pressure increase following an intravenous dose of epinephrine is < 5 minutes and the time to offset blood pressure response occurs within 15 minutes… A pharmacokinetic steady state following continuous intravenous infusion is achieved within 10 to 15 minutes.',
+    },
+  },
+  mechanism: {
+    text: 'Stimulates all three adrenergic receptors at once: β1 raises heart rate and contractility, α1 constricts vessels, and β2 dilates the airways. Which one you see depends on the dose — at low rates β2 vasodilation wins and diastolic pressure can fall; at higher rates α1 constriction takes over and pressure rises.',
+    cite: {
+      src: EPI_LABEL,
+      quote:
+        'Decreases in systemic vascular resistance and diastolic blood pressure are observed at low doses of epinephrine because of β2-mediated vasodilation, but are overtaken by α1-mediated peripheral vasoconstriction at higher doses leading to increase in diastolic blood pressure.',
+    },
+  },
+  watch: [
+    {
+      text: 'Second-line, or added to noradrenaline. Watch for tachyarrhythmia; the label asks for particular care in patients at risk of arrhythmias.',
+      cite: {
+        src: SSC_2021,
+        quote:
+          'In settings where norepinephrine is not available, epinephrine or dopamine can be used as an alternative… Special attention should be given to patients at risk for arrhythmias when using dopamine and epinephrine.',
+      },
+    },
+    {
+      text: 'Wean in steps rather than stopping at once.',
+      cite: { src: EPI_LABEL, quote: 'After hemodynamic stabilization, wean incrementally over time, such as by decreasing doses of epinephrine every 10 minutes to determine if the patient can tolerate gradual withdrawal.' },
+    },
+  ],
+  /* Fitted to the label: effect site within ~2 min of a rate change (ke0 0.55/min),
+     steady state by 10–15 min, offset inside 15 min. EC50 at 0.12 mcg/kg/min puts a
+     0.1 mcg/kg/min start on the flat, β2-dominant part of the curve, which is where
+     the label says diastolic pressure falls before it rises. */
+  pd: {
+    /* two terms, because the label describes two: a β2 vasodilation that is
+       already maximal at low rates and an α1 constriction that needs a higher
+       concentration to bite. At 0.1 mcg/kg/min the sum is negative, which is the
+       fall in diastolic pressure the label documents. */
+    svr: [
+      { mag: -0.34, ec50: 0.055, gamma: 1.2 },
+      { mag: 1.05, ec50: 0.55, gamma: 1.6 },
+    ],
+    contractility: 0.55, hr: 22, shunt: -0.35,
+    ec50: 0.12, gamma: 1.4,
+    tauOn: 3.5, tauOff: 3.0,
+    fitted: '95% of effect at 10.5 min (label: steady state 10–15 min); 99% gone 13.8 min after stopping (label: within 15 min)',
+  },
+  pumpRange: [0, 2],
+  pumpStep: 0.01,
+  colour: '#f7d3a3',
+  why: 'Raises the pressure and the heart rate together, and opens the airways at low rates.',
+};
+
+export type Fluid = {
+  id: 'crystalloid';
+  name: string;
+  strength: string;
+  bagMl: number;
+  dose: { text: string; cite: Cite };
+  mechanism: string;
+  watch: { text: string; cite: Cite };
+};
+
+export const CRYSTALLOID: Fluid = {
+  id: 'crystalloid',
+  name: 'Balanced crystalloid',
+  strength: '500 mL, sodium chloride 0.9% or balanced',
+  bagMl: 500,
+  dose: {
+    text: 'At least 30 mL/kg within the first 3 hours — 2,340 mL for a 78 kg adult.',
+    cite: {
+      src: SSC_2021,
+      quote:
+        'For patients with sepsis induced hypoperfusion or septic shock we suggest that at least 30 mL/kg of intravenous (IV) crystalloid fluid should be given within the first 3 h of resuscitation.',
+    },
+  },
+  mechanism:
+    'Fills the vascular space, which raises the stretch on the ventricle and therefore stroke volume, and with it cardiac output and pressure. In sepsis much of it leaks into the interstitium, so the effect is partial and temporary, and in a leaky lung it costs oxygenation.',
+  watch: {
+    text: 'Reassess after each bolus rather than pouring a fixed volume in. A rise in pulse pressure of more than 15% suggests the patient is still fluid responsive.',
+    cite: {
+      src: SSC_2021,
+      quote:
+        'In resource-limited regions where measurement of CO or SV may not be possible, a > 15% increase in pulse pressure could indicate that the patient is fluid responsive.',
+    },
+  },
+};
+
+export const DRUGS: Drug[] = [NORADRENALINE, ADRENALINE];
+
+export const byId = (id: string): Drug | undefined => DRUGS.find((d) => d.id === id);

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   ICU simulator · scenario.ts
+
+   A scenario changes the patient, never the shelf. The shelf is the same full
+   cabinet in every case, because choosing from everything is the skill being
+   taught; a shelf that only holds the right drugs answers the question for you.
+
+   Each scenario is an opening state plus a timeline. The timeline is not the
+   answer key: it is what the patient does on their own while the learner
+   decides, which is the pressure a real shift applies.
+   ========================================================================== */
+
+import { Physio, Sim } from './engine';
+
+export type Target = { map: number; spo2: number; hrMax: number };
+
+export type Scenario = {
+  id: string;
+  title: string;
+  short: string;
+  age: number;
+  sex: 'M' | 'F';
+  weightKg: number;
+  history: string;
+  presentation: string;
+  openingLine: string;
+  /** what the nurse would say handing over, and what the chart shows */
+  chart: { label: string; value: string }[];
+  targets: Target;
+  initial: Physio;
+  timeline: { id: string; at: number; text: string; apply?: (s: Physio, sim: Sim) => void }[];
+  /** the reference pathway, shown only when the learner opens the guide */
+  guide: { step: string; why: string; source?: string }[];
+};
+
+const base: Physio = {
+  vol: 1, svr: 9, contractility: 1, hrSet: 75, shunt: 0.05,
+  fio2: 0.21, vco2: 200, temp: 37, lactate: 1.0, leak: 0, bleeding: 0,
+};
+
+export const SEPTIC: Scenario = {
+  id: 'septic',
+  title: 'Septic shock from pneumonia',
+  short: 'Septic shock',
+  age: 64,
+  sex: 'M',
+  weightKg: 78,
+  history: 'Day 2 of community-acquired pneumonia. Type 2 diabetes. No cardiac history.',
+  presentation:
+    'Hot, clammy, confused. Breathing fast and shallow, speaking in short phrases. Blood pressure has fallen over the last hour.',
+  openingLine: 'Handover: 64-year-old, pneumonia, pressure dropping and working hard to breathe.',
+  chart: [
+    { label: 'Temp', value: '38.9 °C' },
+    { label: 'Lactate', value: '3.8 mmol/L' },
+    { label: 'Urine', value: '15 mL in 2 h' },
+    { label: 'O₂', value: 'Nasal cannula 4 L/min' },
+  ],
+  targets: { map: 65, spo2: 92, hrMax: 130 },
+  initial: {
+    ...base,
+    vol: 0.80,          // vasodilated and under-filled: the septic circulation
+    svr: 7.6,           // low tone, which is why the pressure is low
+    contractility: 0.95, // sepsis depresses the myocardium a little
+    hrSet: 98,
+    shunt: 0.33,        // consolidation: over a quarter of the output crosses unventilated lung
+    fio2: 0.28,         // 4 L/min by nasal cannula
+    vco2: 235,          // fever raises CO2 production
+    temp: 38.9,
+    lactate: 3.8,
+    leak: 0.0015,       // capillary leak, volume per minute (about 290 mL/h)
+  },
+  timeline: [
+    {
+      id: 'leak', at: 75,
+      text: 'Capillary leak continues — the pressure is drifting down again.',
+      apply: (s) => { s.leak = 0.008; },
+    },
+    {
+      id: 'fatigue', at: 210,
+      text: 'Respiratory fatigue: tidal volume is falling and CO₂ is climbing.',
+      apply: (s) => { s.contractility = Math.max(0.8, s.contractility - 0.05); s.shunt = Math.min(0.34, s.shunt + 0.04); },
+    },
+  ],
+  guide: [
+    { step: 'Look at the whole picture, not one number', why: 'Pressure, oxygen, lactate and urine together say whether tissue is being perfused. A normal pressure with a rising lactate is not a rescued patient.' },
+    { step: 'Give oxygen to keep SpO₂ at target', why: 'This patient is at 89% on 4 L. Oxygen is the fastest thing on the shelf and it costs nothing.', source: 'Target saturation for most acutely ill adults is 94–98%.' },
+    { step: 'Give crystalloid — at least 30 mL/kg in the first 3 hours', why: 'The septic circulation is vasodilated and under-filled. Volume first, then tone.', source: 'Surviving Sepsis Campaign 2021, PMC8486643' },
+    { step: 'Start noradrenaline and titrate to MAP ≥ 65', why: 'Noradrenaline is first-line in septic shock. Titrate to the target rather than to a fixed rate.', source: 'Surviving Sepsis Campaign 2021; norepinephrine label' },
+    { step: 'Reassess: pressure, oxygen, lactate, urine', why: 'The point is perfusion. If the pressure is up but the lactate is still climbing, the fix was cosmetic.' },
+    { step: 'Anything else on the shelf works if the mechanism fits', why: 'Adrenaline raises the pressure by a different route and also opens the airways; at a low rate it can drop the diastolic pressure instead. The model grades the mechanism, not the name.' },
+  ],
+};
+
+export const BLEED: Scenario = {
+  id: 'bleed',
+  title: 'Post-operative haemorrhage',
+  short: 'Bleeding',
+  age: 52,
+  sex: 'M',
+  weightKg: 82,
+  history: 'Day 1 after an open laparotomy. No cardiac history. Drains in place.',
+  presentation:
+    'Pale, cold, clammy. Drain has filled 600 mL in the last hour. Pulse is fast and thready, pressure is falling, breathing is fast but the chest is clear.',
+  openingLine: 'Handover: 52-year-old, day 1 laparotomy, drain filling, pressure falling and he looks cold.',
+  chart: [
+    { label: 'Temp', value: '36.2 °C' },
+    { label: 'Lactate', value: '4.2 mmol/L' },
+    { label: 'Drain', value: '600 mL / h' },
+    { label: 'O₂', value: 'Nasal cannula 2 L/min' },
+  ],
+  targets: { map: 65, spo2: 92, hrMax: 130 },
+  initial: {
+    ...base,
+    vol: 0.52,          // blood loss: the tank is empty, the pipes are tight
+    svr: 13.5,          // vasoconstricted to defend the pressure
+    contractility: 1.05,
+    hrSet: 108,
+    shunt: 0.05,
+    fio2: 0.24,
+    vco2: 205,
+    temp: 36.2,
+    lactate: 4.2,
+    bleeding: 0.011,
+  },
+  timeline: [
+    {
+      id: 'bleed2', at: 90,
+      text: 'The drain is filling faster — ongoing blood loss.',
+      apply: (s) => { s.bleeding = 0.016; },
+    },
+    {
+      id: 'cold', at: 200,
+      text: 'Cold and acidotic: the circulation is shutting down peripherally.',
+      apply: (s) => { s.contractility = Math.max(0.78, s.contractility - 0.06); s.svr = Math.min(17, s.svr + 1.2); },
+    },
+  ],
+  guide: [
+    { step: 'This is a volume problem, not a tone problem', why: 'The vessels are already clamped down. Squeezing them harder raises the number on the monitor and lowers the flow to the organs.' },
+    { step: 'Give crystalloid while blood is organised', why: 'Crystalloid buys time; it does not replace red cells. In real practice this patient needs blood and a surgeon.', source: 'Surviving Sepsis Campaign 2021 (30 mL/kg) applies to sepsis; haemorrhage needs blood products.' },
+    { step: 'Watch what a vasopressor does here', why: 'Noradrenaline will move the MAP, and the lactate will keep climbing. That is the model telling you the mechanism was wrong for the case.' },
+    { step: 'Reassess: pressure, lactate, and whether the drain is still filling', why: 'If the bleeding has not stopped, no amount of fluid will hold the pressure.' },
+  ],
+};
+
+export const SCENARIOS: Scenario[] = [SEPTIC, BLEED];
+export const scenarioById = (id: string) => SCENARIOS.find((s) => s.id === id) || SEPTIC;

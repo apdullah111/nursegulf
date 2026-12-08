@@ -1,0 +1,38 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const PORT=4991;
+http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=f=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));return true}catch{return false}};if(send(path.join('dist',u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join('dist',u,'index.html')))return;if(send(path.join('dist','index.html')))return;r.statusCode=404;r.end('')}).listen(PORT);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+pg.on('pageerror',e=>console.log('PAGEERROR',String(e).slice(0,160)));
+await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`,{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await wait(900);
+await pg.evaluate(()=>document.querySelector('.sim-begin')?.click()); await wait(1200);
+for (let i=0;i<6;i++){ const open = await pg.evaluate(()=>!!document.querySelector('.ng-overlay[data-open]')); if(!open) break; const box=await pg.evaluate(()=>{const e=document.querySelector('.ng-overlay[data-open] [aria-label="Close"]');if(!e)return null;const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}); if(!box) {console.log('no close btn'); break;} await pg.mouse.click(box.x,box.y); await wait(900); }
+console.log('gate', await pg.evaluate(()=>({ovl:!!document.querySelector('.ng-overlay[data-open]'), simModal:[...document.querySelectorAll('.sim-modal')].map(m=>m.textContent.slice(0,30))})));
+const tab=await pg.evaluate(()=>{const x=[...document.querySelectorAll('.sim-cats button')].find(y=>/Fluid/i.test(y.textContent));const r=x.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,r:[r.x|0,r.y|0,r.width|0,r.height|0]}});
+console.log('tab', tab, await pg.evaluate(({x,y})=>{const e=document.elementFromPoint(x,y);return e?e.tagName+'.'+(e.getAttribute('class')||''):null},tab));
+const shot = async (name) => { await pg.screenshot({ path: '/tmp/' + name + '.png' }); };
+const tabBox = async (re) => pg.evaluate((R)=>{const b=[...document.querySelectorAll('.sim-cats button')].find(x=>new RegExp(R,'i').test(x.textContent)); if(!b) return null; b.scrollIntoView({block:'center'}); const r=b.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};}, re.source);
+const tb = await tabBox(/Fluid/);
+await pg.mouse.click(tb.x, tb.y); await wait(600);
+const a = await pg.evaluate(()=>{const e=[...document.querySelectorAll('.sim-items .sim-item')].find(x=>/crystalloid/i.test(x.textContent)); if(!e) return null; e.scrollIntoView({block:'center'}); const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};});
+const z = await pg.evaluate(()=>{const e=document.querySelector('.sim-hook'); const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};});
+console.log('targets', a, z);
+await pg.mouse.move(a.x,a.y); await pg.mouse.down(); await wait(150);
+for (let i=1;i<=12;i++){ await pg.mouse.move(a.x+(z.x-a.x)*i/12, a.y+(z.y-a.y)*i/12); await wait(40); }
+await pg.mouse.up(); await wait(1500);
+console.log('hung', await pg.evaluate(()=>!!document.querySelector('.sim-bag.on')), await pg.evaluate(()=>document.querySelector('.sim-log')?.innerText.replace(/\n/g,' | ')));
+await wait(5000);
+await shot('cap-1280-bagup');
+const bb = await pg.evaluate(()=>{const e=document.querySelector('.sim-bag.on'); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};});
+console.log('bagBox', bb, await pg.evaluate(({x,y})=>{const e=document.elementFromPoint(x,y);return e?e.tagName+'.'+(e.getAttribute('class')||''):null}, bb));
+await pg.mouse.click(bb.x, bb.y); await wait(1000);
+console.log('down', JSON.stringify(await pg.evaluate(()=>({on:!!document.querySelector('.sim-bag.on'), line:!!document.querySelector('.sim-line'), log:document.querySelector('.sim-log')?.innerText.replace(/\n/g,' | ')}))));
+await shot('cap-1280-bagdown');
+const probe = async (sel) => { const r = await pg.evaluate((S)=>{const e=document.querySelector(S); if(!e) return null; e.scrollIntoView({block:'center'}); const q=e.getBoundingClientRect(); return {x:q.x+q.width/2,y:q.y+q.height/2};}, sel); if(!r) return sel+' missing'; await pg.mouse.click(r.x, r.y); await wait(700); return sel+' -> '+JSON.stringify(await pg.evaluate(()=>({debrief:!!document.querySelector('.sim-debrief'), sel:[...document.querySelectorAll('.sim-cats button')].filter(b=>b.getAttribute('aria-selected')==='true').map(b=>b.textContent), items:[...document.querySelectorAll('.sim-items .sim-item b')].map(x=>x.textContent).slice(0,2)}))); };
+console.log('PROBE1', await probe('.sim-cats button:nth-child(2)'));
+console.log('PROBE2', await probe('.sim-link'));
+await b.close(); process.exit(0);
