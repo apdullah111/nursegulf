@@ -404,7 +404,7 @@
       h('span', {}, [
         document.createTextNode('I agree to the '),
         h('a', { href: './privacy.html', target: '_blank', rel: 'noopener', text: 'privacy note' }),
-        document.createTextNode(': ' + BRAND + ' keeps my name, email and phone to run my account, and never sells or posts them.')
+        document.createTextNode(': ' + BRAND + ' keeps my name, email and phone to run my account, saves my practice history to it so it follows me between devices, and never sells or posts either.')
       ])
     ]);
 

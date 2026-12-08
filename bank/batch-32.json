@@ -288,28 +288,37 @@
    "topic": "patient_teaching",
    "difficulty": "medium",
    "item_type": "highlight",
-   "stem": "A nurse evaluates teaching for a client starting warfarin. The client says: I will keep my greens about the same each week | I will use ibuprofen for my headaches | I will have my blood tests when they are due | I will press on a cut until it stops bleeding | I will take a double dose if I miss one | I will tell my dentist that I take warfarin. Click to highlight the three statements that show the teaching has not been understood.",
+   "stem": "A nurse evaluates teaching for a client starting warfarin. The client says: I will keep my greens about the same each week | I will use ibuprofen for my headaches | I will have my blood tests when they are due | I will take St John's wort for my low mood without asking | I will take a double dose if I miss one | I will tell my dentist that I take warfarin. Click to highlight the three statements that show the teaching has not been understood.",
    "options": [
     "I will keep my greens about the same each week",
     "I will use ibuprofen for my headaches",
     "I will have my blood tests when they are due",
     "I will tell my dentist that I take warfarin",
     "I will take a double dose if I miss one",
-    "I will press on a cut until it stops bleeding"
+    "I will take St John's wort for my low mood without asking"
    ],
-   "explanation_correct": "Ibuprofen adds bleeding risk, a double dose causes over-anticoagulation and pressing hard on a cut is not the right response to bleeding on warfarin, so these three statements show the teaching did not land.",
+   "explanation_correct": "Ibuprofen adds bleeding risk, a double dose causes over-anticoagulation and taking St John's wort without asking risks an interaction with warfarin, so these three statements show the teaching did not land.",
    "explanations_wrong": {
     "0": "Keeping greens consistent is exactly what the client was taught about vitamin K.",
     "2": "Attending blood tests is correct and necessary for safe dosing.",
     "3": "Telling the dentist is correct because dental work can cause bleeding."
    },
-   "key_point": "Warfarin: no NSAIDs, no double doses, steady greens, keep INR checks.",
+   "key_point": "Warfarin: no NSAIDs or herbal products, no double doses, steady greens, keep INR checks.",
    "correct_index": 1,
    "correct_indices": [
     1,
     4,
     5
    ],
+   "source": {
+    "title": "Warfarin (MedlinePlus, US National Library of Medicine drug information)",
+    "url": "https://medlineplus.gov/druginfo/meds/a682277.html",
+    "section": "Before taking warfarin; Special dietary instructions; Missed dose",
+    "licence": "Public domain (US Government work)",
+    "noncommercial": false,
+    "grounds": "The page names aspirin and nonsteroidal anti-inflammatory drugs such as ibuprofen, and herbal products including St John's wort, among the products that interact with warfarin and must not be started without discussing them with the prescriber; it tells the client to eat consistent amounts of vitamin K-containing food from week to week, to keep laboratory appointments for the INR blood test, and not to take a double dose to make up for a missed one.",
+    "adaptation": "Nothing is quoted; the grounds restate the page's own instructions in our words. Checked by me, not by the build: the interaction list, the dietary instruction and the missed-dose instruction read as described in the fetched page. One option was replaced in this item: it previously read 'I will press on a cut until it stops bleeding' and was keyed as a statement showing the teaching had not landed, on the reasoning that pressing hard on a cut is not the right response on warfarin. That was wrong. Pressure on a bleeding cut is ordinary first aid for everyone, and the warfarin-specific teaching is that bleeding may take longer and that bleeding which will not stop needs the prescriber; the item was marking a correct reflex as a failure. It was replaced with a herbal interaction the page names, which keeps the count at three. The build does not fetch cited URLs, so the match is not machine-checked."
+   },
    "id": "nclex-0750"
   }
  ]

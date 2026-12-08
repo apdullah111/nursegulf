@@ -776,6 +776,15 @@
    "correct_indices": [
     2
    ],
+   "source": {
+    "title": "Assess and Treat, National Institute of Neurological Disorders and Stroke",
+    "url": "https://www.ninds.nih.gov/health-information/stroke/assess-and-treat",
+    "section": "Treating stroke",
+    "licence": "Public domain (US federal, NIH/NINDS)",
+    "noncommercial": false,
+    "grounds": "The page says NINDS-funded research found that the thrombolytic drug t-PA can be effective if a person receives it intravenously within three hours of the onset of stroke symptoms, and that thrombolytics are used only once bleeding in the brain has been excluded.",
+    "adaptation": "Nothing is quoted. Checked by me, not by the build: both statements read as described in the fetched page. The item asks which finding most strongly indicates when treatment can start, and the page measures its window from symptom onset, so a witnessed onset time is what the decision turns on. The three-hour figure is the page's own and is not current guidance: later guidance extends the window and thrombectomy windows differ again, and the item states no window and does not rely on this figure as current. Anyone citing this block for what the window is today should check the current guideline instead. The build does not fetch cited URLs, so the match is not machine-checked."
+   },
    "id": "gulf-1027"
   }
  ]

@@ -759,16 +759,15 @@
    "topic": "ace_inhibitor_matrix",
    "difficulty": "hard",
    "item_type": "matrix",
-   "stem": "A client has been started on an ACE inhibitor for heart failure. For each finding at review, decide whether the nurse should continue the medicine as prescribed, or hold it and report. The matrix marks the finding that requires the medicine to be held and reported.",
+   "stem": "A client has been started on an ACE inhibitor for heart failure. For each finding at review, decide whether the nurse should continue the medicine as prescribed, or hold it and report. The matrix marks the finding that needs the medicine stopped at once because it threatens the airway.",
    "options": [
     "A blood pressure of 118/72 mmHg with no dizziness",
     "Swelling of the lips and tongue with a hoarse voice",
-    "A potassium of 6.1 mEq/L",
-    "A dry cough that started after the first week"
+    "A potassium of 6.1 mEq/L"
    ],
    "correct_index": 1,
-   "explanation_correct": "Angioedema of the lips and tongue, a new persistent cough and a raised potassium are the recognised reasons to stop and report an ACE inhibitor, while a stable blood pressure without symptoms is expected on treatment.",
-   "key_point": "ACE inhibitor: stop and report for angioedema, cough or high potassium.",
+   "explanation_correct": "Angioedema of the lips and tongue and a potassium of 6.1 mEq/L are the recognised reasons to hold an ACE inhibitor and report, while a stable blood pressure without symptoms is expected on treatment. A dry cough is reported at review and the medicine is usually changed rather than held, so it is not a hold-and-report finding.",
+   "key_point": "ACE inhibitor: hold and report for angioedema or a potassium of 6.1 mEq/L; a dry cough is reported at review and the medicine is usually changed rather than held.",
    "interaction": {
     "kind": "matrix",
     "columns": [
@@ -786,10 +785,6 @@
      },
      {
       "text": "A potassium of 6.1 mEq/L",
-      "correct_column": "Hold and report"
-     },
-     {
-      "text": "A dry cough that started after the first week",
       "correct_column": "Hold and report"
      }
     ]
