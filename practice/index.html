@@ -33,7 +33,9 @@
       css.rel = 'stylesheet';
       css.href = B + 'auth/ng-auth.css';
       document.head.appendChild(css);
-      var srcs = [B + 'auth/vendor/supabase.js', B + 'auth/config.js', B + 'auth/ng-auth.js', B + 'auth/ng-redeem.js'];
+      /* The redeem module is not loaded: activation codes are deferred until the
+         domain is accepted and a real sender exists. No entry point, no stub. */
+      var srcs = [B + 'auth/vendor/supabase.js', B + 'auth/config.js', B + 'auth/ng-auth.js'];
       (function next(i) {
         if (i >= srcs.length) { done(); return; }
         var s = document.createElement('script');

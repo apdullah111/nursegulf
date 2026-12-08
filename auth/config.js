@@ -14,22 +14,15 @@ window.NURSEGULF_AUTH = {
   brandName: 'NurseGulf',
   supportEmail: 'nursegulf@mailfence.com',
 
-  /* Verification codes are ON. The site is static and cannot send email, so the
-   * code is generated in the database, read by the administrator and sent by
-   * hand from the NurseGulf mailbox. The browser asks for a code and submits
-   * one; it can never read the table. See supabase/admin-queries.sql for the
-   * administrator's side. */
-  emailCodesEnabled: true,
+  /* Activation codes are OFF. The site is static and cannot send email, so a
+   * code has to be generated in the database, read by the administrator and
+   * sent by hand from the NurseGulf mailbox: too slow to be part of signing up.
+   * They come back when the domain is accepted and a real sender exists. No
+   * page asks for one while this is false. See supabase/admin-queries.sql for
+   * the administrator's side, kept for that day. */
+  emailCodesEnabled: false,
   /* Password recovery would also need an email that arrives on its own, so it
    * stays off. While it is false the "Forgot your password?" link is hidden
    * instead of leading to a step that cannot send anything. */
-  passwordRecoveryEnabled: false,
-
-  /* How long "Ask for a new code" stays disabled, in seconds. Long, because a
-   * person has to read the request and send the code by hand. The database
-   * refuses a second code within 60 seconds of the last one anyway. */
-  resendSeconds: 300,
-  /* Digits in the emailed code. Supabase sends 6 by default; change both
-   * sides together if you change the project setting. */
-  codeLength: 6
+  passwordRecoveryEnabled: false
 };
