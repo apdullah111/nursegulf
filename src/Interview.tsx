@@ -4,6 +4,7 @@ import {
 } from '@tabler/icons-react';
 import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR } from './interview';
 import { HospitalHero } from './photos';
+import { setInterviewDescription } from './meta';
 import './interview.css';
 
 /**
@@ -184,10 +185,9 @@ const ReportedQuestions = ({ c }: { c: Collection }) => {
 const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefined }) => {
   const accounts = accountItems(c);
   const generic = genericItems(c);
-  /* A hospital page prints no source line, and no line about where the page came from. Provenance
-     stays in the bank and in the credits ledger; a reader on a hospital page is there for the
-     questions, not for our reading list. The general set keeps its lines. */
-  const cite = c.kind !== 'hospital';
+  /* No interview page prints a source line, a citation, or a line about where the page came from.
+     Provenance stays in the bank and in the credits ledger. A reader is there for the questions. */
+  const cite = false;
   /* A note arrives either as a string or as {text, source}. Both render; anything with no
      text is dropped, so an empty value can never leave a heading standing over a blank
      paragraph - and the fallback line below is chosen from what actually rendered. */
@@ -320,8 +320,6 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
           <p className="iv-verdict">{ok ? 'Correct' : `Not quite. The answer is: ${answerOf(item)}`}</p>
           {item.why ? <p className="iv-why">{item.why}</p> : null}
           {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
-          <SourceLine source={item.source} />
-          {!item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
           <button className="btn s" onClick={next}>{at + 1 >= items.length ? 'See the result' : 'Next question'}</button>
         </div>
       ) : null}
@@ -334,6 +332,13 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
 const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string; find: (id: string) => Item | undefined }) => {
   const tab = mode === 'test' ? 'test' : 'read';
   const n = itemsOf(c).length;
+  /* The head a visitor ends up with carries the same numbers the page renders: the count comes from
+     the collection in hand, not from a token nobody filled. */
+  useEffect(() => {
+    const asked = (c.reported || []).reduce((t, g) => t + (g.questions || []).filter((q) => String(q?.text || '').trim()).length, 0);
+    const answered = (c.reported || []).reduce((t, g) => t + (g.questions || []).filter((q) => String(q?.answer || '').trim()).length, 0);
+    setInterviewDescription(c.id, itemsOf(c).length + asked, answered);
+  }, [c]);
   /* A photograph is used only when the file on disk is wide enough to fill the slot without
      stretching. Below that the page is type only, with no hero and no strip. */
   const wide = (p: PhotoRec) => photoMaxWidth(p.src) >= PHOTO_FLOOR;

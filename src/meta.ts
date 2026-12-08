@@ -146,6 +146,43 @@ const sectionName = (id: string) => SECTIONS.find((s) => s.id === id)?.name || '
  */
 const EXACT_META = ROUTE_META as Record<string, { title: string; desc: string }>;
 
+/* A description that names a count carries tokens in the table, because the prerender fills them
+   from the bank at build time. The shell must never write the braces: it fills them from the same
+   bank the page renders, and before the count is known it drops the clause exactly the way the
+   prerender drops it for a collection with nothing to count. */
+const answerClause = (answers: number, questions: number) => {
+  if (!answers) return '';
+  if (answers >= questions) return ', with a model answer under each question';
+  return `, with a model answer under ${answers} of them`;
+};
+
+export function fillInterviewDesc(desc: string, questions: number, answers: number): string {
+  if (!desc.includes('{questions}')) return desc;
+  if (!questions) {
+    return desc
+      .replace(/\{answers\}/g, '')
+      .replace(/:\s*\{questions\}\s*and\s*/g, ', and ')
+      .replace(/:\s*\{questions\}\s*/g, ': ')
+      .replace(/\s*\{questions\}\s*/g, ' ')
+      .replace(/\s*:\s*(?=[.,])/g, '')
+      .replace(/\s*:\s*$/, '')
+      .trim();
+  }
+  return desc
+    .replace(/\{questions\}/g, `${questions} question${questions === 1 ? '' : 's'}`)
+    .replace(/\{answers\}/g, answerClause(answers, questions));
+}
+
+/** Called by the interview page once its collection is in hand, so the head a visitor ends up with
+ *  carries the same numbers the page renders. */
+export function setInterviewDescription(id: string, questions: number, answers: number) {
+  if (typeof document === 'undefined') return;
+  const meta = EXACT_META[`interview/${id}`];
+  if (!meta || !meta.desc.includes('{questions}')) return;
+  const el = document.querySelector('meta[name="description"]');
+  if (el) el.setAttribute('content', fillInterviewDesc(meta.desc, questions, answers));
+}
+
 export function appPathMeta(path: string): Meta | null {
   const clean = path.replace(/^\/+|\/+$/g, '');
   if (!clean) return null;
@@ -175,7 +212,7 @@ export function appPathMeta(path: string): Meta | null {
   /* A path the prerenderer has its own title for: the shell must say the same thing the document
      already says, or a client-side route change renames the tab and the share sheet. */
   const exact = EXACT_META[clean];
-  if (exact) return { title: exact.title, desc: exact.desc };
+  if (exact) return { title: exact.title, desc: fillInterviewDesc(exact.desc, 0, 0) };
   if (arg) return null;
   return APP[head] || null;
 }

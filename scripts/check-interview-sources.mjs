@@ -106,8 +106,7 @@ export function countProblems(bank, distDir) {
   for (const c of bank.collections || []) {
     /* A hospital is published only when its record names its own exterior cover, photos/<id>.webp.
        One without a cover has no page by design (src/interview.ts isPublished, scripts/routes.mjs),
-       so there is no page to count and nothing to prove; it is reported, not failed. Its collection
-       stays in the bank, and adding the cover brings the page and this check back with it. */
+       so there is no page to count and nothing to prove; it is reported, not failed. */
     if (!isPublished(c)) { unpublished.push(c.id); continue; }
     const file = path.join(distDir, 'interview', c.id, 'index.html');
     const want = expectedLines(c);
@@ -117,31 +116,12 @@ export function countProblems(bank, distDir) {
     }
     const html = fs.readFileSync(file, 'utf8');
     const got = (html.match(SRC_LINE) || []).length;
-    /* A hospital page prints no source line. Zero is the assertion here, not an exemption: this is
-       the line that fails if a source line comes back, whether from the renderer or from a hand
-       edit. Rows still carry what the bank declares, so the printout says what was suppressed. */
-    if (c.kind === 'hospital') {
-      rows.push({ id: c.id, ...want, expectZero: true, got });
-      if (got !== 0) problems.push(`${c.id}: ${got} source line(s) on a hospital page, which prints none (provenance stays in the data)`);
-      continue;
-    }
+    /* No interview page prints a source line, a citation or a line about where the page came from.
+       Provenance lives in the bank and in the credits ledger. Zero is the assertion here, not an
+       exemption: this is the line that fails if one comes back, from the renderer or by hand. The
+       row still carries what the bank declares, so the printout says what is being suppressed. */
     rows.push({ id: c.id, ...want, got });
-    if (want.total === 0) {
-      /* A roster-only collection has no questions and no hiring source to cite, so its page has
-         nothing to prove about source lines. It is counted and reported rather than asserted on -
-         but a line appearing on such a page is still a problem, because nothing there owns one. */
-      if (got === 0) { rosterOnly.push(c.id); continue; }
-      problems.push(`${c.id}: ${got} source line(s) on a page whose collection has no items and no hiring source`);
-      continue;
-    }
-    if (got !== want.total) {
-      const detail = want.total - got;
-      problems.push(
-        `${c.id}: ${got} source line(s) on the page, ${want.total} expected ` +
-        `(${want.items} items + ${want.hiring} hiring + ${want.reports} reports)` +
-        (detail > 0 ? `; ${detail} question(s) published without a source` : `; ${-detail} extra`),
-      );
-    }
+    if (got !== 0) problems.push(`${c.id}: ${got} source line(s) on the page; no interview page prints one (the bank declares ${want.total})`);
   }
   return { problems, rows, rosterOnly, unpublished };
 }
@@ -152,9 +132,8 @@ function loadBank(file = BANK) {
 
 function printRows(rows) {
   for (const r of rows) {
-    const ok = r.expectZero ? r.got === 0 : r.got === r.total;
-    const shown = r.expectZero ? `${String(r.got).padStart(3)}  ${ok ? 'ok' : 'MISMATCH'} (hospital: prints none, bank declares ${r.total})` : `${String(r.got).padStart(3)}  ${ok ? 'ok' : 'MISMATCH'}`;
-    console.log(`  ${r.id.padEnd(14)} items ${String(r.all).padStart(3)}${r.sourceless ? ` (${r.sourceless} with no line)` : ''} + hiring ${r.hiring} + reports ${r.reports} = ${String(r.total).padStart(3)}  |  on the page ${shown}`);
+    const ok = r.got === 0;
+    console.log(`  ${r.id.padEnd(14)} items ${String(r.all).padStart(3)}${r.sourceless ? ` (${r.sourceless} with no line)` : ''} + hiring ${r.hiring} + reports ${r.reports} = ${String(r.total).padStart(3)} declared in the bank  |  on the page ${String(r.got).padStart(3)}  ${ok ? 'ok' : 'MISMATCH'}`);
   }
 }
 
@@ -298,59 +277,41 @@ function selfTest() {
     else console.error(`self-test FAILED: the shape check accepts a bank where ${name}`);
   }
 
-  /* The count check, against throwaway pages: an honest page, the same page with a line removed,
-     a page with one line too many, and a page that is not there at all. The bank has two items
-     and one source, so an item with no source is counted as zero lines rather than failing. */
+  /* The count check, against throwaway pages. No interview page prints a source line, so a page
+     with a line on it must be rejected and a clean page must pass. The bank has two items and one
+     source, which is the shape that used to be printed. */
   const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'iv-src-'));
   const bank = { collections: [{ id: 'x', items: [{ id: 'a', source: { label: 'x', url: 'https://example.test/a' } }, { id: 'b' }] }] };
   const page = (n) => `<article class="iv-q"></article>${'<p class="iv-src"><span>x</span></p>'.repeat(n)}`;
   fs.mkdirSync(path.join(tmp, 'interview', 'x'), { recursive: true });
-  fs.writeFileSync(path.join(tmp, 'interview', 'x', 'index.html'), page(1));
+  fs.writeFileSync(path.join(tmp, 'interview', 'x', 'index.html'), page(0));
   if (countProblems(bank, tmp).problems.length) {
-    console.error('self-test FAILED: the count check rejects a page that is right');
+    console.error('self-test FAILED: the count check rejects a page that prints no source line');
     process.exit(1);
   }
-  fs.writeFileSync(path.join(tmp, 'interview', 'x', 'index.html'), page(0));
+  fs.writeFileSync(path.join(tmp, 'interview', 'x', 'index.html'), page(1));
   if (countProblems(bank, tmp).problems.length) ok += 1;
-  else console.error('self-test FAILED: the count check accepts a page missing a source line');
-  fs.writeFileSync(path.join(tmp, 'interview', 'x', 'index.html'), page(2));
-  if (countProblems(bank, tmp).problems.length) ok += 1;
-  else console.error('self-test FAILED: the count check accepts a page with a line too many');
+  else console.error('self-test FAILED: the count check accepts a page with a source line on it');
   fs.rmSync(path.join(tmp, 'interview', 'x', 'index.html'));
   if (countProblems(bank, tmp).problems.length) ok += 1;
   else console.error('self-test FAILED: the count check accepts a missing page');
 
-  /* A placeholder - a label with no url and no kind - prints nothing, and a policy prints a line
-     with no url behind it. The count has to agree with both or it disagrees with the page. */
+  /* A policy line is a source line too, so it is rejected on a page that prints none. */
   const mixed = { collections: [{ id: 'y', items: [
     { id: 'a', source: { label: 'General preparation', url: null } },
     { id: 'b', source: { label: 'Controlled drugs policy', kind: 'policy' } },
   ] }] };
   fs.mkdirSync(path.join(tmp, 'interview', 'y'), { recursive: true });
   const policyLine = '<p class="iv-src iv-src--policy">Local policy \u00b7 Controlled drugs policy</p>';
-  fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), policyLine);
+  fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), page(0));
   if (countProblems(mixed, tmp).problems.length) {
-    console.error('self-test FAILED: the count check does not expect exactly the policy line and no placeholder line');
+    console.error('self-test FAILED: the count check rejects a page with no line at all');
     process.exit(1);
   }
-  fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), page(2));
+  fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), policyLine);
   if (countProblems(mixed, tmp).problems.length) ok += 1;
-  else console.error('self-test FAILED: the count check accepts a line printed for a placeholder source');
-  /* A hospital page prints no source line, and the count has to refuse one that appears. This is
-     the case that fails if the renderer starts printing again, or if somebody puts a line back by
-     hand. It is the assertion the owner's rule rests on, so it lives in the build's self-test. */
-  const hosp = { collections: [{ id: 'h', kind: 'hospital', photos: [{ src: 'photos/h.webp' }], items: [{ id: 'a', source: { label: 'x', url: 'https://example.test/a' } }], hiring: { lines: ['a'], source: { label: 'y', url: 'https://example.test/b' } } }] };
-  fs.mkdirSync(path.join(tmp, 'interview', 'h'), { recursive: true });
-  fs.writeFileSync(path.join(tmp, 'interview', 'h', 'index.html'), page(0));
-  if (countProblems(hosp, tmp).problems.length) {
-    console.error('self-test FAILED: the count check rejects a hospital page that prints no source line');
-    process.exit(1);
-  }
-  fs.writeFileSync(path.join(tmp, 'interview', 'h', 'index.html'), page(2));
-  if (countProblems(hosp, tmp).problems.length) ok += 1;
-  else console.error('self-test FAILED: the count check accepts source lines on a hospital page');
+  else console.error('self-test FAILED: the count check accepts a policy line on a page that prints none');
   fs.rmSync(tmp, { recursive: true, force: true });
-
 
   /* The licence check. Each case is a cited item whose terms are wrong in one way, and the check
      has to reject every one of them; a permissive licence and a declared no-terms statement have to
@@ -382,8 +343,8 @@ function selfTest() {
   const unresolvedCase = cited('Some code (terms unresolved: the document text carried no copyright line when read); read 8 Dec 2026');
   if (licenceFamily(licenceOf(unresolvedCase.collections[0].items[0].source)).name === 'terms unresolved') ok += 1;
   else console.error('self-test FAILED: an unresolved label that names the missing copyright line is read as rights reserved');
-  if (ok !== cases.length + 5 + licenceBad.length + 1) {
-    console.error(`self-test: ${ok} of ${cases.length + 5 + licenceBad.length + 1} bad cases rejected`);
+  if (ok !== cases.length + 3 + licenceBad.length + 1) {
+    console.error(`self-test: ${ok} of ${cases.length + 3 + licenceBad.length + 1} bad cases rejected`);
     process.exit(1);
   }
   console.log(`self-test: the three checks reject all ${ok} kinds of bad data they are built to catch, and an item with no source is counted rather than failed`);
