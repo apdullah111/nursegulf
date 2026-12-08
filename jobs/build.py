@@ -837,7 +837,7 @@ DE_UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) NurseGulf/1.0 (+https://apd
 DE_NURSE=re.compile(r'(pflegefach|krankenpfleg|pflegefachperson|pflegekraft|pflegefachassistenz|gesundheits- und krankenpfleg|pflegeexperte|pflegedienst)',re.I)
 # An apprenticeship, an internship or a voluntary year is a training place, not a vacancy
 # a qualified nurse can apply for, so those stay out of the feed.
-DE_NOT_JOB=re.compile(r'(ausbildung|praktik|bundesfreiwillig)',re.I)
+DE_NOT_JOB=re.compile(r'(ausbildung|auszubildend|azubi|praktik|bundesfreiwillig|freiwilliges\s+soziales)',re.I)
 DE_LANG=re.compile(r'[^.\n]{0,90}(?:Deutschkenntnis\w*|Deutsch|Sprachniveau|Sprachkenntnis\w*|\bB2\b|\bC1\b)[^.\n]{0,90}',re.I)
 
 def _de_get(u):
