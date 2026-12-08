@@ -1156,7 +1156,7 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
         />
         <div className="hero-cards">
           <Tilt className="card pad glow preview" max={7}>
-            <div className="qtop"><span className="tag teal">{spec.name}</span><span>Fixed length</span></div>
+            <div className="qtop"><span className="tag teal">{spec.name}</span><span>{track === 'gulf' ? 'Fixed length' : '85 to 150 items, set by your answers'}</span></div>
             <ul className="facts">
               {spec.facts.map((f: string) => <li key={f}><IconCheck size={15} />{f}</li>)}
             </ul>

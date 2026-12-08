@@ -21,9 +21,9 @@
           "prompt": "You take handover for four patients. Which one do you see first?",
           "options": [
             "A patient with new central chest pain, sweating and nausea",
-            "A patient asking for a sleeping tablet",
-            "A patient whose IV line needs re-siting later today",
-            "A patient waiting for a discharge letter"
+            "A patient asking for a sleeping tablet so they can settle tonight",
+            "A patient whose intravenous line needs re-siting later this morning",
+            "A patient waiting for a discharge letter to be typed up"
           ],
           "correct": 0,
           "why": "New chest pain with sweating and nausea is possible acute coronary syndrome and is time-critical: an ECG and a medical review within minutes change the outcome. The other three matter but none is deteriorating in front of you. Interviewers are listening for assess and escalate, not for the order the beds are numbered in.",
@@ -39,9 +39,9 @@
           "prompt": "Your patient's respiratory rate has risen from 16 to 28, SpO2 has fallen from 97% to 91% on room air, and they are now confused. What is your first action?",
           "options": [
             "Sit them up, give oxygen, and call the doctor or rapid response team",
-            "Give paracetamol and recheck in an hour",
-            "Record the observations and carry on with the round",
-            "Wait for the next scheduled round to confirm the trend"
+            "Give paracetamol and recheck the observations again in an hour",
+            "Record the observations and carry on with the rest of the ward round",
+            "Wait for the next scheduled round so the trend can be confirmed first"
           ],
           "correct": 0,
           "why": "Three abnormal parameters plus new confusion is a recognised deterioration pattern, and the answer to a deteriorating patient is position, oxygen and escalation at the same time. Waiting for a trend spends the minutes that matter.",
@@ -56,9 +56,9 @@
           "prompt": "You are about to give a drug and realise you have drawn up ten times the prescribed dose. What do you do?",
           "options": [
             "Stop, do not give it, and report it as a near miss",
-            "Give half and record the rest as omitted",
-            "Give it and monitor the patient closely",
-            "Ask a colleague to sign for the larger dose"
+            "Give half of it and record the remainder as omitted",
+            "Give it and monitor the patient for the next hour",
+            "Ask a colleague to sign for the larger dose so it can be given"
           ],
           "correct": 0,
           "why": "Nothing was given, so the patient is safe and the right action is to stop and report a near miss through the incident system. A near miss is not a confession, it is the data that stops the same trap catching the next nurse.",
@@ -73,9 +73,9 @@
           "prompt": "You realise you have given a patient another patient's antibiotic. What is your first action?",
           "options": [
             "Assess the patient, then inform the doctor and the nurse in charge",
-            "Write the incident report first so the record is accurate",
-            "Tell the patient's family before anyone else",
-            "Wait to see whether the patient has a reaction"
+            "Write the incident report first so that the record is accurate",
+            "Tell the patient's family about the error before anyone else",
+            "Wait to see whether the patient has any reaction before saying anything"
           ],
           "correct": 0,
           "why": "Assessment and clinical escalation come first; the incident report follows, it does not lead. Reporting is not optional, but the first action is finding out whether the patient is harmed and getting a prescriber to them.",
@@ -91,9 +91,9 @@
           "prompt": "Which handover gives the next nurse what they need to act?",
           "options": [
             "Situation, background, your assessment, and what you recommend happens next",
-            "A list of the tasks you did not finish",
-            "The patient's diagnosis and the consultant's name",
-            "Every observation recorded during your shift"
+            "A list of the tasks you did not manage to finish during the shift",
+            "The patient's diagnosis and the name of the consultant in charge",
+            "Every observation you recorded during the course of your shift"
           ],
           "correct": 0,
           "why": "SBAR ends in a recommendation: what the next nurse should do and when to escalate. A list of tasks says what you did; SBAR says what the patient needs.",
@@ -108,9 +108,9 @@
           "prompt": "A patient with capacity refuses their antihypertensive. What do you do?",
           "options": [
             "Accept the refusal, explain the risk, document it and tell the prescriber",
-            "Crush it into their food so the treatment continues",
-            "Tell them they cannot refuse prescribed treatment",
-            "Record it as uncooperative and move on"
+            "Crush it into their food so that the treatment continues as charted",
+            "Tell them that they cannot refuse treatment that has been prescribed",
+            "Record them as uncooperative in the notes and move on to the next patient"
           ],
           "correct": 0,
           "why": "A patient with capacity can refuse any treatment. Your job is to make sure the refusal is informed, to tell the prescriber, and to document what was said. Covert administration is a serious breach without a formal capacity assessment and the legal route.",
@@ -125,9 +125,9 @@
           "prompt": "Ten minutes into a blood transfusion the patient has rigors, a temperature of 39C and back pain. What is your first action?",
           "options": [
             "Stop the transfusion and keep the line open with sodium chloride through new tubing",
-            "Slow the transfusion and give paracetamol",
-            "Continue and recheck the temperature in 30 minutes",
-            "Remove the cannula and send the patient back to the ward"
+            "Slow the transfusion down and give paracetamol for the temperature",
+            "Continue the transfusion and recheck the temperature in thirty minutes",
+            "Remove the cannula and send the patient back to the ward to be reviewed"
           ],
           "correct": 0,
           "why": "Fever, rigors and back pain are the classic picture of an acute haemolytic reaction. Stop the blood, keep access with saline through new tubing, assess and escalate, then return the unit and tubing to the blood bank. Slowing it down is the answer that harms patients.",
@@ -142,9 +142,9 @@
           "prompt": "A patient becomes wheezy and hypotensive minutes after an IV antibiotic, with facial swelling. Which drug do you give first?",
           "options": [
             "Intramuscular adrenaline into the anterolateral thigh",
-            "Oral antihistamine",
-            "Intravenous hydrocortisone",
-            "Nebulised salbutamol"
+            "Oral antihistamine given at once with water",
+            "Intravenous hydrocortisone as the first drug for the reaction",
+            "Nebulised salbutamol to open the airway before anything else"
           ],
           "correct": 0,
           "why": "IM adrenaline is the only first-line treatment for anaphylaxis and it must not wait for antihistamines or steroids. Adrenaline reverses the airway oedema and the hypotension; the others treat parts of the picture and follow it.",
@@ -159,9 +159,9 @@
           "prompt": "Day one after major abdominal surgery: pulse 118, BP 96/60, 15 mL of urine in three hours, patient drowsy. What is your priority?",
           "options": [
             "Assess for bleeding and hypovolaemia, and escalate for review and fluids",
-            "Give a bolus of analgesia and recheck in an hour",
-            "Record the output and continue four-hourly observations",
-            "Encourage oral fluids and mobilisation"
+            "Give a bolus of analgesia and recheck the observations in an hour",
+            "Record the urine output and continue with four-hourly observations",
+            "Encourage oral fluids and help the patient to mobilise gently this evening"
           ],
           "correct": 0,
           "why": "Tachycardia, hypotension and oliguria after surgery are hypovolaemia until proven otherwise, most often bleeding or third-spacing. The nurse's job is to recognise the pattern, check the wound, drains and haemoglobin, and get a review and fluid order fast.",
@@ -176,9 +176,9 @@
           "prompt": "A patient is immobile and cannot feel their heels. Which single measure does most to prevent a pressure injury?",
           "options": [
             "Repositioning on a documented schedule and offloading the heels",
-            "A rubber ring under the sacrum",
-            "Massaging the reddened area",
-            "Keeping the skin dry with talcum powder"
+            "A rubber ring placed under the sacrum to spread the weight",
+            "Massaging the reddened area firmly at the start of every shift",
+            "Keeping the skin dry with talcum powder after every wash"
           ],
           "correct": 0,
           "why": "Prevention is about removing pressure and shear, and a documented turning schedule with heel offloading does that. Rings concentrate pressure at the edges, massage damages already ischaemic tissue, and talc dries and irritates skin.",
@@ -193,9 +193,9 @@
           "prompt": "A patient with a recent fall and mild confusion tries to get out of bed alone. What do you do?",
           "options": [
             "Stay with them, find out what they need, and use the least restrictive measure that keeps them safe",
-            "Apply a restraint belt so they cannot get up",
-            "Ask the family to sit with them and carry on",
-            "Raise the bed rails and continue your round"
+            "Apply a restraint belt so that they cannot get up out of the chair without help from staff",
+            "Ask the family to sit with them for the shift and carry on with the rest of the round",
+            "Raise the bed rails on both sides of the bed and carry on with the rest of your round"
           ],
           "correct": 0,
           "why": "Most falls are a patient trying to reach the toilet, water or the door. Staying with them and meeting the need removes the reason. Restraint is a last resort with legal and clinical conditions attached, and raised rails are themselves an entrapment risk.",
@@ -210,9 +210,9 @@
           "prompt": "You sustain a needlestick from a patient whose status is unknown. What is your immediate action?",
           "options": [
             "Wash with soap and running water, then report at once for risk assessment and post-exposure prophylaxis",
-            "Squeeze and suck the wound to remove blood",
-            "Scrub the site with alcohol and finish the round",
-            "Wait for the patient's blood results before reporting"
+            "Squeeze the wound hard and suck out as much of the blood as possible before reporting it",
+            "Scrub the site hard with alcohol gel and then go on and finish the rest of the drug round",
+            "Wait for the patient's blood results to come back before reporting it to anyone at all"
           ],
           "correct": 0,
           "why": "Wash with soap and water, do not scrub or suck, and report immediately: HIV post-exposure prophylaxis is time-critical and depends on the source and your vaccination history. Alcohol and bleach damage the tissue you are trying to save.",
@@ -227,9 +227,9 @@
           "prompt": "A patient is on contact precautions for MRSA. Which is correct?",
           "options": [
             "Gloves and apron for contact, hand hygiene before and after, and shared equipment cleaned between patients",
-            "A mask and eye protection for every entry",
-            "Gown and gloves only if the patient has diarrhoea",
-            "Standard precautions only, because MRSA does not spread"
+            "A mask and eye protection for every entry into the room, as well as gloves for contact with them",
+            "Gown and gloves only if the patient has diarrhoea at the time of your visit to their room",
+            "Standard precautions only, because MRSA does not spread from one patient to another here"
           ],
           "correct": 0,
           "why": "Contact precautions mean gloves and apron for contact, hand hygiene, and dedicated or decontaminated equipment. Masks and eye protection are for droplet or airborne precautions and splash risk, not for MRSA on intact skin.",
@@ -244,9 +244,9 @@
           "prompt": "A relative is shouting at the desk because their mother waited four hours for analgesia. What is the best first response?",
           "options": [
             "Acknowledge the wait, take them somewhere quieter, and say what you are doing about the pain now",
-            "Explain that the department is short-staffed and they are not the only patient",
-            "Ask them to leave until they calm down",
-            "Promise that it will never happen again"
+            "Explain that the department is short-staffed today and that they are not the only patient waiting",
+            "Ask them to leave the ward and come back when they have calmed down a little and are ready",
+            "Promise them that it will never happen again and apologise to them for the delay"
           ],
           "correct": 0,
           "why": "Anger at a desk is usually a need not met and a person not heard. Acknowledge, move to privacy, act. Blaming staffing reads as an excuse, removing them escalates, and a promise you cannot keep costs you the next conversation.",
@@ -261,9 +261,9 @@
           "prompt": "A patient asks you to tell them their biopsy result. The doctor has not discussed it yet. What do you say?",
           "options": [
             "The results are back, but the doctor needs to go through them with you. I will ask them to come now.",
-            "I am not allowed to tell you anything.",
-            "Read the result out of the notes to them",
-            "It looks fine, do not worry."
+            "I am not allowed to tell you anything at all about the results, so please ask the doctor",
+            "Read the result straight out of the notes to them while they are sitting there beside you",
+            "It looks fine to me, so do not worry about it until the doctor comes round to see you"
           ],
           "correct": 0,
           "why": "You do not withhold that the result exists, and you do not deliver a diagnosis you are not responsible for. Say the honest thing, name who will discuss it, and act to get that person there. I am not allowed sounds like a secret, and it looks fine can be a lie.",
@@ -279,9 +279,9 @@
           "prompt": "A female patient asks for a female nurse for catheter care. What is the best response?",
           "options": [
             "Arrange a female colleague where possible, explain any unavoidable delay, and record the preference",
-            "Tell her the ward is too busy to choose",
-            "Explain that all nurses are trained the same and proceed",
-            "Ask her family to do the catheter care"
+            "Tell her the ward is too busy today for patients to choose who provides their care",
+            "Explain that all nurses are trained the same and go ahead with the catheter care",
+            "Ask her family to carry out the catheter care instead, so that her preference is met"
           ],
           "correct": 0,
           "why": "In the Gulf this is a routine request, not an exception, and honouring it is part of the care. Say what you can do and how long it takes, record the preference so the next shift does not repeat the conversation, and never hand a procedure to a relative.",
@@ -296,9 +296,9 @@
           "prompt": "A patient scheduled for a procedure is confused and refuses to sign. What do you do?",
           "options": [
             "Stop, assess capacity, and escalate to the doctor and, if needed, the family and the legal process",
-            "Get the next of kin to sign and continue",
-            "Sign as a witness and proceed as planned",
-            "Reassure them and proceed if they seem calm"
+            "Get the next of kin to sign the consent form and then continue with the procedure",
+            "Sign as a witness yourself and then proceed with the procedure exactly as planned",
+            "Reassure them and proceed with the procedure if they seem calm enough at the time"
           ],
           "correct": 0,
           "why": "Consent from a patient who may lack capacity is not a form to be got round: it needs a capacity assessment, a best-interests decision with the right people, and the legal route the country uses. Proceeding on a relative's signature without that is an assault.",
@@ -313,9 +313,9 @@
           "prompt": "Which task can you delegate to a nursing assistant?",
           "options": [
             "Recording routine observations for a stable patient, reporting anything outside the range to you",
-            "Assessing a new admission",
-            "Deciding whether to escalate a deteriorating patient",
-            "Administering a PRN analgesic"
+            "Assessing a new admission and writing the first care plan for them to follow on the ward",
+            "Deciding whether a deteriorating patient needs to be escalated to the team or not",
+            "Administering a PRN analgesic that has already been prescribed for them by the doctor"
           ],
           "correct": 0,
           "why": "Delegation follows competence and predictability: routine observations on a stable patient with a clear reporting instruction is delegable, while assessment, clinical judgement and medicines are yours. You still own the follow-up.",
@@ -330,9 +330,9 @@
           "prompt": "A colleague is about to start a wound dressing and has not cleaned their hands. What does the standard require?",
           "options": [
             "The dressing does not start until hand hygiene has been done, and gloves do not replace it",
-            "Sterile gloves are enough for a dressing",
-            "Hand hygiene after the dressing covers it",
-            "It is the colleague’s own decision"
+            "Sterile gloves are enough for a dressing, so hand hygiene does not matter here",
+            "Hand hygiene after the dressing is finished covers the whole procedure for them",
+            "It is the colleague's own decision, and it is not for you to raise with them"
           ],
           "correct": 0,
           "why": "Hand hygiene before an aseptic procedure is part of standard precautions, and gloves are worn on top of clean hands, not instead of them. How you raise it with a colleague is your judgment; that the dressing waits is the standard.",
@@ -348,9 +348,9 @@
           "prompt": "You forgot to record a set of observations until the end of the shift. What do you write?",
           "options": [
             "The observations with the time they were taken, and a note that they were recorded later",
-            "The observations with the current time",
-            "Nothing, since nothing changed",
-            "An entry backdated to when you took them"
+            "The observations written up with the current time, at the end of the shift",
+            "Nothing at all, since nothing about the patient's condition changed in that time",
+            "An entry backdated to the time you took them, so the record looks complete"
           ],
           "correct": 0,
           "why": "A clinical record must be accurate and traceable: the time of the observation and the time of the entry are different facts and both belong in the note. Backdating is the one documentation error that turns a mistake into a fitness-to-practise matter.",
@@ -365,9 +365,9 @@
           "prompt": "A patient with advanced dementia is grimacing and guarding after surgery but cannot rate their pain. What do you do?",
           "options": [
             "Use a behavioural pain tool and treat the pain you can see",
-            "Wait until they can give a number",
-            "Give no analgesia until the doctor assesses",
-            "Assume the behaviour is part of the dementia"
+            "Wait until they can give a number on the pain scale",
+            "Give no analgesia at all until the doctor has assessed them",
+            "Assume that the behaviour is part of the dementia and not pain"
           ],
           "correct": 0,
           "why": "Pain in people who cannot self-report is assessed with a behavioural tool: facial expression, body movement, guarding, breathing, consolability. Untreated post-operative pain is a real harm, and cannot tell me is not the same as not in pain.",
@@ -382,9 +382,9 @@
           "prompt": "A doctor asks you to perform a procedure you have never been trained or signed off for. What do you do?",
           "options": [
             "Say you are not trained for it and ask for someone who is, or supervised training first",
-            "Do it, because a doctor asked",
-            "Do it but do not document it",
-            "Ask a colleague to watch you try"
+            "Do it, because a doctor has asked you to and the patient needs it done now",
+            "Do it but do not document it, so that nobody can hold you to it later",
+            "Ask a colleague to stand and watch you try it and talk you through it"
           ],
           "correct": 0,
           "why": "Accountability for a task sits with the nurse who performs it, whatever the instruction. Decline clearly, say what you can do, and ask for training and supervision: that answer protects the patient and you, and interviewers hear it as professional maturity.",
@@ -399,9 +399,9 @@
           "prompt": "A conscious patient with diabetes is sweating, shaky and confused, and the capillary glucose is 3.1 mmol/L. What do you do first?",
           "options": [
             "Give 15 to 20 g of fast-acting carbohydrate and recheck in 15 minutes",
-            "Give their usual insulin dose",
-            "Give a long-acting carbohydrate meal only",
-            "Wait for the next scheduled glucose check"
+            "Give their usual dose of insulin and recheck the glucose in an hour",
+            "Give a long-acting carbohydrate meal only and recheck the glucose after it",
+            "Wait for the next scheduled glucose check before doing anything about it"
           ],
           "correct": 0,
           "why": "This is hypoglycaemia in a patient who can swallow, so the first step is fast-acting oral carbohydrate and a recheck in 15 minutes, then longer-acting food. Insulin would deepen it and a meal alone acts too slowly.",
@@ -416,9 +416,9 @@
           "prompt": "A patient with a urinary infection now has a temperature of 38.9C, a respiratory rate of 24, a pulse of 110 and new confusion. What does the first hour need?",
           "options": [
             "Escalation for senior review, blood cultures and antibiotics within the hour, and fluids as prescribed",
-            "Antipyretics and a repeat of the observations in four hours",
-            "A urine sample sent with tomorrow's routine batch",
-            "Oxygen only, and reassessment at the next round"
+            "Antipyretics now and a repeat set of observations in four hours' time, and then a review",
+            "A urine sample sent off with tomorrow morning's routine batch of laboratory tests instead",
+            "Oxygen only, and a reassessment at the next ward round in the morning at the very latest"
           ],
           "correct": 0,
           "why": "This is the sepsis picture, and the first hour decides the outcome: recognise and escalate, take cultures before antibiotics, get antibiotics in, and resuscitate as prescribed. Waiting for the next round is how a treatable infection becomes septic shock.",
@@ -589,11 +589,11 @@
           "prompt": "Which sign in a child on morphine after surgery needs immediate action?",
           "options": [
             "Drowsiness with a respiratory rate of 12 and falling",
-            "A pain score of 2 out of 10",
-            "Itching",
-            "A dry mouth"
+            "A pain score of 2 out of 10, reported by the child",
+            "Itching under the dressing at the wound site",
+            "A dry mouth, with the child asking for water"
           ],
-          "correct": 1,
+          "correct": 0,
           "why": "Opioid-induced respiratory depression is the risk being watched for. Sedation score and respiratory rate are assessed together, and naloxone is the reversal if prescribed.",
           "source": {
             "label": "General paediatric cardiac preparation",
@@ -886,15 +886,15 @@
           "prompt": "Which observation tells you a child is at risk of a pressure injury before the skin breaks?",
           "options": [
             "A temperature of 37.8C",
-            "A blanchable red area over a bony point that does not recover within the expected time, plus the risk assessment score",
+            "A blanchable red area over a bony point, plus the risk assessment score",
             "Refusal to eat",
             "A heart rate of 110"
           ],
           "correct": 1,
-          "why": "Non-blanching erythema and the risk score are the early signs. Repositioning schedules and offloading are the intervention, and they are documented.",
+          "why": "Blanchable erythema, and changes in sensation, temperature or firmness, may come before the visual change of a stage 1 injury, so a blanchable area is the warning to act on before the skin breaks; the risk assessment score decides how closely to watch.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.06 pressure ulcers prevention; read 8 Dec 2026",
-            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+            "label": "NPIAP Pressure Injury Stages (blanchable erythema may precede the stage 1 change); GAHAR Handbook for Hospital Standards 2025, GSR.06 pressure ulcers prevention, for the risk assessment half; read 8 Dec 2026",
+            "url": "https://cdn.ymaws.com/npiap.com/resource/resmgr/online_store/npiap_pressure_injury_stages.pdf"
           },
           "basis": "standards",
           "domain": "gsr.06 pressure ulcers prevention"
@@ -1270,7 +1270,7 @@
         {
           "id": "myf-45",
           "origin": "generic",
-          "prompt": "A neonate with a cardiac lesion becomes jittery and sweeps. What do you check first?",
+          "prompt": "A neonate with a cardiac lesion becomes jittery and sweats. What do you check first?",
           "options": [
             "Blood pressure only",
             "Blood glucose, because hypoglycaemia is common in neonates with cardiac disease and poor feeding",
@@ -2498,9 +2498,9 @@
           "prompt": "A patient with diabetic ketoacidosis is admitted. Which set of actions comes first?",
           "options": [
             "IV fluid resuscitation, an insulin infusion, and potassium monitoring with replacement as prescribed",
-            "A long-acting insulin dose and a light diet",
-            "Oral rehydration and a repeat glucose in four hours",
-            "Bicarbonate and a diuretic"
+            "A long-acting basal insulin dose with a light diet and a repeat glucose in two hours",
+            "Oral rehydration solution with a repeat capillary glucose check at the next ward round",
+            "Intravenous bicarbonate with a diuretic to correct the acidosis and clear the fluid"
           ],
           "correct": 0,
           "why": "DKA is treated with fluids first, then a fixed-rate insulin infusion, with potassium checked and replaced because insulin drives potassium into the cells. Bicarbonate is reserved for specific severe cases and is not routine.",
@@ -2515,9 +2515,9 @@
           "prompt": "When should the rapid response team be called?",
           "options": [
             "When a patient meets the deterioration criteria, before an arrest rather than after one",
-            "Only after a cardiac arrest has started",
-            "When the ward is short of staff",
-            "Only when a doctor asks you to"
+            "Only once a cardiac arrest has started and the resuscitation team has been called",
+            "When the ward is short of staff and the shift cannot cover its own observations",
+            "Only when the doctor in charge asks you to make the call during a ward round"
           ],
           "correct": 0,
           "why": "The rapid response team exists to be called early, on the triggers: a rising respiratory rate, falling saturation, new confusion, a falling blood pressure. Calling it after an arrest defeats the whole point of having it.",
@@ -2532,9 +2532,9 @@
           "prompt": "A patient with COPD has an SpO2 of 99% on 4 litres of oxygen. What do you do?",
           "options": [
             "Review the prescription and the target range, and reduce the oxygen towards the prescribed target",
-            "Leave it, a high saturation is always good",
-            "Increase the oxygen to keep it above 98%",
-            "Stop the oxygen completely and recheck in an hour"
+            "Leave the oxygen as it is, because a saturation near 100% is always the safer reading",
+            "Increase the oxygen flow to keep the saturation above 98% for the rest of the shift",
+            "Stop the oxygen completely and recheck the saturation with a finger probe in an hour"
           ],
           "correct": 0,
           "why": "In COPD the target range is usually 88 to 92%, and too much oxygen can raise the carbon dioxide. The safe action is to work to the prescribed target and reassess, not to chase a normal saturation or to stop oxygen abruptly.",
@@ -2549,9 +2549,9 @@
           "prompt": "An older patient becomes suddenly confused on day two of admission. What is your first move?",
           "options": [
             "Assess for a cause: hypoxia, infection, pain, constipation, drugs and hypoglycaemia, and escalate",
-            "Ask for a sedative so they stay in bed",
-            "Move them nearer the nurses' station and continue",
-            "Record it as part of their dementia"
+            "Ask the prescriber for a sedative so they stay in bed and the ward stays calm tonight",
+            "Move them nearer to the nurses' station and carry on with the observations as charted without looking for a cause",
+            "Record the confusion as part of their known dementia and review it at the next round"
           ],
           "correct": 0,
           "why": "New confusion is a symptom with a cause, and in an older inpatient the common ones are infection, hypoxia, pain, constipation, a new drug and low glucose. Sedation hides the symptom and increases falls and delirium.",
@@ -2566,9 +2566,9 @@
           "prompt": "A patient with acute kidney injury has had 200 mL of urine in 12 hours. What is your priority?",
           "options": [
             "Report the falling output, check the fluid balance and weight, and review the drugs that are renally cleared",
-            "Encourage more oral fluids and recheck tomorrow",
-            "Give a diuretic to make more urine",
-            "Record it and wait for the morning round"
+            "Encourage more oral fluids and recheck the urine output at the same time tomorrow morning",
+            "Give a diuretic to make more urine and bring the fluid balance back to normal for the shift",
+            "Record the volume and wait for the morning ward round before deciding anything further about it"
           ],
           "correct": 0,
           "why": "Oliguria in AKI needs prompt review: the fluid balance, the weight, the bloods, and the drugs that accumulate when the kidneys are failing. A diuretic makes urine without improving the kidney, and waiting loses time.",
@@ -2583,9 +2583,9 @@
           "prompt": "Which patient should be seen first in a busy medical ward?",
           "options": [
             "A patient with a new systolic murmur, fever and a raised respiratory rate",
-            "A patient requesting a shower",
-            "A patient whose family is waiting to speak to the doctor",
-            "A patient asking for their discharge summary"
+            "A patient asking for help to shower before the breakfast round",
+            "A patient whose family has been waiting to speak to the doctor since the round",
+            "A patient asking for their discharge summary to be printed before lunch"
           ],
           "correct": 0,
           "why": "New murmur with fever and tachypnoea suggests endocarditis or sepsis and needs assessment now. The others are requests that can be scheduled; the clinical picture cannot.",
@@ -2697,7 +2697,7 @@
           "prompt": "Which of these is one of the International Patient Safety Goals?",
           "options": [
             "Identify patients correctly",
-            "Reduce the cost of consumables",
+            "Cut the cost of consumables",
             "Shorten the discharge paperwork",
             "Increase the number of beds per nurse"
           ],
@@ -2733,9 +2733,9 @@
           "prompt": "What is GAHAR?",
           "options": [
             "Egypt's General Authority for Healthcare Accreditation and Regulation",
-            "A Saudi classification system for nurses",
-            "A type of central venous catheter",
-            "An international hand-hygiene campaign"
+            "A Saudi classification system for nurses working in the kingdom",
+            "A type of central venous catheter used for long-term chemotherapy",
+            "An international hand-hygiene campaign run by the World Health Organization"
           ],
           "correct": 0,
           "why": "GAHAR is the Egyptian authority that accredits and regulates healthcare facilities, and its standards are what an Egyptian hospital is surveyed against. Knowing the local accreditor is part of knowing the ward you are applying to.",
@@ -2751,9 +2751,9 @@
           "prompt": "A patient arrives with sudden weakness on one side and slurred speech. Which statement is correct?",
           "options": [
             "Imaging comes first, because clot-busting treatment is for ischaemic stroke and is dangerous in haemorrhage",
-            "Thrombolysis is safe in every stroke",
-            "Stroke care starts after the 24-hour observation period",
-            "The type of stroke does not change the treatment"
+            "Thrombolysis is safe in every stroke once the patient has been assessed by the stroke team on arrival",
+            "Stroke care starts after the 24-hour observation period, once the scans have been reported and reviewed",
+            "The type of stroke does not change the treatment, because the same clot-busting drug is used for all of them"
           ],
           "correct": 0,
           "why": "Ischaemic and haemorrhagic stroke look the same at the bedside and are treated in opposite ways, so imaging decides the path. Time still matters: the assessment and the scan are done urgently, not after a day of observation.",
@@ -2768,10 +2768,10 @@
           "origin": "account",
           "prompt": "Which of these is a high-alert medication that needs an independent second check?",
           "options": [
-            "Insulin",
-            "Paracetamol",
+            "Insulin injection",
+            "Paracetamol tablets",
             "Saline 0.9% flush",
-            "A multivitamin tablet"
+            "A vitamin tablet"
           ],
           "correct": 0,
           "why": "High-alert medicines carry a heightened risk of serious harm when they go wrong: insulin, heparin, concentrated potassium, opioids, chemotherapy. They are the ones with an independent double check and clear labelling.",
@@ -2789,7 +2789,7 @@
             "Stage 1",
             "Stage 2",
             "Stage 3",
-            "Deep tissue injury with full-thickness loss"
+            "Stage 4"
           ],
           "correct": 0,
           "why": "Non-blanching redness with intact skin is a stage 1 pressure injury: the tissue is damaged but the skin has not broken. Stage 2 is partial-thickness loss, and stages 3 and 4 involve full-thickness loss.",
@@ -2823,9 +2823,9 @@
           "prompt": "Which practice reduces central line associated bloodstream infection?",
           "options": [
             "Hand hygiene, full barrier precautions at insertion, chlorhexidine skin prep, and daily review of whether the line is still needed",
-            "Changing the dressing every day regardless of condition",
-            "Routine replacement of the line every 72 hours",
-            "Flushing with antibiotics at the end of each shift"
+            "Changing the central line dressing every day regardless of the condition of the site or of the dressing itself at all",
+            "Routine replacement of the central line every 72 hours, whether or not it is still needed for the patient's treatment now",
+            "Flushing the central line with antibiotics at the end of every shift to keep the lumen completely free of infection"
           ],
           "correct": 0,
           "why": "The CLABSI bundle is insertion care plus daily necessity review. Routine line replacement and antibiotic flushes do not prevent infection and add their own risks; dressings change when soiled or loose, not on a fixed daily rule.",
@@ -2841,9 +2841,9 @@
           "prompt": "A post-operative patient has a temperature of 38.5C on day three with a cough. What is your priority?",
           "options": [
             "Assess the chest and the wound, take the observations in full, and escalate for review and cultures",
-            "Give paracetamol and record the temperature as normal",
-            "Wait for the routine daily bloods",
-            "Remove the dressing to let air at the wound"
+            "Give paracetamol and record the temperature as normal on the observation chart for the round",
+            "Wait for the routine daily bloods to come back before doing anything further about the fever",
+            "Remove the dressing to let air at the wound and leave it uncovered for the rest of the shift"
           ],
           "correct": 0,
           "why": "Day-three fever after surgery points at the chest, the wound or a line, and the assessment is what tells them apart. Paracetamol hides the fever without treating the cause, and opening a clean dressing invites infection in.",
@@ -2859,9 +2859,9 @@
           "prompt": "What is the correct action when a patient's IV site is red, swollen and painful?",
           "options": [
             "Stop the infusion, remove the cannula, elevate the limb and document and report it",
-            "Slow the infusion and keep using the site",
-            "Flush the cannula to check it still works",
-            "Apply a warm compress and continue the infusion"
+            "Slow the infusion down and keep using the same site until the end of the shift",
+            "Flush the cannula with saline to check that it still works before using it again",
+            "Apply a warm compress to the site and continue the infusion as prescribed"
           ],
           "correct": 0,
           "why": "Redness, swelling and pain at the site is phlebitis or infiltration: the infusion stops, the cannula comes out, the limb is elevated and the event is documented and reported. Flushing or continuing pushes fluid into the tissue.",
@@ -2876,10 +2876,10 @@
           "origin": "generic",
           "prompt": "After coronary artery bypass, the chest drain drains 250 mL in one hour. What do you do?",
           "options": [
-            "Record it",
+            "Record the volume in the notes and continue with the routine hourly observations as charted",
             "Escalate immediately: more than about 100 mL an hour is the trigger for suspected post-operative bleeding",
-            "Milk the drain",
-            "Slow the infusion"
+            "Milk the drain to keep it patent, then record the volume in the notes at the end of the hour",
+            "Slow the intravenous infusion down and reassess the drain output again in about an hour's time"
           ],
           "correct": 1,
           "why": "Drain output is a vital sign after cardiac surgery. Significant loss means surgical review, and blood products are prepared while it happens.",
@@ -2894,10 +2894,10 @@
           "origin": "generic",
           "prompt": "A patient after bypass is hypotensive with a rising central venous pressure and a drain that has stopped. What do you suspect?",
           "options": [
-            "Sepsis",
+            "Sepsis from the chest drain site, which is common in the first two days",
             "Tamponade from clot obstructing the drain, which is an emergency",
-            "Pain",
-            "Dehydration"
+            "Pain from the sternotomy, which is expected on the first day after surgery",
+            "Dehydration from the diuretics given during the operation"
           ],
           "correct": 1,
           "why": "Hypotension with rising filling pressure and a silent drain is tamponade until excluded. It needs the surgeon now.",
@@ -2912,10 +2912,10 @@
           "origin": "generic",
           "prompt": "On day two after cardiac surgery a patient is irregularly irregular at 130. What do you do?",
           "options": [
-            "Reassure",
+            "Reassure the patient, document the rhythm in the notes and recheck it in an hour",
             "Assess and escalate, and prepare for rate control and correction of potassium and magnesium",
-            "Give a sedative",
-            "Sit them up only"
+            "Give a prescribed sedative to settle the patient and recheck the rhythm in an hour",
+            "Sit them up, give oxygen and recheck the rhythm at the next set of observations"
           ],
           "correct": 1,
           "why": "Post-operative atrial fibrillation is the commonest arrhythmia after cardiac surgery and it is treated, with electrolytes corrected alongside.",
@@ -2930,10 +2930,10 @@
           "origin": "generic",
           "prompt": "What is included in sternal precautions at discharge?",
           "options": [
-            "No restrictions",
+            "No restrictions at all, because the sternum has healed by the time the patient goes home",
             "No lifting, pushing or pulling with the arms, bracing when coughing, and the warning signs to report",
-            "Bed rest",
-            "Only avoiding driving"
+            "Bed rest for the first six weeks at home so that the sternum can heal completely without strain",
+            "Only avoiding driving for the first six weeks, with no other restrictions at all at home"
           ],
           "correct": 1,
           "why": "The sternum takes weeks to unite. Precautions and warning signs prevent dehiscence and readmission.",
@@ -2948,10 +2948,10 @@
           "origin": "generic",
           "prompt": "A patient returns from the catheter laboratory. Which observations matter most in the first hours?",
           "options": [
-            "Temperature and appetite",
+            "Temperature and appetite, both recorded four-hourly on the observation chart",
             "The access site, distal pulses, limb colour and temperature, and conscious level",
-            "Weight",
-            "Urine colour"
+            "Weight, taken on the same scales each morning before breakfast is given",
+            "Urine colour, checked at every void and recorded on the fluid balance chart"
           ],
           "correct": 1,
           "why": "Bleeding or occlusion at the access site is the early complication, and distal perfusion is checked against the baseline documented before the procedure.",
@@ -2966,10 +2966,10 @@
           "origin": "generic",
           "prompt": "A liver transplant patient on day four has a rising temperature, tachycardia and rising liver enzymes. What do you do?",
           "options": [
-            "Observe",
+            "Observe the temperature overnight, repeat the bloods in the morning and review the results with the transplant team today",
             "Escalate at once: infection and graft dysfunction present this way, and this patient cannot mount a normal response on immunosuppression",
-            "Give paracetamol",
-            "Repeat the bloods tomorrow"
+            "Give paracetamol for the temperature, reassess the patient in four hours and repeat the bloods tomorrow morning as well",
+            "Repeat the bloods tomorrow morning, review the results at the ward round and continue the routine observations as charted"
           ],
           "correct": 1,
           "why": "Immunosuppressed transplant patients show infection late and deteriorate quickly. Trends in enzymes plus fever are an escalation.",
@@ -2984,10 +2984,10 @@
           "origin": "generic",
           "prompt": "Why does the timing of immunosuppression matter so much after transplant?",
           "options": [
-            "It is a habit",
+            "It is a habit from the transplant unit, and the exact timing does not really matter as long as it is given",
             "Doses are timed to keep blood levels in a narrow range: too low risks rejection, too high risks infection and toxicity",
-            "It is cheaper that way",
-            "It is only for the first week"
+            "It is cheaper that way, because the drugs are bought in bulk for the transplant unit every month of the year",
+            "It is only for the first week after the transplant, and after that the exact timing stops mattering at all here"
           ],
           "correct": 1,
           "why": "Transplant drugs have narrow therapeutic windows and are monitored by blood level. A missed or late dose is a clinical event, not a late tablet.",
@@ -3002,10 +3002,10 @@
           "origin": "generic",
           "prompt": "A kidney transplant patient's urine output falls sharply over two hours. What is the priority?",
           "options": [
-            "Give a diuretic",
+            "Give a prescribed diuretic, record the output on the fluid chart and reassess the patient again in an hour's time today",
             "Assess the patient, check the catheter and the fluid balance, and escalate: falling output may mean obstruction, a leak or rejection",
-            "Restrict fluids",
-            "Wait for the round"
+            "Restrict fluids to 500 mL a day, record the output on the fluid chart and review it at the next ward round tomorrow morning",
+            "Wait for the morning ward round, report the falling output to the transplant team and record it clearly on the fluid chart"
           ],
           "correct": 1,
           "why": "A new kidney's output is the earliest signal of trouble. Catheter patency, fluid status and surgical review come before anything else.",
@@ -3020,10 +3020,10 @@
           "origin": "generic",
           "prompt": "What must a kidney transplant patient understand about fluids and blood pressure at discharge?",
           "options": [
-            "Nothing specific",
+            "Nothing specific, because the graft looks after itself once it is working and the blood results are stable",
             "That hydration and blood pressure control protect the graft, and that the targets and the warning signs are theirs to watch",
-            "That they should restrict all fluids",
-            "That blood pressure does not matter"
+            "That they should restrict all fluids to a litre a day to protect the graft from being overloaded by too much fluid",
+            "That blood pressure does not matter as long as the graft is making urine and the blood results are all staying stable"
           ],
           "correct": 1,
           "why": "Perfusion of the graft depends on volume and pressure. Teaching the targets and the warning signs is part of protecting the transplant.",
@@ -3038,10 +3038,10 @@
           "origin": "generic",
           "prompt": "Which symptoms must a transplant patient be taught to report immediately?",
           "options": [
-            "Tiredness",
+            "Tiredness, which is expected in the first few weeks after a transplant and needs no report",
             "Fever, reduced urine output, weight gain, pain over the graft and any change in the wound",
-            "Hunger",
-            "Mild headache"
+            "Hunger, which is expected because the steroids increase the appetite after a transplant",
+            "Mild headache, which is usually the blood pressure tablets and settles after a few days"
           ],
           "correct": 1,
           "why": "These are the signs of rejection, infection or a leak, and they are treatable when reported early. Teach-back confirms the patient knows them.",
@@ -3056,10 +3056,10 @@
           "origin": "generic",
           "prompt": "Three days after a sleeve gastrectomy a patient has tachycardia, upper abdominal pain and a fever. What is the concern?",
           "options": [
-            "Wind",
+            "Wind from the carbon dioxide used during the keyhole operation, which settles as it is absorbed",
             "A staple-line leak, which is an emergency and often presents with tachycardia before anything else",
-            "Hunger",
-            "Constipation"
+            "Hunger as the stomach heals, which is expected in the first few days after a sleeve gastrectomy",
+            "Constipation from the analgesia, which is common after this operation and settles with treatment"
           ],
           "correct": 1,
           "why": "Tachycardia is the earliest reliable sign of a leak after bariatric surgery. It is escalated for imaging and surgical review immediately.",
@@ -3075,9 +3075,9 @@
           "prompt": "Which deficiency is a long-term risk after bariatric surgery, and why?",
           "options": [
             "Iron and vitamin B12, because the anatomy that absorbs them has been bypassed or reduced, which is why supplementation is lifelong",
-            "Calcium only",
-            "Vitamin C",
-            "None, diet is enough"
+            "Calcium only, because it is the main mineral absorbed in the stomach and it needs supplementing for life afterwards",
+            "Vitamin C, because the diet after this kind of surgery is low in fruit and vegetables for the first year afterwards",
+            "None, because a normal diet provides everything once the stomach has healed and the patient is eating well again at home"
           ],
           "correct": 0,
           "why": "Absorption changes are permanent. Lifelong supplementation and monitoring are part of the operation, not an optional extra.",
@@ -3092,10 +3092,10 @@
           "origin": "generic",
           "prompt": "What is dumping syndrome and what advice reduces it?",
           "options": [
-            "A psychological reaction",
+            "A psychological reaction to eating after surgery, which is treated with reassurance and a slow return to normal meals over several weeks",
             "Rapid emptying causing sweating, palpitations and diarrhoea after sugary food, reduced by small meals, low sugar and not drinking with meals",
-            "An infection",
-            "A allergy to fat"
+            "An infection of the staple line, which is treated with intravenous antibiotics and a liquid diet until the inflammation has settled",
+            "An allergy to fat in the diet, which is treated by removing all the fat from the diet for good after this kind of surgery completely"
           ],
           "correct": 1,
           "why": "Symptoms follow the rapid load of sugar into the small bowel. Eating pattern and food choice are the treatment.",
@@ -3110,10 +3110,10 @@
           "origin": "generic",
           "prompt": "Which precautions prevent dislocation after a hip replacement?",
           "options": [
-            "None, it is stable",
+            "None at all, because the new hip is stable once the patient is awake and has been seen by the physiotherapist that day",
             "The movement restrictions prescribed for the surgical approach, plus correct handling and equipment, and teaching the patient",
-            "Bed rest for six weeks",
-            "Crossing the legs to keep it supple"
+            "Bed rest for six weeks to let the muscles and the capsule around the new hip heal completely before any walking",
+            "Crossing the legs to keep the hip supple, with the knee bent, so that the muscles around it keep on working well"
           ],
           "correct": 1,
           "why": "Restrictions depend on the approach used. The patient is taught them and they are applied by everyone who moves her.",
@@ -3128,10 +3128,10 @@
           "origin": "generic",
           "prompt": "Why is VTE prophylaxis audited after joint replacement?",
           "options": [
-            "Because it is cheap",
+            "Because it is cheap to prescribe and easy to audit across the orthopaedic unit, so the published figures look good on paper",
             "Because immobility and surgery together create a high risk of a clot that can be fatal, so prescription, timing and duration are checked",
-            "Because it is a legal requirement only",
-            "Because it reduces pain"
+            "Because it is a legal requirement only, and the audit is really just a paperwork exercise for the hospital trust every year",
+            "Because it reduces pain after the operation and helps the patient to mobilise on the first day after the surgery itself"
           ],
           "correct": 1,
           "why": "Orthopaedic surgery is one of the highest-risk settings for venous thromboembolism. Prophylaxis is prescribed and audited because omissions are common.",
@@ -3146,10 +3146,10 @@
           "origin": "generic",
           "prompt": "After fixation of a tibial fracture, what do you check and how often?",
           "options": [
-            "The dressing only",
+            "The dressing only, checked once at the end of the shift when the ward round comes round to review the patient and the wound site together",
             "Neurovascular observations of the limb - pain, pulse, colour, temperature, sensation, movement and capillary refill - at the frequency prescribed",
-            "The temperature",
-            "The weight"
+            "The temperature and the pulse, recorded four-hourly on the observation chart along with all of the other routine ward observations",
+            "The weight, taken on the same scales each morning before breakfast is given, and recorded carefully on the fluid balance chart every day without fail"
           ],
           "correct": 1,
           "why": "Compartment syndrome and vascular compromise are found by repeated neurovascular assessment against a baseline, not by a single check.",
@@ -3164,10 +3164,10 @@
           "origin": "generic",
           "prompt": "What reduces ventilator-associated pneumonia in intensive care?",
           "options": [
-            "Antibiotics for everyone",
+            "Antibiotics for every patient on the unit, given as soon as they are intubated and continued for the whole stay",
             "Head-up positioning, oral care, sedation review, subglottic suction where used, and daily assessment of readiness to extubate",
-            "More suctioning",
-            "Chest X-ray daily"
+            "More frequent suctioning, at least every hour, to keep the airway clear of secretions and so reduce the risk",
+            "A chest X-ray every single day to check for any new changes in the lung fields before they go on to cause a problem"
           ],
           "correct": 1,
           "why": "Ventilator-associated pneumonia is prevented by a bundle, and each element is audited because the effect comes from doing all of them.",
@@ -3182,10 +3182,10 @@
           "origin": "generic",
           "prompt": "Why is a daily sedation hold used in intensive care?",
           "options": [
-            "To save drugs",
+            "To save on the sedative drugs, shorten the stay in intensive care and free up the bed for the next patient",
             "To assess the patient's own level of consciousness and readiness to breathe, and to reduce delirium and ventilator days",
-            "To make the patient comfortable",
-            "Because the family asks"
+            "To make the patient comfortable by keeping them asleep through the night and the whole of the morning ward round",
+            "Because the family asks for it and it keeps them reassured that the patient is not in any discomfort at all"
           ],
           "correct": 1,
           "why": "Sedation holds shorten ventilation and reduce delirium. The assessment that follows decides the next step.",
@@ -3200,10 +3200,10 @@
           "origin": "generic",
           "prompt": "Which findings make you treat a patient as septic and escalate now?",
           "options": [
-            "A temperature of 37.5C",
+            "A temperature of 37.5C, which is only just above normal for this patient and needs watching closely overnight with a repeat set of observations in four hours",
             "A suspected infection with a rising early-warning score, and the signs of poor perfusion, with cultures and antibiotics started within the hour",
-            "A cough",
-            "A single high white count"
+            "A cough that has developed since admission, with a little clear sputum, no other new symptoms, and a repeat set of observations in four hours",
+            "A single high white cell count, repeated tomorrow morning to see whether it is a genuine trend, with the patient otherwise comfortable on the ward"
           ],
           "correct": 1,
           "why": "Sepsis is recognised by the combination of infection and physiological deterioration, and the bundle is time-critical.",
@@ -3218,10 +3218,10 @@
           "origin": "generic",
           "prompt": "A patient two days after abdominal surgery has pain out of proportion to the wound and a tense abdomen. What do you do?",
           "options": [
-            "Give analgesia and wait",
+            "Give prescribed analgesia and wait to see whether the pain settles over the course of the next hour",
             "Escalate immediately: disproportionate pain with a tense abdomen suggests bleeding, a leak or ischaemia",
-            "Mobilise",
-            "Change the dressing"
+            "Mobilise the patient gently, reassess the abdomen in an hour and record the findings in the notes",
+            "Change the dressing, check the wound carefully and record exactly what you find in the notes"
           ],
           "correct": 1,
           "why": "Pain that does not match the expected post-operative course is a signal, and the abdomen that is tense tells you which way it is going.",
@@ -3236,10 +3236,10 @@
           "origin": "generic",
           "prompt": "A surgical wound opens with bowel visible. What is the immediate action?",
           "options": [
-            "Push it back",
+            "Push the bowel back gently with a gloved hand, apply a firm pressure dressing over the wound, lay the patient flat and call the doctor to review it",
             "Call for help, position the patient with knees bent, cover the wound with saline-soaked sterile dressings, keep the patient nil by mouth and prepare for theatre",
-            "Apply a firm binder",
-            "Ask the patient to cough"
+            "Apply a firm abdominal binder to hold the wound together and support the abdomen, then record the findings clearly in the nursing notes that shift today",
+            "Ask the patient to cough gently to check whether the wound edges hold together, then cover the exposed wound with a sterile dressing and record it all"
           ],
           "correct": 1,
           "why": "Evisceration is a surgical emergency. Reduction is not a ward procedure, and covering the bowel while the patient is prepared is the nursing action.",
@@ -3254,10 +3254,10 @@
           "origin": "generic",
           "prompt": "What must a patient be taught before discharge after cardiac surgery?",
           "options": [
-            "Nothing specific",
+            "Nothing specific, because the follow-up appointment covers everything they need and the ward has already given them a leaflet to read at home with the family, which covers the rest",
             "Wound care, the medicines and why each one matters, sternal precautions, when to call about fever, weight gain, breathlessness or chest pain, and the follow-up date",
-            "That they can drive immediately",
-            "That the tablets stop when they feel well"
+            "That they can drive immediately and lift whatever they like once they feel well, with no restrictions at all to worry about at home, because the sternum has healed",
+            "That the tablets stop when they feel well, because they are only needed while the wound is healing and the follow-up appointment will confirm that for them all"
           ],
           "correct": 1,
           "why": "Discharge teaching after cardiac surgery is a safety intervention: the warning signs are what bring a patient back in time.",
@@ -3272,10 +3272,10 @@
           "origin": "generic",
           "prompt": "An early-warning score crosses the trigger threshold. What does the standard require?",
           "options": [
-            "Record it and repeat in an hour",
+            "Record it and repeat the full set of observations in an hour to see whether it was simply a one-off reading or a real change",
             "Act on it: reassess, intervene within your scope, and escalate to the doctor by the hospital's defined route within the response time",
-            "Tell the family",
-            "Wait for the round"
+            "Tell the family that the score has gone up and that the team is already aware of it, and reassure them while they wait for the round",
+            "Wait for the next ward round, raise the score with the medical team then and keep a very close eye on the patient meanwhile"
           ],
           "correct": 1,
           "why": "The score exists to force an action and a response time. A score recorded without escalation is the failure the standard is written against.",
@@ -3291,10 +3291,10 @@
           "origin": "generic",
           "prompt": "Which entry in a clinical record meets the documentation standard?",
           "options": [
-            "A block written at the end of the shift covering the whole day",
+            "A block written at the end of the shift covering the whole day, with the times estimated from memory",
             "A contemporaneous entry with the time, what was observed, what was done, by whom, and the response",
-            "A note that the patient was fine",
-            "A note in the diary"
+            "A note that the patient was fine and that nothing further was needed during the shift",
+            "A note in the ward diary that the patient was seen and seemed comfortable throughout the shift"
           ],
           "correct": 1,
           "why": "Contemporaneous, timed, factual entries are what stand up when the record is examined months later. A retrospective block loses both accuracy and credibility.",
@@ -3310,10 +3310,10 @@
           "origin": "generic",
           "prompt": "A heparin infusion is due to start. What does the high-alert medicine standard require?",
           "options": [
-            "A single nurse check",
+            "A single nurse check before the infusion is started, as for any other intravenous medicine on the ward",
             "An independent double-check of the drug, concentration, rate and the prescription by a second registered nurse",
-            "The doctor to give it",
-            "A check at the end of the shift"
+            "The doctor to give the infusion themselves and sign for it in the notes once it has been started",
+            "A check of the infusion rate at the end of the shift, when the next nurse takes over the care of the patient"
           ],
           "correct": 1,
           "why": "Heparin is one of the medicines most often involved in serious harm. Independent double-checking, and the prescription being explicit in units, are the controls.",
@@ -3329,10 +3329,10 @@
           "origin": "generic",
           "prompt": "Which insulin practice meets the standard?",
           "options": [
-            "Sharing a pen between patients",
+            "Sharing a pen between patients on the same bay, provided the needle and the cap are changed each time it is used by a patient",
             "Storing insulin correctly, using a pen or vial for one patient only, and double-checking the dose and the glucose before giving it",
-            "Leaving it at the bedside",
-            "Adjusting the dose without a prescription"
+            "Leaving it at the bedside in the locked cupboard so that it is ready and waiting for the next dose on the medicine chart",
+            "Adjusting the dose without a prescription, based on the glucose reading at the time and on what the patient reports eating"
           ],
           "correct": 1,
           "why": "Insulin errors are common and harmful. Single-patient pens, correct storage and a check against a current glucose reading are the safeguards.",
@@ -3348,10 +3348,10 @@
           "origin": "generic",
           "prompt": "Two medicines have names that look and sound alike. What should be in place?",
           "options": [
-            "Nothing, the pharmacist will notice",
+            "Nothing, because the pharmacist will notice the difference when the chart is checked on the ward round",
             "Tall-man lettering, separated storage and a warning label, so the difference is visible at the point of choice",
-            "A verbal warning at induction only",
-            "Storing them together to save space"
+            "A verbal warning at induction only, when the new staff are shown round the unit in their first week",
+            "Storing them together on the same shelf to save space in the medicines room and make them easier to find"
           ],
           "correct": 1,
           "why": "Look-alike, sound-alike pairs are a recognised error source. Separation and visual differentiation at the point where the choice is made are the controls.",
@@ -3367,10 +3367,10 @@
           "origin": "generic",
           "prompt": "What does discharge medication reconciliation require?",
           "options": [
-            "Handing over the discharge letter",
+            "Handing over the discharge letter to the patient at the door as they leave the ward, with a brief explanation of the medicines listed on it",
             "A documented comparison of what the patient came in on, what was changed, and what they go home on, with the patient taught and the list given to them",
-            "A phone call to the family",
-            "Nothing if the stay was short"
+            "A phone call to the family to explain the medicines and the follow-up appointment, with the discharge letter posted on to their home afterwards",
+            "Nothing if the stay was short and no medicine was changed while they were in, because the community prescription list is already correct and unchanged"
           ],
           "correct": 1,
           "why": "Transitions are where medicines are lost or doubled. A reconciled list, explained and given to the patient, is the standard.",
@@ -3386,10 +3386,10 @@
           "origin": "generic",
           "prompt": "When is patient identification repeated?",
           "options": [
-            "On admission only",
+            "On admission only, when the wristband is printed and fitted",
             "Before every medicine, blood product, procedure, specimen and handover",
-            "Before surgery only",
-            "When the patient looks unfamiliar"
+            "Before surgery only, when the theatre team check the notes",
+            "When the patient looks unfamiliar to you or seems confused"
           ],
           "correct": 1,
           "why": "Identification is repeated at every decision point because the risk is not admission, it is the third day when everyone thinks they know the patient.",
@@ -3405,10 +3405,10 @@
           "origin": "generic",
           "prompt": "Which hand hygiene moment is most often missed?",
           "options": [
-            "Before an aseptic task",
+            "Before an aseptic task, such as dressing a line",
             "After contact with the patient's surroundings",
-            "Before patient contact",
-            "After body fluid exposure"
+            "Before touching the patient",
+            "After any exposure to blood or another body fluid"
           ],
           "correct": 1,
           "why": "Surroundings are the forgotten moment, and they are how organisms travel between patients on the same pair of hands.",
@@ -3424,10 +3424,10 @@
           "origin": "generic",
           "prompt": "A patient signs a consent form for a procedure different from the one on the theatre list. What do you do?",
           "options": [
-            "Proceed, the signature exists",
+            "Proceed, because the signature on the form exists and that is what the theatre checklist asks you to confirm",
             "Stop and escalate: the consent must match the procedure, be given by the right person and be understood",
-            "Ask the patient to sign again",
-            "Change the list"
+            "Ask the patient to sign the form again in front of you and then continue with the theatre list as planned",
+            "Change the theatre list so that it matches the form the patient has signed, and carry on with the case"
           ],
           "correct": 1,
           "why": "A signature that does not match the procedure is not consent. The mismatch is resolved before the patient enters theatre.",
@@ -3443,10 +3443,10 @@
           "origin": "generic",
           "prompt": "Which handover structure is accepted practice?",
           "options": [
-            "A free verbal account",
+            "A free verbal account of the shift, given from memory at the bedside, with all of the written notes left in the folder",
             "A structured format naming the situation, background, assessment and recommendation, with read-back for anything critical",
-            "A written note only",
-            "A group chat message"
+            "A written note only, left in the file for the next shift to read when they arrive on the ward in the early morning",
+            "A group chat message to the team at the end of the shift with the main points and anything still left outstanding"
           ],
           "correct": 1,
           "why": "Structured handover with read-back is what prevents the dropped observation and the misheard instruction.",
@@ -3462,10 +3462,10 @@
           "origin": "generic",
           "prompt": "Before a unit of red cells is started, what is checked and by whom?",
           "options": [
-            "The unit number by one nurse",
+            "The unit number by one nurse, with the prescription checked afterwards when the infusion is running",
             "Patient identity, unit number, group and expiry, at the bedside by two staff against the prescription",
-            "The blood bank slip only",
-            "The patient's own recollection"
+            "The blood bank slip only, since the laboratory has already checked the unit and the patient's group",
+            "The patient's own recollection of their name and date of birth, asked at the bedside before starting"
           ],
           "correct": 1,
           "why": "The bedside two-person check is the last barrier against a wrong-unit transfusion, and the patient is observed closely for the first fifteen minutes.",
@@ -3481,10 +3481,10 @@
           "origin": "generic",
           "prompt": "Which measure prevents pressure injury in a patient who cannot move?",
           "options": [
-            "A soft mattress alone",
+            "A soft mattress alone, which spreads the pressure over a wider area and is comfortable for the patient",
             "A documented risk assessment, a repositioning schedule, skin inspection, and offloading of bony points",
-            "Frequent bathing",
-            "Keeping the patient flat"
+            "Frequent bathing and careful drying of the skin to keep it clean and in good condition",
+            "Keeping the patient flat in bed so that they do not slide down the mattress and shear the skin"
           ],
           "correct": 1,
           "why": "Repositioning plus inspection plus offloading is the intervention. A mattress without a schedule is not prevention.",
@@ -3501,9 +3501,9 @@
           "prompt": "A patient is admitted after a fall at home. What is required?",
           "options": [
             "A falls risk assessment with the actions it generates, and the same assessment repeated after any change",
-            "A bed rail",
-            "A note in the file",
-            "A family member at the bedside"
+            "A bed rail, fitted on both sides of the bed for the first night, with the call bell in reach",
+            "A note in the file that the patient has had a fall at home before admission, for the team to read",
+            "A family member at the bedside through the night to stop the patient getting up out of bed alone"
           ],
           "correct": 0,
           "why": "Assessment without the actions it triggers is paperwork. The assessment is repeated because risk changes with drugs, mobility and cognition.",
@@ -3519,10 +3519,10 @@
           "origin": "generic",
           "prompt": "A nurse sustains a sharps injury. What happens to the incident record?",
           "options": [
-            "It stays with the nurse",
+            "It stays with the nurse and is not written up anywhere else at all, so as to keep the record confidential",
             "It is reported through the incident system so the cause can be fixed, and the exposure pathway starts the same shift",
-            "It is recorded in the ward diary",
-            "It is reported only if the patient is infectious"
+            "It is recorded in the ward diary so that everyone on the ward knows it happened, and nothing more is needed",
+            "It is reported only if the patient is known to be infectious, and otherwise it is left as a local matter for the ward"
           ],
           "correct": 1,
           "why": "Reporting serves both the individual and the system. Incidents that are not recorded cannot be fixed.",
@@ -3538,10 +3538,10 @@
           "origin": "generic",
           "prompt": "A doctor gives a telephone instruction for a narcotic. What is required?",
           "options": [
-            "Write it and give it",
+            "Write it down and give it as instructed, then sign the entry with your own name and grade",
             "Write it, read it back in full, and have it countersigned within the time the policy allows",
-            "Ask another nurse to confirm",
-            "Wait for the round"
+            "Ask another nurse to confirm the dose and the drug before you write it in the chart",
+            "Wait for the next ward round and ask the doctor to write the instruction themselves then"
           ],
           "correct": 1,
           "why": "Verbal orders are read back in full and countersigned. For controlled drugs the policy is stricter still.",
@@ -3557,10 +3557,10 @@
           "origin": "generic",
           "prompt": "A patient does not speak Arabic or English. What does the standard require for consent and teaching?",
           "options": [
-            "A relative translates",
+            "A relative who speaks the language translates for the patient at the bedside during the consent conversation",
             "A qualified interpreter, with the conversation documented, because consent and teaching must be understood",
-            "Written material only",
-            "Sign language"
+            "Written material in their own language, given to them to read before they sign the consent form",
+            "Sign language, if the patient uses it, with a member of staff who signs fluently and can explain"
           ],
           "correct": 1,
           "why": "Using a child or relative as interpreter undermines consent and confidentiality. Qualified interpretation, documented, is the standard.",
@@ -3576,10 +3576,10 @@
           "origin": "generic",
           "prompt": "A patient with a resistant organism is in a side room. What is required?",
           "options": [
-            "Routine cleaning",
+            "Routine cleaning of the room and the equipment between patients as usual, with the door kept closed and the notes left outside the door",
             "The precautions the policy names: hand hygiene, dedicated equipment, correct personal protective equipment, and cleaning of shared items",
-            "Closing the ward",
-            "Visitors barred"
+            "Closing the ward to new admissions until the patient has been clear of the organism for a week or more, as a general precaution",
+            "Visitors barred from the room until the whole course of treatment has finished and all of the repeat swabs have come back clear"
           ],
           "correct": 1,
           "why": "Precautions are specific and audited. Shared equipment and hands are the route of spread, which is why dedicated equipment matters.",
@@ -3595,10 +3595,10 @@
           "origin": "generic",
           "prompt": "What is the nurse's role when a patient's condition changes and the doctor is unavailable?",
           "options": [
-            "Document and wait",
+            "Document what you have found and wait for the doctor to come back to the ward later",
             "Escalate up the chain the policy defines, and use the rapid response route if the criteria are met",
-            "Ask the family to call",
-            "Continue observations"
+            "Ask the family to call the doctor on their own phone and explain what has changed since the round",
+            "Continue the observations as prescribed and review the patient again in an hour, then decide"
           ],
           "correct": 1,
           "why": "The escalation route exists for exactly this situation. Waiting for an unavailable doctor is not a neutral act.",
@@ -4430,7 +4430,7 @@
         {
           "id": "clp-41",
           "origin": "generic",
-          "prompt": "A patient on the oncology ward has a platelet count of 8. What precautions apply?",
+          "prompt": "A patient on the oncology ward has a platelet count of 8 x 10^9/L. What precautions apply?",
           "options": [
             "None until bleeding starts",
             "Bleeding precautions: no intramuscular injections, soft toothbrush, careful handling, watch for bruising, and escalation for any bleeding",
@@ -4440,7 +4440,7 @@
           "correct": 1,
           "why": "At that count spontaneous bleeding is possible. Avoiding needlesticks and trauma, and escalating early, is the nursing control.",
           "basis": "standards",
-      "no_source_note": "No document behind this item. The platelet guideline sets thresholds, not these bedside precautions, so this is general preparation."
+          "no_source_note": "No document behind this item. The platelet guideline sets thresholds, not these bedside precautions, so this is general preparation."
         },
         {
           "id": "clp-42",
@@ -4634,6 +4634,931 @@
       }
     },
     {
+      "id": "kasr-al-ainy",
+      "kind": "hospital",
+      "name": "Kasr Al Ainy Hospitals — Cairo University",
+      "short": "Kasr Al Ainy",
+      "city": "Cairo",
+      "country": "Egypt",
+      "rank": 6,
+      "note": null,
+      "hiring": {
+        "source": {
+          "label": "Cairo University vacancies page",
+          "url": "https://cu.edu.eg/ar/CU_Jobs_Vacancies"
+        },
+        "lines": [
+          "Vacancies in Cairo University's hospitals are announced centrally by the university, and through the government jobs portal, rather than on a hospital recruitment page.",
+          "The university appoints graduates of its own Technical Institute of Nursing to work in its hospitals; in February 2024 it announced the appointment of 282 of them.",
+          "The Faculty of Nursing sits on the same Kasr Al Ainy campus, inside the Faculty of Medicine."
+        ]
+      },
+      "notes": [],
+      "finding": "50 questions: 18 from GAHAR's hospital standards, weighted to infection prevention, medication safety and consent because this is a large teaching complex with several hospitals on one campus; 32 general preparation, 26 clinical and 6 on the interview itself. None is presented as this hospital's own question: no candidate account of a Kasr Al Ainy nursing interview was found, and the hospital publishes no question list.",
+      "items": [
+        {
+          "id": "kasr-01",
+          "origin": "generic",
+          "prompt": "A patient on the ward becomes acutely breathless and the saturation reads 88% on room air. What do you do first?",
+          "options": [
+            "Lay the patient flat, open the window and wait for the next doctor's round to review them",
+            "Sit the patient upright, give oxygen to the target range, stay with them and call for urgent medical review",
+            "Give a nebuliser, recheck the saturation in an hour and document the reading in the notes",
+            "Send for a portable chest X-ray first and keep the patient still until the film is reported"
+          ],
+          "correct": 1,
+          "why": "Hypoxaemia is an emergency: sitting the patient up improves ventilation, oxygen treats the immediate problem, and the medical review has to happen while the nurse stays with the patient rather than after a test.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-02",
+          "origin": "generic",
+          "prompt": "You are handing over a patient who has deteriorated during your shift. What does the handover have to carry?",
+          "options": [
+            "The diagnosis and the treatment plan, because the next shift can read the rest of the detail in the notes",
+            "The situation, the background, the latest observations and what has changed, your assessment, and what you recommend and need",
+            "The list of medicines due in the next shift and the times they have to be given",
+            "Only the unstable patients on the list, so that the handover does not run past the end of the shift"
+          ],
+          "correct": 1,
+          "why": "A handover that carries the latest observations, the change and a recommendation lets the next nurse act on the trajectory; the diagnosis and the drug round are already in the notes and do not say what is happening now.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-03",
+          "origin": "generic",
+          "prompt": "A conscious patient who can swallow has a blood glucose of 2.6 mmol/L. What is your first action?",
+          "options": [
+            "Give 15-20 g of fast-acting oral carbohydrate and recheck the blood glucose in 15 minutes",
+            "Bring the next insulin dose forward and give it as soon as the drug chart allows",
+            "Give a glass of water, recheck the glucose in an hour and let the patient rest",
+            "Wait for the doctor to review the patient before giving anything at all by mouth"
+          ],
+          "correct": 0,
+          "why": "A conscious patient who can swallow is treated orally with a measured 15-20 g of fast carbohydrate, rechecked at 15 minutes and retreated if still low; waiting leaves the brain hypoglycaemic.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-04",
+          "origin": "generic",
+          "prompt": "Ten minutes into an intravenous antibiotic the patient becomes wheezy, hypotensive and covered in hives. What do you do?",
+          "options": [
+            "Slow the infusion down and stay with the patient to watch for any further change",
+            "Stop the infusion, call for help, and give intramuscular adrenaline into the anterolateral thigh as prescribed",
+            "Give an oral antihistamine, continue the infusion slowly and reassess after fifteen minutes",
+            "Record the reaction, stop the drug and tell the doctor when the round reaches the patient"
+          ],
+          "correct": 1,
+          "why": "Adrenaline by intramuscular injection is the first treatment in anaphylaxis; stopping the trigger and calling for help happen at the same moment, and antihistamines do not treat airway or circulatory collapse.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-05",
+          "origin": "generic",
+          "prompt": "A patient with fever, tachycardia and a rising respiratory rate is being treated as suspected sepsis. What belongs in the first hour?",
+          "options": [
+            "Blood cultures before antibiotics where that does not delay them, lactate, fluids and antibiotics inside the hour as prescribed, and urine output monitoring",
+            "Give paracetamol for the temperature, repeat the full set of observations at the next scheduled round and hand over the trend at the end of the shift",
+            "Wait for the ward round to confirm the diagnosis before starting any treatment, and document the observations meanwhile",
+            "Start antibiotics only after the chest X-ray has been reported, and give fluids while the film is awaited"
+          ],
+          "correct": 0,
+          "why": "The first hour decides the outcome in sepsis: cultures before antibiotics when that costs no delay, lactate, fluid and antibiotics within the hour, and urine output to judge perfusion.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-06",
+          "origin": "generic",
+          "prompt": "A 58-year-old with central crushing chest pain arrives on the ward. What do you do first?",
+          "options": [
+            "Give an antacid, reassess the pain in 30 minutes and arrange an ECG only if the pain is still there at that point",
+            "Do a 12-lead ECG within 10 minutes, attach monitoring, secure intravenous access, and give the protocol antiplatelet and analgesia as prescribed",
+            "Ask the patient to walk to the ECG room so the recording can be done without moving the machine to the ward",
+            "Wait for the troponin result before attaching the monitor, on the basis that the blood test will show whether the heart is involved"
+          ],
+          "correct": 1,
+          "why": "An ECG inside ten minutes identifies the patient who needs reperfusion now; monitoring and access are in place while the result is awaited, and walking a patient with possible ischaemia adds risk.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-07",
+          "origin": "generic",
+          "prompt": "A patient was last seen well two hours ago and now has a facial droop and a weak right arm. What matters most in your first minutes?",
+          "options": [
+            "Give aspirin immediately, and send the patient home if the scan comes back normal later in the day",
+            "Record the exact time last seen well, keep the patient nil by mouth, and get them to urgent imaging with the team",
+            "Lower the blood pressure quickly with the prescribed drug before any imaging is arranged",
+            "Give oxygen at 15 litres by mask and keep the patient still until the team arrives"
+          ],
+          "correct": 1,
+          "why": "The time last seen well decides whether thrombolysis or thrombectomy is still possible, and nil by mouth protects the airway until swallowing is assessed; routine high-flow oxygen and fast blood pressure lowering are not the first moves.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-08",
+          "origin": "generic",
+          "prompt": "Two hours after surgery the patient is tachycardic, the blood pressure is falling and the drain holds fresh blood. What do you do?",
+          "options": [
+            "Increase the analgesia and recheck the observations in an hour before calling anyone",
+            "Treat it as bleeding: lie the patient flat, give oxygen, call for urgent review, and prepare for fluids and blood",
+            "Sit the patient up to help the breathing, document the drain volume and continue as planned",
+            "Clamp or remove the drain so that the bleeding stops and the dressing stays dry"
+          ],
+          "correct": 1,
+          "why": "Tachycardia with a falling blood pressure and blood in the drain is haemorrhage until proved otherwise; lying flat, oxygen, escalation and preparation for volume replacement are what buy the time.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-09",
+          "origin": "generic",
+          "prompt": "Twenty minutes into a transfusion the patient has rigors, fever and lower back pain. What do you do?",
+          "options": [
+            "Slow the transfusion down, give paracetamol for the fever and the shivering, and reassess in half an hour",
+            "Stop the transfusion, keep the line open with saline, check the patient's identity against the unit, and report it",
+            "Finish the unit as it was prescribed and record the reaction in the notes once the transfusion is complete",
+            "Stop for thirty minutes and then restart the same unit once the temperature has settled again"
+          ],
+          "correct": 1,
+          "why": "Stopping the transfusion is the treatment; saline keeps the line for whatever follows, and checking identity and reporting the unit are what expose a haemolytic error and protect the next patient.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-10",
+          "origin": "generic",
+          "prompt": "You realise you have given a patient double the prescribed dose of a medicine. What do you do?",
+          "options": [
+            "Say nothing unless the patient comes to harm, and keep a closer watch on them for the rest of the shift",
+            "Assess the patient, tell the patient and the doctor, monitor as needed, report it as an incident, and document what happened",
+            "Write the correct dose in the chart afterwards so that the record shows what was intended for the patient",
+            "Wait until the next shift to report it, so that the nurse who made the error is not the one who reports it"
+          ],
+          "correct": 1,
+          "why": "An error is disclosed to the patient and the doctor, monitored, reported and documented; concealing it or altering the record removes the chance to treat harm and is itself a second, worse event.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-11",
+          "origin": "generic",
+          "prompt": "A cannula site is red, warm and tender and the patient says it stings. What do you do?",
+          "options": [
+            "Flush the cannula briskly and keep using it until the end of the shift",
+            "Remove the cannula, document the site, and site a new one elsewhere",
+            "Apply a warm compress and keep using the same cannula for the rest of the shift",
+            "Reduce the infusion rate and reassess the site at the next set of observations"
+          ],
+          "correct": 1,
+          "why": "Redness, warmth and tenderness along a cannula are phlebitis; the device comes out, the site is documented and a new site is chosen, because infusing through it spreads inflammation and infection.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-12",
+          "origin": "generic",
+          "prompt": "Which set of measures actually prevents a pressure injury in a bedbound patient?",
+          "options": [
+            "Repositioning on a planned schedule, inspecting the skin, the right support surface, clean dry skin, and documentation",
+            "A ring cushion under the sacrum to lift the bone clear of the mattress for most of the day",
+            "Massaging the reddened areas firmly at every turn, on the basis that it improves the circulation",
+            "Reducing the fluids so the patient is easier to keep dry, and turning only when the sheets are changed"
+          ],
+          "correct": 0,
+          "why": "Repositioning, skin inspection, a suitable surface and dryness are the measures that work; ring cushions concentrate pressure and massaging a reddened area damages tissue that is already ischaemic.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-13",
+          "origin": "generic",
+          "prompt": "A patient has fallen twice since admission. What is the right response?",
+          "options": [
+            "Assess the falls risk again now and after any change in condition or medicines, and act on it: bed low, call bell in reach, supervision, safe footwear",
+            "Assess the risk again only at discharge, and give the family written advice about preventing falls at home",
+            "Restrain the patient in the chair during the day so that they cannot get up without a nurse, and review the restraint each shift",
+            "Put the bed rails up at night and leave it at that, on the basis that the patient is already known to fall and the rails are the measure the ward uses"
+          ],
+          "correct": 0,
+          "why": "Falls risk changes with condition, drugs and mobility, so it is reassessed and drives concrete measures; restraints and routine bed rails create injuries of their own.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-14",
+          "origin": "generic",
+          "prompt": "A patient is about to sign a consent form for an operation. What is the nurse's part?",
+          "options": [
+            "Explain the operation to the patient yourself and answer their questions about the risks, the recovery and the alternatives",
+            "Check that the patient understands what was explained, that the right person is signing and that there is no pressure, and witness it; the doctor takes the consent",
+            "Get the signature while the patient is still sedated, so that the theatre list is not delayed by waiting for them to wake",
+            "Ask a relative to sign the form on the patient's behalf if the patient seems too anxious to take the decision in"
+          ],
+          "correct": 1,
+          "why": "Consent is the doctor's conversation; the nurse confirms it happened properly, with the right person and without pressure, and witnesses it. Explaining the risks yourself, or taking a signature from a sedated patient, invalidates it.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-15",
+          "origin": "generic",
+          "prompt": "A relative stops you in the corridor and asks what the scan showed. What do you say?",
+          "options": [
+            "Tell them what the scan showed, since they are family and are clearly worried about the patient",
+            "Do not disclose anything without the patient's permission, and explain that the patient decides who hears the result",
+            "Hint that the news is not good, so that the family has some time to prepare before the doctor speaks to them",
+            "Hand over the file so that they can read the result themselves and ask the doctor about it later"
+          ],
+          "correct": 1,
+          "why": "Results belong to the patient; without permission the answer is a respectful refusal, and hinting at the outcome or handing over the file is a breach that cannot be undone.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-16",
+          "origin": "generic",
+          "prompt": "Which moments are the hand hygiene moments?",
+          "options": [
+            "Before touching a patient, before a clean procedure, after body fluid exposure, after touching a patient, and after touching their surroundings",
+            "Before and after every shift, and again whenever the hands look or feel dirty at any point during the shift",
+            "Whenever gloves are put on or taken off, on the basis that the gloves protect both the patient and the nurse",
+            "Only when the hands look dirty, on the basis that visibly clean hands carry no infection from one patient to the next"
+          ],
+          "correct": 0,
+          "why": "The five moments place hand hygiene where transmission actually happens; gloves do not replace it and visible dirt is not the test.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-17",
+          "origin": "generic",
+          "prompt": "You sustain a needlestick injury while disposing of a cannula. What do you do?",
+          "options": [
+            "Squeeze the wound to make it bleed, scrub it with alcohol and cover it before carrying on with the round",
+            "Wash with soap and water without squeezing, report it immediately, and get the source patient and post-exposure prophylaxis assessed",
+            "Cover the wound and finish the round first, then report it to the nurse in charge at the end of the shift",
+            "Start antibiotics yourself and say nothing, on the basis that the risk of transmission is very low"
+          ],
+          "correct": 1,
+          "why": "Washing without squeezing limits inoculation, and immediate reporting is what gets the source tested and prophylaxis started inside the hours when it still works.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-18",
+          "origin": "generic",
+          "prompt": "A patient is colonised with a multi-drug resistant organism. Which precautions apply?",
+          "options": [
+            "Gloves and gown, a single room or cohorting, dedicated equipment, and hand hygiene on the way in and out",
+            "A mask for everyone entering the bay, changed at the start of every shift and whenever it gets damp",
+            "Standard precautions only, because the patient is not coughing and the organism does not spread through the air",
+            "Move the patient into the corridor while the bay is cleaned, so the cleaning can be done properly"
+          ],
+          "correct": 0,
+          "why": "Contact transmission is interrupted by gown and gloves, separation or cohorting, dedicated equipment and hand hygiene; masks do not address contact spread and standard precautions alone do not stop it.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-19",
+          "origin": "generic",
+          "prompt": "Which practices reduce catheter-associated urinary tract infection?",
+          "options": [
+            "Irrigating the catheter daily with an antiseptic solution to keep the tubing clear of organisms",
+            "Keeping the system closed, the bag below the bladder and off the floor, reviewing the need daily, and perineal care",
+            "Changing the catheter every 48 hours in every patient, whether or not there is a sign of infection",
+            "Disconnecting the bag to measure the urine more often, then reconnecting it straight away each time"
+          ],
+          "correct": 1,
+          "why": "A closed, dependent system, a daily decision about whether the catheter is still needed, and hygiene are what prevent catheter-associated infection; routine changes and disconnections open the route.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-20",
+          "origin": "generic",
+          "prompt": "Which bundle reduces ventilator-associated pneumonia?",
+          "options": [
+            "Head of the bed at 30-45 degrees, oral care as policy sets it, daily review of sedation, and cuff pressure checked",
+            "Keeping the patient flat to protect the airway, and turning only for the necessary procedures",
+            "Suctioning two-hourly whether it is needed or not, to keep the airway clear of secretions",
+            "Changing the ventilator circuit at the start of every shift, so that the tubing is always clean"
+          ],
+          "correct": 0,
+          "why": "Semi-recumbent positioning, oral care, light sedation and correct cuff pressure reduce aspiration and ventilator-associated pneumonia; flat positioning and scheduled suctioning increase it.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-21",
+          "origin": "generic",
+          "prompt": "You are asked to give an oral medicine to a 14 kg child. How do you set the dose?",
+          "options": [
+            "Use the adult dose and halve it, on the basis that the child is roughly half the size of an adult patient",
+            "Calculate from the weight in kilograms, check the maximum dose, and have a second nurse check it if it is a high-alert drug",
+            "Estimate it from the child's age, using the rule of thumb the ward uses for children of that size",
+            "Give what the last child in the bay had, on the basis that the two children are of a similar weight"
+          ],
+          "correct": 1,
+          "why": "Paediatric doses follow weight and a stated maximum, with an independent double check for high-alert drugs; halving, estimating by age or copying another child's dose is how tenfold errors happen.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-22",
+          "origin": "generic",
+          "prompt": "A 2-year-old with gastroenteritis has sunken eyes and has passed no urine since morning. What do you do?",
+          "options": [
+            "Withhold oral fluids and start antibiotics straight away, in case the diarrhoea turns out to be bacterial",
+            "Weigh the child, assess the dehydration, start oral rehydration in small frequent amounts, and monitor urine output and weight",
+            "Give plain water only, in small frequent amounts, until the child is passing urine again",
+            "Give a large volume of oral fluid at once, so that the deficit is corrected quickly"
+          ],
+          "correct": 1,
+          "why": "Weight and hydration assessment direct rehydration; small frequent oral amounts with glucose and electrolytes work, while plain water alone and one large volume make it worse.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-23",
+          "origin": "generic",
+          "prompt": "Thirty minutes after delivery the mother is bleeding heavily and the uterus feels soft. What do you do?",
+          "options": [
+            "Massage the uterus, empty the bladder, secure intravenous access, give the uterotonic as prescribed, and call for help",
+            "Wait for the doctor before touching the uterus, so that the examination is done by the right person",
+            "Give a hot bath and reassess the bleeding afterwards, on the basis that the warmth helps the uterus contract",
+            "Document the loss and review the patient in an hour, when the next set of observations is due"
+          ],
+          "correct": 0,
+          "why": "Uterine massage, an empty bladder, access, the prescribed uterotonic and early escalation are the immediate steps in postpartum haemorrhage; waiting loses the minutes that decide the outcome.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-24",
+          "origin": "generic",
+          "prompt": "A patient at 34 weeks has a blood pressure of 170/110, headache and visual disturbance. What do you do?",
+          "options": [
+            "Sit her up and give a diuretic, on the basis that it will bring the blood pressure down quickly",
+            "Left lateral position, a quiet darkened room, magnesium sulphate as prescribed, and monitoring of reflexes, respiration and urine output",
+            "Encourage her to walk about to bring the blood pressure down, keeping her on the ward where she can be seen",
+            "Give oxygen at 15 litres by mask and restrict visitors until the blood pressure has settled"
+          ],
+          "correct": 1,
+          "why": "Reducing stimuli and giving magnesium with close monitoring prevents and treats seizures; watching reflexes, respiration and urine output is what catches magnesium toxicity.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-25",
+          "origin": "generic",
+          "prompt": "Halfway through a dialysis session the patient develops fever and rigors. What do you do?",
+          "options": [
+            "Give paracetamol and carry on with the session, since fever during dialysis is common",
+            "Stop the session, take cultures as ordered, escalate for possible bloodstream infection, and monitor",
+            "Increase the blood flow so that the session finishes on time, and reassess the temperature afterwards",
+            "Cover the patient with a blanket and continue, as the rigors are from the temperature of the fluid"
+          ],
+          "correct": 1,
+          "why": "Fever and rigors during dialysis point to a bloodstream infection from the circuit or the access; stopping, culturing and escalating is what prevents septic shock.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-26",
+          "origin": "generic",
+          "prompt": "A patient with severe COPD needs oxygen. What is the target?",
+          "options": [
+            "15 litres by mask until the saturation reaches 100%",
+            "88-92%, with controlled oxygen and monitoring of the blood gases",
+            "No oxygen until the blood gases come back from the laboratory",
+            "Oxygen only if the patient asks for it, at whatever flow relieves the breathlessness"
+          ],
+          "correct": 1,
+          "why": "In a patient at risk of carbon dioxide retention the target is 88-92%, checked against the gases; high-flow oxygen and withholding oxygen both cause harm.",
+          "source": {
+            "label": "General hospital nursing preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-27",
+          "origin": "generic",
+          "prompt": "It is the start of the shift and there is more work than time. How do you decide what to do?",
+          "options": [
+            "Work down the task list in the order it was written and hope to finish everything before the shift ends",
+            "Assess all your patients first, rank them by clinical risk, delegate what can be delegated, and tell the nurse in charge what will be late",
+            "Do the drug round first and skip the assessments for now, since the medicines are the time-critical part",
+            "Ask a colleague to do your observations as well as theirs, and catch up on the rest of your own tasks"
+          ],
+          "correct": 1,
+          "why": "The safe answer shows triage by risk, honest escalation and use of the team; skipping assessments hides deterioration, and an unspoken delay is what turns a busy shift into an incident.",
+          "source": {
+            "label": "General nursing interview preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-28",
+          "origin": "generic",
+          "prompt": "You believe a doctor's order is wrong and could harm the patient. What do you do?",
+          "options": [
+            "Follow the order and say nothing, on the basis that the doctor is accountable for what is prescribed",
+            "Ask the doctor to explain the order and your concern, escalate through the nurse in charge if it is still unsafe, and document it",
+            "Refuse to give it, and tell the patient that the doctor has made an error with the order and the dose",
+            "Change the dose yourself to what you think is right, and record the reason in the notes afterwards"
+          ],
+          "correct": 1,
+          "why": "The safe route is a direct question, escalation through the chain when the answer does not resolve it, and a record; silently following an unsafe order and silently altering it are both failures of accountability.",
+          "source": {
+            "label": "General nursing interview preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-29",
+          "origin": "generic",
+          "prompt": "Tell me about a mistake you have made.",
+          "options": [
+            "Say that you have never made a mistake, because you check every medicine and every procedure twice",
+            "Describe a real error, what you did at the time, what changed in your practice, and what you would do the same way again",
+            "Blame the shift you were working on and the level of staffing on the ward at the time it happened",
+            "Say that mistakes are inevitable in nursing, and that everyone on the ward has made one at some point"
+          ],
+          "correct": 1,
+          "why": "The question tests honesty and reflection: a real example with the disclosure, the correction and the change in practice is what a senior nurse listens for.",
+          "source": {
+            "label": "General nursing interview preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-30",
+          "origin": "generic",
+          "prompt": "You are asked something you do not know. What do you say?",
+          "options": [
+            "Guess at the answer so as not to look weak in front of the patient, and check it later if you can",
+            "Say what you do know, say plainly that you do not know this, and say where you would look or who you would ask",
+            "Change the subject and ask the patient something else instead, so that the question is forgotten",
+            "Say that you know the answer but cannot explain it just now, and move the conversation on quickly"
+          ],
+          "correct": 1,
+          "why": "Saying what you know, naming the limit and naming the route to the answer is the professional answer; guessing in a clinical setting is how patients are harmed.",
+          "source": {
+            "label": "General nursing interview preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-31",
+          "origin": "generic",
+          "prompt": "Why do you want to work in this hospital?",
+          "options": [
+            "Because the hospital is close to where you live, which makes the shift times easier to manage",
+            "Name what this hospital does that you want to learn from, connect it to your own experience, and say what you would bring",
+            "Because the pay is better here than in the hospital where you trained and did your internship",
+            "Because any job will do for now, while you look for something closer to your own specialty and hours"
+          ],
+          "correct": 1,
+          "why": "A specific answer that ties the hospital's work to your own record and to what you would contribute shows you chose it; a purely personal or generic reason shows you did not.",
+          "source": {
+            "label": "General nursing interview preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-32",
+          "origin": "generic",
+          "prompt": "You are in conflict with a colleague over how a patient is being cared for. What do you do?",
+          "options": [
+            "Report them to management straight away, so that the concern is on record before anyone else is involved with the patient",
+            "Speak to them directly and privately, keep it on the patient and the facts, involve the nurse in charge if it continues, and keep the patient safe meanwhile",
+            "Ignore it and get on with your own work, on the basis that the patient has not been allocated to you on this shift",
+            "Tell the other colleagues on the shift about it, so that somebody else keeps an eye on the patient for the rest of the day"
+          ],
+          "correct": 1,
+          "why": "A direct, private, fact-focused conversation first, escalation if it persists, and the patient's safety throughout is what resolves conflict without breaking the team.",
+          "source": {
+            "label": "General nursing interview preparation",
+            "url": null
+          },
+          "basis": "general"
+        },
+        {
+          "id": "kasr-33",
+          "origin": "generic",
+          "prompt": "Before giving a medicine, how do you identify the patient?",
+          "options": [
+            "Ask the patient to say their name and their date of birth, and check both against the prescription",
+            "Use two identifiers - the full name and the file or identity number - checked against the prescription and the wristband, never the bed number",
+            "Use the bed number and the room number as the identifiers, and confirm them with the patient's relative",
+            "Ask the relative at the bedside to confirm the patient's identity before the medicine is drawn up and given"
+          ],
+          "correct": 1,
+          "why": "Two independent identifiers matched to the order and the wristband are the standard; bed and room labels change, and a name alone invites error when the patient cannot answer reliably.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.01 patient identification; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-34",
+          "origin": "generic",
+          "prompt": "Two patients on the ward have the same full name. What do you do?",
+          "options": [
+            "Check the file number as well as the name before every medicine, sample and procedure, and keep the wristbands on",
+            "Rely on the bed number to tell them apart, since the two beds are at opposite ends of the ward",
+            "Move one of the patients to another room, and stop checking the identifiers at every encounter",
+            "Ask the two patients to tell you apart whenever you are unsure which of them you are standing beside"
+          ],
+          "correct": 0,
+          "why": "Identical names are exactly why the second identifier exists; matching the file number every time is what separates two patients.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.01 patient identification; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-35",
+          "origin": "generic",
+          "prompt": "What must a shift handover carry to meet the standard?",
+          "options": [
+            "A verbal summary of the diagnosis and of the treatment plan that the medical team has already written up in the notes, read from the file",
+            "The current condition, recent observations and what has changed, the treatment given, what is pending, and the risks to watch, with the receiving nurse able to question it",
+            "A list of the tasks left undone on your shift, with the name of the nurse who should pick up each one of them before the next round",
+            "The next of kin and the contact address, so that the ward staff can reach the family quickly if anything changes during the night"
+          ],
+          "correct": 1,
+          "why": "The standard asks for the current condition, the changes, the treatment given and the outstanding risks, in a way the receiving nurse can question; a diagnosis list does not say what to watch.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.04 handover communication; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-36",
+          "origin": "generic",
+          "prompt": "When is the falls risk reassessed?",
+          "options": [
+            "On admission only, at the start of the stay, and never again unless asked",
+            "On admission, on transfer, after a fall, and whenever the condition or the medicines change",
+            "Once a week, on the same day that the ward round reviews the care plan",
+            "When a member of the family raises it with the nurse, and again at discharge"
+          ],
+          "correct": 1,
+          "why": "The risk changes with the patient; transfer, a fall and any change in condition or drugs are the moments to reassess and adjust the plan.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.05 fall assessment and prevention; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-37",
+          "origin": "generic",
+          "prompt": "What does the standard require for pressure ulcer prevention?",
+          "options": [
+            "A validated risk assessment, skin inspection, a documented prevention plan, and reporting of any new lesion",
+            "Recording the lesion in the notes at discharge, with a photograph if one is available",
+            "Asking the doctor to document the lesion, since the medical team owns the plan of care for the skin",
+            "Documenting only once the skin has broken, so that the record shows the injury and its stage"
+          ],
+          "correct": 0,
+          "why": "Risk assessment, skin inspection, a documented plan and reporting of new lesions is the cycle the standard describes; documenting at discharge records the harm rather than preventing it.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.06 pressure ulcers prevention; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-38",
+          "origin": "generic",
+          "prompt": "A patient's early warning score has risen across two sets of observations. What do you do?",
+          "options": [
+            "Repeat the observations in four hours, at the next scheduled round, and reassess the score at that point",
+            "Escalate at the score and the trend the hospital's policy sets, and call for the response the policy names, without waiting for the next round",
+            "Increase the oxygen and say nothing to the team about the score, so as not to worry the patient",
+            "Wait for the doctor's round and raise the score with them when they reach the bed, unless the patient looks worse"
+          ],
+          "correct": 1,
+          "why": "A score is only useful if the trend triggers the response it names; repeating it later, or masking a sign with oxygen, removes the warning the next clinician needs.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.10 recognition and response to clinical deterioration; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-39",
+          "origin": "generic",
+          "prompt": "When is the rapid response or medical emergency team called?",
+          "options": [
+            "Only when the patient has arrested and the team is needed for resuscitation",
+            "When the criteria are met: state the observations and what has changed, and stay with the patient",
+            "Call the doctor's mobile and wait at the desk for them to call back before doing anything else",
+            "Call the nurse in charge first and wait for their permission before escalating the patient"
+          ],
+          "correct": 1,
+          "why": "The response exists for the patient who is deteriorating but not yet arrested; the call states the numbers and the change, and the nurse stays with the patient.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.10 recognition and response to clinical deterioration; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-40",
+          "origin": "generic",
+          "prompt": "What does a time-out before a procedure check?",
+          "options": [
+            "Nothing at all; the form is signed after the procedure by whoever was in the room at the time, as the record",
+            "Before the start, with the team present: identity, procedure, site and side, consent, allergies, and that the imaging and any implant are there",
+            "Whether the surgeon is ready to start, and whether the theatre list is running late enough to need a change",
+            "It applies only to major surgery, and to the procedures that are done under a general anaesthetic on that list"
+          ],
+          "correct": 1,
+          "why": "The time-out happens before the start, with the team present, and checks identity, site, procedure, consent, allergies and what is needed on the table.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.16 time-out and sign-out; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-41",
+          "origin": "generic",
+          "prompt": "A near miss happens on your shift: the wrong dose was prepared but caught before it was given. What now?",
+          "options": [
+            "Report only the errors that harmed the patient, and let the near misses pass",
+            "Report it through the hospital's system, without blame, so the cause can be fixed",
+            "Report it only if the doctor noticed, and otherwise leave it to the ward round",
+            "Write it in the notes and leave it there, so the record shows that you caught it"
+          ],
+          "correct": 1,
+          "why": "Near misses are the cheapest warning a hospital gets; a no-blame reporting route is what turns one person's catch into a system fix.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-42",
+          "origin": "generic",
+          "prompt": "Which medicines need an independent second check before they are given?",
+          "options": [
+            "Insulin, heparin, potassium and concentrated electrolytes, checked with a second nurse against the prescription and the pump setting",
+            "Only the controlled drugs, checked against the register by two nurses at the start of every shift",
+            "Only the medicines that are given intravenously, whatever the drug is and whatever the dose happens to be",
+            "None of them, if the nurse is experienced and has given that particular drug many times before"
+          ],
+          "correct": 0,
+          "why": "An independent second check of the drug, dose, route and pump setting is the control for the medicines that cause the most harm when they are wrong.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-43",
+          "origin": "generic",
+          "prompt": "When is medication reconciliation done?",
+          "options": [
+            "On admission only, when the drug history is first taken by the admitting nurse on the ward",
+            "On admission, on transfer between units, and at discharge, comparing what the patient was taking with what is prescribed",
+            "At discharge only, when the discharge prescriptions are written up by the doctor for the pharmacy",
+            "When the family brings the boxes in, and the list can be checked against the packets they have at home"
+          ],
+          "correct": 1,
+          "why": "Reconciliation at admission, transfer and discharge is where omissions and duplicates are caught; doing it at one point only leaves the other transitions open.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-44",
+          "origin": "generic",
+          "prompt": "How is hand hygiene compliance best measured?",
+          "options": [
+            "By putting up posters at the entrance to every bay and above the sinks on the ward",
+            "By measuring compliance at the moments that matter, feeding the result back to the team, and acting on it",
+            "By counting how much alcohol rub the ward buys each month, as a proxy for how much is being used",
+            "By auditing once a year, in the weeks just before the accreditation visit to the hospital"
+          ],
+          "correct": 1,
+          "why": "Compliance is measured where transmission happens and the result goes back to the people who can change it; posters and purchase counts say nothing about practice.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-45",
+          "origin": "generic",
+          "prompt": "Which statement about a sterile field is right?",
+          "options": [
+            "Everything that touches it must be sterile, the field stays in view and dry, and anything doubtful is replaced",
+            "Sterile gloves are enough on their own, once they have been put on correctly",
+            "A wet field is still sterile, as long as the fluid that soaked it was saline",
+            "Reaching across the field is acceptable if you are careful and do not touch anything on it"
+          ],
+          "correct": 0,
+          "why": "Sterility depends on everything that touches the field, on the field staying in view and dry, and on replacing anything doubtful; a wet field and reaching across it both carry contamination.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-46",
+          "origin": "generic",
+          "prompt": "What does correct isolation practice look like at the door of the room?",
+          "options": [
+            "Signage naming the precautions, the equipment kept in the room, and everyone following them, including visitors and cleaners",
+            "A note in the file only, so that the clinical team knows what is required of them at each visit",
+            "Staff told verbally at handover, so that the message is passed from shift to shift by word of mouth",
+            "Signage only during a known outbreak, and taken down again once the outbreak has been declared over"
+          ],
+          "correct": 0,
+          "why": "Precautions only work if everyone entering knows what they are and the equipment stays with the patient; a note in the file never reaches the porter, the visitor or the cleaner.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-47",
+          "origin": "generic",
+          "prompt": "Who signs the consent form, and what is recorded?",
+          "options": [
+            "The doctor explains, the patient signs, the nurse witnesses, the form records who explained and when, and the notes record the discussion",
+            "The nurse explains the operation and its risks, and the patient signs the form at the end of that conversation",
+            "A relative signs for every adult patient, so that the family is involved in the decision from the start",
+            "Consent can be taken afterwards, once the operation is over, if the patient agrees to it at that point"
+          ],
+          "correct": 0,
+          "why": "The doctor explains, the patient signs, the witness confirms the process, and the record shows who explained what and when; a relative signing for a competent adult, or consent after the fact, is not consent.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.08 informed consent; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-48",
+          "origin": "generic",
+          "prompt": "A patient complains that a nurse was rough while moving them. What do you do?",
+          "options": [
+            "Explain that nothing can be done about it, as the move has already happened and the shift has ended",
+            "Listen, record it as the policy requires, tell the patient what happens next and when, and pass it to the person who can answer it",
+            "Tell the patient to write to the ministry of health, as the hospital cannot act on a complaint of this kind",
+            "Promise the patient that it will not happen again, and leave it at that for the rest of the shift"
+          ],
+          "correct": 1,
+          "why": "A complaint is answered by being heard, recorded, given a route and a time, and acted on; dismissing it or making promises nobody can keep is how a complaint becomes a legal case.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-49",
+          "origin": "generic",
+          "prompt": "How is a patient's privacy protected during an examination on a busy ward?",
+          "options": [
+            "Screen the patient, keep the exposure to what the examination needs, and ask before anyone else stays in the room",
+            "Leave the curtain open so that the staff can see the patient at all times during the shift",
+            "Ask the family to leave the room only if the patient objects to them staying there during it",
+            "Privacy matters less on a busy ward, where every patient is already seen to behind a curtain"
+          ],
+          "correct": 0,
+          "why": "Privacy is a right rather than a convenience: screening, minimal exposure and asking the patient before anyone else stays are what respect it on a busy ward.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        },
+        {
+          "id": "kasr-50",
+          "origin": "generic",
+          "prompt": "How is a paper or electronic record kept to standard?",
+          "options": [
+            "Write only the positive findings, so that the record stays short and easy to read at the next handover",
+            "Record what you observed and did, when and by whom, correct an error with a single line, date, time and signature, and never erase an entry",
+            "Use correction fluid on the mistakes, so that the record looks clean when it is reviewed by the auditor",
+            "Leave the documentation until the end of the shift, when there is time to write it up properly from memory"
+          ],
+          "correct": 1,
+          "why": "A record is evidence: complete, timed and signed entries, corrections that leave the original readable, and no erasure or delay; a record written from memory at the end of a shift is worth little.",
+          "source": {
+            "label": "GAHAR Handbook for Hospital Standards 2025, IMT.08 and IMT.09 patient's medical record; read 8 Dec 2026",
+            "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+          },
+          "basis": "standards"
+        }
+      ]
+    },
+    {
       "id": "kfshrc",
       "kind": "hospital",
       "name": "King Faisal Specialist Hospital & Research Centre",
@@ -4674,10 +5599,10 @@
           "origin": "generic",
           "prompt": "A patient's family asks you a question about the diagnosis that the doctor has not yet discussed with them. What do you say?",
           "options": [
-            "Answer it, since they have a right to know",
+            "Answer their question, because the family has a right to know what the diagnosis is",
             "Explain that the doctor will discuss the plan, offer to arrange that conversation, and stay with them",
-            "Say you are not allowed to talk to families",
-            "Refer them to the hospital website"
+            "Say that you are not allowed to discuss anything with families and refer them to the ward",
+            "Refer them to the hospital website where the condition and its treatment are explained"
           ],
           "correct": 1,
           "why": "Explaining the diagnosis is the treating doctor's job. Your job is to keep the family informed about nursing care, arrange the conversation they need, and not leave them feeling dismissed.",
@@ -4690,10 +5615,10 @@
           "origin": "generic",
           "prompt": "Two of your patients need attention at the same moment. How do you decide who first?",
           "options": [
-            "Whichever room is closer",
+            "Whichever of the two rooms is nearer, so that less time is lost walking between them",
             "The one whose observation is most abnormal, using an ABCDE assessment, and call for help for the other",
-            "The one who called first",
-            "The one whose family is present"
+            "The one who called first, because they have been waiting the longest for someone to come",
+            "The one whose family is at the bedside and can tell you what has changed today or overnight"
           ],
           "correct": 1,
           "why": "Priority follows physiology, not order of asking. Assess both briefly with ABCDE, start on the more unstable patient, and escalate for a second nurse rather than trying to be in two places.",
@@ -4706,10 +5631,10 @@
           "origin": "generic",
           "prompt": "You realise you gave a medication an hour early. What do you do first?",
           "options": [
-            "Record it as given at the correct time",
+            "Record it as given at the correct time and keep to the chart",
             "Assess the patient and tell the nurse in charge and the prescriber",
-            "Wait to see whether anything happens",
-            "Write an incident report and tell nobody"
+            "Wait and see whether the patient has any effect before telling anyone",
+            "Write the incident report first and tell nobody until it has been filed"
           ],
           "correct": 1,
           "why": "Patient safety comes before paperwork or reputation. Assess, escalate, monitor, then document honestly and file the incident report.",
@@ -4722,10 +5647,10 @@
           "origin": "generic",
           "prompt": "Why do you want to work at a referral centre rather than a general hospital?",
           "options": [
-            "Because the salary is higher",
+            "Because the salary is higher and the benefits are better than the ones at my current hospital",
             "Because the cases are more complex and the standards and teaching are stronger, and say what you bring to that",
-            "Because it is closer to home",
-            "Because it is easier work"
+            "Because it is closer to home and the commute every day would be much shorter for me than now",
+            "Because the work is easier and the shifts are less demanding than the ones I do at my hospital now"
           ],
           "correct": 1,
           "why": "Referral centres select for nurses who want complex cases and continuous learning. Name the specific area you want to grow in and what you already do well.",
@@ -4816,10 +5741,10 @@
           "origin": "generic",
           "prompt": "How would you prepare a patient for a procedure they are anxious about?",
           "options": [
-            "Tell them not to worry and get on with it",
+            "Tell them not to worry about it, because the team does this procedure every day of the week",
             "Explain what will happen step by step, check what they understood, answer questions and get consent",
-            "Give them the leaflet and leave them to read it",
-            "Ask the doctor to explain everything"
+            "Give them the leaflet about the procedure and leave them to read it before the trolley comes",
+            "Ask the doctor to explain everything, because preparing the patient is not a nursing task"
           ],
           "correct": 1,
           "why": "Anxiety drops when the patient knows the sequence and has had a chance to ask. Explaining, checking understanding and confirming consent is the nursing part; the leaflet alone is not.",
@@ -4832,10 +5757,10 @@
           "origin": "generic",
           "prompt": "A colleague asks you to witness a controlled drug check while they are clearly rushed. What do you do?",
           "options": [
-            "Sign quickly to keep the ward moving",
+            "Sign it quickly so the ward keeps moving and the round is not delayed",
             "Do the check properly, count together and confirm the entry before signing",
-            "Refuse to witness at all",
-            "Sign and report it later"
+            "Refuse to witness the check at all until the shift is quieter",
+            "Sign it and report the rushed check to the nurse in charge later"
           ],
           "correct": 1,
           "why": "The signature is a legal record that the count happened. Doing it properly takes seconds; doing it fast is how discrepancies and harm begin.",
@@ -4848,10 +5773,10 @@
           "origin": "generic",
           "prompt": "You suspect a patient is being harmed at home. What are your first steps?",
           "options": [
-            "Ask the family directly and accept their answer",
+            "Ask the family about the injuries directly and accept the explanation that they give you for them",
             "Assess and document objectively, follow the hospital safeguarding policy and escalate to the named safeguarding lead",
-            "Do nothing without proof",
-            "Tell the patient to call the police"
+            "Do nothing until there is proof, because an accusation of this kind is very serious for everyone involved",
+            "Tell the patient to call the police herself once she is back at home and feels safe enough to do it"
           ],
           "correct": 1,
           "why": "Suspicion is enough to escalate. Document what you observed in the patient's own words, follow the safeguarding pathway, and do not investigate alone.",
@@ -4864,10 +5789,10 @@
           "origin": "generic",
           "prompt": "What would you do in your first month here to become safe on the ward?",
           "options": [
-            "Wait to be told what to do",
+            "Wait to be told what to do by the nurse in charge at the start of each shift on the ward here",
             "Learn the ward's policies, the emergency trolley, the escalation numbers and who to ask, and ask for a preceptor",
-            "Only do tasks you already know",
-            "Work extra shifts to learn faster"
+            "Only do the tasks you already know and hand everything else to a colleague until you settle in",
+            "Work extra shifts in your first month instead of asking anyone to act as your preceptor on the ward"
           ],
           "correct": 1,
           "why": "Safety comes from knowing the local system: policies, equipment location, escalation route and a named person to check with. Say that plainly.",
@@ -5048,10 +5973,10 @@
           "origin": "generic",
           "prompt": "A patient on your ward becomes suddenly short of breath and their oxygen saturation is falling. What do you do first?",
           "options": [
-            "Wait for the doctor's round",
+            "Wait for the doctor's round, because the team is due on the ward shortly",
             "Sit them upright, give oxygen per protocol, call for help and start an ABCDE assessment",
-            "Document the observation and recheck in an hour",
-            "Send them to radiology yourself"
+            "Document the observation and recheck the saturation with the next set of rounds",
+            "Take them to radiology yourself for a chest X-ray before anything else"
           ],
           "correct": 1,
           "why": "Position and oxygen buy time while help arrives, and ABCDE tells you and the team what is actually failing. Documenting and waiting are the two ways this goes wrong.",
@@ -5064,10 +5989,10 @@
           "origin": "generic",
           "prompt": "You are asked to give a drug you have not given before. What do you do?",
           "options": [
-            "Give it, the prescription is signed",
+            "Give it, because the prescription is signed by the doctor and that is exactly what the signature is there for",
             "Check the prescription against the policy, look up the drug and confirm with a senior nurse or pharmacist before giving it",
-            "Refuse and ask for another patient",
-            "Give half the dose"
+            "Refuse to give it and ask the nurse in charge to assign you to a different patient for the rest of the shift",
+            "Give half of the prescribed dose first and record in the notes the full reason why you decided to do that today"
           ],
           "correct": 1,
           "why": "A signature is not the same as your competence. Checking the prescription, the reference and a senior colleague is the safe route and is expected of a new nurse.",
@@ -5080,10 +6005,10 @@
           "origin": "generic",
           "prompt": "A patient's family is angry about a delay in treatment. What do you do?",
           "options": [
-            "Explain that the hospital is busy",
+            "Explain that the hospital is very busy today and that delays happen to everyone",
             "Listen, acknowledge what happened, tell them what you can do now and who will speak to them next",
-            "Ask security to step in",
-            "Tell them to complain formally"
+            "Ask security to step in before the conversation gets any louder on the ward tonight",
+            "Tell them to put the complaint in writing to hospital management and leave it at that"
           ],
           "correct": 1,
           "why": "Anger usually drops when someone listens and gives a concrete next step. Explaining the workload sounds like an excuse; escalation without listening escalates the anger.",
@@ -5096,10 +6021,10 @@
           "origin": "generic",
           "prompt": "Why this hospital, and what do you want from the next two years here?",
           "options": [
-            "Any hospital is fine",
+            "Any hospital would be fine, because the work is much the same everywhere in the country",
             "Name what this hospital is known for in your specialty, and the skill you want to build here",
-            "Say you need the salary",
-            "Say you want to be a manager"
+            "Say that you need the salary and the job security that comes with a big hospital",
+            "Say that the job is only a stepping stone and you plan to move on within the year"
           ],
           "correct": 1,
           "why": "It shows you looked at the place and know what you want to learn. A specific skill and a specific centre is the answer that lands.",

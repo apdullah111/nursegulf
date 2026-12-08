@@ -1,0 +1,441 @@
+#!/usr/bin/env node
+// Fails when a section's answer can be found by measuring the options instead of knowing the subject.
+//
+// The rule itself, with its two limbs and its three floors, is in scripts/option-length-rule.mjs.
+// This file walks the bank, applies it, and prints the queue a content pass would work from.
+//
+// Why this check exists rather than a report someone reads: the cue was 89.0% of the practice bank
+// on the day it was measured, and a share that large is not a finding to schedule, it is the reason
+// a candidate can pass a section without studying. It also has to stay measured, because every
+// batch added to the bank can put the cue back: the bank writer added 50 items to Kasr Al Ainy and
+// moved that collection from 50 of 50 outside the band to 0 of 50, and the next writer has no
+// reason to know the rule unless the build does.
+//
+// Four guards, because the failure mode here is a check that reads a narrower thing than it claims
+// and reports green:
+//
+//   1. the population walked must equal the item count public/bank/index.json declares;
+//   2. every section index.json counts must be walked with that same count, so a section cannot
+//      drop out of view and leave the rest green;
+//   3. every mcq item index.json counts must be seen here, and the single-answer ones separated,
+//      because the rule is about single-answer options and a multi-answer item's spread means
+//      nothing;
+//   4. the self-test plants real bank items carrying each limb on its own and requires both limbs
+//      and both floors to fire, with controls that must not fire. A rule with two limbs can be
+//      broken by turning it into an OR, and the self-test is what stops that.
+//
+// Two modes, because the bank is over the limit today and a gate that fails every build gets
+// switched off within a day.
+//
+//   no --baseline   hard gate. Any section above the section floor fails the build. This is the
+//                   state the bank is being brought to, and it is what runs once the queue is empty.
+//
+//   --baseline f    ratchet, and what build:site runs today. A section over the floor is a breach
+//                   only if it is worse than its recorded count; a section at or below its recorded
+//                   count is debt, printed with its queue on every build and not a failure. Once a
+//                   section is under the floor the floor governs it and the baseline stops mattering,
+//                   so a cleaned section cannot creep back. Run --write-baseline after a content
+//                   pass to lower the ratchet, and drop --baseline from build:site when the queue
+//                   reaches zero so the floor becomes the gate.
+//
+// A ratchet that can be turned the other way is not a ratchet. The baseline is a JSON file in the
+// repo, so the way to defeat it is to raise a section's recorded count and turn a red build green.
+// This check therefore reads every committed revision of the baseline out of git and takes, per
+// section, the lowest count ever recorded under the same floors. A working copy above that minimum
+// fails the build and names the section and both numbers, so the only legal edit to the file is
+// downward, whether the raise is committed or not. Revisions recorded under different floors are not
+// comparable and are skipped; if no comparable revision exists the check says so out loud rather than
+// passing quietly, because a guard that silently no-ops is the failure this file exists to prevent.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, spread, judge, queueFor } from './option-length-rule.mjs';
+
+const DIR = 'public/bank';
+const INDEX = path.join(DIR, 'index.json');
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  if (i < 0) return fallback;
+  const v = process.argv[i + 1];
+  if (v === undefined) {
+    console.error(`--${name} needs a value`);
+    process.exit(1);
+  }
+  return v;
+}
+const asNum = (name, fallback) => {
+  const raw = arg(name, null);
+  if (raw === null) return fallback;
+  const n = Number(raw);
+  if (!Number.isFinite(n)) {
+    console.error(`--${name} must be a number, got ${raw}`);
+    process.exit(1);
+  }
+  return n;
+};
+
+const gapFloor = asNum('gap-floor', GAP_FLOOR);
+const ratioFloor = asNum('ratio-floor', RATIO_FLOOR);
+const sectionFloor = asNum('section-floor', SECTION_FLOOR);
+const baselinePath = arg('baseline', null);
+const floors = { gap: gapFloor, ratio: ratioFloor, section: sectionFloor };
+const headTree = git(['rev-parse', '--short', 'HEAD']) || 'no-git';
+const bankDirty = (() => {
+  const st = git(['status', '--porcelain', '--', DIR]);
+  return st === null ? null : st.split('\n').filter(Boolean).length;
+})();
+const writeBaseline = process.argv.includes('--write-baseline');
+const asJson = process.argv.includes('--json');
+const quiet = process.argv.includes('--quiet');
+
+/** Output of a git command, or null when it fails. Never throws: a missing repo is a state, not a crash. */
+function git(args, cwd) {
+  try {
+    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The baseline as it has ever been committed, per section, at the lowest count recorded under the
+ * same floors. Returns { state, revisions, minimum: Map<key, {failing, sha}> }.
+ */
+function committedMinimum(baselinePath) {
+  const root = git(['rev-parse', '--show-toplevel']);
+  if (!root) return { state: 'not-a-git-checkout', revisions: 0, minimum: new Map() };
+  const rel = path.relative(root, path.resolve(baselinePath)).split(path.sep).join('/');
+  if (rel.startsWith('..')) return { state: 'outside-the-repository', revisions: 0, minimum: new Map() };
+  const log = git(['log', '--format=%H', '--', rel]);
+  if (!log) return { state: 'no-committed-history', revisions: 0, minimum: new Map() };
+  const shas = log.split('\n').filter(Boolean);
+  const minimum = new Map();
+  let compared = 0;
+  for (const sha of shas) {
+    const text = git(['show', `${sha}:${rel}`]);
+    if (!text) continue;
+    let data;
+    try { data = JSON.parse(text); } catch { continue; }
+    if (JSON.stringify(data.floors) !== JSON.stringify(floors)) continue;
+    compared += 1;
+    for (const [k, v] of Object.entries(data.sections || {})) {
+      if (!Number.isInteger(v?.failing)) continue;
+      const cur = minimum.get(k);
+      if (!cur || v.failing < cur.failing) minimum.set(k, { failing: v.failing, sha: sha.slice(0, 8) });
+    }
+  }
+  return { state: compared ? 'ok' : 'no-revision-under-these-floors', revisions: compared, minimum };
+}
+
+function loadBank(dir) {
+  const files = fs.readdirSync(dir).filter((f) => /^batch-.*\.json$/.test(f)).sort();
+  const items = [];
+  for (const f of files) {
+    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const it of data.items || []) items.push(it);
+  }
+  return { files, items };
+}
+
+const typeOf = (it) => it.itemType || it.item_type || 'mcq';
+const sectionOf = (it) => `${it.track || '?'}|${it.section || '?'}`;
+
+function correctOf(it) {
+  const ci = it.correctIndices ?? it.correct_indices ?? [];
+  const one = Number.isInteger(it.correctIndex) ? it.correctIndex
+    : (Number.isInteger(it.correct_index) ? it.correct_index : null);
+  return [...new Set([...ci, ...(one === null ? [] : [one])])].sort((a, b) => a - b);
+}
+
+/**
+ * What an item's licence allows, from the source block the item carries.
+ *
+ * `blocked` is the one that changes the queue: a no-derivatives licence forbids rewriting the item at
+ * all, not the distractors, not the prompt, not the why, so an item that carries the cue under ND is
+ * outside the content pass permanently. `restricted` adds noncommercial licences, which allow a
+ * derivative but forbid selling it, so those items may be rewritten and must never reach a paid tier.
+ * An item with no source block is tier 3 in docs/item-provenance.md, written for this bank, and is
+ * ours to rewrite.
+ */
+function licenceOf(it) {
+  const srcs = it.source ? [it.source] : (Array.isArray(it.sources) ? it.sources : []);
+  const text = srcs.map((s) => `${s.licence || ''} ${s.noncommercial === true ? 'noncommercial' : ''}`).join(' ');
+  const blocked = /(\bND\b|NoDeriv)/i.test(text);
+  const restricted = blocked || /(\bNC\b|NonCommercial|noncommercial)/i.test(text);
+  return { blocked, restricted };
+}
+
+// Clone a real bank item with crafted options, so the self-test runs on the shapes the bank ships
+// rather than on objects written to match this script's own field names.
+function planted(real, options, key) {
+  const it = JSON.parse(JSON.stringify(real));
+  it.options = options;
+  it.correct_index = key;
+  it.correct_indices = [key];
+  delete it.correctIndex;
+  delete it.correctIndices;
+  return it;
+}
+
+const fit = (n, ch) => ch.repeat(n);
+
+function selfTest(items) {
+  const real = items.find((it) => typeOf(it) === 'mcq' && correctOf(it).length === 1 && (it.options || []).length === 4);
+  if (!real) {
+    console.error('self-test failed: the bank no longer holds a real four-option single-answer mcq item to plant');
+    process.exit(1);
+  }
+  const cases = [
+    // name, options, key, expected judge().fails
+    ['wide spread, key the unique longest', [fit(120, 'A'), fit(20, 'B'), fit(20, 'C'), fit(20, 'D')], 0, true],
+    ['wide spread, key the shortest', [fit(20, 'A'), fit(120, 'B'), fit(120, 'C'), fit(120, 'D')], 0, false],
+    ['ratio over 1.5 with a gap under 20', [fit(40, 'A'), fit(26, 'B'), fit(26, 'C'), fit(26, 'D')], 0, true],
+    ['gap over 20 with a ratio under 1.5', [fit(120, 'A'), fit(88, 'B'), fit(88, 'C'), fit(88, 'D')], 0, true],
+    ['value answers, same form', ['18 mg', '180 mg', '1.8 mg', '120 mg'], 1, false],
+    ['longest length tied, key among them', [fit(10, 'A'), fit(10, 'B'), fit(2, 'C'), fit(2, 'D')], 0, false],
+  ];
+  const failed = [];
+  for (const [name, options, key, want] of cases) {
+    const got = judge(options, key, { gapFloor, ratioFloor }).fails;
+    if (got !== want) failed.push(`${name}: expected ${want ? 'fails' : 'passes'}, got ${got ? 'fails' : 'passes'}`);
+  }
+
+  // The section floor, on a population rather than a single item: 45 of 100 must breach, 39 must not.
+  const failing = (n) => Array.from({ length: n }, () => planted(real, [fit(120, 'A'), fit(20, 'B'), fit(20, 'C'), fit(20, 'D')], 0));
+  const passing = (n) => Array.from({ length: n }, () => planted(real, [fit(20, 'A'), fit(120, 'B'), fit(120, 'C'), fit(120, 'D')], 0));
+  for (const [name, pop, want] of [
+    ['section at 45% must breach', [...failing(45), ...passing(55)], true],
+    ['section at 39% must not breach', [...failing(39), ...passing(61)], false],
+  ]) {
+    const { rows } = tally(pop);
+    const got = [...rows.values()].some((r) => r.failing / r.items > sectionFloor);
+    if (got !== want) failed.push(`${name}: got ${got ? 'breach' : 'no breach'}`);
+  }
+
+  if (failed.length) {
+    console.error('self-test failed:');
+    for (const f of failed) console.error('  - ' + f);
+    process.exit(1);
+  }
+  return cases.length + 2;
+}
+
+/** Per-section counts. Items with no usable key or fewer than two options are counted separately. */
+function tally(items) {
+  const rows = new Map();
+  let unkeyed = 0;
+  let multiAnswerMcq = 0;
+  for (const it of items) {
+    if (typeOf(it) !== 'mcq') continue;
+    const opts = it.options || [];
+    const correct = correctOf(it);
+    if (!correct.length || opts.length < 2) {
+      unkeyed += 1;
+      continue;
+    }
+    if (correct.length > 1) {
+      multiAnswerMcq += 1;
+      continue;
+    }
+    const k = sectionOf(it);
+    if (!rows.has(k)) rows.set(k, { items: 0, failing: 0, exempt: 0, notLongest: 0, blocked: 0, restricted: 0, ncOnly: 0 });
+    const row = rows.get(k);
+    row.items += 1;
+    const lic = licenceOf(it);
+    if (lic.restricted) row.restricted += 1;
+    if (lic.restricted && !lic.blocked) row.ncOnly += 1;
+    const verdict = judge(opts, correct[0], { gapFloor, ratioFloor });
+    if (verdict.fails) {
+      row.failing += 1;
+      if (lic.blocked) row.blocked += 1;
+    } else if (verdict.reason === 'homogeneous') row.exempt += 1;
+    else row.notLongest += 1;
+  }
+  return { rows, unkeyed, multiAnswerMcq };
+}
+
+const { files, items } = loadBank(DIR);
+const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+
+const declared = index?.summary?.items;
+if (!Number.isInteger(declared)) {
+  console.error('GUARD FAILED: public/bank/index.json carries no summary.items count to check against');
+  process.exit(1);
+}
+if (items.length !== declared) {
+  console.error(`GUARD FAILED: walked ${items.length} items from ${files.length} files, but index.json declares ${declared}. A check that reads the wrong field names sees nothing and passes.`);
+  process.exit(1);
+}
+
+const seen = new Map();
+for (const it of items) seen.set(sectionOf(it), (seen.get(sectionOf(it)) || 0) + 1);
+const countGaps = [];
+for (const [track, sections] of Object.entries(index.counts || {})) {
+  for (const [section, n] of Object.entries(sections || {})) {
+    const got = seen.get(`${track}|${section}`) ?? 0;
+    if (got !== n) countGaps.push(`${track}|${section}: index.json counts ${n}, this check walked ${got}`);
+  }
+}
+if (countGaps.length) {
+  console.error('GUARD FAILED: a section is missing from this check, so its share would pass unmeasured:');
+  for (const g of countGaps) console.error('  - ' + g);
+  process.exit(1);
+}
+
+const declaredMcq = Object.values(index.types || {}).reduce((sum, t) => sum + (t?.mcq || 0), 0);
+const walkedMcq = items.filter((it) => typeOf(it) === 'mcq').length;
+if (walkedMcq !== declaredMcq) {
+  console.error(`GUARD FAILED: index.json counts ${declaredMcq} mcq items, this check walked ${walkedMcq}`);
+  process.exit(1);
+}
+
+const tested = selfTest(items);
+const { rows, unkeyed, multiAnswerMcq } = tally(items);
+
+const order = [...rows.keys()].sort((a, b) => {
+  const [ta, sa] = a.split('|');
+  const [tb, sb] = b.split('|');
+  if (ta !== tb) return ta === 'gulf' ? -1 : 1; // the Gulf track first: it is the exam users sit
+  return rows.get(b).failing / rows.get(b).items - rows.get(a).failing / rows.get(a).items;
+});
+
+const lines = [];
+const breaches = [];
+const debt = [];
+const totals = { items: 0, failing: 0, exempt: 0, queue: 0, blocked: 0, restricted: 0, ncOnly: 0, byTrack: {} };
+for (const k of order) {
+  const r = rows.get(k);
+  const share = r.failing / r.items;
+  // A blocked item carries the cue and can never change, so the reachable target is the higher of the
+  // section floor and the blocked count. Where blocked is under the floor, as it is in every section
+  // today, the queue is the same number either way.
+  const target = Math.max(Math.floor(sectionFloor * r.items), r.blocked);
+  const queue = Math.max(0, r.failing - target);
+  const bad = share > sectionFloor;
+  totals.items += r.items;
+  totals.failing += r.failing;
+  totals.exempt += r.exempt;
+  totals.queue += queue;
+  totals.blocked += r.blocked;
+  totals.restricted += r.restricted;
+  totals.ncOnly += r.ncOnly;
+  const [track] = k.split('|');
+  const t = (totals.byTrack[track] ||= { items: 0, failing: 0, queue: 0 });
+  t.items += r.items;
+  t.failing += r.failing;
+  t.queue += queue;
+  lines.push(
+    `${k.padEnd(28)} ${String(r.items).padStart(5)} items  ${String(r.failing).padStart(5)} failing  ` +
+      `${(share * 100).toFixed(1).padStart(5)}%  limit ${(sectionFloor * 100).toFixed(1)}%  ` +
+      `changes ${String(queue).padStart(4)}  ${r.exempt} exempt  ${r.blocked ? `${r.blocked} licence-blocked` : ''}  ${bad ? 'FAIL' : 'ok'}`
+  );
+  if (bad) debt.push(`${k}: ${r.failing} of ${r.items} items carry the cue (${(share * 100).toFixed(1)}%, limit ${(sectionFloor * 100).toFixed(1)}%), ${queue} to change`);
+}
+
+// The ratchet. A section that is over the limit today is not allowed to get worse while the content
+// pass works through it, and a section that has been cleaned is not allowed to come back.
+let baseline = null;
+let baselineHistory = { state: baselinePath ? 'unread' : 'no-baseline', revisions: 0 };
+if (baselinePath) {
+  if (writeBaseline) {
+    const out = {
+      written_at: new Date().toISOString(),
+      tree: arg('tree', 'unrecorded'),
+      floors,
+      sections: Object.fromEntries(order.map((k) => [k, { items: rows.get(k).items, failing: rows.get(k).failing }])),
+    };
+    fs.writeFileSync(baselinePath, JSON.stringify(out, null, 2) + '\n');
+    if (!quiet) console.log(`baseline written: ${baselinePath} (${order.length} sections, ${totals.failing} failing)`);
+  }
+  baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+
+  // The ratchet is monotonic: no section's recorded count may ever go up, committed or not.
+  const history = committedMinimum(baselinePath);
+  baselineHistory = { state: history.state, revisions: history.revisions };
+  const recorded = baseline.sections || {};
+  if (baseline.floors && JSON.stringify(baseline.floors) !== JSON.stringify(floors)) {
+    breaches.push(`the baseline was written under different floors (${JSON.stringify(baseline.floors)}) than this check runs (${JSON.stringify(floors)}), so its counts are not comparable. Regenerate it with --write-baseline.`);
+  }
+  if (history.state === 'ok') {
+    for (const [k, v] of Object.entries(recorded)) {
+      const floor = history.minimum.get(k);
+      if (!floor) {
+        if (v.failing > 0) {
+          breaches.push(`${k}: carries ${v.failing} items with the cue and no committed revision of the baseline records this section, so nothing is ratcheted. Run --write-baseline to record it; from there it may only go down.`);
+        }
+        continue;
+      }
+      if (v.failing > floor.failing) {
+        breaches.push(`${k}: the baseline records ${v.failing} items with the cue, up from ${floor.failing} committed at ${floor.sha}. The baseline is a ratchet and may only be lowered: raising it is how a red build is turned green.`);
+      }
+    }
+    for (const [k, floor] of history.minimum) {
+      if (!(k in recorded)) {
+        breaches.push(`${k}: dropped from the baseline, which recorded ${floor.failing} items with the cue at ${floor.sha}. A section cannot be removed from the ratchet by deleting its line.`);
+      }
+    }
+  } else if (!quiet) {
+    console.log(`  baseline history not compared: ${history.state}. The ratchet is unenforced until the file is committed.`);
+  }
+
+  for (const d of debt) {
+    const k = d.slice(0, d.indexOf(': '));
+    const was = baseline.sections?.[k]?.failing;
+    const now = rows.get(k).failing;
+    if (Number.isInteger(was) && now > was) {
+      breaches.push(`${k}: ${now} items carry the cue, up from ${was} in the baseline (${baselinePath}). The content pass may not add to the queue.`);
+    }
+  }
+} else {
+  breaches.push(...debt);
+}
+
+const report = {
+  floors,
+  tree: { head: headTree, bankUncommittedFiles: bankDirty },
+  population: { items: items.length, mcq: walkedMcq, singleAnswer: totals.items, unkeyed, multiAnswerMcq },
+  totals,
+  sections: order.map((k) => {
+    const r = rows.get(k);
+    const target = Math.max(Math.floor(sectionFloor * r.items), r.blocked);
+    return { key: k, items: r.items, failing: r.failing, blocked: r.blocked, restricted: r.restricted, noncommercialOnly: r.ncOnly, exempt: r.exempt, share: r.failing / r.items, changes: Math.max(0, r.failing - target) };
+  }),
+  breaches,
+  debt: baseline ? debt : [],
+  baselineHistory,
+  selfTest: tested,
+};
+
+if (asJson) {
+  console.log(JSON.stringify(report, null, 2));
+} else if (!quiet) {
+  console.log(`option length: tree ${headTree}${bankDirty === null ? '' : bankDirty ? ` (public/bank has ${bankDirty} uncommitted change(s))` : ' (public/bank clean)'}, ${items.length} items in ${files.length} files, ${totals.items} single-answer mcq items, ${order.length} sections, self-test ${tested}/${tested}`);
+  if (multiAnswerMcq) console.log(`  ${multiAnswerMcq} mcq items carry more than one key and are outside this rule`);
+  if (unkeyed) console.log(`  ${unkeyed} mcq items carry no usable key and are outside this rule`);
+  console.log(lines.join('\n'));
+  for (const [track, t] of Object.entries(totals.byTrack)) {
+    console.log(`${track.toUpperCase().padEnd(28)} ${String(t.items).padStart(5)} items  ${String(t.failing).padStart(5)} failing  ${((t.failing / t.items) * 100).toFixed(1).padStart(5)}%  changes ${String(t.queue).padStart(4)}`);
+  }
+  console.log(`TOTAL${' '.repeat(23)} ${String(totals.items).padStart(5)} items  ${String(totals.failing).padStart(5)} failing  ${((totals.failing / totals.items) * 100).toFixed(1).padStart(5)}%  changes ${String(totals.queue).padStart(4)}`);
+  if (totals.blocked) {
+    const worst = order.map((k) => ({ k, r: rows.get(k) })).filter((x) => x.r.blocked).sort((a, b) => b.r.blocked / b.r.items - a.r.blocked / a.r.items)[0];
+    console.log(`  ${totals.blocked} of the ${totals.failing} failing items carry a no-derivatives licence and must not be rewritten; ${totals.failing - totals.blocked} may be fixed. ${totals.restricted} items here carry a restricted licence of any kind: ${totals.restricted - totals.ncOnly} no-derivatives, and ${totals.ncOnly} noncommercial only, which allows a rewrite but forbids a paid tier.`);
+    console.log(`  The queue is unaffected where a section's blocked share sits under the ${(sectionFloor * 100).toFixed(1)}% limit: the worst is ${worst.k} at ${worst.r.blocked} of ${worst.r.items} (${((worst.r.blocked / worst.r.items) * 100).toFixed(1)}%). The floor this bank can never go below is ${totals.blocked} items, ${((totals.blocked / totals.items) * 100).toFixed(1)}%.`);
+  }
+}
+
+if (baseline && debt.length) {
+  console.log(`\n${debt.length} section(s) are over the ${(sectionFloor * 100).toFixed(1)}% limit and at or below their baseline: ${totals.queue} items of work, printed above. The baseline is a ratchet, not a pass: this build fails if any of them gets worse.`);
+}
+
+if (breaches.length) {
+  console.error(`\nOPTION LENGTH: ${breaches.length} section(s) can be answered by measuring the options:`);
+  for (const b of breaches) console.error('  - ' + b);
+  console.error('  The rule and the floors are in scripts/option-length-rule.mjs. Do not raise the section');
+  console.error('  limit to get a build through: raising it is how a section stays answerable by length.');
+  process.exit(1);
+}
+if (!asJson && !quiet) console.log(baseline && debt.length
+  ? 'OK: no section carries the length cue above its recorded count.'
+  : '\nOK: no section carries the length cue above the limit.');

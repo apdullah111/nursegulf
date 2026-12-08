@@ -1,0 +1,115 @@
+{
+  "id": "nclex-rn-2026-test-plan",
+  "exam": "NCLEX-RN",
+  "publisher": "National Council of State Boards of Nursing (NCSBN)",
+  "edition": "2026",
+  "effective_from": "April 2026",
+  "source": {
+    "url": "https://www.ncsbn.org/public-files/2026_RN_Test%20Plan_English-F.pdf",
+    "title": "2026 NCLEX-RN Test Plan",
+    "pages": 56,
+    "read_on": "2026-12-08",
+    "read_how": "the full document, converted to text and read page by page; every figure below is quoted from it, not inferred",
+    "note": "The nclex.com copy of the same plan answers a plain fetch with an HTML stub, so the NCSBN public-files URL is the one cited."
+  },
+  "client_needs_categories": [
+    {
+      "name": "Safe and Effective Care Environment",
+      "subcategories": ["Management of Care", "Safety and Infection Prevention and Control"]
+    },
+    { "name": "Health Promotion and Maintenance", "subcategories": ["Health Promotion and Maintenance"] },
+    { "name": "Psychosocial Integrity", "subcategories": ["Psychosocial Integrity"] },
+    {
+      "name": "Physiological Integrity",
+      "subcategories": [
+        "Basic Care and Comfort",
+        "Pharmacological and Parenteral Therapies",
+        "Reduction of Risk Potential",
+        "Physiological Adaptation"
+      ]
+    }
+  ],
+  "subcategories": [
+    { "section_id": "management_of_care", "name": "Management of Care", "category": "Safe and Effective Care Environment", "range": [15, 21] },
+    { "section_id": "safety_infection", "name": "Safety and Infection Prevention and Control", "category": "Safe and Effective Care Environment", "range": [10, 16] },
+    { "section_id": "health_promotion", "name": "Health Promotion and Maintenance", "category": "Health Promotion and Maintenance", "range": [6, 12] },
+    { "section_id": "psychosocial", "name": "Psychosocial Integrity", "category": "Psychosocial Integrity", "range": [6, 12] },
+    { "section_id": "basic_care", "name": "Basic Care and Comfort", "category": "Physiological Integrity", "range": [6, 12] },
+    { "section_id": "pharmacology", "name": "Pharmacological and Parenteral Therapies", "category": "Physiological Integrity", "range": [13, 19] },
+    { "section_id": "reduction_risk", "name": "Reduction of Risk Potential", "category": "Physiological Integrity", "range": [9, 15] },
+    { "section_id": "physiological_adaptation", "name": "Physiological Adaptation", "category": "Physiological Integrity", "range": [11, 17] }
+  ],
+  "length": {
+    "minimum_items": 85,
+    "maximum_items": 150,
+    "time_limit_minutes": 300,
+    "time_limit_includes_breaks": true,
+    "at_minimum_length": {
+      "content_area_items": 52,
+      "case_study_items": 18,
+      "unscored_pretest_items": 15
+    },
+    "note": "The plan states the length is determined by the candidate's responses, so a fixed-length claim is wrong for this exam."
+  },
+  "clinical_judgment": {
+    "model": "NCSBN Clinical Judgment Measurement Model (NCJMM)",
+    "case_study_sets": 3,
+    "items_per_set": 6,
+    "case_study_items": 18,
+    "standalone_share": "approximately 10% of items, selected depending on exam length",
+    "steps": [
+      "recognize cues",
+      "analyze cues",
+      "prioritize hypotheses",
+      "generate solutions",
+      "take action",
+      "evaluate outcomes"
+    ],
+    "note": "A case study holds six items, one per step. The plan counts case studies outside the content-area percentages because clinical judgment is integrated."
+  },
+  "item_formats": {
+    "plan_statement": "Candidates may be administered stand-alone items and case studies as well as items written in multiple formats. The plan does not enumerate the formats and points to the NCLEX Candidate Tutorial for them, so a list of formats cannot be cited to the plan itself.",
+    "formats": [
+      { "id": "mcq", "name": "Multiple choice, one key", "named_by": "tutorial" },
+      { "id": "sata", "name": "Multiple response, more than one key", "named_by": "tutorial" },
+      { "id": "cloze", "name": "Cloze, drop-down selection", "named_by": "tutorial" },
+      { "id": "highlight", "name": "Highlight text in a case", "named_by": "tutorial" },
+      { "id": "matrix", "name": "Matrix or grid of rows and columns", "named_by": "tutorial" },
+      { "id": "bowtie", "name": "Bowtie, two actions and two conditions", "named_by": "tutorial" },
+      { "id": "case_study", "name": "Case study item set", "named_by": "plan" }
+    ],
+    "scoring": {
+      "partial_credit_for_multi_key_items": true,
+      "methods_named_by_plan": ["plus/minus", "zero/one", "rationale"],
+      "site_implements": "plus/minus",
+      "site_states_which_method": false,
+      "note": "The plan names three partial-credit methods and says there is partial credit where more than one key exists. The site implements plus/minus (credit is hits minus misses, floored at zero) and offers a partial or all-or-nothing switch, but no page names the method, and bowtie, matrix and cloze items are scored all-or-nothing with nothing saying so."
+    }
+  },
+  "retracted_claims": [
+    {
+      "phrase": "nine NCLEX categories",
+      "because": "The plan publishes four Client Needs categories and eight subcategories. Nine was never a number in it, and the content-shares card beside the same sentence already renders eight."
+    },
+    {
+      "phrase": "Computer adaptive",
+      "because": "The plan describes a variable-length exam whose length is set by the candidate's responses. Naming the delivery technology on the site is a claim the plan does not make in those words, and it was being shown as a fact beside the item count."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "no-blooms-cognitive-level",
+      "what_is_missing": "No Bloom's cognitive level is recorded on any item, and nothing on the site says which level an item sits at.",
+      "where_it_would_show": "item metadata, the review screen, and any claim that the bank matches the plan's item-writing guidance",
+      "status": "open",
+      "why_it_matters": "The plan describes items by cognitive level. Without the field, the bank cannot be measured against that, and copy that implies it would be unsupported."
+    },
+    {
+      "id": "no-partial-credit-statement",
+      "what_is_missing": "The site implements plus/minus partial credit and offers a partial or all-or-nothing switch, but no page names which of the plan's three methods it uses, and nothing says that bowtie, matrix and cloze items are scored all-or-nothing.",
+      "where_it_would_show": "the practice item, the results screen and the pathways page",
+      "status": "open",
+      "why_it_matters": "A candidate cannot tell from the site how a multi-key item is scored, and the plan names three different methods. Behaviour without a statement is a claim the reader has to guess."
+    }
+  ]
+}

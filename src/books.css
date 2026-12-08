@@ -14,6 +14,7 @@
 .books-lic{font:600 var(--fs-micro)/1 var(--ff-body);color:var(--c-ok-ink);background:var(--c-ok-soft);border:1px solid var(--c-ok-line);border-radius:var(--r-2);padding:4px 8px}
 .books-lic.nc{color:var(--c-warn-ink);background:var(--c-warn-soft);border-color:var(--c-warn-line)}
 .books-dl{align-self:flex-start;margin-top:var(--sp-2);text-decoration:none}
+.books-alt{align-self:flex-start;font:500 var(--fs-meta)/1.4 var(--ff-body);color:var(--c-ink-3)}
 .books-foot{margin-top:var(--sp-5)}
 
 /* Nothing in this section may push the page wider than the phone it is read on. */

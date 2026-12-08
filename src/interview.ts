@@ -11,7 +11,7 @@
  *  why: the page shows that line where the source line would be, so a reader is never left to guess.
  */
 
-import { shuffleItem } from './interview-shuffle.mjs';
+import { shuffleCollection } from './interview-shuffle.mjs';
 
 export type Source = { label: string; url?: string | null };
 
@@ -88,9 +88,9 @@ export const sortedCollections = (bank: Bank): Collection[] =>
     .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.name.localeCompare(b.name));
 
 /** The items as served. Every mode reads its options through here, so Read and Test show the
- *  same drawn order; see interview-shuffle.mjs for why the order is drawn at all. */
+ *  same order; see interview-shuffle.mjs for how the order is drawn and why. */
 export const itemsOf = (c: Collection): Item[] =>
-  Array.isArray(c.items) ? c.items.filter((i) => i && i.id && i.prompt).map(shuffleItem) : [];
+  Array.isArray(c.items) ? shuffleCollection(c.items.filter((i) => i && i.id && i.prompt)) : [];
 
 /** An item the test mode can ask: options to pick from, and an index that is one of them. */
 export const answerable = (i: Item) =>

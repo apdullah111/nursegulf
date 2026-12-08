@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { IconDownload, IconSearch, IconX } from '@tabler/icons-react';
-import { BOOKS, CATS, Book } from './books';
+import { BOOKS, CATS, Book, bookUrl } from './books';
 import './books.css';
 
 /**
@@ -26,8 +26,11 @@ function BookCard({ b }: { b: Book }) {
         <span className={'books-lic' + (b.licence.includes('NC') ? ' nc' : '')}>{b.licence}</span>
         {tags.map((t) => <span key={t} className="tag">{t}</span>)}
       </div>
-      <a className="btn p books-dl" href={b.download}>
+      <a className="btn p books-dl" href={bookUrl(b)}>
         <IconDownload size={16} stroke={2} />Download PDF
+      </a>
+      <a className="books-alt" href={b.download} target="_blank" rel="noreferrer">
+        Or the publisher&rsquo;s own copy
       </a>
     </article>
   );

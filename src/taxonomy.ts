@@ -79,7 +79,7 @@ export const SPECS: Record<TrackId, ExamSpec> = {
     paceMinutes: 2.4,
     options: 4,
     facts: [
-      'Computer adaptive, 85 to 150 items',
+      '85 to 150 items, length set by your answers',
       'Five-hour limit, breaks included',
       'At the minimum length: 52 content items, 18 case-study items, 15 unscored pretest items',
       'Three case studies of six items, one per clinical-judgment step',

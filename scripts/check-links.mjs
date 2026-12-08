@@ -7,8 +7,11 @@
    for it, and nothing compared the two lists.
 
    So this compares them. The targets are:
-     * every route the router knows, from scripts/routes.mjs (the same list the sitemap is built
-       from, so this cannot drift from the build without the build noticing too);
+     * every route the router knows, from scripts/routes.mjs - both the app-route lists and
+       SITEMAP_ROUTES, which are not the same list;
+     * every URL the served sitemap advertises, read from the sitemap itself rather than from the
+       list that writes it, because on 8 December SITEMAP_ROUTES held 54 urls while the app-route
+       lists held 31, and the 23 published pages in the difference were never asked for;
      * every internal href in the served HTML, found by crawling the pages, which is how a route
        added in code and forgotten in prerender gets caught.
 
@@ -37,7 +40,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { ROUTES, APP_ROUTES_WITH_BLOCKS, EXTRA_ROUTES } from './routes.mjs';
+import { ROUTES, APP_ROUTES_WITH_BLOCKS, EXTRA_ROUTES, SITEMAP_ROUTES } from './routes.mjs';
 
 const args = process.argv.slice(2);
 const dirAt = args.indexOf('--dir');
@@ -112,6 +115,9 @@ if (CRAWL_ONLY) {
   }
 } else {
   for (const r of [...ROUTES, ...APP_ROUTES_WITH_BLOCKS, ...EXTRA_ROUTES]) add(routePath(r.path), 'routes.mjs');
+  /* The sitemap's own list, which is the one a crawler and a reader follow. Checking the app routes
+     and calling it "every route" is how 23 published pages went unasked. */
+  for (const r of SITEMAP_ROUTES) add(routePath(r.path), 'routes.mjs (sitemap list)');
 }
 
 /* The smallest page the canary saw, by visible text. A page that answers 200 and carries nothing
@@ -192,6 +198,30 @@ if (DIR) {
     const r = await fetchText(new URL('404.html', LIVE).href);
     if (r.status === 200) notFoundBody = normalise(r.body);
   } catch { /* no 404 document to compare against; the status check still runs */ }
+}
+
+/* What the site publishes, as opposed to what we think it publishes. Read from the sitemap artefact
+   itself: a URL it names is a URL a reader can reach, so it is asked for here whatever routes.mjs
+   says. A sitemap URL the route lists do not know is reported, because that is the drift this check
+   exists to catch, and it is checked rather than skipped either way. */
+try {
+  const xml = DIR
+    ? (existsSync(join(DIR, 'sitemap.xml')) ? readFileSync(join(DIR, 'sitemap.xml'), 'utf8') : '')
+    : (await fetchText(new URL('sitemap.xml', LIVE).href)).body;
+  let listed = 0;
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    let path;
+    try { path = new URL(m[1].trim()).pathname; } catch { continue; }
+    if (!path.startsWith(BASE)) continue;
+    listed += 1;
+    if (!targets.has(path)) {
+      add(path, 'the served sitemap, which routes.mjs does not list');
+      softNote('in the sitemap but not in routes.mjs', path);
+    }
+  }
+  if (!listed) softNote('no sitemap', 'sitemap.xml carried no url under the base path, so it could not widen the targets');
+} catch (e) {
+  softNote('sitemap unreadable', `${e.message}; the targets are the route lists only`);
 }
 
 const seen = new Set();

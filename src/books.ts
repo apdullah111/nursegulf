@@ -9,9 +9,10 @@
  * BOOKS_BASE is where the files are served from. It is one constant so the files can move without
  * touching a card.
  */
-/* Where the files come from today. Each book's own publisher serves it, so a click downloads the
-   PDF with no interstitial and nothing of ours in the middle. When the archive item is verified,
-   these become one base URL and a file name; the card face does not change. */
+/* The files are served from our own archive item, verified 27 of 27 on 8 Dec 2026: every PDF answers
+   an anonymous byte range, the remote sizes match the local copies and a full download hashed
+   identical. Each book keeps its publisher URL in `download`, which the card offers as a fallback
+   link, so an archive that ever stops answering is one click from the source and not a dead end. */
 export const ARCHIVE_BASE = 'https://archive.org/download/nursegulf-open-nursing-library/';
 
 export type Cat = { key: string; label: string };
@@ -67,5 +68,5 @@ export const BOOKS: Book[] = [
   { slug: "tmu_vitalsign", file: "tmu_vitalsign.pdf", title: "Vital Sign Measurement Across the Lifespan (1st Canadian edition)", publisher: "Toronto Metropolitan University (Ryerson) Pressbooks", authors: "Jennifer L. Lapum; Margaret Verkuyl; Wendy Garcia; Oona St-Amant; Andy Tan", edition: 1, year: 2018, licence: "CC BY 4.0", source: "https://pressbooks.library.torontomu.ca/vitalsign/", categories: ["fundamentals"], purpose: "How to take and interpret every vital sign, with normal ranges across age groups.", pages: 228, mb: 2.9, download: "https://pressbooks.library.torontomu.ca/vitalsign/open/download?type=pdf" }
 ];
 
-export const bookUrl = (b: Book) => b.download;
+export const bookUrl = (b: Book) => ARCHIVE_BASE + b.file;
 export const totalMb = BOOKS.reduce((s, b) => s + b.mb, 0);

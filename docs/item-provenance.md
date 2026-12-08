@@ -7,7 +7,7 @@ was it read?** An item that cannot answer it does not go in. Size is not a reaso
 
 | Tier | How it is recorded | What it means |
 | --- | --- | --- |
-| 1. Grounded in a published open source | the `source` block below | The tested fact and the correct answer come from one cited sentence of a source anyone can open. The item is written for this bank; the fact is not. |
+| 1. Grounded in a published open source | the `source` block below | The tested fact and the correct answer come from one cited source anyone can open; the sentence stating it is ours. The item is written for this bank; the fact is not. |
 | 2. Copied from this repository's other bank | `copied_from`, `copied_at`, `copied_reason`, source topic in `tags` | Verbatim reuse of an item we already wrote, with its id recorded so the original can be traced and never silently edited through the copy. |
 | 3. Written to the blueprint | the batch-level `disclaimer` only | An original item written to a named sub-section with no single cited sentence behind it. This is what the 1,300 oldest items are. It is honest, and it is the tier we are trying to stop adding. |
 
@@ -57,18 +57,19 @@ A grid item carried by two pages:
   noncommercial source cannot sit behind a paid tier. The gate tests this boolean and never parses
   the `licence` string, because a licence string is prose and prose drifts. A territorial licence
   that does not cover this bank's audience counts as noncommercial for this purpose.
-- `grounds`: names the sentence, the row or the table entry the tested fact comes from, and quotes
-  it where the exact words are the point - a number, a threshold, a clinical term, a licence
-  condition - because a paraphrase of a figure drifts and cannot be checked. Where the point is only
-  that the source covers the concept, paraphrase is correct, because inventing a quotation to cover
-  a concept is worse than describing it. Either way the grounds must be specific enough that it
-  could not be true of a different chapter: if it would still read correctly against another source,
-  it is too vague to check.
-  - Quote, because the number is the fact: `"Administer 30 mL/kg crystalloid for hypotension or
-    lactate > 4mmol/L."`
-  - Paraphrase, because the concept is the fact: the chapter describes warm shock as the stage in
-    which cardiac output is increased and systemic vascular resistance is decreased, with skin that
-    is warm to the touch.
+- `grounds`: names the sentence, the row or the table entry the tested fact comes from, and states
+  that fact in our own words, naming the source. Nothing is pasted, whatever the licence: not a
+  sentence from a public-domain federal document, not one from a CC BY-NC review, not one from
+  anything. A value is a fact and is reproduced exactly - `180 mg`, `45`, `Stage 1`, `8 x 10^9/L` -
+  inside our own sentence, because a paraphrased figure drifts and cannot be checked; the prose
+  around the value is ours. The grounds must be specific enough that it could not be true of a
+  different chapter: if it would still read correctly against another source, it is too vague to
+  check.
+  - Value carried exactly, sentence ours: the source's fluid figure is 30 mL/kg crystalloid for
+    hypotension or a lactate above 4 mmol/L.
+  - Concept only, so entirely ours: the chapter describes warm shock as the stage in which cardiac
+    output is increased and systemic vascular resistance is decreased, with skin that is warm to the
+    touch.
 - `adaptation`: one line on what the item did with the source, what the source does not cover, and -
   in a multi-source block - which keyed element each source carries. Not "both sources support the
   item": the split, named.
@@ -76,7 +77,13 @@ A grid item carried by two pages:
 ## Acceptable sources
 
 - Open textbooks with a licence that permits reuse with attribution: Open RN / WisTech Open
-  (CC BY 4.0), OpenStax, WHO, CDC, NHS, and equivalent government or intergovernmental guidance.
+  (CC BY 4.0), OpenStax, and equivalent open educational resources.
+- US federal material - CDC, MedlinePlus, NIH, AHRQ - is public domain and needs no flag. It is the
+  cheapest permissive source we have.
+- WHO and NHS are not on that list. WHO material is usually CC BY-NC-SA and would carry the flag, and
+  its regional offices publish under their own terms; NHS content sits under a UK licence written for
+  a UK audience. Either is usable only with the licence checked against
+  [`docs/bank-question-standard.md`](bank-question-standard.md), and expect it to be flagged.
 - NCBI Bookshelf, including StatPearls, cited with the book and shelf id.
 - Peer-reviewed open-access articles, cited with the DOI.
 - Our own items, as tier 2, through `copied_from`.
