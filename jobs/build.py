@@ -1730,6 +1730,11 @@ def emit(rows,probe=False):
     except Exception: pass
     _lh=_best
     CHECKED={v['url']:v.get('last_check') for k,v in (_lh or {}).items() if k.startswith('jobs:') and v.get('url')}
+    for _sc in (os.path.join(os.path.dirname(os.path.abspath(__file__)),'last_checked.json'),'/downloads/nursegulf/last_checked.json'):
+        try: _d=json.load(open(_sc))
+        except Exception: continue
+        for _u,_v in (_d or {}).items():
+            if _u and not CHECKED.get(_u): CHECKED[_u]=(_v or {}).get('date') if isinstance(_v,dict) else _v
     print('last_checked: %d rows carry a real reading'%len(CHECKED),file=sys.stderr)
     _rb=[r for r in rows if robots_skipped(r.get('url'))]
     if _rb:
