@@ -1032,7 +1032,12 @@
   function gatedHere() {
     if (state.session) return false;
     var r = routeName();
-    if (r === 'privacy' || r === 'credits') return false;
+    /* The CV check runs entirely in the browser: it reads a file the visitor chose, writes nothing
+       to an account and needs no session, and the page says so. Asking for an account before a
+       signed-out visitor can even choose a file is a wall in front of the reading, which is the one
+       thing this gate is not for. Exempting the route rather than adding selectors also covers any
+       control the page grows later. */
+    if (r === 'privacy' || r === 'credits' || r === 'cv') return false;
     return true;
   }
 
