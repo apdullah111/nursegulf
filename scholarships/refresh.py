@@ -33,6 +33,7 @@ Usage:
   python3 refresh.py --report        re-check, print the table, write nothing
   python3 refresh.py --only ID       one entry, for debugging
   python3 refresh.py --offline       no network; recompute sweep counts only
+  python3 refresh.py --lint          refuse a date that arrives without its sentence
 """
 import argparse, datetime, html, json, os, re, socket, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -69,6 +70,7 @@ def norm(s):
     for a, b in (('\u2019', "'"), ('\u2018', "'"), ('\u201c', '"'), ('\u201d', '"'),
                  ('\u2013', '-'), ('\u2014', '-'), ('\u00a0', ' '), ('\u2009', ' ')):
         s = s.replace(a, b)
+    s = re.sub(r'[:;,\.\|\u00b7\u2022\-\u2013\u2014]+', '', s)
     return re.sub(r'\s+', '', s).lower()
 
 
@@ -175,14 +177,46 @@ def check(entry, today):
 
 
 # --------------------------------------------------------------------- main
+MONTHS = ('january|february|march|april|may|june|july|august|september|october|november|december'
+          '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
+DATEISH = re.compile(r'\b(20\d\d|19\d\d)\b|\b(' + MONTHS + r')\b', re.I)
+
+
+def lint(feed):
+    """A date may only be on a card with the sentence it came from.
+
+    This is the gate the workflow runs before any sweep: an entry that carries a deadline date,
+    or text with a month or a year in it, must also carry deadline_quote and a cited page. It is
+    what stops the next person adding a scholarship from adding a bare date.
+    """
+    bad = []
+    for e in feed['entries']:
+        text = (e.get('deadline_text') or e.get('deadline') or '')
+        has_date = bool(e.get('deadline_date')) or bool(DATEISH.search(text))
+        if not has_date:
+            continue
+        if not e.get('deadline_quote'):
+            bad.append((e['id'], 'shows a date with no quoted sentence', text[:70]))
+        elif not (e.get('deadline_source') or e.get('url')):
+            bad.append((e['id'], 'has a quote but no page it came from', text[:70]))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report', action='store_true', help='print, write nothing')
     ap.add_argument('--offline', action='store_true', help='no network')
     ap.add_argument('--only')
+    ap.add_argument('--lint', action='store_true', help='refuse a date without its sentence')
     a = ap.parse_args()
 
     feed = json.load(open(FEED, encoding='utf-8'))
+    if a.lint:
+        bad = lint(feed)
+        for i, why, text in bad:
+            print('LINT %-34s %-40s %s' % (i, why, text))
+        print('%d entries, %d with a date and no sentence' % (len(feed['entries']), len(bad)))
+        return 1 if bad else 0
     today = datetime.date.today().isoformat()
     entries = feed['entries']
     todo = [e for e in entries if not a.only or e['id'] == a.only]

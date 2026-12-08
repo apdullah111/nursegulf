@@ -55,3 +55,8 @@ one of them matters, open the page and re-verify by hand, then set `last_checked
 3. Set `deadline_date` only if that page writes the full date, year included.
 4. Set `deadline_source` if the deadline is not on the entry's own `url`.
 5. Run `python3 scholarships/refresh.py --only <id>` and confirm it comes back `verified`.
+
+Step 2 is not optional and it is enforced: `python3 scholarships/refresh.py --lint` fails on any
+entry that shows a date without the sentence it came from, and the daily job runs that check
+before it sweeps. A bare date cannot be committed, so there is no way to add a scholarship and
+leave its evidence behind.

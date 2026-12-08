@@ -44,6 +44,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: no date without the sentence it came from
+        run: python3 scholarships/refresh.py --lint
+
       - name: re-check every entry against the page it cites
         run: python3 scholarships/refresh.py | tee /tmp/sweep.txt
 
