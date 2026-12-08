@@ -871,25 +871,25 @@
    "item_type": "highlight",
    "stem": "A client is four hours after a bowel operation. Findings: Pulse 118/min and thready | Blood pressure 100/64 mmHg | Cool pale skin with capillary refill of 4 seconds | Urine output 25 mL in the last two hours | Respiratory rate 22/min | Wound dressing dry. Click to highlight the three findings that suggest hypovolaemia.",
    "options": [
+    "Urine output 25 mL in the last two hours",
+    "Respiratory rate 22/min",
+    "Blood pressure 100/64 mmHg",
     "Pulse 118/min and thready",
     "Cool pale skin with capillary refill of 4 seconds",
-    "Urine output 25 mL in the last two hours",
-    "Blood pressure 100/64 mmHg",
-    "Respiratory rate 22/min",
     "Wound dressing dry"
    ],
    "explanation_correct": "A thready tachycardia, cool pale skin with delayed refill and a falling urine output show reduced circulating volume. The pressure is still maintained because of compensation, a mildly raised respiratory rate is a general response, and a dry dressing is reassuring.",
    "explanations_wrong": {
-    "3": "A maintained pressure of 100/64 mmHg can mask a developing deficit.",
-    "4": "A respiratory rate of 22/min is only mildly raised.",
+    "1": "A respiratory rate of 22/min is only mildly raised.",
+    "2": "A maintained pressure of 100/64 mmHg can mask a developing deficit.",
     "5": "A dry dressing suggests no visible bleeding rather than no loss."
    },
    "key_point": "Hypovolaemia: thready pulse, cool skin, low urine output before the pressure falls.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    4
    ],
    "id": "nclex-1361"
   },

@@ -739,25 +739,25 @@
    "item_type": "highlight",
    "stem": "A client has been lying in the same position for several hours. Findings: A reddened area over the sacrum that does not blanch | Skin over the sacrum feels firmer and warmer than the surrounding area | Mild pain reported over the sacrum | Skin over the heels is intact and warm | Temperature 37.1 C | Passing urine normally. Click to highlight the three findings that indicate pressure damage.",
    "options": [
-    "A reddened area over the sacrum that does not blanch",
-    "Skin over the sacrum feels firmer and warmer than the surrounding area",
     "Mild pain reported over the sacrum",
+    "Passing urine normally",
     "Skin over the heels is intact and warm",
     "Temperature 37.1 C",
-    "Passing urine normally"
+    "Skin over the sacrum feels firmer and warmer than the surrounding area",
+    "A reddened area over the sacrum that does not blanch"
    ],
    "explanation_correct": "Non-blanching redness with a firmer warmer area and pain over the sacrum is early pressure damage and needs immediate pressure relief. Intact warm heels, a normal temperature and normal urine output are not signs of damage.",
    "explanations_wrong": {
-    "3": "Intact warm heel skin does not indicate pressure damage.",
-    "4": "A temperature of 37.1 C is normal.",
-    "5": "Passing urine normally is unrelated to the skin findings."
+    "1": "Passing urine normally is unrelated to the skin findings.",
+    "2": "Intact warm heel skin does not indicate pressure damage.",
+    "3": "A temperature of 37.1 C is normal."
    },
    "key_point": "Early pressure damage: non-blanching red, painful, firm and warm.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
-    1,
-    2
+    4,
+    5
    ],
    "id": "nclex-1390"
   },

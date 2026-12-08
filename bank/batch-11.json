@@ -64,27 +64,27 @@
    "item_type": "highlight",
    "stem": "A 58-year-old man has had two black tarry stools and fainted. Findings: Heart rate 124/min | Blood pressure 92/58 mmHg | Capillary refill 4 seconds | Haemoglobin 6.8 g/dL | Lactate 3.1 mmol/L | Temperature 36.6 C. Click to highlight the three findings that show he is in shock.",
    "options": [
-    "Heart rate 124/min",
-    "Blood pressure 92/58 mmHg",
     "Capillary refill 4 seconds",
+    "Temperature 36.6 C",
+    "Blood pressure 92/58 mmHg",
+    "Heart rate 124/min",
     "Haemoglobin 6.8 g/dL",
-    "Lactate 3.1 mmol/L",
-    "Temperature 36.6 C"
+    "Lactate 3.1 mmol/L"
    ],
    "explanation_correct": "Tachycardia, hypotension and delayed capillary refill are bedside signs of inadequate perfusion. The haemoglobin and lactate support the picture but are laboratory values rather than perfusion findings at the bedside.",
    "explanations_wrong": {
-    "3": "A haemoglobin of 6.8 g/dL shows the severity of the loss but does not itself demonstrate the perfusion state.",
-    "4": "A lactate of 3.1 mmol/L indicates hypoperfusion but is a laboratory marker rather than a bedside perfusion sign.",
-    "5": "A temperature of 36.6 C is normal and tells you nothing about perfusion."
+    "1": "A temperature of 36.6 C is normal and tells you nothing about perfusion.",
+    "4": "A haemoglobin of 6.8 g/dL shows the severity of the loss but does not itself demonstrate the perfusion state.",
+    "5": "A lactate of 3.1 mmol/L indicates hypoperfusion but is a laboratory marker rather than a bedside perfusion sign."
    },
    "key_point": "Shock at the bedside: pulse up, pressure down, refill slow.",
    "case_id": "nclex-case-005",
    "cj_step": "recognize cues",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    3
    ],
    "id": "nclex-0201"
   },

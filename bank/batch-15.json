@@ -69,23 +69,23 @@
    "item_type": "highlight",
    "stem": "A 2-year-old boy has had diarrhoea and vomiting for three days. Findings: Lethargic but rousable | Sunken eyes | No tears when crying | Capillary refill 4 seconds | Last wet nappy ten hours ago | Temperature 38.1 C | Heart rate 168/min. Click to highlight the three findings that show severe dehydration.",
    "options": [
-    "Sunken eyes",
-    "No tears when crying",
-    "Capillary refill 4 seconds",
-    "Last wet nappy ten hours ago",
     "Temperature 38.1 C",
+    "Capillary refill 4 seconds",
+    "No tears when crying",
+    "Sunken eyes",
+    "Last wet nappy ten hours ago",
     "Heart rate 168/min"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    3
    ],
    "explanation_correct": "Sunken eyes, absent tears and delayed capillary refill are the classic signs of severe dehydration in a toddler. The dry nappy, fever and tachycardia support the picture but are less specific on their own.",
    "explanations_wrong": {
-    "3": "A long gap between wet nappies points to low urine output but can also occur with poor intake alone.",
-    "4": "A temperature of 38.1 C indicates infection and does not itself grade dehydration.",
+    "0": "A temperature of 38.1 C indicates infection and does not itself grade dehydration.",
+    "4": "A long gap between wet nappies points to low urine output but can also occur with poor intake alone.",
     "5": "Tachycardia accompanies many illnesses including fever, so it is not specific to dehydration."
    },
    "key_point": "Severe dehydration: sunken eyes, no tears, slow refill.",

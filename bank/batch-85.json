@@ -819,25 +819,25 @@
    "item_type": "highlight",
    "stem": "A client on a medical unit is being reviewed. Findings: Respiratory rate has risen from 18 to 30/min | New confusion since the last check | Blood pressure 92/54 mmHg, down from 128/76 mmHg | Urine output 20 mL in the last two hours | Temperature 38.4 C | Pain 2/10 in the knee. Click to highlight the three findings that require immediate escalation.",
    "options": [
-    "Respiratory rate has risen from 18 to 30/min",
-    "New confusion since the last check",
-    "Blood pressure 92/54 mmHg, down from 128/76 mmHg",
+    "Pain 2/10 in the knee",
     "Urine output 20 mL in the last two hours",
+    "New confusion since the last check",
     "Temperature 38.4 C",
-    "Pain 2/10 in the knee"
+    "Blood pressure 92/54 mmHg, down from 128/76 mmHg",
+    "Respiratory rate has risen from 18 to 30/min"
    ],
    "explanation_correct": "A rising respiratory rate, new confusion and a falling blood pressure are the findings that show a client is deteriorating and need escalation at once. The low urine output and fever are reported with them but the three above are the immediate trigger, and the knee pain is not related.",
    "explanations_wrong": {
-    "3": "Low urine output is reported but follows the perfusion findings in urgency.",
-    "4": "A temperature of 38.4 C indicates infection but is not the immediate trigger alone.",
-    "5": "Knee pain at 2/10 does not indicate deterioration."
+    "0": "Knee pain at 2/10 does not indicate deterioration.",
+    "1": "Low urine output is reported but follows the perfusion findings in urgency.",
+    "3": "A temperature of 38.4 C indicates infection but is not the immediate trigger alone."
    },
    "key_point": "Deterioration: rising breathing rate, new confusion, falling pressure.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "id": "nclex-1294"
   }

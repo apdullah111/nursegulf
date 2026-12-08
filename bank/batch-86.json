@@ -897,25 +897,25 @@
    "item_type": "highlight",
    "stem": "A client with type 1 diabetes is being observed after a dose of insulin. Findings: Sweating with cool clammy skin | Tremor of both hands | Confusion that is new | Heart rate 108/min | Blood glucose 210 mg/dL one hour ago | Passing urine normally. Click to highlight the three findings that suggest hypoglycaemia.",
    "options": [
+    "Heart rate 108/min",
     "Sweating with cool clammy skin",
     "Tremor of both hands",
+    "Passing urine normally",
     "Confusion that is new",
-    "Heart rate 108/min",
-    "Blood glucose 210 mg/dL one hour ago",
-    "Passing urine normally"
+    "Blood glucose 210 mg/dL one hour ago"
    ],
    "explanation_correct": "Sweating with cool clammy skin, tremor and new confusion are the adrenergic and neurological signs of a low glucose, and the glucose is checked at once. A mildly raised pulse follows the adrenergic response rather than defining it, a reading an hour old does not show the level now, and passing urine normally is unrelated.",
    "explanations_wrong": {
-    "3": "A pulse of 108/min is a general stress response and less specific than the other signs.",
-    "4": "A glucose taken an hour ago does not reflect the level now.",
-    "5": "Passing urine normally is unrelated to hypoglycaemia."
+    "0": "A pulse of 108/min is a general stress response and less specific than the other signs.",
+    "3": "Passing urine normally is unrelated to hypoglycaemia.",
+    "5": "A glucose taken an hour ago does not reflect the level now."
    },
    "key_point": "Low glucose: sweaty, shaky, confused. Check the glucose now.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "id": "nclex-1327"
   },

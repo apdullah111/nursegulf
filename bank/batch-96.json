@@ -624,24 +624,24 @@
    "stem": "A client with a weak swallow is set up for lunch. Observations: The nurse sits him upright in the chair. The nurse checks his mouth after each few spoonfuls. The nurse gives him thin soup through a straw. The nurse keeps suction within reach. The nurse adds his crushed tablets to a full glass of water. The nurse leaves him alone to eat quickly. Which observations are correct practice? Select all that apply.",
    "options": [
     "The nurse sits him upright in the chair",
-    "The nurse checks his mouth after each few spoonfuls",
-    "The nurse keeps suction within reach",
-    "The nurse gives him thin soup through a straw",
     "The nurse adds his crushed tablets to a full glass of water",
-    "The nurse leaves him alone to eat quickly"
+    "The nurse leaves him alone to eat quickly",
+    "The nurse keeps suction within reach",
+    "The nurse checks his mouth after each few spoonfuls",
+    "The nurse gives him thin soup through a straw"
    ],
    "explanation_correct": "Sitting upright, checking the mouth for pocketed food and keeping suction ready are the safe practices for a weak swallow.",
    "explanations_wrong": {
-    "3": "Thin fluids through a straw are the hardest thing for a weak swallow.",
-    "4": "Crushed tablets in a large volume of water risk aspiration.",
-    "5": "Leaving him alone to eat quickly removes supervision at the moment choking can happen."
+    "1": "Crushed tablets in a large volume of water risk aspiration.",
+    "2": "Leaving him alone to eat quickly removes supervision at the moment choking can happen.",
+    "5": "Thin fluids through a straw are the hardest thing for a weak swallow."
    },
    "key_point": "Weak swallow at meals: upright, mouth checked, suction ready, never unsupervised.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    4
    ],
    "id": "nclex-1595"
   },
@@ -653,25 +653,25 @@
    "item_type": "highlight",
    "stem": "A nurse is leaving the room of a client on contact precautions. Observations: The nurse removes the gloves first. The nurse cleans hands before leaving the room. The nurse removes the mask by the front surface. The nurse removes the gown before the gloves. The nurse touches the door handle with a gloved hand. The nurse keeps the same gloves on to write at the desk. Which observations are correct? Select all that apply.",
    "options": [
-    "The nurse removes the gloves first",
-    "The nurse cleans hands before leaving the room",
-    "The nurse removes the mask by the front surface",
     "The nurse removes the gown before the gloves",
     "The nurse touches the door handle with a gloved hand",
-    "The nurse keeps the same gloves on to write at the desk"
+    "The nurse keeps the same gloves on to write at the desk",
+    "The nurse removes the mask by the front surface",
+    "The nurse removes the gloves first",
+    "The nurse cleans hands before leaving the room"
    ],
    "explanation_correct": "Gloves come off first, hand hygiene follows and the mask is handled by its front surface, which is the correct removal order.",
    "explanations_wrong": {
-    "3": "The gown comes off before the mask but after the gloves, not before them.",
-    "4": "Touching the door handle with a gloved hand spreads contamination.",
-    "5": "Gloves are not worn to write at the desk outside the room."
+    "0": "The gown comes off before the mask but after the gloves, not before them.",
+    "1": "Touching the door handle with a gloved hand spreads contamination.",
+    "2": "Gloves are not worn to write at the desk outside the room."
    },
    "key_point": "PPE removal: gloves first, gown, mask by the front, hand hygiene last.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
-    0,
-    1,
-    2
+    3,
+    4,
+    5
    ],
    "id": "nclex-1596"
   },

@@ -69,24 +69,24 @@
    "item_type": "highlight",
    "stem": "A 68-year-old woman has sudden left arm and leg weakness and slurred speech. Findings: Symptom onset 55 minutes ago | Computed tomography shows no haemorrhage | INR 1.0 | Blood pressure 176/94 mmHg | Glucose 132 mg/dL | Temperature 36.8 C. Click to highlight the three findings that support her eligibility for thrombolysis.",
    "options": [
-    "Symptom onset 55 minutes ago",
+    "Temperature 36.8 C",
     "Computed tomography shows no haemorrhage",
-    "INR 1.0",
+    "Symptom onset 55 minutes ago",
     "Blood pressure 176/94 mmHg",
-    "Glucose 132 mg/dL",
-    "Temperature 36.8 C"
+    "INR 1.0",
+    "Glucose 132 mg/dL"
    ],
    "explanation_correct": "Treatment within the window, no blood on imaging and a normal INR are the three findings that open the door to thrombolysis. The blood pressure is acceptable at this level and the glucose and temperature are not eligibility criteria.",
    "explanations_wrong": {
+    "0": "A temperature of 36.8 C is normal and does not bear on thrombolysis eligibility.",
     "3": "A pressure of 176/94 mmHg is below the treatment threshold of 185/110, so it does not decide eligibility either way.",
-    "4": "A glucose of 132 mg/dL is close to normal and is not an eligibility finding, although hypoglycaemia must be excluded.",
-    "5": "A temperature of 36.8 C is normal and does not bear on thrombolysis eligibility."
+    "5": "A glucose of 132 mg/dL is close to normal and is not an eligibility finding, although hypoglycaemia must be excluded."
    },
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "key_point": "Thrombolysis hinges on time, no haemorrhage on imaging and normal clotting.",
    "case_id": "nclex-case-006",

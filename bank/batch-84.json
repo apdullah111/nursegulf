@@ -541,25 +541,25 @@
    "item_type": "highlight",
    "stem": "A baby is five days old and the community nurse is visiting. Findings: Temperature 38.2 C | Feeding much less than yesterday | Grunting with a respiratory rate of 70/min | Yellow discharge from the umbilicus | Weight down 9% from birth | Passing wet nappies six times a day. Click to highlight the three findings that need urgent review.",
    "options": [
-    "Temperature 38.2 C",
-    "Grunting with a respiratory rate of 70/min",
-    "Yellow discharge from the umbilicus",
     "Feeding much less than yesterday",
+    "Temperature 38.2 C",
+    "Yellow discharge from the umbilicus",
+    "Passing wet nappies six times a day",
     "Weight down 9% from birth",
-    "Passing wet nappies six times a day"
+    "Grunting with a respiratory rate of 70/min"
    ],
    "explanation_correct": "A fever, grunting with a raised respiratory rate and discharge from the umbilicus are signs of a possible serious infection in a newborn and need urgent review. Reduced feeding is a warning too, but the fever, breathing and cord findings are the ones that make this urgent.",
    "explanations_wrong": {
-    "3": "Reduced feeding matters and is reported, but it is less specific than the fever and breathing findings.",
-    "4": "A 9% weight loss is within the range that is monitored rather than an emergency sign.",
-    "5": "Six wet nappies a day suggests hydration is being maintained."
+    "0": "Reduced feeding matters and is reported, but it is less specific than the fever and breathing findings.",
+    "3": "Six wet nappies a day suggests hydration is being maintained.",
+    "4": "A 9% weight loss is within the range that is monitored rather than an emergency sign."
    },
    "key_point": "Newborn: fever, grunting, cord discharge mean urgent review.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    5
    ],
    "id": "gulf-1299"
   },

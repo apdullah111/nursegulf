@@ -735,25 +735,25 @@
    "item_type": "highlight",
    "stem": "A man is four hours after a road traffic collision with a suspected internal injury. Findings: Pulse 116/min and thready | Blood pressure 104/70 mmHg | Cool pale skin with delayed capillary refill | Respiratory rate 24/min | Anxious and restless | Urine output 20 mL in the last two hours. Click to highlight the three findings that suggest early shock.",
    "options": [
+    "Anxious and restless",
     "Pulse 116/min and thready",
-    "Cool pale skin with delayed capillary refill",
     "Urine output 20 mL in the last two hours",
-    "Blood pressure 104/70 mmHg",
     "Respiratory rate 24/min",
-    "Anxious and restless"
+    "Cool pale skin with delayed capillary refill",
+    "Blood pressure 104/70 mmHg"
    ],
    "explanation_correct": "A thready tachycardia, cool pale skin with delayed refill and a falling urine output are the signs of reduced perfusion in early shock. The pressure is still maintained, which is why it is not a reliable early sign, and anxiety with a mildly raised respiratory rate is a general response.",
    "explanations_wrong": {
-    "3": "A maintained pressure of 104/70 mmHg can hide early shock, since compensation keeps it up.",
-    "4": "A respiratory rate of 24/min is a general stress response rather than the clearest perfusion sign.",
-    "5": "Anxiety is a general response and less specific than the perfusion findings."
+    "0": "Anxiety is a general response and less specific than the perfusion findings.",
+    "3": "A respiratory rate of 24/min is a general stress response rather than the clearest perfusion sign.",
+    "5": "A maintained pressure of 104/70 mmHg can hide early shock, since compensation keeps it up."
    },
    "key_point": "Early shock: tachycardia, cool skin, falling urine output before the pressure drops.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "id": "gulf-1172"
   },

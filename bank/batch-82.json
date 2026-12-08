@@ -677,25 +677,25 @@
    "item_type": "highlight",
    "stem": "A client is 20 minutes into a blood transfusion. Findings: Temperature 38.7 C with rigors | New back and flank pain | Blood pressure 92/56 mmHg | Urine dark red | Respiratory rate 20/min | Skin warm and dry. Click to highlight the three findings that indicate an acute reaction.",
    "options": [
-    "Temperature 38.7 C with rigors",
     "New back and flank pain",
-    "Urine dark red",
     "Blood pressure 92/56 mmHg",
+    "Temperature 38.7 C with rigors",
+    "Urine dark red",
     "Respiratory rate 20/min",
     "Skin warm and dry"
    ],
    "explanation_correct": "Fever with rigors, new back or flank pain and dark red urine are the signs of an acute haemolytic transfusion reaction and the transfusion must be stopped at once. The pressure is falling as a consequence, the respiratory rate is only mildly raised and warm dry skin is not a specific sign.",
    "explanations_wrong": {
-    "3": "A falling pressure follows the reaction rather than being one of its defining signs.",
+    "1": "A falling pressure follows the reaction rather than being one of its defining signs.",
     "4": "A respiratory rate of 20/min is only mildly raised.",
     "5": "Warm dry skin does not indicate a transfusion reaction."
    },
    "key_point": "Transfusion reaction: fever with rigors, back pain, dark urine.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    3
    ],
    "id": "gulf-1253"
   },
@@ -707,25 +707,25 @@
    "item_type": "highlight",
    "stem": "A mother asks how she can tell her newborn is feeding well. Findings: Content after most feeds | Passing soft yellow stools several times a day | Wet nappies six or more times a day | Weight down 8% on day three | Feeds lasting 5 minutes only | Nipples painful throughout. Click to highlight the three findings that show feeding is going well.",
    "options": [
-    "Content after most feeds",
-    "Passing soft yellow stools several times a day",
-    "Wet nappies six or more times a day",
-    "Weight down 8% on day three",
     "Feeds lasting 5 minutes only",
+    "Wet nappies six or more times a day",
+    "Passing soft yellow stools several times a day",
+    "Content after most feeds",
+    "Weight down 8% on day three",
     "Nipples painful throughout"
    ],
    "explanation_correct": "A content baby with frequent soft yellow stools and six or more wet nappies a day is feeding well. A weight loss of 8% by day three is within the usual range but needs watching, and short painful feeds suggest the attachment needs help.",
    "explanations_wrong": {
-    "3": "A weight loss of 8% by day three is within the usual range and is monitored rather than a sign of good feeding.",
-    "4": "Five minute feeds may mean the baby is not draining the breast.",
+    "0": "Five minute feeds may mean the baby is not draining the breast.",
+    "4": "A weight loss of 8% by day three is within the usual range and is monitored rather than a sign of good feeding.",
     "5": "Pain throughout the feed suggests the attachment needs adjusting."
    },
    "key_point": "Feeding well: content, yellow stools, six wet nappies a day.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    3
    ],
    "id": "gulf-1254"
   },

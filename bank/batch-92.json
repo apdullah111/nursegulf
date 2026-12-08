@@ -402,25 +402,25 @@
    "item_type": "highlight",
    "stem": "A client with type 2 diabetes is being reviewed. Findings: Attends his annual eye screening | Checks his feet daily | Has an HbA1c above his target | Smokes 15 cigarettes a day | Blood pressure 128/76 mmHg with no review of his kidney function or cholesterol recorded | Walks 20 minutes most days. Click to highlight the three findings that need action.",
    "options": [
-    "Has an HbA1c above his target",
+    "Checks his feet daily",
+    "Attends his annual eye screening",
     "Smokes 15 cigarettes a day",
     "Blood pressure 128/76 mmHg with no review of his kidney function or cholesterol recorded",
-    "Attends his annual eye screening",
-    "Checks his feet daily",
-    "Walks 20 minutes most days"
+    "Walks 20 minutes most days",
+    "Has an HbA1c above his target"
    ],
    "explanation_correct": "An HbA1c above target, smoking and an incomplete review of the other risk factors are the gaps to act on. Attending screening, daily foot checks and regular walking are already protective.",
    "explanations_wrong": {
-    "3": "Attending eye screening is a protective behaviour.",
-    "4": "Checking his feet daily protects him from ulceration.",
-    "5": "Walking most days is protective."
+    "0": "Checking his feet daily protects him from ulceration.",
+    "1": "Attending eye screening is a protective behaviour.",
+    "4": "Walking most days is protective."
    },
    "key_point": "Diabetes review: act on the HbA1c, smoking and the remaining risk checks.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-1490"
   }

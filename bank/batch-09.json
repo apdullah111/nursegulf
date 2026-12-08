@@ -65,17 +65,17 @@
    "stem": "A 19-year-old woman with asthma is breathless and can speak only single words. Findings: Respiratory rate 34/min | SpO2 89% on room air | Peak expiratory flow 38% of predicted | Heart rate 128/min | Intercostal retractions | Speaks in single words. Click to highlight the three findings that show a severe exacerbation.",
    "options": [
     "SpO2 89% on room air",
-    "Peak expiratory flow 38% of predicted",
-    "Speaks in single words",
     "Heart rate 128/min",
-    "Intercostal retractions",
-    "Respiratory rate 34/min"
+    "Respiratory rate 34/min",
+    "Speaks in single words",
+    "Peak expiratory flow 38% of predicted",
+    "Intercostal retractions"
    ],
    "explanation_correct": "Hypoxia, a peak flow below half of predicted and inability to speak in sentences are the markers of a severe attack that need immediate treatment. The other findings support the picture but are less specific on their own.",
    "explanations_wrong": {
-    "3": "A heart rate of 128/min is a response to the attack and appears in milder exacerbations too.",
-    "4": "Retractions indicate increased work of breathing but are not one of the defining severity markers.",
-    "5": "A respiratory rate of 34/min is abnormal but a fast rate alone does not define severity."
+    "1": "A heart rate of 128/min is a response to the attack and appears in milder exacerbations too.",
+    "2": "A respiratory rate of 34/min is abnormal but a fast rate alone does not define severity.",
+    "5": "Retractions indicate increased work of breathing but are not one of the defining severity markers."
    },
    "key_point": "Severe asthma: hypoxia, peak flow under 50%, cannot speak in sentences.",
    "case_id": "nclex-case-004",
@@ -83,8 +83,8 @@
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    3,
+    4
    ],
    "id": "nclex-0151"
   },

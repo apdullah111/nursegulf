@@ -64,27 +64,27 @@
    "item_type": "highlight",
    "stem": "A 24-year-old man with type 1 diabetes has vomiting, drowsiness and deep rapid breathing. Results: Glucose 512 mg/dL | pH 7.12 | Bicarbonate 8 mEq/L | Large urine ketones | Potassium 5.2 mEq/L | Respiratory rate 30/min. Click to highlight the three findings that confirm ketoacidosis.",
    "options": [
-    "pH 7.12",
-    "Bicarbonate 8 mEq/L",
-    "Large urine ketones",
     "Glucose 512 mg/dL",
+    "Respiratory rate 30/min",
+    "Large urine ketones",
+    "pH 7.12",
     "Potassium 5.2 mEq/L",
-    "Respiratory rate 30/min"
+    "Bicarbonate 8 mEq/L"
    ],
    "explanation_correct": "Ketoacidosis is confirmed by a metabolic acidosis with a low bicarbonate and significant ketones. Hyperglycaemia alone occurs in other states, and the potassium and respiratory rate are consequences rather than the diagnostic triad.",
    "explanations_wrong": {
-    "3": "Hyperglycaemia is expected in ketoacidosis but also occurs in hyperosmolar states without significant ketosis.",
-    "4": "A potassium of 5.2 mEq/L is common at presentation because insulin deficiency drives potassium out of cells, and it does not confirm the diagnosis.",
-    "5": "Deep rapid breathing is a compensatory response to the acidosis, not one of the defining findings."
+    "0": "Hyperglycaemia is expected in ketoacidosis but also occurs in hyperosmolar states without significant ketosis.",
+    "1": "Deep rapid breathing is a compensatory response to the acidosis, not one of the defining findings.",
+    "4": "A potassium of 5.2 mEq/L is common at presentation because insulin deficiency drives potassium out of cells, and it does not confirm the diagnosis."
    },
    "key_point": "Ketoacidosis: acidosis, low bicarbonate, ketones.",
    "case_id": "nclex-case-002",
    "cj_step": "recognize cues",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-0051"
   },

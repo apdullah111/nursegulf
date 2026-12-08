@@ -171,25 +171,25 @@
    "item_type": "highlight",
    "stem": "A nurse receives handover on four clients. Findings: Blood pressure 132/78 mmHg after a settled night | Heart rate 118/min since the last check | Cool clammy skin with mottled knees | Urine output 15 mL in the past hour | Temperature 37.4 C with a healing incision | Pain 3/10 at the surgical site relieved by the last dose. Click to highlight the three findings that require immediate follow-up.",
    "options": [
-    "Heart rate 118/min since the last check",
-    "Cool clammy skin with mottled knees",
-    "Urine output 15 mL in the past hour",
-    "Blood pressure 132/78 mmHg after a settled night",
+    "Pain 3/10 at the surgical site relieved by the last dose",
     "Temperature 37.4 C with a healing incision",
-    "Pain 3/10 at the surgical site relieved by the last dose"
+    "Cool clammy skin with mottled knees",
+    "Heart rate 118/min since the last check",
+    "Blood pressure 132/78 mmHg after a settled night",
+    "Urine output 15 mL in the past hour"
    ],
    "explanation_correct": "Tachycardia, cool clammy mottled skin and oliguria together show hypoperfusion, which is why these three need immediate assessment and escalation rather than the stable or expected findings.",
    "explanations_wrong": {
-    "3": "A pressure of 132/78 mmHg is within normal limits and does not need urgent follow-up.",
-    "4": "A temperature of 37.4 C with a healing incision is a near-normal finding.",
-    "5": "Pain at 3/10 that has been relieved by the prescribed dose does not indicate deterioration."
+    "0": "Pain at 3/10 that has been relieved by the prescribed dose does not indicate deterioration.",
+    "1": "A temperature of 37.4 C with a healing incision is a near-normal finding.",
+    "4": "A pressure of 132/78 mmHg is within normal limits and does not need urgent follow-up."
    },
    "key_point": "Tachycardia, clammy skin and oliguria together mean hypoperfusion.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-0746"
   },
@@ -202,24 +202,24 @@
    "stem": "A client with acute kidney injury has these results: Potassium 6.8 mEq/L | Sodium 136 mEq/L | Haemoglobin 10.9 g/dL | Creatinine 2.6 mg/dL | Bicarbonate 18 mEq/L | Glucose 132 mg/dL. Click to highlight the three results that require action today.",
    "options": [
     "Potassium 6.8 mEq/L",
-    "Creatinine 2.6 mg/dL",
-    "Bicarbonate 18 mEq/L",
-    "Sodium 136 mEq/L",
     "Haemoglobin 10.9 g/dL",
-    "Glucose 132 mg/dL"
+    "Bicarbonate 18 mEq/L",
+    "Glucose 132 mg/dL",
+    "Creatinine 2.6 mg/dL",
+    "Sodium 136 mEq/L"
    ],
    "explanation_correct": "A potassium of 6.8 mEq/L can cause a fatal dysrhythmia, a creatinine of 2.6 mg/dL shows the kidney injury is active and a bicarbonate of 18 mEq/L shows the acidosis that goes with it, so all three drive treatment today.",
    "explanations_wrong": {
-    "3": "A sodium of 136 mEq/L is within the normal range and needs no action in this client with kidney injury.",
-    "4": "A haemoglobin of 10.9 g/dL is mildly low and is expected with chronic kidney disease.",
-    "5": "A glucose of 132 mg/dL is only mildly raised and does not require urgent action."
+    "1": "A haemoglobin of 10.9 g/dL is mildly low and is expected with chronic kidney disease.",
+    "3": "A glucose of 132 mg/dL is only mildly raised and does not require urgent action.",
+    "5": "A sodium of 136 mEq/L is within the normal range and needs no action in this client with kidney injury."
    },
    "key_point": "In kidney injury: potassium, creatinine and bicarbonate drive treatment.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    4
    ],
    "id": "nclex-0747"
   },
@@ -231,24 +231,24 @@
    "item_type": "highlight",
    "stem": "A nurse reviews the chart before a client has a colonoscopy. Notes read: Surgeon explained the risks and benefits yesterday | Client asked two questions which were answered | Interpreter present and documented | Consent form is unsigned | Client has not been told about the alternatives | Appointment is booked for 0900. Click to highlight the three items that must be resolved before the procedure.",
    "options": [
+    "Appointment is booked for 0900",
+    "Surgeon explained the risks and benefits yesterday",
+    "Interpreter present and documented",
     "Consent form is unsigned",
     "Client has not been told about the alternatives",
-    "Surgeon explained the risks and benefits yesterday",
-    "Client asked two questions which were answered",
-    "Interpreter present and documented",
-    "Appointment is booked for 0900"
+    "Client asked two questions which were answered"
    ],
    "explanation_correct": "An unsigned form, a missing discussion of alternatives and an undocumented interpreter are the gaps that leave consent incomplete, because informed consent requires all three elements to be in place before the procedure.",
    "explanations_wrong": {
-    "2": "The surgeon's explanation of risks and benefits is documented and meets that part of the requirement.",
-    "3": "Questions that were answered show the client had the chance to clarify what he was told.",
-    "4": "A documented interpreter shows the discussion was accessible to the client."
+    "1": "The surgeon's explanation of risks and benefits is documented and meets that part of the requirement.",
+    "2": "A documented interpreter shows the discussion was accessible to the client.",
+    "5": "Questions that were answered show the client had the chance to clarify what he was told."
    },
    "key_point": "Consent needs explanation, alternatives, understanding and a signature.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0,
-    1
+    3,
+    4
    ],
    "id": "nclex-0748"
   },
@@ -260,25 +260,25 @@
    "item_type": "highlight",
    "stem": "A client's evening note reads: Says he feels hopeless about the future | States his family would be better off without him | Has a plan to take his remaining tablets | Agrees to stay on the unit tonight | Asks for his phone to call his brother | Slept four hours without waking. Click to highlight the three statements that most strongly indicate acute risk.",
    "options": [
-    "States his family would be better off without him",
-    "Has a plan to take his remaining tablets",
-    "Says he feels hopeless about the future",
     "Agrees to stay on the unit tonight",
-    "Asks for his phone to call his brother",
-    "Slept four hours without waking"
+    "Says he feels hopeless about the future",
+    "Has a plan to take his remaining tablets",
+    "Slept four hours without waking",
+    "States his family would be better off without him",
+    "Asks for his phone to call his brother"
    ],
    "explanation_correct": "A specific plan, a sense of being a burden and hopelessness are the three statements that raise acute risk, and together they call for direct questioning and safety measures rather than reassurance.",
    "explanations_wrong": {
-    "3": "Agreeing to stay on the unit is a protective factor that lowers immediate risk.",
-    "4": "Asking to call his brother is neutral and may show a connection worth supporting.",
-    "5": "Sleeping four hours does not indicate acute suicide risk in a client who is otherwise engaging with care."
+    "0": "Agreeing to stay on the unit is a protective factor that lowers immediate risk.",
+    "3": "Sleeping four hours does not indicate acute suicide risk in a client who is otherwise engaging with care.",
+    "5": "Asking to call his brother is neutral and may show a connection worth supporting."
    },
    "key_point": "Plan, burden and hopelessness together mean acute risk.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
-    0,
     1,
-    2
+    2,
+    4
    ],
    "id": "nclex-0749"
   },
@@ -290,25 +290,25 @@
    "item_type": "highlight",
    "stem": "A nurse evaluates teaching for a client starting warfarin. The client says: I will keep my greens about the same each week | I will use ibuprofen for my headaches | I will have my blood tests when they are due | I will press on a cut until it stops bleeding | I will take a double dose if I miss one | I will tell my dentist that I take warfarin. Click to highlight the three statements that show the teaching has not been understood.",
    "options": [
-    "I will use ibuprofen for my headaches",
-    "I will take a double dose if I miss one",
-    "I will press on a cut until it stops bleeding",
     "I will keep my greens about the same each week",
+    "I will use ibuprofen for my headaches",
     "I will have my blood tests when they are due",
-    "I will tell my dentist that I take warfarin"
+    "I will tell my dentist that I take warfarin",
+    "I will take a double dose if I miss one",
+    "I will press on a cut until it stops bleeding"
    ],
    "explanation_correct": "Ibuprofen adds bleeding risk, a double dose causes over-anticoagulation and pressing hard on a cut is not the right response to bleeding on warfarin, so these three statements show the teaching did not land.",
    "explanations_wrong": {
-    "3": "Keeping greens consistent is exactly what the client was taught about vitamin K.",
-    "4": "Attending blood tests is correct and necessary for safe dosing.",
-    "5": "Telling the dentist is correct because dental work can cause bleeding."
+    "0": "Keeping greens consistent is exactly what the client was taught about vitamin K.",
+    "2": "Attending blood tests is correct and necessary for safe dosing.",
+    "3": "Telling the dentist is correct because dental work can cause bleeding."
    },
    "key_point": "Warfarin: no NSAIDs, no double doses, steady greens, keep INR checks.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    4,
+    5
    ],
    "id": "nclex-0750"
   }

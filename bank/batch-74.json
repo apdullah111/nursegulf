@@ -760,21 +760,21 @@
    "item_type": "highlight",
    "stem": "A 68-year-old woman became unwell an hour ago. Blood pressure 168/92 mmHg, pulse 88/min and regular, glucose 6.2 mmol/L. Her husband says her speech became slurred and her right arm went weak at about 10 am. She has no headache and no history of seizures. Highlight the finding that most strongly indicates the time treatment can start.",
    "options": [
-    "her speech became slurred and her right arm went weak at about 10 am",
+    "no history of seizures",
     "Blood pressure 168/92 mmHg",
-    "glucose 6.2 mmol/L",
-    "no history of seizures"
+    "her speech became slurred and her right arm went weak at about 10 am",
+    "glucose 6.2 mmol/L"
    ],
    "explanation_correct": "The time the symptoms began is what decides whether thrombolysis can be given, so the onset time is the key finding.",
    "explanations_wrong": {
+    "0": "The absence of seizures is reassuring but not the deciding finding.",
     "1": "Blood pressure is important for management but does not set the treatment window.",
-    "2": "The glucose excludes hypoglycaemia but does not give the onset time.",
-    "3": "The absence of seizures is reassuring but not the deciding finding."
+    "3": "The glucose excludes hypoglycaemia but does not give the onset time."
    },
    "key_point": "Stroke: the time symptoms started decides the treatment window.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "gulf-1027"
   }

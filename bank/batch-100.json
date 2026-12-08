@@ -855,25 +855,25 @@
    "item_type": "highlight",
    "stem": "A client with diabetic ketoacidosis is being treated. Observations: The potassium is falling after insulin started. The glucose is falling steadily. The client is drowsy and breathing deeply. The urine output is 15 mL/hour. The client is drinking well. The blood pressure is stable. Which observations need action? Select all that apply.",
    "options": [
-    "The potassium is falling after insulin started",
+    "The client is drinking well",
+    "The glucose is falling steadily",
     "The client is drowsy and breathing deeply",
     "The urine output is 15 mL/hour",
-    "The glucose is falling steadily",
-    "The client is drinking well",
-    "The blood pressure is stable"
+    "The blood pressure is stable",
+    "The potassium is falling after insulin started"
    ],
    "explanation_correct": "A falling potassium, drowsiness with deep breathing and very low urine output all need action during treatment of ketoacidosis.",
    "explanations_wrong": {
-    "3": "A steadily falling glucose is the expected response to treatment.",
-    "4": "Drinking well and a stable pressure are reassuring rather than concerning.",
-    "5": "A stable blood pressure does not need action in itself."
+    "0": "Drinking well and a stable pressure are reassuring rather than concerning.",
+    "1": "A steadily falling glucose is the expected response to treatment.",
+    "4": "A stable blood pressure does not need action in itself."
    },
    "key_point": "In DKA treatment, watch the potassium, the conscious level and the urine output.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
-    0,
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "id": "nclex-1715"
   },
@@ -885,25 +885,25 @@
    "item_type": "highlight",
    "stem": "A nurse is collecting a sputum specimen. Observations: The nurse asks the client to rinse his mouth with water first. The nurse collects the sample from deep in the chest with a hard cough. The nurse labels the pot at the bedside before sending it. The nurse collects saliva into the pot. The nurse leaves the pot on the locker until the end of the round. The nurse asks the client to breathe onto the pot. Which observations are correct practice? Select all that apply.",
    "options": [
-    "The nurse asks the client to rinse his mouth with water first",
     "The nurse collects the sample from deep in the chest with a hard cough",
     "The nurse labels the pot at the bedside before sending it",
-    "The nurse collects saliva into the pot",
     "The nurse leaves the pot on the locker until the end of the round",
+    "The nurse collects saliva into the pot",
+    "The nurse asks the client to rinse his mouth with water first",
     "The nurse asks the client to breathe onto the pot"
    ],
    "explanation_correct": "Rinsing the mouth, collecting a deep chest sample and labelling at the bedside are correct practice for a sputum specimen.",
    "explanations_wrong": {
+    "2": "Leaving the pot on a locker risks contamination and loss.",
     "3": "Saliva is not sputum and gives a useless result.",
-    "4": "Leaving the pot on a locker risks contamination and loss.",
     "5": "Breathing onto the pot does not collect a specimen."
    },
    "key_point": "Sputum sample: rinse, deep cough, label at the bedside, send promptly.",
-   "correct_index": 0,
+   "correct_index": 4,
    "correct_indices": [
     0,
     1,
-    2
+    4
    ],
    "id": "nclex-1716"
   },

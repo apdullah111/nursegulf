@@ -778,24 +778,24 @@
    "stem": "A nurse is preparing an intramuscular injection. Observations: The nurse checks the rights of the medicine against the chart. The nurse cleans the site and lets it dry. The nurse uses the same needle to draw up and inject. The nurse disposes of the needle in the sharps bin at once. The nurse recaps the needle with two hands. The nurse injects into a bruised area. Which observations are correct practice? Select all that apply.",
    "options": [
     "The nurse checks the rights of the medicine against the chart",
-    "The nurse cleans the site and lets it dry",
-    "The nurse disposes of the needle in the sharps bin at once",
-    "The nurse uses the same needle to draw up and inject",
     "The nurse recaps the needle with two hands",
-    "The nurse injects into a bruised area"
+    "The nurse cleans the site and lets it dry",
+    "The nurse uses the same needle to draw up and inject",
+    "The nurse injects into a bruised area",
+    "The nurse disposes of the needle in the sharps bin at once"
    ],
    "explanation_correct": "Checking the rights, letting the cleaned site dry and going straight to the sharps bin are all correct practice.",
    "explanations_wrong": {
+    "1": "Two handed recapping is how needlestick injuries happen.",
     "3": "Using the same needle to draw up and inject blunts it and adds pain.",
-    "4": "Two handed recapping is how needlestick injuries happen.",
-    "5": "A bruised area absorbs the medicine poorly."
+    "4": "A bruised area absorbs the medicine poorly."
    },
    "key_point": "Injection safety: check the rights, let the site dry, straight into the sharps bin.",
    "correct_index": 0,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    5
    ],
    "id": "nclex-1683"
   },
@@ -807,25 +807,25 @@
    "item_type": "highlight",
    "stem": "A nurse is worried about a deteriorating client and cannot reach the prescriber. Observations: The nurse records the observations and the time. The nurse calls the prescriber again and leaves a clear message. The nurse asks the nurse in charge for help. The nurse waits for the next round. The nurse asks the family to chase the doctor. The nurse stops monitoring until someone calls back. Which observations are correct practice? Select all that apply.",
    "options": [
+    "The nurse stops monitoring until someone calls back",
     "The nurse records the observations and the time",
-    "The nurse calls the prescriber again and leaves a clear message",
-    "The nurse asks the nurse in charge for help",
     "The nurse waits for the next round",
+    "The nurse asks the nurse in charge for help",
     "The nurse asks the family to chase the doctor",
-    "The nurse stops monitoring until someone calls back"
+    "The nurse calls the prescriber again and leaves a clear message"
    ],
    "explanation_correct": "Recording the findings, calling again with a clear message and involving the nurse in charge are the correct escalation steps.",
    "explanations_wrong": {
-    "3": "Waiting for the round delays care for a deteriorating client.",
-    "4": "Asking the family to chase the doctor shifts a clinical duty to them.",
-    "5": "Stopping monitoring leaves the client unsafe."
+    "0": "Stopping monitoring leaves the client unsafe.",
+    "2": "Waiting for the round delays care for a deteriorating client.",
+    "4": "Asking the family to chase the doctor shifts a clinical duty to them."
    },
    "key_point": "Escalation: record, call again with a clear message, involve the nurse in charge.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0,
     1,
-    2
+    3,
+    5
    ],
    "id": "nclex-1684"
   },

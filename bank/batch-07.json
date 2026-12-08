@@ -64,27 +64,27 @@
    "item_type": "highlight",
    "stem": "A 78-year-old woman is confused on the first day after hip surgery. Findings: SpO2 92% on room air | Temperature 37.8 C | Heart rate 104/min | Has not passed urine since 22:00 | Bladder palpable above the symphysis | Pain score 7/10. Click to highlight the three findings that most likely explain her new confusion.",
    "options": [
-    "SpO2 92% on room air",
     "Has not passed urine since 22:00",
+    "SpO2 92% on room air",
+    "Bladder palpable above the symphysis",
     "Pain score 7/10",
     "Temperature 37.8 C",
-    "Heart rate 104/min",
-    "Bladder palpable above the symphysis"
+    "Heart rate 104/min"
    ],
    "explanation_correct": "Hypoxia, urinary retention and uncontrolled pain are the three common, immediately correctable causes of postoperative delirium in an older adult, and each is present here.",
    "explanations_wrong": {
-    "3": "A temperature of 37.8 C is a low-grade finding that warrants monitoring but is less likely to be the main driver than the three selected.",
-    "4": "A heart rate of 104/min is consistent with pain and is a consequence rather than an independent cause.",
-    "5": "The palpable bladder is the sign of the retention, so it belongs with the retention rather than being a separate cause."
+    "2": "The palpable bladder is the sign of the retention, so it belongs with the retention rather than being a separate cause.",
+    "4": "A temperature of 37.8 C is a low-grade finding that warrants monitoring but is less likely to be the main driver than the three selected.",
+    "5": "A heart rate of 104/min is consistent with pain and is a consequence rather than an independent cause."
    },
    "key_point": "Post-op confusion in an older adult: check oxygen, bladder and pain first.",
    "case_id": "nclex-case-003",
    "cj_step": "recognize cues",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "nclex-0101"
   },

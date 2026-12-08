@@ -665,24 +665,24 @@
    "item_type": "highlight",
    "stem": "A client is learning to inject insulin. Observations: He washes his hands before drawing up. He rotates the sites he uses. He leaves the pen needle on the pen between doses. He stores the pen in the freezer. He checks the dose with a second nurse. He records the site he used. Which observations are correct practice? Select all that apply.",
    "options": [
-    "He washes his hands before drawing up",
-    "He rotates the sites he uses",
-    "He checks the dose with a second nurse",
     "He records the site he used",
-    "He leaves the pen needle on the pen between doses",
-    "He stores the pen in the freezer"
+    "He stores the pen in the freezer",
+    "He rotates the sites he uses",
+    "He washes his hands before drawing up",
+    "He checks the dose with a second nurse",
+    "He leaves the pen needle on the pen between doses"
    ],
    "explanation_correct": "Hand hygiene, site rotation and a written record of the site are correct practice.",
    "explanations_wrong": {
-    "2": "Checking a dose with a second nurse is safe practice rather than an error.",
-    "4": "A needle left on the pen allows air in and leaks insulin.",
-    "5": "Freezing damages insulin and it must not be used after that."
+    "1": "Freezing damages insulin and it must not be used after that.",
+    "4": "Checking a dose with a second nurse is safe practice rather than an error.",
+    "5": "A needle left on the pen allows air in and leaks insulin."
    },
    "key_point": "Insulin practice: clean hands, rotate sites, check the dose, record the site.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
     0,
-    1,
+    2,
     3
    ],
    "id": "nclex-1538"
@@ -698,14 +698,14 @@
     "He grills fish instead of frying it",
     "He reads food labels for saturated fat",
     "He eats porridge most mornings",
-    "He uses olive oil in place of butter",
     "He adds salt at the table",
+    "He uses olive oil in place of butter",
     "He drinks two sugary soft drinks daily"
    ],
    "explanation_correct": "Grilling, reading labels for saturated fat and using olive oil in place of butter all fit a heart healthy pattern.",
    "explanations_wrong": {
     "2": "Porridge is a high fibre choice and fits the plan rather than working against it.",
-    "4": "Adding salt at the table raises sodium intake and works against the plan.",
+    "3": "Adding salt at the table raises sodium intake and works against the plan.",
     "5": "Sugary drinks add calories and sugar without any benefit."
    },
    "key_point": "Heart healthy choices: grill, read labels, oats, olive oil instead of butter.",
@@ -713,7 +713,7 @@
    "correct_indices": [
     0,
     1,
-    3
+    4
    ],
    "id": "nclex-1539"
   }

@@ -835,25 +835,25 @@
    "item_type": "highlight",
    "stem": "A nurse is preparing to care for a client with suspected tuberculosis. Observations: The nurse fits a fit tested respirator before entering. The nurse keeps the door closed. The nurse asks the client to wear a surgical mask when leaving the room. The nurse wears a surgical mask only. The nurse takes the client to the shared bathroom down the corridor. The nurse opens the window and leaves the door open. Which observations are correct practice? Select all that apply.",
    "options": [
-    "The nurse fits a fit tested respirator before entering",
     "The nurse keeps the door closed",
+    "The nurse opens the window and leaves the door open",
     "The nurse asks the client to wear a surgical mask when leaving the room",
-    "The nurse wears a surgical mask only",
     "The nurse takes the client to the shared bathroom down the corridor",
-    "The nurse opens the window and leaves the door open"
+    "The nurse wears a surgical mask only",
+    "The nurse fits a fit tested respirator before entering"
    ],
    "explanation_correct": "A fit tested respirator, a closed door and a surgical mask on the client for any movement are the airborne precautions that matter.",
    "explanations_wrong": {
-    "3": "A surgical mask does not protect the nurse from airborne particles.",
-    "4": "A shared bathroom exposes other clients.",
-    "5": "Leaving the door open defeats the ventilation control."
+    "1": "Leaving the door open defeats the ventilation control.",
+    "3": "A shared bathroom exposes other clients.",
+    "4": "A surgical mask does not protect the nurse from airborne particles."
    },
    "key_point": "Tuberculosis: respirator, door closed, client masked for any movement.",
-   "correct_index": 0,
+   "correct_index": 5,
    "correct_indices": [
     0,
-    1,
-    2
+    2,
+    5
    ],
    "id": "nclex-1654"
   },
@@ -867,15 +867,15 @@
    "options": [
     "The assistant records a stable client's fluid balance",
     "The assistant reports a client who is more breathless than yesterday",
+    "The assistant teaches a client to use an inhaler",
     "The practical nurse changes a simple dressing",
     "The assistant decides whether a client needs oxygen",
-    "The assistant teaches a client to use an inhaler",
     "The practical nurse assesses a new chest pain"
    ],
    "explanation_correct": "Recording a stable fluid balance, reporting a change and a simple dressing all sit within the assistant's or practical nurse's role.",
    "explanations_wrong": {
-    "3": "Deciding on oxygen is a nursing assessment.",
-    "4": "Teaching an inhaler technique is not delegated to the assistant.",
+    "2": "Teaching an inhaler technique is not delegated to the assistant.",
+    "4": "Deciding on oxygen is a nursing assessment.",
     "5": "A new chest pain needs the registered nurse."
    },
    "key_point": "Match the task to the role: recording and reporting yes, assessment and teaching no.",
@@ -883,7 +883,7 @@
    "correct_indices": [
     0,
     1,
-    2
+    3
    ],
    "id": "nclex-1655"
   },
