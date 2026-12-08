@@ -1148,11 +1148,11 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
           label="Items in the bank"
           caption={track === 'gulf'
             ? `Across four nursing areas${caseTotal ? `, including ${caseTotal} case-study screens${caseSets ? ` in ${caseSets} sets` : ''}` : ''}, with an explanation for every option.`
-            : `Across nine NCLEX categories${caseTotal ? `, including ${caseTotal} case-study screens${caseSets ? ` in ${caseSets} sets` : ''}` : ''}, with an explanation for every option.`}
+            : `Across eight content areas${caseTotal ? `, including ${caseTotal} case-study screens${caseSets ? ` in ${caseSets} sets` : ''}` : ''}, with an explanation for every option.`}
         />
         <div className="hero-cards">
           <Tilt className="card pad glow preview" max={7}>
-            <div className="qtop"><span className="tag teal">{spec.name}</span><span>{spec.adaptive ? 'Computer adaptive' : 'Fixed length'}</span></div>
+            <div className="qtop"><span className="tag teal">{spec.name}</span><span>Fixed length</span></div>
             <ul className="facts">
               {spec.facts.map((f: string) => <li key={f}><IconCheck size={15} />{f}</li>)}
             </ul>
