@@ -12,6 +12,7 @@ import { ENTRIES as CREDIT_ENTRIES } from './Credits';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
+import { Documents } from './Documents';
 import { SiteFooter } from './SiteFooter';
 import { Books } from './Books';
 import { sectionCounts } from './bank';
@@ -110,6 +111,9 @@ function routeBody(id: string, summary?: any): string | null {
     );
   }
   if (id === 'pathways') return staticNav('pathways') + renderToStaticMarkup(<PathwaysHub go={noop} />);
+  /* Every row is in the served HTML: the build's snapshot is the initial state of the same
+     component the app renders, so the static page cannot drift from the live one. */
+  if (id === 'documents') return staticNav('documents') + renderToStaticMarkup(<Documents />);
   const page = PATHWAY_PAGES.find((p) => p.id === id);
   if (!page) return null;
   return staticNav(id) + renderToStaticMarkup(<PathwayPage page={page} go={noop} />);
@@ -198,6 +202,7 @@ export const APP_PATHS: string[] = [
 export const PRERENDER_ROUTES: { id: string; path: string }[] = [
   { id: 'home', path: '' },
   { id: 'pathways', path: 'pathways' },
+  { id: 'documents', path: 'documents' },
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
 ];

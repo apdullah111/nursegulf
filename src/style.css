@@ -909,3 +909,49 @@ body.exam-live .ng-auth-user{display:none !important}
 /* The founder line the owner approved, one line and nothing more. It sits under the footer's own
    sentence, and at 360 it wraps rather than pushing the links off the row. */
 .foot-founder{margin:6px 0 0;font:500 var(--fs-small) 'Inter Variable';color:var(--ink-2);letter-spacing:.005em}
+
+/* ---- documents: the face is the name and the download, the rest is behind Details ---- */
+.doc-wrap{padding:8px 0 40px;max-width:1100px;margin:0 auto}
+.doc-head{margin:18px 0 20px}
+.doc-kicker{display:block;font-size:var(--fs-meta);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:8px}
+.doc-lede{font-size:var(--fs-body);line-height:1.65;color:var(--ink-2);max-width:70ch;margin:0 0 10px}
+.doc-stamp{font-size:var(--fs-meta);color:var(--ink-3);margin:0}
+.doc-tools{display:flex;flex-direction:column;gap:10px;margin:16px 0 6px}
+.doc-search{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:var(--r-4);border:1px solid var(--line);background:var(--surface);color:var(--ink-3)}
+.doc-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:var(--fs-body)}
+.doc-search input::placeholder{color:var(--ink-3)}
+.doc-clear{display:inline-flex;border:0;background:none;color:var(--ink-3);cursor:pointer;padding:2px}
+.doc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.doc-chips a{font-size:var(--fs-small);padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);text-decoration:none;background:var(--surface)}
+.doc-chips a:hover{color:var(--ink);border-color:var(--line-strong)}
+.doc-note{font-size:var(--fs-small);color:var(--ink-3);line-height:1.6;margin:14px 0 0}
+.doc-foot{margin-top:26px;font-size:var(--fs-meta)}
+.doc-country{margin:30px 0 0}
+.doc-country h2{margin:0;font-size:var(--fs-sec)}
+.doc-count{margin:4px 0 0;font-size:var(--fs-small);color:var(--ink-3)}
+.doc-group{margin:18px 0 0}
+.doc-group h3{margin:0 0 4px;font-size:var(--fs-meta);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.doc-grid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:720px){.doc-grid{grid-template-columns:1fr 1fr;column-gap:26px}}
+@media(min-width:1080px){.doc-grid{grid-template-columns:1fr 1fr 1fr}}
+.doc-card{display:flex;flex-direction:column;gap:9px;padding:15px 0 14px;border-bottom:1px solid var(--line)}
+.doc-title{margin:0;font-size:var(--fs-card);line-height:1.32;font-weight:700;color:var(--ink)}
+.doc-btn{position:relative;align-self:flex-start;display:inline-flex;align-items:baseline;gap:2px;padding:8px 15px;border-radius:10px;border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.07);color:var(--teal);font-size:var(--fs-small);font-weight:700;text-decoration:none;overflow:hidden;transition:transform .12s ease,background .12s ease;-webkit-tap-highlight-color:transparent}
+.doc-btn:hover{background:rgba(45,212,191,.13);text-decoration:none}
+.doc-btn:active,.doc-btn.is-go{transform:scale(.965);background:rgba(45,212,191,.2)}
+.doc-btn::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--teal);opacity:0}
+.doc-btn.is-go::after{opacity:1;animation:docbar .42s ease-out forwards}
+@keyframes docbar{from{width:0}to{width:100%}}
+.doc-btn-meta{font-weight:600;color:var(--ink-3)}
+.doc-off{margin:0;font-size:var(--fs-small);color:var(--amber);line-height:1.5}
+.doc-soft{margin:0;font-size:var(--fs-micro);color:var(--ink-3);line-height:1.5}
+.doc-more{font-size:var(--fs-micro);color:var(--ink-3)}
+.doc-more summary{cursor:pointer;list-style:none;color:var(--ink-3)}
+.doc-more summary::-webkit-details-marker{display:none}
+.doc-more summary::after{content:" ›"}
+.doc-more dl{margin:8px 0 0;display:grid;gap:4px}
+.doc-more dl div{display:flex;gap:8px}
+.doc-more dt{min-width:74px;color:var(--ink-3)}
+.doc-more dd{margin:0;color:var(--ink-2)}
+.doc-more a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+@media(prefers-reduced-motion:reduce){.doc-btn{transition:none}.doc-btn.is-go::after{animation:none;width:100%}}

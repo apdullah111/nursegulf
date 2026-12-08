@@ -14,6 +14,7 @@
 export const ROUTES = [
   { id: 'home', path: '', priority: '1.0', changefreq: 'weekly' },
   { id: 'pathways', path: 'pathways', priority: '0.9', changefreq: 'monthly' },
+  { id: 'documents', path: 'documents', priority: '0.9', changefreq: 'weekly' },
   { id: 'jobs', path: 'jobs', priority: '0.7', changefreq: 'weekly' },
   { id: 'scholarships', path: 'scholarships', priority: '0.7', changefreq: 'weekly' },
   { id: 'courses', path: 'courses', priority: '0.6', changefreq: 'monthly' },

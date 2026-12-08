@@ -165,18 +165,18 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
      requires an image and an author for that rich result and this site has neither, and shipping a
      type whose required fields are missing would be worse than shipping none. */
   SITE_GRAPH_OUT = SITE_GRAPH;
+  /* A trail has to match the site's own navigation, so a page that is not under Pathways does not
+     claim to be. Documents is a top-level destination. */
+  const trail = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    ...(rel === 'documents'
+      ? []
+      : [{ '@type': 'ListItem', position: 2, name: 'Pathways', item: `${SITE_URL}pathways/` }]),
+    { '@type': 'ListItem', position: rel === 'documents' ? 2 : 3, name: meta.title.replace(/ · NurseGulf$/, ''), item: canonical },
+  ];
   const graph = rel === ''
     ? SITE_GRAPH
-    : [...SITE_GRAPH,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-            { '@type': 'ListItem', position: 2, name: 'Pathways', item: `${SITE_URL}pathways/` },
-            { '@type': 'ListItem', position: 3, name: meta.title.replace(/ · NurseGulf$/, ''), item: canonical },
-          ],
-        },
-      ];
+    : [...SITE_GRAPH, { '@type': 'BreadcrumbList', itemListElement: trail }];
   html = html.replace('</head>', '  ' + pageTags(meta, canonical) + '\n</head>');
   const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   html = html.replace('</head>', `  <script type="application/ld+json">${jsonld}</script>\n</head>`);

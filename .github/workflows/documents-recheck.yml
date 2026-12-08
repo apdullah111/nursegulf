@@ -1,0 +1,110 @@
+name: forms recheck
+
+# /documents/ is a static mirror of the documents SCFHS, DataFlow, NCSBN and the state boards publish.
+# This re-checks all of them, plus the pages the official notices sit on, every five hours and
+# commits only when a reader would see something different.
+#
+# Rules this job keeps, because the page's whole value is that its dates mean something:
+#   * it stages documents/ and nothing else, whatever else looks dirty in the tree;
+#   * it commits when a document or notice changed, or when the last committed sweep is over seven
+#     days old, so the page cannot read "last sweep 8 December" a fortnight into a fortnight of
+#     sweeps;
+#   * a run that changed nothing and is not stale commits nothing, so the history has no chatter;
+#   * if the build fails, the step fails and nothing is committed;
+#   * the commit message names what changed, taken from documents/log.jsonl, and says plainly when the
+#     commit is only a re-date.
+
+on:
+  schedule:
+    - cron: '0 */5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: documents-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # the notice snapshots are what let a change be reported as the sentence that moved rather
+      # than as a hash, so they are worth carrying between runs
+      - uses: actions/cache@v4
+        with:
+          path: documents/cache/notices
+          key: forms-notices-${{ github.run_id }}
+          restore-keys: forms-notices-
+
+      - name: what the page says now
+        run: |
+          python3 documents/ci.py fingerprint documents/manifest.json > /tmp/before.txt
+          python3 documents/ci.py stale documents/manifest.json 7 > /tmp/stale.txt
+          cat documents/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
+
+      - name: re-check the publishers and rebuild the page
+        run: python3 documents/build.py all
+
+      - name: did anything a reader would notice change
+        id: diff
+        run: |
+          python3 documents/ci.py fingerprint documents/manifest.json > /tmp/after.txt
+          fingerprint_moved=false
+          cmp -s /tmp/before.txt /tmp/after.txt || fingerprint_moved=true
+          stale=$(cat /tmp/stale.txt)
+          if [ "$fingerprint_moved" = true ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "reason=events" >> "$GITHUB_OUTPUT"
+            echo "The mirror changed: $fingerprint_moved"
+          elif [ "$stale" = true ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "reason=refresh" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed, but the last committed sweep is over seven days old. Re-dating the page."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed and the sweep date is recent. Nothing committed."
+          fi
+
+      - name: commit
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "nursegulf forms bot"
+          git config user.email "forms-bot@users.noreply.github.com"
+          log_start="$(cat /tmp/log-start.txt)"
+          if [ "${{ steps.diff.outputs.reason }}" = "refresh" ]; then
+            python3 documents/ci.py message documents/log.jsonl "$log_start" refresh > /tmp/msg.txt
+          else
+            python3 documents/ci.py message documents/log.jsonl "$log_start" > /tmp/msg.txt
+          fi
+          cat /tmp/msg.txt
+          git add documents/
+          if git diff --cached --quiet; then
+            echo "Nothing staged under documents/; not committing."
+            exit 0
+          fi
+          git commit -F /tmp/msg.txt
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then
+                echo "Pushed on attempt $attempt."
+                exit 0
+              fi
+            fi
+            echo "Attempt $attempt did not push; retrying."
+            sleep $((attempt * 10))
+          done
+          echo "Could not push after three attempts." >&2
+          exit 1

@@ -121,6 +121,10 @@ const APP: Record<string, Meta> = {
     title: 'CV check: what your CV already proves · NurseGulf',
     desc: 'Your CV read against what the postings in this feed actually ask for, and against the SCFHS classification file, with every gap named and sourced.',
   },
+  documents: {
+    title: 'Official forms and documents by country · NurseGulf',
+    desc: 'The forms a nurse has to print, sign and hand in, by country: licensure, exam, immigration, employment, leave. Fetched from the authority that publishes each one, served here, dated.',
+  },
   sim: {
     title: 'ICU simulator: a virtual patient in the bed · NurseGulf',
     desc: 'A simulated ICU patient whose monitor is computed from physiology, with the drug cupboard, the pump and the line, and every dose cited to its label.',

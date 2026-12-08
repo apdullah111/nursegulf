@@ -1,7 +1,7 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
-  IconBriefcase, IconChartBar, IconFileCheck, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
+  IconBriefcase, IconChartBar, IconFileCheck, IconFileText, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
@@ -19,6 +19,7 @@ const Cv = React.lazy(() => import('./Cv').then((m) => ({ default: m.Cv })));
 const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
 const Books = React.lazy(() => import('./Books').then((m) => ({ default: m.Books })));
 const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
+const Documents = React.lazy(() => import('./Documents').then((m) => ({ default: m.Documents })));
 import { PathwaysHub, PathwayPage, pathwayById } from './pathways';
 import { probeSection } from './courses';
 import { Explanations, ItemView } from './ItemView';
@@ -64,7 +65,7 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
-const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'courses', 'events', 'diplomas', 'credits', 'sim']);
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim']);
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
 const dayKey = (ts: number) => {
@@ -247,7 +248,6 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
       { key: 'cv', label: 'CV check', desc: 'What your CV already proves, and what to add, read against the feed', Icon: IconFileCheck },
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
-      { key: 'books', label: 'Books', desc: 'Complete nursing textbooks, free to download, with the licence on every card', Icon: IconBook },
       ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free courses, certificates, conferences and events', Icon: IconBook }] : []),
     ],
   },
@@ -795,6 +795,8 @@ export function App() {
       }
       case 'jobs':
         return <Jobs />;
+      case 'documents':
+        return <Documents />;
       case 'cv':
         return <Cv />;
       case 'scholarships':
@@ -834,14 +836,14 @@ export function App() {
               <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
             </button>
             <nav className="nav-d" aria-label="Main">
-              {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['sim', 'ICU simulator']] as [string, string][]).map(([k, n]) => (
+              {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['sim', 'ICU simulator'], ['documents', 'Documents'], ['books', 'Books']] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={route.name === k ? 'on' : ''} onClick={() => go(k)}>{n}</button>
               ))}
               {/* The secondary items need about 1100 px to sit beside the track switch and Sign in.
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
-              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['books', 'Books'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
@@ -897,6 +899,31 @@ export function App() {
                   <IconX size={18} stroke={2.2} />
                 </button>
               </div>
+              {/* A section asked for by name sits above the groups, not inside one we made up. */}
+              <div className="more-group">
+                <button
+                  className={'more-item' + (route.name === 'documents' ? ' on' : '')}
+                  onClick={() => { setMoreOpen(false); go('documents'); }}
+                >
+                  <span className="more-ic"><IconFileText size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>Documents</b>
+                    <em>Every official form a nurse has to print and sign</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </button>
+                <button
+                  className={'more-item' + (route.name === 'books' ? ' on' : '')}
+                  onClick={() => { setMoreOpen(false); go('books'); }}
+                >
+                  <span className="more-ic"><IconBook size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>Books</b>
+                    <em>Complete nursing textbooks, free to download, with the licence on every card</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </button>
+              </div>
               {moreGroups(hasSection).map((g) => (
                 <div className="more-group" key={g.title}>
                   <h4>{g.title}</h4>
@@ -949,7 +976,7 @@ function pathFor(name: string, arg?: string) {
    like the site working. */
 const ROUTE_NAMES = new Set([
   'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
-  'jobs', 'cv', 'scholarships', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam',
+  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam',
 ]);
 
 function parsePath(): Route {
