@@ -148,15 +148,25 @@ function PhotoViewer({ photos, index, name, onClose }: { photos: Photo[]; index:
 export function PhotoWall({ items }: { items: { id: string; name: string; photo: string; alt: string }[] }) {
   if (!items.length) return null;
   const base = (import.meta as any).env?.BASE_URL || '/';
+  /* Every tile the same width and every row full: the generator hands over a count that divides by
+     the column count, so the columns follow the count rather than the count chasing the columns.
+     Three columns above 640 when the count divides by three, two otherwise, and two on a phone. */
+  const wide = items.length % 3 === 0 ? 3 : 2;
+  /* `sizes` describes the slot the browser is filling, and it is measured from the columns above rather
+     than from the viewport: on a phone the grid is two columns inside the page's padding, so a tile is
+     47vw, not 100vw. At 390 that is 183px, so a 2x phone asks for 366px and takes the 640 file instead
+     of the 960 one it used to fetch. Above 640 the grid is three columns inside the same padding, which
+     is 32vw at every width (246px at 768, 410px at 1280). Both values are rounded up, so no tile ever
+     asks for a file narrower than the space it is drawn in. */
   return (
-    <div className="ph-wall">
+    <div className="ph-wall" style={{ ['--wall-cols' as any]: String(wide) }}>
       {items.map((p) => (
         <a className="ph-wall-item" key={p.id} href={`${base}interview/${p.id}/`} aria-label={p.name}>
           <img
             className="ph-img"
             src={photoFileHref(p.photo, 320)}
             srcSet={photoFileSrcSet(p.photo) || undefined}
-            sizes="(min-width: 1000px) 20vw, (min-width: 640px) 33vw, 50vw"
+            sizes="(min-width: 640px) 32vw, 47vw"
             alt={p.alt}
             loading="lazy"
             decoding="async"

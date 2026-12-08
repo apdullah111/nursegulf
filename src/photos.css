@@ -168,8 +168,12 @@
 .ph-hero-img{display:block;width:100%;height:auto;max-height:min(52vh,420px);object-fit:contain;margin:0 auto}
 
 /* ---------- the wall on the landing page ---------- */
+/* Equal columns and full rows: the count is chosen to divide by the column count, so no row is ever
+   short and no tile is ever stretched to fill one. Heights are fixed rather than an aspect ratio, so
+   the photographs are cropped by object-fit rather than resized, and the crop is anchored a little
+   above centre because the subject in a ward photograph is a person, not the ceiling. */
 .ph-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.ph-wall-item { display: block; aspect-ratio: 4 / 5; border: 1px solid var(--line); border-radius: var(--r-3); overflow: hidden; background: var(--surface-2); }
-.ph-wall-item .ph-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (min-width: 640px) { .ph-wall { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1000px) { .ph-wall { grid-template-columns: repeat(5, 1fr); } }
+.ph-wall-item { display: block; height: 186px; border: 1px solid var(--line); border-radius: var(--r-3); overflow: hidden; background: var(--surface-2); }
+.ph-wall-item .ph-img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+@media (min-width: 640px) { .ph-wall { grid-template-columns: repeat(var(--wall-cols, 3), 1fr); } .ph-wall-item { height: 226px; } }
+@media (min-width: 1000px) { .ph-wall-item { height: 252px; } }
