@@ -153,6 +153,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return () => { live = false; };
   }, []);
   const [debrief, setDebrief] = useState(false);
+  /* How the run ended. A scenario that never ends is a room you can leave by the door
+     whenever you like; these two are the only exits that mean anything clinically. */
+  const [outcome, setOutcome] = useState<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
+  const outcomeRef = useRef<null | { kind: 'lost' | 'stabilised'; at: number }>(null);
+  const stableForRef = useRef(0);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -230,6 +235,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     simRef.current = new Engine(scenario);
     declineRef.current = scenario.decline === 'sepsis' ? septicDecline(scenario.weightKg) : null;
     arrestedAtRef.current = null;
+    outcomeRef.current = null; setOutcome(null); stableForRef.current = 0;
     givenRef.current = 0;
     arrestGivenRef.current = 0;
     arrestAdequacyRef.current = 1;
@@ -265,6 +271,21 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           arrestedAtRef.current = s.t;
           arrestGivenRef.current = s.fluidMl;
           arrestAdequacyRef.current = declineRef.current ? declineRef.current.adequacy(s) : 1;
+        }
+        /* the two endings. Lost: two minutes in VF without a rhythm restored. Stabilised:
+           pressure, oxygen and lactate all at target and held there for ninety seconds. */
+        if (!outcomeRef.current) {
+          const tg = scenario.targets;
+          if (s.v.rhythm === 'vf' && s.st.arrest > 120) {
+            outcomeRef.current = { kind: 'lost', at: s.t };
+            setOutcome(outcomeRef.current); setDebrief(true);
+          } else if (s.v.rhythm !== 'vf' && s.v.map >= tg.map && s.v.spo2 >= tg.spo2 && s.v.lactate < 2.4) {
+            stableForRef.current += dt;
+            if (stableForRef.current >= 90) {
+              outcomeRef.current = { kind: 'stabilised', at: s.t };
+              setOutcome(outcomeRef.current); setDebrief(true);
+            }
+          } else stableForRef.current = 0;
         }
         s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
@@ -1215,6 +1236,13 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <div className="sim-mscroll">
             <span className="sim-eyebrow">Debrief</span>
             <h2>What happened, against what should have</h2>
+            {outcome && (
+              <p className={'sim-lead sim-outcome ' + outcome.kind}>
+                {outcome.kind === 'lost'
+                  ? 'The patient was lost at ' + fmtDuration(outcome.at) + '. The rhythm was not restored.'
+                  : 'Stabilised at ' + fmtDuration(outcome.at) + ' and handed over: pressure, oxygen and lactate all at target and holding.'}
+              </p>
+            )}
             <p className="sim-lead">Run lasted {fmtDuration(snap.t)}.
               Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
             <ol className="sim-debrief">

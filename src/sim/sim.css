@@ -830,3 +830,9 @@
 .sim-shelf:not(.open) .sim-items,
 .sim-shelf:not(.open) .sim-cats,
 .sim-shelf:not(.open) .sim-cab-vitals{display:none}
+
+/* the outcome is the loudest line in the debrief, because it is the answer to the only
+   question a student asks at the end: did they live */
+.sim-outcome{font-weight:700}
+.sim-outcome.lost{color:#ffc9c9}
+.sim-outcome.stabilised{color:#a7f3d0}
