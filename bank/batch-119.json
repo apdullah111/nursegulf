@@ -1,0 +1,352 @@
+{
+ "batch_id": "batch-119",
+ "generated_at": "2026-12-08T17:24:00+02:00",
+ "title": "NurseBank batch 109",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN. This batch closes the neonatal surgical gap by searching the named conditions rather than the category: necrotising enterocolitis, congenital diaphragmatic hernia, tracheoesophageal fistula with oesophageal atresia, and omphalocele. Each item records its source, licence and the sentence it tests in its source field. Licence: four StatPearls articles on the NCBI Bookshelf, cited with the shelf id, under CC BY-NC-ND 4.0; the licence position is stated once, in the batch 108 note, and referenced here rather than restated. Not covered here: gastroschisis and myelomeningocele, which are separate named conditions for a later pass if wanted.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40% (medical, surgical, critical care, community nursing, mental/psychiatric), Maternal-Child Nursing 30% (maternity, gynaecology, neonatal, paediatric medical, paediatric surgical), Nursing Fundamentals 20%, Nursing Management and Leadership 10% (including nursing informatics). 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029). No NCLEX items in this batch."
+ },
+ "items": [
+  {
+   "id": "gulf-1566",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which group does necrotising enterocolitis almost exclusively affect?",
+   "options": [
+    "Neonates",
+    "Adults over 60",
+    "School-age children",
+    "Adolescents"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Necrotising enterocolitis is a life-threatening illness that almost exclusively affects neonates.",
+   "explanations_wrong": {
+    "1": "Adults over 60 are not the group affected.",
+    "2": "School-age children are not the group affected.",
+    "3": "Adolescents are not the group affected."
+   },
+   "key_point": "NEC is a neonatal disease.",
+   "source": {
+    "title": "Necrotizing Enterocolitis (StatPearls, NCBI Bookshelf NBK513357)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513357/",
+    "section": "Necrotising enterocolitis - who it affects",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Necrotizing enterocolitis (NEC) is a life-threatening illness almost exclusively affecting neonates.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1567",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "What mortality rate is reported for necrotising enterocolitis?",
+   "options": [
+    "About 10%",
+    "About 1%",
+    "As high as 50%",
+    "Under 5%"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "NEC has a mortality rate as high as 50%.",
+   "explanations_wrong": {
+    "0": "Ten percent understates the reported figure.",
+    "1": "One percent understates the reported figure.",
+    "3": "Under five percent understates the reported figure."
+   },
+   "key_point": "NEC mortality can reach 50%.",
+   "source": {
+    "title": "Necrotizing Enterocolitis (StatPearls, NCBI Bookshelf NBK513357)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513357/",
+    "section": "Necrotising enterocolitis - mortality",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "NEC has a mortality rate as high as 50%.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1568",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What can happen as necrotising enterocolitis progresses?",
+   "options": [
+    "Intestinal perforation causing peritonitis, sepsis and death",
+    "Spontaneous resolution within hours",
+    "Conversion to coeliac disease",
+    "Chronic constipation only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "As NEC progresses it can lead to intestinal perforation causing peritonitis, sepsis and death.",
+   "explanations_wrong": {
+    "1": "It does not resolve spontaneously.",
+    "2": "It does not turn into coeliac disease.",
+    "3": "Constipation is not the outcome of progression."
+   },
+   "key_point": "Progression means perforation, peritonitis, sepsis.",
+   "source": {
+    "title": "Necrotizing Enterocolitis (StatPearls, NCBI Bookshelf NBK513357)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513357/",
+    "section": "Necrotising enterocolitis - progression",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "As NEC progresses, it can lead to intestinal perforation causing peritonitis, sepsis, and death.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1569",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What happens in a diaphragmatic hernia?",
+   "options": [
+    "Abdominal contents move into the thoracic cavity through a defect in the diaphragm",
+    "The lung herniates into the abdomen",
+    "The bowel prolapses through the umbilicus",
+    "The stomach herniates through the oesophageal opening only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A diaphragmatic hernia occurs when abdominal contents migrate into the thoracic cavity through a defect in the diaphragm.",
+   "explanations_wrong": {
+    "1": "The lung does not herniate into the abdomen.",
+    "2": "Bowel through the umbilicus describes an omphalocele.",
+    "3": "A hiatal hernia is a narrower, different entity."
+   },
+   "key_point": "Diaphragmatic hernia: abdominal contents in the chest.",
+   "source": {
+    "title": "Diaphragmatic Hernia (StatPearls, NCBI Bookshelf NBK536952)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536952/",
+    "section": "Diaphragmatic hernia - definition",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "A diaphragmatic hernia occurs when abdominal contents migrate into the thoracic cavity through a defect in the diaphragm.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1570",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which statement about the causes of diaphragmatic hernia is correct?",
+   "options": [
+    "It is always caused by infection",
+    "It only occurs after abdominal surgery",
+    "It may be congenital from developmental abnormalities, or acquired through trauma or surgical complications",
+    "It is always congenital"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A diaphragmatic hernia may be congenital from developmental abnormalities, or acquired due to trauma or surgical complications.",
+   "explanations_wrong": {
+    "0": "Infection is not the stated cause.",
+    "1": "It is not limited to postoperative cases.",
+    "3": "Acquired cases occur as well."
+   },
+   "key_point": "Congenital or acquired; both occur.",
+   "source": {
+    "title": "Diaphragmatic Hernia (StatPearls, NCBI Bookshelf NBK536952)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536952/",
+    "section": "Diaphragmatic hernia - congenital or acquired",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "This condition may be congenital, resulting from developmental abnormalities, or acquired due to trauma or surgical complications.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1571",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How do infants with a tracheoesophageal fistula classically present?",
+   "options": [
+    "Painless jaundice",
+    "Respiratory distress, feeding difficulties, choking and risk of aspiration",
+    "Projectile vomiting after feeds",
+    "Bloody diarrhoea and weight loss"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Infants with a TEF classically present with respiratory distress, feeding difficulties, choking and a risk of aspiration.",
+   "explanations_wrong": {
+    "0": "Painless jaundice is not the presentation of TEF.",
+    "2": "Projectile vomiting suggests pyloric stenosis.",
+    "3": "Bloody diarrhoea suggests colitis or infection."
+   },
+   "key_point": "TEF: choking and aspiration with feeding.",
+   "source": {
+    "title": "Tracheoesophageal Fistula (StatPearls, NCBI Bookshelf NBK535376)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK535376/",
+    "section": "Tracheoesophageal fistula - presentation",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Infants with a TEF classically present with respiratory distress, feeding difficulties, choking, and risk for aspiration.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1572",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "With which anomalies is a tracheoesophageal fistula most commonly associated?",
+   "options": [
+    "Only limb anomalies",
+    "Other congenital anomalies, particularly cardiac defects",
+    "Only renal anomalies",
+    "None; it occurs in isolation"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A TEF is most commonly associated with other congenital anomalies, particularly cardiac defects.",
+   "explanations_wrong": {
+    "0": "Limb lesions occur in VACTERL but are not the commonest association.",
+    "2": "Renal anomalies occur in VACTERL but are not the commonest association.",
+    "3": "Association with other anomalies is common."
+   },
+   "key_point": "TEF usually comes with other anomalies, especially cardiac.",
+   "source": {
+    "title": "Tracheoesophageal Fistula (StatPearls, NCBI Bookshelf NBK535376)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK535376/",
+    "section": "Tracheoesophageal fistula - associated anomalies",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "TEF is most commonly associated with other congenital anomalies, particularly cardiac defects.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1573",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "What does the VACTERL complex stand for?",
+   "options": [
+    "Visual, auditory, cardiac, thyroid, eye, respiratory, laryngeal",
+    "Vascular, adrenal, cerebral, thoracic, endocrine, renal, lymphoid",
+    "Vertebral, anal or gastrointestinal atresia, cardiac, tracheoesophageal, renal and urinary, limb anomalies",
+    "Ventricular, atrial, coronary, tracheal, enteric, rectal, lung"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "VACTERL refers to vertebral anomalies, anal or gastrointestinal atresia, congenital cardiac defects, tracheoesophageal defects, renal and distal urinary tract anomalies, and limb lesions.",
+   "explanations_wrong": {
+    "0": "Visual and auditory are not the letters of the VACTERL complex.",
+    "1": "Vascular, adrenal and cerebral are not the letters of the VACTERL complex.",
+    "3": "Ventricular and atrial are cardiac chambers, not the VACTERL letters."
+   },
+   "key_point": "VACTERL: vertebrae, anus, cardiac, TE, renal, limb.",
+   "source": {
+    "title": "Tracheoesophageal Fistula (StatPearls, NCBI Bookshelf NBK535376)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK535376/",
+    "section": "VACTERL - what the letters cover",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "The VACTERL complex refers to anomalies of the vertebrae (V), anal or gastrointestinal tract atresia (A), congenital cardiac defects (C), tracheoesophageal defects (TE), renal and distal urinary tract anomalies (R), and limb lesions (L).",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1574",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is an omphalocele?",
+   "options": [
+    "A twisting of the bowel on its mesentery",
+    "An abdominal wall defect with no covering membrane",
+    "A protrusion of abdominal contents covered with peritoneum through the base of the umbilical cord",
+    "A hernia through the diaphragm"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "An omphalocele is a protrusion of the abdominal contents covered with peritoneum through the base of the umbilical cord.",
+   "explanations_wrong": {
+    "0": "Twisting of the bowel describes a volvulus.",
+    "1": "An uncovered defect describes gastroschisis.",
+    "3": "A diaphragmatic hernia is in the chest."
+   },
+   "key_point": "Omphalocele is covered by peritoneum at the cord base.",
+   "source": {
+    "title": "Omphalocele (StatPearls, NCBI Bookshelf NBK519010)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK519010/",
+    "section": "Omphalocele - definition",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "It is a protrusion of the abdominal contents covered with peritoneum through the base of the umbilical cord.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1575",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What is the reported prevalence of omphalocele?",
+   "options": [
+    "3.38 per 10,000 pregnancies",
+    "1 per 100,000 pregnancies",
+    "1 per 100 pregnancies",
+    "3.38 per 1,000 pregnancies"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Omphalocele is a rare congenital abdominal wall defect with a reported prevalence of 3.38 per 10,000 pregnancies.",
+   "explanations_wrong": {
+    "1": "The figure is per 10,000, not per 100,000.",
+    "2": "One percent is far higher than reported.",
+    "3": "The figure is per 10,000, not per 1,000."
+   },
+   "key_point": "Omphalocele: about 3.38 per 10,000 pregnancies.",
+   "source": {
+    "title": "Omphalocele (StatPearls, NCBI Bookshelf NBK519010)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK519010/",
+    "section": "Omphalocele - prevalence",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Omphalocele is a rare congenital abdominal wall defect with a reported prevalence of 3.38 per 10,000 pregnancies.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  }
+ ]
+}

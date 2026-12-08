@@ -1,0 +1,182 @@
+{
+ "batch_id": "batch-121",
+ "generated_at": "2026-12-08T17:32:00+02:00",
+ "title": "NurseBank batch 109",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN. This batch closes the musculoskeletal assessment gap left open by the physical assessment pass, and it closes it the way the barcode and neonatal gaps were closed: by searching the named topic rather than the category, because the Open RN musculoskeletal chapter states its assessment steps as bullet commands rather than sentences. Gait assessment carries prose in StatPearls and is the named examination with the most nursing relevance. Each item records its source, licence and the sentence it tests in its source field. Licence: StatPearls, NCBI Bookshelf NBK560610, CC BY-NC-ND 4.0; the licence position is stated once, in the batch 108 note, and referenced here rather than restated.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40% (medical, surgical, critical care, community nursing, mental/psychiatric), Maternal-Child Nursing 30% (maternity, gynaecology, neonatal, paediatric medical, paediatric surgical), Nursing Fundamentals 20%, Nursing Management and Leadership 10% (including nursing informatics). 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029). No NCLEX items in this batch."
+ },
+ "items": [
+  {
+   "id": "gulf-1580",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "physical_assessment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How is gait described in the assessment of a client?",
+   "options": [
+    "The speed of a reflex response",
+    "The strength of a single muscle group",
+    "The range of movement at one joint",
+    "The pattern of walking or running, whose disruptions can signal underlying health issues"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Gait is the pattern of walking or running, and disruptions to that pattern can signal underlying health issues.",
+   "explanations_wrong": {
+    "0": "Reflex speed is not gait.",
+    "1": "Single muscle strength is tested separately.",
+    "2": "Joint range is measured at the joint, not as gait."
+   },
+   "key_point": "Gait is the pattern of walking or running.",
+   "source": {
+    "title": "Gait Disturbances (StatPearls, NCBI Bookshelf NBK560610)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+    "section": "Gait - what gait means",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Gait, the pattern of walking or running, is a fundamental aspect of human movement, and disruptions to this pattern can signal underlying health issues across various medical specialties.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1581",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "physical_assessment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What counts as a gait disturbance?",
+   "options": [
+    "Only a painful knee",
+    "Only an inability to walk at all",
+    "Any deviation from normal walking or gait",
+    "Only a fall"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Gait disturbances are any deviations from normal walking or gait.",
+   "explanations_wrong": {
+    "0": "Knee pain is a cause, not the definition.",
+    "1": "The definition includes deviations, not only an inability to walk.",
+    "3": "A fall may result from a disturbance but is not the definition."
+   },
+   "key_point": "Any deviation from normal walking is a gait disturbance.",
+   "source": {
+    "title": "Gait Disturbances (StatPearls, NCBI Bookshelf NBK560610)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+    "section": "Gait - definition of a disturbance",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Gait disturbances are described as any deviations from normal walking or gait.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1582",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "physical_assessment",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What causes an antalgic gait?",
+   "options": [
+    "Bilateral hip dysplasia",
+    "Cerebellar disease",
+    "Pain, producing a limp",
+    "Weakness of the dorsiflexors"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Antalgic gait is an abnormal walking pattern secondary to pain that ultimately causes a limp.",
+   "explanations_wrong": {
+    "0": "Bilateral hip problems produce a waddling pattern.",
+    "1": "Cerebellar disease produces an ataxic pattern.",
+    "3": "Dorsiflexor weakness produces a steppage pattern."
+   },
+   "key_point": "Antalgic gait is pain-driven.",
+   "source": {
+    "title": "Gait Disturbances (StatPearls, NCBI Bookshelf NBK560610)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+    "section": "Antalgic gait - cause",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Antalgic gait is an abnormal pattern of walking secondary to pain that ultimately causes a limp.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1583",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "physical_assessment",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "In an antalgic gait, which phase of the walking cycle changes?",
+   "options": [
+    "The swing phase is shortened relative to stance",
+    "The stance phase is shortened relative to the swing phase",
+    "Both phases lengthen equally",
+    "The cycle lengthens in both phases"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "In the antalgic pattern the stance phase is shortened relative to the swing phase.",
+   "explanations_wrong": {
+    "0": "It is the stance phase that shortens, not the swing phase.",
+    "2": "The phases do not lengthen equally.",
+    "3": "The change is a relative shortening of stance."
+   },
+   "key_point": "Antalgic: shorter stance, longer swing.",
+   "source": {
+    "title": "Gait Disturbances (StatPearls, NCBI Bookshelf NBK560610)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+    "section": "Antalgic gait - the phase change",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "In this pattern, the stance phase is shortened relative to the swing phase.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1584",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "physical_assessment",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "How is a waddling gait described?",
+   "options": [
+    "Shortened stance phase because of pain",
+    "Toe walking with a posterior lurch and bilateral Trendelenburg",
+    "Inability to heel strike with foot drop",
+    "Freezing episodes in Parkinson disease"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Waddling gait is toe walking with a posterior lurch and bilateral Trendelenburg.",
+   "explanations_wrong": {
+    "0": "A shortened stance phase from pain is antalgic gait.",
+    "2": "Inability to heel strike with foot drop is steppage gait.",
+    "3": "Freezing episodes are an episodic disturbance in Parkinson disease."
+   },
+   "key_point": "Waddling: toe walking, posterior lurch, bilateral Trendelenburg.",
+   "source": {
+    "title": "Gait Disturbances (StatPearls, NCBI Bookshelf NBK560610)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+    "section": "Waddling gait - pattern",
+    "licence": "CC BY-NC-ND 4.0",
+    "grounds": "Waddling gait is toe walking (posterior lurch and bilateral Trendelenburg).",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  }
+ ]
+}
