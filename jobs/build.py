@@ -1288,6 +1288,7 @@ COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates'
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا')]
 CODES={c[0] for c in COUNTRIES}
+PUBLISHED_NOTES={'DE':'These employers do not publish a language requirement on their adverts: checked across all 207 German postings on this route on 2026-12-08 and none states a level. Ask the employer what German level the job needs. The federal employment agency board (Bundesagentur Jobsuche) answers 403 to us, so this list is employer-sourced: Charite and Vivantes in Berlin, Uniklinikum Koeln in Cologne.'}
 NOTES_IN=1
 LOWNOTE={'US','CA','SA','AE','QA','OM','BH','IN'}
 WAFNOTE='Every listing on this page opens on a phone. Sources that only publish through Oracle-hosted career portals were removed because their links are blocked by Oracle\'s firewall in mobile browsers; they are being rebuilt on each employer\'s own careers domain, so this count is lower than the real number of openings.'
@@ -1717,12 +1718,15 @@ def emit(rows,probe=False):
         if not c['count']:
             # The file key goes on the zero entries too (owner, 2026-12-08): the client
             # reads one shape instead of inferring a filename from a code.
-            man['countries'].append({'code':c['code'],'name':c['name'],'count':0,'file':cf})
+            _z={'code':c['code'],'name':c['name'],'count':0,'file':cf}
+            if PUBLISHED_NOTES.get(c['code']): _z['note']=PUBLISHED_NOTES[c['code']]
+            man['countries'].append(_z)
             empty_files.add(cf)
             if prev_counts.get(c['code'],0)>0:
                 print(f'country_zero {c["code"]} {prev_counts[c["code"]]} -> 0',file=sys.stderr)
             continue
         e={'code':c['code'],'name':c['name'],'count':c['count'],'file':cf}
+        if PUBLISHED_NOTES.get(c['code']): e['note']=PUBLISHED_NOTES[c['code']]
         if c['code'] in desc_out:
             dd=desc_out[c['code']]; ids=[r['id'] for r in c['jobs'] if r['id'] in dd]
             CH=250; parts=[]; biggest=0
