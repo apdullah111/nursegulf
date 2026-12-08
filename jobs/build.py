@@ -486,7 +486,7 @@ def _orc_text(h):
     if not h: return ''
     return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h))).strip()
 
-def orc(only=None):
+def orc_tenants(only=None):
     out=[]
     for employer,host,site,sector in ORC_TENANTS:
         if only and employer!=only: continue
@@ -536,9 +536,9 @@ def orc(only=None):
         print('orc',employer,'listed',len(reqs),'tried',tried,'kept',kept,file=sys.stderr)
     return out
 
-def orc1(): return orc(ORC_TENANTS[0][0])
-def orc2(): return orc(ORC_TENANTS[1][0])
-def orc3(): return orc(ORC_TENANTS[2][0])
+def orc1(): return orc_tenants(ORC_TENANTS[0][0])
+def orc2(): return orc_tenants(ORC_TENANTS[1][0])
+def orc3(): return orc_tenants(ORC_TENANTS[2][0])
 
 
 # ---------------- Jordan Jobs (jojobhub.com), Jordan ----------------
