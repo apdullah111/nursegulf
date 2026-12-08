@@ -1,0 +1,218 @@
+# Official forms mirror - five-hour run
+
+Everything on `/forms/` is a real file fetched from the body that publishes it and served from this
+site. No file is invented and none is rewritten. Each row shows the day it was last verified and
+links to the original, so a reader holding an older copy can see a newer one exists.
+
+The catalogue is `catalog.json`: documents (mirrored), pages and portals (linked only), and notices
+(quoted, with the date the body published them). Adding a document means adding one line to it.
+
+## What the run does
+
+    cd forms
+    python3 build.py probe      # network only: conditional re-check of every document and notice
+    python3 build.py emit       # writes files/, manifest.json, index.html and log.jsonl
+
+`python3 build.py all` does both. A probe of 47 documents takes about 30s because almost every
+response is a 304; the first mirror took four `fetch1..fetch4` stages of about 10s each.
+
+Stages are separate for the same reason as the jobs feed: a stage that dies is simply re-run, and the
+only stage that writes anything a reader sees is `emit`.
+
+## The policy, as set on 7 December 2026
+
+| What the publisher does | What happens |
+| --- | --- |
+| 304 or same sha256 | row stays up, last-verified date moves |
+| different sha256 | double-probed, then quarantined at once: the download is removed and a warning takes its place. The new version is adopted, and the download restored, once the same hash survives a whole sweep |
+| 404 / 410 | double-probed, then quarantined at once with a warning |
+| 404 on a row marked `superseded` | retired, logged, no warning. NCSBN replaces editions by filename, so this is expected |
+| 403 / 429 / 406 / 451 / 503, or a challenge page | never a death. The row keeps serving and keeps its last-verified date |
+| timeout / 5xx | unverified after three consecutive sweeps. The row keeps serving its last good copy |
+
+Every transition is appended to `log.jsonl` and the last 24 appear on the page under "What has changed".
+
+## Known traps, learned the hard way
+
+- **op.nysed.gov serves an incomplete TLS chain.** A strict client refuses all seven New York forms.
+  `TLS_RELAXED_HOSTS` fetches those with verification relaxed and records it in the manifest. Do not
+  remove that entry without re-checking that New York fixed its chain; the seven forms vanish if you do.
+- **Prometric, USCIS, travel.state.gov, ceac, nursys, ncbon, michigan.gov, sos.ga.gov, hrsa and the
+  Egyptian MFA answer 403 to anything that is not a browser.** Those rows are links, not files, so
+  nothing breaks. Their notices cannot be text-verified without the browser.
+- **The bulletin is replaced by filename.** A new edition is a new URL, so a 404 on the old one is
+  normal. A new filename will not appear in the catalogue on its own: check the NCSBN bulletin page
+  when the current edition looks old, and add the line.
+- **Two URLs can serve one file.** The manifest keeps one row per sha256 and lists the other address
+  under `also_at`.
+- **A page hash measures the publisher's housekeeping unless you take it out.** SCFHS bumps a
+  `Last updated: dd/mm/yyyy` footer whenever it touches a page, and the same text carries a vote
+  counter. Hashing the page as served reported three "notice changed" events in one night and every
+  one of them was those two fields: reverting the footer, and the counter on the one page that took a
+  vote, reproduced the previous sweep's hash exactly. A detector that does not exclude what the
+  publisher changes for its own reasons reports housekeeping as a regulatory change, and a report like
+  that is muted within a week. Name the fields you can name, keep them as their own values, hash the
+  rest.
+- **A table parsed by position needs its column order asserted, not assumed.** On the SPLE dates page
+  the status word follows the dates, so a splitter reading "Open Second 31 January - 18 February" is
+  one column out and describes the row above it. It reads exactly as confidently as a correct one.
+  Match the row as a row, with a pattern that names each column, and when the number of parsed rows
+  does not equal the number of rows on the page, stop rather than publish.
+- **`/forms/` must keep an `index.html`.** A directory holding only a JSON file gets served as JSON,
+  which is what happened to `/jobs/`, `/scholarships/`, `/courses/` and `/events/`. The manifest is
+  `manifest.json`, a filename, so it can never be mistaken for the directory index.
+
+## Publishing
+
+    git pull --rebase origin main
+    git add forms
+    git commit -m "forms: mirror sweep $(date +%F-%H%M)"
+    git push
+
+`forms/cache/` is ignored: it holds a second copy of every body and is rebuilt by the fetch stages.
+`forms/state.json`, `manifest.json`, `index.html`, `log.jsonl` and `files/` are committed; they are
+what the site serves and what the next sweep reads.
+
+## What the run reports
+
+Silence unless something happened. Report when a file is quarantined, adopted, or retired, when a
+host starts refusing everything (a sign of a new WAF rule rather than a dead document), or when the
+sweep cannot finish.
+
+## Storage
+
+One file per document per version that actually changed, named by its sha256. A file whose hash is
+already stored is never written again, and a superseded copy stays downloadable: a regulator that
+reissues a form is a real event, and the old copy being available is the point of the page.
+
+When the repository passes about 200 MB the PDFs move out of git and into release assets, and
+`files/` becomes a manifest of links. That is a decision for the day it happens, not before; nothing
+in build.py assumes the files are in the tree.
+
+## TruMerit Connect
+
+The two login-only forms (transcript validation, academic records request) point at
+`https://applicants.trumerit.org/portal/view/login`. That address is TruMerit's own "TruMerit Connect
+Portal" link, in the header of every trumerit.org page fetched on 7 December 2026, and it serves the
+applicant sign-in form. It is recorded in `catalog.json` as `address_status: verified` with the
+evidence in `address_note`. If a future sweep finds that address dead, do not guess a replacement:
+set `address_status: none` and the page will say "No public address" instead of offering a link.
+
+## Placing the page inside the app shell
+
+The page is generated as plain HTML and styled by the site's own stylesheet, so it inherits the theme
+and the type. What it does not get is the app shell, because it is outside the app's router: no mobile
+top bar, no bottom tab bar. On a phone that reads as a broken page, not as a different shell. Whoever
+owns the app source needs to place it:
+
+1. **Route.** Add a route with the key `forms`. Nothing else is needed for the URL: the router builds
+   every path as `/nursegulf/<key>/` from the key itself (the helper returns the bare home path for
+   `home` and `<key>/<arg>/` when there is an argument), so the key alone lands on
+   `/nursegulf/forms/`, which is where the generated page already sits.
+2. **Render inside the shell.** The route renders the app's standard frame (header, mobile top bar,
+   bottom tab bar) and puts the generated markup in the main content slot. Do not wrap the tables in
+   new components; they are already styled and already correct. This is the item that decides whether
+   the page reads as a feature: at 390px the shell's tab bar is five items and a "More" button, and
+   without the route there is no tab bar on `/forms/` at all.
+3. **Hydrate, do not replace.** The generated HTML must survive hydration. Measured on `e6f419d`:
+   the app replaces `#root` for its routes (the prerendered `pw-snav` is in the HTML and gone from the
+   DOM once the bundle runs), so a `/forms/` route written like the other routes would discard the
+   generated page. It carries 111 document
+   and page rows that crawlers read and that a reader with no JavaScript still sees. If the route
+   re-renders the page from the manifest in the browser, the SEO and the no-JS fallback both go, and
+   so does the no-layout-shift guarantee.
+4. **Nav item.** "Official forms" belongs with the header's secondary items, the group that folds into
+   the More sheet below 1120px, not in the primary row. At 1024 it must be reachable from the More
+   sheet. That list is compiled into the bundle (`assets/index-*.js`), not present as markup in any
+   page, so it cannot be added by a repository patch: it is one entry in the app source, in the
+   "Explore" group of the More menu, the array that currently holds jobs, pathways, scholarships and
+   courses & events, in the shape `{key:'forms', label:'Official forms', desc:'Every official form,
+   mirrored with the date it was last verified', Icon:...}`. The static `pw-snav` on the prerendered
+   pages already carries the link (that patch is applied), which is what the page shows today while
+   it is outside the shell.
+5. **Weight.** `forms.css` is linked only by this page. Nothing about this route may be added to the
+   main bundle; if the app needs a route entry, that entry is a few bytes, and the page's own CSS and
+   HTML stay page-scoped.
+
+## What the two dates mean
+
+`generated_at` is when the page was written. `probe_at` is when the publishers were actually checked,
+and that is what the page prints as "last sweep" and what every row prints as its verified date. They
+are separate on purpose. `emit` only applies a probe it did not run, so a rebuild, a re-emit after a
+crash, or an integration run must not re-date 46 files nobody touched. `emit` prints a warning when
+the probe it is applying is more than six hours old.
+
+Consequence for a deploy: run `python3 forms/build.py all` (probe then emit, about 35 seconds) before
+pushing, so the page carries today's date. A bare `emit` keeps the date of the last real sweep, which
+is the honest answer but not the one a reader expects on launch day.
+
+## Why the zeros are zeros
+
+The headline line is arithmetic, not reassurance: 46 documents = verified + awaiting re-check + taken
+down + removed at the publisher + retired editions + never fetched. `emit` refuses to write the page
+when the parts do not add up (`counts do not add up: 45 rows against 46 documents`), so a document
+cannot fall out of the count and leave a clean-looking zero behind it.
+
+Each term has exactly one way to become non-zero. `unverified` needs three consecutive transient
+failures on the same row. `changed` needs a hash that differs from the stored one and a second probe
+that agrees. `retired` needs a superseded edition that 404s, which is NCSBN replacing a file rather
+than a fault. `removed at the publisher` needs a 404 on a live edition. None of them can move on their
+own: they only move when a probe ran, and the sweep date printed beside them is the probe's own time.
+A probe older than six hours warns on stderr, and a build with no probe at all keeps the previous
+sweep date rather than inventing today's.
+
+## How a notice change is reported
+
+A notice page is tracked by its words, never by its bytes, because SCFHS and TruMerit put per-request
+nonces in the markup. Two more things on those pages move without the words changing, and both were
+producing false "notice changed" events: the `Last updated: dd/mm/yyyy` footer stamp, which SCFHS bumps
+whenever it touches a page, and the feedback widget, whose text is `84% of users said Yes from 437
+Feedback`. `notice_text()` strips both before hashing and keeps the publisher's stamp separately as
+`publisher_updated` in the manifest, so it is recorded rather than discarded.
+
+Measured on 8 December, against Wayback copies: the Mumaris FAQ hashes **identically** to its 2
+December capture once the stamp and the counter are out, so the only thing that had moved was the
+footer. The SPLE dates page still differs, because it really changed (below). That is the test the
+normaliser has to pass: no event for a republish, an event for a moved date.
+
+The words themselves are kept in `cache/notices/<id>.txt`, so a real change is logged as the sentence
+that moved (`was "…", now "…"`) instead of a hash nobody can act on. The cache is not committed: the
+first sweep on a new checkout writes the baseline. State carries `notice_hash: 2`; a checkout with an
+older value re-baselines every notice once instead of reporting twenty-one false changes.
+
+What the 8 December sweep found, for the record, and how it was settled:
+
+- All three notices moved in the footer stamp only. Take today's page text, put the previous
+  `Last updated:` value back, hash it, and the result equals the hash recorded at the previous sweep
+  exactly, for all three pages. That is the technique to use whenever a notice change needs explaining:
+  an exact match after reverting the chrome proves nothing else moved.
+- The Mumaris FAQ also took one vote: `80% of users said Yes from 112 Feedback` became `113`.
+  Reverting the stamp and the counter to (07/12/2026, 80%, 112) reproduces the recorded hash exactly.
+- The SPLE dates table really did change, but between the 3 November Wayback capture and the 7
+  December sweep, not on the 8th. Second window moved from `1 February - 25 February 2027` (closed) to
+  `31 January - 18 February 2027` (open), and Tenth `1 November - 24 November 2026` closed with the
+  calendar. Everything else in the table is unchanged. The pathway page was written on 7 December, so
+  it already reflects the new window: nothing on the site carries the superseded dates.
+
+### One nav, not two
+
+Measured on e3ebc19, not assumed. The prerendered pages carry a static `pw-snav`; once the app bundle
+runs, that nav is gone from the DOM (`--dump-dom` on `/pathway/snle/` shows zero `pw-snav` nodes after
+hydration, while a page without the bundle still shows one). So the app takes over `#root` for its
+routes and the shell's header is the only nav that renders.
+
+That decides the question in one direction and leaves the other open:
+
+- **No double nav, ever.** Inside the shell the static nav is removed with everything else, so the
+  "Official forms" link in `pw-snav` cannot appear beside the shell's nav. The More-sheet entry is
+  therefore the only way the link is reachable once the page is inside the shell, which is why that
+  app-source line is not optional.
+- **The content is the risk, not the nav.** Because the app re-renders `#root`, a `/forms/` route
+  written the way the other routes are written would discard the generated HTML and render from the
+  manifest in the browser: no crawlable rows, no no-JS fallback, and a layout shift while it waits for
+  the JSON. The route must therefore either leave the prerendered content mounted and add only the
+  frame around it, or render identical markup from the manifest synchronously. The first is cheaper
+  and keeps the page honest; the second needs the manifest inlined at build time, which adds weight to
+  a page that currently costs nothing.
+- **Until then** `forms/index.html` is served as a static page with its own `pw-snav`. It works, it is
+  crawlable, and the only thing missing is the shell.

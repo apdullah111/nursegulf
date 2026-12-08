@@ -1133,6 +1133,12 @@
      person has just felt the product work. */
   var GATE_ON = true;
   var FREE_ITEMS = 10;
+  /* The anonymous allowance is off. A visitor who could practise without limit
+     yesterday must not be stopped after ten questions today: the account buys saved
+     progress, the analytics and the mock exam, and those are worth signing up for on
+     their own. The counter, the wall and the "free items used" offer all hang off this
+     one flag, so turning it back on is this line and nothing else. */
+  var ANON_FREE_CAP = false;
 
   /* The simulator is playable without an account, and this flag is the whole of that
      decision. Nurses arrive here from a video or an article; if the first thing they meet
@@ -1169,13 +1175,13 @@
     return s && s.answers ? Object.keys(s.answers).length : 0;
   }
 
-  function allowanceLeft() { return Math.max(0, FREE_ITEMS - freeUsed()); }
+  function allowanceLeft() { return ANON_FREE_CAP ? Math.max(0, FREE_ITEMS - freeUsed()) : Infinity; }
 
   function gatedHere() {
     if (state.session && state.verified) return false;
     var r = routeName();
     if (r === 'mock') return true;
-    if (r === 'practice') return allowanceLeft() === 0;
+    if (r === 'practice') return ANON_FREE_CAP && allowanceLeft() === 0;
     return false;
   }
 
@@ -1192,6 +1198,10 @@
     /* the simulator plays signed out: on its own page the click is not intercepted */
     if (!GATE_SIM && onSimPage()) return;
     if (!gatedHere()) return;
+    /* On the mock picker the page is readable first and only the control that starts a
+       sitting is a door. The nav, the notes and the links out stay clickable: a page
+       that asks at the right moment, not one that traps the visitor until they answer. */
+    if (routeName() === 'mock' && !hit.closest('[data-gate]')) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
@@ -1221,7 +1231,7 @@
        way back into the code step, not only from a gated click. */
     var waiting = !!(state.session && !state.verified);
     var slot = document.querySelector('[data-free-slot]');
-    var show = !!slot && (waiting || (!(state.session && state.verified) && routeName() === 'practice'));
+    var show = !!slot && (waiting || (ANON_FREE_CAP && !(state.session && state.verified) && routeName() === 'practice'));
     if (!show) {
       if (freeBadge) { freeBadge.remove(); freeBadge = null; freeSaid = ''; }
       return;
@@ -1326,7 +1336,10 @@
   /* A link straight into the mock exam is entering something that needs an
      account. Everything else on the site is open now. */
   function deepLink() {
-    try { return routeName() === 'mock' && !(state.session && state.verified); } catch (e) { return false; }
+    /* Nothing opens a dialog on arrival any more. The mock picker is read first and asks
+       at Start; the practice allowance is gone. A dialog that opens before anyone asked
+       for anything is the same defect as a wall in front of the product. */
+    return false;
   }
 
   window.addEventListener('hashchange', function () {

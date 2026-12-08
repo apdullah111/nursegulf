@@ -1278,7 +1278,7 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
             <span className="tag teal">Exam in progress</span>
             <h3>{resume.title}</h3>
           </div>
-          <button className="btn p" onClick={() => resumeExam && resumeExam()}>Resume</button>
+          <button className="btn p" data-gate="" onClick={() => resumeExam && resumeExam()}>Resume</button>
         </div>
       )}
 
