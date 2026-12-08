@@ -226,7 +226,9 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
 
     const loader = new GLTFLoader();
     loader.load(
-      './models/heart.glb',
+      /* site-root path: './models/heart.glb' resolves under whatever page the hero is on,
+         so every deep link asked for /nursegulf/<route>/models/heart.glb and got a 404 */
+      ((import.meta as any).env?.BASE_URL || '/') + 'models/heart.glb',
       (gltf) => {
         if (disposed) return;
         const model = gltf.scene;

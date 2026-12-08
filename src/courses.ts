@@ -179,12 +179,29 @@ export function normaliseEvents(raw: any): EventItem[] {
 const cache = new Map<string, Loaded<any>>();
 const inflight = new Map<string, Promise<Loaded<any>>>();
 
+/* Which feed directories the deploy actually publishes. Those five directories are written on
+   the deploy side, not built here, and diplomas/ has never been published: asking for it painted a
+   404 in the console on every visit to Courses, Events and Diplomas. feeds.json is one small file
+   the deploy job can rewrite in the same run that writes the directories. If it is missing or
+   unreadable nothing is skipped and the old behaviour stands. */
+let publishedFeeds: Promise<Set<string> | null> | null = null;
+function feedIsPublished(path: string): Promise<boolean> {
+  if (!publishedFeeds) {
+    publishedFeeds = fetch(BASE + 'feeds.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((raw: any) => (Array.isArray(raw?.published) ? new Set<string>(raw.published.map(String)) : null))
+      .catch(() => null);
+  }
+  return publishedFeeds.then((set) => !set || set.has(path.split('/')[0]));
+}
+
 async function read<T>(path: string, normalise: (raw: any) => T[]): Promise<Loaded<T>> {
   const hit = cache.get(path);
   if (hit) return hit as Loaded<T>;
   const running = inflight.get(path);
   if (running) return running as Promise<Loaded<T>>;
   const job = (async (): Promise<Loaded<T>> => {
+    if (!(await feedIsPublished(path))) return { kind: 'missing' };
     let res: Response;
     try {
       res = await fetch(BASE + path, { cache: 'no-store' });
