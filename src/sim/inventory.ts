@@ -111,6 +111,11 @@ export const ITEMS: ShelfItem[] = [
     use: 'Sedation · for a ventilated patient who is fighting the tube', drugId: 'propofol',
   },
   {
+    id: 'atropine', kind: 'drug', name: 'Atropine', generic: 'atropine sulfate',
+    strength: '1 mg in 10 mL (0.1 mg/mL)', form: 'ampoule', classId: 'anticholinergic',
+    use: 'Anticholinergic · a slow heart with a falling pressure', drugId: 'atropine',
+  },
+  {
     id: 'crystalloid', kind: 'fluid', name: 'Balanced crystalloid', generic: 'sodium chloride 0.9% or balanced',
     strength: '500 mL', form: 'IV bag', classId: 'fluid',
     use: 'Volume · at least 30 mL/kg in septic shock', drugId: 'crystalloid',
@@ -127,6 +132,8 @@ export const ITEMS: ShelfItem[] = [
 
 export type Category = {
   id: string;
+  /** what this shelf will hold once it is stocked: named, so an empty shelf is a fact and not a gap */
+  planned?: string[];
   name: string;
   hint: string;
   classIds: string[];
@@ -138,13 +145,13 @@ export type Category = {
    empty rather than filled with a plausible-looking name: nothing appears on this
    shelf before its reference is in hand. */
 export const CATEGORIES: Category[] = [
-  { id: 'pressors', name: 'Vasopressors', hint: 'Pressure and perfusion', classIds: ['vasopressor'], bays: 8 },
-  { id: 'fluids', name: 'Fluids', hint: 'Volume and electrolytes', classIds: ['fluid'], bays: 6 },
-  { id: 'sedation', name: 'Sedation and analgesia', hint: 'Comfort, and the airway cost of it', classIds: ['induction', 'benzo', 'opioid'], bays: 10 },
-  { id: 'reversal', name: 'Reversal and antidotes', hint: 'Undoing what was given', classIds: ['opioid-antagonist'], bays: 6 },
-  { id: 'relaxants', name: 'Muscle relaxants', hint: 'Airway and ventilation', classIds: ['relaxant'], bays: 6 },
-  { id: 'cardiac', name: 'Cardiac and anticholinergic', hint: 'Rate, rhythm, secretions', classIds: ['anticholinergic'], bays: 8 },
-  { id: 'other', name: 'Anticoagulants, antiemetics, high-risk', hint: 'Everything else in the cupboard', classIds: ['anticoagulant', 'antiemetic', 'high-risk', 'misc'], bays: 12 },
+  { id: 'pressors', planned: ['an adrenaline infusion'], name: 'Vasopressors', hint: 'Pressure and perfusion', classIds: ['vasopressor'], bays: 8 },
+  { id: 'fluids', planned: ['albumin 5%', 'packed red cells'], name: 'Fluids', hint: 'Volume and electrolytes', classIds: ['fluid'], bays: 6 },
+  { id: 'sedation', planned: ['morphine', 'midazolam', 'fentanyl', 'ketamine'], name: 'Sedation and analgesia', hint: 'Comfort, and the airway cost of it', classIds: ['induction', 'benzo', 'opioid'], bays: 10 },
+  { id: 'reversal', planned: ['naloxone', 'flumazenil'], name: 'Reversal and antidotes', hint: 'Undoing what was given', classIds: ['opioid-antagonist'], bays: 6 },
+  { id: 'relaxants', planned: ['suxamethonium', 'rocuronium'], name: 'Muscle relaxants', hint: 'Airway and ventilation', classIds: ['relaxant'], bays: 6 },
+  { id: 'cardiac', planned: ['calcium chloride', 'amiodarone infusion'], name: 'Cardiac and anticholinergic', hint: 'Rate, rhythm, secretions', classIds: ['anticholinergic'], bays: 8 },
+  { id: 'other', planned: ['heparin'], name: 'Anticoagulants, antiemetics, high-risk', hint: 'Everything else in the cupboard', classIds: ['anticoagulant', 'antiemetic', 'high-risk', 'misc'], bays: 12 },
   { id: 'devices', name: 'Lines and access', hint: 'The things that carry the drug', classIds: ['device'], bays: 8 },
 ];
 

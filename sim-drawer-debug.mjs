@@ -1,0 +1,27 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const PORT=4990;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');let buf=fs.readFileSync(f);if(f.endsWith('ng-auth.js'))buf=Buffer.from(buf.toString('utf8').replace('var GATE_EVERY_ACTION = true;','var GATE_EVERY_ACTION = false;'));r.end(buf);return true}catch{return false}};if(send(path.join('dist',u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join('dist',u,'index.html')))return;if(send(path.join('dist','index.html')))return;r.statusCode=404;r.end('')}).listen(PORT);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage();
+pg.on('console',m=>{ if(/error/i.test(m.type())) console.log('CONSOLE', m.text().slice(0,200)); });
+await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`,{waitUntil:'load',timeout:60000});
+await pg.waitForSelector('.sim-begin',{timeout:20000}); await wait(600);
+const clickAt=async(sel)=>{const p=await pg.evaluate((s)=>{const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};},sel); if(!p) throw new Error('no '+sel); await pg.mouse.click(p.x,p.y); };
+await clickAt('.sim-begin'); await wait(800);
+await clickAt('.sim-cabtab'); await wait(600);
+await pg.evaluate(()=>{const b=[...document.querySelectorAll('.sim-cats button')].find(x=>/Lines and access/.test(x.textContent)); if(b) b.click();});
+await wait(400);
+const tile=await pg.evaluate(()=>{const e=[...document.querySelectorAll('.sim-item')].find(x=>x.textContent.includes('cannula')); const r=e.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};});
+await pg.mouse.move(tile.x,tile.y); await pg.mouse.down(); await wait(250);
+console.log('AFTER DOWN', JSON.stringify(await pg.evaluate(()=>({ghost:!!document.querySelector('.sim-ghost'), sheet:!!document.querySelector('.sim-sheet')}))));
+const zone=await pg.evaluate(()=>{const z=document.querySelector('[data-drop="hand"]'); if(!z) return null; const r=z.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};});
+console.log('ZONE', JSON.stringify(zone));
+for(let i=1;i<=10;i++){ await pg.mouse.move(tile.x+(zone.x-tile.x)*i/10, tile.y+(zone.y-tile.y)*i/10); await wait(40); }
+console.log('AT ZONE', JSON.stringify(await pg.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y); const z=e&&e.closest?e.closest('[data-drop]'):null; return {tag:e?e.tagName:null, cls:(e&&(typeof e.className==='string'?e.className:e.className.baseVal))||'', zone:z?z.getAttribute('data-drop'):null, over:document.querySelectorAll('.sim-zone.over').length};},[zone.x,zone.y])));
+await pg.mouse.up(); await wait(900);
+console.log('AFTER UP', JSON.stringify(await pg.evaluate(()=>({hub:document.querySelector('.sim-hub')?.getAttribute('class'), toast:document.querySelector('.sim-toast')?.textContent, log:document.querySelector('.sim-log')?.textContent.replace(/\s+/g,' ').slice(-120)}))));
+await b.close(); srv.close();

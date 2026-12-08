@@ -812,3 +812,4 @@
 .sim-loading{position:fixed; inset:0; z-index:9800; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(3,8,10,.94); color:var(--c-ink-2); font-size:var(--fs-meta)}
 .sim-loading-spin{width:28px; height:28px; border-radius:50%; border:2px solid rgba(120,200,225,.25); border-top-color:var(--c-accent-line); animation:sim-spin .9s linear infinite}
 @keyframes sim-spin{to{transform:rotate(360deg)}}
+.sim-empty{margin:0; padding:10px 2px; font-size:var(--fs-meta); color:var(--c-ink-3); line-height:1.45}

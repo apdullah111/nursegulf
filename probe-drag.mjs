@@ -1,0 +1,37 @@
+import puppeteer from 'puppeteer-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const DIR=process.argv[2]||'dist';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const buf=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(buf);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(4955);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage();
+await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://127.0.0.1:4955/nursegulf/sim/',{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await (await pg.$('.sim-begin')).tap(); await wait(1200);
+await (await pg.$('.sim-cabtab')).tap(); await wait(400);
+await pg.evaluate(()=>{ window.__pe=[]; ['pointerdown','pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{ window.__pe.push(t+' target='+(e.target.className||e.target.tagName)+' @'+Math.round(e.clientX)+','+Math.round(e.clientY)+' trusted='+e.isTrusted); },true)); });
+const ch=await pg.evaluateHandle(()=>[...document.querySelectorAll('.sim-cats button')].find(b=>b.textContent.trim().startsWith('Lines')));
+await ch.asElement().tap(); await wait(400);
+const it=await pg.evaluateHandle(()=>{const e=[...document.querySelectorAll('.sim-items .sim-item')].find(x=>x.textContent.includes('Peripheral cannula')); e.scrollIntoView({block:'center'}); return e;});
+await wait(300);
+const box=await it.asElement().boundingBox();
+const x1=box.x+box.width/2,y1=box.y+box.height/2;
+console.log('item box', JSON.stringify({x:Math.round(x1),y:Math.round(y1)}));
+await pg.touchscreen.touchStart(x1,y1); await wait(200);
+const z=await pg.evaluate(()=>{const d=document.querySelector('[data-drop="hand"]'); const r=d.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};});
+for(let i=1;i<=6;i++){ await pg.touchscreen.touchMove(x1+(z.x-x1)*i/6, y1+(z.y-y1)*i/6); await wait(40); }
+await wait(100); await pg.touchscreen.touchEnd(); await wait(500);
+console.log('ZONE', JSON.stringify(z));
+console.log('EVENTS', JSON.stringify(await pg.evaluate(()=>window.__pe)));
+console.log('TOAST', JSON.stringify(await pg.evaluate(()=>document.querySelector('.sim-toast')?.textContent||'')));
+/* and the same thing with a mouse, to see whether the sheet takes a pointer at all */
+await pg.evaluate(()=>{window.__pe=[]});
+const it2=await pg.evaluateHandle(()=>[...document.querySelectorAll('.sim-items .sim-item')].find(x=>x.textContent.includes('Peripheral cannula')));
+const b2=await it2.asElement().boundingBox();
+await pg.mouse.move(b2.x+b2.width/2,b2.y+b2.height/2); await pg.mouse.down(); await wait(120);
+await pg.mouse.move(z.x,z.y,{steps:6}); await wait(120); await pg.mouse.up(); await wait(500);
+console.log('MOUSE EVENTS', JSON.stringify(await pg.evaluate(()=>window.__pe)));
+console.log('MOUSE TOAST', JSON.stringify(await pg.evaluate(()=>document.querySelector('.sim-toast')?.textContent||'')));
+console.log('LOG', JSON.stringify(await pg.evaluate(()=>[...document.querySelectorAll('.sim-log .l')].map(x=>x.textContent.trim()).slice(-3))));
+await b.close(); srv.close();

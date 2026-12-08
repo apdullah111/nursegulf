@@ -6,6 +6,7 @@ import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
 import { septicDecline, type Decline } from './deterioration';
 import { gaugeOf, setCannulaGauge } from './gauges';
+import { byId } from './pharmacology';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
@@ -353,6 +354,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
        offered "Channel A" for a litre of crystalloid, which is not a thing a pump channel takes */
     if (it.id === 'cannula') return [{ key: 'hand', label: 'Back of the hand' }];
     if (it.kind === 'fluid') return [{ key: 'hook', label: 'Hang it on the hook' }];
+    if (it.drugId && byId(it.drugId)?.bolus) return [{ key: 'push', label: 'IV push' }];
     if (it.drugId) return [{ key: 'pumpA', label: 'Channel A' }, { key: 'pumpB', label: 'Channel B' }];
     return [];
   };
@@ -381,6 +383,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const item = ITEMS.find((i) => i.id === id)!;
     const s = simRef.current;
     if (!s) return;
+    if (item.drugId && byId(item.drugId)?.bolus) {
+      if (!cannulaOn) { say('No access. Site a cannula before a push.'); return; }
+      if (s.pushBolus(item.drugId, 0.5)) say(item.name + ' 0.5 mg IV. Watch the rate, and watch the pressure behind it.');
+      return;
+    }
     if (item.id === 'cannula') {
       if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
@@ -903,7 +910,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         <div className="sim-cats" role="tablist" ref={catRow} onScroll={catFadeNow}>
           {CATEGORIES.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id && !q} className={cat === c.id && !q ? 'on' : ''} onClick={() => { setCat(c.id); setQ(''); }}>
-              {c.name}<i>{itemsIn(c).length}/{c.bays}</i>
+              {c.name}<i>{itemsIn(c).length || '0'}</i>
             </button>
           ))}
         </div>
@@ -994,11 +1001,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               </div>
             );
           })}
-          {/* bays with nothing referenced yet stay visibly empty: the cabinet is the same
-              cabinet in every case, and an empty bay is part of what the learner sees */}
-          {!q && Array.from({ length: Math.min(2, Math.max(0, active.bays - items.length)) }).map((_, i) => (
-            <div key={'empty' + i} className="sim-item empty" aria-hidden="true" />
-          ))}
+          {/* an empty shelf says what it will hold, and nothing else: a drawn empty bay reads as
+              missing stock, and at this stock level the cupboard is mostly shelves */}
+          {!q && items.length === 0 && (
+            <p className="sim-empty">
+              {active.planned && active.planned.length
+                ? 'Not stocked yet: ' + active.planned.join(', ') + '.'
+                : 'Nothing on this shelf yet.'}
+            </p>
+          )}
         </div>
         {/* the rest of the cupboard: closed doors under the open shelf, so it stands
             as a unit in the room instead of stopping in mid-air */}
