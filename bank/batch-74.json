@@ -685,12 +685,12 @@
    "item_type": "matrix",
    "stem": "For each infection, decide which precautions the nurse uses: contact, droplet or airborne. The matrix marks the infection that needs airborne precautions.",
    "options": [
+    "Pulmonary tuberculosis with a productive cough",
     "Clostridioides difficile diarrhoea",
     "Influenza with fever and cough",
-    "Pulmonary tuberculosis with a productive cough",
     "A wound colonised with a resistant organism"
    ],
-   "correct_index": 2,
+   "correct_index": 0,
    "explanation_correct": "Tuberculosis spreads by airborne droplet nuclei, so it needs a negative pressure room and a fit tested respirator. C. difficile and resistant wound organisms spread by contact, and influenza by droplets.",
    "key_point": "Match the precaution to the route: TB airborne, flu droplet, C. difficile contact.",
    "interaction": {
@@ -702,16 +702,16 @@
     ],
     "rows": [
      {
+      "text": "Pulmonary tuberculosis with a productive cough",
+      "correct_column": "Airborne"
+     },
+     {
       "text": "Clostridioides difficile diarrhoea",
       "correct_column": "Contact"
      },
      {
       "text": "Influenza with fever and cough",
       "correct_column": "Droplet"
-     },
-     {
-      "text": "Pulmonary tuberculosis with a productive cough",
-      "correct_column": "Airborne"
      },
      {
       "text": "A wound colonised with a resistant organism",
@@ -734,21 +734,21 @@
    "item_type": "cloze",
    "stem": "A man has vomited for two days. His weight has fallen from 70 kg to 67 kg and his urine is concentrated. The nurse calculates that his fluid deficit is approximately ___.",
    "options": [
-    "Half a litre",
+    "Seven litres",
     "One litre",
-    "Three litres",
-    "Seven litres"
+    "Half a litre",
+    "Three litres"
    ],
    "explanation_correct": "A loss of 1 kg of body weight after fluid loss represents about 1 litre, so a 3 kg fall is approximately a 3 litre deficit.",
    "explanations_wrong": {
-    "0": "Half a litre would need a 0.5 kg fall, far less than this.",
+    "0": "Seven litres would need a 7 kg fall, which is not what the weights show.",
     "1": "One litre would match a 1 kg fall, not 3 kg.",
-    "3": "Seven litres would need a 7 kg fall, which is not what the weights show."
+    "2": "Half a litre would need a 0.5 kg fall, far less than this."
    },
    "key_point": "Weight loss of 1 kg after fluid loss is about 1 litre.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "gulf-1026"
   },

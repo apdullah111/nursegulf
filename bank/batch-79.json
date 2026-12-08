@@ -683,21 +683,21 @@
    "item_type": "cloze",
    "stem": "One minute after birth a baby has a heart rate of 110/min, a slow irregular effort, some flexion of the limbs, a grimace when stimulated and blue extremities with a pink body. The Apgar score is ___.",
    "options": [
-    "6",
     "4",
-    "8",
-    "9"
+    "6",
+    "9",
+    "8"
    ],
    "explanation_correct": "Heart rate above 100 scores 2, slow irregular breathing 1, some flexion 1, grimace 1 and blue extremities with a pink body 1, which totals 6.",
    "explanations_wrong": {
-    "1": "A score of 4 would need lower marks in several categories than this baby has.",
-    "2": "A score of 8 would need strong crying, active movement and a fully pink colour.",
-    "3": "A score of 9 would need almost every category at the top mark."
+    "0": "A score of 4 would need lower marks in several categories than this baby has.",
+    "2": "A score of 9 would need almost every category at the top mark.",
+    "3": "A score of 8 would need strong crying, active movement and a fully pink colour."
    },
    "key_point": "Apgar: add the five category scores at one and five minutes.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "gulf-1171"
   },
@@ -740,9 +740,9 @@
    "stem": "For each specimen, decide whether the nurse must collect it before or after the prescribed treatment starts. The matrix marks the specimen that must be collected before treatment.",
    "options": [
     "A sputum sample for culture from a client about to start antibiotics",
+    "A urine sample for a routine dipstick from a client with no symptoms",
     "A blood glucose reading before the next insulin dose",
-    "A repeat haemoglobin after two units of blood have been given",
-    "A urine sample for a routine dipstick from a client with no symptoms"
+    "A repeat haemoglobin after two units of blood have been given"
    ],
    "correct_index": 0,
    "explanation_correct": "Culture samples and glucose readings are taken before the treatment so they are not altered by it, while a repeat haemoglobin is checked after the transfusion to see its effect.",
@@ -760,16 +760,16 @@
       "correct_column": "Before treatment"
      },
      {
+      "text": "A urine sample for a routine dipstick from a client with no symptoms",
+      "correct_column": "Either time is acceptable"
+     },
+     {
       "text": "A blood glucose reading before the next insulin dose",
       "correct_column": "Before treatment"
      },
      {
       "text": "A repeat haemoglobin after two units of blood have been given",
       "correct_column": "After treatment starts"
-     },
-     {
-      "text": "A urine sample for a routine dipstick from a client with no symptoms",
-      "correct_column": "Either time is acceptable"
      }
     ]
    },

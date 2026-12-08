@@ -37,20 +37,20 @@
    "stem": "A client has had three days of severe vomiting. The arterial blood gas shows pH 7.49, bicarbonate 34 mEq/L and PaCO2 44 mmHg, with a potassium of 3.0 mEq/L. The nurse recognises this as ___.",
    "options": [
     "Respiratory acidosis with metabolic compensation",
-    "Metabolic alkalosis with compensatory hypoventilation",
     "Respiratory alkalosis",
-    "Metabolic acidosis with respiratory compensation"
+    "Metabolic acidosis with respiratory compensation",
+    "Metabolic alkalosis with compensatory hypoventilation"
    ],
    "explanation_correct": "Vomiting loses hydrogen and chloride, which raises the bicarbonate and the pH, and the rising carbon dioxide shows the lungs are compensating by hypoventilating, with hypokalaemia as the expected companion.",
    "explanations_wrong": {
     "0": "Respiratory acidosis shows a high carbon dioxide with a low pH.",
-    "2": "Respiratory alkalosis shows a low carbon dioxide and a high pH with a normal bicarbonate.",
-    "3": "Metabolic acidosis shows a low bicarbonate and a low pH, the opposite of these values."
+    "1": "Respiratory alkalosis shows a low carbon dioxide and a high pH with a normal bicarbonate.",
+    "2": "Metabolic acidosis shows a low bicarbonate and a low pH, the opposite of these values."
    },
    "key_point": "Vomiting with high bicarbonate and high pH: metabolic alkalosis.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "gulf-0531"
   },
@@ -62,21 +62,21 @@
    "item_type": "cloze",
    "stem": "A provider orders 1,000 mL of Ringer's lactate over 6 hours through tubing that delivers 20 drops per mL. The nurse sets the rate at ___ drops per minute.",
    "options": [
+    "28",
     "42",
     "56",
-    "28",
     "83"
    ],
    "explanation_correct": "1,000 mL over 360 minutes is 2.78 mL per minute, and multiplying by 20 drops per mL gives about 56 drops per minute.",
    "explanations_wrong": {
-    "0": "42 drops per minute would deliver about 750 mL, well short of the order.",
-    "2": "28 drops per minute would deliver about 500 mL over the 6 hours, half the order.",
+    "0": "28 drops per minute would deliver about 500 mL over the 6 hours, half the order.",
+    "1": "42 drops per minute would deliver about 750 mL, well short of the order.",
     "3": "83 drops per minute would deliver about 1,500 mL, half as much again as ordered."
    },
    "key_point": "Volume divided by minutes, times the drop factor.",
-   "correct_index": 1,
+   "correct_index": 2,
    "correct_indices": [
-    1
+    2
    ],
    "id": "gulf-0532"
   },
@@ -88,21 +88,21 @@
    "item_type": "cloze",
    "stem": "A client with diabetes is unresponsive with a capillary glucose of 42 mg/dL and has no intravenous access. The nurse should give ___.",
    "options": [
-    "Water with two spoons of sugar by mouth",
     "Glucagon intramuscularly as prescribed",
     "Oral glucose gel by mouth",
-    "The usual dose of long-acting insulin"
+    "The usual dose of long-acting insulin",
+    "Water with two spoons of sugar by mouth"
    ],
    "explanation_correct": "An unresponsive client cannot swallow safely, so when there is no intravenous access the prescribed intramuscular glucagon is given while access and intravenous glucose are arranged.",
    "explanations_wrong": {
-    "0": "Sugar water by mouth is unsafe in an unresponsive client for the same aspiration reason.",
-    "2": "Oral gel cannot be given safely to an unresponsive client because of the risk of aspiration.",
-    "3": "Insulin lowers the glucose further and can be fatal in hypoglycaemia."
+    "1": "Oral gel cannot be given safely to an unresponsive client because of the risk of aspiration.",
+    "2": "Insulin lowers the glucose further and can be fatal in hypoglycaemia.",
+    "3": "Sugar water by mouth is unsafe in an unresponsive client for the same aspiration reason."
    },
    "key_point": "Unresponsive hypoglycaemia: no oral fluids, give glucagon or IV glucose.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "gulf-0533"
   },
@@ -114,21 +114,21 @@
    "item_type": "cloze",
    "stem": "A 10 kg child is ordered 60 mL/kg of maintenance fluid over 24 hours. The nurse sets the infusion at ___ mL per hour.",
    "options": [
-    "15",
-    "60",
+    "40",
     "25",
-    "40"
+    "60",
+    "15"
    ],
    "explanation_correct": "60 mL/kg for a 10 kg child is 600 mL in 24 hours, and dividing by 24 gives 25 mL per hour.",
    "explanations_wrong": {
-    "0": "15 mL per hour would deliver only 360 mL in 24 hours, well below the order.",
-    "1": "60 mL per hour would deliver 1,440 mL, more than double the order.",
-    "3": "40 mL per hour would deliver 960 mL, far more than the ordered volume."
+    "0": "40 mL per hour would deliver 960 mL, far more than the ordered volume.",
+    "2": "60 mL per hour would deliver 1,440 mL, more than double the order.",
+    "3": "15 mL per hour would deliver only 360 mL in 24 hours, well below the order."
    },
    "key_point": "mL/kg total divided by 24 gives mL per hour.",
-   "correct_index": 2,
+   "correct_index": 1,
    "correct_indices": [
-    2
+    1
    ],
    "id": "gulf-0534"
   },
@@ -141,20 +141,20 @@
    "stem": "A woman at 34 weeks gestation has a blood pressure of 162/108 mmHg, 3+ proteinuria, a severe headache and blurred vision. The nurse recognises this as ___.",
    "options": [
     "Mild gestational hypertension",
-    "Chronic hypertension without proteinuria",
+    "Severe pre-eclampsia requiring urgent treatment",
     "Normal blood pressure for late pregnancy",
-    "Severe pre-eclampsia requiring urgent treatment"
+    "Chronic hypertension without proteinuria"
    ],
    "explanation_correct": "A pressure above 160/110 mmHg with heavy proteinuria plus headache and visual disturbance is severe pre-eclampsia, which needs urgent treatment because of the risk of eclampsia.",
    "explanations_wrong": {
     "0": "Mild gestational hypertension does not reach this pressure and does not come with heavy proteinuria and visual symptoms.",
-    "1": "Chronic hypertension alone does not explain the proteinuria or the visual symptoms.",
-    "2": "A pressure of 162/108 mmHg is hypertensive at any stage of pregnancy."
+    "2": "A pressure of 162/108 mmHg is hypertensive at any stage of pregnancy.",
+    "3": "Chronic hypertension alone does not explain the proteinuria or the visual symptoms."
    },
    "key_point": "Severe pre-eclampsia: very high pressure, proteinuria, headache, visual change.",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "gulf-0535"
   },

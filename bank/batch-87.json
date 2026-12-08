@@ -845,21 +845,21 @@
    "item_type": "cloze",
    "stem": "A client has 40,000 units of heparin in 500 mL. The prescription is for 1,200 units per hour. The nurse sets the pump at ___ mL per hour.",
    "options": [
-    "15",
-    "12",
     "30",
+    "12",
+    "15",
     "20"
    ],
    "explanation_correct": "There are 80 units in each millilitre, so 1,200 units an hour is 15 mL an hour.",
    "explanations_wrong": {
+    "0": "30 mL an hour would give 2,400 units an hour, double the order.",
     "1": "12 mL an hour would give 960 units an hour, below the prescription.",
-    "2": "30 mL an hour would give 2,400 units an hour, double the order.",
     "3": "20 mL an hour would give 1,600 units an hour, a third more than prescribed."
    },
    "key_point": "Divide the hourly dose by the units per millilitre.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1360"
   },
@@ -901,12 +901,12 @@
    "item_type": "matrix",
    "stem": "For each situation on the ward, decide the correct response: escalate to the provider now, or manage within the nursing plan. The matrix marks the situation that needs immediate escalation.",
    "options": [
-    "A client's new confusion with a rising respiratory rate",
-    "A dressing that has become soaked with fresh blood",
     "A client requesting a different breakfast",
+    "A dressing that has become soaked with fresh blood",
+    "A client's new confusion with a rising respiratory rate",
     "A client who wants help with a shower"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "New confusion with a rising breathing rate and a dressing soaked with fresh blood are both signs of deterioration and are escalated at once, while a meal request and help with a shower are managed by the nursing team.",
    "key_point": "Escalate deterioration and bleeding; manage routine requests.",
    "interaction": {
@@ -917,16 +917,16 @@
     ],
     "rows": [
      {
-      "text": "A client's new confusion with a rising respiratory rate",
-      "correct_column": "Escalate now"
+      "text": "A client requesting a different breakfast",
+      "correct_column": "Manage within the nursing plan"
      },
      {
       "text": "A dressing that has become soaked with fresh blood",
       "correct_column": "Escalate now"
      },
      {
-      "text": "A client requesting a different breakfast",
-      "correct_column": "Manage within the nursing plan"
+      "text": "A client's new confusion with a rising respiratory rate",
+      "correct_column": "Escalate now"
      },
      {
       "text": "A client who wants help with a shower",

@@ -767,21 +767,21 @@
    "item_type": "cloze",
    "stem": "A prescription is for 15 mg per kilogram. The client weighs 60 kg and the stock solution contains 100 mg in 2 mL. The nurse gives ___ mL.",
    "options": [
-    "18",
     "9",
-    "36",
-    "12"
+    "18",
+    "12",
+    "36"
    ],
    "explanation_correct": "15 mg for each of 60 kilograms is 900 mg, and at 50 mg per mL that is 18 mL.",
    "explanations_wrong": {
-    "1": "9 mL would give 450 mg, half the prescribed dose.",
-    "2": "36 mL would give 1,800 mg, double the prescription.",
-    "3": "12 mL would give 600 mg, two thirds of the dose."
+    "0": "9 mL would give 450 mg, half the prescribed dose.",
+    "2": "12 mL would give 600 mg, two thirds of the dose.",
+    "3": "36 mL would give 1,800 mg, double the prescription."
    },
    "key_point": "Work out the total dose from the weight, then divide by the concentration.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1325"
   },
@@ -793,21 +793,21 @@
    "item_type": "cloze",
    "stem": "A client has taken 240 mL of water, 180 mL of juice and 120 mL of soup, and has an intravenous infusion running at 75 mL per hour for four hours. The nurse records a total intake of ___ mL for the period.",
    "options": [
-    "840",
     "540",
+    "660",
     "780",
-    "660"
+    "840"
    ],
    "explanation_correct": "The drinks give 540 mL and the infusion gives 300 mL over four hours, which totals 840 mL.",
    "explanations_wrong": {
-    "1": "540 mL counts only the drinks and leaves out the infusion.",
-    "2": "780 mL uses an incorrect infusion volume.",
-    "3": "660 mL leaves out part of the intake."
+    "0": "540 mL counts only the drinks and leaves out the infusion.",
+    "1": "660 mL leaves out part of the intake.",
+    "2": "780 mL uses an incorrect infusion volume."
    },
    "key_point": "Intake: add all oral fluids and the intravenous volume.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1326"
   },
@@ -849,12 +849,12 @@
    "item_type": "matrix",
    "stem": "For each medicine, decide whether it is usually given with food or on an empty stomach. The matrix marks the medicine that is given on an empty stomach.",
    "options": [
-    "Levothyroxine for hypothyroidism",
-    "Ibuprofen for joint pain",
+    "A bisphosphonate taken with water before breakfast",
     "Metformin with the evening meal",
-    "A bisphosphonate taken with water before breakfast"
+    "Ibuprofen for joint pain",
+    "Levothyroxine for hypothyroidism"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Levothyroxine and bisphosphonates are absorbed best on an empty stomach, while ibuprofen and metformin are taken with food to reduce stomach upset.",
    "key_point": "Levothyroxine and bisphosphonates: empty stomach.",
    "interaction": {
@@ -865,19 +865,19 @@
     ],
     "rows": [
      {
-      "text": "Levothyroxine for hypothyroidism",
+      "text": "A bisphosphonate taken with water before breakfast",
       "correct_column": "On an empty stomach"
-     },
-     {
-      "text": "Ibuprofen for joint pain",
-      "correct_column": "With food"
      },
      {
       "text": "Metformin with the evening meal",
       "correct_column": "With food"
      },
      {
-      "text": "A bisphosphonate taken with water before breakfast",
+      "text": "Ibuprofen for joint pain",
+      "correct_column": "With food"
+     },
+     {
+      "text": "Levothyroxine for hypothyroidism",
       "correct_column": "On an empty stomach"
      }
     ]

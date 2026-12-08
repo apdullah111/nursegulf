@@ -620,11 +620,11 @@
    "item_type": "matrix",
    "stem": "A registered nurse is working with one nursing assistant. For each task, indicate whether the registered nurse must perform it or whether it can be delegated to the assistant.",
    "options": [
-    "Administering the first dose of a new intravenous antibiotic",
     "Assisting a stable patient with a shower",
+    "Administering the first dose of a new intravenous antibiotic",
     "Repositioning an immobile patient every two hours"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "A first dose of a new intravenous antibiotic needs the registered nurse's assessment and monitoring, while hygiene for a stable patient and routine repositioning are within assistant scope.",
    "key_point": "Delegate routine care; keep assessment, teaching and first doses.",
    "interaction": {
@@ -635,12 +635,12 @@
     ],
     "rows": [
      {
-      "text": "Administering the first dose of a new intravenous antibiotic",
-      "correct_column": 0
-     },
-     {
       "text": "Assisting a stable patient with a shower",
       "correct_column": 1
+     },
+     {
+      "text": "Administering the first dose of a new intravenous antibiotic",
+      "correct_column": 0
      },
      {
       "text": "Repositioning an immobile patient every two hours",

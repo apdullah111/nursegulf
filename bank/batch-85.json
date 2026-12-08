@@ -793,21 +793,21 @@
    "item_type": "cloze",
    "stem": "A client has 25,000 units of heparin in 250 mL. The prescription is for 1,000 units per hour. The nurse sets the pump at ___ mL per hour.",
    "options": [
-    "10",
     "25",
     "4",
+    "10",
     "20"
    ],
    "explanation_correct": "There are 100 units in each millilitre, so 1,000 units an hour is 10 mL an hour.",
    "explanations_wrong": {
-    "1": "25 mL an hour would give 2,500 units an hour, more than double the order.",
-    "2": "4 mL an hour would give only 400 units an hour.",
+    "0": "25 mL an hour would give 2,500 units an hour, more than double the order.",
+    "1": "4 mL an hour would give only 400 units an hour.",
     "3": "20 mL an hour would give 2,000 units an hour, twice the prescription."
    },
    "key_point": "Units per hour divided by units per millilitre gives the rate.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1293"
   },

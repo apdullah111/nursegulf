@@ -620,11 +620,11 @@
    "item_type": "matrix",
    "stem": "A registered nurse is working with a practical nurse. For each action, indicate whether the practical nurse can perform it or whether it requires the registered nurse.",
    "options": [
-    "Administering oral medicines to a stable patient",
     "Starting a blood transfusion",
-    "Completing the initial assessment of a new admission"
+    "Completing the initial assessment of a new admission",
+    "Administering oral medicines to a stable patient"
    ],
-   "correct_index": 1,
+   "correct_index": 0,
    "explanation_correct": "Starting a blood transfusion and completing an initial assessment require the registered nurse, while oral medicines for a stable patient are within practical nurse scope.",
    "key_point": "Initial assessment and transfusion belong to the registered nurse.",
    "interaction": {
@@ -635,16 +635,16 @@
     ],
     "rows": [
      {
-      "text": "Administering oral medicines to a stable patient",
-      "correct_column": 0
-     },
-     {
       "text": "Starting a blood transfusion",
       "correct_column": 1
      },
      {
       "text": "Completing the initial assessment of a new admission",
       "correct_column": 1
+     },
+     {
+      "text": "Administering oral medicines to a stable patient",
+      "correct_column": 0
      }
     ]
    },

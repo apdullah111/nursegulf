@@ -518,21 +518,21 @@
    "item_type": "cloze",
    "stem": "A client with SIADH has concentrated urine, a low serum osmolality and no oedema. The nurse expects the serum sodium to be:",
    "options": [
-    "Within the normal range and stable",
-    "Rising steadily without treatment",
     "Above the normal range",
-    "Below the normal range"
+    "Below the normal range",
+    "Rising steadily without treatment",
+    "Within the normal range and stable"
    ],
    "explanation_correct": "In SIADH there is excess water retention, which dilutes the serum sodium and lowers it below the normal range.",
    "explanations_wrong": {
-    "2": "A high sodium fits water loss, which is the opposite pattern.",
-    "0": "Sodium falls in SIADH rather than staying normal.",
-    "1": "Untreated SIADH keeps the sodium low rather than rising."
+    "0": "A high sodium fits water loss, which is the opposite pattern.",
+    "2": "Untreated SIADH keeps the sodium low rather than rising.",
+    "3": "Sodium falls in SIADH rather than staying normal."
    },
    "key_point": "SIADH: water retention dilutes sodium, so expect hyponatraemia.",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-1508"
   },
@@ -544,21 +544,21 @@
    "item_type": "cloze",
    "stem": "The nurse writes measurable client outcomes and selects interventions to reach them. This work belongs to which step of the nursing process?",
    "options": [
-    "Evaluation",
-    "Assessment",
     "Planning",
-    "Implementation"
+    "Evaluation",
+    "Implementation",
+    "Assessment"
    ],
    "explanation_correct": "Writing outcomes and choosing interventions is planning, which follows assessment and guides what is then carried out.",
    "explanations_wrong": {
-    "1": "Assessment is gathering data, not setting outcomes.",
-    "3": "Implementation is carrying out the plan.",
-    "0": "Evaluation is judging whether the outcomes were met."
+    "1": "Evaluation is judging whether the outcomes were met.",
+    "2": "Implementation is carrying out the plan.",
+    "3": "Assessment is gathering data, not setting outcomes."
    },
    "key_point": "Outcomes and interventions are written in the planning step.",
-   "correct_index": 2,
+   "correct_index": 0,
    "correct_indices": [
-    2
+    0
    ],
    "id": "nclex-1510"
   },
@@ -626,11 +626,11 @@
    "item_type": "matrix",
    "stem": "A client is four hours after a laparoscopic cholecystectomy. Classify each finding by how soon it needs attention.",
    "options": [
-    "Respiratory rate 26/min with SpO2 90% on room air",
     "Shoulder tip pain after carbon dioxide insufflation",
-    "Dressing with a small dry spot of old blood"
+    "Dressing with a small dry spot of old blood",
+    "Respiratory rate 26/min with SpO2 90% on room air"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Falling oxygen saturation with tachypnoea needs immediate assessment; shoulder tip pain from residual gas and a small dry spot are expected after this operation.",
    "key_point": "Low saturation after surgery needs immediate action; gas pain and a dry spot do not.",
    "interaction": {
@@ -641,16 +641,16 @@
     ],
     "rows": [
      {
-      "text": "Respiratory rate 26/min with SpO2 90% on room air",
-      "correct_column": "Needs immediate action"
-     },
-     {
       "text": "Shoulder tip pain after carbon dioxide insufflation",
       "correct_column": "Can wait for the next round"
      },
      {
       "text": "Dressing with a small dry spot of old blood",
       "correct_column": "Can wait for the next round"
+     },
+     {
+      "text": "Respiratory rate 26/min with SpO2 90% on room air",
+      "correct_column": "Needs immediate action"
      }
     ]
    },
@@ -669,11 +669,11 @@
    "item_type": "matrix",
    "stem": "A registered nurse is planning care with a nursing assistant and a practical nurse. Decide who should carry out each task.",
    "options": [
-    "Recording a stable client's temperature and pulse",
     "Changing a simple dressing on a healing wound",
+    "Recording a stable client's temperature and pulse",
     "Deciding whether a client's pain needs a change in the plan"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Vital signs on a stable client go to the assistant; a dressing change and any judgement about pain stay with licensed staff.",
    "key_point": "Routine vital signs to the assistant; dressings and judgement to licensed staff.",
    "interaction": {
@@ -684,12 +684,12 @@
     ],
     "rows": [
      {
-      "text": "Recording a stable client's temperature and pulse",
-      "correct_column": "Nursing assistant"
-     },
-     {
       "text": "Changing a simple dressing on a healing wound",
       "correct_column": "Practical nurse or registered nurse"
+     },
+     {
+      "text": "Recording a stable client's temperature and pulse",
+      "correct_column": "Nursing assistant"
      },
      {
       "text": "Deciding whether a client's pain needs a change in the plan",

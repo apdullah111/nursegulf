@@ -777,21 +777,21 @@
    "item_type": "cloze",
    "stem": "A client has pain on passive stretch of the toes and a tense calf after a fracture. This finding most likely means:",
    "options": [
-    "The pressure inside the compartment is too high",
     "The fracture has healed too quickly",
+    "The pressure inside the compartment is too high",
     "The pain is only from the fracture itself",
     "The cast is too loose and needs replacing"
    ],
    "explanation_correct": "Pain on passive stretch with a tense compartment is the sign of raised pressure inside the compartment, which threatens the limb.",
    "explanations_wrong": {
-    "1": "A healed fracture would not give this picture.",
+    "0": "A healed fracture would not give this picture.",
     "2": "Fracture pain alone does not worsen on passive stretch in this way.",
     "3": "A loose cast does not cause this pain pattern."
    },
    "key_point": "Pain on passive stretch with a tense compartment means raised pressure.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1713"
   },
@@ -803,21 +803,21 @@
    "item_type": "cloze",
    "stem": "A client taking warfarin has blood tests to check the effect. The test used is the:",
    "options": [
-    "INR",
     "Blood glucose",
     "Full blood count",
+    "INR",
     "aPTT"
    ],
    "explanation_correct": "The INR measures how long the blood takes to clot and is used to adjust warfarin.",
    "explanations_wrong": {
-    "1": "Blood glucose is unrelated to warfarin.",
-    "2": "A full blood count shows the cells, not the clotting effect.",
+    "0": "Blood glucose is unrelated to warfarin.",
+    "1": "A full blood count shows the cells, not the clotting effect.",
     "3": "aPTT is used to monitor heparin."
    },
    "key_point": "Warfarin is monitored with the INR.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "nclex-1714"
   },
@@ -890,8 +890,8 @@
    "stem": "A nurse is assessing a client who says his pain is worse. Decide what each finding means.",
    "options": [
     "New severe pain with a rigid abdomen after abdominal surgery",
-    "Pain that settles from 7 to 3 out of 10 after the prescribed analgesia",
-    "Pain at the wound site that is worse when he moves"
+    "Pain at the wound site that is worse when he moves",
+    "Pain that settles from 7 to 3 out of 10 after the prescribed analgesia"
    ],
    "correct_index": 0,
    "explanation_correct": "New severe pain with a rigid abdomen after surgery needs immediate review, while pain that responds to analgesia and pain on movement are expected.",
@@ -908,11 +908,11 @@
       "correct_column": "Needs immediate review"
      },
      {
-      "text": "Pain that settles from 7 to 3 out of 10 after the prescribed analgesia",
+      "text": "Pain at the wound site that is worse when he moves",
       "correct_column": "Expected and keep monitoring"
      },
      {
-      "text": "Pain at the wound site that is worse when he moves",
+      "text": "Pain that settles from 7 to 3 out of 10 after the prescribed analgesia",
       "correct_column": "Expected and keep monitoring"
      }
     ]

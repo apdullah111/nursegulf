@@ -38,9 +38,9 @@
    "stem": "A nurse is planning care with an LPN and an assistant. For each task, decide who should carry it out: the registered nurse, the LPN or the assistant. The matrix marks the task that must stay with the registered nurse.",
    "options": [
     "Assess a client who has become short of breath in the last hour",
+    "Record the intake and output of clients who are eating normally",
     "Give the scheduled oral antibiotics to a stable client",
-    "Assist a stable client with a shower",
-    "Record the intake and output of clients who are eating normally"
+    "Assist a stable client with a shower"
    ],
    "correct_index": 0,
    "explanation_correct": "New shortness of breath needs assessment and clinical judgement, so it stays with the registered nurse, while the scheduled antibiotic, the shower and the fluid record fit the LPN and the assistant.",
@@ -58,15 +58,15 @@
       "correct_column": "Registered nurse"
      },
      {
+      "text": "Record the intake and output of clients who are eating normally",
+      "correct_column": "Assistant"
+     },
+     {
       "text": "Give the scheduled oral antibiotics to a stable client",
       "correct_column": "LPN"
      },
      {
       "text": "Assist a stable client with a shower",
-      "correct_column": "Assistant"
-     },
-     {
-      "text": "Record the intake and output of clients who are eating normally",
       "correct_column": "Assistant"
      }
     ]
@@ -86,12 +86,12 @@
    "item_type": "matrix",
    "stem": "Four clients are waiting in an assessment unit. For each client, decide how soon the nurse should see them: immediately, within the hour, or at the next available slot. The matrix marks the client who must be seen immediately.",
    "options": [
+    "A client with a dressing that needs changing today",
     "A client with central chest pain and sweating that started 20 minutes ago",
-    "A client with a temperature of 38.4 C and a productive cough",
     "A client asking for a repeat prescription for a knee support",
-    "A client with a dressing that needs changing today"
+    "A client with a temperature of 38.4 C and a productive cough"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Chest pain with sweating is a possible acute coronary syndrome and needs assessment immediately, while the febrile client and the dressing are seen within the hour and the prescription request can wait.",
    "key_point": "Triage by threat to life: chest pain first.",
    "interaction": {
@@ -103,19 +103,19 @@
     ],
     "rows": [
      {
-      "text": "A client with central chest pain and sweating that started 20 minutes ago",
-      "correct_column": "Immediately"
+      "text": "A client with a dressing that needs changing today",
+      "correct_column": "Within the hour"
      },
      {
-      "text": "A client with a temperature of 38.4 C and a productive cough",
-      "correct_column": "Within the hour"
+      "text": "A client with central chest pain and sweating that started 20 minutes ago",
+      "correct_column": "Immediately"
      },
      {
       "text": "A client asking for a repeat prescription for a knee support",
       "correct_column": "Next available slot"
      },
      {
-      "text": "A client with a dressing that needs changing today",
+      "text": "A client with a temperature of 38.4 C and a productive cough",
       "correct_column": "Within the hour"
      }
     ]
@@ -135,12 +135,12 @@
    "item_type": "matrix",
    "stem": "A woman in labour has continuous fetal monitoring. For each finding, decide the response: report immediately, continue routine monitoring, or reassess in 30 minutes. The matrix marks the finding that must be reported immediately.",
    "options": [
-    "Late decelerations after every contraction with reduced variability",
-    "Baseline of 140/min with moderate variability and early decelerations",
+    "Baseline of 138/min with accelerations during movement",
     "A single deceleration that resolves with a position change",
-    "Baseline of 138/min with accelerations during movement"
+    "Late decelerations after every contraction with reduced variability",
+    "Baseline of 140/min with moderate variability and early decelerations"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Late decelerations with reduced variability indicate fetal compromise from impaired placental perfusion and must be reported immediately, while the other tracings are reassuring or resolved with a simple measure.",
    "key_point": "Late decelerations with reduced variability: report at once.",
    "interaction": {
@@ -152,11 +152,7 @@
     ],
     "rows": [
      {
-      "text": "Late decelerations after every contraction with reduced variability",
-      "correct_column": "Report immediately"
-     },
-     {
-      "text": "Baseline of 140/min with moderate variability and early decelerations",
+      "text": "Baseline of 138/min with accelerations during movement",
       "correct_column": "Continue routine monitoring"
      },
      {
@@ -164,7 +160,11 @@
       "correct_column": "Reassess in 30 minutes"
      },
      {
-      "text": "Baseline of 138/min with accelerations during movement",
+      "text": "Late decelerations after every contraction with reduced variability",
+      "correct_column": "Report immediately"
+     },
+     {
+      "text": "Baseline of 140/min with moderate variability and early decelerations",
       "correct_column": "Continue routine monitoring"
      }
     ]
@@ -184,12 +184,12 @@
    "item_type": "matrix",
    "stem": "A nurse is reviewing four wounds on the ward round. For each wound, decide the action: report to the provider today, continue the current dressing plan, or request a dietitian review. The matrix marks the wound that must be reported to the provider today.",
    "options": [
-    "A surgical wound with spreading redness, warmth and purulent discharge",
     "A healing wound with a clean granulating base and no odour",
     "A pressure injury in a client who is eating very little",
-    "A dry, intact incision with the sutures in place"
+    "A dry, intact incision with the sutures in place",
+    "A surgical wound with spreading redness, warmth and purulent discharge"
    ],
-   "correct_index": 0,
+   "correct_index": 3,
    "explanation_correct": "Spreading redness with warmth and pus indicates a wound infection that needs provider review and treatment today, while the granulating and intact wounds are on track and the poorly eating client needs nutritional support.",
    "key_point": "Spreading redness with pus: report and treat the infection.",
    "interaction": {
@@ -201,10 +201,6 @@
     ],
     "rows": [
      {
-      "text": "A surgical wound with spreading redness, warmth and purulent discharge",
-      "correct_column": "Report to the provider today"
-     },
-     {
       "text": "A healing wound with a clean granulating base and no odour",
       "correct_column": "Continue the current dressing plan"
      },
@@ -215,6 +211,10 @@
      {
       "text": "A dry, intact incision with the sutures in place",
       "correct_column": "Continue the current dressing plan"
+     },
+     {
+      "text": "A surgical wound with spreading redness, warmth and purulent discharge",
+      "correct_column": "Report to the provider today"
      }
     ]
    },
