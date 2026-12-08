@@ -1,0 +1,27 @@
+# Every push to source builds the site and smokes the BUILT output. Two commits today
+# shipped a dead route behind a green build - a TDZ throw in the practice loader and an
+# auth module that would not parse - and neither would have survived this: the route
+# 404s, or the page falls back to the home title, and the run goes red in seconds.
+#
+# The route list is scripts/smoke-routes.txt, maintained by hand. The check fails both
+# ways: a route the build no longer produces, and a page the build produces that nobody
+# added to the list. A check that only tests what happens to be in dist tests nothing.
+name: build and smoke
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build:site
+      - name: smoke the built routes
+        run: node scripts/smoke.mjs dist
