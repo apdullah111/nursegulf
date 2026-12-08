@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Bone infection needs a full prolonged course, so the plan, line care and adherence are managed deliberately to prevent relapse.",
-   "explanations_wrong": [
-    "Stopping early allows the infection to return.",
-    "Changing the route needs medical review.",
-    "Irregular dosing leads to treatment failure."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping early allows the infection to return.",
+    "2": "Changing the route needs medical review.",
+    "3": "Irregular dosing leads to treatment failure."
+   },
    "key_point": "Osteomyelitis: complete the full antibiotic course.",
    "id": "gulf-0799"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Warmth and gentle movement ease morning stiffness, and joint protection reduces pain and deformity over time.",
-   "explanations_wrong": [
-    "Forcing stiff joints causes pain and damage.",
-    "Complete rest increases stiffness and weakness.",
-    "Heavy loads stress inflamed joints."
-   ],
+   "explanations_wrong": {
+    "1": "Forcing stiff joints causes pain and damage.",
+    "2": "Complete rest increases stiffness and weakness.",
+    "3": "Heavy loads stress inflamed joints."
+   },
    "key_point": "Rheumatoid arthritis: warmth, gentle movement, joint protection.",
    "id": "gulf-0800"
   },
@@ -99,11 +99,7 @@
     0
    ],
    "explanation_correct": "Large weight gains between sessions mean fluid overload, which strains the heart and makes dialysis removal unsafe, so it is reported and limits reinforced.",
-   "explanations_wrong": [
-    "Extra fluid worsens overload before dialysis.",
-    "Removing large volumes quickly causes hypotension and cramps.",
-    "More fluid increases the risk of pulmonary oedema."
-   ],
+   "explanations_wrong": {},
    "key_point": "Dialysis: a big weight gain means report and reinforce limits.",
    "id": "gulf-0801"
   },
@@ -125,11 +121,11 @@
     0
    ],
    "explanation_correct": "Cloudy effluent with abdominal pain indicates peritonitis, which needs urgent culture and antibiotics to protect the peritoneum.",
-   "explanations_wrong": [
-    "Clear fluid is expected; cloudiness is a warning sign.",
-    "Warming does not change cloudiness.",
-    "Longer dwell time does not treat infection."
-   ],
+   "explanations_wrong": {
+    "1": "Clear fluid is expected; cloudiness is a warning sign.",
+    "2": "Warming does not change cloudiness.",
+    "3": "Longer dwell time does not treat infection."
+   },
    "key_point": "Cloudy peritoneal fluid with pain: peritonitis, report now.",
    "id": "gulf-0802"
   },
@@ -151,11 +147,11 @@
     0
    ],
    "explanation_correct": "Tuberculosis spreads by airborne particles, so a negative pressure room and a fitted respirator are needed along with sputum collection.",
-   "explanations_wrong": [
-    "Standard precautions alone do not stop airborne spread.",
-    "A surgical mask does not filter airborne particles adequately.",
-    "Gloves do not protect against inhalation."
-   ],
+   "explanations_wrong": {
+    "1": "Standard precautions alone do not stop airborne spread.",
+    "2": "A surgical mask does not filter airborne particles adequately.",
+    "3": "Gloves do not protect against inhalation."
+   },
    "key_point": "Suspected TB: airborne precautions and a fitted mask.",
    "id": "gulf-0803"
   },
@@ -177,11 +173,11 @@
     0
    ],
    "explanation_correct": "Anaphylaxis is treated with immediate intramuscular adrenaline after stopping the trigger, with oxygen, fluids and airway support.",
-   "explanations_wrong": [
-    "An antihistamine acts too slowly for anaphylaxis.",
-    "Slowing the infusion continues exposure to the trigger.",
-    "A bronchodilator alone does not reverse the circulatory collapse."
-   ],
+   "explanations_wrong": {
+    "1": "An antihistamine acts too slowly for anaphylaxis.",
+    "2": "Slowing the infusion continues exposure to the trigger.",
+    "3": "A bronchodilator alone does not reverse the circulatory collapse."
+   },
    "key_point": "Anaphylaxis: stop the trigger, IM adrenaline now.",
    "id": "gulf-0804"
   },
@@ -203,11 +199,11 @@
     0
    ],
    "explanation_correct": "Hyperosmolar hyperglycaemic state is dominated by severe dehydration, so fluid replacement comes first, with insulin and electrolyte monitoring after.",
-   "explanations_wrong": [
-    "Insulin before fluids worsens the circulatory collapse.",
-    "Oral fluids cannot be given safely to a drowsy patient.",
-    "A diuretic worsens the dehydration."
-   ],
+   "explanations_wrong": {
+    "1": "Insulin before fluids worsens the circulatory collapse.",
+    "2": "Oral fluids cannot be given safely to a drowsy patient.",
+    "3": "A diuretic worsens the dehydration."
+   },
    "key_point": "Hyperosmolar state: fluids first, then insulin.",
    "id": "gulf-0805"
   },
@@ -229,11 +225,11 @@
     0
    ],
    "explanation_correct": "Burning, shooting pain with tingling in a symmetrical stocking pattern is typical of neuropathy and responds to different treatment from nociceptive pain.",
-   "explanations_wrong": [
-    "A dull ache with movement suggests a musculoskeletal cause.",
-    "Pain on deep breathing suggests a pleural cause.",
-    "Cramping after walking suggests claudication."
-   ],
+   "explanations_wrong": {
+    "1": "A dull ache with movement suggests a musculoskeletal cause.",
+    "2": "Pain on deep breathing suggests a pleural cause.",
+    "3": "Cramping after walking suggests claudication."
+   },
    "key_point": "Burning, shooting, tingling feet: neuropathic pain.",
    "id": "gulf-0806"
   },
@@ -255,11 +251,11 @@
     0
    ],
    "explanation_correct": "Hepatitis B spreads through blood and body fluids, so standard precautions with careful sharps handling and vaccination of contacts are what matter.",
-   "explanations_wrong": [
-    "It is not spread by the airborne route.",
-    "Droplet precautions do not match the transmission route.",
-    "It is transmissible, so precautions are required."
-   ],
+   "explanations_wrong": {
+    "1": "It is not spread by the airborne route.",
+    "2": "Droplet precautions do not match the transmission route.",
+    "3": "It is transmissible, so precautions are required."
+   },
    "key_point": "Hepatitis B: standard precautions, protect against blood exposure.",
    "id": "gulf-0807"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "Consistent dosing maintains drug levels that suppress the virus, and missed doses allow it to replicate and become resistant.",
-   "explanations_wrong": [
-    "Timing affects drug levels, not just memory.",
-    "Treatment controls the virus but does not cure it.",
-    "Irregular dosing leads to resistance and treatment failure."
-   ],
+   "explanations_wrong": {
+    "1": "Timing affects drug levels, not just memory.",
+    "2": "Treatment controls the virus but does not cure it.",
+    "3": "Irregular dosing leads to resistance and treatment failure."
+   },
    "key_point": "HIV treatment: steady daily timing prevents resistance.",
    "id": "gulf-0808"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Oral steroids raise blood glucose and can cause mood change, insomnia and fluid retention, so these are monitored during the course.",
-   "explanations_wrong": [
-    "Steroids raise rather than lower the glucose.",
-    "Bradycardia is not the expected effect.",
-    "Increased urination with thirst is a diabetes picture rather than a steroid effect."
-   ],
+   "explanations_wrong": {
+    "1": "Steroids raise rather than lower the glucose.",
+    "2": "Bradycardia is not the expected effect.",
+    "3": "Increased urination with thirst is a diabetes picture rather than a steroid effect."
+   },
    "key_point": "Steroids: watch the glucose and mood.",
    "id": "gulf-0809"
   },
@@ -333,11 +329,11 @@
     0
    ],
    "explanation_correct": "Necrotic tissue with a foul smell suggests infection and needs debridement and assessment, not massage or occlusion alone.",
-   "explanations_wrong": [
-    "A dry dressing does not remove the dead tissue.",
-    "Massaging necrotic tissue causes damage and spreads infection.",
-    "Occluding infected tissue without debridement allows it to worsen."
-   ],
+   "explanations_wrong": {
+    "1": "A dry dressing does not remove the dead tissue.",
+    "2": "Massaging necrotic tissue causes damage and spreads infection.",
+    "3": "Occluding infected tissue without debridement allows it to worsen."
+   },
    "key_point": "Necrotic pressure injury: report and prepare for debridement.",
    "id": "gulf-0810"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "Rubella vaccination is given after birth to a non-immune woman, with advice to avoid pregnancy for the recommended interval.",
-   "explanations_wrong": [
-    "Live vaccines are not given during pregnancy.",
-    "Rubella infection in pregnancy causes serious fetal harm, so immunity matters.",
-    "Waiting five years leaves her unprotected."
-   ],
+   "explanations_wrong": {
+    "1": "Live vaccines are not given during pregnancy.",
+    "2": "Rubella infection in pregnancy causes serious fetal harm, so immunity matters.",
+    "3": "Waiting five years leaves her unprotected."
+   },
    "key_point": "Non-immune after birth: vaccinate postpartum with pregnancy advice.",
    "id": "gulf-0811"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "An epidural blunts the sensation of a full bladder, so retention is assessed actively and reported rather than waiting for the urge.",
-   "explanations_wrong": [
-    "Waiting for the urge can lead to overdistension.",
-    "Fluid restriction does not relieve retention.",
-    "Epidurals increase rather than prevent retention."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for the urge can lead to overdistension.",
+    "2": "Fluid restriction does not relieve retention.",
+    "3": "Epidurals increase rather than prevent retention."
+   },
    "key_point": "Epidural: check the bladder, she may not feel it.",
    "id": "gulf-0812"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "A sleepy baby may miss feeds and become dehydrated or jaundiced, so he is woken for feeds and output and weight are checked.",
-   "explanations_wrong": [
-    "Long sleeps with no feeds risk poor intake and jaundice.",
-    "Water does not provide nutrition and reduces milk intake.",
-    "Two feeds a day is far too few for a newborn."
-   ],
+   "explanations_wrong": {
+    "1": "Long sleeps with no feeds risk poor intake and jaundice.",
+    "2": "Water does not provide nutrition and reduces milk intake.",
+    "3": "Two feeds a day is far too few for a newborn."
+   },
    "key_point": "Sleepy newborn: wake for feeds, check output and weight.",
    "id": "gulf-0813"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "Redness, discharge and fever suggest a wound infection, which needs assessment and culture, while she continues to care for her baby with support.",
-   "explanations_wrong": [
-    "Spreading redness with discharge and fever is not expected.",
-    "A tight binder traps moisture and hides the wound.",
-    "Stopping care is unnecessary and disruptive for mother and baby."
-   ],
+   "explanations_wrong": {
+    "1": "Spreading redness with discharge and fever is not expected.",
+    "2": "A tight binder traps moisture and hides the wound.",
+    "3": "Stopping care is unnecessary and disruptive for mother and baby."
+   },
    "key_point": "Caesarean wound: redness with discharge and fever means report.",
    "id": "gulf-0814"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "Early movement, adequate fluids and prescribed thromboprophylaxis reduce the risk, which is higher after caesarean birth.",
-   "explanations_wrong": [
-    "Bed rest increases venous stasis.",
-    "Crossing the legs obstructs venous return.",
-    "Fluid restriction increases blood viscosity."
-   ],
+   "explanations_wrong": {
+    "1": "Bed rest increases venous stasis.",
+    "2": "Crossing the legs obstructs venous return.",
+    "3": "Fluid restriction increases blood viscosity."
+   },
    "key_point": "After caesarean: mobilise early, hydrate, give prophylaxis.",
    "id": "gulf-0815"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "A full bladder impedes uterine action and can be injured or retain urine after birth, so regular emptying is encouraged.",
-   "explanations_wrong": [
-    "Bladder emptying does not treat contraction pain.",
-    "It has no effect on the need for analgesia.",
-    "It affects the whole of labour, not only the second stage."
-   ],
+   "explanations_wrong": {
+    "1": "Bladder emptying does not treat contraction pain.",
+    "2": "It has no effect on the need for analgesia.",
+    "3": "It affects the whole of labour, not only the second stage."
+   },
    "key_point": "Labour: keep the bladder empty.",
    "id": "gulf-0816"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "Increasing wet nappies with pale urine and settled behaviour show adequate intake, along with weight gain after the initial loss.",
-   "explanations_wrong": [
-    "Few wet nappies with dark urine suggests inadequate intake.",
-    "A content baby with no wet nappies needs assessment.",
-    "Continuing weight loss needs review of feeding."
-   ],
+   "explanations_wrong": {
+    "1": "Few wet nappies with dark urine suggests inadequate intake.",
+    "2": "A content baby with no wet nappies needs assessment.",
+    "3": "Continuing weight loss needs review of feeding."
+   },
    "key_point": "Adequate intake: six or more wet nappies with pale urine.",
    "id": "gulf-0817"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "Small frequent meals and frequent sips maintain intake and hydration, and persistent vomiting needs review.",
-   "explanations_wrong": [
-    "A large meal worsens nausea and reflux.",
-    "Avoiding fluids leads to dehydration.",
-    "Medication should be prescribed rather than self-selected."
-   ],
+   "explanations_wrong": {
+    "1": "A large meal worsens nausea and reflux.",
+    "2": "Avoiding fluids leads to dehydration.",
+    "3": "Medication should be prescribed rather than self-selected."
+   },
    "key_point": "Pregnancy nausea: small frequent meals, sip fluids.",
    "id": "gulf-0818"
   },
@@ -567,11 +563,11 @@
     0
    ],
    "explanation_correct": "Induction uses medication or membrane rupture to start labour when the risks of continuing outweigh the benefits, and it does not commit to caesarean birth.",
-   "explanations_wrong": [
-    "Induction is a vaginal birth process unless complications arise.",
-    "It is a clinical decision based on risk.",
-    "Induced labour can be longer, especially in a first pregnancy."
-   ],
+   "explanations_wrong": {
+    "1": "It is a clinical decision based on risk.",
+    "2": "Induction is a vaginal birth process unless complications arise.",
+    "3": "Induced labour can be longer, especially in a first pregnancy."
+   },
    "key_point": "Induction: starting labour when continuing is riskier.",
    "id": "gulf-0819"
   },
@@ -593,11 +589,11 @@
     0
    ],
    "explanation_correct": "An upright position aids drainage and lung expansion, and the drain stays below the level of the chest.",
-   "explanations_wrong": [
-    "Lying flat reduces drainage and lung expansion.",
-    "Prone positioning impedes both drainage and breathing.",
-    "Head-down positioning impairs ventilation."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat reduces drainage and lung expansion.",
+    "2": "Prone positioning impedes both drainage and breathing.",
+    "3": "Head-down positioning impairs ventilation."
+   },
    "key_point": "Chest drain: sit the patient upright.",
    "id": "gulf-0820"
   },
@@ -619,11 +615,11 @@
     0
    ],
    "explanation_correct": "Suction removes air as well as secretions, so passes are kept short with oxygenation before and after to prevent hypoxia.",
-   "explanations_wrong": [
-    "A long pass causes hypoxia and mucosal damage.",
-    "Suctioning until quiet prolongs hypoxia.",
-    "Two minutes of continuous suction is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A long pass causes hypoxia and mucosal damage.",
+    "2": "Suctioning until quiet prolongs hypoxia.",
+    "3": "Two minutes of continuous suction is unsafe."
+   },
    "key_point": "Suction: short passes, oxygenate before and after.",
    "id": "gulf-0821"
   },
@@ -645,11 +641,11 @@
     0
    ],
    "explanation_correct": "The sampling port is designed for sterile collection, whereas bag urine has been sitting and is contaminated.",
-   "explanations_wrong": [
-    "Bag urine is not suitable for culture.",
-    "Disconnecting the system breaks the closed drainage circuit.",
-    "Pouring from the bag introduces organisms."
-   ],
+   "explanations_wrong": {
+    "1": "Bag urine is not suitable for culture.",
+    "2": "Disconnecting the system breaks the closed drainage circuit.",
+    "3": "Pouring from the bag introduces organisms."
+   },
    "key_point": "Catheter specimen: sample port, sterile syringe.",
    "id": "gulf-0822"
   },
@@ -671,11 +667,11 @@
     0
    ],
    "explanation_correct": "Working from clean to dirty prevents organisms from being carried into the wound.",
-   "explanations_wrong": [
-    "Starting at the dirtiest area spreads organisms into the wound.",
-    "Circular cleaning can drag contamination into the centre.",
-    "Backwards and forwards recontaminates cleaned areas."
-   ],
+   "explanations_wrong": {
+    "1": "Starting at the dirtiest area spreads organisms into the wound.",
+    "2": "Circular cleaning can drag contamination into the centre.",
+    "3": "Backwards and forwards recontaminates cleaned areas."
+   },
    "key_point": "Wound cleaning: clean to dirty.",
    "id": "gulf-0823"
   },
@@ -697,11 +693,11 @@
     0
    ],
    "explanation_correct": "Washing gives a close view of the skin, pressure areas and hygiene needs, which is why the assessment is part of the task.",
-   "explanations_wrong": [
-    "Documentation is not the purpose of the bath.",
-    "Mobility assessment needs a different assessment.",
-    "Medicine review is not done during a bath."
-   ],
+   "explanations_wrong": {
+    "1": "Documentation is not the purpose of the bath.",
+    "2": "Mobility assessment needs a different assessment.",
+    "3": "Medicine review is not done during a bath."
+   },
    "key_point": "Bed bath: a chance to inspect the skin and pressure areas.",
    "id": "gulf-0824"
   },
@@ -723,11 +719,11 @@
     0
    ],
    "explanation_correct": "Asking the patient to explain the plan back shows whether he can actually use the information, which is more reliable than a yes answer.",
-   "explanations_wrong": [
-    "A yes answer can be given without understanding.",
-    "A leaflet does not confirm understanding.",
-    "Volume does not improve comprehension."
-   ],
+   "explanations_wrong": {
+    "1": "A yes answer can be given without understanding.",
+    "2": "A leaflet does not confirm understanding.",
+    "3": "Volume does not improve comprehension."
+   },
    "key_point": "Teaching: ask the patient to explain it back.",
    "id": "gulf-0825"
   },
@@ -749,11 +745,7 @@
     0
    ],
    "explanation_correct": "A near miss is reported so the system weakness that nearly caused harm is corrected before a patient is hurt.",
-   "explanations_wrong": [
-    "Silence loses the chance to fix the process.",
-    "A near miss with no administration is not recorded as an error in the patient's notes.",
-    "Informal discussion does not reach the reporting system."
-   ],
+   "explanations_wrong": {},
    "key_point": "Near miss: report it so the system is fixed.",
    "id": "gulf-0826"
   },
@@ -775,11 +767,11 @@
     0
    ],
    "explanation_correct": "A rising early warning score is designed to trigger escalation, and delay risks missing a deteriorating patient.",
-   "explanations_wrong": [
-    "Four-hourly repeats are too slow for a rising score.",
-    "Recording without escalation defeats the purpose of the score.",
-    "Waiting for a routine review delays treatment."
-   ],
+   "explanations_wrong": {
+    "1": "Four-hourly repeats are too slow for a rising score.",
+    "2": "Recording without escalation defeats the purpose of the score.",
+    "3": "Waiting for a routine review delays treatment."
+   },
    "key_point": "Rising early warning score: escalate now.",
    "id": "gulf-0827"
   },
@@ -801,11 +793,11 @@
     0
    ],
    "explanation_correct": "Consent must be informed, so a trained interpreter allows the discussion to be understood without relying on a family member who may filter or misstate the information.",
-   "explanations_wrong": [
-    "A relative may soften or change what is said and has a conflict of interest.",
-    "A leaflet alone does not allow questions to be answered.",
-    "Gestures cannot convey risks and benefits."
-   ],
+   "explanations_wrong": {
+    "1": "A relative may soften or change what is said and has a conflict of interest.",
+    "2": "A leaflet alone does not allow questions to be answered.",
+    "3": "Gestures cannot convey risks and benefits."
+   },
    "key_point": "Language barrier: use a trained interpreter.",
    "id": "gulf-0828"
   }

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -70,11 +70,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Pain in the limbs and back with fever, low saturation and pleuritic chest pain is a vaso-occlusive crisis with acute chest involvement.",
-   "explanations_wrong": [
-    "The pressure and pulse support the picture but are not the defining findings.",
-    "The low haemoglobin is expected in this disease and does not show the crisis on its own.",
-    "Clear sputum and no leg swelling argue against other causes rather than showing the crisis."
-   ],
+   "explanations_wrong": {
+    "1": "The pressure and pulse support the picture but are not the defining findings.",
+    "2": "The low haemoglobin is expected in this disease and does not show the crisis on its own.",
+    "3": "Clear sputum and no leg swelling argue against other causes rather than showing the crisis."
+   },
    "key_point": "Crisis with chest involvement: limb and back pain, fever, low saturation, pleuritic pain.",
    "case_id": "nclex-case-063",
    "cj_step": "recognize cues",
@@ -98,11 +98,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Vaso-occlusion in the pulmonary vessels causes the infiltrate and the drop in saturation, which is why this is the dangerous part of a crisis.",
-   "explanations_wrong": [
-    "Rapid breathing does not by itself lower saturation in this way.",
-    "A low haemoglobin reduces carrying capacity but does not explain the focal chest findings.",
-    "Fever raises demand but does not block exchange in one zone."
-   ],
+   "explanations_wrong": {
+    "1": "Fever raises demand but does not block exchange in one zone.",
+    "2": "A low haemoglobin reduces carrying capacity but does not explain the focal chest findings.",
+    "3": "Rapid breathing does not by itself lower saturation in this way."
+   },
    "key_point": "Chest involvement in crisis: sickled cells block pulmonary vessels.",
    "case_id": "nclex-case-063",
    "cj_step": "analyze cues",
@@ -126,11 +126,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Falling saturation with a new infiltrate is the threat to life in this crisis and comes before pain control and rehydration, which follow straight after.",
-   "explanations_wrong": [
-    "Pain needs treating but does not outrank oxygenation.",
-    "Dehydration is part of the cause and is treated alongside, not before the hypoxia.",
-    "Anxiety about exams is not the clinical priority."
-   ],
+   "explanations_wrong": {
+    "1": "Pain needs treating but does not outrank oxygenation.",
+    "2": "Dehydration is part of the cause and is treated alongside, not before the hypoxia.",
+    "3": "Anxiety about exams is not the clinical priority."
+   },
    "key_point": "Crisis priority: hypoxia from chest involvement.",
    "case_id": "nclex-case-063",
    "cj_step": "prioritize hypotheses",
@@ -154,11 +154,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Oxygen to target, prompt analgesia, rehydration and antibiotics with close monitoring address the hypoxia, the pain and the infection driving the crisis.",
-   "explanations_wrong": [
-    "Analgesia alone leaves the hypoxia and infection untreated.",
-    "Fluid restriction worsens the sickling.",
-    "There is no hypoxic drive problem here; the oxygen is needed."
-   ],
+   "explanations_wrong": {
+    "1": "Analgesia alone leaves the hypoxia and infection untreated.",
+    "2": "Fluid restriction worsens the sickling.",
+    "3": "There is no hypoxic drive problem here; the oxygen is needed."
+   },
    "key_point": "Crisis plan: oxygen to target, analgesia, fluids, antibiotics, monitor.",
    "case_id": "nclex-case-063",
    "cj_step": "generate solutions",
@@ -182,11 +182,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Rising respiratory effort with a saturation that is falling despite oxygen is a respiratory emergency that needs immediate escalation.",
-   "explanations_wrong": [
-    "A thirty minute reassessment is too long for this deterioration.",
-    "More analgesia does not treat failing oxygenation.",
-    "Recording alone leaves a deteriorating airway unmanaged."
-   ],
+   "explanations_wrong": {
+    "1": "A thirty minute reassessment is too long for this deterioration.",
+    "2": "More analgesia does not treat failing oxygenation.",
+    "3": "Recording alone leaves a deteriorating airway unmanaged."
+   },
    "key_point": "Falling saturation despite oxygen with rising effort: escalate immediately.",
    "case_id": "nclex-case-063",
    "cj_step": "take action",
@@ -210,11 +210,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A settled temperature, a good saturation on low oxygen, controlled pain and good intake show the crisis is easing, while monitoring continues.",
-   "explanations_wrong": [
-    "Discharge and stopping oxygen are decisions made after full assessment.",
-    "Pain at 3 out of 10 still needs analgesia and review.",
-    "Sickle cell disease is lifelong and this episode needs follow through."
-   ],
+   "explanations_wrong": {
+    "1": "Discharge and stopping oxygen are decisions made after full assessment.",
+    "2": "Pain at 3 out of 10 still needs analgesia and review.",
+    "3": "Sickle cell disease is lifelong and this episode needs follow through."
+   },
    "key_point": "Improving crisis: afebrile, saturating well, pain controlled, drinking.",
    "case_id": "nclex-case-063",
    "cj_step": "evaluate outcomes",
@@ -241,11 +241,11 @@
     0
    ],
    "explanation_correct": "Insulin drives potassium into cells, so a level that is high now can fall quickly once treatment starts and needs close monitoring.",
-   "explanations_wrong": [
-    "Potassium is added later as the level falls, but withholding it indefinitely is not the plan.",
-    "Supplementing a high level would be unsafe.",
-    "Stopping the insulin leaves the ketoacidosis untreated."
-   ],
+   "explanations_wrong": {
+    "1": "Potassium is added later as the level falls, but withholding it indefinitely is not the plan.",
+    "2": "Supplementing a high level would be unsafe.",
+    "3": "Stopping the insulin leaves the ketoacidosis untreated."
+   },
    "key_point": "In DKA the potassium falls with insulin, so monitor it closely.",
    "id": "nclex-1522"
   },
@@ -267,11 +267,11 @@
     0
    ],
    "explanation_correct": "Hypoxaemia is treated with oxygen titrated to a prescribed target range, and the old fear of removing the hypoxic drive does not justify leaving a client hypoxic.",
-   "explanations_wrong": [
-    "Untreated hypoxaemia is more dangerous than the theoretical drive effect.",
-    "Uncontrolled high flow risks carbon dioxide retention.",
-    "Coaching without oxygen leaves the saturation low."
-   ],
+   "explanations_wrong": {
+    "1": "Untreated hypoxaemia is more dangerous than the theoretical drive effect.",
+    "2": "Uncontrolled high flow risks carbon dioxide retention.",
+    "3": "Coaching without oxygen leaves the saturation low."
+   },
    "key_point": "COPD with hypoxaemia: give oxygen to a prescribed target, never withhold it.",
    "id": "nclex-1523"
   },
@@ -293,11 +293,7 @@
     0
    ],
    "explanation_correct": "A widening pulse pressure with bradycardia and irregular breathing is the pressure pattern of rising intracranial pressure and needs urgent escalation.",
-   "explanations_wrong": [
-    "These values are not normal and an hour is too long to wait.",
-    "Lowering the pressure without addressing the cause can reduce brain perfusion.",
-    "Positioning helps but does not replace immediate reporting."
-   ],
+   "explanations_wrong": {},
    "key_point": "Wide pulse pressure, slow pulse, irregular breathing: escalate for raised ICP.",
    "id": "nclex-1524"
   },
@@ -319,11 +315,11 @@
     0
    ],
    "explanation_correct": "Loss of the early warning symptoms means he has to rely on measured glucose values rather than how he feels.",
-   "explanations_wrong": [
-    "Changing insulin doses is a decision for the prescriber.",
-    "Skipping meals raises the risk of hypoglycaemia.",
-    "Feeling well does not exclude a low glucose."
-   ],
+   "explanations_wrong": {
+    "1": "Changing insulin doses is a decision for the prescriber.",
+    "2": "Skipping meals raises the risk of hypoglycaemia.",
+    "3": "Feeling well does not exclude a low glucose."
+   },
    "key_point": "Without warning symptoms, check glucose rather than trusting how he feels.",
    "id": "nclex-1525"
   },
@@ -345,11 +341,11 @@
     0
    ],
    "explanation_correct": "Slow breathing with pinpoint pupils and drowsiness is opioid excess, so the drug stops, he is roused and breathing is supported while help comes.",
-   "explanations_wrong": [
-    "Another bolus adds to the problem.",
-    "This degree of sedation with slow breathing is not simply expected.",
-    "Leaving him to sleep risks further respiratory depression."
-   ],
+   "explanations_wrong": {
+    "1": "Another bolus adds to the problem.",
+    "2": "This degree of sedation with slow breathing is not simply expected.",
+    "3": "Leaving him to sleep risks further respiratory depression."
+   },
    "key_point": "Opioid excess: stop the drug, rouse, support breathing, call for help.",
    "id": "nclex-1526"
   },
@@ -371,11 +367,11 @@
     0
    ],
    "explanation_correct": "A reported penicillin reaction raises the chance of a cross reaction with a cephalosporin, so the prescriber is told before the first dose.",
-   "explanations_wrong": [
-    "The groups can cross react, so giving it without review is unsafe.",
-    "A test half dose is not a nursing decision.",
-    "Recording the allergy is needed, but the dose still should not go ahead unreviewed."
-   ],
+   "explanations_wrong": {
+    "1": "The groups can cross react, so giving it without review is unsafe.",
+    "2": "A test half dose is not a nursing decision.",
+    "3": "Recording the allergy is needed, but the dose still should not go ahead unreviewed."
+   },
    "key_point": "Reported penicillin reaction plus cephalosporin: tell the prescriber first.",
    "id": "nclex-1527"
   },
@@ -397,11 +393,11 @@
     0
    ],
    "explanation_correct": "Less restrictive measures are tried first, and restraint is used only when they fail and the criteria for it are met.",
-   "explanations_wrong": [
-    "Restraints need more frequent checks than every four hours and are not the first step.",
-    "Tying to side rails is unsafe and is never done.",
-    "Consent does not replace the need to try alternatives."
-   ],
+   "explanations_wrong": {
+    "1": "Restraints need more frequent checks than every four hours and are not the first step.",
+    "2": "Tying to side rails is unsafe and is never done.",
+    "3": "Consent does not replace the need to try alternatives."
+   },
    "key_point": "Restraint is a last resort; try supervision and covering the line first.",
    "id": "nclex-1528"
   },
@@ -423,11 +419,11 @@
     0
    ],
    "explanation_correct": "Scheduled turning with skin inspection is the core of prevention for a client who cannot reposition himself.",
-   "explanations_wrong": [
-    "Waiting for a request means he stays on the same area.",
-    "Rubbing reddened skin causes further damage.",
-    "A high head of bed increases shear over the sacrum."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for a request means he stays on the same area.",
+    "2": "Rubbing reddened skin causes further damage.",
+    "3": "A high head of bed increases shear over the sacrum."
+   },
    "key_point": "Prevent pressure injury: scheduled turning plus skin checks.",
    "id": "nclex-1529"
   },
@@ -449,10 +445,10 @@
     "Leave the door open and skip hand hygiene if gloves were worn"
    ],
    "explanation_correct": "Contact precautions rest on hand hygiene, gown and gloves for contact, dedicated equipment and instructing visitors.",
-   "explanations_wrong": [
-    "Gloves are changed between clients and never carried over.",
-    "Gloves do not replace hand hygiene, and the door advice belongs to other precaution types."
-   ],
+   "explanations_wrong": {
+    "4": "Gloves are changed between clients and never carried over.",
+    "5": "Gloves do not replace hand hygiene, and the door advice belongs to other precaution types."
+   },
    "key_point": "Contact precautions: hand hygiene, gown and gloves, dedicated gear, brief visitors.",
    "correct_index": 0,
    "correct_indices": [
@@ -481,10 +477,10 @@
     "Flush the transfusion tubing to use the remaining blood"
    ],
    "explanation_correct": "A reaction with fever, chills and back pain means the transfusion stops at once, the line is kept open with saline through new tubing, identity is rechecked and the prescriber and blood bank are told.",
-   "explanations_wrong": [
-    "Slowing the infusion keeps giving the blood that may be causing the reaction.",
-    "The remaining blood is not given and the tubing is not reused."
-   ],
+   "explanations_wrong": {
+    "4": "Slowing the infusion keeps giving the blood that may be causing the reaction.",
+    "5": "The remaining blood is not given and the tubing is not reused."
+   },
    "key_point": "Transfusion reaction: stop, saline with new tubing, recheck identity, report.",
    "correct_index": 0,
    "correct_indices": [
@@ -513,10 +509,10 @@
     "No vaccines until he can talk"
    ],
    "explanation_correct": "The nurse follows the national schedule for his age, catches up missed doses, records what is given and prepares the parent for after effects.",
-   "explanations_wrong": [
-    "The schedule is not set by what a parent reads online.",
-    "Delaying until a child can talk leaves him unprotected."
-   ],
+   "explanations_wrong": {
+    "4": "The schedule is not set by what a parent reads online.",
+    "5": "Delaying until a child can talk leaves him unprotected."
+   },
    "key_point": "Immunise to the national schedule for age, catch up misses, record and prepare.",
    "correct_index": 0,
    "correct_indices": [
@@ -545,11 +541,11 @@
     0
    ],
    "explanation_correct": "A quit date, medication that reduces craving and a plan for the situations that trigger smoking give him the best chance.",
-   "explanations_wrong": [
-    "Cutting down without a quit date rarely leads to stopping.",
-    "Willpower alone has a low success rate compared with a plan plus support.",
-    "A water pipe carries the same harms."
-   ],
+   "explanations_wrong": {
+    "1": "Cutting down without a quit date rarely leads to stopping.",
+    "2": "Willpower alone has a low success rate compared with a plan plus support.",
+    "3": "A water pipe carries the same harms."
+   },
    "key_point": "Stopping smoking: quit date, nicotine replacement, plan for triggers.",
    "id": "nclex-1533"
   },
@@ -571,11 +567,11 @@
     0
    ],
    "explanation_correct": "Side lying position with a soft brush and minimal fluid protects the airway while keeping the mouth clean.",
-   "explanations_wrong": [
-    "Fluid that drains into the throat risks aspiration.",
-    "Mouth care is needed more often than once a day.",
-    "Lemon and glycerine alone does not clean the teeth."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid that drains into the throat risks aspiration.",
+    "2": "Mouth care is needed more often than once a day.",
+    "3": "Lemon and glycerine alone does not clean the teeth."
+   },
    "key_point": "Unconscious client: side lying, soft brush, little fluid, suction ready.",
    "id": "nclex-1534"
   },
@@ -597,11 +593,11 @@
     0
    ],
    "explanation_correct": "A bag kept below the bladder and off the floor prevents urine from flowing back towards the bladder.",
-   "explanations_wrong": [
-    "Rinsing the bag with tap water adds organisms.",
-    "Breaking the closed system lets organisms in.",
-    "A bag on the floor collects organisms that can travel back up."
-   ],
+   "explanations_wrong": {
+    "1": "Rinsing the bag with tap water adds organisms.",
+    "2": "Breaking the closed system lets organisms in.",
+    "3": "A bag on the floor collects organisms that can travel back up."
+   },
    "key_point": "Catheter care: bag below bladder, off the floor, closed system intact.",
    "id": "nclex-1535"
   },
@@ -619,11 +615,11 @@
     "Keep him in one position so the skin is not disturbed"
    ],
    "explanation_correct": "A low risk score calls for a plan that reduces pressure, shear and moisture, with scheduled turning and skin inspection.",
-   "explanations_wrong": [
-    "Nutrition matters but is one part of the plan.",
-    "Turning once a shift is far too infrequent.",
-    "Keeping one position is what causes the injury."
-   ],
+   "explanations_wrong": {
+    "1": "Nutrition matters but is one part of the plan.",
+    "2": "Turning once a shift is far too infrequent.",
+    "3": "Keeping one position is what causes the injury."
+   },
    "key_point": "Low risk score: cut pressure, shear and moisture with scheduled turning.",
    "correct_index": 0,
    "correct_indices": [
@@ -645,11 +641,11 @@
     "Normal ageing"
    ],
    "explanation_correct": "An acute onset over days with fluctuating attention and a new medicine points to delirium, which is a medical problem needing prompt review.",
-   "explanations_wrong": [
-    "Dementia develops slowly over months and does not fluctuate hour to hour.",
-    "Depression does not produce this acute fluctuating confusion.",
-    "Normal ageing does not cause acute confusion."
-   ],
+   "explanations_wrong": {
+    "1": "Dementia develops slowly over months and does not fluctuate hour to hour.",
+    "2": "Depression does not produce this acute fluctuating confusion.",
+    "3": "Normal ageing does not cause acute confusion."
+   },
    "key_point": "Acute fluctuating confusion after a new drug: think delirium.",
    "correct_index": 0,
    "correct_indices": [
@@ -673,11 +669,11 @@
     "He stores the pen in the freezer"
    ],
    "explanation_correct": "Hand hygiene, site rotation and a written record of the site are correct practice.",
-   "explanations_wrong": [
-    "A needle left on the pen allows air in and leaks insulin.",
-    "Freezing damages insulin and it must not be used after that.",
-    "Checking a dose with a second nurse is safe practice rather than an error."
-   ],
+   "explanations_wrong": {
+    "2": "Checking a dose with a second nurse is safe practice rather than an error.",
+    "4": "A needle left on the pen allows air in and leaks insulin.",
+    "5": "Freezing damages insulin and it must not be used after that."
+   },
    "key_point": "Insulin practice: clean hands, rotate sites, check the dose, record the site.",
    "correct_index": 0,
    "correct_indices": [
@@ -703,11 +699,11 @@
     "He drinks two sugary soft drinks daily"
    ],
    "explanation_correct": "Grilling, reading labels for saturated fat and using olive oil in place of butter all fit a heart healthy pattern.",
-   "explanations_wrong": [
-    "Adding salt at the table raises sodium intake and works against the plan.",
-    "Sugary drinks add calories and sugar without any benefit.",
-    "Porridge is a high fibre choice and fits the plan rather than working against it."
-   ],
+   "explanations_wrong": {
+    "2": "Porridge is a high fibre choice and fits the plan rather than working against it.",
+    "4": "Adding salt at the table raises sodium intake and works against the plan.",
+    "5": "Sugary drinks add calories and sugar without any benefit."
+   },
    "key_point": "Heart healthy choices: grill, read labels, oats, olive oil instead of butter.",
    "correct_index": 0,
    "correct_indices": [

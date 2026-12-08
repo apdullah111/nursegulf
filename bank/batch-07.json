@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -72,11 +72,11 @@
     "Bladder palpable above the symphysis"
    ],
    "explanation_correct": "Hypoxia, urinary retention and uncontrolled pain are the three common, immediately correctable causes of postoperative delirium in an older adult, and each is present here.",
-   "explanations_wrong": [
-    "A temperature of 37.8 C is a low-grade finding that warrants monitoring but is less likely to be the main driver than the three selected.",
-    "A heart rate of 104/min is consistent with pain and is a consequence rather than an independent cause.",
-    "The palpable bladder is the sign of the retention, so it belongs with the retention rather than being a separate cause."
-   ],
+   "explanations_wrong": {
+    "3": "A temperature of 37.8 C is a low-grade finding that warrants monitoring but is less likely to be the main driver than the three selected.",
+    "4": "A heart rate of 104/min is consistent with pain and is a consequence rather than an independent cause.",
+    "5": "The palpable bladder is the sign of the retention, so it belongs with the retention rather than being a separate cause."
+   },
    "key_point": "Post-op confusion in an older adult: check oxygen, bladder and pain first.",
    "case_id": "nclex-case-003",
    "cj_step": "recognize cues",
@@ -102,11 +102,11 @@
     "A normal reaction to being in an unfamiliar ward"
    ],
    "explanation_correct": "Acute onset with fluctuating attention after surgery, in a woman who was oriented on admission, is delirium, and the causes here are all reversible.",
-   "explanations_wrong": [
-    "Dementia develops slowly over months and she was oriented on admission.",
-    "Acute confusion in an older adult is a medical sign, not a normal reaction.",
-    "A new psychiatric disorder is far less likely than delirium in this context."
-   ],
+   "explanations_wrong": {
+    "0": "A new psychiatric disorder is far less likely than delirium in this context.",
+    "2": "Dementia develops slowly over months and she was oriented on admission.",
+    "3": "Acute confusion in an older adult is a medical sign, not a normal reaction."
+   },
    "key_point": "Acute confusion after surgery is delirium until proven otherwise.",
    "case_id": "nclex-case-003",
    "cj_step": "analyze cues",
@@ -130,11 +130,11 @@
     "Impaired gas exchange"
    ],
    "explanation_correct": "Hypoxia is the most immediately life-threatening contributor and correcting it often settles the confusion. Retention and pain are addressed next.",
-   "explanations_wrong": [
-    "The confusion is the presentation, not the physiological priority.",
-    "Urinary retention matters but follows the oxygenation problem in a patient at 92%.",
-    "Acute pain matters but does not come before oxygenation in this patient."
-   ],
+   "explanations_wrong": {
+    "0": "Acute pain matters but does not come before oxygenation in this patient.",
+    "1": "Urinary retention matters but follows the oxygenation problem in a patient at 92%.",
+    "2": "The confusion is the presentation, not the physiological priority."
+   },
    "key_point": "Hypoxia first, then bladder, then pain.",
    "case_id": "nclex-case-003",
    "cj_step": "prioritize hypotheses",
@@ -158,11 +158,11 @@
     "Bed rest with the room darkened until she settles"
    ],
    "explanation_correct": "Correcting the reversible causes and using non-pharmacological delirium measures is first-line care, with restraints avoided.",
-   "explanations_wrong": [
-    "Physical restraints and a sedative at night increase delirium and the risk of injury.",
-    "Bed rest with the room darkened worsens her disorientation and confusion.",
-    "Transfer to a dementia unit is inappropriate for an acute delirium with identifiable causes."
-   ],
+   "explanations_wrong": {
+    "1": "Physical restraints and a sedative at night increase delirium and the risk of injury.",
+    "2": "Transfer to a dementia unit is inappropriate for an acute delirium with identifiable causes.",
+    "3": "Bed rest with the room darkened worsens her disorientation and confusion."
+   },
    "key_point": "Delirium: fix the cause, avoid restraints and sedation.",
    "case_id": "nclex-case-003",
    "cj_step": "generate solutions",
@@ -186,11 +186,11 @@
     "Leave her to sleep and reassess in two hours"
    ],
    "explanation_correct": "Correcting hypoxia and assessing pain and sedation before any further opioid is the safe sequence, because opioids can worsen both the hypoxia and the confusion.",
-   "explanations_wrong": [
-    "More opioid risks respiratory depression and deeper delirium.",
-    "A sedative to settle her masks the deterioration and increases her fall risk.",
-    "Leaving a hypoxic, confused patient to sleep unmonitored for two hours is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A sedative to settle her masks the deterioration and increases her fall risk.",
+    "2": "More opioid risks respiratory depression and deeper delirium.",
+    "3": "Leaving a hypoxic, confused patient to sleep unmonitored for two hours is unsafe."
+   },
    "key_point": "Hypoxic and confused: oxygen and assessment before more opioid.",
    "case_id": "nclex-case-003",
    "cj_step": "take action",
@@ -214,11 +214,11 @@
     "She no longer pulls at her intravenous line"
    ],
    "explanation_correct": "Returning orientation and attention is the core sign that delirium is resolving; quiet immobility can reflect worsening rather than improvement.",
-   "explanations_wrong": [
-    "Sleeping all day can indicate worsening delirium or sedation.",
-    "Not pulling at the line may reflect reduced activity rather than clearer thinking.",
-    "Falling pain is helpful but does not demonstrate cognitive recovery."
-   ],
+   "explanations_wrong": {
+    "0": "Falling pain is helpful but does not demonstrate cognitive recovery.",
+    "2": "Sleeping all day can indicate worsening delirium or sedation.",
+    "3": "Not pulling at the line may reflect reduced activity rather than clearer thinking."
+   },
    "key_point": "Resolution of delirium shows as returning orientation and attention.",
    "case_id": "nclex-case-003",
    "cj_step": "evaluate outcomes",
@@ -247,11 +247,11 @@
     "Anticipate a pulmonary embolism as the primary complication"
    ],
    "explanation_correct": "This is postoperative sepsis. Cultures with prompt antibiotics and fluids treat it, perfusion is tracked through mean arterial pressure and urine output, and anastomotic leak and acute kidney injury are the complications to watch for.",
-   "explanations_wrong": [
-    "An antipyretic and reassessment in four hours delays the antibiotics needed for sepsis.",
-    "Eight-hourly temperature monitoring is too sparse for a patient this unwell.",
-    "Pulmonary embolism is possible after surgery but is not the complication this presentation points to."
-   ],
+   "explanations_wrong": {
+    "6": "An antipyretic and reassessment in four hours delays the antibiotics needed for sepsis.",
+    "7": "Eight-hourly temperature monitoring is too sparse for a patient this unwell.",
+    "8": "Pulmonary embolism is possible after surgery but is not the complication this presentation points to."
+   },
    "key_point": "Post-op sepsis: cultures, antibiotics, fluids; watch MAP, urine, leak and kidneys.",
    "interaction": {
     "kind": "bowtie",
@@ -308,11 +308,6 @@
     "Keeping the lesions covered"
    ],
    "explanation_correct": "Disseminated or localised shingles is managed with airborne and contact precautions until the lesions crust, and covering the lesions reduces spread.",
-   "explanations_wrong": [
-    "Airborne precautions are required until the lesions crust, so marking them not required would allow droplet nuclei to spread to other patients.",
-    "Contact precautions with gown and gloves are required because vesicle fluid carries the virus, so marking them not required would allow contact spread.",
-    "Keeping the lesions covered is required, so marking it not required would expose staff and visitors to infective vesicle fluid."
-   ],
    "key_point": "Shingles: airborne plus contact precautions until crusted.",
    "interaction": {
     "kind": "matrix",
@@ -339,6 +334,11 @@
    "correct_index": 0,
    "correct_indices": [
     0
+   ],
+   "row_notes": [
+    "Airborne precautions are required until the lesions crust, so marking them not required would allow droplet nuclei to spread to other patients.",
+    "Contact precautions with gown and gloves are required because vesicle fluid carries the virus, so marking them not required would allow contact spread.",
+    "Keeping the lesions covered is required, so marking it not required would expose staff and visitors to infective vesicle fluid."
    ]
   },
   {
@@ -355,11 +355,11 @@
     "0.8"
    ],
    "explanation_correct": "4 mg divided by 10 mg per 2 mL equals 0.4, and 0.4 x 2 mL gives 0.8 mL.",
-   "explanations_wrong": [
-    "0.4 mL of a 10 mg in 2 mL vial delivers only 2 mg, well short of the 4 mg ordered.",
-    "1.2 mL would deliver 6 mg, half as much again as the ordered dose.",
-    "2 mL would deliver the whole 10 mg in the vial, more than double the ordered 4 mg."
-   ],
+   "explanations_wrong": {
+    "0": "0.4 mL of a 10 mg in 2 mL vial delivers only 2 mg, well short of the 4 mg ordered.",
+    "1": "1.2 mL would deliver 6 mg, half as much again as the ordered dose.",
+    "2": "2 mL would deliver the whole 10 mg in the vial, more than double the ordered 4 mg."
+   },
    "key_point": "Dose ordered divided by dose on hand, times volume.",
    "correct_index": 3,
    "correct_indices": [
@@ -381,11 +381,11 @@
     "10"
    ],
    "explanation_correct": "Turning about every two hours, or more often if the skin shows pressure damage, is the standard measure to prevent pressure injury.",
-   "explanations_wrong": [
-    "Six hours in one position allows prolonged ischaemia over the sacrum.",
-    "Eight hours without turning is unsafe for a patient who cannot turn independently.",
-    "Ten hours without turning would almost certainly cause tissue damage over the sacrum."
-   ],
+   "explanations_wrong": {
+    "1": "Eight hours without turning is unsafe for a patient who cannot turn independently.",
+    "2": "Six hours in one position allows prolonged ischaemia over the sacrum.",
+    "3": "Ten hours without turning would almost certainly cause tissue damage over the sacrum."
+   },
    "key_point": "Immobile patients: turn about every two hours.",
    "correct_index": 0,
    "correct_indices": [
@@ -407,11 +407,11 @@
     "Recap the needle using two hands"
    ],
    "explanation_correct": "Immediate disposal in a sharps container with the safety device engaged is the single most effective way to prevent needlestick injury.",
-   "explanations_wrong": [
-    "Two-handed recapping is the classic cause of needlestick injury.",
-    "Leaving the used needle on the trolley exposes others to a sharps injury.",
-    "Carrying a syringe in a pocket risks an injury to the nurse."
-   ],
+   "explanations_wrong": {
+    "1": "Carrying a syringe in a pocket risks an injury to the nurse.",
+    "2": "Leaving the used needle on the trolley exposes others to a sharps injury.",
+    "3": "Two-handed recapping is the classic cause of needlestick injury."
+   },
    "key_point": "Never recap; dispose immediately in the sharps bin.",
    "correct_index": 0,
    "correct_indices": [
@@ -433,11 +433,11 @@
     "Stop the beta blocker if you feel tired"
    ],
    "explanation_correct": "Daily weights detect fluid retention before symptoms appear, and a rapid gain is reported so treatment can be adjusted.",
-   "explanations_wrong": [
-    "Taking an extra diuretic whenever you feel puffy is self-adjusting a medicine that needs a prescription.",
-    "Restricting all fluids to 500 mL a day is not an individualised limit and can harm the kidneys.",
-    "Stopping the beta blocker because you feel tired can worsen the heart failure."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting all fluids to 500 mL a day is not an individualised limit and can harm the kidneys.",
+    "2": "Taking an extra diuretic whenever you feel puffy is self-adjusting a medicine that needs a prescription.",
+    "3": "Stopping the beta blocker because you feel tired can worsen the heart failure."
+   },
    "key_point": "Daily weights with a rapid gain reported.",
    "correct_index": 1,
    "correct_indices": [
@@ -459,11 +459,11 @@
     "It replaces the need for bronchodilators"
    ],
    "explanation_correct": "Pursed-lip breathing creates back pressure that keeps small airways open during expiration, reducing air trapping and breathlessness.",
-   "explanations_wrong": [
-    "Pursed-lip breathing slows the respiratory rate rather than increasing it.",
-    "Oxygen requirement does not fall to zero; the technique reduces air trapping and breathlessness.",
-    "Pursed-lip breathing is an adjunct and does not replace the bronchodilators."
-   ],
+   "explanations_wrong": {
+    "0": "Pursed-lip breathing slows the respiratory rate rather than increasing it.",
+    "2": "Oxygen requirement does not fall to zero; the technique reduces air trapping and breathlessness.",
+    "3": "Pursed-lip breathing is an adjunct and does not replace the bronchodilators."
+   },
    "key_point": "Pursed-lip breathing keeps airways open on expiration.",
    "correct_index": 1,
    "correct_indices": [
@@ -485,11 +485,11 @@
     "Count your pulse and call if it is below 60 or irregular, and report nausea or visual changes"
    ],
    "explanation_correct": "Digoxin has a narrow therapeutic range. A slow or irregular pulse, nausea and visual disturbance are early signs of toxicity and need reporting.",
-   "explanations_wrong": [
-    "Digoxin is taken on schedule rather than only when he feels breathless.",
-    "Calcium is not routinely combined with digoxin and interactions vary.",
-    "Doubling a missed digoxin dose risks toxicity because the drug has a narrow therapeutic range."
-   ],
+   "explanations_wrong": {
+    "0": "Digoxin is taken on schedule rather than only when he feels breathless.",
+    "1": "Calcium is not routinely combined with digoxin and interactions vary.",
+    "2": "Doubling a missed digoxin dose risks toxicity because the drug has a narrow therapeutic range."
+   },
    "key_point": "Digoxin: pulse check, report bradycardia, nausea or visual change.",
    "correct_index": 3,
    "correct_indices": [
@@ -511,11 +511,11 @@
     "Draw the regular insulin first, then the NPH"
    ],
    "explanation_correct": "Clear insulin is drawn before cloudy insulin so the regular insulin is not contaminated with the longer-acting suspension.",
-   "explanations_wrong": [
-    "Drawing the NPH first contaminates the regular insulin in the vial.",
-    "Drawing the two insulins in separate syringes is acceptable but does not answer how to mix them in one.",
-    "Vigorous shaking denatures the insulin; it is rolled gently."
-   ],
+   "explanations_wrong": {
+    "0": "Drawing the two insulins in separate syringes is acceptable but does not answer how to mix them in one.",
+    "1": "Vigorous shaking denatures the insulin; it is rolled gently.",
+    "2": "Drawing the NPH first contaminates the regular insulin in the vial."
+   },
    "key_point": "Clear before cloudy when mixing insulin.",
    "correct_index": 3,
    "correct_indices": [
@@ -537,11 +537,11 @@
     "Your tests prove that you are an alcoholic."
    ],
    "explanation_correct": "Reflecting the patient's view and asking an open question about what would change keeps the conversation open and avoids confrontation.",
-   "explanations_wrong": [
-    "Telling him his tests prove he is an alcoholic confronts him with a label and increases defensiveness.",
-    "Predicting death is frightening and unlikely to build trust.",
-    "Telling him everyone with his tests is in denial labels him and closes the discussion."
-   ],
+   "explanations_wrong": {
+    "0": "Telling him everyone with his tests is in denial labels him and closes the discussion.",
+    "2": "Predicting death is frightening and unlikely to build trust.",
+    "3": "Telling him his tests prove he is an alcoholic confronts him with a label and increases defensiveness."
+   },
    "key_point": "Denial: reflect, do not confront.",
    "correct_index": 1,
    "correct_indices": [
@@ -563,11 +563,11 @@
     "Advise him to cut down gradually with no other help"
    ],
    "explanation_correct": "Combining behavioural counselling with pharmacotherapy roughly doubles quit rates compared with either alone.",
-   "explanations_wrong": [
-    "Cutting down without support rarely leads to sustained quitting.",
-    "Telling him that stopping now will not help after years of smoking is untrue and discouraging.",
-    "Written information alone is a weak intervention compared with brief advice and support."
-   ],
+   "explanations_wrong": {
+    "0": "Written information alone is a weak intervention compared with brief advice and support.",
+    "1": "Telling him that stopping now will not help after years of smoking is untrue and discouraging.",
+    "3": "Cutting down without support rarely leads to sustained quitting."
+   },
    "key_point": "Smoking cessation: counselling plus medication.",
    "correct_index": 2,
    "correct_indices": [
@@ -589,11 +589,11 @@
     "Tell the assistant to increase the oxygen flow"
    ],
    "explanation_correct": "The assistant can gather and report information, but assessment and clinical decisions stay with the registered nurse.",
-   "explanations_wrong": [
-    "Asking the assistant to document it and check again misses the deterioration he has noticed.",
-    "Oxygen flow changes need an order, so the nursing assistant must not adjust it.",
-    "Waiting for the next observation round delays recognition of respiratory compromise."
-   ],
+   "explanations_wrong": {
+    "1": "Asking the assistant to document it and check again misses the deterioration he has noticed.",
+    "2": "Waiting for the next observation round delays recognition of respiratory compromise.",
+    "3": "Oxygen flow changes need an order, so the nursing assistant must not adjust it."
+   },
    "key_point": "UAP report; the nurse assesses and decides.",
    "correct_index": 0,
    "correct_indices": [
@@ -615,11 +615,11 @@
     "Assisting a patient with a bed bath"
    ],
    "explanation_correct": "Initial assessment, clinical judgement and care planning are registered nurse responsibilities and cannot be delegated.",
-   "explanations_wrong": [
-    "Recording a blood pressure on a stable patient can be delegated to an assistant.",
-    "Assisting with a bed bath is routine care that can be delegated, so it does not require the registered nurse.",
-    "Collecting a urine specimen from a catheter bag is a routine task that can be delegated."
-   ],
+   "explanations_wrong": {
+    "0": "Collecting a urine specimen from a catheter bag is a routine task that can be delegated.",
+    "2": "Recording a blood pressure on a stable patient can be delegated to an assistant.",
+    "3": "Assisting with a bed bath is routine care that can be delegated, so it does not require the registered nurse."
+   },
    "key_point": "Assessment stays with the registered nurse.",
    "correct_index": 1,
    "correct_indices": [
@@ -641,11 +641,11 @@
     "Decline to give information and confirm the patient's own consent before any disclosure"
    ],
    "explanation_correct": "Information is released only with the patient's authorisation or where the law requires it, so the nurse declines and checks consent.",
-   "explanations_wrong": [
-    "The employer has no right to the diagnosis even though the caller says he is the employer.",
-    "Confirming whether the patient is admitted is itself a disclosure to the employer.",
-    "Reading the record to an unauthorised caller is a serious breach."
-   ],
+   "explanations_wrong": {
+    "0": "Reading the record to an unauthorised caller is a serious breach.",
+    "1": "Confirming whether the patient is admitted is itself a disclosure to the employer.",
+    "2": "The employer has no right to the diagnosis even though the caller says he is the employer."
+   },
    "key_point": "No consent, no information, including whether the patient is there.",
    "correct_index": 3,
    "correct_indices": [
@@ -667,11 +667,11 @@
     "Support his decision and let the provider know the consent is not yet signed"
    ],
    "explanation_correct": "Consent must be voluntary. Supporting the patient's wish to think about it and informing the provider respects that right.",
-   "explanations_wrong": [
-    "Asking him to sign now so the list is not delayed puts pressure on voluntary consent.",
-    "Signing the form as a witness when the patient has not signed is meaningless.",
-    "Threatening that the procedure will be cancelled is coercive and undermines valid consent."
-   ],
+   "explanations_wrong": {
+    "0": "Signing the form as a witness when the patient has not signed is meaningless.",
+    "1": "Threatening that the procedure will be cancelled is coercive and undermines valid consent.",
+    "2": "Asking him to sign now so the list is not delayed puts pressure on voluntary consent."
+   },
    "key_point": "Consent is voluntary: no pressure.",
    "correct_index": 3,
    "correct_indices": [
@@ -693,11 +693,11 @@
     "Whichever family member arrives first"
    ],
    "explanation_correct": "A health care proxy has legal authority to decide according to the patient's values and previously expressed wishes.",
-   "explanations_wrong": [
-    "The nurse caring for the patient does not make treatment decisions for someone without capacity.",
-    "The provider recommends treatment but does not replace the documented health care proxy.",
-    "Whichever family member arrives first does not thereby gain decision-making authority."
-   ],
+   "explanations_wrong": {
+    "0": "The provider recommends treatment but does not replace the documented health care proxy.",
+    "1": "The nurse caring for the patient does not make treatment decisions for someone without capacity.",
+    "3": "Whichever family member arrives first does not thereby gain decision-making authority."
+   },
    "key_point": "The named proxy decides, guided by the patient's wishes.",
    "correct_index": 2,
    "correct_indices": [
@@ -719,11 +719,11 @@
     "Ignore it because it does not affect the patient"
    ],
    "explanation_correct": "A false record is a safety and integrity issue. The nurse addresses it directly first and escalates if it is not corrected through the proper channel.",
-   "explanations_wrong": [
-    "Correcting the record herself without telling anyone hides a false entry made by a colleague.",
-    "A false entry affects care and is not a trivial matter to ignore.",
-    "The patient's family is not the route for a documentation concern about a colleague."
-   ],
+   "explanations_wrong": {
+    "0": "Correcting the record herself without telling anyone hides a false entry made by a colleague.",
+    "1": "The patient's family is not the route for a documentation concern about a colleague.",
+    "3": "A false entry affects care and is not a trivial matter to ignore."
+   },
    "key_point": "Raise it directly, then escalate if it is not corrected.",
    "correct_index": 2,
    "correct_indices": [
@@ -745,11 +745,11 @@
     "A patient requesting a repeat prescription"
    ],
    "explanation_correct": "A transplant recipient with fever is immunosuppressed and may deteriorate rapidly from infection, so this is the highest priority.",
-   "explanations_wrong": [
-    "A sprained ankle with mild swelling is a minor injury that can safely wait.",
-    "A repeat prescription request is not an emergency and can wait behind acute presentations.",
-    "Two weeks of back pain is not an emergency compared with acute presentations."
-   ],
+   "explanations_wrong": {
+    "0": "A sprained ankle with mild swelling is a minor injury that can safely wait.",
+    "1": "Two weeks of back pain is not an emergency compared with acute presentations.",
+    "3": "A repeat prescription request is not an emergency and can wait behind acute presentations."
+   },
    "key_point": "Immunosuppressed plus fever is a high priority.",
    "correct_index": 2,
    "correct_indices": [
@@ -771,11 +771,11 @@
     "He nods when the nurse explains the procedure"
    ],
    "explanation_correct": "Return demonstration plus knowing when to seek help shows the patient can manage at home.",
-   "explanations_wrong": [
-    "Nodding does not show that the patient can manage a new colostomy at home.",
-    "Handing all care to a spouse leaves the patient dependent and unprepared.",
-    "No questions can mean the patient does not know what to ask."
-   ],
+   "explanations_wrong": {
+    "0": "Nodding does not show that the patient can manage a new colostomy at home.",
+    "1": "No questions can mean the patient does not know what to ask.",
+    "3": "Handing all care to a spouse leaves the patient dependent and unprepared."
+   },
    "key_point": "Teach-back and return demonstration show learning.",
    "correct_index": 2,
    "correct_indices": [
@@ -797,11 +797,11 @@
     "Report it after the shift ends"
    ],
    "explanation_correct": "Preventing harm at the moment is the priority, and any staff member can stop an unsafe action.",
-   "explanations_wrong": [
-    "Saying nothing because it is not her patient allows a preventable medication error to reach the patient.",
-    "Reporting it after the shift ends is too late to prevent the medication error.",
-    "The nurse's notes record patient care, not concerns about a colleague's practice."
-   ],
+   "explanations_wrong": {
+    "0": "Saying nothing because it is not her patient allows a preventable medication error to reach the patient.",
+    "2": "The nurse's notes record patient care, not concerns about a colleague's practice.",
+    "3": "Reporting it after the shift ends is too late to prevent the medication error."
+   },
    "key_point": "Speak up in the moment to stop an error.",
    "correct_index": 1,
    "correct_indices": [
@@ -823,11 +823,11 @@
     "Only at the end of the shift"
    ],
    "explanation_correct": "Gloves can have microscopic tears and contaminate hands on removal, so hand hygiene follows every glove removal.",
-   "explanations_wrong": [
-    "Visible soiling is not the only trigger; hand hygiene is performed after removing gloves every time.",
-    "Hand hygiene at the end of the shift only leaves the nurse contaminating every patient in between.",
-    "Hand hygiene applies to every patient contact, not only to patients with a known infection."
-   ],
+   "explanations_wrong": {
+    "0": "Visible soiling is not the only trigger; hand hygiene is performed after removing gloves every time.",
+    "1": "Hand hygiene applies to every patient contact, not only to patients with a known infection.",
+    "3": "Hand hygiene at the end of the shift only leaves the nurse contaminating every patient in between."
+   },
    "key_point": "Clean hands after every glove removal.",
    "correct_index": 2,
    "correct_indices": [
@@ -849,11 +849,11 @@
     "Remove the mask first, then gloves and gown"
    ],
    "explanation_correct": "Gloves and gown are the most contaminated and come off first, with hand hygiene before the mask is removed by its ties.",
-   "explanations_wrong": [
-    "Removing the mask first contaminates the hands and face during PPE removal.",
-    "Removing the mask before the gown and gloves spreads contamination.",
-    "Order matters because the most contaminated items are removed first."
-   ],
+   "explanations_wrong": {
+    "0": "Removing the mask before the gown and gloves spreads contamination.",
+    "2": "Order matters because the most contaminated items are removed first.",
+    "3": "Removing the mask first contaminates the hands and face during PPE removal."
+   },
    "key_point": "Doff: gloves, gown, hands, mask.",
    "correct_index": 1,
    "correct_indices": [
@@ -875,11 +875,11 @@
     "Place the patient in the waiting area with a surgical mask"
    ],
    "explanation_correct": "Measles spreads by airborne route and is highly contagious, so a negative-pressure room with the door closed is required, with staff wearing an N95.",
-   "explanations_wrong": [
-    "A waiting area exposes other patients to a highly transmissible airborne infection.",
-    "Contact precautions do not address the airborne spread of measles.",
-    "A curtain in a general bay does not contain airborne particles from measles."
-   ],
+   "explanations_wrong": {
+    "0": "A curtain in a general bay does not contain airborne particles from measles.",
+    "1": "Contact precautions do not address the airborne spread of measles.",
+    "3": "A waiting area exposes other patients to a highly transmissible airborne infection."
+   },
    "key_point": "Measles: airborne isolation, door closed, N95.",
    "correct_index": 2,
    "correct_indices": [
@@ -901,11 +901,11 @@
     "Wear gloves and eye protection, and dispose of the dressing in the clinical waste"
    ],
    "explanation_correct": "Splash risk from purulent drainage requires eye protection, and contaminated waste is disposed of correctly.",
-   "explanations_wrong": [
-    "Gloves alone leave the eyes exposed to splashes of purulent drainage.",
-    "Tap water from a sink is not a clean wound irrigation source.",
-    "The old dressing belongs in clinical waste, not on the trolley during the change."
-   ],
+   "explanations_wrong": {
+    "0": "Gloves alone leave the eyes exposed to splashes of purulent drainage.",
+    "1": "Tap water from a sink is not a clean wound irrigation source.",
+    "2": "The old dressing belongs in clinical waste, not on the trolley during the change."
+   },
    "key_point": "Splash risk: gloves plus eye protection, correct waste.",
    "correct_index": 3,
    "correct_indices": [
@@ -927,11 +927,11 @@
     "Wait for symptoms before seeking help"
    ],
    "explanation_correct": "Unvaccinated exposure to hepatitis B needs urgent assessment and post-exposure prophylaxis with immunoglobulin and vaccination, which is time sensitive.",
-   "explanations_wrong": [
-    "Symptoms of hepatitis B may take months to appear, and treatment after exposure is preventive.",
-    "Antibiotics do not treat a viral exposure such as hepatitis B.",
-    "Needle size does not determine the transmission risk of hepatitis B."
-   ],
+   "explanations_wrong": {
+    "1": "Antibiotics do not treat a viral exposure such as hepatitis B.",
+    "2": "Needle size does not determine the transmission risk of hepatitis B.",
+    "3": "Symptoms of hepatitis B may take months to appear, and treatment after exposure is preventive."
+   },
    "key_point": "Hepatitis B exposure: report at once for immunoglobulin and vaccine.",
    "correct_index": 0,
    "correct_indices": [
@@ -953,11 +953,11 @@
     "Give a prescribed diuretic to increase the output"
    ],
    "explanation_correct": "Oliguria with a rising creatinine suggests acute kidney injury and needs prompt review of volume status, nephrotoxic drugs and perfusion.",
-   "explanations_wrong": [
-    "Fluid restriction is not automatic and can worsen hypovolaemia.",
-    "A diuretic does not treat the cause of the injury and may worsen the renal function.",
-    "Documenting the output and reassessing the next day allows the kidney injury to progress."
-   ],
+   "explanations_wrong": {
+    "0": "Documenting the output and reassessing the next day allows the kidney injury to progress.",
+    "1": "Fluid restriction is not automatic and can worsen hypovolaemia.",
+    "3": "A diuretic does not treat the cause of the injury and may worsen the renal function."
+   },
    "key_point": "Oliguria plus rising creatinine: report and review causes.",
    "correct_index": 2,
    "correct_indices": [
@@ -979,11 +979,11 @@
     "Place oral glucose gel in the mouth"
    ],
    "explanation_correct": "A patient who cannot swallow safely needs parenteral glucose, usually intravenous dextrose or intramuscular glucagon, with a recheck after treatment.",
-   "explanations_wrong": [
-    "Oral glucose gel risks aspiration in a patient who is drowsy and cannot swallow.",
-    "The next scheduled insulin dose would lower the glucose of 44 mg/dL further.",
-    "Waiting thirty minutes with a glucose of 44 mg/dL risks seizure and brain injury."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting thirty minutes with a glucose of 44 mg/dL risks seizure and brain injury.",
+    "2": "The next scheduled insulin dose would lower the glucose of 44 mg/dL further.",
+    "3": "Oral glucose gel risks aspiration in a patient who is drowsy and cannot swallow."
+   },
    "key_point": "Cannot swallow: IV dextrose, then recheck.",
    "correct_index": 0,
    "correct_indices": [
@@ -1005,11 +1005,11 @@
     "Give the drug because cephalosporins are unrelated to penicillin"
    ],
    "explanation_correct": "There is some cross-reactivity between penicillins and cephalosporins, and the nature of the previous reaction changes the risk, so the order is clarified first.",
-   "explanations_wrong": [
-    "Cross-reactivity is possible and the reaction history matters.",
-    "Giving a half dose as a test without an order is unsafe and does not replace a proper allergy assessment.",
-    "The allergy is recorded before administration, not after the dose has been given."
-   ],
+   "explanations_wrong": {
+    "1": "The allergy is recorded before administration, not after the dose has been given.",
+    "2": "Giving a half dose as a test without an order is unsafe and does not replace a proper allergy assessment.",
+    "3": "Cross-reactivity is possible and the reaction history matters."
+   },
    "key_point": "Penicillin allergy plus cephalosporin: clarify before giving.",
    "correct_index": 0,
    "correct_indices": [
@@ -1031,11 +1031,11 @@
     "Take aspirin because it also thins the blood"
    ],
    "explanation_correct": "Non-steroidal anti-inflammatory drugs increase bleeding risk with warfarin and also affect the INR, so paracetamol is the usual first choice.",
-   "explanations_wrong": [
-    "Not every over-the-counter pain reliever is safe with warfarin; several increase the bleeding risk.",
-    "Aspirin adds antiplatelet effect and bleeding risk without an order.",
-    "Taking ibuprofen and doubling the warfarin dose without monitoring is dangerous."
-   ],
+   "explanations_wrong": {
+    "1": "Not every over-the-counter pain reliever is safe with warfarin; several increase the bleeding risk.",
+    "2": "Taking ibuprofen and doubling the warfarin dose without monitoring is dangerous.",
+    "3": "Aspirin adds antiplatelet effect and bleeding risk without an order."
+   },
    "key_point": "Warfarin: avoid NSAIDs; paracetamol first.",
    "correct_index": 0,
    "correct_indices": [
@@ -1057,11 +1057,11 @@
     "Thyroid function"
    ],
    "explanation_correct": "Loop diuretics cause potassium loss, and hypokalaemia both causes cramps and increases the risk of digoxin toxicity.",
-   "explanations_wrong": [
-    "Haemoglobin does not explain the cramps and palpitations of digoxin toxicity.",
-    "Thyroid function is not the immediate concern with cramps and palpitations on digoxin.",
-    "A urine culture relates to infection, not to the electrolyte disturbance causing cramps and palpitations."
-   ],
+   "explanations_wrong": {
+    "1": "Haemoglobin does not explain the cramps and palpitations of digoxin toxicity.",
+    "2": "A urine culture relates to infection, not to the electrolyte disturbance causing cramps and palpitations.",
+    "3": "Thyroid function is not the immediate concern with cramps and palpitations on digoxin."
+   },
    "key_point": "Furosemide plus digoxin: check potassium.",
    "correct_index": 0,
    "correct_indices": [
@@ -1083,11 +1083,11 @@
     "Sedation and respiratory rate"
    ],
    "explanation_correct": "The combination of an opioid and a benzodiazepine increases the risk of sedation and respiratory depression, especially in older adults.",
-   "explanations_wrong": [
-    "Blood glucose is not the main risk when an opioid and a benzodiazepine are prescribed together.",
-    "Urine specific gravity relates to hydration, not to the respiratory depression this combination risks.",
-    "Deep tendon reflexes are not the primary monitoring for an opioid with a benzodiazepine."
-   ],
+   "explanations_wrong": {
+    "0": "Urine specific gravity relates to hydration, not to the respiratory depression this combination risks.",
+    "1": "Blood glucose is not the main risk when an opioid and a benzodiazepine are prescribed together.",
+    "2": "Deep tendon reflexes are not the primary monitoring for an opioid with a benzodiazepine."
+   },
    "key_point": "Opioid plus benzodiazepine: watch sedation and breathing.",
    "correct_index": 3,
    "correct_indices": [
@@ -1109,11 +1109,11 @@
     "To lower the blood pressure before surgery"
    ],
    "explanation_correct": "Fasting reduces gastric volume so that regurgitated contents are less likely to enter the lungs when protective reflexes are lost.",
-   "explanations_wrong": [
-    "Fasting is not given to reduce the risk of wound infection after surgery.",
-    "Fasting is required to prevent aspiration during anaesthesia, not to lower the blood pressure.",
-    "Fasting is not given to improve the effect of the anaesthetic."
-   ],
+   "explanations_wrong": {
+    "1": "Fasting is not given to reduce the risk of wound infection after surgery.",
+    "2": "Fasting is not given to improve the effect of the anaesthetic.",
+    "3": "Fasting is required to prevent aspiration during anaesthesia, not to lower the blood pressure."
+   },
    "key_point": "Fasting prevents aspiration under anaesthesia.",
    "correct_index": 0,
    "correct_indices": [
@@ -1135,11 +1135,11 @@
     "Cover the wound with a sterile saline dressing and report immediately"
    ],
    "explanation_correct": "Dehiscence with a sudden fluid release may indicate evisceration. A sterile moist dressing protects the tissue while urgent surgical review is arranged.",
-   "explanations_wrong": [
-    "Pushing the tissue back into the wound causes injury and infection.",
-    "Asking the patient to cough can worsen the evisceration by raising intra-abdominal pressure.",
-    "Leaving the wound open to the air exposes the tissue and risks infection."
-   ],
+   "explanations_wrong": {
+    "0": "Pushing the tissue back into the wound causes injury and infection.",
+    "1": "Asking the patient to cough can worsen the evisceration by raising intra-abdominal pressure.",
+    "2": "Leaving the wound open to the air exposes the tissue and risks infection."
+   },
    "key_point": "Dehiscence: sterile moist dressing, then urgent review.",
    "correct_index": 3,
    "correct_indices": [
@@ -1161,11 +1161,11 @@
     "Benzodiazepines"
    ],
    "explanation_correct": "Benzodiazepines cause sedation, slowed reaction time and unsteadiness, which raise fall risk substantially in older adults.",
-   "explanations_wrong": [
-    "Proton pump inhibitors do not cause sedation or unsteadiness.",
-    "Inhaled corticosteroids do not impair balance and are not the main fall risk.",
-    "Topical emollients have no systemic effect and do not increase fall risk."
-   ],
+   "explanations_wrong": {
+    "0": "Topical emollients have no systemic effect and do not increase fall risk.",
+    "1": "Proton pump inhibitors do not cause sedation or unsteadiness.",
+    "2": "Inhaled corticosteroids do not impair balance and are not the main fall risk."
+   },
    "key_point": "Sedatives, especially benzodiazepines, drive fall risk.",
    "correct_index": 3,
    "correct_indices": [
@@ -1187,11 +1187,11 @@
     "Ask directly about mood and thoughts of self-harm and report the findings"
    ],
    "explanation_correct": "Persistent low mood, poor appetite and hopelessness suggest depression, and direct screening for suicidal thinking is part of safe assessment.",
-   "explanations_wrong": [
-    "Assuming it is a normal part of ageing leaves his depression unrecognised and untreated.",
-    "Encouraging him to cheer up and socialise does not treat the depression he is describing.",
-    "Waiting for him to raise it himself leaves a treatable condition unrecognised."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting for him to raise it himself leaves a treatable condition unrecognised.",
+    "1": "Assuming it is a normal part of ageing leaves his depression unrecognised and untreated.",
+    "2": "Encouraging him to cheer up and socialise does not treat the depression he is describing."
+   },
    "key_point": "Screen directly for mood and self-harm.",
    "correct_index": 3,
    "correct_indices": [
@@ -1213,11 +1213,11 @@
     "Restrain him for his own safety"
    ],
    "explanation_correct": "Acknowledging the feeling without arguing about the delusion, and offering a concrete way to reduce his fear, lowers agitation and builds trust.",
-   "explanations_wrong": [
-    "Telling him firmly that nobody is poisoning him argues with the delusion and increases his agitation.",
-    "Restraining him for his own safety would confirm his fear that staff mean him harm.",
-    "Leaving him alone increases his distress and his fear of the staff."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving him alone increases his distress and his fear of the staff.",
+    "2": "Telling him firmly that nobody is poisoning him argues with the delusion and increases his agitation.",
+    "3": "Restraining him for his own safety would confirm his fear that staff mean him harm."
+   },
    "key_point": "Do not argue with the delusion; reduce the fear.",
    "correct_index": 0,
    "correct_indices": [
@@ -1239,11 +1239,11 @@
     "Explore her feelings and let her set the pace for looking at the site"
    ],
    "explanation_correct": "Body image disturbance after surgery is common. Following the patient's pace and exploring her feelings supports adjustment.",
-   "explanations_wrong": [
-    "Insisting that she look at the site today increases her distress rather than helping her adjust.",
-    "Telling her the site looks fine and changing the subject avoids the concern she is expressing.",
-    "Family pressure is not therapeutic and does not help the woman come to terms with her changed body."
-   ],
+   "explanations_wrong": {
+    "0": "Telling her the site looks fine and changing the subject avoids the concern she is expressing.",
+    "1": "Family pressure is not therapeutic and does not help the woman come to terms with her changed body.",
+    "2": "Insisting that she look at the site today increases her distress rather than helping her adjust."
+   },
    "key_point": "Body image: explore, do not force.",
    "correct_index": 3,
    "correct_indices": [
@@ -1265,11 +1265,11 @@
     "Invite him to share if he wishes without pressuring him"
    ],
    "explanation_correct": "An invitation respects the patient's choice while giving him an opening, which supports participation without pressure.",
-   "explanations_wrong": [
-    "Calling on him directly and insisting he speak can increase his withdrawal from the group.",
-    "Ignoring the imbalance leaves the quieter members unheard in the group.",
-    "Ending the group punishes everyone for an issue the nurse can manage."
-   ],
+   "explanations_wrong": {
+    "0": "Calling on him directly and insisting he speak can increase his withdrawal from the group.",
+    "1": "Ignoring the imbalance leaves the quieter members unheard in the group.",
+    "2": "Ending the group punishes everyone for an issue the nurse can manage."
+   },
    "key_point": "Invite, do not pressure.",
    "correct_index": 3,
    "correct_indices": [
@@ -1291,11 +1291,11 @@
     "Position the legs in alignment and avoid prolonged high-Fowler position"
    ],
    "explanation_correct": "Prolonged hip flexion shortens the flexor muscles. Alignment and avoiding sustained hip flexion prevent contracture.",
-   "explanations_wrong": [
-    "A pillow under the knees holds the hip flexed and causes contracture.",
-    "Keeping the head of the bed at 60 degrees keeps the hips flexed and encourages contracture.",
-    "Long periods sitting in a chair with the knees bent maintains hip flexion."
-   ],
+   "explanations_wrong": {
+    "0": "Keeping the head of the bed at 60 degrees keeps the hips flexed and encourages contracture.",
+    "1": "Long periods sitting in a chair with the knees bent maintains hip flexion.",
+    "2": "A pillow under the knees holds the hip flexed and causes contracture."
+   },
    "key_point": "Prevent hip contracture: alignment, avoid sustained flexion.",
    "correct_index": 3,
    "correct_indices": [
@@ -1317,11 +1317,11 @@
     "Give thin fluids because they are easier to swallow"
    ],
    "explanation_correct": "An upright position and the prescribed fluid consistency reduce the risk of aspiration, which is high after a stroke.",
-   "explanations_wrong": [
-    "Thin fluids are the hardest consistency to control and increase the aspiration risk.",
-    "Eating while lying back increases the aspiration risk after a stroke.",
-    "A straw speeds up intake and increases the aspiration risk in dysphagia."
-   ],
+   "explanations_wrong": {
+    "1": "Eating while lying back increases the aspiration risk after a stroke.",
+    "2": "A straw speeds up intake and increases the aspiration risk in dysphagia.",
+    "3": "Thin fluids are the hardest consistency to control and increase the aspiration risk."
+   },
    "key_point": "Dysphagia: upright, prescribed consistency, no straws.",
    "correct_index": 0,
    "correct_indices": [
@@ -1343,11 +1343,11 @@
     "Use hot water and scrub firmly to remove debris"
    ],
    "explanation_correct": "Older skin is thin and dry, so lukewarm water, a gentle cleanser and patting dry protect the skin barrier.",
-   "explanations_wrong": [
-    "Hot water and firm scrubbing damage the skin barrier of an older patient.",
-    "Alcohol-based lotion dries the skin further after bathing in an older patient.",
-    "Strong soap several times a day increases dryness and irritation of ageing skin."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol-based lotion dries the skin further after bathing in an older patient.",
+    "2": "Strong soap several times a day increases dryness and irritation of ageing skin.",
+    "3": "Hot water and firm scrubbing damage the skin barrier of an older patient."
+   },
    "key_point": "Older skin: lukewarm, gentle, pat dry.",
    "correct_index": 0,
    "correct_indices": [
@@ -1369,11 +1369,11 @@
     "Live attenuated influenza vaccine"
    ],
    "explanation_correct": "Pertussis vaccination in pregnancy passes antibody to the newborn, who is too young to be vaccinated, and is recommended in each pregnancy.",
-   "explanations_wrong": [
-    "Measles, mumps and rubella is a live vaccine and is avoided in pregnancy.",
-    "Varicella vaccine is a live vaccine and is avoided in pregnancy.",
-    "Live attenuated influenza vaccine is not used in pregnancy; the inactivated form is."
-   ],
+   "explanations_wrong": {
+    "0": "Varicella vaccine is a live vaccine and is avoided in pregnancy.",
+    "1": "Measles, mumps and rubella is a live vaccine and is avoided in pregnancy.",
+    "3": "Live attenuated influenza vaccine is not used in pregnancy; the inactivated form is."
+   },
    "key_point": "Pertussis vaccine in every pregnancy protects the newborn.",
    "correct_index": 2,
    "correct_indices": [
@@ -1395,11 +1395,11 @@
     "Rub aspirin powder on the gums"
    ],
    "explanation_correct": "A chilled ring and gum massage relieve teething discomfort safely, and systemic analgesics are used only as directed.",
-   "explanations_wrong": [
-    "Aspirin is never used in infants because of the risk of Reye syndrome.",
-    "Numbing gels are used sparingly and only as directed, not freely.",
-    "A bottle of sweetened juice at bedtime causes dental decay in a teething infant."
-   ],
+   "explanations_wrong": {
+    "0": "Numbing gels are used sparingly and only as directed, not freely.",
+    "2": "A bottle of sweetened juice at bedtime causes dental decay in a teething infant.",
+    "3": "Aspirin is never used in infants because of the risk of Reye syndrome."
+   },
    "key_point": "Teething: chilled ring, gum massage, no aspirin.",
    "correct_index": 1,
    "correct_indices": [
@@ -1421,11 +1421,11 @@
     "Stop all caffeine and never drink before bed"
    ],
    "explanation_correct": "Stress incontinence responds to pelvic floor training, with assessment to confirm the type and exclude other causes.",
-   "explanations_wrong": [
-    "Severe fluid restriction causes dehydration and concentrated urine.",
-    "Reducing caffeine may help but is not the primary treatment.",
-    "A long-term catheter carries infection and trauma risk and is not first-line."
-   ],
+   "explanations_wrong": {
+    "0": "Severe fluid restriction causes dehydration and concentrated urine.",
+    "1": "A long-term catheter carries infection and trauma risk and is not first-line.",
+    "3": "Reducing caffeine may help but is not the primary treatment."
+   },
    "key_point": "Stress incontinence: pelvic floor training first.",
    "correct_index": 2,
    "correct_indices": [

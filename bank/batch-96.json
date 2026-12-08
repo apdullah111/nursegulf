@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Witnessing means the client understood what he signed, so the explanation is completed by the person doing the procedure before the form is witnessed.",
-   "explanations_wrong": [
-    "Witnessing a form he does not understand misrepresents his consent.",
-    "Explaining the operation is outside the nursing role.",
-    "A routine reminder does not replace a proper explanation."
-   ],
+   "explanations_wrong": {
+    "1": "Witnessing a form he does not understand misrepresents his consent.",
+    "2": "Explaining the operation is outside the nursing role.",
+    "3": "A routine reminder does not replace a proper explanation."
+   },
    "key_point": "No explanation, no witness: send it back to the prescriber.",
    "id": "nclex-1574"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "A stable client nearing discharge gives the new nurse a manageable load while she builds confidence and skill.",
-   "explanations_wrong": [
-    "The first hour after thrombolysis needs an experienced nurse watching for bleeding.",
-    "Frequent suctioning of a new tracheostomy needs airway experience.",
-    "A conflict with a family needs experience and authority to resolve."
-   ],
+   "explanations_wrong": {
+    "1": "The first hour after thrombolysis needs an experienced nurse watching for bleeding.",
+    "2": "Frequent suctioning of a new tracheostomy needs airway experience.",
+    "3": "A conflict with a family needs experience and authority to resolve."
+   },
    "key_point": "Give the new nurse the stable, predictable client.",
    "id": "nclex-1575"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Vomiting, diarrhoea and a coarse tremor are the early signs of lithium toxicity and need the dose held and the prescriber told.",
-   "explanations_wrong": [
-    "Giving the dose with food adds to a level that may already be too high.",
-    "These are not effects to wait out.",
-    "Salt and fluid advice matters for prevention but does not treat possible toxicity."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the dose with food adds to a level that may already be too high.",
+    "2": "These are not effects to wait out.",
+    "3": "Salt and fluid advice matters for prevention but does not treat possible toxicity."
+   },
    "key_point": "Lithium: vomiting, diarrhoea, coarse tremor means stop and report.",
    "id": "nclex-1576"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "A low potassium with weakness and cramps matters because it affects the heart, so the prescriber is told and replacement is expected.",
-   "explanations_wrong": [
-    "A level this low is not simply expected and left alone.",
-    "More diuretic lowers the potassium further.",
-    "Sodium does not correct a potassium deficit."
-   ],
+   "explanations_wrong": {
+    "1": "More diuretic lowers the potassium further.",
+    "2": "A level this low is not simply expected and left alone.",
+    "3": "Sodium does not correct a potassium deficit."
+   },
    "key_point": "Low potassium on a diuretic: report it and expect replacement.",
    "id": "nclex-1577"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "Nitroglycerin loses potency with light, heat and moisture, and the tingling tells him the tablet is still active.",
-   "explanations_wrong": [
-    "A pill box in a bathroom exposes the tablets to moisture and light.",
-    "The tablet is absorbed under the tongue and is not swallowed with water.",
-    "Waiting an hour with angina risks heart damage."
-   ],
+   "explanations_wrong": {
+    "1": "A pill box in a bathroom exposes the tablets to moisture and light.",
+    "2": "The tablet is absorbed under the tongue and is not swallowed with water.",
+    "3": "Waiting an hour with angina risks heart damage."
+   },
    "key_point": "Nitroglycerin: dark bottle, keep it dry, replace when it stops tingling.",
    "id": "nclex-1578"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "A contact reaction to rubber points to latex allergy, and the operating team needs to prepare a latex free room and schedule him safely.",
-   "explanations_wrong": [
-    "A reaction with swelling is not a mild sensitivity to be ignored.",
-    "Powder free gloves can still contain latex.",
-    "Supplies come from the hospital, not from home."
-   ],
+   "explanations_wrong": {
+    "1": "A reaction with swelling is not a mild sensitivity to be ignored.",
+    "2": "Powder free gloves can still contain latex.",
+    "3": "Supplies come from the hospital, not from home."
+   },
    "key_point": "Suspected latex allergy: flag it, latex free room, tell the team.",
    "id": "nclex-1579"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "Side lying lets anything else that comes up drain out of the mouth, and suction ready covers a weak cough.",
-   "explanations_wrong": [
-    "Lying on the back lets vomit pool at the airway.",
-    "Drinking water with a weak cough adds to the aspiration risk.",
-    "Head down position raises the risk of aspiration and is not used."
-   ],
+   "explanations_wrong": {
+    "1": "Lying on the back lets vomit pool at the airway.",
+    "2": "Drinking water with a weak cough adds to the aspiration risk.",
+    "3": "Head down position raises the risk of aspiration and is not used."
+   },
    "key_point": "Drowsy with a weak cough: side lying, head slightly up, suction ready.",
    "id": "nclex-1580"
   },
@@ -233,11 +233,11 @@
     0
    ],
    "explanation_correct": "Continuous bubbling in the water seal means air is entering the system, so the nurse looks for a loose connection or a leak at the insertion site and reports it.",
-   "explanations_wrong": [
-    "Re-expansion is shown by tidaling stopping without bubbling, not by continuous bubbling.",
-    "Continuous bubbling is not a normal finding.",
-    "Raising suction does not fix a leak."
-   ],
+   "explanations_wrong": {
+    "1": "Re-expansion is shown by tidaling stopping without bubbling, not by continuous bubbling.",
+    "2": "Continuous bubbling is not a normal finding.",
+    "3": "Raising suction does not fix a leak."
+   },
    "key_point": "Continuous bubbling in the water seal means an air leak: check and report.",
    "id": "nclex-1581"
   },
@@ -259,11 +259,11 @@
     0
    ],
    "explanation_correct": "Pain on passive stretch with pallor and altered sensation is the picture of compartment syndrome, which threatens the limb and needs immediate escalation.",
-   "explanations_wrong": [
-    "Elevation above heart level can reduce perfusion further, and an hour is too long.",
-    "Analgesia alone leaves the cause untreated.",
-    "Warm packs and exercise do not treat raised compartment pressure."
-   ],
+   "explanations_wrong": {
+    "1": "Elevation above heart level can reduce perfusion further, and an hour is too long.",
+    "2": "Analgesia alone leaves the cause untreated.",
+    "3": "Warm packs and exercise do not treat raised compartment pressure."
+   },
    "key_point": "Pain on passive stretch plus pallor and numbness: escalate at once.",
    "id": "nclex-1582"
   },
@@ -285,11 +285,11 @@
     0
    ],
    "explanation_correct": "A resistant organism in a wound needs a single room with contact precautions and its own equipment to stop spread on a ward.",
-   "explanations_wrong": [
-    "Cohorting is used in outbreaks under infection control advice, not chosen casually.",
-    "Sharing with a fresh surgical wound puts that client at serious risk.",
-    "Colonisation still spreads and still needs precautions."
-   ],
+   "explanations_wrong": {
+    "1": "Cohorting is used in outbreaks under infection control advice, not chosen casually.",
+    "2": "Sharing with a fresh surgical wound puts that client at serious risk.",
+    "3": "Colonisation still spreads and still needs precautions."
+   },
    "key_point": "Resistant wound organism: single room, contact precautions, own equipment.",
    "id": "nclex-1583"
   },
@@ -311,11 +311,11 @@
     0
    ],
    "explanation_correct": "Prostate screening is a shared decision that depends on his preferences, so the nurse explains the limits of the test and arranges the discussion.",
-   "explanations_wrong": [
-    "Screening is not compulsory, and the decision belongs to him after a discussion.",
-    "Early prostate cancer often has no symptoms, so symptoms are not the trigger.",
-    "Booking without his involvement removes the choice that belongs to him."
-   ],
+   "explanations_wrong": {
+    "1": "Screening is not compulsory, and the decision belongs to him after a discussion.",
+    "2": "Early prostate cancer often has no symptoms, so symptoms are not the trigger.",
+    "3": "Booking without his involvement removes the choice that belongs to him."
+   },
    "key_point": "Prostate screening is a shared decision, not a routine order.",
    "id": "nclex-1584"
   },
@@ -337,11 +337,11 @@
     0
    ],
    "explanation_correct": "Coughing with thin fluids suggests aspiration, so the fluids stop, he sits upright and a swallowing assessment guides what he can safely take.",
-   "explanations_wrong": [
-    "Drinking quickly raises the chance of aspiration.",
-    "More thin fluid is the thing he is struggling with.",
-    "Lying back after eating raises reflux and aspiration risk."
-   ],
+   "explanations_wrong": {
+    "1": "Drinking quickly raises the chance of aspiration.",
+    "2": "More thin fluid is the thing he is struggling with.",
+    "3": "Lying back after eating raises reflux and aspiration risk."
+   },
    "key_point": "Coughing on thin fluids: stop, sit upright, get a swallowing assessment.",
    "id": "nclex-1585"
   },
@@ -363,10 +363,10 @@
     "Reach across the sterile field to save time"
    ],
    "explanation_correct": "Cleaning outwards with a fresh swab each time, keeping the field in view and changing gloves after removing the old dressing keep the technique clean.",
-   "explanations_wrong": [
-    "Going back over the wound with a used swab recontaminates it.",
-    "Reaching across the field means passing over it and breaks sterility."
-   ],
+   "explanations_wrong": {
+    "4": "Going back over the wound with a used swab recontaminates it.",
+    "5": "Reaching across the field means passing over it and breaks sterility."
+   },
    "key_point": "Dressing change: outwards, new swab each wipe, never reach across the field.",
    "correct_index": 0,
    "correct_indices": [
@@ -395,10 +395,10 @@
     "I will drink alcohol daily to help me sleep"
    ],
    "explanation_correct": "The effect builds over weeks, the drug is not stopped abruptly, warning signs of excess serotonin are reported and it is taken steadily.",
-   "explanations_wrong": [
-    "Stopping as soon as mood lifts risks relapse and withdrawal.",
-    "Daily alcohol works against recovery and adds sedation."
-   ],
+   "explanations_wrong": {
+    "4": "Stopping as soon as mood lifts risks relapse and withdrawal.",
+    "5": "Daily alcohol works against recovery and adds sedation."
+   },
    "key_point": "SSRI: weeks to work, no sudden stop, report serotonin warning signs.",
    "correct_index": 0,
    "correct_indices": [
@@ -427,10 +427,10 @@
     "Pain that settles with the prescribed analgesia"
    ],
    "explanation_correct": "Severe pain on stretch, altered sensation, pallor, coolness and weakness are the signs that the pressure in the compartment is too high.",
-   "explanations_wrong": [
-    "Warm pink toes with a good pulse is a reassuring finding.",
-    "Pain that settles with analgesia is not the pattern of compartment syndrome."
-   ],
+   "explanations_wrong": {
+    "4": "Warm pink toes with a good pulse is a reassuring finding.",
+    "5": "Pain that settles with analgesia is not the pattern of compartment syndrome."
+   },
    "key_point": "Compartment syndrome: pain on stretch, altered sensation, pallor, weakness.",
    "correct_index": 0,
    "correct_indices": [
@@ -459,10 +459,10 @@
     "Let him eat lying back so he does not have to hold himself up"
    ],
    "explanation_correct": "Upright positioning, a swallowing assessment, mouth checks and suction ready are the core precautions for a weak swallow.",
-   "explanations_wrong": [
-    "Thin fluids are often the hardest to manage with a weak swallow.",
-    "Eating lying back makes aspiration much more likely."
-   ],
+   "explanations_wrong": {
+    "4": "Thin fluids are often the hardest to manage with a weak swallow.",
+    "5": "Eating lying back makes aspiration much more likely."
+   },
    "key_point": "Weak swallow: upright, assessed, mouth checked, suction ready.",
    "correct_index": 0,
    "correct_indices": [
@@ -491,10 +491,10 @@
     "A question about when physiotherapy will visit"
    ],
    "explanation_correct": "New oxygen need, falling urine output with tachycardia, new confusion and heavier bleeding are all changes that need a prompt report.",
-   "explanations_wrong": [
-    "A food preference is not a clinical change.",
-    "A question about physiotherapy timing can wait for the round."
-   ],
+   "explanations_wrong": {
+    "4": "A food preference is not a clinical change.",
+    "5": "A question about physiotherapy timing can wait for the round."
+   },
    "key_point": "Report new hypoxia, oliguria, confusion and bleeding at once.",
    "correct_index": 0,
    "correct_indices": [
@@ -523,10 +523,10 @@
     "Other people cope with this, so you will too"
    ],
    "explanation_correct": "Open questions, reflecting his feeling, staying present and asking directly about suicidal thoughts are all therapeutic.",
-   "explanations_wrong": [
-    "Urging positive thinking dismisses his grief.",
-    "Comparing him with others dismisses his experience."
-   ],
+   "explanations_wrong": {
+    "4": "Urging positive thinking dismisses his grief.",
+    "5": "Comparing him with others dismisses his experience."
+   },
    "key_point": "Grief: explore, reflect, stay present, ask directly about suicidal thoughts.",
    "correct_index": 0,
    "correct_indices": [
@@ -551,11 +551,11 @@
     "The temperature"
    ],
    "explanation_correct": "A falling level of consciousness is the earliest sign of rising intracranial pressure, before the pressure and pupil changes appear.",
-   "explanations_wrong": [
-    "Pupil changes come later, after the conscious level has changed.",
-    "A rising blood pressure is part of a late pressure pattern.",
-    "Temperature is not the earliest sign of raised pressure."
-   ],
+   "explanations_wrong": {
+    "1": "Pupil changes come later, after the conscious level has changed.",
+    "2": "A rising blood pressure is part of a late pressure pattern.",
+    "3": "Temperature is not the earliest sign of raised pressure."
+   },
    "key_point": "Earliest raised ICP sign: a change in the level of consciousness.",
    "correct_index": 0,
    "correct_indices": [
@@ -577,11 +577,11 @@
     "Protamine sulfate"
    ],
    "explanation_correct": "Flumazenil reverses the effect of benzodiazepines at their receptor.",
-   "explanations_wrong": [
-    "Naloxone reverses opioids rather than benzodiazepines.",
-    "Acetylcysteine is used after paracetamol overdose.",
-    "Protamine sulfate reverses heparin."
-   ],
+   "explanations_wrong": {
+    "1": "Naloxone reverses opioids rather than benzodiazepines.",
+    "2": "Acetylcysteine is used after paracetamol overdose.",
+    "3": "Protamine sulfate reverses heparin."
+   },
    "key_point": "Benzodiazepine overdose: flumazenil.",
    "correct_index": 0,
    "correct_indices": [
@@ -603,11 +603,11 @@
     "A referral letter"
    ],
    "explanation_correct": "An advance directive records a client's wishes for future treatment if he loses the capacity to decide.",
-   "explanations_wrong": [
-    "An incident report records an event for risk management.",
-    "A discharge summary describes the admission and follow up.",
-    "A referral letter asks another service to see him."
-   ],
+   "explanations_wrong": {
+    "1": "An incident report records an event for risk management.",
+    "2": "A discharge summary describes the admission and follow up.",
+    "3": "A referral letter asks another service to see him."
+   },
    "key_point": "Future treatment wishes: an advance directive.",
    "correct_index": 0,
    "correct_indices": [
@@ -631,11 +631,11 @@
     "The nurse leaves him alone to eat quickly"
    ],
    "explanation_correct": "Sitting upright, checking the mouth for pocketed food and keeping suction ready are the safe practices for a weak swallow.",
-   "explanations_wrong": [
-    "Thin fluids through a straw are the hardest thing for a weak swallow.",
-    "Crushed tablets in a large volume of water risk aspiration.",
-    "Leaving him alone to eat quickly removes supervision at the moment choking can happen."
-   ],
+   "explanations_wrong": {
+    "3": "Thin fluids through a straw are the hardest thing for a weak swallow.",
+    "4": "Crushed tablets in a large volume of water risk aspiration.",
+    "5": "Leaving him alone to eat quickly removes supervision at the moment choking can happen."
+   },
    "key_point": "Weak swallow at meals: upright, mouth checked, suction ready, never unsupervised.",
    "correct_index": 0,
    "correct_indices": [
@@ -661,11 +661,11 @@
     "The nurse keeps the same gloves on to write at the desk"
    ],
    "explanation_correct": "Gloves come off first, hand hygiene follows and the mask is handled by its front surface, which is the correct removal order.",
-   "explanations_wrong": [
-    "The gown comes off before the mask but after the gloves, not before them.",
-    "Touching the door handle with a gloved hand spreads contamination.",
-    "Gloves are not worn to write at the desk outside the room."
-   ],
+   "explanations_wrong": {
+    "3": "The gown comes off before the mask but after the gloves, not before them.",
+    "4": "Touching the door handle with a gloved hand spreads contamination.",
+    "5": "Gloves are not worn to write at the desk outside the room."
+   },
    "key_point": "PPE removal: gloves first, gown, mask by the front, hand hygiene last.",
    "correct_index": 0,
    "correct_indices": [
@@ -689,11 +689,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Tingling around the mouth after thyroid surgery suggests a low calcium level and is reported at once, while a sore throat and an unchanged hoarse voice are expected after the operation.",
-   "explanations_wrong": [
-    "A sore throat from the tube used in theatre is expected and is monitored.",
-    "An unchanged hoarse voice is a known effect of the operation and is watched.",
-    "The perioral tingling is the finding that cannot wait."
-   ],
    "key_point": "After thyroidectomy: perioral tingling needs urgent reporting, sore throat does not.",
    "interaction": {
     "kind": "matrix",
@@ -716,7 +711,12 @@
      }
     ]
    },
-   "id": "nclex-1597"
+   "id": "nclex-1597",
+   "row_notes": [
+    "A sore throat from the tube used in theatre is expected and is monitored.",
+    "An unchanged hoarse voice is a known effect of the operation and is watched.",
+    "The perioral tingling is the finding that cannot wait."
+   ]
   },
   {
    "track": "nclex",
@@ -746,11 +746,11 @@
     5
    ],
    "explanation_correct": "Sepsis care is cultures and antibiotics fast, prescribed fluids, and close watching of pressure, pulse, urine output and mental state, with vigilance for shock.",
-   "explanations_wrong": [
-    "Waiting for the round delays antibiotics in a time critical situation.",
-    "A single antipyretic and a four hour wait ignores the deterioration.",
-    "Fluid restriction works against the treatment of sepsis."
-   ],
+   "explanations_wrong": {
+    "6": "Waiting for the round delays antibiotics in a time critical situation.",
+    "7": "A single antipyretic and a four hour wait ignores the deterioration.",
+    "8": "Fluid restriction works against the treatment of sepsis."
+   },
    "key_point": "Suspected sepsis: cultures and antibiotics fast, fluids, monitor pressure and urine.",
    "interaction": {
     "kind": "bowtie",

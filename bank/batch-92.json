@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -67,11 +67,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Tremor, sweating, tachycardia and hallucinations starting a couple of days after the last drink are the picture of alcohol withdrawal.",
-   "explanations_wrong": [
-    "A low grade temperature and a soft abdomen do not indicate withdrawal.",
-    "Dilated pupils and a dry tongue are supportive but not the defining features.",
-    "A raised pressure alone is not the withdrawal picture."
-   ],
+   "explanations_wrong": {
+    "1": "A low grade temperature and a soft abdomen do not indicate withdrawal.",
+    "2": "Dilated pupils and a dry tongue are supportive but not the defining features.",
+    "3": "A raised pressure alone is not the withdrawal picture."
+   },
    "key_point": "Withdrawal: tremor, sweating, tachycardia, hallucinations after stopping.",
    "case_id": "nclex-case-062",
    "cj_step": "recognize cues",
@@ -95,11 +95,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Long term alcohol use changes the brain's balance, and removing it leaves the nervous system overactive, which produces tremor, agitation and hallucinations.",
-   "explanations_wrong": [
-    "Hernia pain does not cause hallucinations.",
-    "Paperwork does not cause this picture.",
-    "Hallucinations are not a normal part of admission."
-   ],
+   "explanations_wrong": {
+    "1": "Hernia pain does not cause hallucinations.",
+    "2": "Paperwork does not cause this picture.",
+    "3": "Hallucinations are not a normal part of admission."
+   },
    "key_point": "Withdrawal hallucinations come from an overactive nervous system.",
    "case_id": "nclex-case-062",
    "cj_step": "analyze cues",
@@ -123,11 +123,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Withdrawal can progress to seizures and severe cardiovascular instability, so that risk governs the care tonight.",
-   "explanations_wrong": [
-    "The operation can be rescheduled safely.",
-    "His embarrassment is addressed with dignity but is not the priority.",
-    "Dietary advice comes later, once he is medically stable and no longer withdrawing."
-   ],
+   "explanations_wrong": {
+    "1": "The operation can be rescheduled safely.",
+    "2": "His embarrassment is addressed with dignity but is not the priority.",
+    "3": "Dietary advice comes later, once he is medically stable and no longer withdrawing."
+   },
    "key_point": "Withdrawal priority: seizures and cardiovascular instability.",
    "case_id": "nclex-case-062",
    "cj_step": "prioritize hypotheses",
@@ -151,11 +151,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Structured scoring with prescribed treatment by the scale, thiamine and fluids, and a calm well lit environment reduce the risk of severe withdrawal.",
-   "explanations_wrong": [
-    "Isolation in the dark without observation is unsafe in withdrawal.",
-    "Withholding treatment overnight allows the withdrawal to escalate.",
-    "Restraints increase agitation and injury."
-   ],
+   "explanations_wrong": {
+    "1": "Isolation in the dark without observation is unsafe in withdrawal.",
+    "2": "Withholding treatment overnight allows the withdrawal to escalate.",
+    "3": "Restraints increase agitation and injury."
+   },
    "key_point": "Withdrawal plan: score hourly, treat by the scale, thiamine, fluids, calm area.",
    "case_id": "nclex-case-062",
    "cj_step": "generate solutions",
@@ -179,11 +179,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Scoring, calm presence and the prescribed medicine treat the withdrawal at the stage it has reached, which is what prevents progression.",
-   "explanations_wrong": [
-    "Arguing about the hallucination increases distress.",
-    "Leaving him alone risks an unwitnessed seizure.",
-    "Security and restraint are not the first response to withdrawal."
-   ],
+   "explanations_wrong": {
+    "1": "Arguing about the hallucination increases distress.",
+    "2": "Leaving him alone risks an unwitnessed seizure.",
+    "3": "Security and restraint are not the first response to withdrawal."
+   },
    "key_point": "Withdrawal now: score, stay calm, give the prescribed medicine.",
    "case_id": "nclex-case-062",
    "cj_step": "take action",
@@ -207,11 +207,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A falling score with orientation and eating shows the withdrawal is settling, and a plan for ongoing support addresses the reason he was at risk.",
-   "explanations_wrong": [
-    "Settling withdrawal does not remove the need for follow-up.",
-    "Discharge without a plan risks a return to drinking and another withdrawal.",
-    "Withdrawal hallucinations do not indicate a permanent illness."
-   ],
+   "explanations_wrong": {
+    "1": "Settling withdrawal does not remove the need for follow-up.",
+    "2": "Discharge without a plan risks a return to drinking and another withdrawal.",
+    "3": "Withdrawal hallucinations do not indicate a permanent illness."
+   },
    "key_point": "Settling withdrawal: plan ongoing support before discharge.",
    "case_id": "nclex-case-062",
    "cj_step": "evaluate outcomes",
@@ -238,11 +238,11 @@
     0
    ],
    "explanation_correct": "Denial early after a diagnosis is a normal reaction, and accepting it while offering information again later allows him to adjust.",
-   "explanations_wrong": [
-    "Arguing with him about the results only increases his resistance to accepting them.",
-    "Belittling him damages the trust he needs to accept the diagnosis.",
-    "Avoiding teaching altogether leaves him unprepared."
-   ],
+   "explanations_wrong": {
+    "1": "Arguing with him about the results only increases his resistance to accepting them.",
+    "2": "Belittling him damages the trust he needs to accept the diagnosis.",
+    "3": "Avoiding teaching altogether leaves him unprepared."
+   },
    "key_point": "Early denial: accept it, give information simply, revisit it.",
    "id": "nclex-1484"
   },
@@ -264,11 +264,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the strain and arranging a carer assessment brings practical help and recognises the work she is doing.",
-   "explanations_wrong": [
-    "Guilt does not help and dismisses her experience.",
-    "Telling her to try harder offers nothing practical.",
-    "Admission without discussion takes the decision from the family."
-   ],
+   "explanations_wrong": {
+    "1": "Guilt does not help and dismisses her experience.",
+    "2": "Telling her to try harder offers nothing practical.",
+    "3": "Admission without discussion takes the decision from the family."
+   },
    "key_point": "Carer strain: acknowledge and refer for a carer assessment.",
    "id": "nclex-1485"
   },
@@ -290,11 +290,11 @@
     0
    ],
    "explanation_correct": "Good vision with an up to date prescription helps him see hazards, which is one of the simplest measures to reduce falls.",
-   "explanations_wrong": [
-    "Dark glasses indoors reduce vision further.",
-    "Removing lighting makes hazards invisible.",
-    "Socks on polished floors are slippery."
-   ],
+   "explanations_wrong": {
+    "1": "Dark glasses indoors reduce vision further.",
+    "2": "Removing lighting makes hazards invisible.",
+    "3": "Socks on polished floors are slippery."
+   },
    "key_point": "Falls: keep vision corrected and glasses clean.",
    "id": "nclex-1486"
   },
@@ -316,11 +316,11 @@
     "A tetanus booster only if he is injured"
    ],
    "explanation_correct": "Influenza, pneumococcal and shingles vaccines are commonly recommended for older adults, while yellow fever is travel related and boosters follow the schedule.",
-   "explanations_wrong": [
-    "Yellow fever is given for travel to risk areas, not routinely.",
-    "Vaccination continues to matter in older age.",
-    "Tetanus boosters follow the recommended schedule, not only after injury."
-   ],
+   "explanations_wrong": {
+    "3": "Yellow fever is given for travel to risk areas, not routinely.",
+    "4": "Vaccination continues to matter in older age.",
+    "5": "Tetanus boosters follow the recommended schedule, not only after injury."
+   },
    "key_point": "Older adults: influenza, pneumococcal, shingles.",
    "correct_index": 0,
    "correct_indices": [
@@ -348,11 +348,11 @@
     "Deciding for him when he should return home"
    ],
    "explanation_correct": "Quiet presence, asking what he needs and allowing him to talk as he wishes support a grieving client. Dismissing the loss, telling him to stop thinking about it and making his decisions for him do not.",
-   "explanations_wrong": [
-    "Telling him it was for the best dismisses his loss.",
-    "Telling him to stop thinking about it denies his grief.",
-    "Decisions about going home are his to make with support."
-   ],
+   "explanations_wrong": {
+    "3": "Telling him it was for the best dismisses his loss.",
+    "4": "Telling him to stop thinking about it denies his grief.",
+    "5": "Decisions about going home are his to make with support."
+   },
    "key_point": "Grief: presence, practical help, let him talk as he wishes.",
    "correct_index": 0,
    "correct_indices": [
@@ -380,11 +380,11 @@
     "Deciding for him that he does not need to wash"
    ],
    "explanation_correct": "Privacy, explanation, his preferences and letting him do what he can all protect dignity. Discussing him in earshot, leaving the door open and deciding for him do not.",
-   "explanations_wrong": [
-    "Discussing his care across the bay can be overheard and is undignified.",
-    "An open door removes his privacy.",
-    "Deciding he does not need to wash ignores his own wishes."
-   ],
+   "explanations_wrong": {
+    "3": "Discussing his care across the bay can be overheard and is undignified.",
+    "4": "An open door removes his privacy.",
+    "5": "Deciding he does not need to wash ignores his own wishes."
+   },
    "key_point": "Dignity: privacy, explain first, his preferences, let him do what he can.",
    "correct_index": 0,
    "correct_indices": [
@@ -410,11 +410,11 @@
     "Walks 20 minutes most days"
    ],
    "explanation_correct": "An HbA1c above target, smoking and an incomplete review of the other risk factors are the gaps to act on. Attending screening, daily foot checks and regular walking are already protective.",
-   "explanations_wrong": [
-    "Attending eye screening is a protective behaviour.",
-    "Checking his feet daily protects him from ulceration.",
-    "Walking most days is protective."
-   ],
+   "explanations_wrong": {
+    "3": "Attending eye screening is a protective behaviour.",
+    "4": "Checking his feet daily protects him from ulceration.",
+    "5": "Walking most days is protective."
+   },
    "key_point": "Diabetes review: act on the HbA1c, smoking and the remaining risk checks.",
    "correct_index": 0,
    "correct_indices": [

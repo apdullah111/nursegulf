@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -50,11 +50,11 @@
     0
    ],
    "explanation_correct": "A client shortly after an invasive procedure with new abdominal pain needs the assessment and judgement of the registered nurse, because bleeding is possible.",
-   "explanations_wrong": [
-    "This client is stable and rehabilitation is routine care within the practical nurse's scope.",
-    "A routine chronic wound dressing is a practical nurse task.",
-    "Assisting a stable client with hygiene is a task for the assistant or practical nurse."
-   ],
+   "explanations_wrong": {
+    "1": "This client is stable and rehabilitation is routine care within the practical nurse's scope.",
+    "2": "A routine chronic wound dressing is a practical nurse task.",
+    "3": "Assisting a stable client with hygiene is a task for the assistant or practical nurse."
+   },
    "key_point": "New or worsening pain after an invasive procedure stays with the registered nurse.",
    "id": "nclex-1491"
   },
@@ -76,11 +76,11 @@
     0
    ],
    "explanation_correct": "The nurse cannot confirm that the caller is who he says he is, so the answer depends on whether the client approved him as someone who may receive information.",
-   "explanations_wrong": [
-    "A claim of being a relative over the telephone does not verify identity.",
-    "Results are given to the client or an approved representative, not to an unverified caller.",
-    "Even a vague reassurance confirms that the person is a client on the unit."
-   ],
+   "explanations_wrong": {
+    "1": "Even a vague reassurance confirms that the person is a client on the unit.",
+    "2": "Results are given to the client or an approved representative, not to an unverified caller.",
+    "3": "A claim of being a relative over the telephone does not verify identity."
+   },
    "key_point": "Unverified callers get no client information, not even confirmation of admission.",
    "id": "nclex-1492"
   },
@@ -102,11 +102,11 @@
     0
    ],
    "explanation_correct": "The clinical record holds the facts of what the nurse observed and did; the incident report is a separate risk-management document and is not mentioned in the chart.",
-   "explanations_wrong": [
-    "Referring to the report in the chart makes the chart a risk document and is not correct practice.",
-    "A fall without injury is still documented, because the assessment after it matters.",
-    "Asking a client to keep an event from his family is not appropriate."
-   ],
+   "explanations_wrong": {
+    "1": "Referring to the report in the chart makes the chart a risk document and is not correct practice.",
+    "2": "A fall without injury is still documented, because the assessment after it matters.",
+    "3": "Asking a client to keep an event from his family is not appropriate."
+   },
    "key_point": "Chart the facts; file the incident report separately and never mention it in the record.",
    "id": "nclex-1493"
   },
@@ -128,11 +128,11 @@
     0
    ],
    "explanation_correct": "A result above the therapeutic range with new bruising points to excessive anticoagulation, so the infusion is held per protocol and the prescriber is told.",
-   "explanations_wrong": [
-    "Raising the rate would increase the anticoagulant effect.",
-    "A bolus adds heparin when the level is already too high.",
-    "Continuing unchanged ignores a result that carries bleeding risk."
-   ],
+   "explanations_wrong": {
+    "1": "Raising the rate would increase the anticoagulant effect.",
+    "2": "A bolus adds heparin when the level is already too high.",
+    "3": "Continuing unchanged ignores a result that carries bleeding risk."
+   },
    "key_point": "Above-range aPTT with bleeding signs: hold per protocol and notify.",
    "id": "nclex-1494"
   },
@@ -154,11 +154,11 @@
     0
    ],
    "explanation_correct": "A pulse this slow with dizziness is a reason to withhold digoxin and report it, because the drug slows conduction further.",
-   "explanations_wrong": [
-    "Giving the dose and checking later exposes the client to more bradycardia.",
-    "Splitting a prescribed dose is not a nursing decision.",
-    "Food does not change the effect of digoxin on heart rate."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the dose and checking later exposes the client to more bradycardia.",
+    "2": "Splitting a prescribed dose is not a nursing decision.",
+    "3": "Food does not change the effect of digoxin on heart rate."
+   },
    "key_point": "Digoxin: slow pulse plus symptoms means hold and notify.",
    "id": "nclex-1495"
   },
@@ -180,11 +180,11 @@
     0
    ],
    "explanation_correct": "Flushing of the face and neck during a vancomycin infusion is the infusion reaction pattern, and the infusion is stopped while the client is assessed and the prescriber contacted.",
-   "explanations_wrong": [
-    "Continuing the infusion while the reaction is developing is unsafe.",
-    "A faster rate worsens an infusion-rate reaction.",
-    "Documenting alone leaves the reaction unmanaged."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing the infusion while the reaction is developing is unsafe.",
+    "2": "A faster rate worsens an infusion-rate reaction.",
+    "3": "Documenting alone leaves the reaction unmanaged."
+   },
    "key_point": "Vancomycin flushing: stop, assess, notify; the rate is the usual culprit.",
    "id": "nclex-1496"
   },
@@ -206,11 +206,11 @@
     0
    ],
    "explanation_correct": "Falls in a confused client are reduced by a low bed, an alarm, visibility from the desk and proactive toileting, which addresses the reason he is climbing out.",
-   "explanations_wrong": [
-    "Full side rails are a restraint risk and do not prevent climbing.",
-    "Withdrawing checks increases the chance that he gets up unwitnessed.",
-    "Sedation raises delirium and fall risk rather than lowering it."
-   ],
+   "explanations_wrong": {
+    "1": "Full side rails are a restraint risk and do not prevent climbing.",
+    "2": "Withdrawing checks increases the chance that he gets up unwitnessed.",
+    "3": "Sedation raises delirium and fall risk rather than lowering it."
+   },
    "key_point": "Confused client: low bed, alarm, visibility, scheduled toileting.",
    "id": "nclex-1497"
   },
@@ -232,11 +232,11 @@
     0
    ],
    "explanation_correct": "A client at risk of self-harm needs an environment stripped of ligature and cutting items, and everything entering the room is checked first.",
-   "explanations_wrong": [
-    "A cord is a ligature risk, and calm behaviour early in admission does not remove the risk.",
-    "A razor is a sharps risk and is not allowed.",
-    "Closed doors prevent observation, which is the point of one-to-one care."
-   ],
+   "explanations_wrong": {
+    "1": "A cord is a ligature risk, and calm behaviour early in admission does not remove the risk.",
+    "2": "A razor is a sharps risk and is not allowed.",
+    "3": "Closed doors prevent observation, which is the point of one-to-one care."
+   },
    "key_point": "Suicide precautions: no ligature or sharp items, and check everything brought in.",
    "id": "nclex-1498"
   },
@@ -258,11 +258,11 @@
     0
    ],
    "explanation_correct": "Low hourly urine with tachycardia after abdominal surgery suggests a falling circulating volume, and concealed bleeding is checked before the prescriber is told.",
-   "explanations_wrong": [
-    "Fluid boluses are prescribed, not started by the nurse on judgement alone.",
-    "Fifteen millilitres an hour is not adequate output.",
-    "Oral fluids will not correct a volume problem and delay the report."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid boluses are prescribed, not started by the nurse on judgement alone.",
+    "2": "Fifteen millilitres an hour is not adequate output.",
+    "3": "Oral fluids will not correct a volume problem and delay the report."
+   },
    "key_point": "Oliguria with tachycardia after surgery: look for bleeding, then report.",
    "id": "nclex-1499"
   },
@@ -284,11 +284,11 @@
     0
    ],
    "explanation_correct": "Immediate washing with soap and water and prompt reporting start the exposure process, which includes source testing and any prophylaxis that is indicated.",
-   "explanations_wrong": [
-    "Squeezing and bleach are not recommended and can damage tissue.",
-    "Delaying the report delays assessment and any time-sensitive prophylaxis.",
-    "The report comes first so the source can be evaluated."
-   ],
+   "explanations_wrong": {
+    "1": "Squeezing and bleach are not recommended and can damage tissue.",
+    "2": "Delaying the report delays assessment and any time-sensitive prophylaxis.",
+    "3": "The report comes first so the source can be evaluated."
+   },
    "key_point": "Needlestick: wash, report immediately, then source evaluation.",
    "id": "nclex-1500"
   },
@@ -310,11 +310,11 @@
     0
    ],
    "explanation_correct": "This is a partial-thickness pressure injury, and relieving pressure is the intervention that lets it heal.",
-   "explanations_wrong": [
-    "Massaging reddened skin causes further damage.",
-    "A dressing changed weekly does not address the pressure causing the injury.",
-    "Long periods of sitting load the same area and worsen it."
-   ],
+   "explanations_wrong": {
+    "1": "Massaging reddened skin causes further damage.",
+    "2": "A dressing changed weekly does not address the pressure causing the injury.",
+    "3": "Long periods of sitting load the same area and worsen it."
+   },
    "key_point": "Pressure injury care starts with offloading; never massage reddened skin.",
    "id": "nclex-1501"
   },
@@ -336,10 +336,10 @@
     "Stop precautions as soon as the stools are formed"
    ],
    "explanation_correct": "C. difficile spores survive alcohol rub, so soap and water, gown and gloves, dedicated equipment and a sporicidal cleaner are the measures that interrupt spread.",
-   "explanations_wrong": [
-    "Alcohol rub does not remove spores, so it is not sufficient alone.",
-    "Precautions continue until the criteria set by policy are met, not simply when stools form."
-   ],
+   "explanations_wrong": {
+    "4": "Alcohol rub does not remove spores, so it is not sufficient alone.",
+    "5": "Precautions continue until the criteria set by policy are met, not simply when stools form."
+   },
    "key_point": "C. difficile: soap and water, gown and gloves, dedicated gear, sporicidal cleaning.",
    "correct_index": 0,
    "correct_indices": [
@@ -368,10 +368,10 @@
     "I will take ibuprofen for headaches instead of paracetamol"
    ],
    "explanation_correct": "Warfarin teaching covers bleeding warning signs, telling clinicians, steady vitamin K intake and regular clotting tests.",
-   "explanations_wrong": [
-    "Doubling doses is unsafe and is not how a missed dose is managed.",
-    "Ibuprofen adds bleeding risk and is not the preferred choice here."
-   ],
+   "explanations_wrong": {
+    "4": "Doubling doses is unsafe and is not how a missed dose is managed.",
+    "5": "Ibuprofen adds bleeding risk and is not the preferred choice here."
+   },
    "key_point": "Warfarin: watch for bleeding, steady greens, keep clotting tests, no NSAIDs.",
    "correct_index": 0,
    "correct_indices": [
@@ -400,10 +400,10 @@
     "Hold the arms and legs still during the seizure"
    ],
    "explanation_correct": "Seizure safety is about protecting the client from injury, keeping airway equipment ready and recording an accurate description.",
-   "explanations_wrong": [
-    "Nothing is placed in the mouth during a seizure.",
-    "Restraining the limbs can cause injury."
-   ],
+   "explanations_wrong": {
+    "4": "Restraining the limbs can cause injury.",
+    "5": "Nothing is placed in the mouth during a seizure."
+   },
    "key_point": "Seizure care: protect, observe, time, and never restrain or put anything in the mouth.",
    "correct_index": 0,
    "correct_indices": [
@@ -432,10 +432,10 @@
     "Urine output of 60 mL per hour"
    ],
    "explanation_correct": "Crackles, rapid weight gain, distended neck veins and orthopnoea are the signs of a fluid volume excess.",
-   "explanations_wrong": [
-    "Dry mucous membranes suggest the opposite problem.",
-    "This output is normal and does not indicate overload."
-   ],
+   "explanations_wrong": {
+    "4": "Dry mucous membranes suggest the opposite problem.",
+    "5": "This output is normal and does not indicate overload."
+   },
    "key_point": "Fluid overload: crackles, weight gain, distended neck veins, orthopnoea.",
    "correct_index": 0,
    "correct_indices": [
@@ -464,10 +464,10 @@
     "Skip the statin once the cholesterol result is normal"
    ],
    "explanation_correct": "Discharge teaching after infarction covers nitroglycerin use, rehabilitation, when to seek help and how to return to normal activity safely.",
-   "explanations_wrong": [
-    "Complete rest is not advised; guided activity is part of recovery.",
-    "The statin continues even when the cholesterol falls, because it is secondary prevention."
-   ],
+   "explanations_wrong": {
+    "4": "Complete rest is not advised; guided activity is part of recovery.",
+    "5": "The statin continues even when the cholesterol falls, because it is secondary prevention."
+   },
    "key_point": "After infarction: nitroglycerin, rehab, know when to call, plan the return to activity.",
    "correct_index": 0,
    "correct_indices": [
@@ -496,10 +496,10 @@
     "Teaching a new client how to use an inhaler"
    ],
    "explanation_correct": "Assistants take on routine measurement, mobility and intake-output tasks, and they report changes; assessment, teaching and judgement stay with the nurse.",
-   "explanations_wrong": [
-    "Deciding on a medication for chest pain is nursing assessment and judgement.",
-    "Teaching is not delegated to assistive staff."
-   ],
+   "explanations_wrong": {
+    "4": "Deciding on a medication for chest pain is nursing assessment and judgement.",
+    "5": "Teaching is not delegated to assistive staff."
+   },
    "key_point": "Delegate routine tasks and reporting; keep assessment, teaching and judgement.",
    "correct_index": 0,
    "correct_indices": [
@@ -524,11 +524,7 @@
     "Rising steadily without treatment"
    ],
    "explanation_correct": "In SIADH there is excess water retention, which dilutes the serum sodium and lowers it below the normal range.",
-   "explanations_wrong": [
-    "A high sodium fits water loss, which is the opposite pattern.",
-    "Sodium falls in SIADH rather than staying normal.",
-    "Untreated SIADH keeps the sodium low rather than rising."
-   ],
+   "explanations_wrong": {},
    "key_point": "SIADH: water retention dilutes sodium, so expect hyponatraemia.",
    "correct_index": 0,
    "correct_indices": [
@@ -550,11 +546,11 @@
     "Phytonadione"
    ],
    "explanation_correct": "Acetylcysteine replenishes glutathione and is the antidote used after a paracetamol overdose.",
-   "explanations_wrong": [
-    "Naloxone reverses opioids, not paracetamol.",
-    "Flumazenil reverses benzodiazepines.",
-    "Phytonadione is vitamin K, used for warfarin effect."
-   ],
+   "explanations_wrong": {
+    "1": "Naloxone reverses opioids, not paracetamol.",
+    "2": "Flumazenil reverses benzodiazepines.",
+    "3": "Phytonadione is vitamin K, used for warfarin effect."
+   },
    "key_point": "Paracetamol overdose: acetylcysteine.",
    "correct_index": 0,
    "correct_indices": [
@@ -576,11 +572,7 @@
     "Evaluation"
    ],
    "explanation_correct": "Writing outcomes and choosing interventions is planning, which follows assessment and guides what is then carried out.",
-   "explanations_wrong": [
-    "Assessment is gathering data, not setting outcomes.",
-    "Implementation is carrying out the plan.",
-    "Evaluation is judging whether the outcomes were met."
-   ],
+   "explanations_wrong": {},
    "key_point": "Outcomes and interventions are written in the planning step.",
    "correct_index": 0,
    "correct_indices": [
@@ -604,11 +596,11 @@
     "He wears an absorbent pad that is changed each round"
    ],
    "explanation_correct": "Frequent urine contact, already reddened skin and loose stool all raise the risk of moisture damage and breakdown.",
-   "explanations_wrong": [
-    "Being able to turn himself reduces, rather than raises, his risk.",
-    "A pad changed regularly limits exposure and lowers the risk.",
-    "Low fluid intake makes the urine more concentrated but is not the main skin insult here."
-   ],
+   "explanations_wrong": {
+    "2": "Low fluid intake makes the urine more concentrated but is not the main skin insult here.",
+    "4": "Being able to turn himself reduces, rather than raises, his risk.",
+    "5": "A pad changed regularly limits exposure and lowers the risk."
+   },
    "key_point": "Moisture risk: incontinence frequency, reddened skin, low intake, loose stool.",
    "correct_index": 0,
    "correct_indices": [
@@ -632,11 +624,7 @@
     "The nurse secures the tubing to the thigh"
    ],
    "explanation_correct": "A gloved hand that touches a non-sterile surface, such as a bed rail, and any contact with the sterile field are breaks in technique.",
-   "explanations_wrong": [
-    "Keeping the catheter off the sterile drape protects the field rather than breaking it.",
-    "Securing the tubing to the thigh keeps it from pulling and is correct care.",
-    "Cleaning the meatus with the supplied solution is the intended step, not a break."
-   ],
+   "explanations_wrong": {},
    "key_point": "Sterile technique breaks: touching non-sterile surfaces and brushing the field.",
    "correct_index": 0,
    "correct_indices": [
@@ -659,11 +647,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Falling oxygen saturation with tachypnoea needs immediate assessment; shoulder tip pain from residual gas and a small dry spot are expected after this operation.",
-   "explanations_wrong": [
-    "Shoulder tip pain is a known effect of the gas used and does not need urgent action.",
-    "A small dry spot of old blood on the dressing is not an emergency.",
-    "The low saturation is the finding that cannot wait."
-   ],
    "key_point": "Low saturation after surgery needs immediate action; gas pain and a dry spot do not.",
    "interaction": {
     "kind": "matrix",
@@ -686,7 +669,12 @@
      }
     ]
    },
-   "id": "nclex-1513"
+   "id": "nclex-1513",
+   "row_notes": [
+    "Shoulder tip pain is a known effect of the gas used and does not need urgent action.",
+    "A small dry spot of old blood on the dressing is not an emergency.",
+    "The low saturation is the finding that cannot wait."
+   ]
   },
   {
    "track": "nclex",
@@ -702,11 +690,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Vital signs on a stable client go to the assistant; a dressing change and any judgement about pain stay with licensed staff.",
-   "explanations_wrong": [
-    "A dressing change needs a licensed nurse.",
-    "Pain assessment and changes to the plan need the registered nurse.",
-    "Stable vital signs are the task that fits the assistant's role."
-   ],
    "key_point": "Routine vital signs to the assistant; dressings and judgement to licensed staff.",
    "interaction": {
     "kind": "matrix",
@@ -729,7 +712,12 @@
      }
     ]
    },
-   "id": "nclex-1514"
+   "id": "nclex-1514",
+   "row_notes": [
+    "A dressing change needs a licensed nurse.",
+    "Pain assessment and changes to the plan need the registered nurse.",
+    "Stable vital signs are the task that fits the assistant's role."
+   ]
   },
   {
    "track": "nclex",
@@ -759,11 +747,11 @@
     5
    ],
    "explanation_correct": "A new tracheostomy needs emergency equipment and humidification, close monitoring of breathing and the stoma, and vigilance for dislodgement, obstruction and infection.",
-   "explanations_wrong": [
-    "Routine hourly cuff deflation is not correct care for a new tracheostomy.",
-    "Routine daily tube changes are not standard and risk the airway.",
-    "Lying flat raises the work of breathing and is not required."
-   ],
+   "explanations_wrong": {
+    "6": "Routine hourly cuff deflation is not correct care for a new tracheostomy.",
+    "7": "Routine daily tube changes are not standard and risk the airway.",
+    "8": "Lying flat raises the work of breathing and is not required."
+   },
    "key_point": "New tracheostomy: equipment ready, humidify, monitor breathing and stoma, watch dislodgement and infection.",
    "interaction": {
     "kind": "bowtie",

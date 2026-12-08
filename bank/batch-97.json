@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -71,11 +71,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Airway swelling with a falling pressure and wheeze after a sting is anaphylaxis, which is far beyond a local skin reaction.",
-   "explanations_wrong": [
-    "Hives alone can occur in a local reaction and do not show the severity.",
-    "A fast pulse with a normal temperature is supportive but not the defining sign.",
-    "Fear is understandable but does not distinguish the two."
-   ],
+   "explanations_wrong": {
+    "1": "Hives alone can occur in a local reaction and do not show the severity.",
+    "2": "A fast pulse with a normal temperature is supportive but not the defining sign.",
+    "3": "Fear is understandable but does not distinguish the two."
+   },
    "key_point": "Anaphylaxis: airway swelling plus a falling pressure after exposure.",
    "case_id": "nclex-case-064",
    "cj_step": "recognize cues",
@@ -99,11 +99,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Anaphylaxis releases mediators that widen vessels throughout the body and constrict the airways, which explains both findings together.",
-   "explanations_wrong": [
-    "Infection would take hours or days and would bring a fever.",
-    "Hyperventilation does not cause lip and tongue swelling.",
-    "Lying down does not produce this combination of findings."
-   ],
+   "explanations_wrong": {
+    "1": "Infection would take hours or days and would bring a fever.",
+    "2": "Hyperventilation does not cause lip and tongue swelling.",
+    "3": "Lying down does not produce this combination of findings."
+   },
    "key_point": "Anaphylaxis: generalised vasodilation plus bronchoconstriction.",
    "case_id": "nclex-case-064",
    "cj_step": "analyze cues",
@@ -127,11 +127,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Airway swelling in anaphylaxis can close the airway within minutes, so it comes before skin comfort and later investigation.",
-   "explanations_wrong": [
-    "Hives are uncomfortable but do not threaten her life.",
-    "Fear is real but is not the immediate threat.",
-    "Identifying the insect matters for prevention after she is stable."
-   ],
+   "explanations_wrong": {
+    "1": "Hives are uncomfortable but do not threaten her life.",
+    "2": "Fear is real but is not the immediate threat.",
+    "3": "Identifying the insect matters for prevention after she is stable."
+   },
    "key_point": "Anaphylaxis priority: the airway.",
    "case_id": "nclex-case-064",
    "cj_step": "prioritize hypotheses",
@@ -155,11 +155,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Adrenaline is the treatment that reverses anaphylaxis, with oxygen, positioning to support the pressure and immediate help.",
-   "explanations_wrong": [
-    "An antihistamine does not reverse airway swelling or low pressure.",
-    "A steroid acts slowly and is not the first drug here.",
-    "A history can be taken once treatment has started."
-   ],
+   "explanations_wrong": {
+    "1": "An antihistamine does not reverse airway swelling or low pressure.",
+    "2": "A steroid acts slowly and is not the first drug here.",
+    "3": "A history can be taken once treatment has started."
+   },
    "key_point": "Anaphylaxis: adrenaline first, oxygen, lie flat with legs raised, call for help.",
    "case_id": "nclex-case-064",
    "cj_step": "generate solutions",
@@ -183,11 +183,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A quieter voice with a louder wheeze and falling saturation means the airway is worsening, so help is called and repeat treatment prepared.",
-   "explanations_wrong": [
-    "An antihistamine will not open a closing airway.",
-    "Sitting upright can worsen the low blood pressure in anaphylaxis.",
-    "Documenting without escalation risks losing the airway."
-   ],
+   "explanations_wrong": {
+    "1": "An antihistamine will not open a closing airway.",
+    "2": "Sitting upright can worsen the low blood pressure in anaphylaxis.",
+    "3": "Documenting without escalation risks losing the airway."
+   },
    "key_point": "Worsening airway in anaphylaxis: call for help, prepare repeat adrenaline.",
    "case_id": "nclex-case-064",
    "cj_step": "take action",
@@ -211,11 +211,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Settled airway and pressure show the reaction is controlled, and a second wave can occur, so observation and discharge advice both matter.",
-   "explanations_wrong": [
-    "Discharge needs advice about avoidance and an auto injector.",
-    "Her findings show a good response rather than failure.",
-    "Teaching about future risk is exactly what she needs."
-   ],
+   "explanations_wrong": {
+    "1": "Discharge needs advice about avoidance and an auto injector.",
+    "2": "Her findings show a good response rather than failure.",
+    "3": "Teaching about future risk is exactly what she needs."
+   },
    "key_point": "Anaphylaxis can recur after settling: observe and teach prevention.",
    "case_id": "nclex-case-064",
    "cj_step": "evaluate outcomes",
@@ -242,11 +242,11 @@
     0
    ],
    "explanation_correct": "A sudden change in breathing takes priority over routine tasks, and help is called when the assessment shows a problem.",
-   "explanations_wrong": [
-    "Finishing the round delays care for the client who is deteriorating.",
-    "Assessment is not delegated to an assistant.",
-    "Documenting without acting leaves the client unassessed."
-   ],
+   "explanations_wrong": {
+    "1": "Finishing the round delays care for the client who is deteriorating.",
+    "2": "Assessment is not delegated to an assistant.",
+    "3": "Documenting without acting leaves the client unassessed."
+   },
    "key_point": "Sudden breathlessness outranks the routine round: assess and escalate.",
    "id": "nclex-1605"
   },
@@ -268,11 +268,11 @@
     0
    ],
    "explanation_correct": "A client with capacity may leave, and the nurse's role is to explain the risk clearly, document it and follow policy.",
-   "explanations_wrong": [
-    "A client with capacity cannot be locked in.",
-    "Leaving hospital is not a criminal matter.",
-    "Withholding belongings is not lawful or ethical."
-   ],
+   "explanations_wrong": {
+    "1": "A client with capacity cannot be locked in.",
+    "2": "Leaving hospital is not a criminal matter.",
+    "3": "Withholding belongings is not lawful or ethical."
+   },
    "key_point": "Leaving against advice: explain the risk, document, follow policy.",
    "id": "nclex-1606"
   },
@@ -294,11 +294,11 @@
     0
    ],
    "explanation_correct": "The clear rapid acting insulin is drawn up first so the cloudy longer acting insulin does not contaminate it in the vial.",
-   "explanations_wrong": [
-    "Drawing the cloudy insulin first risks transferring it into the clear vial.",
-    "Two syringes cannot be combined into one.",
-    "Cloudy insulin is rolled, not shaken, because shaking creates bubbles."
-   ],
+   "explanations_wrong": {
+    "1": "Drawing the cloudy insulin first risks transferring it into the clear vial.",
+    "2": "Two syringes cannot be combined into one.",
+    "3": "Cloudy insulin is rolled, not shaken, because shaking creates bubbles."
+   },
    "key_point": "Mixed insulin: clear first, then cloudy; roll, never shake.",
    "id": "nclex-1607"
   },
@@ -320,11 +320,11 @@
     0
    ],
    "explanation_correct": "Opioids slow the bowel, so constipation is expected and is managed with prescribed bowel care, fluids and activity rather than stopping analgesia.",
-   "explanations_wrong": [
-    "Withholding analgesia leaves his pain untreated.",
-    "Laxatives are given as prescribed.",
-    "Constipation is a well known effect of opioids."
-   ],
+   "explanations_wrong": {
+    "1": "Withholding analgesia leaves his pain untreated.",
+    "2": "Laxatives are given as prescribed.",
+    "3": "Constipation is a well known effect of opioids."
+   },
    "key_point": "On opioids: expect constipation and manage it with prescribed bowel care.",
    "id": "nclex-1608"
   },
@@ -346,11 +346,11 @@
     0
    ],
    "explanation_correct": "Protamine sulfate binds heparin and reverses its effect in a major bleed.",
-   "explanations_wrong": [
-    "Vitamin K reverses warfarin, not heparin.",
-    "Flumazenil reverses benzodiazepines.",
-    "Acetylcysteine is used after paracetamol overdose."
-   ],
+   "explanations_wrong": {
+    "1": "Vitamin K reverses warfarin, not heparin.",
+    "2": "Flumazenil reverses benzodiazepines.",
+    "3": "Acetylcysteine is used after paracetamol overdose."
+   },
    "key_point": "Heparin reversal: protamine sulfate.",
    "id": "nclex-1609"
   },
@@ -372,11 +372,11 @@
     0
    ],
    "explanation_correct": "Multiple medicines with postural dizziness call for a review and lying and standing pressures to find the cause rather than adding another drug.",
-   "explanations_wrong": [
-    "Dizziness on standing is not simply ageing and can lead to falls.",
-    "Adding a medicine without finding the cause adds risk.",
-    "Bed rest causes its own harm and hides the problem."
-   ],
+   "explanations_wrong": {
+    "1": "Dizziness on standing is not simply ageing and can lead to falls.",
+    "2": "Adding a medicine without finding the cause adds risk.",
+    "3": "Bed rest causes its own harm and hides the problem."
+   },
    "key_point": "Dizzy on standing with many medicines: review and check postural pressures.",
    "id": "nclex-1610"
   },
@@ -398,11 +398,11 @@
     0
    ],
    "explanation_correct": "A cylinder is secured upright and kept away from heat, because a falling or heated cylinder is dangerous.",
-   "explanations_wrong": [
-    "A cylinder lying loose on the floor can fall and injure someone.",
-    "Cleaning fluids are flammable and are not stored with oxygen.",
-    "An unsecured cylinder is a hazard, not a convenience."
-   ],
+   "explanations_wrong": {
+    "1": "A cylinder lying loose on the floor can fall and injure someone.",
+    "2": "Cleaning fluids are flammable and are not stored with oxygen.",
+    "3": "An unsecured cylinder is a hazard, not a convenience."
+   },
    "key_point": "Oxygen cylinders: upright, secured, away from heat and flames.",
    "id": "nclex-1611"
   },
@@ -424,11 +424,11 @@
     0
    ],
    "explanation_correct": "Restlessness and confusion appear early as the brain responds to falling oxygen, before visible cyanosis.",
-   "explanations_wrong": [
-    "Cyanosis is a late sign and is hard to see in darker skin.",
-    "A falling respiratory rate is a late and dangerous change.",
-    "A slow bounding pulse is not the early picture."
-   ],
+   "explanations_wrong": {
+    "1": "Cyanosis is a late sign and is hard to see in darker skin.",
+    "2": "A falling respiratory rate is a late and dangerous change.",
+    "3": "A slow bounding pulse is not the early picture."
+   },
    "key_point": "Early hypoxia: restlessness and confusion, not cyanosis.",
    "id": "nclex-1612"
   },
@@ -450,11 +450,11 @@
     0
    ],
    "explanation_correct": "Anticoagulation as prescribed plus movement of the legs and early walking is what reduces clot formation after surgery.",
-   "explanations_wrong": [
-    "Firm calf massage can dislodge a clot.",
-    "Crossing the legs slows venous return.",
-    "Bandages without an order can reduce circulation."
-   ],
+   "explanations_wrong": {
+    "1": "Firm calf massage can dislodge a clot.",
+    "2": "Crossing the legs slows venous return.",
+    "3": "Bandages without an order can reduce circulation."
+   },
    "key_point": "DVT prevention: prescribed anticoagulant, ankle exercises, early walking.",
    "id": "nclex-1613"
   },
@@ -476,11 +476,11 @@
     0
    ],
    "explanation_correct": "The single most effective step is to remove a catheter that is no longer needed, then check that he can pass urine.",
-   "explanations_wrong": [
-    "Leaving it in place for convenience adds infection risk.",
-    "Routine antiseptic irrigation is not recommended.",
-    "Daily bag changes do not remove the risk of an indwelling catheter."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving it in place for convenience adds infection risk.",
+    "2": "Routine antiseptic irrigation is not recommended.",
+    "3": "Daily bag changes do not remove the risk of an indwelling catheter."
+   },
    "key_point": "Catheter care: remove it as soon as it is not needed.",
    "id": "nclex-1614"
   },
@@ -502,11 +502,11 @@
     0
    ],
    "explanation_correct": "A prescribed pre-operative wash with jewellery and nail polish removed is the safe preparation, since polish and jewellery hide circulation and carry infection risk.",
-   "explanations_wrong": [
-    "Shaving with a razor causes small cuts that raise infection risk; clipping is used.",
-    "Rings are removed because of swelling and diathermy risk.",
-    "Make up hides the colour changes used to assess circulation."
-   ],
+   "explanations_wrong": {
+    "1": "Shaving with a razor causes small cuts that raise infection risk; clipping is used.",
+    "2": "Rings are removed because of swelling and diathermy risk.",
+    "3": "Make up hides the colour changes used to assess circulation."
+   },
    "key_point": "Theatre prep: prescribed wash, no jewellery, no nail polish.",
    "id": "nclex-1615"
   },
@@ -528,10 +528,10 @@
     "Alcohol will help the medicine work better"
    ],
    "explanation_correct": "Constipation, early drowsiness and nausea are expected, and a new severe headache or confusion needs reporting.",
-   "explanations_wrong": [
-    "Dose changes are made by the prescriber.",
-    "Alcohol adds sedation and is not advised with opioids."
-   ],
+   "explanations_wrong": {
+    "4": "Dose changes are made by the prescriber.",
+    "5": "Alcohol adds sedation and is not advised with opioids."
+   },
    "key_point": "Opioids: expect constipation, early drowsiness and nausea; report confusion.",
    "correct_index": 0,
    "correct_indices": [
@@ -560,10 +560,10 @@
     "A sudden intense hunger"
    ],
    "explanation_correct": "Large urine volumes, thirst, blurred vision and tiredness are the classic signs of a high glucose.",
-   "explanations_wrong": [
-    "Cold clammy skin and shakiness fit hypoglycaemia.",
-    "Sudden hunger fits a low glucose."
-   ],
+   "explanations_wrong": {
+    "4": "Cold clammy skin and shakiness fit hypoglycaemia.",
+    "5": "Sudden hunger fits a low glucose."
+   },
    "key_point": "Hyperglycaemia: polyuria, thirst, blurred vision, tiredness.",
    "correct_index": 0,
    "correct_indices": [
@@ -592,10 +592,10 @@
     "Write that a colleague was careless in the notes"
    ],
    "explanation_correct": "Documentation records care and response, timed and signed, factual, with errors corrected properly.",
-   "explanations_wrong": [
-    "Filling gaps later from memory makes the record unreliable.",
-    "Opinions about colleagues do not belong in the record."
-   ],
+   "explanations_wrong": {
+    "4": "Filling gaps later from memory makes the record unreliable.",
+    "5": "Opinions about colleagues do not belong in the record."
+   },
    "key_point": "Chart care and response, factual, timed, signed, correct errors properly.",
    "correct_index": 0,
    "correct_indices": [
@@ -624,10 +624,10 @@
     "Cut out all fluids in the evening"
    ],
    "explanation_correct": "Fibre with fluid, activity and responding to the urge are the diet and habit measures that help constipation.",
-   "explanations_wrong": [
-    "Long term daily stimulant laxatives are not first line advice.",
-    "Reducing fluids makes stool harder."
-   ],
+   "explanations_wrong": {
+    "4": "Long term daily stimulant laxatives are not first line advice.",
+    "5": "Reducing fluids makes stool harder."
+   },
    "key_point": "Constipation: fibre plus fluid, walking, and answer the urge.",
    "correct_index": 0,
    "correct_indices": [
@@ -656,10 +656,10 @@
     "Say she has gone to sleep so he is not upset"
    ],
    "explanation_correct": "Clear language, reassurance that he is not to blame, simple repeated answers and steady routines help a young child grieve.",
-   "explanations_wrong": [
-    "Secrets about the funeral leave a child confused and excluded.",
-    "Saying she has gone to sleep can make him afraid of sleep."
-   ],
+   "explanations_wrong": {
+    "4": "Secrets about the funeral leave a child confused and excluded.",
+    "5": "Saying she has gone to sleep can make him afraid of sleep."
+   },
    "key_point": "Children and grief: clear words, no blame, simple answers, routines.",
    "correct_index": 0,
    "correct_indices": [
@@ -684,11 +684,11 @@
     "Only when he skips his evening walk"
    ],
    "explanation_correct": "Hypoglycaemia risk follows the time when the insulin is working hardest, which for a rapid acting insulin is within a few hours of the dose.",
-   "explanations_wrong": [
-    "Bedtime is not when this insulin peaks.",
-    "A rapid acting insulin does not act days later.",
-    "Missing a walk raises glucose rather than being the main risk moment."
-   ],
+   "explanations_wrong": {
+    "1": "Bedtime is not when this insulin peaks.",
+    "2": "A rapid acting insulin does not act days later.",
+    "3": "Missing a walk raises glucose rather than being the main risk moment."
+   },
    "key_point": "Watch for hypoglycaemia when the insulin is at its strongest.",
    "correct_index": 0,
    "correct_indices": [
@@ -710,11 +710,11 @@
     "Ask the family to stay with him at all times"
    ],
    "explanation_correct": "A high score is only useful if it changes care, so the precautions go in place and are reviewed.",
-   "explanations_wrong": [
-    "Recording without acting leaves the risk unmanaged.",
-    "Bed rest causes weakness and other harms.",
-    "Family presence can help but is not a substitute for the care plan."
-   ],
+   "explanations_wrong": {
+    "1": "Recording without acting leaves the risk unmanaged.",
+    "2": "Bed rest causes weakness and other harms.",
+    "3": "Family presence can help but is not a substitute for the care plan."
+   },
    "key_point": "High falls score: apply the precautions and review them each shift.",
    "correct_index": 0,
    "correct_indices": [
@@ -738,11 +738,11 @@
     "He plays rugby at weekends"
    ],
    "explanation_correct": "Checking before taking an anti-inflammatory, carrying a medicine list and using a soft toothbrush are all safe habits on an anticoagulant.",
-   "explanations_wrong": [
-    "Stopping the drug on his own removes the protection it was prescribed for.",
-    "A double dose after a missed one is unsafe.",
-    "Contact sport carries a high bleeding risk on an anticoagulant."
-   ],
+   "explanations_wrong": {
+    "3": "Stopping the drug on his own removes the protection it was prescribed for.",
+    "4": "A double dose after a missed one is unsafe.",
+    "5": "Contact sport carries a high bleeding risk on an anticoagulant."
+   },
    "key_point": "On an anticoagulant: check interactions, carry a list, soft toothbrush, no contact sport.",
    "correct_index": 0,
    "correct_indices": [
@@ -768,11 +768,11 @@
     "The nurse keeps him in bed with the curtains closed"
    ],
    "explanation_correct": "Quiet daytime lighting, explaining each step and familiar objects all reduce disorientation in delirium.",
-   "explanations_wrong": [
-    "Frequent room changes add to disorientation.",
-    "Arguing with a deluded belief increases distress.",
-    "Curtains closed in the day removes the cues that help orientation."
-   ],
+   "explanations_wrong": {
+    "3": "Frequent room changes add to disorientation.",
+    "4": "Arguing with a deluded belief increases distress.",
+    "5": "Curtains closed in the day removes the cues that help orientation."
+   },
    "key_point": "Delirium care: steady light, explain steps, familiar objects, no arguing.",
    "correct_index": 0,
    "correct_indices": [
@@ -796,11 +796,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Sudden breathlessness with pleuritic pain and a newly swollen tender calf both suggest a clot and are reported at once, while wound pain that responds to analgesia is expected.",
-   "explanations_wrong": [
-    "A newly tender swollen calf suggests a clot and is reported.",
-    "Wound pain that settles with analgesia is expected after surgery.",
-    "The breathlessness with pleuritic pain is the finding that cannot wait."
-   ],
    "key_point": "After hip replacement: breathlessness or a swollen tender calf means report at once.",
    "interaction": {
     "kind": "matrix",
@@ -823,7 +818,12 @@
      }
     ]
    },
-   "id": "nclex-1625"
+   "id": "nclex-1625",
+   "row_notes": [
+    "A newly tender swollen calf suggests a clot and is reported.",
+    "Wound pain that settles with analgesia is expected after surgery.",
+    "The breathlessness with pleuritic pain is the finding that cannot wait."
+   ]
   }
  ]
 }

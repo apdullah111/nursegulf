@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -83,11 +83,11 @@
     2
    ],
    "explanation_correct": "Sunken eyes, absent tears and delayed capillary refill are the classic signs of severe dehydration in a toddler. The dry nappy, fever and tachycardia support the picture but are less specific on their own.",
-   "explanations_wrong": [
-    "A long gap between wet nappies points to low urine output but can also occur with poor intake alone.",
-    "A temperature of 38.1 C indicates infection and does not itself grade dehydration.",
-    "Tachycardia accompanies many illnesses including fever, so it is not specific to dehydration."
-   ],
+   "explanations_wrong": {
+    "3": "A long gap between wet nappies points to low urine output but can also occur with poor intake alone.",
+    "4": "A temperature of 38.1 C indicates infection and does not itself grade dehydration.",
+    "5": "Tachycardia accompanies many illnesses including fever, so it is not specific to dehydration."
+   },
    "key_point": "Severe dehydration: sunken eyes, no tears, slow refill.",
    "case_id": "nclex-case-007",
    "cj_step": "recognize cues",
@@ -107,11 +107,11 @@
     "He has a metabolic acidosis from loss of bicarbonate in the stool"
    ],
    "explanation_correct": "Diarrhoea removes bicarbonate, producing a metabolic acidosis, which is why the bicarbonate is low.",
-   "explanations_wrong": [
-    "Fast breathing in acidosis is compensation, not the cause of the low bicarbonate.",
-    "A bicarbonate of 14 mEq/L is below the normal range for a child.",
-    "Vomiting tends to raise the bicarbonate rather than lower it to 14 mEq/L."
-   ],
+   "explanations_wrong": {
+    "0": "Vomiting tends to raise the bicarbonate rather than lower it to 14 mEq/L.",
+    "1": "A bicarbonate of 14 mEq/L is below the normal range for a child.",
+    "2": "Fast breathing in acidosis is compensation, not the cause of the low bicarbonate."
+   },
    "key_point": "Diarrhoea loses bicarbonate: metabolic acidosis.",
    "case_id": "nclex-case-007",
    "cj_step": "analyze cues",
@@ -135,11 +135,11 @@
     "Delayed growth and development"
    ],
    "explanation_correct": "His circulation is compromised now, so restoring intravascular volume takes priority over the other problems.",
-   "explanations_wrong": [
-    "Skin integrity is a later concern once circulation is restored.",
-    "The mother's anxiety is addressed alongside, not before, resuscitation.",
-    "Delayed growth and development is a long-term concern and not urgent today."
-   ],
+   "explanations_wrong": {
+    "0": "Skin integrity is a later concern once circulation is restored.",
+    "1": "The mother's anxiety is addressed alongside, not before, resuscitation.",
+    "3": "Delayed growth and development is a long-term concern and not urgent today."
+   },
    "key_point": "In shock, volume comes before everything else.",
    "case_id": "nclex-case-007",
    "cj_step": "prioritize hypotheses",
@@ -163,11 +163,11 @@
     "Stool culture"
    ],
    "explanation_correct": "Antidiarrhoeal drugs are avoided in young children with acute diarrhoea because they trap infected stool and cause complications, so this order is queried.",
-   "explanations_wrong": [
-    "A 240 mL bolus is 20 mL/kg for a 12 kg child and is the correct resuscitation volume.",
-    "A stool culture identifies the organism and is appropriate, so it is not the order to question.",
-    "Strict intake and output is essential in dehydration and should not be questioned."
-   ],
+   "explanations_wrong": {
+    "0": "Strict intake and output is essential in dehydration and should not be questioned.",
+    "2": "A 240 mL bolus is 20 mL/kg for a 12 kg child and is the correct resuscitation volume.",
+    "3": "A stool culture identifies the organism and is appropriate, so it is not the order to question."
+   },
    "key_point": "No antidiarrhoeals in small children with gastroenteritis.",
    "case_id": "nclex-case-007",
    "cj_step": "generate solutions",
@@ -191,11 +191,11 @@
     "Collect the stool sample before anything else"
    ],
    "explanation_correct": "A lethargic child with delayed refill and hypotension needs intravenous volume replacement first.",
-   "explanations_wrong": [
-    "Oral fluids are unsafe in a lethargic child who cannot drink.",
-    "An antipyretic and reassessment does not treat the shock this child is in.",
-    "Collecting the stool sample before resuscitation delays the treatment the child needs."
-   ],
+   "explanations_wrong": {
+    "0": "An antipyretic and reassessment does not treat the shock this child is in.",
+    "2": "Oral fluids are unsafe in a lethargic child who cannot drink.",
+    "3": "Collecting the stool sample before resuscitation delays the treatment the child needs."
+   },
    "key_point": "Shock first: intravenous volume, then the rest.",
    "case_id": "nclex-case-007",
    "cj_step": "take action",
@@ -219,11 +219,11 @@
     "A heart rate of 140/min"
    ],
    "explanation_correct": "Urine output and a normal capillary refill are direct measures of restored perfusion.",
-   "explanations_wrong": [
-    "A falling temperature does not show that circulation has recovered.",
-    "A parent's impression is helpful but not a measured sign of perfusion.",
-    "A heart rate of 140/min is still high for a 2-year-old at rest."
-   ],
+   "explanations_wrong": {
+    "1": "A falling temperature does not show that circulation has recovered.",
+    "2": "A parent's impression is helpful but not a measured sign of perfusion.",
+    "3": "A heart rate of 140/min is still high for a 2-year-old at rest."
+   },
    "key_point": "Perfusion is judged by urine output and capillary refill.",
    "case_id": "nclex-case-007",
    "cj_step": "evaluate outcomes",
@@ -251,11 +251,11 @@
     3
    ],
    "explanation_correct": "Infants with bronchiolitis breathe through the nose, so clearing secretions and supporting oxygenation improves feeding and breathing.",
-   "explanations_wrong": [
-    "Feeding quickly to finish before the next observation risks aspiration in a tachypnoeic infant.",
-    "Cough suppressants are not used in infants and do not help bronchiolitis.",
-    "Laying the infant flat worsens the work of breathing in bronchiolitis."
-   ],
+   "explanations_wrong": {
+    "0": "Feeding quickly to finish before the next observation risks aspiration in a tachypnoeic infant.",
+    "1": "Cough suppressants are not used in infants and do not help bronchiolitis.",
+    "2": "Laying the infant flat worsens the work of breathing in bronchiolitis."
+   },
    "key_point": "Bronchiolitis: clear the nose, oxygen, feed slowly.",
    "id": "nclex-0308"
   },
@@ -277,11 +277,11 @@
     2
    ],
    "explanation_correct": "Croup worsens with agitation, so a calm upright child with the prescribed treatment is the priority, and throat inspection can provoke obstruction.",
-   "explanations_wrong": [
-    "Inspecting the throat with a tongue depressor can trigger airway obstruction in croup.",
-    "Laying the child flat increases the work of breathing in croup.",
-    "Crying and agitation worsen the stridor by narrowing the airway further."
-   ],
+   "explanations_wrong": {
+    "0": "Inspecting the throat with a tongue depressor can trigger airway obstruction in croup.",
+    "1": "Crying and agitation worsen the stridor by narrowing the airway further.",
+    "3": "Laying the child flat increases the work of breathing in croup."
+   },
    "key_point": "Croup: calm, upright, treat; do not inspect the throat.",
    "id": "nclex-0309"
   },
@@ -303,11 +303,11 @@
     3
    ],
    "explanation_correct": "Meningococcal and other causes of bacterial meningitis spread by droplets, so droplet precautions apply until treatment has taken effect.",
-   "explanations_wrong": [
-    "Airborne precautions are not required for bacterial meningitis.",
-    "Contact precautions alone do not address the droplet spread of bacterial meningitis.",
-    "Precautions are not ended by the fever settling alone in meningitis."
-   ],
+   "explanations_wrong": {
+    "0": "Precautions are not ended by the fever settling alone in meningitis.",
+    "1": "Airborne precautions are not required for bacterial meningitis.",
+    "2": "Contact precautions alone do not address the droplet spread of bacterial meningitis."
+   },
    "key_point": "Bacterial meningitis: droplet precautions.",
    "id": "nclex-0310"
   },
@@ -329,11 +329,11 @@
     2
    ],
    "explanation_correct": "The knee-chest position increases systemic vascular resistance and reduces the right-to-left shunt during a tet spell.",
-   "explanations_wrong": [
-    "Encouraging the child to stand and walk increases oxygen demand during a tetralogy spell.",
-    "A diuretic does not treat the right-to-left shunt causing the cyanotic spell.",
-    "Lying flat with extended legs lowers resistance and worsens the shunt."
-   ],
+   "explanations_wrong": {
+    "0": "Lying flat with extended legs lowers resistance and worsens the shunt.",
+    "1": "A diuretic does not treat the right-to-left shunt causing the cyanotic spell.",
+    "3": "Encouraging the child to stand and walk increases oxygen demand during a tetralogy spell."
+   },
    "key_point": "Tet spell: knee-chest and oxygen.",
    "id": "nclex-0311"
   },
@@ -356,11 +356,11 @@
     "Anticipate hyperglycaemia as the main complication"
    ],
    "explanation_correct": "Anaphylaxis is treated by stopping the trigger and giving intramuscular epinephrine at once. Airway and breathing plus blood pressure and pulse are monitored, and laryngeal oedema with cardiac arrest are the complications to anticipate.",
-   "explanations_wrong": [
-    "Slowing the infusion and continuing keeps delivering the trigger of the reaction.",
-    "Four-hourly temperature checks miss the deterioration that happens in minutes.",
-    "Hyperglycaemia is not the complication this presentation predicts."
-   ],
+   "explanations_wrong": {
+    "6": "Slowing the infusion and continuing keeps delivering the trigger of the reaction.",
+    "7": "Four-hourly temperature checks miss the deterioration that happens in minutes.",
+    "8": "Hyperglycaemia is not the complication this presentation predicts."
+   },
    "key_point": "Anaphylaxis: stop the trigger, IM epinephrine, watch airway and pressure.",
    "interaction": {
     "kind": "bowtie",
@@ -422,11 +422,11 @@
     2
    ],
    "explanation_correct": "Rapid-acting insulin peaks quickly, so it is timed with the meal to match the glucose rise and avoid hypoglycaemia.",
-   "explanations_wrong": [
-    "Giving it after the meal mismatches the peak with absorption.",
-    "Bedtime dosing of a rapid-acting insulin risks overnight hypoglycaemia.",
-    "Dosing by a threshold alone ignores the prescribed schedule."
-   ],
+   "explanations_wrong": {
+    "0": "Dosing by a threshold alone ignores the prescribed schedule.",
+    "1": "Giving it after the meal mismatches the peak with absorption.",
+    "3": "Bedtime dosing of a rapid-acting insulin risks overnight hypoglycaemia."
+   },
    "key_point": "Rapid-acting insulin goes with the meal.",
    "id": "nclex-0313"
   },
@@ -448,11 +448,11 @@
     2
    ],
    "explanation_correct": "Symptomatic bradycardia is treated with atropine, which blocks vagal tone and raises the rate.",
-   "explanations_wrong": [
-    "A beta blocker lowers the heart rate of 42/min even further.",
-    "A calcium channel blocker slows conduction further at a heart rate of 42/min.",
-    "Digoxin slows the rate further and is not the treatment for this bradycardia."
-   ],
+   "explanations_wrong": {
+    "0": "Digoxin slows the rate further and is not the treatment for this bradycardia.",
+    "1": "A beta blocker lowers the heart rate of 42/min even further.",
+    "3": "A calcium channel blocker slows conduction further at a heart rate of 42/min."
+   },
    "key_point": "Symptomatic bradycardia: atropine.",
    "id": "nclex-0314"
   },
@@ -474,11 +474,11 @@
     3
    ],
    "explanation_correct": "Patient-controlled analgesia relies on the patient's own assessment of pain, and proxy pressing can cause oversedation.",
-   "explanations_wrong": [
-    "A family member pressing the button can deliver opioid to a sleeping patient.",
-    "The nurse pressing the button defeats the safety design of patient-controlled analgesia.",
-    "Pressing the button on a fixed schedule ignores the patient's pain score."
-   ],
+   "explanations_wrong": {
+    "0": "A family member pressing the button can deliver opioid to a sleeping patient.",
+    "1": "The nurse pressing the button defeats the safety design of patient-controlled analgesia.",
+    "2": "Pressing the button on a fixed schedule ignores the patient's pain score."
+   },
    "key_point": "PCA: the patient presses, nobody else.",
    "id": "nclex-0315"
   },
@@ -500,11 +500,11 @@
     3
    ],
    "explanation_correct": "Long-term steroids suppress adrenal function, so the dose is tapered to allow the adrenal glands to recover.",
-   "explanations_wrong": [
-    "Stopping prednisone suddenly after months can cause an adrenal crisis.",
-    "Doubling the dose on a tired day risks steroid excess and adrenal suppression.",
-    "Taking it only when symptoms return does not allow a safe withdrawal."
-   ],
+   "explanations_wrong": {
+    "0": "Doubling the dose on a tired day risks steroid excess and adrenal suppression.",
+    "1": "Stopping prednisone suddenly after months can cause an adrenal crisis.",
+    "2": "Taking it only when symptoms return does not allow a safe withdrawal."
+   },
    "key_point": "Long-term steroids: taper, never stop suddenly.",
    "id": "nclex-0316"
   },
@@ -526,11 +526,11 @@
     0
    ],
    "explanation_correct": "Nitroglycerin causes vasodilation and hypotension, so the patient sits before taking it.",
-   "explanations_wrong": [
-    "Standing and walking after nitroglycerin increases the risk of syncope from hypotension.",
-    "Combining with a phosphodiesterase inhibitor can cause severe hypotension.",
-    "Sublingual nitroglycerin is dissolved under the tongue, not swallowed whole."
-   ],
+   "explanations_wrong": {
+    "1": "Standing and walking after nitroglycerin increases the risk of syncope from hypotension.",
+    "2": "Combining with a phosphodiesterase inhibitor can cause severe hypotension.",
+    "3": "Sublingual nitroglycerin is dissolved under the tongue, not swallowed whole."
+   },
    "key_point": "Nitroglycerin: sit down first.",
    "id": "nclex-0317"
   },
@@ -552,11 +552,11 @@
     1
    ],
    "explanation_correct": "A spacer improves lung deposition and reduces oropharyngeal side effects such as thrush.",
-   "explanations_wrong": [
-    "A spacer does not make a single dose of the drug last longer.",
-    "A spacer helps but does not replace correct inhaler technique.",
-    "A spacer does not allow a larger dose of the drug to be given."
-   ],
+   "explanations_wrong": {
+    "0": "A spacer does not allow a larger dose of the drug to be given.",
+    "2": "A spacer helps but does not replace correct inhaler technique.",
+    "3": "A spacer does not make a single dose of the drug last longer."
+   },
    "key_point": "Spacer: better lung delivery, less throat deposit.",
    "id": "nclex-0318"
   },
@@ -578,11 +578,11 @@
     3
    ],
    "explanation_correct": "Rapid phenytoin infusion causes hypotension and arrhythmia, and it precipitates in dextrose, so it is given slowly in saline with monitoring.",
-   "explanations_wrong": [
-    "Giving phenytoin rapidly risks cardiac arrest and must be infused slowly with monitoring.",
-    "Mixing phenytoin in dextrose causes the drug to precipitate.",
-    "Intramuscular phenytoin causes tissue injury and erratic absorption."
-   ],
+   "explanations_wrong": {
+    "0": "Giving phenytoin rapidly risks cardiac arrest and must be infused slowly with monitoring.",
+    "1": "Intramuscular phenytoin causes tissue injury and erratic absorption.",
+    "2": "Mixing phenytoin in dextrose causes the drug to precipitate."
+   },
    "key_point": "Phenytoin: slow, saline, monitor the heart.",
    "id": "nclex-0319"
   },
@@ -604,11 +604,11 @@
     3
    ],
    "explanation_correct": "Pre-emptive antiemetic dosing before chemotherapy prevents the vomiting reflex better than treating it afterwards.",
-   "explanations_wrong": [
-    "Waiting until vomiting begins makes the nausea harder to control.",
-    "Giving the antiemetic the next morning is far too late to prevent vomiting.",
-    "Dosing only when the patient asks leaves them vomiting first."
-   ],
+   "explanations_wrong": {
+    "0": "Giving the antiemetic the next morning is far too late to prevent vomiting.",
+    "1": "Waiting until vomiting begins makes the nausea harder to control.",
+    "2": "Dosing only when the patient asks leaves them vomiting first."
+   },
    "key_point": "Antiemetics before chemotherapy, not after.",
    "id": "nclex-0320"
   },
@@ -626,11 +626,6 @@
    ],
    "correct_index": 1,
    "explanation_correct": "Starting a blood transfusion and completing an initial assessment require the registered nurse, while oral medicines for a stable patient are within practical nurse scope.",
-   "explanations_wrong": [
-    "Administering oral medicines to a stable patient is within practical nurse scope, so marking this as nurse-only overstates the restriction.",
-    "Starting a blood transfusion requires the registered nurse because of the assessment and monitoring it demands, so handing it to the practical nurse would be unsafe.",
-    "Completing the initial assessment of a new admission requires the registered nurse, so delegating it would hand over the nursing diagnosis to unlicensed practice."
-   ],
    "key_point": "Initial assessment and transfusion belong to the registered nurse.",
    "interaction": {
     "kind": "matrix",
@@ -653,7 +648,12 @@
      }
     ]
    },
-   "id": "nclex-0321"
+   "id": "nclex-0321",
+   "row_notes": [
+    "Administering oral medicines to a stable patient is within practical nurse scope, so marking this as nurse-only overstates the restriction.",
+    "Starting a blood transfusion requires the registered nurse because of the assessment and monitoring it demands, so handing it to the practical nurse would be unsafe.",
+    "Completing the initial assessment of a new admission requires the registered nurse, so delegating it would hand over the nursing diagnosis to unlicensed practice."
+   ]
   },
   {
    "track": "nclex",
@@ -673,11 +673,11 @@
     1
    ],
    "explanation_correct": "Acute chest pain may signal infarction, so assessment of that patient comes before a routine scheduled dose.",
-   "explanations_wrong": [
-    "The scheduled medicine can wait a few minutes for the unwell patient.",
-    "Assessment of the unwell patient cannot be delegated to the assistant.",
-    "Recording a missed dose does not address the patient's pain."
-   ],
+   "explanations_wrong": {
+    "0": "Assessment of the unwell patient cannot be delegated to the assistant.",
+    "2": "Recording a missed dose does not address the patient's pain.",
+    "3": "The scheduled medicine can wait a few minutes for the unwell patient."
+   },
    "key_point": "New chest pain outranks a routine medicine round.",
    "id": "nclex-0322"
   },
@@ -699,11 +699,11 @@
     2
    ],
    "explanation_correct": "Health information is only shared with consent or where the law requires it, so the request is declined without confirmation.",
-   "explanations_wrong": [
-    "Confirming the diagnosis to the employer breaches confidentiality.",
-    "Even confirming admission and location discloses information.",
-    "Sending the discharge summary to the employer without consent is a serious breach."
-   ],
+   "explanations_wrong": {
+    "0": "Confirming the diagnosis to the employer breaches confidentiality.",
+    "1": "Even confirming admission and location discloses information.",
+    "3": "Sending the discharge summary to the employer without consent is a serious breach."
+   },
    "key_point": "No information without the patient's consent.",
    "id": "nclex-0323"
   },
@@ -725,11 +725,11 @@
     3
    ],
    "explanation_correct": "Teaching is a nursing responsibility and cannot be delegated to unlicensed staff.",
-   "explanations_wrong": [
-    "Recording vital signs for a stable patient can be delegated.",
-    "Assisting a patient to the bathroom is within the assistant's scope.",
-    "Making an occupied bed is within assistant scope, so it does not have to stay with the registered nurse."
-   ],
+   "explanations_wrong": {
+    "0": "Recording vital signs for a stable patient can be delegated.",
+    "1": "Assisting a patient to the bathroom is within the assistant's scope.",
+    "2": "Making an occupied bed is within assistant scope, so it does not have to stay with the registered nurse."
+   },
    "key_point": "Teaching stays with the nurse.",
    "id": "nclex-0324"
   },
@@ -751,11 +751,11 @@
     3
    ],
    "explanation_correct": "Escalating through the chain of command is the correct route when a safety concern is not resolved with the prescriber.",
-   "explanations_wrong": [
-    "Giving an unsafe order as written to avoid conflict risks harm to the patient.",
-    "Changing the order independently is outside the nurse's scope.",
-    "Asking the patient to refuse shifts the nurse's duty onto the patient."
-   ],
+   "explanations_wrong": {
+    "0": "Giving an unsafe order as written to avoid conflict risks harm to the patient.",
+    "1": "Changing the order independently is outside the nurse's scope.",
+    "2": "Asking the patient to refuse shifts the nurse's duty onto the patient."
+   },
    "key_point": "Unsafe order unresolved: escalate up the chain.",
    "id": "nclex-0325"
   },
@@ -777,11 +777,11 @@
     1
    ],
    "explanation_correct": "A valid directive is honoured, and the team is called while comfort care continues.",
-   "explanations_wrong": [
-    "Resuscitation against a valid directive violates the patient's wishes.",
-    "The family does not override a valid advance directive by deciding for him.",
-    "Asking another nurse to confirm the directive does not justify acting against it now."
-   ],
+   "explanations_wrong": {
+    "0": "Asking another nurse to confirm the directive does not justify acting against it now.",
+    "2": "Resuscitation against a valid directive violates the patient's wishes.",
+    "3": "The family does not override a valid advance directive by deciding for him."
+   },
    "key_point": "Honour a valid advance directive.",
    "id": "nclex-0326"
   },
@@ -803,11 +803,11 @@
     0
    ],
    "explanation_correct": "Raising the concern formally protects patients and creates a record, while walking out abandons them.",
-   "explanations_wrong": [
-    "Leaving the shift without telling anyone abandons the patients.",
-    "Taking on all the work alone silently hides the unsafe workload.",
-    "Asking patients' families to provide nursing care shifts the nurse's responsibility onto untrained people."
-   ],
+   "explanations_wrong": {
+    "1": "Taking on all the work alone silently hides the unsafe workload.",
+    "2": "Leaving the shift without telling anyone abandons the patients.",
+    "3": "Asking patients' families to provide nursing care shifts the nurse's responsibility onto untrained people."
+   },
    "key_point": "Unsafe staffing: escalate and document.",
    "id": "nclex-0327"
   },
@@ -829,11 +829,11 @@
     3
    ],
    "explanation_correct": "Direct observation with immediate feedback and repeat audit changes behaviour more than education alone.",
-   "explanations_wrong": [
-    "A memo posted once a year has little effect on daily hand hygiene practice.",
-    "Gloves are not a substitute for hand hygiene, and punishment misses the cause.",
-    "Online modules alone do not change hand hygiene at the bedside."
-   ],
+   "explanations_wrong": {
+    "0": "Gloves are not a substitute for hand hygiene, and punishment misses the cause.",
+    "1": "Online modules alone do not change hand hygiene at the bedside.",
+    "2": "A memo posted once a year has little effect on daily hand hygiene practice."
+   },
    "key_point": "Hand hygiene: observe, feedback, re-audit.",
    "id": "nclex-0328"
   },
@@ -855,11 +855,11 @@
     1
    ],
    "explanation_correct": "A competent patient may leave, and the nurse explores concerns, explains risks and documents while offering follow-up.",
-   "explanations_wrong": [
-    "Physically preventing a patient from leaving without legal grounds is unlawful.",
-    "Refusing to give any further information is punitive and does not meet the duty to inform the patient.",
-    "Security cannot detain a competent patient who chooses to leave."
-   ],
+   "explanations_wrong": {
+    "0": "Security cannot detain a competent patient who chooses to leave.",
+    "2": "Physically preventing a patient from leaving without legal grounds is unlawful.",
+    "3": "Refusing to give any further information is punitive and does not meet the duty to inform the patient."
+   },
    "key_point": "Leaving against advice: explore, explain, document.",
    "id": "nclex-0329"
   },
@@ -881,11 +881,11 @@
     0
    ],
    "explanation_correct": "Supervision with support builds competence safely and keeps the patient protected.",
-   "explanations_wrong": [
-    "Taking over without discussion leaves the gap in her practice unaddressed.",
-    "Letting the struggling nurse proceed alone risks the patient.",
-    "Reporting her to the manager before supporting her is disproportionate."
-   ],
+   "explanations_wrong": {
+    "1": "Letting the struggling nurse proceed alone risks the patient.",
+    "2": "Taking over without discussion leaves the gap in her practice unaddressed.",
+    "3": "Reporting her to the manager before supporting her is disproportionate."
+   },
    "key_point": "New staff: support and supervise.",
    "id": "nclex-0330"
   },
@@ -907,11 +907,11 @@
     0
    ],
    "explanation_correct": "The time-out is a final team check of identity, site, procedure and consent before the incision.",
-   "explanations_wrong": [
-    "Checking theatre stock levels is not part of the surgical time-out.",
-    "The anaesthetist's plan is recorded separately, not in the time-out.",
-    "Fasting status is checked earlier rather than in the time-out."
-   ],
+   "explanations_wrong": {
+    "1": "Fasting status is checked earlier rather than in the time-out.",
+    "2": "The anaesthetist's plan is recorded separately, not in the time-out.",
+    "3": "Checking theatre stock levels is not part of the surgical time-out."
+   },
    "key_point": "Time-out: right patient, right site, right procedure.",
    "id": "nclex-0331"
   },
@@ -933,11 +933,11 @@
     1
    ],
    "explanation_correct": "Bedside labelling in the patient's presence prevents mislabelling and wrong-patient results.",
-   "explanations_wrong": [
-    "Labelling at the nurses' station after collection invites misidentification.",
-    "Pre-labelling the tubes before collection is a known cause of misidentification.",
-    "Batching the specimens after collection breaks the link to the patient."
-   ],
+   "explanations_wrong": {
+    "0": "Batching the specimens after collection breaks the link to the patient.",
+    "2": "Pre-labelling the tubes before collection is a known cause of misidentification.",
+    "3": "Labelling at the nurses' station after collection invites misidentification."
+   },
    "key_point": "Label at the bedside, in front of the patient.",
    "id": "nclex-0332"
   },
@@ -959,11 +959,11 @@
     0
    ],
    "explanation_correct": "Immediate disposal without recapping is the main way to prevent needlestick injury.",
-   "explanations_wrong": [
-    "Two-handed recapping is the commonest cause of needlestick injury.",
-    "Needles placed in general waste injure the cleaning staff who handle it.",
-    "Carrying used needles to the treatment room risks injury on the way."
-   ],
+   "explanations_wrong": {
+    "1": "Carrying used needles to the treatment room risks injury on the way.",
+    "2": "Two-handed recapping is the commonest cause of needlestick injury.",
+    "3": "Needles placed in general waste injure the cleaning staff who handle it."
+   },
    "key_point": "No recapping, straight into the sharps bin.",
    "id": "nclex-0333"
   },
@@ -985,11 +985,11 @@
     0
    ],
    "explanation_correct": "C difficile spores survive alcohol gel, so soap and water with gown and gloves and dedicated equipment are required.",
-   "explanations_wrong": [
-    "Alcohol gel does not kill C. difficile spores, so it cannot be used alone.",
-    "Gloves are needed for all contact with the patient and environment.",
-    "Sharing a blood pressure cuff spreads the spores between patients."
-   ],
+   "explanations_wrong": {
+    "1": "Sharing a blood pressure cuff spreads the spores between patients.",
+    "2": "Alcohol gel does not kill C. difficile spores, so it cannot be used alone.",
+    "3": "Gloves are needed for all contact with the patient and environment."
+   },
    "key_point": "C difficile: soap and water, gown and gloves, own equipment.",
    "id": "nclex-0334"
   },
@@ -1011,11 +1011,11 @@
     3
    ],
    "explanation_correct": "A severe allergy needs a latex-free environment, because exposure can be severe or fatal.",
-   "explanations_wrong": [
-    "Brief latex contact can trigger anaphylaxis in a patient with a severe allergy.",
-    "The hospital must provide latex-free equipment rather than ask the patient to bring it.",
-    "Avoiding only latex gloves misses other latex items that also cause reactions."
-   ],
+   "explanations_wrong": {
+    "0": "Brief latex contact can trigger anaphylaxis in a patient with a severe allergy.",
+    "1": "Avoiding only latex gloves misses other latex items that also cause reactions.",
+    "2": "The hospital must provide latex-free equipment rather than ask the patient to bring it."
+   },
    "key_point": "Latex allergy: latex-free equipment and environment.",
    "id": "nclex-0335"
   },
@@ -1037,11 +1037,11 @@
     3
    ],
    "explanation_correct": "A correct identification band with two identifiers is required before any medicine is given.",
-   "explanations_wrong": [
-    "Giving the medicine first and replacing the band later removes the identity safety check.",
-    "A verbal name alone is not a reliable identifier for medication administration.",
-    "A bed number is not a patient identifier and changes when the patient is moved."
-   ],
+   "explanations_wrong": {
+    "0": "Giving the medicine first and replacing the band later removes the identity safety check.",
+    "1": "A bed number is not a patient identifier and changes when the patient is moved.",
+    "2": "A verbal name alone is not a reliable identifier for medication administration."
+   },
    "key_point": "No band, no medicine until identity is verified.",
    "id": "nclex-0336"
   },
@@ -1063,11 +1063,7 @@
     0
    ],
    "explanation_correct": "Damaged cords risk electric shock and fire, so the equipment is taken out of service.",
-   "explanations_wrong": [
-    "Taping the cord does not make a damaged power cord safe to use.",
-    "A frayed cord carries the same electrical and fire risk at night as during the day.",
-    "Asking the patient not to touch it does not remove the electrical hazard."
-   ],
+   "explanations_wrong": {},
    "key_point": "Damaged equipment: out of service, report.",
    "id": "nclex-0337"
   },
@@ -1089,11 +1085,11 @@
     2
    ],
    "explanation_correct": "The combination of an opioid and a benzodiazepine depresses respiratory drive more than either alone.",
-   "explanations_wrong": [
-    "Blood glucose is not the main risk of an opioid with a benzodiazepine.",
-    "Urine specific gravity does not reflect respiratory depression.",
-    "Bowel sounds matter for constipation, not for the acute sedation risk."
-   ],
+   "explanations_wrong": {
+    "0": "Blood glucose is not the main risk of an opioid with a benzodiazepine.",
+    "1": "Bowel sounds matter for constipation, not for the acute sedation risk.",
+    "3": "Urine specific gravity does not reflect respiratory depression."
+   },
    "key_point": "Opioid plus benzodiazepine: watch breathing.",
    "id": "nclex-0338"
   },
@@ -1115,11 +1111,11 @@
     1
    ],
    "explanation_correct": "A very low platelet count makes intramuscular injections risky because of bleeding into the muscle.",
-   "explanations_wrong": [
-    "Using a soft toothbrush protects the gums and is appropriate at this platelet count.",
-    "Applying pressure after venepuncture reduces bleeding and is appropriate.",
-    "Checking the skin for petechiae detects bleeding and is appropriate."
-   ],
+   "explanations_wrong": {
+    "0": "Checking the skin for petechiae detects bleeding and is appropriate.",
+    "2": "Using a soft toothbrush protects the gums and is appropriate at this platelet count.",
+    "3": "Applying pressure after venepuncture reduces bleeding and is appropriate."
+   },
    "key_point": "Very low platelets: no intramuscular injections.",
    "id": "nclex-0339"
   },
@@ -1141,11 +1137,11 @@
     0
    ],
    "explanation_correct": "Continuous bubbling in the water seal indicates air escaping, either from a leak in the system or from the pleural space.",
-   "explanations_wrong": [
-    "Normal tidaling moves with breathing, but continuous bubbling does not.",
-    "Continuous bubbling means air is leaking into the system, not that the lung has re-expanded.",
-    "Low suction does not cause continuous bubbling in the water seal."
-   ],
+   "explanations_wrong": {
+    "1": "Normal tidaling moves with breathing, but continuous bubbling does not.",
+    "2": "Continuous bubbling means air is leaking into the system, not that the lung has re-expanded.",
+    "3": "Low suction does not cause continuous bubbling in the water seal."
+   },
    "key_point": "Continuous bubbling in the seal: air leak.",
    "id": "nclex-0340"
   },
@@ -1167,11 +1163,11 @@
     1
    ],
    "explanation_correct": "Gentle cleaning, thorough drying and a barrier cream protect the skin from moisture damage.",
-   "explanations_wrong": [
-    "Soap and hot water worsen the skin breakdown in the groin area.",
-    "Talcum powder cakes in the skin folds and traps moisture, worsening the redness.",
-    "A tight waterproof dressing holds moisture against the reddened skin."
-   ],
+   "explanations_wrong": {
+    "0": "Talcum powder cakes in the skin folds and traps moisture, worsening the redness.",
+    "2": "Soap and hot water worsen the skin breakdown in the groin area.",
+    "3": "A tight waterproof dressing holds moisture against the reddened skin."
+   },
    "key_point": "Incontinence: clean, dry, barrier cream.",
    "id": "nclex-0341"
   },
@@ -1193,11 +1189,11 @@
     2
    ],
    "explanation_correct": "Staying upright after eating reduces reflux of gastric contents.",
-   "explanations_wrong": [
-    "Lying flat on the back allows acid to move up the oesophagus.",
-    "Lying on the left side immediately after eating increases the reflux symptoms.",
-    "A head-down position with the feet raised worsens reflux after a meal."
-   ],
+   "explanations_wrong": {
+    "0": "Lying flat on the back allows acid to move up the oesophagus.",
+    "1": "A head-down position with the feet raised worsens reflux after a meal.",
+    "3": "Lying on the left side immediately after eating increases the reflux symptoms."
+   },
    "key_point": "Reflux: stay upright after meals.",
    "id": "nclex-0342"
   },
@@ -1219,11 +1215,11 @@
     2
    ],
    "explanation_correct": "Behavioural tools detect pain in people who cannot report it, and changes in behaviour are the cue.",
-   "explanations_wrong": [
-    "Dementia does not remove the experience of pain in an advanced patient.",
-    "A family rating is useful but does not replace a behavioural tool.",
-    "Waiting until he complains means his pain goes untreated for longer."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting until he complains means his pain goes untreated for longer.",
+    "1": "A family rating is useful but does not replace a behavioural tool.",
+    "3": "Dementia does not remove the experience of pain in an advanced patient."
+   },
    "key_point": "Non-verbal pain: look for behaviour, use a tool.",
    "id": "nclex-0343"
   },
@@ -1245,11 +1241,11 @@
     1
    ],
    "explanation_correct": "Cleaning over water prevents breakage, and a labelled cup keeps them safe and identified.",
-   "explanations_wrong": [
-    "Cleaning them in the mouth with a hard brush damages the denture and gums.",
-    "Leaving the dentures in overnight does not let the gums rest.",
-    "Wrapping them in a tissue on the tray means they are easily thrown out with the rubbish."
-   ],
+   "explanations_wrong": {
+    "0": "Leaving the dentures in overnight does not let the gums rest.",
+    "2": "Wrapping them in a tissue on the tray means they are easily thrown out with the rubbish.",
+    "3": "Cleaning them in the mouth with a hard brush damages the denture and gums."
+   },
    "key_point": "Dentures: clean over water, store labelled.",
    "id": "nclex-0344"
   },
@@ -1271,11 +1267,11 @@
     1
    ],
    "explanation_correct": "Dangling first reveals orthostatic intolerance before the patient is on their feet.",
-   "explanations_wrong": [
-    "Standing the patient up quickly risks a fall from the orthostatic drop.",
-    "Sedation increases the risk of a fall during the first walk.",
-    "Walking the patient without checking the pressure risks syncope."
-   ],
+   "explanations_wrong": {
+    "0": "Standing the patient up quickly risks a fall from the orthostatic drop.",
+    "2": "Walking the patient without checking the pressure risks syncope.",
+    "3": "Sedation increases the risk of a fall during the first walk."
+   },
    "key_point": "First walk: dangle, check, then stand.",
    "id": "nclex-0345"
   },
@@ -1297,11 +1293,11 @@
     3
    ],
    "explanation_correct": "Placental hormone changes that raise insulin resistance peak around 24 to 28 weeks, which is when screening is most informative.",
-   "explanations_wrong": [
-    "Screening at the first visit alone misses later onset of gestational diabetes.",
-    "Thirty-six weeks is too late for dietary management to take effect.",
-    "Screening after delivery is not the antenatal test for gestational diabetes."
-   ],
+   "explanations_wrong": {
+    "0": "Screening at the first visit alone misses later onset of gestational diabetes.",
+    "1": "Thirty-six weeks is too late for dietary management to take effect.",
+    "2": "Screening after delivery is not the antenatal test for gestational diabetes."
+   },
    "key_point": "Gestational diabetes screening: 24 to 28 weeks.",
    "id": "nclex-0346"
   },
@@ -1323,11 +1319,11 @@
     1
    ],
    "explanation_correct": "Maternal antibodies interfere before about a year, so the first dose is given at 12 to 15 months.",
-   "explanations_wrong": [
-    "At birth the maternal antibodies would block the response to MMR.",
-    "Two months is earlier than the recommended schedule for the MMR vaccine.",
-    "Six years is later than the recommended age for the first MMR dose."
-   ],
+   "explanations_wrong": {
+    "0": "Six years is later than the recommended age for the first MMR dose.",
+    "2": "Two months is earlier than the recommended schedule for the MMR vaccine.",
+    "3": "At birth the maternal antibodies would block the response to MMR."
+   },
    "key_point": "MMR: first dose at 12 to 15 months.",
    "id": "nclex-0347"
   },
@@ -1349,11 +1345,11 @@
     3
    ],
    "explanation_correct": "Avoiding peak sun with sunscreen and protective clothing reduces ultraviolet exposure.",
-   "explanations_wrong": [
-    "A tanning bed delivers intense ultraviolet radiation and raises the skin cancer risk.",
-    "Sunscreen is needed before burning begins, not only afterwards.",
-    "A high SPF once a day is not enough; sunscreen needs reapplying."
-   ],
+   "explanations_wrong": {
+    "0": "A tanning bed delivers intense ultraviolet radiation and raises the skin cancer risk.",
+    "1": "Sunscreen is needed before burning begins, not only afterwards.",
+    "2": "A high SPF once a day is not enough; sunscreen needs reapplying."
+   },
    "key_point": "Sun safety: avoid peak hours, sunscreen, cover up.",
    "id": "nclex-0348"
   },
@@ -1375,11 +1371,11 @@
     0
    ],
    "explanation_correct": "Staying present and naming the feeling allows the patient to express grief safely.",
-   "explanations_wrong": [
-    "Changing the subject closes the conversation about his recent loss.",
-    "Leaving the room to give privacy may feel like abandonment to a patient who is crying.",
-    "Telling the patient not to cry blocks his expression of grief."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving the room to give privacy may feel like abandonment to a patient who is crying.",
+    "2": "Telling the patient not to cry blocks his expression of grief.",
+    "3": "Changing the subject closes the conversation about his recent loss."
+   },
    "key_point": "Crying: stay, acknowledge, allow.",
    "id": "nclex-0349"
   },
@@ -1401,11 +1397,11 @@
     1
    ],
    "explanation_correct": "Maintaining professional boundaries protects both patient and nurse, and the unit number keeps care accessible.",
-   "explanations_wrong": [
-    "Giving the nurse's personal number crosses professional boundaries.",
-    "Giving a false number is dishonest and damages the patient's trust.",
-    "Ignoring the request and walking away is dismissive of the patient."
-   ],
+   "explanations_wrong": {
+    "0": "Giving the nurse's personal number crosses professional boundaries.",
+    "2": "Giving a false number is dishonest and damages the patient's trust.",
+    "3": "Ignoring the request and walking away is dismissive of the patient."
+   },
    "key_point": "Keep boundaries; offer the unit contact.",
    "id": "nclex-0350"
   },
@@ -1427,11 +1423,11 @@
     3
    ],
    "explanation_correct": "A private space with quiet availability gives the bereaved person room to react without being pressed.",
-   "explanations_wrong": [
-    "Donation conversations need the right timing and trained staff.",
-    "A sedative is not a routine response to grief in the emergency department.",
-    "Explaining the death certificate can wait until the person is ready."
-   ],
+   "explanations_wrong": {
+    "0": "A sedative is not a routine response to grief in the emergency department.",
+    "1": "Donation conversations need the right timing and trained staff.",
+    "2": "Explaining the death certificate can wait until the person is ready."
+   },
    "key_point": "Newly bereaved: privacy and presence.",
    "id": "nclex-0351"
   }

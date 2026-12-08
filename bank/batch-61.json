@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -50,11 +50,11 @@
     0
    ],
    "explanation_correct": "A structured report with assessment and a recommendation transfers the information the next nurse must act on.",
-   "explanations_wrong": [
-    "Completed tasks do not tell her what to watch for now.",
-    "A diagnosis alone leaves out the current condition and the plan.",
-    "Staffing pressure is not client information."
-   ],
+   "explanations_wrong": {
+    "1": "Completed tasks do not tell her what to watch for now.",
+    "2": "A diagnosis alone leaves out the current condition and the plan.",
+    "3": "Staffing pressure is not client information."
+   },
    "key_point": "Handover: situation, background, assessment, recommendation.",
    "id": "nclex-0957"
   },
@@ -76,11 +76,11 @@
     0
    ],
    "explanation_correct": "The nurse verifies understanding and answers questions within her scope, while the provider obtains the consent.",
-   "explanations_wrong": [
-    "Explaining risks and benefits is the provider's responsibility.",
-    "Witnessing alone does not check that the consent is informed.",
-    "Pressure makes the consent invalid."
-   ],
+   "explanations_wrong": {
+    "1": "Explaining risks and benefits is the provider's responsibility.",
+    "2": "Witnessing alone does not check that the consent is informed.",
+    "3": "Pressure makes the consent invalid."
+   },
    "key_point": "Consent: the nurse checks understanding, the provider explains.",
    "id": "nclex-0958"
   },
@@ -102,11 +102,11 @@
     0
    ],
    "explanation_correct": "Reporting an unsafe workload through the chain of command is the professional step, and it keeps the clients monitored.",
-   "explanations_wrong": [
-    "Working faster does not make the assignment safe.",
-    "Informal cover does not fix an unsafe allocation.",
-    "Leaving the ward abandons the clients who need monitoring."
-   ],
+   "explanations_wrong": {
+    "1": "Working faster does not make the assignment safe.",
+    "2": "Informal cover does not fix an unsafe allocation.",
+    "3": "Leaving the ward abandons the clients who need monitoring."
+   },
    "key_point": "Unsafe workload: escalate for review.",
    "id": "nclex-0959"
   },
@@ -128,11 +128,11 @@
     0
    ],
    "explanation_correct": "Pressure injuries acquired in hospital reflect the quality of the nursing care the client receives.",
-   "explanations_wrong": [
-    "Surgical volume reflects workload, not nursing quality.",
-    "The age of the surgeons has no bearing on nursing care.",
-    "Supply cost is a budget measure."
-   ],
+   "explanations_wrong": {
+    "1": "Surgical volume reflects workload, not nursing quality.",
+    "2": "The age of the surgeons has no bearing on nursing care.",
+    "3": "Supply cost is a budget measure."
+   },
    "key_point": "Nursing sensitive indicator: a care outcome such as pressure injury rate.",
    "id": "nclex-0960"
   },
@@ -154,11 +154,7 @@
     0
    ],
    "explanation_correct": "Rotating within an area prevents lipohypertrophy, which alters how the insulin is absorbed.",
-   "explanations_wrong": [
-    "Comfort is not the reason for rotation.",
-    "The dose is set by the glucose reading, not by the site.",
-    "Bruising is not the main concern."
-   ],
+   "explanations_wrong": {},
    "key_point": "Rotate insulin sites within one area: absorption stays predictable.",
    "id": "nclex-0961"
   },
@@ -180,11 +176,11 @@
     0
    ],
    "explanation_correct": "The tablets lose potency with light, heat and moisture, so the original container keeps them effective.",
-   "explanations_wrong": [
-    "A pill organiser exposes them to air and light.",
-    "A bathroom cabinet is warm and humid, which spoils the tablets.",
-    "Refrigeration does not protect them from moisture."
-   ],
+   "explanations_wrong": {
+    "1": "A pill organiser exposes them to air and light.",
+    "2": "A bathroom cabinet is warm and humid, which spoils the tablets.",
+    "3": "Refrigeration does not protect them from moisture."
+   },
    "key_point": "Nitroglycerin: original dark container, cool and dry.",
    "id": "nclex-0962"
   },
@@ -206,11 +202,11 @@
     0
    ],
    "explanation_correct": "Opioids slow the bowel, so a preventive bowel regimen and reporting constipation keep him comfortable.",
-   "explanations_wrong": [
-    "Irregular dosing leaves the pain uncontrolled.",
-    "Less fluid makes constipation worse.",
-    "Constipation is expected, not diarrhoea."
-   ],
+   "explanations_wrong": {
+    "1": "Irregular dosing leaves the pain uncontrolled.",
+    "2": "Less fluid makes constipation worse.",
+    "3": "Constipation is expected, not diarrhoea."
+   },
    "key_point": "Opioids: prevent constipation from the start.",
    "id": "nclex-0963"
   },
@@ -232,11 +228,11 @@
     0
    ],
    "explanation_correct": "Hand hygiene and checking with the nurse limit the spread of the organism while the client keeps his visitors.",
-   "explanations_wrong": [
-    "Gown use follows the unit's instructions rather than a guess about sitting.",
-    "Isolation does not mean no contact with family.",
-    "Fresh flowers can carry organisms and are usually restricted."
-   ],
+   "explanations_wrong": {
+    "1": "Gown use follows the unit's instructions rather than a guess about sitting.",
+    "2": "Isolation does not mean no contact with family.",
+    "3": "Fresh flowers can carry organisms and are usually restricted."
+   },
    "key_point": "Contact isolation: hand hygiene, follow staff instructions.",
    "id": "nclex-0964"
   },
@@ -258,11 +254,11 @@
     0
    ],
    "explanation_correct": "Washing and immediate reporting start the exposure process, which decides whether prophylaxis is needed.",
-   "explanations_wrong": [
-    "Squeezing can damage tissue and does not remove the risk.",
-    "Delaying the report delays any prophylaxis.",
-    "Silence leaves the nurse unprotected and the incident unrecorded."
-   ],
+   "explanations_wrong": {
+    "1": "Squeezing can damage tissue and does not remove the risk.",
+    "2": "Delaying the report delays any prophylaxis.",
+    "3": "Silence leaves the nurse unprotected and the incident unrecorded."
+   },
    "key_point": "Needlestick: wash, report immediately.",
    "id": "nclex-0965"
   },
@@ -284,11 +280,11 @@
     0
    ],
    "explanation_correct": "Deep breathing and coughing expand the lungs and clear secretions, which prevents collapse of the alveoli.",
-   "explanations_wrong": [
-    "Stillness allows secretions to collect.",
-    "Oxygen does not open collapsed alveoli by itself.",
-    "Fluid restriction is unrelated to atelectasis."
-   ],
+   "explanations_wrong": {
+    "1": "Stillness allows secretions to collect.",
+    "2": "Oxygen does not open collapsed alveoli by itself.",
+    "3": "Fluid restriction is unrelated to atelectasis."
+   },
    "key_point": "Post-operative: deep breathing and coughing prevent atelectasis.",
    "id": "nclex-0966"
   },
@@ -310,11 +306,11 @@
     0
    ],
    "explanation_correct": "Compression and early mobility keep venous blood moving, which lowers the risk of a clot.",
-   "explanations_wrong": [
-    "Firm calf massage can dislodge an existing clot.",
-    "Crossing the legs impedes venous return.",
-    "Prolonged rest increases the risk."
-   ],
+   "explanations_wrong": {
+    "1": "Firm calf massage can dislodge an existing clot.",
+    "2": "Crossing the legs impedes venous return.",
+    "3": "Prolonged rest increases the risk."
+   },
    "key_point": "DVT prevention: compression and early walking.",
    "id": "nclex-0967"
   },
@@ -336,11 +332,11 @@
     0
    ],
    "explanation_correct": "Fever, tachycardia, tachypnoea and new confusion together suggest sepsis, which needs urgent review.",
-   "explanations_wrong": [
-    "These values are within normal limits.",
-    "Wound pain alone is an expected post-operative finding.",
-    "This blood pressure and skin are reassuring."
-   ],
+   "explanations_wrong": {
+    "1": "These values are within normal limits.",
+    "2": "Wound pain alone is an expected post-operative finding.",
+    "3": "This blood pressure and skin are reassuring."
+   },
    "key_point": "Fever, fast heart and breathing with confusion: think sepsis.",
    "id": "nclex-0968"
   },
@@ -362,11 +358,11 @@
     0
    ],
    "explanation_correct": "Steroids raise the glucose, and a clear pattern reported to the provider allows the plan to be reviewed safely.",
-   "explanations_wrong": [
-    "Ignoring the pattern leaves the glucose uncontrolled.",
-    "Stopping a prescribed steroid without an order is unsafe.",
-    "Unofficial diet restriction is not a nursing decision."
-   ],
+   "explanations_wrong": {
+    "1": "Ignoring the pattern leaves the glucose uncontrolled.",
+    "2": "Stopping a prescribed steroid without an order is unsafe.",
+    "3": "Unofficial diet restriction is not a nursing decision."
+   },
    "key_point": "Steroid hyperglycaemia: report the pattern.",
    "id": "nclex-0969"
   },
@@ -388,11 +384,11 @@
     0
    ],
    "explanation_correct": "A target of 88% to 92% gives adequate oxygen while avoiding the carbon dioxide retention that high oxygen can cause.",
-   "explanations_wrong": [
-    "95% to 100% risks carbon dioxide retention in these clients.",
-    "78% to 82% is dangerously low.",
-    "A fixed target of 100% is not safe in this group."
-   ],
+   "explanations_wrong": {
+    "1": "95% to 100% risks carbon dioxide retention in these clients.",
+    "2": "78% to 82% is dangerously low.",
+    "3": "A fixed target of 100% is not safe in this group."
+   },
    "key_point": "COPD: aim for 88% to 92%.",
    "id": "nclex-0970"
   },
@@ -414,11 +410,11 @@
     0
    ],
    "explanation_correct": "Stopping the culprit drug immediately removes the trigger, and help is needed for what may be anaphylaxis.",
-   "explanations_wrong": [
-    "Slowing the infusion keeps the trigger flowing.",
-    "Continuing the drug would worsen the reaction.",
-    "Documentation comes after the emergency is managed."
-   ],
+   "explanations_wrong": {
+    "1": "Slowing the infusion keeps the trigger flowing.",
+    "2": "Documentation comes after the emergency is managed.",
+    "3": "Continuing the drug would worsen the reaction."
+   },
    "key_point": "Anaphylaxis: stop the drug first, then treat.",
    "id": "nclex-0971"
   },
@@ -440,11 +436,11 @@
     0
    ],
    "explanation_correct": "Clustering care protects a block of undisturbed sleep, which supports rest and recovery.",
-   "explanations_wrong": [
-    "Background noise disturbs sleep.",
-    "Sedation without an order is unsafe.",
-    "Hourly waking breaks his sleep."
-   ],
+   "explanations_wrong": {
+    "1": "Background noise disturbs sleep.",
+    "2": "Sedation without an order is unsafe.",
+    "3": "Hourly waking breaks his sleep."
+   },
    "key_point": "Sleep: cluster care, protect a quiet block.",
    "id": "nclex-0972"
   },
@@ -466,11 +462,11 @@
     0
    ],
    "explanation_correct": "Standing on the weak side lets the nurse support the affected leg while he pivots on the strong one.",
-   "explanations_wrong": [
-    "Standing on the strong side gives no support to the weak leg.",
-    "Lifting under the arms risks injury to the nurse and the client.",
-    "Hopping on one leg without help risks a fall."
-   ],
+   "explanations_wrong": {
+    "1": "Standing on the strong side gives no support to the weak leg.",
+    "2": "Lifting under the arms risks injury to the nurse and the client.",
+    "3": "Hopping on one leg without help risks a fall."
+   },
    "key_point": "Transfer: stand on the weak side, pivot on the strong leg.",
    "id": "nclex-0973"
   },
@@ -492,11 +488,11 @@
     0
    ],
    "explanation_correct": "Regular weight shifting restores blood flow to the tissue under pressure and prevents a pressure injury.",
-   "explanations_wrong": [
-    "Stillness keeps the same tissue compressed.",
-    "Leaning to one side loads one area continuously.",
-    "Staying motionless has the same effect as sitting still."
-   ],
+   "explanations_wrong": {
+    "1": "Stillness keeps the same tissue compressed.",
+    "2": "Leaning to one side loads one area continuously.",
+    "3": "Staying motionless has the same effect as sitting still."
+   },
    "key_point": "Sitting: shift the weight every fifteen minutes.",
    "id": "nclex-0974"
   },
@@ -518,11 +514,11 @@
     0
    ],
    "explanation_correct": "Brushing over a lined basin stops them breaking if they slip, and cool water protects the shape of the acrylic.",
-   "explanations_wrong": [
-    "Hot water warps the acrylic so the dentures stop fitting.",
-    "A bare sink means a dropped denture breaks.",
-    "Wrapped in tissue they dry out and are easily lost."
-   ],
+   "explanations_wrong": {
+    "1": "Hot water warps the acrylic so the dentures stop fitting.",
+    "2": "A bare sink means a dropped denture breaks.",
+    "3": "Wrapped in tissue they dry out and are easily lost."
+   },
    "key_point": "Dentures: lined basin, cool water.",
    "id": "nclex-0975"
   },
@@ -544,11 +540,11 @@
     0
    ],
    "explanation_correct": "Inviting him to talk acknowledges the loss and gives him space to grieve, which is what he is asking for.",
-   "explanations_wrong": [
-    "Clichés close the conversation down.",
-    "Distraction avoids the grief he needs to express.",
-    "Changing the subject tells him the loss is not welcome."
-   ],
+   "explanations_wrong": {
+    "1": "Clichés close the conversation down.",
+    "2": "Distraction avoids the grief he needs to express.",
+    "3": "Changing the subject tells him the loss is not welcome."
+   },
    "key_point": "Grieving: listen and invite him to talk.",
    "id": "nclex-0976"
   },
@@ -570,11 +566,11 @@
     0
    ],
    "explanation_correct": "Calm presence and paced breathing lower the anxiety and correct the effect of hyperventilation.",
-   "explanations_wrong": [
-    "Leaving him alone increases his fear.",
-    "Telling him off dismisses a real symptom.",
-    "Sedation without an order is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving him alone increases his fear.",
+    "2": "Telling him off dismisses a real symptom.",
+    "3": "Sedation without an order is unsafe."
+   },
    "key_point": "Panic with hyperventilation: stay, calm, slow the breathing.",
    "id": "nclex-0977"
   },
@@ -596,11 +592,11 @@
     0
    ],
    "explanation_correct": "Lower stimulation and brief frequent contact help him settle without confrontation.",
-   "explanations_wrong": [
-    "Joining in adds to the stimulation he cannot filter out.",
-    "A group raises stimulation further.",
-    "A firm demand invites conflict."
-   ],
+   "explanations_wrong": {
+    "1": "Joining in adds to the stimulation he cannot filter out.",
+    "2": "A group raises stimulation further.",
+    "3": "A firm demand invites conflict."
+   },
    "key_point": "Mania: cut the stimulation, keep contacts short.",
    "id": "nclex-0978"
   },
@@ -622,11 +618,11 @@
     0
    ],
    "explanation_correct": "Redirecting keeps a therapeutic focus and avoids the boundary problems that personal disclosure creates.",
-   "explanations_wrong": [
-    "Brief answers still cross the professional boundary.",
-    "Calling him rude damages the relationship.",
-    "Personal disclosure shifts the focus to the nurse."
-   ],
+   "explanations_wrong": {
+    "1": "Brief answers still cross the professional boundary.",
+    "2": "Calling him rude damages the relationship.",
+    "3": "Personal disclosure shifts the focus to the nurse."
+   },
    "key_point": "Personal questions: redirect to the client's care.",
    "id": "nclex-0979"
   }

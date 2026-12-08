@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Teaching spread across the admission and repeated lets him absorb what he needs before he goes home.",
-   "explanations_wrong": [
-    "The last morning is too late for new information to be understood.",
-    "Handing the information to his wife leaves him unable to manage himself.",
-    "The community team supports discharge but does not replace the teaching here."
-   ],
+   "explanations_wrong": {
+    "1": "The last morning is too late for new information to be understood.",
+    "2": "Handing the information to his wife leaves him unable to manage himself.",
+    "3": "The community team supports discharge but does not replace the teaching here."
+   },
    "key_point": "Start discharge teaching on day one, not on the last morning.",
    "id": "nclex-1718"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Two identifiers checked against the band are what confirm identity before a medicine, even when the client is drowsy.",
-   "explanations_wrong": [
-    "Another client cannot confirm identity.",
-    "The chart alone does not confirm the person in the bed.",
-    "Bed numbers change and do not identify a person."
-   ],
+   "explanations_wrong": {
+    "1": "The chart alone does not confirm the person in the bed.",
+    "2": "Another client cannot confirm identity.",
+    "3": "Bed numbers change and do not identify a person."
+   },
    "key_point": "Medicine rounds: two identifiers against the band, every time.",
    "id": "nclex-1719"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Family presence can be supported when there is space and a staff member to stay with them and explain what is happening.",
-   "explanations_wrong": [
-    "Refusing outright ignores a reasonable request that can be met safely.",
-    "Telling him not to ask questions removes the support he needs.",
-    "Letting him in with no explanation adds distress."
-   ],
+   "explanations_wrong": {
+    "1": "Refusing outright ignores a reasonable request that can be met safely.",
+    "2": "Telling him not to ask questions removes the support he needs.",
+    "3": "Letting him in with no explanation adds distress."
+   },
    "key_point": "Family presence at resuscitation: support it when it can be done safely.",
    "id": "nclex-1720"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "Weighing a client who can stand is a routine measurement within the assistant's role.",
-   "explanations_wrong": [
-    "Deciding what to report needs nursing judgement.",
-    "Teaching is not delegated to the assistant.",
-    "Assessing a faint client needs the registered nurse."
-   ],
+   "explanations_wrong": {
+    "1": "Deciding what to report needs nursing judgement.",
+    "2": "Teaching is not delegated to the assistant.",
+    "3": "Assessing a faint client needs the registered nurse."
+   },
    "key_point": "Delegate routine measurements, keep judgement, teaching and assessment.",
    "id": "nclex-1721"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "Lumps from repeated use of one spot change absorption, so sites are rotated within an area and the lumps are avoided.",
-   "explanations_wrong": [
-    "Injecting into lumpy tissue gives unpredictable absorption.",
-    "Insulin is given into fat, not muscle.",
-    "Using only the arm limits the sites available and is not the answer."
-   ],
+   "explanations_wrong": {
+    "1": "Injecting into lumpy tissue gives unpredictable absorption.",
+    "2": "Insulin is given into fat, not muscle.",
+    "3": "Using only the arm limits the sites available and is not the answer."
+   },
    "key_point": "Rotate injection sites and avoid lumpy areas.",
    "id": "nclex-1722"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "Ringing and hearing change suggest damage to the eighth nerve, which is a known serious effect of aminoglycosides.",
-   "explanations_wrong": [
-    "A metallic taste is not the sign of the serious toxicity here.",
-    "Mild nausea is common and not the concern.",
-    "A dry mouth is not specific to this drug."
-   ],
+   "explanations_wrong": {
+    "1": "A metallic taste is not the sign of the serious toxicity here.",
+    "2": "Mild nausea is common and not the concern.",
+    "3": "A dry mouth is not specific to this drug."
+   },
    "key_point": "Aminoglycosides: report ringing or hearing change immediately.",
    "id": "nclex-1723"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "Strong diuretics lower potassium, which affects the heart rhythm, so that result matters most.",
-   "explanations_wrong": [
-    "Calcium is not the main electrolyte lost with these diuretics.",
-    "Albumin is not the result affected most.",
-    "Bilirubin relates to the liver rather than the diuretic."
-   ],
+   "explanations_wrong": {
+    "1": "Calcium is not the main electrolyte lost with these diuretics.",
+    "2": "Albumin is not the result affected most.",
+    "3": "Bilirubin relates to the liver rather than the diuretic."
+   },
    "key_point": "On a strong diuretic, watch the potassium.",
    "id": "nclex-1724"
   },
@@ -233,11 +233,11 @@
     0
    ],
    "explanation_correct": "The preventer is taken regularly to control the disease and the reliever is used when symptoms appear.",
-   "explanations_wrong": [
-    "Using the preventer only when breathless loses its benefit.",
-    "The preventer is not an emergency medicine.",
-    "The two inhalers have been described the wrong way round."
-   ],
+   "explanations_wrong": {
+    "1": "The two inhalers have been described the wrong way round.",
+    "2": "The preventer is not an emergency medicine.",
+    "3": "Using the preventer only when breathless loses its benefit."
+   },
    "key_point": "Preventer daily, reliever when symptoms come on.",
    "id": "nclex-1725"
   },
@@ -259,11 +259,11 @@
     0
    ],
    "explanation_correct": "Naloxone is shorter acting than many opioids, so respiratory depression can come back when it wears off.",
-   "explanations_wrong": [
-    "Naloxone does not permanently change his breathing.",
-    "The opioid is still present and can act again.",
-    "Seizure is not the reason for the continued monitoring here."
-   ],
+   "explanations_wrong": {
+    "1": "Naloxone does not permanently change his breathing.",
+    "2": "The opioid is still present and can act again.",
+    "3": "Seizure is not the reason for the continued monitoring here."
+   },
    "key_point": "After naloxone, keep watching: it wears off before the opioid does.",
    "id": "nclex-1726"
   },
@@ -285,11 +285,11 @@
     0
    ],
    "explanation_correct": "Observation continues at the level the policy sets, because the bathroom is a high risk place for self harm.",
-   "explanations_wrong": [
-    "A closed door removes the observation that protects him.",
-    "Being alone in the bathroom is the risk that precautions exist to prevent.",
-    "Refusing the bathroom is not necessary and adds distress."
-   ],
+   "explanations_wrong": {
+    "1": "A closed door removes the observation that protects him.",
+    "2": "Being alone in the bathroom is the risk that precautions exist to prevent.",
+    "3": "Refusing the bathroom is not necessary and adds distress."
+   },
    "key_point": "Suicide precautions continue in the bathroom, at the policy distance.",
    "id": "nclex-1727"
   },
@@ -311,11 +311,11 @@
     0
    ],
    "explanation_correct": "Until feeling and strength return, transfers need help and a hoist, because numb legs cannot bear weight safely.",
-   "explanations_wrong": [
-    "Walking a numb client risks a fall and injury.",
-    "Testing her legs by standing is exactly how falls happen.",
-    "Rails down with numb legs invites a fall."
-   ],
+   "explanations_wrong": {
+    "1": "Walking a numb client risks a fall and injury.",
+    "2": "Testing her legs by standing is exactly how falls happen.",
+    "3": "Rails down with numb legs invites a fall."
+   },
    "key_point": "Numb legs: hoist and help until full feeling returns.",
    "id": "nclex-1728"
   },
@@ -337,11 +337,11 @@
     0
    ],
    "explanation_correct": "Oxygen soaks into clothing and bedding, so smoking anywhere near the equipment is a fire risk, and stopping is the safe advice with support.",
-   "explanations_wrong": [
-    "Oxygen remains on the clothing after the cannula comes off.",
-    "A bathroom with a fan is still a confined space with oxygen present.",
-    "Reducing cigarettes does not remove the fire risk."
-   ],
+   "explanations_wrong": {
+    "1": "Oxygen remains on the clothing after the cannula comes off.",
+    "2": "A bathroom with a fan is still a confined space with oxygen present.",
+    "3": "Reducing cigarettes does not remove the fire risk."
+   },
    "key_point": "Oxygen plus smoking is a fire risk: no smoking near the equipment.",
    "id": "nclex-1729"
   },
@@ -363,11 +363,11 @@
     0
    ],
    "explanation_correct": "Spreading redness, swelling and pain suggest infection or infiltration and the cannula needs review at once.",
-   "explanations_wrong": [
-    "A small bruise from insertion is a common finding.",
-    "A slight leak at the hub needs attention but not urgently in the same way.",
-    "A lifting dressing needs changing but is not the emergency here."
-   ],
+   "explanations_wrong": {
+    "1": "A small bruise from insertion is a common finding.",
+    "2": "A slight leak at the hub needs attention but not urgently in the same way.",
+    "3": "A lifting dressing needs changing but is not the emergency here."
+   },
    "key_point": "IV site: spreading redness, swelling and pain means act at once.",
    "id": "nclex-1730"
   },
@@ -389,11 +389,11 @@
     0
    ],
    "explanation_correct": "Restlessness with a rising pulse and cool peripheries appears before the blood pressure falls.",
-   "explanations_wrong": [
-    "A fall in pressure with unresponsiveness is a late sign.",
-    "A bounding pulse with flushing fits a different picture.",
-    "A high temperature with shivering suggests infection rather than early shock."
-   ],
+   "explanations_wrong": {
+    "1": "A fall in pressure with unresponsiveness is a late sign.",
+    "2": "A bounding pulse with flushing fits a different picture.",
+    "3": "A high temperature with shivering suggests infection rather than early shock."
+   },
    "key_point": "Early shock: restlessness, rising pulse, cool extremities.",
    "id": "nclex-1731"
   },
@@ -415,11 +415,11 @@
     0
    ],
    "explanation_correct": "A raised head with the head in line improves venous drainage without compressing the neck.",
-   "explanations_wrong": [
-    "Lying flat raises the pressure inside the skull.",
-    "Head down position raises intracranial pressure further.",
-    "A flexed neck obstructs venous drainage."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat raises the pressure inside the skull.",
+    "2": "Head down position raises intracranial pressure further.",
+    "3": "A flexed neck obstructs venous drainage."
+   },
    "key_point": "Raised ICP: head of bed up, head in line, no neck flexion.",
    "id": "nclex-1732"
   },
@@ -441,11 +441,11 @@
     0
    ],
    "explanation_correct": "A full bladder with no urine passed after removal needs checking and reporting so retention is dealt with.",
-   "explanations_wrong": [
-    "Waiting overnight allows painful retention and possible damage.",
-    "A diuretic does not relieve an obstructed bladder.",
-    "Recatheterising needs an order."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting overnight allows painful retention and possible damage.",
+    "2": "A diuretic does not relieve an obstructed bladder.",
+    "3": "Recatheterising needs an order."
+   },
    "key_point": "No urine after catheter removal with a full bladder: check and report.",
    "id": "nclex-1733"
   },
@@ -467,11 +467,11 @@
     0
    ],
    "explanation_correct": "A wound that has given way is managed by lying him down with knees bent to reduce tension, covering it with a sterile dressing and getting help at once.",
-   "explanations_wrong": [
-    "Sitting up increases tension on the wound.",
-    "Asking him to cough can worsen the dehiscence.",
-    "Changing the dressing alone delays escalation."
-   ],
+   "explanations_wrong": {
+    "1": "Sitting up increases tension on the wound.",
+    "2": "Asking him to cough can worsen the dehiscence.",
+    "3": "Changing the dressing alone delays escalation."
+   },
    "key_point": "Dehiscence: lie flat with knees bent, sterile cover, call for help.",
    "id": "nclex-1734"
   },
@@ -493,11 +493,11 @@
     0
    ],
    "explanation_correct": "Alcohol does not remove spores, so soap and water is needed after contact with spore forming organisms.",
-   "explanations_wrong": [
-    "Alcohol rub is fine before touching intact skin.",
-    "Alcohol rub is appropriate when hands are not visibly soiled.",
-    "Routine observations do not require soap and water."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol rub is fine before touching intact skin.",
+    "2": "Alcohol rub is appropriate when hands are not visibly soiled.",
+    "3": "Routine observations do not require soap and water."
+   },
    "key_point": "Spore forming infections need soap and water, not alcohol rub.",
    "id": "nclex-1735"
   },
@@ -519,11 +519,11 @@
     0
    ],
    "explanation_correct": "Upright positioning, deep breathing and early movement clear secretions and reduce the risk of pneumonia.",
-   "explanations_wrong": [
-    "Lying flat allows secretions to pool.",
-    "Antibiotics are given on prescription, not prophylactically by the nurse.",
-    "Fluid restriction thickens secretions."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat allows secretions to pool.",
+    "2": "Antibiotics are given on prescription, not prophylactically by the nurse.",
+    "3": "Fluid restriction thickens secretions."
+   },
    "key_point": "Prevent pneumonia: sit up, deep breathe, mobilise.",
    "id": "nclex-1736"
   },
@@ -545,11 +545,7 @@
     0
    ],
    "explanation_correct": "Once a sterile field is wet through it is contaminated and is replaced rather than patched up.",
-   "explanations_wrong": [
-    "Speed does not make a contaminated field safe.",
-    "Wiping does not restore sterility.",
-    "Blotting leaves the field contaminated."
-   ],
+   "explanations_wrong": {},
    "key_point": "A wet sterile field is contaminated: start again.",
    "id": "nclex-1737"
   },
@@ -571,11 +567,11 @@
     0
    ],
    "explanation_correct": "Even on a special mattress, scheduled repositioning with skin checks is what prevents pressure injury.",
-   "explanations_wrong": [
-    "No mattress removes the need to reposition.",
-    "Rubbing reddened skin causes damage.",
-    "A high head of bed increases shear over the sacrum."
-   ],
+   "explanations_wrong": {
+    "1": "No mattress removes the need to reposition.",
+    "2": "Rubbing reddened skin causes damage.",
+    "3": "A high head of bed increases shear over the sacrum."
+   },
    "key_point": "Special mattress plus scheduled repositioning and skin checks.",
    "id": "nclex-1738"
   },
@@ -597,11 +593,11 @@
     0
    ],
    "explanation_correct": "Gentle rinsing with the prescribed solution and a very soft brush keeps the mouth clean without more damage.",
-   "explanations_wrong": [
-    "A firm brush would cause bleeding and pain.",
-    "Alcohol based rinses sting and dry the mouth.",
-    "Avoiding mouth care allows infection and worse ulceration."
-   ],
+   "explanations_wrong": {
+    "1": "A firm brush would cause bleeding and pain.",
+    "2": "Alcohol based rinses sting and dry the mouth.",
+    "3": "Avoiding mouth care allows infection and worse ulceration."
+   },
    "key_point": "Sore mouth: prescribed rinse, very soft brush, keep cleaning.",
    "id": "nclex-1739"
   },
@@ -623,11 +619,11 @@
     0
    ],
    "explanation_correct": "Resting first with the arm supported at heart level gives a reading that can be compared day to day.",
-   "explanations_wrong": [
-    "Measuring after stairs gives a falsely high reading.",
-    "Measuring only when unwell hides the trend.",
-    "A cuff over clothing gives an inaccurate reading."
-   ],
+   "explanations_wrong": {
+    "1": "Measuring after stairs gives a falsely high reading.",
+    "2": "Measuring only when unwell hides the trend.",
+    "3": "A cuff over clothing gives an inaccurate reading."
+   },
    "key_point": "Home blood pressure: rest first, arm supported at heart level.",
    "id": "nclex-1740"
   },
@@ -649,11 +645,11 @@
     0
    ],
    "explanation_correct": "Brushing twice daily with fluoride and cutting sugary drinks are the measures that prevent decay.",
-   "explanations_wrong": [
-    "Brushing weekly is far too infrequent.",
-    "Sugar feeds the bacteria that cause decay.",
-    "Waiting for pain means decay has progressed."
-   ],
+   "explanations_wrong": {
+    "1": "Brushing weekly is far too infrequent.",
+    "2": "Sugar feeds the bacteria that cause decay.",
+    "3": "Waiting for pain means decay has progressed."
+   },
    "key_point": "Teeth: brush twice daily with fluoride, limit sugar, see a dentist.",
    "id": "nclex-1741"
   },
@@ -675,11 +671,11 @@
     0
    ],
    "explanation_correct": "A calm approach from a safe distance and an attempt to understand the concern is the first step in de-escalation.",
-   "explanations_wrong": [
-    "Standing close can feel threatening and escalate things.",
-    "Security is a later step if de-escalation fails.",
-    "Ignoring him leaves him escalating unwitnessed."
-   ],
+   "explanations_wrong": {
+    "1": "Standing close can feel threatening and escalate things.",
+    "2": "Security is a later step if de-escalation fails.",
+    "3": "Ignoring him leaves him escalating unwitnessed."
+   },
    "key_point": "Agitation: safe distance, calm voice, find the concern.",
    "id": "nclex-1742"
   },
@@ -701,11 +697,11 @@
     0
    ],
    "explanation_correct": "Slow breathing with the nurse present gives him something to do and reduces the physical signs of anxiety.",
-   "explanations_wrong": [
-    "Telling him to calm down rarely helps and can add pressure.",
-    "Leaving him alone removes support at the moment he needs it.",
-    "Sedation needs a prescription."
-   ],
+   "explanations_wrong": {
+    "1": "Telling him to calm down rarely helps and can add pressure.",
+    "2": "Leaving him alone removes support at the moment he needs it.",
+    "3": "Sedation needs a prescription."
+   },
    "key_point": "Anxiety: teach slow breathing and stay with him.",
    "id": "nclex-1743"
   },
@@ -727,11 +723,11 @@
     "A request to change a television channel"
    ],
    "explanation_correct": "New chest pain, a falling saturation and a drowsy client back from theatre are the priorities.",
-   "explanations_wrong": [
-    "A request for a cup of tea can wait until the urgent clients are seen.",
-    "Helping him find his glasses can wait for the same reason.",
-    "Changing the television channel can wait until the ward is settled."
-   ],
+   "explanations_wrong": {
+    "3": "A request for a cup of tea can wait until the urgent clients are seen.",
+    "4": "Helping him find his glasses can wait for the same reason.",
+    "5": "Changing the television channel can wait until the ward is settled."
+   },
    "key_point": "First: new chest pain, falling saturation, drowsy after theatre.",
    "correct_index": 0,
    "correct_indices": [
@@ -759,10 +755,10 @@
     "Stop the medicine when you feel well"
    ],
    "explanation_correct": "Soft toothbrush and electric razor, reporting bleeding, telling clinicians and avoiding contact sports are the safe habits.",
-   "explanations_wrong": [
-    "Aspirin adds bleeding risk and is checked with the prescriber first.",
-    "Stopping on his own removes the protection he needs."
-   ],
+   "explanations_wrong": {
+    "4": "Aspirin adds bleeding risk and is checked with the prescriber first.",
+    "5": "Stopping on his own removes the protection he needs."
+   },
    "key_point": "Anticoagulant at home: soft brush, report bleeding, tell clinicians, no contact sport.",
    "correct_index": 0,
    "correct_indices": [
@@ -791,10 +787,10 @@
     "A body weight in the healthy range"
    ],
    "explanation_correct": "Immobility, poor nutrition, moisture and reduced sensation all raise the risk of pressure injury.",
-   "explanations_wrong": [
-    "Walking independently lowers the risk.",
-    "A healthy weight is not a risk factor."
-   ],
+   "explanations_wrong": {
+    "4": "Walking independently lowers the risk.",
+    "5": "A healthy weight is not a risk factor."
+   },
    "key_point": "Pressure risk: immobility, poor nutrition, moisture, reduced sensation.",
    "correct_index": 0,
    "correct_indices": [
@@ -823,10 +819,10 @@
     "A mild ankle sprain"
    ],
    "explanation_correct": "Pneumonia, a clot, opioid induced slow breathing and severe anaemia all reduce oxygen delivery and show as a low saturation.",
-   "explanations_wrong": [
-    "A broken wrist with a cast does not cause hypoxaemia.",
-    "An ankle sprain does not affect oxygenation."
-   ],
+   "explanations_wrong": {
+    "4": "A broken wrist with a cast does not cause hypoxaemia.",
+    "5": "An ankle sprain does not affect oxygenation."
+   },
    "key_point": "Low saturation: pneumonia, clot, opioid effect, severe anaemia.",
    "correct_index": 0,
    "correct_indices": [
@@ -855,10 +851,10 @@
     "Use soap and hot water and rub firmly"
    ],
    "explanation_correct": "Cleaning and drying, a barrier cream, regular toileting and prompt changes protect the skin from moisture damage.",
-   "explanations_wrong": [
-    "Damp skin breaks down more easily.",
-    "Hot water and firm rubbing damage the skin."
-   ],
+   "explanations_wrong": {
+    "4": "Damp skin breaks down more easily.",
+    "5": "Hot water and firm rubbing damage the skin."
+   },
    "key_point": "Incontinence care: clean and dry, barrier cream, toileting, prompt changes.",
    "correct_index": 0,
    "correct_indices": [
@@ -883,11 +879,11 @@
     "A potassium imbalance"
    ],
    "explanation_correct": "Shakiness and sweating with a low reading are the body's response to a low glucose.",
-   "explanations_wrong": [
-    "A high glucose causes thirst and passing urine.",
-    "Infection brings a fever, not this pattern.",
-    "Potassium imbalance does not give these signs."
-   ],
+   "explanations_wrong": {
+    "1": "A high glucose causes thirst and passing urine.",
+    "2": "Infection brings a fever, not this pattern.",
+    "3": "Potassium imbalance does not give these signs."
+   },
    "key_point": "Shaky and sweaty with a low reading means hypoglycaemia.",
    "correct_index": 0,
    "correct_indices": [
@@ -909,11 +905,11 @@
     "Record it in the nursing notes only"
    ],
    "explanation_correct": "A reported reaction is documented in the allergy record and the team told, so a related drug is not given unknowingly.",
-   "explanations_wrong": [
-    "Waiting to see repeats a reaction that may be worse.",
-    "Giving the drug to see what happens is unsafe.",
-    "Notes alone do not alert everyone who prescribes."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the drug to see what happens is unsafe.",
+    "2": "Waiting to see repeats a reaction that may be worse.",
+    "3": "Notes alone do not alert everyone who prescribes."
+   },
    "key_point": "Reported reaction: record the allergy properly and tell the team.",
    "correct_index": 0,
    "correct_indices": [
@@ -935,11 +931,11 @@
     "Only when the client asks"
    ],
    "explanation_correct": "Restraint checks happen at the frequency the policy sets, which is much more often than once a shift.",
-   "explanations_wrong": [
-    "Once a shift is far too infrequent for a restrained client.",
-    "Twice a day leaves the client unchecked for long periods.",
-    "Waiting for the client to ask leaves needs unmet."
-   ],
+   "explanations_wrong": {
+    "1": "Once a shift is far too infrequent for a restrained client.",
+    "2": "Twice a day leaves the client unchecked for long periods.",
+    "3": "Waiting for the client to ask leaves needs unmet."
+   },
    "key_point": "Restrained client: check at the policy frequency, not once a shift.",
    "correct_index": 0,
    "correct_indices": [
@@ -963,11 +959,11 @@
     "The nurse records a guess as though it were a finding"
    ],
    "explanation_correct": "Recording what was observed and done, timing entries and quoting the client accurately are correct documentation.",
-   "explanations_wrong": [
-    "Opinions about colleagues do not belong in the record.",
-    "Filling gaps the next day makes the record unreliable.",
-    "A guess recorded as fact misleads everyone who reads it."
-   ],
+   "explanations_wrong": {
+    "3": "Opinions about colleagues do not belong in the record.",
+    "4": "Filling gaps the next day makes the record unreliable.",
+    "5": "A guess recorded as fact misleads everyone who reads it."
+   },
    "key_point": "Document facts, times and exact words, never opinions or guesses.",
    "correct_index": 0,
    "correct_indices": [
@@ -993,11 +989,11 @@
     "The nurse removes the mask by the front surface and cleans hands"
    ],
    "explanation_correct": "Hand hygiene before the mask, covering the nose and mouth, hand hygiene before contact and removing the mask by the front are all correct.",
-   "explanations_wrong": [
-    "A mask worn around the neck is contaminated and useless.",
-    "A mask is not reused for another client.",
-    "Removing by the front surface with hand hygiene is the correct final step rather than an error."
-   ],
+   "explanations_wrong": {
+    "3": "A mask worn around the neck is contaminated and useless.",
+    "4": "A mask is not reused for another client.",
+    "5": "Removing by the front surface with hand hygiene is the correct final step rather than an error."
+   },
    "key_point": "Droplet precautions: mask over nose and mouth, hand hygiene before contact, new mask each time.",
    "correct_index": 0,
    "correct_indices": [
@@ -1021,11 +1017,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Chills with fever and back pain and any temperature rise during a transfusion are treated as a reaction and stopped, while a mild itch without other change is watched.",
-   "explanations_wrong": [
-    "A mild itch alone with stable observations is monitored closely.",
-    "A temperature rise during a transfusion is treated as a reaction.",
-    "The chills with back pain are the clearest reason to stop."
-   ],
    "key_point": "Transfusion: fever, chills or back pain means stop and report.",
    "interaction": {
     "kind": "matrix",
@@ -1048,7 +1039,12 @@
      }
     ]
    },
-   "id": "nclex-1754"
+   "id": "nclex-1754",
+   "row_notes": [
+    "A mild itch alone with stable observations is monitored closely.",
+    "A temperature rise during a transfusion is treated as a reaction.",
+    "The chills with back pain are the clearest reason to stop."
+   ]
   }
  ]
 }

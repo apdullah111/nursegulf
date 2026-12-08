@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "An ambiguous order is clarified with the prescriber, because guessing either way risks harm.",
-   "explanations_wrong": [
-    "Choosing a likely dose is guessing.",
-    "A colleague cannot interpret another prescriber's order.",
-    "The smaller dose may still be wrong."
-   ],
+   "explanations_wrong": {
+    "1": "Choosing a likely dose is guessing.",
+    "2": "A colleague cannot interpret another prescriber's order.",
+    "3": "The smaller dose may still be wrong."
+   },
    "key_point": "Unclear order: clarify before giving.",
    "id": "nclex-1217"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Without capacity to understand the decision, he cannot make an informed choice to leave, so the team must be involved.",
-   "explanations_wrong": [
-    "The right to refuse assumes the capacity to decide.",
-    "Hiding his clothes is not a lawful way to keep him.",
-    "A friend cannot make this decision for him."
-   ],
+   "explanations_wrong": {
+    "1": "The right to refuse assumes the capacity to decide.",
+    "2": "Hiding his clothes is not a lawful way to keep him.",
+    "3": "A friend cannot make this decision for him."
+   },
    "key_point": "No capacity: escalate before any discharge.",
    "id": "nclex-1218"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "The client's own right to know guides the decision, and the team supports a conversation the family can be part of.",
-   "explanations_wrong": [
-    "Agreeing removes his right to information about himself.",
-    "Telling him abruptly without support can be harmful.",
-    "Leaving it entirely to the family may mean he is never told."
-   ],
+   "explanations_wrong": {
+    "1": "Agreeing removes his right to information about himself.",
+    "2": "Telling him abruptly without support can be harmful.",
+    "3": "Leaving it entirely to the family may mean he is never told."
+   },
    "key_point": "Family request for secrecy: explain the client's right to know.",
    "id": "nclex-1219"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "Clients are told when a student is involved and can decline, and the nurse confirms that agreement.",
-   "explanations_wrong": [
-    "Reading policy does not cover the client's agreement.",
-    "Care without his knowledge removes his choice.",
-    "Practice on a model does not replace consent."
-   ],
+   "explanations_wrong": {
+    "1": "Reading policy does not cover the client's agreement.",
+    "2": "Care without his knowledge removes his choice.",
+    "3": "Practice on a model does not replace consent."
+   },
    "key_point": "Student care: tell the client and confirm agreement.",
    "id": "nclex-1220"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "Incompatible drugs can form particles or inactivate each other, so compatibility and flushing are checked first.",
-   "explanations_wrong": [
-    "Bag size has no bearing on compatibility.",
-    "The prescriber is not the issue; the drugs are.",
-    "Previous exposure does not make them compatible."
-   ],
+   "explanations_wrong": {
+    "1": "Bag size has no bearing on compatibility.",
+    "2": "The prescriber is not the issue; the drugs are.",
+    "3": "Previous exposure does not make them compatible."
+   },
    "key_point": "One line, two drugs: check compatibility and flush.",
    "id": "nclex-1221"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "The tip must not touch any surface, because contact carries organisms back into the bottle.",
-   "explanations_wrong": [
-    "Wiping on a gown transfers organisms to the tip.",
-    "Tap water is not sterile and contaminates the bottle.",
-    "An open bottle collects organisms."
-   ],
+   "explanations_wrong": {
+    "1": "Wiping on a gown transfers organisms to the tip.",
+    "2": "Tap water is not sterile and contaminates the bottle.",
+    "3": "An open bottle collects organisms."
+   },
    "key_point": "Eye drops: never let the tip touch anything.",
    "id": "nclex-1222"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "This group of drugs lowers glucose and can cause hypoglycaemia, especially if a meal is missed.",
-   "explanations_wrong": [
-    "An empty stomach raises the risk of hypoglycaemia.",
-    "Skipping meals with this drug is dangerous.",
-    "Stopping treatment leaves the diabetes uncontrolled."
-   ],
+   "explanations_wrong": {
+    "1": "An empty stomach raises the risk of hypoglycaemia.",
+    "2": "Skipping meals with this drug is dangerous.",
+    "3": "Stopping treatment leaves the diabetes uncontrolled."
+   },
    "key_point": "Sulfonylurea: with meals, watch for low glucose.",
    "id": "nclex-1223"
   },
@@ -233,11 +233,11 @@
     0
    ],
    "explanation_correct": "A beta blocker blunts the tremor and fast heart rate that warn of hypoglycaemia, so he relies on readings.",
-   "explanations_wrong": [
-    "It does not act by raising glucose in this way.",
-    "Meters work normally with beta blockers.",
-    "Regular checks become more important, not less."
-   ],
+   "explanations_wrong": {
+    "1": "It does not act by raising glucose in this way.",
+    "2": "Meters work normally with beta blockers.",
+    "3": "Regular checks become more important, not less."
+   },
    "key_point": "Beta blocker plus diabetes: symptoms of low glucose may be hidden.",
    "id": "nclex-1224"
   },
@@ -259,11 +259,11 @@
     0
    ],
    "explanation_correct": "A fresh cover with the prescribed cleaning stops organisms passing between clients.",
-   "explanations_wrong": [
-    "A sheet is not a cleaning method.",
-    "One cover for a round spreads organisms.",
-    "Rinsing does not disinfect the probe."
-   ],
+   "explanations_wrong": {
+    "1": "A sheet is not a cleaning method.",
+    "2": "One cover for a round spreads organisms.",
+    "3": "Rinsing does not disinfect the probe."
+   },
    "key_point": "Shared thermometer: new cover, clean as directed.",
    "id": "nclex-1225"
   },
@@ -285,11 +285,11 @@
     0
    ],
    "explanation_correct": "Jewellery traps organisms and stops hand hygiene reaching the whole hand.",
-   "explanations_wrong": [
-    "Damage to jewellery is not the clinical reason.",
-    "The reason is infection risk, not appearance.",
-    "Comfort is not the reason for the rule."
-   ],
+   "explanations_wrong": {
+    "1": "Damage to jewellery is not the clinical reason.",
+    "2": "The reason is infection risk, not appearance.",
+    "3": "Comfort is not the reason for the rule."
+   },
    "key_point": "No rings or wrist watches for clinical care.",
    "id": "nclex-1226"
   },
@@ -311,11 +311,11 @@
     0
    ],
    "explanation_correct": "Blood on the meter can carry infection, so it is cleaned as directed, with a new lancet for each client.",
-   "explanations_wrong": [
-    "Blood on the meter can reach the next client.",
-    "Water does not disinfect the meter between clients.",
-    "Reusing a lancet risks transmission."
-   ],
+   "explanations_wrong": {
+    "1": "Blood on the meter can reach the next client.",
+    "2": "Water does not disinfect the meter between clients.",
+    "3": "Reusing a lancet risks transmission."
+   },
    "key_point": "Shared meter: clean it, new lancet every time.",
    "id": "nclex-1227"
   },
@@ -337,11 +337,11 @@
     0
    ],
    "explanation_correct": "Sedation leaves people unsteady, so he is assessed, helped and left with the bed low and the bell in reach.",
-   "explanations_wrong": [
-    "Testing his balance alone invites a fall.",
-    "A whole day in bed causes other problems.",
-    "A hot drink does not make walking safe."
-   ],
+   "explanations_wrong": {
+    "1": "Testing his balance alone invites a fall.",
+    "2": "A whole day in bed causes other problems.",
+    "3": "A hot drink does not make walking safe."
+   },
    "key_point": "After sedation: assess, assist, bed low, bell in reach.",
    "id": "nclex-1228"
   },
@@ -363,11 +363,11 @@
     0
    ],
    "explanation_correct": "Healing needs protein and energy, so small frequent protein rich meals with dietitian input support it.",
-   "explanations_wrong": [
-    "Less food slows healing further.",
-    "Clear fluids do not provide what healing needs.",
-    "Waiting risks continued poor intake."
-   ],
+   "explanations_wrong": {
+    "1": "Less food slows healing further.",
+    "2": "Clear fluids do not provide what healing needs.",
+    "3": "Waiting risks continued poor intake."
+   },
    "key_point": "Wound healing: protein, small meals, dietitian.",
    "id": "nclex-1229"
   },
@@ -389,11 +389,11 @@
     0
    ],
    "explanation_correct": "A special mattress reduces pressure but does not replace turning and skin checks.",
-   "explanations_wrong": [
-    "No mattress removes the need to reposition.",
-    "Extra padding can create new pressure points.",
-    "One position all night still damages skin."
-   ],
+   "explanations_wrong": {
+    "1": "No mattress removes the need to reposition.",
+    "2": "Extra padding can create new pressure points.",
+    "3": "One position all night still damages skin."
+   },
    "key_point": "Special mattress: still turn and check the skin.",
    "id": "nclex-1230"
   },
@@ -415,11 +415,11 @@
     0
    ],
    "explanation_correct": "Older clients with pneumonia often show confusion and only a mild temperature, so breathing and saturation are checked at once.",
-   "explanations_wrong": [
-    "New confusion is a change, not his baseline.",
-    "Sedation masks the deterioration that needs spotting.",
-    "Waiting until the next round delays treatment."
-   ],
+   "explanations_wrong": {
+    "1": "New confusion is a change, not his baseline.",
+    "2": "Sedation masks the deterioration that needs spotting.",
+    "3": "Waiting until the next round delays treatment."
+   },
    "key_point": "Older client, mild fever, new confusion: check breathing.",
    "id": "nclex-1231"
   },
@@ -441,11 +441,11 @@
     0
    ],
    "explanation_correct": "Cramps with low blood pressure usually mean too much fluid is being removed too fast, which the team adjusts.",
-   "explanations_wrong": [
-    "A faster removal rate worsens both problems.",
-    "Drinking during the session interferes with the treatment.",
-    "Both findings need reporting, not acceptance."
-   ],
+   "explanations_wrong": {
+    "1": "A faster removal rate worsens both problems.",
+    "2": "Drinking during the session interferes with the treatment.",
+    "3": "Both findings need reporting, not acceptance."
+   },
    "key_point": "Dialysis cramps with low pressure: report and adjust.",
    "id": "nclex-1232"
   },
@@ -467,11 +467,11 @@
     0
    ],
    "explanation_correct": "Fever, reduced output and graft tenderness suggest rejection or infection and need immediate review.",
-   "explanations_wrong": [
-    "These findings are not expected at three weeks.",
-    "Restricting fluid is unsafe with reduced output.",
-    "Waiting for a routine appointment risks the graft."
-   ],
+   "explanations_wrong": {
+    "1": "These findings are not expected at three weeks.",
+    "2": "Restricting fluid is unsafe with reduced output.",
+    "3": "Waiting for a routine appointment risks the graft."
+   },
    "key_point": "Transplant: fever, less urine, graft tenderness means report now.",
    "id": "nclex-1233"
   },
@@ -493,11 +493,11 @@
     0
    ],
    "explanation_correct": "Limits, screens out of the bedroom and active play protect sleep, attention and physical activity.",
-   "explanations_wrong": [
-    "Screens at meals reduce interaction and eating awareness.",
-    "Screens at bedtime delay sleep.",
-    "Habits form early and matter before school age."
-   ],
+   "explanations_wrong": {
+    "1": "Screens at meals reduce interaction and eating awareness.",
+    "2": "Screens at bedtime delay sleep.",
+    "3": "Habits form early and matter before school age."
+   },
    "key_point": "Screens: limit them, keep them out of the bedroom, play actively.",
    "id": "nclex-1234"
   },
@@ -519,11 +519,11 @@
     0
    ],
    "explanation_correct": "Regular changes and plain water keep the area clean without disturbing its natural balance.",
-   "explanations_wrong": [
-    "Scented products irritate the skin.",
-    "Wearing a product all day risks infection.",
-    "Douching disturbs the natural flora."
-   ],
+   "explanations_wrong": {
+    "1": "Scented products irritate the skin.",
+    "2": "Wearing a product all day risks infection.",
+    "3": "Douching disturbs the natural flora."
+   },
    "key_point": "Menstrual hygiene: change regularly, plain water, no scented products.",
    "id": "nclex-1235"
   },
@@ -545,11 +545,7 @@
     0
    ],
    "explanation_correct": "Specific praise that names the achievement is what builds genuine confidence.",
-   "explanations_wrong": [
-    "General praise does not connect to anything real.",
-    "Listing what is left undoes the achievement.",
-    "Silence loses a moment that could build him up."
-   ],
+   "explanations_wrong": {},
    "key_point": "Confidence: specific praise for what he actually did.",
    "id": "nclex-1236"
   },
@@ -571,11 +567,7 @@
     0
    ],
    "explanation_correct": "Naming the specific worry lets the nurse correct misunderstandings and give him something to do with the anxiety.",
-   "explanations_wrong": [
-    "Saying it is routine dismisses his fear.",
-    "A sedative alone does not answer his worry.",
-    "Avoidance leaves him alone with it."
-   ],
+   "explanations_wrong": {},
    "key_point": "Pre-operative anxiety: ask, correct, teach relaxation.",
    "id": "nclex-1237"
   },
@@ -597,11 +589,11 @@
     0
    ],
    "explanation_correct": "Hair care is a chance to find scalp problems early, including redness, breaks in the skin or infestation.",
-   "explanations_wrong": [
-    "Skipping it misses a chance to find problems.",
-    "Hot water burns and dries the scalp.",
-    "Rough combing damages the scalp."
-   ],
+   "explanations_wrong": {
+    "1": "Skipping it misses a chance to find problems.",
+    "2": "Hot water burns and dries the scalp.",
+    "3": "Rough combing damages the scalp."
+   },
    "key_point": "Hair washing: inspect the scalp as you go.",
    "id": "nclex-1238"
   },
@@ -623,11 +615,11 @@
     0
    ],
    "explanation_correct": "Vomit is acidic and softens the enamel, so rinsing and gentle cleaning protect the mouth.",
-   "explanations_wrong": [
-    "Hard brushing wears the softened enamel.",
-    "An alcohol wash stings and dries the mouth.",
-    "Leaving the mouth unwashed leaves the taste and the acid."
-   ],
+   "explanations_wrong": {
+    "1": "Hard brushing wears the softened enamel.",
+    "2": "An alcohol wash stings and dries the mouth.",
+    "3": "Leaving the mouth unwashed leaves the taste and the acid."
+   },
    "key_point": "After vomiting: rinse, then clean gently.",
    "id": "nclex-1239"
   },
@@ -649,11 +641,11 @@
     0
    ],
    "explanation_correct": "Grooming supports comfort and dignity and lets the nurse see the scalp.",
-   "explanations_wrong": [
-    "Combing does not prevent hair loss.",
-    "Observations do not depend on grooming.",
-    "Combing does not prevent headaches."
-   ],
+   "explanations_wrong": {
+    "1": "Combing does not prevent hair loss.",
+    "2": "Observations do not depend on grooming.",
+    "3": "Combing does not prevent headaches."
+   },
    "key_point": "Grooming: comfort, dignity and a scalp check.",
    "id": "nclex-1240"
   }

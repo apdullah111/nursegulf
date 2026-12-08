@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "A very high pressure with headache and blurred vision needs urgent treatment to prevent organ damage.",
-   "explanations_wrong": [
-    "Analgesia and an hour's delay risk a stroke or other damage.",
-    "Resting does not lower a pressure this high.",
-    "A routine appointment is far too late."
-   ],
+   "explanations_wrong": {
+    "1": "Analgesia and an hour's delay risk a stroke or other damage.",
+    "2": "Resting does not lower a pressure this high.",
+    "3": "A routine appointment is far too late."
+   },
    "key_point": "Very high pressure with symptoms: treat urgently.",
    "id": "gulf-1028"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "An irregular fast rhythm needs observations and a tracing before anything is decided.",
-   "explanations_wrong": [
-    "Advice alone leaves an arrhythmia unassessed.",
-    "Sedation without assessment is unsafe.",
-    "Exercise with an irregular rhythm is dangerous."
-   ],
+   "explanations_wrong": {
+    "1": "Advice alone leaves an arrhythmia unassessed.",
+    "2": "Sedation without assessment is unsafe.",
+    "3": "Exercise with an irregular rhythm is dangerous."
+   },
    "key_point": "Palpitations: observations and a tracing first.",
    "id": "gulf-1029"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Poor arterial supply means a dressing regimen that relies on good blood flow may do harm, so the pulses guide care.",
-   "explanations_wrong": [
-    "Pulse assessment does not measure the ulcer.",
-    "Infection is judged from the wound and the client's condition.",
-    "Dressing frequency follows the wound assessment and prescription."
-   ],
+   "explanations_wrong": {
+    "1": "Pulse assessment does not measure the ulcer.",
+    "2": "Infection is judged from the wound and the client's condition.",
+    "3": "Dressing frequency follows the wound assessment and prescription."
+   },
    "key_point": "Leg ulcer: check the pulses before choosing the dressing plan.",
    "id": "gulf-1030"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "A written plan links daily treatment to worsening symptoms and tells him when to seek help.",
-   "explanations_wrong": [
-    "Medicine names alone give him nothing to act on.",
-    "Diet is not the core of a breathlessness plan.",
-    "Doubling doses without advice is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Medicine names alone give him nothing to act on.",
+    "2": "Diet is not the core of a breathlessness plan.",
+    "3": "Doubling doses without advice is unsafe."
+   },
    "key_point": "COPD: a written plan with daily treatment and action points.",
    "id": "gulf-1031"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "Evening fluid intake, diuretic timing and prostatic symptoms all explain nocturia and each has a different answer.",
-   "explanations_wrong": [
-    "Stopping fluids from midday risks dehydration.",
-    "Frequent waking is common but still worth assessing.",
-    "A bottle manages the symptom without looking for the cause."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping fluids from midday risks dehydration.",
+    "2": "Frequent waking is common but still worth assessing.",
+    "3": "A bottle manages the symptom without looking for the cause."
+   },
    "key_point": "Nocturia: ask about fluids, medicines and urinary symptoms.",
    "id": "gulf-1032"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Muscle aching on a statin can be the first sign of muscle damage and needs review with blood tests.",
-   "explanations_wrong": [
-    "Dismissing it risks a serious muscle reaction.",
-    "A larger dose would worsen the problem.",
-    "Stopping without advice leaves his cholesterol untreated."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing it risks a serious muscle reaction.",
+    "2": "A larger dose would worsen the problem.",
+    "3": "Stopping without advice leaves his cholesterol untreated."
+   },
    "key_point": "Statin with muscle aching: report for review.",
    "id": "gulf-1033"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Iron, calcium and antacids reduce absorption, so the gap and the empty stomach keep the dose effective.",
-   "explanations_wrong": [
-    "Taken with iron and food, much of the dose is lost.",
-    "Antacids interfere with absorption.",
-    "It is taken daily, not only when tired."
-   ],
+   "explanations_wrong": {
+    "1": "Taken with iron and food, much of the dose is lost.",
+    "2": "Antacids interfere with absorption.",
+    "3": "It is taken daily, not only when tired."
+   },
    "key_point": "Levothyroxine: empty stomach, gap from iron, calcium and antacids.",
    "id": "gulf-1034"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Open discussion with the activity guide and provider review answers a common worry without unnecessary fear.",
-   "explanations_wrong": [
-    "A blanket ban is not supported by the recovery guidance.",
-    "Avoidance leaves him anxious and uninformed.",
-    "Stopping cardiac medicines is dangerous."
-   ],
+   "explanations_wrong": {
+    "1": "A blanket ban is not supported by the recovery guidance.",
+    "2": "Avoidance leaves him anxious and uninformed.",
+    "3": "Stopping cardiac medicines is dangerous."
+   },
    "key_point": "After a heart attack: discuss sexual activity openly and check with the provider.",
    "id": "gulf-1035"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "Moderate activity supports wellbeing in pregnancy, with the woman adjusting to how she feels.",
-   "explanations_wrong": [
-    "Stopping all activity loses the benefits and is unnecessary.",
-    "Heavy weight training is not advised in an uncomplicated pregnancy.",
-    "Activity is useful throughout, not only at the end."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping all activity loses the benefits and is unnecessary.",
+    "2": "Heavy weight training is not advised in an uncomplicated pregnancy.",
+    "3": "Activity is useful throughout, not only at the end."
+   },
    "key_point": "Pregnancy: moderate activity with rest as needed.",
    "id": "gulf-1036"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Discussing the plan sets realistic expectations and records what matters to her.",
-   "explanations_wrong": [
-    "Dismissing it undermines her preparation.",
-    "Promising everything sets her up for disappointment.",
-    "Filing it unread loses her preferences."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing it undermines her preparation.",
+    "2": "Promising everything sets her up for disappointment.",
+    "3": "Filing it unread loses her preferences."
+   },
    "key_point": "Birth plan: discuss it, be honest, record preferences.",
    "id": "gulf-1037"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Newborns are vulnerable, so unwell visitors stay away and hand hygiene protects the baby.",
-   "explanations_wrong": [
-    "Coughing is not the only way infection spreads.",
-    "Holding the baby is good for the family when the visitor is well.",
-    "Hands are cleaned before handling the baby as well."
-   ],
+   "explanations_wrong": {
+    "1": "Coughing is not the only way infection spreads.",
+    "2": "Holding the baby is good for the family when the visitor is well.",
+    "3": "Hands are cleaned before handling the baby as well."
+   },
    "key_point": "Newborn visitors: no one unwell, hands cleaned before holding.",
    "id": "gulf-1038"
   },
@@ -333,11 +333,7 @@
     0
    ],
    "explanation_correct": "Resting when the baby rests and accepting help protects her recovery and her mood.",
-   "explanations_wrong": [
-    "Housework can wait; rest cannot.",
-    "Watching all night leaves her without sleep.",
-    "Sedatives need medical advice, especially when breastfeeding."
-   ],
+   "explanations_wrong": {},
    "key_point": "After birth: sleep when the baby sleeps and accept help.",
    "id": "gulf-1039"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "Secure holding, comfort and distraction reduce distress and make the experience easier for the child and parent.",
-   "explanations_wrong": [
-    "Telling a child to be brave does not reduce the pain.",
-    "Injecting a sleeping child frightens them on waking.",
-    "Saying it will not hurt breaks trust."
-   ],
+   "explanations_wrong": {
+    "1": "Telling a child to be brave does not reduce the pain.",
+    "2": "Injecting a sleeping child frightens them on waking.",
+    "3": "Saying it will not hurt breaks trust."
+   },
    "key_point": "Child injection: hold securely, comfort, distract.",
    "id": "gulf-1040"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "Early single food introduction with watching for reactions is the current approach, and delaying is no longer advised.",
-   "explanations_wrong": [
-    "Delaying has not been shown to prevent allergy.",
-    "Several at once makes any reaction impossible to attribute.",
-    "Eczema is a reason for advice, not a requirement."
-   ],
+   "explanations_wrong": {
+    "1": "Delaying has not been shown to prevent allergy.",
+    "2": "Several at once makes any reaction impossible to attribute.",
+    "3": "Eczema is a reason for advice, not a requirement."
+   },
    "key_point": "Allergen foods: one at a time from around six months.",
    "id": "gulf-1041"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "Consistent conditions make small changes meaningful, which is what matters in fluid balance.",
-   "explanations_wrong": [
-    "The reason is accuracy, not a rule about equipment.",
-    "Appearance of the chart is not the aim.",
-    "Speed is not the reason for the practice."
-   ],
+   "explanations_wrong": {
+    "1": "The reason is accuracy, not a rule about equipment.",
+    "2": "Appearance of the chart is not the aim.",
+    "3": "Speed is not the reason for the practice."
+   },
    "key_point": "Weigh on the same scale at the same time each day.",
    "id": "gulf-1042"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "A high specific gravity means the urine is concentrated, which often follows a fluid deficit.",
-   "explanations_wrong": [
-    "Dilute urine gives a low specific gravity.",
-    "Infection is shown by other findings, not by gravity alone.",
-    "This value is above the usual range and is worth acting on."
-   ],
+   "explanations_wrong": {
+    "1": "Dilute urine gives a low specific gravity.",
+    "2": "Infection is shown by other findings, not by gravity alone.",
+    "3": "This value is above the usual range and is worth acting on."
+   },
    "key_point": "High specific gravity: concentrated urine, think fluid deficit.",
    "id": "gulf-1043"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "Cuff size affects the pressure transmitted to the artery, so a small cuff overestimates the pressure.",
-   "explanations_wrong": [
-    "The error goes the other way: a small cuff reads high.",
-    "Pulse rate is counted separately.",
-    "Cuff size does not affect temperature."
-   ],
+   "explanations_wrong": {
+    "1": "The error goes the other way: a small cuff reads high.",
+    "2": "Pulse rate is counted separately.",
+    "3": "Cuff size does not affect temperature."
+   },
    "key_point": "Cuff too small reads high; size it to the arm.",
    "id": "gulf-1044"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Correct positions give a comparable tracing, and misplacement can produce changes that are not real.",
-   "explanations_wrong": [
-    "Speed of the machine is fixed.",
-    "Adhesion is not the reason for correct placement.",
-    "Paper use is not the reason for correct lead placement."
-   ],
+   "explanations_wrong": {
+    "1": "Speed of the machine is fixed.",
+    "2": "Adhesion is not the reason for correct placement.",
+    "3": "Paper use is not the reason for correct lead placement."
+   },
    "key_point": "ECG: correct lead positions or the tracing misleads.",
    "id": "gulf-1045"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "The shortfall is a management concern, so it is escalated and care is reorganised to keep it safe.",
-   "explanations_wrong": [
-    "Skipping breaks adds fatigue and error risk without solving the gap.",
-    "Hoping for a quiet night leaves safety to chance.",
-    "Moving clients without informing anyone breaks continuity and consent."
-   ],
+   "explanations_wrong": {
+    "1": "Skipping breaks adds fatigue and error risk without solving the gap.",
+    "2": "Hoping for a quiet night leaves safety to chance.",
+    "3": "Moving clients without informing anyone breaks continuity and consent."
+   },
    "key_point": "Staff shortfall: escalate and reorganise care.",
    "id": "gulf-1046"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "A near miss is the cheapest warning a ward gets, and reporting it lets the similar names and the checking process be reviewed before someone is harmed.",
-   "explanations_wrong": [
-    "No harm this time does not mean no risk next time, and silence keeps the hazard in place.",
-    "Telling one colleague leaves the system unchanged for everyone else.",
-    "Waiting for a repeat risks a client being harmed before anything is fixed."
-   ],
+   "explanations_wrong": {
+    "1": "No harm this time does not mean no risk next time, and silence keeps the hazard in place.",
+    "2": "Telling one colleague leaves the system unchanged for everyone else.",
+    "3": "Waiting for a repeat risks a client being harmed before anything is fixed."
+   },
    "key_point": "Near miss: report it, because no harm now is not no risk.",
    "id": "gulf-1047"
   },
@@ -567,11 +563,11 @@
     "Restricting visitors to reduce the chance of infection"
    ],
    "explanation_correct": "Upright positioning with deep breathing and supported coughing, pain relief that allows coughing, and early mobilisation all clear secretions and re-expand the bases. Lying flat and breathing quietly lets secretions pool, and neither fluid restriction nor visitor restriction treats atelectasis.",
-   "explanations_wrong": [
-    "Lying flat and breathing quietly allows secretions to pool and the bases to collapse further.",
-    "Restricting fluids thickens secretions and makes them harder to clear.",
-    "Restricting visitors does not address collapsed lung tissue."
-   ],
+   "explanations_wrong": {
+    "3": "Lying flat and breathing quietly allows secretions to pool and the bases to collapse further.",
+    "4": "Restricting fluids thickens secretions and makes them harder to clear.",
+    "5": "Restricting visitors does not address collapsed lung tissue."
+   },
    "key_point": "Atelectasis: upright, deep breathe, cough, analgesia, mobilise.",
    "correct_index": 0,
    "correct_indices": [
@@ -599,11 +595,11 @@
     "Delaying the provider notification until the next round"
    ],
    "explanation_correct": "Calcium protects the heart, insulin with glucose shifts potassium into the cells and monitoring detects arrhythmia, so all three are urgent. Potassium-rich food and supplements raise the level further, and delay is dangerous.",
-   "explanations_wrong": [
-    "Bananas and oranges are high in potassium and would worsen the level.",
-    "A potassium supplement in hyperkalaemia could cause a fatal arrhythmia.",
-    "Peaked T waves mean the heart is already affected, so waiting is unsafe."
-   ],
+   "explanations_wrong": {
+    "3": "Bananas and oranges are high in potassium and would worsen the level.",
+    "4": "A potassium supplement in hyperkalaemia could cause a fatal arrhythmia.",
+    "5": "Peaked T waves mean the heart is already affected, so waiting is unsafe."
+   },
    "key_point": "Hyperkalaemia with ECG changes: calcium, insulin-glucose, monitor.",
    "correct_index": 0,
    "correct_indices": [
@@ -631,11 +627,11 @@
     "Whether the room is quiet"
    ],
    "explanation_correct": "Latch, chin position and audible swallowing show whether milk is transferring and whether the pain has a fixable cause. Her fluid intake and the baby's nails matter for other reasons but do not explain a painful shallow feed.",
-   "explanations_wrong": [
-    "Her water intake matters for her own wellbeing but does not explain a painful latch.",
-    "Nail length is unrelated to how the baby attaches at the breast.",
-    "The noise level of the room does not determine whether the latch works."
-   ],
+   "explanations_wrong": {
+    "3": "Her water intake matters for her own wellbeing but does not explain a painful latch.",
+    "4": "Nail length is unrelated to how the baby attaches at the breast.",
+    "5": "The noise level of the room does not determine whether the latch works."
+   },
    "key_point": "Painful feeding: check latch, chin position and swallowing.",
    "correct_index": 0,
    "correct_indices": [
@@ -659,11 +655,7 @@
     "Balanced"
    ],
    "explanation_correct": "Intake of 2,500 mL against output of 900 plus 300 mL, which is 1,200 mL, leaves 1,300 mL retained, so the balance is positive by that amount.",
-   "explanations_wrong": [
-    "This figure ignores the drain output, which must be counted as loss.",
-    "A negative balance would mean output exceeded intake, which is not the case here.",
-    "The two sides are not equal, so the balance is not neutral."
-   ],
+   "explanations_wrong": {},
    "key_point": "Balance: intake minus all output, drains included.",
    "correct_index": 0,
    "correct_indices": [
@@ -687,11 +679,11 @@
     "Walks to the bathroom unaided"
    ],
    "explanation_correct": "New confusion, low blood pressure and falling urine output point to poor perfusion and possible sepsis in an older client with infection, and these need escalation now. A modestly raised respiratory rate and a fever are expected with infection, and walking unaided is reassuring.",
-   "explanations_wrong": [
-    "A respiratory rate of 24/min is raised but is an expected response to infection rather than the strongest warning sign here.",
-    "A temperature of 38.4 C shows infection but is not by itself evidence of poor perfusion.",
-    "Walking to the bathroom unaided suggests she is currently stable on her feet."
-   ],
+   "explanations_wrong": {
+    "3": "A respiratory rate of 24/min is raised but is an expected response to infection rather than the strongest warning sign here.",
+    "4": "A temperature of 38.4 C shows infection but is not by itself evidence of poor perfusion.",
+    "5": "Walking to the bathroom unaided suggests she is currently stable on her feet."
+   },
    "key_point": "Older client with infection: confusion, hypotension, oliguria mean sepsis.",
    "correct_index": 0,
    "correct_indices": [
@@ -717,11 +709,11 @@
     "Passed urine 200 mL"
    ],
    "explanation_correct": "Rapid pad saturation, tachycardia and a soft fundus sitting high in the abdomen are the classic signs of a uterus that is not contracting, and the nurse must act at once. A pressure of 98/60 mmHg is low-normal and can be maintained early, and warm dry skin and normal urine output are not the haemorrhage findings here.",
-   "explanations_wrong": [
-    "A pressure of 98/60 mmHg can still be maintained early in haemorrhage, so it is not the most telling sign.",
-    "Warm dry skin does not indicate active bleeding.",
-    "Passing 200 mL of urine is a normal output after birth."
-   ],
+   "explanations_wrong": {
+    "3": "A pressure of 98/60 mmHg can still be maintained early in haemorrhage, so it is not the most telling sign.",
+    "4": "Warm dry skin does not indicate active bleeding.",
+    "5": "Passing 200 mL of urine is a normal output after birth."
+   },
    "key_point": "Postpartum haemorrhage: heavy pad loss, tachycardia, soft high fundus.",
    "correct_index": 0,
    "correct_indices": [
@@ -746,11 +738,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Bringing the two together to hear both views and agree the work addresses the cause, while walking away or ignoring it leaves the shift unsafe and the conflict unresolved.",
-   "explanations_wrong": [
-    "Leaving staff to resolve a work-allocation conflict alone risks unsafe care and unresolved tension.",
-    "Ignoring the disagreement lets it affect care and the team.",
-    "A handover note is a reasonable record but does not resolve the disagreement itself."
-   ],
    "key_point": "Resolve conflict directly: hear both, agree the work.",
    "interaction": {
     "kind": "matrix",
@@ -778,7 +765,12 @@
      }
     ]
    },
-   "id": "gulf-1054"
+   "id": "gulf-1054",
+   "row_notes": [
+    "Leaving staff to resolve a work-allocation conflict alone risks unsafe care and unresolved tension.",
+    "Ignoring the disagreement lets it affect care and the team.",
+    "A handover note is a reasonable record but does not resolve the disagreement itself."
+   ]
   },
   {
    "track": "gulf",
@@ -795,11 +787,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Helping a client out of bed means contact with the client, so hands are cleaned before, while emptying a catheter bag and removing gloves after wound care both call for cleaning after contact.",
-   "explanations_wrong": [
-    "Emptying a catheter bag is a body-fluid exposure, so hands are cleaned afterwards.",
-    "Removing gloves does not replace hand hygiene after wound care.",
-    "Passing a doorway without touching the client or their surroundings does not require hygiene."
-   ],
    "key_point": "Hand hygiene before contact and after any body-fluid exposure.",
    "interaction": {
     "kind": "matrix",
@@ -827,7 +814,12 @@
      }
     ]
    },
-   "id": "gulf-1055"
+   "id": "gulf-1055",
+   "row_notes": [
+    "Emptying a catheter bag is a body-fluid exposure, so hands are cleaned afterwards.",
+    "Removing gloves does not replace hand hygiene after wound care.",
+    "Passing a doorway without touching the client or their surroundings does not require hygiene."
+   ]
   }
  ]
 }

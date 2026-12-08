@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Redness, warmth and tenderness along the vein mean inflammation, so the cannula is removed and the site is reported and recorded.",
-   "explanations_wrong": [
-    "Flushing an inflamed vein adds to the irritation.",
-    "Covering the site hides the problem and continuing the infusion worsens it.",
-    "Waiting a day allows the inflammation to progress."
-   ],
+   "explanations_wrong": {
+    "1": "Flushing an inflamed vein adds to the irritation.",
+    "2": "Covering the site hides the problem and continuing the infusion worsens it.",
+    "3": "Waiting a day allows the inflammation to progress."
+   },
    "key_point": "Phlebitis: stop, remove the cannula, report and record.",
    "id": "gulf-1257"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "A swollen tender calf after surgery may be a deep vein thrombosis, so it is reported, the limb is kept still and it is not massaged.",
-   "explanations_wrong": [
-    "Massaging a leg with a clot can dislodge it.",
-    "Brisk walking may also dislodge a clot.",
-    "Heat and delay allow a clot to progress."
-   ],
+   "explanations_wrong": {
+    "1": "Massaging a leg with a clot can dislodge it.",
+    "2": "Brisk walking may also dislodge a clot.",
+    "3": "Heat and delay allow a clot to progress."
+   },
    "key_point": "Possible DVT: report, keep still, never massage.",
    "id": "gulf-1258"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Warfarin's effect is measured by the clotting test and the dose is adjusted to keep it in the therapeutic range, which varies with diet, illness and other drugs.",
-   "explanations_wrong": [
-    "The test measures the clotting effect, not the amount in the stomach.",
-    "Bleeding is still watched for between tests.",
-    "The test is a clotting measure, not only a platelet count."
-   ],
+   "explanations_wrong": {
+    "1": "The test measures the clotting effect, not the amount in the stomach.",
+    "2": "Bleeding is still watched for between tests.",
+    "3": "The test is a clotting measure, not only a platelet count."
+   },
    "key_point": "Warfarin: dose adjusted to the clotting test.",
    "id": "gulf-1259"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Retinal changes can be present without symptoms, and treating them early is what prevents loss of sight.",
-   "explanations_wrong": [
-    "Waiting for blurred vision means changes are already advanced.",
-    "Screening does not replace control of the glucose and blood pressure.",
-    "Everyone with diabetes is offered screening, whatever the treatment."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for blurred vision means changes are already advanced.",
+    "2": "Screening does not replace control of the glucose and blood pressure.",
+    "3": "Everyone with diabetes is offered screening, whatever the treatment."
+   },
    "key_point": "Diabetes: attend eye screening before sight changes.",
    "id": "gulf-1260"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "A spacer removes the need to coordinate the press with the breath and reduces the amount left in the mouth, so more reaches the lungs.",
-   "explanations_wrong": [
-    "The number of doses in the device does not change.",
-    "The inhaler is still shaken before use.",
-    "The dose stays the same; the delivery improves."
-   ],
+   "explanations_wrong": {
+    "1": "The dose stays the same; the delivery improves.",
+    "2": "The inhaler is still shaken before use.",
+    "3": "The number of doses in the device does not change."
+   },
    "key_point": "Spacer: more drug to the lungs, less in the mouth.",
    "id": "gulf-1261"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "A change in sputum to thicker and greener can mark an infective exacerbation, which is worth reporting early.",
-   "explanations_wrong": [
-    "A change in sputum is one of the recognised signs of an exacerbation.",
-    "Changing inhaler doses without advice is unsafe.",
-    "Stopping a steroid inhaler abruptly is not advised."
-   ],
+   "explanations_wrong": {
+    "1": "A change in sputum is one of the recognised signs of an exacerbation.",
+    "2": "Changing inhaler doses without advice is unsafe.",
+    "3": "Stopping a steroid inhaler abruptly is not advised."
+   },
    "key_point": "COPD: a change in sputum means report it.",
    "id": "gulf-1262"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "An epidural lowers the blood pressure and reduces sensation, so the pressure is checked, position is changed and a full bladder is watched for.",
-   "explanations_wrong": [
-    "Walking unaided with reduced sensation risks a fall.",
-    "Fluids are given as the team advises; they are not withheld for the epidural itself.",
-    "Lying flat without moving increases the risk of pressure damage and a slow labour."
-   ],
+   "explanations_wrong": {
+    "1": "Walking unaided with reduced sensation risks a fall.",
+    "2": "Fluids are given as the team advises; they are not withheld for the epidural itself.",
+    "3": "Lying flat without moving increases the risk of pressure damage and a slow labour."
+   },
    "key_point": "Epidural: check pressure, change position, watch the bladder.",
    "id": "gulf-1263"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "The test looks for a small number of serious conditions where early treatment makes a difference, and it is offered with an explanation so parents can decide.",
-   "explanations_wrong": [
-    "The test covers specific conditions, not every illness.",
-    "Parents can decline after discussion.",
-    "The sample is taken by heel prick."
-   ],
+   "explanations_wrong": {
+    "1": "The test covers specific conditions, not every illness.",
+    "2": "Parents can decline after discussion.",
+    "3": "The sample is taken by heel prick."
+   },
    "key_point": "Newborn screening: heel prick for a few treatable conditions.",
    "id": "gulf-1264"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "Releasing the fluid can strengthen contractions, so the fetal heart rate is watched closely and the change in the pain is discussed with her.",
-   "explanations_wrong": [
-    "Rupture does not deliver the baby at once.",
-    "Monitoring after rupture is essential.",
-    "Stronger contractions often increase the need for pain relief."
-   ],
+   "explanations_wrong": {
+    "1": "Rupture does not deliver the baby at once.",
+    "2": "Monitoring after rupture is essential.",
+    "3": "Stronger contractions often increase the need for pain relief."
+   },
    "key_point": "Membrane rupture: expect stronger contractions, watch the fetal heart.",
    "id": "gulf-1265"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Pressing back and releasing behind the areola compresses the milk ducts and lets the milk flow without damaging the tissue.",
-   "explanations_wrong": [
-    "Squeezing and pulling the nipple causes trauma and pain.",
-    "Sliding the fingers rubs the skin and does not empty the ducts.",
-    "Pressing hard on the whole breast bruises the tissue."
-   ],
+   "explanations_wrong": {
+    "1": "Squeezing and pulling the nipple causes trauma and pain.",
+    "2": "Sliding the fingers rubs the skin and does not empty the ducts.",
+    "3": "Pressing hard on the whole breast bruises the tissue."
+   },
    "key_point": "Hand expression: press back and release behind the areola.",
    "id": "gulf-1266"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Accurate bowel preparation is what allows the test to be done properly, and sedation means he needs someone to take him home.",
-   "explanations_wrong": [
-    "A large meal the night before defeats the preparation.",
-    "Iron darkens the stool and obscures the view, so it is usually stopped.",
-    "Driving after sedation is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A large meal the night before defeats the preparation.",
+    "2": "Iron darkens the stool and obscures the view, so it is usually stopped.",
+    "3": "Driving after sedation is unsafe."
+   },
    "key_point": "Colonoscopy: follow the preparation, clear fluids, someone to take him home.",
    "id": "gulf-1267"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "The weight limit, sling fit and condition, battery charge and brakes are the checks that keep a hoist move safe.",
-   "explanations_wrong": [
-    "Sling colour does not show whether it is safe to use.",
-    "Eating within the hour is not a hoist check.",
-    "Previous use does not confirm the equipment is sound today."
-   ],
+   "explanations_wrong": {
+    "1": "Sling colour does not show whether it is safe to use.",
+    "2": "Previous use does not confirm the equipment is sound today.",
+    "3": "Eating within the hour is not a hoist check."
+   },
    "key_point": "Hoist: weight limit, sling, battery, brakes.",
    "id": "gulf-1268"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "An explanation gives the client the information to agree, which is part of respecting his choice about what happens to him.",
-   "explanations_wrong": [
-    "Speed is not the purpose of explaining.",
-    "The explanation supports consent; it does not replace it.",
-    "The family are involved as the client wishes."
-   ],
+   "explanations_wrong": {
+    "1": "Speed is not the purpose of explaining.",
+    "2": "The explanation supports consent; it does not replace it.",
+    "3": "The family are involved as the client wishes."
+   },
    "key_point": "Explain first so the client can agree.",
    "id": "gulf-1269"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "The registered nurse remains accountable for the care, so direct supervision until competence is demonstrated is the safe approach.",
-   "explanations_wrong": [
-    "Leaving a first attempt unsupervised risks the client.",
-    "Watching from a distance does not allow the nurse to intervene.",
-    "Supervision of a nursing task is not delegated to an assistant."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving a first attempt unsupervised risks the client.",
+    "2": "Watching from a distance does not allow the nurse to intervene.",
+    "3": "Supervision of a nursing task is not delegated to an assistant."
+   },
    "key_point": "Student: supervise directly until competence is shown.",
    "id": "gulf-1270"
   },
@@ -411,11 +411,11 @@
     "Lifting the bottle above the chest to check the fluid level"
    ],
    "explanation_correct": "Keeping the bottle upright and below the chest, checking the site and drainage, and watching for bubbling with a secure tube are the core of safe chest drain care. Clamping, milking and lifting the bottle all risk harm.",
-   "explanations_wrong": [
-    "Routine clamping can cause a tension pneumothorax.",
-    "Milking or stripping the tube can damage the tissue and is not done routinely.",
-    "Lifting the bottle above the chest allows fluid to run back into the pleural space."
-   ],
+   "explanations_wrong": {
+    "3": "Routine clamping can cause a tension pneumothorax.",
+    "4": "Milking or stripping the tube can damage the tissue and is not done routinely.",
+    "5": "Lifting the bottle above the chest allows fluid to run back into the pleural space."
+   },
    "key_point": "Chest drain: below the chest, upright, watch bubbling, keep it secure.",
    "correct_index": 0,
    "correct_indices": [
@@ -443,11 +443,11 @@
     "A weight that is stable"
    ],
    "explanation_correct": "Palpitations, chest pain and the features of too much thyroid hormone suggest the dose is too high and need reporting. Tiredness early in treatment is expected, and a normal pulse and stable weight are reassuring.",
-   "explanations_wrong": [
-    "Tiredness in the first week of treatment is expected as the body adjusts.",
-    "A pulse of 76/min is normal and does not suggest too much thyroid hormone.",
-    "A stable weight is a reassuring finding rather than a reason to report."
-   ],
+   "explanations_wrong": {
+    "3": "Tiredness in the first week of treatment is expected as the body adjusts.",
+    "4": "A pulse of 76/min is normal and does not suggest too much thyroid hormone.",
+    "5": "A stable weight is a reassuring finding rather than a reason to report."
+   },
    "key_point": "Levothyroxine: report palpitations, chest pain, over-treatment signs.",
    "correct_index": 0,
    "correct_indices": [
@@ -475,11 +475,11 @@
     "Waiting until the next round to record the event"
    ],
    "explanation_correct": "Injury, observations and a account of the fall with any memory loss are what show whether he is hurt or has an underlying cause such as a faint. Moving him without assessment and sedation both risk harm.",
-   "explanations_wrong": [
-    "Moving a client straight up after a fall can worsen an injury.",
-    "Sedation after a fall hides signs of a head injury.",
-    "Recording the event later loses the detail that matters."
-   ],
+   "explanations_wrong": {
+    "3": "Moving a client straight up after a fall can worsen an injury.",
+    "4": "Sedation after a fall hides signs of a head injury.",
+    "5": "Recording the event later loses the detail that matters."
+   },
    "key_point": "After a fall: look for injury, observe, ask what happened, record it.",
    "correct_index": 0,
    "correct_indices": [
@@ -507,11 +507,11 @@
     "Avoid all physical activity for the whole pregnancy"
    ],
    "explanation_correct": "Bleeding, pain, fever and the warning signs of pre-eclampsia are reported at once, and supplements are continued. Stopping prescribed medicines and waiting on reduced movements are unsafe, and ordinary activity is encouraged.",
-   "explanations_wrong": [
-    "Stopping prescribed medicines without advice can be harmful in pregnancy.",
-    "Reduced movements after 28 weeks need same day assessment.",
-    "Ordinary activity is encouraged in an uncomplicated pregnancy."
-   ],
+   "explanations_wrong": {
+    "3": "Stopping prescribed medicines without advice can be harmful in pregnancy.",
+    "4": "Reduced movements after 28 weeks need same day assessment.",
+    "5": "Ordinary activity is encouraged in an uncomplicated pregnancy."
+   },
    "key_point": "Antenatal: report bleeding, pain, fever, severe headache, reduced movements.",
    "correct_index": 0,
    "correct_indices": [
@@ -539,11 +539,11 @@
     "Leave him undressed so the temperature can be rechecked easily"
    ],
    "explanation_correct": "Drying, skin to skin contact with a cover, a hat, a repeat temperature and checking the glucose with feeding and breathing are the steps that correct and monitor a cold baby. Bathing and cooling measures make it worse.",
-   "explanations_wrong": [
-    "Cool bathing lowers the temperature further.",
-    "An open window adds to the heat loss.",
-    "Leaving him undressed prevents him from warming."
-   ],
+   "explanations_wrong": {
+    "3": "Cool bathing lowers the temperature further.",
+    "4": "An open window adds to the heat loss.",
+    "5": "Leaving him undressed prevents him from warming."
+   },
    "key_point": "Cold newborn: dry, skin to skin, hat, recheck, watch glucose.",
    "correct_index": 0,
    "correct_indices": [
@@ -571,11 +571,11 @@
     "Continue solid food until the morning of the test"
    ],
    "explanation_correct": "Following the preparation exactly, clear fluids and stopping iron as advised are what allow a clear view. A high fibre meal, taking the preparation with food and continuing solids all defeat the purpose.",
-   "explanations_wrong": [
-    "A high fibre meal leaves residue that obscures the view.",
-    "The preparation is not taken with food.",
-    "Solid food before the test leaves the bowel unprepared."
-   ],
+   "explanations_wrong": {
+    "3": "A high fibre meal leaves residue that obscures the view.",
+    "4": "The preparation is not taken with food.",
+    "5": "Solid food before the test leaves the bowel unprepared."
+   },
    "key_point": "Bowel prep: exact timing, clear fluids, stop iron, no solids.",
    "correct_index": 0,
    "correct_indices": [
@@ -603,11 +603,11 @@
     "Keeping a client's curtains closed all day to keep the bay quiet"
    ],
    "explanation_correct": "Hand hygiene, cleaning shared equipment and following the policy for protective equipment are the practices that break the chain of transmission. Shared uncleaned equipment and unchanged gloves carry organisms between clients.",
-   "explanations_wrong": [
-    "A shared uncleaned stethoscope carries organisms between clients.",
-    "Wearing the same gloves for several clients spreads organisms.",
-    "Closed curtains all day do not prevent infection and reduce observation."
-   ],
+   "explanations_wrong": {
+    "3": "A shared uncleaned stethoscope carries organisms between clients.",
+    "4": "Wearing the same gloves for several clients spreads organisms.",
+    "5": "Closed curtains all day do not prevent infection and reduce observation."
+   },
    "key_point": "Infection prevention: hands, clean equipment, correct protective equipment.",
    "correct_index": 0,
    "correct_indices": [
@@ -635,11 +635,11 @@
     "The tasks the nurse did not get round to finishing, without mentioning them"
    ],
    "explanation_correct": "Current condition with changes, what is due next and the risks in place are what the next shift needs. Personal opinions and the whole admission history do not belong, and unfinished tasks must be said out loud.",
-   "explanations_wrong": [
-    "Personal opinions about the family do not belong in handover.",
-    "The whole admission history is too much detail for a shift handover.",
-    "Unfinished tasks must be handed over or they are simply missed."
-   ],
+   "explanations_wrong": {
+    "3": "Personal opinions about the family do not belong in handover.",
+    "4": "The whole admission history is too much detail for a shift handover.",
+    "5": "Unfinished tasks must be handed over or they are simply missed."
+   },
    "key_point": "Handover: condition, changes, what is due next, risks.",
    "correct_index": 0,
    "correct_indices": [
@@ -663,11 +663,11 @@
     "20"
    ],
    "explanation_correct": "There are 2 mg in each millilitre, so 30 mg an hour is 15 mL an hour.",
-   "explanations_wrong": [
-    "30 mL an hour would give 60 mg an hour, double the prescription.",
-    "10 mL an hour would give 20 mg an hour, two thirds of the prescription.",
-    "20 mL an hour would give 40 mg an hour, more than prescribed."
-   ],
+   "explanations_wrong": {
+    "1": "30 mL an hour would give 60 mg an hour, double the prescription.",
+    "2": "10 mL an hour would give 20 mg an hour, two thirds of the prescription.",
+    "3": "20 mL an hour would give 40 mg an hour, more than prescribed."
+   },
    "key_point": "Concentration first, then divide the dose by it.",
    "correct_index": 0,
    "correct_indices": [
@@ -690,11 +690,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Hand hygiene and cleaning shared equipment break the chain of transmission, while reusing gloves and leaving a wound open allow organisms to spread.",
-   "explanations_wrong": [
-    "Reusing gloves between clients carries organisms from one to the next.",
-    "An open wound on a busy ward is exposed to contamination.",
-    "Gloves worn for one client and then the next spread organisms between them."
-   ],
    "key_point": "Infection prevention: clean hands and clean equipment.",
    "interaction": {
     "kind": "matrix",
@@ -721,7 +716,12 @@
      }
     ]
    },
-   "id": "gulf-1280"
+   "id": "gulf-1280",
+   "row_notes": [
+    "Reusing gloves between clients carries organisms from one to the next.",
+    "An open wound on a busy ward is exposed to contamination.",
+    "Gloves worn for one client and then the next spread organisms between them."
+   ]
   }
  ]
 }

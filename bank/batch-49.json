@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Unfractionated heparin is monitored with the activated partial thromboplastin time, which guides rate adjustment, while the platelet count is watched for heparin-induced thrombocytopenia.",
-   "explanations_wrong": [
-    "The INR is used for warfarin, not unfractionated heparin.",
-    "Platelets are monitored but do not measure the anticoagulant effect.",
-    "Glucose is unrelated to heparin therapy."
-   ],
+   "explanations_wrong": {
+    "1": "The INR is used for warfarin, not unfractionated heparin.",
+    "2": "Platelets are monitored but do not measure the anticoagulant effect.",
+    "3": "Glucose is unrelated to heparin therapy."
+   },
    "key_point": "Heparin infusion: monitor the aPTT.",
    "id": "gulf-0889"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Long-term steroids suppress the adrenal response, so abrupt withdrawal can cause an adrenal crisis, and the dose is reduced gradually.",
-   "explanations_wrong": [
-    "Sudden withdrawal risks a life-threatening adrenal crisis.",
-    "Doubling without advice is unsafe and needs review.",
-    "It is a regular treatment, not one for flare-ups only."
-   ],
+   "explanations_wrong": {
+    "1": "Sudden withdrawal risks a life-threatening adrenal crisis.",
+    "2": "Doubling without advice is unsafe and needs review.",
+    "3": "It is a regular treatment, not one for flare-ups only."
+   },
    "key_point": "Long-term steroids: taper, never stop suddenly.",
    "id": "gulf-0890"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Opioids reduce bowel motility, so a prophylactic laxative is started at the same time rather than waiting for constipation.",
-   "explanations_wrong": [
-    "Laxatives do not increase analgesia.",
-    "Laxatives have no effect on dependence.",
-    "Fluids and fibre remain important alongside the laxative."
-   ],
+   "explanations_wrong": {
+    "1": "Laxatives do not increase analgesia.",
+    "2": "Laxatives have no effect on dependence.",
+    "3": "Fluids and fibre remain important alongside the laxative."
+   },
    "key_point": "Regular opioids: prevent constipation from the start.",
    "id": "gulf-0891"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "A documented allergy and the type of reaction determine whether the drug can be given at all, so this is checked before the first dose.",
-   "explanations_wrong": [
-    "Food intake does not affect an allergy check.",
-    "Family approval is not part of medicine administration.",
-    "A first dose is often given to a patient who has never had the drug."
-   ],
+   "explanations_wrong": {
+    "1": "Food intake does not affect an allergy check.",
+    "2": "Family approval is not part of medicine administration.",
+    "3": "A first dose is often given to a patient who has never had the drug."
+   },
    "key_point": "Before an antibiotic: check allergy and reaction.",
    "id": "gulf-0892"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "A first dose can cause a marked fall in pressure, especially with drugs that block alpha receptors, so postural pressures and symptoms are checked.",
-   "explanations_wrong": [
-    "Respiratory rate alone misses the fall in pressure.",
-    "Temperature is not the key observation here.",
-    "Glucose is unrelated to this drug."
-   ],
+   "explanations_wrong": {
+    "1": "Respiratory rate alone misses the fall in pressure.",
+    "2": "Temperature is not the key observation here.",
+    "3": "Glucose is unrelated to this drug."
+   },
    "key_point": "New antihypertensive: check lying and standing pressures.",
    "id": "gulf-0893"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Morning dosing means the diuretic effect happens during the day, which protects sleep and reduces fall risk at night.",
-   "explanations_wrong": [
-    "Night-time dosing causes disturbed sleep and falls.",
-    "The drug works whenever it is given.",
-    "Timing does not prevent potassium loss."
-   ],
+   "explanations_wrong": {
+    "1": "Night-time dosing causes disturbed sleep and falls.",
+    "2": "The drug works whenever it is given.",
+    "3": "Timing does not prevent potassium loss."
+   },
    "key_point": "Diuretics: give in the morning.",
    "id": "gulf-0894"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Tremor and tachycardia are common transient effects of bronchodilators, so the response is monitored and reported if it is severe or persistent.",
-   "explanations_wrong": [
-    "Stopping treatment without review leaves the bronchospasm untreated.",
-    "A beta blocker without an order is unsafe in this setting.",
-    "The drug commonly causes tachycardia and needs monitoring."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping treatment without review leaves the bronchospasm untreated.",
+    "2": "A beta blocker without an order is unsafe in this setting.",
+    "3": "The drug commonly causes tachycardia and needs monitoring."
+   },
    "key_point": "Bronchodilators: expect tachycardia, monitor and report if severe.",
    "id": "gulf-0895"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Many combination cold remedies contain paracetamol, so adding one can exceed the safe daily total and cause liver injury.",
-   "explanations_wrong": [
-    "Vitamin C content is not the safety concern.",
-    "Sugar content matters in diabetes but not for overdose risk.",
-    "Food does not change the risk of exceeding the dose."
-   ],
+   "explanations_wrong": {
+    "1": "Vitamin C content is not the safety concern.",
+    "2": "Sugar content matters in diabetes but not for overdose risk.",
+    "3": "Food does not change the risk of exceeding the dose."
+   },
    "key_point": "Combination remedies: check for hidden paracetamol.",
    "id": "gulf-0896"
   },
@@ -255,11 +255,7 @@
     0
    ],
    "explanation_correct": "Abdominal subcutaneous tissue gives reliable absorption, and avoiding massage and bruising reduces haematoma formation.",
-   "explanations_wrong": [
-    "Intramuscular injection increases bleeding risk with heparin.",
-    "Repeated use of one site causes bruising and poor absorption.",
-    "Injecting into bruised skin increases injury."
-   ],
+   "explanations_wrong": {},
    "key_point": "Subcutaneous heparin: abdomen, no massage, rotate sites.",
    "id": "gulf-0897"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "Concentrated potassium can cause fatal dysrhythmias, so it is diluted and infused at a controlled rate with cardiac monitoring when required.",
-   "explanations_wrong": [
-    "A bolus of potassium can stop the heart.",
-    "Rapid infusion causes dysrhythmias and vein damage.",
-    "High-rate peripheral infusion irritates veins and is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A bolus of potassium can stop the heart.",
+    "2": "Rapid infusion causes dysrhythmias and vein damage.",
+    "3": "High-rate peripheral infusion irritates veins and is unsafe."
+   },
    "key_point": "IV potassium: dilute it, control the rate, never bolus.",
    "id": "gulf-0898"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Giving insulin at a low glucose can cause severe hypoglycaemia, so the dose is withheld, the low reading treated and the prescriber informed.",
-   "explanations_wrong": [
-    "The prescribed dose can be unsafe when the glucose is low.",
-    "A half dose without reporting still risks hypoglycaemia.",
-    "Giving insulin then a snack does not prevent a further fall."
-   ],
+   "explanations_wrong": {
+    "1": "The prescribed dose can be unsafe when the glucose is low.",
+    "2": "A half dose without reporting still risks hypoglycaemia.",
+    "3": "Giving insulin then a snack does not prevent a further fall."
+   },
    "key_point": "Low glucose: hold the insulin, treat, report.",
    "id": "gulf-0899"
   },
@@ -333,11 +329,11 @@
     0
    ],
    "explanation_correct": "NSAIDs irritate the stomach lining and impair platelet function, which raises the risk of bleeding, especially in older patients.",
-   "explanations_wrong": [
-    "Hearing loss is not the main acute risk.",
-    "Increased urine output is not the typical effect.",
-    "The platelet count does not rise in a way that matters here."
-   ],
+   "explanations_wrong": {
+    "1": "Hearing loss is not the main acute risk.",
+    "2": "Increased urine output is not the typical effect.",
+    "3": "The platelet count does not rise in a way that matters here."
+   },
    "key_point": "NSAIDs in older patients: watch for GI bleeding.",
    "id": "gulf-0900"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "Alcohol passes into milk, so feeding is planned around it and heavy use is avoided; it does not improve supply.",
-   "explanations_wrong": [
-    "Alcohol does not increase supply and can reduce it.",
-    "Drinking before every feed exposes the baby repeatedly.",
-    "Alcohol does reach the baby through milk."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol does not increase supply and can reduce it.",
+    "2": "Drinking before every feed exposes the baby repeatedly.",
+    "3": "Alcohol does reach the baby through milk."
+   },
    "key_point": "Breastfeeding and alcohol: avoid feeding while affected.",
    "id": "gulf-0901"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "Entonox works within about a minute, so it is started at the beginning of a contraction for the peak effect.",
-   "explanations_wrong": [
-    "Continuous use between contractions causes drowsiness.",
-    "It is useful throughout established labour, not only at the end.",
-    "Holding it away means no analgesia is inhaled."
-   ],
+   "explanations_wrong": {
+    "1": "Continuous use between contractions causes drowsiness.",
+    "2": "It is useful throughout established labour, not only at the end.",
+    "3": "Holding it away means no analgesia is inhaled."
+   },
    "key_point": "Entonox: start at the beginning of the contraction.",
    "id": "gulf-0902"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "Opioids given close to birth can depress the newborn's breathing, so the baby is monitored closely with resuscitation equipment available.",
-   "explanations_wrong": [
-    "Sedation rather than hyperactivity is the expected effect.",
-    "The opioid does not affect birth weight.",
-    "Hypoglycaemia rather than hyperglycaemia is the concern."
-   ],
+   "explanations_wrong": {
+    "1": "Sedation rather than hyperactivity is the expected effect.",
+    "2": "The opioid does not affect birth weight.",
+    "3": "Hypoglycaemia rather than hyperglycaemia is the concern."
+   },
    "key_point": "Opioid near birth: watch the newborn's breathing.",
    "id": "gulf-0903"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "Breast milk does not supply enough vitamin D, so drops are recommended for breastfed babies.",
-   "explanations_wrong": [
-    "Iron injections are not routine for a breastfed baby.",
-    "Extra water is unnecessary and reduces milk intake.",
-    "Calcium tablets are not the supplement needed."
-   ],
+   "explanations_wrong": {
+    "1": "Iron injections are not routine for a breastfed baby.",
+    "2": "Extra water is unnecessary and reduces milk intake.",
+    "3": "Calcium tablets are not the supplement needed."
+   },
    "key_point": "Breastfed baby: vitamin D drops.",
    "id": "gulf-0904"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "A sticky red eye in a newborn may be infection and needs review and prescribed treatment, with gentle cleaning meanwhile.",
-   "explanations_wrong": [
-    "Untreated infection can damage the eye.",
-    "Unprescribed antiseptics can harm the eye.",
-    "Not all sticky eyes are harmless."
-   ],
+   "explanations_wrong": {
+    "1": "Untreated infection can damage the eye.",
+    "2": "Unprescribed antiseptics can harm the eye.",
+    "3": "Not all sticky eyes are harmless."
+   },
    "key_point": "Newborn sticky eye: clean gently and get it reviewed.",
    "id": "gulf-0905"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Afterpains are normal contractions of involution, stronger during breastfeeding, and prescribed analgesia can help.",
-   "explanations_wrong": [
-    "Infection usually brings fever and offensive lochia.",
-    "Afterpains show the uterus is contracting.",
-    "Breastfeeding releases oxytocin, which increases the contractions."
-   ],
+   "explanations_wrong": {
+    "1": "Infection usually brings fever and offensive lochia.",
+    "2": "Afterpains show the uterus is contracting.",
+    "3": "Breastfeeding releases oxytocin, which increases the contractions."
+   },
    "key_point": "Afterpains: normal involution, stronger with feeding.",
    "id": "gulf-0906"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "Back sleeping on a firm surface without loose bedding reduces the risk of sudden infant death.",
-   "explanations_wrong": [
-    "Front sleeping is associated with a higher risk.",
-    "Side sleeping is less stable and not recommended.",
-    "A sofa is unsafe for infant sleep."
-   ],
+   "explanations_wrong": {
+    "1": "Front sleeping is associated with a higher risk.",
+    "2": "Side sleeping is less stable and not recommended.",
+    "3": "A sofa is unsafe for infant sleep."
+   },
    "key_point": "Baby sleep: on the back, firm surface, no loose bedding.",
    "id": "gulf-0907"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "Labour causes fluid loss and fatigue, and dehydration impairs contractions and raises the risk of ketosis.",
-   "explanations_wrong": [
-    "The benefit applies throughout labour.",
-    "Hydration does not determine analgesia needs.",
-    "Monitoring of mother and baby remains necessary whatever she drinks."
-   ],
+   "explanations_wrong": {
+    "1": "The benefit applies throughout labour.",
+    "2": "Hydration does not determine analgesia needs.",
+    "3": "Monitoring of mother and baby remains necessary whatever she drinks."
+   },
    "key_point": "Labour: keep her hydrated.",
    "id": "gulf-0908"
   },
@@ -567,11 +563,7 @@
     0
    ],
    "explanation_correct": "Newborn hearing screening is offered to all babies, and a repeat is sometimes needed because of fluid or movement during the first test.",
-   "explanations_wrong": [
-    "It is universal, not only for those with a family history.",
-    "Early detection depends on testing in the newborn period.",
-    "Hearing can change later, so monitoring continues."
-   ],
+   "explanations_wrong": {},
    "key_point": "Hearing screening: offered to all newborns.",
    "id": "gulf-0909"
   },
@@ -593,11 +585,11 @@
     0
    ],
    "explanation_correct": "Rails help a patient who uses them for support or turning, but they can increase risk in a patient who climbs, so suitability is assessed.",
-   "explanations_wrong": [
-    "Routine use for all patients is not appropriate.",
-    "Rails may increase risk in a confused patient who climbs over them.",
-    "Rails do not replace supervision."
-   ],
+   "explanations_wrong": {
+    "1": "Routine use for all patients is not appropriate.",
+    "2": "Rails may increase risk in a confused patient who climbs over them.",
+    "3": "Rails do not replace supervision."
+   },
    "key_point": "Bed rails: use them only after assessing the patient.",
    "id": "gulf-0910"
   },
@@ -619,11 +611,11 @@
     0
    ],
    "explanation_correct": "Safety and dignity mean a safely positioned commode with privacy and the nurse close enough to respond.",
-   "explanations_wrong": [
-    "Leaving for 20 minutes risks a fall or a call for help being missed.",
-    "A patient who needs a commode may not be safe to walk.",
-    "An open curtain removes privacy."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving for 20 minutes risks a fall or a call for help being missed.",
+    "2": "A patient who needs a commode may not be safe to walk.",
+    "3": "An open curtain removes privacy."
+   },
    "key_point": "Commode: safe position, privacy, stay nearby.",
    "id": "gulf-0911"
   },
@@ -645,11 +637,11 @@
     0
    ],
    "explanation_correct": "An unconscious patient cannot clean the mouth or swallow, so frequent care prevents dryness, infection and discomfort.",
-   "explanations_wrong": [
-    "Once a day is not enough to keep the mouth healthy.",
-    "Twice a week allows severe mucosal problems.",
-    "Care is part of the nursing routine, not only on request."
-   ],
+   "explanations_wrong": {
+    "1": "Once a day is not enough to keep the mouth healthy.",
+    "2": "Twice a week allows severe mucosal problems.",
+    "3": "Care is part of the nursing routine, not only on request."
+   },
    "key_point": "Unconscious mouth care: every few hours.",
    "id": "gulf-0912"
   },
@@ -671,11 +663,11 @@
     0
    ],
    "explanation_correct": "An unconscious patient cannot blink, so the cornea dries and can be damaged; gentle cleaning with lids closed and prescribed lubrication protects it.",
-   "explanations_wrong": [
-    "Open eyes allow corneal drying and injury.",
-    "A tight pad with infrequent changes risks infection.",
-    "Unprescribed drops are not appropriate."
-   ],
+   "explanations_wrong": {
+    "1": "Open eyes allow corneal drying and injury.",
+    "2": "A tight pad with infrequent changes risks infection.",
+    "3": "Unprescribed drops are not appropriate."
+   },
    "key_point": "Unconscious eyes: clean gently, keep closed, lubricate.",
    "id": "gulf-0913"
   },
@@ -697,11 +689,11 @@
     0
    ],
    "explanation_correct": "Reduced sensation and poor circulation mean self-treatment risks injury and infection, so a podiatrist manages nail and callus care.",
-   "explanations_wrong": [
-    "Cutting corns at home risks wounds that do not heal.",
-    "Prolonged hot soaking macerates the skin and risks burns.",
-    "Tight shoes cause pressure damage."
-   ],
+   "explanations_wrong": {
+    "1": "Cutting corns at home risks wounds that do not heal.",
+    "2": "Prolonged hot soaking macerates the skin and risks burns.",
+    "3": "Tight shoes cause pressure damage."
+   },
    "key_point": "Diabetic feet: podiatry, not home cutting.",
    "id": "gulf-0914"
   },
@@ -723,11 +715,11 @@
     0
    ],
    "explanation_correct": "An unfinished task must be handed over with its urgency so the next shift can act, and recording it as done would be falsification.",
-   "explanations_wrong": [
-    "Silence risks the dressing being missed.",
-    "Recording an undone task as done is dishonest.",
-    "The patient should not carry the responsibility for nursing tasks."
-   ],
+   "explanations_wrong": {
+    "1": "Silence risks the dressing being missed.",
+    "2": "Recording an undone task as done is dishonest.",
+    "3": "The patient should not carry the responsibility for nursing tasks."
+   },
    "key_point": "Unfinished care: hand it over with the reason and plan.",
    "id": "gulf-0915"
   },
@@ -749,11 +741,11 @@
     0
    ],
    "explanation_correct": "Respecting the patient's beliefs while ensuring treatment works means discussing timing and alternatives with the prescriber.",
-   "explanations_wrong": [
-    "Forcing medicines disregards his beliefs and consent.",
-    "Labelling him non-compliant is judgemental and unhelpful.",
-    "Stopping treatment altogether may harm him."
-   ],
+   "explanations_wrong": {
+    "1": "Forcing medicines disregards his beliefs and consent.",
+    "2": "Labelling him non-compliant is judgemental and unhelpful.",
+    "3": "Stopping treatment altogether may harm him."
+   },
    "key_point": "Religious fasting: discuss timing with the prescriber.",
    "id": "gulf-0916"
   }

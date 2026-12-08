@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -50,11 +50,11 @@
     1
    ],
    "explanation_correct": "New hypotension with cool skin indicates shock and takes priority over comfort and requests.",
-   "explanations_wrong": [
-    "A sleeping tablet can wait until the unstable patient is assessed.",
-    "A patient wanting help to write a letter is not urgent compared with the others.",
-    "A request for a different meal is not an urgent clinical priority."
-   ],
+   "explanations_wrong": {
+    "0": "A request for a different meal is not an urgent clinical priority.",
+    "2": "A sleeping tablet can wait until the unstable patient is assessed.",
+    "3": "A patient wanting help to write a letter is not urgent compared with the others."
+   },
    "key_point": "Hypotension with cool skin comes first.",
    "id": "nclex-0452"
   },
@@ -76,11 +76,11 @@
     0
    ],
    "explanation_correct": "Recording fluid balance for a stable patient is a routine task within assistant scope.",
-   "explanations_wrong": [
-    "Assessing a patient's new breathlessness needs the nurse, not the assistant.",
-    "Teaching a patient to use an inhaler is a nursing responsibility and is not delegated.",
-    "Deciding whether to escalate belongs to the nurse, not the assistant."
-   ],
+   "explanations_wrong": {
+    "1": "Teaching a patient to use an inhaler is a nursing responsibility and is not delegated.",
+    "2": "Assessing a patient's new breathlessness needs the nurse, not the assistant.",
+    "3": "Deciding whether to escalate belongs to the nurse, not the assistant."
+   },
    "key_point": "Delegate recording, keep assessment and teaching.",
    "id": "nclex-0453"
   },
@@ -102,11 +102,11 @@
     1
    ],
    "explanation_correct": "Private, patient-focused discussion resolves clinical disagreement and protects the team.",
-   "explanations_wrong": [
-    "Telling them to sort it out alone leaves the patient's pain management unresolved.",
-    "Seniority alone is not evidence of the better clinical argument.",
-    "Moving one nurse to another ward avoids rather than resolves the disagreement."
-   ],
+   "explanations_wrong": {
+    "0": "Telling them to sort it out alone leaves the patient's pain management unresolved.",
+    "2": "Moving one nurse to another ward avoids rather than resolves the disagreement.",
+    "3": "Seniority alone is not evidence of the better clinical argument."
+   },
    "key_point": "Conflict: private, patient-focused discussion.",
    "id": "nclex-0454"
   },
@@ -128,11 +128,11 @@
     1
    ],
    "explanation_correct": "Acuity matched to competence is the core determinant of safe allocation.",
-   "explanations_wrong": [
-    "The number of beds on the ward does not determine the workload of the nurse.",
-    "The nurse's length of service alone does not describe her competence.",
-    "Distance from the station is a minor factor compared with acuity."
-   ],
+   "explanations_wrong": {
+    "0": "The number of beds on the ward does not determine the workload of the nurse.",
+    "2": "The nurse's length of service alone does not describe her competence.",
+    "3": "Distance from the station is a minor factor compared with acuity."
+   },
    "key_point": "Safe allocation: acuity plus competence.",
    "id": "nclex-0455"
   },
@@ -154,11 +154,11 @@
     0
    ],
    "explanation_correct": "When a patient lacks capacity, consent comes from the legally authorised representative under local law.",
-   "explanations_wrong": [
-    "Any nurse on duty cannot consent for a confused patient; consent needs a legal representative.",
-    "The patient's roommate has no legal standing to consent to an urgent procedure.",
-    "The most senior doctor alone does not replace the legal authority to consent."
-   ],
+   "explanations_wrong": {
+    "1": "The patient's roommate has no legal standing to consent to an urgent procedure.",
+    "2": "The most senior doctor alone does not replace the legal authority to consent.",
+    "3": "Any nurse on duty cannot consent for a confused patient; consent needs a legal representative."
+   },
    "key_point": "No capacity: legally authorised representative.",
    "id": "nclex-0456"
   },
@@ -180,11 +180,11 @@
     3
    ],
    "explanation_correct": "Process mapping identifies the step causing delay so it can be fixed.",
-   "explanations_wrong": [
-    "Asking staff to try harder does not fix a broken process causing the delays.",
-    "Adding another signature to the order may add further delay rather than removing it.",
-    "Waiting for the next accreditation visit allows more delays to occur."
-   ],
+   "explanations_wrong": {
+    "0": "Adding another signature to the order may add further delay rather than removing it.",
+    "1": "Asking staff to try harder does not fix a broken process causing the delays.",
+    "2": "Waiting for the next accreditation visit allows more delays to occur."
+   },
    "key_point": "Delays: map the process.",
    "id": "nclex-0457"
   },
@@ -206,11 +206,11 @@
     2
    ],
    "explanation_correct": "A competent patient has a right to information, and the nurse explores the family's worry while protecting that right.",
-   "explanations_wrong": [
-    "Agreeing to keep the diagnosis secret may breach the patient's rights.",
-    "Telling the patient the family's words can damage the therapeutic relationship.",
-    "Refusing to speak to the family at all is not helpful and damages the relationship."
-   ],
+   "explanations_wrong": {
+    "0": "Agreeing to keep the diagnosis secret may breach the patient's rights.",
+    "1": "Telling the patient the family's words can damage the therapeutic relationship.",
+    "3": "Refusing to speak to the family at all is not helpful and damages the relationship."
+   },
    "key_point": "Competent patient: the right to know stands.",
    "id": "nclex-0458"
   },
@@ -232,11 +232,11 @@
     3
    ],
    "explanation_correct": "A factual, complete account with time, findings and actions supports care and review.",
-   "explanations_wrong": [
-    "Patient fell, no harm, no injury is an incomplete entry that misses clinical detail.",
-    "Recording that the patient was careless and fell again is judgemental and not correct practice.",
-    "Writing that the fall was the assistant's fault is unprofessional and irrelevant."
-   ],
+   "explanations_wrong": {
+    "0": "Recording that the patient was careless and fell again is judgemental and not correct practice.",
+    "1": "Patient fell, no harm, no injury is an incomplete entry that misses clinical detail.",
+    "2": "Writing that the fall was the assistant's fault is unprofessional and irrelevant."
+   },
    "key_point": "Fall: record facts, findings, actions.",
    "id": "nclex-0459"
   },
@@ -258,11 +258,11 @@
     3
    ],
    "explanation_correct": "Supervised demonstration establishes competence before the pump is used on a patient.",
-   "explanations_wrong": [
-    "Guessing the settings and checking later risks a serious infusion error.",
-    "Asking another inexperienced nurse does not create the competence needed.",
-    "Using a different pump without telling anyone hides the knowledge gap."
-   ],
+   "explanations_wrong": {
+    "0": "Asking another inexperienced nurse does not create the competence needed.",
+    "1": "Using a different pump without telling anyone hides the knowledge gap.",
+    "2": "Guessing the settings and checking later risks a serious infusion error."
+   },
    "key_point": "Unsure of equipment: get supervised practice.",
    "id": "nclex-0460"
   },
@@ -284,11 +284,11 @@
     1
    ],
    "explanation_correct": "Duplicate paracetamol across products can exceed the safe daily limit and cause liver injury.",
-   "explanations_wrong": [
-    "Codeine does not cancel the paracetamol; the combined dose is checked because both contain paracetamol.",
-    "The combination is not always unsafe; it can be used within defined limits.",
-    "Paracetamol has a well-defined maximum daily dose that must not be exceeded."
-   ],
+   "explanations_wrong": {
+    "0": "The combination is not always unsafe; it can be used within defined limits.",
+    "2": "Codeine does not cancel the paracetamol; the combined dose is checked because both contain paracetamol.",
+    "3": "Paracetamol has a well-defined maximum daily dose that must not be exceeded."
+   },
    "key_point": "Check for hidden paracetamol in combinations.",
    "id": "nclex-0461"
   },
@@ -310,11 +310,11 @@
     2
    ],
    "explanation_correct": "A dry cough is a recognised ACE inhibitor effect, and the prescriber may switch to another class.",
-   "explanations_wrong": [
-    "Reassuring that the cough will settle ignores the ACE inhibitor causing it.",
-    "Stopping the ACE inhibitor permanently without advice risks uncontrolled blood pressure.",
-    "Increasing the dose does not settle a cough caused by the drug."
-   ],
+   "explanations_wrong": {
+    "0": "Reassuring that the cough will settle ignores the ACE inhibitor causing it.",
+    "1": "Stopping the ACE inhibitor permanently without advice risks uncontrolled blood pressure.",
+    "3": "Increasing the dose does not settle a cough caused by the drug."
+   },
    "key_point": "ACE inhibitor cough: report for an alternative.",
    "id": "nclex-0462"
   },
@@ -336,11 +336,11 @@
     0
    ],
    "explanation_correct": "Hypoglycaemia is treated with fast-acting carbohydrate and a recheck after fifteen minutes.",
-   "explanations_wrong": [
-    "Giving the next insulin dose lowers the glucose of 52 mg/dL further in a drowsy patient.",
-    "A dose of long-acting insulin would worsen the hypoglycaemia.",
-    "Waiting for the next scheduled dose allows the glucose to fall further."
-   ],
+   "explanations_wrong": {
+    "1": "A dose of long-acting insulin would worsen the hypoglycaemia.",
+    "2": "Waiting for the next scheduled dose allows the glucose to fall further.",
+    "3": "Giving the next insulin dose lowers the glucose of 52 mg/dL further in a drowsy patient."
+   },
    "key_point": "Low glucose: 15 g carbohydrate, recheck in fifteen.",
    "id": "nclex-0463"
   },
@@ -362,11 +362,11 @@
     3
    ],
    "explanation_correct": "A previous anaphylactic reaction to a related drug is a contraindication and must be reported before administration.",
-   "explanations_wrong": [
-    "A rash from an unrelated class is noted but does not block this drug.",
-    "A dislike of tablets can be managed with an alternative formulation and is not reportable.",
-    "A preference for liquid medicine is not a safety issue before giving the antibiotic."
-   ],
+   "explanations_wrong": {
+    "0": "A preference for liquid medicine is not a safety issue before giving the antibiotic.",
+    "1": "A rash from an unrelated class is noted but does not block this drug.",
+    "2": "A dislike of tablets can be managed with an alternative formulation and is not reportable."
+   },
    "key_point": "Anaphylaxis to a related drug: report before giving.",
    "id": "nclex-0464"
   },
@@ -388,11 +388,11 @@
     3
    ],
    "explanation_correct": "Amiodarone affects the thyroid, liver and lungs, so baseline and ongoing monitoring is required.",
-   "explanations_wrong": [
-    "Only a weekly weight does not detect the thyroid and lung effects of amiodarone.",
-    "Only blood glucose is not the main monitoring parameter for amiodarone.",
-    "A urine culture has no bearing on monitoring amiodarone therapy."
-   ],
+   "explanations_wrong": {
+    "0": "Only blood glucose is not the main monitoring parameter for amiodarone.",
+    "1": "Only a weekly weight does not detect the thyroid and lung effects of amiodarone.",
+    "2": "A urine culture has no bearing on monitoring amiodarone therapy."
+   },
    "key_point": "Amiodarone: thyroid, liver, lungs.",
    "id": "nclex-0465"
   },
@@ -414,11 +414,11 @@
     0
    ],
    "explanation_correct": "Renal impairment slows clearance, so doses or intervals are adjusted to avoid toxicity.",
-   "explanations_wrong": [
-    "The usual dose unchanged may accumulate to toxic levels in reduced kidney function.",
-    "A doubled dose in reduced kidney function increases toxicity rather than being expected.",
-    "Dosing only when symptoms appear is not appropriate for a drug cleared by the kidneys."
-   ],
+   "explanations_wrong": {
+    "1": "The usual dose unchanged may accumulate to toxic levels in reduced kidney function.",
+    "2": "A doubled dose in reduced kidney function increases toxicity rather than being expected.",
+    "3": "Dosing only when symptoms appear is not appropriate for a drug cleared by the kidneys."
+   },
    "key_point": "Renal impairment: adjust the dose.",
    "id": "nclex-0466"
   },
@@ -440,11 +440,11 @@
     2
    ],
    "explanation_correct": "Opioids cause constipation, so a preventive bowel regimen is prescribed alongside.",
-   "explanations_wrong": [
-    "A higher opioid dose worsens the constipation rather than treating it.",
-    "No treatment until the patient complains allows faecal impaction to develop.",
-    "A fluid restriction worsens constipation in a patient already taking an opioid."
-   ],
+   "explanations_wrong": {
+    "0": "A higher opioid dose worsens the constipation rather than treating it.",
+    "1": "No treatment until the patient complains allows faecal impaction to develop.",
+    "3": "A fluid restriction worsens constipation in a patient already taking an opioid."
+   },
    "key_point": "Opioids: prevent constipation.",
    "id": "nclex-0467"
   },
@@ -466,11 +466,11 @@
     1
    ],
    "explanation_correct": "Crackles with breathlessness after infarction suggests heart failure, needing upright positioning, oxygen and escalation.",
-   "explanations_wrong": [
-    "Laying the patient flat improves nothing and worsens the pulmonary congestion.",
-    "Encouraging the patient to drink more worsens the pulmonary congestion.",
-    "A diuretic needs assessment and an order and is not given on the nurse's initiative."
-   ],
+   "explanations_wrong": {
+    "0": "A diuretic needs assessment and an order and is not given on the nurse's initiative.",
+    "2": "Encouraging the patient to drink more worsens the pulmonary congestion.",
+    "3": "Laying the patient flat improves nothing and worsens the pulmonary congestion."
+   },
    "key_point": "Post-infarction crackles: sit up, oxygen, report.",
    "id": "nclex-0468"
   },
@@ -492,11 +492,11 @@
     0
    ],
    "explanation_correct": "Profuse dilute urine with rising sodium suggests diabetes insipidus, which needs urgent assessment and prescribed replacement.",
-   "explanations_wrong": [
-    "Restricting all fluids worsens the hypernatraemia of diabetes insipidus.",
-    "A diuretic increases the fluid loss in diabetes insipidus and worsens the rising sodium.",
-    "Encouraging water does not treat the underlying vasopressin deficiency."
-   ],
+   "explanations_wrong": {
+    "1": "Restricting all fluids worsens the hypernatraemia of diabetes insipidus.",
+    "2": "Encouraging water does not treat the underlying vasopressin deficiency.",
+    "3": "A diuretic increases the fluid loss in diabetes insipidus and worsens the rising sodium."
+   },
    "key_point": "Dilute urine plus rising sodium: diabetes insipidus.",
    "id": "nclex-0469"
   },
@@ -518,11 +518,11 @@
     3
    ],
    "explanation_correct": "Pacing conserves oxygen while the anaemia is treated and reviewed.",
-   "explanations_wrong": [
-    "Encouraging vigorous exercise increases the oxygen demand in anaemia.",
-    "Restricting fluids does not help the fatigue of a low haemoglobin.",
-    "Giving the iron tablet with tea reduces absorption because of the tannins."
-   ],
+   "explanations_wrong": {
+    "0": "Encouraging vigorous exercise increases the oxygen demand in anaemia.",
+    "1": "Restricting fluids does not help the fatigue of a low haemoglobin.",
+    "2": "Giving the iron tablet with tea reduces absorption because of the tannins."
+   },
    "key_point": "Anaemia: pace activity, report worsening breathlessness.",
    "id": "nclex-0470"
   },
@@ -544,11 +544,11 @@
     0
    ],
    "explanation_correct": "Humidification loosens secretions so the patient can clear them with suction only when needed.",
-   "explanations_wrong": [
-    "Suctioning every fifteen minutes injures the airway and increases secretions.",
-    "Reducing fluid intake to dry the secretions thickens them further and makes clearing harder.",
-    "Removing the inner cannula permanently leaves the airway unsupported."
-   ],
+   "explanations_wrong": {
+    "1": "Reducing fluid intake to dry the secretions thickens them further and makes clearing harder.",
+    "2": "Suctioning every fifteen minutes injures the airway and increases secretions.",
+    "3": "Removing the inner cannula permanently leaves the airway unsupported."
+   },
    "key_point": "Tracheostomy: humidify, then suction when needed.",
    "id": "nclex-0471"
   },
@@ -570,11 +570,11 @@
     0
    ],
    "explanation_correct": "Redness, warmth, purulent discharge and fever indicate infection, needing culture and treatment.",
-   "explanations_wrong": [
-    "A tight dressing traps the infection under the skin and does not treat it.",
-    "Irrigating the wound with alcohol damages the healing tissue.",
-    "Redness, warmth, purulent discharge and fever are signs of infection, not normal healing."
-   ],
+   "explanations_wrong": {
+    "1": "Irrigating the wound with alcohol damages the healing tissue.",
+    "2": "Redness, warmth, purulent discharge and fever are signs of infection, not normal healing.",
+    "3": "A tight dressing traps the infection under the skin and does not treat it."
+   },
    "key_point": "Wound infection: culture and report.",
    "id": "nclex-0472"
   },
@@ -596,11 +596,11 @@
     2
    ],
    "explanation_correct": "Baths and swimming carry drowning risk during a seizure, and treatment review governs driving.",
-   "explanations_wrong": [
-    "Stopping the medicine after a month risks further seizures for him.",
-    "Sleeping as little as possible lowers the seizure threshold.",
-    "Driving as normal without advice is unsafe after a new epilepsy diagnosis."
-   ],
+   "explanations_wrong": {
+    "0": "Sleeping as little as possible lowers the seizure threshold.",
+    "1": "Stopping the medicine after a month risks further seizures for him.",
+    "3": "Driving as normal without advice is unsafe after a new epilepsy diagnosis."
+   },
    "key_point": "Epilepsy at home: no baths alone, no solo swimming.",
    "id": "nclex-0473"
   },
@@ -622,11 +622,11 @@
     1
    ],
    "explanation_correct": "A significant postural drop with symptoms predicts falls on standing.",
-   "explanations_wrong": [
-    "A raised lying pressure alone does not show a postural drop.",
-    "A resting pulse of 70/min is normal and does not suggest orthostatic hypotension.",
-    "A weight gain of 1 kg in a week is unrelated to postural symptoms."
-   ],
+   "explanations_wrong": {
+    "0": "A raised lying pressure alone does not show a postural drop.",
+    "2": "A weight gain of 1 kg in a week is unrelated to postural symptoms.",
+    "3": "A resting pulse of 70/min is normal and does not suggest orthostatic hypotension."
+   },
    "key_point": "Postural drop with dizziness: fall risk.",
    "id": "nclex-0474"
   },
@@ -648,11 +648,11 @@
     2
    ],
    "explanation_correct": "Fever with flank pain suggests ascending urinary infection, needing culture and prompt treatment.",
-   "explanations_wrong": [
-    "Removing the catheter and observing does not treat the infection causing the fever.",
-    "Cranberry juice does not treat the infection behind the fever and flank pain.",
-    "Documenting the fever and rechecking in four hours allows a catheter-associated infection to progress."
-   ],
+   "explanations_wrong": {
+    "0": "Removing the catheter and observing does not treat the infection causing the fever.",
+    "1": "Documenting the fever and rechecking in four hours allows a catheter-associated infection to progress.",
+    "3": "Cranberry juice does not treat the infection behind the fever and flank pain."
+   },
    "key_point": "Catheter fever with flank pain: culture and treat.",
    "id": "nclex-0475"
   },
@@ -674,11 +674,11 @@
     3
    ],
    "explanation_correct": "Hypoglycaemia before surgery needs treatment and team discussion, since fasting does not excuse it.",
-   "explanations_wrong": [
-    "Sending the patient to theatre risks hypoglycaemia under anaesthesia.",
-    "A full breakfast breaks the fasting requirement before surgery.",
-    "Ignoring it because fasting is required does not make hypoglycaemia acceptable."
-   ],
+   "explanations_wrong": {
+    "0": "A full breakfast breaks the fasting requirement before surgery.",
+    "1": "Sending the patient to theatre risks hypoglycaemia under anaesthesia.",
+    "2": "Ignoring it because fasting is required does not make hypoglycaemia acceptable."
+   },
    "key_point": "Low glucose before surgery: treat and report.",
    "id": "nclex-0476"
   },
@@ -700,11 +700,11 @@
     0
    ],
    "explanation_correct": "Bleeding and worsening breathlessness may signal a serious airway complication and must be reviewed.",
-   "explanations_wrong": [
-    "A healed stoma site with no redness is a normal finding before discharge.",
-    "A cough that clears secretions is expected with a tracheostomy and does not need reporting.",
-    "A stable oxygen saturation on room air is reassuring and does not need reporting."
-   ],
+   "explanations_wrong": {
+    "1": "A healed stoma site with no redness is a normal finding before discharge.",
+    "2": "A stable oxygen saturation on room air is reassuring and does not need reporting.",
+    "3": "A cough that clears secretions is expected with a tracheostomy and does not need reporting."
+   },
    "key_point": "Tracheostomy: bleeding plus breathlessness is urgent.",
    "id": "nclex-0477"
   },
@@ -726,11 +726,11 @@
     3
    ],
    "explanation_correct": "Combined antihypertensives can cause additive hypotension, so pressure and postural symptoms are monitored.",
-   "explanations_wrong": [
-    "Only the temperature does not reflect the interaction of two antihypertensives.",
-    "Only the respiratory rate is not the key measure with two blood pressure medicines.",
-    "Blood glucose alone is not the key measure when two antihypertensives are prescribed together."
-   ],
+   "explanations_wrong": {
+    "0": "Blood glucose alone is not the key measure when two antihypertensives are prescribed together.",
+    "1": "Only the respiratory rate is not the key measure with two blood pressure medicines.",
+    "2": "Only the temperature does not reflect the interaction of two antihypertensives."
+   },
    "key_point": "Two antihypertensives: watch the pressure.",
    "id": "nclex-0478"
   },
@@ -752,11 +752,11 @@
     2
    ],
    "explanation_correct": "Gloves are removed straight after the task to prevent transferring organisms to the environment.",
-   "explanations_wrong": [
-    "Wearing the gloves until the end of the shift spreads organisms between patients.",
-    "Seeing other patients in the same gloves cross-contaminates.",
-    "Gloves can carry organisms even when they look clean to the eye."
-   ],
+   "explanations_wrong": {
+    "0": "Wearing the gloves until the end of the shift spreads organisms between patients.",
+    "1": "Gloves can carry organisms even when they look clean to the eye.",
+    "3": "Seeing other patients in the same gloves cross-contaminates."
+   },
    "key_point": "Gloves off straight after the task.",
    "id": "nclex-0479"
   },
@@ -778,11 +778,11 @@
     2
    ],
    "explanation_correct": "Assessment before movement prevents worsening a possible fracture or spinal injury.",
-   "explanations_wrong": [
-    "Lifting them straight back into bed before assessment risks further injury.",
-    "Asking the patient to stand and walk after an unwitnessed fall risks collapse and injury.",
-    "Leaving the patient alone on the floor to fetch the hoist is unsafe."
-   ],
+   "explanations_wrong": {
+    "0": "Lifting them straight back into bed before assessment risks further injury.",
+    "1": "Asking the patient to stand and walk after an unwitnessed fall risks collapse and injury.",
+    "3": "Leaving the patient alone on the floor to fetch the hoist is unsafe."
+   },
    "key_point": "Unwitnessed fall: assess first, do not move.",
    "id": "nclex-0480"
   },
@@ -804,11 +804,11 @@
     3
    ],
    "explanation_correct": "High-flow oxygen in COPD can cause carbon dioxide retention with drowsiness, so this needs immediate review.",
-   "explanations_wrong": [
-    "A patient on 2 L/min who is comfortable is stable and not the most urgent.",
-    "A saturation of 96% on low-flow oxygen is satisfactory, not urgent.",
-    "A request to adjust the nasal prongs is a comfort issue and is not the most urgent oxygen review."
-   ],
+   "explanations_wrong": {
+    "0": "A saturation of 96% on low-flow oxygen is satisfactory, not urgent.",
+    "1": "A request to adjust the nasal prongs is a comfort issue and is not the most urgent oxygen review.",
+    "2": "A patient on 2 L/min who is comfortable is stable and not the most urgent."
+   },
    "key_point": "COPD on high-flow oxygen with drowsiness: review now.",
    "id": "nclex-0481"
   },
@@ -830,11 +830,11 @@
     0
    ],
    "explanation_correct": "Inability to bear weight with limited cooperation requires a hoist for safe transfer.",
-   "explanations_wrong": [
-    "A patient who can stand with a frame can be transferred with a standing aid.",
-    "A patient walking with a stick can transfer with assistance.",
-    "A patient who can pivot with help needs assistance rather than a hoist."
-   ],
+   "explanations_wrong": {
+    "1": "A patient who can pivot with help needs assistance rather than a hoist.",
+    "2": "A patient walking with a stick can transfer with assistance.",
+    "3": "A patient who can stand with a frame can be transferred with a standing aid."
+   },
    "key_point": "No weight bearing and no cooperation: hoist.",
    "id": "nclex-0482"
   },
@@ -856,11 +856,11 @@
     2
    ],
    "explanation_correct": "Route changes need a prescriber's order, and modified-release forms must not be crushed.",
-   "explanations_wrong": [
-    "Changing the route independently is outside the nurse's scope.",
-    "Omitting the dose without telling anyone leaves the patient untreated.",
-    "Crushing a modified-release tablet can cause an overdose of the drug."
-   ],
+   "explanations_wrong": {
+    "0": "Crushing a modified-release tablet can cause an overdose of the drug.",
+    "1": "Omitting the dose without telling anyone leaves the patient untreated.",
+    "3": "Changing the route independently is outside the nurse's scope."
+   },
    "key_point": "Wrong route: clarify with the prescriber.",
    "id": "nclex-0483"
   },
@@ -882,11 +882,11 @@
     0
    ],
    "explanation_correct": "Listening with exploration of coping and sleep identifies those who need bereavement support.",
-   "explanations_wrong": [
-    "Telling her to move on dismisses the grief she is describing.",
-    "Changing the subject to something else closes the conversation about her loss.",
-    "Suggesting she stop talking about him blocks her expression of grief."
-   ],
+   "explanations_wrong": {
+    "1": "Telling her to move on dismisses the grief she is describing.",
+    "2": "Changing the subject to something else closes the conversation about her loss.",
+    "3": "Suggesting she stop talking about him blocks her expression of grief."
+   },
    "key_point": "Grief: listen, explore coping and sleep.",
    "id": "nclex-0484"
   },
@@ -908,11 +908,11 @@
     3
    ],
    "explanation_correct": "Quiet approach with small offers and trust building supports nutrition without increasing distress.",
-   "explanations_wrong": [
-    "Insisting on a full meal in the dining room increases his anxiety and refusal.",
-    "Restricting fluids until he eats is unsafe and punitive for him.",
-    "Discussing the behaviour in front of others humiliates the patient."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting fluids until he eats is unsafe and punitive for him.",
+    "1": "Discussing the behaviour in front of others humiliates the patient.",
+    "2": "Insisting on a full meal in the dining room increases his anxiety and refusal."
+   },
    "key_point": "Withdrawn patient: quiet approach, small offers.",
    "id": "nclex-0485"
   },
@@ -934,11 +934,11 @@
     2
    ],
    "explanation_correct": "Slow breathing corrects the hypocarbia causing tingling, and a calm presence reduces fear.",
-   "explanations_wrong": [
-    "High-flow oxygen does not correct the hyperventilation of anxiety.",
-    "Leaving a hyperventilating patient alone increases his fear.",
-    "Telling a hyperventilating patient to breathe faster worsens the tingling and the symptoms."
-   ],
+   "explanations_wrong": {
+    "0": "High-flow oxygen does not correct the hyperventilation of anxiety.",
+    "1": "Leaving a hyperventilating patient alone increases his fear.",
+    "3": "Telling a hyperventilating patient to breathe faster worsens the tingling and the symptoms."
+   },
    "key_point": "Hyperventilation: coach slow breathing.",
    "id": "nclex-0486"
   },
@@ -960,11 +960,11 @@
     3
    ],
    "explanation_correct": "Opioid-induced respiratory depression needs ventilatory support and naloxone.",
-   "explanations_wrong": [
-    "Another opioid dose deepens the respiratory depression in opioid intoxication.",
-    "Leaving the patient to sleep risks respiratory arrest at a rate of 7/min.",
-    "Encouraging the patient to walk is unsafe and does not reverse the respiratory depression."
-   ],
+   "explanations_wrong": {
+    "0": "Encouraging the patient to walk is unsafe and does not reverse the respiratory depression.",
+    "1": "Another opioid dose deepens the respiratory depression in opioid intoxication.",
+    "2": "Leaving the patient to sleep risks respiratory arrest at a rate of 7/min."
+   },
    "key_point": "Opioid overdose: support breathing, naloxone.",
    "id": "nclex-0487"
   },
@@ -986,11 +986,11 @@
     2
    ],
    "explanation_correct": "An open invitation explores the feeling and may reveal risk of self-harm.",
-   "explanations_wrong": [
-    "Telling him he should not feel like that closes the conversation.",
-    "Reassurance that his family loves him contradicts what he has described.",
-    "Changing the subject to something else avoids assessing the patient's suicidal thinking."
-   ],
+   "explanations_wrong": {
+    "0": "Telling him he should not feel like that closes the conversation.",
+    "1": "Reassurance that his family loves him contradicts what he has described.",
+    "3": "Changing the subject to something else avoids assessing the patient's suicidal thinking."
+   },
    "key_point": "Feeling a burden: explore it directly.",
    "id": "nclex-0488"
   },
@@ -1012,11 +1012,11 @@
     0
    ],
    "explanation_correct": "Clear liquids are transparent and leave little residue, such as broth and clear juice.",
-   "explanations_wrong": [
-    "Milk is opaque and is not allowed on a clear liquid diet after surgery.",
-    "Ice cream is not a clear liquid and is not allowed on a clear liquid diet.",
-    "Wholegrain toast is solid food and not allowed on clear liquids."
-   ],
+   "explanations_wrong": {
+    "1": "Wholegrain toast is solid food and not allowed on clear liquids.",
+    "2": "Milk is opaque and is not allowed on a clear liquid diet after surgery.",
+    "3": "Ice cream is not a clear liquid and is not allowed on a clear liquid diet."
+   },
    "key_point": "Clear liquids: broth, clear juice, water.",
    "id": "nclex-0489"
   },
@@ -1038,11 +1038,11 @@
     3
    ],
    "explanation_correct": "Flat positioning during tube feeding increases aspiration risk from reflux.",
-   "explanations_wrong": [
-    "A raised head of bed reduces reflux, so it is a safe rather than unsafe position for tube feeding.",
-    "Feeding in an upright position is safe and reduces aspiration.",
-    "Left lateral with the head raised keeps the head above the stomach, so it is a safe feeding position."
-   ],
+   "explanations_wrong": {
+    "0": "A raised head of bed reduces reflux, so it is a safe rather than unsafe position for tube feeding.",
+    "1": "Left lateral with the head raised keeps the head above the stomach, so it is a safe feeding position.",
+    "2": "Feeding in an upright position is safe and reduces aspiration."
+   },
    "key_point": "Tube feeding: never flat.",
    "id": "nclex-0490"
   },
@@ -1064,11 +1064,11 @@
     0
    ],
    "explanation_correct": "Continence problems with immobility keep skin exposed to moisture and friction.",
-   "explanations_wrong": [
-    "A patient who is mobile and continent is not at high risk of moisture injury.",
-    "A patient with a dry surgical wound does not have a moisture-associated injury.",
-    "Using a walking frame indicates mobility and does not raise the risk of moisture-associated skin injury."
-   ],
+   "explanations_wrong": {
+    "1": "Using a walking frame indicates mobility and does not raise the risk of moisture-associated skin injury.",
+    "2": "A patient with a dry surgical wound does not have a moisture-associated injury.",
+    "3": "A patient who is mobile and continent is not at high risk of moisture injury."
+   },
    "key_point": "Moisture injury: incontinence plus immobility.",
    "id": "nclex-0491"
   },
@@ -1090,11 +1090,11 @@
     2
    ],
    "explanation_correct": "Frequent mouth care prevents dryness, infection and discomfort when a patient is not eating.",
-   "explanations_wrong": [
-    "Mouth care once a day is far too infrequent for a patient who is nil by mouth.",
-    "Giving mouth care only when the patient asks leaves the mouth uncomfortable.",
-    "Twice-weekly mouth care is far too infrequent for a patient who is nil by mouth."
-   ],
+   "explanations_wrong": {
+    "0": "Giving mouth care only when the patient asks leaves the mouth uncomfortable.",
+    "1": "Mouth care once a day is far too infrequent for a patient who is nil by mouth.",
+    "3": "Twice-weekly mouth care is far too infrequent for a patient who is nil by mouth."
+   },
    "key_point": "Nil by mouth: mouth care every two to four hours.",
    "id": "nclex-0492"
   },
@@ -1116,11 +1116,11 @@
     2
    ],
    "explanation_correct": "Ice chips counted within the allowance with mouth care relieve thirst safely.",
-   "explanations_wrong": [
-    "A large glass of water breaks the fluid restriction and is not the way to relieve thirst.",
-    "Suctioning the mouth does not relieve thirst and adds discomfort.",
-    "Increasing the intravenous rate needs an order and breaks the fluid restriction."
-   ],
+   "explanations_wrong": {
+    "0": "A large glass of water breaks the fluid restriction and is not the way to relieve thirst.",
+    "1": "Increasing the intravenous rate needs an order and breaks the fluid restriction.",
+    "3": "Suctioning the mouth does not relieve thirst and adds discomfort."
+   },
    "key_point": "Thirst on restriction: counted ice chips, mouth care.",
    "id": "nclex-0493"
   },
@@ -1142,11 +1142,11 @@
     1
    ],
    "explanation_correct": "Neural tube closure happens early, so folic acid starts before conception and continues early in pregnancy.",
-   "explanations_wrong": [
-    "Starting folic acid at twenty weeks is far too late for neural tube closure.",
-    "Stopping it once pregnant removes the protection against neural tube defects.",
-    "It is taken on its own schedule, not only with the iron tablets."
-   ],
+   "explanations_wrong": {
+    "0": "Starting folic acid at twenty weeks is far too late for neural tube closure.",
+    "2": "Stopping it once pregnant removes the protection against neural tube defects.",
+    "3": "It is taken on its own schedule, not only with the iron tablets."
+   },
    "key_point": "Folic acid: before conception, through the first trimester.",
    "id": "nclex-0494"
   },
@@ -1168,11 +1168,11 @@
     0
    ],
    "explanation_correct": "Persistent fatigue with loss of interest warrants depression screening.",
-   "explanations_wrong": [
-    "An adult attending for a sprained ankle does not indicate a need for depression screening.",
-    "A child with a cough is not a presentation for adult depression screening.",
-    "An adult requesting a travel vaccine does not indicate depression screening."
-   ],
+   "explanations_wrong": {
+    "1": "An adult attending for a sprained ankle does not indicate a need for depression screening.",
+    "2": "An adult requesting a travel vaccine does not indicate depression screening.",
+    "3": "A child with a cough is not a presentation for adult depression screening."
+   },
    "key_point": "Fatigue plus anhedonia: screen for depression.",
    "id": "nclex-0495"
   },
@@ -1194,11 +1194,11 @@
     1
    ],
    "explanation_correct": "Protein at each meal with hydration maintains muscle and prevents malnutrition.",
-   "explanations_wrong": [
-    "Skipping meals to save money causes malnutrition in an older adult living alone.",
-    "Relying only on tea and toast lacks the protein and vitamins an older adult needs.",
-    "Protein restriction without a clinical reason causes muscle loss."
-   ],
+   "explanations_wrong": {
+    "0": "Skipping meals to save money causes malnutrition in an older adult living alone.",
+    "2": "Relying only on tea and toast lacks the protein and vitamins an older adult needs.",
+    "3": "Protein restriction without a clinical reason causes muscle loss."
+   },
    "key_point": "Older adults: protein each meal, keep drinking.",
    "id": "nclex-0496"
   },
@@ -1220,11 +1220,11 @@
     2
    ],
    "explanation_correct": "Fall prevention at home with weight-bearing exercise reduces fracture risk.",
-   "explanations_wrong": [
-    "Resting in bed accelerates bone loss and does not reduce fracture risk in osteoporosis.",
-    "Avoiding all exercise to protect the bones weakens bone and muscle.",
-    "Waxing the floors regularly increases slipping and the risk of fracture at home."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding all exercise to protect the bones weakens bone and muscle.",
+    "1": "Waxing the floors regularly increases slipping and the risk of fracture at home.",
+    "3": "Resting in bed accelerates bone loss and does not reduce fracture risk in osteoporosis."
+   },
    "key_point": "Osteoporosis: prevent falls, keep weight bearing.",
    "id": "nclex-0497"
   },
@@ -1246,11 +1246,11 @@
     0
    ],
    "explanation_correct": "Persistently raised readings need clinical review for diagnosis and treatment.",
-   "explanations_wrong": [
-    "Stopping measuring because the readings are consistent is exactly when review is needed.",
-    "Changing the medicine without advice is not something nurses or patients do.",
-    "Reducing salt only and ignoring the readings delays the assessment she needs."
-   ],
+   "explanations_wrong": {
+    "1": "Changing the medicine without advice is not something nurses or patients do.",
+    "2": "Reducing salt only and ignoring the readings delays the assessment she needs.",
+    "3": "Stopping measuring because the readings are consistent is exactly when review is needed."
+   },
    "key_point": "Consistently raised: get reviewed.",
    "id": "nclex-0498"
   },
@@ -1272,11 +1272,11 @@
     1
    ],
    "explanation_correct": "Consistent correct use reduces both infection and pregnancy risk.",
-   "explanations_wrong": [
-    "Using two condoms at once increases friction and the risk of breakage.",
-    "An oil-based lubricant damages latex condoms and causes them to break.",
-    "Condoms are needed with any partner, not only with one partner."
-   ],
+   "explanations_wrong": {
+    "0": "Condoms are needed with any partner, not only with one partner.",
+    "2": "Using two condoms at once increases friction and the risk of breakage.",
+    "3": "An oil-based lubricant damages latex condoms and causes them to break."
+   },
    "key_point": "Condoms: correct use every time.",
    "id": "nclex-0499"
   },
@@ -1298,11 +1298,11 @@
     2
    ],
    "explanation_correct": "Older adults and people with chronic disease carry the highest risk of complications.",
-   "explanations_wrong": [
-    "Only children under five is wrong; other groups also need the annual influenza vaccine.",
-    "Only people who work in offices misses the other priority groups for influenza vaccine.",
-    "Only people who have never had flu ignores that the vaccine is needed every year."
-   ],
+   "explanations_wrong": {
+    "0": "Only people who have never had flu ignores that the vaccine is needed every year.",
+    "1": "Only children under five is wrong; other groups also need the annual influenza vaccine.",
+    "3": "Only people who work in offices misses the other priority groups for influenza vaccine."
+   },
    "key_point": "Influenza: older adults and chronic disease.",
    "id": "nclex-0500"
   }

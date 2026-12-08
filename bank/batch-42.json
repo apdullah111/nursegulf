@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Nitrates lower the blood pressure quickly, so the patient sits down first, and pain that persists after three doses over about 15 minutes needs emergency assessment.",
-   "explanations_wrong": [
-    "Standing increases the risk of fainting from the fall in blood pressure.",
-    "Waiting an hour risks myocardial damage from unrelieved ischaemia.",
-    "The spray is used under the tongue, not swallowed with water."
-   ],
+   "explanations_wrong": {
+    "1": "Standing increases the risk of fainting from the fall in blood pressure.",
+    "2": "Waiting an hour risks myocardial damage from unrelieved ischaemia.",
+    "3": "The spray is used under the tongue, not swallowed with water."
+   },
    "key_point": "GTN: sit down, up to three doses, then get help.",
    "id": "gulf-0682"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Tachycardia with cool clammy skin and falling pressure shows the body is compensating then failing because of blood loss, and it needs urgent replacement.",
-   "explanations_wrong": [
-    "Warm dry skin with a bounding pulse does not fit blood loss.",
-    "A slow pulse with pink extremities suggests the patient is stable.",
-    "Rising pressure with bradycardia suggests raised intracranial pressure, not haemorrhage."
-   ],
+   "explanations_wrong": {
+    "1": "Warm dry skin with a bounding pulse does not fit blood loss.",
+    "2": "A slow pulse with pink extremities suggests the patient is stable.",
+    "3": "Rising pressure with bradycardia suggests raised intracranial pressure, not haemorrhage."
+   },
    "key_point": "Blood loss: fast pulse, cool clammy skin, falling pressure.",
    "id": "gulf-0683"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "A thunderclap headache suggests a subarachnoid haemorrhage, which needs urgent assessment and close neurological observation rather than routine analgesia.",
-   "explanations_wrong": [
-    "A simple analgesic delays diagnosis of a serious bleed.",
-    "Walking and activity may worsen a bleed.",
-    "Waiting allows deterioration without monitoring."
-   ],
+   "explanations_wrong": {
+    "1": "A simple analgesic delays diagnosis of a serious bleed.",
+    "2": "Walking and activity may worsen a bleed.",
+    "3": "Waiting allows deterioration without monitoring."
+   },
    "key_point": "Thunderclap headache: report at once, observe neurologically.",
    "id": "gulf-0684"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "A seizure lasting five minutes or more is status epilepticus and needs airway support, oxygen and the prescribed emergency anticonvulsant without delay.",
-   "explanations_wrong": [
-    "Waiting increases the risk of hypoxic brain injury.",
-    "Restraint causes injury and does not stop the seizure.",
-    "Oral medication cannot be given safely during a seizure and acts too slowly."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting increases the risk of hypoxic brain injury.",
+    "2": "Restraint causes injury and does not stop the seizure.",
+    "3": "Oral medication cannot be given safely during a seizure and acts too slowly."
+   },
    "key_point": "Status epilepticus: airway, oxygen, IV benzodiazepine as prescribed.",
    "id": "gulf-0685"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "An action plan links worsening symptoms to reliever use and to the point of seeking help, which allows early treatment of an exacerbation.",
-   "explanations_wrong": [
-    "Waiting until speech is affected means the attack is already severe.",
-    "Stopping the preventer allows airway inflammation to return.",
-    "Fixed weekly dosing ignores symptoms and is not how a reliever is used."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting until speech is affected means the attack is already severe.",
+    "2": "Stopping the preventer allows airway inflammation to return.",
+    "3": "Fixed weekly dosing ignores symptoms and is not how a reliever is used."
+   },
    "key_point": "Asthma plan: reliever when symptoms worsen, then follow the steps.",
    "id": "gulf-0686"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Reduced sensation means injuries go unnoticed, so daily inspection, protective footwear and early reporting prevent ulcers and amputation.",
-   "explanations_wrong": [
-    "Hot water can burn skin that has reduced sensation.",
-    "Cutting corns at home risks injury and infection.",
-    "Barefoot walking exposes the feet to injury."
-   ],
+   "explanations_wrong": {
+    "1": "Hot water can burn skin that has reduced sensation.",
+    "2": "Cutting corns at home risks injury and infection.",
+    "3": "Barefoot walking exposes the feet to injury."
+   },
    "key_point": "Diabetic feet: inspect daily, protect, report skin breaks.",
    "id": "gulf-0687"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Rotating within one area prevents fatty lumps that make absorption unpredictable, while keeping doses in a similar region keeps the effect consistent.",
-   "explanations_wrong": [
-    "Repeated use of one spot causes lipohypertrophy and erratic absorption.",
-    "Massaging after injection alters absorption.",
-    "Using only one site for all doses causes tissue changes."
-   ],
+   "explanations_wrong": {
+    "1": "Repeated use of one spot causes lipohypertrophy and erratic absorption.",
+    "2": "Massaging after injection alters absorption.",
+    "3": "Using only one site for all doses causes tissue changes."
+   },
    "key_point": "Insulin: rotate within the same area, no massage.",
    "id": "gulf-0688"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "These are the signs of rising intracranial pressure, and they appear late, so they need immediate reporting with neurological observations and preparation for treatment.",
-   "explanations_wrong": [
-    "This pattern is not normal and signals deterioration.",
-    "Hypovolaemia causes a fast pulse and low pressure, not a slow pulse with high pressure.",
-    "An infection does not produce this pattern."
-   ],
+   "explanations_wrong": {
+    "1": "This pattern is not normal and signals deterioration.",
+    "2": "Hypovolaemia causes a fast pulse and low pressure, not a slow pulse with high pressure.",
+    "3": "An infection does not produce this pattern."
+   },
    "key_point": "High pressure, slow pulse, irregular breathing: rising intracranial pressure.",
    "id": "gulf-0689"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "Fresh blood in the drain with a soaked dressing suggests active bleeding, so the nurse reports, monitors vital signs and prepares for fluid or blood replacement.",
-   "explanations_wrong": [
-    "Reinforcing and waiting allows continued bleeding.",
-    "Recording without reporting misses a developing haemorrhage.",
-    "Removing the drain does not stop the bleeding and loses monitoring."
-   ],
+   "explanations_wrong": {
+    "1": "Reinforcing and waiting allows continued bleeding.",
+    "2": "Recording without reporting misses a developing haemorrhage.",
+    "3": "Removing the drain does not stop the bleeding and loses monitoring."
+   },
    "key_point": "Post-operative bleeding: report, check vital signs, prepare replacement.",
    "id": "gulf-0690"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Adequate fluids and a record of each void, with a bladder scan if he cannot pass urine, show whether normal voiding has returned.",
-   "explanations_wrong": [
-    "Restricting fluids reduces urine production and makes voiding harder.",
-    "A clamped catheter left in place does not test voiding.",
-    "Reinserting after two hours is premature; assessment comes first."
-   ],
+   "explanations_wrong": {
+    "1": "Restricting fluids reduces urine production and makes voiding harder.",
+    "2": "A clamped catheter left in place does not test voiding.",
+    "3": "Reinserting after two hours is premature; assessment comes first."
+   },
    "key_point": "Trial without catheter: fluids, record voids, scan if needed.",
    "id": "gulf-0691"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "During the acute phase the bowel is rested, and fibre is increased gradually afterwards to prevent recurrence.",
-   "explanations_wrong": [
-    "High fibre during acute inflammation increases pain and stool bulk.",
-    "Fluids are important; dehydration worsens constipation.",
-    "Long-term laxatives are not the treatment for diverticular disease."
-   ],
+   "explanations_wrong": {
+    "1": "High fibre during acute inflammation increases pain and stool bulk.",
+    "2": "Fluids are important; dehydration worsens constipation.",
+    "3": "Long-term laxatives are not the treatment for diverticular disease."
+   },
    "key_point": "Diverticulitis: rest the bowel, then build fibre gradually.",
    "id": "gulf-0692"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "Gout is caused by urate crystals, and reducing alcohol and purine-rich foods lowers urate production and the frequency of attacks.",
-   "explanations_wrong": [
-    "Sugary drinks raise urate and should be limited.",
-    "Liver and sardines are high in purines and worsen gout.",
-    "Restricting fluids reduces urate excretion."
-   ],
+   "explanations_wrong": {
+    "1": "Sugary drinks raise urate and should be limited.",
+    "2": "Liver and sardines are high in purines and worsen gout.",
+    "3": "Restricting fluids reduces urate excretion."
+   },
    "key_point": "Gout: less alcohol, fewer purine-rich foods, stay hydrated.",
    "id": "gulf-0693"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "Folic acid taken before conception and in early pregnancy reduces the risk of neural tube defects, which form in the first weeks before many women know they are pregnant.",
-   "explanations_wrong": [
-    "Starting after confirmation misses the period when the neural tube forms.",
-    "Supplementation is recommended for all women planning pregnancy, not only those with a family history.",
-    "The dose and timing described are both wrong."
-   ],
+   "explanations_wrong": {
+    "1": "Starting after confirmation misses the period when the neural tube forms.",
+    "2": "Supplementation is recommended for all women planning pregnancy, not only those with a family history.",
+    "3": "The dose and timing described are both wrong."
+   },
    "key_point": "Folic acid: 400 micrograms before conception and early pregnancy.",
    "id": "gulf-0694"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "Iron-deficiency anaemia in pregnancy is treated with oral iron, dietary advice and follow-up testing, with transfusion reserved for severe or symptomatic cases.",
-   "explanations_wrong": [
-    "Untreated anaemia increases the risk of preterm birth and postpartum haemorrhage.",
-    "Transfusion is not routine at this level.",
-    "Fluid restriction does not correct anaemia."
-   ],
+   "explanations_wrong": {
+    "1": "Untreated anaemia increases the risk of preterm birth and postpartum haemorrhage.",
+    "2": "Transfusion is not routine at this level.",
+    "3": "Fluid restriction does not correct anaemia."
+   },
    "key_point": "Pregnancy anaemia: iron, diet, recheck.",
    "id": "gulf-0695"
   },
@@ -411,11 +411,11 @@
     0
    ],
    "explanation_correct": "A labour that is not progressing needs review for obstruction, position or contraction strength, so the finding is reported while monitoring continues.",
-   "explanations_wrong": [
-    "Pushing before full dilatation risks cervical injury.",
-    "Stopping monitoring misses fetal compromise.",
-    "Sedation does not address poor progress and can mask problems."
-   ],
+   "explanations_wrong": {
+    "1": "Pushing before full dilatation risks cervical injury.",
+    "2": "Stopping monitoring misses fetal compromise.",
+    "3": "Sedation does not address poor progress and can mask problems."
+   },
    "key_point": "No progress in labour: report it, keep monitoring.",
    "id": "gulf-0696"
   },
@@ -437,11 +437,11 @@
     0
    ],
    "explanation_correct": "A growing swelling with falling haemoglobin suggests a subgaleal haemorrhage, which can be life threatening and needs urgent review.",
-   "explanations_wrong": [
-    "A fading bruise is an expected finding after instrumental birth.",
-    "Caput succedaneum is common and crosses suture lines by definition.",
-    "Moulding is a normal adaptation to labour."
-   ],
+   "explanations_wrong": {
+    "1": "A fading bruise is an expected finding after instrumental birth.",
+    "2": "Caput succedaneum is common and crosses suture lines by definition.",
+    "3": "Moulding is a normal adaptation to labour."
+   },
    "key_point": "After vacuum birth: a growing scalp swelling means report it.",
    "id": "gulf-0697"
   },
@@ -463,11 +463,11 @@
     0
    ],
    "explanation_correct": "Weighing soaked swabs and pads gives a measurable estimate, which allows early recognition of postpartum haemorrhage.",
-   "explanations_wrong": [
-    "Visual estimation alone underestimates loss.",
-    "Pad counts alone ignore how heavily each was soaked.",
-    "The woman's own estimate is not a measurement."
-   ],
+   "explanations_wrong": {
+    "1": "Visual estimation alone underestimates loss.",
+    "2": "Pad counts alone ignore how heavily each was soaked.",
+    "3": "The woman's own estimate is not a measurement."
+   },
    "key_point": "Blood loss: weigh the swabs and pads, keep a running total.",
    "id": "gulf-0698"
   },
@@ -489,11 +489,11 @@
     0
    ],
    "explanation_correct": "Newborns have low vitamin K stores and cannot yet make enough, so a single dose prevents serious bleeding in the first weeks of life.",
-   "explanations_wrong": [
-    "It has no effect on cord separation.",
-    "It does not affect the baby's weight or growth in the first week.",
-    "It does not prevent physiological jaundice."
-   ],
+   "explanations_wrong": {
+    "1": "It has no effect on cord separation.",
+    "2": "It does not affect the baby's weight or growth in the first week.",
+    "3": "It does not prevent physiological jaundice."
+   },
    "key_point": "Vitamin K at birth: prevents deficiency bleeding.",
    "id": "gulf-0699"
   },
@@ -515,11 +515,11 @@
     0
    ],
    "explanation_correct": "Drying, skin-to-skin contact and covering the head reduce heat loss, which matters because newborns lose heat quickly and cold stress causes hypoglycaemia.",
-   "explanations_wrong": [
-    "Cold water causes rapid heat loss.",
-    "A draught increases heat loss.",
-    "Leaving the baby uncovered to check colour increases cooling."
-   ],
+   "explanations_wrong": {
+    "1": "Cold water causes rapid heat loss.",
+    "2": "A draught increases heat loss.",
+    "3": "Leaving the baby uncovered to check colour increases cooling."
+   },
    "key_point": "Newborn warmth: dry, skin to skin, cover the head.",
    "id": "gulf-0700"
   },
@@ -541,11 +541,11 @@
     0
    ],
    "explanation_correct": "Cold reduces swelling in the first day and warmth later improves comfort, with prescribed analgesia that is compatible with breastfeeding.",
-   "explanations_wrong": [
-    "Direct heat in the first day increases swelling and can burn.",
-    "Prolonged sitting increases pressure and pain.",
-    "Suitable analgesia is available and needed for comfort and mobility."
-   ],
+   "explanations_wrong": {
+    "1": "Direct heat in the first day increases swelling and can burn.",
+    "2": "Prolonged sitting increases pressure and pain.",
+    "3": "Suitable analgesia is available and needed for comfort and mobility."
+   },
    "key_point": "Perineal pain: ice first, then warmth, with analgesia.",
    "id": "gulf-0701"
   },
@@ -567,11 +567,11 @@
     0
    ],
    "explanation_correct": "Multiple pregnancy carries higher risks of preterm birth, anaemia and growth problems, so antenatal follow-up is closer.",
-   "explanations_wrong": [
-    "The same schedule misses the higher risks of a multiple pregnancy.",
-    "Twins commonly deliver before term.",
-    "Adequate nutrition is important; restricting intake harms mother and babies."
-   ],
+   "explanations_wrong": {
+    "1": "The same schedule misses the higher risks of a multiple pregnancy.",
+    "2": "Twins commonly deliver before term.",
+    "3": "Adequate nutrition is important; restricting intake harms mother and babies."
+   },
    "key_point": "Twins: closer antenatal follow-up for preterm birth and anaemia.",
    "id": "gulf-0702"
   },
@@ -593,11 +593,11 @@
     0
    ],
    "explanation_correct": "Accurate balance means all intake and all output are measured and timed, so the running total shows a deficit or overload early.",
-   "explanations_wrong": [
-    "Intravenous fluid alone ignores oral intake and all output.",
-    "Estimation at the end of the day is not a measurement.",
-    "Recording on request misses most intake."
-   ],
+   "explanations_wrong": {
+    "1": "Intravenous fluid alone ignores oral intake and all output.",
+    "2": "Estimation at the end of the day is not a measurement.",
+    "3": "Recording on request misses most intake."
+   },
    "key_point": "Fluid balance: measure all intake and output, total each shift.",
    "id": "gulf-0703"
   },
@@ -619,11 +619,11 @@
     0
    ],
    "explanation_correct": "An upright position keeps the stomach above the level of the pharynx, which reduces regurgitation and aspiration during and after feeding.",
-   "explanations_wrong": [
-    "A flat position allows reflux into the pharynx.",
-    "A fast rate increases the risk of intolerance and aspiration.",
-    "Daily residual checks are too infrequent to detect intolerance."
-   ],
+   "explanations_wrong": {
+    "1": "A flat position allows reflux into the pharynx.",
+    "2": "A fast rate increases the risk of intolerance and aspiration.",
+    "3": "Daily residual checks are too infrequent to detect intolerance."
+   },
    "key_point": "Tube feeding: head up 30 to 45 degrees.",
    "id": "gulf-0704"
   },
@@ -645,11 +645,11 @@
     0
    ],
    "explanation_correct": "Inserting a cannula breaks the skin barrier and enters the circulation, so aseptic technique is required to prevent bloodstream infection.",
-   "explanations_wrong": [
-    "Washing intact skin needs clean technique, not aseptic.",
-    "Emptying a drainage bag uses standard precautions and clean technique.",
-    "Bed making does not involve a sterile field."
-   ],
+   "explanations_wrong": {
+    "1": "Washing intact skin needs clean technique, not aseptic.",
+    "2": "Emptying a drainage bag uses standard precautions and clean technique.",
+    "3": "Bed making does not involve a sterile field."
+   },
    "key_point": "Breaching skin or a sterile cavity needs aseptic technique.",
    "id": "gulf-0705"
   },
@@ -671,11 +671,11 @@
     0
    ],
    "explanation_correct": "Sitting up first allows the nurse to detect postural hypotension and dizziness before standing, which prevents a fall.",
-   "explanations_wrong": [
-    "Standing quickly increases the risk of fainting.",
-    "A hot drink does not prevent postural hypotension and delays mobilisation.",
-    "Walking alone on first mobilisation risks a fall."
-   ],
+   "explanations_wrong": {
+    "1": "Standing quickly increases the risk of fainting.",
+    "2": "A hot drink does not prevent postural hypotension and delays mobilisation.",
+    "3": "Walking alone on first mobilisation risks a fall."
+   },
    "key_point": "First mobilisation: sit up, check for dizziness, then stand.",
    "id": "gulf-0706"
   },
@@ -697,11 +697,11 @@
     0
    ],
    "explanation_correct": "Facing the patient so he can see the mouth and expression, speaking clearly without shouting and reducing noise makes speech easier to follow.",
-   "explanations_wrong": [
-    "Shouting from behind distorts sound and startles the patient.",
-    "Writing alone is unnecessary when speech can be made clearer.",
-    "Speaking quickly makes lip reading and comprehension harder."
-   ],
+   "explanations_wrong": {
+    "1": "Shouting from behind distorts sound and startles the patient.",
+    "2": "Writing alone is unnecessary when speech can be made clearer.",
+    "3": "Speaking quickly makes lip reading and comprehension harder."
+   },
    "key_point": "Hard of hearing: face the patient, speak clearly, cut background noise.",
    "id": "gulf-0707"
   },
@@ -723,11 +723,11 @@
     0
    ],
    "explanation_correct": "An unsafe staffing level must be escalated so the person in charge can redeploy staff or adjust the workload, and the plan should target the highest-risk patients first.",
-   "explanations_wrong": [
-    "Ignoring the shortfall leaves patients at risk without a record of the concern.",
-    "Reducing staff further makes the shift more unsafe.",
-    "Families cannot provide nursing care."
-   ],
+   "explanations_wrong": {
+    "1": "Reducing staff further makes the shift more unsafe.",
+    "2": "Ignoring the shortfall leaves patients at risk without a record of the concern.",
+    "3": "Families cannot provide nursing care."
+   },
    "key_point": "Unsafe staffing: escalate at once and plan around risk.",
    "id": "gulf-0708"
   },
@@ -749,11 +749,11 @@
     0
    ],
    "explanation_correct": "Records are legal documents, so errors are corrected with a single line, the correct information, and a signature and date, which keeps the original visible.",
-   "explanations_wrong": [
-    "Erasing or using correction fluid hides what was written.",
-    "Removing a page destroys the legal record.",
-    "Leaving a known error in the record misleads anyone who reads it."
-   ],
+   "explanations_wrong": {
+    "1": "Erasing or using correction fluid hides what was written.",
+    "2": "Removing a page destroys the legal record.",
+    "3": "Leaving a known error in the record misleads anyone who reads it."
+   },
    "key_point": "Record errors: single line, correct, sign, date.",
    "id": "gulf-0709"
   },
@@ -775,11 +775,11 @@
     0
    ],
    "explanation_correct": "Patient information is confidential and should be discussed only where it cannot be overheard, because initials and quiet voices do not protect identity.",
-   "explanations_wrong": [
-    "Initials with clinical detail can still identify a patient.",
-    "Speaking quietly in a lift does not protect confidentiality.",
-    "Visitors may know the patient or repeat what they hear."
-   ],
+   "explanations_wrong": {
+    "1": "Initials with clinical detail can still identify a patient.",
+    "2": "Speaking quietly in a lift does not protect confidentiality.",
+    "3": "Visitors may know the patient or repeat what they hear."
+   },
    "key_point": "Confidentiality: discuss patients only in private.",
    "id": "gulf-0710"
   }

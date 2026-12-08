@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -93,11 +93,11 @@
     "The LPN's five years of experience"
    ],
    "explanation_correct": "The client with new confusion, tachycardia and a raised lactate is deteriorating now and needs the charge nurse's attention and escalation first. The admissions, the new nurse and the experienced LPN are resourcing factors that shape the plan rather than the immediate clinical threat.",
-   "explanations_wrong": [
-    "The arriving clients need beds and assessments and none of them is as urgent as the client who is deteriorating now.",
-    "The new nurse's experience shapes which assignment she can safely take rather than being the priority cue.",
-    "The LPN's experience is an asset for planning and is not a cue that needs action."
-   ],
+   "explanations_wrong": {
+    "1": "The new nurse's experience shapes which assignment she can safely take rather than being the priority cue.",
+    "2": "The arriving clients need beds and assessments and none of them is as urgent as the client who is deteriorating now.",
+    "3": "The LPN's experience is an asset for planning and is not a cue that needs action."
+   },
    "key_point": "In a surge, the deteriorating client comes before the paperwork.",
    "case_id": "nclex-case-059",
    "cj_step": "recognize cues",
@@ -121,11 +121,11 @@
     "The new nurse should take this client to build her experience"
    ],
    "explanation_correct": "A client in possible septic shock needs the most experienced nurse or the charge nurse herself, plus escalation for help, because the assessment and interventions are time critical. A new nurse or an assistive person cannot carry this safely, and waiting for the admissions to settle delays resuscitation.",
-   "explanations_wrong": [
-    "A nurse in her second week cannot safely carry a client in septic shock without support.",
-    "An assistive person cannot assess or manage a client who may be in shock.",
-    "Waiting for the admissions to settle delays fluids and antibiotics in a deteriorating client."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting for the admissions to settle delays fluids and antibiotics in a deteriorating client.",
+    "1": "An assistive person cannot assess or manage a client who may be in shock.",
+    "3": "A nurse in her second week cannot safely carry a client in septic shock without support."
+   },
    "key_point": "Match the sickest client to the most experienced nurse.",
    "case_id": "nclex-case-059",
    "cj_step": "analyze cues",
@@ -149,11 +149,11 @@
     "Bed allocation for the four admissions"
    ],
    "explanation_correct": "Perfusion and escalation come first because minutes matter in shock. Bed allocation, orientation and breaks are all managed within the same hour but follow the clinical emergency.",
-   "explanations_wrong": [
-    "Bed allocation is important and can be done while the deteriorating client is being stabilised.",
-    "Orientation needs are met through the assignment plan rather than before the emergency.",
-    "Breaks are planned around the clinical needs of the shift, not ahead of them."
-   ],
+   "explanations_wrong": {
+    "0": "Orientation needs are met through the assignment plan rather than before the emergency.",
+    "2": "Breaks are planned around the clinical needs of the shift, not ahead of them.",
+    "3": "Bed allocation is important and can be done while the deteriorating client is being stabilised."
+   },
    "key_point": "Sickest client first, then the logistics.",
    "case_id": "nclex-case-059",
    "cj_step": "prioritize hypotheses",
@@ -177,11 +177,11 @@
     "All four nurses start the admissions first and see the deteriorating client afterwards"
    ],
    "explanation_correct": "The plan matches acuity to competence, keeps the charge nurse on the sickest client, escalates to the provider and uses the assistive person within their role. Starting with the admissions delays the emergency, the LPN cannot carry a client in shock, and an assistive person cannot complete an admission assessment.",
-   "explanations_wrong": [
-    "Starting with the admissions leaves the deteriorating client without assessment during the minutes that matter.",
-    "An LPN cannot carry a client in possible septic shock without RN assessment and judgement.",
-    "An assistive person cannot perform the assessment an admission requires."
-   ],
+   "explanations_wrong": {
+    "0": "An LPN cannot carry a client in possible septic shock without RN assessment and judgement.",
+    "2": "An assistive person cannot perform the assessment an admission requires.",
+    "3": "Starting with the admissions leaves the deteriorating client without assessment during the minutes that matter."
+   },
    "key_point": "Assign by acuity and competence, escalate in parallel.",
    "case_id": "nclex-case-059",
    "cj_step": "generate solutions",
@@ -205,11 +205,11 @@
     "Ignoring it because she has not made an error yet"
    ],
    "explanation_correct": "A new nurse who says she is overwhelmed needs her load reduced, her understanding checked and support built in, because an overloaded novice is how errors happen. Telling her to cope, adding complexity or waiting for an error all put clients at risk.",
-   "explanations_wrong": [
-    "Telling her to manage leaves a novice overloaded and increases the chance of a mistake.",
-    "Adding the most complex admission to an overwhelmed new nurse increases risk rather than confidence.",
-    "Waiting for an error before supporting an overwhelmed new nurse is a preventable harm to a client."
-   ],
+   "explanations_wrong": {
+    "1": "Adding the most complex admission to an overwhelmed new nurse increases risk rather than confidence.",
+    "2": "Telling her to manage leaves a novice overloaded and increases the chance of a mistake.",
+    "3": "Waiting for an error before supporting an overwhelmed new nurse is a preventable harm to a client."
+   },
    "key_point": "Support the overwhelmed novice before an error happens.",
    "case_id": "nclex-case-059",
    "cj_step": "take action",
@@ -233,11 +233,7 @@
     "The assignment plan worked, and the charge nurse should record what made it work for the next shift"
    ],
    "explanation_correct": "Matching acuity to competence, escalating early and supporting the novice produced a safe shift, and recording what worked helps the next shift. The unit was not quiet, the new nurse still needs support, and a stable client does not need transfer for its own sake.",
-   "explanations_wrong": [
-    "The shift was busy with four admissions and a deteriorating client, so it was not quiet.",
-    "A nurse in her second week still needs support even after one safe shift.",
-    "Transfer is decided on clinical need, and this client stabilised on the unit."
-   ],
+   "explanations_wrong": {},
    "key_point": "Record what worked so the next shift can repeat it.",
    "case_id": "nclex-case-059",
    "cj_step": "evaluate outcomes",
@@ -261,11 +257,11 @@
     "A heart rate of 104/min"
    ],
    "explanation_correct": "Bleeding from the gums, bruising at the site and a markedly raised aPTT show the overdose is producing a bleeding effect. The tachycardia is non-specific, the haemoglobin is still normal, and the platelet count is normal, so none of those is the cue that shows harm.",
-   "explanations_wrong": [
-    "A heart rate of 104/min is non-specific and does not by itself show bleeding.",
-    "A haemoglobin of 11.2 g/dL is normal, although it should be tracked for a fall.",
-    "A platelet count of 180,000/mm3 is normal and does not show the effect of the overdose."
-   ],
+   "explanations_wrong": {
+    "0": "A haemoglobin of 11.2 g/dL is normal, although it should be tracked for a fall.",
+    "2": "A platelet count of 180,000/mm3 is normal and does not show the effect of the overdose.",
+    "3": "A heart rate of 104/min is non-specific and does not by itself show bleeding."
+   },
    "key_point": "Overdose shows in bleeding and a very high aPTT.",
    "case_id": "nclex-case-060",
    "cj_step": "recognize cues",
@@ -289,11 +285,11 @@
     "The pump was programmed incorrectly"
    ],
    "explanation_correct": "A correct pump rate with a double-strength bag means the failure was in preparation and in the missing independent check of a high-alert drug, which is exactly where the safeguard should be. The programming, the protocol dose and the recorded weight were all correct.",
-   "explanations_wrong": [
-    "The pump was set at the correct rate for the prescribed dose.",
-    "The protocol dose of 18 units/kg/hour was applied correctly for 80 kg.",
-    "The weight of 80 kg was used correctly in the protocol calculation, so the error was not in the dose."
-   ],
+   "explanations_wrong": {
+    "0": "The weight of 80 kg was used correctly in the protocol calculation, so the error was not in the dose.",
+    "2": "The protocol dose of 18 units/kg/hour was applied correctly for 80 kg.",
+    "3": "The pump was set at the correct rate for the prescribed dose."
+   },
    "key_point": "High-alert drugs need an independent check of the preparation.",
    "case_id": "nclex-case-060",
    "cj_step": "analyze cues",
@@ -317,11 +313,11 @@
     "The client's anxiety about the infusion"
    ],
    "explanation_correct": "The client is over-anticoagulated now, so stopping the infusion, giving the antidote and monitoring for bleeding come first. The system fix, the client's anxiety and the paperwork follow once the bleeding risk is controlled.",
-   "explanations_wrong": [
-    "The system fix matters and is addressed after the client is safe.",
-    "Anxiety is real and follows the immediate control of the bleeding risk.",
-    "The incident report is completed after the clinical response."
-   ],
+   "explanations_wrong": {
+    "1": "The system fix matters and is addressed after the client is safe.",
+    "2": "The incident report is completed after the clinical response.",
+    "3": "Anxiety is real and follows the immediate control of the bleeding risk."
+   },
    "key_point": "Stop the harm first, then fix the system.",
    "case_id": "nclex-case-060",
    "cj_step": "prioritize hypotheses",
@@ -345,11 +341,11 @@
     "Stop the infusion, give the ordered protamine, monitor for bleeding hourly and repeat the aPTT as ordered"
    ],
    "explanation_correct": "Stopping the infusion, giving protamine to reverse heparin, monitoring for bleeding and repeating the aPTT are the response to this overdose. Halving the rate continues the overdose, vitamin K reverses warfarin, and waiting allows further bleeding.",
-   "explanations_wrong": [
-    "Halving the rate continues to deliver an overdose of a drug that is already causing bleeding.",
-    "Vitamin K reverses warfarin and has no effect on heparin, which is reversed with protamine.",
-    "Waiting for the next aPTT leaves the client over-anticoagulated with active bleeding."
-   ],
+   "explanations_wrong": {
+    "0": "Vitamin K reverses warfarin and has no effect on heparin, which is reversed with protamine.",
+    "1": "Halving the rate continues to deliver an overdose of a drug that is already causing bleeding.",
+    "2": "Waiting for the next aPTT leaves the client over-anticoagulated with active bleeding."
+   },
    "key_point": "Heparin overdose: stop, protamine, monitor, repeat aPTT.",
    "case_id": "nclex-case-060",
    "cj_step": "generate solutions",
@@ -373,11 +369,11 @@
     "Reporting the event through the incident system and taking part in the review of how high-alert infusions are checked"
    ],
    "explanation_correct": "Reporting and joining the review is what prevents a repeat, and a just review looks at the preparation and checking system rather than punishing one person. Hiding the event, blaming in handover or skipping the report because the client recovered all leave the same trap in place.",
-   "explanations_wrong": [
-    "Keeping the event private leaves the system unchanged and the risk in place for the next client.",
-    "Blaming a colleague in handover damages trust and does not fix the checking process.",
-    "A good outcome does not remove the need to report a serious medication error."
-   ],
+   "explanations_wrong": {
+    "0": "Keeping the event private leaves the system unchanged and the risk in place for the next client.",
+    "1": "A good outcome does not remove the need to report a serious medication error.",
+    "2": "Blaming a colleague in handover damages trust and does not fix the checking process."
+   },
    "key_point": "Report and review the system, not just the person.",
    "case_id": "nclex-case-060",
    "cj_step": "take action",
@@ -401,11 +397,11 @@
     "The change is unnecessary because the nurse was experienced"
    ],
    "explanation_correct": "An independent double check targets exactly the step that failed, and tracking its effect shows whether it works. No process guarantees safety, experience did not prevent this error, and applying it only to new staff misses the point.",
-   "explanations_wrong": [
-    "No process removes all risk, so the effect still needs to be tracked.",
-    "An experienced nurse made this error, which is why the check applies to everyone.",
-    "Restricting the check to new staff would not have prevented this event."
-   ],
+   "explanations_wrong": {
+    "0": "No process removes all risk, so the effect still needs to be tracked.",
+    "2": "Restricting the check to new staff would not have prevented this event.",
+    "3": "An experienced nurse made this error, which is why the check applies to everyone."
+   },
    "key_point": "Fix the step that failed and measure the result.",
    "case_id": "nclex-case-060",
    "cj_step": "evaluate outcomes",

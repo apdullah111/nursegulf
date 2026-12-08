@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -46,11 +46,11 @@
     0
    ],
    "explanation_correct": "Deep breathing and movement clear secretions and reduce the risk of complications.",
-   "explanations_wrong": [
-    "Keeping the patient flat and still promotes atelectasis and slows recovery from pneumonia.",
-    "Restricting fluids thickens the secretions and makes them harder to clear.",
-    "Daytime sedation prevents the activity and breathing exercises that help recovery."
-   ],
+   "explanations_wrong": {
+    "1": "Keeping the patient flat and still promotes atelectasis and slows recovery from pneumonia.",
+    "2": "Restricting fluids thickens the secretions and makes them harder to clear.",
+    "3": "Daytime sedation prevents the activity and breathing exercises that help recovery."
+   },
    "key_point": "Pneumonia: deep breaths and early movement.",
    "id": "gulf-0451"
   },
@@ -72,11 +72,11 @@
     2
    ],
    "explanation_correct": "Breathlessness and haemoptysis after thoracentesis may signal a pneumothorax or bleeding and need urgent review.",
-   "explanations_wrong": [
-    "Vigorous exercise straight after a thoracentesis is unsafe and not advised.",
-    "Laying the patient flat on the back does not address the possible complications.",
-    "The dressing after a thoracentesis stays in place until it is reviewed, not removed after an hour."
-   ],
+   "explanations_wrong": {
+    "0": "Laying the patient flat on the back does not address the possible complications.",
+    "1": "The dressing after a thoracentesis stays in place until it is reviewed, not removed after an hour.",
+    "3": "Vigorous exercise straight after a thoracentesis is unsafe and not advised."
+   },
    "key_point": "After thoracentesis: watch breathing and blood.",
    "id": "gulf-0452"
   },
@@ -98,11 +98,11 @@
     1
    ],
    "explanation_correct": "Regular night-time symptoms mean control is inadequate and the plan needs review.",
-   "explanations_wrong": [
-    "Stopping all inhalers because symptoms are mild risks an asthma attack, since the airways are still inflamed.",
-    "Hourly reliever use signals severe deterioration requiring urgent review.",
-    "Avoiding the asthma review appointment leaves the poor control untreated."
-   ],
+   "explanations_wrong": {
+    "0": "Hourly reliever use signals severe deterioration requiring urgent review.",
+    "2": "Avoiding the asthma review appointment leaves the poor control untreated.",
+    "3": "Stopping all inhalers because symptoms are mild risks an asthma attack, since the airways are still inflamed."
+   },
    "key_point": "Night symptoms mean control is poor: review the plan.",
    "id": "gulf-0453"
   },
@@ -124,11 +124,11 @@
     3
    ],
    "explanation_correct": "Completing the course eradicates the organism and prevents resistant relapse.",
-   "explanations_wrong": [
-    "Stopping the treatment when the symptoms improve causes relapse and resistance.",
-    "The medicine works over months, not within a week of starting.",
-    "The course protects against tuberculosis, not against all lung disease."
-   ],
+   "explanations_wrong": {
+    "0": "The medicine works over months, not within a week of starting.",
+    "1": "Stopping the treatment when the symptoms improve causes relapse and resistance.",
+    "2": "The course protects against tuberculosis, not against all lung disease."
+   },
    "key_point": "Tuberculosis: finish the whole course.",
    "id": "gulf-0454"
   },
@@ -150,11 +150,11 @@
     0
    ],
    "explanation_correct": "Spreading intake with all fluids counted keeps the restriction achievable and effective.",
-   "explanations_wrong": [
-    "Drinking all the fluids in the evening causes night-time breathlessness.",
-    "Fluids taken with medicines still count towards a fluid restriction.",
-    "Drinking more when thirsty without counting it breaks the fluid restriction."
-   ],
+   "explanations_wrong": {
+    "1": "Fluids taken with medicines still count towards a fluid restriction.",
+    "2": "Drinking all the fluids in the evening causes night-time breathlessness.",
+    "3": "Drinking more when thirsty without counting it breaks the fluid restriction."
+   },
    "key_point": "Fluid restriction: spread it out, count everything.",
    "id": "gulf-0455"
   },
@@ -176,11 +176,11 @@
     0
    ],
    "explanation_correct": "Antihypertensives control rather than cure, so stopping allows the pressure to rise.",
-   "explanations_wrong": [
-    "The medicine can be stopped once the pressure is normal is a common cause of stroke.",
-    "Dosing by symptom ignores the silent nature of hypertension.",
-    "Taking half the dose whenever feeling well is unsafe self-adjustment of an antihypertensive."
-   ],
+   "explanations_wrong": {
+    "1": "The medicine can be stopped once the pressure is normal is a common cause of stroke.",
+    "2": "Taking half the dose whenever feeling well is unsafe self-adjustment of an antihypertensive.",
+    "3": "Dosing by symptom ignores the silent nature of hypertension."
+   },
    "key_point": "Blood pressure normal on treatment means the treatment works.",
    "id": "gulf-0456"
   },
@@ -202,11 +202,11 @@
     0
    ],
    "explanation_correct": "Swallow screening before oral intake prevents aspiration after stroke.",
-   "explanations_wrong": [
-    "Giving a soft diet before the swallow screen risks aspiration.",
-    "Giving water with a straw increases the aspiration risk after a stroke.",
-    "Asking the family whether he can swallow cannot replace a swallow assessment."
-   ],
+   "explanations_wrong": {
+    "1": "Giving a soft diet before the swallow screen risks aspiration.",
+    "2": "Giving water with a straw increases the aspiration risk after a stroke.",
+    "3": "Asking the family whether he can swallow cannot replace a swallow assessment."
+   },
    "key_point": "Stroke: screen swallowing before food or drink.",
    "id": "gulf-0457"
   },
@@ -228,11 +228,11 @@
     3
    ],
    "explanation_correct": "The flaccid arm is at risk of subluxation and injury, so it is supported and never pulled.",
-   "explanations_wrong": [
-    "Pulling the affected arm can cause shoulder injury after a stroke.",
-    "An unsupported flaccid arm subluxes and causes shoulder pain.",
-    "Using the weak arm for intravenous access increases complications."
-   ],
+   "explanations_wrong": {
+    "0": "An unsupported flaccid arm subluxes and causes shoulder pain.",
+    "1": "Pulling the affected arm can cause shoulder injury after a stroke.",
+    "2": "Using the weak arm for intravenous access increases complications."
+   },
    "key_point": "Stroke: support the weak arm, never pull it.",
    "id": "gulf-0458"
   },
@@ -254,11 +254,11 @@
     0
    ],
    "explanation_correct": "Lying flat with fluids reduces post-puncture headache, which is reported if severe.",
-   "explanations_wrong": [
-    "Sitting upright immediately and walking after a lumbar puncture increases the headache.",
-    "Restricting all fluids for six hours worsens the post-puncture headache.",
-    "A hot bath does not help the headache after a lumbar puncture."
-   ],
+   "explanations_wrong": {
+    "1": "Sitting upright immediately and walking after a lumbar puncture increases the headache.",
+    "2": "Restricting all fluids for six hours worsens the post-puncture headache.",
+    "3": "A hot bath does not help the headache after a lumbar puncture."
+   },
    "key_point": "After lumbar puncture: flat, fluids, report headache.",
    "id": "gulf-0459"
   },
@@ -280,11 +280,11 @@
     0
    ],
    "explanation_correct": "A headache diary links attacks to food, sleep, stress and timing, which identifies the patient's triggers and guides prevention.",
-   "explanations_wrong": [
-    "Taking painkillers daily can cause medication-overuse headache.",
-    "Avoiding all foods with any possible trigger is an unhelpful restriction.",
-    "Sleeping as little as possible is itself a migraine trigger and makes attacks more likely."
-   ],
+   "explanations_wrong": {
+    "1": "Taking painkillers daily can cause medication-overuse headache.",
+    "2": "Avoiding all foods with any possible trigger is an unhelpful restriction.",
+    "3": "Sleeping as little as possible is itself a migraine trigger and makes attacks more likely."
+   },
    "key_point": "Migraine: keep a diary to find triggers.",
    "id": "gulf-0460"
   },
@@ -306,11 +306,11 @@
     2
    ],
    "explanation_correct": "Insulin is still needed on sick days, with glucose and ketone monitoring and fluid intake.",
-   "explanations_wrong": [
-    "Stopping insulin during illness in type 1 diabetes risks ketoacidosis.",
-    "Extra insulin without glucose monitoring during illness risks hypoglycaemia.",
-    "Drinking only sugary drinks worsens the hyperglycaemia during a sick day."
-   ],
+   "explanations_wrong": {
+    "0": "Drinking only sugary drinks worsens the hyperglycaemia during a sick day.",
+    "1": "Stopping insulin during illness in type 1 diabetes risks ketoacidosis.",
+    "3": "Extra insulin without glucose monitoring during illness risks hypoglycaemia."
+   },
    "key_point": "Sick days: keep insulin, check ketones, drink.",
    "id": "gulf-0461"
   },
@@ -332,11 +332,11 @@
     3
    ],
    "explanation_correct": "Adrenal crisis needs immediate steroid replacement with fluid resuscitation.",
-   "explanations_wrong": [
-    "Withholding steroids worsens the adrenal crisis that is causing the hypotension.",
-    "Sedation can mask the deterioration this patient is showing.",
-    "Oral fluids are inadequate in shock from an adrenal crisis and delay the needed steroid."
-   ],
+   "explanations_wrong": {
+    "0": "Oral fluids are inadequate in shock from an adrenal crisis and delay the needed steroid.",
+    "1": "Withholding steroids worsens the adrenal crisis that is causing the hypotension.",
+    "2": "Sedation can mask the deterioration this patient is showing."
+   },
    "key_point": "Adrenal crisis: steroid and fluids now.",
    "id": "gulf-0462"
   },
@@ -358,11 +358,11 @@
     2
    ],
    "explanation_correct": "Position check with gentle warm water flushing clears most blockages safely.",
-   "explanations_wrong": [
-    "Forcing the flush with a large syringe risks rupturing the nasogastric tube.",
-    "Using a wire to clear the tube can perforate the tube or the gut.",
-    "Leaving it blocked and stopping feeds indefinitely leaves the patient unfed."
-   ],
+   "explanations_wrong": {
+    "0": "Leaving it blocked and stopping feeds indefinitely leaves the patient unfed.",
+    "1": "Using a wire to clear the tube can perforate the tube or the gut.",
+    "3": "Forcing the flush with a large syringe risks rupturing the nasogastric tube."
+   },
    "key_point": "Blocked tube: check position, gentle warm flush.",
    "id": "gulf-0463"
   },
@@ -384,11 +384,11 @@
     2
    ],
    "explanation_correct": "Daily site care with the prescribed rotation prevents infection and buried bumper syndrome.",
-   "explanations_wrong": [
-    "A tight dressing over a gastrostomy traps moisture and hides infection.",
-    "Flushing the gastrostomy tube only once a day allows it to block.",
-    "Feeding a patient flat through a gastrostomy increases the aspiration risk."
-   ],
+   "explanations_wrong": {
+    "0": "Flushing the gastrostomy tube only once a day allows it to block.",
+    "1": "A tight dressing over a gastrostomy traps moisture and hides infection.",
+    "3": "Feeding a patient flat through a gastrostomy increases the aspiration risk."
+   },
    "key_point": "PEG: daily site care, flush, feed sitting up.",
    "id": "gulf-0464"
   },
@@ -410,11 +410,11 @@
     3
    ],
    "explanation_correct": "Bleeding and loss of the bruit are immediate threats to the patient and the access.",
-   "explanations_wrong": [
-    "The patient's weight gain is checked to plan dialysis, not as the first check.",
-    "The colour of the urine is not the priority check after haemodialysis.",
-    "The patient's appetite is not the immediate concern after dialysis; the access site must be checked first."
-   ],
+   "explanations_wrong": {
+    "0": "The patient's appetite is not the immediate concern after dialysis; the access site must be checked first.",
+    "1": "The patient's weight gain is checked to plan dialysis, not as the first check.",
+    "2": "The colour of the urine is not the priority check after haemodialysis."
+   },
    "key_point": "After dialysis: check bleeding and the bruit.",
    "id": "gulf-0465"
   },
@@ -436,11 +436,11 @@
     0
    ],
    "explanation_correct": "Straining captures the stone for analysis and fluids help it pass.",
-   "explanations_wrong": [
-    "Restricting fluids to reduce pain does not help the stone pass.",
-    "Discarding a passed stone loses the sample needed for analysis.",
-    "Taking a diuretic without advice may worsen the pain of renal colic."
-   ],
+   "explanations_wrong": {
+    "1": "Taking a diuretic without advice may worsen the pain of renal colic.",
+    "2": "Restricting fluids to reduce pain does not help the stone pass.",
+    "3": "Discarding a passed stone loses the sample needed for analysis."
+   },
    "key_point": "Renal colic: strain urine, drink fluids.",
    "id": "gulf-0466"
   },
@@ -462,11 +462,11 @@
     0
    ],
    "explanation_correct": "Neurovascular compromise under a cast is an emergency, and the cast must stay dry.",
-   "explanations_wrong": [
-    "Inserting a knitting needle inside the cast causes skin injury.",
-    "A hairdryer on a hot setting burns the skin under the plaster.",
-    "Powder applied inside a cast cakes and irritates the skin underneath."
-   ],
+   "explanations_wrong": {
+    "1": "Powder applied inside a cast cakes and irritates the skin underneath.",
+    "2": "Inserting a knitting needle inside the cast causes skin injury.",
+    "3": "A hairdryer on a hot setting burns the skin under the plaster."
+   },
    "key_point": "Cast: keep dry, report pain and numbness.",
    "id": "gulf-0467"
   },
@@ -488,11 +488,11 @@
     0
    ],
    "explanation_correct": "Gentle rinsing with prescribed solution and soft brushing prevents infection and improves comfort.",
-   "explanations_wrong": [
-    "A hard brush causes bleeding from inflamed, friable gums during chemotherapy.",
-    "Alcohol-based mouthwash irritates the ulcers and worsens the pain.",
-    "Avoiding all oral care until the ulcers heal increases the infection risk."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol-based mouthwash irritates the ulcers and worsens the pain.",
+    "2": "Avoiding all oral care until the ulcers heal increases the infection risk.",
+    "3": "A hard brush causes bleeding from inflamed, friable gums during chemotherapy."
+   },
    "key_point": "Mucositis: gentle rinses, soft brush.",
    "id": "gulf-0468"
   },
@@ -514,11 +514,11 @@
     3
    ],
    "explanation_correct": "A vaso-occlusive crisis is treated with oxygen, fluids and effective analgesia.",
-   "explanations_wrong": [
-    "Fluid restriction and cold exposure worsen the sickling in a crisis.",
-    "Bed rest alone without analgesia leaves the sickle cell pain untreated and prolongs the crisis.",
-    "Diuretics worsen the dehydration that drives a sickle cell crisis."
-   ],
+   "explanations_wrong": {
+    "0": "Bed rest alone without analgesia leaves the sickle cell pain untreated and prolongs the crisis.",
+    "1": "Fluid restriction and cold exposure worsen the sickling in a crisis.",
+    "2": "Diuretics worsen the dehydration that drives a sickle cell crisis."
+   },
    "key_point": "Sickle crisis: oxygen, fluids, analgesia.",
    "id": "gulf-0469"
   },
@@ -540,11 +540,11 @@
     2
    ],
    "explanation_correct": "Shingles spreads by contact with vesicle fluid, so lesions are covered and high-risk contacts avoided.",
-   "explanations_wrong": [
-    "No precautions are needed is wrong because contact with vesicle fluid spreads the virus.",
-    "Airborne precautions are not required for shingles outside disseminated disease.",
-    "Sharing towels and clothing can spread the varicella virus to family members."
-   ],
+   "explanations_wrong": {
+    "0": "No precautions are needed is wrong because contact with vesicle fluid spreads the virus.",
+    "1": "Airborne precautions are not required for shingles outside disseminated disease.",
+    "3": "Sharing towels and clothing can spread the varicella virus to family members."
+   },
    "key_point": "Shingles: cover lesions, protect high-risk contacts.",
    "id": "gulf-0470"
   },
@@ -566,11 +566,11 @@
     0
    ],
    "explanation_correct": "The first visit establishes history, baseline bloods and informed discussion of screening.",
-   "explanations_wrong": [
-    "A weight measurement alone is not part of the first antenatal assessment.",
-    "An ultrasound at 30 weeks is far too late for the first visit.",
-    "A decision about the delivery method is made much later, not at the first antenatal appointment."
-   ],
+   "explanations_wrong": {
+    "1": "A weight measurement alone is not part of the first antenatal assessment.",
+    "2": "A decision about the delivery method is made much later, not at the first antenatal appointment.",
+    "3": "An ultrasound at 30 weeks is far too late for the first visit."
+   },
    "key_point": "First visit: history, bloods, screening discussion.",
    "id": "gulf-0471"
   },
@@ -592,11 +592,11 @@
     1
    ],
    "explanation_correct": "Upright movement uses gravity, improves comfort and supports fetal position.",
-   "explanations_wrong": [
-    "Walking does not speed up the need for analgesia during labour.",
-    "Walking in labour does not prevent all complications; it shortens labour and improves comfort.",
-    "Fetal monitoring is still required even when walking in labour."
-   ],
+   "explanations_wrong": {
+    "0": "Walking in labour does not prevent all complications; it shortens labour and improves comfort.",
+    "2": "Walking does not speed up the need for analgesia during labour.",
+    "3": "Fetal monitoring is still required even when walking in labour."
+   },
    "key_point": "First stage: keep moving.",
    "id": "gulf-0472"
   },
@@ -618,11 +618,11 @@
     0
    ],
    "explanation_correct": "Warmth, breathing and continuous support reduce the need for pharmacological pain relief.",
-   "explanations_wrong": [
-    "Complete bed rest with no support increases the pain of labour.",
-    "Fluids are encouraged in labour, and avoiding all fluids is not a comfort measure.",
-    "Staying silent with no coaching removes support that helps the woman cope with contractions."
-   ],
+   "explanations_wrong": {
+    "1": "Staying silent with no coaching removes support that helps the woman cope with contractions.",
+    "2": "Complete bed rest with no support increases the pain of labour.",
+    "3": "Fluids are encouraged in labour, and avoiding all fluids is not a comfort measure."
+   },
    "key_point": "Labour comfort: warmth, breathing, support.",
    "id": "gulf-0473"
   },
@@ -644,11 +644,11 @@
     3
    ],
    "explanation_correct": "Forward-leaning and hands-and-knees positions relieve back pressure and may help rotation.",
-   "explanations_wrong": [
-    "Lying flat on the back with the legs straight increases back pressure.",
-    "Lying on the back with the head down is not used in labour at all.",
-    "Sitting still in one position does not relieve the posterior pressure."
-   ],
+   "explanations_wrong": {
+    "0": "Lying flat on the back with the legs straight increases back pressure.",
+    "1": "Lying on the back with the head down is not used in labour at all.",
+    "2": "Sitting still in one position does not relieve the posterior pressure."
+   },
    "key_point": "Occiput posterior: hands and knees, lean forward.",
    "id": "gulf-0474"
   },
@@ -670,11 +670,11 @@
     1
    ],
    "explanation_correct": "Fundal height, position and tone are the direct measures of involution and bleeding risk.",
-   "explanations_wrong": [
-    "Measuring the abdominal girth alone does not assess uterine involution.",
-    "Asking the woman how she feels does not assess uterine involution.",
-    "Auscultating the abdomen does not assess fundal involution after delivery."
-   ],
+   "explanations_wrong": {
+    "0": "Auscultating the abdomen does not assess fundal involution after delivery.",
+    "2": "Measuring the abdominal girth alone does not assess uterine involution.",
+    "3": "Asking the woman how she feels does not assess uterine involution."
+   },
    "key_point": "Involution: fundal height, position, tone.",
    "id": "gulf-0475"
   },
@@ -696,11 +696,11 @@
     2
    ],
    "explanation_correct": "Clean labelled containers with correct fridge or freezer storage preserve the milk safely.",
-   "explanations_wrong": [
-    "Storage at room temperature is limited to a short time before use.",
-    "Storing it in an unlabelled bottle risks it being given to the wrong baby.",
-    "A fridge door is too warm for storing breast milk for a week."
-   ],
+   "explanations_wrong": {
+    "0": "Storing it in an unlabelled bottle risks it being given to the wrong baby.",
+    "1": "Storage at room temperature is limited to a short time before use.",
+    "3": "A fridge door is too warm for storing breast milk for a week."
+   },
    "key_point": "Expressed milk: clean labelled container, fridge or freezer.",
    "id": "gulf-0476"
   },
@@ -722,11 +722,11 @@
     0
    ],
    "explanation_correct": "Hygiene with prompt reporting of infection signs supports healing.",
-   "explanations_wrong": [
-    "Scrubbing the caesarean wound with antiseptic damages the healing tissue.",
-    "A tight binder over the wound traps moisture and encourages infection.",
-    "Leaving the wound uncovered from the first day risks contamination."
-   ],
+   "explanations_wrong": {
+    "1": "A tight binder over the wound traps moisture and encourages infection.",
+    "2": "Scrubbing the caesarean wound with antiseptic damages the healing tissue.",
+    "3": "Leaving the wound uncovered from the first day risks contamination."
+   },
    "key_point": "Caesarean wound: clean, dry, report infection signs.",
    "id": "gulf-0477"
   },
@@ -748,11 +748,11 @@
     2
    ],
    "explanation_correct": "Weight loss up to about 10% is common, and feeding assessment with support and reweighing is the correct response.",
-   "explanations_wrong": [
-    "Stopping breastfeeding does not address the feeding problem.",
-    "Formula may be needed in some cases but only after assessment.",
-    "Reassuring without checking him misses poor feeding in a newborn who has lost weight."
-   ],
+   "explanations_wrong": {
+    "0": "Formula may be needed in some cases but only after assessment.",
+    "1": "Stopping breastfeeding does not address the feeding problem.",
+    "3": "Reassuring without checking him misses poor feeding in a newborn who has lost weight."
+   },
    "key_point": "Day four weight loss: check the feeding, reweigh.",
    "id": "gulf-0478"
   },
@@ -774,11 +774,11 @@
     0
    ],
    "explanation_correct": "Back sleeping in a clear cot reduces the risk of sudden infant death.",
-   "explanations_wrong": [
-    "Side sleeping with a pillow is unstable for a newborn and is not the safe position.",
-    "Sleeping on the front increases the risk of sudden infant death.",
-    "A soft mattress with a duvet increases the suffocation risk for a newborn."
-   ],
+   "explanations_wrong": {
+    "1": "Side sleeping with a pillow is unstable for a newborn and is not the safe position.",
+    "2": "A soft mattress with a duvet increases the suffocation risk for a newborn.",
+    "3": "Sleeping on the front increases the risk of sudden infant death."
+   },
    "key_point": "Safe sleep: back, clear cot, no soft bedding.",
    "id": "gulf-0479"
   },
@@ -800,11 +800,11 @@
     1
    ],
    "explanation_correct": "Screening is taken after feeding is established, usually between five and eight days.",
-   "explanations_wrong": [
-    "The first hour after birth is too early for reliable blood spot results.",
-    "Six months is far too late for treatable conditions to be detected.",
-    "Twelve months is far too late for the newborn blood spot screening, which is taken in the first week."
-   ],
+   "explanations_wrong": {
+    "0": "The first hour after birth is too early for reliable blood spot results.",
+    "2": "Six months is far too late for treatable conditions to be detected.",
+    "3": "Twelve months is far too late for the newborn blood spot screening, which is taken in the first week."
+   },
    "key_point": "Newborn screening: days five to eight.",
    "id": "gulf-0480"
   },
@@ -826,11 +826,11 @@
     1
    ],
    "explanation_correct": "Support and physiotherapy with paced activity manage pelvic girdle pain safely in pregnancy.",
-   "explanations_wrong": [
-    "Complete bed rest until delivery causes deconditioning and clot risk.",
-    "Avoiding all walking for the rest of pregnancy worsens function and fitness in pelvic girdle pain.",
-    "High-dose opioids are unsafe in pregnancy for pelvic girdle pain."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding all walking for the rest of pregnancy worsens function and fitness in pelvic girdle pain.",
+    "2": "High-dose opioids are unsafe in pregnancy for pelvic girdle pain.",
+    "3": "Complete bed rest until delivery causes deconditioning and clot risk."
+   },
    "key_point": "Pelvic girdle pain: belt, physiotherapy, pacing.",
    "id": "gulf-0481"
   },
@@ -852,11 +852,11 @@
     3
    ],
    "explanation_correct": "Movement reduces clot risk, and airline and insurance rules vary by stage of pregnancy.",
-   "explanations_wrong": [
-    "Sitting still for a whole flight increases the clot risk that movement prevents.",
-    "Travel risk and airline rules vary with gestation, so travel is not automatically safe at any stage.",
-    "Travel is not banned after twelve weeks in uncomplicated pregnancy."
-   ],
+   "explanations_wrong": {
+    "0": "Sitting still for a whole flight increases the clot risk that movement prevents.",
+    "1": "Travel is not banned after twelve weeks in uncomplicated pregnancy.",
+    "2": "Travel risk and airline rules vary with gestation, so travel is not automatically safe at any stage."
+   },
    "key_point": "Pregnancy travel: move often, check the rules.",
    "id": "gulf-0482"
   },
@@ -878,11 +878,11 @@
     1
    ],
    "explanation_correct": "A review at about six weeks checks physical recovery, mood and contraception.",
-   "explanations_wrong": [
-    "The day of discharge is too early for the routine postnatal review.",
-    "Three months is later than the routine postnatal check at six weeks.",
-    "Reviews are offered routinely, not only when problems occur."
-   ],
+   "explanations_wrong": {
+    "0": "Three months is later than the routine postnatal check at six weeks.",
+    "2": "Reviews are offered routinely, not only when problems occur.",
+    "3": "The day of discharge is too early for the routine postnatal review."
+   },
    "key_point": "Postnatal review: about six weeks.",
    "id": "gulf-0483"
   },
@@ -904,11 +904,11 @@
     0
    ],
    "explanation_correct": "Third-degree tears need analgesia, stool softeners and follow-up to protect the repair.",
-   "explanations_wrong": [
-    "A routine enema on day one puts pressure on the fresh perineal repair.",
-    "A third-degree tear needs follow-up; it cannot be left without review unless symptoms persist.",
-    "Immediate return to heavy lifting risks breakdown of the repaired third-degree tear."
-   ],
+   "explanations_wrong": {
+    "1": "A routine enema on day one puts pressure on the fresh perineal repair.",
+    "2": "A third-degree tear needs follow-up; it cannot be left without review unless symptoms persist.",
+    "3": "Immediate return to heavy lifting risks breakdown of the repaired third-degree tear."
+   },
    "key_point": "Third-degree tear: soft stools, analgesia, review.",
    "id": "gulf-0484"
   },
@@ -930,11 +930,11 @@
     2
    ],
    "explanation_correct": "Baby blues are common around day three, and listening with screening identifies those who need more help.",
-   "explanations_wrong": [
-    "Telling her she is not coping adds to her distress on day three.",
-    "Immediate psychiatric admission is a disproportionate response to this distress.",
-    "Ignoring it as something that will pass misses developing postnatal depression."
-   ],
+   "explanations_wrong": {
+    "0": "Ignoring it as something that will pass misses developing postnatal depression.",
+    "1": "Immediate psychiatric admission is a disproportionate response to this distress.",
+    "3": "Telling her she is not coping adds to her distress on day three."
+   },
    "key_point": "Day three tearfulness: listen and screen.",
    "id": "gulf-0485"
   },
@@ -956,11 +956,11 @@
     0
    ],
    "explanation_correct": "Early postoperative deterioration is detected by frequent observations under the protocol.",
-   "explanations_wrong": [
-    "Observations once at the end of the shift miss early deterioration.",
-    "Taking observations only if the patient complains misses silent deterioration.",
-    "Four-hourly observations are too infrequent immediately after surgery."
-   ],
+   "explanations_wrong": {
+    "1": "Four-hourly observations are too infrequent immediately after surgery.",
+    "2": "Taking observations only if the patient complains misses silent deterioration.",
+    "3": "Observations once at the end of the shift miss early deterioration."
+   },
    "key_point": "Postoperative: observe at the protocol frequency.",
    "id": "gulf-0486"
   },
@@ -982,11 +982,11 @@
     3
    ],
    "explanation_correct": "The scale scores eye opening, verbal response and best motor response.",
-   "explanations_wrong": [
-    "Pulse, blood pressure and respiration are recorded separately and are not part of the Glasgow Coma Scale.",
-    "Pupils are recorded alongside but are not part of the score.",
-    "Grip strength, gait and balance are not part of the Glasgow Coma Scale."
-   ],
+   "explanations_wrong": {
+    "0": "Pulse, blood pressure and respiration are recorded separately and are not part of the Glasgow Coma Scale.",
+    "1": "Grip strength, gait and balance are not part of the Glasgow Coma Scale.",
+    "2": "Pupils are recorded alongside but are not part of the score."
+   },
    "key_point": "GCS: eyes, voice, motor.",
    "id": "gulf-0487"
   },
@@ -1008,11 +1008,7 @@
     0
    ],
    "explanation_correct": "A complete chart records every intake and output source so the balance is meaningful.",
-   "explanations_wrong": [
-    "Intravenous fluids are only part of the intake on a fluid balance chart.",
-    "Urine output is only part of the output and is not the whole fluid balance chart.",
-    "Oral intake is only part of the intake; intravenous fluids and other sources also count."
-   ],
+   "explanations_wrong": {},
    "key_point": "Fluid chart: every input and output.",
    "id": "gulf-0488"
   },
@@ -1034,11 +1030,11 @@
     0
    ],
    "explanation_correct": "Rolling soiled linen away from the body and bagging it without shaking prevents organisms being dispersed into the air and onto uniforms.",
-   "explanations_wrong": [
-    "Shaking soiled linen spreads organisms into the air and is not how it should be handled.",
-    "Placing the linen on the floor beside the bed is not a safe place for it.",
-    "Carrying it against your uniform contaminates your clothing."
-   ],
+   "explanations_wrong": {
+    "1": "Carrying it against your uniform contaminates your clothing.",
+    "2": "Placing the linen on the floor beside the bed is not a safe place for it.",
+    "3": "Shaking soiled linen spreads organisms into the air and is not how it should be handled."
+   },
    "key_point": "Linen: roll, bag, never shake.",
    "id": "gulf-0489"
   },
@@ -1060,11 +1056,11 @@
     3
    ],
    "explanation_correct": "Correct sling and weight limits with functioning equipment prevent falls and injury.",
-   "explanations_wrong": [
-    "Checking only that the battery is charged does not ensure the hoist is safe.",
-    "Whether the patient is hungry is irrelevant to the safety checks before using a hoist.",
-    "Whether the curtains are open does not affect the safety of using a mechanical hoist."
-   ],
+   "explanations_wrong": {
+    "0": "Whether the curtains are open does not affect the safety of using a mechanical hoist.",
+    "1": "Whether the patient is hungry is irrelevant to the safety checks before using a hoist.",
+    "2": "Checking only that the battery is charged does not ensure the hoist is safe."
+   },
    "key_point": "Hoist: right sling, weight limit, safe equipment.",
    "id": "gulf-0490"
   },
@@ -1086,11 +1082,11 @@
     2
    ],
    "explanation_correct": "Local policy defines an acceptable window, commonly around thirty minutes either side.",
-   "explanations_wrong": [
-    "Any time during the shift is far too wide a window for a medicine due at 10:00.",
-    "Giving it only exactly at 10:00 is not practical for every medicine.",
-    "Giving the medicine whenever convenient that day is not a safe guide to the time window."
-   ],
+   "explanations_wrong": {
+    "0": "Any time during the shift is far too wide a window for a medicine due at 10:00.",
+    "1": "Giving it only exactly at 10:00 is not practical for every medicine.",
+    "3": "Giving the medicine whenever convenient that day is not a safe guide to the time window."
+   },
    "key_point": "Medicines: give within the agreed time window.",
    "id": "gulf-0491"
   },
@@ -1112,11 +1108,11 @@
     2
    ],
    "explanation_correct": "Warmth and clear nails allow reliable light transmission and an accurate reading.",
-   "explanations_wrong": [
-    "A cold finger with dark nail polish distorts the oximeter reading.",
-    "Movement produces unreliable oximeter readings, so an earlobe of a moving patient is a poor site.",
-    "A finger with an intravenous cannula is not the preferred site for a probe."
-   ],
+   "explanations_wrong": {
+    "0": "A cold finger with dark nail polish distorts the oximeter reading.",
+    "1": "A finger with an intravenous cannula is not the preferred site for a probe.",
+    "3": "Movement produces unreliable oximeter readings, so an earlobe of a moving patient is a poor site."
+   },
    "key_point": "Oximetry: warm finger, no polish.",
    "id": "gulf-0492"
   },
@@ -1138,11 +1134,11 @@
     3
    ],
    "explanation_correct": "Rapid fresh bleeding needs immediate escalation and close observation for shock.",
-   "explanations_wrong": [
-    "Emptying the drain and recording it later hides the rate of blood loss.",
-    "Clamping the drain can cause blood to accumulate internally.",
-    "200 mL of fresh blood in an hour is not an expected finding."
-   ],
+   "explanations_wrong": {
+    "0": "Clamping the drain can cause blood to accumulate internally.",
+    "1": "200 mL of fresh blood in an hour is not an expected finding.",
+    "2": "Emptying the drain and recording it later hides the rate of blood loss."
+   },
    "key_point": "Fast bloody drainage: report and monitor.",
    "id": "gulf-0493"
   },
@@ -1164,11 +1160,11 @@
     2
    ],
    "explanation_correct": "Warm water with clean-to-dirty washing protects skin and prevents cross contamination.",
-   "explanations_wrong": [
-    "Very hot water damages the skin and does not remove more bacteria during a bed bath.",
-    "The perineal area is washed last, not first, to avoid spreading organisms.",
-    "Leaving the patient uncovered causes heat loss and distress."
-   ],
+   "explanations_wrong": {
+    "0": "The perineal area is washed last, not first, to avoid spreading organisms.",
+    "1": "Leaving the patient uncovered causes heat loss and distress.",
+    "3": "Very hot water damages the skin and does not remove more bacteria during a bed bath."
+   },
    "key_point": "Bed bath: warm water, clean to dirty.",
    "id": "gulf-0494"
   },
@@ -1190,11 +1186,11 @@
     0
    ],
    "explanation_correct": "Acuity and skill mix determine safe staffing, and preferences follow once safety is met.",
-   "explanations_wrong": [
-    "The staff's preferred shifts alone can leave an unsafe skill mix.",
-    "Seniority alone does not guarantee the right skills for the shift.",
-    "The number of staff who requested leave is considered after safety."
-   ],
+   "explanations_wrong": {
+    "1": "Seniority alone does not guarantee the right skills for the shift.",
+    "2": "The staff's preferred shifts alone can leave an unsafe skill mix.",
+    "3": "The number of staff who requested leave is considered after safety."
+   },
    "key_point": "Roster: acuity and skills first.",
    "id": "gulf-0495"
   },
@@ -1216,11 +1212,11 @@
     3
    ],
    "explanation_correct": "Measurements and vital signs are routine and within assistant scope, while assessment and planning are not.",
-   "explanations_wrong": [
-    "Completing the nursing history is part of the assessment and stays with the nurse.",
-    "Deciding the plan of care is a nursing responsibility, not an assistant task.",
-    "Explaining the consent form needs a qualified professional, not the assistant."
-   ],
+   "explanations_wrong": {
+    "0": "Explaining the consent form needs a qualified professional, not the assistant.",
+    "1": "Deciding the plan of care is a nursing responsibility, not an assistant task.",
+    "2": "Completing the nursing history is part of the assessment and stays with the nurse."
+   },
    "key_point": "Assistant: measurements, not assessment.",
    "id": "gulf-0496"
   },
@@ -1242,11 +1238,11 @@
     3
    ],
    "explanation_correct": "A discharge lounge frees beds for admissions while patients are monitored before leaving.",
-   "explanations_wrong": [
-    "A discharge lounge allows patients to stay longer is the opposite of its purpose.",
-    "Discharge planning is still needed before a patient uses the lounge.",
-    "A discharge lounge does not reduce the need for nursing assessment before discharge."
-   ],
+   "explanations_wrong": {
+    "0": "Discharge planning is still needed before a patient uses the lounge.",
+    "1": "A discharge lounge does not reduce the need for nursing assessment before discharge.",
+    "2": "A discharge lounge allows patients to stay longer is the opposite of its purpose."
+   },
    "key_point": "Discharge lounge: free beds, keep patients safe.",
    "id": "gulf-0497"
   },
@@ -1268,11 +1264,11 @@
     1
    ],
    "explanation_correct": "Audit measures practice against a standard and drives improvement.",
-   "explanations_wrong": [
-    "A clinical audit is not a disciplinary tool and is not used to identify staff for discipline.",
-    "A clinical audit usually requires good documentation; it does not reduce it.",
-    "A clinical audit complements incident reporting and does not replace it."
-   ],
+   "explanations_wrong": {
+    "0": "A clinical audit complements incident reporting and does not replace it.",
+    "2": "A clinical audit is not a disciplinary tool and is not used to identify staff for discipline.",
+    "3": "A clinical audit usually requires good documentation; it does not reduce it."
+   },
    "key_point": "Audit: measure against the standard, improve.",
    "id": "gulf-0498"
   },
@@ -1294,11 +1290,11 @@
     0
    ],
    "explanation_correct": "Supportive listening with encouragement to seek help protects the colleague and patients.",
-   "explanations_wrong": [
-    "Telling them to work harder adds pressure without addressing the distress.",
-    "Sharing the conversation with the team breaches the trust she placed in you.",
-    "Ignoring it to respect privacy leaves the colleague unsupported."
-   ],
+   "explanations_wrong": {
+    "1": "Ignoring it to respect privacy leaves the colleague unsupported.",
+    "2": "Telling them to work harder adds pressure without addressing the distress.",
+    "3": "Sharing the conversation with the team breaches the trust she placed in you."
+   },
    "key_point": "Distressed colleague: listen, encourage help.",
    "id": "gulf-0499"
   },
@@ -1320,11 +1316,11 @@
     2
    ],
    "explanation_correct": "Errors are reported and monitored so the patient is safe and the system can improve.",
-   "explanations_wrong": [
-    "Saying nothing because there was no harm hides a preventable error from the system.",
-    "Changing the record to hide the error is falsification of documentation.",
-    "Waiting to see whether the patient notices the error is unsafe."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting to see whether the patient notices the error is unsafe.",
+    "1": "Saying nothing because there was no harm hides a preventable error from the system.",
+    "3": "Changing the record to hide the error is falsification of documentation."
+   },
    "key_point": "Error: report, monitor, document.",
    "id": "gulf-0500"
   }

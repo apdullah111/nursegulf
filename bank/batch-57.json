@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "A new nurse needs direct supervision with central line care, which carries a bloodstream infection risk if handled incorrectly.",
-   "explanations_wrong": [
-    "Checking only at the end of the shift leaves the client exposed.",
-    "Another new nurse cannot provide the needed supervision.",
-    "Removing the learning opportunity without explanation does not develop competence."
-   ],
+   "explanations_wrong": {
+    "1": "Checking only at the end of the shift leaves the client exposed.",
+    "2": "Another new nurse cannot provide the needed supervision.",
+    "3": "Removing the learning opportunity without explanation does not develop competence."
+   },
    "key_point": "New nurse, high-risk device: direct supervision.",
    "id": "nclex-0829"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Hypoglycaemia with confusion needs immediate treatment, because the brain is already affected.",
-   "explanations_wrong": [
-    "A request for a shower can wait until the urgent client is treated.",
-    "Discharge advice is not urgent.",
-    "A routine dressing is not time critical."
-   ],
+   "explanations_wrong": {
+    "1": "A request for a shower can wait until the urgent client is treated.",
+    "2": "Discharge advice is not urgent.",
+    "3": "A routine dressing is not time critical."
+   },
    "key_point": "Confused and hypoglycaemic: treat first.",
    "id": "nclex-0830"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Confidentiality applies to family as well, so information is shared only with the client's consent.",
-   "explanations_wrong": [
-    "Family relationship does not create a right to information.",
-    "Normal results are still confidential.",
-    "Involving others breaches confidentiality further."
-   ],
+   "explanations_wrong": {
+    "1": "Family relationship does not create a right to information.",
+    "2": "Normal results are still confidential.",
+    "3": "Involving others breaches confidentiality further."
+   },
    "key_point": "Family requests: only with the client's permission.",
    "id": "nclex-0831"
   },
@@ -129,11 +129,7 @@
     0
    ],
    "explanation_correct": "A late entry with the actual time and a signature keeps the record accurate and honest.",
-   "explanations_wrong": [
-    "Backdating an entry misrepresents the record.",
-    "Omitting it loses clinical information.",
-    "Another nurse cannot record an observation she did not take."
-   ],
+   "explanations_wrong": {},
    "key_point": "Missed entry: late entry, real time, signed.",
    "id": "nclex-0832"
   },
@@ -155,11 +151,11 @@
     0
    ],
    "explanation_correct": "Understanding the medicine is essential for safety, so a trained interpreter supports the teaching alongside written material.",
-   "explanations_wrong": [
-    "A relative may not convey the information accurately.",
-    "Written information alone does not allow questions.",
-    "Skipping teaching leaves the client at risk of error."
-   ],
+   "explanations_wrong": {
+    "1": "A relative may not convey the information accurately.",
+    "2": "Written information alone does not allow questions.",
+    "3": "Skipping teaching leaves the client at risk of error."
+   },
    "key_point": "Language barrier: trained interpreter plus written information.",
    "id": "nclex-0833"
   },
@@ -181,11 +177,11 @@
     0
    ],
    "explanation_correct": "Rotating sites prevents skin irritation, and heat increases absorption unpredictably.",
-   "explanations_wrong": [
-    "The same site causes irritation and poor absorption.",
-    "Heat can cause a dangerous drop in blood pressure.",
-    "Patches are not cut; the prescription is reviewed instead."
-   ],
+   "explanations_wrong": {
+    "1": "Heat can cause a dangerous drop in blood pressure.",
+    "2": "The same site causes irritation and poor absorption.",
+    "3": "Patches are not cut; the prescription is reviewed instead."
+   },
    "key_point": "Nitroglycerin patch: rotate sites, no heat.",
    "id": "nclex-0834"
   },
@@ -207,11 +203,11 @@
     0
    ],
    "explanation_correct": "Repeated vomiting risks dehydration and electrolyte loss, so these are assessed alongside giving the prescribed antiemetic.",
-   "explanations_wrong": [
-    "Taste is not a clinical consideration here.",
-    "Food brought by the family is not relevant to the assessment.",
-    "Mobility does not guide antiemetic assessment."
-   ],
+   "explanations_wrong": {
+    "1": "Taste is not a clinical consideration here.",
+    "2": "Food brought by the family is not relevant to the assessment.",
+    "3": "Mobility does not guide antiemetic assessment."
+   },
    "key_point": "Vomiting: assess hydration and electrolytes.",
    "id": "nclex-0835"
   },
@@ -233,11 +229,11 @@
     0
    ],
    "explanation_correct": "Bleeding with haematuria suggests over-anticoagulation, so it is reported and clotting studies checked.",
-   "explanations_wrong": [
-    "Continuing without review risks serious bleeding.",
-    "An extra dose worsens the bleeding.",
-    "Massage increases bruising and tissue damage."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing without review risks serious bleeding.",
+    "2": "An extra dose worsens the bleeding.",
+    "3": "Massage increases bruising and tissue damage."
+   },
    "key_point": "Heparin with bleeding: report and check clotting.",
    "id": "nclex-0836"
   },
@@ -259,11 +255,11 @@
     0
    ],
    "explanation_correct": "Even spacing maintains drug levels above the concentration needed to inhibit the organism.",
-   "explanations_wrong": [
-    "Spacing does not change the total number of doses.",
-    "Food restrictions are separate from timing.",
-    "The course length is set by the infection."
-   ],
+   "explanations_wrong": {
+    "1": "Spacing does not change the total number of doses.",
+    "2": "Food restrictions are separate from timing.",
+    "3": "The course length is set by the infection."
+   },
    "key_point": "Antibiotics: even intervals keep steady levels.",
    "id": "nclex-0837"
   },
@@ -285,11 +281,11 @@
     0
    ],
    "explanation_correct": "Bedside labelling against two identifiers prevents specimens being attributed to the wrong client.",
-   "explanations_wrong": [
-    "Labelling away from the bedside invites error.",
-    "Labelling in batches risks mixing specimens.",
-    "Bed numbers are not identifiers."
-   ],
+   "explanations_wrong": {
+    "1": "Labelling away from the bedside invites error.",
+    "2": "Labelling in batches risks mixing specimens.",
+    "3": "Bed numbers are not identifiers."
+   },
    "key_point": "Specimens: label at the bedside with two identifiers.",
    "id": "nclex-0838"
   },
@@ -311,11 +307,11 @@
     0
    ],
    "explanation_correct": "Less restrictive measures are tried first, and they often address the reason for restlessness.",
-   "explanations_wrong": [
-    "Restraints are used only when other measures fail.",
-    "Four raised rails increase injury risk if he climbs over.",
-    "Sedation requires a prescribed order and is not the first measure."
-   ],
+   "explanations_wrong": {
+    "1": "Restraints are used only when other measures fail.",
+    "2": "Four raised rails increase injury risk if he climbs over.",
+    "3": "Sedation requires a prescribed order and is not the first measure."
+   },
    "key_point": "Restlessness: supervision and meeting needs come first.",
    "id": "nclex-0839"
   },
@@ -337,11 +333,11 @@
     0
    ],
    "explanation_correct": "A low braked bed with a reachable call bell reduces the risk of falls and injury.",
-   "explanations_wrong": [
-    "A high bed with no brakes is a serious hazard.",
-    "A call bell on the floor cannot be reached.",
-    "No brakes allow the bed to move."
-   ],
+   "explanations_wrong": {
+    "1": "A high bed with no brakes is a serious hazard.",
+    "2": "A call bell on the floor cannot be reached.",
+    "3": "No brakes allow the bed to move."
+   },
    "key_point": "Leave the bed low, braked, call bell in reach.",
    "id": "nclex-0840"
   },
@@ -363,11 +359,11 @@
     0
    ],
    "explanation_correct": "Fever, sputum production and tachypnoea reflect infection in the lung, though older clients may present with confusion alone.",
-   "explanations_wrong": [
-    "Bradycardia with hypertension is not typical.",
-    "Oedema suggests fluid overload.",
-    "Polyuria with thirst suggests hyperglycaemia."
-   ],
+   "explanations_wrong": {
+    "1": "Bradycardia with hypertension is not typical.",
+    "2": "Oedema suggests fluid overload.",
+    "3": "Polyuria with thirst suggests hyperglycaemia."
+   },
    "key_point": "Pneumonia: fever, sputum, tachypnoea; confusion in older clients.",
    "id": "nclex-0841"
   },
@@ -389,11 +385,11 @@
     0
    ],
    "explanation_correct": "Lying flat redistributes fluid to the lungs, causing breathlessness at night, which is why the head of the bed is raised.",
-   "explanations_wrong": [
-    "Sedation would worsen the underlying problem.",
-    "The pattern with heart failure points to fluid, not asthma.",
-    "Waking breathless is not a normal age-related finding."
-   ],
+   "explanations_wrong": {
+    "1": "Sedation would worsen the underlying problem.",
+    "2": "The pattern with heart failure points to fluid, not asthma.",
+    "3": "Waking breathless is not a normal age-related finding."
+   },
    "key_point": "Night breathlessness relieved by sitting up: fluid in the lungs.",
    "id": "nclex-0842"
   },
@@ -415,11 +411,11 @@
     0
    ],
    "explanation_correct": "Sudden focal neurological deficits indicate a stroke and need immediate assessment.",
-   "explanations_wrong": [
-    "Gradual weakness over months suggests another cause.",
-    "Tremor at rest suggests a different condition.",
-    "Leg pain on walking suggests claudication."
-   ],
+   "explanations_wrong": {
+    "1": "Gradual weakness over months suggests another cause.",
+    "2": "Tremor at rest suggests a different condition.",
+    "3": "Leg pain on walking suggests claudication."
+   },
    "key_point": "Sudden facial droop, arm weakness, slurred speech: stroke.",
    "id": "nclex-0843"
   },
@@ -441,11 +437,11 @@
     0
    ],
    "explanation_correct": "Soap and water after toileting and before eating reduces the spread of infection in children.",
-   "explanations_wrong": [
-    "Gel is useful but soap and water is preferred when hands are soiled.",
-    "Washing once a day is not enough to prevent the spread of infection.",
-    "Organisms are present without visible dirt."
-   ],
+   "explanations_wrong": {
+    "1": "Gel is useful but soap and water is preferred when hands are soiled.",
+    "2": "Washing once a day is not enough to prevent the spread of infection.",
+    "3": "Organisms are present without visible dirt."
+   },
    "key_point": "Children: soap and water after toileting and before eating.",
    "id": "nclex-0844"
   },
@@ -467,11 +463,11 @@
     0
    ],
    "explanation_correct": "Shade, clothing and a hat protect an infant's thin skin without relying on sunscreen.",
-   "explanations_wrong": [
-    "Sunscreen is not the first choice for very young infants.",
-    "Sunbeds are harmful at any age.",
-    "Direct sun causes burning quickly."
-   ],
+   "explanations_wrong": {
+    "1": "Sunscreen is not the first choice for very young infants.",
+    "2": "Sunbeds are harmful at any age.",
+    "3": "Direct sun causes burning quickly."
+   },
    "key_point": "Infants: shade, clothing, hat.",
    "id": "nclex-0845"
   },
@@ -493,11 +489,11 @@
     0
    ],
    "explanation_correct": "Balance and strength training improves stability and reduces falls, which is more effective than avoiding activity.",
-   "explanations_wrong": [
-    "Prolonged sitting causes weakness and increases risk.",
-    "Limiting walking to carpet does not build balance.",
-    "Avoiding exercise increases frailty and falls."
-   ],
+   "explanations_wrong": {
+    "1": "Prolonged sitting causes weakness and increases risk.",
+    "2": "Limiting walking to carpet does not build balance.",
+    "3": "Avoiding exercise increases frailty and falls."
+   },
    "key_point": "Older adults: balance and strength exercise reduces falls.",
    "id": "nclex-0846"
   },
@@ -519,11 +515,11 @@
     0
    ],
    "explanation_correct": "Frequent mouth care keeps a dependent client comfortable and prevents mucosal infection and dental problems.",
-   "explanations_wrong": [
-    "Once daily is not enough for a dependent client.",
-    "Twice weekly allows significant problems to develop.",
-    "Care is planned, not only given on request."
-   ],
+   "explanations_wrong": {
+    "1": "Once daily is not enough for a dependent client.",
+    "2": "Twice weekly allows significant problems to develop.",
+    "3": "Care is planned, not only given on request."
+   },
    "key_point": "Dependent client: mouth care regularly and after meals.",
    "id": "nclex-0847"
   },
@@ -545,11 +541,11 @@
     0
    ],
    "explanation_correct": "Shaking linen releases particles that can be inhaled or settle on surfaces, so linen is handled gently and bagged.",
-   "explanations_wrong": [
-    "Wrinkled sheets are not the reason linen is handled gently.",
-    "Saving time is not the reason for handling linen this way.",
-    "Mattress damage is not the concern."
-   ],
+   "explanations_wrong": {
+    "1": "Wrinkled sheets are not the reason linen is handled gently.",
+    "2": "Saving time is not the reason for handling linen this way.",
+    "3": "Mattress damage is not the concern."
+   },
    "key_point": "Bed making: never shake linen.",
    "id": "nclex-0848"
   },
@@ -571,11 +567,11 @@
     0
    ],
    "explanation_correct": "A pillow between the knees keeps the spine and hips aligned and prevents the knees pressing together.",
-   "explanations_wrong": [
-    "The pillow does not stop the client rolling onto his back.",
-    "The pillow does not raise the legs above the level of the heart.",
-    "Bed making is not the purpose."
-   ],
+   "explanations_wrong": {
+    "1": "The pillow does not stop the client rolling onto his back.",
+    "2": "The pillow does not raise the legs above the level of the heart.",
+    "3": "Bed making is not the purpose."
+   },
    "key_point": "Side-lying: pillow between the knees.",
    "id": "nclex-0849"
   },
@@ -597,11 +593,11 @@
     0
    ],
    "explanation_correct": "Nail beds are used to assess colour and capillary refill, and polish hides those signs during anaesthesia.",
-   "explanations_wrong": [
-    "Infection prevention is not the main reason.",
-    "Polish does not affect the anaesthetic.",
-    "Theatre cleanliness is not the reason."
-   ],
+   "explanations_wrong": {
+    "1": "Infection prevention is not the main reason.",
+    "2": "Polish does not affect the anaesthetic.",
+    "3": "Theatre cleanliness is not the reason."
+   },
    "key_point": "Before surgery: remove nail polish so nail beds can be assessed.",
    "id": "nclex-0850"
   },
@@ -623,11 +619,11 @@
     0
    ],
    "explanation_correct": "Returning bowel function is what allows oral intake, and absent sounds mean food would not be tolerated.",
-   "explanations_wrong": [
-    "Fluid allowance is set by prescription.",
-    "Flatus and bowel actions are still assessed.",
-    "Pain is assessed on its own and is not shown by bowel sounds."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid allowance is set by prescription.",
+    "2": "Flatus and bowel actions are still assessed.",
+    "3": "Pain is assessed on its own and is not shown by bowel sounds."
+   },
    "key_point": "Advance diet only when bowel function has returned.",
    "id": "nclex-0851"
   },
@@ -649,11 +645,11 @@
     0
    ],
    "explanation_correct": "Small steps build a sense of achievement, which supports recovery better than demands or doing everything for him.",
-   "explanations_wrong": [
-    "Doing everything removes the chance to build confidence.",
-    "Telling him to try harder adds pressure without support.",
-    "Waiting for him to ask leaves his hygiene needs unmet."
-   ],
+   "explanations_wrong": {
+    "1": "Doing everything removes the chance to build confidence.",
+    "2": "Telling him to try harder adds pressure without support.",
+    "3": "Waiting for him to ask leaves his hygiene needs unmet."
+   },
    "key_point": "Depression: small achievable goals with praise.",
    "id": "nclex-0852"
   },
@@ -675,11 +671,11 @@
     0
    ],
    "explanation_correct": "Calm limit setting with an alternative reduces escalation and protects other clients.",
-   "explanations_wrong": [
-    "Shouting back escalates the situation.",
-    "Ignoring it allows harm to others.",
-    "Restraint is a last resort and is not the first response."
-   ],
+   "explanations_wrong": {
+    "1": "Shouting back escalates the situation.",
+    "2": "Ignoring it allows harm to others.",
+    "3": "Restraint is a last resort and is not the first response."
+   },
    "key_point": "Aggression: calm limits, offer an alternative.",
    "id": "nclex-0853"
   }

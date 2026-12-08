@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Anaphylaxis is treated by stopping the trigger and giving adrenaline at once, which is the only drug that reverses the airway and circulation collapse.",
-   "explanations_wrong": [
-    "Slowing the infusion keeps the trigger going.",
-    "An antihistamine does not reverse anaphylaxis and the infusion must stop.",
-    "Waiting for the team allows the reaction to progress."
-   ],
+   "explanations_wrong": {
+    "1": "Slowing the infusion keeps the trigger going.",
+    "2": "An antihistamine does not reverse anaphylaxis and the infusion must stop.",
+    "3": "Waiting for the team allows the reaction to progress."
+   },
    "key_point": "Anaphylaxis: stop the trigger, give adrenaline, call for help.",
    "id": "gulf-1230"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "A saline soaked sterile cover protects the tissue, a bent knee position reduces the tension on the wound and the team is called for urgent repair.",
-   "explanations_wrong": [
-    "Pushing the bowel back causes injury and infection.",
-    "Leaving it uncovered allows the tissue to dry and become infected.",
-    "Sitting up and coughing increases the tension and worsens the dehiscence."
-   ],
+   "explanations_wrong": {
+    "1": "Pushing the bowel back causes injury and infection.",
+    "2": "Leaving it uncovered allows the tissue to dry and become infected.",
+    "3": "Sitting up and coughing increases the tension and worsens the dehiscence."
+   },
    "key_point": "Dehiscence: saline soaked cover, knees bent, call the team.",
    "id": "gulf-1231"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Restlessness with a tender lower abdomen suggests retention, which is assessed, reported and relieved, since an over-full bladder can be damaged.",
-   "explanations_wrong": [
-    "Waiting allows the bladder to over-distend.",
-    "Firm pressure on a full bladder can cause injury.",
-    "Recording no output without acting leaves the problem untreated."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting allows the bladder to over-distend.",
+    "2": "Firm pressure on a full bladder can cause injury.",
+    "3": "Recording no output without acting leaves the problem untreated."
+   },
    "key_point": "After surgery: no urine with a tender abdomen means retention.",
    "id": "gulf-1232"
   },
@@ -125,11 +125,7 @@
     0
    ],
    "explanation_correct": "A client who cannot report pain still feels it, and a behavioural tool with a search for the cause is how that pain is recognised and treated.",
-   "explanations_wrong": [
-    "Waiting for a verbal score means the pain is never treated.",
-    "Grimacing and guarding are signs of pain.",
-    "Sedation does not treat the pain and hides the signs."
-   ],
+   "explanations_wrong": {},
    "key_point": "Dementia: use a behavioural pain tool and treat the cause.",
    "id": "gulf-1233"
   },
@@ -151,11 +147,11 @@
     0
    ],
    "explanation_correct": "A stroke can impair swallowing without obvious signs, so nothing is given by mouth until the screen shows it is safe.",
-   "explanations_wrong": [
-    "Trial sips risk aspiration in an unsafe swallow.",
-    "A soft diet still requires a safe swallow.",
-    "Thickened fluids are used after assessment, not instead of it."
-   ],
+   "explanations_wrong": {
+    "1": "Trial sips risk aspiration in an unsafe swallow.",
+    "2": "A soft diet still requires a safe swallow.",
+    "3": "Thickened fluids are used after assessment, not instead of it."
+   },
    "key_point": "Stroke: nil by mouth until the swallow screen.",
    "id": "gulf-1234"
   },
@@ -177,11 +173,11 @@
     0
    ],
    "explanation_correct": "Moving the frame first and then stepping into it keeps the client balanced and the weight going through the frame.",
-   "explanations_wrong": [
-    "Walking quickly with a lifted frame loses the support.",
-    "Leaning on a frame held in front does not give a stable base.",
-    "Frames are used on level ground, not stairs."
-   ],
+   "explanations_wrong": {
+    "1": "Walking quickly with a lifted frame loses the support.",
+    "2": "Leaning on a frame held in front does not give a stable base.",
+    "3": "Frames are used on level ground, not stairs."
+   },
    "key_point": "Walking frame: frame forward first, then step in.",
    "id": "gulf-1235"
   },
@@ -203,11 +199,11 @@
     0
    ],
    "explanation_correct": "Rinsing removes the steroid left in the mouth, which is what causes thrush and hoarseness.",
-   "explanations_wrong": [
-    "Rinsing does not change how long the inhaler lasts.",
-    "The dose reaching the lungs is set by the technique, not the rinse.",
-    "Rinsing is about the local effect in the mouth."
-   ],
+   "explanations_wrong": {
+    "1": "Rinsing does not change how long the inhaler lasts.",
+    "2": "The dose reaching the lungs is set by the technique, not the rinse.",
+    "3": "Rinsing is about the local effect in the mouth."
+   },
    "key_point": "Inhaled steroid: rinse the mouth after each dose.",
    "id": "gulf-1236"
   },
@@ -229,11 +225,11 @@
     0
    ],
    "explanation_correct": "Fasting changes the insulin requirement, so the dose is adjusted by the team and the glucose is monitored through the fast.",
-   "explanations_wrong": [
-    "The usual dose without adjustment risks hypoglycaemia.",
-    "Stopping all insulin risks very high glucose in a client who needs it.",
-    "Skipping the checks removes the safety net."
-   ],
+   "explanations_wrong": {
+    "1": "The usual dose without adjustment risks hypoglycaemia.",
+    "2": "Stopping all insulin risks very high glucose in a client who needs it.",
+    "3": "Skipping the checks removes the safety net."
+   },
    "key_point": "Fasting with diabetes: adjusted insulin and glucose checks.",
    "id": "gulf-1237"
   },
@@ -255,11 +251,11 @@
     0
    ],
    "explanation_correct": "Raised pressure with protein in the urine is the combination that identifies pre-eclampsia and the need for closer monitoring.",
-   "explanations_wrong": [
-    "Fluid intake is not measured by urine protein.",
-    "Protein in the urine is not a normal finding in pregnancy.",
-    "The baby's position is found by examination and scan."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid intake is not measured by urine protein.",
+    "2": "Protein in the urine is not a normal finding in pregnancy.",
+    "3": "The baby's position is found by examination and scan."
+   },
    "key_point": "Raised pressure plus proteinuria: think pre-eclampsia.",
    "id": "gulf-1238"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "Feeding releases oxytocin, which makes the uterus contract, so the cramps are a sign of normal involution.",
-   "explanations_wrong": [
-    "Infection usually brings fever and offensive loss, not just cramping with feeds.",
-    "The pain is the uterus contracting, not failing to.",
-    "Pain is assessed and relieved, not ignored."
-   ],
+   "explanations_wrong": {
+    "1": "Infection usually brings fever and offensive loss, not just cramping with feeds.",
+    "2": "The pain is the uterus contracting, not failing to.",
+    "3": "Pain is assessed and relieved, not ignored."
+   },
    "key_point": "After-pains: normal involution, stronger during feeds.",
    "id": "gulf-1239"
   },
@@ -307,11 +303,7 @@
     0
    ],
    "explanation_correct": "Frequent milk intake increases stooling, which carries bilirubin out of the body, and it maintains hydration in a baby who is sleepy.",
-   "explanations_wrong": [
-    "Sleepiness is a sign of jaundice, not the aim of feeding.",
-    "Feeds do not affect the measurement.",
-    "Some babies still need treatment for jaundice."
-   ],
+   "explanations_wrong": {},
    "key_point": "Jaundice: frequent feeds help clear bilirubin.",
    "id": "gulf-1240"
   },
@@ -333,11 +325,11 @@
     0
    ],
    "explanation_correct": "A double check catches a discrepancy in stock, prescription or record before a dose is given, which is what the control exists to prevent.",
-   "explanations_wrong": [
-    "The reason is accuracy, not seniority.",
-    "The checking nurse does not necessarily give the dose.",
-    "The keys are part of the control but not the reason for the check."
-   ],
+   "explanations_wrong": {
+    "1": "The reason is accuracy, not seniority.",
+    "2": "The checking nurse does not necessarily give the dose.",
+    "3": "The keys are part of the control but not the reason for the check."
+   },
    "key_point": "Controlled drugs: two nurses check stock, prescription, record.",
    "id": "gulf-1241"
   },
@@ -359,11 +351,11 @@
     0
    ],
    "explanation_correct": "Storage outside the recommended range can make a medicine ineffective or unsafe, so the temperature is checked and recorded.",
-   "explanations_wrong": [
-    "Staff drinks are never stored with medicines.",
-    "The reason is stability, not speed of action.",
-    "The clinical reason comes before any audit use."
-   ],
+   "explanations_wrong": {
+    "1": "Staff drinks are never stored with medicines.",
+    "2": "The reason is stability, not speed of action.",
+    "3": "The clinical reason comes before any audit use."
+   },
    "key_point": "Medicine fridge: daily temperature check for stability.",
    "id": "gulf-1242"
   },
@@ -385,11 +377,11 @@
     0
    ],
    "explanation_correct": "A rising score is the trigger to escalate at once, and the policy sets out who is contacted and how quickly.",
-   "explanations_wrong": [
-    "Waiting allows the deterioration to continue.",
-    "A rising score means closer observation and escalation, not less.",
-    "Sedation masks the signs and does not treat the cause."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting allows the deterioration to continue.",
+    "2": "A rising score means closer observation and escalation, not less.",
+    "3": "Sedation masks the signs and does not treat the cause."
+   },
    "key_point": "Rising early warning score: escalate at once.",
    "id": "gulf-1243"
   },
@@ -411,11 +403,11 @@
     "Give a cough suppressant to settle the wheeze"
    ],
    "explanation_correct": "Upright positioning with oxygen, repeated reliever doses and the prescribed steroid with senior help are the actions that treat a severe attack. Sedation and cough suppression are dangerous, and she should not be left alone.",
-   "explanations_wrong": [
-    "Sedation in a severe asthma attack can cause respiratory arrest.",
-    "A cough suppressant does not treat the bronchospasm and hides the severity.",
-    "Leaving a client alone in a severe attack removes the observation that could save her."
-   ],
+   "explanations_wrong": {
+    "3": "Leaving a client alone in a severe attack removes the observation that could save her.",
+    "4": "Sedation in a severe asthma attack can cause respiratory arrest.",
+    "5": "A cough suppressant does not treat the bronchospasm and hides the severity."
+   },
    "key_point": "Severe asthma: oxygen, reliever, steroid, senior help.",
    "correct_index": 0,
    "correct_indices": [
@@ -443,11 +435,11 @@
     "Separating him from the mother to complete the paperwork"
    ],
    "explanation_correct": "Drying, skin to skin contact, Apgar assessment at one and five minutes and keeping the head covered are the first steps that support breathing and warmth. Routine suctioning is not needed in a vigorous baby, and bathing and separation can wait.",
-   "explanations_wrong": [
-    "Routine suctioning of a vigorous baby is unnecessary and can cause bradycardia.",
-    "Bathing straight away cools the baby and removes the protective vernix.",
-    "Separation for paperwork delays the contact and feeding that matter most."
-   ],
+   "explanations_wrong": {
+    "3": "Bathing straight away cools the baby and removes the protective vernix.",
+    "4": "Routine suctioning of a vigorous baby is unnecessary and can cause bradycardia.",
+    "5": "Separation for paperwork delays the contact and feeding that matter most."
+   },
    "key_point": "Newborn: dry, skin to skin, assess, keep warm.",
    "correct_index": 0,
    "correct_indices": [
@@ -475,11 +467,11 @@
     "Removing the intravenous cannula before the assessment"
    ],
    "explanation_correct": "Fundal tone, blood loss and the pulse and pressure are the checks that detect bleeding in the first hours. Hourly weighing of the baby and unassisted walking are not part of the assessment, and the cannula is not removed before it.",
-   "explanations_wrong": [
-    "Weighing the baby hourly is not part of the maternal assessment.",
-    "Walking unaided tests nothing useful and risks a faint.",
-    "Removing the cannula before assessment removes access that may be needed."
-   ],
+   "explanations_wrong": {
+    "3": "Weighing the baby hourly is not part of the maternal assessment.",
+    "4": "Walking unaided tests nothing useful and risks a faint.",
+    "5": "Removing the cannula before assessment removes access that may be needed."
+   },
    "key_point": "Two hours after birth: fundus, loss, pulse, pressure.",
    "correct_index": 0,
    "correct_indices": [
@@ -507,11 +499,11 @@
     "Leaving the bathroom door locked so clients are not disturbed"
    ],
    "explanation_correct": "Risk assessment, keeping what the client needs within reach and a clear lit environment are the measures that prevent falls. Routine rails and sedation add risk, and a locked bathroom door is dangerous.",
-   "explanations_wrong": [
-    "Routine bed rails are not appropriate for every client and can be climbed.",
-    "Routine sedation increases confusion and falls.",
-    "A locked bathroom door prevents help reaching a client who falls."
-   ],
+   "explanations_wrong": {
+    "3": "Routine bed rails are not appropriate for every client and can be climbed.",
+    "4": "Routine sedation increases confusion and falls.",
+    "5": "A locked bathroom door prevents help reaching a client who falls."
+   },
    "key_point": "Falls bundle: assess, reachable essentials, clear lit space.",
    "correct_index": 0,
    "correct_indices": [
@@ -539,11 +531,11 @@
     "Leaving the tube untied so it can be changed easily"
    ],
    "explanation_correct": "Humidification, suction readiness, spare equipment and stoma care are the core of safe tracheostomy care. Plugging the tube obstructs the airway, cotton wool sheds fibres into it and an untied tube can be displaced.",
-   "explanations_wrong": [
-    "Plugging the tube obstructs the airway and can be fatal.",
-    "Cotton wool sheds fibres that can enter the airway.",
-    "An untied tube can come out, which is an emergency."
-   ],
+   "explanations_wrong": {
+    "3": "Plugging the tube obstructs the airway and can be fatal.",
+    "4": "Cotton wool sheds fibres that can enter the airway.",
+    "5": "An untied tube can come out, which is an emergency."
+   },
    "key_point": "Tracheostomy: humidify, suction ready, clean the stoma, secure the tube.",
    "correct_index": 0,
    "correct_indices": [
@@ -571,10 +563,10 @@
     "Withholding the antibiotic until the sputum result returns"
    ],
    "explanation_correct": "Fluids, upright breathing exercises with supported coughing, on-time antibiotics and regular observations are what support recovery and catch deterioration. Complete bed rest in a flat position and delaying the antibiotic both worsen the outcome.",
-   "explanations_wrong": [
-    "Lying flat with complete rest allows secretions to pool and the bases to collapse.",
-    "Delaying the antibiotic until the culture returns leaves the infection untreated."
-   ],
+   "explanations_wrong": {
+    "4": "Lying flat with complete rest allows secretions to pool and the bases to collapse.",
+    "5": "Delaying the antibiotic until the culture returns leaves the infection untreated."
+   },
    "key_point": "Pneumonia: fluids, upright deep breathing, on-time antibiotic, observe.",
    "correct_index": 0,
    "correct_indices": [
@@ -603,10 +595,10 @@
     "Give an antipyretic and consider the matter settled"
    ],
    "explanation_correct": "Escalation, cultures before antibiotics where possible, the prescribed antibiotic within the pathway time and close fluid and urine monitoring are the actions that change the outcome in sepsis. Waiting and treating only the fever delays treatment.",
-   "explanations_wrong": [
-    "Waiting for a routine round delays treatment that is time critical.",
-    "Treating the fever alone does not treat the infection or the poor perfusion."
-   ],
+   "explanations_wrong": {
+    "4": "Waiting for a routine round delays treatment that is time critical.",
+    "5": "Treating the fever alone does not treat the infection or the poor perfusion."
+   },
    "key_point": "Sepsis: escalate, culture, antibiotic in time, watch fluids and urine.",
    "correct_index": 0,
    "correct_indices": [
@@ -631,11 +623,11 @@
     "2"
    ],
    "explanation_correct": "20 mEq is the whole 10 mL vial, since the vial holds 20 mEq.",
-   "explanations_wrong": [
-    "5 mL would give only 10 mEq, half the prescription.",
-    "20 mL would be twice the prescribed amount.",
-    "2 mL would give only 4 mEq, a fifth of the prescribed amount."
-   ],
+   "explanations_wrong": {
+    "1": "5 mL would give only 10 mEq, half the prescription.",
+    "2": "20 mL would be twice the prescribed amount.",
+    "3": "2 mL would give only 4 mEq, a fifth of the prescribed amount."
+   },
    "key_point": "Match the prescribed amount to the strength of the vial.",
    "correct_index": 0,
    "correct_indices": [
@@ -657,11 +649,11 @@
     "410"
    ],
    "explanation_correct": "150 plus 200 plus 120 plus 60 gives 530 mL for the shift.",
-   "explanations_wrong": [
-    "470 mL leaves out the ice cream that she also took.",
-    "590 mL counts more than was recorded.",
-    "410 mL leaves out the soup and the ice cream she also had."
-   ],
+   "explanations_wrong": {
+    "1": "470 mL leaves out the ice cream that she also took.",
+    "2": "590 mL counts more than was recorded.",
+    "3": "410 mL leaves out the soup and the ice cream she also had."
+   },
    "key_point": "Oral intake: add every item taken by mouth.",
    "correct_index": 0,
    "correct_indices": [
@@ -685,11 +677,11 @@
     "Skin warm and dry"
    ],
    "explanation_correct": "Fever with rigors, new back or flank pain and dark red urine are the signs of an acute haemolytic transfusion reaction and the transfusion must be stopped at once. The pressure is falling as a consequence, the respiratory rate is only mildly raised and warm dry skin is not a specific sign.",
-   "explanations_wrong": [
-    "A falling pressure follows the reaction rather than being one of its defining signs.",
-    "A respiratory rate of 20/min is only mildly raised.",
-    "Warm dry skin does not indicate a transfusion reaction."
-   ],
+   "explanations_wrong": {
+    "3": "A falling pressure follows the reaction rather than being one of its defining signs.",
+    "4": "A respiratory rate of 20/min is only mildly raised.",
+    "5": "Warm dry skin does not indicate a transfusion reaction."
+   },
    "key_point": "Transfusion reaction: fever with rigors, back pain, dark urine.",
    "correct_index": 0,
    "correct_indices": [
@@ -715,11 +707,11 @@
     "Nipples painful throughout"
    ],
    "explanation_correct": "A content baby with frequent soft yellow stools and six or more wet nappies a day is feeding well. A weight loss of 8% by day three is within the usual range but needs watching, and short painful feeds suggest the attachment needs help.",
-   "explanations_wrong": [
-    "A weight loss of 8% by day three is within the usual range and is monitored rather than a sign of good feeding.",
-    "Five minute feeds may mean the baby is not draining the breast.",
-    "Pain throughout the feed suggests the attachment needs adjusting."
-   ],
+   "explanations_wrong": {
+    "3": "A weight loss of 8% by day three is within the usual range and is monitored rather than a sign of good feeding.",
+    "4": "Five minute feeds may mean the baby is not draining the breast.",
+    "5": "Pain throughout the feed suggests the attachment needs adjusting."
+   },
    "key_point": "Feeding well: content, yellow stools, six wet nappies a day.",
    "correct_index": 0,
    "correct_indices": [
@@ -744,11 +736,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Assessment and the judgement about whether treatment is working need the nurse, while personal care and routine measurement of stable clients fit the assistant's training.",
-   "explanations_wrong": [
-    "Helping a stable client with a shower is within the assistant's role.",
-    "Recording routine observations of stable clients is within the assistant's role.",
-    "Deciding whether pain relief has worked needs the nurse's own assessment."
-   ],
    "key_point": "Assessment and evaluation stay with the nurse; routine care can be delegated.",
    "interaction": {
     "kind": "matrix",
@@ -775,7 +762,12 @@
      }
     ]
    },
-   "id": "gulf-1255"
+   "id": "gulf-1255",
+   "row_notes": [
+    "Helping a stable client with a shower is within the assistant's role.",
+    "Recording routine observations of stable clients is within the assistant's role.",
+    "Deciding whether pain relief has worked needs the nurse's own assessment."
+   ]
   },
   {
    "track": "gulf",
@@ -792,11 +784,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Sweating with tremor, hunger and confusion is the adrenergic picture of a low glucose, while sighing breathing with a fruity smell, thirst and large urine volumes belong to a very high glucose.",
-   "explanations_wrong": [
-    "Deep sighing breathing with a fruity smell points to a very high glucose with ketones.",
-    "Thirst with large urine volumes is a feature of a high glucose, not a low one.",
-    "Blurred vision with faintness fits a low glucose rather than a high one."
-   ],
    "key_point": "Low glucose: sweaty, shaky, hungry, confused.",
    "interaction": {
     "kind": "matrix",
@@ -823,7 +810,12 @@
      }
     ]
    },
-   "id": "gulf-1256"
+   "id": "gulf-1256",
+   "row_notes": [
+    "Deep sighing breathing with a fruity smell points to a very high glucose with ketones.",
+    "Thirst with large urine volumes is a feature of a high glucose, not a low one.",
+    "Blurred vision with faintness fits a low glucose rather than a high one."
+   ]
   }
  ]
 }

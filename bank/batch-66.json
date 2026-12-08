@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "Reading the order back confirms the drug and dose, which is where verbal orders go wrong.",
-   "explanations_wrong": [
-    "Recording at the end of the shift relies on memory.",
-    "Passing the order to a colleague breaks the chain of accountability.",
-    "Waiting delays a treatment that may be needed now."
-   ],
+   "explanations_wrong": {
+    "1": "Recording at the end of the shift relies on memory.",
+    "2": "Passing the order to a colleague breaks the chain of accountability.",
+    "3": "Waiting delays a treatment that may be needed now."
+   },
    "key_point": "Verbal orders: write, read back, then act.",
    "id": "nclex-1073"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Information is shared only with people the client has agreed to, and identity on the phone has to be checked.",
-   "explanations_wrong": [
-    "A claim of family relationship is not proof of consent.",
-    "Even a general statement discloses information.",
-    "Reading the plan discloses far more than a caller may be entitled to."
-   ],
+   "explanations_wrong": {
+    "1": "A claim of family relationship is not proof of consent.",
+    "2": "Even a general statement discloses information.",
+    "3": "Reading the plan discloses far more than a caller may be entitled to."
+   },
    "key_point": "Phone enquiries: confirm consent before disclosing.",
    "id": "nclex-1074"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "A move at night costs sleep and orientation, which raises the risk of confusion and falls.",
-   "explanations_wrong": [
-    "Cleaning schedules are not the reason.",
-    "Lifting equipment is available at night.",
-    "Meal times are not affected by a bed move."
-   ],
+   "explanations_wrong": {
+    "1": "Cleaning schedules are not the reason.",
+    "2": "Lifting equipment is available at night.",
+    "3": "Meal times are not affected by a bed move."
+   },
    "key_point": "Avoid night moves: sleep and orientation matter.",
    "id": "nclex-1075"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "Assessment and reporting come first, because the client may need treatment and the team needs to know.",
-   "explanations_wrong": [
-    "Waiting delays any treatment the error requires.",
-    "Recording a false entry is falsification.",
-    "Misleading the client removes his chance to be monitored."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting delays any treatment the error requires.",
+    "2": "Recording a false entry is falsification.",
+    "3": "Misleading the client removes his chance to be monitored."
+   },
    "key_point": "Medication error: assess, report, then document honestly.",
    "id": "nclex-1076"
   },
@@ -153,11 +153,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "The drug lowers urate slowly, so attacks settle over weeks and a rash needs reporting because it can signal a reaction.",
-   "explanations_wrong": [
-    "An hour is far too soon for the urate to fall.",
-    "Stopping between attacks allows the urate to rise again.",
-    "Alcohol still triggers attacks and still needs limiting."
-   ],
+   "explanations_wrong": {
+    "1": "An hour is far too soon for the urate to fall.",
+    "2": "Stopping between attacks allows the urate to rise again.",
+    "3": "Alcohol still triggers attacks and still needs limiting."
+   },
    "key_point": "Allopurinol: weeks to work, keep taking it, report a rash."
   },
   {
@@ -178,11 +178,11 @@
     0
    ],
    "explanation_correct": "Pressing on the tear duct keeps the drug on the eye surface and limits systemic effects.",
-   "explanations_wrong": [
-    "Stinging is not what the pressure changes.",
-    "Reducing run off is a small part of the purpose.",
-    "Bottle life is unaffected by the technique."
-   ],
+   "explanations_wrong": {
+    "1": "Stinging is not what the pressure changes.",
+    "2": "Reducing run off is a small part of the purpose.",
+    "3": "Bottle life is unaffected by the technique."
+   },
    "key_point": "Eye drops: press the inner corner after instilling.",
    "id": "nclex-1078"
   },
@@ -204,11 +204,11 @@
     0
    ],
    "explanation_correct": "The sublingual route bypasses the gut and gives a rapid effect when the pain needs relieving now.",
-   "explanations_wrong": [
-    "Taste is not the reason for the route.",
-    "Gastric protection is unrelated to this drug.",
-    "Swallowing it slows the effect the client needs."
-   ],
+   "explanations_wrong": {
+    "1": "Taste is not the reason for the route.",
+    "2": "Gastric protection is unrelated to this drug.",
+    "3": "Swallowing it slows the effect the client needs."
+   },
    "key_point": "GTN: under the tongue for fast absorption.",
    "id": "nclex-1079"
   },
@@ -230,11 +230,11 @@
     0
    ],
    "explanation_correct": "Cool storage keeps insulin potent, while freezing destroys it.",
-   "explanations_wrong": [
-    "Freezing inactivates the insulin.",
-    "Warmth degrades the insulin so it loses its effect.",
-    "Sunlight and heat break it down."
-   ],
+   "explanations_wrong": {
+    "1": "Freezing inactivates the insulin.",
+    "2": "Warmth degrades the insulin so it loses its effect.",
+    "3": "Sunlight and heat break it down."
+   },
    "key_point": "Insulin: refrigerate, never freeze.",
    "id": "nclex-1080"
   },
@@ -256,11 +256,11 @@
     0
    ],
    "explanation_correct": "Removing people from danger comes first, and the alarm and containment follow.",
-   "explanations_wrong": [
-    "Searching for the cause delays the evacuation.",
-    "Notes are not worth a life and can be replaced.",
-    "Open windows feed the fire with air."
-   ],
+   "explanations_wrong": {
+    "1": "Searching for the cause delays the evacuation.",
+    "2": "Notes are not worth a life and can be replaced.",
+    "3": "Open windows feed the fire with air."
+   },
    "key_point": "Fire: people first, then alarm and containment.",
    "id": "nclex-1081"
   },
@@ -282,11 +282,11 @@
     0
    ],
    "explanation_correct": "Gloves, absorption and a disinfectant that kills blood borne organisms protect staff and clients.",
-   "explanations_wrong": [
-    "A paper towel alone leaves organisms on the floor.",
-    "Water does not disinfect the area.",
-    "An unmarked spill endangers everyone who walks there."
-   ],
+   "explanations_wrong": {
+    "1": "A paper towel alone leaves organisms on the floor.",
+    "2": "Water does not disinfect the area.",
+    "3": "An unmarked spill endangers everyone who walks there."
+   },
    "key_point": "Blood spill: gloves, absorb, disinfect.",
    "id": "nclex-1082"
   },
@@ -308,11 +308,11 @@
     0
    ],
    "explanation_correct": "Replacing it before it is full prevents needlestick injuries from items sticking out.",
-   "explanations_wrong": [
-    "Pressing the contents down is how injuries happen.",
-    "Carrying a full container risks a spill.",
-    "An overfull container is unsafe to use."
-   ],
+   "explanations_wrong": {
+    "1": "Pressing the contents down is how injuries happen.",
+    "2": "Carrying a full container risks a spill.",
+    "3": "An overfull container is unsafe to use."
+   },
    "key_point": "Sharps bin: replace it before it is full.",
    "id": "nclex-1083"
   },
@@ -334,11 +334,11 @@
     0
    ],
    "explanation_correct": "Coughing on thin fluids suggests aspiration risk, and a swallowing assessment decides what is safe.",
-   "explanations_wrong": [
-    "A straw gives less control over the amount swallowed.",
-    "Larger sips increase the risk of aspiration.",
-    "Limiting to meals does not make thin fluids safe."
-   ],
+   "explanations_wrong": {
+    "1": "A straw gives less control over the amount swallowed.",
+    "2": "Larger sips increase the risk of aspiration.",
+    "3": "Limiting to meals does not make thin fluids safe."
+   },
    "key_point": "Coughing on fluids: stop and get a swallowing assessment.",
    "id": "nclex-1084"
   },
@@ -360,11 +360,11 @@
     0
    ],
    "explanation_correct": "A sudden bloody output suggests fresh bleeding, which needs immediate vital signs and reporting.",
-   "explanations_wrong": [
-    "Waiting until the end of the shift risks missing deterioration.",
-    "Clamping without an order is unsafe.",
-    "Simply observing delays the response the client needs."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting until the end of the shift risks missing deterioration.",
+    "2": "Clamping without an order is unsafe.",
+    "3": "Simply observing delays the response the client needs."
+   },
    "key_point": "Drain: sudden blood means check vitals and report.",
    "id": "nclex-1085"
   },
@@ -386,11 +386,11 @@
     0
    ],
    "explanation_correct": "These four items prevent the commonest pre-operative errors, from allergic reactions to retained metal.",
-   "explanations_wrong": [
-    "Contact details are useful but not a safety check.",
-    "Visitor numbers do not affect theatre safety.",
-    "Meal preference is not a safety item."
-   ],
+   "explanations_wrong": {
+    "1": "Contact details are useful but not a safety check.",
+    "2": "Visitor numbers do not affect theatre safety.",
+    "3": "Meal preference is not a safety item."
+   },
    "key_point": "Pre-op: allergies, consent, fasting, jewellery and dentures.",
    "id": "nclex-1086"
   },
@@ -412,11 +412,7 @@
     0
    ],
    "explanation_correct": "A low glucose produces sweating, tremor, hunger and confusion because the brain lacks fuel.",
-   "explanations_wrong": [
-    "These findings suggest high glucose.",
-    "Deep rapid breathing with fruity breath suggests ketoacidosis.",
-    "These suggest an underactive thyroid."
-   ],
+   "explanations_wrong": {},
    "key_point": "Hypoglycaemia: sweaty, shaky, hungry and confused.",
    "id": "nclex-1087"
   },
@@ -438,11 +434,11 @@
     0
    ],
    "explanation_correct": "Pink frothy sputum means fluid in the lungs, so sitting him up, oxygen and urgent help are needed.",
-   "explanations_wrong": [
-    "Lying flat worsens the congestion.",
-    "Drinking adds to the fluid load and risks aspiration.",
-    "An hour's delay could be fatal."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat worsens the congestion.",
+    "2": "Drinking adds to the fluid load and risks aspiration.",
+    "3": "An hour's delay could be fatal."
+   },
    "key_point": "Pink frothy sputum: upright, oxygen, urgent help.",
    "id": "nclex-1088"
   },
@@ -464,11 +460,11 @@
     0
    ],
    "explanation_correct": "A low output with a rising creatinine shows the kidneys are not filtering, which needs prompt review.",
-   "explanations_wrong": [
-    "This output is below the expected minimum for an adult.",
-    "A rising creatinine is not a normal age change.",
-    "The low output is the opposite of overhydration."
-   ],
+   "explanations_wrong": {
+    "1": "This output is below the expected minimum for an adult.",
+    "2": "A rising creatinine is not a normal age change.",
+    "3": "The low output is the opposite of overhydration."
+   },
    "key_point": "Low output with rising creatinine: acute kidney injury.",
    "id": "nclex-1089"
   },
@@ -490,11 +486,11 @@
     0
    ],
    "explanation_correct": "Bone loading through weight bearing exercise, adequate calcium and vitamin D and not smoking all slow bone loss.",
-   "explanations_wrong": [
-    "Swimming does not load the bones in the same way.",
-    "Supplements without exercise and vitamin D do less.",
-    "Inactivity speeds bone loss and raises the risk of fracture."
-   ],
+   "explanations_wrong": {
+    "1": "Swimming does not load the bones in the same way.",
+    "2": "Supplements without exercise and vitamin D do less.",
+    "3": "Inactivity speeds bone loss and raises the risk of fracture."
+   },
    "key_point": "Bones: weight bearing exercise, calcium, vitamin D, no smoking.",
    "id": "nclex-1090"
   },
@@ -516,11 +512,11 @@
     0
    ],
    "explanation_correct": "These foods can carry listeria, which causes infection that can harm the pregnancy.",
-   "explanations_wrong": [
-    "Thoroughly cooked food is safe.",
-    "Washed fruit is not the risk in this advice.",
-    "Pasteurised milk is safe and does not carry this risk."
-   ],
+   "explanations_wrong": {
+    "1": "Thoroughly cooked food is safe.",
+    "2": "Washed fruit is not the risk in this advice.",
+    "3": "Pasteurised milk is safe and does not carry this risk."
+   },
    "key_point": "Pregnancy: avoid unpasteurised soft cheese and chilled ready to eat meats.",
    "id": "nclex-1091"
   },
@@ -542,11 +538,11 @@
     0
    ],
    "explanation_correct": "Staying through the meal and the period after it prevents hiding or discarding food and gives consistent support.",
-   "explanations_wrong": [
-    "Leaving her alone allows food to be hidden or thrown away.",
-    "The treatment plan sets the intake, not her choice at the table.",
-    "Weight talk at meals increases anxiety."
-   ],
+   "explanations_wrong": {
+    "1": "Leaving her alone allows food to be hidden or thrown away.",
+    "2": "Weight talk at meals increases anxiety.",
+    "3": "The treatment plan sets the intake, not her choice at the table."
+   },
    "key_point": "Eating disorder: stay through the meal and after it.",
    "id": "nclex-1092"
   },
@@ -568,11 +564,11 @@
     0
    ],
    "explanation_correct": "Silence gives him room to feel and to find the words, which is part of the therapeutic relationship.",
-   "explanations_wrong": [
-    "Filling the silence takes the moment away from him.",
-    "Leaving ends the contact he may still want.",
-    "Rushing him closes the conversation down."
-   ],
+   "explanations_wrong": {
+    "1": "Filling the silence takes the moment away from him.",
+    "2": "Leaving ends the contact he may still want.",
+    "3": "Rushing him closes the conversation down."
+   },
    "key_point": "Silence can be the therapeutic response.",
    "id": "nclex-1093"
   },
@@ -594,11 +590,11 @@
     0
    ],
    "explanation_correct": "Front to back with a clean area each stroke carries organisms away from the urethra and prevents infection.",
-   "explanations_wrong": [
-    "Back to front moves organisms towards the urethra.",
-    "Reusing the cloth spreads contamination.",
-    "Hot water without soap irritates and does not clean."
-   ],
+   "explanations_wrong": {
+    "1": "Back to front moves organisms towards the urethra.",
+    "2": "Reusing the cloth spreads contamination.",
+    "3": "Hot water without soap irritates and does not clean."
+   },
    "key_point": "Perineal care: front to back, clean cloth each stroke.",
    "id": "nclex-1094"
   },
@@ -620,11 +616,11 @@
     0
    ],
    "explanation_correct": "A waist belt over clothing gives the nurse a secure hold to support him without pulling on his arms.",
-   "explanations_wrong": [
-    "A chest strap under the arms can injure the ribs and shoulders.",
-    "A loose hold in front gives no control if he stumbles.",
-    "The belt is for support while walking, not only after a fall."
-   ],
+   "explanations_wrong": {
+    "1": "A chest strap under the arms can injure the ribs and shoulders.",
+    "2": "A loose hold in front gives no control if he stumbles.",
+    "3": "The belt is for support while walking, not only after a fall."
+   },
    "key_point": "Gait belt: waist, over clothing, hold from the side and behind.",
    "id": "nclex-1095"
   },
@@ -646,11 +642,11 @@
     0
    ],
    "explanation_correct": "A low bed with the brakes on and the bell in reach lowers the injury if he does get up alone.",
-   "explanations_wrong": [
-    "A high bed with no brakes is the most dangerous combination.",
-    "Raising both rails on a confused client increases climbing injuries.",
-    "The bell must be within his reach, not on the locker."
-   ],
+   "explanations_wrong": {
+    "1": "A high bed with no brakes is the most dangerous combination.",
+    "2": "Raising both rails on a confused client increases climbing injuries.",
+    "3": "The bell must be within his reach, not on the locker."
+   },
    "key_point": "Falling risk: low bed, brakes on, bell in reach.",
    "id": "nclex-1096"
   }

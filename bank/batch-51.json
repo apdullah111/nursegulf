@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Elevation reduces venous pressure and oedema, and walking works the calf pump, both of which support ulcer healing.",
-   "explanations_wrong": [
-    "Prolonged standing increases venous pressure.",
-    "A dependent leg increases oedema and delays healing.",
-    "Ankle movement aids the calf pump and should continue."
-   ],
+   "explanations_wrong": {
+    "1": "Prolonged standing increases venous pressure.",
+    "2": "A dependent leg increases oedema and delays healing.",
+    "3": "Ankle movement aids the calf pump and should continue."
+   },
    "key_point": "Venous ulcer: elevate at rest, keep walking.",
    "id": "gulf-0945"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Insulin is kept in the fridge until opened, and freezing or heat destroys it so it no longer controls the glucose.",
-   "explanations_wrong": [
-    "Freezing damages insulin permanently.",
-    "Sunlight and heat degrade insulin.",
-    "A hot car makes insulin ineffective."
-   ],
+   "explanations_wrong": {
+    "1": "Freezing damages insulin permanently.",
+    "2": "Sunlight and heat degrade insulin.",
+    "3": "A hot car makes insulin ineffective."
+   },
    "key_point": "Insulin: fridge, never frozen, never hot.",
    "id": "gulf-0946"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "A spacer slows the aerosol so more drug is inhaled into the lungs and less lands in the mouth and throat.",
-   "explanations_wrong": [
-    "It does not change how long the canister lasts.",
-    "Rinsing is still needed after a steroid inhaler.",
-    "The prescribed number of doses is unchanged."
-   ],
+   "explanations_wrong": {
+    "1": "It does not change how long the canister lasts.",
+    "2": "Rinsing is still needed after a steroid inhaler.",
+    "3": "The prescribed number of doses is unchanged."
+   },
    "key_point": "Spacer: more drug to the lungs, less in the mouth.",
    "id": "gulf-0947"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Humidification loosens secretions so suction is needed less often, and sterile technique prevents introducing infection.",
-   "explanations_wrong": [
-    "Routine hourly suction traumatises the airway.",
-    "The stoma needs a dressing and protection.",
-    "Large saline instillations cause hypoxia and infection."
-   ],
+   "explanations_wrong": {
+    "1": "Routine hourly suction traumatises the airway.",
+    "2": "The stoma needs a dressing and protection.",
+    "3": "Large saline instillations cause hypoxia and infection."
+   },
    "key_point": "Tracheostomy: humidify, suction when needed, keep it sterile.",
    "id": "gulf-0948"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "Leakage damages the skin, so the fit is corrected and a barrier protects it while healing.",
-   "explanations_wrong": [
-    "Alcohol further damages the skin.",
-    "A tighter pouch increases pressure and leakage.",
-    "Leaving the pouch off is not practical and risks more damage."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol further damages the skin.",
+    "2": "A tighter pouch increases pressure and leakage.",
+    "3": "Leaving the pouch off is not practical and risks more damage."
+   },
    "key_point": "Stoma skin breakdown: check the fit, use a barrier, report.",
    "id": "gulf-0949"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "Gradual lengthening of the intervals retrains the bladder, with adequate fluids maintained through the day.",
-   "explanations_wrong": [
-    "Severe fluid restriction concentrates urine and irritates the bladder.",
-    "Hourly voiding maintains frequency rather than retraining.",
-    "Total caffeine avoidance and early fluid stopping are unnecessary extremes."
-   ],
+   "explanations_wrong": {
+    "1": "Hourly voiding maintains frequency rather than retraining.",
+    "2": "Severe fluid restriction concentrates urine and irritates the bladder.",
+    "3": "Total caffeine avoidance and early fluid stopping are unnecessary extremes."
+   },
    "key_point": "Bladder training: lengthen intervals gradually, keep drinking.",
    "id": "gulf-0950"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Loss of colour and sensation with severe pain suggests compartment syndrome or pressure from the cast, which needs immediate action.",
-   "explanations_wrong": [
-    "Mild itching is common under a cast.",
-    "A dry firm cast is a normal finding.",
-    "Swelling that settles with elevation is expected."
-   ],
+   "explanations_wrong": {
+    "1": "Mild itching is common under a cast.",
+    "2": "A dry firm cast is a normal finding.",
+    "3": "Swelling that settles with elevation is expected."
+   },
    "key_point": "Cast: pale numb fingers with severe pain means report now.",
    "id": "gulf-0951"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Keeping the spine aligned during turning protects the surgical site and any instrumentation.",
-   "explanations_wrong": [
-    "Twisting stresses the surgical area.",
-    "Sitting up quickly without a plan risks injury.",
-    "Pulling one arm rotates the spine."
-   ],
+   "explanations_wrong": {
+    "1": "Twisting stresses the surgical area.",
+    "2": "Sitting up quickly without a plan risks injury.",
+    "3": "Pulling one arm rotates the spine."
+   },
    "key_point": "Spinal surgery: log roll, keep the spine aligned.",
    "id": "gulf-0952"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "An early morning specimen is concentrated and collected before antibiotics so the culture grows the causative organism.",
-   "explanations_wrong": [
-    "After a meal the specimen is contaminated with food.",
-    "Antibiotics reduce the chance of growing the organism.",
-    "Timing and antibiotic status affect the result."
-   ],
+   "explanations_wrong": {
+    "1": "After a meal the specimen is contaminated with food.",
+    "2": "Antibiotics reduce the chance of growing the organism.",
+    "3": "Timing and antibiotic status affect the result."
+   },
    "key_point": "Sputum: early morning, before antibiotics.",
    "id": "gulf-0953"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Traction works only when the weights hang free and the ropes move freely, so these are checked along with neurovascular observations.",
-   "explanations_wrong": [
-    "Weights on the floor remove the traction force.",
-    "Tying ropes to the frame defeats the system.",
-    "Moving against the pull disrupts alignment."
-   ],
+   "explanations_wrong": {
+    "1": "Weights on the floor remove the traction force.",
+    "2": "Tying ropes to the frame defeats the system.",
+    "3": "Moving against the pull disrupts alignment."
+   },
    "key_point": "Traction: weights hang free, ropes run freely.",
    "id": "gulf-0954"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "A mouthpiece with a good seal increases lung deposition and reduces drug contact with the eyes and face.",
-   "explanations_wrong": [
-    "A mask may be used in an emergency, not for preference in sleep.",
-    "Talking reduces drug delivery.",
-    "A nebuliser requires the prescribed drug."
-   ],
+   "explanations_wrong": {
+    "1": "A mask may be used in an emergency, not for preference in sleep.",
+    "2": "Talking reduces drug delivery.",
+    "3": "A nebuliser requires the prescribed drug."
+   },
    "key_point": "Nebuliser: mouthpiece gives better lung delivery.",
    "id": "gulf-0955"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "The test depends on fasting and rest beforehand, because food, smoking and exercise all change the glucose readings.",
-   "explanations_wrong": [
-    "A large breakfast invalidates the test.",
-    "Sugary drinks before the test alter the baseline.",
-    "The test screens for a condition that often has no symptoms."
-   ],
+   "explanations_wrong": {
+    "1": "A large breakfast invalidates the test.",
+    "2": "Sugary drinks before the test alter the baseline.",
+    "3": "The test screens for a condition that often has no symptoms."
+   },
    "key_point": "Glucose tolerance test: follow the fasting instructions.",
    "id": "gulf-0956"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "Induction begins labour artificially, while augmentation increases contractions in labour that is already established but not progressing.",
-   "explanations_wrong": [
-    "They describe different clinical situations.",
-    "Augmentation is not a caesarean birth.",
-    "Induction has many indications before or after the due date."
-   ],
+   "explanations_wrong": {
+    "1": "They describe different clinical situations.",
+    "2": "Augmentation is not a caesarean birth.",
+    "3": "Induction has many indications before or after the due date."
+   },
    "key_point": "Induction starts labour; augmentation speeds it up.",
    "id": "gulf-0957"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "Positions that keep the baby away from the incision reduce pain and let her feed comfortably while the wound heals.",
-   "explanations_wrong": [
-    "Pressure on the incision increases pain.",
-    "Lying flat with the baby on the abdomen presses on the wound.",
-    "Standing to feed is not sustainable and is uncomfortable."
-   ],
+   "explanations_wrong": {
+    "1": "Pressure on the incision increases pain.",
+    "2": "Lying flat with the baby on the abdomen presses on the wound.",
+    "3": "Standing to feed is not sustainable and is uncomfortable."
+   },
    "key_point": "After caesarean: side-lying or rugby hold.",
    "id": "gulf-0958"
   },
@@ -411,11 +411,11 @@
     0
    ],
    "explanation_correct": "Axillary measurement is safe and standard for newborns, avoiding the risks of rectal or oral routes.",
-   "explanations_wrong": [
-    "Oral measurement is not practical in a newborn.",
-    "Rectal measurement carries a risk of perforation.",
-    "Tympanic probes may not fit a small ear canal reliably."
-   ],
+   "explanations_wrong": {
+    "1": "Oral measurement is not practical in a newborn.",
+    "2": "Rectal measurement carries a risk of perforation.",
+    "3": "Tympanic probes may not fit a small ear canal reliably."
+   },
    "key_point": "Newborn temperature: axillary.",
    "id": "gulf-0959"
   },
@@ -437,11 +437,11 @@
     0
    ],
    "explanation_correct": "Poor intake worsens jaundice, so feeding and latch are assessed and the baby reviewed, with support to increase milk transfer rather than stopping feeds.",
-   "explanations_wrong": [
-    "Stopping breastfeeding may be unnecessary and reduces intake further.",
-    "Water does not help and displaces milk.",
-    "Intake directly affects bilirubin excretion."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping breastfeeding may be unnecessary and reduces intake further.",
+    "2": "Water does not help and displaces milk.",
+    "3": "Intake directly affects bilirubin excretion."
+   },
    "key_point": "Jaundice with poor weight gain: assess feeding, review the baby.",
    "id": "gulf-0960"
   },
@@ -463,11 +463,11 @@
     0
    ],
    "explanation_correct": "Pelvic girdle pain improves with support, physiotherapy and activity modification rather than complete rest.",
-   "explanations_wrong": [
-    "Bed rest causes deconditioning without treating the pain.",
-    "Aggressive stretching can worsen the pain.",
-    "Heavy loads increase pelvic strain."
-   ],
+   "explanations_wrong": {
+    "1": "Bed rest causes deconditioning without treating the pain.",
+    "2": "Aggressive stretching can worsen the pain.",
+    "3": "Heavy loads increase pelvic strain."
+   },
    "key_point": "Pelvic girdle pain: support belt, physiotherapy, pace activity.",
    "id": "gulf-0961"
   },
@@ -489,11 +489,11 @@
     0
    ],
    "explanation_correct": "Gentle hygiene with frequent nappy changes supports healing, and bleeding or urinary problems need prompt review.",
-   "explanations_wrong": [
-    "A tight bandage traps moisture and can cause injury.",
-    "Avoiding all cleaning allows urine and stool to sit against the wound and risks infection.",
-    "Water only does not meet the baby's feeding needs."
-   ],
+   "explanations_wrong": {
+    "1": "A tight bandage traps moisture and can cause injury.",
+    "2": "Avoiding all cleaning allows urine and stool to sit against the wound and risks infection.",
+    "3": "Water only does not meet the baby's feeding needs."
+   },
    "key_point": "After circumcision: keep clean, report bleeding or voiding problems.",
    "id": "gulf-0962"
   },
@@ -515,11 +515,11 @@
     0
    ],
    "explanation_correct": "Birth weight is recorded and the baby reweighed at intervals, with an expected loss of up to about 10% in the first days.",
-   "explanations_wrong": [
-    "Six weeks is far too late to detect feeding problems.",
-    "Hourly weighing is unnecessary and disturbing.",
-    "All babies are weighed, not only those who appear small."
-   ],
+   "explanations_wrong": {
+    "1": "Six weeks is far too late to detect feeding problems.",
+    "2": "Hourly weighing is unnecessary and disturbing.",
+    "3": "All babies are weighed, not only those who appear small."
+   },
    "key_point": "Weigh at birth, then at intervals; some early loss is normal.",
    "id": "gulf-0963"
   },
@@ -541,11 +541,11 @@
     0
    ],
    "explanation_correct": "Hands are cleaned before donning and after removing gloves, because gloves can have defects and hands become contaminated during removal.",
-   "explanations_wrong": [
-    "Gloves do not replace hand hygiene.",
-    "Cleaning only before leaves contamination after removal.",
-    "Cleaning only after leaves the patient exposed to organisms on the hands."
-   ],
+   "explanations_wrong": {
+    "1": "Gloves do not replace hand hygiene.",
+    "2": "Cleaning only after leaves the patient exposed to organisms on the hands.",
+    "3": "Cleaning only before leaves contamination after removal."
+   },
    "key_point": "Gloves: clean hands before and after.",
    "id": "gulf-0964"
   },
@@ -567,11 +567,11 @@
     0
    ],
    "explanation_correct": "A low bed with brakes on and the call bell in reach reduces the risk of falls and allows the patient to call for help.",
-   "explanations_wrong": [
-    "A high bed with brakes off is a serious fall risk.",
-    "A call bell out of reach is useless.",
-    "No brakes and no rails increase the risk of injury."
-   ],
+   "explanations_wrong": {
+    "1": "A high bed with brakes off is a serious fall risk.",
+    "2": "A call bell out of reach is useless.",
+    "3": "No brakes and no rails increase the risk of injury."
+   },
    "key_point": "Leave the bed low, braked, call bell in reach.",
    "id": "gulf-0965"
   },
@@ -593,11 +593,11 @@
     0
    ],
    "explanation_correct": "Identification must be restored before any medicine or procedure, because two identifiers from the record are required.",
-   "explanations_wrong": [
-    "Giving medicines without identification risks a wrong-patient error.",
-    "A roommate is not a reliable identifier.",
-    "Bed numbers are not identifiers."
-   ],
+   "explanations_wrong": {
+    "1": "Giving medicines without identification risks a wrong-patient error.",
+    "2": "A roommate is not a reliable identifier.",
+    "3": "Bed numbers are not identifiers."
+   },
    "key_point": "Missing band: replace it before any medicine.",
    "id": "gulf-0966"
   },
@@ -619,11 +619,11 @@
     0
    ],
    "explanation_correct": "The collection begins after the bladder is emptied and that sample discarded, so the volume represents exactly 24 hours.",
-   "explanations_wrong": [
-    "Including the first sample adds urine from before the collection started.",
-    "Daytime only does not represent 24 hours.",
-    "Bag urine has been standing and is not suitable."
-   ],
+   "explanations_wrong": {
+    "1": "Including the first sample adds urine from before the collection started.",
+    "2": "Daytime only does not represent 24 hours.",
+    "3": "Bag urine has been standing and is not suitable."
+   },
    "key_point": "24-hour urine: discard the first void, then collect all.",
    "id": "gulf-0967"
   },
@@ -645,11 +645,11 @@
     0
    ],
    "explanation_correct": "Oral surgery makes an oral reading painful and unsafe, so another route is used.",
-   "explanations_wrong": [
-    "Accuracy depends on technique rather than the route alone.",
-    "Speed is not the reason for choosing the route.",
-    "Oral readings can be taken sitting up."
-   ],
+   "explanations_wrong": {
+    "1": "Accuracy depends on technique rather than the route alone.",
+    "2": "Speed is not the reason for choosing the route.",
+    "3": "Oral readings can be taken sitting up."
+   },
    "key_point": "After oral surgery: use another temperature route.",
    "id": "gulf-0968"
   },
@@ -671,11 +671,11 @@
     0
    ],
    "explanation_correct": "Understanding the reason and explaining the purpose respects autonomy, and the refusal is documented with the action taken.",
-   "explanations_wrong": [
-    "Measuring while he sleeps disregards his refusal.",
-    "Recording an old reading as current is falsification.",
-    "Patients can refuse observations."
-   ],
+   "explanations_wrong": {
+    "1": "Measuring while he sleeps disregards his refusal.",
+    "2": "Recording an old reading as current is falsification.",
+    "3": "Patients can refuse observations."
+   },
    "key_point": "Refused observation: explore, explain, document.",
    "id": "gulf-0969"
   },
@@ -697,11 +697,11 @@
     0
    ],
    "explanation_correct": "A missing at-risk patient is an emergency, so the local search and alarm happen at once under the policy.",
-   "explanations_wrong": [
-    "Waiting risks harm to a vulnerable patient.",
-    "The hospital must be alerted before or alongside the family.",
-    "Recording a discharge that did not happen is falsification."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting risks harm to a vulnerable patient.",
+    "2": "The hospital must be alerted before or alongside the family.",
+    "3": "Recording a discharge that did not happen is falsification."
+   },
    "key_point": "Missing patient: search and raise the alarm at once.",
    "id": "gulf-0970"
   },
@@ -723,11 +723,11 @@
     0
    ],
    "explanation_correct": "Audit compares current practice with an agreed standard to improve care, while research tests questions that produce new knowledge and usually needs ethical approval.",
-   "explanations_wrong": [
-    "Audit usually does not need the same ethical approval as research.",
-    "Research often involves patients.",
-    "They have different purposes and processes."
-   ],
+   "explanations_wrong": {
+    "1": "Audit usually does not need the same ethical approval as research.",
+    "2": "Research often involves patients.",
+    "3": "They have different purposes and processes."
+   },
    "key_point": "Audit: measure against a standard. Research: create knowledge.",
    "id": "gulf-0971"
   },
@@ -749,11 +749,11 @@
     0
    ],
    "explanation_correct": "Structured induction, supervision and a mentor build competence and safety in the first weeks.",
-   "explanations_wrong": [
-    "Full responsibility without support puts patients and the nurse at risk.",
-    "Being left alone without structure does not build competence.",
-    "Unlicensed staff cannot provide the needed supervision."
-   ],
+   "explanations_wrong": {
+    "1": "Full responsibility without support puts patients and the nurse at risk.",
+    "2": "Being left alone without structure does not build competence.",
+    "3": "Unlicensed staff cannot provide the needed supervision."
+   },
    "key_point": "New staff: structured induction, supervision, a mentor.",
    "id": "gulf-0972"
   },
@@ -775,11 +775,11 @@
     0
    ],
    "explanation_correct": "A new graduate should build competence with stable patients under supervision before taking on higher-acuity responsibility.",
-   "explanations_wrong": [
-    "Leading resuscitation requires experience and competence.",
-    "Managing a ward alone at night is not appropriate in the first week.",
-    "Supervising students needs support and experience."
-   ],
+   "explanations_wrong": {
+    "1": "Leading resuscitation requires experience and competence.",
+    "2": "Managing a ward alone at night is not appropriate in the first week.",
+    "3": "Supervising students needs support and experience."
+   },
    "key_point": "New graduate: stable patients with supervision.",
    "id": "gulf-0973"
   }

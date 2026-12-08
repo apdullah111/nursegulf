@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -46,11 +46,11 @@
     0
    ],
    "explanation_correct": "A difference between apical and radial rates is a pulse deficit, which reflects ineffective contractions in atrial fibrillation.",
-   "explanations_wrong": [
-    "The apical rate reflects the heart's actual contractions, so the radial rate is not the true rate.",
-    "A deficit is common in atrial fibrillation, so identical rates are not expected.",
-    "The difference is cardiac rather than arterial and does not show a block."
-   ],
+   "explanations_wrong": {
+    "1": "The difference is cardiac rather than arterial and does not show a block.",
+    "2": "A deficit is common in atrial fibrillation, so identical rates are not expected.",
+    "3": "The apical rate reflects the heart's actual contractions, so the radial rate is not the true rate."
+   },
    "key_point": "Apical minus radial: report the pulse deficit.",
    "id": "gulf-0401"
   },
@@ -72,11 +72,11 @@
     3
    ],
    "explanation_correct": "ACE inhibitors raise potassium and affect renal function, so both are monitored after starting treatment.",
-   "explanations_wrong": [
-    "Haemoglobin is not the main monitoring when an ACE inhibitor is started.",
-    "Urine specific gravity does not reflect the effects of an ACE inhibitor.",
-    "The platelet count is not the key monitoring parameter for an ACE inhibitor."
-   ],
+   "explanations_wrong": {
+    "0": "Haemoglobin is not the main monitoring when an ACE inhibitor is started.",
+    "1": "The platelet count is not the key monitoring parameter for an ACE inhibitor.",
+    "2": "Urine specific gravity does not reflect the effects of an ACE inhibitor."
+   },
    "key_point": "ACE inhibitor: watch potassium and kidneys.",
    "id": "gulf-0402"
   },
@@ -98,11 +98,11 @@
     1
    ],
    "explanation_correct": "Gradual progression with a clear stop rule allows safe rehabilitation after infarction.",
-   "explanations_wrong": [
-    "Returning to heavy lifting immediately strains the healing heart.",
-    "Avoiding all activity for three months causes deconditioning.",
-    "Exercising only when the weather suits is not the deciding factor."
-   ],
+   "explanations_wrong": {
+    "0": "Returning to heavy lifting immediately strains the healing heart.",
+    "2": "Exercising only when the weather suits is not the deciding factor.",
+    "3": "Avoiding all activity for three months causes deconditioning."
+   },
    "key_point": "Cardiac rehab: build up slowly, stop if symptoms.",
    "id": "gulf-0403"
   },
@@ -124,11 +124,11 @@
     3
    ],
    "explanation_correct": "Rest, sitting and a single dose repeated at the advised interval is the standard response, with emergency help if pain persists.",
-   "explanations_wrong": [
-    "Taking three glyceryl trinitrate tablets at once causes severe hypotension.",
-    "Continuing the activity and waiting worsens the cardiac ischaemia.",
-    "Taking the tablet with a phosphodiesterase inhibitor can cause fatal hypotension."
-   ],
+   "explanations_wrong": {
+    "0": "Taking three glyceryl trinitrate tablets at once causes severe hypotension.",
+    "1": "Continuing the activity and waiting worsens the cardiac ischaemia.",
+    "2": "Taking the tablet with a phosphodiesterase inhibitor can cause fatal hypotension."
+   },
    "key_point": "Angina: stop, sit, one dose, escalate if it persists.",
    "id": "gulf-0404"
   },
@@ -150,11 +150,11 @@
     2
    ],
    "explanation_correct": "Anticoagulation treats the clot, and massage can dislodge it and cause a pulmonary embolism.",
-   "explanations_wrong": [
-    "Massaging the calf can dislodge the clot and send it to the lungs.",
-    "A hot water bottle does not treat the clot and may increase the swelling.",
-    "Standing still for long periods promotes venous stasis and worsens the risk in a leg with a deep vein thrombosis."
-   ],
+   "explanations_wrong": {
+    "0": "Standing still for long periods promotes venous stasis and worsens the risk in a leg with a deep vein thrombosis.",
+    "1": "Massaging the calf can dislodge the clot and send it to the lungs.",
+    "3": "A hot water bottle does not treat the clot and may increase the swelling."
+   },
    "key_point": "DVT: anticoagulate, never massage.",
    "id": "gulf-0405"
   },
@@ -176,11 +176,11 @@
     0
    ],
    "explanation_correct": "A pale cool foot with absent pulses after bypass suggests graft occlusion, which threatens the limb and needs urgent review.",
-   "explanations_wrong": [
-    "A warm blanket does not restore arterial blood flow to an ischaemic foot after a bypass graft.",
-    "Elevating the leg above heart level further reduces the arterial perfusion.",
-    "Waiting two hours risks irreversible ischaemic damage and limb loss."
-   ],
+   "explanations_wrong": {
+    "1": "Elevating the leg above heart level further reduces the arterial perfusion.",
+    "2": "Waiting two hours risks irreversible ischaemic damage and limb loss.",
+    "3": "A warm blanket does not restore arterial blood flow to an ischaemic foot after a bypass graft."
+   },
    "key_point": "After bypass: pale, cool, pulseless means occlusion.",
    "id": "gulf-0406"
   },
@@ -202,11 +202,11 @@
     1
    ],
    "explanation_correct": "Sudden back pain with hypotension in a known aneurysm suggests rupture, which needs immediate resuscitation and surgery.",
-   "explanations_wrong": [
-    "An analgesic alone delays the diagnosis of a possible aneurysm rupture and masks the signs.",
-    "Deep palpation of a suspected leaking aneurysm risks further rupture and is unsafe.",
-    "Walking a patient with a suspected ruptured aneurysm to radiology is unsafe and could precipitate collapse."
-   ],
+   "explanations_wrong": {
+    "0": "Deep palpation of a suspected leaking aneurysm risks further rupture and is unsafe.",
+    "2": "An analgesic alone delays the diagnosis of a possible aneurysm rupture and masks the signs.",
+    "3": "Walking a patient with a suspected ruptured aneurysm to radiology is unsafe and could precipitate collapse."
+   },
    "key_point": "Aneurysm with back pain and shock: rupture, call for help.",
    "id": "gulf-0407"
   },
@@ -228,11 +228,11 @@
     1
    ],
    "explanation_correct": "Reduced breath sounds on one side with sudden pain and breathlessness point to a collapsed lung.",
-   "explanations_wrong": [
-    "Bilateral basal crackles suggest fluid or infection, not a pneumothorax.",
-    "A productive cough with green sputum suggests infection rather than a spontaneous pneumothorax.",
-    "A raised temperature with rigors suggests infection rather than a pneumothorax."
-   ],
+   "explanations_wrong": {
+    "0": "A raised temperature with rigors suggests infection rather than a pneumothorax.",
+    "2": "A productive cough with green sputum suggests infection rather than a spontaneous pneumothorax.",
+    "3": "Bilateral basal crackles suggest fluid or infection, not a pneumothorax."
+   },
    "key_point": "Sudden pain plus reduced breath sounds: pneumothorax.",
    "id": "gulf-0408"
   },
@@ -254,11 +254,11 @@
     3
    ],
    "explanation_correct": "COPD patients usually need controlled low-flow oxygen, and oxygen must be kept away from ignition sources.",
-   "explanations_wrong": [
-    "High flow can suppress the respiratory drive in some COPD patients.",
-    "Oxygen cylinders are kept away from heat and flames at home.",
-    "Oil-based creams are flammable and must not be used on the face of a patient using oxygen."
-   ],
+   "explanations_wrong": {
+    "0": "High flow can suppress the respiratory drive in some COPD patients.",
+    "1": "Oil-based creams are flammable and must not be used on the face of a patient using oxygen.",
+    "2": "Oxygen cylinders are kept away from heat and flames at home."
+   },
    "key_point": "Home oxygen: prescribed low flow, no flames.",
    "id": "gulf-0409"
   },
@@ -280,11 +280,11 @@
     2
    ],
    "explanation_correct": "Early movement, compression and prescribed anticoagulation reduce venous stasis and clot formation.",
-   "explanations_wrong": [
-    "Strict bed rest increases venous stasis and the risk of a clot.",
-    "Drinking less fluid increases blood viscosity and the risk of a pulmonary embolism.",
-    "Sitting with the legs crossed impairs venous return and increases clot risk."
-   ],
+   "explanations_wrong": {
+    "0": "Sitting with the legs crossed impairs venous return and increases clot risk.",
+    "1": "Strict bed rest increases venous stasis and the risk of a clot.",
+    "3": "Drinking less fluid increases blood viscosity and the risk of a pulmonary embolism."
+   },
    "key_point": "Clot prevention: move early, compress, anticoagulate.",
    "id": "gulf-0410"
   },
@@ -306,11 +306,11 @@
     2
    ],
    "explanation_correct": "The cirrhotic liver has limited reserve, so high-dose paracetamol and alcohol are avoided.",
-   "explanations_wrong": [
-    "Vitamin C is not harmful at normal doses in a patient with cirrhosis.",
-    "Oral rehydration salts are not hepatotoxic and are not the medicine to avoid in cirrhosis.",
-    "A stool softener is safe and often needed in a patient with cirrhosis."
-   ],
+   "explanations_wrong": {
+    "0": "Oral rehydration salts are not hepatotoxic and are not the medicine to avoid in cirrhosis.",
+    "1": "Vitamin C is not harmful at normal doses in a patient with cirrhosis.",
+    "3": "A stool softener is safe and often needed in a patient with cirrhosis."
+   },
    "key_point": "Cirrhosis: limit paracetamol, no alcohol.",
    "id": "gulf-0411"
   },
@@ -332,11 +332,11 @@
     1
    ],
    "explanation_correct": "Hepatitis A spreads by the faecal-oral route, so hand hygiene and vaccination protect household contacts.",
-   "explanations_wrong": [
-    "Sharing towels and utensils can spread hepatitis A within a household.",
-    "Drinking untreated water is a source of hepatitis A infection.",
-    "Avoiding vaccination removes the most effective protection against hepatitis A."
-   ],
+   "explanations_wrong": {
+    "0": "Sharing towels and utensils can spread hepatitis A within a household.",
+    "2": "Avoiding vaccination removes the most effective protection against hepatitis A.",
+    "3": "Drinking untreated water is a source of hepatitis A infection."
+   },
    "key_point": "Hepatitis A: hand hygiene and vaccine.",
    "id": "gulf-0412"
   },
@@ -358,11 +358,11 @@
     1
    ],
    "explanation_correct": "Rest, elevation and anti-inflammatory treatment settle an acute attack, while purine-rich foods are limited.",
-   "explanations_wrong": [
-    "Massaging the joint firmly increases the pain and inflammation of gout.",
-    "Red meat and shellfish raise uric acid levels and will worsen the gout attack.",
-    "A hot compress increases the inflammation during an acute attack of gout."
-   ],
+   "explanations_wrong": {
+    "0": "Red meat and shellfish raise uric acid levels and will worsen the gout attack.",
+    "2": "A hot compress increases the inflammation during an acute attack of gout.",
+    "3": "Massaging the joint firmly increases the pain and inflammation of gout."
+   },
    "key_point": "Acute gout: rest, elevate, treat; avoid purines.",
    "id": "gulf-0413"
   },
@@ -384,11 +384,11 @@
     1
    ],
    "explanation_correct": "Low-impact activity and weight loss reduce load on the joint and maintain function.",
-   "explanations_wrong": [
-    "Avoiding all movement stiffens and weakens the osteoarthritic knee.",
-    "Repeated stair climbing loads the damaged knee joint heavily.",
-    "A walking stick is usually used on the opposite side to the affected knee."
-   ],
+   "explanations_wrong": {
+    "0": "Repeated stair climbing loads the damaged knee joint heavily.",
+    "2": "Avoiding all movement stiffens and weakens the osteoarthritic knee.",
+    "3": "A walking stick is usually used on the opposite side to the affected knee."
+   },
    "key_point": "Osteoarthritis: move gently, lose weight.",
    "id": "gulf-0414"
   },
@@ -410,11 +410,11 @@
     2
    ],
    "explanation_correct": "Warmth and gentle movement ease morning stiffness while preserving joint function.",
-   "explanations_wrong": [
-    "Complete rest increases stiffness in rheumatoid arthritis and delays the benefit of movement.",
-    "Vigorous exercise on stiff joints first thing causes pain in rheumatoid arthritis.",
-    "Avoiding all activity in the morning worsens the stiffness further."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding all activity in the morning worsens the stiffness further.",
+    "1": "Vigorous exercise on stiff joints first thing causes pain in rheumatoid arthritis.",
+    "3": "Complete rest increases stiffness in rheumatoid arthritis and delays the benefit of movement."
+   },
    "key_point": "RA mornings: warmth and gentle movement.",
    "id": "gulf-0415"
   },
@@ -436,11 +436,11 @@
     3
    ],
    "explanation_correct": "New swelling, pain and fever may mean the infection is not controlled or has spread, and need urgent review.",
-   "explanations_wrong": [
-    "Mild nausea in the first day is a common early side effect and not a finding to report.",
-    "A metallic taste is a minor effect and does not need immediate reporting.",
-    "Mild diarrhoea is managed, though severe diarrhoea would be reported."
-   ],
+   "explanations_wrong": {
+    "0": "A metallic taste is a minor effect and does not need immediate reporting.",
+    "1": "Mild nausea in the first day is a common early side effect and not a finding to report.",
+    "2": "Mild diarrhoea is managed, though severe diarrhoea would be reported."
+   },
    "key_point": "Osteomyelitis: new pain, swelling and fever mean failure.",
    "id": "gulf-0416"
   },
@@ -462,11 +462,11 @@
     0
    ],
    "explanation_correct": "An unprotected eye risks corneal damage, so lubrication and lid closure protect the cornea.",
-   "explanations_wrong": [
-    "Sleeping with the eye uncovered risks corneal ulceration when the lid cannot close.",
-    "Rubbing the eye frequently can injure the cornea when the lid does not protect it.",
-    "Avoiding all facial exercises delays recovery from Bell's palsy."
-   ],
+   "explanations_wrong": {
+    "1": "Avoiding all facial exercises delays recovery from Bell's palsy.",
+    "2": "Sleeping with the eye uncovered risks corneal ulceration when the lid cannot close.",
+    "3": "Rubbing the eye frequently can injure the cornea when the lid does not protect it."
+   },
    "key_point": "Bell's palsy: protect the eye.",
    "id": "gulf-0417"
   },
@@ -488,11 +488,11 @@
     1
    ],
    "explanation_correct": "Steady levels prevent seizures, and abrupt withdrawal can trigger status epilepticus.",
-   "explanations_wrong": [
-    "Stopping the anticonvulsant after a week risks rebound seizures.",
-    "Taking extra doses before driving increases toxicity rather than improving seizure control.",
-    "Skipping doses when feeling well lowers the drug level and risks seizures."
-   ],
+   "explanations_wrong": {
+    "0": "Skipping doses when feeling well lowers the drug level and risks seizures.",
+    "2": "Stopping the anticonvulsant after a week risks rebound seizures.",
+    "3": "Taking extra doses before driving increases toxicity rather than improving seizure control."
+   },
    "key_point": "Epilepsy: steady doses, never stop abruptly.",
    "id": "gulf-0418"
   },
@@ -514,11 +514,11 @@
     0
    ],
    "explanation_correct": "Regular timing keeps motor control stable, and involuntary movements signal dose-related effects to report.",
-   "explanations_wrong": [
-    "A high-protein meal can reduce the absorption of her levodopa dose.",
-    "Doubling the levodopa dose when stiffness returns without advice is unsafe.",
-    "Stopping levodopa when the tremor improves allows the symptoms to return."
-   ],
+   "explanations_wrong": {
+    "1": "A high-protein meal can reduce the absorption of her levodopa dose.",
+    "2": "Stopping levodopa when the tremor improves allows the symptoms to return.",
+    "3": "Doubling the levodopa dose when stiffness returns without advice is unsafe."
+   },
    "key_point": "Levodopa: regular timing, report dyskinesia.",
    "id": "gulf-0419"
   },
@@ -540,11 +540,11 @@
     2
    ],
    "explanation_correct": "Routine, orientation and safe observation reduce wandering without restraint or sedation.",
-   "explanations_wrong": [
-    "Restraints every night increase agitation and the risk of injury.",
-    "A sedative each evening raises the risk of falls and confusion.",
-    "Leaving the room dark increases disorientation and the risk of wandering at night."
-   ],
+   "explanations_wrong": {
+    "0": "Restraints every night increase agitation and the risk of injury.",
+    "1": "A sedative each evening raises the risk of falls and confusion.",
+    "3": "Leaving the room dark increases disorientation and the risk of wandering at night."
+   },
    "key_point": "Wandering: routine, orientation, safe observation.",
    "id": "gulf-0420"
   },
@@ -566,11 +566,11 @@
     0
    ],
    "explanation_correct": "Severe headache with visual changes suggests pre-eclampsia and needs urgent assessment.",
-   "explanations_wrong": [
-    "Mild evening ankle swelling is common at 34 weeks and is not a warning sign.",
-    "Occasional heartburn after meals is common and not a pre-eclampsia warning.",
-    "Nocturia is common in later pregnancy and is not a warning sign of pre-eclampsia."
-   ],
+   "explanations_wrong": {
+    "1": "Nocturia is common in later pregnancy and is not a warning sign of pre-eclampsia.",
+    "2": "Occasional heartburn after meals is common and not a pre-eclampsia warning.",
+    "3": "Mild evening ankle swelling is common at 34 weeks and is not a warning sign."
+   },
    "key_point": "Pre-eclampsia warning: headache with visual change.",
    "id": "gulf-0421"
   },
@@ -592,11 +592,11 @@
     1
    ],
    "explanation_correct": "A normal baseline with moderate variability and no decelerations is reassuring.",
-   "explanations_wrong": [
-    "Immediate delivery is not indicated by a reassuring trace such as this.",
-    "There are no signs of fetal hypoxia in this description of the trace.",
-    "Monitoring is continuous in labour, not repeated in four hours."
-   ],
+   "explanations_wrong": {
+    "0": "Monitoring is continuous in labour, not repeated in four hours.",
+    "2": "Immediate delivery is not indicated by a reassuring trace such as this.",
+    "3": "There are no signs of fetal hypoxia in this description of the trace."
+   },
    "key_point": "Moderate variability with no decelerations: reassuring.",
    "id": "gulf-0422"
   },
@@ -618,11 +618,11 @@
     0
    ],
    "explanation_correct": "Waiting before clamping allows placental blood to transfer, improving the newborn's iron stores.",
-   "explanations_wrong": [
-    "Delayed cord clamping does not speed placental separation; it improves the newborn's blood volume.",
-    "The newborn still needs vitamin K whatever the timing of cord clamping.",
-    "Delayed clamping has no effect on the development of jaundice."
-   ],
+   "explanations_wrong": {
+    "1": "Delayed clamping has no effect on the development of jaundice.",
+    "2": "Delayed cord clamping does not speed placental separation; it improves the newborn's blood volume.",
+    "3": "The newborn still needs vitamin K whatever the timing of cord clamping."
+   },
    "key_point": "Delayed clamping improves iron stores.",
    "id": "gulf-0423"
   },
@@ -644,11 +644,11 @@
     2
    ],
    "explanation_correct": "Feeding releases oxytocin, which contracts the uterus and causes afterpains, especially in later pregnancies.",
-   "explanations_wrong": [
-    "Afterpains are caused by uterine contraction during feeding, not by infection.",
-    "Stopping breastfeeding removes a stimulus that helps the uterus contract.",
-    "The pains show the uterus is contracting normally, not that it is infected."
-   ],
+   "explanations_wrong": {
+    "0": "Afterpains are caused by uterine contraction during feeding, not by infection.",
+    "1": "The pains show the uterus is contracting normally, not that it is infected.",
+    "3": "Stopping breastfeeding removes a stimulus that helps the uterus contract."
+   },
    "key_point": "Afterpains during feeds are normal.",
    "id": "gulf-0424"
   },
@@ -670,11 +670,11 @@
     3
    ],
    "explanation_correct": "Demand feeding eight to twelve times a day establishes supply and prevents dehydration.",
-   "explanations_wrong": [
-    "Feeding strictly every four hours is too infrequent for a newborn.",
-    "Water between feeds is not needed and reduces the milk intake.",
-    "Feeding only when the baby cries misses the early feeding cues."
-   ],
+   "explanations_wrong": {
+    "0": "Feeding strictly every four hours is too infrequent for a newborn.",
+    "1": "Water between feeds is not needed and reduces the milk intake.",
+    "2": "Feeding only when the baby cries misses the early feeding cues."
+   },
    "key_point": "Newborn feeding: on demand, eight to twelve times.",
    "id": "gulf-0425"
   },
@@ -696,11 +696,11 @@
     3
    ],
    "explanation_correct": "Prolonged labour with overdistension of the uterus predisposes to uterine atony and heavy bleeding.",
-   "explanations_wrong": [
-    "A short second stage does not raise the risk of postpartum haemorrhage.",
-    "Breastfeeding in the first hour helps the uterus contract and lowers the risk.",
-    "An uncomplicated pregnancy lowers rather than raises the risk."
-   ],
+   "explanations_wrong": {
+    "0": "Breastfeeding in the first hour helps the uterus contract and lowers the risk.",
+    "1": "A short second stage does not raise the risk of postpartum haemorrhage.",
+    "2": "An uncomplicated pregnancy lowers rather than raises the risk."
+   },
    "key_point": "Prolonged labour and a large baby raise bleeding risk.",
    "id": "gulf-0426"
   },
@@ -722,11 +722,11 @@
     3
    ],
    "explanation_correct": "Each of the five components scores one point here: heart rate under 100, slow irregular breathing, some flexion, grimace and acrocyanosis give a total of 5.",
-   "explanations_wrong": [
-    "A score of 7 would need two components scoring two points, which this baby does not have.",
-    "A score of 3 would need two components scoring zero, not this picture.",
-    "A score of 9 would need almost every component at two points."
-   ],
+   "explanations_wrong": {
+    "0": "A score of 9 would need almost every component at two points.",
+    "1": "A score of 7 would need two components scoring two points, which this baby does not have.",
+    "2": "A score of 3 would need two components scoring zero, not this picture."
+   },
    "key_point": "Apgar: rate, breathing, tone, reflex, colour, one point each here.",
    "id": "gulf-0427"
   },
@@ -748,11 +748,11 @@
     0
    ],
    "explanation_correct": "Infants of diabetic mothers are at risk of hypoglycaemia, so the glucose is checked and treated promptly.",
-   "explanations_wrong": [
-    "A sedative does not treat hypoglycaemia and masks the jitteriness that signals it.",
-    "Waiting four hours for the next feed allows the glucose to fall further.",
-    "Wrapping the baby and observing misses a treatable cause of the jitteriness."
-   ],
+   "explanations_wrong": {
+    "1": "A sedative does not treat hypoglycaemia and masks the jitteriness that signals it.",
+    "2": "Waiting four hours for the next feed allows the glucose to fall further.",
+    "3": "Wrapping the baby and observing misses a treatable cause of the jitteriness."
+   },
    "key_point": "Diabetic mother's baby: check the glucose early.",
    "id": "gulf-0428"
   },
@@ -774,11 +774,11 @@
     2
    ],
    "explanation_correct": "Gentle cleaning with the prescribed ointment prevents infection and allows healing.",
-   "explanations_wrong": [
-    "Alcohol irritates the healing tissue after circumcision and should not be used.",
-    "Leaving the area covered with a tight bandage traps moisture and impairs healing.",
-    "Forceful retraction of the skin causes injury and is not part of circumcision care."
-   ],
+   "explanations_wrong": {
+    "0": "Leaving the area covered with a tight bandage traps moisture and impairs healing.",
+    "1": "Alcohol irritates the healing tissue after circumcision and should not be used.",
+    "3": "Forceful retraction of the skin causes injury and is not part of circumcision care."
+   },
    "key_point": "Circumcision: clean, prescribed ointment, gentle handling.",
    "id": "gulf-0429"
   },
@@ -800,11 +800,11 @@
     3
    ],
    "explanation_correct": "Multiple pregnancy raises nutritional needs, and small frequent meals help with discomfort and intake.",
-   "explanations_wrong": [
-    "Restricting fluids is not appropriate in a twin pregnancy and does not reduce swelling.",
-    "One large evening meal worsens reflux and is hard to tolerate in a twin pregnancy.",
-    "Iron, calcium and folic acid are needed in a twin pregnancy."
-   ],
+   "explanations_wrong": {
+    "0": "One large evening meal worsens reflux and is hard to tolerate in a twin pregnancy.",
+    "1": "Restricting fluids is not appropriate in a twin pregnancy and does not reduce swelling.",
+    "2": "Iron, calcium and folic acid are needed in a twin pregnancy."
+   },
    "key_point": "Twins: more nutrients, small frequent meals.",
    "id": "gulf-0430"
   },
@@ -826,11 +826,11 @@
     2
    ],
    "explanation_correct": "Untreated urinary infection in pregnancy can ascend to the kidneys and trigger preterm labour.",
-   "explanations_wrong": [
-    "A urinary tract infection does affect pregnancy and is not harmless.",
-    "Treating the urinary infection does not protect against pre-eclampsia.",
-    "Treatment is needed during pregnancy, not only after delivery."
-   ],
+   "explanations_wrong": {
+    "0": "Treating the urinary infection does not protect against pre-eclampsia.",
+    "1": "A urinary tract infection does affect pregnancy and is not harmless.",
+    "3": "Treatment is needed during pregnancy, not only after delivery."
+   },
    "key_point": "Treat urinary infection in pregnancy promptly.",
    "id": "gulf-0431"
   },
@@ -852,11 +852,11 @@
     2
    ],
    "explanation_correct": "Early gentle pelvic floor work reduces incontinence and prolapse risk.",
-   "explanations_wrong": [
-    "Waiting six months before starting pelvic floor exercises delays recovery.",
-    "A full bladder is uncomfortable and is not required for pelvic floor exercises.",
-    "Pelvic floor exercises can be done in any position, not only while standing."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting six months before starting pelvic floor exercises delays recovery.",
+    "1": "Pelvic floor exercises can be done in any position, not only while standing.",
+    "3": "A full bladder is uncomfortable and is not required for pelvic floor exercises."
+   },
    "key_point": "Pelvic floor: start gently, practise often.",
    "id": "gulf-0432"
   },
@@ -878,11 +878,11 @@
     2
    ],
    "explanation_correct": "A birth plan communicates preferences and supports informed choice, while care adapts to clinical needs.",
-   "explanations_wrong": [
-    "No birth plan can guarantee a particular delivery outcome for her.",
-    "A birth plan does not replace the need for consent during labour.",
-    "A birth plan is not a legal contract and care adapts to clinical needs."
-   ],
+   "explanations_wrong": {
+    "0": "No birth plan can guarantee a particular delivery outcome for her.",
+    "1": "A birth plan does not replace the need for consent during labour.",
+    "3": "A birth plan is not a legal contract and care adapts to clinical needs."
+   },
    "key_point": "Birth plan: preferences, not a guarantee.",
    "id": "gulf-0433"
   },
@@ -904,11 +904,11 @@
     3
    ],
    "explanation_correct": "Hygiene, frequent pad changes and reporting increasing pain prevent infection and detect problems early.",
-   "explanations_wrong": [
-    "Scrubbing the episiotomy with antiseptic damages the healing tissue.",
-    "Sitting in the same position for long periods increases pressure on the episiotomy.",
-    "Avoiding all pelvic floor activity delays healing of the episiotomy."
-   ],
+   "explanations_wrong": {
+    "0": "Sitting in the same position for long periods increases pressure on the episiotomy.",
+    "1": "Scrubbing the episiotomy with antiseptic damages the healing tissue.",
+    "2": "Avoiding all pelvic floor activity delays healing of the episiotomy."
+   },
    "key_point": "Episiotomy: clean, dry, report increasing pain.",
    "id": "gulf-0434"
   },
@@ -930,11 +930,11 @@
     3
    ],
    "explanation_correct": "Live vaccines are avoided in pregnancy but can be given postpartum, with advice to delay a further pregnancy for about a month.",
-   "explanations_wrong": [
-    "The live rubella vaccine is not given in the first trimester.",
-    "Labour is not the time for rubella vaccination; it is given after delivery.",
-    "Waiting two years leaves her unprotected against rubella unnecessarily."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting two years leaves her unprotected against rubella unnecessarily.",
+    "1": "Labour is not the time for rubella vaccination; it is given after delivery.",
+    "2": "The live rubella vaccine is not given in the first trimester."
+   },
    "key_point": "Rubella vaccine: after delivery, avoid pregnancy for a month.",
    "id": "gulf-0435"
   },
@@ -956,11 +956,11 @@
     2
    ],
    "explanation_correct": "Ice chips melt to water, so they count as intake and must be measured and recorded.",
-   "explanations_wrong": [
-    "Counting only drinks taken with meals undercounts the fluid restriction.",
-    "Estimating the intake at the end of the day defeats the purpose of a fluid restriction.",
-    "Ice chips count as fluid once they melt and must be included in the restriction."
-   ],
+   "explanations_wrong": {
+    "0": "Counting only drinks taken with meals undercounts the fluid restriction.",
+    "1": "Estimating the intake at the end of the day defeats the purpose of a fluid restriction.",
+    "3": "Ice chips count as fluid once they melt and must be included in the restriction."
+   },
    "key_point": "Fluid restriction: measure everything, ice chips count.",
    "id": "gulf-0436"
   },
@@ -982,11 +982,11 @@
     3
    ],
    "explanation_correct": "An irregular pulse needs a full minute of counting for accuracy.",
-   "explanations_wrong": [
-    "Fifteen seconds multiplies the error in an irregular rhythm.",
-    "Counting for five seconds and multiplying by twelve is far too short to detect an irregular pulse.",
-    "Estimating a pulse from an earlier recording is not an assessment."
-   ],
+   "explanations_wrong": {
+    "0": "Fifteen seconds multiplies the error in an irregular rhythm.",
+    "1": "Counting for five seconds and multiplying by twelve is far too short to detect an irregular pulse.",
+    "2": "Estimating a pulse from an earlier recording is not an assessment."
+   },
    "key_point": "Irregular pulse: count a full minute.",
    "id": "gulf-0437"
   },
@@ -1008,11 +1008,11 @@
     3
    ],
    "explanation_correct": "An undersized cuff over-compresses the artery and overestimates the pressure.",
-   "explanations_wrong": [
-    "A cuff that is too large tends to read falsely low, not high.",
-    "An accurate reading requires the correct cuff size for the arm.",
-    "A cuff that is too small still records a reading, but one that is falsely high."
-   ],
+   "explanations_wrong": {
+    "0": "An accurate reading requires the correct cuff size for the arm.",
+    "1": "A cuff that is too small still records a reading, but one that is falsely high.",
+    "2": "A cuff that is too large tends to read falsely low, not high."
+   },
    "key_point": "Small cuff, high reading: choose the right size.",
    "id": "gulf-0438"
   },
@@ -1034,11 +1034,11 @@
     0
    ],
    "explanation_correct": "Head-down positioning raises intracranial pressure and is unsafe with a head injury.",
-   "explanations_wrong": [
-    "Trendelenburg may be used in some hypotensive states, so it is not contraindicated here.",
-    "Position after a dressing change is not restricted this way.",
-    "Awaiting a routine blood test does not affect the patient's positioning."
-   ],
+   "explanations_wrong": {
+    "1": "Position after a dressing change is not restricted this way.",
+    "2": "Trendelenburg may be used in some hypotensive states, so it is not contraindicated here.",
+    "3": "Awaiting a routine blood test does not affect the patient's positioning."
+   },
    "key_point": "Head injury: keep the head up, not down.",
    "id": "gulf-0439"
   },
@@ -1060,11 +1060,11 @@
     0
    ],
    "explanation_correct": "Bending the knees with the load close and using help reduces spinal load.",
-   "explanations_wrong": [
-    "Twisting at the waist while lifting is a common cause of back injury.",
-    "Lifting with straight legs and a bent back loads the spine heavily.",
-    "Moving the patient alone to save time risks injury to both the patient and the nurse."
-   ],
+   "explanations_wrong": {
+    "1": "Moving the patient alone to save time risks injury to both the patient and the nurse.",
+    "2": "Twisting at the waist while lifting is a common cause of back injury.",
+    "3": "Lifting with straight legs and a bent back loads the spine heavily."
+   },
    "key_point": "Moving patients: knees bent, load close, get help.",
    "id": "gulf-0440"
   },
@@ -1086,11 +1086,11 @@
     2
    ],
    "explanation_correct": "The midstream sample avoids contamination from the urethra and gives a better culture.",
-   "explanations_wrong": [
-    "The first part of the stream carries contaminants and is discarded.",
-    "A bladder scan does not change how a midstream specimen is taken.",
-    "Collecting at the end of the day does not improve the specimen."
-   ],
+   "explanations_wrong": {
+    "0": "The first part of the stream carries contaminants and is discarded.",
+    "1": "Collecting at the end of the day does not improve the specimen.",
+    "3": "A bladder scan does not change how a midstream specimen is taken."
+   },
    "key_point": "Midstream: clean, start, then collect.",
    "id": "gulf-0441"
   },
@@ -1112,11 +1112,11 @@
     0
    ],
    "explanation_correct": "Washing and drying removes sugar residue that would give a false reading.",
-   "explanations_wrong": [
-    "Alcohol left on the skin dilutes the sample and stings the finger.",
-    "Squeezing the fingertip hard dilutes the sample with tissue fluid.",
-    "A cold finger reduces capillary blood flow and makes the sample harder to obtain."
-   ],
+   "explanations_wrong": {
+    "1": "Squeezing the fingertip hard dilutes the sample with tissue fluid.",
+    "2": "Alcohol left on the skin dilutes the sample and stings the finger.",
+    "3": "A cold finger reduces capillary blood flow and makes the sample harder to obtain."
+   },
    "key_point": "Glucose test: wash, dry, then prick.",
    "id": "gulf-0442"
   },
@@ -1138,11 +1138,11 @@
     0
    ],
    "explanation_correct": "The reservoir bag and valves allow a high fraction of inspired oxygen.",
-   "explanations_wrong": [
-    "Low-flow humidified oxygen is delivered by nasal cannula, not a non-rebreather.",
-    "A non-rebreather mask delivers high-flow oxygen; it does not measure oxygen saturation.",
-    "Positive pressure needs a ventilator rather than a non-rebreather mask."
-   ],
+   "explanations_wrong": {
+    "1": "Positive pressure needs a ventilator rather than a non-rebreather mask.",
+    "2": "A non-rebreather mask delivers high-flow oxygen; it does not measure oxygen saturation.",
+    "3": "Low-flow humidified oxygen is delivered by nasal cannula, not a non-rebreather."
+   },
    "key_point": "Non-rebreather: high concentration oxygen.",
    "id": "gulf-0443"
   },
@@ -1164,11 +1164,11 @@
     1
    ],
    "explanation_correct": "Rails used as an aid the patient can control are safe; using them to confine a confused patient is restraint.",
-   "explanations_wrong": [
-    "Raising rails for every patient at all times restricts their independence.",
-    "Rails are not a substitute for observation and can increase injury if a patient climbs over them.",
-    "Confining a confused patient with rails is restraint and increases injury risk."
-   ],
+   "explanations_wrong": {
+    "0": "Confining a confused patient with rails is restraint and increases injury risk.",
+    "2": "Raising rails for every patient at all times restricts their independence.",
+    "3": "Rails are not a substitute for observation and can increase injury if a patient climbs over them."
+   },
    "key_point": "Rails as an aid, not as restraint.",
    "id": "gulf-0444"
   },
@@ -1190,11 +1190,11 @@
     1
    ],
    "explanation_correct": "Contact with drainage requires gloves and a gown to prevent contamination of clothing and hands.",
-   "explanations_wrong": [
-    "Gloves alone leave the nurse's clothing exposed to the wound drainage, so a gown is also needed.",
-    "A covered wound still needs protection when the dressing is changed.",
-    "A full face shield is not needed for a conversation with this patient."
-   ],
+   "explanations_wrong": {
+    "0": "A full face shield is not needed for a conversation with this patient.",
+    "2": "Gloves alone leave the nurse's clothing exposed to the wound drainage, so a gown is also needed.",
+    "3": "A covered wound still needs protection when the dressing is changed."
+   },
    "key_point": "Draining wound: gloves and gown for contact.",
    "id": "gulf-0445"
   },
@@ -1216,11 +1216,11 @@
     3
    ],
    "explanation_correct": "Matching skills to acuity at the start of the shift prevents unsafe allocation later.",
-   "explanations_wrong": [
-    "Handing out the medication keys matters but does not address patient safety at the start of the shift.",
-    "Checking stationery supplies is not a clinical priority at the start of a shift.",
-    "The previous shift's social notes are not the basis for allocating care."
-   ],
+   "explanations_wrong": {
+    "0": "Handing out the medication keys matters but does not address patient safety at the start of the shift.",
+    "1": "Checking stationery supplies is not a clinical priority at the start of a shift.",
+    "2": "The previous shift's social notes are not the basis for allocating care."
+   },
    "key_point": "Start of shift: acuity first, then allocate.",
    "id": "gulf-0446"
   },
@@ -1242,11 +1242,11 @@
     3
    ],
    "explanation_correct": "Near misses show where a process can fail, allowing prevention before injury.",
-   "explanations_wrong": [
-    "Near-miss reporting exists to find system faults, not to blame staff.",
-    "Near misses are reported to prevent harm, not to reduce the ward's insurance costs.",
-    "Near misses complement incident reporting and do not replace it."
-   ],
+   "explanations_wrong": {
+    "0": "Near-miss reporting exists to find system faults, not to blame staff.",
+    "1": "Near misses complement incident reporting and do not replace it.",
+    "2": "Near misses are reported to prevent harm, not to reduce the ward's insurance costs."
+   },
    "key_point": "Report near misses: prevention before harm.",
    "id": "gulf-0447"
   },
@@ -1268,11 +1268,11 @@
     0
    ],
    "explanation_correct": "Competence must be established before independent use, and supervised practice is the correct route.",
-   "explanations_wrong": [
-    "Using untrained equipment and reading the manual as she goes risks harm to a live patient.",
-    "Asking a colleague to sign off training she has not had is fraudulent.",
-    "Refusing to work for the rest of the shift is a disproportionate response."
-   ],
+   "explanations_wrong": {
+    "1": "Refusing to work for the rest of the shift is a disproportionate response.",
+    "2": "Asking a colleague to sign off training she has not had is fraudulent.",
+    "3": "Using untrained equipment and reading the manual as she goes risks harm to a live patient."
+   },
    "key_point": "Untrained: say so and get supervised practice.",
    "id": "gulf-0448"
   },
@@ -1294,11 +1294,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the concern and checking the patient addresses both the clinical and relational issue.",
-   "explanations_wrong": [
-    "Explaining staffing sounds like an excuse and does not check the patient.",
-    "Requiring a written complaint delays resolution of the family's concern.",
-    "Telling the family the bell was answered without checking is unsafe and dishonest."
-   ],
+   "explanations_wrong": {
+    "1": "Explaining staffing sounds like an excuse and does not check the patient.",
+    "2": "Requiring a written complaint delays resolution of the family's concern.",
+    "3": "Telling the family the bell was answered without checking is unsafe and dishonest."
+   },
    "key_point": "Complaint: listen, acknowledge, check the patient.",
    "id": "gulf-0449"
   },
@@ -1320,11 +1320,11 @@
     1
    ],
    "explanation_correct": "Recording the content, the patient's understanding and follow-up shows the teaching was effective and accountable.",
-   "explanations_wrong": [
-    "The date of discharge alone shows nothing about the teaching given.",
-    "Leaflets given do not prove that the patient understood the teaching.",
-    "The discharge letter is separate documentation from the teaching record."
-   ],
+   "explanations_wrong": {
+    "0": "The discharge letter is separate documentation from the teaching record.",
+    "2": "The date of discharge alone shows nothing about the teaching given.",
+    "3": "Leaflets given do not prove that the patient understood the teaching."
+   },
    "key_point": "Teaching: record content, understanding and follow-up.",
    "id": "gulf-0450"
   }

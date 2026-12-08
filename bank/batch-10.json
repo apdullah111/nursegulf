@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -46,11 +46,11 @@
     1
    ],
    "explanation_correct": "Progressive activity with warning signs to stop supports recovery and reconditioning, while prolonged bed rest increases complications.",
-   "explanations_wrong": [
-    "Four weeks of strict bed rest causes deconditioning and clot risk after a myocardial infarction.",
-    "Returning to heavy lifting within a week strains the recovering heart.",
-    "Avoiding all activity until the next appointment delays recovery after a myocardial infarction."
-   ],
+   "explanations_wrong": {
+    "0": "Four weeks of strict bed rest causes deconditioning and clot risk after a myocardial infarction.",
+    "2": "Avoiding all activity until the next appointment delays recovery after a myocardial infarction.",
+    "3": "Returning to heavy lifting within a week strains the recovering heart."
+   },
    "key_point": "Post-MI: gradual activity, stop at warning signs.",
    "id": "gulf-0251"
   },
@@ -72,11 +72,11 @@
     0
    ],
    "explanation_correct": "In heart failure the heart cannot move the volume efficiently, so limiting intake reduces congestion and the work of breathing.",
-   "explanations_wrong": [
-    "Diuretics work on the kidney, not because of intake restriction.",
-    "Heart failure is managed rather than cured, and the restriction reduces the fluid overload.",
-    "Avoiding fluids completely is unsafe and causes dehydration and renal impairment."
-   ],
+   "explanations_wrong": {
+    "1": "Diuretics work on the kidney, not because of intake restriction.",
+    "2": "Avoiding fluids completely is unsafe and causes dehydration and renal impairment.",
+    "3": "Heart failure is managed rather than cured, and the restriction reduces the fluid overload."
+   },
    "key_point": "Fluid restriction reduces congestion and cardiac workload.",
    "id": "gulf-0252"
   },
@@ -98,11 +98,11 @@
     1
    ],
    "explanation_correct": "Hypotension, tachycardia, raised venous pressure and muffled heart sounds after cardiac surgery indicate tamponade, which needs urgent drainage.",
-   "explanations_wrong": [
-    "A diuretic worsens the reduced cardiac output of cardiac tamponade.",
-    "Sitting him upright and encouraging coughing does not relieve tamponade.",
-    "Documenting and rechecking later risks cardiac arrest from tamponade."
-   ],
+   "explanations_wrong": {
+    "0": "Documenting and rechecking later risks cardiac arrest from tamponade.",
+    "2": "A diuretic worsens the reduced cardiac output of cardiac tamponade.",
+    "3": "Sitting him upright and encouraging coughing does not relieve tamponade."
+   },
    "key_point": "Post-cardiac surgery muffled sounds plus shock: tamponade, escalate.",
    "id": "gulf-0253"
   },
@@ -124,11 +124,11 @@
     2
    ],
    "explanation_correct": "Paradoxical movement indicates a flail segment with underlying lung injury, which needs oxygen, analgesia and urgent assessment.",
-   "explanations_wrong": [
-    "Chest binders restrict ventilation and increase pneumonia risk.",
-    "Deep breathing without analgesia is ineffective with three fractured ribs.",
-    "Positioning on the affected side and observing allows respiratory failure to develop."
-   ],
+   "explanations_wrong": {
+    "0": "Positioning on the affected side and observing allows respiratory failure to develop.",
+    "1": "Chest binders restrict ventilation and increase pneumonia risk.",
+    "3": "Deep breathing without analgesia is ineffective with three fractured ribs."
+   },
    "key_point": "Flail chest: oxygen, analgesia, escalate.",
    "id": "gulf-0254"
   },
@@ -150,11 +150,11 @@
     1
    ],
    "explanation_correct": "Regular cleaning and thorough drying prevent bacterial growth that can be inhaled into the lungs.",
-   "explanations_wrong": [
-    "A shared cloth spreads organisms to the nebuliser parts and back to the patient.",
-    "Storing the nebuliser wet in a closed container encourages bacterial growth.",
-    "Monthly cleaning is far too infrequent for equipment that is used every day."
-   ],
+   "explanations_wrong": {
+    "0": "Monthly cleaning is far too infrequent for equipment that is used every day.",
+    "2": "A shared cloth spreads organisms to the nebuliser parts and back to the patient.",
+    "3": "Storing the nebuliser wet in a closed container encourages bacterial growth."
+   },
    "key_point": "Nebulisers: clean and dry after each use.",
    "id": "gulf-0255"
   },
@@ -176,11 +176,11 @@
     2
    ],
    "explanation_correct": "Corticosteroids raise glucose, and the response is monitoring and prescribed treatment rather than stopping a drug that may be essential.",
-   "explanations_wrong": [
-    "Stopping long-term prednisolone immediately can precipitate an adrenal crisis.",
-    "Restricting all carbohydrates without assessment is unsafe with steroid-induced hyperglycaemia.",
-    "Insulin cannot be given without a prescription and a glucose reading to guide it."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting all carbohydrates without assessment is unsafe with steroid-induced hyperglycaemia.",
+    "1": "Insulin cannot be given without a prescription and a glucose reading to guide it.",
+    "3": "Stopping long-term prednisolone immediately can precipitate an adrenal crisis."
+   },
    "key_point": "Steroid-induced hyperglycaemia: monitor and treat as prescribed.",
    "id": "gulf-0256"
   },
@@ -202,11 +202,11 @@
     1
    ],
    "explanation_correct": "Neck swelling with stridor after thyroid surgery indicates a haematoma compressing the airway, which is an emergency requiring immediate wound decompression and airway support.",
-   "explanations_wrong": [
-    "An ice pack and observation allow the swelling to close the airway after thyroidectomy.",
-    "Analgesia does not relieve the airway compression from the swelling after thyroidectomy.",
-    "Documentation is not the priority when the airway is obstructed by a swelling neck."
-   ],
+   "explanations_wrong": {
+    "0": "Documentation is not the priority when the airway is obstructed by a swelling neck.",
+    "2": "Analgesia does not relieve the airway compression from the swelling after thyroidectomy.",
+    "3": "An ice pack and observation allow the swelling to close the airway after thyroidectomy."
+   },
    "key_point": "Post-thyroidectomy stridor: haematoma, open the wound and escalate.",
    "id": "gulf-0257"
   },
@@ -228,11 +228,11 @@
     1
    ],
    "explanation_correct": "Flushing prevents blockage, and daily stoma inspection detects irritation or infection early, with the head elevated during feeds.",
-   "explanations_wrong": [
-    "Lying flat during gastrostomy feeds increases the aspiration risk.",
-    "Skipping the flush to avoid overhydration lets the gastrostomy tube block.",
-    "A gastrostomy tube is primarily for nutrition and fluids, not only for medicines."
-   ],
+   "explanations_wrong": {
+    "0": "A gastrostomy tube is primarily for nutrition and fluids, not only for medicines.",
+    "2": "Skipping the flush to avoid overhydration lets the gastrostomy tube block.",
+    "3": "Lying flat during gastrostomy feeds increases the aspiration risk."
+   },
    "key_point": "PEG care: flush, head up for feeds, check the stoma.",
    "id": "gulf-0258"
   },
@@ -254,11 +254,11 @@
     2
    ],
    "explanation_correct": "Salt restriction reduces ascites, and adequate protein is needed because malnutrition worsens outcomes in cirrhosis.",
-   "explanations_wrong": [
-    "Avoiding all protein worsens the malnutrition and sarcopenia in cirrhosis.",
-    "Extra salt worsens fluid retention and ascites in cirrhosis.",
-    "Large fluid intake worsens ascites and dilutional hyponatraemia."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding all protein worsens the malnutrition and sarcopenia in cirrhosis.",
+    "1": "Extra salt worsens fluid retention and ascites in cirrhosis.",
+    "3": "Large fluid intake worsens ascites and dilutional hyponatraemia."
+   },
    "key_point": "Cirrhosis: low salt, adequate protein.",
    "id": "gulf-0259"
   },
@@ -280,11 +280,11 @@
     1
    ],
    "explanation_correct": "Distributing fluids, using small containers and providing mouth care reduces thirst and helps adherence.",
-   "explanations_wrong": [
-    "Drinking the whole allowance in the morning leaves none for the rest of the day.",
-    "Extra salt increases thirst and makes the restriction harder to keep.",
-    "Increasing salt intake worsens thirst and fluid retention in kidney disease."
-   ],
+   "explanations_wrong": {
+    "0": "Increasing salt intake worsens thirst and fluid retention in kidney disease.",
+    "2": "Drinking the whole allowance in the morning leaves none for the rest of the day.",
+    "3": "Extra salt increases thirst and makes the restriction harder to keep."
+   },
    "key_point": "Fluid restriction: spread it out, mouth care, small cups.",
    "id": "gulf-0260"
   },
@@ -306,11 +306,11 @@
     1
    ],
    "explanation_correct": "Clots with a distended painful bladder suggest obstruction, which can cause retention and bleeding, and needs immediate irrigation and reporting.",
-   "explanations_wrong": [
-    "Pale pink drainage is expected after prostate surgery and does not need reporting.",
-    "Clear drainage with the irrigation running steadily is normal.",
-    "Mild bladder spasm after surgery is common and managed with prescribed analgesia."
-   ],
+   "explanations_wrong": {
+    "0": "Pale pink drainage is expected after prostate surgery and does not need reporting.",
+    "2": "Clear drainage with the irrigation running steadily is normal.",
+    "3": "Mild bladder spasm after surgery is common and managed with prescribed analgesia."
+   },
    "key_point": "Post-prostate surgery: clots plus distension means obstruction.",
    "id": "gulf-0261"
   },
@@ -332,11 +332,11 @@
     2
    ],
    "explanation_correct": "A sudden severe headache with declining consciousness after thrombolysis suggests intracranial haemorrhage, which is an emergency.",
-   "explanations_wrong": [
-    "A pressure of 150/90 mmHg is acceptable after thrombolysis and is not the finding to report.",
-    "Mild bruising at the cannula site is common and does not need immediate reporting.",
-    "Improvement in the facial droop shows the thrombolysis is working."
-   ],
+   "explanations_wrong": {
+    "0": "Improvement in the facial droop shows the thrombolysis is working.",
+    "1": "Mild bruising at the cannula site is common and does not need immediate reporting.",
+    "3": "A pressure of 150/90 mmHg is acceptable after thrombolysis and is not the finding to report."
+   },
    "key_point": "Post-thrombolysis severe headache: suspect bleed, escalate.",
    "id": "gulf-0262"
   },
@@ -358,11 +358,11 @@
     0
    ],
    "explanation_correct": "Bladder training and pelvic floor work are first-line measures for urgency, with assessment to choose further treatment.",
-   "explanations_wrong": [
-    "Restricting fluids completely risks dehydration in a patient with urgency and frequency.",
-    "A long-term catheter is not first-line for urgency and carries infection and stone risks.",
-    "A diuretic increases urine output and worsens the urgency in multiple sclerosis."
-   ],
+   "explanations_wrong": {
+    "1": "Restricting fluids completely risks dehydration in a patient with urgency and frequency.",
+    "2": "A long-term catheter is not first-line for urgency and carries infection and stone risks.",
+    "3": "A diuretic increases urine output and worsens the urgency in multiple sclerosis."
+   },
    "key_point": "MS urgency: bladder training and pelvic floor first.",
    "id": "gulf-0263"
   },
@@ -384,11 +384,11 @@
     3
    ],
    "explanation_correct": "Hip precautions keep the prosthesis within safe range: no crossing, no deep hip flexion and no low seats.",
-   "explanations_wrong": [
-    "Crossing the legs after a hip replacement risks dislocation of the new joint.",
-    "A low soft chair increases hip flexion beyond the safe limit after hip replacement.",
-    "Bending forward to pick things off the floor exceeds the safe angle after a hip replacement."
-   ],
+   "explanations_wrong": {
+    "0": "Bending forward to pick things off the floor exceeds the safe angle after a hip replacement.",
+    "1": "A low soft chair increases hip flexion beyond the safe limit after hip replacement.",
+    "2": "Crossing the legs after a hip replacement risks dislocation of the new joint."
+   },
    "key_point": "Hip replacement: no crossing, no deep bending, no low chairs.",
    "id": "gulf-0264"
   },
@@ -410,11 +410,11 @@
     3
    ],
    "explanation_correct": "Elevation and cold reduce swelling and pain, and early prescribed exercise restores range of motion and prevents stiffness.",
-   "explanations_wrong": [
-    "Keeping the knee completely still leads to stiffness and weakness after knee replacement.",
-    "Heat and firm massage increase the swelling around the new knee.",
-    "Restricting movement until the swelling resolves delays rehabilitation."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting movement until the swelling resolves delays rehabilitation.",
+    "1": "Heat and firm massage increase the swelling around the new knee.",
+    "2": "Keeping the knee completely still leads to stiffness and weakness after knee replacement."
+   },
    "key_point": "Post-knee replacement: elevate, cold, exercise.",
    "id": "gulf-0265"
   },
@@ -436,11 +436,11 @@
     1
    ],
    "explanation_correct": "Gentle, frequent oral care with saline or bicarbonate rinses and prescribed analgesia maintains comfort and prevents infection.",
-   "explanations_wrong": [
-    "Alcohol-based mouthwash irritates ulcerated mucosa and worsens the pain.",
-    "A firm toothbrush causes bleeding and pain in chemotherapy-induced mouth ulcers.",
-    "Avoiding all oral care until the ulcers heal increases the infection risk."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding all oral care until the ulcers heal increases the infection risk.",
+    "2": "A firm toothbrush causes bleeding and pain in chemotherapy-induced mouth ulcers.",
+    "3": "Alcohol-based mouthwash irritates ulcerated mucosa and worsens the pain."
+   },
    "key_point": "Mucositis: gentle frequent care, no alcohol, analgesia.",
    "id": "gulf-0266"
   },
@@ -462,11 +462,11 @@
     3
    ],
    "explanation_correct": "New back pain with leg weakness in cancer suggests metastatic spinal cord compression, which needs urgent imaging and treatment to preserve function.",
-   "explanations_wrong": [
-    "Analgesia alone delays treatment and risks permanent deficit.",
-    "Encouraging mobilisation with new back pain and leg weakness and an unstable spine is dangerous.",
-    "Heat does not relieve spinal cord compression and delays the urgent treatment needed."
-   ],
+   "explanations_wrong": {
+    "0": "Analgesia alone delays treatment and risks permanent deficit.",
+    "1": "Heat does not relieve spinal cord compression and delays the urgent treatment needed.",
+    "2": "Encouraging mobilisation with new back pain and leg weakness and an unstable spine is dangerous."
+   },
    "key_point": "Cancer plus back pain and leg weakness: cord compression, escalate.",
    "id": "gulf-0267"
   },
@@ -488,11 +488,11 @@
     3
    ],
    "explanation_correct": "These are signs of lithium toxicity, often triggered by dehydration or interacting drugs, and the level must be checked urgently.",
-   "explanations_wrong": [
-    "Another lithium dose would raise the level further in a patient already showing toxicity.",
-    "A low-salt diet increases lithium reabsorption and the risk of toxicity.",
-    "Fluid restriction raises the lithium level and worsens the toxicity."
-   ],
+   "explanations_wrong": {
+    "0": "Fluid restriction raises the lithium level and worsens the toxicity.",
+    "1": "Another lithium dose would raise the level further in a patient already showing toxicity.",
+    "2": "A low-salt diet increases lithium reabsorption and the risk of toxicity."
+   },
    "key_point": "Lithium toxicity: hold the drug, check the level.",
    "id": "gulf-0268"
   },
@@ -514,11 +514,11 @@
     3
    ],
    "explanation_correct": "This is herpes zoster: antivirals started early reduce severity, analgesia manages neuropathic pain, and covering lesions reduces spread to vulnerable contacts.",
-   "explanations_wrong": [
-    "A hot compress increases the pain of shingles and does not treat the virus.",
-    "Antibiotics do not treat the viral infection causing the shingles rash.",
-    "Encouraging scratching leads to secondary infection and scarring."
-   ],
+   "explanations_wrong": {
+    "0": "A hot compress increases the pain of shingles and does not treat the virus.",
+    "1": "Encouraging scratching leads to secondary infection and scarring.",
+    "2": "Antibiotics do not treat the viral infection causing the shingles rash."
+   },
    "key_point": "Shingles: antiviral, analgesia, cover the lesions.",
    "id": "gulf-0269"
   },
@@ -540,11 +540,11 @@
     1
    ],
    "explanation_correct": "Dehydration in older adults causes confusion and is reversible with assessment and fluid replacement.",
-   "explanations_wrong": [
-    "Assuming the confusion is dementia misses a treatable cause such as dehydration.",
-    "Restricting fluids in a confused older man with a dry mouth worsens dehydration and confusion.",
-    "Sedation masks deterioration and increases the risk of falls and aspiration."
-   ],
+   "explanations_wrong": {
+    "0": "Assuming the confusion is dementia misses a treatable cause such as dehydration.",
+    "2": "Restricting fluids in a confused older man with a dry mouth worsens dehydration and confusion.",
+    "3": "Sedation masks deterioration and increases the risk of falls and aspiration."
+   },
    "key_point": "Older adult with confusion: check hydration first.",
    "id": "gulf-0270"
   },
@@ -566,11 +566,11 @@
     3
    ],
    "explanation_correct": "Women learn their baby's normal pattern, and a clear reduction in movements needs prompt assessment because it can signal fetal compromise.",
-   "explanations_wrong": [
-    "Counting movements only once a month misses a change in the baby's pattern.",
-    "Fetal movements continue until birth, so a reduction at any stage is significant.",
-    "Reporting every single movement as abnormal is not useful; the advice is to report a clear reduction."
-   ],
+   "explanations_wrong": {
+    "0": "Counting movements only once a month misses a change in the baby's pattern.",
+    "1": "Fetal movements continue until birth, so a reduction at any stage is significant.",
+    "2": "Reporting every single movement as abnormal is not useful; the advice is to report a clear reduction."
+   },
    "key_point": "Reduced fetal movements: report promptly.",
    "id": "gulf-0271"
   },
@@ -592,11 +592,11 @@
     3
    ],
    "explanation_correct": "These foods carry listeria and toxoplasma risk in pregnancy, while pasteurised dairy and washed produce are safe and nutritious.",
-   "explanations_wrong": [
-    "Avoiding all fruit and vegetables removes important nutrients in pregnancy.",
-    "Avoiding water entirely is unsafe; water from a safe supply is needed in pregnancy.",
-    "Pasteurised milk is safe and provides calcium and protein in pregnancy."
-   ],
+   "explanations_wrong": {
+    "0": "Avoiding water entirely is unsafe; water from a safe supply is needed in pregnancy.",
+    "1": "Avoiding all fruit and vegetables removes important nutrients in pregnancy.",
+    "2": "Pasteurised milk is safe and provides calcium and protein in pregnancy."
+   },
    "key_point": "Pregnancy: avoid unpasteurised and undercooked foods.",
    "id": "gulf-0272"
   },
@@ -618,11 +618,11 @@
     1
    ],
    "explanation_correct": "Epidural analgesia is effective but causes vasodilation and hypotension and usually limits mobility, which is why blood pressure and bladder care are monitored.",
-   "explanations_wrong": [
-    "An epidural commonly lowers the blood pressure and does affect it.",
-    "Gas and air takes the edge off pain rather than removing it entirely.",
-    "Several safe options exist and the choice is discussed with the woman."
-   ],
+   "explanations_wrong": {
+    "0": "An epidural commonly lowers the blood pressure and does affect it.",
+    "2": "Gas and air takes the edge off pain rather than removing it entirely.",
+    "3": "Several safe options exist and the choice is discussed with the woman."
+   },
    "key_point": "Epidural: effective, watch blood pressure and mobility.",
    "id": "gulf-0273"
   },
@@ -644,11 +644,11 @@
     3
    ],
    "explanation_correct": "A prolonged second stage with no descent needs obstetric review for possible assistance, with fetal and maternal monitoring throughout.",
-   "explanations_wrong": [
-    "More pushing without review risks exhaustion and fetal compromise.",
-    "Leaving her to rest for another hour in a prolonged second stage delays the assessment she needs.",
-    "Giving oxytocin without an order is not acceptable and may be inappropriate here."
-   ],
+   "explanations_wrong": {
+    "0": "Leaving her to rest for another hour in a prolonged second stage delays the assessment she needs.",
+    "1": "Giving oxytocin without an order is not acceptable and may be inappropriate here.",
+    "2": "More pushing without review risks exhaustion and fetal compromise."
+   },
    "key_point": "No progress in second stage: review for assisted birth.",
    "id": "gulf-0274"
   },
@@ -670,11 +670,11 @@
     3
    ],
    "explanation_correct": "Fresh bleeding with a large clot after the first week suggests retained placental tissue or infection and needs assessment.",
-   "explanations_wrong": [
-    "Reassuring her that bleeding always happens is wrong when fresh bleeding with clots returns at ten days.",
-    "A hot bath does not address fresh bleeding and a large clot after delivery.",
-    "Breastfeeding is unrelated to the return of fresh bleeding and should not be stopped."
-   ],
+   "explanations_wrong": {
+    "0": "A hot bath does not address fresh bleeding and a large clot after delivery.",
+    "1": "Breastfeeding is unrelated to the return of fresh bleeding and should not be stopped.",
+    "2": "Reassuring her that bleeding always happens is wrong when fresh bleeding with clots returns at ten days."
+   },
    "key_point": "Fresh bleeding at ten days: secondary PPH, report.",
    "id": "gulf-0275"
   },
@@ -696,11 +696,11 @@
     1
    ],
    "explanation_correct": "Sleeplessness, suspiciousness and concern about the baby days after birth suggest postpartum psychosis, which is a psychiatric emergency with risk to mother and infant.",
-   "explanations_wrong": [
-    "Baby blues does not include suspiciousness or sleeplessness of this degree.",
-    "Delaying review is dangerous when psychosis appears in the days after birth.",
-    "Telling her the thoughts are not real argues with her beliefs and is unsafe in possible puerperal psychosis."
-   ],
+   "explanations_wrong": {
+    "0": "Delaying review is dangerous when psychosis appears in the days after birth.",
+    "2": "Baby blues does not include suspiciousness or sleeplessness of this degree.",
+    "3": "Telling her the thoughts are not real argues with her beliefs and is unsafe in possible puerperal psychosis."
+   },
    "key_point": "Postpartum psychosis: emergency, stay and escalate.",
    "id": "gulf-0276"
   },
@@ -722,11 +722,11 @@
     3
    ],
    "explanation_correct": "Specialised teats and an upright position help the baby latch and reduce air intake, and feeding is established before surgery.",
-   "explanations_wrong": [
-    "Feeding a newborn with a cleft lip lying flat increases aspiration and air swallowing.",
-    "Withholding feeds is not acceptable; nutrition is needed for growth and surgery.",
-    "Feeding only by nasogastric tube is used when oral feeding fails, not as the first step."
-   ],
+   "explanations_wrong": {
+    "0": "Feeding only by nasogastric tube is used when oral feeding fails, not as the first step.",
+    "1": "Feeding a newborn with a cleft lip lying flat increases aspiration and air swallowing.",
+    "2": "Withholding feeds is not acceptable; nutrition is needed for growth and surgery."
+   },
    "key_point": "Cleft lip: specialised teat, upright, burp often.",
    "id": "gulf-0277"
   },
@@ -748,11 +748,11 @@
     0
    ],
    "explanation_correct": "A caput succedaneum crosses sutures and resolves without treatment; the nurse documents and monitors, reporting if it enlarges or the baby becomes unwell.",
-   "explanations_wrong": [
-    "Aspirating the swelling with a needle risks infection and bleeding in a newborn.",
-    "Pressure does not reduce the swelling and may harm the baby.",
-    "A caput succedaneum needs observation, not emergency surgery."
-   ],
+   "explanations_wrong": {
+    "1": "Aspirating the swelling with a needle risks infection and bleeding in a newborn.",
+    "2": "A caput succedaneum needs observation, not emergency surgery.",
+    "3": "Pressure does not reduce the swelling and may harm the baby."
+   },
    "key_point": "Caput succedaneum: observe and reassure.",
    "id": "gulf-0278"
   },
@@ -774,11 +774,11 @@
     3
    ],
    "explanation_correct": "Nephrotic syndrome causes oedema and skin fragility, so daily weights, fluid balance and skin protection are central, with prescribed steroids.",
-   "explanations_wrong": [
-    "Extra salt worsens oedema and raises the blood pressure further.",
-    "Restricting fluids without an order is unsafe in a child with oedema from nephrotic syndrome.",
-    "Vigorous play increases fatigue and the clot risk in a child with nephrotic syndrome."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting fluids without an order is unsafe in a child with oedema from nephrotic syndrome.",
+    "1": "Vigorous play increases fatigue and the clot risk in a child with nephrotic syndrome.",
+    "2": "Extra salt worsens oedema and raises the blood pressure further."
+   },
    "key_point": "Paediatric nephrotic syndrome: weights, urine, skin care.",
    "id": "gulf-0279"
   },
@@ -800,11 +800,11 @@
     1
    ],
    "explanation_correct": "A written individual plan keeps the child safe, with staff able to check glucose, give insulin and treat hypoglycaemia.",
-   "explanations_wrong": [
-    "Skipping insulin while away from home risks ketoacidosis developing during the trip.",
-    "Activity is fine with monitoring and adjustments, so avoiding all activity is wrong.",
-    "Not telling the school about his diabetes endangers the child on the trip."
-   ],
+   "explanations_wrong": {
+    "0": "Activity is fine with monitoring and adjustments, so avoiding all activity is wrong.",
+    "2": "Skipping insulin while away from home risks ketoacidosis developing during the trip.",
+    "3": "Not telling the school about his diabetes endangers the child on the trip."
+   },
    "key_point": "Diabetes at school: written plan and trained staff.",
    "id": "gulf-0280"
   },
@@ -826,11 +826,11 @@
     1
    ],
    "explanation_correct": "Chickenpox is infectious until the lesions crust, and treatment is supportive with antipyretics other than aspirin and measures for itch.",
-   "explanations_wrong": [
-    "Sending him to school is unsafe because chickenpox is highly infectious before the vesicles crust.",
-    "Bursting the vesicles causes secondary infection and scarring.",
-    "Aspirin is avoided in children because of the risk of Reye syndrome."
-   ],
+   "explanations_wrong": {
+    "0": "Bursting the vesicles causes secondary infection and scarring.",
+    "2": "Aspirin is avoided in children because of the risk of Reye syndrome.",
+    "3": "Sending him to school is unsafe because chickenpox is highly infectious before the vesicles crust."
+   },
    "key_point": "Chickenpox: exclude until crusted, supportive care.",
    "id": "gulf-0281"
   },
@@ -852,11 +852,11 @@
     1
    ],
    "explanation_correct": "Sudden choking with inability to cry suggests an inhaled foreign body, which needs immediate airway assessment and removal.",
-   "explanations_wrong": [
-    "Giving a drink to a choking toddler can worsen the obstruction by pushing the object further down.",
-    "Placing him flat and observing risks complete airway obstruction from the inhaled object.",
-    "An antibiotic does not treat an airway obstruction from an inhaled object."
-   ],
+   "explanations_wrong": {
+    "0": "Giving a drink to a choking toddler can worsen the obstruction by pushing the object further down.",
+    "2": "An antibiotic does not treat an airway obstruction from an inhaled object.",
+    "3": "Placing him flat and observing risks complete airway obstruction from the inhaled object."
+   },
    "key_point": "Sudden choking: airway first, remove the object.",
    "id": "gulf-0282"
   },
@@ -878,11 +878,11 @@
     1
    ],
    "explanation_correct": "Iron overdose is serious and time critical; the child needs urgent assessment and treatment rather than home measures.",
-   "explanations_wrong": [
-    "Inducing vomiting with salt water can cause aspiration and hypernatraemia.",
-    "Milk does not bind iron and does not treat iron poisoning in a child.",
-    "Waiting for symptoms after an iron overdose allows severe toxicity to develop."
-   ],
+   "explanations_wrong": {
+    "0": "Inducing vomiting with salt water can cause aspiration and hypernatraemia.",
+    "2": "Milk does not bind iron and does not treat iron poisoning in a child.",
+    "3": "Waiting for symptoms after an iron overdose allows severe toxicity to develop."
+   },
    "key_point": "Iron ingestion: urgent assessment, no induced vomiting.",
    "id": "gulf-0283"
   },
@@ -904,11 +904,11 @@
     1
    ],
    "explanation_correct": "Uneven creases with limited abduction suggest developmental dysplasia of the hip, which is treated best when detected early.",
-   "explanations_wrong": [
-    "Uneven thigh creases with limited abduction are not normal and suggest developmental dysplasia.",
-    "Double nappies are not a treatment for hip dysplasia and delay proper assessment.",
-    "Waiting until the child walks delays treatment and may make it more complex."
-   ],
+   "explanations_wrong": {
+    "0": "Uneven thigh creases with limited abduction are not normal and suggest developmental dysplasia.",
+    "2": "Double nappies are not a treatment for hip dysplasia and delay proper assessment.",
+    "3": "Waiting until the child walks delays treatment and may make it more complex."
+   },
    "key_point": "Uneven creases plus limited abduction: check the hips.",
    "id": "gulf-0284"
   },
@@ -930,11 +930,11 @@
     1
    ],
    "explanation_correct": "Limited words at 18 months warrants hearing and developmental assessment, because early intervention improves outcomes.",
-   "explanations_wrong": [
-    "Dismissing the concern delays assessment of a possible language or hearing problem.",
-    "Waiting until school age misses the window for early support.",
-    "Advising stopping all screen time may help but does not replace the assessment of her speech delay."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting until school age misses the window for early support.",
+    "2": "Dismissing the concern delays assessment of a possible language or hearing problem.",
+    "3": "Advising stopping all screen time may help but does not replace the assessment of her speech delay."
+   },
    "key_point": "Speech delay at 18 months: assess hearing and development.",
    "id": "gulf-0285"
   },
@@ -956,11 +956,11 @@
     3
    ],
    "explanation_correct": "Rectal temperatures are avoided when platelets are low, after rectal surgery, and in diarrhoea, because of bleeding and injury risk.",
-   "explanations_wrong": [
-    "A dry mouth is a reason to use another route but not a contraindication in the same way.",
-    "Having just eaten affects an oral reading, not a rectal temperature.",
-    "Being asleep does not contraindicate a rectal temperature in any patient."
-   ],
+   "explanations_wrong": {
+    "0": "Having just eaten affects an oral reading, not a rectal temperature.",
+    "1": "A dry mouth is a reason to use another route but not a contraindication in the same way.",
+    "2": "Being asleep does not contraindicate a rectal temperature in any patient."
+   },
    "key_point": "Low platelets: no rectal temperature.",
    "id": "gulf-0286"
   },
@@ -982,11 +982,11 @@
     1
    ],
    "explanation_correct": "An absent radial pulse requires immediate assessment of a central pulse and initiation of the emergency response if no pulse is present.",
-   "explanations_wrong": [
-    "Documenting an absent radial pulse without action leaves a patient unassessed in a potential emergency.",
-    "Checking only the other radial artery delays recognition of arrest.",
-    "Giving the prescribed medication is not the priority when a radial pulse cannot be felt."
-   ],
+   "explanations_wrong": {
+    "0": "Checking only the other radial artery delays recognition of arrest.",
+    "2": "Giving the prescribed medication is not the priority when a radial pulse cannot be felt.",
+    "3": "Documenting an absent radial pulse without action leaves a patient unassessed in a potential emergency."
+   },
    "key_point": "No radial pulse: check carotid and call for help.",
    "id": "gulf-0287"
   },
@@ -1008,11 +1008,11 @@
     1
    ],
    "explanation_correct": "Poor perfusion, cold fingers, nail polish or a misplaced probe cause false readings, so the patient and the technique are checked before treatment is changed.",
-   "explanations_wrong": [
-    "Increasing the oxygen to maximum without checking can be harmful when the reading may be artefactual.",
-    "Ignoring a saturation of 88% because the patient looks well risks missing significant hypoxia.",
-    "Documenting the reading and continuing does not address an SpO2 of 88%."
-   ],
+   "explanations_wrong": {
+    "0": "Ignoring a saturation of 88% because the patient looks well risks missing significant hypoxia.",
+    "2": "Documenting the reading and continuing does not address an SpO2 of 88%.",
+    "3": "Increasing the oxygen to maximum without checking can be harmful when the reading may be artefactual."
+   },
    "key_point": "Low saturation: check the patient and the probe first.",
    "id": "gulf-0288"
   },
@@ -1034,11 +1034,11 @@
     2
    ],
    "explanation_correct": "The ventrogluteal site is preferred because it is away from major nerves and vessels and has a reliable muscle mass.",
-   "explanations_wrong": [
-    "The dorsogluteal site risks sciatic nerve injury and is not used in all patients.",
-    "The forearm is not an intramuscular injection site in an adult.",
-    "The abdomen is used for subcutaneous injections, not intramuscular ones."
-   ],
+   "explanations_wrong": {
+    "0": "The dorsogluteal site risks sciatic nerve injury and is not used in all patients.",
+    "1": "The forearm is not an intramuscular injection site in an adult.",
+    "3": "The abdomen is used for subcutaneous injections, not intramuscular ones."
+   },
    "key_point": "Intramuscular: ventrogluteal is the preferred site.",
    "id": "gulf-0289"
   },
@@ -1060,11 +1060,11 @@
     1
    ],
    "explanation_correct": "A clean surgical wound needs protection and observation, with signs of infection reported; alcohol and soaking delay healing.",
-   "explanations_wrong": [
-    "Alcohol damages healing tissue and is not used on a clean surgical suture line.",
-    "Soaking the wound several times a day macerates it and introduces organisms.",
-    "A tight bandage impairs circulation and does not improve healing of a clean wound."
-   ],
+   "explanations_wrong": {
+    "0": "Alcohol damages healing tissue and is not used on a clean surgical suture line.",
+    "2": "A tight bandage impairs circulation and does not improve healing of a clean wound.",
+    "3": "Soaking the wound several times a day macerates it and introduces organisms."
+   },
    "key_point": "Clean surgical wound: keep dry, watch for infection.",
    "id": "gulf-0290"
   },
@@ -1086,11 +1086,11 @@
     1
    ],
    "explanation_correct": "A clean container sent promptly preserves the organisms, and contamination with water or urine invalidates the result.",
-   "explanations_wrong": [
-    "Toilet water contaminates the stool specimen and makes the culture unreliable.",
-    "Leaving a stool specimen at room temperature allows organisms to overgrow and changes the result.",
-    "Mixing urine into the specimen contaminates it and obscures the stool culture."
-   ],
+   "explanations_wrong": {
+    "0": "Mixing urine into the specimen contaminates it and obscures the stool culture.",
+    "2": "Leaving a stool specimen at room temperature allows organisms to overgrow and changes the result.",
+    "3": "Toilet water contaminates the stool specimen and makes the culture unreliable."
+   },
    "key_point": "Stool culture: clean container, send promptly.",
    "id": "gulf-0291"
   },
@@ -1112,11 +1112,11 @@
     0
    ],
    "explanation_correct": "A side-lying position protects the airway and allows secretions to drain while the patient is drowsy.",
-   "explanations_wrong": [
-    "Lying flat on the back after anaesthesia increases the risk of aspiration if the patient vomits.",
-    "Sitting upright immediately is unsafe while he is drowsy and hypotensive after anaesthesia.",
-    "Prone positioning is unsafe after most surgery and obstructs the airway in a drowsy patient."
-   ],
+   "explanations_wrong": {
+    "1": "Sitting upright immediately is unsafe while he is drowsy and hypotensive after anaesthesia.",
+    "2": "Prone positioning is unsafe after most surgery and obstructs the airway in a drowsy patient.",
+    "3": "Lying flat on the back after anaesthesia increases the risk of aspiration if the patient vomits."
+   },
    "key_point": "Drowsy post-op: side-lying, head slightly up.",
    "id": "gulf-0292"
   },
@@ -1138,11 +1138,11 @@
     3
    ],
    "explanation_correct": "Equipment and help reduce the force on the nurse's spine and prevent injury to the patient.",
-   "explanations_wrong": [
-    "Pulling the patient by the arms injures his shoulders when moving him up the bed.",
-    "Twisting the back while lifting a dependent patient causes spinal injury to the nurse.",
-    "Asking the patient to hold around the nurse's neck risks injury to both of them."
-   ],
+   "explanations_wrong": {
+    "0": "Pulling the patient by the arms injures his shoulders when moving him up the bed.",
+    "1": "Asking the patient to hold around the nurse's neck risks injury to both of them.",
+    "2": "Twisting the back while lifting a dependent patient causes spinal injury to the nurse."
+   },
    "key_point": "Move patients with equipment and help.",
    "id": "gulf-0293"
   },
@@ -1164,11 +1164,11 @@
     0
    ],
    "explanation_correct": "Evaluation compares the actual outcome with the goal and adjusts the plan accordingly.",
-   "explanations_wrong": [
-    "Writing the same goal again is not evaluation of whether it was actually met.",
-    "Asking the family whether he walked is not a measured outcome.",
-    "Leaving the plan unchanged until the next review is not an evaluation of the goal."
-   ],
+   "explanations_wrong": {
+    "1": "Writing the same goal again is not evaluation of whether it was actually met.",
+    "2": "Leaving the plan unchanged until the next review is not an evaluation of the goal.",
+    "3": "Asking the family whether he walked is not a measured outcome."
+   },
    "key_point": "Evaluation: measure the outcome against the goal.",
    "id": "gulf-0294"
   },
@@ -1190,11 +1190,11 @@
     3
    ],
    "explanation_correct": "Medication administration requires a licence, so it goes to the practical nurse, while hygiene and recording tasks can go to the assistant.",
-   "explanations_wrong": [
-    "Helping a patient to the toilet is within the nursing assistant's scope.",
-    "Making an occupied bed is routine care within the assistant's scope, so it does not need a licensed nurse.",
-    "Recording a fluid balance chart is within the nursing assistant's scope."
-   ],
+   "explanations_wrong": {
+    "0": "Making an occupied bed is routine care within the assistant's scope, so it does not need a licensed nurse.",
+    "1": "Recording a fluid balance chart is within the nursing assistant's scope.",
+    "2": "Helping a patient to the toilet is within the nursing assistant's scope."
+   },
    "key_point": "Medication goes to the licensed nurse.",
    "id": "gulf-0295"
   },
@@ -1216,11 +1216,11 @@
     1
    ],
    "explanation_correct": "Triage prioritises life-saving intervention with a good chance of survival, and a tension pneumothorax is immediately correctable.",
-   "explanations_wrong": [
-    "A wrist fracture with normal vital signs can safely be delayed.",
-    "A minor laceration is delayed in triage because life-threatening injuries are treated first.",
-    "A patient who is clearly deceased is not treated first in a major incident."
-   ],
+   "explanations_wrong": {
+    "0": "A patient who is clearly deceased is not treated first in a major incident.",
+    "2": "A wrist fracture with normal vital signs can safely be delayed.",
+    "3": "A minor laceration is delayed in triage because life-threatening injuries are treated first."
+   },
    "key_point": "Triage: immediate, correctable threats first.",
    "id": "gulf-0296"
   },
@@ -1242,11 +1242,11 @@
     0
    ],
    "explanation_correct": "The delegator remains accountable, so a review with specific feedback and clearer expectations corrects the problem and develops the nurse.",
-   "explanations_wrong": [
-    "Escalating to the manager before offering support is premature and does not address the error itself.",
-    "Redoing the task without telling her hides the problem and leaves it to recur.",
-    "Stopping delegation to her entirely removes the learning opportunity she needs."
-   ],
+   "explanations_wrong": {
+    "1": "Escalating to the manager before offering support is premature and does not address the error itself.",
+    "2": "Stopping delegation to her entirely removes the learning opportunity she needs.",
+    "3": "Redoing the task without telling her hides the problem and leaves it to recur."
+   },
    "key_point": "Delegation failure: review, feedback, clarify.",
    "id": "gulf-0297"
   },
@@ -1268,11 +1268,11 @@
     0
    ],
    "explanation_correct": "Compliance improves when the right facilities are available and staff receive regular, specific feedback.",
-   "explanations_wrong": [
-    "Punishing staff who are observed missing hand hygiene is less effective than feedback and support.",
-    "A single poster and a review later does not sustain a change in compliance.",
-    "Reducing the number of hand hygiene stations makes compliance harder."
-   ],
+   "explanations_wrong": {
+    "1": "Reducing the number of hand hygiene stations makes compliance harder.",
+    "2": "A single poster and a review later does not sustain a change in compliance.",
+    "3": "Punishing staff who are observed missing hand hygiene is less effective than feedback and support."
+   },
    "key_point": "Improve compliance: access plus feedback.",
    "id": "gulf-0298"
   },
@@ -1294,11 +1294,11 @@
     0
    ],
    "explanation_correct": "Accepting valuable gifts can create a conflict of interest and breach policy, so it is declined courteously with an explanation.",
-   "explanations_wrong": [
-    "Accepting a valuable gift quietly breaches the local policy on gifts and declarations.",
-    "Accepting the gift and sharing it with the team does not remove the conflict of interest.",
-    "Asking for cash instead is clearly inappropriate and breaches the policy."
-   ],
+   "explanations_wrong": {
+    "1": "Asking for cash instead is clearly inappropriate and breaches the policy.",
+    "2": "Accepting a valuable gift quietly breaches the local policy on gifts and declarations.",
+    "3": "Accepting the gift and sharing it with the team does not remove the conflict of interest."
+   },
    "key_point": "Valuable gifts: decline politely, explain the policy.",
    "id": "gulf-0299"
   },
@@ -1320,11 +1320,11 @@
     3
    ],
    "explanation_correct": "Evaluation states the measured outcome against the goal, which is what allows the plan to be continued, changed or closed.",
-   "explanations_wrong": [
-    "Saying the goal will be reviewed at some future date does not evaluate anything.",
-    "Saying the patient seems to be doing well is an opinion without a measure, so it does not evaluate the goal.",
-    "Copying the plan forward unchanged is not an evaluation of the goal."
-   ],
+   "explanations_wrong": {
+    "0": "Saying the goal will be reviewed at some future date does not evaluate anything.",
+    "1": "Copying the plan forward unchanged is not an evaluation of the goal.",
+    "2": "Saying the patient seems to be doing well is an opinion without a measure, so it does not evaluate the goal."
+   },
    "key_point": "Evaluation: state the outcome against the goal.",
    "id": "gulf-0300"
   }

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -72,11 +72,11 @@
     "Respiratory rate 34/min"
    ],
    "explanation_correct": "Hypoxia, a peak flow below half of predicted and inability to speak in sentences are the markers of a severe attack that need immediate treatment. The other findings support the picture but are less specific on their own.",
-   "explanations_wrong": [
-    "A heart rate of 128/min is a response to the attack and appears in milder exacerbations too.",
-    "Retractions indicate increased work of breathing but are not one of the defining severity markers.",
-    "A respiratory rate of 34/min is abnormal but a fast rate alone does not define severity."
-   ],
+   "explanations_wrong": {
+    "3": "A heart rate of 128/min is a response to the attack and appears in milder exacerbations too.",
+    "4": "Retractions indicate increased work of breathing but are not one of the defining severity markers.",
+    "5": "A respiratory rate of 34/min is abnormal but a fast rate alone does not define severity."
+   },
    "key_point": "Severe asthma: hypoxia, peak flow under 50%, cannot speak in sentences.",
    "case_id": "nclex-case-004",
    "cj_step": "recognize cues",
@@ -102,11 +102,11 @@
     "Severe airflow obstruction with little reserve"
    ],
    "explanation_correct": "Speaking in single words means she cannot sustain enough airflow for a sentence, which marks a severe exacerbation with limited respiratory reserve.",
-   "explanations_wrong": [
-    "Anxiety may be present but does not explain the speech pattern.",
-    "Single-word speech is never normal in a young adult at rest.",
-    "There is nothing in this presentation to suggest a vocal cord problem unrelated to asthma."
-   ],
+   "explanations_wrong": {
+    "0": "There is nothing in this presentation to suggest a vocal cord problem unrelated to asthma.",
+    "1": "Anxiety may be present but does not explain the speech pattern.",
+    "2": "Single-word speech is never normal in a young adult at rest."
+   },
    "key_point": "Single-word speech in asthma means severe obstruction.",
    "case_id": "nclex-case-004",
    "cj_step": "analyze cues",
@@ -130,11 +130,11 @@
     "Ineffective health management"
    ],
    "explanation_correct": "Hypoxia from bronchospasm and mucus plugging is the immediate threat, and correcting it comes before the psychological and educational issues.",
-   "explanations_wrong": [
-    "Anxiety is a consequence of the breathlessness and follows oxygenation.",
-    "Activity intolerance is not the acute problem in a patient at 89% with a peak flow of 38%.",
-    "Ineffective health management is addressed once she is stable, not during the acute attack."
-   ],
+   "explanations_wrong": {
+    "1": "Activity intolerance is not the acute problem in a patient at 89% with a peak flow of 38%.",
+    "2": "Anxiety is a consequence of the breathlessness and follows oxygenation.",
+    "3": "Ineffective health management is addressed once she is stable, not during the acute attack."
+   },
    "key_point": "Oxygenation first in severe asthma.",
    "case_id": "nclex-case-004",
    "cj_step": "prioritize hypotheses",
@@ -158,11 +158,11 @@
     "Promethazine 25 mg by mouth for anxiety"
    ],
    "explanation_correct": "Sedating antihistamines can depress respiration and mask deterioration in a patient with severe airflow obstruction, so the order is clarified rather than given.",
-   "explanations_wrong": [
-    "Oxygen to keep her saturation at or above 94% is appropriate and directly treats the hypoxia.",
-    "Nebulised salbutamol with ipratropium is first-line treatment for this severe attack.",
-    "Systemic steroids reduce the inflammatory component and are indicated."
-   ],
+   "explanations_wrong": {
+    "0": "Systemic steroids reduce the inflammatory component and are indicated.",
+    "1": "Nebulised salbutamol with ipratropium is first-line treatment for this severe attack.",
+    "2": "Oxygen to keep her saturation at or above 94% is appropriate and directly treats the hypoxia."
+   },
    "key_point": "No sedatives in severe asthma.",
    "case_id": "nclex-case-004",
    "cj_step": "generate solutions",
@@ -186,11 +186,11 @@
     "Ask her to lie flat and breathe slowly"
    ],
    "explanation_correct": "Oxygen and a rapid-acting nebulised bronchodilator open the airways and correct hypoxia, and they act within minutes.",
-   "explanations_wrong": [
-    "The oral steroid is an adjunct that works over hours and cannot be the immediate action.",
-    "Asking her to lie flat worsens the work of breathing in a severe asthma attack.",
-    "Waiting for the peak flow to improve before treating delays care in a severe attack."
-   ],
+   "explanations_wrong": {
+    "1": "The oral steroid is an adjunct that works over hours and cannot be the immediate action.",
+    "2": "Waiting for the peak flow to improve before treating delays care in a severe attack.",
+    "3": "Asking her to lie flat worsens the work of breathing in a severe asthma attack."
+   },
    "key_point": "Severe asthma: oxygen and nebulised bronchodilator now.",
    "case_id": "nclex-case-004",
    "cj_step": "take action",
@@ -214,11 +214,11 @@
     "A respiratory rate that remains at 34/min"
    ],
    "explanation_correct": "Rising peak flow and the ability to speak in sentences show that airflow and respiratory reserve are improving.",
-   "explanations_wrong": [
-    "A rising heart rate suggests worsening distress or a drug effect.",
-    "Persisting retractions indicate ongoing increased work of breathing.",
-    "An unchanged high respiratory rate does not show improvement."
-   ],
+   "explanations_wrong": {
+    "1": "Persisting retractions indicate ongoing increased work of breathing.",
+    "2": "A rising heart rate suggests worsening distress or a drug effect.",
+    "3": "An unchanged high respiratory rate does not show improvement."
+   },
    "key_point": "Improvement shows in peak flow and speech.",
    "case_id": "nclex-case-004",
    "cj_step": "evaluate outcomes",
@@ -247,11 +247,11 @@
     "Anticipate hyperglycaemia as the main complication"
    ],
    "explanation_correct": "Airway burns with a hoarse voice predict rapid oedema, so securing the airway and starting fluid resuscitation come first. Urine output and airway patency are the parameters, and airway oedema and restrictive chest burns are the complications.",
-   "explanations_wrong": [
-    "Oral fluids cannot replace the losses from a 35% burn and risk aspiration.",
-    "Eight-hourly temperature monitoring is far too infrequent in a major burn.",
-    "Hyperglycaemia can occur but is not the complication this presentation points to."
-   ],
+   "explanations_wrong": {
+    "6": "Oral fluids cannot replace the losses from a 35% burn and risk aspiration.",
+    "7": "Eight-hourly temperature monitoring is far too infrequent in a major burn.",
+    "8": "Hyperglycaemia can occur but is not the complication this presentation points to."
+   },
    "key_point": "Burns with hoarse voice: secure the airway, fluids, watch urine and airway.",
    "interaction": {
     "kind": "bowtie",
@@ -308,11 +308,6 @@
     "Dedicated equipment such as a thermometer kept in the room"
    ],
    "explanation_correct": "Contact precautions for a resistant wound organism require a single room or cohorting and dedicated equipment. An N95 is not needed because spread is by contact, not airborne.",
-   "explanations_wrong": [
-    "A private room or cohorting with a similar patient is required, so marking it not required would allow shared accommodation with a resistant organism.",
-    "A fitted N95 respirator is not required for all care because this organism spreads by contact rather than by airborne particles.",
-    "Dedicated equipment such as a thermometer kept in the room is required, so marking it not required would let the organism travel on shared items."
-   ],
    "key_point": "Resistant wound organism: single room and dedicated equipment.",
    "interaction": {
     "kind": "matrix",
@@ -339,6 +334,11 @@
    "correct_index": 0,
    "correct_indices": [
     0
+   ],
+   "row_notes": [
+    "A private room or cohorting with a similar patient is required, so marking it not required would allow shared accommodation with a resistant organism.",
+    "A fitted N95 respirator is not required for all care because this organism spreads by contact rather than by airborne particles.",
+    "Dedicated equipment such as a thermometer kept in the room is required, so marking it not required would let the organism travel on shared items."
    ]
   },
   {
@@ -355,11 +355,11 @@
     "1.2"
    ],
    "explanation_correct": "30 mg divided by 50 mg per 2 mL equals 0.6, and 0.6 x 2 mL gives 1.2 mL.",
-   "explanations_wrong": [
-    "0.6 mL would deliver only 15 mg, half of the 30 mg that was ordered.",
-    "1.5 mL would deliver 37.5 mg, which is above the 30 mg ordered.",
-    "2.5 mL would deliver 62.5 mg, more than double the ordered 30 mg."
-   ],
+   "explanations_wrong": {
+    "0": "0.6 mL would deliver only 15 mg, half of the 30 mg that was ordered.",
+    "1": "2.5 mL would deliver 62.5 mg, more than double the ordered 30 mg.",
+    "2": "1.5 mL would deliver 37.5 mg, which is above the 30 mg ordered."
+   },
    "key_point": "Ordered divided by stock, times volume.",
    "correct_index": 3,
    "correct_indices": [
@@ -381,11 +381,11 @@
     "4,000"
    ],
    "explanation_correct": "Around 1,500 mL a day is a reasonable general target for an adult without cardiac or renal restriction, adjusted to individual needs.",
-   "explanations_wrong": [
-    "500 mL a day is far below the usual adult requirement and does not correct dehydration.",
-    "800 mL a day is still below the usual adult intake needed to correct dehydration.",
-    "4,000 mL is excessive and could be harmful for some patients."
-   ],
+   "explanations_wrong": {
+    "0": "500 mL a day is far below the usual adult requirement and does not correct dehydration.",
+    "1": "800 mL a day is still below the usual adult intake needed to correct dehydration.",
+    "3": "4,000 mL is excessive and could be harmful for some patients."
+   },
    "key_point": "General adult target: about 1,500 mL a day, unless restricted.",
    "correct_index": 2,
    "correct_indices": [
@@ -407,11 +407,11 @@
     "Deciding whether a patient can be discharged"
    ],
    "explanation_correct": "Assisting with mobility for a stable patient is a routine task within assistive personnel scope when the patient's condition is predictable.",
-   "explanations_wrong": [
-    "Assessing a patient's response to a drug requires licensed judgement and cannot be delegated.",
-    "Teaching a patient to care for a new stoma is a nursing responsibility and cannot be delegated.",
-    "Discharge decisions require assessment and clinical judgement."
-   ],
+   "explanations_wrong": {
+    "1": "Assessing a patient's response to a drug requires licensed judgement and cannot be delegated.",
+    "2": "Teaching a patient to care for a new stoma is a nursing responsibility and cannot be delegated.",
+    "3": "Discharge decisions require assessment and clinical judgement."
+   },
    "key_point": "Delegate stable routine care, not judgement.",
    "correct_index": 0,
    "correct_indices": [
@@ -433,11 +433,11 @@
     "Ask the patient to sign and explain later"
    ],
    "explanation_correct": "Informed consent requires understanding, which needs a qualified interpreter rather than a family member or gestures.",
-   "explanations_wrong": [
-    "A family member may mistranslate and may not be objective enough for consent.",
-    "Asking the patient to sign and then explaining does not make the consent valid.",
-    "Gestures cannot convey the risks and benefits a consent discussion requires."
-   ],
+   "explanations_wrong": {
+    "0": "A family member may mistranslate and may not be objective enough for consent.",
+    "1": "Gestures cannot convey the risks and benefits a consent discussion requires.",
+    "3": "Asking the patient to sign and then explaining does not make the consent valid."
+   },
    "key_point": "Consent with a language barrier: qualified interpreter.",
    "correct_index": 2,
    "correct_indices": [
@@ -459,11 +459,11 @@
     "A patient due for a routine blood glucose check"
    ],
    "explanation_correct": "New slurred speech may be a stroke and needs immediate assessment within the treatment window.",
-   "explanations_wrong": [
-    "A blanket request is comfort care and does not take priority over a deteriorating patient.",
-    "A routine blood glucose check can be done shortly and is not the priority.",
-    "Visiting hours information can wait until the patients who need assessment have been seen."
-   ],
+   "explanations_wrong": {
+    "0": "A blanket request is comfort care and does not take priority over a deteriorating patient.",
+    "1": "Visiting hours information can wait until the patients who need assessment have been seen.",
+    "3": "A routine blood glucose check can be done shortly and is not the priority."
+   },
    "key_point": "Sudden neuro change is a stroke until proven otherwise.",
    "correct_index": 2,
    "correct_indices": [
@@ -485,11 +485,11 @@
     "Tell him the document cannot be changed once signed"
    ],
    "explanation_correct": "A patient with capacity can change an advance directive at any time, and the team must know so care follows his current wishes.",
-   "explanations_wrong": [
-    "Advance directives can be revised at any time, so telling him the document cannot be changed is wrong.",
-    "The nurse does not alter the legal document herself; the proper process must be followed.",
-    "Waiting until discharge risks care that conflicts with his stated wishes."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting until discharge risks care that conflicts with his stated wishes.",
+    "1": "The nurse does not alter the legal document herself; the proper process must be followed.",
+    "3": "Advance directives can be revised at any time, so telling him the document cannot be changed is wrong."
+   },
    "key_point": "Advance directives can change; tell the team and document.",
    "correct_index": 2,
    "correct_indices": [
@@ -511,11 +511,11 @@
     "A review for a switch to oral therapy"
    ],
    "explanation_correct": "Clinical improvement is the point at which intravenous therapy is reviewed for a switch to oral, which shortens stay and reduces line complications.",
-   "explanations_wrong": [
-    "Continuing intravenous therapy for two more weeks is not automatic after three days.",
-    "Stopping all antibiotics as soon as the patient is afebrile risks relapse and resistance.",
-    "Doubling the dose to prevent relapse is not indicated and increases the risk of toxicity."
-   ],
+   "explanations_wrong": {
+    "0": "Stopping all antibiotics as soon as the patient is afebrile risks relapse and resistance.",
+    "1": "Doubling the dose to prevent relapse is not indicated and increases the risk of toxicity.",
+    "2": "Continuing intravenous therapy for two more weeks is not automatic after three days."
+   },
    "key_point": "Improving on IV antibiotics: review for oral switch.",
    "correct_index": 3,
    "correct_indices": [
@@ -537,11 +537,11 @@
     "Give the regular paracetamol on schedule and use morphine for breakthrough pain"
    ],
    "explanation_correct": "Scheduled non-opioid analgesia reduces opioid requirements, with the opioid used for breakthrough pain.",
-   "explanations_wrong": [
-    "Skipping the regular paracetamol increases the opioid requirement rather than reducing it.",
-    "Giving both at the maximum dose together risks toxicity, especially of paracetamol.",
-    "Withholding analgesia until the pain is severe makes it harder to control."
-   ],
+   "explanations_wrong": {
+    "0": "Giving both at the maximum dose together risks toxicity, especially of paracetamol.",
+    "1": "Withholding analgesia until the pain is severe makes it harder to control.",
+    "2": "Skipping the regular paracetamol increases the opioid requirement rather than reducing it."
+   },
    "key_point": "Regular non-opioid plus opioid for breakthrough.",
    "correct_index": 3,
    "correct_indices": [
@@ -563,11 +563,11 @@
     "Tell him to stop worrying and trust the team"
    ],
    "explanation_correct": "Clear information at the patient's level, with checking of understanding, reduces uncertainty, which is a main source of procedural anxiety.",
-   "explanations_wrong": [
-    "Telling an anxious patient to stop worrying dismisses the feeling and usually increases anxiety.",
-    "Avoiding the questions leaves the patient unprepared and more anxious before the procedure.",
-    "The family may not have accurate information to answer his questions about the procedure."
-   ],
+   "explanations_wrong": {
+    "0": "The family may not have accurate information to answer his questions about the procedure.",
+    "1": "Avoiding the questions leaves the patient unprepared and more anxious before the procedure.",
+    "3": "Telling an anxious patient to stop worrying dismisses the feeling and usually increases anxiety."
+   },
    "key_point": "Anxiety: clear information, check understanding.",
    "correct_index": 2,
    "correct_indices": [
@@ -589,11 +589,11 @@
     "Only a tetanus booster every ten years"
    ],
    "explanation_correct": "Older adults benefit from annual influenza vaccination, pneumococcal vaccination and other age-appropriate vaccines such as shingles and COVID-19.",
-   "explanations_wrong": [
-    "Vaccination continues to matter in older age; no vaccines after a certain age is wrong.",
-    "Tetanus alone misses the respiratory vaccines that prevent serious illness.",
-    "Measles, mumps and rubella boosters are not routine at this age."
-   ],
+   "explanations_wrong": {
+    "0": "Measles, mumps and rubella boosters are not routine at this age.",
+    "2": "Vaccination continues to matter in older age; no vaccines after a certain age is wrong.",
+    "3": "Tetanus alone misses the respiratory vaccines that prevent serious illness."
+   },
    "key_point": "Older adults: influenza yearly plus pneumococcal.",
    "correct_index": 1,
    "correct_indices": [
@@ -615,11 +615,11 @@
     "Deciding whether a patient needs a higher oxygen flow"
    ],
    "explanation_correct": "Catheter insertion in a stable patient is a technical skill within practical nurse scope, with the registered nurse accountable for assessment.",
-   "explanations_wrong": [
-    "Deciding whether a patient needs a higher oxygen flow requires assessment and judgement.",
-    "Assessing a patient with new abdominal pain requires a registered nurse.",
-    "Complex discharge planning requires registered nurse judgement."
-   ],
+   "explanations_wrong": {
+    "1": "Assessing a patient with new abdominal pain requires a registered nurse.",
+    "2": "Complex discharge planning requires registered nurse judgement.",
+    "3": "Deciding whether a patient needs a higher oxygen flow requires assessment and judgement."
+   },
    "key_point": "Technical skills to the practical nurse; judgement stays with the RN.",
    "correct_index": 0,
    "correct_indices": [
@@ -641,11 +641,11 @@
     "The pharmacist dispensing the medication"
    ],
    "explanation_correct": "Informed consent requires the provider who will perform the procedure to explain its risks, benefits and alternatives.",
-   "explanations_wrong": [
-    "The nurse witnesses and clarifies but does not obtain consent.",
-    "The ward clerk has no clinical role in obtaining consent from the patient.",
-    "The pharmacist's role is medicines information, not explaining the risks of a procedure."
-   ],
+   "explanations_wrong": {
+    "0": "The ward clerk has no clinical role in obtaining consent from the patient.",
+    "2": "The nurse witnesses and clarifies but does not obtain consent.",
+    "3": "The pharmacist's role is medicines information, not explaining the risks of a procedure."
+   },
    "key_point": "The provider explains; the nurse witnesses.",
    "correct_index": 1,
    "correct_indices": [
@@ -667,11 +667,11 @@
     "Decline unless the colleague is involved in the patient's care"
    ],
    "explanation_correct": "Access to patient information is limited to those involved in that patient's care, so the nurse declines unless there is a care need.",
-   "explanations_wrong": [
-    "Working in the same hospital does not create a need to know.",
-    "Reading results from the screen for a colleague from another unit is a disclosure of private health information.",
-    "Sending a photograph of the results to another unit is a serious breach of confidentiality."
-   ],
+   "explanations_wrong": {
+    "0": "Sending a photograph of the results to another unit is a serious breach of confidentiality.",
+    "1": "Working in the same hospital does not create a need to know.",
+    "2": "Reading results from the screen for a colleague from another unit is a disclosure of private health information."
+   },
    "key_point": "Need to know, or no information.",
    "correct_index": 3,
    "correct_indices": [
@@ -693,11 +693,11 @@
     "A patient requesting a snack"
    ],
    "explanation_correct": "Cold clammy skin with hypotension indicates shock and takes priority over comfort and routine care.",
-   "explanations_wrong": [
-    "A request for help with a shower can wait until the unstable patient has been assessed.",
-    "A dry dressing due for a routine change is not urgent compared with a deteriorating patient.",
-    "A snack request is a comfort need and can wait a few minutes."
-   ],
+   "explanations_wrong": {
+    "1": "A request for help with a shower can wait until the unstable patient has been assessed.",
+    "2": "A dry dressing due for a routine change is not urgent compared with a deteriorating patient.",
+    "3": "A snack request is a comfort need and can wait a few minutes."
+   },
    "key_point": "Signs of shock outrank everything routine.",
    "correct_index": 0,
    "correct_indices": [
@@ -719,11 +719,11 @@
     "Ask the patient's children to vote"
    ],
    "explanation_correct": "A valid advance directive made by a patient with capacity takes precedence, and the ethics team can help the family understand and accept it.",
-   "explanations_wrong": [
-    "The family cannot override a valid advance directive that states his wishes.",
-    "Ignoring the directive because the family disagree violates the patient's rights.",
-    "Treatment decisions are not made by a family vote when the patient has a valid advance directive."
-   ],
+   "explanations_wrong": {
+    "1": "Ignoring the directive because the family disagree violates the patient's rights.",
+    "2": "The family cannot override a valid advance directive that states his wishes.",
+    "3": "Treatment decisions are not made by a family vote when the patient has a valid advance directive."
+   },
    "key_point": "The patient's documented wishes govern.",
    "correct_index": 0,
    "correct_indices": [
@@ -745,11 +745,11 @@
     "Wear gloves without hand hygiene"
    ],
    "explanation_correct": "Hand hygiene before an aseptic task and after glove removal is required because gloves are not a substitute for clean hands.",
-   "explanations_wrong": [
-    "Hand hygiene at the start of the shift only leaves the nurse carrying organisms into the procedure.",
-    "Gloves do not replace hand hygiene, and hands must be cleaned before donning them.",
-    "Alcohol rub on gloves damages them and does not clean the hands."
-   ],
+   "explanations_wrong": {
+    "0": "Hand hygiene at the start of the shift only leaves the nurse carrying organisms into the procedure.",
+    "2": "Alcohol rub on gloves damages them and does not clean the hands.",
+    "3": "Gloves do not replace hand hygiene, and hands must be cleaned before donning them."
+   },
    "key_point": "Clean hands before and after aseptic tasks.",
    "correct_index": 1,
    "correct_indices": [
@@ -771,11 +771,11 @@
     "Only when visibly soiled"
    ],
    "explanation_correct": "Contact precautions require a gown for any contact with the patient or their surroundings, because organisms persist on surfaces.",
-   "explanations_wrong": [
-    "A gown is worn for any contact with the patient or their environment under contact precautions, not only for incontinence.",
-    "Visible soiling is not the criterion for putting on a gown on contact precautions.",
-    "Contact precautions go beyond procedures with blood exposure and apply to all contact."
-   ],
+   "explanations_wrong": {
+    "1": "A gown is worn for any contact with the patient or their environment under contact precautions, not only for incontinence.",
+    "2": "Contact precautions go beyond procedures with blood exposure and apply to all contact.",
+    "3": "Visible soiling is not the criterion for putting on a gown on contact precautions."
+   },
    "key_point": "Contact precautions: gown for any contact with patient or environment.",
    "correct_index": 0,
    "correct_indices": [
@@ -797,11 +797,11 @@
     "Blow on the gloves to open them"
    ],
    "explanation_correct": "The inside of the glove is non-sterile and may be touched with the bare hand; the outside must only be handled with the other sterile glove.",
-   "explanations_wrong": [
-    "Touching the outside of a sterile glove with a bare hand contaminates the glove surface.",
-    "Blowing on sterile gloves contaminates them with droplets from the mouth.",
-    "Putting both gloves on by the fingers contaminates the sterile surface."
-   ],
+   "explanations_wrong": {
+    "1": "Putting both gloves on by the fingers contaminates the sterile surface.",
+    "2": "Touching the outside of a sterile glove with a bare hand contaminates the glove surface.",
+    "3": "Blowing on sterile gloves contaminates them with droplets from the mouth."
+   },
    "key_point": "Handle gloves by the inside cuff only.",
    "correct_index": 0,
    "correct_indices": [
@@ -823,11 +823,11 @@
     "Leave the patient in the bay without precautions"
    ],
    "explanation_correct": "Precautions begin on suspicion, and a single room or cohorting limits transmission to other patients.",
-   "explanations_wrong": [
-    "Leaving the patient in the bay with others while waiting for the culture risks spreading the infection.",
-    "Moving other patients is not the nurse's unilateral decision.",
-    "Waiting for the culture result before using precautions puts other patients at risk."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting for the culture result before using precautions puts other patients at risk.",
+    "2": "Moving other patients is not the nurse's unilateral decision.",
+    "3": "Leaving the patient in the bay with others while waiting for the culture risks spreading the infection."
+   },
    "key_point": "Start precautions on suspicion; single room or cohort.",
    "correct_index": 1,
    "correct_indices": [
@@ -849,11 +849,11 @@
     "Clean and disinfect the cuff according to policy"
    ],
    "explanation_correct": "Shared equipment contacts skin and transfers organisms, so it is cleaned between patients according to policy.",
-   "explanations_wrong": [
-    "The cuff touches skin and can carry organisms, so it must be cleaned between patients.",
-    "Cleaning a shared cuff only at the end of the shift leaves organisms on it for every patient in between.",
-    "Turning the cuff inside out does not clean it between patients."
-   ],
+   "explanations_wrong": {
+    "0": "The cuff touches skin and can carry organisms, so it must be cleaned between patients.",
+    "1": "Cleaning a shared cuff only at the end of the shift leaves organisms on it for every patient in between.",
+    "2": "Turning the cuff inside out does not clean it between patients."
+   },
    "key_point": "Clean shared equipment between patients.",
    "correct_index": 3,
    "correct_indices": [
@@ -875,11 +875,11 @@
     "Review the need for the catheter daily and remove it as soon as possible"
    ],
    "explanation_correct": "The single most effective measure is avoiding unnecessary catheterisation and removing the catheter promptly, with a closed system maintained.",
-   "explanations_wrong": [
-    "Routine irrigation of the catheter increases the infection risk.",
-    "Routine frequent catheter changes cause trauma and do not reduce infection compared with prompt removal.",
-    "Keeping the bag above bladder level allows backflow and infection."
-   ],
+   "explanations_wrong": {
+    "0": "Keeping the bag above bladder level allows backflow and infection.",
+    "1": "Routine irrigation of the catheter increases the infection risk.",
+    "2": "Routine frequent catheter changes cause trauma and do not reduce infection compared with prompt removal."
+   },
    "key_point": "Catheters: review daily, remove early.",
    "correct_index": 3,
    "correct_indices": [
@@ -901,11 +901,11 @@
     "Record the weight and reassess in a week"
    ],
    "explanation_correct": "A rapid weight gain signals fluid retention and possible decompensation, so the nurse assesses and reports for treatment adjustment.",
-   "explanations_wrong": [
-    "Fluid restriction needs an order and is not something the nurse can start independently.",
-    "Nurses do not adjust a diuretic dose without a prescriber's order.",
-    "Recording the weight and reassessing in a week allows the heart failure to worsen."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid restriction needs an order and is not something the nurse can start independently.",
+    "2": "Nurses do not adjust a diuretic dose without a prescriber's order.",
+    "3": "Recording the weight and reassessing in a week allows the heart failure to worsen."
+   },
    "key_point": "Rapid weight gain in heart failure: report and assess.",
    "correct_index": 0,
    "correct_indices": [
@@ -927,11 +927,11 @@
     "Give oral medication during the seizure"
    ],
    "explanation_correct": "Protecting the head, side-lying positioning for airway safety and timing the event are the correct actions; the duration guides escalation.",
-   "explanations_wrong": [
-    "Holding the limbs still during a seizure causes injury such as fractures or soft tissue damage.",
-    "Inserting a spoon between the teeth causes dental and airway injury during a seizure.",
-    "Oral medication cannot be given safely during a generalised seizure."
-   ],
+   "explanations_wrong": {
+    "0": "Inserting a spoon between the teeth causes dental and airway injury during a seizure.",
+    "2": "Holding the limbs still during a seizure causes injury such as fractures or soft tissue damage.",
+    "3": "Oral medication cannot be given safely during a generalised seizure."
+   },
    "key_point": "Seizure: protect, side-lying, time it.",
    "correct_index": 1,
    "correct_indices": [
@@ -953,11 +953,11 @@
     "Give an antidiarrhoeal and encourage oral fluids"
    ],
    "explanation_correct": "These signs indicate hypovolaemic shock from gastrointestinal losses, and intravenous fluid resuscitation comes first.",
-   "explanations_wrong": [
-    "Oral intake is insufficient in shock, and an antidiarrhoeal does not correct the volume loss.",
-    "Fluid restriction worsens the deficit in a patient who is already hypotensive and tachycardic.",
-    "Waiting for the laboratory results delays resuscitation in shock from vomiting and diarrhoea."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting for the laboratory results delays resuscitation in shock from vomiting and diarrhoea.",
+    "1": "Fluid restriction worsens the deficit in a patient who is already hypotensive and tachycardic.",
+    "3": "Oral intake is insufficient in shock, and an antidiarrhoeal does not correct the volume loss."
+   },
    "key_point": "Hypovolaemic shock: IV fluids now.",
    "correct_index": 2,
    "correct_indices": [
@@ -979,11 +979,11 @@
     "Encouragement of a high-calcium diet"
    ],
    "explanation_correct": "Hypercalcaemia causes confusion, constipation and dysrhythmia, and is treated with volume repletion and agents that lower calcium, with rhythm monitoring.",
-   "explanations_wrong": [
-    "Calcium supplements would raise an already high calcium further and worsen the confusion.",
-    "Fluid restriction concentrates the calcium and worsens hypercalcaemia rather than treating it.",
-    "A high-calcium diet is the opposite of what is needed with a calcium of 13.2 mg/dL."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid restriction concentrates the calcium and worsens hypercalcaemia rather than treating it.",
+    "2": "Calcium supplements would raise an already high calcium further and worsen the confusion.",
+    "3": "A high-calcium diet is the opposite of what is needed with a calcium of 13.2 mg/dL."
+   },
    "key_point": "Hypercalcaemia: fluids plus rhythm monitoring.",
    "correct_index": 0,
    "correct_indices": [
@@ -1005,11 +1005,11 @@
     "Skip the check if the patient is asleep"
    ],
    "explanation_correct": "Sliding scale insulin is dosed against the measured glucose, so the check must happen at the prescribed time before the dose is chosen.",
-   "explanations_wrong": [
-    "A fixed dose regardless of the current glucose ignores the sliding scale and risks hypoglycaemia.",
-    "A sliding scale is dosed on the measured glucose, not on how the patient feels.",
-    "Skipping the check because the patient is asleep means the dose cannot be given safely."
-   ],
+   "explanations_wrong": {
+    "0": "A fixed dose regardless of the current glucose ignores the sliding scale and risks hypoglycaemia.",
+    "1": "A sliding scale is dosed on the measured glucose, not on how the patient feels.",
+    "3": "Skipping the check because the patient is asleep means the dose cannot be given safely."
+   },
    "key_point": "Sliding scale: measure, then dose.",
    "correct_index": 2,
    "correct_indices": [
@@ -1031,11 +1031,11 @@
     "Give all three doses together once a day"
    ],
    "explanation_correct": "Consistent timing maintains drug levels above the minimum inhibitory concentration, which is what clears the infection.",
-   "explanations_wrong": [
-    "Giving all three doses together causes toxicity and leaves gaps in cover.",
-    "Delaying doses until the patient is awake creates subtherapeutic periods.",
-    "Stopping the course when the fever settles risks relapse and resistance."
-   ],
+   "explanations_wrong": {
+    "0": "Delaying doses until the patient is awake creates subtherapeutic periods.",
+    "2": "Stopping the course when the fever settles risks relapse and resistance.",
+    "3": "Giving all three doses together causes toxicity and leaves gaps in cover."
+   },
    "key_point": "Antibiotics: on time, full course.",
    "correct_index": 1,
    "correct_indices": [
@@ -1057,11 +1057,11 @@
     "Protamine sulfate"
    ],
    "explanation_correct": "Major bleeding on warfarin is reversed with vitamin K plus a prothrombin complex concentrate, which replaces the clotting factors.",
-   "explanations_wrong": [
-    "Protamine reverses heparin, not warfarin, so it will not correct an INR of 8.0.",
-    "Platelets do not correct the factor deficiency caused by warfarin.",
-    "More warfarin would increase the bleeding in a patient who already has a major bleed."
-   ],
+   "explanations_wrong": {
+    "1": "More warfarin would increase the bleeding in a patient who already has a major bleed.",
+    "2": "Platelets do not correct the factor deficiency caused by warfarin.",
+    "3": "Protamine reverses heparin, not warfarin, so it will not correct an INR of 8.0."
+   },
    "key_point": "Warfarin bleed: vitamin K plus factor replacement.",
    "correct_index": 0,
    "correct_indices": [
@@ -1083,11 +1083,11 @@
     "Cancel the surgery without informing anyone"
    ],
    "explanation_correct": "An active infection increases anaesthetic and wound risk, so the team reviews whether to proceed.",
-   "explanations_wrong": [
-    "Proceeding with surgery despite a new cough and fever risks anaesthetic complications.",
-    "Giving an antipyretic and saying nothing hides a fever that the surgical team must know about.",
-    "The nurse reports the finding; cancelling the operation is not the nurse's decision to make alone."
-   ],
+   "explanations_wrong": {
+    "1": "Giving an antipyretic and saying nothing hides a fever that the surgical team must know about.",
+    "2": "Proceeding with surgery despite a new cough and fever risks anaesthetic complications.",
+    "3": "The nurse reports the finding; cancelling the operation is not the nurse's decision to make alone."
+   },
    "key_point": "New infection before surgery: report for review.",
    "correct_index": 0,
    "correct_indices": [
@@ -1109,11 +1109,11 @@
     "Give a diuretic as prescribed"
    ],
    "explanation_correct": "Urinary retention after surgery and anaesthesia is common and needs assessment, bladder scanning and possible catheterisation.",
-   "explanations_wrong": [
-    "A diuretic will not relieve retention caused by a blocked catheter and can worsen the renal injury.",
-    "Encouraging large oral fluids increases bladder distension after surgery.",
-    "Documenting and reassessing in the morning risks bladder injury and discomfort."
-   ],
+   "explanations_wrong": {
+    "0": "Encouraging large oral fluids increases bladder distension after surgery.",
+    "2": "Documenting and reassessing in the morning risks bladder injury and discomfort.",
+    "3": "A diuretic will not relieve retention caused by a blocked catheter and can worsen the renal injury."
+   },
    "key_point": "Post-op no urine: check for retention.",
    "correct_index": 1,
    "correct_indices": [
@@ -1135,11 +1135,11 @@
     "A potassium of 6.8 mEq/L"
    ],
    "explanation_correct": "A potassium of 6.8 mEq/L risks life-threatening dysrhythmia and needs immediate reporting and treatment.",
-   "explanations_wrong": [
-    "A haemoglobin of 11.8 g/dL is within normal limits and is not the result to report.",
-    "A sodium of 138 mEq/L is within the normal range and does not need urgent reporting.",
-    "A glucose of 104 mg/dL is within normal limits and is not the result to report."
-   ],
+   "explanations_wrong": {
+    "0": "A sodium of 138 mEq/L is within the normal range and does not need urgent reporting.",
+    "1": "A haemoglobin of 11.8 g/dL is within normal limits and is not the result to report.",
+    "2": "A glucose of 104 mg/dL is within normal limits and is not the result to report."
+   },
    "key_point": "Potassium above 6 needs urgent action.",
    "correct_index": 3,
    "correct_indices": [
@@ -1161,11 +1161,11 @@
     "A patient awaiting a routine scan"
    ],
    "explanation_correct": "Sedation, age and new weakness combine to produce a high fall risk, and precautions should be in place before the first attempt to walk.",
-   "explanations_wrong": [
-    "A young patient with a fractured wrist alone does not carry the same fall risk.",
-    "Waiting for a routine scan is not a risk factor for falls in an older adult.",
-    "Mild hearing loss on its own is a minor factor compared with sedation, previous falls and confusion."
-   ],
+   "explanations_wrong": {
+    "1": "Mild hearing loss on its own is a minor factor compared with sedation, previous falls and confusion.",
+    "2": "A young patient with a fractured wrist alone does not carry the same fall risk.",
+    "3": "Waiting for a routine scan is not a risk factor for falls in an older adult."
+   },
    "key_point": "Sedation plus weakness in an older adult is the highest fall risk.",
    "correct_index": 0,
    "correct_indices": [
@@ -1187,11 +1187,11 @@
     "It should have worked by now"
    ],
    "explanation_correct": "Antidepressants usually take several weeks for full effect, and adherence with review is important, especially early when energy may return before mood lifts.",
-   "explanations_wrong": [
-    "Stopping the antidepressant abruptly can cause withdrawal and relapse.",
-    "Expecting a response after two weeks is unrealistic for an antidepressant.",
-    "Antidepressant doses are changed only by the prescriber, and doubling can cause toxicity."
-   ],
+   "explanations_wrong": {
+    "1": "Expecting a response after two weeks is unrealistic for an antidepressant.",
+    "2": "Stopping the antidepressant abruptly can cause withdrawal and relapse.",
+    "3": "Antidepressant doses are changed only by the prescriber, and doubling can cause toxicity."
+   },
    "key_point": "Antidepressants need weeks; keep taking, keep reviewing.",
    "correct_index": 0,
    "correct_indices": [
@@ -1213,11 +1213,11 @@
     "Confront the partner in the room"
    ],
    "explanation_correct": "Private, non-judgemental enquiry gives the patient a chance to disclose safely, and the nurse offers support and information without deciding for her.",
-   "explanations_wrong": [
-    "Confronting the partner in the room may escalate the danger to the patient.",
-    "The nurse cannot remove the partner from the hospital, and doing so does not address her safety.",
-    "Documenting the bruising without acting offers the patient no help or safety planning."
-   ],
+   "explanations_wrong": {
+    "1": "Documenting the bruising without acting offers the patient no help or safety planning.",
+    "2": "The nurse cannot remove the partner from the hospital, and doing so does not address her safety.",
+    "3": "Confronting the partner in the room may escalate the danger to the patient."
+   },
    "key_point": "Ask privately, listen, offer support.",
    "correct_index": 0,
    "correct_indices": [
@@ -1239,11 +1239,11 @@
     "Order further investigations each time he complains"
    ],
    "explanation_correct": "Consistent, supportive care without colluding in endless investigation addresses the distress while avoiding harm from unnecessary tests.",
-   "explanations_wrong": [
-    "Telling a patient the symptoms are in his head dismisses real distress and destroys trust.",
-    "Ordering further investigations each time risks iatrogenic harm without addressing his distress.",
-    "Avoiding him until he stops complaining increases his distress and the complaints."
-   ],
+   "explanations_wrong": {
+    "1": "Avoiding him until he stops complaining increases his distress and the complaints.",
+    "2": "Telling a patient the symptoms are in his head dismisses real distress and destroys trust.",
+    "3": "Ordering further investigations each time risks iatrogenic harm without addressing his distress."
+   },
    "key_point": "Somatic complaints: acknowledge, be consistent, limit tests.",
    "correct_index": 0,
    "correct_indices": [
@@ -1265,11 +1265,11 @@
     "That sounds very painful. Tell me about him if you would like to."
    ],
    "explanation_correct": "Inviting the patient to talk about the person who died, at her pace, supports grieving rather than suppressing it.",
-   "explanations_wrong": [
-    "Telling her to be strong for the rest of the family suppresses her grief.",
-    "Setting a one-week timetable for grief is unhelpful and dismisses her loss.",
-    "Keeping busy to avoid thinking about the loss does not help the patient process her grief."
-   ],
+   "explanations_wrong": {
+    "0": "Keeping busy to avoid thinking about the loss does not help the patient process her grief.",
+    "1": "Setting a one-week timetable for grief is unhelpful and dismisses her loss.",
+    "2": "Telling her to be strong for the rest of the family suppresses her grief."
+   },
    "key_point": "Grief: invite the story, do not timetable it.",
    "correct_index": 3,
    "correct_indices": [
@@ -1291,11 +1291,11 @@
     "Stand the patient up quickly to test tolerance"
    ],
    "explanation_correct": "Gradual progression with assessment prevents orthostatic hypotension and falls after a period of immobility.",
-   "explanations_wrong": [
-    "Standing a patient up quickly after immobility risks syncope and a fall from orthostatic hypotension.",
-    "Keeping him in bed until he feels stronger worsens the deconditioning.",
-    "Asking him to walk unaided after days of immobility is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Keeping him in bed until he feels stronger worsens the deconditioning.",
+    "2": "Asking him to walk unaided after days of immobility is unsafe.",
+    "3": "Standing a patient up quickly after immobility risks syncope and a fall from orthostatic hypotension."
+   },
    "key_point": "Mobilise gradually with assessment and help.",
    "correct_index": 0,
    "correct_indices": [
@@ -1317,11 +1317,11 @@
     "Reduce protein to protect the kidneys"
    ],
    "explanation_correct": "Wound healing needs protein and energy, and dietitian input tailors intake to the patient's needs.",
-   "explanations_wrong": [
-    "Reducing protein to protect the kidneys is not indicated with a low albumin and a healing wound.",
-    "Vitamins alone do not supply the building blocks for healing.",
-    "Calorie restriction impairs wound healing and worsens the low albumin."
-   ],
+   "explanations_wrong": {
+    "0": "Vitamins alone do not supply the building blocks for healing.",
+    "2": "Calorie restriction impairs wound healing and worsens the low albumin.",
+    "3": "Reducing protein to protect the kidneys is not indicated with a low albumin and a healing wound."
+   },
    "key_point": "Healing wounds need protein and calories.",
    "correct_index": 1,
    "correct_indices": [
@@ -1343,11 +1343,11 @@
     "Encourage fluids, fibre and early mobilisation"
    ],
    "explanation_correct": "Fluids, fibre and movement are the first measures, with prescribed laxatives if needed.",
-   "explanations_wrong": [
-    "A strong laxative is not the first step for constipation after surgery.",
-    "Restricting fluids hardens the stool and worsens constipation after surgery.",
-    "A suppository requires an order and is not the nurse's first independent action."
-   ],
+   "explanations_wrong": {
+    "0": "A suppository requires an order and is not the nurse's first independent action.",
+    "1": "A strong laxative is not the first step for constipation after surgery.",
+    "2": "Restricting fluids hardens the stool and worsens constipation after surgery."
+   },
    "key_point": "Constipation: fluids, fibre, movement first.",
    "correct_index": 3,
    "correct_indices": [
@@ -1369,11 +1369,11 @@
     "Stop all prenatal vitamins without advice"
    ],
    "explanation_correct": "Small dry meals and avoiding triggers reduce morning sickness, and prenatal vitamins can be taken at a time that suits her.",
-   "explanations_wrong": [
-    "Skipping breakfast worsens nausea in pregnancy because an empty stomach increases the sick feeling.",
-    "A large meal at bedtime worsens reflux and nausea in early pregnancy.",
-    "Vitamins should be continued, with timing adjusted if needed."
-   ],
+   "explanations_wrong": {
+    "0": "Skipping breakfast worsens nausea in pregnancy because an empty stomach increases the sick feeling.",
+    "2": "A large meal at bedtime worsens reflux and nausea in early pregnancy.",
+    "3": "Vitamins should be continued, with timing adjusted if needed."
+   },
    "key_point": "Morning sickness: small dry meals, avoid smells.",
    "correct_index": 1,
    "correct_indices": [
@@ -1395,11 +1395,11 @@
     "Leave the stair gate open so the child learns stairs"
    ],
    "explanation_correct": "Poisoning from medicines and household products is a leading cause of injury at this age, so safe storage is the priority.",
-   "explanations_wrong": [
-    "A pillow in a cot is a suffocation risk for a 2-year-old child.",
-    "Leaving the stair gate open exposes a toddler to a serious fall risk.",
-    "Small toys within reach are a choking hazard for a 2-year-old."
-   ],
+   "explanations_wrong": {
+    "0": "A pillow in a cot is a suffocation risk for a 2-year-old child.",
+    "2": "Small toys within reach are a choking hazard for a 2-year-old.",
+    "3": "Leaving the stair gate open exposes a toddler to a serious fall risk."
+   },
    "key_point": "Toddler safety: lock away medicines and chemicals.",
    "correct_index": 1,
    "correct_indices": [
@@ -1421,11 +1421,11 @@
     "Check only the blood pressure once"
    ],
    "explanation_correct": "Falls in older adults are multifactorial, so medication review, vision, gait and the home environment are all assessed to target prevention.",
-   "explanations_wrong": [
-    "One blood pressure reading does not assess the fall risk after two falls in six months.",
-    "Bed rest increases weakness and the risk of further falls rather than preventing them.",
-    "Equipment is chosen after assessment of gait, strength and the cause of the falls."
-   ],
+   "explanations_wrong": {
+    "0": "Equipment is chosen after assessment of gait, strength and the cause of the falls.",
+    "1": "Bed rest increases weakness and the risk of further falls rather than preventing them.",
+    "3": "One blood pressure reading does not assess the fall risk after two falls in six months."
+   },
    "key_point": "Falls: review drugs, vision, gait, home.",
    "correct_index": 2,
    "correct_indices": [

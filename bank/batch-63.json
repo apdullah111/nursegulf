@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "A new tracheostomy needs an immediate airway assessment, which only the nurse can do.",
-   "explanations_wrong": [
-    "Tomorrow's discharge papers can wait for the round.",
-    "A trolley check is routine and can be delegated or delayed.",
-    "Booked teaching with a stable client is not time critical."
-   ],
+   "explanations_wrong": {
+    "1": "Tomorrow's discharge papers can wait for the round.",
+    "2": "A trolley check is routine and can be delegated or delayed.",
+    "3": "Booked teaching with a stable client is not time critical."
+   },
    "key_point": "New airway: assess it before routine tasks.",
    "id": "nclex-1001"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "Interpreting a change and deciding the response is the nurse's job, and a falling blood pressure needs her assessment.",
-   "explanations_wrong": [
-    "An hour's delay risks missing deterioration.",
-    "Recording without acting leaves the change unmanaged.",
-    "Instructing a drink does not address the cause."
-   ],
+   "explanations_wrong": {
+    "1": "An hour's delay risks missing deterioration.",
+    "2": "Recording without acting leaves the change unmanaged.",
+    "3": "Instructing a drink does not address the cause."
+   },
    "key_point": "Reported change: the nurse assesses and decides.",
    "id": "nclex-1002"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Incident reports feed review of what went wrong so the same fall is less likely to happen again.",
-   "explanations_wrong": [
-    "The report is kept separate from the clinical record.",
-    "Blame does not improve safety.",
-    "Protecting the ward is not the purpose."
-   ],
+   "explanations_wrong": {
+    "1": "The report is kept separate from the clinical record.",
+    "2": "Blame does not improve safety.",
+    "3": "Protecting the ward is not the purpose."
+   },
    "key_point": "Incident report: facts for system improvement, not blame.",
    "id": "nclex-1003"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "Unused opened packs are waste, and a team-level fix keeps supplies available when they are needed.",
-   "explanations_wrong": [
-    "Waste affects what is available for clients.",
-    "Hiding stock disrupts care and does not stop the waste.",
-    "Reporting a colleague before raising it with the team is disproportionate."
-   ],
+   "explanations_wrong": {
+    "1": "Waste affects what is available for clients.",
+    "2": "Hiding stock disrupts care and does not stop the waste.",
+    "3": "Reporting a colleague before raising it with the team is disproportionate."
+   },
    "key_point": "Waste: fix it with the team.",
    "id": "nclex-1004"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "The apical pulse reflects the effect on the heart, and a slow rate means the dose must be withheld and reported.",
-   "explanations_wrong": [
-    "A radial count for fifteen seconds is not accurate enough here.",
-    "Weight alone does not show the drug's effect.",
-    "Urine output is unrelated to the immediate decision."
-   ],
+   "explanations_wrong": {
+    "1": "A radial count for fifteen seconds is not accurate enough here.",
+    "2": "Weight alone does not show the drug's effect.",
+    "3": "Urine output is unrelated to the immediate decision."
+   },
    "key_point": "Digoxin: count the apical pulse first.",
    "id": "nclex-1005"
   },
@@ -181,11 +181,7 @@
     0
    ],
    "explanation_correct": "Correctly timed levels guide dosing, because too low is ineffective and too high risks toxicity.",
-   "explanations_wrong": [
-    "Cost is not the reason for the timing.",
-    "Timing has nothing to do with comfort.",
-    "Renal function still needs monitoring."
-   ],
+   "explanations_wrong": {},
    "key_point": "Aminoglycosides: timed levels guide safe dosing.",
    "id": "nclex-1006"
   },
@@ -207,11 +203,11 @@
     0
    ],
    "explanation_correct": "Antacids change gastric pH and absorption, so spacing them apart keeps the other medicines working.",
-   "explanations_wrong": [
-    "Taking them together reduces absorption of some drugs.",
-    "Food timing is not the main issue.",
-    "Stopping prescribed medicines is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Taking them together reduces absorption of some drugs.",
+    "2": "Food timing is not the main issue.",
+    "3": "Stopping prescribed medicines is unsafe."
+   },
    "key_point": "Antacids: space them from other medicines.",
    "id": "nclex-1007"
   },
@@ -233,11 +229,11 @@
     0
    ],
    "explanation_correct": "The abdomen gives a consistent absorption area, and avoiding the umbilicus and bruised skin prevents injury.",
-   "explanations_wrong": [
-    "The deltoid is a muscle site, not for this injection.",
-    "A muscle site is not used for this drug.",
-    "Injecting over a scar gives unpredictable absorption."
-   ],
+   "explanations_wrong": {
+    "1": "The deltoid is a muscle site, not for this injection.",
+    "2": "A muscle site is not used for this drug.",
+    "3": "Injecting over a scar gives unpredictable absorption."
+   },
    "key_point": "Subcutaneous heparin: abdomen, away from the umbilicus.",
    "id": "nclex-1008"
   },
@@ -259,11 +255,11 @@
     0
    ],
    "explanation_correct": "Oxygen supports combustion, so oil based products and alcohol increase the fire risk near the client.",
-   "explanations_wrong": [
-    "The call bell is needed for safety and stays.",
-    "A water jug carries no fire risk.",
-    "Spectacles are unrelated to oxygen safety."
-   ],
+   "explanations_wrong": {
+    "1": "The call bell is needed for safety and stays.",
+    "2": "A water jug carries no fire risk.",
+    "3": "Spectacles are unrelated to oxygen safety."
+   },
    "key_point": "Oxygen: keep oils and alcohol away.",
    "id": "nclex-1009"
   },
@@ -285,11 +281,11 @@
     0
    ],
    "explanation_correct": "The sampling port gives a fresh specimen without breaking the closed system, which protects against infection.",
-   "explanations_wrong": [
-    "Bag urine is stale and contaminated.",
-    "Disconnecting the system allows organisms in.",
-    "Bag contents are not a suitable specimen."
-   ],
+   "explanations_wrong": {
+    "1": "Bag urine is stale and contaminated.",
+    "2": "Disconnecting the system allows organisms in.",
+    "3": "Bag contents are not a suitable specimen."
+   },
    "key_point": "Catheter specimen: sampling port, sterile syringe.",
    "id": "nclex-1010"
   },
@@ -311,11 +307,7 @@
     0
    ],
    "explanation_correct": "A latex allergy can progress to a severe reaction, so latex free equipment is used from the start.",
-   "explanations_wrong": [
-    "Doubling latex gloves increases exposure.",
-    "Washing does not prevent the reaction.",
-    "Waiting for confirmation risks a serious reaction."
-   ],
+   "explanations_wrong": {},
    "key_point": "Latex allergy: latex free everything, flagged.",
    "id": "nclex-1011"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "Stopping smoking improves oxygenation and healing, which reduces respiratory and wound problems after surgery.",
-   "explanations_wrong": [
-    "Cost is not the reason for the advice.",
-    "Theatre scheduling is unaffected.",
-    "Physiotherapy is still needed afterwards."
-   ],
+   "explanations_wrong": {
+    "1": "Cost is not the reason for the advice.",
+    "2": "Theatre scheduling is unaffected.",
+    "3": "Physiotherapy is still needed afterwards."
+   },
    "key_point": "Pre-operative: stopping smoking improves outcomes.",
    "id": "nclex-1012"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "Raised glucose and obesity both impair perfusion and healing, which makes wound breakdown more likely.",
-   "explanations_wrong": [
-    "A normal weight and glucose carry a low risk.",
-    "Regular walking supports healing.",
-    "An old healed scar is not a current risk."
-   ],
+   "explanations_wrong": {
+    "1": "A normal weight and glucose carry a low risk.",
+    "2": "Regular walking supports healing.",
+    "3": "An old healed scar is not a current risk."
+   },
    "key_point": "Healing risk: high glucose and obesity together.",
    "id": "nclex-1013"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "A previous reaction or iodine allergy predicts a further reaction and changes how the scan is given.",
-   "explanations_wrong": [
-    "Fasting is not the key concern for this risk.",
-    "Vitamins do not predict a contrast reaction.",
-    "A previous radiograph carries no risk here."
-   ],
+   "explanations_wrong": {
+    "1": "Fasting is not the key concern for this risk.",
+    "2": "Vitamins do not predict a contrast reaction.",
+    "3": "A previous radiograph carries no risk here."
+   },
    "key_point": "Contrast: ask about previous reactions and iodine allergy.",
    "id": "nclex-1014"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "Sitting upright with a slight forward lean lets the accessory muscles work and eases the effort of breathing.",
-   "explanations_wrong": [
-    "Lying flat makes breathing harder.",
-    "Side lying does not support the accessory muscles.",
-    "Head down positioning worsens breathlessness."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat makes breathing harder.",
+    "2": "Side lying does not support the accessory muscles.",
+    "3": "Head down positioning worsens breathlessness."
+   },
    "key_point": "Asthma: sit the client upright and leaning forward.",
    "id": "nclex-1015"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Continuous bubbling in the water seal suggests an air leak, so the system and site are checked and the finding reported.",
-   "explanations_wrong": [
-    "Clamping can cause a tension pneumothorax.",
-    "Adding water does not address an air leak.",
-    "Firm milking can damage the tubing and pleura."
-   ],
+   "explanations_wrong": {
+    "1": "Clamping can cause a tension pneumothorax.",
+    "2": "Adding water does not address an air leak.",
+    "3": "Firm milking can damage the tubing and pleura."
+   },
    "key_point": "Water seal bubbling: look for an air leak and report.",
    "id": "nclex-1016"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "Low calcium raises neuromuscular excitability, which causes tingling and carpopedal spasm on testing.",
-   "explanations_wrong": [
-    "Flushing and a slow pulse are not typical of low calcium.",
-    "Weakness alone is not the classic sign.",
-    "Deep rapid breathing with sweet breath suggests ketoacidosis."
-   ],
+   "explanations_wrong": {
+    "1": "Flushing and a slow pulse are not typical of low calcium.",
+    "2": "Weakness alone is not the classic sign.",
+    "3": "Deep rapid breathing with sweet breath suggests ketoacidosis."
+   },
    "key_point": "Low calcium: tingling and carpopedal spasm.",
    "id": "nclex-1017"
   },
@@ -493,11 +485,7 @@
     0
    ],
    "explanation_correct": "The neural tube forms in the first weeks, so starting before conception is what protects the pregnancy.",
-   "explanations_wrong": [
-    "Starting later misses the period when the tube forms.",
-    "It is advised for all women planning pregnancy.",
-    "Late pregnancy is too late for this effect."
-   ],
+   "explanations_wrong": {},
    "key_point": "Folic acid: before conception, not after.",
    "id": "nclex-1018"
   },
@@ -519,11 +507,11 @@
     0
    ],
    "explanation_correct": "Regular moderate activity with balance work keeps strength, mobility and independence.",
-   "explanations_wrong": [
-    "Strenuous exercise is not required for benefit.",
-    "Excessive rest speeds loss of strength.",
-    "Once a month gives no lasting benefit."
-   ],
+   "explanations_wrong": {
+    "1": "Strenuous exercise is not required for benefit.",
+    "2": "Excessive rest speeds loss of strength.",
+    "3": "Once a month gives no lasting benefit."
+   },
    "key_point": "Older adults: regular moderate activity plus balance work.",
    "id": "nclex-1019"
   },
@@ -545,11 +533,7 @@
     0
    ],
    "explanation_correct": "A direct question opens the assessment and keeping him company protects him while help is arranged.",
-   "explanations_wrong": [
-    "Avoiding the topic leaves the risk unassessed.",
-    "A promise of secrecy blocks the protection he needs.",
-    "Reassurance alone does not address the risk."
-   ],
+   "explanations_wrong": {},
    "key_point": "Possible self-harm: ask directly and stay with him.",
    "id": "nclex-1020"
   },
@@ -571,11 +555,11 @@
     0
    ],
    "explanation_correct": "Naming the feeling, setting a limit and offering to talk keeps the relationship open without accepting the behaviour.",
-   "explanations_wrong": [
-    "Shouting back escalates the conflict.",
-    "Silent withdrawal leaves him without support.",
-    "Agreeing is dishonest and ends the contact."
-   ],
+   "explanations_wrong": {
+    "1": "Shouting back escalates the conflict.",
+    "2": "Silent withdrawal leaves him without support.",
+    "3": "Agreeing is dishonest and ends the contact."
+   },
    "key_point": "Anger: acknowledge, set the limit, offer to talk.",
    "id": "nclex-1021"
   },
@@ -597,11 +581,11 @@
     0
    ],
    "explanation_correct": "Pressure over a fracture or an unstable spine can cause pain and injury, so massage is avoided there.",
-   "explanations_wrong": [
-    "Massage is helpful for pre-operative anxiety.",
-    "A headache is not a reason to avoid a back massage.",
-    "Difficulty sleeping is a common reason for massage."
-   ],
+   "explanations_wrong": {
+    "1": "Massage is helpful for pre-operative anxiety.",
+    "2": "A headache is not a reason to avoid a back massage.",
+    "3": "Difficulty sleeping is a common reason for massage."
+   },
    "key_point": "Massage: avoid fractured or unstable areas.",
    "id": "nclex-1022"
   },
@@ -623,11 +607,11 @@
     0
    ],
    "explanation_correct": "Neutral support keeps the ankle at a right angle, which prevents the permanent plantar flexion of foot drop.",
-   "explanations_wrong": [
-    "Unsupported feet fall into plantar flexion.",
-    "A heavy blanket pushes the toes down rather than supporting them.",
-    "Turning the feet outwards adds hip rotation and does not prevent foot drop."
-   ],
+   "explanations_wrong": {
+    "1": "Unsupported feet fall into plantar flexion.",
+    "2": "A heavy blanket pushes the toes down rather than supporting them.",
+    "3": "Turning the feet outwards adds hip rotation and does not prevent foot drop."
+   },
    "key_point": "Foot drop: support the feet in neutral.",
    "id": "nclex-1023"
   },
@@ -649,11 +633,11 @@
     0
    ],
    "explanation_correct": "Gentle cleaning, thorough drying and a barrier cream protect the skin from moisture damage.",
-   "explanations_wrong": [
-    "Hot water and scrubbing damage the skin.",
-    "Damp skin breaks down quickly.",
-    "Thick powder can cake and cause further irritation."
-   ],
+   "explanations_wrong": {
+    "1": "Hot water and scrubbing damage the skin.",
+    "2": "Damp skin breaks down quickly.",
+    "3": "Thick powder can cake and cause further irritation."
+   },
    "key_point": "Incontinence care: clean, dry, then barrier cream.",
    "id": "nclex-1024"
   }

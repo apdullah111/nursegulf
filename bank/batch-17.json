@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction."
@@ -83,11 +83,11 @@
     2
    ],
    "explanation_correct": "Advanced age, existing cognitive impairment and uncontrolled pain are the strongest predictors of delirium in this patient. The catheter and fasting add risk but are modifiable and less powerful, and this blood pressure is not a delirium risk factor.",
-   "explanations_wrong": [
-    "A catheter is a risk factor, but it is removable and less predictive than age, cognition and pain.",
-    "Fasting overnight is a temporary factor and not one of the three strongest predictors here.",
-    "A blood pressure of 148/82 mmHg is not a recognised driver of delirium in this presentation."
-   ],
+   "explanations_wrong": {
+    "3": "A catheter is a risk factor, but it is removable and less predictive than age, cognition and pain.",
+    "4": "Fasting overnight is a temporary factor and not one of the three strongest predictors here.",
+    "5": "A blood pressure of 148/82 mmHg is not a recognised driver of delirium in this presentation."
+   },
    "key_point": "Delirium risk: age, cognitive impairment, pain.",
    "case_id": "nclex-case-008",
    "cj_step": "recognize cues",
@@ -107,11 +107,11 @@
     "A simple muscle strain"
    ],
    "explanation_correct": "Shortening with external rotation is the classic deformity of a displaced hip fracture.",
-   "explanations_wrong": [
-    "A simple muscle strain does not shorten and externally rotate the whole limb.",
-    "A knee dislocation produces knee deformity, not a shortened rotated leg.",
-    "A fractured ankle does not shorten and rotate the leg at the hip."
-   ],
+   "explanations_wrong": {
+    "0": "A knee dislocation produces knee deformity, not a shortened rotated leg.",
+    "1": "A fractured ankle does not shorten and rotate the leg at the hip.",
+    "3": "A simple muscle strain does not shorten and externally rotate the whole limb."
+   },
    "key_point": "Shortened, externally rotated leg: hip fracture.",
    "case_id": "nclex-case-008",
    "cj_step": "analyze cues",
@@ -135,11 +135,11 @@
     "Risk for impaired skin integrity"
    ],
    "explanation_correct": "Uncontrolled pain restricts movement and deep breathing and raises the risk of delirium and chest complications.",
-   "explanations_wrong": [
-    "Skin integrity matters but develops over days with immobility.",
-    "Anxiety is addressed alongside her pain control, not before it.",
-    "Home circumstances are a discharge issue, not tonight's priority."
-   ],
+   "explanations_wrong": {
+    "0": "Anxiety is addressed alongside her pain control, not before it.",
+    "2": "Home circumstances are a discharge issue, not tonight's priority.",
+    "3": "Skin integrity matters but develops over days with immobility."
+   },
    "key_point": "Unrelieved pain drives complications in the older surgical patient.",
    "case_id": "nclex-case-008",
    "cj_step": "prioritize hypotheses",
@@ -163,11 +163,11 @@
     "Intravenous fluids at 75 mL/hour"
    ],
    "explanation_correct": "Pethidine is avoided in older adults because its metabolite accumulates and causes confusion and seizures, so the order is queried.",
-   "explanations_wrong": [
-    "Skin traction is used to reduce pain and muscle spasm before surgery.",
-    "Intravenous fluids at 75 mL/hour maintain hydration without overload and should not be questioned.",
-    "Enoxaparin is appropriate thromboprophylaxis for a fractured hip."
-   ],
+   "explanations_wrong": {
+    "1": "Enoxaparin is appropriate thromboprophylaxis for a fractured hip.",
+    "2": "Skin traction is used to reduce pain and muscle spasm before surgery.",
+    "3": "Intravenous fluids at 75 mL/hour maintain hydration without overload and should not be questioned."
+   },
    "key_point": "Avoid pethidine in older adults.",
    "case_id": "nclex-case-008",
    "cj_step": "generate solutions",
@@ -191,11 +191,11 @@
     "Withhold analgesia until after the operation"
    ],
    "explanation_correct": "Analgesia before movement allows repositioning to be done with less pain and better compliance.",
-   "explanations_wrong": [
-    "Quick movement without analgesia increases pain and resistance.",
-    "Withholding analgesia causes avoidable suffering and complications.",
-    "Asking her to hold still and skip repositioning increases the pressure injury risk."
-   ],
+   "explanations_wrong": {
+    "1": "Quick movement without analgesia increases pain and resistance.",
+    "2": "Asking her to hold still and skip repositioning increases the pressure injury risk.",
+    "3": "Withholding analgesia causes avoidable suffering and complications."
+   },
    "key_point": "Premedicate before moving a patient in pain.",
    "case_id": "nclex-case-008",
    "cj_step": "take action",
@@ -219,11 +219,11 @@
     "Her blood pressure is 132/78 mmHg"
    ],
    "explanation_correct": "A manageable pain score with the ability to breathe deeply shows analgesia is working without oversedation.",
-   "explanations_wrong": [
-    "Sleeping through the morning may indicate oversedation rather than comfort.",
-    "A blood pressure of 132/78 does not show that her pain is controlled.",
-    "Passing urine reflects her hydration rather than her analgesia."
-   ],
+   "explanations_wrong": {
+    "1": "Passing urine reflects her hydration rather than her analgesia.",
+    "2": "Sleeping through the morning may indicate oversedation rather than comfort.",
+    "3": "A blood pressure of 132/78 does not show that her pain is controlled."
+   },
    "key_point": "Good pain control means comfort plus function.",
    "case_id": "nclex-case-008",
    "cj_step": "evaluate outcomes",
@@ -251,11 +251,11 @@
     1
    ],
    "explanation_correct": "Confusion, breathlessness and a petechial rash after a long bone fracture suggest fat embolism syndrome, needing oxygen and urgent support.",
-   "explanations_wrong": [
-    "A sedative masks the deterioration in a patient showing signs of fat embolism.",
-    "Massaging the affected leg can dislodge further emboli and worsen the fat embolism.",
-    "Encouraging ambulation is unsafe with a suspected fat embolism."
-   ],
+   "explanations_wrong": {
+    "0": "Massaging the affected leg can dislodge further emboli and worsen the fat embolism.",
+    "2": "Encouraging ambulation is unsafe with a suspected fat embolism.",
+    "3": "A sedative masks the deterioration in a patient showing signs of fat embolism."
+   },
    "key_point": "Long bone fracture plus rash and confusion: fat embolism.",
    "id": "nclex-0358"
   },
@@ -277,11 +277,11 @@
     2
    ],
    "explanation_correct": "Hypercalcaemia is treated with volume replacement and monitoring, because dehydration worsens it.",
-   "explanations_wrong": [
-    "Fluid restriction concentrates the calcium of 13.8 mg/dL further.",
-    "A calcium supplement would worsen the hypercalcaemia further.",
-    "A thiazide diuretic raises the calcium level and is avoided here."
-   ],
+   "explanations_wrong": {
+    "0": "Fluid restriction concentrates the calcium of 13.8 mg/dL further.",
+    "1": "A thiazide diuretic raises the calcium level and is avoided here.",
+    "3": "A calcium supplement would worsen the hypercalcaemia further."
+   },
    "key_point": "High calcium: fluids first, no thiazides.",
    "id": "nclex-0359"
   },
@@ -303,11 +303,11 @@
     3
    ],
    "explanation_correct": "Fever with extreme tachycardia and agitation suggests thyroid storm, which is life threatening and needs urgent treatment with cooling.",
-   "explanations_wrong": [
-    "A sedative alone does not treat the thyroid storm she is in.",
-    "Warm blankets worsen the hyperthermia in a thyroid storm, even though shivering should be avoided.",
-    "Encouraging the patient to walk increases oxygen demand in a thyroid storm."
-   ],
+   "explanations_wrong": {
+    "0": "Warm blankets worsen the hyperthermia in a thyroid storm, even though shivering should be avoided.",
+    "1": "A sedative alone does not treat the thyroid storm she is in.",
+    "2": "Encouraging the patient to walk increases oxygen demand in a thyroid storm."
+   },
    "key_point": "Thyroid storm: cool, report, treat urgently.",
    "id": "nclex-0360"
   },
@@ -329,11 +329,11 @@
     0
    ],
    "explanation_correct": "Absent urine needs a check for a blocked catheter or other obstruction before any treatment decision.",
-   "explanations_wrong": [
-    "A diuretic given without assessment can worsen the kidney injury.",
-    "Large volumes of oral fluids are unsafe if the patient is obstructed.",
-    "Six hours of anuria with a rising creatinine is not normal after surgery and needs urgent review."
-   ],
+   "explanations_wrong": {
+    "1": "Large volumes of oral fluids are unsafe if the patient is obstructed.",
+    "2": "Six hours of anuria with a rising creatinine is not normal after surgery and needs urgent review.",
+    "3": "A diuretic given without assessment can worsen the kidney injury."
+   },
    "key_point": "No urine: check the catheter first.",
    "id": "nclex-0361"
   },
@@ -355,11 +355,11 @@
     1
    ],
    "explanation_correct": "A new rash during a first penicillin dose is a hypersensitivity reaction, so the drug stops and the team is informed.",
-   "explanations_wrong": [
-    "Slowing the infusion and observing keeps delivering the allergen.",
-    "Giving the next penicillin dose as scheduled risks a more severe reaction.",
-    "Documenting a mild reaction and continuing the penicillin is unsafe during an allergic reaction."
-   ],
+   "explanations_wrong": {
+    "0": "Giving the next penicillin dose as scheduled risks a more severe reaction.",
+    "2": "Slowing the infusion and observing keeps delivering the allergen.",
+    "3": "Documenting a mild reaction and continuing the penicillin is unsafe during an allergic reaction."
+   },
    "key_point": "New rash on penicillin: stop and report.",
    "id": "nclex-0362"
   },
@@ -381,11 +381,11 @@
     2
    ],
    "explanation_correct": "Alpha blockers can cause marked first-dose hypotension, so the first dose is taken at bedtime with slow position changes.",
-   "explanations_wrong": [
-    "Taking the first dose with a meal does not prevent the first-dose drop.",
-    "Taking the first dose before driving risks syncope from the blood pressure drop.",
-    "Doubling the first dose increases the risk of a first-dose collapse."
-   ],
+   "explanations_wrong": {
+    "0": "Taking the first dose before driving risks syncope from the blood pressure drop.",
+    "1": "Taking the first dose with a meal does not prevent the first-dose drop.",
+    "3": "Doubling the first dose increases the risk of a first-dose collapse."
+   },
    "key_point": "Alpha blocker: first dose at bedtime, rise slowly.",
    "id": "nclex-0363"
   },
@@ -407,11 +407,11 @@
     1
    ],
    "explanation_correct": "Muscle pain with weakness on a statin may signal rhabdomyolysis and needs investigation.",
-   "explanations_wrong": [
-    "Muscle pain and weakness with a statin is a known adverse effect, not something to reassure about.",
-    "Doubling the dose of the statin increases the risk of muscle injury rather than lowering cholesterol faster.",
-    "Exercising through the muscle pain risks further muscle damage."
-   ],
+   "explanations_wrong": {
+    "0": "Muscle pain and weakness with a statin is a known adverse effect, not something to reassure about.",
+    "2": "Exercising through the muscle pain risks further muscle damage.",
+    "3": "Doubling the dose of the statin increases the risk of muscle injury rather than lowering cholesterol faster."
+   },
    "key_point": "Statin plus muscle pain: report, check CK.",
    "id": "nclex-0364"
   },
@@ -433,11 +433,11 @@
     1
    ],
    "explanation_correct": "Rifampicin harmlessly stains urine, tears and sweat orange, and the patient should be told in advance.",
-   "explanations_wrong": [
-    "Stopping the tuberculosis treatment because of the orange colour risks resistance and relapse.",
-    "The orange colour is a harmless drug effect, not an allergic reaction.",
-    "Extra fluids do not change the orange colour, which comes from rifampicin itself."
-   ],
+   "explanations_wrong": {
+    "0": "The orange colour is a harmless drug effect, not an allergic reaction.",
+    "2": "Extra fluids do not change the orange colour, which comes from rifampicin itself.",
+    "3": "Stopping the tuberculosis treatment because of the orange colour risks resistance and relapse."
+   },
    "key_point": "Rifampicin: orange fluids are expected.",
    "id": "nclex-0365"
   },
@@ -459,11 +459,11 @@
     0
    ],
    "explanation_correct": "Acetylcysteine replenishes glutathione and protects the liver after paracetamol overdose.",
-   "explanations_wrong": [
-    "Charcoal is most useful early and does not replace the antidote.",
-    "A diuretic does not prevent the liver injury from a paracetamol overdose.",
-    "Naloxone reverses opioids and does not treat paracetamol overdose."
-   ],
+   "explanations_wrong": {
+    "1": "A diuretic does not prevent the liver injury from a paracetamol overdose.",
+    "2": "Charcoal is most useful early and does not replace the antidote.",
+    "3": "Naloxone reverses opioids and does not treat paracetamol overdose."
+   },
    "key_point": "Paracetamol overdose: acetylcysteine.",
    "id": "nclex-0366"
   },
@@ -485,11 +485,11 @@
     2
    ],
    "explanation_correct": "Bulk-forming agents need water to swell safely, otherwise they can obstruct the bowel.",
-   "explanations_wrong": [
-    "Timing is less important than taking the bulk-forming laxative with enough fluid.",
-    "A hot drink does not replace the water needed with a bulk-forming laxative.",
-    "Taking a bulk-forming laxative without fluids risks obstruction of the bowel."
-   ],
+   "explanations_wrong": {
+    "0": "A hot drink does not replace the water needed with a bulk-forming laxative.",
+    "1": "Timing is less important than taking the bulk-forming laxative with enough fluid.",
+    "3": "Taking a bulk-forming laxative without fluids risks obstruction of the bowel."
+   },
    "key_point": "Bulk laxative: always with plenty of water.",
    "id": "nclex-0367"
   },
@@ -511,11 +511,11 @@
     2
    ],
    "explanation_correct": "Heparin is given into subcutaneous fat without massage or aspiration to reduce bruising and haematoma.",
-   "explanations_wrong": [
-    "Massaging the site increases bruising and haematoma formation.",
-    "Aspiration is not recommended before a subcutaneous heparin injection.",
-    "Using the same site each time causes lipohypertrophy and poor absorption."
-   ],
+   "explanations_wrong": {
+    "0": "Aspiration is not recommended before a subcutaneous heparin injection.",
+    "1": "Using the same site each time causes lipohypertrophy and poor absorption.",
+    "3": "Massaging the site increases bruising and haematoma formation."
+   },
    "key_point": "Subcutaneous heparin: no massage, rotate sites.",
    "id": "nclex-0368"
   },
@@ -537,11 +537,11 @@
     0
    ],
    "explanation_correct": "Sedating antihistamines impair alertness, so driving and machinery are avoided until the effect is known.",
-   "explanations_wrong": [
-    "Alcohol adds to the sedation of an antihistamine and increases the risk of falls.",
-    "Taking two tablets if one does not work increases the sedation and the risk.",
-    "Stopping abruptly is not necessary; the advice is about safety."
-   ],
+   "explanations_wrong": {
+    "1": "Taking two tablets if one does not work increases the sedation and the risk.",
+    "2": "Stopping abruptly is not necessary; the advice is about safety.",
+    "3": "Alcohol adds to the sedation of an antihistamine and increases the risk of falls."
+   },
    "key_point": "Sedating antihistamine: no driving until you know.",
    "id": "nclex-0369"
   },
@@ -563,11 +563,11 @@
     1
    ],
    "explanation_correct": "An abnormal observation reported by an assistant requires the nurse's own assessment and timely escalation.",
-   "explanations_wrong": [
-    "Asking the assistant to recheck in an hour allows the patient to deteriorate further.",
-    "Recording the value and continuing ignores a red flag observation.",
-    "Fluids by mouth do not address a blood pressure that is falling."
-   ],
+   "explanations_wrong": {
+    "0": "Fluids by mouth do not address a blood pressure that is falling.",
+    "2": "Asking the assistant to recheck in an hour allows the patient to deteriorate further.",
+    "3": "Recording the value and continuing ignores a red flag observation."
+   },
    "key_point": "Abnormal findings: the nurse assesses, the assistant reports.",
    "id": "nclex-0370"
   },
@@ -589,11 +589,7 @@
     2
    ],
    "explanation_correct": "Pain is assessed first because it may signal a change, and the rest is then sequenced by urgency.",
-   "explanations_wrong": [
-    "The admission can wait a few minutes for the pain assessment.",
-    "The medicines due can follow the assessment of the patient in pain.",
-    "The admission assessment cannot be delegated to the assistant."
-   ],
+   "explanations_wrong": {},
    "key_point": "Assess pain first, then sequence the rest.",
    "id": "nclex-0371"
   },
@@ -615,11 +611,11 @@
     2
    ],
    "explanation_correct": "Confidentiality has limits where safety is at risk, and the nurse explains this and reports appropriately.",
-   "explanations_wrong": [
-    "Promising absolute secrecy may prevent the protection the patient needs.",
-    "Telling other patients to warn them breaches confidentiality further.",
-    "Ignoring the disclosure because it was a secret is not acceptable."
-   ],
+   "explanations_wrong": {
+    "0": "Promising absolute secrecy may prevent the protection the patient needs.",
+    "1": "Telling other patients to warn them breaches confidentiality further.",
+    "3": "Ignoring the disclosure because it was a secret is not acceptable."
+   },
    "key_point": "Confidentiality yields when someone is at risk.",
    "id": "nclex-0372"
   },
@@ -641,11 +637,11 @@
     1
    ],
    "explanation_correct": "A trained interpreter ensures the patient understands and consents voluntarily.",
-   "explanations_wrong": [
-    "The patient's young child should not translate clinical information.",
-    "A family friend cannot sign consent on behalf of a competent adult.",
-    "Information only in English does not establish understanding."
-   ],
+   "explanations_wrong": {
+    "0": "A family friend cannot sign consent on behalf of a competent adult.",
+    "2": "The patient's young child should not translate clinical information.",
+    "3": "Information only in English does not establish understanding."
+   },
    "key_point": "Consent needs a trained interpreter.",
    "id": "nclex-0373"
   },
@@ -667,11 +663,11 @@
     1
    ],
    "explanation_correct": "Support from an experienced nurse keeps the patient safe while the new graduate develops.",
-   "explanations_wrong": [
-    "Giving a complex assignment without support risks error in a new graduate.",
-    "Assigning a complex patient with multiple infusions to the assistant is unsafe.",
-    "Moving the patient to another unit does not address the staffing gap."
-   ],
+   "explanations_wrong": {
+    "0": "Moving the patient to another unit does not address the staffing gap.",
+    "2": "Giving a complex assignment without support risks error in a new graduate.",
+    "3": "Assigning a complex patient with multiple infusions to the assistant is unsafe."
+   },
    "key_point": "Complex patients: new staff with experienced support.",
    "id": "nclex-0374"
   },
@@ -693,11 +689,11 @@
     3
    ],
    "explanation_correct": "A late entry with the true time is honest and keeps the record accurate.",
-   "explanations_wrong": [
-    "Writing a late observation as if it were on time is falsification.",
-    "Leaving the observation out entirely creates a gap in the record.",
-    "Asking a colleague to write the entry under another name is fraudulent."
-   ],
+   "explanations_wrong": {
+    "0": "Leaving the observation out entirely creates a gap in the record.",
+    "1": "Asking a colleague to write the entry under another name is fraudulent.",
+    "2": "Writing a late observation as if it were on time is falsification."
+   },
    "key_point": "Late entries: honest time, never backdate.",
    "id": "nclex-0375"
   },
@@ -719,11 +715,11 @@
     3
    ],
    "explanation_correct": "Teach-back shows whether the patient can use the information, which is the real test of understanding.",
-   "explanations_wrong": [
-    "Asking whether they have any questions rarely reveals what the patient has misunderstood.",
-    "Giving a leaflet and recording it does not prove that the patient understood the teaching.",
-    "The family's understanding is not the same as the patient's understanding."
-   ],
+   "explanations_wrong": {
+    "0": "Asking whether they have any questions rarely reveals what the patient has misunderstood.",
+    "1": "Giving a leaflet and recording it does not prove that the patient understood the teaching.",
+    "2": "The family's understanding is not the same as the patient's understanding."
+   },
    "key_point": "Teach-back is the test of understanding.",
    "id": "nclex-0376"
   },
@@ -745,11 +741,11 @@
     3
    ],
    "explanation_correct": "A medication review addresses sedatives and interactions that contribute to falls.",
-   "explanations_wrong": [
-    "A dietitian and food diary do not address the falls and the multiple medicines.",
-    "Physiotherapy for a walking aid does not address the medication-related fall risk.",
-    "Occupational therapy for kitchen equipment does not reduce the fall risk from medicines."
-   ],
+   "explanations_wrong": {
+    "0": "Occupational therapy for kitchen equipment does not reduce the fall risk from medicines.",
+    "1": "Physiotherapy for a walking aid does not address the medication-related fall risk.",
+    "2": "A dietitian and food diary do not address the falls and the multiple medicines."
+   },
    "key_point": "Falls plus polypharmacy: medication review.",
    "id": "nclex-0377"
   },
@@ -771,11 +767,11 @@
     2
    ],
    "explanation_correct": "Daily review with prompt removal reduces the days a patient is exposed to risk.",
-   "explanations_wrong": [
-    "Changing the catheter every day increases trauma and infection.",
-    "Irrigating the catheter each shift introduces organisms into the bladder.",
-    "Keeping the catheter in until discharge prolongs the exposure to infection."
-   ],
+   "explanations_wrong": {
+    "0": "Changing the catheter every day increases trauma and infection.",
+    "1": "Irrigating the catheter each shift introduces organisms into the bladder.",
+    "3": "Keeping the catheter in until discharge prolongs the exposure to infection."
+   },
    "key_point": "Catheter: review daily, remove early.",
    "id": "nclex-0378"
   },
@@ -797,11 +793,11 @@
     0
    ],
    "explanation_correct": "Independent checks of the label against the order catch look-alike errors.",
-   "explanations_wrong": [
-    "Storing the look-alike medicines next to each other invites selection errors.",
-    "Relying on the colour of the packaging is not a reliable way to tell two similar medicines apart.",
-    "Giving them at the same time increases the chance of a mix-up."
-   ],
+   "explanations_wrong": {
+    "1": "Storing the look-alike medicines next to each other invites selection errors.",
+    "2": "Giving them at the same time increases the chance of a mix-up.",
+    "3": "Relying on the colour of the packaging is not a reliable way to tell two similar medicines apart."
+   },
    "key_point": "Look-alike names: independent double check.",
    "id": "nclex-0379"
   },
@@ -823,11 +819,11 @@
     0
    ],
    "explanation_correct": "Guarding the area until it is cleaned prevents a fall in the meantime.",
-   "explanations_wrong": [
-    "Stepping over a wet floor leaves a hazard that could cause a fall.",
-    "A chair over the spill is not a safe barrier and can itself be tripped over.",
-    "Waiting for housekeeping leaves patients exposed to the slip hazard."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for housekeeping leaves patients exposed to the slip hazard.",
+    "2": "Stepping over a wet floor leaves a hazard that could cause a fall.",
+    "3": "A chair over the spill is not a safe barrier and can itself be tripped over."
+   },
    "key_point": "Spill: guard it, get it cleaned, sign it.",
    "id": "nclex-0380"
   },
@@ -849,11 +845,11 @@
     1
    ],
    "explanation_correct": "Only magnetic resonance conditional devices can be scanned safely, so compatibility is confirmed first.",
-   "explanations_wrong": [
-    "Sending the patient for the scan with the pacemaker in place risks device damage.",
-    "A nurse cannot remove a pacemaker; that needs cardiology review before the scan.",
-    "Asking the patient to hold their breath does not address device safety."
-   ],
+   "explanations_wrong": {
+    "0": "A nurse cannot remove a pacemaker; that needs cardiology review before the scan.",
+    "2": "Asking the patient to hold their breath does not address device safety.",
+    "3": "Sending the patient for the scan with the pacemaker in place risks device damage."
+   },
    "key_point": "Pacemaker and MRI: check compatibility first.",
    "id": "nclex-0381"
   },
@@ -875,11 +871,11 @@
     1
    ],
    "explanation_correct": "Only 0.9% sodium chloride is compatible with blood components.",
-   "explanations_wrong": [
-    "Dextrose causes red cell clumping in the line and must not be used with blood.",
-    "Ringer's lactate contains calcium and can clot the blood in the line.",
-    "Sterile water causes haemolysis of the transfused red cells."
-   ],
+   "explanations_wrong": {
+    "0": "Ringer's lactate contains calcium and can clot the blood in the line.",
+    "2": "Sterile water causes haemolysis of the transfused red cells.",
+    "3": "Dextrose causes red cell clumping in the line and must not be used with blood."
+   },
    "key_point": "Transfusion line: normal saline only.",
    "id": "nclex-0382"
   },
@@ -901,11 +897,11 @@
     3
    ],
    "explanation_correct": "Previous falls plus a sedative combine history and a modifiable medicine risk.",
-   "explanations_wrong": [
-    "A raised body mass index is not a direct risk factor for falls.",
-    "A preference for a firm mattress does not raise the fall risk.",
-    "Wearing glasses for reading is not a fall risk; it usually reduces one."
-   ],
+   "explanations_wrong": {
+    "0": "Wearing glasses for reading is not a fall risk; it usually reduces one.",
+    "1": "A raised body mass index is not a direct risk factor for falls.",
+    "2": "A preference for a firm mattress does not raise the fall risk."
+   },
    "key_point": "Falls before predict falls again: check the medicines.",
    "id": "nclex-0383"
   },
@@ -927,11 +923,11 @@
     3
    ],
    "explanation_correct": "Placement is confirmed before every feed to prevent pulmonary aspiration.",
-   "explanations_wrong": [
-    "Hunger does not confirm the position of a nasogastric tube before a feed.",
-    "The temperature of the feed matters for comfort, not for safety.",
-    "Swallowing ability does not confirm the position of the nasogastric tube."
-   ],
+   "explanations_wrong": {
+    "0": "Hunger does not confirm the position of a nasogastric tube before a feed.",
+    "1": "Swallowing ability does not confirm the position of the nasogastric tube.",
+    "2": "The temperature of the feed matters for comfort, not for safety."
+   },
    "key_point": "Confirm tube placement before every feed.",
    "id": "nclex-0384"
   },
@@ -953,11 +949,11 @@
     3
    ],
    "explanation_correct": "Right-side positioning applies pressure to the biopsy site, and pain or hypotension may signal bleeding.",
-   "explanations_wrong": [
-    "Immediate ambulation after a liver biopsy increases the bleeding risk.",
-    "Positioning on the left side does not compress the biopsy site.",
-    "Aspirin increases the risk of bleeding from the biopsy site."
-   ],
+   "explanations_wrong": {
+    "0": "Immediate ambulation after a liver biopsy increases the bleeding risk.",
+    "1": "Positioning on the left side does not compress the biopsy site.",
+    "2": "Aspirin increases the risk of bleeding from the biopsy site."
+   },
    "key_point": "After liver biopsy: right side, watch for bleeding.",
    "id": "nclex-0385"
   },
@@ -979,11 +975,11 @@
     1
    ],
    "explanation_correct": "Turning to the side protects the airway from aspiration during vomiting.",
-   "explanations_wrong": [
-    "A large drink of water during vomiting increases the aspiration risk.",
-    "Laying the patient further back worsens the aspiration risk while vomiting.",
-    "Leaving the patient alone to rest while she is vomiting is unsafe."
-   ],
+   "explanations_wrong": {
+    "0": "A large drink of water during vomiting increases the aspiration risk.",
+    "2": "Laying the patient further back worsens the aspiration risk while vomiting.",
+    "3": "Leaving the patient alone to rest while she is vomiting is unsafe."
+   },
    "key_point": "Vomiting: turn to the side, protect the airway.",
    "id": "nclex-0386"
   },
@@ -1005,11 +1001,11 @@
     1
    ],
    "explanation_correct": "High ileostomy output causes fluid and electrolyte loss, so it is reported and hydration monitored.",
-   "explanations_wrong": [
-    "1,800 mL of ileostomy output is above the expected range, so reassurance is wrong.",
-    "Restricting oral fluids worsens the dehydration that the high ileostomy output is causing.",
-    "A laxative increases the stoma output further and deepens the fluid loss."
-   ],
+   "explanations_wrong": {
+    "0": "Restricting oral fluids worsens the dehydration that the high ileostomy output is causing.",
+    "2": "A laxative increases the stoma output further and deepens the fluid loss.",
+    "3": "1,800 mL of ileostomy output is above the expected range, so reassurance is wrong."
+   },
    "key_point": "High ileostomy output: dehydration risk, report.",
    "id": "nclex-0387"
   },
@@ -1031,11 +1027,11 @@
     2
    ],
    "explanation_correct": "A full skin inspection with a documented risk score on admission identifies risk early.",
-   "explanations_wrong": [
-    "Waiting until a red area appears allows pressure damage to develop before any prevention starts.",
-    "Family checks do not replace the nursing assessment of pressure injury risk.",
-    "Recording the risk score only at discharge is too late to prevent injury."
-   ],
+   "explanations_wrong": {
+    "0": "Waiting until a red area appears allows pressure damage to develop before any prevention starts.",
+    "1": "Family checks do not replace the nursing assessment of pressure injury risk.",
+    "3": "Recording the risk score only at discharge is too late to prevent injury."
+   },
    "key_point": "Admission: inspect skin, score the risk.",
    "id": "nclex-0388"
   },
@@ -1057,11 +1053,11 @@
     2
    ],
    "explanation_correct": "Daily inspection and podiatry care prevent injury in poorly perfused feet.",
-   "explanations_wrong": [
-    "Cutting the nails in a curve can cause ingrown nails in a foot with poor circulation.",
-    "Soaking the feet in hot water can burn ischaemic skin that has lost sensation.",
-    "Walking barefoot indoors risks injury to a foot with reduced sensation and perfusion."
-   ],
+   "explanations_wrong": {
+    "0": "Soaking the feet in hot water can burn ischaemic skin that has lost sensation.",
+    "1": "Walking barefoot indoors risks injury to a foot with reduced sensation and perfusion.",
+    "3": "Cutting the nails in a curve can cause ingrown nails in a foot with poor circulation."
+   },
    "key_point": "Poor circulation: inspect daily, podiatry for nails.",
    "id": "nclex-0389"
   },
@@ -1083,11 +1079,11 @@
     0
    ],
    "explanation_correct": "Closing the door and curtains and exposing only the area being washed maintains the patient's privacy, dignity and warmth during a bed bath.",
-   "explanations_wrong": [
-    "Leaving the door open exposes the patient unnecessarily during personal care.",
-    "Washing the whole body before covering causes embarrassment and heat loss.",
-    "Moving other patients does not address the patient's privacy."
-   ],
+   "explanations_wrong": {
+    "1": "Washing the whole body before covering causes embarrassment and heat loss.",
+    "2": "Leaving the door open exposes the patient unnecessarily during personal care.",
+    "3": "Moving other patients does not address the patient's privacy."
+   },
    "key_point": "Bed bath: privacy, cover, expose only what you wash.",
    "id": "nclex-0390"
   },
@@ -1109,11 +1105,11 @@
     3
    ],
    "explanation_correct": "Sitting upright with the legs down reduces venous return and improves ventilation.",
-   "explanations_wrong": [
-    "Lying flat with legs raised worsens the pulmonary congestion.",
-    "Head-down positioning increases venous return and breathlessness.",
-    "Prone positioning with the head turned is not used for this presentation."
-   ],
+   "explanations_wrong": {
+    "0": "Prone positioning with the head turned is not used for this presentation.",
+    "1": "Head-down positioning increases venous return and breathlessness.",
+    "2": "Lying flat with legs raised worsens the pulmonary congestion."
+   },
    "key_point": "Pulmonary oedema: sit them up, legs down.",
    "id": "nclex-0391"
   },
@@ -1135,11 +1131,11 @@
     3
    ],
    "explanation_correct": "Describing positions with opened packets supports independence and safe eating.",
-   "explanations_wrong": [
-    "Feeding the patient removes independence that she does not need to lose.",
-    "Placing all items in one bowl mixes the foods and reduces her intake.",
-    "Leaving the tray and checking back later risks her not eating the meal."
-   ],
+   "explanations_wrong": {
+    "0": "Feeding the patient removes independence that she does not need to lose.",
+    "1": "Placing all items in one bowl mixes the foods and reduces her intake.",
+    "2": "Leaving the tray and checking back later risks her not eating the meal."
+   },
    "key_point": "Poor vision: describe the tray, open packets, encourage independence.",
    "id": "nclex-0392"
   },
@@ -1161,11 +1157,11 @@
     0
    ],
    "explanation_correct": "Around 150 minutes of moderate activity weekly is the standard adult recommendation.",
-   "explanations_wrong": [
-    "Activity is recommended at every adult age, including under 65.",
-    "One hour of intense exercise a month does not meet the recommendation.",
-    "Both aerobic and strengthening activity count towards the recommendation."
-   ],
+   "explanations_wrong": {
+    "1": "Both aerobic and strengthening activity count towards the recommendation.",
+    "2": "One hour of intense exercise a month does not meet the recommendation.",
+    "3": "Activity is recommended at every adult age, including under 65."
+   },
    "key_point": "Adults: 150 minutes of moderate activity a week.",
    "id": "nclex-0393"
   },
@@ -1187,11 +1183,11 @@
     3
    ],
    "explanation_correct": "Twice-daily fluoride brushing with reduced sugar intake prevents caries and gum disease.",
-   "explanations_wrong": [
-    "Brushing once a week with a hard brush damages enamel and gums.",
-    "Rinsing with sugary drinks feeds the bacteria that cause decay.",
-    "Avoiding dental check-ups until pain begins lets problems progress."
-   ],
+   "explanations_wrong": {
+    "0": "Brushing once a week with a hard brush damages enamel and gums.",
+    "1": "Rinsing with sugary drinks feeds the bacteria that cause decay.",
+    "2": "Avoiding dental check-ups until pain begins lets problems progress."
+   },
    "key_point": "Teeth: fluoride twice a day, less sugar.",
    "id": "nclex-0394"
   },
@@ -1213,11 +1209,11 @@
     1
    ],
    "explanation_correct": "Low-risk limits with alcohol-free days reduce harm, and no drinking pattern removes risk entirely.",
-   "explanations_wrong": [
-    "Driving is not the only harm; no amount of alcohol can be called entirely safe.",
-    "Spirits carry the same alcohol per unit as beer and wine do.",
-    "Binge drinking at weekends carries acute risks despite abstinence in between."
-   ],
+   "explanations_wrong": {
+    "0": "Driving is not the only harm; no amount of alcohol can be called entirely safe.",
+    "2": "Spirits carry the same alcohol per unit as beer and wine do.",
+    "3": "Binge drinking at weekends carries acute risks despite abstinence in between."
+   },
    "key_point": "Alcohol: stay within low-risk limits, keep dry days.",
    "id": "nclex-0395"
   },
@@ -1239,11 +1235,11 @@
     0
    ],
    "explanation_correct": "Regular checks detect rising pressure before symptoms appear, and risk factors shorten the interval.",
-   "explanations_wrong": [
-    "Checking the blood pressure only when feeling unwell misses hypertension, which is silent.",
-    "One normal reading does not predict the blood pressure in the future.",
-    "Checking the blood pressure once in a lifetime misses any later change."
-   ],
+   "explanations_wrong": {
+    "1": "One normal reading does not predict the blood pressure in the future.",
+    "2": "Checking the blood pressure only when feeling unwell misses hypertension, which is silent.",
+    "3": "Checking the blood pressure once in a lifetime misses any later change."
+   },
    "key_point": "Blood pressure: check regularly, more often with risk factors.",
    "id": "nclex-0396"
   },
@@ -1265,11 +1261,11 @@
     2
    ],
    "explanation_correct": "Annual influenza vaccination protects staff and reduces transmission to patients.",
-   "explanations_wrong": [
-    "Rabies vaccine is given after exposure or for specific risk groups, not annually.",
-    "Yellow fever vaccine is for travel to endemic areas, not for health workers annually.",
-    "Typhoid vaccine is for travel or outbreak settings, not annual health worker use."
-   ],
+   "explanations_wrong": {
+    "0": "Yellow fever vaccine is for travel to endemic areas, not for health workers annually.",
+    "1": "Typhoid vaccine is for travel or outbreak settings, not annual health worker use.",
+    "3": "Rabies vaccine is given after exposure or for specific risk groups, not annually."
+   },
    "key_point": "Healthcare workers: annual influenza vaccine.",
    "id": "nclex-0397"
   },
@@ -1291,11 +1287,11 @@
     3
    ],
    "explanation_correct": "A calm presence with brief guidance and slow breathing reduces hyperventilation during panic.",
-   "explanations_wrong": [
-    "Leaving a panicking patient alone can increase fear and hyperventilation.",
-    "A detailed explanation is hard to absorb during a panic attack.",
-    "Restraining a patient during a panic attack increases fear and the risk of injury."
-   ],
+   "explanations_wrong": {
+    "0": "A detailed explanation is hard to absorb during a panic attack.",
+    "1": "Leaving a panicking patient alone can increase fear and hyperventilation.",
+    "2": "Restraining a patient during a panic attack increases fear and the risk of injury."
+   },
    "key_point": "Panic: calm presence, short sentences, slow breathing.",
    "id": "nclex-0398"
   },
@@ -1317,11 +1313,11 @@
     3
    ],
    "explanation_correct": "Direct questions about suicidal thoughts do not plant the idea and are needed to assess risk.",
-   "explanations_wrong": [
-    "Avoiding the topic so as not to upset him leaves the suicide risk unidentified.",
-    "Many patients will not raise suicidal thoughts themselves, so waiting misses them.",
-    "Telling the family to watch him does not replace a nursing assessment."
-   ],
+   "explanations_wrong": {
+    "0": "Many patients will not raise suicidal thoughts themselves, so waiting misses them.",
+    "1": "Telling the family to watch him does not replace a nursing assessment.",
+    "2": "Avoiding the topic so as not to upset him leaves the suicide risk unidentified."
+   },
    "key_point": "Ask directly about suicidal thoughts.",
    "id": "nclex-0399"
   },
@@ -1343,11 +1339,11 @@
     0
    ],
    "explanation_correct": "Grounding and safety reduce distress, and trauma work belongs with trained therapists when the patient is ready.",
-   "explanations_wrong": [
-    "Continuing the discussion so the patient processes the event can retraumatise them.",
-    "Restraining the patient to prevent agitation is not the response to distress.",
-    "Leaving the room and returning later without explanation increases his fear."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing the discussion so the patient processes the event can retraumatise them.",
+    "2": "Leaving the room and returning later without explanation increases his fear.",
+    "3": "Restraining the patient to prevent agitation is not the response to distress."
+   },
    "key_point": "PTSD: stop, ground, make safe.",
    "id": "nclex-0400"
   },
@@ -1369,11 +1365,11 @@
     2
    ],
    "explanation_correct": "A planned schedule with skin care limits harm while respecting the disorder.",
-   "explanations_wrong": [
-    "Allowing unlimited washing to reduce anxiety causes further skin damage and reinforces the compulsion.",
-    "Punishing the behaviour by restricting visitors increases distress and damages trust.",
-    "Ignoring the behaviour completely leaves the skin injury untreated."
-   ],
+   "explanations_wrong": {
+    "0": "Allowing unlimited washing to reduce anxiety causes further skin damage and reinforces the compulsion.",
+    "1": "Punishing the behaviour by restricting visitors increases distress and damages trust.",
+    "3": "Ignoring the behaviour completely leaves the skin injury untreated."
+   },
    "key_point": "OCD: gentle limits, planned schedule, skin care.",
    "id": "nclex-0401"
   }

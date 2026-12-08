@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "A clinical photograph is client information, so consent and policy come before the image is taken.",
-   "explanations_wrong": [
-    "Ownership of the camera does not settle consent.",
-    "How the wound looks is irrelevant to permission.",
-    "Avoiding the face does not remove the need for consent."
-   ],
+   "explanations_wrong": {
+    "1": "Ownership of the camera does not settle consent.",
+    "2": "How the wound looks is irrelevant to permission.",
+    "3": "Avoiding the face does not remove the need for consent."
+   },
    "key_point": "Clinical photographs need consent and policy.",
    "id": "nclex-1121"
   },
@@ -77,11 +77,7 @@
     0
    ],
    "explanation_correct": "Declining protects the professional relationship and follows the policy on gifts of value.",
-   "explanations_wrong": [
-    "Secrecy and value make the acceptance worse.",
-    "Sharing it does not make it acceptable.",
-    "Discharge does not change the rule."
-   ],
+   "explanations_wrong": {},
    "key_point": "Gifts of value: decline politely.",
    "id": "nclex-1122"
   },
@@ -103,11 +99,11 @@
     0
    ],
    "explanation_correct": "Care after death follows policy and the family's customs, with dignity kept throughout.",
-   "explanations_wrong": [
-    "Preparation is a nursing responsibility under policy.",
-    "Belongings are handled with the family where possible.",
-    "Discussing one client's death with others breaches confidentiality."
-   ],
+   "explanations_wrong": {
+    "1": "Preparation is a nursing responsibility under policy.",
+    "2": "Belongings are handled with the family where possible.",
+    "3": "Discussing one client's death with others breaches confidentiality."
+   },
    "key_point": "After death: policy, dignity, family support.",
    "id": "nclex-1123"
   },
@@ -129,11 +125,11 @@
     0
    ],
    "explanation_correct": "A critical result needs read-back and immediate escalation, because a low potassium can cause a fatal dysrhythmia.",
-   "explanations_wrong": [
-    "The morning round is too late for a critical value.",
-    "Waiting to tell anyone delays treatment.",
-    "The paper system is not needed once the value is given."
-   ],
+   "explanations_wrong": {
+    "1": "The morning round is too late for a critical value.",
+    "2": "Waiting to tell anyone delays treatment.",
+    "3": "The paper system is not needed once the value is given."
+   },
    "key_point": "Critical result: read back, escalate immediately.",
    "id": "nclex-1124"
   },
@@ -155,11 +151,11 @@
     0
    ],
    "explanation_correct": "The pack instructions cover missed pills, and extra protection is used while the cover is in doubt.",
-   "explanations_wrong": [
-    "Doubling doses is not the recommended approach.",
-    "Stopping the pack increases the risk further.",
-    "Two missed pills do matter for cover."
-   ],
+   "explanations_wrong": {
+    "1": "Doubling doses is not the recommended approach.",
+    "2": "Stopping the pack increases the risk further.",
+    "3": "Two missed pills do matter for cover."
+   },
    "key_point": "Missed pills: follow the pack instructions and add protection.",
    "id": "nclex-1125"
   },
@@ -181,11 +177,11 @@
     0
    ],
    "explanation_correct": "Priming clears air from the needle, so the dose he dials is the dose he receives.",
-   "explanations_wrong": [
-    "Priming does not sharpen the needle.",
-    "Warming is not what priming does.",
-    "Site rotation is still needed."
-   ],
+   "explanations_wrong": {
+    "1": "Priming does not sharpen the needle.",
+    "2": "Warming is not what priming does.",
+    "3": "Site rotation is still needed."
+   },
    "key_point": "Insulin pen: prime before each injection.",
    "id": "nclex-1126"
   },
@@ -207,11 +203,11 @@
     0
    ],
    "explanation_correct": "Folding the patch stops further absorption and safe disposal keeps the drug away from children and pets.",
-   "explanations_wrong": [
-    "Flushing is not the advised route for these patches.",
-    "Recycling exposes others to the drug.",
-    "Keeping used patches allows accidental exposure."
-   ],
+   "explanations_wrong": {
+    "1": "Flushing is not the advised route for these patches.",
+    "2": "Recycling exposes others to the drug.",
+    "3": "Keeping used patches allows accidental exposure."
+   },
    "key_point": "Patches: fold, then dispose of as advised.",
    "id": "nclex-1127"
   },
@@ -233,11 +229,7 @@
     0
    ],
    "explanation_correct": "These antibiotics make the skin burn more easily, so covering up and sunscreen prevent a reaction.",
-   "explanations_wrong": [
-    "Sun does not improve the drug's effect.",
-    "A sunbed causes the same reaction.",
-    "Everyday sun exposure also matters."
-   ],
+   "explanations_wrong": {},
    "key_point": "Photosensitive antibiotic: cover up and use sunscreen.",
    "id": "nclex-1128"
   },
@@ -259,11 +251,11 @@
     0
    ],
    "explanation_correct": "Telling the receiving department keeps staff and other clients protected and lets the trolley be handled correctly.",
-   "explanations_wrong": [
-    "Unannounced arrival exposes staff who are unprepared.",
-    "Removing the sign removes the protection it gives.",
-    "Delaying a needed scan harms the client."
-   ],
+   "explanations_wrong": {
+    "1": "Unannounced arrival exposes staff who are unprepared.",
+    "2": "Removing the sign removes the protection it gives.",
+    "3": "Delaying a needed scan harms the client."
+   },
    "key_point": "Isolated client transport: tell the department, follow policy.",
    "id": "nclex-1129"
   },
@@ -285,11 +277,11 @@
     0
    ],
    "explanation_correct": "Shared equipment carries organisms between clients, so it is cleaned between each one.",
-   "explanations_wrong": [
-    "Knowing who is infected does not make the equipment safe.",
-    "End of shift cleaning leaves every client in between exposed.",
-    "Wearing it on the neck transfers organisms to clothing and hands."
-   ],
+   "explanations_wrong": {
+    "1": "Knowing who is infected does not make the equipment safe.",
+    "2": "End of shift cleaning leaves every client in between exposed.",
+    "3": "Wearing it on the neck transfers organisms to clothing and hands."
+   },
    "key_point": "Shared equipment: clean between clients.",
    "id": "nclex-1130"
   },
@@ -311,11 +303,11 @@
     0
    ],
    "explanation_correct": "The deltoid is the recommended site for most adult intramuscular vaccines.",
-   "explanations_wrong": [
-    "The buttock carries a risk of nerve injury and poorer response.",
-    "The thigh is used for infants and small children.",
-    "The abdomen is used for subcutaneous injections."
-   ],
+   "explanations_wrong": {
+    "1": "The buttock carries a risk of nerve injury and poorer response.",
+    "2": "The thigh is used for infants and small children.",
+    "3": "The abdomen is used for subcutaneous injections."
+   },
    "key_point": "Adult IM vaccine: deltoid.",
    "id": "nclex-1131"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "A tense swelling with oozing suggests a haematoma, which can hide significant blood loss and needs prompt review.",
-   "explanations_wrong": [
-    "Squeezing can worsen the bleeding.",
-    "Heat increases the bleeding instead of settling it.",
-    "This degree of swelling is not a normal finding."
-   ],
+   "explanations_wrong": {
+    "1": "Squeezing can worsen the bleeding.",
+    "2": "Heat increases the bleeding instead of settling it.",
+    "3": "This degree of swelling is not a normal finding."
+   },
    "key_point": "Tense swollen wound with oozing: pressure, vitals, report.",
    "id": "nclex-1132"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "A neutropenic client can become septic quickly, so a fever is treated as an emergency.",
-   "explanations_wrong": [
-    "Analgesia and a delay hide a developing sepsis.",
-    "Waiting for a routine test is too slow.",
-    "Cooling does not address the infection."
-   ],
+   "explanations_wrong": {
+    "1": "Analgesia and a delay hide a developing sepsis.",
+    "2": "Waiting for a routine test is too slow.",
+    "3": "Cooling does not address the infection."
+   },
    "key_point": "Chemotherapy and fever: report immediately.",
    "id": "nclex-1133"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "Regular pressure relief restores blood flow to the sitting bones and prevents a pressure injury.",
-   "explanations_wrong": [
-    "Stillness keeps the same skin compressed.",
-    "Four hours is far too long between reliefs.",
-    "A cushion helps but does not replace pressure relief."
-   ],
+   "explanations_wrong": {
+    "1": "Stillness keeps the same skin compressed.",
+    "2": "Four hours is far too long between reliefs.",
+    "3": "A cushion helps but does not replace pressure relief."
+   },
    "key_point": "Wheelchair: lift off the seat every fifteen minutes.",
    "id": "nclex-1134"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "Twisting of the cord cuts the blood supply, and the testis can be lost within hours.",
-   "explanations_wrong": [
-    "Warmth and delay risk losing the testis.",
-    "Sending him home is dangerous.",
-    "Walking does not test for this and wastes time."
-   ],
+   "explanations_wrong": {
+    "1": "Warmth and delay risk losing the testis.",
+    "2": "Sending him home is dangerous.",
+    "3": "Walking does not test for this and wastes time."
+   },
    "key_point": "Sudden severe scrotal pain: urgent surgical review.",
    "id": "nclex-1135"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Loss of sympathetic tone after a cord injury causes low pressure with a slow pulse and warm skin.",
-   "explanations_wrong": [
-    "Bleeding gives a fast pulse and cool clammy skin.",
-    "Sepsis usually brings fever and a fast pulse.",
-    "Anaphylaxis brings hives, wheeze and a fast pulse."
-   ],
+   "explanations_wrong": {
+    "1": "Bleeding gives a fast pulse and cool clammy skin.",
+    "2": "Sepsis usually brings fever and a fast pulse.",
+    "3": "Anaphylaxis brings hives, wheeze and a fast pulse."
+   },
    "key_point": "Cord injury with low pressure and slow pulse: neurogenic shock.",
    "id": "nclex-1136"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "These signs suggest acute angle closure glaucoma, which can cause permanent sight loss within hours.",
-   "explanations_wrong": [
-    "A warm compress and a delay risk his sight.",
-    "Analgesia alone leaves the pressure untreated.",
-    "Halos with severe pain are not a normal change."
-   ],
+   "explanations_wrong": {
+    "1": "A warm compress and a delay risk his sight.",
+    "2": "Analgesia alone leaves the pressure untreated.",
+    "3": "Halos with severe pain are not a normal change."
+   },
    "key_point": "Sudden eye pain with halos: emergency review.",
    "id": "nclex-1137"
   },
@@ -493,11 +485,11 @@
     0
    ],
    "explanation_correct": "Screening finds changes before they can be felt, which is when treatment works best.",
-   "explanations_wrong": [
-    "Waiting for a lump misses the purpose of screening.",
-    "Programmes invite women by age, not only those with a family history.",
-    "Screening finds cancer earlier rather than preventing it."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting for a lump misses the purpose of screening.",
+    "2": "Programmes invite women by age, not only those with a family history.",
+    "3": "Screening finds cancer earlier rather than preventing it."
+   },
    "key_point": "Breast screening: attend when invited.",
    "id": "nclex-1138"
   },
@@ -519,11 +511,7 @@
     0
    ],
    "explanation_correct": "Daytime sleepiness with loud snoring points to sleep apnoea, which affects the heart and driving safety if untreated.",
-   "explanations_wrong": [
-    "Extra sleep does not treat the cause.",
-    "Untreated apnoea carries real risks.",
-    "Sleeping on the back usually worsens it."
-   ],
+   "explanations_wrong": {},
    "key_point": "Snoring with daytime sleepiness: assess for apnoea.",
    "id": "nclex-1139"
   },
@@ -545,11 +533,11 @@
     0
    ],
    "explanation_correct": "Persistent hopelessness with crying after birth needs assessment, and asking about harm is part of safe care.",
-   "explanations_wrong": [
-    "Dismissing it delays treatment.",
-    "Sleep helps tiredness, not depression.",
-    "Waiting weeks leaves her unsupported."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing it delays treatment.",
+    "2": "Sleep helps tiredness, not depression.",
+    "3": "Waiting weeks leaves her unsupported."
+   },
    "key_point": "Postnatal hopelessness: assess, ask about harm, refer.",
    "id": "nclex-1140"
   },
@@ -571,11 +559,11 @@
     0
    ],
    "explanation_correct": "A non-judgemental exploration of the harm opens the way to support he may not know exists.",
-   "explanations_wrong": [
-    "A moral judgement closes the conversation.",
-    "Avoiding the subject leaves the harm unaddressed.",
-    "Advice to limit spending does not treat the problem."
-   ],
+   "explanations_wrong": {
+    "1": "A moral judgement closes the conversation.",
+    "2": "Avoiding the subject leaves the harm unaddressed.",
+    "3": "Advice to limit spending does not treat the problem."
+   },
    "key_point": "Gambling harm: explore it and offer referral.",
    "id": "nclex-1141"
   },
@@ -597,11 +585,11 @@
     0
    ],
    "explanation_correct": "Warm water soothes and cleans the area, and drying gently prevents maceration and infection.",
-   "explanations_wrong": [
-    "Very hot water burns and increases swelling.",
-    "Long soaking softens the skin excessively.",
-    "Antiseptics are used only when prescribed."
-   ],
+   "explanations_wrong": {
+    "1": "Very hot water burns and increases swelling.",
+    "2": "Long soaking softens the skin excessively.",
+    "3": "Antiseptics are used only when prescribed."
+   },
    "key_point": "Sitz bath: comfortably warm, then pat dry.",
    "id": "nclex-1142"
   },
@@ -623,11 +611,11 @@
     0
    ],
    "explanation_correct": "The canal cleans itself, and objects push wax deeper or damage the drum.",
-   "explanations_wrong": [
-    "Cotton buds push wax deeper and can injure the canal.",
-    "A hair grip can perforate the drum.",
-    "Syringing at home is unsafe without assessment."
-   ],
+   "explanations_wrong": {
+    "1": "Cotton buds push wax deeper and can injure the canal.",
+    "2": "A hair grip can perforate the drum.",
+    "3": "Syringing at home is unsafe without assessment."
+   },
    "key_point": "Ears: clean the outside only, nothing in the canal.",
    "id": "nclex-1143"
   },
@@ -649,11 +637,11 @@
     0
    ],
    "explanation_correct": "Rolling the client allows the linen to be changed without dragging him across the bed.",
-   "explanations_wrong": [
-    "Asking him to lift himself risks a fall or strain.",
-    "Pulling without moving him causes shear and skin damage.",
-    "Leaving wet or soiled linen risks skin breakdown."
-   ],
+   "explanations_wrong": {
+    "1": "Asking him to lift himself risks a fall or strain.",
+    "2": "Pulling without moving him causes shear and skin damage.",
+    "3": "Leaving wet or soiled linen risks skin breakdown."
+   },
    "key_point": "Occupied bed: roll, change one half, roll back.",
    "id": "nclex-1144"
   }

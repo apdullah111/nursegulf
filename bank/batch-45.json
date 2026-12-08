@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Sudden relief of pain with a rigid abdomen and tachycardia suggests the appendix has perforated, which causes peritonitis and needs urgent surgery.",
-   "explanations_wrong": [
-    "The change in pain with a rigid abdomen is not recovery.",
-    "Analgesia does not produce a rigid abdomen and tachycardia.",
-    "A laxative is unsafe in suspected peritonitis."
-   ],
+   "explanations_wrong": {
+    "1": "The change in pain with a rigid abdomen is not recovery.",
+    "2": "Analgesia does not produce a rigid abdomen and tachycardia.",
+    "3": "A laxative is unsafe in suspected peritonitis."
+   },
    "key_point": "Sudden pain relief with a rigid abdomen: perforation, report now.",
    "id": "gulf-0769"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "These findings suggest bowel obstruction, which is managed by resting the bowel with a nasogastric tube, intravenous fluids and monitoring for strangulation.",
-   "explanations_wrong": [
-    "Food increases vomiting and distension in obstruction.",
-    "Laxatives can worsen obstruction and risk perforation.",
-    "Oral fluids are not absorbed and increase vomiting."
-   ],
+   "explanations_wrong": {
+    "1": "Food increases vomiting and distension in obstruction.",
+    "2": "Laxatives can worsen obstruction and risk perforation.",
+    "3": "Oral fluids are not absorbed and increase vomiting."
+   },
    "key_point": "Obstruction: nil by mouth, nasogastric tube, IV fluids.",
    "id": "gulf-0770"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "A low-fat diet reduces gallbladder contraction and pain, and pain that becomes constant with fever needs review for complications.",
-   "explanations_wrong": [
-    "Fatty food triggers gallbladder contraction and pain.",
-    "Lying flat after eating increases reflux and discomfort.",
-    "A large late meal increases biliary colic at night."
-   ],
+   "explanations_wrong": {
+    "1": "Fatty food triggers gallbladder contraction and pain.",
+    "2": "Lying flat after eating increases reflux and discomfort.",
+    "3": "A large late meal increases biliary colic at night."
+   },
    "key_point": "Cholecystitis: low fat, report constant pain or fever.",
    "id": "gulf-0771"
   },
@@ -125,11 +125,7 @@
     0
    ],
    "explanation_correct": "Renal colic is treated with prompt analgesia and hydration, and straining the urine allows the stone to be caught and analysed.",
-   "explanations_wrong": [
-    "Fluid restriction concentrates the urine and does not relieve colic.",
-    "Heat does not treat the severe pain of colic.",
-    "A diuretic is not given to flush a stone without medical direction."
-   ],
+   "explanations_wrong": {},
    "key_point": "Renal colic: analgesia, fluids, strain the urine.",
    "id": "gulf-0772"
   },
@@ -151,11 +147,11 @@
     0
    ],
    "explanation_correct": "Anticholinergic drugs relax the bladder muscle, which can cause acute retention in a man whose outflow is already obstructed.",
-   "explanations_wrong": [
-    "Retention, not increased output, is the risk.",
-    "Anticholinergics cause constipation, not loose stools.",
-    "A rash is not the expected effect to monitor for."
-   ],
+   "explanations_wrong": {
+    "1": "Retention, not increased output, is the risk.",
+    "2": "Anticholinergics cause constipation, not loose stools.",
+    "3": "A rash is not the expected effect to monitor for."
+   },
    "key_point": "Anticholinergics in prostatic enlargement: watch for retention.",
    "id": "gulf-0773"
   },
@@ -177,11 +173,11 @@
     0
    ],
    "explanation_correct": "Dark drainage with clots and suprapubic pain suggests clot retention, which needs assessment and irrigation adjustment to prevent bladder distension and bleeding.",
-   "explanations_wrong": [
-    "Slowing the irrigation allows clots to form and obstruct.",
-    "Clamping the catheter causes painful distension and further bleeding.",
-    "An antispasmodic does not treat clot retention."
-   ],
+   "explanations_wrong": {
+    "1": "Slowing the irrigation allows clots to form and obstruct.",
+    "2": "Clamping the catheter causes painful distension and further bleeding.",
+    "3": "An antispasmodic does not treat clot retention."
+   },
    "key_point": "Post-prostatectomy: clots and pain mean clot retention, report.",
    "id": "gulf-0774"
   },
@@ -203,11 +199,11 @@
     0
    ],
    "explanation_correct": "Removing lymph nodes impairs drainage, so the arm is protected from needles, cuffs and injury to reduce lymphoedema.",
-   "explanations_wrong": [
-    "Complete immobility increases stiffness; gentle exercise is encouraged.",
-    "Needles on that side increase infection and lymphoedema risk.",
-    "Heavy carrying increases the risk of lymphoedema."
-   ],
+   "explanations_wrong": {
+    "1": "Complete immobility increases stiffness; gentle exercise is encouraged.",
+    "2": "Needles on that side increase infection and lymphoedema risk.",
+    "3": "Heavy carrying increases the risk of lymphoedema."
+   },
    "key_point": "After node removal: protect that arm from needles and cuffs.",
    "id": "gulf-0775"
   },
@@ -229,11 +225,11 @@
     0
    ],
    "explanation_correct": "A high-output ileostomy loses fluid and electrolytes, so intake, output and signs of dehydration are monitored closely.",
-   "explanations_wrong": [
-    "The output is liquid, so constipation is not the risk.",
-    "Fluid loss does not cause weight gain.",
-    "An ileostomy does not affect urine retention."
-   ],
+   "explanations_wrong": {
+    "1": "The output is liquid, so constipation is not the risk.",
+    "2": "Fluid loss does not cause weight gain.",
+    "3": "An ileostomy does not affect urine retention."
+   },
    "key_point": "High ileostomy output: watch for dehydration and low electrolytes.",
    "id": "gulf-0776"
   },
@@ -255,11 +251,11 @@
     0
    ],
    "explanation_correct": "A very low platelet count means a high bleeding risk, so trauma to the gums, muscles and rectal mucosa is avoided.",
-   "explanations_wrong": [
-    "Flossing can cause gum bleeding that is hard to stop.",
-    "Aspirin further impairs platelet function.",
-    "Rectal thermometers can cause mucosal bleeding."
-   ],
+   "explanations_wrong": {
+    "1": "Flossing can cause gum bleeding that is hard to stop.",
+    "2": "Aspirin further impairs platelet function.",
+    "3": "Rectal thermometers can cause mucosal bleeding."
+   },
    "key_point": "Low platelets: soft toothbrush, no IM injections, no aspirin.",
    "id": "gulf-0777"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "A flaccid shoulder is easily subluxed, so it is supported and never pulled, and handling is at the shoulder and trunk.",
-   "explanations_wrong": [
-    "Pulling by the hand subluxes the shoulder joint.",
-    "An unsupported arm hangs and stretches the joint capsule.",
-    "Weights on a flaccid arm increase the risk of injury."
-   ],
+   "explanations_wrong": {
+    "1": "Pulling by the hand subluxes the shoulder joint.",
+    "2": "An unsupported arm hangs and stretches the joint capsule.",
+    "3": "Weights on a flaccid arm increase the risk of injury."
+   },
    "key_point": "Flaccid arm: support it, never pull the hand.",
    "id": "gulf-0778"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Short sentences, single questions and unhurried responses help a patient with dementia follow and reply without distress.",
-   "explanations_wrong": [
-    "Multiple instructions overwhelm working memory.",
-    "Correcting errors causes distress without benefit.",
-    "Speaking loudly and fast reduces comprehension."
-   ],
+   "explanations_wrong": {
+    "1": "Multiple instructions overwhelm working memory.",
+    "2": "Correcting errors causes distress without benefit.",
+    "3": "Speaking loudly and fast reduces comprehension."
+   },
    "key_point": "Dementia: short sentences, one question, allow time.",
    "id": "gulf-0779"
   },
@@ -333,11 +329,11 @@
     0
    ],
    "explanation_correct": "A head injury on anticoagulation carries a serious risk of intracranial bleeding even when the patient feels well, so it is reported and the patient observed closely.",
-   "explanations_wrong": [
-    "Symptoms of intracranial bleeding can appear hours later.",
-    "Extra anticoagulant increases the bleeding risk.",
-    "Letting him sleep unobserved risks missing a deterioration."
-   ],
+   "explanations_wrong": {
+    "1": "Symptoms of intracranial bleeding can appear hours later.",
+    "2": "Extra anticoagulant increases the bleeding risk.",
+    "3": "Letting him sleep unobserved risks missing a deterioration."
+   },
    "key_point": "Head injury on anticoagulants: report and observe closely.",
    "id": "gulf-0780"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "A prolonged second stage with no descent needs review for obstruction or position, so the finding is reported while mother and fetus are monitored.",
-   "explanations_wrong": [
-    "More pushing without progress increases exhaustion and fetal compromise.",
-    "Stopping monitoring risks missing deterioration.",
-    "Waiting two more hours delays necessary intervention."
-   ],
+   "explanations_wrong": {
+    "1": "More pushing without progress increases exhaustion and fetal compromise.",
+    "2": "Stopping monitoring risks missing deterioration.",
+    "3": "Waiting two more hours delays necessary intervention."
+   },
    "key_point": "No descent in the second stage: report and monitor.",
    "id": "gulf-0781"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "A third degree tear involves the anal sphincter, so stool softeners prevent straining, analgesia controls pain and hygiene protects the repair.",
-   "explanations_wrong": [
-    "A strong laxative causes urgency and can disrupt the repair.",
-    "Analgesia is needed for comfort and mobility.",
-    "Poor hygiene risks infection of a complex repair."
-   ],
+   "explanations_wrong": {
+    "1": "A strong laxative causes urgency and can disrupt the repair.",
+    "2": "Analgesia is needed for comfort and mobility.",
+    "3": "Poor hygiene risks infection of a complex repair."
+   },
    "key_point": "Third degree tear: analgesia, stool softener, hygiene, review healing.",
    "id": "gulf-0782"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "A retained placenta with bleeding risks haemorrhage, so it is reported and intravenous access prepared for removal and fluids.",
-   "explanations_wrong": [
-    "Strong traction can invert the uterus or snap the cord.",
-    "Traction with massage can cause uterine inversion.",
-    "An hour's delay allows serious blood loss."
-   ],
+   "explanations_wrong": {
+    "1": "Strong traction can invert the uterus or snap the cord.",
+    "2": "Traction with massage can cause uterine inversion.",
+    "3": "An hour's delay allows serious blood loss."
+   },
    "key_point": "Retained placenta with bleeding: report, prepare for removal.",
    "id": "gulf-0783"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "Grunting, flaring and recession are signs of increased work of breathing and need urgent assessment.",
-   "explanations_wrong": [
-    "A rate of 45 with a soft cry is within normal limits.",
-    "Pink colour with good tone suggests a well baby.",
-    "A startle when handled is a normal newborn reflex, not a sign of distress."
-   ],
+   "explanations_wrong": {
+    "1": "A rate of 45 with a soft cry is within normal limits.",
+    "2": "Pink colour with good tone suggests a well baby.",
+    "3": "A startle when handled is a normal newborn reflex, not a sign of distress."
+   },
    "key_point": "Newborn distress: grunting, flaring, recession.",
    "id": "gulf-0784"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "Jaundice within the first 24 hours is always pathological and may reflect haemolysis or infection, so it is reported urgently for investigation.",
-   "explanations_wrong": [
-    "Physiological jaundice appears after the first day.",
-    "Extra water does not treat early jaundice and reduces milk intake.",
-    "Breastfeeding is not the cause of jaundice in the first hours."
-   ],
+   "explanations_wrong": {
+    "1": "Physiological jaundice appears after the first day.",
+    "2": "Extra water does not treat early jaundice and reduces milk intake.",
+    "3": "Breastfeeding is not the cause of jaundice in the first hours."
+   },
    "key_point": "Jaundice in the first 24 hours: pathological, report at once.",
    "id": "gulf-0785"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Blood pressure can rise again after discharge, so follow-up checks and reporting headache, visual disturbance or epigastric pain are essential.",
-   "explanations_wrong": [
-    "Stopping treatment suddenly risks a dangerous rise.",
-    "Waiting for a seizure means the warning signs were missed.",
-    "Early follow-up is part of safe discharge after pre-eclampsia."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping treatment suddenly risks a dangerous rise.",
+    "2": "Waiting for a seizure means the warning signs were missed.",
+    "3": "Early follow-up is part of safe discharge after pre-eclampsia."
+   },
    "key_point": "After pre-eclampsia: keep checking the pressure, report symptoms.",
    "id": "gulf-0786"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "Regular auscultation at intervals through labour detects fetal compromise early, with more frequent checks as labour advances.",
-   "explanations_wrong": [
-    "One admission check misses changes during labour.",
-    "Two-hourly intervals are too infrequent.",
-    "Relying on maternal reports misses silent compromise."
-   ],
+   "explanations_wrong": {
+    "1": "One admission check misses changes during labour.",
+    "2": "Two-hourly intervals are too infrequent.",
+    "3": "Relying on maternal reports misses silent compromise."
+   },
    "key_point": "First stage: auscultate the fetal heart every 15 to 30 minutes.",
    "id": "gulf-0787"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "Many drugs are compatible with breastfeeding, so the nurse confirms compatibility and timing rather than assuming or stopping feeding unnecessarily.",
-   "explanations_wrong": [
-    "Stopping breastfeeding for a week may end lactation unnecessarily.",
-    "Not all medicines are safe in breastfeeding.",
-    "Doubling a dose increases exposure to mother and baby."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping breastfeeding for a week may end lactation unnecessarily.",
+    "2": "Not all medicines are safe in breastfeeding.",
+    "3": "Doubling a dose increases exposure to mother and baby."
+   },
    "key_point": "Breastfeeding and drugs: check compatibility first.",
    "id": "gulf-0788"
   },
@@ -567,11 +563,11 @@
     0
    ],
    "explanation_correct": "Fibre, fluids and activity relieve constipation in pregnancy, and iron supplements are reviewed if they are contributing.",
-   "explanations_wrong": [
-    "Daily stimulant laxatives are not the first approach in pregnancy.",
-    "Less fluid makes constipation worse.",
-    "Avoiding fibre worsens constipation."
-   ],
+   "explanations_wrong": {
+    "1": "Daily stimulant laxatives are not the first approach in pregnancy.",
+    "2": "Less fluid makes constipation worse.",
+    "3": "Avoiding fibre worsens constipation."
+   },
    "key_point": "Pregnancy constipation: fibre, fluids, activity, review iron.",
    "id": "gulf-0789"
   },
@@ -593,11 +589,11 @@
     0
    ],
    "explanation_correct": "Flushing clears the tube so it does not block, and keeping the head raised reduces the risk of aspiration after the feed.",
-   "explanations_wrong": [
-    "Lying flat after a feed increases aspiration risk.",
-    "Removing the tube after each feed is unnecessary and traumatic.",
-    "An open tube allows leakage and air entry."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat after a feed increases aspiration risk.",
+    "2": "Removing the tube after each feed is unnecessary and traumatic.",
+    "3": "An open tube allows leakage and air entry."
+   },
    "key_point": "After a tube feed: flush the tube, keep the head up.",
    "id": "gulf-0790"
   },
@@ -619,11 +615,11 @@
     0
    ],
    "explanation_correct": "Daily washing with soap and water with the area kept dry is enough, and harsh antiseptics are avoided because they disturb normal flora.",
-   "explanations_wrong": [
-    "Repeated strong antiseptics irritate the mucosa.",
-    "Pulling on the catheter causes trauma and pain.",
-    "Powder cakes and irritates the area."
-   ],
+   "explanations_wrong": {
+    "1": "Repeated strong antiseptics irritate the mucosa.",
+    "2": "Pulling on the catheter causes trauma and pain.",
+    "3": "Powder cakes and irritates the area."
+   },
    "key_point": "Catheter care: daily soap and water, keep it dry.",
    "id": "gulf-0791"
   },
@@ -645,11 +641,11 @@
     0
    ],
    "explanation_correct": "Recording the volume and character of drainage shows bleeding, infection or a change that needs reporting.",
-   "explanations_wrong": [
-    "Noting only that a drain exists gives no information about its output.",
-    "The patient's opinion is not a clinical measurement.",
-    "Packaging colour has no clinical meaning."
-   ],
+   "explanations_wrong": {
+    "1": "Noting only that a drain exists gives no information about its output.",
+    "2": "The patient's opinion is not a clinical measurement.",
+    "3": "Packaging colour has no clinical meaning."
+   },
    "key_point": "Drains: record type, site, volume and character.",
    "id": "gulf-0792"
   },
@@ -671,11 +667,7 @@
     0
    ],
    "explanation_correct": "Dry oxygen at high flow or over long periods dries the airway, so humidification keeps secretions loose and comfortable.",
-   "explanations_wrong": [
-    "Short low-flow therapy rarely needs humidification.",
-    "Humidification is based on flow and duration, not only symptoms.",
-    "Humidification is used when indicated, with proper water handling."
-   ],
+   "explanations_wrong": {},
    "key_point": "Humidify oxygen at high flow or for long periods.",
    "id": "gulf-0793"
   },
@@ -697,11 +689,11 @@
     0
    ],
    "explanation_correct": "A record of turning shows whether the plan is being followed and supports continuity, alongside regular skin inspection.",
-   "explanations_wrong": [
-    "Skin inspection is still required at each turn.",
-    "All immobile patients need a turning record.",
-    "Changes to the plan follow assessment, not the record itself."
-   ],
+   "explanations_wrong": {
+    "1": "Skin inspection is still required at each turn.",
+    "2": "All immobile patients need a turning record.",
+    "3": "Changes to the plan follow assessment, not the record itself."
+   },
    "key_point": "Turning: record it and keep inspecting the skin.",
    "id": "gulf-0794"
   },
@@ -723,11 +715,11 @@
     0
    ],
    "explanation_correct": "Baseline observations allow comparison if a reaction occurs, and the two-person identity and compatibility check prevents a wrong-blood error.",
-   "explanations_wrong": [
-    "Baseline observations must be taken before the transfusion starts.",
-    "Heating blood in hot water can haemolyse it.",
-    "Drugs are never added to a blood bag."
-   ],
+   "explanations_wrong": {
+    "1": "Baseline observations must be taken before the transfusion starts.",
+    "2": "Heating blood in hot water can haemolyse it.",
+    "3": "Drugs are never added to a blood bag."
+   },
    "key_point": "Before transfusion: baseline obs and a two-nurse check.",
    "id": "gulf-0795"
   },
@@ -749,11 +741,7 @@
     0
    ],
    "explanation_correct": "Moving the discussion to a private place protects patients from distress and allows the issue to be resolved properly.",
-   "explanations_wrong": [
-    "A public argument increases distress for patients and staff.",
-    "Ignoring it leaves the ward unsettled.",
-    "Involving patients breaches confidentiality and professionalism."
-   ],
+   "explanations_wrong": {},
    "key_point": "Staff conflict: separate, address privately, restore care.",
    "id": "gulf-0796"
   },
@@ -775,11 +763,11 @@
     0
    ],
    "explanation_correct": "A change in a delegated observation is the nurse's cue to assess the patient and escalate, because interpreting findings is a nursing responsibility.",
-   "explanations_wrong": [
-    "Waiting a shift delays assessment of a possible infection.",
-    "Recording without assessing misses the patient's condition.",
-    "Giving an antipyretic is not within the assistant's role."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting a shift delays assessment of a possible infection.",
+    "2": "Recording without assessing misses the patient's condition.",
+    "3": "Giving an antipyretic is not within the assistant's role."
+   },
    "key_point": "Delegated observations: the nurse assesses the change.",
    "id": "gulf-0797"
   },
@@ -801,11 +789,11 @@
     0
    ],
    "explanation_correct": "Training with practice and feedback helps staff use a new process correctly, and it identifies problems early.",
-   "explanations_wrong": [
-    "A document alone rarely changes practice.",
-    "Waiting to see who complies leaves patients exposed.",
-    "Excluding existing staff creates inconsistent practice."
-   ],
+   "explanations_wrong": {
+    "1": "A document alone rarely changes practice.",
+    "2": "Waiting to see who complies leaves patients exposed.",
+    "3": "Excluding existing staff creates inconsistent practice."
+   },
    "key_point": "New process: train, practise, give feedback.",
    "id": "gulf-0798"
   }

@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,7 @@
     0
    ],
    "explanation_correct": "In COPD the hypoxic drive can be blunted, so the target is a saturation of 88% to 92%, which corrects hypoxia while avoiding carbon dioxide retention.",
-   "explanations_wrong": [
-    "A saturation of 98% to 100% risks hypercapnia in a CO2 retainer.",
-    "Withholding oxygen leaves a hypoxic patient untreated.",
-    "A target used only in sleep ignores his current hypoxia."
-   ],
+   "explanations_wrong": {},
    "key_point": "COPD oxygen target: 88% to 92% saturation.",
    "id": "gulf-0592"
   },
@@ -73,11 +69,11 @@
     0
    ],
    "explanation_correct": "A gain of about 1 kg in a day, or 2 to 3 kg in a week, signals fluid retention before visible oedema appears, so the weight is taken at the same time each morning.",
-   "explanations_wrong": [
-    "Weekly weighing misses the day-to-day change that matters.",
-    "A 5 kg monthly gain is a late sign, long after fluid has accumulated.",
-    "An evening weight after eating is not comparable from day to day."
-   ],
+   "explanations_wrong": {
+    "1": "Weekly weighing misses the day-to-day change that matters.",
+    "2": "A 5 kg monthly gain is a late sign, long after fluid has accumulated.",
+    "3": "An evening weight after eating is not comparable from day to day."
+   },
    "key_point": "Daily morning weight: report a 1 kg gain in a day.",
    "id": "gulf-0593"
   },
@@ -99,11 +95,11 @@
     0
    ],
    "explanation_correct": "Warfarin raises bleeding risk, so black stools or unexplained bruising must be reported, along with the need for regular INR checks and care with other drugs.",
-   "explanations_wrong": [
-    "Aspirin adds to the bleeding risk and must be discussed first.",
-    "Doubling a dose can cause dangerous over-anticoagulation.",
-    "Stopping early allows the clot to recur."
-   ],
+   "explanations_wrong": {
+    "1": "Aspirin adds to the bleeding risk and must be discussed first.",
+    "2": "Doubling a dose can cause dangerous over-anticoagulation.",
+    "3": "Stopping early allows the clot to recur."
+   },
    "key_point": "Warfarin: report bleeding signs, keep INR checks.",
    "id": "gulf-0594"
   },
@@ -125,11 +121,11 @@
     0
    ],
    "explanation_correct": "Bradycardia with nausea and visual disturbance suggests digoxin toxicity, so the dose is withheld and the level checked before any further dose.",
-   "explanations_wrong": [
-    "Giving the dose in toxicity worsens the bradycardia.",
-    "An extra dose increases the toxic level.",
-    "These are not expected effects and need reporting."
-   ],
+   "explanations_wrong": {
+    "1": "Giving the dose in toxicity worsens the bradycardia.",
+    "2": "An extra dose increases the toxic level.",
+    "3": "These are not expected effects and need reporting."
+   },
    "key_point": "Digoxin: bradycardia, nausea, visual halos mean toxicity.",
    "id": "gulf-0595"
   },
@@ -151,11 +147,11 @@
     0
    ],
    "explanation_correct": "Slow deep breaths through the spirometer re-expand the alveoli after anaesthesia, which prevents atelectasis and pneumonia.",
-   "explanations_wrong": [
-    "Abdominal strengthening is not the aim in the first day after surgery.",
-    "Measurement is incidental; the purpose is lung expansion.",
-    "It does not replace walking, which also prevents complications."
-   ],
+   "explanations_wrong": {
+    "1": "Abdominal strengthening is not the aim in the first day after surgery.",
+    "2": "Measurement is incidental; the purpose is lung expansion.",
+    "3": "It does not replace walking, which also prevents complications."
+   },
    "key_point": "Incentive spirometer: prevent atelectasis by expanding the lungs.",
    "id": "gulf-0596"
   },
@@ -177,11 +173,11 @@
     0
    ],
    "explanation_correct": "A conscious patient who can swallow is treated with about 15 g of fast-acting carbohydrate, with the glucose rechecked after 15 minutes and repeated if still low.",
-   "explanations_wrong": [
-    "Insulin would lower the glucose further.",
-    "Protein without sugar acts too slowly to correct hypoglycaemia.",
-    "Waiting an hour risks worsening hypoglycaemia and unconsciousness."
-   ],
+   "explanations_wrong": {
+    "1": "Insulin would lower the glucose further.",
+    "2": "Protein without sugar acts too slowly to correct hypoglycaemia.",
+    "3": "Waiting an hour risks worsening hypoglycaemia and unconsciousness."
+   },
    "key_point": "Hypoglycaemia in a conscious patient: 15 g fast carbohydrate, recheck.",
    "id": "gulf-0597"
   },
@@ -203,11 +199,11 @@
     0
    ],
    "explanation_correct": "Protecting the patient from injury, cushioning the head and timing the seizure are the priorities, with nothing placed in the mouth and airway support if needed.",
-   "explanations_wrong": [
-    "Restraining the limbs can cause fractures and soft tissue injury.",
-    "An object in the mouth can break teeth and block the airway.",
-    "Fluids during a seizure risk aspiration."
-   ],
+   "explanations_wrong": {
+    "1": "Restraining the limbs can cause fractures and soft tissue injury.",
+    "2": "An object in the mouth can break teeth and block the airway.",
+    "3": "Fluids during a seizure risk aspiration."
+   },
    "key_point": "During a seizure: protect, cushion, time, nothing in the mouth.",
    "id": "gulf-0598"
   },
@@ -229,11 +225,11 @@
     0
    ],
    "explanation_correct": "Continuous bubbling in the water seal chamber means air is leaking into the system, so the nurse checks the connections and reports it rather than clamping the drain.",
-   "explanations_wrong": [
-    "Bubbling should stop once the lung has expanded; continuous bubbling is not normal.",
-    "Clamping a chest drain can cause a tension pneumothorax.",
-    "More suction does not correct a leak in the system."
-   ],
+   "explanations_wrong": {
+    "1": "Bubbling should stop once the lung has expanded; continuous bubbling is not normal.",
+    "2": "Clamping a chest drain can cause a tension pneumothorax.",
+    "3": "More suction does not correct a leak in the system."
+   },
    "key_point": "Continuous bubbling in the water seal: air leak, report it.",
    "id": "gulf-0599"
   },
@@ -255,11 +251,11 @@
     0
    ],
    "explanation_correct": "A respiratory rate of 6/min with reduced consciousness after an opioid is respiratory depression, so the nurse stimulates the patient, supports ventilation and prepares the prescribed opioid antagonist.",
-   "explanations_wrong": [
-    "More morphine deepens the respiratory depression.",
-    "Leaving him unmonitored risks respiratory arrest.",
-    "Oral fluids cannot be given safely to a patient who is difficult to rouse."
-   ],
+   "explanations_wrong": {
+    "1": "More morphine deepens the respiratory depression.",
+    "2": "Leaving him unmonitored risks respiratory arrest.",
+    "3": "Oral fluids cannot be given safely to a patient who is difficult to rouse."
+   },
    "key_point": "Opioid respiratory depression: stimulate, support breathing, naloxone.",
    "id": "gulf-0600"
   },
@@ -281,11 +277,11 @@
     0
    ],
    "explanation_correct": "Hyperkalaemia produces tall peaked T waves that can progress to a widened QRS and a sine-wave pattern, which is why the level is reported and treated urgently.",
-   "explanations_wrong": [
-    "A prolonged QT is associated with hypocalcaemia and some drugs, not hyperkalaemia.",
-    "Peaked T waves are the classic early change, not only a widened P wave.",
-    "The PR interval lengthens rather than shortens in hyperkalaemia."
-   ],
+   "explanations_wrong": {
+    "1": "A prolonged QT is associated with hypocalcaemia and some drugs, not hyperkalaemia.",
+    "2": "Peaked T waves are the classic early change, not only a widened P wave.",
+    "3": "The PR interval lengthens rather than shortens in hyperkalaemia."
+   },
    "key_point": "High potassium: tall peaked T waves on the ECG.",
    "id": "gulf-0601"
   },
@@ -307,11 +303,11 @@
     0
    ],
    "explanation_correct": "Fever with chills and back pain suggests an acute haemolytic reaction, so the transfusion is stopped at once, the line kept patent with saline and the reaction reported.",
-   "explanations_wrong": [
-    "Slowing the transfusion allows further haemolysis.",
-    "Continuing the transfusion risks a severe reaction.",
-    "Increasing the rate delivers more of the incompatible blood."
-   ],
+   "explanations_wrong": {
+    "1": "Slowing the transfusion allows further haemolysis.",
+    "2": "Continuing the transfusion risks a severe reaction.",
+    "3": "Increasing the rate delivers more of the incompatible blood."
+   },
    "key_point": "Suspected transfusion reaction: stop the transfusion immediately.",
    "id": "gulf-0602"
   },
@@ -333,11 +329,11 @@
     0
    ],
    "explanation_correct": "Hypotension, raised lactate and new confusion meet the criteria for sepsis with hypoperfusion, so treatment with fluids and antibiotics must start within the hour.",
-   "explanations_wrong": [
-    "An antipyretic does not treat the hypoperfusion.",
-    "Oral fluids cannot correct the deficit in a confused hypotensive patient.",
-    "Waiting for a ward round delays time-critical treatment."
-   ],
+   "explanations_wrong": {
+    "1": "An antipyretic does not treat the hypoperfusion.",
+    "2": "Oral fluids cannot correct the deficit in a confused hypotensive patient.",
+    "3": "Waiting for a ward round delays time-critical treatment."
+   },
    "key_point": "Sepsis: low pressure, high lactate, confusion mean treat within the hour.",
    "id": "gulf-0603"
   },
@@ -359,11 +355,11 @@
     0
    ],
    "explanation_correct": "Absent reflexes with respiratory depression are signs of magnesium toxicity, so the infusion is stopped, the prescriber informed and the antidote prepared.",
-   "explanations_wrong": [
-    "Increasing the rate worsens the toxicity.",
-    "Another bolus would deepen the respiratory depression.",
-    "Continuing the infusion while she is toxic is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Increasing the rate worsens the toxicity.",
+    "2": "Another bolus would deepen the respiratory depression.",
+    "3": "Continuing the infusion while she is toxic is unsafe."
+   },
    "key_point": "Magnesium toxicity: stop the infusion, prepare calcium gluconate.",
    "id": "gulf-0604"
   },
@@ -385,11 +381,11 @@
     0
    ],
    "explanation_correct": "Painless bright red bleeding in late pregnancy suggests placenta praevia, and a vaginal examination can provoke catastrophic haemorrhage, so it is avoided while help is summoned.",
-   "explanations_wrong": [
-    "A vaginal examination in suspected praevia can cause severe bleeding.",
-    "Walking to the bathroom risks fainting and worsens the bleeding.",
-    "A hot bath does not address the bleeding and delays assessment."
-   ],
+   "explanations_wrong": {
+    "1": "A vaginal examination in suspected praevia can cause severe bleeding.",
+    "2": "Walking to the bathroom risks fainting and worsens the bleeding.",
+    "3": "A hot bath does not address the bleeding and delays assessment."
+   },
    "key_point": "Painless bright red bleeding late in pregnancy: no vaginal examination.",
    "id": "gulf-0605"
   },
@@ -411,11 +407,11 @@
     0
    ],
    "explanation_correct": "Regular meals with controlled carbohydrate portions keep the glucose steady, and self-monitoring shows whether diet alone is controlling it.",
-   "explanations_wrong": [
-    "Skipping meals causes swings and ketosis without controlling the glucose.",
-    "Excluding all carbohydrate is neither balanced nor sustainable in pregnancy.",
-    "One large evening meal produces wide glucose swings."
-   ],
+   "explanations_wrong": {
+    "1": "Skipping meals causes swings and ketosis without controlling the glucose.",
+    "2": "Excluding all carbohydrate is neither balanced nor sustainable in pregnancy.",
+    "3": "One large evening meal produces wide glucose swings."
+   },
    "key_point": "Gestational diabetes: regular meals, controlled carbohydrate portions.",
    "id": "gulf-0606"
   },
@@ -437,11 +433,11 @@
     0
    ],
    "explanation_correct": "A boggy uterus with heavy bleeding is uterine atony, so fundal massage and the prescribed uterotonic come first while vital signs and blood loss are monitored.",
-   "explanations_wrong": [
-    "Waiting allows the bleeding to continue.",
-    "An ice pack alone does not contract a boggy uterus.",
-    "Walking increases the risk of fainting from blood loss."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting allows the bleeding to continue.",
+    "2": "An ice pack alone does not contract a boggy uterus.",
+    "3": "Walking increases the risk of fainting from blood loss."
+   },
    "key_point": "Boggy uterus with bleeding: massage the fundus, give the uterotonic.",
    "id": "gulf-0607"
   },
@@ -463,11 +459,11 @@
     0
    ],
    "explanation_correct": "Frequent feeding with gentle expression softens the areola so the baby can latch, and engorgement settles as supply matches demand.",
-   "explanations_wrong": [
-    "Stopping feeds worsens engorgement and reduces supply.",
-    "Very hot compresses increase swelling and blood flow.",
-    "A tight binder increases the risk of blocked ducts and mastitis."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping feeds worsens engorgement and reduces supply.",
+    "2": "Very hot compresses increase swelling and blood flow.",
+    "3": "A tight binder increases the risk of blocked ducts and mastitis."
+   },
    "key_point": "Engorgement: feed frequently, express a little before feeds.",
    "id": "gulf-0608"
   },
@@ -489,11 +485,11 @@
     0
    ],
    "explanation_correct": "Phototherapy works on exposed skin, so the baby is undressed except for a nappy with the eyes protected, and temperature, weight and hydration are monitored because insensible loss rises.",
-   "explanations_wrong": [
-    "A thick blanket blocks the light and the treatment.",
-    "Unprotected eyes risk retinal damage.",
-    "Feeding continues; adequate intake helps excrete bilirubin."
-   ],
+   "explanations_wrong": {
+    "1": "A thick blanket blocks the light and the treatment.",
+    "2": "Unprotected eyes risk retinal damage.",
+    "3": "Feeding continues; adequate intake helps excrete bilirubin."
+   },
    "key_point": "Phototherapy: maximum skin exposure, eye protection, watch temperature and fluids.",
    "id": "gulf-0609"
   },
@@ -515,11 +511,11 @@
     0
    ],
    "explanation_correct": "The Apgar score rates heart rate, respiratory effort, muscle tone, reflex irritability and colour at one and five minutes after birth.",
-   "explanations_wrong": [
-    "Blood pressure, temperature and weight are not part of the score.",
-    "Glucose is not part of the score, and respiratory effort is assessed rather than rate alone.",
-    "Oxygen saturation and weight are not components of the score."
-   ],
+   "explanations_wrong": {
+    "1": "Blood pressure, temperature and weight are not part of the score.",
+    "2": "Glucose is not part of the score, and respiratory effort is assessed rather than rate alone.",
+    "3": "Oxygen saturation and weight are not components of the score."
+   },
    "key_point": "Apgar: heart rate, breathing, tone, reflex, colour.",
    "id": "gulf-0610"
   },
@@ -541,11 +537,11 @@
     0
    ],
    "explanation_correct": "Severe unilateral pain with shoulder tip pain suggests a ruptured ectopic pregnancy with intra-abdominal bleeding, which is an emergency needing immediate assessment.",
-   "explanations_wrong": [
-    "Round ligament pain is mild and does not cause shoulder tip pain.",
-    "A urinary infection causes dysuria and frequency, not shoulder tip pain.",
-    "Morning sickness does not cause severe unilateral abdominal pain."
-   ],
+   "explanations_wrong": {
+    "1": "Round ligament pain is mild and does not cause shoulder tip pain.",
+    "2": "A urinary infection causes dysuria and frequency, not shoulder tip pain.",
+    "3": "Morning sickness does not cause severe unilateral abdominal pain."
+   },
    "key_point": "Unilateral pain with shoulder tip pain: suspect ruptured ectopic pregnancy.",
    "id": "gulf-0611"
   },
@@ -567,11 +563,11 @@
     0
    ],
    "explanation_correct": "After preterm rupture of membranes, fever or offensive discharge suggests chorioamnionitis, which threatens both mother and baby and needs immediate treatment.",
-   "explanations_wrong": [
-    "Continued clear leakage is expected with ruptured membranes.",
-    "Mild backache that settles is not the priority sign.",
-    "Increased fetal movement is not a warning sign."
-   ],
+   "explanations_wrong": {
+    "1": "Continued clear leakage is expected with ruptured membranes.",
+    "2": "Mild backache that settles is not the priority sign.",
+    "3": "Increased fetal movement is not a warning sign."
+   },
    "key_point": "PPROM: report fever or offensive discharge at once.",
    "id": "gulf-0612"
   },
@@ -593,11 +589,11 @@
     0
    ],
    "explanation_correct": "Aspirate pH of 5.5 or below with the tube marking at the nostril confirms gastric placement, and an X-ray is used where policy requires it.",
-   "explanations_wrong": [
-    "The auscultation whoosh is not reliable evidence of gastric placement.",
-    "The patient's sensation does not confirm placement.",
-    "Seeing the tube in the throat does not show where the tip lies."
-   ],
+   "explanations_wrong": {
+    "1": "The auscultation whoosh is not reliable evidence of gastric placement.",
+    "2": "The patient's sensation does not confirm placement.",
+    "3": "Seeing the tube in the throat does not show where the tip lies."
+   },
    "key_point": "NG placement: aspirate pH and the tube marking.",
    "id": "gulf-0613"
   },
@@ -619,11 +615,11 @@
     0
    ],
    "explanation_correct": "Keeping the bag below bladder level prevents urine refluxing into the bladder, and keeping it off the floor prevents contamination.",
-   "explanations_wrong": [
-    "At bladder level, reflux is possible.",
-    "On the bed beside the hip it can be above bladder level when the bed is raised.",
-    "Above the bladder, urine flows back and causes infection."
-   ],
+   "explanations_wrong": {
+    "1": "At bladder level, reflux is possible.",
+    "2": "On the bed beside the hip it can be above bladder level when the bed is raised.",
+    "3": "Above the bladder, urine flows back and causes infection."
+   },
    "key_point": "Catheter bag: below the bladder, off the floor.",
    "id": "gulf-0614"
   },
@@ -645,11 +641,11 @@
     0
    ],
    "explanation_correct": "A low bed, a reachable call bell and a clear path reduce the chance of falling when the patient moves, along with assistance to the bathroom.",
-   "explanations_wrong": [
-    "Raising all rails can increase risk when a patient climbs over them.",
-    "Prolonged bed rest causes weakness and increases later falls.",
-    "Darkness at night makes trips to the bathroom more hazardous."
-   ],
+   "explanations_wrong": {
+    "1": "Raising all rails can increase risk when a patient climbs over them.",
+    "2": "Prolonged bed rest causes weakness and increases later falls.",
+    "3": "Darkness at night makes trips to the bathroom more hazardous."
+   },
    "key_point": "Falls: low bed, call bell in reach, clear floor.",
    "id": "gulf-0615"
   },
@@ -671,11 +667,11 @@
     0
    ],
    "explanation_correct": "Redness, warmth and tenderness along the vein indicate phlebitis, so the infusion is stopped, the cannula removed and a new site chosen, with the finding documented.",
-   "explanations_wrong": [
-    "Flushing a phlebitic cannula can force irritant fluid into the tissues.",
-    "Continuing the infusion worsens the vein inflammation.",
-    "Waiting until the next shift allows the phlebitis to progress."
-   ],
+   "explanations_wrong": {
+    "1": "Flushing a phlebitic cannula can force irritant fluid into the tissues.",
+    "2": "Continuing the infusion worsens the vein inflammation.",
+    "3": "Waiting until the next shift allows the phlebitis to progress."
+   },
    "key_point": "Phlebitis: stop, remove the cannula, document.",
    "id": "gulf-0616"
   },
@@ -697,11 +693,11 @@
     0
    ],
    "explanation_correct": "Anything that touches a non-sterile surface contaminates the field, so the tray is replaced rather than used on a wound.",
-   "explanations_wrong": [
-    "Touching the sheet contaminates the glove and everything it then contacts.",
-    "Wiping a glove does not restore sterility.",
-    "A second glove over a contaminated one is still contaminated."
-   ],
+   "explanations_wrong": {
+    "1": "Touching the sheet contaminates the glove and everything it then contacts.",
+    "2": "Wiping a glove does not restore sterility.",
+    "3": "A second glove over a contaminated one is still contaminated."
+   },
    "key_point": "Sterile field touched by a non-sterile surface: start again.",
    "id": "gulf-0617"
   },
@@ -723,11 +719,11 @@
     0
    ],
    "explanation_correct": "A complete entry records the measurements, the wound bed, the exudate and the surrounding skin, so change over time can be judged.",
-   "explanations_wrong": [
-    "An opinion without measurements cannot be compared later.",
-    "Clean and dressing changed omits size, bed and exudate.",
-    "Healing well is a conclusion without the findings behind it."
-   ],
+   "explanations_wrong": {
+    "1": "An opinion without measurements cannot be compared later.",
+    "2": "Clean and dressing changed omits size, bed and exudate.",
+    "3": "Healing well is a conclusion without the findings behind it."
+   },
    "key_point": "Wound notes: size, bed, exudate, surrounding skin.",
    "id": "gulf-0618"
   },
@@ -749,11 +745,11 @@
     0
    ],
    "explanation_correct": "Vital signs on a stable patient are a routine task with a clear expected range, while assessment, teaching and clinical decisions stay with the nurse.",
-   "explanations_wrong": [
-    "New breathlessness needs nursing assessment.",
-    "Teaching is a nursing responsibility that requires assessment of understanding.",
-    "Deciding to escalate requires clinical judgement."
-   ],
+   "explanations_wrong": {
+    "1": "New breathlessness needs nursing assessment.",
+    "2": "Teaching is a nursing responsibility that requires assessment of understanding.",
+    "3": "Deciding to escalate requires clinical judgement."
+   },
    "key_point": "Unlicensed staff: routine tasks on stable patients only.",
    "id": "gulf-0619"
   },
@@ -775,11 +771,11 @@
     0
    ],
    "explanation_correct": "The surgeon obtains informed consent and explains the procedure; the nurse confirms the patient's understanding, answers questions within scope and witnesses the signature.",
-   "explanations_wrong": [
-    "Explaining risks and benefits is the responsibility of the person doing the procedure.",
-    "The nurse does not obtain consent for the surgeon.",
-    "Formal competence decisions are not the nurse's to make."
-   ],
+   "explanations_wrong": {
+    "1": "Explaining risks and benefits is the responsibility of the person doing the procedure.",
+    "2": "The nurse does not obtain consent for the surgeon.",
+    "3": "Formal competence decisions are not the nurse's to make."
+   },
    "key_point": "Consent: surgeon explains, nurse confirms understanding and witnesses.",
    "id": "gulf-0620"
   },
@@ -801,11 +797,7 @@
     0
    ],
    "explanation_correct": "A dose that looks unsafe must be clarified before administration, and if the prescriber will not resolve it, the nurse escalates through the chain of command rather than giving it.",
-   "explanations_wrong": [
-    "Giving a clearly unsafe dose is not excused by a signature.",
-    "Changing a prescription without authority is not permitted.",
-    "Passing the dose to a colleague does not remove the risk."
-   ],
+   "explanations_wrong": {},
    "key_point": "Unsafe order: clarify, then escalate; never just give it.",
    "id": "gulf-0621"
   }

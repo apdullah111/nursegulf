@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "A competent adult may leave, and the nurse's duty is to make sure the risks are explained and recorded.",
-   "explanations_wrong": [
-    "Hiding his belongings restricts a competent adult unlawfully.",
-    "No record leaves the team without evidence of the advice given.",
-    "Detaining him against his will is not lawful."
-   ],
+   "explanations_wrong": {
+    "1": "Hiding his belongings restricts a competent adult unlawfully.",
+    "2": "No record leaves the team without evidence of the advice given.",
+    "3": "Detaining him against his will is not lawful."
+   },
    "key_point": "Leaving early: explain the risks, notify, document.",
    "id": "nclex-1025"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "An accurate late entry keeps the record truthful, while back-dating or omitting it makes the record false.",
-   "explanations_wrong": [
-    "Recording a false time misrepresents when the drug was given.",
-    "Omitting a given medicine leaves a dangerous gap.",
-    "Asking a colleague to sign for care she did not give is falsification."
-   ],
+   "explanations_wrong": {
+    "1": "Recording a false time misrepresents when the drug was given.",
+    "2": "Omitting a given medicine leaves a dangerous gap.",
+    "3": "Asking a colleague to sign for care she did not give is falsification."
+   },
    "key_point": "Late entry: true time, marked as late.",
    "id": "nclex-1026"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "Stable clients with predictable needs fit the practical nurse's scope, with the registered nurse available.",
-   "explanations_wrong": [
-    "A client just after an intervention needs registered nurse assessment.",
-    "An unstable client needs the registered nurse.",
-    "An initial assessment is a registered nurse responsibility."
-   ],
+   "explanations_wrong": {
+    "1": "A client just after an intervention needs registered nurse assessment.",
+    "2": "An unstable client needs the registered nurse.",
+    "3": "An initial assessment is a registered nurse responsibility."
+   },
    "key_point": "Assign stable, predictable clients to the practical nurse.",
    "id": "nclex-1027"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "A focused conversation about this client's plan resolves the disagreement before it reaches the client.",
-   "explanations_wrong": [
-    "A permanent move avoids the problem rather than solving it.",
-    "Leaving it until after the shift lets it affect care now.",
-    "Ignoring tension lets errors and resentment build."
-   ],
+   "explanations_wrong": {
+    "1": "A permanent move avoids the problem rather than solving it.",
+    "2": "Leaving it until after the shift lets it affect care now.",
+    "3": "Ignoring tension lets errors and resentment build."
+   },
    "key_point": "Conflict: agree the plan for the client and who does what.",
    "id": "nclex-1028"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "Vitamin C improves absorption and dark stools are an expected effect, so he should not stop the iron.",
-   "explanations_wrong": [
-    "Dark stools are expected and not a reason to stop.",
-    "Tea and coffee reduce absorption.",
-    "Antacids reduce the absorption of the iron tablets."
-   ],
+   "explanations_wrong": {
+    "1": "Dark stools are expected and not a reason to stop.",
+    "2": "Tea and coffee reduce absorption.",
+    "3": "Antacids reduce the absorption of the iron tablets."
+   },
    "key_point": "Iron: vitamin C helps, dark stools are expected.",
    "id": "nclex-1029"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "A spacer reduces drug deposited in the mouth and throat, so more reaches the airways and less coordination is needed.",
-   "explanations_wrong": [
-    "The number of doses does not change.",
-    "Mouth rinsing is still needed.",
-    "A reliever does not replace a preventer."
-   ],
+   "explanations_wrong": {
+    "1": "The number of doses does not change.",
+    "2": "Mouth rinsing is still needed.",
+    "3": "A reliever does not replace a preventer."
+   },
    "key_point": "Spacer: more drug to the lungs, less coordination needed.",
    "id": "nclex-1030"
   },
@@ -207,11 +207,11 @@
     0
    ],
    "explanation_correct": "Gum overgrowth is a recognised effect, so gentle brushing and regular dental review protect the mouth.",
-   "explanations_wrong": [
-    "Stopping brushing worsens gum problems.",
-    "A hard brush injures the overgrown gums.",
-    "The change is overgrowth, not shrinkage."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping brushing worsens gum problems.",
+    "2": "A hard brush injures the overgrown gums.",
+    "3": "The change is overgrowth, not shrinkage."
+   },
    "key_point": "Phenytoin: gentle brushing and regular dental checks.",
    "id": "nclex-1031"
   },
@@ -233,11 +233,7 @@
     0
    ],
    "explanation_correct": "Clear regular insulin is drawn first so that cloudy insulin does not contaminate the vial and alter the dose.",
-   "explanations_wrong": [
-    "Drawing the cloudy insulin first contaminates the clear vial.",
-    "The order is not arbitrary and must be followed.",
-    "Air is injected into both vials before either is drawn."
-   ],
+   "explanations_wrong": {},
    "key_point": "Mixed insulin: air into both, draw the clear one first.",
    "id": "nclex-1032"
   },
@@ -259,11 +255,11 @@
     0
    ],
    "explanation_correct": "Two independent identifiers checked against the record prevent giving a drug to the wrong person.",
-   "explanations_wrong": [
-    "A yes answer to a name can come from a confused client.",
-    "Bed numbers change and do not identify a person.",
-    "The chart alone does not confirm who is in the bed."
-   ],
+   "explanations_wrong": {
+    "1": "A yes answer to a name can come from a confused client.",
+    "2": "Bed numbers change and do not identify a person.",
+    "3": "The chart alone does not confirm who is in the bed."
+   },
    "key_point": "Identity: two identifiers against the record.",
    "id": "nclex-1033"
   },
@@ -285,11 +281,11 @@
     0
    ],
    "explanation_correct": "Rub is effective on clean hands, while visible soiling and spore forming infections need soap and water.",
-   "explanations_wrong": [
-    "Diarrhoeal infections may be spore forming, so soap and water are used.",
-    "Visible dirt needs washing with soap and water.",
-    "After using the toilet, soap and water are required."
-   ],
+   "explanations_wrong": {
+    "1": "Diarrhoeal infections may be spore forming, so soap and water are used.",
+    "2": "Visible dirt needs washing with soap and water.",
+    "3": "After using the toilet, soap and water are required."
+   },
    "key_point": "Rub: clean hands only, and not for spore forming organisms.",
    "id": "nclex-1034"
   },
@@ -311,11 +307,7 @@
     0
    ],
    "explanation_correct": "An upright secured cylinder cannot fall and damage the valve, and keeping it from heat prevents pressure rises.",
-   "explanations_wrong": [
-    "A loose cylinder can fall and the valve can shear off.",
-    "A flat cylinder with the valve open can discharge.",
-    "Heat raises the cylinder pressure."
-   ],
+   "explanations_wrong": {},
    "key_point": "Cylinders: upright, secured, away from heat.",
    "id": "nclex-1035"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "A mild early temperature after surgery often reflects the lung bases, so breathing exercises and mobility come first with review if it continues.",
-   "explanations_wrong": [
-    "Antibiotics need assessment before they are requested.",
-    "Silent cooling leaves the cause unexamined.",
-    "The wound is clean, so changing it is not the priority."
-   ],
+   "explanations_wrong": {
+    "1": "Antibiotics need assessment before they are requested.",
+    "2": "Silent cooling leaves the cause unexamined.",
+    "3": "The wound is clean, so changing it is not the priority."
+   },
    "key_point": "Day two fever: deep breathing and mobility, then review.",
    "id": "nclex-1036"
   },
@@ -363,11 +355,11 @@
     0
    ],
    "explanation_correct": "A low bed, padding and suction protect the client and keep the airway clear if a seizure happens.",
-   "explanations_wrong": [
-    "Nothing is placed in the mouth during a seizure.",
-    "Restraining the limbs can cause injury.",
-    "Bright light disturbs sleep and adds no safety."
-   ],
+   "explanations_wrong": {
+    "1": "Nothing is placed in the mouth during a seizure.",
+    "2": "Restraining the limbs can cause injury.",
+    "3": "Bright light disturbs sleep and adds no safety."
+   },
    "key_point": "Seizure precautions: low bed, padding, suction ready.",
    "id": "nclex-1037"
   },
@@ -389,11 +381,11 @@
     0
    ],
    "explanation_correct": "Older clients show dehydration through confusion and concentrated urine before other signs appear.",
-   "explanations_wrong": [
-    "A bounding pulse with clear urine does not fit dehydration.",
-    "Weight gain suggests fluid retention.",
-    "Heavy sweating with flushed skin is not the early sign described."
-   ],
+   "explanations_wrong": {
+    "1": "A bounding pulse with clear urine does not fit dehydration.",
+    "2": "Weight gain suggests fluid retention.",
+    "3": "Heavy sweating with flushed skin is not the early sign described."
+   },
    "key_point": "Older clients: confusion and concentrated urine mean dehydration.",
    "id": "nclex-1038"
   },
@@ -415,11 +407,11 @@
     0
    ],
    "explanation_correct": "A slow breath out through pursed lips keeps the small airways from collapsing and eases breathlessness.",
-   "explanations_wrong": [
-    "Fast breathing increases the work of breathing.",
-    "Breath holding increases air trapping.",
-    "Mouth breathing alone loses the benefit of the technique."
-   ],
+   "explanations_wrong": {
+    "1": "Fast breathing increases the work of breathing.",
+    "2": "Breath holding increases air trapping.",
+    "3": "Mouth breathing alone loses the benefit of the technique."
+   },
    "key_point": "Pursed lip breathing: slow breath out keeps airways open.",
    "id": "nclex-1039"
   },
@@ -441,11 +433,11 @@
     0
    ],
    "explanation_correct": "Stopping the exertion reduces the oxygen demand, and the pain is assessed while he rests.",
-   "explanations_wrong": [
-    "The nitrate is given after he stops and sits, not while he is walking.",
-    "Continuing the effort worsens the ischaemia.",
-    "Recording without acting leaves the pain untreated."
-   ],
+   "explanations_wrong": {
+    "1": "The nitrate is given after he stops and sits, not while he is walking.",
+    "2": "Continuing the effort worsens the ischaemia.",
+    "3": "Recording without acting leaves the pain untreated."
+   },
    "key_point": "Angina: stop the activity first, then assess and treat.",
    "id": "nclex-1040"
   },
@@ -467,11 +459,11 @@
     0
    ],
    "explanation_correct": "Weight gain with basal crackles and a raised jugular pressure shows fluid is accumulating in the circulation and lungs.",
-   "explanations_wrong": [
-    "These findings suggest dehydration rather than overload.",
-    "Sunken eyes point to fluid loss.",
-    "A falling weight with clear lungs is reassuring."
-   ],
+   "explanations_wrong": {
+    "1": "These findings suggest dehydration rather than overload.",
+    "2": "Sunken eyes point to fluid loss.",
+    "3": "A falling weight with clear lungs is reassuring."
+   },
    "key_point": "Overload: weight up, basal crackles, raised jugular pressure.",
    "id": "nclex-1041"
   },
@@ -493,11 +485,11 @@
     0
    ],
    "explanation_correct": "There is no established safe amount, so avoiding alcohol completely is the advice at every stage.",
-   "explanations_wrong": [
-    "No safe amount has been established for late pregnancy.",
-    "The risk continues through all three trimesters.",
-    "All forms of alcohol carry the same risk."
-   ],
+   "explanations_wrong": {
+    "1": "No safe amount has been established for late pregnancy.",
+    "2": "The risk continues through all three trimesters.",
+    "3": "All forms of alcohol carry the same risk."
+   },
    "key_point": "Pregnancy: no alcohol at any stage.",
    "id": "nclex-1042"
   },
@@ -519,11 +511,11 @@
     0
    ],
    "explanation_correct": "Early cleaning and dental checks protect the first teeth, which guide the adult teeth into place.",
-   "explanations_wrong": [
-    "First teeth decay and cause pain and infection.",
-    "Sweet drinks at bedtime bathe the teeth in sugar.",
-    "Waiting leaves decay untreated."
-   ],
+   "explanations_wrong": {
+    "1": "First teeth decay and cause pain and infection.",
+    "2": "Sweet drinks at bedtime bathe the teeth in sugar.",
+    "3": "Waiting leaves decay untreated."
+   },
    "key_point": "Children: clean twice daily and see a dentist.",
    "id": "nclex-1043"
   },
@@ -545,11 +537,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the feeling behind the statement keeps him calm without reinforcing a false belief.",
-   "explanations_wrong": [
-    "Blunt correction causes distress without benefit.",
-    "Agreeing builds a false expectation he will later face.",
-    "Ignoring him leaves him anxious and alone."
-   ],
+   "explanations_wrong": {
+    "1": "Blunt correction causes distress without benefit.",
+    "2": "Agreeing builds a false expectation he will later face.",
+    "3": "Ignoring him leaves him anxious and alone."
+   },
    "key_point": "Dementia: acknowledge the feeling, then redirect.",
    "id": "nclex-1044"
   },
@@ -571,11 +563,11 @@
     0
    ],
    "explanation_correct": "Explaining each step and giving choices returns control, which is what the trauma response has taken away.",
-   "explanations_wrong": [
-    "Holding him still repeats the sense of being trapped.",
-    "Telling him he is safe does not address what triggered the reaction.",
-    "Detailed recall during care is not appropriate."
-   ],
+   "explanations_wrong": {
+    "1": "Holding him still repeats the sense of being trapped.",
+    "2": "Telling him he is safe does not address what triggered the reaction.",
+    "3": "Detailed recall during care is not appropriate."
+   },
    "key_point": "Trauma trigger: slow down, explain, offer choices.",
    "id": "nclex-1045"
   },
@@ -597,11 +589,11 @@
     0
    ],
    "explanation_correct": "Up and back straightens the adult ear canal so the drops reach the drum, and lying on the side keeps them in place.",
-   "explanations_wrong": [
-    "Down and back is used for a young child, not an adult.",
-    "Sitting upright lets the drops run out immediately.",
-    "Hot drops can burn the canal; warming is only to body temperature."
-   ],
+   "explanations_wrong": {
+    "1": "Down and back is used for a young child, not an adult.",
+    "2": "Sitting upright lets the drops run out immediately.",
+    "3": "Hot drops can burn the canal; warming is only to body temperature."
+   },
    "key_point": "Adult ear drops: pinna up and back, then lie on the side.",
    "id": "nclex-1046"
   },
@@ -623,11 +615,11 @@
     0
    ],
    "explanation_correct": "Soft brushing with a bland rinse cleans the mouth without further damaging sore tissue.",
-   "explanations_wrong": [
-    "A firm brush and strong wash add pain and injury.",
-    "Lemon and glycerine irritate the mucosa.",
-    "Stopping care lets infection and crusting build up."
-   ],
+   "explanations_wrong": {
+    "1": "A firm brush and strong wash add pain and injury.",
+    "2": "Lemon and glycerine irritate the mucosa.",
+    "3": "Stopping care lets infection and crusting build up."
+   },
    "key_point": "Sore mouth: soft brush, bland rinse, no alcohol.",
    "id": "nclex-1047"
   },
@@ -649,11 +641,11 @@
     0
    ],
    "explanation_correct": "Applying them before the leg has swelled keeps the stockings effective through the day.",
-   "explanations_wrong": [
-    "Applying after walking is harder once swelling has begun.",
-    "They are worn for prevention, not only for symptoms.",
-    "Massage before applying is not the recommended practice."
-   ],
+   "explanations_wrong": {
+    "1": "Applying after walking is harder once swelling has begun.",
+    "2": "They are worn for prevention, not only for symptoms.",
+    "3": "Massage before applying is not the recommended practice."
+   },
    "key_point": "Stockings: apply before getting up in the morning.",
    "id": "nclex-1048"
   }

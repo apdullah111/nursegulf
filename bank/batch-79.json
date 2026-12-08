@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -68,11 +68,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A change from being alert and orientated to disorientated with hallucinations and restlessness is an acute change, which is what distinguishes delirium from a long-standing problem.",
-   "explanations_wrong": [
-    "A low haemoglobin after surgery is a possible cause but is not itself the confusion.",
-    "A dry clean wound is a reassuring finding.",
-    "A slightly raised pulse and temperature are the possible cause, not the evidence of confusion."
-   ],
+   "explanations_wrong": {
+    "1": "A low haemoglobin after surgery is a possible cause but is not itself the confusion.",
+    "2": "A dry clean wound is a reassuring finding.",
+    "3": "A slightly raised pulse and temperature are the possible cause, not the evidence of confusion."
+   },
    "key_point": "Delirium: an acute change in attention and orientation from a previous baseline.",
    "case_id": "gulf-case-006",
    "cj_step": "recognize cues",
@@ -96,11 +96,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Pain, dehydration with a raised sodium, retention and infection are the common, treatable causes of delirium after surgery, and all four are present here.",
-   "explanations_wrong": [
-    "Surgery is a risk factor but does not make confusion inevitable.",
-    "Family visits do not cause delirium.",
-    "New confusion in an older client is investigated, never written off as ageing."
-   ],
+   "explanations_wrong": {
+    "1": "Surgery is a risk factor but does not make confusion inevitable.",
+    "2": "Family visits do not cause delirium.",
+    "3": "New confusion in an older client is investigated, never written off as ageing."
+   },
    "key_point": "Delirium after surgery: look for pain, dehydration, retention and infection.",
    "case_id": "gulf-case-006",
    "cj_step": "analyze cues",
@@ -124,11 +124,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "A bladder that is not draining is a common and quickly reversible cause of agitation, and relieving it can settle the confusion within hours.",
-   "explanations_wrong": [
-    "A haemoglobin of 9.8 g/dL is noted and monitored but is not the immediate cause to fix.",
-    "Constipation is addressed, but it is not the most urgent of these.",
-    "The daughter's concern is met by explanation once the client is being treated."
-   ],
+   "explanations_wrong": {
+    "1": "A haemoglobin of 9.8 g/dL is noted and monitored but is not the immediate cause to fix.",
+    "2": "Constipation is addressed, but it is not the most urgent of these.",
+    "3": "The daughter's concern is met by explanation once the client is being treated."
+   },
    "key_point": "Reversible causes first: relieve retention.",
    "case_id": "gulf-case-006",
    "cj_step": "prioritize hypotheses",
@@ -152,11 +152,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Treating pain, correcting the fluid deficit, removing the catheter and providing familiar company address the causes and reduce the agitation.",
-   "explanations_wrong": [
-    "Isolation and darkness worsen disorientation.",
-    "Restraints increase agitation and injury and are not the first approach.",
-    "Sedation masks the picture and raises the risk of falls."
-   ],
+   "explanations_wrong": {
+    "1": "Isolation and darkness worsen disorientation.",
+    "2": "Restraints increase agitation and injury and are not the first approach.",
+    "3": "Sedation masks the picture and raises the risk of falls."
+   },
    "key_point": "Delirium care: treat the cause, fluids, orientation, familiar company.",
    "case_id": "gulf-case-006",
    "cj_step": "generate solutions",
@@ -180,11 +180,7 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Checking the bladder and hydration while orientating her gently treats the likely cause and keeps her safe, and the team needs to know now.",
-   "explanations_wrong": [
-    "Waiting allows the cause to continue and the confusion to deepen.",
-    "Isolating her removes the orientation she needs.",
-    "Excluding family removes a source of reassurance."
-   ],
+   "explanations_wrong": {},
    "key_point": "New confusion: check bladder and fluids, orientate, report now.",
    "case_id": "gulf-case-006",
    "cj_step": "take action",
@@ -208,11 +204,11 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Resolving after the causes were treated confirms delirium rather than dementia, and her falls risk needs review before she walks again.",
-   "explanations_wrong": [
-    "A client who has been delirious needs a review of risk before mobilising.",
-    "Delirium can recur with a new trigger, but that does not justify bed rest.",
-    "Delirium clearing does not mean the episode was dementia."
-   ],
+   "explanations_wrong": {
+    "1": "A client who has been delirious needs a review of risk before mobilising.",
+    "2": "Delirium can recur with a new trigger, but that does not justify bed rest.",
+    "3": "Delirium clearing does not mean the episode was dementia."
+   },
    "key_point": "Delirium resolving: review falls risk before mobilising.",
    "case_id": "gulf-case-006",
    "cj_step": "evaluate outcomes",
@@ -239,11 +235,11 @@
     0
    ],
    "explanation_correct": "Sitting upright aids breathing and the reliever bronchodilates, which is the immediate treatment of an attack.",
-   "explanations_wrong": [
-    "Lying flat makes breathing harder and sedation is dangerous in an attack.",
-    "A preventer does not relieve an acute attack.",
-    "An hour of waiting allows the attack to worsen."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat makes breathing harder and sedation is dangerous in an attack.",
+    "2": "A preventer does not relieve an acute attack.",
+    "3": "An hour of waiting allows the attack to worsen."
+   },
    "key_point": "Asthma attack: sit upright, reliever via spacer.",
    "id": "gulf-1153"
   },
@@ -265,11 +261,11 @@
     0
    ],
    "explanation_correct": "Breathing out through pursed lips creates a back pressure that holds the small airways open and helps empty the over-inflated chest.",
-   "explanations_wrong": [
-    "It helps air leave; it does not add oxygen directly.",
-    "It does not strengthen the heart.",
-    "It supports, but does not replace, prescribed inhalers."
-   ],
+   "explanations_wrong": {
+    "1": "It helps air leave; it does not add oxygen directly.",
+    "2": "It does not strengthen the heart.",
+    "3": "It supports, but does not replace, prescribed inhalers."
+   },
    "key_point": "Pursed lip breathing: keeps airways open, helps air out.",
    "id": "gulf-1154"
   },
@@ -291,11 +287,11 @@
     0
    ],
    "explanation_correct": "Well-fitting closed shoes and checking inside protect a foot that cannot feel injury, which is how ulcers start.",
-   "explanations_wrong": [
-    "Barefoot walking allows unnoticed injury.",
-    "Tight shoes press on the skin and cause damage.",
-    "New shoes should be broken in gradually to avoid blisters."
-   ],
+   "explanations_wrong": {
+    "1": "Barefoot walking allows unnoticed injury.",
+    "2": "Tight shoes press on the skin and cause damage.",
+    "3": "New shoes should be broken in gradually to avoid blisters."
+   },
    "key_point": "Diabetes: closed well-fitting shoes, check inside first.",
    "id": "gulf-1155"
   },
@@ -317,11 +313,11 @@
     0
    ],
    "explanation_correct": "Graded activity within a rehabilitation programme improves recovery and confidence, with warning signs to stop.",
-   "explanations_wrong": [
-    "Prolonged bed rest causes weakness and other complications.",
-    "Heavy lifting early strains the healing heart.",
-    "Some breathlessness with effort is expected; it is not a reason to avoid all activity."
-   ],
+   "explanations_wrong": {
+    "1": "Prolonged bed rest causes weakness and other complications.",
+    "2": "Heavy lifting early strains the healing heart.",
+    "3": "Some breathlessness with effort is expected; it is not a reason to avoid all activity."
+   },
    "key_point": "After a heart attack: graded walking, stop for chest pain.",
    "id": "gulf-1156"
   },
@@ -343,11 +339,11 @@
     0
    ],
    "explanation_correct": "Reducing salt lowers blood pressure, and fruit and vegetables support that change, which is why it is the first dietary advice given.",
-   "explanations_wrong": [
-    "Extra salt raises the pressure.",
-    "Sugary drinks add calories without helping the pressure.",
-    "Processed meat is high in salt."
-   ],
+   "explanations_wrong": {
+    "1": "Extra salt raises the pressure.",
+    "2": "Sugary drinks add calories without helping the pressure.",
+    "3": "Processed meat is high in salt."
+   },
    "key_point": "High blood pressure: less salt, more fruit and vegetables.",
    "id": "gulf-1157"
   },
@@ -369,11 +365,11 @@
     0
    ],
    "explanation_correct": "Stopping the feed and protecting the airway comes first, because aspirated feed in the lungs is an emergency.",
-   "explanations_wrong": [
-    "Continuing the feed adds to the aspiration.",
-    "Lying flat worsens the aspiration.",
-    "Continuing later without assessment risks a repeat."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing the feed adds to the aspiration.",
+    "2": "Lying flat worsens the aspiration.",
+    "3": "Continuing later without assessment risks a repeat."
+   },
    "key_point": "Feed aspiration: stop, sit up, protect the airway.",
    "id": "gulf-1158"
   },
@@ -395,11 +391,11 @@
     0
    ],
    "explanation_correct": "Finishing the course clears the infection and reduces the chance of resistance and relapse, even after symptoms improve.",
-   "explanations_wrong": [
-    "Stopping early allows the infection to return and encourages resistance.",
-    "Saving antibiotics for later is unsafe and can be the wrong drug.",
-    "Waiting for the fever to return means the infection is not fully treated."
-   ],
+   "explanations_wrong": {
+    "1": "Saving antibiotics for later is unsafe and can be the wrong drug.",
+    "2": "Stopping early allows the infection to return and encourages resistance.",
+    "3": "Waiting for the fever to return means the infection is not fully treated."
+   },
    "key_point": "Antibiotics: finish the prescribed course.",
    "id": "gulf-1159"
   },
@@ -421,11 +417,11 @@
     0
    ],
    "explanation_correct": "Insulin drives potassium into cells, so the blood level can drop quickly during treatment and needs replacing.",
-   "explanations_wrong": [
-    "The relation is central to the treatment, which is why it is monitored.",
-    "Insulin lowers rather than raises the blood potassium.",
-    "Repeated checks are needed through the treatment."
-   ],
+   "explanations_wrong": {
+    "1": "The relation is central to the treatment, which is why it is monitored.",
+    "2": "Insulin lowers rather than raises the blood potassium.",
+    "3": "Repeated checks are needed through the treatment."
+   },
    "key_point": "DKA: insulin lowers potassium, so monitor and replace.",
    "id": "gulf-1160"
   },
@@ -447,11 +443,11 @@
     0
    ],
    "explanation_correct": "Planned toileting and less caffeine reduce urgency, and they are the first measures before devices are considered.",
-   "explanations_wrong": [
-    "Severe fluid restriction concentrates urine and irritates the bladder.",
-    "A catheter brings infection risk and is not the first step.",
-    "Large volumes at bedtime worsen night-time wetting."
-   ],
+   "explanations_wrong": {
+    "1": "Severe fluid restriction concentrates urine and irritates the bladder.",
+    "2": "A catheter brings infection risk and is not the first step.",
+    "3": "Large volumes at bedtime worsen night-time wetting."
+   },
    "key_point": "Urgency: bladder training, planned toileting, less caffeine.",
    "id": "gulf-1161"
   },
@@ -473,11 +469,11 @@
     0
    ],
    "explanation_correct": "An infection can cause a serious exacerbation in COPD, so vaccination reduces the risk of that decline.",
-   "explanations_wrong": [
-    "There is no cure for COPD; vaccination lowers the risk of flare-ups.",
-    "Inhalers remain the treatment for the lung disease.",
-    "Adults with lung disease are a group who benefit most."
-   ],
+   "explanations_wrong": {
+    "1": "There is no cure for COPD; vaccination lowers the risk of flare-ups.",
+    "2": "Inhalers remain the treatment for the lung disease.",
+    "3": "Adults with lung disease are a group who benefit most."
+   },
    "key_point": "COPD: vaccination reduces infective exacerbations.",
    "id": "gulf-1162"
   },
@@ -499,11 +495,7 @@
     0
    ],
    "explanation_correct": "Vitamin C aids absorption, and dark stools are expected; severe constipation is reported so it can be managed.",
-   "explanations_wrong": [
-    "Milk reduces iron absorption and should not be taken with the tablet.",
-    "Iron is continued through the pregnancy once started.",
-    "Doubling doses is not advised without the team's agreement."
-   ],
+   "explanations_wrong": {},
    "key_point": "Antenatal iron: vitamin C, expect dark stools, finish the course.",
    "id": "gulf-1163"
   },
@@ -525,11 +517,11 @@
     0
    ],
    "explanation_correct": "Feeding on demand, including at night, builds the milk supply and meets the baby's needs in the early weeks.",
-   "explanations_wrong": [
-    "Clock feeding reduces the supply and can leave the baby hungry.",
-    "Water is not needed and displaces milk feeds.",
-    "Early feeding cues come before loud crying."
-   ],
+   "explanations_wrong": {
+    "1": "Clock feeding reduces the supply and can leave the baby hungry.",
+    "2": "Water is not needed and displaces milk feeds.",
+    "3": "Early feeding cues come before loud crying."
+   },
    "key_point": "Breastfeeding: feed on demand, 8 to 12 times a day.",
    "id": "gulf-1164"
   },
@@ -551,11 +543,11 @@
     0
    ],
    "explanation_correct": "Spreading redness, a bad smell or discharge suggest infection, which needs review quickly in a newborn.",
-   "explanations_wrong": [
-    "Blackening and drying is the normal process of separation.",
-    "A little dried blood is common as the stump separates.",
-    "Separation around a week or two is expected."
-   ],
+   "explanations_wrong": {
+    "1": "Blackening and drying is the normal process of separation.",
+    "2": "A little dried blood is common as the stump separates.",
+    "3": "Separation around a week or two is expected."
+   },
    "key_point": "Cord infection: spreading redness, smell, discharge.",
    "id": "gulf-1165"
   },
@@ -577,11 +569,11 @@
     0
    ],
    "explanation_correct": "A complete chart lets the nurse see the balance across the day, which is how a developing deficit or overload is caught.",
-   "explanations_wrong": [
-    "The clinical purpose comes before any audit use.",
-    "Catering is not the reason for the record.",
-    "Weighing and charting give different information and both are used."
-   ],
+   "explanations_wrong": {
+    "1": "The clinical purpose comes before any audit use.",
+    "2": "Catering is not the reason for the record.",
+    "3": "Weighing and charting give different information and both are used."
+   },
    "key_point": "Fluid chart: complete records show the balance.",
    "id": "gulf-1166"
   },
@@ -603,11 +595,11 @@
     0
    ],
    "explanation_correct": "Hot or cold drinks change the mouth temperature, so the oral reading is delayed or another route is used.",
-   "explanations_wrong": [
-    "The tympanic route is unaffected by a drink.",
-    "The axillary route is unaffected by a drink.",
-    "The temporal artery route is unaffected by a drink."
-   ],
+   "explanations_wrong": {
+    "1": "The tympanic route is unaffected by a drink.",
+    "2": "The axillary route is unaffected by a drink.",
+    "3": "The temporal artery route is unaffected by a drink."
+   },
    "key_point": "Oral temperature: wait after hot or cold fluids, or use another route.",
    "id": "gulf-1167"
   },
@@ -629,11 +621,11 @@
     0
    ],
    "explanation_correct": "An entry records what was seen and heard, with the time, and avoids judgement about intent or blame.",
-   "explanations_wrong": [
-    "Describing a client as difficult is judgemental and not a record of fact.",
-    "Assigning fault is not the nurse's role in the record.",
-    "Speculation about the cause belongs in discussion, not as fact in the record."
-   ],
+   "explanations_wrong": {
+    "1": "Describing a client as difficult is judgemental and not a record of fact.",
+    "2": "Assigning fault is not the nurse's role in the record.",
+    "3": "Speculation about the cause belongs in discussion, not as fact in the record."
+   },
    "key_point": "Records: objective facts with times, no blame or labels.",
    "id": "gulf-1168"
   },
@@ -655,10 +647,10 @@
     "Give the next unit as soon as the rigors settle"
    ],
    "explanation_correct": "A febrile reaction with rigors and back pain means the transfusion is stopped at once, the line kept open, the team informed and the unit returned for investigation. Slowing the rate or continuing risks a severe reaction.",
-   "explanations_wrong": [
-    "Slowing the rate keeps the incompatible blood flowing and is unsafe.",
-    "Giving another unit before the reaction is investigated risks a repeat."
-   ],
+   "explanations_wrong": {
+    "4": "Slowing the rate keeps the incompatible blood flowing and is unsafe.",
+    "5": "Giving another unit before the reaction is investigated risks a repeat."
+   },
    "key_point": "Suspected reaction: stop, keep the line open, report, return the unit.",
    "correct_index": 0,
    "correct_indices": [
@@ -687,11 +679,11 @@
     "Leaving the client alone without checking his breathing"
    ],
    "explanation_correct": "Checking the prescribed flow, skin condition and the equipment keeps the therapy safe and effective. Petroleum jelly near oxygen is a fire risk, and higher flow is not automatically better.",
-   "explanations_wrong": [
-    "Petroleum jelly near oxygen creates a serious fire risk.",
-    "A higher flow than prescribed can be harmful, especially in COPD.",
-    "The breathing is reassessed after oxygen is started."
-   ],
+   "explanations_wrong": {
+    "3": "Petroleum jelly near oxygen creates a serious fire risk.",
+    "4": "A higher flow than prescribed can be harmful, especially in COPD.",
+    "5": "The breathing is reassessed after oxygen is started."
+   },
    "key_point": "Oxygen: prescribed flow, skin checks, equipment in order.",
    "correct_index": 0,
    "correct_indices": [
@@ -715,11 +707,11 @@
     "9"
    ],
    "explanation_correct": "Heart rate above 100 scores 2, slow irregular breathing 1, some flexion 1, grimace 1 and blue extremities with a pink body 1, which totals 6.",
-   "explanations_wrong": [
-    "A score of 4 would need lower marks in several categories than this baby has.",
-    "A score of 8 would need strong crying, active movement and a fully pink colour.",
-    "A score of 9 would need almost every category at the top mark."
-   ],
+   "explanations_wrong": {
+    "1": "A score of 4 would need lower marks in several categories than this baby has.",
+    "2": "A score of 8 would need strong crying, active movement and a fully pink colour.",
+    "3": "A score of 9 would need almost every category at the top mark."
+   },
    "key_point": "Apgar: add the five category scores at one and five minutes.",
    "correct_index": 0,
    "correct_indices": [
@@ -743,11 +735,11 @@
     "Anxious and restless"
    ],
    "explanation_correct": "A thready tachycardia, cool pale skin with delayed refill and a falling urine output are the signs of reduced perfusion in early shock. The pressure is still maintained, which is why it is not a reliable early sign, and anxiety with a mildly raised respiratory rate is a general response.",
-   "explanations_wrong": [
-    "A maintained pressure of 104/70 mmHg can hide early shock, since compensation keeps it up.",
-    "A respiratory rate of 24/min is a general stress response rather than the clearest perfusion sign.",
-    "Anxiety is a general response and less specific than the perfusion findings."
-   ],
+   "explanations_wrong": {
+    "3": "A maintained pressure of 104/70 mmHg can hide early shock, since compensation keeps it up.",
+    "4": "A respiratory rate of 24/min is a general stress response rather than the clearest perfusion sign.",
+    "5": "Anxiety is a general response and less specific than the perfusion findings."
+   },
    "key_point": "Early shock: tachycardia, cool skin, falling urine output before the pressure drops.",
    "correct_index": 0,
    "correct_indices": [
@@ -772,11 +764,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "Culture samples and glucose readings are taken before the treatment so they are not altered by it, while a repeat haemoglobin is checked after the transfusion to see its effect.",
-   "explanations_wrong": [
-    "A repeat haemoglobin after transfusion is taken afterwards, by design.",
-    "A routine dipstick in a client without symptoms does not depend on treatment timing.",
-    "A culture taken after antibiotics have started can miss the organism, so that specimen cannot wait."
-   ],
    "key_point": "Collect before treatment when the treatment would change the result.",
    "interaction": {
     "kind": "matrix",
@@ -804,7 +791,12 @@
      }
     ]
    },
-   "id": "gulf-1173"
+   "id": "gulf-1173",
+   "row_notes": [
+    "A repeat haemoglobin after transfusion is taken afterwards, by design.",
+    "A routine dipstick in a client without symptoms does not depend on treatment timing.",
+    "A culture taken after antibiotics have started can miss the organism, so that specimen cannot wait."
+   ]
   }
  ]
 }

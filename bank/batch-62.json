@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,7 @@
     0
    ],
    "explanation_correct": "A falling level of consciousness after an opioid suggests over-sedation, which threatens the airway and needs immediate assessment.",
-   "explanations_wrong": [
-    "Feeling cold is uncomfortable but carries no immediate threat.",
-    "A finished infusion can be addressed after the airway risk.",
-    "Toileting needs can wait a few minutes or be delegated."
-   ],
+   "explanations_wrong": {},
    "key_point": "Assess the airway risk before routine needs.",
    "id": "nclex-0980"
   },
@@ -77,11 +73,7 @@
     0
    ],
    "explanation_correct": "Teaching spread over the stay with repetition lets him practise and keep the information.",
-   "explanations_wrong": [
-    "A rushed session at the door does not allow learning.",
-    "Teaching after the papers leaves no time to correct errors.",
-    "Waiting until after discharge delays essential learning."
-   ],
+   "explanations_wrong": {},
    "key_point": "Start teaching early and repeat it.",
    "id": "nclex-0981"
   },
@@ -103,11 +95,11 @@
     0
    ],
    "explanation_correct": "Fatigue impairs judgement, and saying so honestly is how safe care is protected.",
-   "explanations_wrong": [
-    "Caffeine does not restore judgement.",
-    "Double checking does not remove the fatigue risk.",
-    "Asking a colleague to cover breaks the accountability for her own clients."
-   ],
+   "explanations_wrong": {
+    "1": "Caffeine does not restore judgement.",
+    "2": "Double checking does not remove the fatigue risk.",
+    "3": "Asking a colleague to cover breaks the accountability for her own clients."
+   },
    "key_point": "Too tired to be safe: say so.",
    "id": "nclex-0982"
   },
@@ -129,11 +121,11 @@
     0
    ],
    "explanation_correct": "These are extrapyramidal effects, which need the drug withheld and reported so treatment can be changed.",
-   "explanations_wrong": [
-    "Continuing the drug repeats the cause.",
-    "Asking him to look ahead does not treat the reaction.",
-    "A larger dose would worsen it."
-   ],
+   "explanations_wrong": {
+    "1": "Continuing the drug repeats the cause.",
+    "2": "Asking him to look ahead does not treat the reaction.",
+    "3": "A larger dose would worsen it."
+   },
    "key_point": "Metoclopramide: neck stiffness and eye movements mean stop and report.",
    "id": "nclex-0983"
   },
@@ -155,11 +147,11 @@
     0
    ],
    "explanation_correct": "Daytime diuresis reduces night-time waking and the risk of falling on the way to the toilet.",
-   "explanations_wrong": [
-    "The timing is about sleep and safety, not speed of action.",
-    "It does not need to be taken with food.",
-    "The evening dose still works and would cause night-time disturbance."
-   ],
+   "explanations_wrong": {
+    "1": "The timing is about sleep and safety, not speed of action.",
+    "2": "It does not need to be taken with food.",
+    "3": "The evening dose still works and would cause night-time disturbance."
+   },
    "key_point": "Diuretics: give them in the morning.",
    "id": "nclex-0984"
   },
@@ -181,11 +173,11 @@
     0
    ],
    "explanation_correct": "Moisture draws organisms through the drape by capillary action, so the field is no longer sterile.",
-   "explanations_wrong": [
-    "The whole field is in contact with the wet edge.",
-    "Blotting does not restore sterility.",
-    "Laying drapes over moisture keeps the contamination pathway."
-   ],
+   "explanations_wrong": {
+    "1": "Blotting does not restore sterility.",
+    "2": "The whole field is in contact with the wet edge.",
+    "3": "Laying drapes over moisture keeps the contamination pathway."
+   },
    "key_point": "Wet sterile field: start again.",
    "id": "nclex-0985"
   },
@@ -207,11 +199,11 @@
     0
    ],
    "explanation_correct": "Working from clean to dirty reduces the chance of carrying organisms between clients.",
-   "explanations_wrong": [
-    "Room order has no bearing on infection risk.",
-    "Request order ignores infection control.",
-    "Starting with the isolated client risks carrying organisms onward."
-   ],
+   "explanations_wrong": {
+    "1": "Room order has no bearing on infection risk.",
+    "2": "Request order ignores infection control.",
+    "3": "Starting with the isolated client risks carrying organisms onward."
+   },
    "key_point": "Care order: clean first, dirty last.",
    "id": "nclex-0986"
   },
@@ -233,11 +225,11 @@
     0
    ],
    "explanation_correct": "Saturation with tachycardia and a falling blood pressure indicates bleeding, which needs pressure, a search for concealed loss and urgent reporting.",
-   "explanations_wrong": [
-    "Simply changing the dressing delays treatment.",
-    "Analgesia does not address the loss and an hour is too long.",
-    "Oral fluids are unsafe when he may need surgery."
-   ],
+   "explanations_wrong": {
+    "1": "Simply changing the dressing delays treatment.",
+    "2": "Analgesia does not address the loss and an hour is too long.",
+    "3": "Oral fluids are unsafe when he may need surgery."
+   },
    "key_point": "Post-operative bleeding: reinforce, look for hidden loss, call.",
    "id": "nclex-0987"
   },
@@ -259,11 +251,11 @@
     0
    ],
    "explanation_correct": "A full bladder that cannot empty needs assessment and a plan, because retention can damage the bladder and cause infection.",
-   "explanations_wrong": [
-    "More fluid worsens the distension.",
-    "Pressing on a full bladder can cause injury.",
-    "Waiting a whole shift risks harm."
-   ],
+   "explanations_wrong": {
+    "1": "Waiting a whole shift risks harm.",
+    "2": "Pressing on a full bladder can cause injury.",
+    "3": "More fluid worsens the distension."
+   },
    "key_point": "Retention: assess the bladder and report.",
    "id": "nclex-0988"
   },
@@ -285,11 +277,11 @@
     0
    ],
    "explanation_correct": "Low blood pressure from combined antihypertensives with night-time getting up makes dizziness and falls likely.",
-   "explanations_wrong": [
-    "A minor skin procedure does not raise the risk.",
-    "Crossword help carries no risk.",
-    "A wrist fracture alone is not the main risk factor here."
-   ],
+   "explanations_wrong": {
+    "1": "A minor skin procedure does not raise the risk.",
+    "2": "Crossword help carries no risk.",
+    "3": "A wrist fracture alone is not the main risk factor here."
+   },
    "key_point": "Antihypertensives plus night-time getting up: high fall risk.",
    "id": "nclex-0989"
   },
@@ -311,11 +303,11 @@
     0
    ],
    "explanation_correct": "Left lateral head-down positioning traps air in the right ventricle away from the outflow tract while the line is clamped.",
-   "explanations_wrong": [
-    "Upright positioning favours air entering the circulation.",
-    "Right side down does not trap the air as intended.",
-    "Prone positioning does not protect the outflow tract."
-   ],
+   "explanations_wrong": {
+    "1": "Upright positioning favours air entering the circulation.",
+    "2": "Right side down does not trap the air as intended.",
+    "3": "Prone positioning does not protect the outflow tract."
+   },
    "key_point": "Air embolism: clamp the line, left side, head down.",
    "id": "nclex-0990"
   },
@@ -337,11 +329,11 @@
     0
    ],
    "explanation_correct": "Insulin drives potassium into the cells, so the level falls quickly once treatment starts, which is why it is monitored.",
-   "explanations_wrong": [
-    "Adding potassium now would be unsafe at this level.",
-    "Ignoring the value leaves the shift unanticipated.",
-    "Withholding insulin delays the treatment he needs."
-   ],
+   "explanations_wrong": {
+    "1": "Adding potassium now would be unsafe at this level.",
+    "2": "Ignoring the value leaves the shift unanticipated.",
+    "3": "Withholding insulin delays the treatment he needs."
+   },
    "key_point": "DKA: the potassium falls as insulin works, so monitor it.",
    "id": "nclex-0991"
   },
@@ -363,11 +355,7 @@
     0
    ],
    "explanation_correct": "A slow metabolism produces weight gain, constipation, cold intolerance and slowed thinking and speech.",
-   "explanations_wrong": [
-    "These findings suggest an overactive thyroid.",
-    "Tremor and sweating also suggest an overactive thyroid.",
-    "Eye changes of this kind belong to Graves disease."
-   ],
+   "explanations_wrong": {},
    "key_point": "Hypothyroidism: slow, cold, constipated, weight gain.",
    "id": "nclex-0992"
   },
@@ -389,11 +377,11 @@
     0
    ],
    "explanation_correct": "Removing the battery and cleaning with a dry cloth keeps the aid working and prevents moisture damage.",
-   "explanations_wrong": [
-    "Water damages the electronics inside the aid.",
-    "Sunlight and a fitted battery shorten its life.",
-    "A pin damages the microphone opening."
-   ],
+   "explanations_wrong": {
+    "1": "Water damages the electronics inside the aid.",
+    "2": "Sunlight and a fitted battery shorten its life.",
+    "3": "A pin damages the microphone opening."
+   },
    "key_point": "Hearing aids: off, battery out, dry cloth, in the case.",
    "id": "nclex-0993"
   },
@@ -415,11 +403,11 @@
     0
    ],
    "explanation_correct": "These are signs of alcohol withdrawal, which can progress to seizures, so reporting and close monitoring are needed.",
-   "explanations_wrong": [
-    "Anxiety does not explain the tremor and fast pulse together.",
-    "Sedation without assessment risks missing deterioration.",
-    "Advising alcohol is unsafe and outside nursing practice."
-   ],
+   "explanations_wrong": {
+    "1": "Anxiety does not explain the tremor and fast pulse together.",
+    "2": "Sedation without assessment risks missing deterioration.",
+    "3": "Advising alcohol is unsafe and outside nursing practice."
+   },
    "key_point": "Withdrawal: report and monitor closely.",
    "id": "nclex-0994"
   },
@@ -441,11 +429,11 @@
     0
    ],
    "explanation_correct": "Non-drug measures come first for insomnia in hospital and often work once the environment and routine are addressed.",
-   "explanations_wrong": [
-    "Giving an unprescribed sedative is unsafe.",
-    "Afternoon napping reduces night-time sleep.",
-    "Staying in bed awake strengthens the association of bed with wakefulness."
-   ],
+   "explanations_wrong": {
+    "1": "Giving an unprescribed sedative is unsafe.",
+    "2": "Afternoon napping reduces night-time sleep.",
+    "3": "Staying in bed awake strengthens the association of bed with wakefulness."
+   },
    "key_point": "Insomnia: sleep hygiene before drugs.",
    "id": "nclex-0995"
   },
@@ -467,11 +455,11 @@
     0
    ],
    "explanation_correct": "Naming his distress and bringing in specialist and peer support addresses the body image change directly.",
-   "explanations_wrong": [
-    "Quick reassurance dismisses what he has lost.",
-    "Telling him to be grateful adds guilt.",
-    "Leaving him alone lets the distress grow."
-   ],
+   "explanations_wrong": {
+    "1": "Quick reassurance dismisses what he has lost.",
+    "2": "Telling him to be grateful adds guilt.",
+    "3": "Leaving him alone lets the distress grow."
+   },
    "key_point": "Body image change: acknowledge it and bring in support.",
    "id": "nclex-0996"
   },
@@ -493,11 +481,11 @@
     0
    ],
    "explanation_correct": "Calm speech, space and an offer of a quieter area lower the tension before behaviour escalates.",
-   "explanations_wrong": [
-    "Standing close increases threat.",
-    "Security first escalates the situation.",
-    "Ignoring him lets agitation build."
-   ],
+   "explanations_wrong": {
+    "1": "Standing close increases threat.",
+    "2": "Security first escalates the situation.",
+    "3": "Ignoring him lets agitation build."
+   },
    "key_point": "Agitation: calm voice, space, a quieter place.",
    "id": "nclex-0997"
   },
@@ -519,11 +507,11 @@
     0
    ],
    "explanation_correct": "Knowing what is normal for her lets her notice a change early, whatever form it takes.",
-   "explanations_wrong": [
-    "Rigid single-day routines miss changes between times.",
-    "Monthly mammography is not a recommended schedule.",
-    "Skin and nipple changes also matter."
-   ],
+   "explanations_wrong": {
+    "1": "Rigid single-day routines miss changes between times.",
+    "2": "Monthly mammography is not a recommended schedule.",
+    "3": "Skin and nipple changes also matter."
+   },
    "key_point": "Breast awareness: know what is normal and report any change.",
    "id": "nclex-0998"
   },
@@ -545,11 +533,11 @@
     0
    ],
    "explanation_correct": "Screening before symptoms appear finds growths early, and the local programme sets the test and interval.",
-   "explanations_wrong": [
-    "A chest radiograph does not screen the bowel.",
-    "A urine test does not detect colorectal growths.",
-    "Waiting for symptoms misses the point of screening."
-   ],
+   "explanations_wrong": {
+    "1": "A chest radiograph does not screen the bowel.",
+    "2": "A urine test does not detect colorectal growths.",
+    "3": "Waiting for symptoms misses the point of screening."
+   },
    "key_point": "Colorectal screening starts before symptoms, per the local programme.",
    "id": "nclex-0999"
   },
@@ -571,11 +559,11 @@
     0
    ],
    "explanation_correct": "Sunscreen with covering up and avoiding peak hours lowers the skin damage that leads to cancer.",
-   "explanations_wrong": [
-    "Everyday exposure also causes damage.",
-    "A sunbed tan adds to the damage rather than protecting.",
-    "Sunscreen needs reapplying through the day."
-   ],
+   "explanations_wrong": {
+    "1": "Sunscreen needs reapplying through the day.",
+    "2": "A sunbed tan adds to the damage rather than protecting.",
+    "3": "Everyday exposure also causes damage."
+   },
    "key_point": "Sun protection: sunscreen, cover up, avoid midday sun.",
    "id": "nclex-1000"
   }

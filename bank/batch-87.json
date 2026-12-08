@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -51,11 +51,11 @@
     0
    ],
    "explanation_correct": "A client's information is shared only with those involved in his care, so the request is declined politely and a message offered instead.",
-   "explanations_wrong": [
-    "Confirming how he is doing is a disclosure without consent.",
-    "Showing the chart is a serious breach of confidentiality.",
-    "Sharing the team's concern is still a disclosure."
-   ],
+   "explanations_wrong": {
+    "1": "Confirming how he is doing is a disclosure without consent.",
+    "2": "Showing the chart is a serious breach of confidentiality.",
+    "3": "Sharing the team's concern is still a disclosure."
+   },
    "key_point": "Confidentiality: no information about other clients, offer a message instead.",
    "id": "nclex-1330"
   },
@@ -77,11 +77,11 @@
     0
    ],
    "explanation_correct": "The nurse's role is to make sure the client has the explanation he needs from the person doing the operation, so consent is informed.",
-   "explanations_wrong": [
-    "Signing before understanding defeats consent.",
-    "The explanation of the operation belongs to the operator.",
-    "Dismissing the concern leaves him consenting without understanding."
-   ],
+   "explanations_wrong": {
+    "1": "Signing before understanding defeats consent.",
+    "2": "The explanation of the operation belongs to the operator.",
+    "3": "Dismissing the concern leaves him consenting without understanding."
+   },
    "key_point": "Unclear about the operation: get the explanation before consent.",
    "id": "nclex-1331"
   },
@@ -103,11 +103,11 @@
     0
    ],
    "explanation_correct": "An accurate entry records the time the observations were taken and that they were written later, which keeps the record truthful.",
-   "explanations_wrong": [
-    "Backdating the entry falsifies the record.",
-    "Leaving them out loses information that may matter.",
-    "Asking a colleague to sign is dishonest."
-   ],
+   "explanations_wrong": {
+    "1": "Backdating the entry falsifies the record.",
+    "2": "Leaving them out loses information that may matter.",
+    "3": "Asking a colleague to sign is dishonest."
+   },
    "key_point": "Late documentation: true times, and say when it was written.",
    "id": "nclex-1332"
   },
@@ -129,11 +129,11 @@
     0
    ],
    "explanation_correct": "A coordinated meeting gives everyone the same information and keeps the client's wishes at the centre of the decision.",
-   "explanations_wrong": [
-    "The family alone cannot decide treatment for a client with capacity.",
-    "Giving different versions creates confusion and mistrust.",
-    "Avoiding the subject leaves the disagreement to grow."
-   ],
+   "explanations_wrong": {
+    "1": "The family alone cannot decide treatment for a client with capacity.",
+    "2": "Giving different versions creates confusion and mistrust.",
+    "3": "Avoiding the subject leaves the disagreement to grow."
+   },
    "key_point": "Family disagreement: one meeting, one set of facts, client's wishes central.",
    "id": "nclex-1333"
   },
@@ -155,11 +155,11 @@
     0
    ],
    "explanation_correct": "A new tracheostomy due for its first tube change carries a high risk of airway loss, so it needs the most experienced nurse.",
-   "explanations_wrong": [
-    "Discharge teaching is important but predictable.",
-    "Personal care can be given by any trained member of staff.",
-    "Diet teaching for stable diabetes is routine."
-   ],
+   "explanations_wrong": {
+    "1": "Discharge teaching is important but predictable.",
+    "2": "Personal care can be given by any trained member of staff.",
+    "3": "Diet teaching for stable diabetes is routine."
+   },
    "key_point": "Assign the highest risk task to the most experienced nurse.",
    "id": "nclex-1334"
   },
@@ -181,11 +181,11 @@
     0
    ],
    "explanation_correct": "Consent for a minor follows the law and policy in the place of care, with the young person's own views taken into account.",
-   "explanations_wrong": [
-    "Age of consent for treatment varies and is not simply assumed.",
-    "An accompanying adult does not automatically have authority.",
-    "Consent is required, whoever gives it."
-   ],
+   "explanations_wrong": {
+    "1": "Age of consent for treatment varies and is not simply assumed.",
+    "2": "An accompanying adult does not automatically have authority.",
+    "3": "Consent is required, whoever gives it."
+   },
    "key_point": "Minor consent: follow local law and policy, involve the young person.",
    "id": "nclex-1335"
   },
@@ -207,11 +207,7 @@
     0
    ],
    "explanation_correct": "Raising the concern through the proper channel is what protects clients and creates a record that can lead to a change.",
-   "explanations_wrong": [
-    "Silence leaves clients at risk and hides the problem.",
-    "Withdrawing all care harms the clients she is worried about.",
-    "Using families to raise a staffing concern is not appropriate."
-   ],
+   "explanations_wrong": {},
    "key_point": "Unsafe staffing: escalate and record the concern.",
    "id": "nclex-1336"
   },
@@ -233,11 +229,11 @@
     0
    ],
    "explanation_correct": "Confusion, sedation and frequent trips to the toilet in the dark combine into the highest risk of a night-time fall.",
-   "explanations_wrong": [
-    "An alert client with an aid can call for help and move safely.",
-    "Ringing before getting up is a protective habit.",
-    "Sleeping through the night carries little risk."
-   ],
+   "explanations_wrong": {
+    "1": "An alert client with an aid can call for help and move safely.",
+    "2": "Ringing before getting up is a protective habit.",
+    "3": "Sleeping through the night carries little risk."
+   },
    "key_point": "Night falls: confusion, sedation and frequent toileting.",
    "id": "nclex-1337"
   },
@@ -259,11 +255,11 @@
     0
    ],
    "explanation_correct": "Prescribed flow and skin checks keep the therapy effective and prevent pressure damage, while petroleum products and trailing tubing add risk.",
-   "explanations_wrong": [
-    "Petroleum jelly near oxygen is a serious fire risk.",
-    "Changing the flow without assessment can be harmful.",
-    "Tubing on the floor is a trip and contamination hazard."
-   ],
+   "explanations_wrong": {
+    "1": "Petroleum jelly near oxygen is a serious fire risk.",
+    "2": "Changing the flow without assessment can be harmful.",
+    "3": "Tubing on the floor is a trip and contamination hazard."
+   },
    "key_point": "Oxygen: prescribed flow, skin checks, no petroleum jelly.",
    "id": "nclex-1338"
   },
@@ -285,11 +281,11 @@
     0
    ],
    "explanation_correct": "A clean site, a new needle and immediate disposal without recapping are the practices that prevent infection and injury.",
-   "explanations_wrong": [
-    "Recapping causes needlestick injuries.",
-    "A needle is never reused between clients.",
-    "A used swab is not a clean swab."
-   ],
+   "explanations_wrong": {
+    "1": "Recapping causes needlestick injuries.",
+    "2": "A needle is never reused between clients.",
+    "3": "A used swab is not a clean swab."
+   },
    "key_point": "Injection: clean site, new needle, straight into the sharps bin.",
    "id": "nclex-1339"
   },
@@ -311,11 +307,11 @@
     0
    ],
    "explanation_correct": "Avoiding unpasteurised products, washing produce and cooking meat thoroughly reduces the organisms that can cause serious infection in a client without defences.",
-   "explanations_wrong": [
-    "Raw salads carry organisms that a low white count cannot fight.",
-    "Unpasteurised milk carries a risk of serious infection.",
-    "Leftovers kept out of the refrigerator grow bacteria."
-   ],
+   "explanations_wrong": {
+    "1": "Raw salads carry organisms that a low white count cannot fight.",
+    "2": "Unpasteurised milk carries a risk of serious infection.",
+    "3": "Leftovers kept out of the refrigerator grow bacteria."
+   },
    "key_point": "Low white count: no unpasteurised food, wash produce, cook meat well.",
    "id": "nclex-1340"
   },
@@ -337,11 +333,11 @@
     0
    ],
    "explanation_correct": "Immediate rinsing and prompt reporting start the risk assessment and any preventive treatment within the window that matters.",
-   "explanations_wrong": [
-    "Wiping without rinsing leaves the exposure in place.",
-    "Waiting for symptoms is far too late.",
-    "A patch without rinsing and reporting delays care."
-   ],
+   "explanations_wrong": {
+    "1": "Wiping without rinsing leaves the exposure in place.",
+    "2": "Waiting for symptoms is far too late.",
+    "3": "A patch without rinsing and reporting delays care."
+   },
    "key_point": "Eye splash: rinse at once, report immediately.",
    "id": "nclex-1341"
   },
@@ -363,11 +359,11 @@
     0
    ],
    "explanation_correct": "Shared equipment is a recognised route for organisms to pass between clients, so it is cleaned according to policy.",
-   "explanations_wrong": [
-    "Wear is not the reason for cleaning.",
-    "Cleaning does not change the accuracy of the reading.",
-    "A cuff needs cleaning, not sterilisation."
-   ],
+   "explanations_wrong": {
+    "1": "Wear is not the reason for cleaning.",
+    "2": "Cleaning does not change the accuracy of the reading.",
+    "3": "A cuff needs cleaning, not sterilisation."
+   },
    "key_point": "Shared equipment: clean between clients.",
    "id": "nclex-1342"
   },
@@ -389,11 +385,11 @@
     0
    ],
    "explanation_correct": "Calm presence with gentle breathing guidance helps the carbon dioxide level and the symptoms settle, and it keeps him safe.",
-   "explanations_wrong": [
-    "Dismissing the fear increases the panic.",
-    "Leaving him alone removes the support that helps.",
-    "High flow oxygen without assessment does not treat a panic attack."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing the fear increases the panic.",
+    "2": "Leaving him alone removes the support that helps.",
+    "3": "High flow oxygen without assessment does not treat a panic attack."
+   },
    "key_point": "Panic attack: stay calm, stay with him, slow the breathing.",
    "id": "nclex-1343"
   },
@@ -415,11 +411,11 @@
     0
    ],
    "explanation_correct": "Asking directly about mood and safety, then arranging follow-up, is what identifies postnatal depression and any risk of harm.",
-   "explanations_wrong": [
-    "Dismissing the feelings can leave serious depression untreated.",
-    "Changing the subject closes the conversation she has just opened.",
-    "Waiting leaves a treatable illness to worsen."
-   ],
+   "explanations_wrong": {
+    "1": "Dismissing the feelings can leave serious depression untreated.",
+    "2": "Changing the subject closes the conversation she has just opened.",
+    "3": "Waiting leaves a treatable illness to worsen."
+   },
    "key_point": "Postnatal low mood: ask about mood and safety, arrange follow-up.",
    "id": "nclex-1344"
   },
@@ -441,11 +437,11 @@
     0
    ],
    "explanation_correct": "A calm approach with space and an offer of privacy lowers the arousal and keeps everyone safe, before any physical intervention.",
-   "explanations_wrong": [
-    "Standing close and matching the volume raises the risk of assault.",
-    "Security is used if the situation escalates, not before an attempt to talk.",
-    "Matching his tone escalates the behaviour."
-   ],
+   "explanations_wrong": {
+    "1": "Standing close and matching the volume raises the risk of assault.",
+    "2": "Security is used if the situation escalates, not before an attempt to talk.",
+    "3": "Matching his tone escalates the behaviour."
+   },
    "key_point": "Escalating behaviour: calm, space, quiet voice, privacy.",
    "id": "nclex-1345"
   },
@@ -467,11 +463,7 @@
     0
    ],
    "explanation_correct": "Simple honest answers, agreed with the parent, help a child understand what is happening and reduce fear.",
-   "explanations_wrong": [
-    "A false reassurance destroys trust when it is not true.",
-    "Dismissing the question leaves the child alone with the fear.",
-    "Distraction avoids the question she has asked."
-   ],
+   "explanations_wrong": {},
    "key_point": "Children and dying: simple honest answers, agreed with the parent.",
    "id": "nclex-1346"
   },
@@ -493,11 +485,11 @@
     0
    ],
    "explanation_correct": "Acknowledging the loss and letting her set the pace gives her control, and looking with her when she is ready supports adjustment.",
-   "explanations_wrong": [
-    "Forcing her to look removes the control she needs.",
-    "Avoiding the subject leaves her alone with it.",
-    "Reassurance alone does not address the change she is facing."
-   ],
+   "explanations_wrong": {
+    "1": "Forcing her to look removes the control she needs.",
+    "2": "Avoiding the subject leaves her alone with it.",
+    "3": "Reassurance alone does not address the change she is facing."
+   },
    "key_point": "Changed body image: acknowledge, let her set the pace, be there.",
    "id": "nclex-1347"
   },
@@ -519,11 +511,11 @@
     0
    ],
    "explanation_correct": "A cot in the same room, on the back, with a firm surface and no loose bedding is the safest arrangement.",
-   "explanations_wrong": [
-    "Soft bedding in an adult bed raises the risk of suffocation.",
-    "Front sleeping is linked with a higher risk.",
-    "A sofa is unsafe for infant sleep."
-   ],
+   "explanations_wrong": {
+    "1": "Soft bedding in an adult bed raises the risk of suffocation.",
+    "2": "Front sleeping is linked with a higher risk.",
+    "3": "A sofa is unsafe for infant sleep."
+   },
    "key_point": "Newborn sleep: own cot in the parents' room, on the back, nothing loose.",
    "id": "nclex-1348"
   },
@@ -545,11 +537,11 @@
     0
    ],
    "explanation_correct": "Regular walking with light strength work maintains mobility and balance and reduces the risk of falls, if it is built up gradually.",
-   "explanations_wrong": [
-    "Once weekly stretching does not maintain fitness.",
-    "Complete rest leads to weakness and loss of balance.",
-    "High intensity work from the start invites injury."
-   ],
+   "explanations_wrong": {
+    "1": "Once weekly stretching does not maintain fitness.",
+    "2": "Complete rest leads to weakness and loss of balance.",
+    "3": "High intensity work from the start invites injury."
+   },
    "key_point": "Older adults: regular walking and light strength work, gradually.",
    "id": "nclex-1349"
   },
@@ -571,11 +563,11 @@
     0
    ],
    "explanation_correct": "Hand washing at the key moments is the simplest measure that reduces spread at home, and visible dirt needs soap and water.",
-   "explanations_wrong": [
-    "Alcohol rub is not effective on visibly soiled hands.",
-    "Sharing towels spreads organisms.",
-    "Keeping a sick person among everyone increases transmission."
-   ],
+   "explanations_wrong": {
+    "1": "Alcohol rub is not effective on visibly soiled hands.",
+    "2": "Sharing towels spreads organisms.",
+    "3": "Keeping a sick person among everyone increases transmission."
+   },
    "key_point": "At home: wash hands after the toilet and before food.",
    "id": "nclex-1350"
   },
@@ -597,11 +589,11 @@
     0
    ],
    "explanation_correct": "These findings suggest an ileus, so they are reported and the bowel is rested while the distension is measured and documented.",
-   "explanations_wrong": [
-    "A large meal worsens the distension.",
-    "A laxative does not treat an ileus and may cause harm.",
-    "An enema without a prescription is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "A large meal worsens the distension.",
+    "2": "A laxative does not treat an ileus and may cause harm.",
+    "3": "An enema without a prescription is unsafe."
+   },
    "key_point": "Ileus: report, rest the bowel, measure the distension.",
    "id": "nclex-1351"
   },
@@ -623,11 +615,11 @@
     0
    ],
    "explanation_correct": "Redness with tenderness and a fever may mean a line infection, which can become serious quickly and needs prompt action.",
-   "explanations_wrong": [
-    "A routine dressing change is not an urgent finding.",
-    "A small bruise from insertion is expected.",
-    "Mild discomfort during a dressing change is common."
-   ],
+   "explanations_wrong": {
+    "1": "A routine dressing change is not an urgent finding.",
+    "2": "A small bruise from insertion is expected.",
+    "3": "Mild discomfort during a dressing change is common."
+   },
    "key_point": "Central line: redness plus fever means report line infection.",
    "id": "nclex-1352"
   },
@@ -649,11 +641,11 @@
     0
    ],
    "explanation_correct": "Walking beside him at his pace keeps him safe while supporting the independence he has.",
-   "explanations_wrong": [
-    "Going alone risks a fall and does not build safe independence.",
-    "A hoist removes independence he does not need to lose.",
-    "A bedpan when he can walk reduces independence and dignity."
-   ],
+   "explanations_wrong": {
+    "1": "Going alone risks a fall and does not build safe independence.",
+    "2": "A hoist removes independence he does not need to lose.",
+    "3": "A bedpan when he can walk reduces independence and dignity."
+   },
    "key_point": "Walking with help: stay beside him, at his pace.",
    "id": "nclex-1353"
   },
@@ -675,11 +667,11 @@
     0
    ],
    "explanation_correct": "The device only helps if it is working as intended, and the skin is still checked regularly because pressure injury can develop despite it.",
-   "explanations_wrong": [
-    "Switching the mattress off removes the relief it gives.",
-    "Lying in one position all night defeats the purpose.",
-    "A pressure relieving mattress supports turning, it does not replace it."
-   ],
+   "explanations_wrong": {
+    "1": "Switching the mattress off removes the relief it gives.",
+    "2": "Lying in one position all night defeats the purpose.",
+    "3": "A pressure relieving mattress supports turning, it does not replace it."
+   },
    "key_point": "Pressure mattress: check inflation, keep checking the skin.",
    "id": "nclex-1354"
   },
@@ -701,11 +693,11 @@
     0
    ],
    "explanation_correct": "Small frequent offers of drinks he likes are more likely to be taken, and the intake record shows whether it is enough.",
-   "explanations_wrong": [
-    "A large jug is discouraging and often left untouched.",
-    "Restricting fluids is the opposite of what he needs.",
-    "Ice chips alone do not provide enough fluid."
-   ],
+   "explanations_wrong": {
+    "1": "A large jug is discouraging and often left untouched.",
+    "2": "Restricting fluids is the opposite of what he needs.",
+    "3": "Ice chips alone do not provide enough fluid."
+   },
    "key_point": "Reluctant drinker: small frequent offers he likes, and record it.",
    "id": "nclex-1355"
   },
@@ -727,11 +719,11 @@
     "The details of a complaint another client made"
    ],
    "explanation_correct": "Changes in condition, outstanding tasks and allergy status are the facts the next shift needs to keep care safe. Personal views, a full medicine recount and another client's complaint do not belong.",
-   "explanations_wrong": [
-    "Personal views of the family do not belong in handover.",
-    "A full recount of medicines is too much detail; changes and due doses matter.",
-    "Another client's complaint is confidential and not relevant to this handover."
-   ],
+   "explanations_wrong": {
+    "2": "Personal views of the family do not belong in handover.",
+    "3": "A full recount of medicines is too much detail; changes and due doses matter.",
+    "5": "Another client's complaint is confidential and not relevant to this handover."
+   },
    "key_point": "Handover: condition changes, outstanding tasks, allergies.",
    "correct_index": 0,
    "correct_indices": [
@@ -759,11 +751,11 @@
     "Allowing visitors without any instruction"
    ],
    "explanation_correct": "Hand hygiene, the specified protective equipment and keeping equipment in the room with the door closed are the practices that contain a contact transmitted infection. Shared equipment and uncleaned items carry the organism out.",
-   "explanations_wrong": [
-    "Notes leaving the room without cleaning carry contamination.",
-    "Sharing a thermometer between clients spreads the organism.",
-    "Visitors are given instructions so they do not carry the organism out."
-   ],
+   "explanations_wrong": {
+    "3": "Notes leaving the room without cleaning carry contamination.",
+    "4": "Sharing a thermometer between clients spreads the organism.",
+    "5": "Visitors are given instructions so they do not carry the organism out."
+   },
    "key_point": "Contact precautions: hands, protective equipment, equipment stays in the room.",
    "correct_index": 0,
    "correct_indices": [
@@ -791,11 +783,11 @@
     "Avoiding the subject so she is not upset"
    ],
    "explanation_correct": "Using the baby's name, offering choices about seeing and holding him and offering memory items respect her loss and her decisions. Moving her without discussion, promising another baby and avoiding the subject all dismiss her grief.",
-   "explanations_wrong": [
-    "Moving her without discussion removes her choice at a vulnerable time.",
-    "Telling her she can have another baby soon dismisses the baby she lost.",
-    "Avoiding the subject leaves her unsupported in her grief."
-   ],
+   "explanations_wrong": {
+    "3": "Moving her without discussion removes her choice at a vulnerable time.",
+    "4": "Telling her she can have another baby soon dismisses the baby she lost.",
+    "5": "Avoiding the subject leaves her unsupported in her grief."
+   },
    "key_point": "Stillbirth: use the baby's name, offer choices, offer memory items.",
    "correct_index": 0,
    "correct_indices": [
@@ -823,11 +815,11 @@
     "Wearing loose slippers around the house"
    ],
    "explanation_correct": "Clear walkways, a night light and a review of medicines that cause dizziness are the changes that reduce falls at home. Dark stairs, high storage and loose slippers all add risk.",
-   "explanations_wrong": [
-    "Dark stairs are a common place for a fall.",
-    "Everyday items on high shelves invite climbing and reaching.",
-    "Loose slippers catch and cause trips."
-   ],
+   "explanations_wrong": {
+    "3": "Dark stairs are a common place for a fall.",
+    "4": "Everyday items on high shelves invite climbing and reaching.",
+    "5": "Loose slippers catch and cause trips."
+   },
    "key_point": "Home falls: clear paths, night light, review dizzy medicines.",
    "correct_index": 0,
    "correct_indices": [
@@ -851,11 +843,11 @@
     "20"
    ],
    "explanation_correct": "There are 80 units in each millilitre, so 1,200 units an hour is 15 mL an hour.",
-   "explanations_wrong": [
-    "12 mL an hour would give 960 units an hour, below the prescription.",
-    "30 mL an hour would give 2,400 units an hour, double the order.",
-    "20 mL an hour would give 1,600 units an hour, a third more than prescribed."
-   ],
+   "explanations_wrong": {
+    "1": "12 mL an hour would give 960 units an hour, below the prescription.",
+    "2": "30 mL an hour would give 2,400 units an hour, double the order.",
+    "3": "20 mL an hour would give 1,600 units an hour, a third more than prescribed."
+   },
    "key_point": "Divide the hourly dose by the units per millilitre.",
    "correct_index": 0,
    "correct_indices": [
@@ -879,11 +871,11 @@
     "Wound dressing dry"
    ],
    "explanation_correct": "A thready tachycardia, cool pale skin with delayed refill and a falling urine output show reduced circulating volume. The pressure is still maintained because of compensation, a mildly raised respiratory rate is a general response, and a dry dressing is reassuring.",
-   "explanations_wrong": [
-    "A maintained pressure of 100/64 mmHg can mask a developing deficit.",
-    "A respiratory rate of 22/min is only mildly raised.",
-    "A dry dressing suggests no visible bleeding rather than no loss."
-   ],
+   "explanations_wrong": {
+    "3": "A maintained pressure of 100/64 mmHg can mask a developing deficit.",
+    "4": "A respiratory rate of 22/min is only mildly raised.",
+    "5": "A dry dressing suggests no visible bleeding rather than no loss."
+   },
    "key_point": "Hypovolaemia: thready pulse, cool skin, low urine output before the pressure falls.",
    "correct_index": 0,
    "correct_indices": [
@@ -908,11 +900,6 @@
    ],
    "correct_index": 0,
    "explanation_correct": "New confusion with a rising breathing rate and a dressing soaked with fresh blood are both signs of deterioration and are escalated at once, while a meal request and help with a shower are managed by the nursing team.",
-   "explanations_wrong": [
-    "A breakfast request does not need escalation.",
-    "Help with a shower is part of routine nursing care.",
-    "A dressing soaked with fresh blood is a sign of active bleeding and needs escalation."
-   ],
    "key_point": "Escalate deterioration and bleeding; manage routine requests.",
    "interaction": {
     "kind": "matrix",
@@ -939,7 +926,12 @@
      }
     ]
    },
-   "id": "nclex-1362"
+   "id": "nclex-1362",
+   "row_notes": [
+    "A breakfast request does not need escalation.",
+    "Help with a shower is part of routine nursing care.",
+    "A dressing soaked with fresh blood is a sign of active bleeding and needs escalation."
+   ]
   },
   {
    "track": "nclex",
@@ -969,11 +961,11 @@
     5
    ],
    "explanation_correct": "This is a high fall risk. A low bed near staff with frequent checks and a review of the sedative address the causes, alertness and attempts to get up track the risk, and pressure damage and a further fracture are what to anticipate.",
-   "explanations_wrong": [
-    "Four raised rails can be climbed and do not replace supervision.",
-    "Checking once a shift is far too little for this client.",
-    "A sedative increases confusion and the risk of falling rather than improving balance."
-   ],
+   "explanations_wrong": {
+    "6": "Four raised rails can be climbed and do not replace supervision.",
+    "7": "Checking once a shift is far too little for this client.",
+    "8": "A sedative increases confusion and the risk of falling rather than improving balance."
+   },
    "key_point": "High fall risk: low bed near staff, review sedation, watch alertness.",
    "interaction": {
     "kind": "bowtie",

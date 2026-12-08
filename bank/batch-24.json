@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -49,10 +49,10 @@
     "Supporting the client's stated wish and keeping the order in effect"
    ],
    "explanation_correct": "The client's own decision governs while he has capacity, so the nurse supports it, explains to the family what comfort care still includes, brings in the provider and ethics team when there is conflict, and documents. Following the family against the client's wish, or quietly dropping the order, both override the client.",
-   "explanations_wrong": [
-    "Starting resuscitation on a client with a valid do-not-resuscitate order violates his right to refuse treatment.",
-    "Removing the order because a family member disagrees ignores the client's decision and is not a nursing action."
-   ],
+   "explanations_wrong": {
+    "2": "Starting resuscitation on a client with a valid do-not-resuscitate order violates his right to refuse treatment.",
+    "4": "Removing the order because a family member disagrees ignores the client's decision and is not a nursing action."
+   },
    "key_point": "A capable client's advance directive outranks family preference.",
    "correct_index": 0,
    "correct_indices": [
@@ -85,10 +85,10 @@
     "Asking another nurse to take the order because it is complex"
    ],
    "explanation_correct": "Telephone orders are written down, read back in full, documented with the read-back, and signed by the provider within the time policy allows. Passing the call to another nurse does not make it safer, and accepting an order without repeating it invites a dosing error in an emergency.",
-   "explanations_wrong": [
-    "Accepting an order without repeating it is how wrong doses and wrong drugs are given under pressure.",
-    "Handing a telephone order to another nurse does not remove the need for a read-back and adds a second-hand step."
-   ],
+   "explanations_wrong": {
+    "2": "Accepting an order without repeating it is how wrong doses and wrong drugs are given under pressure.",
+    "5": "Handing a telephone order to another nurse does not remove the need for a read-back and adds a second-hand step."
+   },
    "key_point": "Telephone order: write, read back, document, provider signs.",
    "correct_index": 0,
    "correct_indices": [
@@ -121,10 +121,10 @@
     "Covering for the colleague and taking over the assignment quietly"
    ],
    "explanation_correct": "Client safety comes first, so the colleague is kept away from medication and care, the concern is reported at once, the observation is documented factually and the facility policy is followed. Covering it up leaves clients exposed, and a public confrontation humiliates the colleague without protecting anyone.",
-   "explanations_wrong": [
-    "Confronting a colleague in front of clients is humiliating and does not protect the clients in the moment.",
-    "Quietly covering the assignment leaves the colleague free to repeat the behaviour on another shift."
-   ],
+   "explanations_wrong": {
+    "3": "Confronting a colleague in front of clients is humiliating and does not protect the clients in the moment.",
+    "5": "Quietly covering the assignment leaves the colleague free to repeat the behaviour on another shift."
+   },
    "key_point": "Impaired colleague: remove from care, report at once, document facts.",
    "correct_index": 0,
    "correct_indices": [
@@ -156,10 +156,10 @@
     "Making clear that the client may decline or withdraw without affecting his care"
    ],
    "explanation_correct": "Voluntary, informed participation is the basis of research consent, so the nurse confirms information was given, reinforces the right to withdraw and reports concerns. Enrolling a client on the nurse's own judgement or implying there is no alternative is coercion.",
-   "explanations_wrong": [
-    "Telling a client a study is his only option is coercive and misrepresents his choices.",
-    "Enrolling a client without his own informed agreement removes consent from the process."
-   ],
+   "explanations_wrong": {
+    "0": "Telling a client a study is his only option is coercive and misrepresents his choices.",
+    "1": "Enrolling a client without his own informed agreement removes consent from the process."
+   },
    "key_point": "Research participation is voluntary and can be withdrawn without penalty.",
    "correct_index": 2,
    "correct_indices": [
@@ -190,10 +190,10 @@
     "The time, the nurse's signature and the client's response to an intervention"
    ],
    "explanation_correct": "Documentation records what was observed and done, in factual terms, with time and signature, and a late entry is labelled as such. Judgemental language about the client and charting care before it happens both make the record unreliable.",
-   "explanations_wrong": [
-    "Calling a client difficult is opinion, not observation, and damages the record's credibility.",
-    "Charting before the care is given is falsification, and if the turn is missed the record is untrue."
-   ],
+   "explanations_wrong": {
+    "0": "Calling a client difficult is opinion, not observation, and damages the record's credibility.",
+    "1": "Charting before the care is given is falsification, and if the turn is missed the record is untrue."
+   },
    "key_point": "Document facts, time and signature; never chart ahead.",
    "correct_index": 2,
    "correct_indices": [
@@ -225,10 +225,10 @@
     "Use a straw and rinse the mouth if a liquid preparation is used"
    ],
    "explanation_correct": "Vitamin C improves absorption, dark stools are expected, antacids, tea and milk reduce absorption and liquid iron stains teeth without a straw. Iron stores take months to refill, so stopping when energy returns leaves the anaemia untreated.",
-   "explanations_wrong": [
-    "Milk reduces iron absorption and is not the drink to take with a supplement.",
-    "Stopping when the fatigue lifts leaves iron stores depleted and the anaemia likely to return."
-   ],
+   "explanations_wrong": {
+    "0": "Milk reduces iron absorption and is not the drink to take with a supplement.",
+    "1": "Stopping when the fatigue lifts leaves iron stores depleted and the anaemia likely to return."
+   },
    "key_point": "Iron: vitamin C helps, milk and tea block, dark stools are normal.",
    "correct_index": 2,
    "correct_indices": [
@@ -261,10 +261,10 @@
     "Assessing for difficulty swallowing and for a rising temperature"
    ],
    "explanation_correct": "Stiff neck and a shuffling gait are extrapyramidal effects that need reporting, the prescribed anticholinergic, and assessment for the more dangerous rigidity and fever of neuroleptic malignant syndrome. Raising the dose worsens the effect, and dismissing it as anxiety leaves the client untreated.",
-   "explanations_wrong": [
-    "Treating the stiffness as anxiety misses a drug effect that can progress to a severe reaction.",
-    "A higher dose of haloperidol worsens extrapyramidal effects rather than relieving them."
-   ],
+   "explanations_wrong": {
+    "0": "Treating the stiffness as anxiety misses a drug effect that can progress to a severe reaction.",
+    "3": "A higher dose of haloperidol worsens extrapyramidal effects rather than relieving them."
+   },
    "key_point": "Extrapyramidal effects: report, anticholinergic, watch for rigidity and fever.",
    "correct_index": 1,
    "correct_indices": [
@@ -297,10 +297,10 @@
     "Stop treatment once the cough has gone"
    ],
    "explanation_correct": "Tuberculosis treatment must be completed to cure the infection and prevent resistance, rifampicin colours body fluids orange, liver injury must be reported and the drugs are taken as directed on an empty stomach. Stopping early breeds resistance, and alcohol adds to the liver burden.",
-   "explanations_wrong": [
-    "Alcohol increases the risk of drug-induced liver injury with these medicines.",
-    "Stopping when the cough clears leaves the infection partially treated and can create resistant organisms."
-   ],
+   "explanations_wrong": {
+    "3": "Alcohol increases the risk of drug-induced liver injury with these medicines.",
+    "5": "Stopping when the cough clears leaves the infection partially treated and can create resistant organisms."
+   },
    "key_point": "TB: complete the course, orange fluids, report liver signs, no alcohol.",
    "correct_index": 0,
    "correct_indices": [
@@ -333,10 +333,10 @@
     "Asking how often the client actually takes each medication"
    ],
    "explanation_correct": "A complete reconciliation covers every product the client takes, the actual doses and frequencies, discrepancies reported to the provider and the client's real adherence pattern. Throwing away home medicines before review loses the information, and a family list alone can be incomplete.",
-   "explanations_wrong": [
-    "A family list without the client's confirmation can miss products, doses and supplements.",
-    "Discarding home medications before review destroys the best source of information about what the client takes."
-   ],
+   "explanations_wrong": {
+    "0": "A family list without the client's confirmation can miss products, doses and supplements.",
+    "1": "Discarding home medications before review destroys the best source of information about what the client takes."
+   },
    "key_point": "Reconcile every product, the real dose, and the real adherence.",
    "correct_index": 2,
    "correct_indices": [
@@ -369,10 +369,10 @@
     "Avoid lifting heavy objects and keep the arm movement within the range the provider sets"
    ],
    "explanation_correct": "Pulse checks, incision care, the identification card and activity limits protect a client with a new device. Holding a phone over the generator can interfere with it, and follow-up checks detect battery and lead problems before symptoms appear.",
-   "explanations_wrong": [
-    "Holding a phone against the chest over the device can interfere with pacemaker function; keep it on the opposite ear.",
-    "Routine device checks find lead and battery problems early, so skipping them leaves the client unwarned."
-   ],
+   "explanations_wrong": {
+    "2": "Holding a phone against the chest over the device can interfere with pacemaker function; keep it on the opposite ear.",
+    "4": "Routine device checks find lead and battery problems early, so skipping them leaves the client unwarned."
+   },
    "key_point": "Pacemaker: pulse checks, incision care, ID card, activity limits, keep follow-up.",
    "correct_index": 0,
    "correct_indices": [
@@ -404,10 +404,10 @@
     "Passing flatus and formed stool"
    ],
    "explanation_correct": "Absent bowel sounds, distension, nausea and bilious vomiting after abdominal surgery point to an ileus, and the plan includes NPO status, ambulation, decompression as ordered and monitoring. Passing flatus and frequent bowel sounds show the bowel is working.",
-   "explanations_wrong": [
-    "Frequent bowel sounds in all quadrants are hyperactive rather than absent, which does not fit a paralytic ileus.",
-    "Passing flatus and stool means the bowel has resumed function and rules out an ileus."
-   ],
+   "explanations_wrong": {
+    "3": "Frequent bowel sounds in all quadrants are hyperactive rather than absent, which does not fit a paralytic ileus.",
+    "4": "Passing flatus and stool means the bowel has resumed function and rules out an ileus."
+   },
    "key_point": "Ileus: silent abdomen, distension, bilious vomiting.",
    "correct_index": 0,
    "correct_indices": [
@@ -438,10 +438,10 @@
     "Slow, slurred speech and drowsiness"
    ],
    "explanation_correct": "Hypothyroidism slows metabolism, producing bradycardia, cold intolerance, weight gain, constipation, slowed speech and drowsiness. Heat intolerance with diarrhoea and tachycardia with tremor are features of hyperthyroidism.",
-   "explanations_wrong": [
-    "Heat intolerance with diarrhoea is the hyperthyroid pattern, the opposite of this client's state.",
-    "Tachycardia with a fine tremor suggests excess thyroid hormone, not a deficiency."
-   ],
+   "explanations_wrong": {
+    "0": "Heat intolerance with diarrhoea is the hyperthyroid pattern, the opposite of this client's state.",
+    "2": "Tachycardia with a fine tremor suggests excess thyroid hormone, not a deficiency."
+   },
    "key_point": "Hypothyroid: slow, cold, heavy, constipated.",
    "correct_index": 1,
    "correct_indices": [
@@ -472,10 +472,10 @@
     "Moderate output of liquid stool through the pouch"
    ],
    "explanation_correct": "A dusky or black stoma signals ischaemia and necrosis and needs urgent reporting, as does dehiscence with bleeding. A beefy red moist stoma and liquid output are expected in the early postoperative period.",
-   "explanations_wrong": [
-    "A beefy red, moist stoma shows good perfusion and is a normal finding.",
-    "Liquid output from a new colostomy is expected while the bowel adjusts."
-   ],
+   "explanations_wrong": {
+    "0": "A beefy red, moist stoma shows good perfusion and is a normal finding.",
+    "4": "Liquid output from a new colostomy is expected while the bowel adjusts."
+   },
    "key_point": "Dusky or black stoma: report at once.",
    "correct_index": 1,
    "correct_indices": [
@@ -507,10 +507,10 @@
     "Pulling the fire alarm and calling for help"
    ],
    "explanation_correct": "Rescue, alarm, confine and extinguish is the sequence, so the client comes out, the alarm is pulled, doors are closed to contain smoke and a small fire is extinguished by someone trained. Elevators are unsafe in a fire, and open windows feed the fire and spread smoke.",
-   "explanations_wrong": [
-    "Opening windows supplies oxygen to the fire and spreads smoke through the unit.",
-    "Elevators can stop and trap occupants during a fire, so stairs are used for evacuation."
-   ],
+   "explanations_wrong": {
+    "0": "Opening windows supplies oxygen to the fire and spreads smoke through the unit.",
+    "4": "Elevators can stop and trap occupants during a fire, so stairs are used for evacuation."
+   },
    "key_point": "Fire: rescue, alarm, confine, extinguish.",
    "correct_index": 1,
    "correct_indices": [
@@ -542,10 +542,10 @@
     "Reporting a discrepancy immediately to the manager and pharmacy"
    ],
    "explanation_correct": "Two nurses count and sign, waste is witnessed and documented, and a discrepancy is reported immediately. Borrowing across clients and altering the record to hide a discrepancy conceal a diversion that could leave a client without analgesia.",
-   "explanations_wrong": [
-    "Borrowing another client's medication means that client will be short and hides the loss.",
-    "Adjusting the record to match the count conceals a possible diversion instead of investigating it."
-   ],
+   "explanations_wrong": {
+    "1": "Borrowing another client's medication means that client will be short and hides the loss.",
+    "3": "Adjusting the record to match the count conceals a possible diversion instead of investigating it."
+   },
    "key_point": "Controlled drugs: double count, witnessed waste, report discrepancies.",
    "correct_index": 0,
    "correct_indices": [
@@ -577,10 +577,10 @@
     "Raising the bed to the nurse's working height before the move"
    ],
    "explanation_correct": "A lift with help, the client kept close, the bed at working height and the client's cooperation all reduce load on the nurse's spine and keep the client safe. Twisting while reaching out and lifting with a bent back are the mechanics that cause back injury.",
-   "explanations_wrong": [
-    "Twisting at the waist while holding a client away from the body is the classic mechanism of a disc injury.",
-    "Lifting a client by the arms with a bent back strains the lumbar spine and can injure the client's shoulders."
-   ],
+   "explanations_wrong": {
+    "1": "Twisting at the waist while holding a client away from the body is the classic mechanism of a disc injury.",
+    "2": "Lifting a client by the arms with a bent back strains the lumbar spine and can injure the client's shoulders."
+   },
    "key_point": "Move clients with equipment, close to the body, no twisting.",
    "correct_index": 0,
    "correct_indices": [
@@ -613,10 +613,10 @@
     "Encouraging the client to eat raw unpeeled vegetables from the salad bar"
    ],
    "explanation_correct": "A very low neutrophil count means ordinary organisms can cause severe infection, so hand hygiene, no fresh flowers or standing water, healthy visitors only and immediate reporting of fever are the core measures. Raw unwashed produce and shared equipment add organisms the client cannot fight.",
-   "explanations_wrong": [
-    "Sharing a commode exposes the client to another person's organisms when his defences are lowest.",
-    "Raw unpeeled produce carries organisms that a client with almost no neutrophils cannot control."
-   ],
+   "explanations_wrong": {
+    "4": "Sharing a commode exposes the client to another person's organisms when his defences are lowest.",
+    "5": "Raw unpeeled produce carries organisms that a client with almost no neutrophils cannot control."
+   },
    "key_point": "Neutropenia: hand hygiene, no flowers, screen visitors, report fever.",
    "correct_index": 0,
    "correct_indices": [
@@ -649,10 +649,10 @@
     "The tube pulls apart at the connection to the drainage system"
    ],
    "explanation_correct": "Continuous bubbling means an air leak, a sudden bloody increase means bleeding, a disconnected tube breaks the closed system and tracheal deviation with dyspnoea suggests a tension pneumothorax, so all need immediate action. Tidaling with breathing is normal, and a small serous output is expected.",
-   "explanations_wrong": [
-    "Gentle tidaling with respiration shows the system is working and is an expected finding.",
-    "Serous drainage of 30 mL over four hours is a normal postoperative amount."
-   ],
+   "explanations_wrong": {
+    "0": "Gentle tidaling with respiration shows the system is working and is an expected finding.",
+    "3": "Serous drainage of 30 mL over four hours is a normal postoperative amount."
+   },
    "key_point": "Chest tube: continuous bubbling, sudden bleeding, disconnection: act now.",
    "correct_index": 1,
    "correct_indices": [
@@ -684,10 +684,10 @@
     "Carpal spasm when the blood pressure cuff is inflated"
    ],
    "explanation_correct": "Tingling around the mouth and fingers, a positive Chvostek sign, carpal spasm with a cuff and hand cramping are the signs of hypocalcaemia after thyroid surgery, when the parathyroids may be disturbed. A calcium of 9.4 mg/dL is normal, and flaccid muscles with absent reflexes are not the picture.",
-   "explanations_wrong": [
-    "A calcium of 9.4 mg/dL is within the normal range and does not support hypocalcaemia.",
-    "Absent reflexes with flaccid muscles suggest hypercalcaemia or another process, not low calcium."
-   ],
+   "explanations_wrong": {
+    "0": "A calcium of 9.4 mg/dL is within the normal range and does not support hypocalcaemia.",
+    "1": "Absent reflexes with flaccid muscles suggest hypercalcaemia or another process, not low calcium."
+   },
    "key_point": "Post-thyroidectomy tingling: check Chvostek and Trousseau, report.",
    "correct_index": 2,
    "correct_indices": [
@@ -719,10 +719,10 @@
     "Dry mucous membranes with a heart rate of 108/min"
    ],
    "explanation_correct": "High ileostomy output loses water and electrolytes, so oliguria with concentrated urine, dry membranes with tachycardia, postural light-headedness and a low potassium all show depletion. Good urine output with moist membranes and a stable pressure do not.",
-   "explanations_wrong": [
-    "A pressure of 124/78 mmHg with moist mucous membranes is a normal finding.",
-    "A urine output of 60 mL per hour of clear yellow urine shows adequate hydration."
-   ],
+   "explanations_wrong": {
+    "0": "A pressure of 124/78 mmHg with moist mucous membranes is a normal finding.",
+    "2": "A urine output of 60 mL per hour of clear yellow urine shows adequate hydration."
+   },
    "key_point": "High ileostomy output: watch urine, pulse, potassium.",
    "correct_index": 1,
    "correct_indices": [
@@ -755,10 +755,10 @@
     "Ignoring a new inability to move the legs as an expected effect"
    ],
    "explanation_correct": "An epidural opioid and local anaesthetic can cause hypotension, motor block, urinary retention and, rarely, epidural haematoma, so sensory and motor checks, pressure checks, assisted first ambulation and bladder monitoring are required. Unassisted walking with a motor block causes falls, and new leg weakness needs urgent assessment.",
-   "explanations_wrong": [
-    "A client with an epidural may have a motor block and cannot safely walk alone.",
-    "New inability to move the legs can signal cord compression or a haematoma and needs immediate reporting."
-   ],
+   "explanations_wrong": {
+    "4": "A client with an epidural may have a motor block and cannot safely walk alone.",
+    "5": "New inability to move the legs can signal cord compression or a haematoma and needs immediate reporting."
+   },
    "key_point": "Epidural: check motor and sensation, pressure, first walk assisted, bladder.",
    "correct_index": 0,
    "correct_indices": [
@@ -791,10 +791,10 @@
     "Follow a very low-salt diet to help the drug work"
    ],
    "explanation_correct": "Lithium has a narrow therapeutic range, so steady salt and fluid, scheduled levels, reporting of toxicity signs and avoiding NSAIDs that raise the level keep it safe. A very low-salt diet raises lithium levels, and stopping when mood improves invites relapse.",
-   "explanations_wrong": [
-    "Stopping lithium when mood improves allows the mood episode to return.",
-    "A low-salt diet reduces lithium excretion and can push the level into toxicity."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping lithium when mood improves allows the mood episode to return.",
+    "5": "A low-salt diet reduces lithium excretion and can push the level into toxicity."
+   },
    "key_point": "Lithium: steady salt and fluid, levels, report toxicity, avoid NSAIDs.",
    "correct_index": 0,
    "correct_indices": [
@@ -827,10 +827,10 @@
     "Acknowledging that the client is frightened without agreeing the food is poisoned"
    ],
    "explanation_correct": "The nurse acknowledges the feeling without confirming the delusion, offers sealed food to reduce fear, focuses on feelings and stays present. Arguing hardens the belief, and agreeing with it reinforces the delusion.",
-   "explanations_wrong": [
-    "Telling a client his belief is nonsense confronts the delusion and damages the relationship.",
-    "Agreeing that the food is poisoned reinforces the delusion instead of reducing the fear."
-   ],
+   "explanations_wrong": {
+    "0": "Telling a client his belief is nonsense confronts the delusion and damages the relationship.",
+    "4": "Agreeing that the food is poisoned reinforces the delusion instead of reducing the fear."
+   },
    "key_point": "Delusions: acknowledge the feeling, do not argue, do not agree.",
    "correct_index": 1,
    "correct_indices": [
@@ -863,10 +863,10 @@
     "Moving other clients away from the area"
    ],
    "explanation_correct": "Calm speech, personal space, simple choices, early help and protecting other clients reduce escalation. Unexpected touch can trigger an assault, and cornering a client removes his exit and raises the threat he feels.",
-   "explanations_wrong": [
-    "Blocking the exit makes the client feel trapped and increases agitation.",
-    "Touching an agitated client without warning is often the trigger for an assault."
-   ],
+   "explanations_wrong": {
+    "1": "Blocking the exit makes the client feel trapped and increases agitation.",
+    "3": "Touching an agitated client without warning is often the trigger for an assault."
+   },
    "key_point": "Escalation: calm voice, space, choices, call for help early.",
    "correct_index": 0,
    "correct_indices": [
@@ -899,10 +899,10 @@
     "Cleaning with a pH-balanced no-rinse cleanser after each episode"
    ],
    "explanation_correct": "Gentle no-rinse cleansing, a barrier product, prompt changing and soft cloths protect skin from moisture and friction. Vigorous rubbing damages the skin barrier, and talc cakes and holds moisture against the skin.",
-   "explanations_wrong": [
-    "Vigorous rubbing of reddened skin adds friction injury on top of moisture damage.",
-    "Talcum powder traps moisture and creates friction, which worsens the injury."
-   ],
+   "explanations_wrong": {
+    "1": "Vigorous rubbing of reddened skin adds friction injury on top of moisture damage.",
+    "4": "Talcum powder traps moisture and creates friction, which worsens the injury."
+   },
    "key_point": "Incontinence care: gentle cleanser, barrier cream, change promptly.",
    "correct_index": 0,
    "correct_indices": [
@@ -935,10 +935,10 @@
     "Adequate protein as the provider orders"
    ],
    "explanation_correct": "Small frequent meals fit a client who fills quickly with ascites, sodium restriction limits further fluid accumulation, protein intake is maintained as ordered and daily weights and girth track the response. High sodium worsens ascites, and large meals are poorly tolerated.",
-   "explanations_wrong": [
-    "A high sodium intake pulls fluid into the tissues and worsens the ascites this client already has.",
-    "Large meals are poorly tolerated when ascites reduces stomach capacity."
-   ],
+   "explanations_wrong": {
+    "2": "A high sodium intake pulls fluid into the tissues and worsens the ascites this client already has.",
+    "4": "Large meals are poorly tolerated when ascites reduces stomach capacity."
+   },
    "key_point": "Cirrhosis with ascites: small meals, low sodium, daily weight.",
    "correct_index": 0,
    "correct_indices": [
@@ -970,10 +970,10 @@
     "Toes that are pale and cool with a capillary refill over three seconds"
    ],
    "explanation_correct": "Pallor, coolness, slow refill, numbness, unrelieved pain and increasing tightness are signs of compromised circulation or compartment syndrome, which need immediate reporting. Pink warm toes with brisk refill show good perfusion.",
-   "explanations_wrong": [
-    "Pink, warm toes with brisk capillary refill show adequate circulation and are reassuring.",
-    "This finding is normal perfusion, so it does not need reporting."
-   ],
+   "explanations_wrong": {
+    "0": "This finding is normal perfusion, so it does not need reporting.",
+    "2": "Pink, warm toes with brisk capillary refill show adequate circulation and are reassuring."
+   },
    "key_point": "Cast: pale, cool, numb, unrelieved pain: report now.",
    "correct_index": 1,
    "correct_indices": [
@@ -1005,10 +1005,10 @@
     "Avoiding energy drinks and other high-caffeine products"
    ],
    "explanation_correct": "Helmets, seat belts, avoiding high-caffeine products and adequate sleep are the safety messages that matter at this age. Smokeless tobacco carries its own cancer risk, and a back seat belt is as necessary as a front one.",
-   "explanations_wrong": [
-    "A seat belt is required in every seat; unrestrained back seat passengers are injured and injure others.",
-    "Smokeless tobacco causes oral and other cancers and is not a safer alternative to smoking."
-   ],
+   "explanations_wrong": {
+    "0": "A seat belt is required in every seat; unrestrained back seat passengers are injured and injure others.",
+    "3": "Smokeless tobacco causes oral and other cancers and is not a safer alternative to smoking."
+   },
    "key_point": "Adolescent safety: helmet, seat belt, caffeine, sleep.",
    "correct_index": 1,
    "correct_indices": [
@@ -1041,10 +1041,10 @@
     "Limit feeds to four times a day so the breasts can rest"
    ],
    "explanation_correct": "Frequent cue-based feeding, a deep latch, monitoring wet nappies and waking a sleepy newborn keep milk supply and the baby's intake adequate. Water supplements displace milk, and limiting feeds reduces supply and the baby's intake.",
-   "explanations_wrong": [
-    "Water between feeds replaces breast milk and reduces the intake the baby needs to grow.",
-    "Restricting feeds to four a day reduces milk supply and leaves the newborn underfed."
-   ],
+   "explanations_wrong": {
+    "0": "Water between feeds replaces breast milk and reduces the intake the baby needs to grow.",
+    "5": "Restricting feeds to four a day reduces milk supply and leaves the newborn underfed."
+   },
    "key_point": "Breastfeeding: feed on cue, deep latch, count wet nappies.",
    "correct_index": 1,
    "correct_indices": [
@@ -1077,10 +1077,10 @@
     "Getting a base tan first so the skin does not burn"
    ],
    "explanation_correct": "Sunscreen with reapplication, covering up, shade and monthly skin checks reduce ultraviolet exposure and help find changes early. A base tan is skin damage, and tanning beds deliver ultraviolet radiation that also causes cancer.",
-   "explanations_wrong": [
-    "Tanning beds expose the skin to ultraviolet radiation that increases cancer risk.",
-    "A base tan is itself skin damage and does not protect against further injury."
-   ],
+   "explanations_wrong": {
+    "3": "Tanning beds expose the skin to ultraviolet radiation that increases cancer risk.",
+    "5": "A base tan is itself skin damage and does not protect against further injury."
+   },
    "key_point": "Sun safety: sunscreen and reapply, cover up, shade, check moles.",
    "correct_index": 0,
    "correct_indices": [

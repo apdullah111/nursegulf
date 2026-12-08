@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Breathing out through pursed lips creates back pressure that holds the small airways open, which helps empty the lungs and eases breathlessness.",
-   "explanations_wrong": [
-    "Faster breathing increases air trapping and fatigue.",
-    "The technique is used at rest and on exertion, not only in exercise.",
-    "It improves lung emptying; it does not remove gas from the blood directly."
-   ],
+   "explanations_wrong": {
+    "1": "Faster breathing increases air trapping and fatigue.",
+    "2": "The technique is used at rest and on exertion, not only in exercise.",
+    "3": "It improves lung emptying; it does not remove gas from the blood directly."
+   },
    "key_point": "Pursed lips: keep airways open, reduce air trapping.",
    "id": "gulf-0652"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Rinsing after an inhaled steroid removes drug deposited in the mouth, which prevents oral thrush and hoarseness.",
-   "explanations_wrong": [
-    "A preventer is taken regularly, not only when symptoms appear.",
-    "Swallowing the dose does not treat the airways.",
-    "The reliever is used first when both are needed to open the airways."
-   ],
+   "explanations_wrong": {
+    "1": "A preventer is taken regularly, not only when symptoms appear.",
+    "2": "Swallowing the dose does not treat the airways.",
+    "3": "The reliever is used first when both are needed to open the airways."
+   },
    "key_point": "Inhaled steroid: rinse and spit afterwards.",
    "id": "gulf-0653"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Alendronate is poorly absorbed with food and can irritate the oesophagus, so it is taken with water on an empty stomach and the patient stays upright.",
-   "explanations_wrong": [
-    "Taking it with food reduces absorption, and lying down risks oesophageal damage.",
-    "Calcium taken at the same time reduces absorption of the drug.",
-    "It is a regular treatment, not a pain reliever."
-   ],
+   "explanations_wrong": {
+    "1": "Taking it with food reduces absorption, and lying down risks oesophageal damage.",
+    "2": "Calcium taken at the same time reduces absorption of the drug.",
+    "3": "It is a regular treatment, not a pain reliever."
+   },
    "key_point": "Alendronate: empty stomach, water, upright for 30 minutes.",
    "id": "gulf-0654"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Iron turns the stool black and is better absorbed with vitamin C, and treatment continues for months after the haemoglobin corrects to refill the stores.",
-   "explanations_wrong": [
-    "Stopping early leaves the iron stores depleted again.",
-    "Tea contains tannins that reduce how much iron is absorbed from the tablet.",
-    "Black stools are an expected effect of iron, not evidence of bleeding."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping early leaves the iron stores depleted again.",
+    "2": "Tea contains tannins that reduce how much iron is absorbed from the tablet.",
+    "3": "Black stools are an expected effect of iron, not evidence of bleeding."
+   },
    "key_point": "Iron: black stools expected, take with vitamin C, complete the course.",
    "id": "gulf-0655"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "A vaso-occlusive crisis is treated with hydration to reduce sickling, oxygen if the saturation is low, and prompt analgesia, often with opioids.",
-   "explanations_wrong": [
-    "Fluid restriction increases blood viscosity and worsens sickling.",
-    "Cold causes vasoconstriction and increases the pain.",
-    "Delaying analgesia prolongs severe suffering without benefit."
-   ],
+   "explanations_wrong": {
+    "1": "Fluid restriction increases blood viscosity and worsens sickling.",
+    "2": "Cold causes vasoconstriction and increases the pain.",
+    "3": "Delaying analgesia prolongs severe suffering without benefit."
+   },
    "key_point": "Sickle crisis: fluids, oxygen if hypoxic, prompt analgesia.",
    "id": "gulf-0656"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "A very low neutrophil count means a fever can be the first sign of life-threatening infection, so it is reported immediately and sources of environmental organisms are avoided.",
-   "explanations_wrong": [
-    "Soft cheese and unwashed salad carry a high risk of infection.",
-    "Shared facilities need cleaning to reduce exposure.",
-    "Waiting for a clinic visit can allow sepsis to develop."
-   ],
+   "explanations_wrong": {
+    "1": "Soft cheese and unwashed salad carry a high risk of infection.",
+    "2": "Shared facilities need cleaning to reduce exposure.",
+    "3": "Waiting for a clinic visit can allow sepsis to develop."
+   },
    "key_point": "Neutropenia: no fresh flowers, report fever immediately.",
    "id": "gulf-0657"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Burning at the site suggests extravasation, so the infusion is stopped, the cannula left in place so the drug can be aspirated or an antidote given, and the protocol followed.",
-   "explanations_wrong": [
-    "Flushing pushes more drug into the tissues.",
-    "Removing the cannula may lose the route for aspiration and antidote.",
-    "Continuing the infusion increases tissue damage."
-   ],
+   "explanations_wrong": {
+    "1": "Flushing pushes more drug into the tissues.",
+    "2": "Removing the cannula may lose the route for aspiration and antidote.",
+    "3": "Continuing the infusion increases tissue damage."
+   },
    "key_point": "Extravasation: stop, leave the cannula, follow the protocol.",
    "id": "gulf-0658"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Patient-controlled analgesia is safe only when the patient who feels the pain controls the dose, because a relative pressing it for a sleeping patient can cause oversedation and respiratory depression.",
-   "explanations_wrong": [
-    "A relative pressing it for him can deliver opioid while he is unaware, which risks respiratory depression.",
-    "The pump locks out repeated presses, so rapid pressing gives no extra relief but can add nausea and sedation.",
-    "Waiting for severe pain makes it harder to control and delays recovery."
-   ],
+   "explanations_wrong": {
+    "1": "A relative pressing it for him can deliver opioid while he is unaware, which risks respiratory depression.",
+    "2": "The pump locks out repeated presses, so rapid pressing gives no extra relief but can add nausea and sedation.",
+    "3": "Waiting for severe pain makes it harder to control and delays recovery."
+   },
    "key_point": "PCA: the patient presses the button, nobody else.",
    "id": "gulf-0659"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "Absent bowel sounds with distension and nausea after abdominal surgery indicate ileus, so oral intake is withheld and the finding reported.",
-   "explanations_wrong": [
-    "Flatus with a soft abdomen suggests returning bowel function.",
-    "Bowel sounds in all quadrants is a normal finding.",
-    "Hunger without distension does not suggest ileus."
-   ],
+   "explanations_wrong": {
+    "1": "Flatus with a soft abdomen suggests returning bowel function.",
+    "2": "Bowel sounds in all quadrants is a normal finding.",
+    "3": "Hunger without distension does not suggest ileus."
+   },
    "key_point": "Ileus: silent abdomen, distension, nausea; keep nil by mouth.",
    "id": "gulf-0660"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "Emptying at about one third full prevents leakage and weight problems, and a regular change schedule protects the skin around the stoma.",
-   "explanations_wrong": [
-    "A full pouch becomes heavy and leaks, damaging the skin.",
-    "Changing several times a day irritates the skin unnecessarily.",
-    "Alcohol dries and damages the stoma and surrounding skin."
-   ],
+   "explanations_wrong": {
+    "1": "A full pouch becomes heavy and leaks, damaging the skin.",
+    "2": "Changing several times a day irritates the skin unnecessarily.",
+    "3": "Alcohol dries and damages the stoma and surrounding skin."
+   },
    "key_point": "Colostomy: empty at one third, change on schedule, gentle cleaning.",
    "id": "gulf-0661"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Catheter-associated infection is treated by reporting, culturing as directed and removing the catheter as soon as it is no longer needed.",
-   "explanations_wrong": [
-    "Changing the bag alone does not treat infection.",
-    "Cranberry juice does not treat a catheter-associated infection.",
-    "Clamping the catheter retains infected urine."
-   ],
+   "explanations_wrong": {
+    "1": "Changing the bag alone does not treat infection.",
+    "2": "Cranberry juice does not treat a catheter-associated infection.",
+    "3": "Clamping the catheter retains infected urine."
+   },
    "key_point": "Catheter infection: report and remove the catheter if not needed.",
    "id": "gulf-0662"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "Acute onset with fluctuating attention and hallucinations is delirium, which needs a search for the cause, most often infection, pain, constipation or drugs.",
-   "explanations_wrong": [
-    "Dementia develops slowly over months or years.",
-    "Acute confusion is not a normal part of admission and must be investigated.",
-    "A personality disorder does not present as acute fluctuating confusion."
-   ],
+   "explanations_wrong": {
+    "1": "Dementia develops slowly over months or years.",
+    "2": "Acute confusion is not a normal part of admission and must be investigated.",
+    "3": "A personality disorder does not present as acute fluctuating confusion."
+   },
    "key_point": "Acute fluctuating confusion: delirium, find the cause.",
    "id": "gulf-0663"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "Pre-eclampsia is raised blood pressure with proteinuria or other organ involvement, and a severe headache suggests severe disease needing urgent assessment.",
-   "explanations_wrong": [
-    "Mild ankle swelling alone is common in normal pregnancy.",
-    "Morning nausea does not indicate pre-eclampsia.",
-    "A food craving is unrelated to the diagnosis."
-   ],
+   "explanations_wrong": {
+    "1": "Mild ankle swelling alone is common in normal pregnancy.",
+    "2": "Morning nausea does not indicate pre-eclampsia.",
+    "3": "A food craving is unrelated to the diagnosis."
+   },
    "key_point": "Pre-eclampsia: high pressure plus proteinuria or symptoms.",
    "id": "gulf-0664"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "Pushing with contractions and resting in between uses the urge effectively while maintaining fetal oxygenation.",
-   "explanations_wrong": [
-    "Prolonged breath holding reduces maternal and fetal oxygenation.",
-    "Suppressing a strong urge can be difficult and does not help progress.",
-    "The legs are flexed apart, not held together."
-   ],
+   "explanations_wrong": {
+    "1": "Prolonged breath holding reduces maternal and fetal oxygenation.",
+    "2": "Suppressing a strong urge can be difficult and does not help progress.",
+    "3": "The legs are flexed apart, not held together."
+   },
    "key_point": "Second stage: push with contractions, rest between.",
    "id": "gulf-0665"
   },
@@ -411,11 +411,11 @@
     0
    ],
    "explanation_correct": "A small gush of blood with the cord lengthening and the uterus becoming firm and globular shows the placenta has separated and can be delivered.",
-   "explanations_wrong": [
-    "Less frequent contractions suggest the uterus is not contracting.",
-    "A falling blood pressure may indicate haemorrhage, not separation.",
-    "A rising soft fundus suggests atony rather than separation."
-   ],
+   "explanations_wrong": {
+    "1": "Less frequent contractions suggest the uterus is not contracting.",
+    "2": "A falling blood pressure may indicate haemorrhage, not separation.",
+    "3": "A rising soft fundus suggests atony rather than separation."
+   },
    "key_point": "Third stage: gush of blood and a lengthening cord mean separation.",
    "id": "gulf-0666"
   },
@@ -437,11 +437,11 @@
     0
    ],
    "explanation_correct": "A clean, dry cord with the nappy folded down dries and separates naturally, and redness, discharge or a bad smell are reported.",
-   "explanations_wrong": [
-    "Routine alcohol and tight dressings delay separation and can irritate.",
-    "A waterproof plaster traps moisture and encourages infection.",
-    "Shared baths increase the risk of infection."
-   ],
+   "explanations_wrong": {
+    "1": "Routine alcohol and tight dressings delay separation and can irritate.",
+    "2": "A waterproof plaster traps moisture and encourages infection.",
+    "3": "Shared baths increase the risk of infection."
+   },
    "key_point": "Cord: clean and dry, nappy folded below.",
    "id": "gulf-0667"
   },
@@ -463,11 +463,11 @@
     0
    ],
    "explanation_correct": "Newborns feed frequently, about eight to twelve times a day, and feeding on cues supports supply and weight gain.",
-   "explanations_wrong": [
-    "Four feeds a day is too few for a newborn.",
-    "Waiting for prolonged crying misses early cues and causes distress.",
-    "Six-hourly feeds with water risk poor intake and jaundice."
-   ],
+   "explanations_wrong": {
+    "1": "Four feeds a day is too few for a newborn.",
+    "2": "Waiting for prolonged crying misses early cues and causes distress.",
+    "3": "Six-hourly feeds with water risk poor intake and jaundice."
+   },
    "key_point": "Newborn: eight to twelve feeds in 24 hours on cues.",
    "id": "gulf-0668"
   },
@@ -489,11 +489,11 @@
     0
    ],
    "explanation_correct": "Lochia rubra changes to serosa and then alba over two to six weeks, and a return to bright red bleeding or an offensive smell needs reporting.",
-   "explanations_wrong": [
-    "Lochia is red first and lightens later, not the reverse.",
-    "Bright red bleeding with large clots after the first days suggests haemorrhage.",
-    "Green offensive lochia suggests infection."
-   ],
+   "explanations_wrong": {
+    "1": "Lochia is red first and lightens later, not the reverse.",
+    "2": "Bright red bleeding with large clots after the first days suggests haemorrhage.",
+    "3": "Green offensive lochia suggests infection."
+   },
    "key_point": "Lochia: red, then brown, then white.",
    "id": "gulf-0669"
   },
@@ -515,11 +515,11 @@
     0
    ],
    "explanation_correct": "Acute onset of elation, sleeplessness and persecutory beliefs soon after birth suggests puerperal psychosis, which is a psychiatric emergency with a risk of harm to mother and baby.",
-   "explanations_wrong": [
-    "Baby blues is mild and does not include delusions.",
-    "A week's delay is dangerous in puerperal psychosis.",
-    "Leaving her alone with the baby is unsafe."
-   ],
+   "explanations_wrong": {
+    "1": "Baby blues is mild and does not include delusions.",
+    "2": "A week's delay is dangerous in puerperal psychosis.",
+    "3": "Leaving her alone with the baby is unsafe."
+   },
    "key_point": "Postnatal psychosis: emergency, never leave mother and baby unobserved.",
    "id": "gulf-0670"
   },
@@ -541,11 +541,11 @@
     0
    ],
    "explanation_correct": "After birth the maternal glucose supply stops while the baby's insulin remains high, so the blood glucose falls and early feeding with monitoring is needed.",
-   "explanations_wrong": [
-    "Hyperglycaemia is not the expected problem in these babies.",
-    "Polycythaemia can occur but transfusion is not routine.",
-    "Fluid restriction is not the priority in these babies."
-   ],
+   "explanations_wrong": {
+    "1": "Hyperglycaemia is not the expected problem in these babies.",
+    "2": "Polycythaemia can occur but transfusion is not routine.",
+    "3": "Fluid restriction is not the priority in these babies."
+   },
    "key_point": "Infant of a diabetic mother: watch for hypoglycaemia.",
    "id": "gulf-0671"
   },
@@ -567,11 +567,11 @@
     0
    ],
    "explanation_correct": "Ovulation can return before the first period, so a reliable method is discussed even during exclusive breastfeeding.",
-   "explanations_wrong": [
-    "Exclusive breastfeeding reduces but does not eliminate the risk.",
-    "Ovulation can precede the first period, so waiting is unsafe.",
-    "Methods suitable for breastfeeding are available much sooner."
-   ],
+   "explanations_wrong": {
+    "1": "Exclusive breastfeeding reduces but does not eliminate the risk.",
+    "2": "Ovulation can precede the first period, so waiting is unsafe.",
+    "3": "Methods suitable for breastfeeding are available much sooner."
+   },
    "key_point": "Postpartum: breastfeeding is not reliable contraception.",
    "id": "gulf-0672"
   },
@@ -593,11 +593,11 @@
     0
    ],
    "explanation_correct": "A pulse deficit means some beats are too weak to produce a peripheral pulse, which reflects poor cardiac output and is reported with both rates.",
-   "explanations_wrong": [
-    "The difference is a real finding, not a measurement error.",
-    "A deficit is significant and should be reported.",
-    "Both rates are recorded because the difference is the finding."
-   ],
+   "explanations_wrong": {
+    "1": "The difference is a real finding, not a measurement error.",
+    "2": "A deficit is significant and should be reported.",
+    "3": "Both rates are recorded because the difference is the finding."
+   },
    "key_point": "Pulse deficit: record apical and radial, report the difference.",
    "id": "gulf-0673"
   },
@@ -619,11 +619,11 @@
     0
    ],
    "explanation_correct": "Elevating the calves on a pillow lifts the heels clear of the mattress, which removes the pressure that causes heel injury.",
-   "explanations_wrong": [
-    "Ring cushions concentrate pressure on the surrounding tissue.",
-    "Massaging reddened heels can damage fragile tissue further.",
-    "Continuous contact with the mattress allows pressure injury to develop."
-   ],
+   "explanations_wrong": {
+    "1": "Ring cushions concentrate pressure on the surrounding tissue.",
+    "2": "Massaging reddened heels can damage fragile tissue further.",
+    "3": "Continuous contact with the mattress allows pressure injury to develop."
+   },
    "key_point": "Heels: float them on a pillow under the calves.",
    "id": "gulf-0674"
   },
@@ -645,11 +645,11 @@
     0
    ],
    "explanation_correct": "A hoist with adequate staff protects the patient from a fall and the nurse from back injury, and the patient is told what will happen.",
-   "explanations_wrong": [
-    "Holding the nurse's neck risks injury to both.",
-    "Manual lifting under the arms risks injury to staff and patient.",
-    "Sliding unaided risks a fall in a patient who cannot bear weight."
-   ],
+   "explanations_wrong": {
+    "1": "Holding the nurse's neck risks injury to both.",
+    "2": "Manual lifting under the arms risks injury to staff and patient.",
+    "3": "Sliding unaided risks a fall in a patient who cannot bear weight."
+   },
    "key_point": "Non-weight-bearing transfer: hoist, two staff, explain first.",
    "id": "gulf-0675"
   },
@@ -671,11 +671,11 @@
     0
    ],
    "explanation_correct": "Risk assessment on admission identifies patients who need repositioning, support surfaces and skin care before damage occurs.",
-   "explanations_wrong": [
-    "Diet is assessed separately, though nutrition affects risk.",
-    "It informs the whole care plan, not only physiotherapy.",
-    "It does not replace inspecting the skin."
-   ],
+   "explanations_wrong": {
+    "1": "Diet is assessed separately, though nutrition affects risk.",
+    "2": "It informs the whole care plan, not only physiotherapy.",
+    "3": "It does not replace inspecting the skin."
+   },
    "key_point": "Assess pressure risk on admission to start prevention early.",
    "id": "gulf-0676"
   },
@@ -697,11 +697,11 @@
     0
    ],
    "explanation_correct": "Oxygen enriches the air around the patient, so it is kept away from flames and smoking, and the flow is changed only as prescribed.",
-   "explanations_wrong": [
-    "Petroleum products with oxygen increase the risk of fire.",
-    "Cylinders must be secured upright, not loose in the bed space.",
-    "Changing the flow without an order can cause harm."
-   ],
+   "explanations_wrong": {
+    "1": "Petroleum products with oxygen increase the risk of fire.",
+    "2": "Cylinders must be secured upright, not loose in the bed space.",
+    "3": "Changing the flow without an order can cause harm."
+   },
    "key_point": "Oxygen: no flames or smoking, flow only as prescribed.",
    "id": "gulf-0677"
   },
@@ -723,11 +723,7 @@
     0
    ],
    "explanation_correct": "Restraints restrict movement, so circulation, hydration and toileting are checked at regular intervals and the restraint is released as often as possible for the shortest time needed.",
-   "explanations_wrong": [
-    "Tightening increases the risk of injury and nerve damage.",
-    "Leaving the patient alone removes the monitoring the restraint requires.",
-    "Waiting until the end of the shift ignores the need for regular release."
-   ],
+   "explanations_wrong": {},
    "key_point": "Restraints: check circulation, meet needs, release regularly.",
    "id": "gulf-0678"
   },
@@ -749,11 +745,11 @@
     0
    ],
    "explanation_correct": "Structured handover with the situation, background, current assessment and what is needed next transfers the information that changes care.",
-   "explanations_wrong": [
-    "An unstructured account loses the priorities.",
-    "Diagnosis and room number omit the current state and the plan.",
-    "Unfinished tasks alone omit the patient's condition."
-   ],
+   "explanations_wrong": {
+    "1": "An unstructured account loses the priorities.",
+    "2": "Diagnosis and room number omit the current state and the plan.",
+    "3": "Unfinished tasks alone omit the patient's condition."
+   },
    "key_point": "Handover: situation, background, assessment, recommendation.",
    "id": "gulf-0679"
   },
@@ -775,11 +771,11 @@
     0
    ],
    "explanation_correct": "A competent adult can refuse treatment, so the nurse explores the reasons, confirms the decision is informed and documents it, while continuing care and reporting to the team.",
-   "explanations_wrong": [
-    "Pressure until he agrees undermines an informed decision.",
-    "A family member cannot consent for a competent adult.",
-    "Operating without consent is unlawful."
-   ],
+   "explanations_wrong": {
+    "1": "Pressure until he agrees undermines an informed decision.",
+    "2": "A family member cannot consent for a competent adult.",
+    "3": "Operating without consent is unlawful."
+   },
    "key_point": "Competent refusal: explore, confirm understanding, document.",
    "id": "gulf-0680"
   },
@@ -801,11 +797,7 @@
     0
    ],
    "explanation_correct": "Critical care beds go to patients who need the monitoring and treatment and can benefit from it, judged on clinical need rather than time or family pressure.",
-   "explanations_wrong": [
-    "Length of stay is not a clinical criterion.",
-    "Family requests do not determine clinical priority.",
-    "Futility means critical care would not benefit that patient."
-   ],
+   "explanations_wrong": {},
    "key_point": "Critical care priority: clinical need and likely benefit.",
    "id": "gulf-0681"
   }

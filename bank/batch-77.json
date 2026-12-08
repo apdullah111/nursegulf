@@ -8,7 +8,7 @@
   "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
  },
  "schema_notes": {
-  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (exactly 3), key_point.",
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
   "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
   "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
   "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
@@ -47,11 +47,11 @@
     0
    ],
    "explanation_correct": "Vitamin C aids absorption of oral iron, and dark stools are an expected effect rather than a reason to stop.",
-   "explanations_wrong": [
-    "Tea and coffee reduce iron absorption.",
-    "Iron is needed for weeks after symptoms improve to rebuild the stores.",
-    "Antacids reduce iron absorption and should be separated from the dose."
-   ],
+   "explanations_wrong": {
+    "1": "Tea and coffee reduce iron absorption.",
+    "2": "Iron is needed for weeks after symptoms improve to rebuild the stores.",
+    "3": "Antacids reduce iron absorption and should be separated from the dose."
+   },
    "key_point": "Oral iron: vitamin C helps, dark stools expected, finish the course.",
    "id": "gulf-1086"
   },
@@ -73,11 +73,11 @@
     0
    ],
    "explanation_correct": "Anti-inflammatory drugs damage the stomach lining and raise the risk of bleeding, so the prescriber needs to know and an alternative may be chosen.",
-   "explanations_wrong": [
-    "Taking it on an empty stomach increases irritation.",
-    "A larger dose increases the risk of ulceration and bleeding.",
-    "Aspirin adds to the bleeding risk rather than helping it."
-   ],
+   "explanations_wrong": {
+    "1": "Taking it on an empty stomach increases irritation.",
+    "2": "A larger dose increases the risk of ulceration and bleeding.",
+    "3": "Aspirin adds to the bleeding risk rather than helping it."
+   },
    "key_point": "Peptic ulcer: avoid anti-inflammatories unless the prescriber agrees.",
    "id": "gulf-1087"
   },
@@ -99,11 +99,11 @@
     0
    ],
    "explanation_correct": "Dairy foods are high in phosphate, so they are the group to review when phosphate is raised in kidney disease.",
-   "explanations_wrong": [
-    "White rice is low in phosphate.",
-    "Apples are low in phosphate and are not a food to limit here.",
-    "Boiled potato without skin is lower in phosphate than dairy."
-   ],
+   "explanations_wrong": {
+    "1": "White rice is low in phosphate.",
+    "2": "Apples are low in phosphate and are not a food to limit here.",
+    "3": "Boiled potato without skin is lower in phosphate than dairy."
+   },
    "key_point": "Raised phosphate in kidney disease: limit dairy.",
    "id": "gulf-1088"
   },
@@ -125,11 +125,11 @@
     0
    ],
    "explanation_correct": "Illness raises glucose even without food, so insulin continues with closer monitoring and early contact if control slips.",
-   "explanations_wrong": [
-    "Stopping insulin during illness risks ketoacidosis.",
-    "Extra insulin without a reading and advice risks hypoglycaemia.",
-    "Stopping checks leaves a dangerous change unnoticed."
-   ],
+   "explanations_wrong": {
+    "1": "Stopping insulin during illness risks ketoacidosis.",
+    "2": "Extra insulin without a reading and advice risks hypoglycaemia.",
+    "3": "Stopping checks leaves a dangerous change unnoticed."
+   },
    "key_point": "Sick day rules: keep insulin, check more, call if high.",
    "id": "gulf-1089"
   },
@@ -151,11 +151,11 @@
     0
    ],
    "explanation_correct": "Protecting the head, preventing injury from a fall and timing the seizure are the immediate priorities, with nothing put in the mouth.",
-   "explanations_wrong": [
-    "Holding the limbs can cause injury to the client and the nurse.",
-    "Putting anything in the mouth risks broken teeth and airway obstruction.",
-    "Leaving him unattended risks injury."
-   ],
+   "explanations_wrong": {
+    "1": "Holding the limbs can cause injury to the client and the nurse.",
+    "2": "Putting anything in the mouth risks broken teeth and airway obstruction.",
+    "3": "Leaving him unattended risks injury."
+   },
    "key_point": "Seizure: protect the head, time it, nothing in the mouth.",
    "id": "gulf-1090"
   },
@@ -177,11 +177,11 @@
     0
    ],
    "explanation_correct": "The time of onset decides whether time-limited treatments such as clot-dissolving therapy can be offered, so it is asked for precisely.",
-   "explanations_wrong": [
-    "The record matters, but the reason is the treatment window.",
-    "Ward allocation does not depend on the onset time.",
-    "Visiting hours are unrelated to onset."
-   ],
+   "explanations_wrong": {
+    "1": "The record matters, but the reason is the treatment window.",
+    "2": "Ward allocation does not depend on the onset time.",
+    "3": "Visiting hours are unrelated to onset."
+   },
    "key_point": "Suspected stroke: the exact onset time drives treatment.",
    "id": "gulf-1091"
   },
@@ -203,11 +203,11 @@
     0
    ],
    "explanation_correct": "Cool running water for around twenty minutes limits the depth of the burn, and it is the step that changes the outcome.",
-   "explanations_wrong": [
-    "Ice can cause further tissue damage.",
-    "Butter and oil hold heat in and risk infection.",
-    "Blisters protect the raw area and should be left intact."
-   ],
+   "explanations_wrong": {
+    "1": "Ice can cause further tissue damage.",
+    "2": "Butter and oil hold heat in and risk infection.",
+    "3": "Blisters protect the raw area and should be left intact."
+   },
    "key_point": "Scald: cool running water for about twenty minutes.",
    "id": "gulf-1092"
   },
@@ -229,11 +229,11 @@
     0
    ],
    "explanation_correct": "Sitting up and leaning forward keeps blood out of the throat, and steady pressure on the soft part of the nose stops the bleeding.",
-   "explanations_wrong": [
-    "Tipping the head back lets blood run into the throat and be swallowed.",
-    "Lying flat raises the pressure in the nose.",
-    "Blowing hard restarts the bleeding."
-   ],
+   "explanations_wrong": {
+    "1": "Tipping the head back lets blood run into the throat and be swallowed.",
+    "2": "Lying flat raises the pressure in the nose.",
+    "3": "Blowing hard restarts the bleeding."
+   },
    "key_point": "Nosebleed: sit up, lean forward, pinch ten minutes.",
    "id": "gulf-1093"
   },
@@ -255,11 +255,11 @@
     0
    ],
    "explanation_correct": "A slow staged rise lets the blood pressure adjust and prevents the fall that a sudden stand can cause.",
-   "explanations_wrong": [
-    "Standing quickly makes the drop in pressure worse.",
-    "Staying in bed adds weakness and risk of other problems.",
-    "Reducing fluids worsens the drop in blood pressure."
-   ],
+   "explanations_wrong": {
+    "1": "Standing quickly makes the drop in pressure worse.",
+    "2": "Staying in bed adds weakness and risk of other problems.",
+    "3": "Reducing fluids worsens the drop in blood pressure."
+   },
    "key_point": "Dizziness on standing: rise in stages, hold on.",
    "id": "gulf-1094"
   },
@@ -281,11 +281,11 @@
     0
    ],
    "explanation_correct": "A specimen taken before the first dose gives a true picture of the organism, which is what guides the choice of antibiotic.",
-   "explanations_wrong": [
-    "Antibiotics reduce the growth in the sample and obscure the result.",
-    "Waiting risks losing the chance to identify the organism.",
-    "Saliva does not show what is growing in the chest."
-   ],
+   "explanations_wrong": {
+    "1": "Antibiotics reduce the growth in the sample and obscure the result.",
+    "2": "Waiting risks losing the chance to identify the organism.",
+    "3": "Saliva does not show what is growing in the chest."
+   },
    "key_point": "Sputum culture before the first antibiotic dose.",
    "id": "gulf-1095"
   },
@@ -307,11 +307,11 @@
     0
    ],
    "explanation_correct": "Rest, support and arm position give a reading that can be compared from day to day, and a record shows the pattern.",
-   "explanations_wrong": [
-    "Measuring after exertion gives a falsely high reading.",
-    "Measuring only when unwell gives no baseline.",
-    "One reading can be misleading; a record is more useful."
-   ],
+   "explanations_wrong": {
+    "1": "Measuring after exertion gives a falsely high reading.",
+    "2": "Measuring only when unwell gives no baseline.",
+    "3": "One reading can be misleading; a record is more useful."
+   },
    "key_point": "Home blood pressure: rest first, correct position, keep a record.",
    "id": "gulf-1096"
   },
@@ -333,11 +333,11 @@
     0
    ],
    "explanation_correct": "Elevation reduces swelling, the full course treats the infection and spreading redness or fever means the treatment is not working.",
-   "explanations_wrong": [
-    "Long walking increases swelling and discomfort.",
-    "Stopping early risks the infection returning.",
-    "Direct heat on inflamed skin can burn and worsen it."
-   ],
+   "explanations_wrong": {
+    "1": "Long walking increases swelling and discomfort.",
+    "2": "Stopping early risks the infection returning.",
+    "3": "Direct heat on inflamed skin can burn and worsen it."
+   },
    "key_point": "Cellulitis: elevate, complete the course, report spread or fever.",
    "id": "gulf-1097"
   },
@@ -359,11 +359,11 @@
     0
    ],
    "explanation_correct": "Fibre, fluid and movement address the cause of slow transit and are the first measures before laxatives are needed.",
-   "explanations_wrong": [
-    "Regular strong laxatives are not the first step and can cause dependence.",
-    "Fruit provides fibre and helps rather than harms.",
-    "Less fluid makes stools harder."
-   ],
+   "explanations_wrong": {
+    "1": "Regular strong laxatives are not the first step and can cause dependence.",
+    "2": "Fruit provides fibre and helps rather than harms.",
+    "3": "Less fluid makes stools harder."
+   },
    "key_point": "Constipation: fibre, fluids, movement first.",
    "id": "gulf-1098"
   },
@@ -385,11 +385,11 @@
     0
    ],
    "explanation_correct": "A routine, less caffeine and lower light help sleep begin, and they are within the client's own control.",
-   "explanations_wrong": [
-    "Long afternoon naps make night sleep harder.",
-    "Coffee in the evening keeps him awake.",
-    "Staying in bed all day disturbs the sleep pattern further."
-   ],
+   "explanations_wrong": {
+    "1": "Long afternoon naps make night sleep harder.",
+    "2": "Coffee in the evening keeps him awake.",
+    "3": "Staying in bed all day disturbs the sleep pattern further."
+   },
    "key_point": "Poor sleep: routine, less evening caffeine, dim light.",
    "id": "gulf-1099"
   },
@@ -411,11 +411,11 @@
     0
    ],
    "explanation_correct": "A standing position, a full breath and a hard fast blow give a reading that can be compared, and the best of three is used.",
-   "explanations_wrong": [
-    "A gentle blow does not measure the peak flow.",
-    "Regular readings show the pattern, not only readings during attacks.",
-    "A shallow breath and slow blow underestimate the flow."
-   ],
+   "explanations_wrong": {
+    "1": "A gentle blow does not measure the peak flow.",
+    "2": "Regular readings show the pattern, not only readings during attacks.",
+    "3": "A shallow breath and slow blow underestimate the flow."
+   },
    "key_point": "Peak flow: stand, full breath, hard fast blow, best of three.",
    "id": "gulf-1100"
   },
@@ -437,11 +437,11 @@
     0
    ],
    "explanation_correct": "Folic acid taken before conception and through early pregnancy reduces the risk of neural tube defects, and the tube closes before many women know they are pregnant.",
-   "explanations_wrong": [
-    "Starting after confirmation misses the period when the tube closes.",
-    "All women planning pregnancy are advised to take it, not only those with a history.",
-    "The last month is too late for the protective effect."
-   ],
+   "explanations_wrong": {
+    "1": "Starting after confirmation misses the period when the tube closes.",
+    "2": "All women planning pregnancy are advised to take it, not only those with a history.",
+    "3": "The last month is too late for the protective effect."
+   },
    "key_point": "Folic acid: before conception through the first trimester.",
    "id": "gulf-1101"
   },
@@ -463,11 +463,11 @@
     0
    ],
    "explanation_correct": "A full bladder helps the view in early scanning, and the ultrasound itself is painless and safe.",
-   "explanations_wrong": [
-    "Fasting is not needed for an ultrasound.",
-    "Blood tests check things a scan cannot.",
-    "No sedation is used for a routine scan."
-   ],
+   "explanations_wrong": {
+    "1": "Fasting is not needed for an ultrasound.",
+    "2": "Blood tests check things a scan cannot.",
+    "3": "No sedation is used for a routine scan."
+   },
    "key_point": "Early ultrasound: full bladder, painless, safe.",
    "id": "gulf-1102"
   },
@@ -489,11 +489,11 @@
     0
    ],
    "explanation_correct": "Explaining the options with their timing lets her make an informed choice that fits her labour, which is her decision to make.",
-   "explanations_wrong": [
-    "No woman should be told she must cope without relief.",
-    "The choice belongs to the woman after explanation.",
-    "Telling her it will harm the baby is both untrue and coercive."
-   ],
+   "explanations_wrong": {
+    "1": "No woman should be told she must cope without relief.",
+    "2": "The choice belongs to the woman after explanation.",
+    "3": "Telling her it will harm the baby is both untrue and coercive."
+   },
    "key_point": "Labour analgesia: explain the options, she chooses.",
    "id": "gulf-1103"
   },
@@ -515,11 +515,11 @@
     0
    ],
    "explanation_correct": "Pushing with the urge and resting between contractions uses her effort well and keeps oxygen supply to the baby.",
-   "explanations_wrong": [
-    "Continuous pushing exhausts her and reduces placental oxygen.",
-    "Long breath holding reduces oxygen to the baby.",
-    "Holding back against a strong urge is difficult and can delay birth."
-   ],
+   "explanations_wrong": {
+    "1": "Continuous pushing exhausts her and reduces placental oxygen.",
+    "2": "Long breath holding reduces oxygen to the baby.",
+    "3": "Holding back against a strong urge is difficult and can delay birth."
+   },
    "key_point": "Second stage: push with contractions, rest between.",
    "id": "gulf-1104"
   },
@@ -541,11 +541,11 @@
     0
    ],
    "explanation_correct": "Evaporation from wet skin cools a newborn fast, and skin-to-skin contact with a warm cover keeps the temperature stable.",
-   "explanations_wrong": [
-    "The aim is warmth, not cleanliness.",
-    "Sleep is not the reason for drying.",
-    "Cord bleeding is not affected by drying the baby."
-   ],
+   "explanations_wrong": {
+    "1": "The aim is warmth, not cleanliness.",
+    "2": "Sleep is not the reason for drying.",
+    "3": "Cord bleeding is not affected by drying the baby."
+   },
    "key_point": "Newborn: dry at once, skin to skin, cover the head.",
    "id": "gulf-1105"
   },
@@ -567,11 +567,11 @@
     0
    ],
    "explanation_correct": "Labelling with date and time and using the oldest first keeps the milk safe and avoids waste, within the storage times given by local guidance.",
-   "explanations_wrong": [
-    "A whole day at room temperature is far too long.",
-    "Milk that has been thawed should not be refrozen.",
-    "An unlabelled bottle cannot be identified or dated."
-   ],
+   "explanations_wrong": {
+    "1": "A whole day at room temperature is far too long.",
+    "2": "Milk that has been thawed should not be refrozen.",
+    "3": "An unlabelled bottle cannot be identified or dated."
+   },
    "key_point": "Expressed milk: label with date and time, oldest used first.",
    "id": "gulf-1106"
   },
@@ -593,11 +593,11 @@
     0
    ],
    "explanation_correct": "Severe headache with visual change and upper abdominal pain are warning signs of pre-eclampsia and need assessment at once.",
-   "explanations_wrong": [
-    "Mild evening ankle swelling is common in pregnancy.",
-    "Tiredness alone is not a warning sign of pre-eclampsia.",
-    "Food cravings are not a sign of deterioration."
-   ],
+   "explanations_wrong": {
+    "1": "Mild evening ankle swelling is common in pregnancy.",
+    "2": "Tiredness alone is not a warning sign of pre-eclampsia.",
+    "3": "Food cravings are not a sign of deterioration."
+   },
    "key_point": "Pre-eclampsia warning: severe headache, visual change, epigastric pain.",
    "id": "gulf-1107"
   },
@@ -619,11 +619,11 @@
     0
    ],
    "explanation_correct": "Breastfeeding is not reliable contraception, and the choice should be made with advice on the options that suit her.",
-   "explanations_wrong": [
-    "Breastfeeding alone does not prevent pregnancy reliably.",
-    "Waiting a year leaves her without a plan.",
-    "Starting a method without her agreement is not the nurse's decision."
-   ],
+   "explanations_wrong": {
+    "1": "Breastfeeding alone does not prevent pregnancy reliably.",
+    "2": "Waiting a year leaves her without a plan.",
+    "3": "Starting a method without her agreement is not the nurse's decision."
+   },
    "key_point": "After birth: breastfeeding is not contraception; refer for advice.",
    "id": "gulf-1108"
   },
@@ -645,11 +645,11 @@
     0
    ],
    "explanation_correct": "Cleaning first and collecting the middle of the stream reduces contamination from the skin and gives a sample that reflects the bladder.",
-   "explanations_wrong": [
-    "The first part of the stream carries skin bacteria.",
-    "The timing of the hold does not replace the midstream technique.",
-    "Bag urine is not suitable for a midstream culture."
-   ],
+   "explanations_wrong": {
+    "1": "The first part of the stream carries skin bacteria.",
+    "2": "The timing of the hold does not replace the midstream technique.",
+    "3": "Bag urine is not suitable for a midstream culture."
+   },
    "key_point": "Midstream urine: clean, discard the start, collect the middle.",
    "id": "gulf-1109"
   },
@@ -671,11 +671,11 @@
     0
    ],
    "explanation_correct": "Position must be confirmed before every feed, because feeding into the lungs is dangerous; the required checks follow local policy.",
-   "explanations_wrong": [
-    "Taste is not a check of position.",
-    "The length of time in place does not confirm position.",
-    "Temperature matters for comfort but does not confirm placement."
-   ],
+   "explanations_wrong": {
+    "1": "Taste is not a check of position.",
+    "2": "The length of time in place does not confirm position.",
+    "3": "Temperature matters for comfort but does not confirm placement."
+   },
    "key_point": "NG feed: confirm tube position before every feed.",
    "id": "gulf-1110"
   },
@@ -697,11 +697,11 @@
     0
    ],
    "explanation_correct": "Left side lying with the knees up follows the course of the bowel and helps the fluid reach further with less discomfort.",
-   "explanations_wrong": [
-    "Lying flat with straight legs makes retention harder.",
-    "Sitting upright makes the fluid run out.",
-    "Standing is not a position for giving an enema."
-   ],
+   "explanations_wrong": {
+    "1": "Lying flat with straight legs makes retention harder.",
+    "2": "Sitting upright makes the fluid run out.",
+    "3": "Standing is not a position for giving an enema."
+   },
    "key_point": "Enema: left side lying, knees drawn up.",
    "id": "gulf-1111"
   },
@@ -723,11 +723,11 @@
     0
    ],
    "explanation_correct": "A cast cannot stretch, so swelling inside it can impair circulation; checking the fingers or toes for colour, warmth, movement and sensation catches that early.",
-   "explanations_wrong": [
-    "Drying of the cast is not the reason for the checks.",
-    "Cast colour does not indicate a problem with the limb.",
-    "Removal is a medical decision made on healing, not on these checks."
-   ],
+   "explanations_wrong": {
+    "1": "Removal is a medical decision made on healing, not on these checks.",
+    "2": "Cast colour does not indicate a problem with the limb.",
+    "3": "Drying of the cast is not the reason for the checks."
+   },
    "key_point": "Cast care: check colour, warmth, movement and sensation each round.",
    "id": "gulf-1112"
   },
@@ -749,11 +749,11 @@
     0
    ],
    "explanation_correct": "Working height, a slide sheet and a close load reduce the force on the spine, which is what prevents injury.",
-   "explanations_wrong": [
-    "Bending at the waist and pulling quickly loads the spine.",
-    "Twisting while lifting is a common cause of back injury.",
-    "A low bed forces reaching and poor posture."
-   ],
+   "explanations_wrong": {
+    "1": "Bending at the waist and pulling quickly loads the spine.",
+    "2": "Twisting while lifting is a common cause of back injury.",
+    "3": "A low bed forces reaching and poor posture."
+   },
    "key_point": "Moving a client: bed at working height, slide sheet, load close.",
    "id": "gulf-1113"
   },
@@ -775,11 +775,11 @@
     0
    ],
    "explanation_correct": "A competent client may refuse, and the nurse explains the risk, respects the decision and records it fully so the team can follow up.",
-   "explanations_wrong": [
-    "Giving a medicine against a competent refusal is assault.",
-    "Recording only the omission hides the reason and the discussion.",
-    "Threatening his place on the ward is coercion."
-   ],
+   "explanations_wrong": {
+    "1": "Giving a medicine against a competent refusal is assault.",
+    "2": "Recording only the omission hides the reason and the discussion.",
+    "3": "Threatening his place on the ward is coercion."
+   },
    "key_point": "Refusal: explain, respect, document fully.",
    "id": "gulf-1114"
   },
@@ -801,11 +801,11 @@
     0
    ],
    "explanation_correct": "The recommendation states what the nurse wants the next clinician to do, which is the action the handover exists to trigger.",
-   "explanations_wrong": [
-    "Identifying details belong with the situation.",
-    "A full medicine list is background.",
-    "Previous admissions are background, not a recommendation."
-   ],
+   "explanations_wrong": {
+    "1": "Identifying details belong with the situation.",
+    "2": "A full medicine list is background.",
+    "3": "Previous admissions are background, not a recommendation."
+   },
    "key_point": "SBAR: the recommendation says what should happen next.",
    "id": "gulf-1115"
   },
@@ -827,10 +827,10 @@
     "A urine output of 50 mL per hour"
    ],
    "explanation_correct": "Breathlessness on lying flat, a raised venous pressure, basal crackles and a rapid weight gain all point to too much fluid in the circulation and need reporting at once. Dry mucous membranes suggest the opposite, and a normal hourly output is reassuring.",
-   "explanations_wrong": [
-    "Dry mucous membranes suggest dehydration rather than overload.",
-    "An output of 50 mL per hour is a normal adult rate and does not indicate overload."
-   ],
+   "explanations_wrong": {
+    "4": "Dry mucous membranes suggest dehydration rather than overload.",
+    "5": "An output of 50 mL per hour is a normal adult rate and does not indicate overload."
+   },
    "key_point": "Fluid overload: orthopnoea, raised JVP, basal crackles, fast weight gain.",
    "correct_index": 0,
    "correct_indices": [
@@ -859,11 +859,11 @@
     "Signing the record before the client has taken the dose"
    ],
    "explanation_correct": "Identity, dose, route, expiry and appearance are the checks that prevent the common medication errors. Mixing clients' medicines, leaving them unattended and signing early all remove the safety of the check.",
-   "explanations_wrong": [
-    "Preparing two clients' medicines together is how a wrong-client error happens.",
-    "Medicines left at the bedside may be taken by the wrong person or not at all.",
-    "Signing before the dose is taken records something that has not happened."
-   ],
+   "explanations_wrong": {
+    "3": "Preparing two clients' medicines together is how a wrong-client error happens.",
+    "4": "Medicines left at the bedside may be taken by the wrong person or not at all.",
+    "5": "Signing before the dose is taken records something that has not happened."
+   },
    "key_point": "Medicine safety: right client, dose, route, expiry, sign after.",
    "correct_index": 0,
    "correct_indices": [
@@ -887,11 +887,11 @@
     "0.5"
    ],
    "explanation_correct": "0.25 mg is 250 micrograms, and dividing that by 125 micrograms per tablet gives two tablets.",
-   "explanations_wrong": [
-    "One tablet gives only 125 micrograms, half the prescribed dose.",
-    "Four tablets would give 500 micrograms, double the prescription.",
-    "Half a tablet gives 62.5 micrograms, a quarter of the dose."
-   ],
+   "explanations_wrong": {
+    "1": "One tablet gives only 125 micrograms, half the prescribed dose.",
+    "2": "Four tablets would give 500 micrograms, double the prescription.",
+    "3": "Half a tablet gives 62.5 micrograms, a quarter of the dose."
+   },
    "key_point": "Convert milligrams to micrograms before dividing by the stock strength.",
    "correct_index": 0,
    "correct_indices": [
@@ -915,11 +915,11 @@
     "Temperature 36.8 C"
    ],
    "explanation_correct": "Dry mucous membranes, dark scanty urine and a raised pulse all point to a fluid deficit in an older client after diarrhoea. Skin turgor is unreliable in older skin, the blood pressure is still maintained, and the temperature is normal.",
-   "explanations_wrong": [
-    "Skin turgor is a poor guide in older adults because the skin loses elasticity with age.",
-    "A pressure of 118/74 mmHg is maintained and does not indicate a deficit on its own.",
-    "A temperature of 36.8 C is normal and does not point to dehydration."
-   ],
+   "explanations_wrong": {
+    "3": "Skin turgor is a poor guide in older adults because the skin loses elasticity with age.",
+    "4": "A pressure of 118/74 mmHg is maintained and does not indicate a deficit on its own.",
+    "5": "A temperature of 36.8 C is normal and does not point to dehydration."
+   },
    "key_point": "Older adult dehydration: dry mouth, dark scanty urine, tachycardia.",
    "correct_index": 0,
    "correct_indices": [
