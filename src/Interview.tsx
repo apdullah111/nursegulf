@@ -54,6 +54,11 @@ const SourceLine = ({ source }: { source?: SourceRef | null }) => {
   return null;
 };
 
+/* What the page actually shows. The header used to count only the bank's own items, so a hospital
+   with 27 reported questions and 50 items read "50 questions" over a list of 27. */
+const shownQuestions = (c: Collection) =>
+  itemsOf(c).length + (c.reported || []).reduce((n, g) => n + (g.questions || []).length, 0);
+
 const Tile = ({ c, big }: { c: Collection; big?: boolean }) => (
   <span className={big ? 'iv-tile is-lg' : 'iv-tile'}>
     {c.logo ? (
@@ -76,7 +81,7 @@ const hasPhotograph = (c: Collection): boolean => {
 
 const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
   const n = itemsOf(c).length;
-  const meta = [c.city, n ? `${n} questions` : 'Hiring route'].filter(Boolean).join(' · ');
+  const meta = [c.city, shownQuestions(c) ? `${shownQuestions(c)} questions` : 'Hiring route'].filter(Boolean).join(' · ');
   const main = mainPhoto(c);
   const shown = main && photoMaxWidth(main.src) >= PHOTO_FLOOR ? main : null;
   return (
@@ -110,9 +115,10 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
 
 const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
   const n = itemsOf(c).length;
+  const shown = shownQuestions(c);
   const meta = c.kind === 'general'
-    ? `${n} questions · general, not one hospital's`
-    : [c.city, n ? `${n} questions` : 'Hiring route'].filter(Boolean).join(' · ');
+    ? `${shown} questions · general, not one hospital's`
+    : [c.city, shown ? `${shown} questions` : 'Hiring route'].filter(Boolean).join(' · ');
   return (
     <button className="iv-card" onClick={() => go('interview', c.id)}>
       <Tile c={c} />
@@ -141,7 +147,35 @@ const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
   </article>
 );
 
-const Read = ({ c }: { c: Collection }) => {
+/* The questions a candidate was actually asked here, in the order they were reported, each one
+   followed by the bank item that answers it where the bank has one. The answer opens in place: a
+   reader comparing a hospital's list against the bank should not lose their place, and the item
+   that answers a hospital's question often sits in another collection's set. */
+const ReportedQuestions = ({ c }: { c: Collection }) => {
+  const groups = (c.reported || [])
+    .map((g) => ({
+      title: String(g.title || '').trim(),
+      questions: (g.questions || []).filter((q) => String(q?.text || '').trim()),
+    }))
+    .filter((g) => g.questions.length);
+  if (!groups.length) return null;
+  return (
+    <div className="iv-asked">
+      {groups.map((g, gi) => (
+        <div className="iv-asked-g" key={g.title || `group-${gi}`}>
+          {g.title ? <h3 className="iv-asked-h">{g.title}</h3> : null}
+          <ol className="iv-asked-list">
+            {g.questions.map((q, qi) => (
+              <li className="iv-asked-q" key={`${gi}-${qi}`}>{q.text}</li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefined }) => {
   const accounts = accountItems(c);
   const generic = genericItems(c);
   /* A note arrives either as a string or as {text, source}. Both render; anything with no
@@ -166,7 +200,7 @@ const Read = ({ c }: { c: Collection }) => {
 
       {c.kind === 'hospital' ? (
         <section className="iv-block">
-          <h2>Reported from interviews</h2>
+          <ReportedQuestions c={c} />
           {reports.map((r) => (
             <div className="iv-report" key={r.text}>
               <p>{r.text}</p>
@@ -174,9 +208,15 @@ const Read = ({ c }: { c: Collection }) => {
             </div>
           ))}
           {accounts.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
-          {!accounts.length && !reports.length ? (
+          {!accounts.length && !reports.length && !(c.reported || []).length ? (
             <p className="iv-plain">No published account of this hospital's interview was found, so nothing here is attributed to it.</p>
           ) : null}
+        </section>
+      ) : null}
+
+      {c.kind !== 'hospital' && (c.reported || []).length ? (
+        <section className="iv-block">
+          <ReportedQuestions c={c} />
         </section>
       ) : null}
 
@@ -281,7 +321,7 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
 
 /* ------------------------------------------------------------------ page */
 
-const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string }) => {
+const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string; find: (id: string) => Item | undefined }) => {
   const tab = mode === 'test' ? 'test' : 'read';
   const n = itemsOf(c).length;
   /* A photograph is used only when the file on disk is wide enough to fill the slot without
@@ -325,7 +365,7 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
         <div className="iv-hero-txt">
           <h1>{c.name}</h1>
           <p className="iv-sub">
-            {[c.city, n ? `${n} questions` : 'hiring route'].filter(Boolean).join(' · ')}
+            {[c.city, shownQuestions(c) ? `${shownQuestions(c)} questions` : 'hiring route'].filter(Boolean).join(' · ')}
           </p>
         </div>
       </header>
@@ -377,7 +417,7 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
         </div>
       ) : null}
 
-      {tab === 'test' && n ? <Test c={c} go={go} /> : <Read c={c} />}
+      {tab === 'test' && n ? <Test c={c} go={go} /> : <Read c={c} find={find} />}
     </div>
   );
 };
@@ -406,6 +446,13 @@ export const Interview = ({
   }, [initial]);
 
   const bank = state.kind === 'ok' ? state.bank : null;
+  /* One index over every collection, so a hospital's reported question can open the answer that
+     lives in another hospital's set. Built once per bank load, not once per question. */
+  const find = useMemo(() => {
+    const byId = new Map<string, Item>();
+    for (const col of bank?.collections || []) for (const it of col.items || []) byId.set(it.id, it);
+    return (itemId: string) => byId.get(itemId);
+  }, [bank]);
   const list = useMemo(() => (bank ? sortedCollections(bank) : []), [bank]);
   const current = id ? list.find((c) => c.id === id) : undefined;
 
@@ -420,7 +467,7 @@ export const Interview = ({
     );
   }
 
-  if (current) return <CollectionPage c={current} go={go} mode={mode} />;
+  if (current) return <CollectionPage c={current} go={go} mode={mode} find={find} />;
 
   if (state.kind === 'loading') {
     return <div className="iv-wrap"><p className="iv-plain">Loading the bank…</p></div>;

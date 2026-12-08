@@ -66,6 +66,18 @@
 .iv-report p{margin:0;font:400 var(--fs-small)/1.65 var(--ff-body);color:var(--ink-2)}
 .iv-plain{margin:0 0 var(--sp-3);font:400 var(--fs-small)/1.65 var(--ff-body);color:var(--ink-3);max-width:60ch}
 .iv-tagline{margin:0 0 var(--sp-3);font:400 var(--fs-meta)/1.6 var(--ff-body);color:var(--ink-3);max-width:60ch}
+/* The questions a hospital's candidates were actually asked, and the bank answer behind each one
+   where the bank has it. The list is the reason the page exists, so it sits first and reads as a
+   list of questions, not as cards: the answer opens under the question it belongs to. */
+.iv-asked{margin:0 0 var(--sp-4)}
+.iv-asked-g+.iv-asked-g{margin-top:var(--sp-4)}
+.iv-asked-h{margin:0 0 var(--sp-2);font:650 var(--fs-meta)/1.4 var(--ff-head);color:var(--ink-3);letter-spacing:.02em}
+.iv-asked-list{margin:0;padding-left:1.15em;display:grid;gap:10px}
+.iv-asked-q{font:400 var(--fs-small)/1.6 var(--ff-body);color:var(--ink)}
+.iv-asked-a{margin-top:6px;padding:8px 11px;border:1px solid var(--line);border-radius:var(--r-3);background:var(--surface)}
+.iv-asked-a summary{cursor:pointer;font:600 var(--fs-meta)/1.5 var(--ff-head);color:var(--c-accent-ink)}
+.iv-asked-a[open] summary{margin-bottom:6px}
+.iv-asked-a .iv-answer,.iv-asked-a .iv-why,.iv-asked-a .iv-src{margin-left:0}
 
 .iv-q{padding:var(--sp-4) 0;border-top:1px solid var(--line)}
 .iv-q:first-of-type{border-top:0;padding-top:var(--sp-2)}

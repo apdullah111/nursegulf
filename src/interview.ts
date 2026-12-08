@@ -43,6 +43,19 @@ export type Report = { text: string; source?: Source };
 
 export type PhotoRec = { src: string; caption?: string; alt?: string; credit?: string; section?: string };
 
+/**
+ * One question a candidate was asked at a hospital's interview, and the bank items that answer it.
+ *
+ * The text is the question as it was reported, not our paraphrase of it: a list of what a panel
+ * asked is only useful to a reader if it is the thing they will hear. `items` is a pointer, not a
+ * claim that the item is the whole answer, and it is absent where the bank has nothing to point at.
+ */
+export type ReportedQuestion = { text: string; items?: string[] };
+
+/** A hospital's reported questions, grouped the way the report grouped them: by subject, or by
+ *  stage where the interview had stages. */
+export type ReportedGroup = { title?: string | null; questions: ReportedQuestion[] };
+
 export type Collection = {
   id: string;
   kind: 'general' | 'hospital';
@@ -67,6 +80,10 @@ export type Collection = {
   note?: string | null;
   hiring?: Hiring | null;
   notes?: Report[];
+  /** the questions people were actually asked here, in the order they were reported */
+  reported?: ReportedGroup[];
+  /** the heading over the reported questions, when the default one would be wrong */
+  reported_title?: string | null;
   items?: Item[];
 };
 
