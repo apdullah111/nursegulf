@@ -126,7 +126,11 @@
     }
     var c = client();
     if (!c) { state.ent = null; return Promise.resolve(null); }
-    return Promise.resolve(liveSession()).then(function (sess) {
+    return Promise.resolve(liveSession()).then(function (res) {
+      /* supabase-js v2 resolves { data: { session } }, so the wrapper object is truthy even for a
+         signed-out visitor: this guard let the query through with no token, and every anonymous
+         page view logged a 401 on the entitlements table. Read the session out of the wrapper. */
+      var sess = res && (res.data ? res.data.session : res);
       if (!sess) { state.ent = null; return null; }
       return c.from('entitlements').select('plan, granted_at').maybeSingle().then(function (res) {
         var row = res && res.data;
