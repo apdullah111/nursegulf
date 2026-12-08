@@ -83,33 +83,46 @@ def nhs(limit=900,start=1,end=700):
     return out
 
 # ---------------- HSE (IE) ----------------
+# about.hse.ie/jobs/job-search/ is the national health employer's own board, server-rendered,
+# ten vacancies a page, ?page=N pagination. The listing card itself carries the title, the
+# category, the county and the posting date, so no detail fetch is needed to decide a row.
+# Nursing and Midwifery is the board's own category, which is why the filter uses it rather
+# than the title alone: it catches midwifery, clinical nurse manager and advanced practice.
 def hse(limit=900):
-    links=[]; seen=set()
-    for page in range(-1,80):
-        u='https://about.hse.ie/jobs/job-search/' if page<0 else f'https://about.hse.ie/jobs/job-search/?page={page}'
-        try: x=get(u)
-        except Exception: break
-        new=0
-        for u,t in re.findall(r'href="(/jobs/job-search/[^"]+)"[^>]*>\s*([^<]{3,160})',x):
-            t=strip(t)
-            if not NURSE.search(t) or u in seen: continue
-            seen.add(u); new+=1
-            links.append(dict(title=t,employer='Health Service Executive',city='',
-                url='https://about.hse.ie'+u,source='HSE',sector='hospital',country='IE'))
-        if new==0: break
-    def det(c):
-        try:
-            p=get(c['url'],timeout=25)
-            pm=re.search(r'Date posted:\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})',p)
-            c['posted']=d(parse_uk(pm.group(1))) if pm else None
-        except Exception: c['posted']=None
-        return c
-    out=[]
-    with ThreadPoolExecutor(max_workers=12) as ex:
-        for c in ex.map(det,links):
-            out.append(c)
+    out=[]; seen=set()
+    for page in range(1,60):
+        u=f'https://about.hse.ie/jobs/job-search/?page={page}'
+        x=None
+        for attempt in range(4):
+            try: x=get(u,timeout=30); break
+            except Exception: time.sleep(2*(attempt+1))
+        if x is None: break
+        items=re.split(r'data-testid="hse-listing__item"',x)[1:]
+        if not items: break
+        new=0; page_new=0
+        for b in items:
+            m=re.search(r'href="(/jobs/job-search/[^"?]+/)"',b)
+            if not m: continue
+            path=m.group(1)
+            if path in seen: continue
+            seen.add(path); page_new+=1
+            t=re.search(r'href="'+re.escape(path)+r'"[^>]*>\s*([^<]{3,200})',b)
+            title=strip(t.group(1)) if t else ''
+            cat=re.search(r'Category:\s*([^<]{2,60})',b)
+            cat=strip(cat.group(1)) if cat else ''
+            if not title: continue
+            if not (cat.lower().startswith('nursing') or NURSE.search(title)): continue
+            cty=re.search(r'County:\s*([^<]{2,120})',b)
+            counties=[c.strip() for c in re.split(r',',strip(cty.group(1))) if c.strip()] if cty else []
+            tm=re.search(r'<time dateTime="([0-9]{4}-[0-9]{2}-[0-9]{2})',b)
+            new+=1
+            out.append(dict(title=title,employer='Health Service Executive',city=counties[0] if counties else '',
+                country='IE',url='https://about.hse.ie'+path,posted=tm.group(1) if tm else None,
+                source='HSE',sector='hospital',employment_type=None))
             if len(out)>=limit: break
-    print('hse links',len(links),file=sys.stderr)
+        if page_new==0: break
+        time.sleep(0.5)
+    print('hse rows',len(out),file=sys.stderr)
     return out
 
 # ---------------- Job Bank (CA) ----------------

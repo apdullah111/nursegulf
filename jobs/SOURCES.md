@@ -429,3 +429,13 @@ Requirements), dha.gov.ae (Sheryan registration, DataFlow PSV, DHA computer-base
 professional evaluation (mohap.gov.ae), DoH exams scheduled through Pearson VUE (pearsonvue.com/us/en/doh).
 Not verified: exam exemptions per authority, and whether one emirate's licence transfers to another. A reader
 who takes a Dubai job on an Abu Dhabi licence is the case that matters, and the note does not claim it works.
+
+## Ireland - HSE, rewritten 8 December 2026
+about.hse.ie/jobs/job-search/?page=N is the HSE's own national board, server-rendered, ten
+vacancies a page, 18 pages, 160 live vacancies at the time of reading. Each listing card
+carries the title, the board's own Category, the County and the posting date (ISO in the
+`dateTime` attribute), so a row is decided without a detail fetch and nothing is guessed.
+Filter is the board's own category "Nursing and Midwifery", not the title alone, which is
+what brings in midwifery, clinical nurse manager grades and advanced practice.
+Result: 43 nursing and midwifery vacancies from 1 employer, every one with a posted date and
+a county, replacing the single IE row the feed carried before. robots.txt allows the path.
