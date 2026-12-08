@@ -17,7 +17,12 @@
 --      caller's role, and it must fire the same way for the profile row created
 --      by the auth trigger and for the row the browser upserts.
 --   2. One backfill: every existing profile with a null verified_at gets the
---      single timestamp below. That is the one unverified test row.
+--      single timestamp below. That backfill hit 13 rows, not the one row this
+--      header first claimed: two of them were the rows the admin query counts as
+--      waiting, and the other 11 were profile rows whose email is null, which
+--      that query cannot see because a null never satisfies `not in (...)`.
+--      The header said one because it counted what the query reported rather
+--      than what the statement matched. The statement is the record.
 --
 -- What does not change:
 --   - the signup_codes table, ng_request_code() and ng_verify_code() stay

@@ -23,7 +23,10 @@ select
      where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
        and created_at >= now() - interval '7 days')                                     as last_7d,
   (select count(*) from public.profiles
-     where email = 'apdullahhassan8@gmail.com')                                         as owner_account;
+     where email = 'apdullahhassan8@gmail.com')                                         as owner_account,
+  /* A null email never satisfies `not in (...)`, so every count above silently drops those rows.
+     Reported here rather than filtered in, so the gap shows instead of disappearing. */
+  (select count(*) from public.profiles where email is null)                           as rows_without_email;
 
 -- 2. Who is waiting, newest first, with the code to send by hand.
 --    One line per person: when they signed up, their name, email and phone,
