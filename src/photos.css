@@ -153,3 +153,12 @@
   font: 500 var(--fs-meta)/1.4 var(--ff-body);
   color: rgba(255, 255, 255, .72);
 }
+
+/* The general shelf sits above the countries as one card. Alone in a two-column grid
+   it left half a row empty before any content, which reads as something that failed
+   to load; across the row it reads as the shelf's front door. Only this card: a lone
+   trailing tile at the end of a country is the normal shape of a grid. */
+@media (max-width: 919px) {
+  .ph-tile--general { grid-column: 1 / -1; }
+  .ph-tile--general .ph-shot--text { aspect-ratio: auto; min-height: 116px; justify-content: center; }
+}

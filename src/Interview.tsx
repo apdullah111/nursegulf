@@ -52,7 +52,7 @@ const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
     ? `${n} questions · general, not one hospital's`
     : [c.city, n ? `${n} questions` : 'Hiring route'].filter(Boolean).join(' · ');
   return (
-    <HospitalTile
+    <HospitalTile wide={c.kind === 'general'}
       href={pageHref(c)}
       name={c.name}
       meta={meta}
@@ -241,11 +241,11 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
       ) : null}
 
       {n ? (
-        <div className="iv-switch" role="tablist" aria-label="How to use this set">
+        <div className="sec-tabs iv-tabs" role="tablist" aria-label="How to use this set">
           <button
             role="tab"
             aria-selected={tab === 'read'}
-            className={'iv-switch-btn' + (tab === 'read' ? ' on' : '')}
+            className={tab === 'read' ? 'on' : ''}
             onClick={() => go('interview', c.id, 'read')}
           >
             <IconBook size={16} stroke={1.9} /> Read
@@ -253,10 +253,10 @@ const CollectionPage = ({ c, go, mode }: { c: Collection; go: (n: string, a?: st
           <button
             role="tab"
             aria-selected={tab === 'test'}
-            className={'iv-switch-btn' + (tab === 'test' ? ' on' : '')}
+            className={tab === 'test' ? 'on' : ''}
             onClick={() => go('interview', c.id, 'test')}
           >
-            <IconTarget size={16} stroke={1.9} /> Test yourself
+            <IconTarget size={16} stroke={1.9} /> Test yourself <b>{n}</b>
           </button>
         </div>
       ) : null}

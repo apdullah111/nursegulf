@@ -46,8 +46,8 @@ export function PhotoImage({ photo, sizes = TILE_SIZES, eager = false }: { photo
  * same slot when there is neither. A link, so a tile can be opened in a new tab
  * and a crawler can follow it.
  */
-export function HospitalTile({ href, name, meta, photo, logo, onClick }: {
-  href: string; name: string; meta?: string; photo?: Photo | null; logo?: string;
+export function HospitalTile({ href, name, meta, photo, logo, wide, onClick }: {
+  href: string; name: string; meta?: string; photo?: Photo | null; logo?: string; wide?: boolean;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const body = photo ? (
@@ -69,7 +69,7 @@ export function HospitalTile({ href, name, meta, photo, logo, onClick }: {
     </span>
   );
   return (
-    <a className="ph-tile ui-card" href={href} onClick={onClick}>
+    <a className={'ph-tile ui-card' + (wide ? ' ph-tile--general' : '')} href={href} onClick={onClick}>
       {body}
       {logo && photo ? null : null}
     </a>

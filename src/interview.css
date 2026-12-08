@@ -49,11 +49,8 @@
 .iv-credit a{color:var(--ink-3);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
 .iv-credit a:hover{color:var(--c-accent-ink)}
 
-.iv-switch{display:inline-flex;gap:3px;padding:3px;margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface)}
-.iv-switch-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:0;border-radius:var(--r-pill);background:none;
-  color:var(--ink-2);font:600 var(--fs-small)/1 var(--ff-body);cursor:pointer;min-height:36px}
-.iv-switch-btn:hover{color:var(--ink)}
-.iv-switch-btn.on{background:var(--c-accent-soft);color:var(--c-accent-ink);box-shadow:inset 0 0 0 1px var(--c-accent-line)}
+/* the Read / Test control is the site's own tab strip; only its spacing is local */
+.iv-tabs{margin:0 0 var(--sp-4)}
 
 .iv-block{margin:0 0 var(--sp-6)}
 .iv-block h2{margin:0 0 var(--sp-3);font:700 var(--fs-sec)/1.25 var(--ff-head);color:var(--ink);letter-spacing:var(--ls-head)}
