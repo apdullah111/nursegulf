@@ -476,3 +476,15 @@ posting that every status-code check will call live. So a row is verified by its
 job, and where the page offers an apply control, by that control being present. The same shape
 cuts the other way: a listing page that renders with navigation and no postings (Bahrain
 Specialist Hospital) is a listing that does not publish, not an employer with no vacancies.
+
+## Dr Sulaiman Al Habib (HMG), automated 8 December 2026
+talents.hmg.com/jobs is JavaScript, and the list it draws comes from an Elevatus call that answers a
+plain GET with no cookies and no login:
+GET https://dammam-core-api.elevatus.io/api/v1/jobs?language_profile_uuid=14613182-02fa-449b-b78f-296f9d6be59a&itemQuery=nurse&limit=200&page=N
+with Accept: application/json, Accept-Language: en, Accept-Company and Accept-Account.
+Those two headers are public tenant identifiers that any visitor's browser sends when the open
+careers page loads, not credentials; the API answered a fresh client with none of them present as a
+session. Read once per build, one query per keyword (nurse, nursing, midwife), paginated by the
+response's own pages count. Nine nursing requisitions, matching the nine rows that were read by hand
+exactly - same titles, dates, cities and posting uris - so the adapter replaced the hand read rather
+than changing the feed. Posting URL: https://talents.hmg.com/jobs/{uri}.
