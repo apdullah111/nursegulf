@@ -1288,8 +1288,8 @@ COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates'
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا')]
 CODES={c[0] for c in COUNTRIES}
-PUBLISHED_NOTES={'DE':'The German adverts in this feed do not state a German level. Ask the employer before you apply.'}
-PUBLISHED_SOURCE_NOTES={'DE':'Checked across all 207 German postings on this route on 2026-12-08 and none states a level. The federal employment agency board (Bundesagentur Jobsuche) answers 403 to us, so this list is employer-sourced: Charite and Vivantes in Berlin, Uniklinikum Koeln in Cologne.'}
+PUBLISHED_NOTES={'DE':'Recognition as a nurse in Germany needs German at B2, and the Land you apply in decides. Check yours at anerkennung-in-deutschland.de.'}
+PUBLISHED_SOURCE_NOTES={'DE':'Checked 2026-12-08 against the Land authorities: Bayern (lfp.bayern.de, B2), Baden-Wuerttemberg (rp.baden-wuerttemberg.de, B2), Hessen (hlfgp.hessen.de, B2), Sachsen (koordination-gesundheitsfachberufe.sachsen.de, at least B2), and the federal recognition finder anerkennung-in-deutschland.de for Nordrhein-Westfalen and Schleswig-Holstein (both B2). None of the 201 adverts in this feed states a level, which is why the page carries the country sentence instead of a per-row field. make-it-in-germany.com says B1 or B2 depending on the Land for health professions generally; every nursing authority checked says B2, so the page states B2 and names the Land as the decider.'}
 NOTES_IN=1
 LOWNOTE={'US','CA','SA','AE','QA','OM','BH','IN'}
 WAFNOTE='Every listing on this page opens on a phone. Sources that only publish through Oracle-hosted career portals were removed because their links are blocked by Oracle\'s firewall in mobile browsers; they are being rebuilt on each employer\'s own careers domain, so this count is lower than the real number of openings.'

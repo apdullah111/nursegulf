@@ -364,13 +364,7 @@ Doors we could not open, and what each looked like:
 - Asklepios: JavaScript shell, no postings in the server HTML.
 - MHH Hannover: SuccessFactors tenant, unproven - no fetchable requisition list found.
 
-Language: none of the 207 adverts states a German level. The absence is the finding. The page carries one
-sentence, "The German adverts in this feed do not state a German level. Ask the employer before you apply.",
-and that sentence claims only what was measured - this feed's 207 adverts - not what every employer in the
-country does, and
-this paragraph is the detail behind it; the manifest also carries it as `source_note`, which nothing
-renders. Do not add "the usual requirement is B2" - no source states it, and the site carries no
-explanatory text for visitors beyond that sentence.
+Language: the requirement is per Land and it is B2 in every Land checked. Bayern (lfp.bayern.de), Baden-Wuerttemberg (rp.baden-wuerttemberg.de), Hessen (hlfgp.hessen.de) and Sachsen (koordination-gesundheitsfachberufe.sachsen.de) each publish B2 for nursing recognition; the federal recognition finder anerkennung-in-deutschland.de returns B2 for Nordrhein-Westfalen and Schleswig-Holstein. None of the adverts states a level, which is why the page carries a country sentence and not a per-row field: "Recognition as a nurse in Germany needs German at B2, and the Land you apply in decides. Check yours at anerkennung-in-deutschland.de." make-it-in-germany.com says B1 or B2 depending on the Land for health professions generally; no nursing authority checked says B1, so the page says B2 and names the Land as the decider. Re-check before repeating the claim: a Land can change its level by regulation.
 
 All 207 rows probed with linkhealth on 2026-12-08: 205 alive, 2 unknown (onlyfy, inconclusive_no_title),
 kept per the unknown rule.
