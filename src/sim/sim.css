@@ -129,18 +129,22 @@
 .sim-shelf-h input{margin-left:auto; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink); font:inherit; font-size:var(--fs-meta); padding:6px 12px; min-width:130px}
 /* the category row is the control a hurried thumb reaches for most, so each tab is a 44 px
    target; the row scrolls, and a fade appears only on the side that still has more */
-.sim-cats-wrap{position:relative}
+.sim-cats-wrap{position:relative; min-width:0; overflow:hidden}
 .sim-cats-wrap::before,.sim-cats-wrap::after{content:''; position:absolute; top:0; bottom:0; width:24px; pointer-events:none; opacity:0; transition:opacity var(--dur-2); z-index:1}
 .sim-cats-wrap::before{left:0; background:linear-gradient(90deg,var(--c-surface),rgba(0,0,0,0))}
 .sim-cats-wrap::after{right:0; background:linear-gradient(270deg,var(--c-surface),rgba(0,0,0,0))}
 .sim-cats-wrap[data-fade="start"]::before,.sim-cats-wrap[data-fade="both"]::before{opacity:1}
 .sim-cats-wrap[data-fade="end"]::after,.sim-cats-wrap[data-fade="both"]::after{opacity:1}
-.sim-cats{display:flex; gap:8px; overflow-x:auto; padding:2px 0; scrollbar-width:none; overscroll-behavior-x:contain}
+.sim-cats{display:flex; gap:8px; min-width:0; overflow-x:auto; padding:2px 0; scrollbar-width:none; overscroll-behavior-x:contain}
 .sim-cats::-webkit-scrollbar{display:none}
 .sim-cats button{flex:0 0 auto; min-height:44px; min-width:44px; justify-content:center; background:var(--c-surface-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink-2); font:inherit; font-size:var(--fs-micro); font-weight:700; padding:0 14px; cursor:pointer; display:flex; gap:5px; align-items:center; white-space:nowrap}
 .sim-cats button i{font-style:normal; color:var(--c-ink-3); font-size:9px}
 .sim-cats button.on{background:var(--c-accent-soft); border-color:var(--c-accent-line); color:var(--c-accent-ink)}
-.sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2)}
+.sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2);
+  /* the list is the drawer's own viewport: whatever a card opens under itself stays inside the
+     panel instead of being drawn over the bay below its rounded edge */
+  max-height:46vh; overflow-y:auto; overscroll-behavior:contain; padding:2px 2px 10px}
+.sim-cell{scroll-margin-top:58px; scroll-margin-bottom:12px}
 .sim-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px; text-align:left; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-3); padding:8px; cursor:pointer; font:inherit; color:inherit; transition:transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2)}
 .sim-item:hover,.sim-item.on{border-color:var(--c-accent-line); transform:translateY(-1px); box-shadow:0 12px 24px -18px #000}
 .sim-item{position:relative}
@@ -166,7 +170,7 @@
 /* the strength under the name is a dose, and a dose is never clipped: it wraps
    to a second line and the tile grows instead */
 .sim-item-t i{font-style:normal; font-size:10px; color:var(--c-ink-3); line-height:1.3; overflow-wrap:break-word}
-.sim-item-cls{order:3; width:100%; text-align:center; font-size:8px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 5px; border-radius:3px; align-self:flex-start}
+.sim-item-cls{order:3; width:auto; max-width:100%; display:inline-flex; align-items:center; text-align:left; font-size:8px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 6px; border-radius:3px; align-self:flex-start; opacity:.9}
 
 /* the containers themselves: real shapes, no manufacturer branding */
 .sim-vial{position:relative; flex:0 0 auto; width:26px; height:38px; display:block}

@@ -613,7 +613,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
                   </>
                 ) : (
-                  <p className="sim-pump-hint">Drag a drug here</p>
+                  <p className="sim-pump-hint">Nothing infusing</p>
                 )}
               </div>
             </div>
@@ -873,7 +873,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                     setSel(sel === it.id ? null : it.id);
                     /* the destinations open under the card, so bring them into the drawer's
                        own viewport: an option below the fold is an option that is not there */
-                    window.setTimeout(() => cell?.scrollIntoView({ block: 'nearest' }), 60);
+                    window.setTimeout(() => {
+                      const d = cell?.querySelector('.sim-dests') as HTMLElement | null;
+                      (d || cell)?.scrollIntoView({ block: 'nearest' });
+                    }, 60);
                   }}
                 >
                   {verbFor(it)}
