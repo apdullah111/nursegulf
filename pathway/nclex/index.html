@@ -47,6 +47,17 @@
      and replays that click once the real gate is in place. The replay carries
      __ngReplay so this listener ignores it and the gate sees it normally. */
   var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
+  /* An account is only asked for on the mock exam, or once the ten free items are
+     used, so the ordinary first click has nothing to wait for: holding it for a
+     255 KB download would make the site feel slow for no gain. */
+  var gateCouldMatter = function () {
+    try {
+      if (/\/mock(\/|$)/.test(String(location.pathname || ''))) return true;
+      var s = JSON.parse(localStorage.getItem('ng.store.v2') || 'null');
+      var n = s && s.answers ? Object.keys(s.answers).length : 0;
+      return n >= 10;
+    } catch (err) { return true; }
+  };
   var hold = function (e) {
     if (window.NurseGulfAuth) return;          /* the real gate is armed and owns clicks */
     if (e.__ngReplay) return;
@@ -55,6 +66,7 @@
     if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast')) return;
     var hit = t.closest(INTERACTIVE);
     if (!hit || hit.disabled) return;
+    if (!gateCouldMatter()) return;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
@@ -85,8 +97,18 @@
         }
         if (target && target.isConnected) {
           target.dispatchEvent(again);
-        } else if (window.NurseGulfAuth && window.NurseGulfAuth.open) {
-          try { window.NurseGulfAuth.open(); } catch (err) { /* the gate stays closed, as before */ }
+        } else {
+          /* Nothing stands where the click was aimed. Ask for an account only if
+             this visitor actually needs one: a returning visitor whose session is
+             still loading must never be told to sign in. Give the session a
+             moment to arrive before deciding. */
+          var tries = 0;
+          (function settle() {
+            var A = window.NurseGulfAuth;
+            if (A && A.hasAccess && A.hasAccess()) return;
+            if (tries++ < 8) { setTimeout(settle, 400); return; }
+            if (A && A.open) { try { A.open(); } catch (err) { /* the gate stays closed, as before */ } }
+          })();
         }
       }, 0);
     });
@@ -255,7 +277,7 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-CuJad8XX.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-DNkH7l13.js"></script>
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CERUdcGg.css">
   <link rel="canonical" href="https://apdullah111.github.io/nursegulf/pathway/nclex/" />
   <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
