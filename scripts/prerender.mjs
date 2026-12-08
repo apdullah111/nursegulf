@@ -19,6 +19,7 @@ import { notFoundDocument } from './not-found.mjs';
 import { build as buildDrugLibrary } from './drug-shell.mjs';
 import { injectCoursesTag } from './courses-inline.mjs';
 import { SIM_BOOT_CSS, SIM_BOOT_BODY } from './sim-boot.mjs';
+import { citedDocuments, documentsSectionHtml } from './credits-sources.mjs';
 
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
    nodes, so the last one built is kept here rather than duplicated. */
@@ -346,7 +347,7 @@ for (const rel of APP_PATHS || []) {
      into the served HTML as well. It sits inside #root, so React replaces it on mount and a reader
      never sees it twice. */
   const license = rel === 'credits'
-    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>.</p></div>'
+    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + documentsSectionHtml(citedDocuments(INTERVIEW_BANK)) + '</div>'
     : '';
   /* App routes get their block from scripts/app-blocks.mjs. It sits inside #root, so React replaces
      it on mount and nobody reads it twice. */

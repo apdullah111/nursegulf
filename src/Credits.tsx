@@ -108,34 +108,10 @@ for (const row of IMAGES) {
    by the owner's rule, so this is where a reader can check a claim: the document, its terms, where
    to read it, and the sets it stands behind. Read from the bank at build time, so a document that
    arrives with a new set appears here without a second edit. */
-type Cited = { label: string; url: string; licence: string; sets: string[] };
-const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved)/i;
-const licenceOf = (label: string): string => {
-  for (const g of label.match(/\(([^()]*)\)/g) || []) if (TERMS.test(g)) return g.slice(1, -1);
-  const loose = label.match(/(duplication or distribution prohibited|no reproduction|no reuse terms stated|terms not stated|all rights (?:owned and )?reserved|cc\s*by[^,;)]*|cc0|public domain)/i);
-  return loose ? loose[0] : 'terms not recorded';
-};
-const CITED: Cited[] = (() => {
-  const map = new Map<string, Cited>();
-  const add = (s: any, setName: string) => {
-    if (!s || typeof s.label !== 'string' || !s.label.trim()) return;
-    const key = `${s.url || ''}|${s.label}`;
-    const row = map.get(key) || { label: s.label, url: typeof s.url === 'string' ? s.url : '', licence: licenceOf(s.label), sets: [] };
-    if (!row.sets.includes(setName)) row.sets.push(setName);
-    map.set(key, row);
-  };
-  for (const c of ((BANK as any).collections || [])) {
-    const setName = String(c.name || c.id);
-    for (const it of c.items || []) add(it.source, setName);
-    /* A reported question carries its own source on the question, not on a card item, and a set can
-       have some questions sourced and some not. Read both paths; add() ignores a question with none,
-       so a half-sourced set gains rows as the sources arrive and never a row with an empty label. */
-    for (const g of c.reported || []) for (const q of g.questions || []) add(q && q.source, setName);
-    if (c.hiring) add(c.hiring.source, setName);
-    for (const n of c.notes || []) add(n && n.source, setName);
-  }
-  return [...map.values()].sort((a, b) => a.label.localeCompare(b.label));
-})();
+/* One reader, shared with scripts/prerender.mjs, so the rows in the served HTML and the rows React
+   renders cannot drift apart. */
+import { citedDocuments } from '../scripts/credits-sources.mjs';
+const CITED = citedDocuments(BANK) as { label: string; url: string; licence: string; sets: string[] }[];
 
 export function Credits() {
   return (
