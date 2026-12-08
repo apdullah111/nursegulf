@@ -30,6 +30,10 @@ export type Vitals = {
   spo2: number; rr: number; temp: number;
   co: number; sv: number; svr: number; etco2: number;
   lactate: number; perfusion: number; fio2: number; pao2: number; paco2: number; sao2: number;
+  /** the beds the bedside reads: each is driven by its own terms, not by the systemic number */
+  cutaneous: number; renal: number; cerebral: number;
+  /** sympathetic tone: the baroreflex and the catecholamines in the line, 0 to 1 */
+  tone: number;
   /** airway pressures, only meaningful when the ventilator is running */
   peak: number; plateau: number;
   /** the rhythm the monitor is showing: organised, or fibrillating */
@@ -236,6 +240,12 @@ export class Sim {
   }
 
   /** Weight-adjusted rate in mcg/min, because adrenaline is dosed per kg. */
+  /** the rate a pump is actually delivering: zero unless it is running */
+  private infusing(id: string): number {
+    const p = this.pumps[id];
+    return p && p.running ? p.rate : 0;
+  }
+
   private mcgMin(drug: Drug): number {
     const p = this.pumps[drug.id];
     return perMinute(drug.unit, p.rate, this.scenario.weightKg);
@@ -256,6 +266,8 @@ export class Sim {
         spo2: clamp(this.spo2Lag * 100, 45, 100), rr: 0, temp: s.temp,
         co: this.cpr ? 1.6 : 0.2, sv: 0, svr: 9, etco2: this.cpr ? 12 : 4,
         lactate: s.lactate, perfusion: this.cpr ? 0.35 : 0.12,
+        cutaneous: this.cpr ? 0.12 : 0.04, renal: this.cpr ? 0.08 : 0.02,
+        cerebral: this.cpr ? 0.10 : 0.02, tone: 1,
         fio2: this.vent.on ? this.vent.fio2 : s.fio2,
         pao2: 40, paco2: 60, sao2: 0.55,
         peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
@@ -395,10 +407,61 @@ export class Sim {
        septic circulation can run a high cardiac output and still under-perfuse because the
        pressure is too low to drive it. Modelling it as flow alone made the bedside report a
        shocked patient as well perfused - 1 s cap refill and 90 mL of urine at a MAP of 54 -
-       which teaches a learner to believe the monitor over the patient. The head is empty
-       below about 40 mmHg and full by about 75; between those it scales the flow. */
+       which teaches a learner to believe the monitor over the patient.
+
+       This one is the systemic number and it stays systemic, because it drives lactate
+       clearance, which is whole-body. The bedside does not read it. Six findings off one
+       scalar cannot disagree with each other, and their disagreement is the reason to look at
+       the patient at all, so each bed below carries its own terms. */
     const pressureHead = clamp((map - 40) / 32, 0, 1.25);
     const perfusion = clamp((co / 5.2) * pressureHead, 0.05, 1.4);
+
+    /* Renal bed. Autoregulated across 80-180 mmHg, where renal blood flow and GFR are held
+       flat against perfusion pressure, and capped at the top rather than rising: a plateau
+       that rewards a higher pressure turns the model into an argument for over-pressurising,
+       which is the opposite of what the room should teach. Below 80 the head falls in
+       proportion to pressure, which is how the fall is described below the lower limit of
+       autoregulation ("renal autoregulation only operates at a renal perfusion pressure of
+       greater than 65-75 mm Hg, and renal blood flow decreases in proportion to renal
+       perfusion pressure below this critical threshold", Gastroenterology 2007, Figure 1A,
+       doi:10.1053/j.gastro.2007.10.055; the 80-180 plateau is stated in the abstract of
+       Physiological Reviews 2013, "Renal Autoregulation in Health and Disease",
+       doi:10.1152/physrev.00042.2012).
+
+       The extrapolation below 65 mmHg is the model's own. The source describes the fall as
+       proportional and prints no zero point, so this runs proportional to zero rather than
+       inventing an intercept: a labelled extrapolation, not a measured curve.
+
+       What the plateau's start means for the case is not an accident: at the MAP 65 this
+       scenario targets, renal perfusion is already off the plateau and falling. That is why a
+       nurse watches the urine rather than trusting a MAP of 65. */
+    const renalHead = map >= 80 ? 1 : Math.max(0, map) / 80;
+    const renalPerfusion = clamp((co / 5.2) * renalHead, 0.02, 1.4);
+
+    /* Cutaneous bed. Skin flow is not autoregulated: it is sympathetic, and the baroreflex and
+       the circulating catecholamines cut it early and hard as a compensatory response, which
+       is why a patient can be mottled to the knees with a MAP of 65 (adrenergic control of the
+       human cutaneous circulation, doi:10.1139/H09-076; mottling as heterogeneous cutaneous
+       vasoconstriction in septic shock, Ait-Oufella, Intensive Care Med 2011,
+       doi:10.1007/s00134-011-2163-y). The weights are model behaviour and carry no citation:
+       they set how fast the skin shuts down against a pressure deficit, the septic load and
+       the vasopressor in the line. */
+    const noradRate = this.infusing('noradrenaline');
+    const adrRate = this.infusing('adrenaline');
+    /* The baroreflex term carries the compensation and the septic load only nudges it: at the
+       start of warm septic shock the skin is warm and flushed with a low pressure, because the
+       tone has not come up yet. Weighting the load heavily pinned the tone at 1 from the first
+       second and mottled a patient who should look warm. */
+    const tone = clamp(0.55 * (90 - map) / 40 + 0.12 * this.sepsisLoad + 0.35 * (noradRate + adrRate), 0, 1);
+    const cutaneousPerfusion = clamp((co / 5.2) * (1 - 0.8 * tone), 0.04, 1.4);
+
+    /* Cerebral bed. Flat across 60-160 mmHg, falling below 60 in proportion to pressure.
+       Lassen's curve is the usual reference and its limits are an extrapolation rather than a
+       measured curve, which Physiological Reviews 2020 says plainly
+       (doi:10.1152/physrev.00022.2020). Glucose is not a state in this model, so mentation
+       carries cerebral flow and sedation and nothing else. */
+    const cerebralHead = map >= 60 ? 1 : Math.max(0, map) / 60;
+    const cerebralPerfusion = clamp((co / 5.2) * cerebralHead, 0.02, 1.4);
 
     /* Airway pressures. Compliance falls as shunt rises (a stiff, consolidated lung) and
        as the chest fills with volume; the peak carries a resistive term on top of the
@@ -416,6 +479,7 @@ export class Sim {
       rhythm: s.rhythm,
       sedation,
       lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
+      cutaneous: cutaneousPerfusion, renal: renalPerfusion, cerebral: cerebralPerfusion, tone,
     };
   }
 
@@ -497,8 +561,12 @@ export class Sim {
        accelerated glycolysis and regional hypoperfusion; the catecholamine term is why a
        vasopressor can hold the pressure while the lactate keeps climbing. */
     const clearance = clamp((this.v.perfusion - 0.55) * 0.16, -0.05, 0.11);
-    const noradR = this.pumps['noradrenaline']?.rate || 0;
-    const adrR = this.pumps['adrenaline']?.rate || 0;
+    /* A pump that is loaded but not running is not delivering anything. Reading `rate` alone
+       counted the label's starting rate as if it were in the line: a noradrenaline syringe set
+       up at 8 mcg/min and left stopped added the catecholamine term to lactate production and
+       to sympathetic tone from the first second of the scenario. */
+    const noradR = this.infusing('noradrenaline');
+    const adrR = this.infusing('adrenaline');
     const productionPerMin = 0.16 * this.sepsisLoad + 0.078 * clamp(noradR, 0, 2) + 0.096 * clamp(adrR, 0, 2);
     s.lactate = clamp(s.lactate + (productionPerMin - clearance) * dm, 0.4, 15);
     s.temp = lerp(s.temp, 37.4, 0.004 * dm);
@@ -536,39 +604,46 @@ export class Sim {
   assess(kind: 'capRefill' | 'mentation' | 'mottling' | 'urine' | 'chest' | 'skin'):
     { label: string; value: string; why: string } {
     const v = this.v, s = this.st;
-    const cap = clamp(4.5 - v.perfusion * 4, 1, 6);
+    const cap = clamp(4.5 - v.cutaneous * 4, 1, 6);
     switch (kind) {
       case 'capRefill':
-        return { label: 'Capillary refill', value: cap.toFixed(0) + ' s', why: 'perfusion ' + v.perfusion.toFixed(2) };
+        return { label: 'Capillary refill', value: cap.toFixed(0) + ' s', why: 'skin flow ' + v.cutaneous.toFixed(2) };
       case 'mentation': {
         const drowsy = v.sedation > 0.5;
-        const confused = !drowsy && (v.map < 60 || v.perfusion < 0.45);
+        const confused = !drowsy && v.cerebral < 0.55;
         return { label: 'Mentation',
           value: drowsy ? 'Rousable only to a shout' : confused ? 'Confused, slow to answer' : 'Alert and orientated',
-          why: 'sedation ' + v.sedation.toFixed(2) + ', MAP ' + v.map.toFixed(0) };
+          why: 'sedation ' + v.sedation.toFixed(2) + ', cerebral flow ' + v.cerebral.toFixed(2) };
       }
       case 'mottling': {
-        /* mottling is a skin-perfusion sign, not a tone sign: a warm septic patient with a low
-           SVR still mottles when the skin stops being perfused, so this keys on perfusion and
-           leaves skin temperature to carry the tone */
-        const mottled = v.perfusion < 0.35;
+        /* mottling is a skin finding, and skin flow is the body's own compensatory response,
+           so this reads the cutaneous term rather than the systemic one: a patient on a
+           vasopressor can be mottled to the knees with a MAP of 65, and that is the patient
+           this panel exists to show. */
+        const mottled = v.cutaneous < 0.35;
         return { label: 'Skin', value: mottled ? 'Mottled to the knees' : 'No mottling',
-          why: 'SVR ' + s.svr.toFixed(1) + ', perfusion ' + v.perfusion.toFixed(2) };
+          why: 'skin flow ' + v.cutaneous.toFixed(2) + ', SVR ' + s.svr.toFixed(1) };
       }
       case 'urine': {
-        const mlh = Math.round(clamp((v.perfusion - 0.35) * 90, 0, 90));
+        /* renal flow, then the hormonal response: hypoperfusion concentrates the urine through
+           ADH and the renin-angiotensin-aldosterone axis, so the same renal flow makes less
+           urine in a squeezed patient than in a warm one (urine output in critical illness,
+           PMC3224471). The 0.35 is model behaviour, not a measured number. */
+        const mlh = Math.round(clamp((v.renal - 0.35) * 90 * (1 - 0.35 * v.tone), 0, 90));
         return { label: 'Urine', value: mlh < 5 ? 'Nothing in the bag this hour' : mlh + ' mL in the last hour',
-          why: 'perfusion ' + v.perfusion.toFixed(2) };
+          why: 'renal flow ' + v.renal.toFixed(2) + ', tone ' + v.tone.toFixed(2) };
       }
       case 'chest': {
         const wet = s.vol > 0.95;
         return { label: 'Chest', value: wet ? 'Fine crackles at both bases' : 'Clear, equal both sides',
           why: 'volume ' + s.vol.toFixed(2) + ' L' };
       }
-      case 'skin':
+      case 'skin': {
+        const cold = v.cutaneous < 0.35, flushed = v.cutaneous > 0.9;
         return { label: 'Skin temperature',
-          value: s.svr > 10 ? 'Cool to the elbow' : s.svr < 7 ? 'Warm, flushed' : 'Warm peripherally',
-          why: 'SVR ' + s.svr.toFixed(1) };
+          value: cold ? 'Cool to the elbow' : flushed ? 'Warm, flushed' : 'Warm peripherally',
+          why: 'skin flow ' + v.cutaneous.toFixed(2) + ', SVR ' + s.svr.toFixed(1) };
+      }
     }
   }
 

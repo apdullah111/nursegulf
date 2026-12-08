@@ -355,7 +355,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         if (st) {
           const breath = chestMotion(s.t, s.v.rr);
           st.style.setProperty('--breath', breath.toFixed(3));
-          st.style.setProperty('--perf', String(Math.min(1.2, s.v.perfusion)));
+          st.style.setProperty('--perf', String(Math.min(1.2, s.v.cutaneous)));
           st.style.setProperty('--glow', (0.75 + 0.25 * Math.sin(s.t * 2.1)).toFixed(3));
         }
         acc += dt;
