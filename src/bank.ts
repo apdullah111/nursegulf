@@ -3,6 +3,7 @@
 
 import type { TrackId } from './taxonomy';
 import { sectionMeta } from './taxonomy';
+import { GROUP_OF_SECTION } from './generated/bank/groups';
 
 export type ItemType = 'mcq' | 'sata' | 'cloze' | 'highlight' | 'matrix' | 'bowtie' | 'case_study';
 
@@ -258,6 +259,99 @@ export function preloadReview() {
     })
     .catch(() => { reviewMap = new Map(); reviewListeners.forEach((f) => f()); });
   return reviewPromise;
+}
+
+/* One place that turns batch payloads into a Bank, so a full load and a single-section load cannot
+   drift apart in what they normalise or what they attach. */
+function assembleBank(results: { f: string; data?: any; error?: string }[]): Bank {
+  const byId = new Map<string, Item>();
+  const casesById = new Map<string, CaseStudy>();
+  const loaded: string[] = [];
+  const errors: string[] = [];
+  let disclaimer = '';
+  let title = '';
+  results.forEach((res: any) => {
+    if (res.error) { errors.push(`${res.f}: ${res.error}`); return; }
+    const data = res.data || {};
+    loaded.push(res.f);
+    if (!disclaimer && data.disclaimer) disclaimer = str(data.disclaimer);
+    if (!title && data.title) title = str(data.title);
+    arr(data.items).forEach((raw: any, k: number) => {
+      const item = normalizeItem(raw, k);
+      byId.set(item.id, item);
+    });
+    arr(data.cases).forEach((raw: any, k: number) => {
+      const c = normalizeCase(raw, k);
+      const prev = casesById.get(c.id);
+      casesById.set(c.id, prev ? { ...prev, ...c, exhibits: c.exhibits.length ? c.exhibits : prev.exhibits } : c);
+    });
+  });
+  const items = [...byId.values()];
+  items.forEach((item) => {
+    if (!item.caseId) return;
+    const c = casesById.get(item.caseId);
+    if (c) c.items.push(item);
+  });
+  const cases = [...casesById.values()].map((c) => ({
+    ...c,
+    items: c.items.sort((a, b) => cjRank(a.cjStep) - cjRank(b.cjStep)),
+  }));
+  const bank: Bank = { items, cases, loaded, errors, disclaimer, title };
+  attachReview(bank);
+  return bank;
+}
+
+/* A section's groups, resolved through taxonomy: the generated map is keyed by the bank's own raw
+   section value ("nclex|pharm"), while a route carries the taxonomy id ("pharmacology"). Comparing
+   the two directly silently loads the wrong group. */
+export function sectionGroupNumbers(track: TrackId, section: string): number[] {
+  const out = new Set<number>();
+  Object.entries(GROUP_OF_SECTION).forEach(([k, n]) => {
+    const [t, raw] = k.split('|');
+    if (t !== track) return;
+    if (sectionMeta(track, raw).id !== section) return;
+    out.add(n);
+  });
+  return [...out].sort((a, b) => a - b);
+}
+
+const sectionPromises = new Map<string, Promise<{ file: string; data: any }[]>>();
+
+/* Only the groups that can answer this section. Memoised per section, so opening another section
+   later fetches only what that one needs. */
+export function preloadSection(track: TrackId, section: string) {
+  const key = `${track}|${section}`;
+  let p = sectionPromises.get(key);
+  if (!p) {
+    const keys = Object.keys(bankModules).sort();
+    const wanted = sectionGroupNumbers(track, section).map((n) => keys[n - 1]).filter(Boolean) as string[];
+    p = Promise.all(wanted.map((k) => bankModules[k]())).then((mods) => mods.flatMap((m) => m.default));
+    sectionPromises.set(key, p);
+  }
+  return p;
+}
+
+/* A Bank holding one section, with the manifest's counts kept so every picker and badge that reads
+   counts still answers from metadata rather than from what happens to be loaded. */
+export async function loadBankSection(track: TrackId, section: string): Promise<Bank> {
+  const results: { f: string; data?: any; error?: string }[] = [];
+  try {
+    (await preloadSection(track, section)).forEach((b) => results.push({ f: b.file, data: b.data }));
+  } catch (e: any) {
+    results.push({ f: section, error: `Could not read this section's questions (${e?.message || e}).` });
+  }
+  const bank = assembleBank(results);
+  try {
+    const summary = await loadBankSummary();
+    bank.counts = summary.counts;
+    bank.topics = summary.topics;
+    bank.types = summary.types;
+    bank.totals = summary.totals;
+    bank.standalone = summary.standalone;
+    bank.casesByTrack = summary.casesByTrack;
+    bank.summary = summary.summary;
+  } catch { /* the manifest is a nicety here, not a requirement */ }
+  return bank;
 }
 
 export async function loadBank(opts: { fixtures?: boolean } = {}): Promise<Bank> {
