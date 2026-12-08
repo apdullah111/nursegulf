@@ -59,6 +59,14 @@ export async function extractFile(file: File): Promise<ExtractResult> {
     }
     return { text: '', kind: 'text', problem: 'That file type cannot be read here. A PDF, a Word document or plain text works.' };
   } catch (e: any) {
-    return { text: '', kind: 'text', problem: `The file could not be read: ${e?.message || 'unknown error'}.` };
+    // The library's own message ("Setting up fake worker failed: ... pdf.worker ...") is a wall of
+    // text on a phone and used to widen the page past the screen. One sentence for the person, and
+    // the detail in the console for whoever has to debug it.
+    if (typeof console !== 'undefined') console.warn('[cv] could not extract file', e);
+    return {
+      text: '',
+      kind: 'text',
+      problem: 'That file could not be read here. A PDF with selectable text, a Word document or plain text works; a scan has to be pasted in as text.',
+    };
   }
 }

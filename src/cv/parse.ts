@@ -71,6 +71,8 @@ export type ParsedCV = {
   items: string[];
   quantified: number;
   hasArabic: boolean;
+  /** the page is written in a script this reader has no vocabulary for (not Latin, not Arabic) */
+  scriptUnsupported: boolean;
   problems: string[];
 };
 
@@ -81,7 +83,7 @@ const MONTHS: Record<string, number> = {
 };
 
 const HEADINGS: { key: string; re: RegExp }[] = [
-  { key: 'summary', re: /^(professional\s+)?(summary|profile|objective|about me|personal statement|الملف الشخصي|نبذة|الهدف)/i },
+  { key: 'summary', re: /^(professional\s+)?(summary|profile|objective|about me|personal statement|الملف الشخصي|الملف المهني|نبذة|الهدف)/i },
   { key: 'experience', re: /^(work\s+|professional\s+|clinical\s+|nursing\s+)?(experience|employment|employment history|career history|work history|الخبرة|الخبرات|الخبرة العملية)/i },
   { key: 'education', re: /^(education|academic( background| qualifications| history)?|qualifications?|degrees?|التعليم|المؤهلات|المؤهل الدراسي)/i },
   { key: 'certifications', re: /^(certifications?|certificates?|licen[cs]es?|licen[cs]ures?|credentials|registrations?|training( and certifications)?|الشهادات|التراخيص|التسجيل|الدورات)/i },
@@ -90,7 +92,9 @@ const HEADINGS: { key: string; re: RegExp }[] = [
   { key: 'references', re: /^(references|المراجع|المعرفون)/i },
 ];
 
-const TITLE_RE = /\b(staff nurse|registered nurse|nurse|rn\b|rgn\b|midwife|charge nurse|head nurse|nurse manager|clinical instructor|nurse educator|practitioner|intern|trainee|supervisor|coordinator|specialist|ممرض|ممرضة|رئيسة تمريض)\b/i;
+// Arabic alternatives sit outside the \b group: JavaScript's \b is ASCII-only, so no boundary
+// ever falls beside an Arabic letter and an Arabic job title inside the group never matched.
+const TITLE_RE = /\b(staff nurse|registered nurse|nurse|rn\b|rgn\b|midwife|charge nurse|head nurse|nurse manager|clinical instructor|nurse educator|practitioner|intern|trainee|supervisor|coordinator|specialist)\b|ممرض|ممرضة|رئيسة تمريض|فني تمريض/i;
 
 const TOKEN = new RegExp(
   [
@@ -208,7 +212,9 @@ function employersIn(expText: string): Employer[] {
     })();
     const block = lines.slice(Math.max(0, h), end).join('\n');
     const iv = intervalsIn(lines[i]);
-    const isTraining = /clinical\s+(training|placement|rotation|attachment|practice)|training|internship|placement|تدريب/i.test(heading)
+    // An internship or a rotation year is supervised practice, not a post: the heading often says
+    // "Nurse Intern" or "امتياز" and nothing else, so those words count here too.
+    const isTraining = /clinical\s+(training|placement|rotation|attachment|practice)|training|internship|\bintern\b|\brotations?\b|placement|امتياز|تدريب/i.test(heading)
       && !/\b(staff|registered|charge|head|senior)\s+nurse\b/i.test(heading);
     entries.push({
       heading: heading.slice(0, 90),
@@ -227,6 +233,12 @@ export function parseCV(raw: string): ParsedCV {
   const text = norm(raw);
   const lines = text.split('\n').map((l) => l.replace(/\s+$/, ''));
   const problems: string[] = [];
+  // A CV in Malayalam or Tagalog would otherwise be scored against English patterns and told it
+  // has no licence and no dates. That is a confident wrong reading, so it is refused instead.
+  const letters = text.replace(/[^\p{L}]/gu, '');
+  const latin = (letters.match(/[A-Za-z]/g) || []).length;
+  const arabic = (letters.match(/[\u0600-\u06FF]/g) || []).length;
+  const scriptUnsupported = letters.length > 60 && (letters.length - latin - arabic) / letters.length > 0.5;
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
   if (wordCount < 60) problems.push('The text is very short. If the CV was scanned as an image, the words were never extracted.');
 
@@ -255,11 +267,26 @@ export function parseCV(raw: string): ParsedCV {
   const phoneRaw = (text.match(/(?:\+|00)\s?\d[\d\s\-().]{6,}\d/) || text.match(/\b0\d[\d\s\-().]{7,}\d/) || [''])[0].trim();
   const phoneInternational = /^(?:\+|00)/.test(phoneRaw);
   const links = Array.from(new Set(text.match(/(?:https?:\/\/|www\.)[^\s,;)]+/gi) || []));
-  const headerLines = lines.slice(0, 6).map((l) => l.trim()).filter(Boolean);
-  const nameCandidates = headerLines.filter((l) =>
-    l.length >= 5 && l.length <= 48 && !/@|\d{4}|http|www\.|\+\d|curriculum|resume|vitae|سيرة/i.test(l) &&
-    !HEADINGS.some((h) => h.re.test(l)) &&
-    /^[\p{L}][\p{L}\s.'-]+$/u.test(l) && l.split(/\s+/).length >= 2 && l.split(/\s+/).length <= 5);
+  // The name is not always in the first six lines: a two-column CV puts a photo, a nationality
+  // and a date of birth in a side column above it, and the name then sits further down the page.
+  // Look for the first line shaped like a person's name, stopping at the first section heading.
+  // No stopping at the first heading: a two-column CV opens with the side column's headings
+  // (LANGUAGES, SKILLS, LICENCE) and the name comes after them, further down the page.
+  const nameScope = lines.slice(0, 26).map((l) => l.trim()).filter(Boolean);
+  const looksLikeName = (l: string) => {
+    if (l.length < 5 || l.length > 48) return false;
+    // field lines, contact lines, links and anything with a number in it are not a name
+    if (/[@\d:\\/|,()\[\]+]|http|www\./i.test(l)) return false;
+    if (/curriculum|resume|vitae|سيرة/i.test(l)) return false;
+    if (HEADINGS.some((h) => h.re.test(l))) return false;
+    // Title Case Latin, two to four words, and no proficiency tail ("Arabic - native" is a language line)
+    if (/^\p{Lu}/u.test(l) && /^\p{L}[\p{Ll}'’.]*(?:\s+\p{L}[\p{Ll}'’.]*){1,3}$/u.test(l) &&
+      !/(native|fluent|good|basic|excellent|beginner|advanced|level)$/i.test(l)) return true;
+    // Arabic with no digits or punctuation: a name line and nothing else
+    if (/^[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+){1,4}$/.test(l)) return true;
+    return false;
+  };
+  const nameCandidates = nameScope.filter(looksLikeName);
   const name = nameCandidates[0] || '';
   const nameConsistent = nameCandidates.length <= 1 || nameCandidates.every((n) => n.toLowerCase() === nameCandidates[0].toLowerCase());
 
@@ -308,13 +335,18 @@ export function parseCV(raw: string): ParsedCV {
   const certLines = (sections.certifications || '') + '\n' + text;
   const certificates: CertHit[] = [];
   for (const it of ITEMS) {
-    if (!['registration', 'certification', 'education'].includes(it.cat)) continue;
-    if (it.cat === 'education') continue;
+    // A course that the vocabulary files as a skill (infection control, IV cannulation) is still a
+    // certificate when the CV prints it in the Certifications section, so it belongs in this list.
+    const onCertLine = it.where === 'Certifications';
+    if (it.cat !== 'registration' && it.cat !== 'certification' && !onCertLine) continue;
     const line = certLines.split('\n').find((l) => it.re.test(l));
     if (!line) continue;
     const trimmed = line.trim().slice(0, 160);
-    const yearMatch = trimmed.match(/((?:19|20)\d{2})/);
-    const year = yearMatch ? Number(yearMatch[1]) : null;
+    // The year that belongs to this certificate, not the first year on the line: "BLS (2025),
+    // ACLS (2024), Infection control (2023)" was giving 2025 to all three.
+    const at = it.re.exec(line)?.index ?? 0;
+    const years = Array.from(trimmed.matchAll(/((?:19|20)\d{2})/g)).map((x) => ({ y: Number(x[1]), at: x.index ?? 0 }));
+    const year = (years.find((x) => x.at >= at) ?? [...years].reverse().find((x) => x.at < at))?.y ?? null;
     let expires: string | null = null;
     let expired = false;
     const exp = trimmed.match(/(?:valid\s+(?:until|to|till)|expir\w*|renewal|ينتهي|صالح حتى)[^\d]{0,12}(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?((?:19|20)\d{2})/i);
@@ -349,6 +381,7 @@ export function parseCV(raw: string): ParsedCV {
     items,
     quantified,
     hasArabic: /[\u0600-\u06FF]/.test(text),
+    scriptUnsupported,
     problems,
   };
 }

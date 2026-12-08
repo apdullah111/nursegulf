@@ -42,22 +42,42 @@ const WEIGHT: Record<Severity, number> = { blocker: 3, gap: 2, minor: 1 };
 const has = (p: ParsedCV, prefix: string) => p.items.filter((id) => id.startsWith(prefix));
 
 /** numbers in the experience section that are not dates: what was done, how much, how many */
+const SPELLED_COUNT = /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|dozen|hundred)\b|اثنين|اثنان|ثلاثة|ثلاث|أربعة|أربع|خمسة|خمس|ستة|ست|سبعة|سبع|ثمانية|ثمان|تسعة|تسع|عشرة|عشر|اثنا عشر/gi;
 function evidenceCount(p: ParsedCV): number {
-  const body = p.experience.text.replace(/\b(19|20)\d{2}\b/g, ' ').replace(/\b\d{1,2}\/\d{1,2}\b/g, ' ');
-  const hits = body.match(/\b\d+\b/g) || [];
-  return hits.length;
+  // The profile paragraph counts: "12-bed unit", "four years in a tertiary hospital" is scale a
+  // reader takes from the top of the page even though it sits outside the Experience entries.
+  const body = (p.experience.text + '\n' + (p.sections.summary || '')).replace(/\b(19|20)\d{2}\b/g, ' ').replace(/\b\d{1,2}\/\d{1,2}\b/g, ' ');
+  const digits = (body.match(/\b\d+\b/g) || []).length;
+  // "six ventilated patients" is the same evidence as "6 ventilated patients", and a CV that
+  // writes its numbers out was being told it had none.
+  const spelled = (body.match(SPELLED_COUNT) || []).length;
+  return digits + spelled;
 }
+
+/** a licence line: the word for a licence, plus a body or a number that could be checked */
+const LICENCE_WORD = /licen[cs]e|licensure|registration|practising certificate|practice certificate|ترخيص|تسجيل/i;
+const LICENCE_BODY = /(\d{3,}|ministry|\bmoh\b|\bmohp\b|board|council|\bdha\b|\bdoh\b|qchp|scfhs|\bnmc\b|هيئة|وزارة)/i;
 
 export function readGeneral(p: ParsedCV): GeneralReading {
   const employers = p.experience.employers;
   const dated = employers.filter((e) => e.hasMonthDates).length;
   const titled = employers.filter((e) => e.hasTitle).length;
   const certsDated = p.certificates.filter((c) => c.year !== null).length;
-  const licence = p.items.some((id) => id.startsWith('reg_'));
+  // A named licence counts even when no register in the vocabulary lists it: a Gulf applicant
+  // often carries a home-country licence, and "Egyptian MoH licence 2021-44571" was being read
+  // as no licence at all.
+  const licence =
+    p.items.some((id) => id.startsWith('reg_')) ||
+    p.text.split('\n').some((l) => LICENCE_WORD.test(l) && LICENCE_BODY.test(l));
   const skills = has(p, 'sk_').length;
   const languages = has(p, 'lang_').length;
-  const first = p.text.slice(0, 400);
-  const roleLine = /\b(registered nurse|staff nurse|nurse|midwife|ممرض|ممرضة)\b/i.test(first);
+  // An email address containing "nurse" is not the same as saying what you are, so strip the
+  // contact block before reading the first lines, and keep Arabic outside the ASCII-only \b.
+  const first = p.text
+    .slice(0, 400)
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]{2,}/g, ' ')
+    .replace(/(?:https?:\/\/|www\.)\S+/gi, ' ');
+  const roleLine = /\b(registered nurse|staff nurse|nurse|midwife)\b|ممرض|ممرضة/i.test(first);
   const evidence = evidenceCount(p);
   const phoneOk = !!p.identity.phone && (p.identity.phoneInternational || /^\s*\+/.test(p.identity.phone));
 

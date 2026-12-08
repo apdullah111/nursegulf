@@ -28,7 +28,7 @@
   --cv-ease:cubic-bezier(.22,1,.36,1);
   --cv-fast:.5s;
 }
-.cv{display:flex;flex-direction:column;gap:22px}
+.cv{display:flex;flex-direction:column;gap:22px;min-width:0}
 .cv-head{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .cv-head h1{font-size:clamp(var(--fs-page),5vw,var(--fs-page-l))}
 .cv-head .sub{margin:0}
@@ -58,7 +58,10 @@
 .cv-pick-fallback{margin:0;font-size:12px;color:var(--cv-ink-3)}
 .cv-file{font-size:var(--fs-small);color:var(--cv-ink-3);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-run{margin-left:auto}
-.cv-problem{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:var(--fs-small);color:var(--cv-amber);line-height:1.5}
+/* a long unbroken token in an error line (a URL, a file name) must wrap, not push the page wider
+   than the phone: the paste box and the Read it button were losing their right edge */
+.cv-problem{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:var(--fs-small);color:var(--cv-amber);line-height:1.5;overflow-wrap:anywhere}
+.cv-problem svg{flex:0 0 auto;margin-top:2px}
 
 .cv-verdict{position:relative;overflow:hidden}
 .cv-verdict::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-40%;pointer-events:none;
@@ -148,6 +151,11 @@
   .cv-match a{flex-direction:column;align-items:stretch;gap:10px}
   .cv-match-side{flex:1 1 auto;align-items:flex-start;text-align:left}
   .cv-run{margin-left:0;width:100%}
+  /* below 16px iOS Safari zooms the whole page when the box gets focus, and the page then has to
+     be pinched back out. The chips and the picker label are thumb targets, so 44px high. */
+  .cv-text{font-size:16px}
+  .cv-chip{min-height:44px;display:inline-flex;align-items:center}
+  label.cv-open{min-height:44px;padding:0 2px}
   .cv-verdict-num{width:84px;height:84px}
   .cv-ring{width:84px;height:84px}
 }

@@ -108,8 +108,11 @@
     "\\bmohp\\b",
     "licen[cs]e to practise",
     "practice licen[cs]e",
-    "\u062a\u0631\u062e\u064a\u0635 \u0645\u0632\u0627\u0648\u0644\u0629 \u0627\u0644\u0645\u0647\u0646\u0629",
-    "\u0648\u0632\u0627\u0631\u0629 \u0627\u0644\u0635\u062d\u0629"
+    "ترخيص مزاولة المهنة",
+    "وزارة الصحة",
+    "egyptian moh",
+    "ministry of health and population",
+    "licen[cs]e no\\.?\\s*\\d"
    ],
    "where": "Licences",
    "dest": null
@@ -146,7 +149,10 @@
    "label": "Basic life support (BLS)",
    "patterns": [
     "basic life support",
-    "\\bbls\\b"
+    "\\bbls\\b",
+    "دعم الحياة الأساسي",
+    "دعم الحياة الاساسي",
+    "الإنعاش القلبي الرئوي الأساسي"
    ],
    "where": "Certifications",
    "dest": null
@@ -157,7 +163,9 @@
    "label": "Advanced cardiac life support (ACLS)",
    "patterns": [
     "advanced cardiac life support",
-    "\\bacls\\b"
+    "\\bacls\\b",
+    "دعم الحياة المتقدم",
+    "دعم الحياة المتقدّم"
    ],
    "where": "Certifications",
    "dest": null
@@ -192,7 +200,9 @@
    "cat": "skill",
    "label": "Infection prevention and control",
    "patterns": [
-    "infection (?:control|prevention)"
+    "infection (?:control|prevention)",
+    "مكافحة العدوى",
+    "مكافحة العدوي"
    ],
    "where": "Certifications",
    "dest": null
@@ -258,7 +268,7 @@
     "bsc\\(?hons\\)? nursing",
     "\\bbsn\\b",
     "bachelor'?s? (?:degree )?in nursing",
-    "\u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0648\u0633 \u062a\u0645\u0631\u064a\u0636"
+    "بكالوريوس تمريض"
    ],
    "where": "Education",
    "dest": null
@@ -270,7 +280,7 @@
    "patterns": [
     "diploma (?:in|of) nursing",
     "nursing diploma",
-    "\u062f\u0628\u0644\u0648\u0645 \u062a\u0645\u0631\u064a\u0636"
+    "دبلوم تمريض"
    ],
    "where": "Education",
    "dest": null
@@ -296,7 +306,7 @@
     "master of (?:science in )?nursing",
     "\\bmsn\\b",
     "\\bmscn\\b",
-    "\u0645\u0627\u062c\u0633\u062a\u064a\u0631"
+    "ماجستير"
    ],
    "where": "Education",
    "dest": null
@@ -534,8 +544,8 @@
    "label": "Arabic",
    "patterns": [
     "arabic",
-    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
-    "\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629"
+    "العربية",
+    "اللغة العربية"
    ],
    "where": "Languages",
    "dest": null
@@ -546,7 +556,7 @@
    "label": "English",
    "patterns": [
     "\\benglish\\b",
-    "\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629"
+    "الإنجليزية"
    ],
    "where": "Languages",
    "dest": null
@@ -570,27 +580,27 @@
   {
    "id": "icu",
    "label": "Intensive and critical care",
-   "pattern": "intensive care|\\bicu\\b|critical care|\\bccu\\b|coronary care"
+   "pattern": "intensive care|\\bicu\\b|critical care|\\bccu\\b|coronary care|الرعاية المركزة|رعاية مركزة|عناية مركزة"
   },
   {
    "id": "ed",
    "label": "Emergency",
-   "pattern": "emergency|\\ba&e\\b|accident and emergency"
+   "pattern": "emergency|\\ba&e\\b|accident and emergency|الطوارئ|قسم الطوارئ"
   },
   {
    "id": "theatre",
    "label": "Theatre and perioperative",
-   "pattern": "theatre|operating room|perioperative|anaesth|anesth|scrub"
+   "pattern": "theatre|operating room|perioperative|anaesth|anesth|scrub|غرفة العمليات"
   },
   {
    "id": "paeds",
    "label": "Paediatrics and neonatal",
-   "pattern": "paediatric|pediatric|\\bnicu\\b|neonat|child"
+   "pattern": "paediatric|pediatric|\\bnicu\\b|neonat|child|الأطفال|الاطفال|حديثي الولادة"
   },
   {
    "id": "maternity",
    "label": "Maternity and midwifery",
-   "pattern": "midwif|obstetric|maternity|labour ward|labor and delivery"
+   "pattern": "midwif|obstetric|maternity|labour ward|labor and delivery|التوليد|النساء والتوليد"
   },
   {
    "id": "renal",

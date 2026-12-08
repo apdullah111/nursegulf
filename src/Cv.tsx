@@ -225,12 +225,30 @@ export function Cv() {
         </div>
         <p className="cv-hint cv-pick-fallback">If your phone does not open a picker, paste the text above. It is read the same way.</p>
         {problem && <p className="cv-problem"><IconAlertTriangle size={15} stroke={2} />{problem}</p>}
-        {parsed?.problems.map((p) => <p className="cv-problem" key={p}><IconInfoCircle size={15} stroke={2} />{p}</p>)}
+        {/* section warnings are about the reading that was skipped when the script is not covered */}
+        {!parsed?.scriptUnsupported && parsed?.problems.map((p) => <p className="cv-problem" key={p}><IconInfoCircle size={15} stroke={2} />{p}</p>)}
       </div>
 
       <div ref={outRef} className="cv-out" />
 
-      {parsed && general && (
+      {parsed && parsed.scriptUnsupported && (
+        <div className="card pad cv-verdict">
+          <div className="cv-verdict-copy">
+            <h2>This page is written in a script the reader does not cover</h2>
+            <p>
+              The reader handles English and Arabic. Most of the letters here are neither, so it
+              cannot say anything true about this CV, and it will not show a score: a low number
+              would be about the script, not about the CV.
+            </p>
+            <p className="cv-verdict-fine">
+              Paste an English or Arabic version, or the English section headings with your roles,
+              dates and certificates under them.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {parsed && general && !parsed.scriptUnsupported && (
         <>
           <div className="card pad cv-verdict">
             <div className="cv-verdict-top">
@@ -311,7 +329,7 @@ export function Cv() {
           {dest && <button className="cv-chip cv-chip-clear" onClick={() => setDest(null)}>Clear</button>}
         </div>
 
-      {dest && evaluation && (
+      {dest && evaluation && parsed && !parsed.scriptUnsupported && (
         <>
           <div className="card pad cv-verdict">
             <div className="cv-verdict-top">
