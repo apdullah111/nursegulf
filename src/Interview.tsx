@@ -198,7 +198,10 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
         </section>
       ) : null}
 
-      {c.kind === 'hospital' ? (
+      {/* Nothing empty: a hospital with nothing reported shows no section at all. The apology
+          line that used to stand here was an empty state wearing a sentence, and a page that has
+          nothing to show does not explain itself instead. */}
+      {c.kind === 'hospital' && (accounts.length || reports.length || (c.reported || []).length) ? (
         <section className="iv-block">
           <ReportedQuestions c={c} />
           {reports.map((r) => (
@@ -208,9 +211,6 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
             </div>
           ))}
           {accounts.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
-          {!accounts.length && !reports.length && !(c.reported || []).length ? (
-            <p className="iv-plain">No published account of this hospital's interview was found, so nothing here is attributed to it.</p>
-          ) : null}
         </section>
       ) : null}
 
@@ -224,7 +224,7 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
         <section className="iv-block">
           <h2>{c.kind === 'hospital' ? 'General preparation for this job' : 'The questions'}</h2>
           {c.kind === 'hospital' ? (
-            <p className="iv-tagline">General clinical preparation for a nursing interview. Not this hospital's questions, and not claimed to be.</p>
+            <p className="iv-tagline">General clinical preparation that applies to any hospital.</p>
           ) : null}
           {generic.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
         </section>
