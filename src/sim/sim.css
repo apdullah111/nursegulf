@@ -27,8 +27,10 @@
   /* it sits just under the site's sticky header, above the page, and stays there */
   /* pinned, but on the side of the bay that carries nothing: the monitor's numbers are at
      the top right, and a way out must not cover the thing a nurse is reading */
-  .sim-leave-bar{position:sticky; top:60px; z-index:35; height:0; justify-content:flex-start; pointer-events:none}
-  .sim-leave{pointer-events:auto; margin:0 0 0 10px; box-shadow:0 10px 24px -12px #000}
+  /* the way out keeps its own strip at rest, so it never sits on the patient's name, and
+     sticks under the site header once you scroll past it */
+  .sim-leave-bar{position:sticky; top:60px; z-index:35; justify-content:flex-start; pointer-events:none; padding:2px 0 4px}
+  .sim-leave{pointer-events:auto; margin:0 0 0 2px; background:#0a161b; box-shadow:0 10px 24px -12px #000}
 }
 .sim-verdict{font-size:var(--fs-meta); font-weight:700; padding:6px 12px; border-radius:var(--r-pill); border:1px solid var(--c-line); background:var(--c-surface); color:var(--c-ink-2); max-width:46ch; text-align:left}
 .sim-verdict.ok{color:var(--c-ok-ink); border-color:var(--c-ok-line); background:var(--c-ok-soft)}
@@ -329,6 +331,16 @@
   transform-origin:46% 58%;
   transform:scaleY(calc(1 + (var(--breath, .5) * .012)));
   will-change:transform;
+}
+/* the floor, lit by the bed and the monitor: one composited image, no runtime mask */
+.sim-refl{
+  position:absolute; left:0; right:0; bottom:0; height:16%;
+  background-repeat:no-repeat; background-position:50% 0; background-size:100% 100%;
+  opacity:.85; pointer-events:none;
+}
+.sim-refl::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(120,225,215,.16), rgba(120,225,215,.03) 46%, transparent 72%);
 }
 .sim-pole rect{fill:#c9d4d8}
 .sim-pole path{fill:none;stroke:#c9d4d8;stroke-width:.55}

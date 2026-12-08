@@ -84,6 +84,20 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return () => { drawFns.current = drawFns.current.filter((f) => f !== fn); };
   }, []);
 
+  // the drawer's numbers are the monitor's numbers, not a copy of the snapshot: they are
+  // written by the same per-frame callback that paints the monitor, so the two can never
+  // show different values for the same patient in the same frame
+  const vitalEls = useRef<Record<string, HTMLElement | null>>({});
+  useEffect(() => register((v: any) => {
+    const put = (k: string, n: number) => {
+      const el = vitalEls.current[k];
+      if (!el) return;
+      const txt = String(Math.round(n));
+      if (el.textContent !== txt) el.textContent = txt;
+    };
+    put('hr', v.hr); put('spo2', v.spo2); put('map', v.map); put('rr', v.rr);
+  }), [register]);
+
   // a new patient every time the scenario changes
   useEffect(() => {
     simRef.current = new Engine(scenario);
@@ -475,10 +489,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         {/* with the drawer over the bay the monitor is behind it, so the numbers travel with
             the drawer and stay live: the same values, not a copy of a snapshot */}
         <div className="sim-cab-vitals" aria-label="Live monitor values">
-          <span><b>{Math.round(snap.v?.hr || 0)}</b>HR</span>
-          <span><b>{Math.round(snap.v?.spo2 || 0)}</b>SpO₂</span>
-          <span><b>{Math.round(snap.v?.map || 0)}</b>MAP</span>
-          <span><b>{Math.round(snap.v?.rr || 0)}</b>RR</span>
+          <span><b ref={(e) => { vitalEls.current.hr = e; }}>--</b>HR</span>
+          <span><b ref={(e) => { vitalEls.current.spo2 = e; }}>--</b>SpO₂</span>
+          <span><b ref={(e) => { vitalEls.current.map = e; }}>--</b>MAP</span>
+          <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
         </div>
         <div className="sim-shelf-h">
           <b>The cupboard</b>

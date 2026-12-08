@@ -1,5 +1,6 @@
 import React from 'react';
 import bayPhoto from './bay-photo-room.webp';
+import floorRefl from './floor-refl.webp';
 
 /**
  * The bay is a photograph of a room, not a drawing of one.
@@ -33,6 +34,9 @@ export function Bay({ bagRef, hookRef, hubRef, bagAttached, lineAttached, flowin
       <img className="sim-bay-photo" src={bayPhoto} alt="" draggable={false} />
       {/* the chest, breathing: a clipped second copy of the same photograph */}
       <img className="sim-bay-photo sim-bay-breath" src={bayPhoto} alt="" aria-hidden="true" draggable={false} />
+      {/* the floor takes the bed's light: the bottom of the photograph, mirrored, squashed
+          and faded inside the asset itself, so no mask and no filter is composited at run time */}
+      <div className="sim-refl" aria-hidden="true" style={{ backgroundImage: `url(${floorRefl})` }} />
 
       <svg className="sim-svg" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
         <defs>
