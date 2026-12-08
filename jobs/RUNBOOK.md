@@ -136,3 +136,7 @@ Consumer rule for listing-page rows: the link is the board, not the vacancy. Sho
 **Age.** Oracle requisitions are capped at 365 days (`ORC_MAX_AGE_DAYS`, env-tunable). The cap exists because a stale requisition dressed as open is worse than a zero, not because old is wrong: SSMC's rows are months old, full of text, still listed by the tenant's own board, and their posted date is printed on the card. Do not tighten the cap without the owner's say.
 
 **A country at zero is reported with its reason**: what was probed, what it returned, and what the next route would be. A bare zero is not a report.
+
+**Liveness proof, and where the age cap applies.** The 365-day Oracle cap exists because that source lists requisitions without proving they are open: Aster's Qatar and Oman rows rendered with an Apply button and had company boilerplate for a body, dated 2022-2024. Where the source is the employer's own open-requisitions endpoint and returns the full description (Dar Al Shifa's SuccessFactors XML view, the Oracle requisition API, MyCareersFuture), what it returns is what is open right now: the endpoint is the proof, a missing posted date is not a defect, and the description rule carries the honesty.
+
+**Never fill a date from anywhere but the source.** Dar Al Shifa's XML carries only JobTitle, Job-Description, ReqId and Job Function (checked 2026-12-08), and its posting pages render the posted date in JavaScript only, so those rows ship undated. If dates are wanted there later, a one-off backfill is the cheap route, not twelve browser reads a day.
