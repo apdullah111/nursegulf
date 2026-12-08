@@ -15,6 +15,19 @@
 - src/main.tsx:25-30    RELOAD_STAMP / RELOAD_WINDOW_MS 10000: reload-once mechanism for genuine stale deploys.
 - One rejected import poisons the shared promise -> whole practice route shows chunkFailureScreen().
 
+## The trade being reversed (write this next to the code, not only here)
+Today the picker preloads every group the moment it mounts, and that is deliberate: it makes Start a
+read instead of a fetch, so the second click is instant. Option 2 spends that: Start becomes a fetch on
+a section that has not been opened yet. The second click gets slower, the first one stops being four
+seconds of nothing. That is the whole justification, and a reviewer who does not see it written beside
+the loader will read the change as a regression the first time Start feels slow.
+
+## Two loaders, two decisions
+- Exam wave (11 chunks): gates the first question. This is what option 2 changes.
+- Review wave (11 chunks, rationale): starts ~5.1s, ends ~7.3s, gates nothing, only competes for the
+  link. When rationale should be fetched (a student wants it right after answering, not before) is a
+  separate decision and is NOT part of this change.
+
 ## Change set (approved direction: option 2)
 1. Picker metadata from bank/index.json (counts.gulf, counts.nclex, topics, totals) instead of the flattened item array, so the picker renders before any group is fetched.
 2. preloadBank() -> per-track, per-section entry point, memoised per section, resolving only the groups covering the chosen section. Keep `bundled` for the all-groups path only if something still needs it.
