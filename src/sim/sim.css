@@ -783,3 +783,5 @@
 .sim-cats-wrap[data-fade="end"] .sim-cats,.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
 .sim-cats-wrap[data-fade="start"] .sim-cats{mask-image:linear-gradient(270deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
 .sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 26px,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+.sim-cats-wrap::after{width:44px; background:linear-gradient(270deg,rgba(3,10,13,.95) 0,rgba(3,10,13,.55) 45%,rgba(3,10,13,0) 100%)}
+.sim-cats-wrap::before{width:44px; background:linear-gradient(90deg,rgba(3,10,13,.95) 0,rgba(3,10,13,.55) 45%,rgba(3,10,13,0) 100%)}
