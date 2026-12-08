@@ -877,21 +877,21 @@
    "item_type": "cloze",
    "stem": "A client with diabetes becomes shaky and sweaty with a glucose of 60 mg/dL. These signs are caused by:",
    "options": [
-    "A potassium imbalance",
+    "A low blood glucose",
     "An infection",
     "A high blood glucose",
-    "A low blood glucose"
+    "A potassium imbalance"
    ],
    "explanation_correct": "Shakiness and sweating with a low reading are the body's response to a low glucose.",
    "explanations_wrong": {
-    "0": "Potassium imbalance does not give these signs.",
     "1": "Infection brings a fever, not this pattern.",
-    "2": "A high glucose causes thirst and passing urine."
+    "2": "A high glucose causes thirst and passing urine.",
+    "3": "Potassium imbalance does not give these signs."
    },
    "key_point": "Shaky and sweaty with a low reading means hypoglycaemia.",
-   "correct_index": 3,
+   "correct_index": 0,
    "correct_indices": [
-    3
+    0
    ],
    "id": "nclex-1749"
   },
@@ -903,21 +903,21 @@
    "item_type": "cloze",
    "stem": "A client reports a rash after penicillin in the past. The most important action is to:",
    "options": [
-    "Record the allergy clearly and tell the team before any related antibiotic is given",
     "Wait to see whether the same thing happens again",
+    "Record the allergy clearly and tell the team before any related antibiotic is given",
     "Give the antibiotic and watch for a rash",
     "Record it in the nursing notes only"
    ],
    "explanation_correct": "A reported reaction is documented in the allergy record and the team told, so a related drug is not given unknowingly.",
    "explanations_wrong": {
-    "1": "Giving the drug to see what happens is unsafe.",
+    "0": "Giving the drug to see what happens is unsafe.",
     "2": "Waiting to see repeats a reaction that may be worse.",
     "3": "Notes alone do not alert everyone who prescribes."
    },
    "key_point": "Reported reaction: record the allergy properly and tell the team.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "nclex-1750"
   },
@@ -929,21 +929,21 @@
    "item_type": "cloze",
    "stem": "A client is in restraints. The nurse should check circulation, position and needs at least:",
    "options": [
-    "Twice a day",
-    "As often as the policy for that type of restraint requires",
+    "Only when the client asks",
     "Once each shift",
-    "Only when the client asks"
+    "Twice a day",
+    "As often as the policy for that type of restraint requires"
    ],
    "explanation_correct": "Restraint checks happen at the frequency the policy sets, which is much more often than once a shift.",
    "explanations_wrong": {
-    "0": "Twice a day leaves the client unchecked for long periods.",
-    "2": "Once a shift is far too infrequent for a restrained client.",
-    "3": "Waiting for the client to ask leaves needs unmet."
+    "0": "Waiting for the client to ask leaves needs unmet.",
+    "1": "Once a shift is far too infrequent for a restrained client.",
+    "2": "Twice a day leaves the client unchecked for long periods."
    },
    "key_point": "Restrained client: check at the policy frequency, not once a shift.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-1751"
   },

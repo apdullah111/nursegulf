@@ -669,21 +669,21 @@
    "item_type": "cloze",
    "stem": "A client needs 500 mL of fluid over 4 hours through a giving set that delivers 15 drops per mL. The nurse sets the rate at ___ drops per minute.",
    "options": [
-    "15",
     "45",
-    "31",
-    "62"
+    "62",
+    "15",
+    "31"
    ],
    "explanation_correct": "500 mL over 240 minutes is about 2.08 mL per minute, and multiplying by 15 gives about 31 drops per minute.",
    "explanations_wrong": {
-    "0": "15 drops per minute would give about 240 mL over the four hours.",
-    "1": "45 drops per minute would give about 720 mL, well above the order.",
-    "3": "62 drops per minute would be roughly double the ordered rate."
+    "0": "45 drops per minute would give about 720 mL, well above the order.",
+    "1": "62 drops per minute would be roughly double the ordered rate.",
+    "2": "15 drops per minute would give about 240 mL over the four hours."
    },
    "key_point": "Drops per minute: volume divided by minutes, times the drop factor.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "gulf-1224"
   },
@@ -695,21 +695,21 @@
    "item_type": "cloze",
    "stem": "A client is to receive 1,200 mL of fluid over 12 hours by infusion pump. The nurse sets the pump at ___ mL per hour.",
    "options": [
-    "100",
+    "120",
     "150",
-    "60",
-    "120"
+    "100",
+    "60"
    ],
    "explanation_correct": "1,200 mL divided by 12 hours gives 100 mL per hour.",
    "explanations_wrong": {
+    "0": "120 mL per hour would give 1,440 mL over the twelve hours.",
     "1": "150 mL per hour would give 1,800 mL, half as much again as ordered.",
-    "2": "60 mL per hour would give only 720 mL in the twelve hours.",
-    "3": "120 mL per hour would give 1,440 mL over the twelve hours."
+    "3": "60 mL per hour would give only 720 mL in the twelve hours."
    },
    "key_point": "Pump rate: total volume divided by the hours.",
-   "correct_index": 0,
+   "correct_index": 2,
    "correct_indices": [
-    0
+    2
    ],
    "id": "gulf-1225"
   },

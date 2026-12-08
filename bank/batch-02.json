@@ -349,21 +349,21 @@
    "item_type": "cloze",
    "stem": "The provider orders 500 mg of a medication by mouth. The pharmacy supplies an oral suspension of 250 mg in 5 mL. The nurse should administer ___ mL.",
    "options": [
-    "10",
-    "5",
     "20",
-    "2.5"
+    "5",
+    "2.5",
+    "10"
    ],
    "explanation_correct": "500 mg divided by 250 mg per 5 mL equals 2, and 2 x 5 mL gives 10 mL.",
    "explanations_wrong": {
+    "0": "20 mL would deliver 1,000 mg, twice the 500 mg that was ordered.",
     "1": "5 mL would deliver only 250 mg, half of the 500 mg that was ordered.",
-    "2": "20 mL would deliver 1,000 mg, twice the 500 mg that was ordered.",
-    "3": "2.5 mL would deliver 125 mg, only a quarter of the 500 mg that was ordered."
+    "2": "2.5 mL would deliver 125 mg, only a quarter of the 500 mg that was ordered."
    },
    "key_point": "Dose ordered divided by dose on hand, times the volume, gives the amount to give.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-0009"
   },
@@ -375,16 +375,16 @@
    "item_type": "cloze",
    "stem": "Before giving the daily dose of digoxin, the nurse should withhold the drug and notify the provider if the apical pulse is below ___ beats per minute.",
    "options": [
+    "90",
     "50",
-    "100",
     "60",
-    "90"
+    "100"
    ],
    "explanation_correct": "A resting apical rate below 60/min is the accepted threshold for holding digoxin, because the drug slows conduction further and can precipitate bradyarrhythmia.",
    "explanations_wrong": {
-    "0": "50/min is too low a threshold; the dose is held at 60/min already.",
-    "1": "100/min is a normal to fast rate and not a reason to withhold.",
-    "3": "A pulse of 90/min is within the normal range and is not a reason to withhold the digoxin."
+    "0": "A pulse of 90/min is within the normal range and is not a reason to withhold the digoxin.",
+    "1": "50/min is too low a threshold; the dose is held at 60/min already.",
+    "3": "100/min is a normal to fast rate and not a reason to withhold."
    },
    "key_point": "Hold digoxin when the apical pulse is below 60.",
    "correct_index": 2,

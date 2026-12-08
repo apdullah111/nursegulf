@@ -625,21 +625,21 @@
    "item_type": "cloze",
    "stem": "A prescription is for 20 mEq of potassium chloride. The stock solution contains 20 mEq in 10 mL. The nurse draws up ___ mL.",
    "options": [
-    "20",
-    "5",
     "2",
-    "10"
+    "5",
+    "10",
+    "20"
    ],
    "explanation_correct": "20 mEq is the whole 10 mL vial, since the vial holds 20 mEq.",
    "explanations_wrong": {
-    "0": "20 mL would be twice the prescribed amount.",
+    "0": "2 mL would give only 4 mEq, a fifth of the prescribed amount.",
     "1": "5 mL would give only 10 mEq, half the prescription.",
-    "2": "2 mL would give only 4 mEq, a fifth of the prescribed amount."
+    "3": "20 mL would be twice the prescribed amount."
    },
    "key_point": "Match the prescribed amount to the strength of the vial.",
-   "correct_index": 3,
+   "correct_index": 2,
    "correct_indices": [
-    3
+    2
    ],
    "id": "gulf-1251"
   },
@@ -651,21 +651,21 @@
    "item_type": "cloze",
    "stem": "A client has taken 150 mL of tea, 200 mL of water, 120 mL of soup and 60 mL of ice cream in a shift. The nurse records an oral intake of ___ mL.",
    "options": [
+    "470",
     "410",
-    "530",
     "590",
-    "470"
+    "530"
    ],
    "explanation_correct": "150 plus 200 plus 120 plus 60 gives 530 mL for the shift.",
    "explanations_wrong": {
-    "0": "410 mL leaves out the soup and the ice cream she also had.",
-    "2": "590 mL counts more than was recorded.",
-    "3": "470 mL leaves out the ice cream that she also took."
+    "0": "470 mL leaves out the ice cream that she also took.",
+    "1": "410 mL leaves out the soup and the ice cream she also had.",
+    "2": "590 mL counts more than was recorded."
    },
    "key_point": "Oral intake: add every item taken by mouth.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "gulf-1252"
   },

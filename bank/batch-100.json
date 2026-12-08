@@ -777,21 +777,21 @@
    "item_type": "cloze",
    "stem": "A client has pain on passive stretch of the toes and a tense calf after a fracture. This finding most likely means:",
    "options": [
+    "The cast is too loose and needs replacing",
     "The fracture has healed too quickly",
-    "The pressure inside the compartment is too high",
     "The pain is only from the fracture itself",
-    "The cast is too loose and needs replacing"
+    "The pressure inside the compartment is too high"
    ],
    "explanation_correct": "Pain on passive stretch with a tense compartment is the sign of raised pressure inside the compartment, which threatens the limb.",
    "explanations_wrong": {
-    "0": "A healed fracture would not give this picture.",
-    "2": "Fracture pain alone does not worsen on passive stretch in this way.",
-    "3": "A loose cast does not cause this pain pattern."
+    "0": "A loose cast does not cause this pain pattern.",
+    "1": "A healed fracture would not give this picture.",
+    "2": "Fracture pain alone does not worsen on passive stretch in this way."
    },
    "key_point": "Pain on passive stretch with a tense compartment means raised pressure.",
-   "correct_index": 1,
+   "correct_index": 3,
    "correct_indices": [
-    1
+    3
    ],
    "id": "nclex-1713"
   },
@@ -804,15 +804,15 @@
    "stem": "A client taking warfarin has blood tests to check the effect. The test used is the:",
    "options": [
     "Blood glucose",
-    "Full blood count",
+    "aPTT",
     "INR",
-    "aPTT"
+    "Full blood count"
    ],
    "explanation_correct": "The INR measures how long the blood takes to clot and is used to adjust warfarin.",
    "explanations_wrong": {
     "0": "Blood glucose is unrelated to warfarin.",
-    "1": "A full blood count shows the cells, not the clotting effect.",
-    "3": "aPTT is used to monitor heparin."
+    "1": "aPTT is used to monitor heparin.",
+    "3": "A full blood count shows the cells, not the clotting effect."
    },
    "key_point": "Warfarin is monitored with the INR.",
    "correct_index": 2,

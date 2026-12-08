@@ -545,21 +545,21 @@
    "item_type": "cloze",
    "stem": "The earliest sign of rising intracranial pressure after a head injury is a change in:",
    "options": [
-    "The level of consciousness",
-    "The pupil size",
     "The blood pressure",
-    "The temperature"
+    "The pupil size",
+    "The temperature",
+    "The level of consciousness"
    ],
    "explanation_correct": "A falling level of consciousness is the earliest sign of rising intracranial pressure, before the pressure and pupil changes appear.",
    "explanations_wrong": {
+    "0": "A rising blood pressure is part of a late pressure pattern.",
     "1": "Pupil changes come later, after the conscious level has changed.",
-    "2": "A rising blood pressure is part of a late pressure pattern.",
-    "3": "Temperature is not the earliest sign of raised pressure."
+    "2": "Temperature is not the earliest sign of raised pressure."
    },
    "key_point": "Earliest raised ICP sign: a change in the level of consciousness.",
-   "correct_index": 0,
+   "correct_index": 3,
    "correct_indices": [
-    0
+    3
    ],
    "id": "nclex-1592"
   },
@@ -572,20 +572,20 @@
    "stem": "A client is admitted drowsy after taking too many benzodiazepine tablets. The nurse expects the antidote to be:",
    "options": [
     "Acetylcysteine",
+    "Flumazenil",
     "Naloxone",
-    "Protamine sulfate",
-    "Flumazenil"
+    "Protamine sulfate"
    ],
    "explanation_correct": "Flumazenil reverses the effect of benzodiazepines at their receptor.",
    "explanations_wrong": {
     "0": "Acetylcysteine is used after paracetamol overdose.",
-    "1": "Naloxone reverses opioids rather than benzodiazepines.",
-    "2": "Protamine sulfate reverses heparin."
+    "2": "Naloxone reverses opioids rather than benzodiazepines.",
+    "3": "Protamine sulfate reverses heparin."
    },
    "key_point": "Benzodiazepine overdose: flumazenil.",
-   "correct_index": 3,
+   "correct_index": 1,
    "correct_indices": [
-    3
+    1
    ],
    "id": "nclex-1593"
   },
@@ -597,16 +597,16 @@
    "item_type": "cloze",
    "stem": "A client wants to record his wishes about treatment if he becomes unable to decide. The document the nurse should discuss with him is:",
    "options": [
-    "An incident report",
+    "A referral letter",
     "An advance directive",
     "A discharge summary",
-    "A referral letter"
+    "An incident report"
    ],
    "explanation_correct": "An advance directive records a client's wishes for future treatment if he loses the capacity to decide.",
    "explanations_wrong": {
-    "0": "An incident report records an event for risk management.",
+    "0": "A referral letter asks another service to see him.",
     "2": "A discharge summary describes the admission and follow up.",
-    "3": "A referral letter asks another service to see him."
+    "3": "An incident report records an event for risk management."
    },
    "key_point": "Future treatment wishes: an advance directive.",
    "correct_index": 1,

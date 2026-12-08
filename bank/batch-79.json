@@ -683,21 +683,21 @@
    "item_type": "cloze",
    "stem": "One minute after birth a baby has a heart rate of 110/min, a slow irregular effort, some flexion of the limbs, a grimace when stimulated and blue extremities with a pink body. The Apgar score is ___.",
    "options": [
-    "4",
     "6",
-    "9",
-    "8"
+    "4",
+    "8",
+    "9"
    ],
    "explanation_correct": "Heart rate above 100 scores 2, slow irregular breathing 1, some flexion 1, grimace 1 and blue extremities with a pink body 1, which totals 6.",
    "explanations_wrong": {
-    "0": "A score of 4 would need lower marks in several categories than this baby has.",
-    "2": "A score of 9 would need almost every category at the top mark.",
-    "3": "A score of 8 would need strong crying, active movement and a fully pink colour."
+    "1": "A score of 4 would need lower marks in several categories than this baby has.",
+    "2": "A score of 8 would need strong crying, active movement and a fully pink colour.",
+    "3": "A score of 9 would need almost every category at the top mark."
    },
    "key_point": "Apgar: add the five category scores at one and five minutes.",
-   "correct_index": 1,
+   "correct_index": 0,
    "correct_indices": [
-    1
+    0
    ],
    "id": "gulf-1171"
   },

@@ -653,21 +653,21 @@
    "item_type": "cloze",
    "stem": "A client has received 2,500 mL of intravenous fluid in 24 hours and has passed 900 mL of urine, with 300 mL of drain output. The nurse calculates the 24-hour balance as ___.",
    "options": [
-    "Positive by 1,300 mL",
     "Positive by 1,600 mL",
-    "Negative by 1,300 mL",
-    "Balanced"
+    "Positive by 1,300 mL",
+    "Balanced",
+    "Negative by 1,300 mL"
    ],
    "explanation_correct": "Intake of 2,500 mL against output of 900 plus 300 mL, which is 1,200 mL, leaves 1,300 mL retained, so the balance is positive by that amount.",
    "explanations_wrong": {
-    "1": "This figure ignores the drain output, which must be counted as loss.",
-    "2": "A negative balance would mean output exceeded intake, which is not the case here.",
-    "3": "The two sides are not equal, so the balance is not neutral."
+    "0": "This figure ignores the drain output, which must be counted as loss.",
+    "2": "The two sides are not equal, so the balance is not neutral.",
+    "3": "A negative balance would mean output exceeded intake, which is not the case here."
    },
    "key_point": "Balance: intake minus all output, drains included.",
-   "correct_index": 0,
+   "correct_index": 1,
    "correct_indices": [
-    0
+    1
    ],
    "id": "gulf-1051"
   },

@@ -846,20 +846,20 @@
    "stem": "A client has 40,000 units of heparin in 500 mL. The prescription is for 1,200 units per hour. The nurse sets the pump at ___ mL per hour.",
    "options": [
     "30",
+    "20",
     "12",
-    "15",
-    "20"
+    "15"
    ],
    "explanation_correct": "There are 80 units in each millilitre, so 1,200 units an hour is 15 mL an hour.",
    "explanations_wrong": {
     "0": "30 mL an hour would give 2,400 units an hour, double the order.",
-    "1": "12 mL an hour would give 960 units an hour, below the prescription.",
-    "3": "20 mL an hour would give 1,600 units an hour, a third more than prescribed."
+    "1": "20 mL an hour would give 1,600 units an hour, a third more than prescribed.",
+    "2": "12 mL an hour would give 960 units an hour, below the prescription."
    },
    "key_point": "Divide the hourly dose by the units per millilitre.",
-   "correct_index": 2,
+   "correct_index": 3,
    "correct_indices": [
-    2
+    3
    ],
    "id": "nclex-1360"
   },
