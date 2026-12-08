@@ -680,8 +680,18 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           const drugId = drugIn(ch);
           const d = drugId ? DRUGS.find((x) => x.id === drugId)! : null;
           const ui = pumpUi[ch];
+          /* the armed drug, if the card the student tapped is one that runs on a pump */
+          const armedDrug = sel ? (ITEMS.find((i) => i.id === sel && i.drugId) || null) : null;
           return (
-            <div key={ch} className={'sim-pump' + (d ? ' loaded' : '') + (ui.running ? ' running' : '')}
+            <div key={ch} className={'sim-pump' + (d ? ' loaded' : '') + (ui.running ? ' running' : '') + (armedDrug && !d ? ' target' : '')}
+              onClick={() => {
+                /* an armed drug plus a tap on the channel is the same action as dropping it
+                   there: a student who taps the card and then the channel should not have to
+                   discover that only the drag works */
+                if (!armedDrug || d) return;
+                dropOn(armedDrug.id, ch === 'A' ? 'pumpA' : 'pumpB', 0, 0);
+                setSel(null);
+              }}
               ref={(el) => { if (ch === 'A') pumpRefA.current = el; else pumpRefB.current = el; }}>
               <div className="sim-pump-top">
                 <span className="sim-pump-ch">{ch}</span>
@@ -719,7 +729,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                       {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
                   </>
                 ) : (
-                  <p className="sim-pump-hint">Nothing infusing</p>
+                  <p className="sim-pump-hint">{armedDrug ? 'Tap to load ' + armedDrug.name : 'Nothing infusing'}</p>
                 )}
               </div>
             </div>

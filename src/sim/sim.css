@@ -819,3 +819,7 @@
 .sim-blocker{position:static; margin-top:8px; background:rgba(64,26,16,.96); border:1px solid rgba(255,168,120,.55); color:#ffdcc6; padding:10px 14px; border-radius:14px; font-size:var(--fs-meta); display:flex; flex-direction:column; gap:2px}
 .sim-blocker b{font-weight:600}
 .sim-blocker span{opacity:.72; font-size:var(--fs-meta)}
+
+/* an armed drug makes the channels look like what they are: targets */
+.sim-pump.target{outline:2px dashed rgba(143,242,226,.55); outline-offset:3px}
+.sim-pump.target .sim-pump-hint{color:#8ff2e2}
