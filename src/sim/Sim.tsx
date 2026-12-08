@@ -584,6 +584,14 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                 </button>
               </div>
               <div className="sim-vent-row">
+                <span>Adrenaline</span>
+                <button className="sim-vent-circuit" onClick={() => simRef.current?.pushAdrenaline()}>1 mg IV</button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Amiodarone</span>
+                <button className="sim-vent-circuit" onClick={() => simRef.current?.pushAmiodarone()}>300 mg IV</button>
+              </div>
+              <div className="sim-vent-row">
                 <span>Charge</span>
                 <button
                   className={'sim-vent-circuit' + (defib.charged ? '' : ' off')}
@@ -602,7 +610,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               </div>
               <p className="sim-vent-note">
                 One shock of at least 150 J, then two minutes of compressions before the next.
-                Adrenaline 1 mg after the third shock, amiodarone 300 mg after the third.
+                Adrenaline 1 mg after the third shock and every 3 to 5 minutes after that;
+                amiodarone 300 mg after the third. Press them early and they say why not.
               </p>
             </div>
           </div>

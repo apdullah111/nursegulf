@@ -132,6 +132,9 @@ export class Sim {
      or it does not. */
   cpr = false;
   shocks = 0;
+  /** until when a dose of adrenaline is still doing something, in sim seconds */
+  private adrenalineUntil = 0;
+  private amiodaroneGiven = false;
   private lowMapFor = 0;   // minutes the pressure has been too low to perfuse
   private lowSatFor = 0;   // minutes the saturation has been too low
 
@@ -214,7 +217,7 @@ export class Sim {
     if (s.rhythm === 'vf') {
       const kOxiVf = clamp(this.dtLast / 20, 0, 0.5);
       this.spo2Lag = lerp(this.spo2Lag, 0.55, kOxiVf);
-      const cprMap = this.cpr ? 38 : 0;
+      const cprMap = this.cpr ? 38 + (this.t < this.adrenalineUntil ? 12 : 0) : 0;
       return {
         hr: 0, sbp: cprMap, dbp: cprMap * 0.35, map: cprMap,
         spo2: clamp(this.spo2Lag * 100, 45, 100), rr: 0, temp: s.temp,
@@ -636,11 +639,15 @@ export class Sim {
     const s = this.st;
     if (s.rhythm !== 'vf') {
       this.push('note', 'Nothing to shock: the rhythm on the monitor is organised');
-      return { fired: false, converted: false };
+      return { fired: false, converted: false, p: 0 };
     }
     this.shocks += 1;
     const base = joules >= 150 ? 0.92 : joules >= 120 ? 0.78 : 0.45;
-    const p = clamp(base - 0.0012 * s.arrest, 0.2, 0.95);
+    /* The two arrest drugs are modelled, not sourced: the guideline gives the dose and the
+       timing, not a probability, so what they buy here is a visible lift in the pressure
+       compressions generate and a better chance that the next shock holds. */
+    const boost = (this.t < this.adrenalineUntil ? 0.08 : 0) + (this.amiodaroneGiven ? 0.1 : 0);
+    const p = clamp(base - 0.0012 * s.arrest + boost, 0.2, 0.97);
     const converted = this.rand() < p;
     if (converted) {
       s.rhythm = 'sinus';
@@ -651,7 +658,32 @@ export class Sim {
     } else {
       this.push('act', 'Shock ' + Math.round(joules) + ' J — still in VF, back on the chest');
     }
-    return { fired: true, converted };
+    return { fired: true, converted, p };
+  }
+
+  /** Adrenaline 1 mg IV in arrest: after the third shock, then every 3-5 minutes
+   *  (ERC 2021 Adult ALS). The mechanism the guideline gives it is coronary and cerebral
+   *  perfusion pressure during compressions, so that is what it lifts here. */
+  pushAdrenaline() {
+    const s = this.st;
+    if (s.rhythm !== 'vf') { this.push('note', 'Adrenaline in arrest is for a patient with no pulse'); return false; }
+    if (this.shocks < 3) { this.push('note', 'Not yet: in a shockable rhythm adrenaline follows the third shock'); return false; }
+    if (this.t < this.adrenalineUntil - 180) { this.push('note', 'Too soon: adrenaline is every 3 to 5 minutes'); return false; }
+    this.adrenalineUntil = this.t + 240;
+    this.push('act', 'Adrenaline 1 mg IV — the pressure compressions generate should come up');
+    return true;
+  }
+
+  /** Amiodarone 300 mg IV after three shocks for VF that has not converted, then 150 mg
+   *  after the fifth (ERC 2021 Adult ALS). */
+  pushAmiodarone() {
+    const s = this.st;
+    if (s.rhythm !== 'vf') { this.push('note', 'Amiodarone in arrest is for a shockable rhythm that has not converted'); return false; }
+    if (this.shocks < 3) { this.push('note', 'Not yet: amiodarone follows the third shock'); return false; }
+    if (this.amiodaroneGiven) { this.push('note', '300 mg has already gone in; the next dose is 150 mg after the fifth shock'); return false; }
+    this.amiodaroneGiven = true;
+    this.push('act', 'Amiodarone 300 mg IV — for VF that has not converted after three shocks');
+    return true;
   }
 
   /** Suction: the mechanical fix for the airway branch of a high peak pressure. */
