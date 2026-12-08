@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import './sim.css';
 import { Sim as Engine, chestMotion } from './engine';
 import { SCENARIOS, scenarioById } from './scenario';
+import { septicDecline, type Decline } from './deterioration';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE } from './pharmacology';
@@ -36,6 +37,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const scenario = useMemo(() => scenarioById(scenarioId), [scenarioId]);
   const simRef = useRef<Engine | null>(null);
+  /* the case's own trajectory, if it has one: what the patient does while nobody acts */
+  const declineRef = useRef<Decline | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const hookRef = useRef<SVGGElement | null>(null);
   const hubRef = useRef<SVGGElement | null>(null);
@@ -119,6 +122,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // a new patient every time the scenario changes
   useEffect(() => {
     simRef.current = new Engine(scenario);
+    declineRef.current = scenario.decline === 'sepsis' ? septicDecline(scenario.weightKg) : null;
     worldRef.current!.clear();
     setPlaces({ ...worldRef.current!.places });
     setPumpUi({ A: { rate: 0, running: false }, B: { rate: 0, running: false } });
@@ -135,6 +139,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       const s = simRef.current;
       if (s && !prebrief && !debrief) {
         s.step(dt);
+        /* the engine advanced its own clock; the decline follows it exactly, at 1x and at 4x */
+        if (declineRef.current) declineRef.current.step(s);
         s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
         const au = audioRef.current;
