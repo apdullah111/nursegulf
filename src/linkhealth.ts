@@ -43,6 +43,27 @@ export function parseLinkHealth(raw: unknown): LinkHealth | null {
   };
 }
 
+/**
+ * The feed writes its own checked/unchecked counts into jobs/manifest.json (and index.json), from
+ * the same field the card badge reads. That is the number the page should show: the sweep's own
+ * report lags the feed, and a line that understates a well-read feed is a wrong number.
+ */
+export function parseFeedCheck(raw: unknown): LinkHealth | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const total = num(r.total);
+  if (!total) return null;
+  return {
+    checked: num(r.checked),
+    unchecked: num(r.unchecked),
+    records: total,
+    alive: 0,
+    dead: 0,
+    finishedAt: typeof r.checked_through === 'string' ? r.checked_through : '',
+    feeds: ['jobs'],
+  };
+}
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** "8 December 2026", or '' if the date is not a date. */
