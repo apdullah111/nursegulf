@@ -22,6 +22,13 @@
      node scripts/check-links.mjs --dir /path/to/served-tree
      node scripts/check-links.mjs --live
      node scripts/check-links.mjs --live https://apdullah111.github.io/nursegulf/
+     node scripts/check-links.mjs --live --crawl-only
+
+   --crawl-only is the canary: it seeds nothing from scripts/routes.mjs and walks the served site
+   from the root, following every internal href it finds. A route list checked against a route list
+   is how /interview/general/ stayed invisible - both lists were filtered the same wrong way and
+   agreed with each other. This mode has one side only, the pages the host actually serves, so the
+   thing it compares against is the site itself rather than our description of it.
 
    The served tree is what the deploy verifier already audits with scripts/audit-served.mjs; this
    reads the same tree the same way rather than a second time through a different lens. */
@@ -36,6 +43,7 @@ const dirAt = args.indexOf('--dir');
 const liveAt = args.indexOf('--live');
 const DIR = dirAt >= 0 ? args[dirAt + 1] : null;
 const LIVE = liveAt >= 0 ? (args[liveAt + 1] && !args[liveAt + 1].startsWith('--') ? args[liveAt + 1] : 'https://apdullah111.github.io/nursegulf/') : null;
+const CRAWL_ONLY = args.includes('--crawl-only');
 const BASE = '/nursegulf/';
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
 
@@ -72,7 +80,41 @@ const targets = new Map(); // path -> where it came from
 const add = (path, from) => {
   if (!targets.has(path)) targets.set(path, from);
 };
-for (const r of [...ROUTES, ...APP_ROUTES_WITH_BLOCKS, ...EXTRA_ROUTES]) add(routePath(r.path), 'routes.mjs');
+if (CRAWL_ONLY) {
+  /* Nothing from the route list in the repo. The seeds are read from the host at the moment the
+     check runs: the served root, and every URL the served sitemap advertises. From there the walk
+     follows only hrefs that pages actually carry, which is how a page the sitemap never mentions
+     (the way /interview/general/ was never mentioned) still gets found and asked for. */
+  add(BASE, 'the served root');
+  if (LIVE) {
+    try {
+      const sm = await fetchText(new URL('sitemap.xml', LIVE).href);
+      if (sm.status === 200) {
+        for (const m of sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+          const u = new URL(m[1].trim());
+          if (u.pathname.startsWith(BASE)) add(u.pathname, 'the served sitemap');
+        }
+      } else {
+        softNote('sitemap not served', `sitemap.xml answered ${sm.status}; the walk started from the root only`);
+      }
+    } catch (e) {
+      softNote('sitemap unreadable', `${e.message}; the walk started from the root only`);
+    }
+  }
+} else {
+  for (const r of [...ROUTES, ...APP_ROUTES_WITH_BLOCKS, ...EXTRA_ROUTES]) add(routePath(r.path), 'routes.mjs');
+}
+
+/* The smallest page the canary saw, by visible text. A page that answers 200 and carries nothing
+   is the other half of a link that dies: the guard on the build asks the same question of dist. */
+let smallest = { chars: Infinity, path: null };
+const textChars = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim().length;
 
 /* Every internal href in the served HTML. Same-origin absolute links, root-relative links and
    plain relative ones; anything with a scheme, a mailto, a tel or a fragment is somebody else's. */
@@ -144,6 +186,8 @@ async function checkLive(path) {
     hardFail('link answers 200 with the 404 page', `${url}: the body is the served 404 document, so a reload or a shared link lands on nothing (linked from ${targets.get(path)})`);
     return;
   }
+  const chars = textChars(r.body);
+  if (chars < smallest.chars) smallest = { chars, path };
   for (const found of INTERNAL(r.body)) {
     if (!targets.has(found)) add(found, url);
   }
@@ -194,6 +238,7 @@ while (queue.length && done.size < MAX) {
 const where = DIR ? DIR : LIVE;
 console.log(`check-links: ${where} (${treeIdentity()})`);
 console.log(`checked ${done.size} path(s): ${targets.size} known, ${hard.length} failing`);
+if (smallest.path !== null) console.log(`smallest page: ${smallest.path} with ${smallest.chars} character(s) of text`);
 if (hard.length) {
   console.error('');
   for (const f of hard) console.error(`  [${f.what}] ${f.detail}`);

@@ -43,3 +43,11 @@ jobs:
         run: npm run typecheck
       - name: smoke the built routes
         run: node scripts/smoke.mjs dist
+      # The canary: walk the SERVED site from the root and ask the host for every link a page
+      # actually carries. It reads no route list on purpose - a list checked against its own copy
+      # is how /interview/general/ stayed invisible for a day, because both copies were filtered the
+      # same wrong way and agreed. Reports only for now; it blocks once the served host is known
+      # clean and someone has seen it red for a real defect.
+      - name: every link the served site carries has a page (reports, does not block yet)
+        continue-on-error: true
+        run: node scripts/check-links.mjs --live --crawl-only
