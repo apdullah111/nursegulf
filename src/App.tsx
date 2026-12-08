@@ -509,7 +509,9 @@ export function App() {
   // Items arrive when a screen needs them, not before: the landing only reads the manifest.
   // A restored attempt needs them on any route: reloading in the middle of an exam must not leave
   // the shell with no items behind it.
-  const needsItems = !COUNT_ONLY.has(route.name) || !!exam;
+  /* A path that does not exist is not a screen that needs the bank. Without this the not-found
+     page still pulled every exam group, so a mistyped address cost a student the whole bank. */
+  const needsItems = (!COUNT_ONLY.has(route.name) && route.name !== 'notfound') || !!exam;
   const [itemsLoading, setItemsLoading] = useState(false);
   /* What the items in memory actually cover: 'all', or one section of one track. Without this a
      section's items would look like the whole bank and a later All sections view would answer from
@@ -574,8 +576,16 @@ export function App() {
      where it would compete with the questions the candidate is waiting for. */
   useEffect(() => {
     if (!bank || !bank.items.length) return;
-    if (exam || route.name === 'practice' || route.name === 'results') preloadReview();
-  }, [bank, !!exam, route.name]);
+    if (route.name === 'notfound') return;
+    /* A practice section needs its own review group and no other; an attempt can span every
+       section, and the results screen reviews whatever that attempt held, so those still take the
+       whole set. */
+    if (route.name === 'practice') {
+      preloadReview(store.track, practiceSection && practiceSection !== 'all' ? practiceSection : undefined);
+      return;
+    }
+    if (exam || route.name === 'results') preloadReview();
+  }, [bank, !!exam, route.name, practiceSection, store.track]);
 
   useEffect(() => { writeStore(store); }, [store]);
   // the exam shell owns the whole screen: page chrome that floats over it must stand down

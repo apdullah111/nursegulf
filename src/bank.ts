@@ -226,7 +226,10 @@ export function preloadBank() {
    after the exam payload and attached by item id. Until it lands the review screen shows the
    question and its answer, with one quiet line where the rationale goes. */
 let reviewMap: Map<string, { e: string; w: Record<string, string>; k: string }> | null = null;
-let reviewPromise: Promise<void> | null = null;
+/* One entry per load, not one for the whole set: a practice section only needs its own review
+   group, and memoising that separately is what stops a second section's load from being answered
+   by the first section's promise. */
+const reviewPromises = new Map<string, Promise<void>>();
 const reviewListeners = new Set<() => void>();
 
 export const reviewIsLoading = () => reviewMap === null;
@@ -246,19 +249,35 @@ function attachReview(bank: Bank) {
   });
 }
 
-export function preloadReview() {
-  if (reviewPromise) return reviewPromise;
+/* The rationale for one section, or for everything when the caller has no section in hand (an
+   attempt that can span every section, and the results screen that reviews it). Loading all twelve
+   groups because a section's screen is open is what put 416 KB of rationale on a page that needed
+   one group of it. */
+export function preloadReview(track?: TrackId, section?: string) {
+  const groups = track && section ? sectionGroupNumbers(track, section) : null;
+  const key = groups && groups.length ? `${track}|${section}` : 'all';
+  const started = reviewPromises.get(key);
+  if (started) return started;
   const keys = Object.keys(reviewModules).sort();
-  reviewPromise = Promise.all(keys.map((k) => reviewModules[k]()))
+  const wanted = (groups && groups.length ? groups.map((n) => keys[n - 1]).filter(Boolean) : keys) as string[];
+  const p = Promise.all(wanted.map((k) => reviewModules[k]()))
     .then((mods) => {
-      const map = new Map<string, { e: string; w: Record<string, string>; k: string }>();
+      /* groups are disjoint by item id, so merging into whatever is already loaded is safe and
+         lets a second section add its own group without discarding the first */
+      const map = reviewMap ?? new Map<string, { e: string; w: Record<string, string>; k: string }>();
       mods.forEach((m) => m.default.forEach(([id, r]) => map.set(id, r)));
       reviewMap = map;
       if (bankCache.value) attachReview(bankCache.value);
       reviewListeners.forEach((f) => f());
     })
-    .catch(() => { reviewMap = new Map(); reviewListeners.forEach((f) => f()); });
-  return reviewPromise;
+    .catch(() => {
+      /* a failed group must not look like "everything is loaded": keep the map null so the review
+         screen still says the rationale is on its way */
+      reviewPromises.delete(key);
+      reviewListeners.forEach((f) => f());
+    });
+  reviewPromises.set(key, p);
+  return p;
 }
 
 /* One place that turns batch payloads into a Bank, so a full load and a single-section load cannot
