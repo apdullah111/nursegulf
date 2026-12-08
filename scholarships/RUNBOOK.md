@@ -66,3 +66,18 @@ Step 2 is not optional and it is enforced: `python3 scholarships/refresh.py --li
 entry that shows a date without the sentence it came from, and the daily job runs that check
 before it sweeps. A bare date cannot be committed, so there is no way to add a scholarship and
 leave its evidence behind.
+
+## The stage field
+
+Every entry carries `stage`, `stage_quote`, `stage_source` and `stage_state`.
+
+- `stage_state: stated` means the entry's own page states what an applicant must already hold, and
+  `stage_quote` is that sentence word for word with the page it came from. `--lint` fails a stage
+  with no sentence.
+- `stage_state: none_stated` means the page was read and states no minimum. Nothing is inferred
+  from the degree level, the funding name or a previous round.
+- `stage_state: unverified` means the page could not be read. The entry keeps its last known state
+  and the count line says how many are not checked.
+
+The count line reports three groups over the file plus, when it is not zero, how many were not
+checked. It describes what entries require, never what the reader qualifies for.

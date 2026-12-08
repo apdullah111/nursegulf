@@ -179,6 +179,8 @@ def check(entry, today):
 # --------------------------------------------------------------------- main
 MONTHS = ('january|february|march|april|may|june|july|august|september|october|november|december'
           '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
+STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experience', 'phd_admission')
+
 DATEISH = re.compile(r'\b(20\d\d|19\d\d)\b|\b(' + MONTHS + r')\b', re.I)
 
 
@@ -199,6 +201,21 @@ def lint(feed):
             bad.append((e['id'], 'shows a date with no quoted sentence', text[:70]))
         elif not (e.get('deadline_source') or e.get('url')):
             bad.append((e['id'], 'has a quote but no page it came from', text[:70]))
+    # the same rule for the stage: a stage is only a stage with the sentence the page states.
+    for e in feed['entries']:
+        st, state = e.get('stage'), e.get('stage_state')
+        if state not in ('stated', 'none_stated', 'unverified'):
+            bad.append((e['id'], 'has no stage_state', str(state)))
+            continue
+        if state == 'stated':
+            if st not in STAGES:
+                bad.append((e['id'], 'stage_state is stated with no known stage', str(st)))
+            elif not e.get('stage_quote'):
+                bad.append((e['id'], 'stage with no quoted sentence', st))
+            elif not e.get('stage_source'):
+                bad.append((e['id'], 'stage quote with no page it came from', st))
+        elif st:
+            bad.append((e['id'], 'carries a stage it did not state', st))
     return bad
 
 
