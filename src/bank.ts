@@ -31,6 +31,10 @@ export type Item = {
   caseId?: string;
   cjStep?: string;
   tags: string[];
+  /** set only on an item copied from another track's item: the source id it was copied from */
+  copiedFrom?: string;
+  /** the date the copy was made, so two copies of one question can be traced and kept in step */
+  copiedAt?: string;
 };
 
 export type CaseStudy = {
@@ -117,6 +121,8 @@ export function normalizeItem(raw: any, index: number): Item {
     caseId: raw.case_id ? str(raw.case_id) : undefined,
     cjStep: raw.cj_step ? str(raw.cj_step) : undefined,
     tags: arr(raw.tags).map((t: any) => str(t)),
+    copiedFrom: raw.copied_from ? str(raw.copied_from) : undefined,
+    copiedAt: raw.copied_at ? str(raw.copied_at) : undefined,
   };
 }
 

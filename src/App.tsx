@@ -5,7 +5,8 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
-import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSection, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, Item, SataRule, emptyAnswer, getSataRule, isCorrect, itemsForSection, loadBank, loadBankSection, loadBankSummary, onReviewReady, preloadReview, readInlineSummary, markSeen, pickItems, readSeen, scoreSata, sectionCounts, setSataRule } from './bank';
+import { pickExamSet } from './examSet';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
    the shared parts, not the exam shells and the three feed pages. */
@@ -1451,6 +1452,11 @@ function Practice({ bank, track, sectionId, itemId, loading, store, setStore, go
 
 // ------------------------------------------------------------------ mock
 
+/* The SNLE paper is built to the blueprint: 40/30/20/10, with each section allowed to move by five
+   points. The full simulation is assembled to those shares instead of drawn flat from the pool,
+   because a flat draw put some section outside its band on one run in three. */
+const GULF_WEIGHTS = SECTIONS.filter((s: SectionMeta) => s.track === 'gulf').map((s: SectionMeta) => ({ id: s.id, weight: s.weight }));
+
 function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const spec = SPECS[track as TrackId];
   const [starting, setStarting] = useState<string | null>(null);
@@ -1460,7 +1466,10 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   // A case item only makes sense inside its six-screen set, so the mock draws from the standalone
   // items; the Gulf simulation stays four-option single-best-answer, which is what keeps it at 200.
   const pool = bank.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
-  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  /* The SNLE paper has no case sets, so the Gulf mock page must not offer one: a card there is the
+     site telling a candidate the mock contains something it does not. The Gulf case sets stay in
+     the bank and are reached from Study, where they are practice and are labelled as such. */
+  const cases = track === 'gulf' ? [] : bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
   const full = spec.minItems;
   // the exam's own minutes, without the scheduled break: the break is not exam time and the card
   // must not count it as if it were
@@ -1551,7 +1560,8 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
                   const rcases = ready.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
                   const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
                   const list = forcedId ? forcedId.split(',').map((id) => ready.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
-                    : (o as any).caseId ? (rcases.find((c: any) => c.id === (o as any).caseId)?.items || []) : pickItems(rpool, n);
+                    : (o as any).caseId ? (rcases.find((c: any) => c.id === (o as any).caseId)?.items || [])
+                      : track === 'gulf' ? pickExamSet(rpool, n, GULF_WEIGHTS, readSeen()) : pickItems(rpool, n);
                   startExam(list, `${spec.name} · ${o.title}`, o.minutes);
                 } finally { setStarting(null); }
               }}>

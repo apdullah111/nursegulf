@@ -153,6 +153,13 @@ export const COLLECTIONS: Collection[] = [
     blurb: 'Six linked items per case, one per clinical-judgment step.',
     match: (i) => i.itemType === 'case_study',
   },
+  /* The Gulf sets are practice, not simulation: the SNLE paper carries no case sets, so they are
+     reached from Study rather than offered on the Mock page. */
+  {
+    id: 'case_studies_gulf', track: 'gulf', name: 'Case study practice', icon: 'layers', cases: true,
+    blurb: 'Linked screens that walk a clinical-judgment sequence. Practice only: the SNLE paper is four-option single-best-answer items.',
+    match: (i) => i.itemType === 'case_study',
+  },
 ];
 
 export const trackSections = (track: TrackId) => SECTIONS.filter((s) => s.track === track);

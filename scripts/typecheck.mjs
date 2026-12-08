@@ -26,10 +26,13 @@ try {
   raw = `${e.stdout || ''}${e.stderr || ''}`;
 }
 
+// Keyed by file, code and message with the line and column stripped: a baseline of exact
+// positions would call every shifted line a new error, which is how a real check earns a
+// reputation for crying wolf and gets switched off.
 const errors = raw
   .split('\n')
   .filter((l) => / error TS\d+/.test(l))
-  .map((l) => l.trim())
+  .map((l) => l.trim().replace(/\(\d+,\d+\)/, ''))
   .sort();
 
 if (process.argv.includes('--write-baseline')) {
