@@ -219,11 +219,14 @@
      12 px of room, so the drawer grows when it is open rather than hiding the shelf it exists
      to show. The items keep their own scroll inside whatever room is left. */
   .sim-shelf.open{max-height:min(58vh, 460px); overflow:hidden}
-/* the drawer keeps the patient's face in view: the thing he watches is the deterioration, and
-   a panel that covers the patient is a panel over the lesson. The four numbers that used to be
-   repeated here are on the monitor above, which is where a nurse looks; the strip stays in the
-   DOM for the live refs and is not drawn. */
-.sim-shelf.open .sim-cab-vitals{display:none}
+/* the drawer used to leave these numbers out because the monitor stayed visible above it. At
+   58vh the drawer covers the monitor, so the numbers come back inside the drawer: with the
+   shelf open the student must still be able to read the pressure. */
+.sim-shelf.open .sim-cab-vitals{
+  display:flex; gap:14px; padding:0 14px 6px; font-size:10px; color:var(--c-ink-3);
+  letter-spacing:.04em; text-transform:uppercase; font-weight:700;
+}
+.sim-shelf.open .sim-cab-vitals b{font-size:15px; color:#eaf6f9; margin-right:4px; font-variant-numeric:tabular-nums; letter-spacing:0}
   .sim-cabtab{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     width:100%; min-height:46px; padding:0 14px; cursor:pointer;
@@ -791,7 +794,9 @@
 .sim-page[data-emph="map"] .nm.map span,
 .sim-page[data-emph="hr"] .nm.hr span,
 .sim-page[data-emph="spo2"] .nm.spo2 span{color:#eaf9ff}
-.sim-shelf.open .sim-cab-vitals{display:none !important}
+/* measured: with the drawer at 58vh the monitor is fully covered, so these numbers have to be
+   in the drawer or the student works a drug with no pressure reading at all */
+.sim-shelf.open .sim-cab-vitals{display:flex !important; gap:14px; padding:0 14px 6px; font-size:10px; color:var(--c-ink-3); letter-spacing:.04em; text-transform:uppercase; font-weight:700}
 .sim-cats-wrap::before,.sim-cats-wrap::after{z-index:3}
 .sim-cats{padding-inline:0 !important}
 .sim-cats-wrap[data-fade="end"] .sim-cats,.sim-cats-wrap[data-fade="both"] .sim-cats{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}

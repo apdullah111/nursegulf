@@ -142,15 +142,28 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
      gate on mount or on the card would put the overlay over an empty bay; decode() resolves
      when the pixels are ready to paint, which is the only signal that means what is needed. */
   const [photoReady, setPhotoReady] = useState(false);
+  /* Whether the reading is on screen is not a question about the element's box alone: the
+     drawer opens over the monitor, and an element covered by an opaque panel intersects the
+     viewport exactly as much as one in plain sight. So the test is the one a student makes -
+     is the monitor the thing at that point on the glass - and it runs on scroll, on resize and
+     on a slow poll, because the drawer opens on a state change with no scroll event. */
   useEffect(() => {
-    const el = document.querySelector('.sim-mon');
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((entries) => {
-      const e = entries[entries.length - 1];
-      if (e) setMonOut(!e.isIntersecting);
-    }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
+    const check = () => {
+      const mon = document.querySelector('.sim-mon');
+      if (!mon) { setMonOut(false); return; }
+      const r = mon.getBoundingClientRect();
+      const off = r.bottom <= 8 || r.top >= window.innerHeight - 8;
+      const x = Math.min(Math.max(r.left + r.width / 2, 1), window.innerWidth - 1);
+      const y = Math.min(Math.max(r.top + r.height / 2, 1), window.innerHeight - 1);
+      const at = document.elementFromPoint(x, y);
+      const covered = !at || !(at === mon || mon.contains(at));
+      setMonOut(off || covered);
+    };
+    check();
+    const id = window.setInterval(check, 300);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.clearInterval(id); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
   }, [prebrief]);
 
   useEffect(() => {
@@ -224,6 +237,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   // written by the same per-frame callback that paints the monitor, so the two can never
   // show different values for the same patient in the same frame
   const vitalEls = useRef<Record<string, HTMLElement | null>>({});
+  const stripEls = useRef<Record<string, HTMLElement | null>>({});
   useEffect(() => {
     let alive = true;
     const done = () => { if (alive) setReady(true); };
@@ -237,14 +251,25 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     return () => { alive = false; cancelAnimationFrame(raf); };
   }, []);
 
+  /* Every repeated number is copied from the monitor's own cell rather than recomputed, so a
+     copy cannot drift from the original by a rounding step: measured, the strip read MAP 55
+     while the monitor read 54, which is two numbers on one screen disagreeing. */
   useEffect(() => register((v: any) => {
-    const put = (k: string, n: number) => {
-      const el = vitalEls.current[k];
-      if (!el) return;
-      const txt = String(Math.round(n));
-      if (el.textContent !== txt) el.textContent = txt;
+    const mon = document.querySelector('.sim-mon');
+    const monText = (lbl: string) => {
+      if (!mon) return '';
+      const s = [...mon.querySelectorAll('span')].find((x) => (x.textContent || '').trim().endsWith(lbl) && x.querySelector('b'));
+      return (s?.querySelector('b')?.textContent || '').trim();
     };
-    put('hr', v.hr); put('spo2', v.spo2); put('map', v.map); put('rr', v.rr);  }), [register]);
+    const put = (k: string, n: number, lbl: string) => {
+      const txt = monText(lbl) || String(Math.round(n));
+      for (const bag of [vitalEls.current, stripEls.current]) {
+        const el = bag[k];
+        if (el && el.textContent !== txt) el.textContent = txt;
+      }
+    };
+    put('hr', v.hr, 'HR'); put('spo2', v.spo2, 'SpO₂'); put('map', v.map, 'MAP'); put('rr', v.rr, 'RR');
+  }), [register]);
 
   // a new patient every time the scenario changes
   useEffect(() => {
@@ -718,9 +743,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         {/* the values sit with the controls, in the flow, so they never cover the alarm row */}
         {monOut && !prebrief && !debrief && (
           <div className="sim-vstrip" role="status" aria-label="Live values">
-            <span><b>{Math.round(snap.v?.map || 0)}</b> MAP</span>
-            <span><b>{Math.round(snap.v?.hr || 0)}</b> HR</span>
-            <span><b>{Math.round(snap.v?.spo2 || 0)}</b> SpO₂</span>
+            <span><b ref={(e) => { stripEls.current.map = e; }}>--</b> MAP</span>
+            <span><b ref={(e) => { stripEls.current.hr = e; }}>--</b> HR</span>
+            <span><b ref={(e) => { stripEls.current.spo2 = e; }}>--</b> SpO₂</span>
             <span className="sim-vstrip-alarms">{snap.alarms.length} alarm{snap.alarms.length === 1 ? '' : 's'}</span>
           </div>
         )}
