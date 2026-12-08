@@ -17,7 +17,9 @@ different fact.
 
 ## The source block
 
-Exactly this shape, all six fields, no free-form prose in place of a field:
+Seven fields. One page per item is the normal case and carries a single `source` object. A grid
+item (bowtie) whose keyed cells genuinely need more than one page carries a `sources` array
+instead, each entry the same seven fields. A single-source block is not a lesser block.
 
 ```json
 "source": {
@@ -25,20 +27,51 @@ Exactly this shape, all six fields, no free-form prose in place of a field:
   "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/2-2-health-wellness-and-disease-prevention/",
   "section": "Health Promotion and Disease Prevention",
   "licence": "CC BY 4.0",
-  "grounds": "Primary Prevention: Preventing illness and injury before they occur by encouraging healthy behaviors ...",
-  "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+  "noncommercial": false,
+  "grounds": "Primary prevention is described as preventing illness and injury before they occur by encouraging healthy behaviours; secondary prevention as detecting disease early, and tertiary prevention as limiting disability once disease is present.",
+  "adaptation": "Nothing is quoted. The item tests the distinction between the three levels of prevention, which the cited section sets out in that order. The section does not name the client's condition, so the stem's condition is the item's own."
 }
+```
+
+A grid item carried by two pages:
+
+```json
+"sources": [
+  { "title": "...", "url": "...", "section": "...", "licence": "CC BY 4.0",
+    "noncommercial": false, "grounds": "...", "adaptation": "This source carries the monitoring
+    parameters and the complication; see the second entry for the fluid figure." },
+  { "title": "...", "url": "...", "section": "...", "licence": "Public domain (US federal)",
+    "noncommercial": false, "grounds": "...", "adaptation": "This source carries the weight-based
+    fluid figure, which the first does not give." }
+]
 ```
 
 - `title`: document, section and publisher, enough that a person can find it without the URL.
 - `url`: a page that opens. Not a search result, not a PDF behind a login, not a citation without a
   link.
-- `section`: the heading or page inside the document.
-- `licence`: the licence or the open-access terms. For NCBI Bookshelf, name the book and shelf id.
-- `grounds`: **the sentence itself**, quoted, containing the fact the item tests. Not a summary of
-  the chapter. If the grounds sentence does not contain the fact, the citation is decoration.
-- `adaptation`: one line saying the item was written for this bank and that the fact, not the
-  wording, came from the source.
+- `section`: the heading, table or page inside the document, specific enough that a reader can go
+  straight to it.
+- `licence`: the licence or open-access terms exactly as the source states them. For NCBI Bookshelf,
+  name the book and shelf id.
+- `noncommercial`: a boolean, and it is computed over every source in the block. An item with any
+  noncommercial source cannot sit behind a paid tier. The gate tests this boolean and never parses
+  the `licence` string, because a licence string is prose and prose drifts. A territorial licence
+  that does not cover this bank's audience counts as noncommercial for this purpose.
+- `grounds`: names the sentence, the row or the table entry the tested fact comes from, and quotes
+  it where the exact words are the point - a number, a threshold, a clinical term, a licence
+  condition - because a paraphrase of a figure drifts and cannot be checked. Where the point is only
+  that the source covers the concept, paraphrase is correct, because inventing a quotation to cover
+  a concept is worse than describing it. Either way the grounds must be specific enough that it
+  could not be true of a different chapter: if it would still read correctly against another source,
+  it is too vague to check.
+  - Quote, because the number is the fact: `"Administer 30 mL/kg crystalloid for hypotension or
+    lactate > 4mmol/L."`
+  - Paraphrase, because the concept is the fact: the chapter describes warm shock as the stage in
+    which cardiac output is increased and systemic vascular resistance is decreased, with skin that
+    is warm to the touch.
+- `adaptation`: one line on what the item did with the source, what the source does not cover, and -
+  in a multi-source block - which keyed element each source carries. Not "both sources support the
+  item": the split, named.
 
 ## Acceptable sources
 
@@ -55,15 +88,15 @@ Exactly this shape, all six fields, no free-form prose in place of a field:
 - An item that reproduces a published question rather than a published fact. We write the question;
   the source supplies the fact.
 - A paywalled textbook quoted without a licence that covers it.
-- A `grounds` sentence that does not contain the fact being tested, or a `url` that does not open.
+- A `grounds` that does not name where the tested fact comes from, or a `url` that does not open.
 - Two items from the same sentence with the same answer. One sentence, one tested fact.
 - An item that describes itself as a past exam question, or implies the bank is endorsed by, or
   affiliated with, SCFHS or NCSBN. The batch disclaimer says the opposite and it stays that way.
 
 ## Checks before an item goes in
 
-1. `source.url` opens and contains the `grounds` sentence.
-2. The correct option is stated by that sentence, and every wrong option is wrong against it.
+1. Every `source.url` opens, and each `grounds` names the sentence, row or entry the fact comes from.
+2. The correct option is stated by what the grounds names, and every wrong option is wrong against it. Where a block has two sources, each keyed cell is carried by the entry whose adaptation claims it.
 3. Four options, one best answer. The SNLE paper is four options, single best answer, and the mock
    pool only draws four-option items, so anything else is coverage that cannot appear in a paper.
 4. The item has `explanation_correct` and one reason per wrong option, like every other item.
