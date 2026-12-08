@@ -52,7 +52,10 @@ export type Pump = {
   totalGiven: number;    // label unit x minutes
 };
 
-export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string };
+/* `act` is what the action WAS, not what its sentence happened to start with: the debrief used
+   to derive "what you did" from the first word of each log line, so a siting logged as a toast
+   and a fluid logged as "Crystalloid hanging" both came back as "you never did that". */
+export type LogEntry = { t: number; kind: 'act' | 'event' | 'alarm' | 'note'; text: string; act?: string };
 export type Alarm = { id: string; text: string; tone: 'danger' | 'warn'; since: number; why?: string };
 
 /** The raw physiological state. Nothing here is a vital sign; vitals are computed. */
@@ -197,8 +200,11 @@ export class Sim {
     this.push('note', scenario.openingLine);
   }
 
-  private push(kind: LogEntry['kind'], text: string) {
-    this.log.push({ t: this.t, kind, text });
+  /** an action with a stable name, so nothing has to parse the sentence to know what happened */
+  logAct(text: string, act: string) { this.push('act', text, act); }
+
+  private push(kind: LogEntry['kind'], text: string, act?: string) {
+    this.log.push({ t: this.t, kind, text, act });
     if (this.log.length > 120) this.log.shift();
   }
 
@@ -611,7 +617,7 @@ export class Sim {
     p.running = true;
     p.startedAt = this.t;
     p.lastChange = this.t;
-    this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate));
+    this.push('act', d.name + ' started at ' + this.rateLabel(d, p.rate), 'drug');
   }
 
   /** A push: the dose lands in the effect-site compartment at once and comes off with the
@@ -776,7 +782,7 @@ export class Sim {
   startFluid(mlH: number, bagMl = 1000) {
     this.bagMl = bagMl;
     this.infusionMlH = mlH;
-    this.push('act', 'Crystalloid hanging, running at ' + mlH + ' mL/h');
+    this.push('act', 'Crystalloid: pressure bag wide open, about 500 mL in two minutes (' + Math.round(mlH / 1000) + ' L/h)', 'fluid');
   }
 
   setFluidRate(mlH: number) {

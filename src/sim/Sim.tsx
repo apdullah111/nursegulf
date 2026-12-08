@@ -481,6 +481,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       if (zone === 'hand' || over(hubRef, x, y, 70)) {
         put('cannula', 'patient');
         setBlocker(null);
+        s.logAct('Cannula sited in the back of the hand. Access is in.', 'access');
         say('Cannula sited in the back of the hand. Access is in.');
       } else refuse('access', 'Site the cannula in the back of the hand.');
       return;
@@ -517,6 +518,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       if (!put(drug.id, pumpPlace(ch))) { say('Channel ' + ch + ' is in use. Nothing was replaced.'); return; }
       setPump(ch, { rate: drug.start.lo, running: false });
       setBlocker(null);
+      /* loading is the act the debrief names, so it is recorded when it happens, not when the
+         pump is started: a student who loaded a drug onto a channel did load it */
+      s.logAct(drug.name + ' on channel ' + ch + ', rate to set', 'drug');
       say(drug.name + ' on channel ' + ch + '. Set the rate, then start it.');
       return;
     }
@@ -1307,12 +1311,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-lead">Run lasted {fmtDuration(outcome ? outcome.at : snap.t)}.
               Final: MAP {Math.round(snap.v?.map || 0)}, SpO₂ {Math.round(snap.v?.spo2 || 0)}%, lactate {(snap.v?.lactate || 0).toFixed(1)}.</p>
             {(() => {
+              /* one source: the act name the action wrote when it happened. Nothing here reads
+                 the prose of the log line, because the prose is written for a nurse to read and
+                 changes whenever the wording does. */
               const acts = (simRef.current?.log || []).filter((l: any) => l.kind === 'act');
-              const did = new Set(acts.map((l: any) => l.text.split(' ')[0].toLowerCase()));
+              const did = new Set(acts.map((l: any) => l.act).filter(Boolean));
               const missing: string[] = [];
-              if (!did.has('cannula')) missing.push('you never sited access');
-              if (!acts.some((l: any) => /bag hung|fluid/i.test(l.text))) missing.push('you never gave fluid');
-              if (!acts.some((l: any) => /channel [ab]/i.test(l.text))) missing.push('you never loaded a drug onto a channel');
+              if (!did.has('access')) missing.push('you never sited access');
+              if (!did.has('fluid')) missing.push('you never gave fluid');
+              if (!did.has('drug')) missing.push('you never loaded a drug onto a channel');
               if (!call.done) missing.push('you never called ' + SUPERVISOR.name);
               return (
                 <div className="sim-contract">
