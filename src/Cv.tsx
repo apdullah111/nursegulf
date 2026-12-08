@@ -7,7 +7,6 @@ import { parseCV, type ParsedCV } from './cv/parse';
 import { CANNOT_KNOW, evaluate, rankPostings, type CvProfile, type Evaluation, type Ranking, type ReqFile } from './cv/score';
 import { readGeneral } from './cv/general';
 import { DESTINATIONS } from './cv/requirements';
-import { extractFile } from './cv/extract';
 import { loadJobs, type Job } from './jobs';
 import './cv.css';
 
@@ -82,9 +81,6 @@ export function Cv() {
   // the visitor asks for rather than the frame everything is read through.
   const [dest, setDest] = useState<string | null>(null);
   const [text, setText] = useState('');
-  const [fileName, setFileName] = useState('');
-  const [problem, setProblem] = useState('');
-  const [busy, setBusy] = useState(false);
   const [parsed, setParsed] = useState<ParsedCV | null>(null);
   const [profile, setProfile] = useState<CvProfile | null>(null);
   const [req, setReq] = useState<ReqFile | null>(null);
@@ -150,17 +146,6 @@ export function Cv() {
     requestAnimationFrame(() => outRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }));
   }, []);
 
-  const onFile = useCallback(async (file: File) => {
-    setBusy(true);
-    setProblem('');
-    setFileName(file.name);
-    const res = await extractFile(file);
-    setBusy(false);
-    if (res.problem) { setProblem(res.problem); if (!res.text) return; }
-    setText(res.text);
-    if (res.text.trim()) run(res.text);
-  }, [run]);
-
   // Cap each employer at two entries so the top of the list is a spread of employers, not one
   // agency that posted the same advert eight times.
   const top = useMemo(() => {
@@ -193,39 +178,21 @@ export function Cv() {
       <div className="card pad cv-input">
         <div className="cv-input-head">
           <h2><IconFileText size={18} stroke={1.8} /> Your CV</h2>
-          <span className="cv-hint">A PDF, a Word file or the text pasted in. Nothing leaves this browser.</span>
+          <span className="cv-hint">Pasted as text. Nothing leaves this browser.</span>
         </div>
         <textarea
           className="cv-text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Paste your CV here, or open a file below."
-          rows={7}
+          placeholder="Paste your whole CV here. Select everything on your CV and paste it in one go."
+          rows={10}
           aria-label="CV text"
         />
         <div className="cv-input-foot">
-          {/* The input is the button. The browser draws its own control, so no tap has to be
-              forwarded to it and no drawing can sit over it: a transparent input under a drawn face
-              still needs the tap to land on the input, and an in-app webview that swallows it makes
-              the button look dead. The accept list stays documents only, because with no accept at
-              all Android's intent resolves to the media sheet and offers the camera. */}
-          <input
-            className="cv-file-native"
-            type="file"
-            accept=".pdf,.doc,.docx,.rtf,.txt,.md,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,text/plain,text/markdown,application/vnd.oasis.opendocument.text"
-            disabled={busy}
-            onChange={(e) => { const f = e.target.files?.[0]; e.currentTarget.value = ''; if (f) onFile(f); }}
-          />
-          {fileName && <span className="cv-file">{fileName}</span>}
-          <button className="btn p cv-run" onClick={() => run(text)} disabled={!text.trim() || busy}>
+          <button className="btn p cv-run" onClick={() => run(text)} disabled={!text.trim()}>
             <IconSparkles size={16} stroke={2} />Read it<IconArrowRight size={16} stroke={2} />
           </button>
         </div>
-        <p className="cv-hint cv-pick-fallback">
-          If that button does not open your files, paste the text above instead. It is read the same
-          way.
-        </p>
-        {problem && <p className="cv-problem"><IconAlertTriangle size={15} stroke={2} />{problem}</p>}
         {/* section warnings are about the reading that was skipped when the script is not covered */}
         {!parsed?.scriptUnsupported && parsed?.problems.map((p) => <p className="cv-problem" key={p}><IconInfoCircle size={15} stroke={2} />{p}</p>)}
       </div>
