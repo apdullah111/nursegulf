@@ -330,7 +330,6 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             }
           } else stableForRef.current = 0;
         }
-        s.v.nibp = s.lastNibp;
         for (const f of drawFns.current) f(s.v, dt);
         const au = audioRef.current;
         if (au && au.enabled) {

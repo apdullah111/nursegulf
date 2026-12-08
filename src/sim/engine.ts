@@ -267,7 +267,7 @@ export class Sim {
         co: this.cpr ? 1.6 : 0.2, sv: 0, svr: 9, etco2: this.cpr ? 12 : 4,
         lactate: s.lactate, perfusion: this.cpr ? 0.35 : 0.12,
         cutaneous: this.cpr ? 0.12 : 0.04, renal: this.cpr ? 0.08 : 0.02,
-        cerebral: this.cpr ? 0.10 : 0.02, tone: 1,
+        cerebral: this.cpr ? 0.10 : 0.02, tone: 1, nibp: this.lastNibp,
         fio2: this.vent.on ? this.vent.fio2 : s.fio2,
         pao2: 40, paco2: 60, sao2: 0.55,
         peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
@@ -480,6 +480,7 @@ export class Sim {
       sedation,
       lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
       cutaneous: cutaneousPerfusion, renal: renalPerfusion, cerebral: cerebralPerfusion, tone,
+      nibp: this.lastNibp,
     };
   }
 

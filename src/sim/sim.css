@@ -577,7 +577,11 @@
     content:''; position:absolute; top:12px; left:50%; transform:translateX(-50%);
     width:22px; height:3px; border-radius:2px; background:rgba(190,225,235,.28);
   }
-  .sim-items{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); position:relative; padding-bottom:16px}
+  /* The Examine control floats above the cupboard (z 8 against the shelf's 7), so the last row
+     of tiles has to clear it or the button sits on top of the row and cuts its label off. 16 px
+     was the space before the button was lifted; the padding now carries the button's own height
+     plus the gap it needs. */
+  .sim-items{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); position:relative; padding-bottom:72px}
   .sim-items::after{
     content:''; position:absolute; left:0; right:0; bottom:0; height:7px; border-radius:2px;
     background:linear-gradient(180deg,#28414a,#182a31 70%,#101d23);
