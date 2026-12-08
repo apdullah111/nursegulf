@@ -28,6 +28,10 @@ export type Job = {
   cities?: string[];
   url: string;
   posted: string;
+  /** the employer's own closing date, when the board publishes one */
+  deadline: string;
+  /** every requisition this card stands for, when one board published the same job more than once */
+  requisitions?: Job[];
   /** the date the link sweep last probed this posting's URL, from the feed's own record.
       A fact about the check, not a claim that the posting is still open. */
   last_checked: string;
@@ -51,6 +55,9 @@ export type Feed = {
   generatedAt: string | null;
   countries: Country[];
   total?: number;
+  /** the feed's own checked/unchecked counts, written by the collector from the same field the
+      card badge reads. Absent when the feed predates the field, never invented here. */
+  linkCheck?: { checked: number; unchecked: number; total: number; checked_through: string };
 };
 
 export type JobsState =
@@ -130,6 +137,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
         city: str(j?.city),
         url,
         posted: str(j?.posted),
+        deadline: str(j?.deadline),
         last_checked: str(j?.last_checked),
         source: str(j?.source),
         sector: str(j?.sector),
@@ -227,6 +235,39 @@ const payRank = (job: Job) => (job.salary ? annualPay(job.salary) : -1);
 /** highest stated pay first, rows with no stated pay after them, level order as the tiebreak */
 export const byHighestPay = (a: Job, b: Job) => payRank(b) - payRank(a) || byBestForYou(a, b);
 
+const closingValue = (j: Job) => {
+  const t = Date.parse(j.deadline);
+  return Number.isNaN(t) ? Number.POSITIVE_INFINITY : t;
+};
+
+/** soonest closing date first; a row with no closing date sorts after every dated one */
+export const byClosingSoonest = (a: Job, b: Job) =>
+  (closingValue(a) === closingValue(b) ? 0 : closingValue(a) < closingValue(b) ? -1 : 1) || a.url.localeCompare(b.url);
+
+/**
+ * One board can publish the same job many times over - Queensland lists a vacancy once per
+ * requisition - and a reader should not have to read the same title fourteen times. Rows that
+ * share title, employer and city become one card carrying every requisition, so no URL is lost
+ * and the count of vacancies stays the board's own number.
+ */
+export function groupRequisitions(jobs: Job[]): Job[] {
+  const order: string[] = [];
+  const groups = new Map<string, Job[]>();
+  for (const j of jobs) {
+    const key = `${j.title.toLowerCase()}|${j.employer.toLowerCase()}|${(j.city || '').toLowerCase()}`;
+    const g = groups.get(key);
+    if (g) g.push(j); else { groups.set(key, [j]); order.push(key); }
+  }
+  const out: Job[] = [];
+  for (const key of order) {
+    const g = groups.get(key) as Job[];
+    if (g.length === 1) { out.push(g[0]); continue; }
+    const sorted = [...g].sort(byClosingSoonest);
+    out.push({ ...sorted[0], requisitions: sorted });
+  }
+  return out;
+}
+
 const SYMBOL: Record<string, string> = { GBP: '£', USD: '$', EUR: '€' };
 
 const money = (n: number, currency: string) => {
@@ -271,7 +312,11 @@ export async function loadManifest(): Promise<JobsState> {
     descParts: c.desc_parts || [],
     descChunk: Number(c.desc_chunk || 0),
   }));
-  return { kind: 'ok', feed: { generatedAt: raw.generated_at || null, countries, total: Number(raw.total || 0) }, skipped: 0 };
+  const lc = raw.link_check;
+  const linkCheck = lc && typeof lc === 'object'
+    ? { checked: Number(lc.checked || 0), unchecked: Number(lc.unchecked || 0), total: Number(lc.total || 0), checked_through: str(lc.checked_through) }
+    : undefined;
+  return { kind: 'ok', feed: { generatedAt: raw.generated_at || null, countries, total: Number(raw.total || 0), linkCheck }, skipped: 0 };
 }
 
 /* One country's rows, fetched when that country is opened. The writer stamps each country file with

@@ -3,10 +3,12 @@ import {
   IconAlertTriangle, IconArrowLeft, IconBriefcase, IconExternalLink, IconMapPin, IconRefresh, IconSearch, IconX,
 } from '@tabler/icons-react';
 import {
-  Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, loadJobs,
+  Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions,
+  loadJobs,
   loadManifest,
   loadCountryRows,
 } from './jobs';
+import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
 import { cardCheckLabel } from './linkhealth';
@@ -68,6 +70,8 @@ function JobRow({ job }: { job: Job }) {
         <div className="job-tags">
           {job.salary && <span className="tag pay">{fmtSalary(job.salary)}</span>}
           <span className="tag">{job.posted ? `Posted ${fmtDate(job.posted)}` : 'No posted date in the feed'}</span>
+          {job.deadline && <span className="tag">Closes {fmtDate(job.deadline)}</span>}
+          {job.requisitions && job.requisitions.length > 1 && <span className="tag">{job.requisitions.length} requisitions</span>}
           <span className="tag">{cardCheckLabel(job.last_checked, checkedAgo)}</span>
           {job.source && <span className="tag">{job.source}</span>}
           {job.sector && <span className="tag">{job.sector}</span>}
@@ -76,6 +80,22 @@ function JobRow({ job }: { job: Job }) {
       <span className="job-go">Open posting <IconExternalLink size={15} stroke={2} /></span>
     </a>
     <a className="job-report" href={reportHref(job)}>Report a dead link</a>
+    {job.requisitions && job.requisitions.length > 1 && (
+      <details className="job-group">
+        <summary>{job.requisitions.length} requisitions of this job</summary>
+        <ul>
+          {job.requisitions.map((r) => (
+            <li key={r.id}>
+              <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a>
+              <span className="job-group-meta">
+                {r.city || 'Location not published'}
+                {r.deadline ? ` \u00b7 closes ${fmtDate(r.deadline)}` : ' \u00b7 no closing date published'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
     </div>
   );
 }
@@ -103,13 +123,17 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
     [country.jobs],
   );
 
-  const shown = useMemo(() => {
+  /* The vacancies a filter leaves, in the chosen order. `shown` then collapses the ones a board
+     published more than once into a single card, so the vacancy count and the card count differ
+     by design: every vacancy is still on the page, some of them inside a card. */
+  const matched = useMemo(() => {
     const needle = kw.trim().toLowerCase();
     return country.jobs
       .filter((j) => (!city || (j.cities && j.cities.length ? j.cities.includes(city) : j.city === city)))
       .filter((j) => !needle || `${j.title} ${j.employer} ${j.city} ${(j.cities ?? []).join(' ')} ${j.sector}`.toLowerCase().includes(needle))
       .sort(sort === 'pay' ? byHighestPay : byBestForYou);
   }, [country.jobs, city, kw, sort]);
+  const shown = useMemo(() => groupRequisitions(matched), [matched]);
 
   const filtering = Boolean(city || kw.trim());
 
@@ -123,12 +147,12 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
           <p className="sub">
             {country.jobs.length
               ? filtering
-                ? `${shown.length} of ${country.jobs.length} vacancies match`
+                ? `${matched.length} of ${country.jobs.length} vacancies match`
                 : `${country.jobs.length} open ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}`
               : 'No open vacancies'}
           </p>
         </div>
-        <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? shown.length : country.jobs.length}</span>
+        <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? matched.length : country.jobs.length}</span>
       </div>
 
       {country.note && <p className="jobs-note">{country.note}</p>}
@@ -174,12 +198,12 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
 
           <p className="jobs-count">
             {filtering
-              ? `${shown.length} of ${country.jobs.length} match`
+              ? `${matched.length} of ${country.jobs.length} match`
               : `${country.jobs.length} ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}`}
             {filtering && <button className="jobs-clear-all" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>}
           </p>
 
-          {shown.length === 0 ? (
+          {matched.length === 0 ? (
             <Empty
               inline
               level={3}
@@ -193,7 +217,7 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
               <div className="job-list">{shown.slice(0, cap).map((j) => <JobRow key={j.id} job={j} />)}</div>
               {shown.length > cap && (
                 <p className="jobs-count">
-                  Showing {Math.min(cap, shown.length)} of {shown.length}.
+                  Showing {Math.min(cap, shown.length)} of {shown.length} cards.
                   <button className="jobs-clear-all" onClick={() => setCap((c) => c + 120)}>Show 120 more</button>
                 </p>
               )}
@@ -360,7 +384,7 @@ export function Jobs() {
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the feed'}</span>
         <span>{total} open {total === 1 ? 'vacancy' : 'vacancies'} across {withJobs.length} countries with listings</span>
-        <LinkCheck feed="jobs" one="posting" many="postings" />
+        <LinkCheck feed="jobs" one="posting" many="postings" health={parseFeedCheck(state.feed.linkCheck)} />
       </div>
 
       {age !== null && age > STALE_HOURS && (

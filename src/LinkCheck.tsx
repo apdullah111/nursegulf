@@ -20,14 +20,19 @@ export function loadLinkHealth(): Promise<LinkHealth | null> {
   return inflight;
 }
 
-/** The link-check line that sits in a feed's meta row. Renders nothing until the report lands. */
-export function LinkCheck({ feed, one, many }: { feed: string; one: string; many: string }) {
-  const [line, setLine] = useState<HealthLine | null>(null);
+/**
+ * The link-check line that sits in a feed's meta row. When the feed itself carries the counts
+ * (`health`), those are used and no report is fetched: the feed's numbers are written from the
+ * same field the badges read, so they cannot disagree with the cards below them.
+ */
+export function LinkCheck({ feed, one, many, health }: { feed: string; one: string; many: string; health?: LinkHealth | null }) {
+  const [line, setLine] = useState<HealthLine | null>(() => (health ? linkHealthLine(health, feed, { one, many } as Noun) : null));
   useEffect(() => {
+    if (health) { setLine(linkHealthLine(health, feed, { one, many } as Noun)); return; }
     let live = true;
     loadLinkHealth().then((h) => { if (live) setLine(linkHealthLine(h, feed, { one, many } as Noun)); });
     return () => { live = false; };
-  }, [feed, one, many]);
+  }, [feed, one, many, health]);
   if (!line) return null;
   return (
     <>
