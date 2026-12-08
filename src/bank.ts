@@ -4,6 +4,9 @@
 // @ts-ignore - a plain ESM module shared with scripts/source-line-test.mjs, so the rule the test
 // asserts and the rule the loader applies cannot drift into two rules.
 import { sourceLines } from '../scripts/source-line.mjs';
+// @ts-ignore - plain ESM, shared with scripts/fact-groups-test.mjs so the rule the test proves and
+// the rule a session runs cannot drift into two rules.
+import { pickFromQueues } from '../scripts/fact-groups.mjs';
 import type { TrackId } from './taxonomy';
 import { sectionMeta } from './taxonomy';
 import { GROUP_OF_SECTION } from './generated/bank/groups';
@@ -40,6 +43,11 @@ export type Item = {
       one line under the explanation. Shaped by scripts/source-line.mjs, which is what
       scripts/source-line-test.mjs asserts over the whole bank. */
   sources?: SourceLine[];
+  /** the ruled duplicate group this item belongs to, when the bank has ruled it: a session serves one
+      item per group, so nine rewrites of the 15-15 rule cost one slot rather than nine */
+  factGroup?: string;
+  /** the group's verdict, when the item carries it: a group ruled legitimate may serve two */
+  factGroupVerdict?: string;
   /** set only on an item copied from another track's item: the source id it was copied from */
   copiedFrom?: string;
   /** the date the copy was made, so two copies of one question can be traced and kept in step */
@@ -132,6 +140,8 @@ export function normalizeItem(raw: any, index: number): Item {
     caseId: raw.case_id ? str(raw.case_id) : undefined,
     cjStep: raw.cj_step ? str(raw.cj_step) : undefined,
     tags: arr(raw.tags).map((t: any) => str(t)),
+    factGroup: str(raw.fact_group ?? raw.factGroup) || undefined,
+    factGroupVerdict: str(raw.fact_group_verdict ?? raw.factGroupVerdict) || undefined,
     // No citation gives an empty list and the view renders nothing at all; a citation that cannot
     // become a line is a defect the test names, not something to print half of. Both shapes the
     // bank uses are read here: `source` on ordinary items, `sources` on grid items.
@@ -625,17 +635,9 @@ export function pickMixed(items: Item[], count: number, seed = Date.now()): Item
     .map((item) => ({ item, r: pseudoRandom(seed, item.id) }))
     .sort((a, b) => (seen[a.item.id] || 0) - (seen[b.item.id] || 0) || a.r - b.r)
     .map((x) => x.item);
-  const queues = [...by.values()].map(order);
-  const out: Item[] = [];
-  for (let round = 0; out.length < count; round += 1) {
-    let took = false;
-    for (const q of queues) {
-      const next = q[round];
-      if (next && out.length < count) { out.push(next); took = true; }
-    }
-    if (!took) break;
-  }
-  return out;
+  /* Round-robin over the sections, one item per fact group per session: the same rule the plain
+     picker applies, because a mixed set is the session where nine rewrites of one fact hurt most. */
+  return pickFromQueues([...by.values()].map(order), count);
 }
 
 export function pickItems(items: Item[], count: number, seed = Date.now()): Item[] {
@@ -644,7 +646,9 @@ export function pickItems(items: Item[], count: number, seed = Date.now()): Item
     .map((item) => ({ item, r: pseudoRandom(seed, item.id) }))
     .sort((a, b) => (seen[a.item.id] || 0) - (seen[b.item.id] || 0) || a.r - b.r)
     .map((x) => x.item);
-  return shuffled.slice(0, count);
+  /* At most one item per ruled duplicate group. Items with no group are untouched: each is a fact of
+     its own. A session returns fewer items rather than repeating a fact to reach the count. */
+  return pickFromQueues([shuffled], count);
 }
 
 function pseudoRandom(seed: number, key: string) {
