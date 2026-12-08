@@ -8,6 +8,11 @@ item to fit an available source would change what it tests. Parking is not appro
 here is unsourced debt with a reason attached, and it stays on the debt list until a source is
 found or the item is replaced.
 
+**The denominator.** The debt this file is a subset of is regenerated each time it is quoted, not
+incremented: every item of type highlight or bowtie in the bank that carries no source field. As
+of 2026-12-08 that population is 67 items, of which the entries below are the parked ones and the
+rest are open. An incremented count drifts in one direction and nobody notices which.
+
 Each entry says what the item keys, what was searched, what was found, what was ruled out, and
 what would un-park it. The last part is the one a future reader needs most.
 
