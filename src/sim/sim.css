@@ -127,9 +127,17 @@
 .sim-shelf-h b{font-size:var(--fs-small)}
 .sim-shelf-h span{font-size:var(--fs-micro); color:var(--c-ink-3)}
 .sim-shelf-h input{margin-left:auto; background:var(--c-bg-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink); font:inherit; font-size:var(--fs-meta); padding:6px 12px; min-width:130px}
-.sim-cats{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+/* the category row is the control a hurried thumb reaches for most, so each tab is a 44 px
+   target; the row scrolls, and a fade appears only on the side that still has more */
+.sim-cats-wrap{position:relative}
+.sim-cats-wrap::before,.sim-cats-wrap::after{content:''; position:absolute; top:0; bottom:0; width:24px; pointer-events:none; opacity:0; transition:opacity var(--dur-2); z-index:1}
+.sim-cats-wrap::before{left:0; background:linear-gradient(90deg,var(--c-surface),rgba(0,0,0,0))}
+.sim-cats-wrap::after{right:0; background:linear-gradient(270deg,var(--c-surface),rgba(0,0,0,0))}
+.sim-cats-wrap[data-fade="start"]::before,.sim-cats-wrap[data-fade="both"]::before{opacity:1}
+.sim-cats-wrap[data-fade="end"]::after,.sim-cats-wrap[data-fade="both"]::after{opacity:1}
+.sim-cats{display:flex; gap:8px; overflow-x:auto; padding:2px 0; scrollbar-width:none; overscroll-behavior-x:contain}
 .sim-cats::-webkit-scrollbar{display:none}
-.sim-cats button{flex:0 0 auto; background:var(--c-surface-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink-2); font:inherit; font-size:var(--fs-micro); font-weight:700; padding:6px 11px; cursor:pointer; display:flex; gap:5px; align-items:center; white-space:nowrap}
+.sim-cats button{flex:0 0 auto; min-height:44px; min-width:44px; justify-content:center; background:var(--c-surface-2); border:1px solid var(--c-line); border-radius:var(--r-pill); color:var(--c-ink-2); font:inherit; font-size:var(--fs-micro); font-weight:700; padding:0 14px; cursor:pointer; display:flex; gap:5px; align-items:center; white-space:nowrap}
 .sim-cats button i{font-style:normal; color:var(--c-ink-3); font-size:9px}
 .sim-cats button.on{background:var(--c-accent-soft); border-color:var(--c-accent-line); color:var(--c-accent-ink)}
 .sim-items{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--sp-2)}
@@ -244,13 +252,17 @@
 .sim-dl cite a{color:var(--c-accent-ink)}
 
 /* ------------------------------------------------------------------- log */
-.sim-log{display:flex; flex-direction:column; gap:3px; min-height:52px; margin-top:auto; border-top:1px solid var(--c-line); padding-top:8px}
-.sim-log-h{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700}
-.sim-log .l{font-size:var(--fs-meta); color:var(--c-ink-3); display:flex; gap:8px}
-.sim-log .l b{font-variant-numeric:tabular-nums; color:var(--c-ink-3); font-weight:600; flex:0 0 34px}
-.sim-log .l.act{color:var(--c-ink)}
-.sim-log .l.alarm{color:var(--c-danger-ink)}
-.sim-log .l.event{color:var(--c-warn-ink)}
+/* the run log is the debrief's raw material, so it reads as chart entries rather than as a
+   footnote: one line each, the timestamp on a tabular grid, and the tone carried by the
+   timestamp alone instead of colouring the whole line. Six on screen, the rest in the debrief. */
+.sim-log{display:flex; flex-direction:column; gap:2px; min-height:52px; margin-top:auto; border-top:1px solid var(--c-line); padding-top:10px}
+.sim-log-h{font-size:var(--fs-micro); letter-spacing:var(--ls-micro); text-transform:uppercase; color:var(--c-ink-3); font-weight:700; margin-bottom:4px}
+.sim-log .l{display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:10px; align-items:baseline; font-size:var(--fs-small); line-height:1.45; color:var(--c-ink-2)}
+.sim-log .l b{font-variant-numeric:tabular-nums; font-weight:600; font-size:var(--fs-meta); color:var(--c-ink-3); text-align:left}
+.sim-log .l span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sim-log .l.alarm b{color:var(--c-danger-ink)}
+.sim-log .l.event b{color:var(--c-warn-ink)}
+.sim-log .l.act b{color:var(--c-accent-ink)}
 
 .sim-foot{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; font-size:var(--fs-micro); color:var(--c-ink-3); border-top:1px solid var(--c-line); padding-top:var(--sp-3)}
 .sim-foot a{color:var(--c-accent-ink)}
@@ -544,13 +556,18 @@
 }
 
 /* ------------------------------------------------------- monitor controls */
-.sim-monctl{display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding-left:10px}
+.sim-monctl{display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding-left:10px; min-height:44px}
+.sim-limits{flex:1 0 100%; display:flex; flex-direction:column; gap:8px; padding:10px 12px; border:1px solid rgba(120,200,225,.22); border-radius:12px; background:rgba(12,26,34,.82)}
+.sim-lim-row{display:flex; align-items:center; gap:8px}
+.sim-lim-row span{font-size:11px; color:#cfe6f0; font-variant-numeric:tabular-nums; min-width:88px}
+.sim-lim-row button{width:44px; height:44px; border-radius:50%; background:rgba(120,200,225,.18); color:#e6f6fb; border:1px solid rgba(120,200,225,.35); font:inherit; font-size:17px; line-height:1; cursor:pointer}
 .sim-monctl .mc{
-  font:inherit; font-size:10.5px; padding:4px 8px; border-radius:999px; cursor:pointer;
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px;
+  font:inherit; font-size:10.5px; padding:0 9px; border-radius:999px; cursor:pointer;
   background:rgba(12,26,34,.82); color:#cfe6f0; border:1px solid rgba(120,200,225,.35);
 }
 .sim-monctl .mc.on{background:rgba(255,196,120,.22); border-color:rgba(255,196,120,.6); color:#ffd9a8}
-.sim-monctl .mc-lim{display:flex; align-items:center; gap:3px; font-size:10px; color:#cfe6f0; background:rgba(12,26,34,.82); border:1px solid rgba(120,200,225,.22); border-radius:999px; padding:2px 4px 2px 8px}
+.sim-monctl .mc-lim{flex:0 0 auto; display:flex; align-items:center; height:26px; gap:4px; font-size:10px; color:#cfe6f0; background:rgba(12,26,34,.82); border:1px solid rgba(120,200,225,.22); border-radius:999px; padding:2px 4px 2px 8px}
 .sim-monctl .mc-lim span{font-variant-numeric:tabular-nums}
 .sim-monctl .mc-lim button{font:inherit; font-size:11px; line-height:1; width:18px; height:18px; border-radius:50%; cursor:pointer; background:rgba(120,200,225,.18); color:#e6f6fb; border:1px solid rgba(120,200,225,.35)}
 @media (max-width:520px){
@@ -710,3 +727,20 @@
 .sim-dock{align-items:flex-start}
 .sim-pump-hold p{font-size:9.5px}
 .sim-pump-hold-b button{font-size:9.5px; white-space:nowrap; padding:6px 2px}
+
+/* --- the 44 px floor, applied where it was being missed -------------------------------
+   Every control a thumb has to hit on this page is at least 44 px tall. Height only: a
+   control that is wide because it holds a word keeps its width, and the drawing inside a
+   target carries any truth that real scale would have made too small. */
+.sim-page button{min-height:44px}
+.sim-page .sim-grip{min-height:0}
+.sim-verdict{min-height:44px; display:inline-flex; align-items:center}
+.sim-leave{min-height:44px}
+.sim-link{min-height:44px}
+.sim-vent-go{min-height:44px; min-width:44px}
+
+/* the two remaining thumb targets outside the vent and the monitor */
+.sim-page select{min-height:44px}
+.sim-sup a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; margin:-10px 0; border:1px solid var(--c-line); border-radius:var(--r-pill); text-decoration:none}
+.sim-vent button{min-width:44px}
+.sim-mcard a[href]{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; margin:-8px 0; border:1px solid var(--c-line); border-radius:var(--r-pill); text-decoration:none}

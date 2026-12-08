@@ -103,6 +103,20 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   const [overZone, setOverZone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
+  /* the alarm limits are two 44 px steppers each; inline in the strip they were 18 px, so they
+     live behind one 44 px control instead of being aimed at */
+  const [limOpen, setLimOpen] = useState(false);
+  /* the tab row scrolls: a fade on a side means there is more that way, and the active tab is
+     never left half off the edge */
+  const catRow = useRef<HTMLDivElement | null>(null);
+  const [catFade, setCatFade] = useState('');
+  const catFadeNow = () => {
+    const el = catRow.current;
+    if (!el) return;
+    const atStart = el.scrollLeft < 4;
+    const atEnd = el.scrollLeft + el.clientWidth > el.scrollWidth - 4;
+    setCatFade(atStart ? (atEnd ? '' : 'end') : atEnd ? 'start' : 'both');
+  };
   // on a phone the cupboard is a drawer that comes up inside the bay, so the site's own
   // bottom bar is never between the patient and the drugs
   const [cabOpen, setCabOpen] = useState(false);
@@ -141,6 +155,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   }, [scenario]);
 
   useEffect(() => { if (simRef.current) simRef.current.speed = speed; }, [speed]);
+  useEffect(() => {
+    const el = catRow.current;
+    const on = el?.querySelector('button.on') as HTMLElement | null;
+    if (el && on) {
+      const r = on.getBoundingClientRect(), c = el.getBoundingClientRect();
+      if (r.left < c.left + 4 || r.right > c.right - 4) on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }
+    catFadeNow();
+  }, [cat, q, cabOpen]);
 
   useEffect(() => {
     let raf = 0, last = performance.now(), acc = 0;
@@ -731,24 +754,40 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           >
             {snap.nibpRunning ? 'Measuring…' : 'NIBP'}
           </button>
-          <div className="mc-lim">
-            <span>MAP ≥ {snap.limits.mapLo}</span>
-            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo - 5)} aria-label="Lower the MAP limit">−</button>
-            <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo + 5)} aria-label="Raise the MAP limit">+</button>
-          </div>
-          <div className="mc-lim">
-            <span>SpO₂ ≥ {snap.limits.spo2Lo}</span>
-            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.max(70, snap.limits.spo2Lo - 1))} aria-label="Lower the SpO₂ limit">−</button>
-            <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.min(100, snap.limits.spo2Lo + 1))} aria-label="Raise the SpO₂ limit">+</button>
-          </div>
-        </div>
+          <button
+            className={'mc' + (limOpen ? ' on' : '')}
+            onClick={() => setLimOpen((v) => !v)}
+            aria-expanded={limOpen}
+            aria-controls="sim-limits"
+          >
+            Limits
+          </button>
 
+      
+          {limOpen && (
+            <div className="sim-limits" id="sim-limits">
+              <div className="sim-lim-row">
+                <span>MAP ≥ {snap.limits.mapLo}</span>
+                <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo - 5)} aria-label="Lower the MAP limit">−</button>
+                <button onClick={() => simRef.current?.setLimit('mapLo', snap.limits.mapLo + 5)} aria-label="Raise the MAP limit">+</button>
+              </div>
+              <div className="sim-lim-row">
+                <span>SpO₂ ≥ {snap.limits.spo2Lo}</span>
+                <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.max(70, snap.limits.spo2Lo - 1))} aria-label="Lower the SpO₂ limit">−</button>
+                <button onClick={() => simRef.current?.setLimit('spo2Lo', Math.min(100, snap.limits.spo2Lo + 1))} aria-label="Raise the SpO₂ limit">+</button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="sim-log" role="log" aria-label="Run log">
         <span className="sim-log-h">Run log</span>
-        {snap.log.slice(-4).map((l: any, i) => (
-          <span key={i} className={'l ' + l.kind}><b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>{l.text}</span>
+        {snap.log.slice(-6).map((l: any, i) => (
+          <span key={i} className={'l ' + l.kind}>
+            <b>{Math.floor(l.t / 60)}:{String(Math.floor(l.t % 60)).padStart(2, '0')}</b>
+            <span>{l.text}</span>
+          </span>
         ))}
       </div>
 
@@ -765,16 +804,17 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
           <span><b ref={(e) => { vitalEls.current.rr = e; }}>--</b>RR</span>
         </div>
         <div className="sim-shelf-h">
-          <b>The cupboard</b>
           <span>{ITEMS.length} stocked · the same cabinet in every case</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search everything" aria-label="Search the cupboard" />
         </div>
-        <div className="sim-cats" role="tablist">
+        <div className="sim-cats-wrap" data-fade={catFade}>
+        <div className="sim-cats" role="tablist" ref={catRow} onScroll={catFadeNow}>
           {CATEGORIES.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id && !q} className={cat === c.id && !q ? 'on' : ''} onClick={() => { setCat(c.id); setQ(''); }}>
               {c.name}<i>{itemsIn(c).length}/{c.bays}</i>
             </button>
           ))}
+        </div>
         </div>
         <div className="sim-items">
           {items.map((it) => {
