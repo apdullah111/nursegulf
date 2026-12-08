@@ -12,14 +12,18 @@
  * separates them by a mile. Two days is longer than the daily refresh should ever be late.
  *
  * Satisfy it by putting the collector's real output at public/jobs/index.json before the build (the
- * deploy step copies the repo's jobs/ directory in), or pass --feed <path>.
+ * deploy step copies the repo's jobs/ directory in), or pass --feed <path>. The copy has to happen for
+ * this build: a file left over from an earlier one is exactly what this must not accept.
  */
 import fs from 'fs';
 import path from 'path';
 
 const MIN_ROWS = 1000;
 const MAX_AGE_HOURS = 48;
-const CANDIDATES = ['public/jobs/index.json', 'dist/jobs/index.json'];
+/* Only the file the copy step placed for THIS build. dist/ is deliberately not a candidate: a stale
+   dist from an earlier build holds the real feed and passes both checks, so it would vouch for a feed
+   that has stopped updating while everything reports green. */
+const CANDIDATES = ['public/jobs/index.json'];
 
 const argv = process.argv.slice(2);
 const feedArg = argv.indexOf('--feed');
