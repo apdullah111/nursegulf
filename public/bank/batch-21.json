@@ -797,17 +797,17 @@
     "Attention wanders and the client cannot follow a conversation",
     "The client is fully oriented in the morning and disoriented by evening"
    ],
-   "explanation_correct": "Delirium has an acute onset, a fluctuating course and impaired attention, and it is often triggered by infection in an older adult. Worse confusion at night than in the morning, and being oriented in the morning but disoriented by evening, are the same fluctuation described two ways, and both support delirium. A gradual decline over years with stable orientation is the pattern of dementia.",
+   "explanation_correct": "Delirium has an acute onset, fluctuating course and impaired attention, and it is often triggered by infection in an older adult. A gradual decline over years with stable orientation is the pattern of dementia.",
    "explanations_wrong": {
-    "1": "Memory loss progressing slowly over five years describes dementia, which has an insidious rather than an acute onset."
+    "1": "Memory loss progressing slowly over five years describes dementia, which has an insidious rather than an acute onset.",
+    "4": "A client who is oriented in the morning and disoriented by evening shows fluctuation, which is a feature of delirium, not of stable dementia."
    },
    "key_point": "Delirium: acute, fluctuating, inattentive.",
    "correct_index": 0,
    "correct_indices": [
     0,
     2,
-    3,
-    4
+    3
    ],
    "id": "nclex-0524",
    "scoring": "partial_credit",
@@ -821,10 +821,9 @@
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470399/",
     "section": "Diagnostic criteria - disturbance in attention and awareness that develops acutely and fluctuates",
     "licence": "CC BY-NC-ND 4.0",
-    "noncommercial": true,
-    "noncommercial": true,
-    "grounds": "A disturbance in attention and awareness that develops acutely and fluctuates in severity must be present.",
-    "adaptation": "Item written for this bank from the cited fact; the fact, not the wording, came from the source."
+    "grounds": "StatPearls: Delirium requires a disturbance of attention and awareness that develops over a short period and fluctuates in severity.",
+    "adaptation": "Item written for this bank from the cited fact; the fact, not the wording, came from the source.",
+    "noncommercial": true
    }
   },
   {
