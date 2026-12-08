@@ -1106,11 +1106,15 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
   const spec = SPECS[track as TrackId];
   const sections = trackSections(track);
   const total = trackTotal(bank, track);
-  /* Two counts, both the bank's own: every item in the track, and the standalone items a practice
-     set can draw. The difference is the items that only exist inside a case set, and it is named
-     here rather than left for a visitor to notice that the dial and the practice page disagree. */
+  /* The dial counts every item in the track once, case screens included. The case figure beside it
+     is its own count from the build - items carrying a case link - and not the difference between
+     two other numbers: a residue matches today's data and then goes wrong in silence the first time
+     a case gains a screen. The set count comes from the same manifest. */
   const standaloneTotal = typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : total;
-  const caseTotal = Math.max(0, total - standaloneTotal);
+  const caseTotal = typeof bank.caseItems?.[track] === 'number' ? bank.caseItems[track]
+    : Math.max(0, total - standaloneTotal);
+  const caseSets = typeof bank.totals?.[`${track}_cases`] === 'number' ? bank.totals[`${track}_cases`]
+    : bank.casesByTrack?.[track]?.count ?? 0;
   const last = store.last;
   return (
     <>
@@ -1143,8 +1147,8 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
           value={total}
           label="Items in the bank"
           caption={track === 'gulf'
-            ? `Across four nursing areas${caseTotal ? `, including ${caseTotal} case-study items` : ''}, with an explanation for every option.`
-            : `Across nine NCLEX categories${caseTotal ? `, including ${caseTotal} case-study items` : ''}, with an explanation for every option.`}
+            ? `Across four nursing areas${caseTotal ? `, including ${caseTotal} case-study screens${caseSets ? ` in ${caseSets} sets` : ''}` : ''}, with an explanation for every option.`
+            : `Across nine NCLEX categories${caseTotal ? `, including ${caseTotal} case-study screens${caseSets ? ` in ${caseSets} sets` : ''}` : ''}, with an explanation for every option.`}
         />
         <div className="hero-cards">
           <Tilt className="card pad glow preview" max={7}>

@@ -58,6 +58,7 @@ const topics = {};   // { track: { section: { topic: n } } }
 const totals = {};   // { track: n }
 const types = {};    // { track: { item_type: n } }
 const standalone = {};   // { track: n } items that stand alone, outside a case set
+const caseItems = {};    // { track: n } items that belong to a case set, counted like totals: screens
 const caseScreens = {};  // { case_id: n } linked screens per case
 const caseList = [];     // [{ track, id }] in file order, so the first case is the same one the app opens
 let items = 0;
@@ -97,6 +98,7 @@ for (const { data } of batches) {
     types[track] = types[track] || {};
     types[track][type] = (types[track][type] || 0) + 1;
     if (!raw.case_id && !raw.caseId) standalone[track] = (standalone[track] || 0) + 1;
+    else caseItems[track] = (caseItems[track] || 0) + 1;
     if (raw.case_id || raw.caseId) { const cid = raw.case_id || raw.caseId; caseScreens[cid] = (caseScreens[cid] || 0) + 1; }
     items++;
   }
@@ -151,6 +153,7 @@ function keepOrder(prev, next) {
 
 index.counts = keepOrder(index.counts, counts);
 index.standalone = keepOrder(index.standalone, standalone);
+index.caseItems = keepOrder(index.caseItems, caseItems);
 index.casesByTrack = keepOrder(index.casesByTrack, casesByTrack);
 index.topics = keepOrder(index.topics, topics);
 index.types = keepOrder(index.types, types);

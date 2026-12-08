@@ -62,6 +62,8 @@ export type Bank = {
   totals?: Record<string, number>;
   /** items that stand alone, outside a case set: what a timed mock can draw from */
   standalone?: Record<string, number>;
+  /** items that belong to a case set, counted the way totals is: screens, not sets */
+  caseItems?: Record<string, number>;
   /** case sets per track, with the first one's screen count, so the picker can count before loading */
   casesByTrack?: Record<string, { count: number; first: { id: string; screens: number } | null }>;
   summary?: { items: number; cases: number; files: number };
@@ -183,6 +185,7 @@ function summaryFromManifest(manifest: any, errors: string[] = []): Bank {
     types: manifest?.types,
     totals: manifest?.totals,
     standalone: manifest?.standalone,
+    caseItems: manifest?.caseItems,
     casesByTrack: manifest?.casesByTrack,
     summary: manifest?.summary,
   };
@@ -448,6 +451,7 @@ export async function loadBankSection(track: TrackId, section: string): Promise<
     bank.types = summary.types;
     bank.totals = summary.totals;
     bank.standalone = summary.standalone;
+    bank.caseItems = summary.caseItems;
     bank.casesByTrack = summary.casesByTrack;
     bank.summary = summary.summary;
   } catch { /* the manifest is a nicety here, not a requirement */ }
@@ -492,6 +496,7 @@ export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
     bank.types = summary.types;
     bank.totals = summary.totals;
     bank.standalone = summary.standalone;
+    bank.caseItems = summary.caseItems;
     bank.casesByTrack = summary.casesByTrack;
     bank.summary = summary.summary;
   } catch { /* the manifest is a nicety here, not a requirement */ }
