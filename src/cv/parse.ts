@@ -17,6 +17,10 @@ export type Employer = {
   hasTitle: boolean;
   months: number;
   title: string;
+  /** a clinical placement or internship written under Experience: not a job, and not years of work */
+  isTraining: boolean;
+  /** the entry's own lines, so its dates are read without picking up the next entry's */
+  block: string;
 };
 
 export type CertHit = {
@@ -55,6 +59,8 @@ export type ParsedCV = {
   experience: {
     text: string;
     months: number;
+    /** months of clinical placements listed under Experience, kept out of `months` */
+    trainingMonths: number;
     intervals: Interval[];
     employers: Employer[];
     clusters: string[];
@@ -202,8 +208,12 @@ function employersIn(expText: string): Employer[] {
     })();
     const block = lines.slice(Math.max(0, h), end).join('\n');
     const iv = intervalsIn(lines[i]);
+    const isTraining = /clinical\s+(training|placement|rotation|attachment|practice)|training|internship|placement|تدريب/i.test(heading)
+      && !/\b(staff|registered|charge|head|senior)\s+nurse\b/i.test(heading);
     entries.push({
       heading: heading.slice(0, 90),
+      isTraining,
+      block,
       hasMonthDates: /(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\/.]\d{4}|يناير|فبراير|مارس|ابريل|أبريل|مايو|يونيو|يوليو|اغسطس|أغسطس|سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر)/i.test(lines[i]),
       hasTitle: TITLE_RE.test(heading) || TITLE_RE.test(lines[i]),
       months: merge(iv).reduce((n, x) => n + x.months, 0),
@@ -267,14 +277,22 @@ export function parseCV(raw: string): ParsedCV {
   // ---- experience
   const expText = sections.experience || '';
   const expScope = expText || text;
-  const rawIv = intervalsIn(expScope);
-  const intervals = merge(rawIv);
+  const allEntries = employersIn(expText);
+  const employers = allEntries.filter((e) => !e.isTraining);
+  const trainingEntries = allEntries.filter((e) => e.isTraining);
+  // A clinical placement written under Experience is not years of work, so it never counts towards
+  // the total that a licensing gate or a posting's minimum years is measured against.
+  const jobIntervals = employers.flatMap((e) => intervalsIn(e.block));
+  const intervals = merge(jobIntervals.length ? jobIntervals : intervalsIn(expScope));
   const totalMonths = intervals.reduce((n, iv) => n + iv.months, 0);
+  const trainingMonths = trainingEntries.reduce((n, e) => n + e.months, 0);
 
-  const employers: Employer[] = employersIn(expText);
-
+  // A clinical rotation is real exposure to a clinical area even though it is not months of work,
+  // so training entries count here while staying out of the years total above.
   const clusters = Array.from(new Set(
-    employers.map((e) => clusterOf(e.heading + ' ' + e.title)).filter((c) => c !== 'general'),
+    allEntries
+      .map((e) => clusterOf(e.isTraining ? e.heading + ' ' + e.title + ' ' + e.block : e.heading + ' ' + e.title))
+      .filter((c) => c !== 'general'),
   ));
 
   const gaps: { after: string; months: number }[] = [];
@@ -326,7 +344,7 @@ export function parseCV(raw: string): ParsedCV {
     sectionOrder: order,
     identity: { name, email, phone: phoneRaw, phoneInternational, nameConsistent, links },
     education: { text: eduText || eduAll, hasDegree, hasGraduationDate, hasSpecialisation, hasClinicalTraining, graduationYear },
-    experience: { text: expScope, months: totalMonths, intervals, employers, clusters, gaps },
+    experience: { text: expScope, months: totalMonths, trainingMonths, intervals, employers, clusters, gaps },
     certificates,
     items,
     quantified,
