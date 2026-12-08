@@ -1,0 +1,28 @@
+/* NurseGulf - redeem a code. Only what the shared account stylesheet does not
+   already give us: the card, overlay, fields, button, error, hint, spinner and
+   success block all come from auth/ng-auth.css, which is already on the page,
+   so the dialog cannot drift away from the rest of the account surface. */
+
+.ngr-code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ngr-code::placeholder {
+  letter-spacing: 0.08em;
+  color: var(--ng-muted, #6d8186);
+  text-transform: none;
+}
+
+.ngr-form[hidden] { display: none; }
+
+/* the success block is the shared .ng-done; only the spacing under the last
+   line is tighter here because the button sits directly under it */
+.ngr-body .ng-done p { margin-bottom: 14px; }
+
+@media (max-width: 420px) {
+  .ngr-code { font-size: 16px; letter-spacing: 0.1em; }
+}
+
+.ng-card:focus { outline: none; }

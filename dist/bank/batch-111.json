@@ -1,0 +1,590 @@
+{
+ "batch_id": "batch-111",
+ "generated_at": "2026-12-08T16:52:00+02:00",
+ "title": "NurseBank batch 109",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN. This batch extends the paediatric medical sub-area of Maternal-Child Nursing: croup, bronchiolitis, acute diarrhoea and dehydration risk, febrile seizures, and growth monitoring at well-child visits. Each item records its source, licence and the sentence it tests in its source field. Licence: Open RN Nursing Health Promotion is CC BY 4.0. The StatPearls CC BY-NC-ND position is stated once, in the batch 108 note, and referenced here rather than restated. Option-order rule, authoritative wording: a numeric option set is a legitimate ordered presentation for a numeric answer, so it stays in its natural order; reordering it would add no difficulty and would remove a cue the item never set out to test. Only option sets that read naturally in any order are shuffled.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40% (medical, surgical, critical care, community nursing, mental/psychiatric), Maternal-Child Nursing 30% (maternity, gynaecology, neonatal, paediatric medical, paediatric surgical), Nursing Fundamentals 20%, Nursing Management and Leadership 10% (including nursing informatics). 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029). No NCLEX items in this batch."
+ },
+ "items": [
+  {
+   "id": "gulf-1481",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A 2-year-old has a barking cough and hoarseness that began after two days of a runny nose. Which organism most commonly causes this illness?",
+   "options": [
+    "Measles virus",
+    "Respiratory syncytial virus",
+    "Parainfluenza virus",
+    "Group A streptococcus"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Croup, or laryngotracheobronchitis, is typically caused by the parainfluenza virus.",
+   "explanations_wrong": {
+    "0": "Measles causes a different illness with a rash and Koplik spots.",
+    "1": "RSV can cause croup but is the usual cause of bronchiolitis, not the most common cause of croup.",
+    "3": "Streptococcus causes pharyngitis and does not produce croup."
+   },
+   "key_point": "Croup is usually parainfluenza.",
+   "source": {
+    "title": "15.8 Croup - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-8-croup",
+    "section": "Croup - cause",
+    "licence": "CC BY 4.0",
+    "grounds": "Typically, croup is caused by the parainfluenza virus, but it can also be caused by the influenza virus, adenovirus, and respiratory syncytial virus.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1482",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A parent asks when the child's croup cough is likely to be at its worst. What does the nurse say?",
+   "options": [
+    "In the early afternoon",
+    "At night",
+    "After meals",
+    "It is constant through the day"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The barking cough, hoarseness, difficulty breathing and fever of croup are often worse at night.",
+   "explanations_wrong": {
+    "0": "The pattern is worse at night rather than in the afternoon.",
+    "2": "Mealtimes are not the pattern for croup symptoms.",
+    "3": "The symptoms vary, with nights being worse."
+   },
+   "key_point": "Croup symptoms are worse at night.",
+   "source": {
+    "title": "15.8 Croup - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-8-croup",
+    "section": "Croup - signs and timing",
+    "licence": "CC BY 4.0",
+    "grounds": "Common signs and symptoms are a barking cough, hoarseness, difficulty breathing, and fever that are often worse at night.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1483",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which structures does croup inflame?",
+   "options": [
+    "The trachea, larynx and bronchi",
+    "The epiglottis only",
+    "The alveoli and pleural space",
+    "The bronchioles only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Croup, formally laryngotracheobronchitis, inflames the trachea, larynx and bronchi.",
+   "explanations_wrong": {
+    "1": "Epiglottitis is a separate condition with a different presentation.",
+    "2": "Alveolar and pleural inflammation is not the pattern of croup.",
+    "3": "Bronchioles alone are the site of bronchiolitis."
+   },
+   "key_point": "Croup is laryngotracheobronchitis.",
+   "source": {
+    "title": "15.8 Croup - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-8-croup",
+    "section": "Croup - what it inflames",
+    "licence": "CC BY 4.0",
+    "grounds": "Croup, more formally known as laryngotracheobronchitis, is a respiratory disorder that leads to inflammation of the trachea, larynx, and bronchi.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1484",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which set lists complications of severe croup?",
+   "options": [
+    "Anaemia, thrombocytopenia, neutropenia, coagulopathy",
+    "Otitis media, sinusitis, conjunctivitis, pharyngitis",
+    "Hepatitis, pancreatitis, nephritis, meningitis",
+    "Pneumonia, pulmonary oedema, bacterial tracheitis, respiratory failure"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Complications of croup are uncommon, but severe cases may include pneumonia, pulmonary oedema, bacterial tracheitis or respiratory failure.",
+   "explanations_wrong": {
+    "0": "These are haematological problems unrelated to croup.",
+    "1": "These are upper airway and ear infections, not the listed complications of severe croup.",
+    "2": "These are not complications of croup."
+   },
+   "key_point": "Severe croup can progress to pneumonia, pulmonary oedema, bacterial tracheitis or respiratory failure.",
+   "source": {
+    "title": "15.8 Croup - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-8-croup",
+    "section": "Croup - complications",
+    "licence": "CC BY 4.0",
+    "grounds": "Complications of croup are uncommon, but in severe cases may include pneumonia, pulmonary edema (excess fluid in the lungs), bacterial tracheitis (infection of the trachea), or respiratory failure.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1485",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "An infant has wheeze, crackles and a cough in midwinter. Which virus most commonly causes this?",
+   "options": [
+    "Parainfluenza virus",
+    "Respiratory syncytial virus",
+    "Adenovirus",
+    "Norovirus"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Bronchiolitis is most commonly caused by respiratory syncytial virus, though rhinovirus, metapneumovirus, adenovirus, coronavirus and parainfluenza can also cause it.",
+   "explanations_wrong": {
+    "0": "Parainfluenza is the usual cause of croup rather than the commonest cause of bronchiolitis.",
+    "2": "Adenovirus can cause bronchiolitis but is not the most common cause.",
+    "3": "Norovirus causes gastroenteritis."
+   },
+   "key_point": "RSV is the commonest cause of bronchiolitis.",
+   "source": {
+    "title": "15.10 Bronchiolitis - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-10-bronchiolitis",
+    "section": "Bronchiolitis - cause",
+    "licence": "CC BY 4.0",
+    "grounds": "It is most commonly caused by respiratory syncytial virus (RSV), but can also be caused by rhinovirus, metapneumovirus, adenovirus, coronavirus, and parainfluenza virus.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1486",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which group tends to have the most severe bronchiolitis?",
+   "options": [
+    "School-age children",
+    "Adolescents",
+    "Infants",
+    "Adults"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Bronchiolitis can occur at any age, but infants tend to have the most severe symptoms.",
+   "explanations_wrong": {
+    "0": "School-age children are affected less severely than infants.",
+    "1": "Adolescents are not the group with the most severe illness.",
+    "3": "Adults are not the group with the most severe illness."
+   },
+   "key_point": "Infants have the most severe bronchiolitis.",
+   "source": {
+    "title": "15.10 Bronchiolitis - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-10-bronchiolitis",
+    "section": "Bronchiolitis - who is worst affected",
+    "licence": "CC BY 4.0",
+    "grounds": "Bronchiolitis can occur at any age, but infants tend to have the most severe symptoms.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1487",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A parent asks how long bronchiolitis symptoms usually last. What does the nurse say?",
+   "options": [
+    "About 24 to 48 hours",
+    "Until the infant is a year old",
+    "About seven to ten days, sometimes up to three weeks",
+    "About three months"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Symptoms generally last seven to ten days, but can linger for up to three weeks.",
+   "explanations_wrong": {
+    "0": "That is far shorter than the usual course.",
+    "1": "Symptoms do not persist until a year of age.",
+    "3": "Three months is longer than the expected course."
+   },
+   "key_point": "Bronchiolitis lasts about 7 to 10 days, up to 3 weeks.",
+   "source": {
+    "title": "15.10 Bronchiolitis - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-10-bronchiolitis",
+    "section": "Bronchiolitis - expected course",
+    "licence": "CC BY 4.0",
+    "grounds": "Symptoms generally last seven to ten days, but symptoms can linger for up to three weeks.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1488",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which set describes the nursing priorities for an infant with bronchiolitis?",
+   "options": [
+    "Symptom management, preventing complications, and limiting spread of infection",
+    "Immediate intubation, sedation, and paralysis",
+    "Rapid fluid loading, diuresis, and strict bed rest",
+    "Antibiotic therapy, isolation for 14 days, and chest physiotherapy"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Nursing priorities for bronchiolitis are symptom management, preventing complications and controlling spread of infection to others.",
+   "explanations_wrong": {
+    "1": "Intubation, sedation and paralysis are not routine priorities.",
+    "2": "Rapid fluid loading and diuresis are not the priorities in bronchiolitis.",
+    "3": "Bronchiolitis is viral, so routine antibiotics are not the priority."
+   },
+   "key_point": "Bronchiolitis: symptoms, complications, infection control.",
+   "source": {
+    "title": "15.10 Bronchiolitis - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-10-bronchiolitis",
+    "section": "Bronchiolitis - nursing priorities",
+    "licence": "CC BY 4.0",
+    "grounds": "Nursing priorities for clients with bronchiolitis include symptom management, preventing complications, and controlling the spread of infection to others.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1489",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How is diarrhoea defined?",
+   "options": [
+    "One loose stool per day",
+    "Fewer than three stools per week",
+    "Three or more unformed or watery stools per day",
+    "Any stool containing mucus"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Diarrhoea is caused by increased water content of stools, giving three or more unformed or watery bowel movements per day.",
+   "explanations_wrong": {
+    "0": "A single loose stool does not meet the definition.",
+    "1": "That describes constipation, not diarrhoea.",
+    "3": "Mucus alone is not the definition."
+   },
+   "key_point": "Diarrhoea is 3 or more unformed stools a day.",
+   "source": {
+    "title": "16.9 Diarrhea - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-9-diarrhea",
+    "section": "Diarrhoea - definition",
+    "licence": "CC BY 4.0",
+    "grounds": "Diarrhea is caused by increased water content of stools, leading to three or more unformed or watery bowel movements per day.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1490",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A child has had diarrhoea for three weeks. How is this classified?",
+   "options": [
+    "Chronic diarrhoea",
+    "Acute diarrhoea",
+    "Constipation",
+    "Normal toddler stool pattern"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acute diarrhoea lasts fewer than two weeks; diarrhoea lasting longer than two weeks is chronic.",
+   "explanations_wrong": {
+    "1": "Three weeks is beyond the two-week cut-off, so it is chronic rather than acute.",
+    "2": "Constipation is the opposite problem.",
+    "3": "This is not a normal pattern."
+   },
+   "key_point": "Under two weeks is acute; over two weeks is chronic.",
+   "source": {
+    "title": "16.9 Diarrhea - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-9-diarrhea",
+    "section": "Diarrhoea - acute and chronic",
+    "licence": "CC BY 4.0",
+    "grounds": "Diarrhea is considered chronic when it lasts longer than two weeks.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1491",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which virus is the leading viral cause of diarrhoea?",
+   "options": [
+    "Rotavirus",
+    "Calicivirus",
+    "Astrovirus",
+    "Norovirus"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Diarrhoea often has a viral cause, with norovirus the leading culprit.",
+   "explanations_wrong": {
+    "0": "Rotavirus is a common pathogen, especially in daycare, but is not the leading cause named here.",
+    "1": "Calicivirus is a less common cause.",
+    "2": "Astrovirus is a less common cause."
+   },
+   "key_point": "Norovirus is the leading viral cause of diarrhoea.",
+   "source": {
+    "title": "16.9 Diarrhea - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-9-diarrhea",
+    "section": "Diarrhoea - viral causes",
+    "licence": "CC BY 4.0",
+    "grounds": "Diarrhea often has a viral cause with norovirus being the leading culprit.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1492",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which child with diarrhoea needs further evaluation rather than home management?",
+   "options": [
+    "A 4-year-old who is drinking well with no blood in the stool",
+    "A 6-year-old with a single loose stool and no fever",
+    "A 2-month-old who weighs 5 kg",
+    "A 9-year-old who has had two loose stools today"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Further evaluation is recommended for children younger than three months or weighing less than 8 kg, among other red flags.",
+   "explanations_wrong": {
+    "0": "Drinking well without red flags fits home management.",
+    "1": "A single loose stool without fever does not need further evaluation.",
+    "3": "Two loose stools in a well child do not meet the referral criteria."
+   },
+   "key_point": "Under 3 months or under 8 kg with diarrhoea: refer for evaluation.",
+   "source": {
+    "title": "16.9 Diarrhea - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-9-diarrhea",
+    "section": "Diarrhoea - who needs further evaluation",
+    "licence": "CC BY 4.0",
+    "grounds": "Diarrhea can usually be managed at home, but further evaluation is recommended for children who are younger than three months or weigh less than 8 kg, have a fever, chronic medical conditions, blood in the stool, persistent symptoms, signs of dehydration, changes in mental status, or those who cannot take fluids by mouth.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1493",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which child's event fits the definition of a febrile seizure?",
+   "options": [
+    "A 3-year-old who seizes after a head injury",
+    "A 6-month-old who seizes with a normal temperature",
+    "A 9-year-old with a known epilepsy diagnosis who seizes during a fever",
+    "An 18-month-old with a temperature of 39ºC and a generalised seizure, no CNS infection"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A febrile seizure is a generalised seizure in a child aged six months to five years with a fever of 100.4ºF or greater and no CNS infection or prior seizure disorder.",
+   "explanations_wrong": {
+    "0": "Seizure after head injury is a different cause.",
+    "1": "A normal temperature does not meet the definition.",
+    "2": "A known seizure disorder excludes a febrile seizure."
+   },
+   "key_point": "Febrile seizure: 6 months to 5 years, fever, no CNS infection.",
+   "source": {
+    "title": "16.10 Febrile Seizures - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-10-febrile-seizures",
+    "section": "Febrile seizures - definition",
+    "licence": "CC BY 4.0",
+    "grounds": "A febrile seizure is a generalized seizure that occurs in pediatric clients between the ages of six months to five years old who have a fever of 100.4 ℉ or greater.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1494",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does a simple febrile seizure present?",
+   "options": [
+    "Focal jerking of one arm with preserved awareness",
+    "Tonic-clonic movements",
+    "Sudden flaccid paralysis",
+    "Brief staring spells only"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A simple febrile seizure presents with tonic-clonic movements, and the child may be drowsy afterwards.",
+   "explanations_wrong": {
+    "0": "Focal features suggest a complex rather than simple febrile seizure.",
+    "2": "Flaccid paralysis is not the presentation.",
+    "3": "Staring spells are not the pattern of a simple febrile seizure."
+   },
+   "key_point": "Simple febrile seizure: tonic-clonic.",
+   "source": {
+    "title": "16.10 Febrile Seizures - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-10-febrile-seizures",
+    "section": "Febrile seizures - simple type",
+    "licence": "CC BY 4.0",
+    "grounds": "A simple febrile seizure presents with tonic-clonic movements.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1495",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "What happens in the tonic phase of a seizure?",
+   "options": [
+    "The child becomes incontinent",
+    "The extremities jerk",
+    "The child sleeps",
+    "Muscles stiffen"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Tonic refers to stiffening of muscles, while the clonic phase consists of jerking of the extremities.",
+   "explanations_wrong": {
+    "0": "Incontinence is not the definition of the tonic phase.",
+    "1": "Jerking is the clonic phase, not the tonic phase.",
+    "2": "Drowsiness may follow the seizure but is not the tonic phase."
+   },
+   "key_point": "Tonic = stiffening; clonic = jerking.",
+   "source": {
+    "title": "16.10 Febrile Seizures - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/16-10-febrile-seizures",
+    "section": "Febrile seizures - tonic and clonic phases",
+    "licence": "CC BY 4.0",
+    "grounds": "Tonic refers to the stiffening of muscles whereas the clonic phase consists of jerking of the extremities.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1496",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which measurement is taken in infants at a well-child visit in addition to weight and length?",
+   "options": [
+    "Waist circumference",
+    "Chest expansion",
+    "Head circumference",
+    "Mid-arm circumference"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Infants have their head circumference measured as part of growth monitoring at a well-child visit.",
+   "explanations_wrong": {
+    "0": "Waist circumference is not the routine infant measure.",
+    "1": "Chest expansion is a respiratory measure, not a growth chart measure.",
+    "3": "Mid-arm circumference is used in nutrition screening, not routine infant growth charts."
+   },
+   "key_point": "Infants: weight, length and head circumference.",
+   "source": {
+    "title": "13.4 Nursing and Medical Care for the Developing Child - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child",
+    "section": "Well-child visits - growth measures",
+    "licence": "CC BY 4.0",
+    "grounds": "Infants also have their head circumference measured.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1497",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_medical",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A child's weight percentile has slowed while the height percentile is steady. What may this indicate?",
+   "options": [
+    "Excess caloric intake, with the child overweight",
+    "Measurement error only",
+    "Insufficient caloric intake, with the child underweight",
+    "A normal growth spurt"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A weight percentile that slows compared with the height percentile may indicate insufficient caloric intake, leading the child to be underweight.",
+   "explanations_wrong": {
+    "0": "A rising weight percentile well above height is the pattern associated with excess intake.",
+    "1": "A single measure can be error, but a slowing trend against height needs assessment.",
+    "3": "A growth spurt would not leave weight behind height."
+   },
+   "key_point": "Weight falling behind height suggests undernutrition.",
+   "source": {
+    "title": "13.4 Nursing and Medical Care for the Developing Child - Nursing Health Promotion (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child",
+    "section": "Growth charts - interpreting percentiles",
+    "licence": "CC BY 4.0",
+    "grounds": "If a child’s weight percentile slows in comparison to their height percentile, it may indicate insufficient caloric intake, leading the child to be underweight.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  }
+ ]
+}

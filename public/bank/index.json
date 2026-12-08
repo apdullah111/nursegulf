@@ -110,7 +110,8 @@
     "batch-108.json",
     "batch-109.json",
     "batch-110.json",
-    "batch-111.json"
+    "batch-111.json",
+    "batch-112.json"
   ],
   "notes": "notes.json",
   "counts": {
@@ -118,7 +119,7 @@
       "adult": 649,
       "maternal_child": 487,
       "fundamentals": 325,
-      "management": 132
+      "management": 144
     },
     "nclex": {
       "physiological_adaptation": 278,
@@ -1062,7 +1063,7 @@
         "handover_content": 1,
         "responding_to_complaint": 1,
         "nursing_informatics": 11,
-        "research_ebp": 2
+        "research_ebp": 14
       }
     },
     "nclex": {
@@ -2394,7 +2395,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1429,
+      "mcq": 1441,
       "sata": 72,
       "cloze": 18,
       "highlight": 18,
@@ -2412,19 +2413,19 @@
     }
   },
   "totals": {
-    "gulf": 1593,
+    "gulf": 1605,
     "nclex": 1754,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3347,
+    "items": 3359,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1553,
+    "gulf": 1565,
     "nclex": 1544
   },
   "casesByTrack": {

@@ -1,0 +1,813 @@
+{
+ "batch_id": "batch-45",
+ "generated_at": "2026-12-07T14:41:04+02:00",
+ "title": "NurseBank batch 45",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 12,
+   "fundamentals": 6,
+   "management": 3,
+   "maternal_child": 9
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 30,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "appendicitis_perforation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with suspected appendicitis suddenly says the pain has gone, but his abdomen is rigid and his pulse has risen. What does this suggest?",
+   "options": [
+    "That he needs a laxative to relieve the distension",
+    "That the analgesia has worked well",
+    "Perforation, which must be reported immediately",
+    "That the appendix has settled and he can go home"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Sudden relief of pain with a rigid abdomen and tachycardia suggests the appendix has perforated, which causes peritonitis and needs urgent surgery.",
+   "explanations_wrong": {
+    "0": "A laxative is unsafe in suspected peritonitis.",
+    "1": "Analgesia does not produce a rigid abdomen and tachycardia.",
+    "3": "The change in pain with a rigid abdomen is not recovery."
+   },
+   "key_point": "Sudden pain relief with a rigid abdomen: perforation, report now.",
+   "id": "gulf-0769"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "bowel_obstruction",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has vomiting, abdominal distension and has passed no stool or flatus for two days. What does the nurse expect?",
+   "options": [
+    "Oral laxatives to clear the obstruction",
+    "A high-fibre diet and encouragement to eat",
+    "A large oral fluid intake to flush the bowel",
+    "Nil by mouth with a nasogastric tube and intravenous fluids"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "These findings suggest bowel obstruction, which is managed by resting the bowel with a nasogastric tube, intravenous fluids and monitoring for strangulation.",
+   "explanations_wrong": {
+    "0": "Laxatives can worsen obstruction and risk perforation.",
+    "1": "Food increases vomiting and distension in obstruction.",
+    "2": "Oral fluids are not absorbed and increase vomiting."
+   },
+   "key_point": "Obstruction: nil by mouth, nasogastric tube, IV fluids.",
+   "id": "gulf-0770"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cholecystitis",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with cholecystitis reports pain after eating a fatty meal. Which advice is correct?",
+   "options": [
+    "Eat fried food to stimulate bile flow",
+    "Take a large meal just before bedtime",
+    "Eat a low-fat diet and report worsening or constant pain",
+    "Lie flat immediately after every meal"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A low-fat diet reduces gallbladder contraction and pain, and pain that becomes constant with fever needs review for complications.",
+   "explanations_wrong": {
+    "0": "Fatty food triggers gallbladder contraction and pain.",
+    "1": "A large late meal increases biliary colic at night.",
+    "3": "Lying flat after eating increases reflux and discomfort."
+   },
+   "key_point": "Cholecystitis: low fat, report constant pain or fever.",
+   "id": "gulf-0771"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "renal_colic",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with severe flank pain and blood in the urine is suspected of having a kidney stone. Which action is correct?",
+   "options": [
+    "Give the prescribed analgesia, encourage fluids and strain the urine",
+    "Restrict all fluids to reduce the pain",
+    "Give a diuretic to flush the stone out",
+    "Apply a hot water bottle to the flank and wait"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Renal colic is treated with prompt analgesia and hydration, and straining the urine allows the stone to be caught and analysed.",
+   "explanations_wrong": {
+    "1": "Fluid restriction concentrates the urine and does not relieve colic.",
+    "3": "Heat does not treat the severe pain of colic.",
+    "2": "A diuretic is not given to flush a stone without medical direction."
+   },
+   "key_point": "Renal colic: analgesia, fluids, strain the urine.",
+   "id": "gulf-0772"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "bph_anticholinergic",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older man with benign prostatic enlargement is prescribed a drug with anticholinergic effects. What should the nurse monitor?",
+   "options": [
+    "Urinary retention with a distended, uncomfortable bladder",
+    "A raised temperature with a rash",
+    "Loose stools and abdominal cramping",
+    "Increased urine output with frequency"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Anticholinergic drugs relax the bladder muscle, which can cause acute retention in a man whose outflow is already obstructed.",
+   "explanations_wrong": {
+    "1": "A rash is not the expected effect to monitor for.",
+    "2": "Anticholinergics cause constipation, not loose stools.",
+    "3": "Retention, not increased output, is the risk."
+   },
+   "key_point": "Anticholinergics in prostatic enlargement: watch for retention.",
+   "id": "gulf-0773"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "prostatectomy_irrigation",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient has continuous bladder irrigation after a prostatectomy. The drainage is dark red with clots and the patient reports suprapubic pain. What should the nurse do?",
+   "options": [
+    "Clamp the catheter to allow the bladder to rest",
+    "Report at once and check for clot retention with a distended bladder",
+    "Give an antispasmodic and reassess in an hour",
+    "Slow the irrigation to let the bleeding settle"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Dark drainage with clots and suprapubic pain suggests clot retention, which needs assessment and irrigation adjustment to prevent bladder distension and bleeding.",
+   "explanations_wrong": {
+    "0": "Clamping the catheter causes painful distension and further bleeding.",
+    "2": "An antispasmodic does not treat clot retention.",
+    "3": "Slowing the irrigation allows clots to form and obstruct."
+   },
+   "key_point": "Post-prostatectomy: clots and pain mean clot retention, report.",
+   "id": "gulf-0774"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "mastectomy_arm_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which instruction does the nurse give after a mastectomy with lymph node removal?",
+   "options": [
+    "Have all future blood tests taken from the affected arm",
+    "Carry heavy shopping bags with the affected arm",
+    "Avoid blood pressure readings and venepuncture on the affected arm",
+    "Keep the arm completely still for six weeks"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Removing lymph nodes impairs drainage, so the arm is protected from needles, cuffs and injury to reduce lymphoedema.",
+   "explanations_wrong": {
+    "0": "Needles on that side increase infection and lymphoedema risk.",
+    "1": "Heavy carrying increases the risk of lymphoedema.",
+    "3": "Complete immobility increases stiffness; gentle exercise is encouraged."
+   },
+   "key_point": "After node removal: protect that arm from needles and cuffs.",
+   "id": "gulf-0775"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_output",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with a new ileostomy has 1,800 mL of liquid output in 24 hours. What is the main risk?",
+   "options": [
+    "Excess weight gain",
+    "Dehydration and electrolyte loss",
+    "Constipation and impaction",
+    "Urinary retention"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A high-output ileostomy loses fluid and electrolytes, so intake, output and signs of dehydration are monitored closely.",
+   "explanations_wrong": {
+    "0": "Fluid loss does not cause weight gain.",
+    "2": "The output is liquid, so constipation is not the risk.",
+    "3": "An ileostomy does not affect urine retention."
+   },
+   "key_point": "High ileostomy output: watch for dehydration and low electrolytes.",
+   "id": "gulf-0776"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "bleeding_precautions",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a platelet count of 18. Which precaution does the nurse take?",
+   "options": [
+    "Use a soft toothbrush and avoid intramuscular injections",
+    "Take rectal temperatures every four hours",
+    "Encourage flossing twice a day",
+    "Give aspirin for minor aches"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A very low platelet count means a high bleeding risk, so trauma to the gums, muscles and rectal mucosa is avoided.",
+   "explanations_wrong": {
+    "1": "Rectal thermometers can cause mucosal bleeding.",
+    "2": "Flossing can cause gum bleeding that is hard to stop.",
+    "3": "Aspirin further impairs platelet function."
+   },
+   "key_point": "Low platelets: soft toothbrush, no IM injections, no aspirin.",
+   "id": "gulf-0777"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stroke_shoulder",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a flaccid left arm after a stroke. How does the nurse protect the shoulder?",
+   "options": [
+    "Ask him to carry weights with that arm",
+    "Support the arm with a pillow or sling when sitting and never pull it by the hand",
+    "Leave the arm hanging down to encourage movement",
+    "Lift the arm by the hand when moving him"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A flaccid shoulder is easily subluxed, so it is supported and never pulled, and handling is at the shoulder and trunk.",
+   "explanations_wrong": {
+    "0": "Weights on a flaccid arm increase the risk of injury.",
+    "2": "An unsupported arm hangs and stretches the joint capsule.",
+    "3": "Pulling by the hand subluxes the shoulder joint."
+   },
+   "key_point": "Flaccid arm: support it, never pull the hand.",
+   "id": "gulf-0778"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "dementia_communication",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse communicate with a patient who has moderate dementia?",
+   "options": [
+    "Give several instructions together to save time",
+    "Speak loudly and rapidly to hold his attention",
+    "Use short sentences, one question at a time and allow time to answer",
+    "Correct every factual error he makes"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Short sentences, single questions and unhurried responses help a patient with dementia follow and reply without distress.",
+   "explanations_wrong": {
+    "0": "Multiple instructions overwhelm working memory.",
+    "1": "Speaking loudly and fast reduces comprehension.",
+    "3": "Correcting errors causes distress without benefit."
+   },
+   "key_point": "Dementia: short sentences, one question, allow time.",
+   "id": "gulf-0779"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "post_fall_anticoagulant",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient taking warfarin falls and hits his head but says he feels fine. What should the nurse do?",
+   "options": [
+    "Give him an extra dose of warfarin to prevent clots",
+    "Report at once and observe closely for signs of head injury",
+    "Apply ice and let him sleep for the rest of the shift",
+    "Accept his word and record that no injury occurred"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A head injury on anticoagulation carries a serious risk of intracranial bleeding even when the patient feels well, so it is reported and the patient observed closely.",
+   "explanations_wrong": {
+    "0": "Extra anticoagulant increases the bleeding risk.",
+    "2": "Letting him sleep unobserved risks missing a deterioration.",
+    "3": "Symptoms of intracranial bleeding can appear hours later."
+   },
+   "key_point": "Head injury on anticoagulants: report and observe closely.",
+   "id": "gulf-0780"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "prolonged_second_stage",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman has been in the second stage of labour for three hours with no descent of the head. What should the nurse do?",
+   "options": [
+    "Give her a hot drink and wait another two hours",
+    "Leave her to rest without any monitoring",
+    "Report the lack of progress and monitor mother and fetus closely",
+    "Encourage her to push harder with every contraction"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A prolonged second stage with no descent needs review for obstruction or position, so the finding is reported while mother and fetus are monitored.",
+   "explanations_wrong": {
+    "0": "Waiting two more hours delays necessary intervention.",
+    "1": "Stopping monitoring risks missing deterioration.",
+    "3": "More pushing without progress increases exhaustion and fetal compromise."
+   },
+   "key_point": "No descent in the second stage: report and monitor.",
+   "id": "gulf-0781"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "third_degree_tear",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman has a third degree perineal tear repaired after birth. Which care is correct?",
+   "options": [
+    "No analgesia because it would mask the pain",
+    "Prescribed analgesia, stool softeners and perineal hygiene with review of healing",
+    "A strong laxative on the first day to prevent constipation",
+    "Avoiding all perineal cleaning for a week"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A third degree tear involves the anal sphincter, so stool softeners prevent straining, analgesia controls pain and hygiene protects the repair.",
+   "explanations_wrong": {
+    "0": "Analgesia is needed for comfort and mobility.",
+    "2": "A strong laxative causes urgency and can disrupt the repair.",
+    "3": "Poor hygiene risks infection of a complex repair."
+   },
+   "key_point": "Third degree tear: analgesia, stool softener, hygiene, review healing.",
+   "id": "gulf-0782"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "retained_placenta",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Thirty minutes after birth the placenta has not delivered and the woman is bleeding. What should the nurse do?",
+   "options": [
+    "Massage the fundus vigorously while pulling the cord",
+    "Report at once and prepare for manual removal with IV access",
+    "Pull firmly on the cord to bring the placenta down",
+    "Wait another hour before informing anyone"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A retained placenta with bleeding risks haemorrhage, so it is reported and intravenous access prepared for removal and fluids.",
+   "explanations_wrong": {
+    "0": "Traction with massage can cause uterine inversion.",
+    "2": "Strong traction can invert the uterus or snap the cord.",
+    "3": "An hour's delay allows serious blood loss."
+   },
+   "key_point": "Retained placenta with bleeding: report, prepare for removal.",
+   "id": "gulf-0783"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_respiratory_distress",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which findings in a newborn suggest respiratory distress?",
+   "options": [
+    "A brief startle when handled",
+    "Pink colour with good tone",
+    "A respiratory rate of 45/min with a soft cry",
+    "Grunting, nasal flaring and intercostal recession"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Grunting, flaring and recession are signs of increased work of breathing and need urgent assessment.",
+   "explanations_wrong": {
+    "0": "A startle when handled is a normal newborn reflex, not a sign of distress.",
+    "1": "Pink colour with good tone suggests a well baby.",
+    "2": "A rate of 45 with a soft cry is within normal limits."
+   },
+   "key_point": "Newborn distress: grunting, flaring, recession.",
+   "id": "gulf-0784"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "early_jaundice",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A baby is jaundiced at eight hours of age. What does this indicate?",
+   "options": [
+    "That the mother should stop breastfeeding",
+    "Normal physiological jaundice that needs no action",
+    "That the baby needs extra water feeds",
+    "Pathological jaundice that must be reported at once"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Jaundice within the first 24 hours is always pathological and may reflect haemolysis or infection, so it is reported urgently for investigation.",
+   "explanations_wrong": {
+    "0": "Breastfeeding is not the cause of jaundice in the first hours.",
+    "1": "Physiological jaundice appears after the first day.",
+    "2": "Extra water does not treat early jaundice and reduces milk intake."
+   },
+   "key_point": "Jaundice in the first 24 hours: pathological, report at once.",
+   "id": "gulf-0785"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_hypertension_review",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman who had pre-eclampsia is being discharged. Which instruction is correct?",
+   "options": [
+    "Avoid all follow-up appointments for six weeks",
+    "Return only if she has a seizure",
+    "Have her blood pressure checked regularly and report headache or visual change",
+    "Stop all antihypertensives on the day of discharge"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Blood pressure can rise again after discharge, so follow-up checks and reporting headache, visual disturbance or epigastric pain are essential.",
+   "explanations_wrong": {
+    "0": "Early follow-up is part of safe discharge after pre-eclampsia.",
+    "1": "Waiting for a seizure means the warning signs were missed.",
+    "3": "Stopping treatment suddenly risks a dangerous rise."
+   },
+   "key_point": "After pre-eclampsia: keep checking the pressure, report symptoms.",
+   "id": "gulf-0786"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "fetal_heart_interval",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How often is the fetal heart auscultated in an uncomplicated first stage of labour?",
+   "options": [
+    "Once on admission only",
+    "Only if the mother reports reduced movements",
+    "About every 15 to 30 minutes, and more often in the second stage",
+    "Every two hours throughout labour"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Regular auscultation at intervals through labour detects fetal compromise early, with more frequent checks as labour advances.",
+   "explanations_wrong": {
+    "0": "One admission check misses changes during labour.",
+    "1": "Relying on maternal reports misses silent compromise.",
+    "3": "Two-hourly intervals are too infrequent."
+   },
+   "key_point": "First stage: auscultate the fetal heart every 15 to 30 minutes.",
+   "id": "gulf-0787"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breastfeeding_medication",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A breastfeeding mother needs a medicine. What should the nurse do?",
+   "options": [
+    "Check that the prescribed drug is compatible with breastfeeding before she takes it",
+    "Advise her to stop breastfeeding for a week",
+    "Tell her to double the dose to shorten the course",
+    "Assume all medicines are safe in breastfeeding"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Many drugs are compatible with breastfeeding, so the nurse confirms compatibility and timing rather than assuming or stopping feeding unnecessarily.",
+   "explanations_wrong": {
+    "1": "Stopping breastfeeding for a week may end lactation unnecessarily.",
+    "2": "Doubling a dose increases exposure to mother and baby.",
+    "3": "Not all medicines are safe in breastfeeding."
+   },
+   "key_point": "Breastfeeding and drugs: check compatibility first.",
+   "id": "gulf-0788"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "pregnancy_constipation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A pregnant woman reports constipation. Which advice is correct?",
+   "options": [
+    "Increase fibre and fluids and stay active, with iron reviewed if it worsens",
+    "Take a strong stimulant laxative every day",
+    "Avoid all fruit and vegetables",
+    "Stop drinking fluids to reduce bowel movements"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Fibre, fluids and activity relieve constipation in pregnancy, and iron supplements are reviewed if they are contributing.",
+   "explanations_wrong": {
+    "1": "Daily stimulant laxatives are not the first approach in pregnancy.",
+    "2": "Avoiding fibre worsens constipation.",
+    "3": "Less fluid makes constipation worse."
+   },
+   "key_point": "Pregnancy constipation: fibre, fluids, activity, review iron.",
+   "id": "gulf-0789"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "ng_flush",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do after giving a nasogastric feed?",
+   "options": [
+    "Clamp the tube and lay the patient flat",
+    "Flush the tube with the prescribed water and keep the head of the bed raised",
+    "Remove the tube after every feed",
+    "Leave the tube unclamped and open to air"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Flushing clears the tube so it does not block, and keeping the head raised reduces the risk of aspiration after the feed.",
+   "explanations_wrong": {
+    "0": "Lying flat after a feed increases aspiration risk.",
+    "2": "Removing the tube after each feed is unnecessary and traumatic.",
+    "3": "An open tube allows leakage and air entry."
+   },
+   "key_point": "After a tube feed: flush the tube, keep the head up.",
+   "id": "gulf-0790"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "meatal_care",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse provide meatal care for a patient with an indwelling catheter?",
+   "options": [
+    "Use a strong antiseptic solution several times a day",
+    "Wash daily with soap and water and keep the area dry",
+    "Apply powder to keep the area dry",
+    "Pull gently on the catheter to check the balloon"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Daily washing with soap and water with the area kept dry is enough, and harsh antiseptics are avoided because they disturb normal flora.",
+   "explanations_wrong": {
+    "0": "Repeated strong antiseptics irritate the mucosa.",
+    "2": "Powder cakes and irritates the area.",
+    "3": "Pulling on the catheter causes trauma and pain."
+   },
+   "key_point": "Catheter care: daily soap and water, keep it dry.",
+   "id": "gulf-0791"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "drain_output",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A surgical drain is in place. Which documentation is required each shift?",
+   "options": [
+    "The patient's opinion of the drain",
+    "Only that the drain is present",
+    "The type, site, volume and character of the drainage",
+    "The colour of the dressing packaging"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Recording the volume and character of drainage shows bleeding, infection or a change that needs reporting.",
+   "explanations_wrong": {
+    "0": "The patient's opinion is not a clinical measurement.",
+    "1": "Noting only that a drain exists gives no information about its output.",
+    "3": "Packaging colour has no clinical meaning."
+   },
+   "key_point": "Drains: record type, site, volume and character.",
+   "id": "gulf-0792"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "oxygen_humidification",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "When does the nurse use humidification with oxygen therapy?",
+   "options": [
+    "Never, because it increases infection risk in all cases",
+    "For every patient on a nasal cannula for an hour",
+    "For high flow rates or long periods of therapy",
+    "Only when the patient complains of a cough"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Dry oxygen at high flow or over long periods dries the airway, so humidification keeps secretions loose and comfortable.",
+   "explanations_wrong": {
+    "1": "Short low-flow therapy rarely needs humidification.",
+    "3": "Humidification is based on flow and duration, not only symptoms.",
+    "0": "Humidification is used when indicated, with proper water handling."
+   },
+   "key_point": "Humidify oxygen at high flow or for long periods.",
+   "id": "gulf-0793"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "repositioning_record",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse record each repositioning of an immobile patient?",
+   "options": [
+    "It allows the schedule to be changed without review",
+    "It replaces the need to inspect the skin",
+    "It shows the turning schedule was kept and helps the team see the pressure plan",
+    "It is only needed for patients with existing injuries"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A record of turning shows whether the plan is being followed and supports continuity, alongside regular skin inspection.",
+   "explanations_wrong": {
+    "0": "Changes to the plan follow assessment, not the record itself.",
+    "1": "Skin inspection is still required at each turn.",
+    "3": "All immobile patients need a turning record."
+   },
+   "key_point": "Turning: record it and keep inspecting the skin.",
+   "id": "gulf-0794"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "transfusion_baseline",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse do before starting a blood transfusion?",
+   "options": [
+    "Start the transfusion and take observations after 30 minutes",
+    "Record baseline vital signs and check the unit with a second nurse against the prescription",
+    "Warm the unit in hot water before starting",
+    "Add the prescribed drug to the blood bag"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Baseline observations allow comparison if a reaction occurs, and the two-person identity and compatibility check prevents a wrong-blood error.",
+   "explanations_wrong": {
+    "0": "Baseline observations must be taken before the transfusion starts.",
+    "2": "Heating blood in hot water can haemolyse it.",
+    "3": "Drugs are never added to a blood bag."
+   },
+   "key_point": "Before transfusion: baseline obs and a two-nurse check.",
+   "id": "gulf-0795"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "conflict_private",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two staff members are arguing on the ward in front of patients. What should the nurse in charge do?",
+   "options": [
+    "Ignore it until the end of the shift",
+    "Separate them, address the issue privately and restore the work of the shift",
+    "Join the discussion so the matter is settled quickly",
+    "Discuss it with the patients to see who is right"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Moving the discussion to a private place protects patients from distress and allows the issue to be resolved properly.",
+   "explanations_wrong": {
+    "2": "A public argument increases distress for patients and staff.",
+    "0": "Ignoring it leaves the ward unsettled.",
+    "3": "Involving patients breaches confidentiality and professionalism."
+   },
+   "key_point": "Staff conflict: separate, address privately, restore care.",
+   "id": "gulf-0796"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "handover_of_delegated_task",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nursing assistant reports that a patient's temperature has risen since the morning. What should the nurse do?",
+   "options": [
+    "Tell the assistant to recheck it next shift",
+    "Ask the assistant to give an antipyretic",
+    "Record the temperature without seeing the patient",
+    "Assess the patient and decide whether to escalate, rather than just recording the value"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A change in a delegated observation is the nurse's cue to assess the patient and escalate, because interpreting findings is a nursing responsibility.",
+   "explanations_wrong": {
+    "0": "Waiting a shift delays assessment of a possible infection.",
+    "1": "Giving an antipyretic is not within the assistant's role.",
+    "2": "Recording without assessing misses the patient's condition."
+   },
+   "key_point": "Delegated observations: the nurse assesses the change.",
+   "id": "gulf-0797"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "new_protocol_implementation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A ward is introducing a new observation chart. What best supports staff to use it correctly?",
+   "options": [
+    "Training with practice and feedback in the first weeks",
+    "Circulating the policy by email without discussion",
+    "Waiting to see who uses it correctly",
+    "Applying it only to new staff"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Training with practice and feedback helps staff use a new process correctly, and it identifies problems early.",
+   "explanations_wrong": {
+    "1": "A document alone rarely changes practice.",
+    "2": "Waiting to see who complies leaves patients exposed.",
+    "3": "Excluding existing staff creates inconsistent practice."
+   },
+   "key_point": "New process: train, practise, give feedback.",
+   "id": "gulf-0798"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+/* Official forms page. Loaded only here, so it adds nothing to any other page. */
+.fg-intro{margin:0 0 18px;font-size:var(--fs-body);line-height:1.65;color:var(--ink-2);max-width:72ch}
+.fg-sub{font-size:var(--fs-meta);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:16px 0 8px}
+.fg-sub:first-child{margin-top:0}
+.fg-table th:first-child{width:44%}
+.fg-table th:nth-child(2){width:15%}
+.fg-table th:nth-child(3){width:12%}
+.fg-table td{font-size:var(--fs-small)}
+.fg-t{color:var(--ink)}
+.fg-t .fg-note{display:block;margin-top:4px}
+.fg-note{font-size:var(--fs-meta);color:var(--ink-3);line-height:1.45}
+.fg-badge{display:inline-block;font-size:var(--fs-micro);font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:6px;white-space:nowrap;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--surface-2)}
+.fg-b-pdfprint{color:#0b1a18;background:var(--teal-bright);border-color:transparent}
+.fg-b-pdfread{color:var(--teal-bright);background:var(--teal-soft);border-color:rgba(45,212,191,.35)}
+.fg-b-online,.fg-b-webtool{color:var(--amber);background:rgba(245,183,97,.1);border-color:rgba(245,183,97,.3)}
+.fg-b-webpage{color:var(--ink-3)}
+.fg-b-login{color:var(--ink-2);background:transparent;border-style:dashed}
+.fg-chip{display:inline-block;margin-left:7px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;border:1px solid var(--line-strong);color:var(--ink-3);vertical-align:1px}
+.fg-chip-sup{color:var(--amber);border-color:rgba(245,183,97,.4)}
+.fg-ver{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:var(--fs-small);white-space:nowrap}
+.fg-ver-off{color:var(--ink-3)}
+.fg-dl{display:inline-flex;flex-direction:column;gap:2px;font-weight:600;color:var(--teal-bright);text-decoration:none}
+.fg-dl:hover{text-decoration:underline}
+.fg-none{font-size:var(--fs-small);color:var(--ink-3)}
+.fg-o a{color:var(--ink-2);font-size:var(--fs-small);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.fg-o a:hover{color:var(--ink);border-color:var(--ink-2)}
+.fg-warn{margin-top:8px;padding:9px 11px;border-radius:9px;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.08);color:#fbc7c7;font-size:var(--fs-small);line-height:1.55}
+.fg-warn strong{color:#ffd7d7}
+.fg-soft{margin-top:6px;font-size:var(--fs-meta);color:var(--ink-3)}
+.fg-retired{margin-top:6px;font-size:var(--fs-meta);color:var(--amber)}
+.fg-row.fg-changed td,.fg-row.fg-missing td{background:rgba(248,113,113,.04)}
+.fg-row.fg-retired td{opacity:.75}
+
+.fg-notices{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fg-notice{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.fg-notice h4{margin:0;font-size:var(--fs-body);line-height:1.35;color:var(--ink)}
+.fg-notice p{margin:0;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2)}
+.fg-nhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fg-date{font-size:var(--fs-meta);font-variant-numeric:tabular-nums;color:var(--teal-bright);font-weight:700;letter-spacing:.02em}
+.fg-src{font-size:var(--fs-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.fg-nfoot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+.fg-nfoot a{font-size:var(--fs-small);color:var(--teal-bright);text-decoration:none}
+.fg-nfoot a:hover{text-decoration:underline}
+.fg-seen{font-size:var(--fs-micro);color:var(--ink-3);text-align:right}
+
+.fg-log{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.fg-log li{display:grid;grid-template-columns:88px 108px 1fr;gap:10px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line);font-size:var(--fs-small);color:var(--ink-2)}
+.fg-log li:last-child{border-bottom:0}
+.fg-log .fg-detail{grid-column:1/-1;font-size:var(--fs-meta);color:var(--ink-3);margin-top:-2px}
+.fg-ev{font-size:var(--fs-micro);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.fg-ev-quarantined,.fg-ev-retired{color:var(--red)}
+.fg-ev-restored,.fg-ev-adopted{color:var(--green)}
+.fg-ev-unverified,.fg-ev-noticechanged{color:var(--amber)}
+.fg-empty{padding:16px;color:var(--ink-3);font-size:var(--fs-small)}
+
+@media (max-width:720px){
+  .fg-notices{grid-template-columns:1fr}
+  .fg-table th:nth-child(2),.fg-table td.fg-f{display:none}
+  .fg-log li{grid-template-columns:1fr;gap:3px}
+  .fg-log .fg-detail{grid-column:auto}
+}
+
+/* step group rows inside a table */
+.fg-grp th{background:var(--surface-2);font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:7px 12px}
+.fg-gsrc{color:var(--teal);text-transform:none;letter-spacing:0;font-weight:600;margin-left:8px;text-decoration:none;font-size:var(--fs-meta)}
+.fg-gsrc:hover{text-decoration:underline}
+.fg-stepmeta{margin:-2px 0 10px;font-size:var(--fs-meta);color:var(--ink-3)}
+.fg-row.fg-page td{color:var(--ink-3)}
+.fg-row.fg-page .fg-t{color:var(--ink-2)}
+.fg-row.fg-page .fg-o a{color:var(--ink-3)}
+.fg-toc{margin-bottom:26px}
+.fg-date-none{color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+@media (max-width:720px){.pw{padding-left:18px;padding-right:18px}}
+
+/* On a phone the download is the reason the row exists. As an inline link it sat between a sha256
+   string and a size, which is the least tappable place on the card, and it read as body text. Full
+   width, a real target height, and the size and hash demoted to a line inside it. */
+@media (max-width:620px){
+  .fg-dl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    width:100%;box-sizing:border-box;margin:10px 0 2px;padding:12px 14px;min-height:44px;
+    border-radius:11px;background:var(--teal-soft);border:1px solid rgba(45,212,191,.45);
+    color:var(--teal-bright);font-size:var(--fs-body);font-weight:700;text-decoration:none}
+  .fg-dl:hover{text-decoration:none;background:rgba(45,212,191,.18)}
+  .fg-dl .fg-note{font-size:var(--fs-micro);font-weight:500;color:var(--ink-3)}
+}

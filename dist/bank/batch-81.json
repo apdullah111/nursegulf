@@ -1,0 +1,874 @@
+{
+ "batch_id": "batch-81",
+ "generated_at": "2026-12-07T16:16:32+02:00",
+ "title": "NurseBank batch 81",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 17,
+   "fundamentals": 4,
+   "management": 1,
+   "maternal_child": 6
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 28,
+  "nclex": 0
+ },
+ "cases": [
+  {
+   "case_id": "gulf-case-008",
+   "title": "A new ileostomy with a high output",
+   "case_stem": "A 45-year-old man is four days after surgery that left him with a new ileostomy for ulcerative colitis. He is reluctant to look at the stoma. The bag has filled with liquid output six times since the morning, and he says he feels light headed when he stands.",
+   "exhibits": [
+    {
+     "type": "vital_signs",
+     "title": "Observations",
+     "content": "Pulse 108/min | Blood pressure 104/66 mmHg on standing, 118/72 mmHg lying | Respiratory rate 18/min | Temperature 37.2 C | Weight 68 kg (was 71 kg on admission)"
+    },
+    {
+     "type": "assessment",
+     "title": "Assessment",
+     "content": "Stoma pink and moist, functioning | Liquid output 1,400 mL since 08:00 | Abdomen soft with no tenderness | Dry mouth with reduced skin turgor | Dizzy on standing | Declining food, taking small sips of water | Wound dry"
+    },
+    {
+     "type": "labs_orders",
+     "title": "Results and orders",
+     "content": "Sodium 131 mEq/L | Potassium 3.6 mEq/L | Creatinine raised from his admission value | Orders: encourage oral intake of sodium containing fluids | Stoma care teaching | Consider antimotility medicine as prescribed | Daily weight and fluid balance"
+    }
+   ],
+   "situation": "high_output_ileostomy"
+  }
+ ],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_high_output_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which findings show this client is losing too much fluid and sodium?",
+   "options": [
+    "A temperature of 37.2 C",
+    "A soft abdomen with no tenderness",
+    "A high liquid output with a dry mouth, dizziness on standing and a fall in weight",
+    "A stoma that is pink and moist"
+   ],
+   "correct_index": 2,
+   "explanation_correct": "Large liquid losses from a new ileostomy with a dry mouth, postural dizziness and a three kilogram weight fall are the signs of a sodium and water deficit.",
+   "explanations_wrong": {
+    "0": "A normal temperature does not indicate fluid loss.",
+    "1": "A soft non-tender abdomen is reassuring.",
+    "3": "A pink moist stoma is a healthy finding."
+   },
+   "key_point": "High ileostomy output: watch weight, mouth, postural symptoms.",
+   "case_id": "gulf-case-008",
+   "cj_step": "recognize cues",
+   "correct_indices": [
+    2
+   ],
+   "id": "gulf-1202"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_high_output_case",
+   "difficulty": "hard",
+   "item_type": "case_study",
+   "stem": "Which explanation best fits his low sodium and raised creatinine?",
+   "options": [
+    "He is drinking too much water and diluting his sodium",
+    "Sodium and water are lost in the stoma output faster than he is replacing them, so the kidneys are under-filled",
+    "The stoma is not working and the bowel is obstructed",
+    "The creatinine rise is unrelated to his fluid state"
+   ],
+   "correct_index": 1,
+   "explanation_correct": "Losing sodium-rich fluid through a new ileostomy reduces the circulating volume, which raises the creatinine and lowers the sodium.",
+   "explanations_wrong": {
+    "0": "The picture is a deficit, not dilution from excess intake.",
+    "2": "A working stoma with liquid output is not obstructed.",
+    "3": "Creatinine rises with a falling circulating volume, so the two are linked."
+   },
+   "key_point": "Ileostomy losses: sodium and water deficit with a rising creatinine.",
+   "case_id": "gulf-case-008",
+   "cj_step": "analyze cues",
+   "correct_indices": [
+    1
+   ],
+   "id": "gulf-1203"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_high_output_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which problem takes priority for this client right now?",
+   "options": [
+    "The need for a dietitian review",
+    "The wound that is dry",
+    "His reluctance to look at the stoma",
+    "The fluid and sodium deficit"
+   ],
+   "correct_index": 3,
+   "explanation_correct": "The deficit is already causing postural dizziness and a rising creatinine, so correcting it comes before the teaching needs.",
+   "explanations_wrong": {
+    "0": "A dietitian review is useful but is not the immediate priority.",
+    "1": "A dry clean wound needs no action and is not the priority.",
+    "2": "Reluctance to look at the stoma is important and is addressed once he is stable."
+   },
+   "key_point": "High output: correct the deficit first, then teach.",
+   "case_id": "gulf-case-008",
+   "cj_step": "prioritize hypotheses",
+   "correct_indices": [
+    3
+   ],
+   "id": "gulf-1204"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_high_output_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Which plan should the nurse put in place?",
+   "options": [
+    "Restrict all fluids to reduce the stoma output",
+    "Give large volumes of plain water to replace the losses",
+    "Empty the bag once a shift to reduce the disturbance",
+    "Encourage sodium containing fluids in small frequent amounts, chart the output and weigh him daily"
+   ],
+   "correct_index": 3,
+   "explanation_correct": "Replacing losses with sodium containing fluid in small amounts, with daily weight and a fluid chart, corrects the deficit without overloading him.",
+   "explanations_wrong": {
+    "0": "Restricting fluids worsens the deficit.",
+    "1": "Plain water in large volumes does not replace the sodium and can worsen the low sodium.",
+    "2": "A bag that fills quickly needs emptying often to avoid leaks and skin damage."
+   },
+   "key_point": "Ileostomy output: sodium containing fluids, chart, daily weight.",
+   "case_id": "gulf-case-008",
+   "cj_step": "generate solutions",
+   "correct_indices": [
+    3
+   ],
+   "id": "gulf-1205"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_high_output_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "What should the nurse do when teaching him to look at and care for the stoma?",
+   "options": [
+    "Look at it with him, describe what is normal and let him take over the care at his own pace",
+    "Change the bag for him each time so he does not have to look",
+    "Tell him he must accept it and get on with it",
+    "Leave the teaching until the day of discharge"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Looking at the stoma with him, describing normal appearance and handing over the care gradually builds the confidence he needs before discharge.",
+   "explanations_wrong": {
+    "1": "Doing it for him removes the practice he needs to become independent.",
+    "2": "Telling him to accept it dismisses a normal reaction.",
+    "3": "Waiting until discharge leaves no time to learn."
+   },
+   "key_point": "Stoma teaching: look together, describe normal, hand over gradually.",
+   "case_id": "gulf-case-008",
+   "cj_step": "take action",
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1206"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "ileostomy_high_output_case",
+   "difficulty": "medium",
+   "item_type": "case_study",
+   "stem": "Two days later his output is 700 mL a day, he is eating, his sodium is 137 mEq/L and he feels steady on standing. Which evaluation is correct?",
+   "options": [
+    "The stoma output is too low and needs medicine to increase it",
+    "He is still losing too much fluid and needs more intravenous fluid",
+    "He can stop weighing himself once he goes home",
+    "The deficit has corrected, and he can move on to independent stoma care and diet advice"
+   ],
+   "correct_index": 3,
+   "explanation_correct": "A settling output with a normal sodium, good intake and no postural symptoms show the balance is restored, so the focus moves to independence and diet.",
+   "explanations_wrong": {
+    "0": "An output of 700 mL is acceptable and does not need increasing.",
+    "1": "The findings show correction, not ongoing loss.",
+    "2": "Daily weight remains useful at home while he adjusts."
+   },
+   "key_point": "Corrected output: normal sodium, steady standing, ready for independence.",
+   "case_id": "gulf-case-008",
+   "cj_step": "evaluate outcomes",
+   "correct_indices": [
+    3
+   ],
+   "id": "gulf-1207"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "chest_pain_aspirin_allergy",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client with crushing chest pain says he is allergic to aspirin. What should the nurse do?",
+   "options": [
+    "Give a double dose of a different painkiller instead",
+    "Tell the team at once and record the allergy clearly while the assessment continues",
+    "Give the aspirin anyway because it is the standard treatment",
+    "Wait to mention the allergy until the next ward round"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Aspirin is central to treating a heart attack, so the allergy must be known at once so an alternative plan can be made, and it is recorded so no one gives it by mistake.",
+   "explanations_wrong": {
+    "0": "Giving a drug the client has told you he is allergic to can be fatal.",
+    "2": "Substituting an analgesic does not replace the effect aspirin has in a heart attack.",
+    "3": "Waiting risks a preventable reaction."
+   },
+   "key_point": "Chest pain with aspirin allergy: tell the team and record it.",
+   "id": "gulf-1208"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_nutrition_small_meals",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with severe COPD is losing weight. What does the nurse suggest?",
+   "options": [
+    "Small frequent meals of high energy foods, with a rest before eating",
+    "Eating while walking to save time",
+    "Three large meals a day with long gaps between",
+    "A diet of clear fluids only"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Small high energy meals with a rest before eating suit a client whose breathing makes eating tiring and who fills quickly.",
+   "explanations_wrong": {
+    "1": "Eating while moving adds to the breathlessness.",
+    "2": "Large meals distend the abdomen and make breathing harder.",
+    "3": "Clear fluids alone do not provide the energy needed."
+   },
+   "key_point": "COPD: small high energy meals, rest before eating.",
+   "id": "gulf-1209"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "postural_drainage_contraindication",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "Which client should not be placed in a head-down position for postural drainage?",
+   "options": [
+    "A client with a recent head injury and raised pressure inside the skull",
+    "A client with bronchiectasis and a productive cough",
+    "A client with a chest infection who can cooperate",
+    "A client with cystic fibrosis and thick secretions"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Head-down positioning raises pressure inside the skull, so it is avoided in a client with a head injury.",
+   "explanations_wrong": {
+    "1": "Postural drainage is used for bronchiectasis with a productive cough.",
+    "2": "A cooperative client with a chest infection can be positioned for drainage.",
+    "3": "Cystic fibrosis with thick secretions is a common reason for drainage."
+   },
+   "key_point": "Head-down drainage: avoid after head injury.",
+   "id": "gulf-1210"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "urine_output_oliguria_report",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has passed 100 mL of urine in the last six hours. What should the nurse do?",
+   "options": [
+    "Encourage a large volume of water quickly",
+    "Give a diuretic without a prescription",
+    "Record it and recheck in the morning",
+    "Report the low output and assess for causes such as a blocked catheter or dehydration"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Output below the expected rate needs reporting and a search for the cause, since a blocked catheter and a fluid deficit are both common and correctable.",
+   "explanations_wrong": {
+    "0": "A large volume taken quickly does not treat the cause.",
+    "1": "A diuretic without a prescription is unsafe.",
+    "2": "Waiting until morning allows a kidney injury to progress."
+   },
+   "key_point": "Low urine output: report and look for the cause.",
+   "id": "gulf-1211"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "blood_transfusion_patient_identification",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two nurses check a unit of blood at the bedside. What must they confirm?",
+   "options": [
+    "That the unit has been warmed to body temperature",
+    "The colour of the bag and the size of the unit",
+    "That the client has eaten before the transfusion",
+    "The client's identity against the unit label, the blood group and the expiry date"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Identity against the label, the group and the expiry are the checks that prevent a wrong-blood transfusion, and both nurses check independently.",
+   "explanations_wrong": {
+    "0": "Units are not routinely warmed unless prescribed.",
+    "1": "The colour of the bag is not a check of compatibility.",
+    "2": "Eating is not a requirement before a transfusion."
+   },
+   "key_point": "Blood check: identity, group, expiry, two nurses independently.",
+   "id": "gulf-1212"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypokalaemia_signs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's potassium is 2.9 mEq/L. Which findings should the nurse expect?",
+   "options": [
+    "Muscle twitching with a fast irregular pulse only",
+    "No symptoms at any level",
+    "Weakness, constipation and an irregular pulse",
+    "A slow pulse with raised blood pressure"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Low potassium causes muscle weakness, reduced bowel motility and rhythm disturbance, which is why the level and the rhythm are watched together.",
+   "explanations_wrong": {
+    "0": "Twitching is more typical of a low calcium than a low potassium.",
+    "1": "Symptoms do occur and can include dangerous rhythm changes.",
+    "3": "A slow pulse is not the typical picture of hypokalaemia."
+   },
+   "key_point": "Hypokalaemia: weakness, constipation, arrhythmia.",
+   "id": "gulf-1213"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "exclusive_breastfeeding_duration",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A pregnant woman asks how long she should feed her baby only breast milk. What does the nurse advise?",
+   "options": [
+    "Formula from birth and breast milk only at night",
+    "Breast milk only for around the first six months, then continue alongside solid foods",
+    "Breast milk only for the first two weeks",
+    "Water and breast milk only for the first year"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Exclusive breastfeeding for around six months, with continued breastfeeding alongside solids afterwards, is the advice that supports growth and protection from infection.",
+   "explanations_wrong": {
+    "0": "Formula from birth does not follow the advice for exclusive breastfeeding.",
+    "2": "Two weeks is far short of the recommended period.",
+    "3": "Water is not needed in the first months and displaces milk feeds."
+   },
+   "key_point": "Exclusive breastfeeding: around six months, then with solids.",
+   "id": "gulf-1214"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_sleep_safety",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "What does the nurse teach a parent about safe sleep for a newborn?",
+   "options": [
+    "On the back in a cot with a firm mattress, with no pillows or loose bedding",
+    "On the side with a pillow for support",
+    "On the front so he does not choke",
+    "In the parents' bed with soft bedding"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Back sleeping on a firm surface without loose bedding reduces the risk of suffocation and is the safest position.",
+   "explanations_wrong": {
+    "1": "Side sleeping is unstable and a pillow adds a suffocation risk.",
+    "2": "Front sleeping is linked with a higher risk.",
+    "3": "Soft bedding and sharing a bed with soft covers raise the risk."
+   },
+   "key_point": "Newborn sleep: on the back, firm mattress, nothing loose.",
+   "id": "gulf-1215"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "child_pain_assessment_tool",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse use a pain scale that fits the child's age?",
+   "options": [
+    "Because the scale replaces the need to observe behaviour",
+    "Because the same scale cannot be used twice",
+    "Because older children cannot use a number scale",
+    "Because a child's ability to describe pain changes with age and development"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A scale matched to the child's development gets the most reliable report, whether that is behaviour, faces or numbers.",
+   "explanations_wrong": {
+    "0": "Observation and the scale work together.",
+    "1": "A scale is used repeatedly to track change.",
+    "2": "Older children can use a number scale well."
+   },
+   "key_point": "Child pain: match the tool to age and development.",
+   "id": "gulf-1216"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "informed_consent_role",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What is the nurse's role in obtaining informed consent for an operation?",
+   "options": [
+    "Confirm the client understands what was explained and that the form is signed by the right person",
+    "Decide whether the client is able to consent",
+    "Sign the form on the client's behalf",
+    "Explain the risks and benefits of the operation"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The nurse confirms understanding and that the right person signed, while the explanation of risks belongs to the person doing the operation.",
+   "explanations_wrong": {
+    "1": "Assessing capacity for consent is a medical and legal judgement.",
+    "2": "The nurse does not sign for the client.",
+    "3": "Explaining risks and benefits is the responsibility of the operator."
+   },
+   "key_point": "Consent: the nurse confirms understanding and correct signature.",
+   "id": "gulf-1217"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "moving_and_handling_equipment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse use a hoist for a client who cannot weight bear?",
+   "options": [
+    "It keeps the client's feet off the floor",
+    "It moves the client without the manual lifting that injures staff and the client",
+    "It is quicker than asking the client to stand",
+    "It replaces the need to explain the move"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A hoist removes the manual force that damages backs and reduces the risk of dropping the client.",
+   "explanations_wrong": {
+    "0": "Keeping the feet up is a consequence, not the reason.",
+    "2": "The reason is safety, not speed.",
+    "3": "Explanation is still needed before the move."
+   },
+   "key_point": "Hoist: safer for the client and the staff.",
+   "id": "gulf-1218"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "staffing_skill_mix",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse in charge consider skill mix when planning a shift?",
+   "options": [
+    "Because junior staff should not be counted",
+    "Because the rota must be identical every week",
+    "Because the needs of the clients must be matched to the skills of the staff on duty",
+    "Because the numbers alone decide safe care"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Skill mix matters because a ward with complex clients needs the right abilities on duty, not only the right number of people.",
+   "explanations_wrong": {
+    "0": "Junior staff are counted and supervised according to their competence.",
+    "1": "Rotas change with the needs of the ward.",
+    "3": "Numbers alone do not show whether the skills match the clients."
+   },
+   "key_point": "Shift planning: match client needs to staff skills.",
+   "id": "gulf-1219"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "acute_coronary_syndrome_actions",
+   "difficulty": "hard",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A man arrives with central chest pain radiating to his left arm, sweating and nauseated. Which actions should the nurse take? Select all that apply.",
+   "options": [
+    "Give a large drink of cold water to settle the nausea",
+    "Obtain intravenous access and take bloods as ordered",
+    "Attach continuous cardiac monitoring and record a twelve lead trace",
+    "Ask him to walk to the assessment room",
+    "Give the prescribed aspirin and pain relief",
+    "Give the prescribed oxygen if his saturation is below the target"
+   ],
+   "explanation_correct": "Monitoring with a twelve lead trace, oxygen when the saturation is low, the prescribed aspirin and analgesia, and intravenous access with bloods are the actions that start treatment and detect a rhythm change. Walking and a cold drink do not help and add risk.",
+   "explanations_wrong": {
+    "0": "A cold drink does not treat the nausea of a cardiac event.",
+    "3": "Walking a client with possible acute coronary syndrome increases the workload on the heart."
+   },
+   "key_point": "Chest pain: monitor, twelve lead, oxygen if low, aspirin, access.",
+   "correct_index": 2,
+   "correct_indices": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "id": "gulf-1220"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_discharge_teaching",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "A woman is going home two days after a normal birth. Which points belong in her discharge teaching? Select all that apply.",
+   "options": [
+    "Stop the prescribed iron as soon as the bleeding slows",
+    "Report feeling persistently low in mood or unable to cope",
+    "Report a fever, offensive vaginal loss or a wound that becomes red and painful",
+    "Avoid all movement for two weeks",
+    "Keep taking iron if prescribed and attend the follow-up appointment",
+    "Douche daily to keep the area clean"
+   ],
+   "explanation_correct": "Infection signs, mood changes and continuing prescribed treatment with follow-up are the points that prevent and catch problems at home. Douching disturbs the normal flora, and immobility is not advised.",
+   "explanations_wrong": {
+    "0": "Iron is continued as prescribed rather than stopped when the bleeding slows.",
+    "3": "Gentle movement is encouraged; complete rest is not.",
+    "5": "Douching is not advised because it disturbs the normal vaginal flora."
+   },
+   "key_point": "After birth at home: report infection or low mood, continue treatment, follow up.",
+   "correct_index": 2,
+   "correct_indices": [
+    1,
+    2,
+    4
+   ],
+   "id": "gulf-1221"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "urinary_catheter_care",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Which actions belong in the care of a client with an indwelling urinary catheter? Select all that apply.",
+   "options": [
+    "Emptying the bag regularly and recording the volume and appearance",
+    "Keeping the bag below the level of the bladder",
+    "Disconnecting the bag to walk the client to the bathroom",
+    "Changing the catheter every day as a precaution",
+    "Cleaning the meatus with water daily and after each bowel movement",
+    "Routinely clamping the catheter for several hours each shift"
+   ],
+   "explanation_correct": "Below-bladder drainage, daily meatal cleaning, and regular emptying with a record of volume and appearance are the measures that prevent infection and blockage. Routine daily changes and clamping increase infection and retention, and disconnecting breaks the closed system.",
+   "explanations_wrong": {
+    "2": "Disconnecting the bag opens the closed system to contamination.",
+    "3": "Routine daily catheter changes increase infection and trauma.",
+    "5": "Clamping the catheter for hours causes retention and infection."
+   },
+   "key_point": "Catheter care: below the bladder, clean, empty and record.",
+   "correct_index": 1,
+   "correct_indices": [
+    0,
+    1,
+    4
+   ],
+   "id": "gulf-1222"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "digoxin_before_dose_checks",
+   "difficulty": "medium",
+   "item_type": "sata",
+   "scoring": "partial_credit",
+   "scoring_method": "plus_minus",
+   "stem": "Before giving a prescribed digoxin dose, which checks should the nurse make? Select all that apply.",
+   "options": [
+    "Asking about nausea, visual change or confusion",
+    "Checking the potassium level",
+    "Checking his temperature",
+    "Counting the apical pulse for a full minute",
+    "Asking whether he has eaten in the last hour",
+    "Checking the client's blood group"
+   ],
+   "explanation_correct": "The apical rate, the potassium and the symptoms of toxicity are the checks that decide whether a digoxin dose is safe to give, because a slow rate or a low potassium makes toxicity more likely.",
+   "explanations_wrong": {
+    "2": "Temperature is not part of the pre-dose check.",
+    "4": "Whether he has eaten does not decide a digoxin dose.",
+    "5": "The blood group has no bearing on a digoxin dose."
+   },
+   "key_point": "Before digoxin: apical pulse, potassium, symptoms of toxicity.",
+   "correct_index": 3,
+   "correct_indices": [
+    0,
+    1,
+    3
+   ],
+   "id": "gulf-1223"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "iv_drip_rate_calculation",
+   "difficulty": "medium",
+   "item_type": "cloze",
+   "stem": "A client needs 500 mL of fluid over 4 hours through a giving set that delivers 15 drops per mL. The nurse sets the rate at ___ drops per minute.",
+   "options": [
+    "31",
+    "15",
+    "62",
+    "45"
+   ],
+   "explanation_correct": "500 mL over 240 minutes is about 2.08 mL per minute, and multiplying by 15 gives about 31 drops per minute.",
+   "explanations_wrong": {
+    "1": "15 drops per minute would give about 240 mL over the four hours.",
+    "2": "62 drops per minute would be roughly double the ordered rate.",
+    "3": "45 drops per minute would give about 720 mL, well above the order."
+   },
+   "key_point": "Drops per minute: volume divided by minutes, times the drop factor.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1224"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "fluid_deficit_calculation",
+   "difficulty": "hard",
+   "item_type": "cloze",
+   "stem": "A client is to receive 1,200 mL of fluid over 12 hours by infusion pump. The nurse sets the pump at ___ mL per hour.",
+   "options": [
+    "100",
+    "120",
+    "150",
+    "60"
+   ],
+   "explanation_correct": "1,200 mL divided by 12 hours gives 100 mL per hour.",
+   "explanations_wrong": {
+    "1": "120 mL per hour would give 1,440 mL over the twelve hours.",
+    "2": "150 mL per hour would give 1,800 mL, half as much again as ordered.",
+    "3": "60 mL per hour would give only 720 mL in the twelve hours."
+   },
+   "key_point": "Pump rate: total volume divided by the hours.",
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "id": "gulf-1225"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "digoxin_toxicity_findings_highlight",
+   "difficulty": "hard",
+   "item_type": "highlight",
+   "stem": "A client has been taking digoxin for two weeks. Findings: Pulse 46/min and irregular | Nausea with no appetite | Reports seeing yellow halos around lights | Potassium 3.1 mEq/L | Blood pressure 126/78 mmHg | Chest clear on auscultation. Click to highlight the three findings that suggest digoxin toxicity.",
+   "options": [
+    "Pulse 46/min and irregular",
+    "Nausea with no appetite",
+    "Reports seeing yellow halos around lights",
+    "Potassium 3.1 mEq/L",
+    "Blood pressure 126/78 mmHg",
+    "Chest clear on auscultation"
+   ],
+   "explanation_correct": "A slow irregular pulse, nausea with anorexia and visual halos are the classic features of digoxin toxicity, and the dose is held and reported. A low potassium is a cause of toxicity rather than one of its features, and the pressure and chest findings are unremarkable.",
+   "explanations_wrong": {
+    "3": "A potassium of 3.1 mEq/L increases the risk of toxicity but is a cause rather than a feature of it.",
+    "4": "A pressure of 126/78 mmHg is normal and unrelated to toxicity.",
+    "5": "A clear chest does not indicate digoxin toxicity."
+   },
+   "key_point": "Digoxin toxicity: slow irregular pulse, nausea, visual halos.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1226"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "breastfeeding_effective_latch",
+   "difficulty": "medium",
+   "item_type": "highlight",
+   "stem": "A mother is feeding her baby on day two. Findings: Baby's mouth wide with lips flanged out | Chin touching the breast with the nose clear | Audible swallowing during the feed | Mother reports nipple pain throughout the feed | Feed lasting 40 minutes with the baby still hungry | Nipple looks flattened after the feed. Click to highlight the three findings that show the feed is going well.",
+   "options": [
+    "Baby's mouth wide with lips flanged out",
+    "Chin touching the breast with the nose clear",
+    "Audible swallowing during the feed",
+    "Mother reports nipple pain throughout the feed",
+    "Feed lasting 40 minutes with the baby still hungry",
+    "Nipple looks flattened after the feed"
+   ],
+   "explanation_correct": "A wide mouth with flanged lips, the chin against the breast with a clear nose and audible swallowing are the signs of an effective feed. Pain throughout, a long feed with a hungry baby and a flattened nipple suggest the attachment needs help.",
+   "explanations_wrong": {
+    "3": "Pain throughout the feed suggests the attachment needs adjusting.",
+    "4": "A long feed with a hungry baby suggests milk is not transferring well.",
+    "5": "A flattened nipple after the feed suggests the latch is too shallow."
+   },
+   "key_point": "Effective feed: wide mouth, chin in, nose clear, swallowing heard.",
+   "correct_index": 0,
+   "correct_indices": [
+    0,
+    1,
+    2
+   ],
+   "id": "gulf-1227"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "labour_priority_matrix",
+   "difficulty": "hard",
+   "item_type": "matrix",
+   "stem": "Four women are in the labour ward. For each finding, decide the response: call the team immediately, reassess in thirty minutes, or continue routine care. The matrix marks the finding that needs the team immediately.",
+   "options": [
+    "A fetal heart rate that has dropped to 90/min and is not recovering",
+    "Fresh blood loss with a soft uterus after birth",
+    "Contractions every three minutes with a cervix that has not changed in two hours",
+    "A woman in early labour asking for a drink of water"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "A fetal rate that stays low and fresh bleeding with a soft uterus are both emergencies, while slow progress and a request for a drink are managed within the routine of the ward.",
+   "key_point": "Labour: a non-recovering fetal rate and fresh bleeding are emergencies.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Call the team immediately",
+     "Reassess in thirty minutes",
+     "Continue routine care"
+    ],
+    "rows": [
+     {
+      "text": "A fetal heart rate that has dropped to 90/min and is not recovering",
+      "correct_column": "Call the team immediately"
+     },
+     {
+      "text": "Fresh blood loss with a soft uterus after birth",
+      "correct_column": "Call the team immediately"
+     },
+     {
+      "text": "Contractions every three minutes with a cervix that has not changed in two hours",
+      "correct_column": "Reassess in thirty minutes"
+     },
+     {
+      "text": "A woman in early labour asking for a drink of water",
+      "correct_column": "Continue routine care"
+     }
+    ]
+   },
+   "id": "gulf-1228",
+   "row_notes": [
+    "Slow progress needs reassessment rather than an emergency call.",
+    "A request for a drink in early labour is part of routine care.",
+    "A fetal rate of 90/min that does not recover cannot wait thirty minutes for review."
+   ]
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "diabetes_sick_day_matrix",
+   "difficulty": "medium",
+   "item_type": "matrix",
+   "stem": "A client with type 1 diabetes has a chest infection. For each action, decide whether it is correct during illness, or should be avoided. The matrix marks the action that is correct.",
+   "options": [
+    "Checking capillary glucose every four hours and more often if unwell",
+    "Continuing the usual insulin even when not eating much",
+    "Testing the urine or blood for ketones when the glucose is high",
+    "Stopping insulin because the appetite is poor"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Frequent glucose checks, continuing insulin and testing for ketones are the core of sick day management, because illness raises the glucose even when the client is not eating.",
+   "key_point": "Sick day rules: check glucose often, keep insulin, test ketones.",
+   "interaction": {
+    "kind": "matrix",
+    "columns": [
+     "Correct during illness",
+     "Avoid during illness"
+    ],
+    "rows": [
+     {
+      "text": "Checking capillary glucose every four hours and more often if unwell",
+      "correct_column": "Correct during illness"
+     },
+     {
+      "text": "Continuing the usual insulin even when not eating much",
+      "correct_column": "Correct during illness"
+     },
+     {
+      "text": "Testing the urine or blood for ketones when the glucose is high",
+      "correct_column": "Correct during illness"
+     },
+     {
+      "text": "Stopping insulin because the appetite is poor",
+      "correct_column": "Avoid during illness"
+     }
+    ]
+   },
+   "id": "gulf-1229",
+   "row_notes": [
+    "Stopping insulin during illness can lead to ketoacidosis and is dangerous.",
+    "An unchecked high glucose during infection can progress to ketoacidosis.",
+    "Insulin is still needed when appetite is poor."
+   ]
+  }
+ ]
+}

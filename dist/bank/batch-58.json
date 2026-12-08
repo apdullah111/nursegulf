@@ -1,0 +1,765 @@
+{
+ "batch_id": "batch-58",
+ "generated_at": "2026-12-07T15:11:48+02:00",
+ "title": "NurseBank batch 58",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {},
+  "nclex": {
+   "basic_care": 3,
+   "health_promotion": 3,
+   "management_of_care": 5,
+   "pharm": 5,
+   "physiological_adaptation": 3,
+   "psychosocial": 3,
+   "risk_potential": 3,
+   "safety_infection_control": 3
+  }
+ },
+ "totals": {
+  "gulf": 0,
+  "nclex": 28
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "uap_reporting",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An assistive person reports that a client seems more drowsy than earlier. What should the nurse do?",
+   "options": [
+    "Assess the client herself and decide whether to escalate",
+    "Tell the assistive person to give the client a stimulant drink",
+    "Ask the assistive person to check again next shift",
+    "Record the comment without seeing the client"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A change reported by support staff is a cue for the nurse to assess and escalate, because interpretation is a nursing responsibility.",
+   "explanations_wrong": {
+    "1": "A stimulant drink is not a treatment for drowsiness.",
+    "2": "Waiting a shift delays recognition of deterioration.",
+    "3": "Recording without assessing misses the client's condition."
+   },
+   "key_point": "Reported change: the nurse assesses it.",
+   "id": "nclex-0854"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "priority_confusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse has four clients. Which needs assessment first?",
+   "options": [
+    "A client who has become newly confused and restless",
+    "A client who wants help writing a letter",
+    "A client asking about visiting times",
+    "A client requesting pain relief for a headache"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "New confusion can signal hypoxia, infection or a metabolic problem and needs prompt assessment.",
+   "explanations_wrong": {
+    "1": "Help with a letter is not urgent.",
+    "2": "A question about visiting times can wait.",
+    "3": "A mild headache can be addressed after the urgent client."
+   },
+   "key_point": "New confusion: assess first.",
+   "id": "nclex-0855"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "social_media",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse wants to post about a difficult shift online. What should she do?",
+   "options": [
+    "Post nothing that could identify a client or describe an individual's care",
+    "Post the details without using the client's name",
+    "Discuss the case in a private group with colleagues",
+    "Post a photograph of the unit without faces"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Any detail that could identify a client, including clinical details, must not be shared, and private groups do not make disclosure safe.",
+   "explanations_wrong": {
+    "1": "Details without a name can still identify a client.",
+    "2": "Private groups still count as disclosure beyond the care team.",
+    "3": "Photographs of clinical areas risk identification and breach policy."
+   },
+   "key_point": "Social media: no client details, ever.",
+   "id": "nclex-0856"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "policy_rollout",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A ward is introducing a new falls assessment. What best supports staff to use it?",
+   "options": [
+    "Sending the policy by email without discussion",
+    "Training with practice and feedback in the first weeks",
+    "Waiting to see who adopts it",
+    "Applying it to new staff only"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Training with practice and feedback supports consistent use and identifies problems early.",
+   "explanations_wrong": {
+    "0": "A document alone rarely changes practice.",
+    "2": "Waiting leaves clients without the assessment.",
+    "3": "Excluding existing staff creates inconsistent practice."
+   },
+   "key_point": "New process: train, practise, give feedback.",
+   "id": "nclex-0857"
+  },
+  {
+   "track": "nclex",
+   "section": "management_of_care",
+   "topic": "unit_transfer",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is being transferred to another ward. What should the nurse hand over?",
+   "options": [
+    "A summary of the client's personality",
+    "The tasks that were not completed",
+    "Only the diagnosis and the room number",
+    "The current condition, treatments, risks and what needs following up"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "A transfer handover must convey the information that changes care on the receiving ward.",
+   "explanations_wrong": {
+    "0": "Personality comments are not clinical information.",
+    "1": "Unfinished tasks alone omit the clinical picture.",
+    "2": "Diagnosis and room number are not enough to continue care safely."
+   },
+   "key_point": "Transfer: condition, treatment, risks, follow-up.",
+   "id": "nclex-0858"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "vancomycin_reaction",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "During a vancomycin infusion the client develops flushing of the face and neck. What should the nurse do first?",
+   "options": [
+    "Give an antihistamine and continue at the same rate",
+    "Increase the rate to finish the dose",
+    "Document it as an expected effect and continue",
+    "Stop or slow the infusion and report the reaction"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Flushing and neck redness suggest an infusion-related reaction, which is managed by slowing or stopping the infusion and reporting.",
+   "explanations_wrong": {
+    "0": "Continuing at the same rate continues the reaction.",
+    "1": "A faster rate worsens the reaction.",
+    "2": "This is not an effect to ignore without action."
+   },
+   "key_point": "Vancomycin flushing: slow or stop, report.",
+   "id": "nclex-0859"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "ccb_oedema",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on a calcium channel blocker develops ankle swelling. What should the nurse do?",
+   "options": [
+    "Double the dose to control the blood pressure",
+    "Report the oedema and check for other causes such as fluid overload",
+    "Stop the drug without telling anyone",
+    "Advise the client to stand more often"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Ankle oedema is a known effect that needs reporting and assessment so other causes and the prescription can be reviewed.",
+   "explanations_wrong": {
+    "0": "Doubling the dose worsens the effect.",
+    "2": "Stopping the drug abruptly without advice is unsafe.",
+    "3": "Standing increases dependent oedema."
+   },
+   "key_point": "Calcium channel blocker: report ankle swelling.",
+   "id": "nclex-0860"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "beta_blocker_stop",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client wants to stop his beta blocker because he feels well. What does the nurse teach?",
+   "options": [
+    "Take a double dose on the days he forgets",
+    "Stop it as soon as the blood pressure is normal",
+    "Stop it before exercise to avoid fatigue",
+    "Do not stop suddenly, because it can cause a dangerous rise in heart rate and blood pressure"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Abrupt withdrawal can cause rebound tachycardia and angina, so the drug is reduced under medical direction.",
+   "explanations_wrong": {
+    "0": "Doubling a missed dose is unsafe.",
+    "1": "A normal pressure on treatment does not mean the drug can be stopped.",
+    "2": "Stopping before exercise does not prevent rebound effects."
+   },
+   "key_point": "Beta blockers: never stop abruptly.",
+   "id": "nclex-0861"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "ppi_timing",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse teach a client to take a proton pump inhibitor?",
+   "options": [
+    "Before a meal, as prescribed, at about the same time each day",
+    "Only when heartburn occurs",
+    "Every other day to reduce the dose",
+    "With a large meal at bedtime"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Proton pump inhibitors work best taken before a meal on a regular schedule.",
+   "explanations_wrong": {
+    "1": "They are preventive, not for immediate relief.",
+    "2": "Alternate-day dosing is not the prescribed regimen.",
+    "3": "Bedtime with a large meal is not the recommended timing."
+   },
+   "key_point": "Proton pump inhibitor: before a meal, every day.",
+   "id": "nclex-0862"
+  },
+  {
+   "track": "nclex",
+   "section": "pharm",
+   "topic": "punctal_occlusion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse teach punctal occlusion after instilling eye drops?",
+   "options": [
+    "It makes the drop sting less",
+    "It prevents the need for hand hygiene",
+    "Pressing the inner corner reduces drainage into the nose and systemic absorption",
+    "It increases the amount of drug in the eye"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Occluding the punctum keeps the drug in contact with the eye and limits absorption into the circulation.",
+   "explanations_wrong": {
+    "0": "Occluding the punctum does not change whether the drop stings.",
+    "1": "Hand hygiene is still required.",
+    "3": "It reduces drainage rather than increasing drug volume."
+   },
+   "key_point": "Eye drops: press the inner corner to limit systemic absorption.",
+   "id": "nclex-0863"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "visual_impairment",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse orient a client with poor vision to the room?",
+   "options": [
+    "Describe the layout, place the call bell in his hand and keep items in the same place",
+    "Place the call bell on the far side of the locker",
+    "Leave him to find things by touch alone",
+    "Move the furniture each day for variety"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Orientation, a call bell in the hand and consistent placement reduce falls and dependence for a client with poor vision.",
+   "explanations_wrong": {
+    "1": "A call bell out of reach cannot be found.",
+    "2": "Leaving him to search by touch increases injury risk.",
+    "3": "Moving furniture increases disorientation."
+   },
+   "key_point": "Poor vision: orient, call bell in hand, keep things in place.",
+   "id": "nclex-0864"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "sterile_gloves",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "When does the nurse use sterile gloves rather than clean gloves?",
+   "options": [
+    "For emptying a urinary drainage bag",
+    "For assisting a client to the bathroom",
+    "For making an occupied bed",
+    "For changing a central line dressing"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Entering a sterile body site or dressing a central line requires sterile gloves, while routine contact uses clean gloves.",
+   "explanations_wrong": {
+    "0": "Emptying a drainage bag uses clean gloves.",
+    "1": "Assisting to the bathroom needs clean gloves.",
+    "2": "Bed making does not need sterile gloves."
+   },
+   "key_point": "Sterile gloves: for sterile body sites and central lines.",
+   "id": "nclex-0865"
+  },
+  {
+   "track": "nclex",
+   "section": "safety_infection_control",
+   "topic": "oxygen_no_petroleum",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse avoid petroleum jelly around the nose of a client on oxygen?",
+   "options": [
+    "Petroleum products increase the risk of fire in an oxygen-rich environment",
+    "It causes the oxygen to smell unpleasant",
+    "Petroleum jelly blocks the nasal cannula",
+    "It reduces the flow of oxygen"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Oxygen enriches the surrounding air, and petroleum products are flammable, so a water-based lubricant is used instead.",
+   "explanations_wrong": {
+    "1": "An unpleasant smell is not the safety concern here.",
+    "2": "Blockage of the cannula is not the main risk.",
+    "3": "Flow is set by the device, not the lubricant."
+   },
+   "key_point": "Oxygen: no petroleum products near the face.",
+   "id": "nclex-0866"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "dehydration_tachycardia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which findings suggest dehydration in a postoperative client?",
+   "options": [
+    "Bradycardia with a bounding pulse",
+    "Weight gain with peripheral oedema",
+    "Crackles with raised venous pressure",
+    "Tachycardia, low urine output and dry mucous membranes"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Tachycardia, oliguria and dry membranes reflect a fluid deficit, which is common after surgery.",
+   "explanations_wrong": {
+    "0": "Bradycardia with a bounding pulse suggests another cause.",
+    "1": "Weight gain with oedema suggests fluid excess.",
+    "2": "Crackles with raised venous pressure suggest overload."
+   },
+   "key_point": "Dehydration: tachycardia, low output, dry mouth.",
+   "id": "nclex-0867"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "kussmaul",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client has deep rapid breathing with a fruity breath odour and a low bicarbonate. What does this suggest?",
+   "options": [
+    "Metabolic alkalosis from vomiting",
+    "Metabolic acidosis with respiratory compensation",
+    "Respiratory alkalosis from hyperventilation",
+    "A normal breathing pattern"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Deep rapid breathing with ketones and low bicarbonate reflects metabolic acidosis, and the breathing pattern is the body's attempt to blow off carbon dioxide.",
+   "explanations_wrong": {
+    "0": "Vomiting causes metabolic alkalosis, not this picture.",
+    "2": "Respiratory alkalosis does not produce fruity breath or low bicarbonate.",
+    "3": "This breathing pattern is not a normal finding at all."
+   },
+   "key_point": "Deep rapid breathing with fruity breath: metabolic acidosis.",
+   "id": "nclex-0868"
+  },
+  {
+   "track": "nclex",
+   "section": "physiological_adaptation",
+   "topic": "fever_management",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client has a temperature of 38.9 C and is shivering. What should the nurse do?",
+   "options": [
+    "Ignore it because fever is harmless",
+    "Give a cold bath immediately",
+    "Give the prescribed antipyretic, encourage fluids and monitor the temperature",
+    "Cover him with heavy blankets to stop the shivering"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Antipyretics, fluids and monitoring address the fever and its fluid losses, and the cause is investigated.",
+   "explanations_wrong": {
+    "0": "Fever needs assessment and treatment, not neglect.",
+    "1": "Cold baths cause shivering, which raises heat production.",
+    "3": "Heavy blankets trap heat and raise the temperature further."
+   },
+   "key_point": "Fever: antipyretic, fluids, monitor.",
+   "id": "nclex-0869"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "food_safety",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which advice reduces the risk of food poisoning at home?",
+   "options": [
+    "Cook meat thoroughly and refrigerate leftovers promptly",
+    "Rinse raw chicken and reuse the board for salad",
+    "Leave cooked food at room temperature overnight",
+    "Thaw meat on the kitchen counter all day"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Thorough cooking and prompt refrigeration limit bacterial growth, which prevents food poisoning.",
+   "explanations_wrong": {
+    "1": "Rinsing chicken spreads bacteria and reusing the board cross-contaminates.",
+    "2": "Leftovers left out allow bacteria to multiply.",
+    "3": "Thawing on the counter keeps food in the danger zone."
+   },
+   "key_point": "Food safety: cook well, chill fast, avoid cross-contamination.",
+   "id": "nclex-0870"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "exercise_warmup",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Why does the nurse advise a warm-up and cool-down around exercise?",
+   "options": [
+    "They replace the need for regular exercise",
+    "They reduce the risk of injury and help the heart and muscles adjust",
+    "They allow the client to skip stretching entirely",
+    "They increase the calories burned in the session"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Gradual changes in intensity prepare the body and reduce injury and cardiac strain.",
+   "explanations_wrong": {
+    "0": "A warm-up and cool-down do not replace regular exercise.",
+    "2": "Warm-up is not a substitute for flexibility work.",
+    "3": "Calorie burning is not the main purpose."
+   },
+   "key_point": "Exercise: warm up and cool down.",
+   "id": "nclex-0871"
+  },
+  {
+   "track": "nclex",
+   "section": "health_promotion",
+   "topic": "hydration_heat",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which advice protects an older adult during hot weather?",
+   "options": [
+    "Wear heavy clothing to sweat more",
+    "Spend the hottest hours outdoors to acclimatise",
+    "Drink only when thirsty to avoid swelling",
+    "Drink regularly even without thirst and stay out of the midday sun"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Older adults feel thirst less reliably, so planned fluid intake and avoiding peak heat prevent dehydration and heat illness.",
+   "explanations_wrong": {
+    "0": "Heavy clothing increases heat retention.",
+    "1": "Midday exposure increases the risk of heat stroke.",
+    "2": "Waiting for thirst risks dehydration."
+   },
+   "key_point": "Older adults in heat: drink on schedule, avoid midday sun.",
+   "id": "nclex-0872"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "bed_bath_order",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "In which order does the nurse wash a client during a bed bath?",
+   "options": [
+    "Any order, because it makes no difference",
+    "Feet first, then the face",
+    "Face and neck first, then the body, with the perineal area last",
+    "Perineal area first, then the face"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Washing from the cleanest to the least clean areas prevents transferring organisms, so the perineal area comes last.",
+   "explanations_wrong": {
+    "0": "Order matters for infection prevention.",
+    "1": "Starting with the feet is not the cleanest-first sequence.",
+    "3": "Starting with the perineal area spreads organisms to cleaner areas."
+   },
+   "key_point": "Bed bath: clean areas first, perineal area last.",
+   "id": "nclex-0873"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "footboard",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the nurse place a footboard or high-top boots on a client who cannot move his legs?",
+   "options": [
+    "To raise the legs above the heart",
+    "To keep the legs warm",
+    "To keep the feet at right angles and prevent foot drop",
+    "To stop the client from sliding down the bed"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Supporting the feet in a neutral position prevents the plantar flexion that causes foot drop in immobile clients.",
+   "explanations_wrong": {
+    "0": "Elevation is achieved differently.",
+    "1": "Keeping the legs warm is not the purpose of the footboard.",
+    "3": "Sliding is prevented by other measures."
+   },
+   "key_point": "Immobile client: support the feet to prevent foot drop.",
+   "id": "nclex-0874"
+  },
+  {
+   "track": "nclex",
+   "section": "basic_care",
+   "topic": "toileting_privacy",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse support a client who needs help toileting?",
+   "options": [
+    "Leave the client alone for long periods",
+    "Ask the client to wait until the round",
+    "Keep the door open for observation",
+    "Provide privacy, assist safely and answer the call bell promptly"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Privacy with prompt, safe assistance maintains dignity and prevents incontinence and falls.",
+   "explanations_wrong": {
+    "0": "Long absences risk falls and incontinence.",
+    "1": "Making a client wait causes distress and accidents.",
+    "2": "An open door removes the privacy the client needs."
+   },
+   "key_point": "Toileting: privacy, safe assistance, prompt response.",
+   "id": "nclex-0875"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "postop_retention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client has not passed urine for eight hours after surgery. What should the nurse do?",
+   "options": [
+    "Catheterise him without reporting",
+    "Wait until the next shift to see whether he voids",
+    "Assess the bladder, encourage voiding and report if he cannot pass urine",
+    "Restrict fluids until he passes urine"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Retention after surgery needs assessment and simple measures, with reporting and catheterisation if he cannot void.",
+   "explanations_wrong": {
+    "0": "Catheterisation follows assessment and reporting.",
+    "1": "Waiting increases distension and discomfort.",
+    "3": "Restricting fluids does not relieve retention."
+   },
+   "key_point": "Post-op retention: assess, help him void, report.",
+   "id": "nclex-0876"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "falls_medication_review",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An older client has fallen twice in a week. Which action is most useful?",
+   "options": [
+    "Restrict his walking to reduce the chance of falling",
+    "Tell him to be more careful",
+    "Apply restraints at night",
+    "Review his medicines for sedatives and antihypertensives that increase fall risk"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Sedatives, antihypertensives and polypharmacy are common reversible contributors to falls, so the regimen is reviewed.",
+   "explanations_wrong": {
+    "0": "Restricting walking causes weakness and increases risk.",
+    "1": "Advice alone does not address the cause.",
+    "2": "Restraints increase injury and confusion."
+   },
+   "key_point": "Repeated falls: review the medicines.",
+   "id": "nclex-0877"
+  },
+  {
+   "track": "nclex",
+   "section": "risk_potential",
+   "topic": "iv_site_check",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "What does the nurse check at an intravenous cannula site?",
+   "options": [
+    "Whether the client can see the cannula",
+    "Redness, swelling, pain and whether the infusion is running at the prescribed rate",
+    "The colour of the dressing packaging",
+    "The brand of the cannula"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Site inflammation, infiltration and rate are the checks that detect complications early.",
+   "explanations_wrong": {
+    "0": "Visibility of the cannula is not a check.",
+    "2": "Packaging colour has no clinical meaning.",
+    "3": "The brand does not guide assessment."
+   },
+   "key_point": "IV site: redness, swelling, pain and rate.",
+   "id": "nclex-0878"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "dementia_validation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with dementia says his mother is coming to visit, though she died years ago. What should the nurse do?",
+   "options": [
+    "Ignore him and change the subject abruptly",
+    "Correct him firmly and remind him she has died",
+    "Play along with the story in detail",
+    "Acknowledge the feeling and redirect gently without arguing about the facts"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Acknowledging the feeling and redirecting gently reduces distress, while arguing about facts increases agitation.",
+   "explanations_wrong": {
+    "0": "Abruptly changing the subject dismisses him.",
+    "1": "Firm correction causes distress without benefit.",
+    "2": "Elaborating on the story adds confusion."
+   },
+   "key_point": "Dementia: acknowledge the feeling, redirect gently.",
+   "id": "nclex-0879"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "substance_nonjudgemental",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client admitted with alcohol withdrawal is rude to staff. What should the nurse do?",
+   "options": [
+    "Refuse to care for him until he apologises",
+    "Withhold his prescribed treatment",
+    "Stay calm, set limits on behaviour and continue non-judgemental care",
+    "Lecture him about his drinking"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A calm, non-judgemental approach with clear behavioural limits supports engagement and safe care.",
+   "explanations_wrong": {
+    "0": "Refusing care abandons a client who needs treatment.",
+    "1": "Withholding prescribed treatment is unsafe.",
+    "3": "Lecturing damages trust and does not help."
+   },
+   "key_point": "Withdrawal: calm care, clear limits, no judgement.",
+   "id": "nclex-0880"
+  },
+  {
+   "track": "nclex",
+   "section": "psychosocial",
+   "topic": "caregiver_strain",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A family member caring for a client at home says she cannot continue. What should the nurse do?",
+   "options": [
+    "Tell her she must continue because family should cope",
+    "Acknowledge the strain and explore respite and support services",
+    "Arrange admission without discussing it",
+    "Advise her to stop all care immediately"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Caregiver strain is common, and respite and support services help sustain care while protecting the carer's health.",
+   "explanations_wrong": {
+    "0": "Dismissing the strain leaves the carer unsupported.",
+    "2": "Arranging admission without discussion ignores the family's role.",
+    "3": "Abruptly stopping care leaves the client unsafe."
+   },
+   "key_point": "Caregiver strain: acknowledge and offer support services.",
+   "id": "nclex-0881"
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "batch_id": "batch-109",
+ "generated_at": "2026-12-08T16:45:00+02:00",
+ "title": "NurseBank batch 109",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN. This batch extends the pharmacology sub-area of Nursing Fundamentals: anticoagulants and antiplatelets, insulin and oral antihyperglycaemics, opioid and non-opioid analgesics, and antimicrobial principles. Each item records its source, licence and the sentence or fact it tests in its source field. Licence note: the StatPearls items in batch 108 are cited under CC BY-NC-ND 4.0, which allows no derivatives and no commercial use; the bank quotes one sentence as grounds and writes its own question from the fact, which is how the earlier sourced items already work. If the site ever moves behind a paid tier, that licence becomes a real question and needs review.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40% (medical, surgical, critical care, community nursing, mental/psychiatric), Maternal-Child Nursing 30% (maternity, gynaecology, neonatal, paediatric medical, paediatric surgical), Nursing Fundamentals 20%, Nursing Management and Leadership 10% (including nursing informatics). 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029). No NCLEX items in this batch."
+ },
+ "items": [
+  {
+   "id": "gulf-1441",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client receiving a continuous IV heparin infusion has a new large bruise and oozing from the IV site. The provider orders a medication to reverse the heparin. Which medication does the nurse anticipate administering?",
+   "options": [
+    "Naloxone",
+    "Acetylcysteine",
+    "Protamine sulfate",
+    "Vitamin K"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Protamine sulfate neutralises heparin and is given by slow infusion when bleeding requires the heparin to be reversed.",
+   "explanations_wrong": {
+    "0": "Naloxone reverses opioid-induced respiratory depression.",
+    "1": "Acetylcysteine is the antidote for acetaminophen overdose.",
+    "3": "Vitamin K is the reversal agent for warfarin, not for heparin."
+   },
+   "key_point": "Protamine sulfate reverses heparin; vitamin K reverses warfarin.",
+   "source": {
+    "title": "6.12 Blood Coagulation Modifiers - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "Heparin Sodium - reversal of bleeding",
+    "licence": "CC BY 4.0",
+    "grounds": "When bleeding requires the reversal of heparinization, protamine sulfate by slow infusion will neutralize heparin sodium.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1442",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client is started on IV heparin for a pulmonary embolism. Which laboratory result does the nurse monitor to judge whether the dose is in the therapeutic range?",
+   "options": [
+    "International normalized ratio",
+    "Activated partial thromboplastin time",
+    "Platelet count",
+    "Serum potassium"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "IV heparin is titrated to the partial thromboplastin time; the dose is considered adequate when the activated partial thromboplastin time is 1.5 to 2 times normal.",
+   "explanations_wrong": {
+    "0": "The INR monitors warfarin therapy, not a heparin infusion.",
+    "2": "Platelets are watched for heparin-induced thrombocytopenia, but the count does not set the heparin dose.",
+    "3": "Potassium is not used to titrate heparin; insulin is the drug that shifts potassium."
+   },
+   "key_point": "IV heparin is titrated to the aPTT; warfarin is titrated to the INR.",
+   "source": {
+    "title": "6.12 Blood Coagulation Modifiers - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "Heparin Sodium - PTT monitoring",
+    "licence": "CC BY 4.0",
+    "grounds": "IV heparin therapy requires close monitoring of frequent partial thromboplastin time (PTT) results to ensure dosage is in therapeutic range and to reduce the risk of overdose with associated bleeding.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1443",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client has received unfractionated heparin for six days. The platelet count has fallen from 250,000 to 160,000/mm3 and the client reports new pain and swelling in the left leg. What is the nurse's priority action?",
+   "options": [
+    "Document the fall as an expected effect of heparin",
+    "Stop the heparin and notify the provider immediately",
+    "Apply warm compresses to the leg and continue the infusion",
+    "Give the next scheduled dose and recheck the count in 24 hours"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A platelet drop of 30% or more from baseline after heparin suggests heparin-induced thrombocytopenia, which can progress to thrombosis, so the heparin is stopped at once.",
+   "explanations_wrong": {
+    "0": "A fall of more than a third of baseline is not an expected finding; it needs immediate action.",
+    "2": "Warm compresses do not treat this and the infusion must not continue.",
+    "3": "Continuing heparin when platelets are falling risks thrombosis and is unsafe."
+   },
+   "key_point": "Platelets falling 30% or more on heparin means stop the heparin.",
+   "source": {
+    "title": "6.12 Blood Coagulation Modifiers - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "Heparin Sodium - heparin-induced thrombocytopenia",
+    "licence": "CC BY 4.0",
+    "grounds": "HIT is a condition where platelets drop 30% or more below a client‘s baseline after heparin is administered and can lead to HITT where thrombi are formed.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1444",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting warfarin asks how the tablet works. Which explanation by the nurse is correct?",
+   "options": [
+    "It blocks the synthesis of vitamin K-dependent clotting factors",
+    "It inhibits thrombin directly",
+    "It dissolves clots that have already formed",
+    "It makes platelets less sticky"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Warfarin inhibits the synthesis of vitamin K-dependent clotting factors II, VII, IX and X, and of the anticoagulant proteins C and S.",
+   "explanations_wrong": {
+    "1": "Direct thrombin inhibition is the action of dabigatran.",
+    "2": "Warfarin prevents new clot formation; it does not break down an existing clot.",
+    "3": "Reducing platelet aggregation is the action of antiplatelet drugs such as aspirin, not warfarin."
+   },
+   "key_point": "Warfarin blocks vitamin K-dependent clotting factors.",
+   "source": {
+    "title": "6.12 Blood Coagulation Modifiers - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "Warfarin - mechanism of action",
+    "licence": "CC BY 4.0",
+    "grounds": "Warfarin acts by inhibiting the synthesis of vitamin K-dependent clotting factors, which include Factors II, VII, IX, and X and the anticoagulant proteins C and S.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1445",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client taking warfarin for atrial fibrillation has blood drawn for an INR. Which result does the nurse recognise as within the usual therapeutic range?",
+   "options": [
+    "1.1",
+    "2.5",
+    "4.5",
+    "6.0"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The therapeutic INR is 2.0 to 3.5 depending on the indication, so 2.5 is in range.",
+   "explanations_wrong": {
+    "0": "An INR of 1.1 is near normal and subtherapeutic for anticoagulation.",
+    "2": "An INR of 4.5 is above the therapeutic range and raises the risk of bleeding.",
+    "3": "An INR of 6.0 is dangerously high and needs urgent review."
+   },
+   "key_point": "Therapeutic INR on warfarin is 2.0 to 3.5.",
+   "source": {
+    "title": "6.12 Blood Coagulation Modifiers - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "Warfarin - therapeutic INR",
+    "licence": "CC BY 4.0",
+    "grounds": "Therapeutic INR ranges from 2.0 to 3.5, depending on the indication.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1446",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A 28-year-old client with a mechanical mitral valve is planning a pregnancy and asks about her warfarin. What is the nurse's best response?",
+   "options": [
+    "You should stop the warfarin yourself as soon as a pregnancy test is positive",
+    "Warfarin only affects the baby in the last month, so nothing needs to change yet",
+    "Warfarin is safe in pregnancy, so you can continue the same dose",
+    "Warfarin can harm the fetus, so the plan needs review with your provider; it is sometimes continued only for clients with mechanical valves"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Warfarin is contraindicated in pregnancy except for clients with mechanical heart valves because it can cause fetal harm, so the plan needs the provider's review.",
+   "explanations_wrong": {
+    "0": "Stopping an anticoagulant without a plan risks clotting of the valve.",
+    "1": "The risk of fetal harm is not limited to the last month of pregnancy.",
+    "2": "Warfarin can cause fetal harm, so continuing the same dose is not safe."
+   },
+   "key_point": "Warfarin is contraindicated in pregnancy except with mechanical heart valves.",
+   "source": {
+    "title": "6.12 Blood Coagulation Modifiers - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/6-12-blood-coagulation-modifiers",
+    "section": "Warfarin - use in pregnancy",
+    "licence": "CC BY 4.0",
+    "grounds": "Warfarin is contraindicated in pregnant women except for those with mechanical heart valves; it can cause fetal harm.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1447",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client with type 1 diabetes has a blood glucose of 62 mg/dL and reports shakiness and sweating. Which term does the nurse use for this finding?",
+   "options": [
+    "Diabetic ketoacidosis",
+    "Dawn phenomenon",
+    "Hypoglycemia",
+    "Hyperglycemia"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Hypoglycemia is a blood glucose below 70 mg/dL, with severe hypoglycemia defined as below 40 mg/dL.",
+   "explanations_wrong": {
+    "0": "Ketoacidosis is an acidosis from insulin deficiency and is not defined by this value.",
+    "1": "The dawn phenomenon is an early-morning rise in glucose.",
+    "3": "Hyperglycemia is a raised blood glucose, the opposite of this reading."
+   },
+   "key_point": "Hypoglycemia is below 70 mg/dL; severe is below 40 mg/dL.",
+   "source": {
+    "title": "9.4 Antidiabetics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/9-4-antidiabetics",
+    "section": "Insulin Treatment - hypoglycemia",
+    "licence": "CC BY 4.0",
+    "grounds": "Hypoglycemia is defined as a blood glucose level below 70 mg/dL; severe hypoglycemia refers to a blood glucose level below 40 mg/dL.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1448",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with diabetic ketoacidosis is receiving a continuous IV insulin infusion. Which electrolyte does the nurse monitor closely because of the insulin?",
+   "options": [
+    "Calcium",
+    "Potassium",
+    "Magnesium",
+    "Sodium"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Insulin shifts potassium from the extracellular to the intracellular space, which can cause hypokalemia and dangerous dysrhythmias.",
+   "explanations_wrong": {
+    "0": "Calcium is not shifted into cells by insulin.",
+    "2": "Magnesium is not the electrolyte moved by insulin.",
+    "3": "Sodium is not shifted into cells by insulin in this way."
+   },
+   "key_point": "Insulin drives potassium into cells; watch for hypokalemia.",
+   "source": {
+    "title": "9.4 Antidiabetics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/9-4-antidiabetics",
+    "section": "Insulin Treatment - potassium shift",
+    "licence": "CC BY 4.0",
+    "grounds": "All insulin products cause a shift in potassium from the extracellular to intracellular space, which can possibly lead to hypokalemia.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1449",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client starting metformin asks whether it can drop his blood sugar too low the way his friend's insulin does. What is the nurse's best response?",
+   "options": [
+    "Metformin on its own does not usually cause hypoglycemia",
+    "Metformin is used only in type 1 diabetes",
+    "Metformin causes hypoglycemia more often than insulin does",
+    "You must eat only once a day on metformin to avoid a low sugar"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Unlike the sulfonylureas, metformin does not produce hypoglycemia; it reduces hepatic glucose production and improves insulin sensitivity.",
+   "explanations_wrong": {
+    "1": "Metformin is used in type 2 diabetes, not type 1.",
+    "2": "The hypoglycemia risk belongs to insulin and the sulfonylureas, not to metformin.",
+    "3": "Meal restriction is not the reason; metformin is given in divided doses with meals."
+   },
+   "key_point": "Metformin does not cause hypoglycemia on its own.",
+   "source": {
+    "title": "9.4 Antidiabetics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/9-4-antidiabetics",
+    "section": "Metformin - hypoglycemia risk",
+    "licence": "CC BY 4.0",
+    "grounds": "Unlike sulfonylureas, metformin does not produce hypoglycemia.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1450",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client newly diagnosed with type 2 diabetes asks which medicine he will probably start first. Which answer matches current guidance?",
+   "options": [
+    "Long-acting insulin",
+    "Metformin",
+    "Glipizide",
+    "Sitagliptin"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The American Diabetes Association recommends metformin as the preferred initial pharmacologic agent for type 2 diabetes.",
+   "explanations_wrong": {
+    "0": "Basal insulin is not the first-line agent for most clients with type 2 diabetes.",
+    "2": "Glipizide is an option but not the preferred first agent.",
+    "3": "Sitagliptin is used in type 2 diabetes but is not the preferred first agent."
+   },
+   "key_point": "Metformin is first-line for type 2 diabetes.",
+   "source": {
+    "title": "9.4 Antidiabetics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/9-4-antidiabetics",
+    "section": "Metformin - first-line therapy in type 2 diabetes",
+    "licence": "CC BY 4.0",
+    "grounds": "According to the American Diabetes Association, metformin is the preferred initial pharmacologic agent for the treatment of type 2 diabetes.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1451",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client is prescribed glipizide. At what time does the nurse schedule the dose?",
+   "options": [
+    "Once a week",
+    "Immediately after a meal",
+    "At bedtime with a snack",
+    "30 minutes before a meal"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Sulfonylureas are given 30 minutes before a meal because they stimulate insulin release and can cause hypoglycemia.",
+   "explanations_wrong": {
+    "0": "Glipizide is a daily medicine, not a weekly one.",
+    "1": "Given after the meal, the insulin release does not match the glucose rise.",
+    "2": "A bedtime dose does not match the mealtime glucose rise and raises the risk of a low sugar overnight."
+   },
+   "key_point": "Sulfonylureas are given 30 minutes before meals.",
+   "source": {
+    "title": "9.4 Antidiabetics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/9-4-antidiabetics",
+    "section": "Glipizide - timing of the dose",
+    "licence": "CC BY 4.0",
+    "grounds": "Sulfonylurea medications should be given 30 minutes before a meal due to hypoglycemic effects.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1452",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A postoperative client receiving morphine has a respiratory rate of 7/min and is difficult to rouse. The provider orders naloxone. How does the nurse explain its action?",
+   "options": [
+    "It displaces opioids from their receptors and reverses the respiratory depression",
+    "It blocks pain signals in the spinal cord without touching opioid receptors",
+    "It increases the effect of the opioid so that less morphine is needed",
+    "It speeds the breakdown of morphine in the liver"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Naloxone competes with opioid receptor sites and displaces opioids already bound, reversing both the analgesia and the CNS and respiratory depression.",
+   "explanations_wrong": {
+    "1": "It acts at opioid receptors rather than as a spinal pain block.",
+    "2": "It opposes the opioid; it does not increase its effect.",
+    "3": "Naloxone is a receptor antagonist, not an accelerator of drug metabolism."
+   },
+   "key_point": "Naloxone is a competitive opioid antagonist.",
+   "source": {
+    "title": "10.7 Opioid Analgesics and Antagonists - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-7-opioid-analgesics-and-antagonists",
+    "section": "Naloxone (Narcan) - mechanism",
+    "licence": "CC BY 4.0",
+    "grounds": "Naloxone reverses analgesia and the CNS and respiratory depression caused by opioid agonists.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1453",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client has been taking morphine for three days after surgery. Which side effect does the nurse anticipate and plan for?",
+   "options": [
+    "Diarrhoea",
+    "Hypertension",
+    "Constipation",
+    "Tachycardia"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Constipation is an expected adverse effect of morphine, along with respiratory depression, sedation, hypotension and nausea.",
+   "explanations_wrong": {
+    "0": "Diarrhoea is not expected; morphine slows the bowel.",
+    "1": "Morphine tends to lower blood pressure rather than raise it.",
+    "3": "Tachycardia is not typical; hypotension is the more likely cardiovascular effect."
+   },
+   "key_point": "Opioids cause constipation, so a bowel plan is needed.",
+   "source": {
+    "title": "10.7 Opioid Analgesics and Antagonists - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-7-opioid-analgesics-and-antagonists",
+    "section": "Opioid Medication Class - expected adverse effects",
+    "licence": "CC BY 4.0",
+    "grounds": "Adverse effects include respiratory depression, hypotension, light-headedness, dizziness, sedation, constipation, nausea, vomiting, and sweating.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1454",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client on morphine is also prescribed a benzodiazepine for sleep. What is the nurse's main concern?",
+   "options": [
+    "A higher chance of constipation only",
+    "Additive CNS and respiratory depression",
+    "The morphine will stop relieving pain",
+    "Reduced absorption of the morphine"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Morphine taken with other CNS depressants increases the risk of slowed or difficult breathing and death.",
+   "explanations_wrong": {
+    "0": "Constipation is expected with morphine but is not the main risk here.",
+    "2": "The combination does not cancel the analgesia; it deepens sedation and respiratory depression.",
+    "3": "Absorption is not the concern with this combination."
+   },
+   "key_point": "An opioid plus another CNS depressant means watch the breathing.",
+   "source": {
+    "title": "10.7 Opioid Analgesics and Antagonists - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-7-opioid-analgesics-and-antagonists",
+    "section": "Opioid Medication Class - combined with other CNS depressants",
+    "licence": "CC BY 4.0",
+    "grounds": "The risk of serious adverse reactions, including slowed or difficulty breathing and death, have been reported with the combined effects of morphine with other CNS depressants.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1455",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse notices that a colleague repeatedly signs out opioid doses for clients who then report unrelieved pain. What does this pattern most suggest?",
+   "options": [
+    "A documentation error with no safety effect",
+    "Normal variation in pain response",
+    "Tolerance to the opioid",
+    "Drug diversion"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Drug diversion is the transfer of a legally prescribed controlled substance from the person it was prescribed for to another person for illicit use, and opioids are the substances most often diverted in hospitals.",
+   "explanations_wrong": {
+    "0": "Documentation may be involved, but the pattern points to drug being removed.",
+    "1": "A repeated pattern of signed-out doses with no effect is not explained by differences in pain response.",
+    "2": "Tolerance develops over time and would not explain doses signed out for pain that is then unrelieved."
+   },
+   "key_point": "Signed-out opioid doses with unrelieved pain raises concern for diversion.",
+   "source": {
+    "title": "10.7 Opioid Analgesics and Antagonists - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-7-opioid-analgesics-and-antagonists",
+    "section": "Understanding the Opioid Epidemic - drug diversion",
+    "licence": "CC BY 4.0",
+    "grounds": "Drug diversion involves the transfer of any legally prescribed controlled substance from the individual for whom it was prescribed to another person for illicit use.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1456",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client is admitted after taking a large amount of acetaminophen. Which antidote does the nurse anticipate?",
+   "options": [
+    "Acetylcysteine",
+    "Vitamin K",
+    "Naloxone",
+    "Protamine sulfate"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acetylcysteine is the antidote for acetaminophen overdose, where hepatotoxicity is the main danger.",
+   "explanations_wrong": {
+    "1": "Vitamin K reverses warfarin.",
+    "2": "Naloxone is the antidote for opioid overdose.",
+    "3": "Protamine sulfate reverses heparin."
+   },
+   "key_point": "Acetaminophen overdose is treated with acetylcysteine.",
+   "source": {
+    "title": "10.6 Nonopioid Analgesics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-6-non-opioid-analgesics",
+    "section": "Acetaminophen - overdose antidote",
+    "licence": "CC BY 4.0",
+    "grounds": "If overdose occurs, the antidote is acetylcysteine.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1457",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client with an inflamed, swollen knee asks whether acetaminophen will bring the swelling down. What is the nurse's best response?",
+   "options": [
+    "It relieves mild pain and fever but does not reduce inflammation",
+    "It works only when taken together with an NSAID",
+    "It reduces inflammation as well as pain",
+    "It reduces swelling but not pain"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Acetaminophen treats mild pain and fever and has no anti-inflammatory properties.",
+   "explanations_wrong": {
+    "1": "Acetaminophen works on its own for pain and fever.",
+    "2": "Reducing inflammation is the role of the NSAIDs.",
+    "3": "It relieves pain; it does not reduce swelling."
+   },
+   "key_point": "Acetaminophen is an analgesic and antipyretic, not an anti-inflammatory.",
+   "source": {
+    "title": "10.6 Nonopioid Analgesics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-6-non-opioid-analgesics",
+    "section": "Acetaminophen - no anti-inflammatory action",
+    "licence": "CC BY 4.0",
+    "grounds": "Acetaminophen is used to treat mild pain and fever; however, it does not have anti-inflammatory properties.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1458",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A parent asks whether to give aspirin to a 10-year-old with chickenpox and a fever. What is the nurse's best response?",
+   "options": [
+    "Aspirin is safe as long as the child has no stomach pain",
+    "Aspirin is safe if the dose is halved",
+    "Aspirin should be avoided in children and teenagers with chickenpox or a flu-like illness because of Reye's syndrome",
+    "Aspirin is the preferred medicine for fever in a child with a viral illness"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Aspirin carries a boxed warning against use in children and teenagers with chickenpox or flu-like symptoms because of the risk of Reye's syndrome.",
+   "explanations_wrong": {
+    "0": "The absence of stomach pain does not make aspirin safe in this situation.",
+    "1": "Halving the dose does not remove the risk.",
+    "3": "It is not the preferred antipyretic in a child with a viral illness."
+   },
+   "key_point": "No aspirin for children and teenagers with a viral illness: Reye's syndrome.",
+   "source": {
+    "title": "10.6 Nonopioid Analgesics - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/10-6-non-opioid-analgesics",
+    "section": "Nonsteroidal Anti-Inflammatories (NSAIDs) - aspirin in children",
+    "licence": "CC BY 4.0",
+    "grounds": "Children or teenagers should not take aspirin to treat chicken pox or flu-like symptoms because of the risk of Reye’s syndrome.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1459",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A client with a suspected wound infection has orders for a wound culture and IV antibiotics. Which action does the nurse take?",
+   "options": [
+    "Give the antibiotic first, then swab the wound",
+    "Omit the culture because antibiotics are already ordered",
+    "Collect the culture two hours after the antibiotic",
+    "Collect the culture before the first dose of antibiotic"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "The sample must be obtained before antibiotics are given; giving the drug first can make the culture inaccurate and complicate recovery.",
+   "explanations_wrong": {
+    "0": "Giving the drug first can suppress growth and give a false result.",
+    "1": "The culture is what shows whether the prescribed antibiotic is the right one.",
+    "2": "Two hours later is still after the antibiotic has been given."
+   },
+   "key_point": "Culture before the first antibiotic dose.",
+   "source": {
+    "title": "3.2 Basic Concepts of Antimicrobial Therapy - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-2-basic-concepts-of-antimicrobial-therapy",
+    "section": "Culture and Sensitivity - sample before antibiotics",
+    "licence": "CC BY 4.0",
+    "grounds": "Nurses are typically responsible for the collection of culture samples and must be conscientious to collect an accurate sample and to obtain the sample prior to the administration of antibiotics.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1460",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's culture grows a gram-positive organism and the provider changes the antibiotic to one that targets only specific subsets of bacteria. How does the nurse classify the new drug?",
+   "options": [
+    "Broad-spectrum antimicrobial",
+    "Narrow-spectrum antimicrobial",
+    "Antiviral",
+    "Antifungal"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A narrow-spectrum antimicrobial targets only specific subsets of bacterial pathogens, such as gram-positive organisms.",
+   "explanations_wrong": {
+    "0": "A broad-spectrum agent covers both gram-positive and gram-negative species.",
+    "2": "An antiviral acts on viruses, not on bacteria.",
+    "3": "An antifungal acts on fungi."
+   },
+   "key_point": "Narrow spectrum covers specific subsets; broad spectrum covers both gram types.",
+   "source": {
+    "title": "3.2 Basic Concepts of Antimicrobial Therapy - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-2-basic-concepts-of-antimicrobial-therapy",
+    "section": "Broad-Spectrum vs. Narrow-Spectrum Antimicrobials - narrow spectrum",
+    "licence": "CC BY 4.0",
+    "grounds": "A narrow-spectrum antimicrobial targets only specific subsets of bacterial pathogens.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  },
+  {
+   "id": "gulf-1461",
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "pharmacology",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A client who has been on a broad-spectrum antibiotic for a week develops watery diarrhoea. Which explanation fits best?",
+   "options": [
+    "The diarrhoea shows the infection has cleared",
+    "The antibiotic is not being absorbed properly",
+    "The diarrhoea has nothing to do with the antibiotic and needs no review",
+    "The antibiotic has disturbed the normal microbiome, allowing overgrowth such as C. difficile"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Broad-spectrum antibiotics disturb the balance of the microbiome and can cause diarrhoea and secondary infections such as Candida or C. difficile.",
+   "explanations_wrong": {
+    "0": "Diarrhoea is not a sign that the infection has cleared.",
+    "1": "Poor absorption is not the mechanism behind this effect.",
+    "2": "It is a known effect of broad-spectrum agents and needs assessment."
+   },
+   "key_point": "Broad spectrum disturbs the microbiome; watch for C. difficile.",
+   "source": {
+    "title": "3.2 Basic Concepts of Antimicrobial Therapy - Nursing Pharmacology 2e (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/3-2-basic-concepts-of-antimicrobial-therapy",
+    "section": "Broad-Spectrum vs. Narrow-Spectrum Antimicrobials - effect on the microbiome",
+    "licence": "CC BY 4.0",
+    "grounds": "Broad-spectrum antibiotics impact the individual’s microbiome and can cause diarrhea and secondary infections like yeast infections (Candida) or C-diff.",
+    "adaptation": "Item written for this bank from the cited facts; the fact, not the wording, came from the source."
+   }
+  }
+ ]
+}

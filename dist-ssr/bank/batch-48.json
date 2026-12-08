@@ -1,0 +1,813 @@
+{
+ "batch_id": "batch-48",
+ "generated_at": "2026-12-07T14:44:49+02:00",
+ "title": "NurseBank batch 48",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 12,
+   "fundamentals": 6,
+   "management": 3,
+   "maternal_child": 9
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 30,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "cauti_prevention",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient no longer needs an indwelling catheter. What should the nurse do?",
+   "options": [
+    "Clamp the catheter for longer periods each day",
+    "Report it and remove the catheter as soon as it is no longer indicated",
+    "Change the bag every day and keep the catheter",
+    "Leave it in place until discharge to avoid reinsertion"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Every catheter day adds infection risk, so it is removed as soon as it is no longer needed rather than kept for convenience.",
+   "explanations_wrong": {
+    "0": "Clamping does not remove the device and can cause retention.",
+    "2": "Changing the bag does not remove the risk.",
+    "3": "Leaving it in place increases the risk of infection and immobility."
+   },
+   "key_point": "Catheter: remove it as soon as it is not needed.",
+   "id": "gulf-0859"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "culture_before_antibiotic",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with suspected infection is prescribed antibiotics. What should the nurse do first if possible?",
+   "options": [
+    "Wait for the results before giving any antibiotic",
+    "Obtain the prescribed cultures before the first dose",
+    "Give half the dose until cultures are back",
+    "Give the antibiotic and collect cultures the next day"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Cultures taken before the first dose identify the organism, while treatment still starts promptly when the patient is unwell.",
+   "explanations_wrong": {
+    "0": "Waiting for results delays treatment in a sick patient.",
+    "2": "A partial dose is not a substitute for the prescribed regimen.",
+    "3": "Cultures after antibiotics are less likely to grow the organism."
+   },
+   "key_point": "Antibiotics: cultures first, then treat promptly.",
+   "id": "gulf-0860"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pain_nonverbal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse assess pain in a patient with advanced dementia who cannot report it?",
+   "options": [
+    "Give analgesia only when the patient cries out",
+    "Assume the patient has no pain if he does not say so",
+    "Wait for the family to report pain",
+    "Observe facial expression, body language and behaviour changes and use a suitable tool"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Behavioural signs such as grimacing, guarding and restlessness indicate pain in patients who cannot report it, and a validated observational tool helps.",
+   "explanations_wrong": {
+    "0": "Waiting for crying out means pain is treated late.",
+    "1": "Silence does not mean the absence of pain.",
+    "2": "Relying on the family delays relief."
+   },
+   "key_point": "Non-verbal pain: look at behaviour, use an observational tool.",
+   "id": "gulf-0861"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "constipation_immobile",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "An immobile patient has not opened his bowels for four days. Which measure does the nurse take first?",
+   "options": [
+    "Restrict fluids to reduce stool volume",
+    "Keep him on bed rest until his bowels move",
+    "Give a strong laxative without review",
+    "Increase fluids and fibre, encourage movement and review his medication"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Fluids, fibre, activity and a review of constipating drugs address the cause, with prescribed laxatives if needed.",
+   "explanations_wrong": {
+    "0": "Fluid restriction makes stool harder.",
+    "1": "Bed rest worsens constipation.",
+    "2": "Laxatives without review may not address the cause."
+   },
+   "key_point": "Constipation: fluids, fibre, movement, review drugs.",
+   "id": "gulf-0862"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "sleep_hygiene",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which action helps a patient sleep in hospital?",
+   "options": [
+    "Give a sedative without a prescription",
+    "Reduce night-time noise and light, and cluster care to allow uninterrupted sleep",
+    "Wake him every hour to check he is asleep",
+    "Encourage long daytime naps"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A quieter, darker night with clustered care supports natural sleep, which aids recovery.",
+   "explanations_wrong": {
+    "0": "Sedatives require a prescription and carry risks.",
+    "2": "Hourly waking prevents the sleep the patient needs.",
+    "3": "Long daytime naps reduce night-time sleep."
+   },
+   "key_point": "Sleep: cut noise and light, cluster care at night.",
+   "id": "gulf-0863"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "malnutrition_screening",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has lost weight and eats little. Which action is correct?",
+   "options": [
+    "Complete a nutrition screening tool and refer to the dietitian",
+    "Encourage him to skip meals so he feels hungrier",
+    "Give supplements without any assessment",
+    "Wait until the weight loss is severe before acting"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Screening identifies malnutrition risk so dietetic support, food fortification and monitoring start early.",
+   "explanations_wrong": {
+    "1": "Skipping meals worsens intake.",
+    "2": "Supplements without assessment may not meet the need.",
+    "3": "Waiting allows further decline and delayed healing."
+   },
+   "key_point": "Weight loss: screen for malnutrition and refer.",
+   "id": "gulf-0864"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "oral_rehydration",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with gastroenteritis is mildly dehydrated but able to drink. Which advice is correct?",
+   "options": [
+    "Avoid all fluids until the diarrhoea stops",
+    "Take frequent small sips of oral rehydration solution",
+    "Drink only strong coffee and tea",
+    "Drink large volumes of plain water quickly"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Frequent small sips of rehydration solution replace water and electrolytes without provoking vomiting.",
+   "explanations_wrong": {
+    "0": "Avoiding fluids worsens dehydration.",
+    "2": "Caffeine increases fluid loss.",
+    "3": "Large volumes of plain water at once worsen vomiting and do not replace electrolytes."
+   },
+   "key_point": "Mild dehydration: small frequent sips of rehydration solution.",
+   "id": "gulf-0865"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "c_difficile_precautions",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient has diarrhoea and is suspected of having Clostridioides difficile infection. Which action is correct?",
+   "options": [
+    "Alcohol gel alone with no other precautions",
+    "No precautions if the patient is in a side room",
+    "Airborne precautions with a fitted mask",
+    "Contact precautions with soap and water hand washing and a dedicated room"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "C. difficile spores survive alcohol gel, so soap and water hand washing with contact precautions and isolation prevents spread.",
+   "explanations_wrong": {
+    "0": "Alcohol gel does not kill the spores.",
+    "1": "A side room alone does not cover contact transmission.",
+    "2": "It does not spread by the airborne route."
+   },
+   "key_point": "C. difficile: soap and water, contact precautions, isolate.",
+   "id": "gulf-0866"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "mrsa_precautions",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is colonised with meticillin-resistant Staphylococcus aureus. Which action is correct?",
+   "options": [
+    "Sharing equipment with other patients without cleaning",
+    "Airborne precautions with a respirator",
+    "No precautions because colonisation is harmless",
+    "Contact precautions with gloves and apron, and careful hand hygiene"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "MRSA spreads by contact, so gloves, apron, hand hygiene and cleaning shared equipment prevent transmission to vulnerable patients.",
+   "explanations_wrong": {
+    "0": "Uncleaned shared equipment spreads the organism.",
+    "1": "It is not spread by the airborne route.",
+    "2": "Colonisation can cause infection in wounds and lines."
+   },
+   "key_point": "MRSA: contact precautions, hand hygiene, clean equipment.",
+   "id": "gulf-0867"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "negative_pressure_wound",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a negative pressure wound dressing. Which finding needs reporting?",
+   "options": [
+    "Bright red bleeding in the tubing or a loss of suction",
+    "A small amount of serous fluid in the canister",
+    "A dressing that is firm and wrinkled",
+    "A gentle bubbling sound at the dressing edge"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Bleeding in the tubing or loss of suction means the therapy is not working or the wound is bleeding, which needs prompt review.",
+   "explanations_wrong": {
+    "1": "Serous fluid in the canister is expected.",
+    "2": "A firm wrinkled dressing shows suction is being maintained.",
+    "3": "A gentle bubbling at the edge can occur with a working seal."
+   },
+   "key_point": "Negative pressure dressing: bleeding or lost suction means report.",
+   "id": "gulf-0868"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "return_of_bowel_function",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient is four days after abdominal surgery and has not passed flatus. What should the nurse do?",
+   "options": [
+    "Give a large meal to stimulate the bowel",
+    "Encourage fizzy drinks to move the gas",
+    "Keep him on the prescribed diet stage and report the absence of flatus with distension",
+    "Give a strong laxative immediately"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Bowel function returns gradually, so the diet is advanced as prescribed and absent flatus with distension is reported for review.",
+   "explanations_wrong": {
+    "0": "A large meal increases distension and vomiting.",
+    "1": "Fizzy drinks increase gas and distension.",
+    "3": "Laxatives are unsafe before bowel function returns."
+   },
+   "key_point": "After surgery: advance diet as prescribed, report no flatus with distension.",
+   "id": "gulf-0869"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "syncope",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient reports a brief blackout while standing. Which action is most important?",
+   "options": [
+    "Advise him to stand up more quickly next time",
+    "Assess for injury, check the glucose and lying and standing blood pressures, and report",
+    "Reassure him that fainting is harmless",
+    "Give him a hot drink and let him walk to the bathroom alone"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A blackout has many causes, including arrhythmia, postural drop and hypoglycaemia, so assessment and reporting come before reassurance.",
+   "explanations_wrong": {
+    "0": "Standing quickly increases the risk of another event.",
+    "2": "Dismissing syncope can miss a serious cardiac cause.",
+    "3": "Walking alone after a blackout risks a fall."
+   },
+   "key_point": "Syncope: assess for injury and cause, then report.",
+   "id": "gulf-0870"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "antenatal_bp_technique",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse measure blood pressure in a pregnant woman?",
+   "options": [
+    "Lying flat on her back with the arm across the chest",
+    "Immediately after she has walked up the stairs",
+    "Seated, with the arm supported at heart level and the correct cuff size",
+    "Standing, with the arm hanging down"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Correct positioning and cuff size give a reading that can be compared over the pregnancy, which matters for detecting hypertension.",
+   "explanations_wrong": {
+    "0": "Lying flat can compress the vena cava and alter the reading.",
+    "1": "Measuring after exertion raises the pressure.",
+    "3": "A dependent arm raises the reading falsely."
+   },
+   "key_point": "Antenatal blood pressure: seated, arm supported, right cuff.",
+   "id": "gulf-0871"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "maternal_observations_labour",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which observations does the nurse record regularly during labour?",
+   "options": [
+    "The mother's weight every hour",
+    "Only the fetal heart rate",
+    "The mother's blood group every four hours",
+    "Maternal pulse, blood pressure and temperature, with urine output"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Maternal observations detect infection, dehydration and hypertension during labour, alongside fetal monitoring.",
+   "explanations_wrong": {
+    "0": "Hourly weighing is not part of intrapartum care.",
+    "1": "Fetal monitoring alone misses maternal deterioration.",
+    "2": "The blood group is known and does not need repeating."
+   },
+   "key_point": "Labour: maternal pulse, pressure, temperature and urine output.",
+   "id": "gulf-0872"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "placenta_completeness",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why does the midwife examine the placenta after delivery?",
+   "options": [
+    "To check that all the cotyledons and membranes are complete",
+    "To decide the baby's feeding method",
+    "To weigh it for the birth record only",
+    "To determine the length of the labour"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An incomplete placenta suggests retained fragments, which cause bleeding and infection, so completeness is checked and reported.",
+   "explanations_wrong": {
+    "1": "Feeding choice is unrelated to the placenta.",
+    "2": "Weight is recorded but completeness is the clinical reason.",
+    "3": "The placenta does not indicate labour length."
+   },
+   "key_point": "Check the placenta for completeness.",
+   "id": "gulf-0873"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "skin_to_skin_theatre",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is having a caesarean birth and both mother and baby are well. Which action supports bonding?",
+   "options": [
+    "Feeding the baby formula before any contact",
+    "Separating them for the first six hours",
+    "Skin-to-skin contact as soon as it is safe, with support for positioning",
+    "Delaying all contact until the mother is discharged"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Early skin-to-skin contact stabilises the baby's temperature and glucose and supports breastfeeding, when the condition of both allows it.",
+   "explanations_wrong": {
+    "0": "Formula before contact interferes with establishing breastfeeding.",
+    "1": "Separation delays bonding and thermoregulation.",
+    "3": "Waiting until discharge removes the early benefit."
+   },
+   "key_point": "Well mother and baby: skin to skin as soon as it is safe.",
+   "id": "gulf-0874"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "night_feeding",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A mother says she is too tired to feed at night and wants to give formula then. What should the nurse advise?",
+   "options": [
+    "Night feeds are unnecessary for a newborn",
+    "She should give water at night instead of milk",
+    "Night feeds maintain supply, and she can be helped to feed lying down or with support",
+    "She should stop breastfeeding altogether"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Night feeding is important for milk supply and the baby's intake, and practical support makes it manageable.",
+   "explanations_wrong": {
+    "0": "Newborns need feeds through the night.",
+    "1": "Water does not meet nutritional needs and risks low intake.",
+    "3": "Stopping breastfeeding is a bigger change than the problem requires."
+   },
+   "key_point": "Night feeds matter for supply; offer practical support.",
+   "id": "gulf-0875"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "oral_thrush_newborn",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A baby has white patches in the mouth that do not wipe away, and the mother's nipples are sore. What does the nurse suspect?",
+   "options": [
+    "Oral thrush, which needs treatment for both mother and baby",
+    "Milk residue that needs no treatment",
+    "A normal finding in breastfed babies",
+    "Dehydration from poor feeding"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "White patches that do not wipe off with sore nipples suggest thrush, and both are treated together to prevent reinfection.",
+   "explanations_wrong": {
+    "1": "Milk residue wipes away easily.",
+    "2": "Persistent patches with nipple pain are not a normal finding.",
+    "3": "Dehydration does not cause white oral patches."
+   },
+   "key_point": "White patches plus sore nipples: thrush, treat both.",
+   "id": "gulf-0876"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "postnatal_incontinence",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman reports leaking urine when she coughs, six weeks after birth. What should the nurse advise?",
+   "options": [
+    "Drink less fluid to reduce the leaking",
+    "Pelvic floor exercises with review if it continues",
+    "Wait a year before mentioning it",
+    "Avoid all exercise permanently"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Pelvic floor training improves stress incontinence, and persistent symptoms need review by a physiotherapist or clinician.",
+   "explanations_wrong": {
+    "0": "Reducing fluids concentrates urine and does not treat the cause.",
+    "2": "Waiting a year delays effective treatment.",
+    "3": "Avoiding exercise harms general health."
+   },
+   "key_point": "Postnatal leaking: pelvic floor exercises, review if it persists.",
+   "id": "gulf-0877"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "birth_partner_support",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How can the nurse support a woman's birth partner during labour?",
+   "options": [
+    "Tell the partner to stay silent throughout",
+    "Explain what is happening and suggest ways to help her, such as massage and encouragement",
+    "Ask the partner to leave during examinations",
+    "Give the partner tasks outside the room"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Informed, involved partners help the woman cope, and the nurse supports them to give practical comfort.",
+   "explanations_wrong": {
+    "0": "Silence does not help the woman cope.",
+    "2": "Sending the partner away increases the woman's distress.",
+    "3": "Excluding the partner removes useful support."
+   },
+   "key_point": "Birth partner: explain and suggest practical help.",
+   "id": "gulf-0878"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "nappy_rash",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse advise a mother to treat nappy rash?",
+   "options": [
+    "Use a strong antiseptic at every change",
+    "Change nappies often, clean gently and apply a protective barrier cream",
+    "Leave the nappy off only once a week",
+    "Use talcum powder thickly at each change"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Frequent changes, gentle cleaning and a barrier cream keep the skin dry and protected, and persistent rash needs review.",
+   "explanations_wrong": {
+    "0": "Strong antiseptics irritate the skin.",
+    "2": "Frequent nappy-free time helps, not weekly.",
+    "3": "Talcum powder cakes and can be inhaled."
+   },
+   "key_point": "Nappy rash: frequent changes, gentle cleaning, barrier cream.",
+   "id": "gulf-0879"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "alcohol_gel_limits",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "In which situation must the nurse use soap and water instead of alcohol hand gel?",
+   "options": [
+    "Before touching a patient's intact skin",
+    "After removing gloves following a dressing change",
+    "Before entering a clean side room",
+    "When caring for a patient with Clostridioides difficile diarrhoea"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Alcohol gel does not destroy C. difficile spores, so soap and water washing is required.",
+   "explanations_wrong": {
+    "0": "Alcohol gel is suitable for routine hand hygiene before patient contact.",
+    "1": "Gel is acceptable after glove removal in most situations.",
+    "2": "Gel is fine when entering a clean area."
+   },
+   "key_point": "Spore-forming infections: soap and water, not gel.",
+   "id": "gulf-0880"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "ppe_removal",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "In which order does the nurse remove personal protective equipment?",
+   "options": [
+    "Gloves first, then apron or gown, then facial protection, with hand hygiene after",
+    "Mask first, then gloves, then apron",
+    "Apron first, then mask, then gloves",
+    "All items together in any order"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Removing the most contaminated items first, saving the mask for last, reduces self-contamination, with hand hygiene at the end.",
+   "explanations_wrong": {
+    "1": "Removing the mask first contaminates the face and hair.",
+    "2": "Removing the apron first spreads contamination to the hands.",
+    "3": "Order matters because contamination is concentrated on gloves and apron."
+   },
+   "key_point": "PPE off: gloves, apron, facial protection, then wash hands.",
+   "id": "gulf-0881"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "waste_segregation",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse dispose of a blood-stained dressing?",
+   "options": [
+    "Into the household waste bin",
+    "Into the clinical waste stream in the correct colour-coded bag",
+    "Left on the trolley for the cleaner",
+    "Into the recycling bin"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Blood-stained waste is clinical waste and is disposed of in the colour-coded stream to prevent exposure and infection.",
+   "explanations_wrong": {
+    "0": "Household waste exposes handlers to blood.",
+    "2": "Leaving it on the trolley risks exposure to others.",
+    "3": "Recycling is not for clinical waste."
+   },
+   "key_point": "Blood-stained waste: clinical waste stream.",
+   "id": "gulf-0882"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "linen_handling",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse handle soiled linen safely on a hospital ward?",
+   "options": [
+    "Shake it out in the corridor to remove debris",
+    "Bag it at the bedside without shaking and send it to the laundry in the correct bag",
+    "Carry it against the uniform to save time",
+    "Place it on the floor beside the bed"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Bagging at the bedside without shaking prevents organisms being dispersed into the air and onto surfaces.",
+   "explanations_wrong": {
+    "0": "Shaking spreads contamination.",
+    "2": "Carrying against the uniform spreads contamination.",
+    "3": "Linen on the floor contaminates the area."
+   },
+   "key_point": "Soiled linen: bag at the bedside, never shake.",
+   "id": "gulf-0883"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "sitting_out_for_meals",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Why is sitting a patient out of bed for meals encouraged in hospital?",
+   "options": [
+    "It improves posture and swallowing safety and supports dignity and intake",
+    "It replaces the need for a nutrition assessment",
+    "It reduces the number of staff needed at mealtimes",
+    "It allows the bed to be made at the same time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An upright position improves swallowing and appetite, and eating at a table supports dignity and independence.",
+   "explanations_wrong": {
+    "1": "Nutrition assessment is still required.",
+    "2": "Staffing needs are not the reason.",
+    "3": "Bed making is not the purpose."
+   },
+   "key_point": "Meals: sit the patient up for safety and dignity.",
+   "id": "gulf-0884"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "respiratory_rate_minute",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How long does the nurse count the respiratory rate?",
+   "options": [
+    "For 30 seconds only",
+    "For a full minute, noting depth and rhythm as well as the rate",
+    "By estimating from the monitor display",
+    "For 15 seconds and multiply by four"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A full minute with attention to depth and rhythm detects abnormalities that a short count and multiplication would miss.",
+   "explanations_wrong": {
+    "0": "Thirty seconds is not sufficient for irregular breathing.",
+    "2": "A monitor may not reflect the true respiratory pattern.",
+    "3": "Multiplying a short count magnifies errors."
+   },
+   "key_point": "Respiratory rate: count for a full minute, note depth and rhythm.",
+   "id": "gulf-0885"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "impaired_colleague",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse smells alcohol on a colleague's breath at the start of a shift. What should she do?",
+   "options": [
+    "Report it at once to the person in charge so patients are protected",
+    "Ask other staff what they think before acting",
+    "Say nothing because it is a personal matter",
+    "Cover for the colleague during the shift"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A colleague who may be impaired is an immediate patient safety risk, so the concern goes to the person in charge straight away.",
+   "explanations_wrong": {
+    "3": "Covering for an impaired colleague exposes patients to harm.",
+    "2": "Silence leaves patients at risk.",
+    "1": "Gathering opinions delays action that is needed now."
+   },
+   "key_point": "Suspected impairment: report immediately.",
+   "id": "gulf-0886"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "multidisciplinary_referral",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient recovering from a stroke has difficulty with daily activities. Which referrals does the nurse arrange?",
+   "options": [
+    "Physiotherapy, occupational therapy and speech and language therapy as indicated",
+    "No referral until discharge",
+    "Only the dietitian",
+    "Referral to the family to provide therapy"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Recovery needs coordinated therapy for movement, daily function and swallowing or communication, arranged early in the admission.",
+   "explanations_wrong": {
+    "1": "Waiting until discharge loses the benefit of early rehabilitation.",
+    "2": "Dietetic input alone does not address mobility or swallowing.",
+    "3": "Therapy is provided by trained professionals, not the family."
+   },
+   "key_point": "Stroke: early physio, occupational and speech therapy.",
+   "id": "gulf-0887"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "cohorting",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Two patients on the ward have the same resistant organism. What does the nurse do about their placement?",
+   "options": [
+    "Discuss cohorting them in one area with dedicated equipment",
+    "Use the same equipment for all patients without cleaning",
+    "Move both into the corridor during cleaning",
+    "Place them in beds next to immunocompromised patients"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Cohorting patients with the same organism in one area with dedicated equipment limits spread and frees isolation rooms.",
+   "explanations_wrong": {
+    "1": "Uncleaned shared equipment spreads the organism.",
+    "2": "Moving patients to the corridor is unsafe and undignified.",
+    "3": "Placing them near vulnerable patients increases transmission."
+   },
+   "key_point": "Same organism: cohort with dedicated equipment.",
+   "id": "gulf-0888"
+  }
+ ]
+}

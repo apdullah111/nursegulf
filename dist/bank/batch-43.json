@@ -1,0 +1,787 @@
+{
+ "batch_id": "batch-43",
+ "generated_at": "2026-12-07T14:39:08+02:00",
+ "title": "NurseBank batch 43",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40%, Maternal-Child Nursing 30%, Nursing Fundamentals 20%, Nursing Management and Leadership 10%. 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029): Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%. Next Gen item types including 6-item clinical judgment case studies."
+ },
+ "schema_notes": {
+  "core": "All items carry the strict core schema: id, track, section, topic, difficulty, item_type, stem, options, correct_index, explanation_correct, explanations_wrong (an object keyed by option index, one reason per wrong option, never a positional array), key_point.",
+  "multi_part": "matrix and bowtie items carry their authoritative answer key in 'interaction'. Bowtie items list the three buckets and, per bucket, the two correct option indices, so column placement can be scored. For matrix, options are the row statements and correct_index marks the row holding the positive/actionable finding. For bowtie, options is the full 9-choice bank and correct_indices lists the 6 correct choices; the three decoys are covered by explanations_wrong.",
+  "case_studies": "case_study items share a case_id. The case object in 'cases' holds the shared case stem and exhibits; each linked item is one NCJMM step and carries cj_step.",
+  "highlight": "options are verbatim phrases taken from the stem paragraph; the candidate highlights the one phrase that answers the instruction.",
+  "sata": "multiple-response items: 5 or 6 options with 2 to 4 correct, key in correct_indices. Scored with partial credit using the plus/minus method (scoring = partial_credit, scoring_method = plus_minus): one point for each correct option selected, minus one point for each incorrect option selected, floored at zero, and credit is the score divided by the number of correct options. all_or_nothing remains available as an app setting (scoring_alternatives). explanations_wrong holds one full rationale per incorrect option, in option order, and explanation_correct explains why each correct option is right."
+ },
+ "counts": {
+  "gulf": {
+   "adult": 11,
+   "fundamentals": 6,
+   "management": 3,
+   "maternal_child": 9
+  },
+  "nclex": {}
+ },
+ "totals": {
+  "gulf": 29,
+  "nclex": 0
+ },
+ "cases": [],
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "copd_sputum_change",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with COPD reports that his sputum has become thicker and green over two days. What does this suggest?",
+   "options": [
+    "That he needs more oxygen at a higher flow",
+    "An exacerbation with infection that should be reported",
+    "That he should stop his inhalers",
+    "A normal change that needs no action"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A change in sputum volume and colour with worsening breathlessness indicates an infective exacerbation, which needs assessment and treatment.",
+   "explanations_wrong": {
+    "0": "Raising the oxygen flow without assessment risks carbon dioxide retention.",
+    "2": "Stopping inhalers worsens airflow obstruction.",
+    "3": "A change in sputum colour is not a normal finding and needs review."
+   },
+   "key_point": "Green sputum in COPD: report an exacerbation.",
+   "id": "gulf-0711"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pulmonary_oedema",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with heart failure is breathless at rest and coughing pink frothy sputum. What should the nurse do first?",
+   "options": [
+    "Wait for the next ward round to review him",
+    "Lay him flat and give a diuretic",
+    "Sit him upright, give oxygen and report at once",
+    "Encourage oral fluids to thin the secretions"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Pink frothy sputum with breathlessness at rest indicates acute pulmonary oedema, so the patient is sat upright, given oxygen and reported immediately for diuretic treatment.",
+   "explanations_wrong": {
+    "0": "Waiting allows respiratory failure to progress.",
+    "1": "Lying flat worsens the pulmonary congestion.",
+    "3": "Oral fluids add to the fluid overload."
+   },
+   "key_point": "Pink frothy sputum: sit up, oxygen, report at once.",
+   "id": "gulf-0712"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pacemaker_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has a new permanent pacemaker. Which instruction does the nurse give?",
+   "options": [
+    "Raise both arms above the head repeatedly to strengthen the site",
+    "Carry the device card, avoid strong magnets and report dizziness or a slow pulse",
+    "Stop checking the pulse because the device controls the heart",
+    "Have magnetic resonance imaging whenever it is needed"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A pacemaker patient needs identification, avoidance of strong electromagnetic fields and reporting of symptoms that suggest the device is not working.",
+   "explanations_wrong": {
+    "0": "Vigorous arm movement can displace the leads in the first weeks.",
+    "2": "The pulse still needs checking because the device can fail.",
+    "3": "MRI needs specific device approval and is not routine."
+   },
+   "key_point": "Pacemaker: card, avoid magnets, report dizziness or slow pulse.",
+   "id": "gulf-0713"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "uti_older_adult",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "An 84-year-old in a care home has become confused and incontinent over two days with no fever. What should the nurse suspect?",
+   "options": [
+    "That she needs a sedative for the confusion",
+    "That the confusion is normal for her age",
+    "A urinary tract infection and arrange assessment and urine testing",
+    "Dementia that has suddenly appeared permanently"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "New confusion with incontinence in an older adult is a common presentation of urinary infection, and the cause must be found rather than sedating the symptom.",
+   "explanations_wrong": {
+    "0": "Sedation masks the cause and increases the risk of falls.",
+    "1": "Acute confusion is not a normal part of ageing.",
+    "3": "Dementia develops over months, not two days."
+   },
+   "key_point": "Older adults: new confusion may be the only sign of infection.",
+   "id": "gulf-0714"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pneumonia_airway_clearance",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A patient with pneumonia has a weak cough and retained secretions. Which action helps clear the airway?",
+   "options": [
+    "Encourage deep breathing and huff coughing with the prescribed physiotherapy",
+    "Give a cough suppressant to reduce the coughing",
+    "Keep him flat and quiet to rest the lungs",
+    "Restrict fluids so the secretions dry up"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Deep breathing and huff coughing move secretions up the airway, supported by hydration and physiotherapy.",
+   "explanations_wrong": {
+    "1": "A cough suppressant retains the secretions that need clearing.",
+    "2": "Lying flat reduces lung expansion and secretion clearance.",
+    "3": "Restricting fluids thickens secretions and makes them harder to clear."
+   },
+   "key_point": "Pneumonia: deep breathing, huff cough, hydration.",
+   "id": "gulf-0715"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "pulmonary_embolism",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient is three days after hip surgery and suddenly has pleuritic chest pain and breathlessness. What should the nurse do first?",
+   "options": [
+    "Ask him to walk to see whether the pain eases",
+    "Give a strong analgesic and reassess in an hour",
+    "Massage his legs to improve the circulation",
+    "Sit him up, give oxygen and report immediately"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Sudden pleuritic pain and breathlessness after surgery suggest a pulmonary embolism, which needs immediate oxygen, monitoring and urgent medical review.",
+   "explanations_wrong": {
+    "0": "Walking increases oxygen demand in a patient who is already hypoxic.",
+    "1": "Analgesia alone delays the diagnosis of a life-threatening event.",
+    "2": "Massaging the legs can dislodge further thrombus."
+   },
+   "key_point": "Post-operative breathlessness with chest pain: suspect embolism, report now.",
+   "id": "gulf-0716"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hypercalcaemia",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with cancer has a calcium level of 3.2 mmol/L. Which findings does the nurse expect?",
+   "options": [
+    "A slow pulse with hypertension",
+    "Increased deep tendon reflexes",
+    "Confusion, constipation and polyuria",
+    "Tetany with tingling in the fingers"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Raised calcium causes confusion, constipation, polyuria and dehydration, which need fluids and treatment of the cause.",
+   "explanations_wrong": {
+    "0": "A slow pulse is not the typical pattern of hypercalcaemia.",
+    "1": "Brisk reflexes are not typical; drowsiness and weakness are.",
+    "3": "Tetany and tingling suggest low calcium, not high."
+   },
+   "key_point": "High calcium: confusion, constipation, polyuria.",
+   "id": "gulf-0717"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "av_fistula_care",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient has an arteriovenous fistula in the left arm for dialysis. Which action is correct?",
+   "options": [
+    "Sleep on the fistula arm to protect it",
+    "Keep the arm tightly bandaged between sessions",
+    "Check the thrill and bruit and avoid taking blood pressure on that arm",
+    "Use the fistula arm for all blood pressure readings"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A fistula needs a palpable thrill and audible bruit, and it must be protected from pressure such as cuffs and tight clothing to keep it patent.",
+   "explanations_wrong": {
+    "0": "Lying on the arm reduces flow through the fistula.",
+    "1": "Tight bandaging compresses the fistula.",
+    "3": "A blood pressure cuff can thrombose the fistula."
+   },
+   "key_point": "Fistula: check thrill and bruit, no blood pressure on that arm.",
+   "id": "gulf-0718"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "stroke_onset_time",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient arrives with a possible stroke. Which information is most important for the team's decision?",
+   "options": [
+    "The number of previous admissions",
+    "The exact time she was last known to be well",
+    "Her usual blood pressure reading",
+    "Whether she has eaten in the last hour"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Treatment such as thrombolysis depends on how long the symptoms have been present, so the time she was last known well determines eligibility.",
+   "explanations_wrong": {
+    "0": "Previous admissions do not set the treatment window.",
+    "2": "Usual blood pressure is useful but does not decide eligibility.",
+    "3": "Recent eating matters for some procedures but not for the time window."
+   },
+   "key_point": "Stroke: establish the time last known well.",
+   "id": "gulf-0719"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "parkinson_medication_timing",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient with Parkinson's disease has increasing difficulty moving. Which nursing action matters most?",
+   "options": [
+    "Giving the anti-Parkinson medicines at the prescribed times without delay",
+    "Encouraging him to stay in bed until the medicines work",
+    "Giving all his medicines together at breakfast",
+    "Withholding the medicines until he can walk better"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Parkinson's medicines work only while the levels are maintained, so delayed or batched doses cause sudden immobility and falls.",
+   "explanations_wrong": {
+    "1": "Staying in bed increases stiffness and the risk of complications.",
+    "2": "Batching doses causes wearing off and severe immobility.",
+    "3": "Withholding treatment worsens rigidity and function."
+   },
+   "key_point": "Parkinson's: keep to the prescribed dose times exactly.",
+   "id": "gulf-0720"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "hepatic_encephalopathy",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A patient with cirrhosis becomes drowsy and confused, and his hands flap when the arms are held out. What does this suggest?",
+   "options": [
+    "Alcohol intoxication that needs no treatment",
+    "A normal effect of his liver disease that needs no action",
+    "Hepatic encephalopathy, which should be reported and treated",
+    "A stroke that needs immediate thrombolysis"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Flapping tremor with drowsiness in cirrhosis indicates hepatic encephalopathy from a build-up of toxins, which is treated with lactulose and a search for the precipitating cause.",
+   "explanations_wrong": {
+    "0": "Attributing it to alcohol misses a treatable complication.",
+    "1": "This is a treatable deterioration, not a normal finding.",
+    "3": "The flapping tremor and drowsiness fit encephalopathy rather than stroke."
+   },
+   "key_point": "Cirrhosis with flapping tremor: hepatic encephalopathy.",
+   "id": "gulf-0721"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "abruption",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A woman at 32 weeks has constant severe abdominal pain, a hard tender uterus and dark vaginal bleeding. What does the nurse suspect?",
+   "options": [
+    "Placenta praevia with painless bleeding",
+    "A urinary tract infection",
+    "Normal labour beginning early",
+    "Placental abruption and report at once"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Painful bleeding with a hard, tender uterus suggests placental abruption, which threatens mother and fetus and needs immediate assessment and monitoring.",
+   "explanations_wrong": {
+    "0": "Praevia typically causes painless bleeding with a soft uterus.",
+    "1": "A urinary infection does not cause a rigid uterus and dark bleeding.",
+    "2": "The pain and rigidity are not normal labour findings."
+   },
+   "key_point": "Painful bleeding with a hard uterus: abruption, report now.",
+   "id": "gulf-0722"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "preterm_labour_steroids",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman at 30 weeks is in preterm labour. Which prescribed treatment does the nurse anticipate?",
+   "options": [
+    "Withholding all monitoring until 34 weeks",
+    "Immediate discharge home to await labour",
+    "A high dose of oxytocin to speed delivery",
+    "Corticosteroids to mature the fetal lungs, with monitoring of mother and fetus"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Antenatal corticosteroids reduce respiratory distress and other complications in a preterm baby, given alongside monitoring and tocolysis where appropriate.",
+   "explanations_wrong": {
+    "0": "Monitoring is essential in preterm labour.",
+    "1": "Discharge home in preterm labour is unsafe.",
+    "2": "Oxytocin would accelerate preterm delivery rather than allow steroid benefit."
+   },
+   "key_point": "Preterm labour: steroids for lung maturity plus monitoring.",
+   "id": "gulf-0723"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "cervical_ripening",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman is having cervical ripening before induction. What does the nurse monitor most closely?",
+   "options": [
+    "The colour of her urine",
+    "Contraction frequency and the fetal heart rate",
+    "Her ankle circumference",
+    "Her appetite and fluid intake"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Ripening agents can cause overstimulation of the uterus, so contractions and the fetal heart rate are watched closely and any tachysystole is reported.",
+   "explanations_wrong": {
+    "0": "Urine colour is not the key observation here.",
+    "2": "Ankle size does not relate to ripening.",
+    "3": "Appetite and fluid intake do not reflect uterine response."
+   },
+   "key_point": "Ripening: watch contractions and the fetal heart.",
+   "id": "gulf-0724"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "active_third_stage",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which action is part of active management of the third stage of labour?",
+   "options": [
+    "Pulling firmly on the cord before the placenta separates",
+    "Massaging the uterus before the placenta is delivered",
+    "Leaving the woman alone until the placenta delivers",
+    "Giving a prophylactic uterotonic with controlled cord traction as the uterus contracts"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Active management uses a prophylactic uterotonic, controlled cord traction and uterine assessment to reduce postpartum haemorrhage.",
+   "explanations_wrong": {
+    "0": "Traction before separation can cause cord snapping or uterine inversion.",
+    "1": "Fundal massage before delivery interferes with separation.",
+    "2": "Leaving her unobserved risks unrecognised haemorrhage."
+   },
+   "key_point": "Third stage: uterotonic, controlled cord traction, assess the uterus.",
+   "id": "gulf-0725"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "newborn_resuscitation",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A newborn is born limp and not breathing. What should the nurse do first?",
+   "options": [
+    "Give oxygen by mask before drying",
+    "Begin chest compressions immediately",
+    "Wait a minute to see whether he breathes on his own",
+    "Dry and stimulate the baby while keeping him warm, then assess breathing"
+   ],
+   "correct_index": 3,
+   "correct_indices": [
+    3
+   ],
+   "explanation_correct": "Newborn resuscitation begins with drying, warming and stimulation, then assessment of breathing and heart rate before moving to ventilation and compressions.",
+   "explanations_wrong": {
+    "0": "Drying and stimulation come before any oxygen.",
+    "1": "Compressions come after airway and breathing measures in the algorithm.",
+    "2": "Waiting delays the stimulation the baby needs at once."
+   },
+   "key_point": "Newborn: dry, warm, stimulate, then assess.",
+   "id": "gulf-0726"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "latch_signs",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "Which finding shows a baby is feeding with a good latch?",
+   "options": [
+    "The mother feeling sharp pain throughout the feed",
+    "Sucking that is fast and shallow with clicking sounds",
+    "Wide open mouth with the chin touching the breast and rhythmic sucking",
+    "Only the nipple in the baby's mouth"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "A good latch takes a wide mouthful of breast, with the chin against the breast and rhythmic sucking and swallowing, which is comfortable for the mother.",
+   "explanations_wrong": {
+    "0": "Persistent sharp pain suggests nipple damage from a poor latch.",
+    "1": "Fast shallow sucking with clicking suggests a poor latch.",
+    "3": "Taking only the nipple causes pain and poor milk transfer."
+   },
+   "key_point": "Good latch: wide mouth, chin on breast, rhythmic sucking.",
+   "id": "gulf-0727"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "secondary_pph",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman has heavy bright red bleeding ten days after birth. What should the nurse do?",
+   "options": [
+    "Reassure her that this is normal lochia",
+    "Report at once and assess for retained placental tissue and infection",
+    "Advise her to rest and return in a week",
+    "Tell her to stop breastfeeding"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Bleeding that becomes heavy and bright red again after the first days suggests secondary postpartum haemorrhage from retained tissue or infection and needs urgent review.",
+   "explanations_wrong": {
+    "0": "Lochia should be lightening by this stage, not becoming heavy and bright.",
+    "2": "A week's delay risks significant blood loss.",
+    "3": "Stopping breastfeeding does not treat the cause."
+   },
+   "key_point": "Heavy bleeding after the first week: report it.",
+   "id": "gulf-0728"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "physiological_jaundice",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A newborn develops jaundice on day three, is feeding well and is otherwise well. What does the nurse explain?",
+   "options": [
+    "The baby must stop feeding until the jaundice clears",
+    "This always means a serious liver disease",
+    "This is physiological jaundice, which is monitored and usually settles",
+    "Jaundice appearing on day three is always pathological"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Physiological jaundice appears after the first 24 hours, peaks around days three to five and settles, with monitoring of feeding and bilirubin.",
+   "explanations_wrong": {
+    "1": "Most newborn jaundice is physiological and resolves.",
+    "0": "Feeding helps bilirubin excretion and should continue.",
+    "3": "Jaundice in the first 24 hours is the pathological pattern, not day three."
+   },
+   "key_point": "Jaundice after day one with good feeding: physiological, monitor it.",
+   "id": "gulf-0729"
+  },
+  {
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "anti_d",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman who is Rh negative has just had a miscarriage. Which action does the nurse expect?",
+   "options": [
+    "Anti-D only if she plans another pregnancy in the next year",
+    "No treatment because the pregnancy ended early",
+    "Anti-D immunoglobulin as prescribed after the pregnancy loss",
+    "A blood transfusion in every case"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "An Rh negative woman needs anti-D after any pregnancy event that could sensitise her, so future pregnancies are protected from haemolytic disease.",
+   "explanations_wrong": {
+    "0": "Timing of future pregnancy does not change the need for prophylaxis now.",
+    "1": "Even early loss can sensitise, so prophylaxis is still considered.",
+    "3": "A blood transfusion is not routine treatment after an early pregnancy loss."
+   },
+   "key_point": "Rh negative after pregnancy loss: anti-D as prescribed.",
+   "id": "gulf-0730"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "catheter_insertion",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "During insertion of an indwelling urinary catheter in a woman, when does the nurse inflate the balloon?",
+   "options": [
+    "Only after the drainage bag is connected",
+    "Before inserting, to check the balloon works",
+    "After urine flows and the catheter is advanced a little further",
+    "As soon as the tip passes the urethral opening"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Waiting for urine to flow confirms the tip is in the bladder, and advancing slightly before inflating prevents urethral injury.",
+   "explanations_wrong": {
+    "0": "Connecting the bag does not confirm position.",
+    "1": "Testing the balloon first is done before insertion, but it is not the point of inflation.",
+    "3": "Inflating in the urethra causes severe injury and pain."
+   },
+   "key_point": "Catheter: urine flows, advance a little, then inflate.",
+   "id": "gulf-0731"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "eye_drops",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse instil prescribed eye drops into a patient's eye?",
+   "options": [
+    "Into the lower conjunctival sac without touching the eye",
+    "With the bottle tip touching the eyelashes for accuracy",
+    "Directly onto the centre of the cornea",
+    "Onto the closed eyelid and ask the patient to blink"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Drops placed in the lower conjunctival sac are absorbed without touching the cornea, and avoiding contact keeps the bottle sterile.",
+   "explanations_wrong": {
+    "1": "Touching the lashes contaminates the bottle.",
+    "2": "Drops on the cornea cause discomfort and a blink reflex that expels them.",
+    "3": "Closed lids do not allow the drop into the eye."
+   },
+   "key_point": "Eye drops: lower conjunctival sac, never touch the eye.",
+   "id": "gulf-0732"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "suppository",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "How does the nurse administer a rectal suppository to an adult?",
+   "options": [
+    "Warm the suppository until it melts before inserting",
+    "Insert just inside the anal margin and ask him to walk",
+    "Insert past the internal sphincter and ask the patient to stay still for a few minutes",
+    "Insert it with the patient standing"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "The suppository is placed beyond the internal sphincter so it is retained and absorbed, with the patient lying on the side afterwards.",
+   "explanations_wrong": {
+    "0": "Melting it first makes insertion impossible.",
+    "1": "Placing it at the margin leads to expulsion.",
+    "3": "A standing position does not allow safe insertion."
+   },
+   "key_point": "Suppository: past the sphincter, lie still afterwards.",
+   "id": "gulf-0733"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "capillary_refill",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's capillary refill is four seconds and the toes are cool. What does this indicate?",
+   "options": [
+    "Poor peripheral perfusion that should be reported",
+    "That the patient is well hydrated",
+    "A normal finding in a warm room",
+    "That the patient needs a warm drink"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Refill longer than about three seconds with cool extremities suggests reduced peripheral circulation, which needs assessment of pulses, colour and vital signs.",
+   "explanations_wrong": {
+    "1": "Hydration status is not shown by refill time alone.",
+    "2": "Normal refill is under about three seconds.",
+    "3": "A warm drink does not treat poor perfusion."
+   },
+   "key_point": "Slow capillary refill: poor perfusion, report and assess.",
+   "id": "gulf-0734"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "dysphagia_feeding",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "How does the nurse help a patient with dysphagia to eat safely?",
+   "options": [
+    "Sit him upright, give small mouthfuls and check the mouth after the meal",
+    "Give thin fluids by syringe into the mouth",
+    "Let him eat lying back in bed to relax",
+    "Encourage him to eat quickly while the food is hot"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "An upright position, small mouthfuls and checking for retained food reduce choking and aspiration in a patient with a swallowing problem.",
+   "explanations_wrong": {
+    "1": "Syringe feeding thin fluids increases aspiration risk.",
+    "2": "Lying back increases the risk of aspiration.",
+    "3": "Eating quickly prevents safe chewing and swallowing."
+   },
+   "key_point": "Dysphagia: sit upright, small mouthfuls, check the mouth.",
+   "id": "gulf-0735"
+  },
+  {
+   "track": "gulf",
+   "section": "fundamentals",
+   "topic": "escalating_obs",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A patient's respiratory rate has risen from 16 to 28/min over two hours. What should the nurse do?",
+   "options": [
+    "Record it and check again at the routine time",
+    "Report the change and complete a full set of observations",
+    "Give oxygen without reporting the change",
+    "Wait to see whether it settles by itself"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "A rising respiratory rate is an early sign of deterioration, so it is reported with a full set of observations so the response can be graded.",
+   "explanations_wrong": {
+    "0": "Waiting for the routine round delays recognition of deterioration.",
+    "2": "Oxygen without assessment can mask the cause and delay reporting.",
+    "3": "Waiting for it to settle risks missing a deteriorating patient."
+   },
+   "key_point": "Rising respiratory rate: report it and complete the observations.",
+   "id": "gulf-0736"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "student_supervision",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A student nurse is assigned to give an injection. What is the registered nurse's responsibility?",
+   "options": [
+    "Supervise the student directly and check the preparation before administration",
+    "Ask a healthcare assistant to supervise instead",
+    "Allow the student to give it alone to build confidence",
+    "Give the injection herself and tell the student to watch next time"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "A student works under supervision, so the registered nurse remains accountable and checks the prescription, drug and dose before administration.",
+   "explanations_wrong": {
+    "1": "A healthcare assistant cannot supervise a nursing procedure.",
+    "2": "Unsupervised administration puts the patient at risk and is outside the student's scope.",
+    "3": "Watching only does not meet the learning or supervision need."
+   },
+   "key_point": "Students: supervised, with the registered nurse accountable.",
+   "id": "gulf-0737"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "reporting_unsafe_colleague",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A nurse notices a colleague repeatedly failing to check patient identity before giving medicines. What should she do?",
+   "options": [
+    "Correct the records afterwards without reporting",
+    "Mention it to other staff but not to a manager",
+    "Raise it with the colleague directly and report it through the proper channel",
+    "Say nothing to avoid damaging the working relationship"
+   ],
+   "correct_index": 2,
+   "correct_indices": [
+    2
+   ],
+   "explanation_correct": "Patient safety takes priority, so the concern is raised directly and, if it continues, reported through the formal channel so the risk is addressed.",
+   "explanations_wrong": {
+    "0": "Gossip does not correct the practice.",
+    "1": "Changing records hides the problem rather than fixing it.",
+    "3": "Silence leaves patients exposed to avoidable error."
+   },
+   "key_point": "Unsafe practice: raise it, then report through the proper channel.",
+   "id": "gulf-0738"
+  },
+  {
+   "track": "gulf",
+   "section": "management",
+   "topic": "discharge_planning",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "When should discharge planning begin for a patient admitted with a stroke?",
+   "options": [
+    "On the morning the patient is due to leave",
+    "At admission, with the team, the family and the community services involved",
+    "When the family asks for it",
+    "Only after the patient can walk independently"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Discharge planning starts at admission so equipment, support and follow-up are arranged in time and the patient is not kept in hospital waiting.",
+   "explanations_wrong": {
+    "0": "Waiting until the day of discharge causes delays and unsafe arrangements.",
+    "2": "Waiting for the family to ask misses the patient's needs.",
+    "3": "Planning does not depend on walking independently."
+   },
+   "key_point": "Discharge planning: start on admission.",
+   "id": "gulf-0739"
+  }
+ ]
+}
