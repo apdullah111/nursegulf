@@ -123,6 +123,9 @@ const SWAY = 0.052;
 const SWAY_CENTRE = 0;
 const SWAY_PERIOD = 26;
 
+const __M = (n: string) => { try { performance.mark(n); } catch (e) {} };
+__M('ng:module-start');
+
 export function Heart3D({ onReady }: { onReady?: () => void }) {
   const host = useRef<HTMLDivElement | null>(null);
 
@@ -146,6 +149,7 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     renderer.toneMappingExposure = 0.92;
     renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
     el.appendChild(renderer.domElement);
+    __M('ng:renderer');
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(30, 1, 0.001, 20);
@@ -178,6 +182,7 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     scene.environment = envRT.texture;
     scene.environmentIntensity = 0.38;
     pmrem.dispose();
+    __M('ng:scene-env');
 
     const root = new THREE.Group();
     scene.add(root);
@@ -225,12 +230,14 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     };
 
     const loader = new GLTFLoader();
+    __M('ng:glb-request');
     loader.load(
       /* site-root path: './models/heart.glb' resolves under whatever page the hero is on,
          so every deep link asked for /nursegulf/<route>/models/heart.glb and got a 404 */
       ((import.meta as any).env?.BASE_URL || '/') + 'models/heart.glb',
       (gltf) => {
         if (disposed) return;
+        __M('ng:glb-parsed');
         const model = gltf.scene;
 
         const lvBase = new THREE.Vector3(0.77, -1.8, -1.13).multiplyScalar(CM);
@@ -378,7 +385,9 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
       root.rotation.y = state.yaw ?? SWAY_CENTRE + SWAY * Math.sin((seconds * Math.PI * 2) / SWAY_PERIOD);
       U_TIME.value = seconds;
       U_PULSE.value = vent;
+      if (!(window as any).__ngFirstDraw) { (window as any).__ngFirstDraw = 1; __M('ng:first-render-start'); }
       renderer.render(scene, camera);
+      if (!(window as any).__ngFirstRenderDone) { (window as any).__ngFirstRenderDone = 1; __M('ng:first-render-done'); requestAnimationFrame(() => __M('ng:first-frame-painted')); }
       state.frames += 1;
       state.draws = renderer.info.render.calls;
     }

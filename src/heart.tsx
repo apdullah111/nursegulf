@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from './motion';
-const Heart3D = React.lazy(() => import('./Heart3D').then((m) => ({ default: m.Heart3D })));
+const Heart3D = React.lazy(() => {
+  try { performance.mark('ng:import-start'); } catch (e) {}
+  return import('./Heart3D').then((m) => { try { performance.mark('ng:import-done'); } catch (e) {} return { default: m.Heart3D }; });
+});
 
 /** Anatomical hero: the Human Reference Atlas heart in natural tissue colour,
     with pointer parallax. Nothing is drawn in its place before it arrives. */
