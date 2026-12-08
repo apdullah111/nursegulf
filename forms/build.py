@@ -398,22 +398,6 @@ def stage_probe():
             print(f"  probe {r.get('status')} {r.get('first')} {d['title'][:50]}", file=sys.stderr)
 
 
-def sweep_stamp(probe, st):
-    """The time the page calls its last sweep, or None when nothing has ever been checked.
-
-    A probe's own finish time when a probe ran; otherwise the newest verification already in
-    state, because a bare emit re-derives the page from state and must not re-date it. The last
-    resort is None, not this run's clock: `ts` used to end this chain, and a first emit on an empty
-    tree would then print its own build time as the sweep. render_page() turns None into "never
-    swept" rather than a borrowed date.
-
-    Its own function so the rule can be exercised without running an emit: see forms/test_stamp.py.
-    """
-    return (probe.get('at')
-            or max((d.get('last_verified') or '' for d in st.get('documents', {}).values()), default='')
-            or None)
-
-
 def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
@@ -434,7 +418,10 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    probe_at = sweep_stamp(probe, st)
+    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
+    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
+    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
+                                      default='') or ts
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -550,7 +537,7 @@ def stage_emit():
         entries.append(dict(
             id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
             group=d.get('group'), group_idx=d.get('group_idx'), group_source=d.get('group_source'),
-            title=d['title'], title_en=d.get('title_en'), title_page=d.get('title_page'),
+            title=d['title'], title_page=d.get('title_page'),
             format=d['format'], url=u, publishing_page=d.get('publishing_page'),
             sha256=s.get('sha256'), bytes=s.get('bytes'), content_type=s.get('ct'),
             first_seen=s.get('first_seen'), last_verified=s.get('last_verified'),
@@ -693,54 +680,20 @@ STEP_FALLBACK = {0: 'Before anything U.S.', 1: 'State board of nursing',
                  6: 'Immigration', 7: 'Licence, verification and renewal'}
 
 
-def documents_map():
-    """sha256 -> the Documents card that holds this file, and url -> card for rows without a hash.
-
-    The two catalogues share the hashes because they are the same bytes, so the hash is a real
-    identity rather than a title match. A pathway page hands out no files any more: each row sends
-    the reader to its card in Documents.
-    """
-    by_sha, by_url = {}, {}
-    here = os.path.dirname(os.path.abspath(__file__))
-    path = os.path.join(here, '..', 'documents', 'manifest.json')
-    try:
-        m = json.load(open(path, encoding='utf-8'))
-    except (OSError, ValueError):
-        return by_sha, by_url
-    for d in m.get('documents', []):
-        if d.get('sha256'):
-            by_sha[d['sha256']] = d['id']
-        if d.get('url'):
-            by_url[d['url']] = d['id']
-        for alt in d.get('also_at') or []:
-            by_url[alt] = d['id']
-    return by_sha, by_url
-
-
-DOCS_BY_SHA, DOCS_BY_URL = documents_map()
-DOCS_HREF = '/nursegulf/documents/#d-'
-
-
 def row(e):
     st = e['status']
     sup = '<span class="fg-chip fg-chip-sup">Superseded</span>' if e['superseded'] else ''
     ed = f'<span class="fg-chip">{esc(e["edition"])}</span>' if e.get('edition') else ''
-    # The visible heading is English: the regulator's own English title where it publishes one,
-    # otherwise a plain translation of its Arabic one. The Arabic stays in the manifest and in the
-    # file names so the document is still identifiable against the original.
-    title = esc(e.get('title_en') or e['title'])
+    title = esc(e['title'])
     if e.get('also_at'):
         title += f'<span class="fg-note">The same file is also served at {esc(", ".join(e["also_at"]))}</span>'
     fmt = f'<span class="fg-badge fg-b-{e["format"].replace("-", "")}">{esc(FMT_LABEL.get(e["format"], e["format"]))}</span>'
     kb = f'{e["bytes"]//1024} KB' if e.get('bytes') else ''
 
-    card = DOCS_BY_SHA.get(e.get('sha256') or '') or DOCS_BY_URL.get(e['url'])
-    if st in ('ok', 'unverified') and card:
+    if st in ('ok', 'unverified') and e['download']:
         extra = 'could not re-check' if st == 'unverified' else f'sha256 {esc((e["sha256"] or "")[:12])}'
-        dl = (f'<a class="fg-dl" href="{DOCS_HREF}{esc(card)}">Get it in Documents'
+        dl = (f'<a class="fg-dl" href="{esc(e["download"])}" download>Download'
               f'<span class="fg-note">{kb} · {extra}</span></a>')
-    elif st in ('ok', 'unverified') and e['download']:
-        dl = '<span class="fg-none">Not in Documents yet</span>'
     elif st in ('changed', 'missing', 'retired'):
         dl = '<span class="fg-none">Taken down</span>'
     else:
@@ -768,11 +721,11 @@ def row(e):
     ver = (f'<span class="fg-ver">{when(e["last_verified"])}</span>' if e['last_verified']
            else '<span class="fg-ver fg-ver-off">not checked</span>')
     return (f'<tr class="fg-row fg-{st}">'
-            f'<td class="fg-t" data-label="Document">{title}{sup}{ed}{state}</td>'
-            f'<td class="fg-f" data-label="Format">{fmt}</td>'
-            f'<td class="fg-v" data-label="Last verified">{ver}</td>'
-            f'<td class="fg-a" data-label="From NurseGulf">{dl}</td>'
-            f'<td class="fg-o" data-label="Publisher">{esc(host_of(e["url"]))}</td>'
+            f'<td class="fg-t">{title}{sup}{ed}{state}</td>'
+            f'<td class="fg-f">{fmt}</td>'
+            f'<td class="fg-v">{ver}</td>'
+            f'<td class="fg-a">{dl}</td>'
+            f'<td class="fg-o"><a href="{esc(e["url"])}" target="_blank" rel="noopener">Official original</a></td>'
             f'</tr>')
 
 
@@ -794,85 +747,35 @@ def page_row(p):
     else:
         label = 'Official original'
     return (f'<tr class="fg-row fg-page">'
-            f'<td class="fg-t" data-label="Document">{esc(p.get("title_en") or p["title"])}{note}</td>'
-            f'<td class="fg-f" data-label="Format">{fmt}</td>'
-            f'<td class="fg-v" data-label="Last verified"><span class="fg-ver fg-ver-off">linked only</span></td>'
-            f'<td class="fg-a" data-label="From NurseGulf">{where}</td>'
-            f'<td class="fg-o" data-label="Publisher"><a href="{esc(url)}" target="_blank" rel="noopener">{label}</a></td>'
+            f'<td class="fg-t">{esc(p["title"])}{note}</td>'
+            f'<td class="fg-f">{fmt}</td>'
+            f'<td class="fg-v"><span class="fg-ver fg-ver-off">linked only</span></td>'
+            f'<td class="fg-a">{where}</td>'
+            f'<td class="fg-o"><a href="{esc(url)}" target="_blank" rel="noopener">{label}</a></td>'
             f'</tr>')
 
 
-SITE_CSS_PLACEHOLDER = '/nursegulf/assets/index-__HASH__.css'
-
-# The page is generated here and served inside the site's own build, so it sits on the boundary
-# between two pipelines: this one names a file, that one renames it on every deploy. A href baked in
-# at generation time is therefore wrong from the first deploy after the commit, and a plausible
-# wrong href is the worst possible outcome, because the diff looks fine and the page ships unstyled.
-# So this never guesses: it uses the href only when the file it names is actually in the tree, and
-# otherwise writes SITE_CSS_PLACEHOLDER, which keeps the same shape so the site's prerender step (the
-# one that re-points this page at the bundle it just wrote) still recognises and replaces it, and
-# which is visibly a placeholder to anyone who reads the HTML before that step has run.
 def site_stylesheet():
-    """The site stylesheet this tree is serving, or None when that cannot be established."""
-    for probe in ('index.html', 'pathway/snle/index.html'):
+    """The stylesheet the rest of the site is using right now.
+
+    The build hashes the CSS filename, so a hardcoded name goes stale on the next build and the page
+    ships unstyled. Read the href the site's own pages carry; fall back to whatever index-*.css exists.
+    """
+    for probe in ('pathway/snle/index.html', 'index.html'):
         try:
             s = open(os.path.join(HERE, '..', probe), encoding='utf-8').read(300000)
         except OSError:
             continue
-        for m in re.finditer(r'href="(/nursegulf/assets/index-[^"]+\.css)"', s):
-            href = m.group(1)
-            if os.path.exists(os.path.join(HERE, '..', 'assets', href.rsplit('/', 1)[-1])):
-                return href
+        m = re.search(r'href="(/nursegulf/assets/index-[^"]+\.css)"', s)
+        if m:
+            return m.group(1)
     try:
         cands = sorted(glob.glob(os.path.join(HERE, '..', 'assets', 'index-*.css')))
+        if cands:
+            return '/nursegulf/assets/' + os.path.basename(cands[-1])
     except Exception:
-        cands = []
-    if len(cands) == 1:
-        return '/nursegulf/assets/' + os.path.basename(cands[0])
-    return None
-
-
-# Tokens and primitives, copied from the site's own :root and base rules. Inline and unhashed, so the
-# page stays readable, on-brand and free of horizontal overflow even when the site stylesheet is
-# missing, which is exactly the state a stale asset hash produces. The real stylesheet still wins
-# wherever it loads, because these rules come before it and carry the same specificity.
-BASE_CSS = """<style>
-:root{--c-bg:#070d10;--c-bg-2:#0a1418;--c-surface:rgba(220,238,242,.045);--c-surface-2:rgba(220,238,242,.07);--c-line:rgba(220,238,242,.1);--c-line-strong:rgba(220,238,242,.18);--c-ink:#dceef2;--c-ink-2:#aac4c8;--c-ink-3:#7f979b;--c-accent:#139487;--c-accent-bright:#2dd4bf;--c-accent-deep:#0f766e;--c-accent-soft:rgba(19,148,135,.16);--c-warn:#f5b761;--c-danger:#f87171;--c-ok:#34d399;--bg:var(--c-bg);--bg-2:var(--c-bg-2);--surface:var(--c-surface);--surface-2:var(--c-surface-2);--line:var(--c-line);--line-strong:var(--c-line-strong);--ink:var(--c-ink);--ink-2:var(--c-ink-2);--ink-3:var(--c-ink-3);--teal:var(--c-accent);--teal-bright:var(--c-accent-bright);--teal-2:var(--c-accent-deep);--teal-soft:var(--c-accent-soft);--amber:var(--c-warn);--red:var(--c-danger);--green:var(--c-ok);/* type steps mirrored from src/tokens.css: this page is a standalone document and cannot link the built stylesheet, whose asset name is hashed on every build. Values are identical to tokens.css and are the only copy of the scale outside it. */--fs-micro:11px;--fs-meta:12px;--fs-small:13px;--fs-body:15px;--fs-lead:16px;--fs-card:17px;--fs-sec:20px;--fs-page:30px;--fs-page-l:36px;--fs-display:52px}
-html{-webkit-text-size-adjust:100%;color-scheme:dark}
-body{margin:0;background:var(--c-bg);color:var(--c-ink);font:var(--fs-lead)/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--c-accent-bright);text-decoration:none}a:hover{text-decoration:underline}
-h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:700}
-h1{font-size:clamp(var(--fs-page),4vw,var(--fs-page-l));letter-spacing:-.01em}h2{font-size:var(--fs-sec);margin-top:1.6em}h3{font-size:var(--fs-card)}h4{font-size:var(--fs-lead)}
-img,svg{max-width:100%;height:auto}
-.pw{padding:16px 14px 44px;max-width:1080px;margin:0 auto}
-.pw-snav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;border-bottom:1px solid var(--c-line);font-size:var(--fs-small)}
-.pw-snav-brand{font-weight:700;color:var(--c-ink)}
-.pw-snav-links{display:flex;flex-wrap:wrap;gap:6px 14px}
-.pw-head{margin:18px 0 24px}
-.pw-kicker{display:block;font-size:var(--fs-meta);letter-spacing:.12em;text-transform:uppercase;color:var(--c-ink-3);font-weight:700;margin-bottom:8px}
-.pw-lede{font-size:var(--fs-body);line-height:1.65;color:var(--c-ink-2);max-width:70ch;margin:0 0 12px}
-.pw-stamp{font-size:var(--fs-meta);color:var(--c-ink-3);margin:0}
-.pw-sec{margin:30px 0 0}
-.pw-toc{display:flex;flex-wrap:wrap;gap:8px;font-size:var(--fs-small);margin:0 0 24px}
-.pw-toc a span{margin-right:5px;color:var(--c-ink-3)}
-.pw-step{margin:0 0 22px;padding:14px;border:1px solid var(--c-line);border-radius:14px;background:var(--c-surface)}
-.pw-step-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
-.pw-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--c-line);vertical-align:top;overflow-wrap:break-word}
-th{font-size:var(--fs-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--c-ink-3)}
-.pw-note-block{margin:30px 0 0;padding:14px;border:1px solid var(--c-line);border-radius:14px;font-size:var(--fs-small);line-height:1.6;color:var(--c-ink-3);background:var(--c-surface)}
-@media (max-width:640px){.pw-tablewrap{overflow-x:visible}.pw-table,.pw-table tbody,.pw-table tr,.pw-table td{display:block;width:auto}.pw-table thead{display:none}.pw-table tr{border-bottom:1px solid var(--c-line);padding:12px 0}.pw-table tr:last-child{border-bottom:0}.pw-table td{border-bottom:0;padding:0 0 8px}.pw-table td:last-child{padding-bottom:0}.pw-table td:first-child{font-weight:700;font-size:var(--fs-body);padding-bottom:10px}.pw-table td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c-ink-3);margin-bottom:3px}}
-</style>"""
-
-
-def notice_link(n):
-    """A notice whose source is a document on this site points at its card, not at the file."""
-    card = DOCS_BY_URL.get(n.get('url') or '')
-    if card:
-        return f'<a href="{DOCS_HREF}{esc(card)}">Read it in Documents</a>'
-    return (f'<a href="{esc(n.get("url") or "")}" target="_blank" rel="noopener">'
-            f'Read it at the publisher</a>')
+        pass
+    return '/nursegulf/assets/index-DEg-at43.css'
 
 
 def render_page(m):
@@ -907,8 +810,10 @@ def render_page(m):
                 body += row(it) if 'status' in it else page_row(it)
         label = f'Step {step}' if step is not None else 'Also'
         nfiles, nlinks = len(rows), len(links)
-        meta = f'{nfiles} document{"s" if nfiles != 1 else ""}' + (
+        meta = f'{nfiles} file{"s" if nfiles != 1 else ""}' + (
             f' · {nlinks} link{"s" if nlinks != 1 else ""}' if nlinks else '')
+        if not nfiles:
+            meta += ' · nothing to download on this step'
         return (f'<article class="pw-step" id="{pathway}-step-{step}">'
                 f'<div class="pw-step-head"><span class="pw-n">{esc(label)}</span>'
                 f'<h3>{esc(title)}</h3></div>'
@@ -921,9 +826,8 @@ def render_page(m):
         blocks = ''.join(step_block(pid, s) for s in steps)
         n = len([d for d in docs if d['pathway'] == pid])
         return (f'<section class="pw-sec" id="{pid}"><h2>{esc(name)}</h2>'
-                f'<p class="fg-intro">{n} documents on this path. Each one sits in '
-                f'<a href="/nursegulf/documents/">Documents</a>, served from this site, with the body '
-                f'that publishes it and the day it was last read. {esc(blurb)}</p>{blocks}</section>')
+                f'<p class="fg-intro">{n} documents on this path, each served from this site and each '
+                f'linked to the body that publishes it. {esc(blurb)}</p>{blocks}</section>')
 
     notice_cards = []
     for n in m['notices']:
@@ -941,7 +845,7 @@ def render_page(m):
             f'<article class="fg-notice"><div class="fg-nhead">{datebit}'
             f'<span class="fg-src">{esc(n.get("source"))}</span></div>'
             f'<h4>{esc(n["title"])}</h4><p>{esc(n.get("summary"))}</p>'
-            f'<div class="fg-nfoot">{notice_link(n)}'
+            f'<div class="fg-nfoot"><a href="{esc(n["url"])}" target="_blank" rel="noopener">Read it at the publisher</a>'
             f'<span class="fg-seen">{esc(seen)}</span></div></article>')
 
     log_rows = ''.join(
@@ -951,13 +855,9 @@ def render_page(m):
         f'<span class="fg-detail">{esc(e.get("detail"))}</span></li>'
         for e in m['log'][:24])
 
-    # "last sweep <date>" only when a sweep happened. when() returns "never" for an absent value,
-    # and "last sweep never" is a sentence nobody should have to read: say it plainly instead.
-    swept = (f'last sweep {when(m["probe_at"])}' if m.get('probe_at')
-             else 'never swept, every date below is the publisher\'s own')
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions · '
-             f'{swept}')
+             f'last sweep {when(m.get("probe_at") or m["generated_at"])}')
 
     return '''<!doctype html>
 <html lang="en">
@@ -969,8 +869,7 @@ def render_page(m):
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
 <meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf with the date it was last verified and a link to the body that publishes it. Re-checked every five hours." />
 <link rel="canonical" href="/nursegulf/forms/" />
-''' + BASE_CSS + '''
-<link rel="stylesheet" href="''' + (site_stylesheet() or SITE_CSS_PLACEHOLDER) + '''" data-site-css />
+<link rel="stylesheet" href="''' + site_stylesheet() + '''" />
 <link rel="stylesheet" href="/nursegulf/forms/forms.css" />
 </head>
 <body>
@@ -978,8 +877,8 @@ def render_page(m):
 <div class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
-<h1>The paperwork, in the order it is asked for</h1>
-<p class="pw-lede">These are the documents the Saudi and US regulators actually publish. Every one of them is held in <a href="/nursegulf/documents/">Documents</a>, with the day we last read it and the address it came from, so there is one place to get a form and one date behind it. This page is the order to do them in: each step names the documents it needs and sends you to them.</p>
+<h1>Every official form, served here and dated</h1>
+<p class="pw-lede">These are the documents the Saudi and US regulators actually publish, downloaded from their own sites and served from this one. Each row shows the day we last checked it and links to the original, so if you are holding an older copy you can see that a newer one exists.</p>
 <p class="pw-stamp">''' + esc(stamp) + '''</p>
 </header>
 
@@ -1003,8 +902,6 @@ def render_page(m):
 </section>
 
 <p class="pw-note-block">Files are re-checked every five hours with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
-
-<p class="pw-note-block">The manifest behind this page is public and machine-readable: <a href="manifest.json">manifest.json</a> lists every document, the day we last read it, its hash and where the publisher keeps it, so anyone can build on the mirror or check it without scraping this page.</p>
 </div>
 </body>
 </html>

@@ -19,7 +19,6 @@ import datetime
 import json
 import os
 import hashlib
-import re
 import sys
 
 MEANINGFUL = ('mirror-start', 'quarantined', 'restored', 'adopted', 'retired', 'unverified',
@@ -42,17 +41,6 @@ def fingerprint(path):
                      d.get('previous_sha256')])
     for n in m.get('notices', []):
         rows.append([n.get('id'), 'notice', (n.get('text_sha') or '')])
-    # The page links the site's stylesheet, whose filename carries a build hash. A deploy renames that
-    # file, which leaves the page pointing at something that no longer exists, and an unstyled page is
-    # about as noticeable as a change gets. Carrying the href here means the next sweep re-emits the
-    # page with the current name and commits it, instead of the breakage sitting there unnoticed.
-    page = os.path.join(os.path.dirname(path), 'index.html')
-    try:
-        html = open(page, encoding='utf-8').read(200000)
-        found = re.search(r'<link rel="stylesheet" href="([^"]+)" data-site-css', html)
-        rows.append(['page-css', found.group(1) if found else 'none'])
-    except OSError:
-        rows.append(['page-css', 'missing'])
     blob = json.dumps(sorted(rows), ensure_ascii=False, sort_keys=True).encode('utf-8')
     print(hashlib.sha256(blob).hexdigest())
 
