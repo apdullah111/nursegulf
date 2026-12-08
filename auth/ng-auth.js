@@ -1049,7 +1049,7 @@
      country grid: a vacancy whose requisitions only open behind a sign-up is a section that
      does not work for the nurse reading it. Nothing in the list writes to an account - its
      only write-shaped control is the dead-link report, which is a mailto link. */
-  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list';
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions';
 
 
   function gate(e) {
