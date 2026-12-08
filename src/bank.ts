@@ -516,6 +516,13 @@ export function isCorrect(item: Item, answer: Answer): boolean {
       }
       return Array.isArray(answer) && eq((answer as number[]).filter((x) => x >= 0), item.correctIndices);
     }
+    /* A highlight item's answer is the set of segments the candidate picked, so it has to be
+       compared as a set against correctIndices. Without this case it fell through to the
+       single-number branch below, and a highlight item could never score: every attempt,
+       right or wrong, came back as a miss. */
+    case 'highlight':
+      return Array.isArray(answer)
+        && eq((answer as number[]).filter((n) => typeof n === 'number' && n >= 0), item.correctIndices);
     case 'matrix': {
       const rows = matrixRows(item);
       return Array.isArray(answer) && rows.every((r, i) => (answer as number[])[i] === r.correct);

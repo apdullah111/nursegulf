@@ -54,3 +54,13 @@ at the request layer, the same intent as `NO_GATE=1` for the dist server. It che
 widget renders, that the shell chrome around it is unchanged, that answering satisfies Next,
 that an unanswered next-gen item still raises Response Required, and that nothing scrolls
 sideways at 360px. Run: `node .nextgen.mjs` (no server needed; it starts one).
+
+### .scoree2e.mjs — do the next-gen items actually score? (6 checks)
+
+Answers a cloze, a highlight, a matrix and a bowtie correctly through the interface, finishes the
+attempt and reads the recorded score, then answers a highlight wrongly as a control so "scores"
+cannot mean "always right". This exists because a highlight item looked finished and could not
+score: its answer is a set of picked segments, and `isCorrect` had no case for it, so it fell
+through to the single-number branch and every attempt came back a miss. Presentation and scoring
+are two different things and only one of them shows on screen.
+Run: `node .scoree2e.mjs` (starts its own dev server on :5181).
