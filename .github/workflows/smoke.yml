@@ -3,9 +3,11 @@
 # auth module that would not parse - and neither would have survived this: the route
 # 404s, or the page falls back to the home title, and the run goes red in seconds.
 #
-# The route list is scripts/smoke-routes.txt, maintained by hand. The check fails both
-# ways: a route the build no longer produces, and a page the build produces that nobody
-# added to the list. A check that only tests what happens to be in dist tests nothing.
+# The route set is read from dist: every page the build produced is checked, so a new route cannot
+# ship uncovered. scripts/smoke-routes.txt holds only the exceptions - pages whose content is
+# rendered by the entry chunk on load - and each line there carries its reason. An exception the
+# build no longer writes fails the run. A page that could carry a heading and does not is the
+# defect this caught on /books/, where 98KB of shell had no h1 and no titles for a crawler.
 name: build and smoke
 on:
   push:
