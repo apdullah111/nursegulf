@@ -67,6 +67,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   /* the ventilator panel's own copy of its settings; the engine is the source of truth for
      what they do, this only holds what the nurse has set */
   const [vent, setVentUi] = useState({ on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true });
+  /* the defibrillator's own settings: energy chosen, charge held, hands on the chest */
+  const [defib, setDefibUi] = useState({ joules: 150, charged: false, cpr: false });
   const setVent = (patch: Partial<typeof vent>) => {
     setVentUi((v) => ({ ...v, ...patch }));
     simRef.current?.setVent(patch);
@@ -102,8 +104,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       const txt = String(Math.round(n));
       if (el.textContent !== txt) el.textContent = txt;
     };
-    put('hr', v.hr); put('spo2', v.spo2); put('map', v.map); put('rr', v.rr);
-  }), [register]);
+    put('hr', v.hr); put('spo2', v.spo2); put('map', v.map); put('rr', v.rr);  }), [register]);
 
   // a new patient every time the scenario changes
   useEffect(() => {
@@ -555,6 +556,57 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-vent-hint">Off — the patient is on a mask. Start it to set a mode, an FiO₂, PEEP and a volume.</p>
           )}
         </div>
+
+        {/* The defibrillator. It is not on the shelf in a stable patient: it appears when the
+            rhythm fibrillates, and everything on it does the thing it says. */}
+        {(snap.v?.rhythm === 'vf' || defib.cpr) && (
+          <div className="sim-vent on sim-defib">
+            <div className="sim-vent-top">
+              <span className="sim-vent-name">Defibrillator</span>
+              <span className="sim-vent-press">{snap.v?.rhythm === 'vf' ? 'VF · no pulse' : 'organised rhythm'}</span>
+            </div>
+            <div className="sim-vent-body">
+              <div className="sim-vent-row">
+                <span>Energy</span>
+                <div className="sim-vent-step">
+                  <button onClick={() => setDefibUi((d) => ({ ...d, joules: Math.max(150, d.joules - 50), charged: false }))} aria-label="Lower energy">−</button>
+                  <b>{defib.joules}<i>J</i></b>
+                  <button onClick={() => setDefibUi((d) => ({ ...d, joules: Math.min(360, d.joules + 50), charged: false }))} aria-label="Raise energy">+</button>
+                </div>
+              </div>
+              <div className="sim-vent-row">
+                <span>Compressions</span>
+                <button
+                  className={'sim-vent-circuit' + (defib.cpr ? '' : ' off')}
+                  onClick={() => { const on = !defib.cpr; setDefibUi((d) => ({ ...d, cpr: on })); simRef.current?.compress(on); }}
+                >
+                  {defib.cpr ? 'Running — 100 to 120 a minute' : 'Start compressions'}
+                </button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Charge</span>
+                <button
+                  className={'sim-vent-circuit' + (defib.charged ? '' : ' off')}
+                  onClick={() => setDefibUi((d) => ({ ...d, charged: !d.charged }))}
+                >
+                  {defib.charged ? 'Charged — stand clear' : 'Charge'}
+                </button>
+              </div>
+              <div className="sim-vent-row">
+                <span>Deliver</span>
+                <button
+                  className="sim-vent-go"
+                  disabled={!defib.charged || snap.v?.rhythm !== 'vf'}
+                  onClick={() => { simRef.current?.shock(defib.joules); setDefibUi((d) => ({ ...d, charged: false })); }}
+                >Shock</button>
+              </div>
+              <p className="sim-vent-note">
+                One shock of at least 150 J, then two minutes of compressions before the next.
+                Adrenaline 1 mg after the third shock, amiodarone 300 mg after the third.
+              </p>
+            </div>
+          </div>
+        )}
 
         <div className="sim-monctl" role="group" aria-label="Monitor controls">
           <button

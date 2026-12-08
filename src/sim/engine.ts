@@ -32,6 +32,8 @@ export type Vitals = {
   lactate: number; perfusion: number; fio2: number; pao2: number; paco2: number; sao2: number;
   /** airway pressures, only meaningful when the ventilator is running */
   peak: number; plateau: number;
+  /** the rhythm the monitor is showing: organised, or fibrillating */
+  rhythm: 'sinus' | 'vf';
 };
 
 export type Pump = {
@@ -57,6 +59,8 @@ export type Physio = {
   hrSet: number;         // intrinsic SA-node rate before reflex
   shunt: number;         // fraction of cardiac output bypassing ventilated lung
   secretions: number;    // 0..1, what has collected in the tube and the larger airways
+  rhythm: 'sinus' | 'vf';
+  arrest: number;        // seconds spent in VF, which is what a shock has to beat
   fio2: number;
   vco2: number;          // mL/min of CO2 production
   temp: number;
@@ -120,6 +124,16 @@ export class Sim {
      lowers shunt, and the set volume and rate take over ventilation. Every number the
      panel shows is derived here; nothing is a display-only value. */
   vent = { on: false, mode: 'VC' as 'VC' | 'PS', fio2: 0.4, peep: 5, vt: 450, rate: 16, circuit: true };
+
+  /* ---- the arrest --------------------------------------------------------
+     Nothing here is scripted. Ventricular fibrillation arrives when the patient's own
+     numbers have been unsurvivable for long enough, and the defibrillator is a device:
+     the nurse picks the energy, charges it and delivers it, and the shock either works
+     or it does not. */
+  cpr = false;
+  shocks = 0;
+  private lowMapFor = 0;   // minutes the pressure has been too low to perfuse
+  private lowSatFor = 0;   // minutes the saturation has been too low
 
   /** last computed vitals, so the reflex terms read them without recursing */
   v!: Vitals;
@@ -193,6 +207,26 @@ export class Sim {
 
   private compute(): Vitals {
     const s = this.st;
+
+    /* No organised beat, no output. VF is not a low pressure on the monitor: there is no
+       stroke volume at all, the saturation falls as the blood stops moving, and the only
+       pressure on the screen is the one a pair of hands makes. */
+    if (s.rhythm === 'vf') {
+      const kOxiVf = clamp(this.dtLast / 20, 0, 0.5);
+      this.spo2Lag = lerp(this.spo2Lag, 0.55, kOxiVf);
+      const cprMap = this.cpr ? 38 : 0;
+      return {
+        hr: 0, sbp: cprMap, dbp: cprMap * 0.35, map: cprMap,
+        spo2: clamp(this.spo2Lag * 100, 45, 100), rr: 0, temp: s.temp,
+        co: this.cpr ? 1.6 : 0.2, sv: 0, svr: 9, etco2: this.cpr ? 12 : 4,
+        lactate: s.lactate, perfusion: this.cpr ? 0.35 : 0.12,
+        fio2: this.vent.on ? this.vent.fio2 : s.fio2,
+        pao2: 40, paco2: 60, sao2: 0.55,
+        peak: this.vent.on && this.vent.circuit ? this.vent.peep + 20 : 0,
+        plateau: this.vent.on && this.vent.circuit ? this.vent.peep + 15 : 0,
+        rhythm: 'vf',
+      };
+    }
 
     // ---- drug effects on the state -------------------------------------
     let svrFactor = 1, contractFactor = 1, hrAdd = 0, shuntFactor = 1;
@@ -326,6 +360,7 @@ export class Sim {
       hr, sbp, dbp, map, spo2, rr, temp: s.temp,
       co, sv, svr, etco2: paco2,
       peak, plateau,
+      rhythm: s.rhythm,
       lactate: s.lactate, perfusion, fio2, pao2, paco2, sao2,
     };
   }
@@ -358,6 +393,20 @@ export class Sim {
     /* What collects in the tube: slow, and the reason a peak pressure creeps up on a
        patient who has not changed otherwise. */
     s.secretions = Math.min(1, s.secretions + 0.15 * dm);
+
+    // ---- the arrest -------------------------------------------------------
+    /* Two ways in, both of them the patient's own numbers rather than a cue: a pressure
+       that has been too low to perfuse for twenty seconds, or a saturation that has been
+       too low for forty-five. Whichever comes first, the heart fibrillates. */
+    if (s.rhythm === 'vf') {
+      s.arrest += dt;
+      s.lactate = Math.min(20, s.lactate + 0.35 * dm);
+    } else if (this.v) {
+      if (this.v.map < 25) this.lowMapFor += dm; else this.lowMapFor = Math.max(0, this.lowMapFor - dm * 0.5);
+      if (this.v.spo2 < 60) this.lowSatFor += dm; else this.lowSatFor = Math.max(0, this.lowSatFor - dm * 0.5);
+      if (this.lowMapFor > 0.33) this.enterVf('the pressure had been too low to perfuse for long enough');
+      else if (this.lowSatFor > 0.75) this.enterVf('the saturation had been too low for too long');
+    }
 
     // ---- volume ----------------------------------------------------------
     s.vol -= (s.leak + s.bleeding) * dm;
@@ -451,6 +500,10 @@ export class Sim {
        something is wrong; the plateau beside it says where. High peak with a high plateau
        is the lung or the chest wall; high peak with a plateau that is normal is the airway.
        The reason travels with the alarm into the log, because the number is the easy part. */
+    if (v.rhythm === 'vf') {
+      list.push({ id: 'vf', text: 'Ventricular fibrillation', tone: 'danger', since: this.t,
+        why: 'no pulse — start compressions and charge the defibrillator: 150 J or more, one shock, then two minutes on the chest' });
+    }
     if (this.vent.on && !this.vent.circuit) {
       list.push({ id: 'lowpeak', text: 'Low pressure', tone: 'danger', since: this.t,
         why: 'peak ' + Math.round(v.peak) + ' — the circuit has come apart or the tube is out: look at the patient before the machine' });
@@ -554,6 +607,51 @@ export class Sim {
     if (patch.rate !== undefined && patch.rate !== before.rate) this.push('act', 'Rate set to ' + v.rate + '/min');
     if (patch.circuit === false && before.circuit) this.push('event', 'The circuit has come apart at the patient end');
     if (patch.circuit === true && !before.circuit) this.push('event', 'Circuit reconnected');
+  }
+
+  private enterVf(why: string) {
+    const s = this.st;
+    s.rhythm = 'vf';
+    s.arrest = 0;
+    /* the counters that got the patient here are spent: they re-arm from whatever the
+       pressure does after this, so a converted patient is not dragged straight back in */
+    this.lowMapFor = 0;
+    this.lowSatFor = 0;
+    this.push('event', 'Ventricular fibrillation — ' + why);
+  }
+
+  /** Chest compressions: they buy time and a little pressure, and they do not fix the rhythm. */
+  compress(on: boolean) {
+    if (this.cpr === on) return;
+    this.cpr = on;
+    this.push('act', on ? 'Compressions started, 100-120 a minute, depth 5-6 cm' : 'Compressions stopped');
+  }
+
+  /** Defibrillation. Energy and first-shock efficacy come from ERC 2021 Adult ALS:
+   *  a single biphasic shock of at least 150 J, then two minutes of compressions, and
+   *  first-shock efficacy at 150-200 J is reported at 86-98%. Success falls the longer
+   *  the heart has been fibrillating, so the same shock is worth less at two minutes
+   *  than at twenty seconds. Below 150 J is below the lowest energy the guideline gives. */
+  shock(joules: number) {
+    const s = this.st;
+    if (s.rhythm !== 'vf') {
+      this.push('note', 'Nothing to shock: the rhythm on the monitor is organised');
+      return { fired: false, converted: false };
+    }
+    this.shocks += 1;
+    const base = joules >= 150 ? 0.92 : joules >= 120 ? 0.78 : 0.45;
+    const p = clamp(base - 0.0012 * s.arrest, 0.2, 0.95);
+    const converted = this.rand() < p;
+    if (converted) {
+      s.rhythm = 'sinus';
+      s.arrest = 0;
+      this.lowMapFor = 0;
+      this.lowSatFor = 0;
+      this.push('act', 'Shock ' + Math.round(joules) + ' J — organised rhythm on the monitor, check for a pulse');
+    } else {
+      this.push('act', 'Shock ' + Math.round(joules) + ' J — still in VF, back on the chest');
+    }
+    return { fired: true, converted };
   }
 
   /** Suction: the mechanical fix for the airway branch of a high peak pressure. */
