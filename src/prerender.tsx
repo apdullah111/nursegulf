@@ -94,6 +94,8 @@ export function renderRoute(id: string, summary?: any): string | null {
  * Pages has no file at that path, so the visitor gets a 404. These pages carry the app shell; the
  * client boots and renders the right screen from the path, exactly as it does on a click-through.
  */
+export { appPathMeta } from './meta';
+
 export const APP_PATHS: string[] = [
   'practice', 'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim',
   ...SECTIONS.map((s) => `practice/${s.id}`),

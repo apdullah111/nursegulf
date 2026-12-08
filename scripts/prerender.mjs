@@ -26,7 +26,7 @@ const mod = await import('../dist-ssr/prerender.mjs');
 const summary = fs.existsSync(path.join(DIST, 'bank', 'index.json'))
   ? JSON.parse(fs.readFileSync(path.join(DIST, 'bank', 'index.json'), 'utf8'))
   : null;
-const { renderRoute, PRERENDER_ROUTES, APP_PATHS } = mod;
+const { renderRoute, PRERENDER_ROUTES, APP_PATHS, appPathMeta } = mod;
 
 /* scripts/routes.mjs is what the sitemap is built from, and it has to be the same list as this
    prerender's. If they drift apart the build stops here, because the alternative is a sitemap that
@@ -140,13 +140,39 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
 
 /* The routes the app renders on the client get the shell as their own index.html. Without these a
    reload, a bookmark, a shared link or a home-screen icon is a 404: the page works when you click
-   into it and fails the moment you come back to it. */
+   into it and fails the moment you come back to it.
+ *
+ * Each one carries its own title, description, canonical and (where it is a state screen nobody
+ * should find in a search result) a noindex. They used to inherit the landing page's title, which
+ * made 36 pages compete with the home page for one title and left none of them able to rank.
+ * A route with no entry in src/meta.ts stops the build here: the alternative is a new route
+ * quietly shipping as another page's title again. */
 const shellWithTags = shell.replace('</head>', '  ' + siteTags() + '\n</head>');
 let appPages = 0;
 for (const rel of APP_PATHS || []) {
+  const meta = appPathMeta(rel);
+  if (!meta || !meta.title || !meta.desc) {
+    throw new Error(
+      'prerender: app route "' + rel + '" has no title and description in src/meta.ts (APP).\n' +
+        '  Add an entry, or take the path out of APP_PATHS in src/prerender.tsx. A page with no ' +
+        'title of its own is the defect this table exists to prevent.'
+    );
+  }
+  const canonical = SITE_URL + (meta.canonical ? meta.canonical + '/' : rel + '/');
+  const head = [
+    '  <link rel="canonical" href="' + canonical + '" />',
+    ...(meta.noindex ? ['  <meta name="robots" content="noindex" />'] : []),
+    '  <meta property="og:title" content="' + esc(meta.title) + '" />',
+    '  <meta property="og:description" content="' + esc(meta.desc) + '" />',
+    '  <meta property="og:url" content="' + canonical + '" />',
+  ].join('\n');
+  const html = shellWithTags
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(meta.title) + '</title>')
+    .replace(/<meta name="description" content="[^"]*"\s*\/?>/, '<meta name="description" content="' + esc(meta.desc) + '" />')
+    .replace('</head>', head + '\n</head>');
   const dir = path.join(DIST, rel);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), shellWithTags);
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
   appPages++;
 }
 
