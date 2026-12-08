@@ -378,5 +378,26 @@ if (!coverage.ok) {
   process.exit(1);
 }
 
+/* The sitemap has to be a superset of the pages this build just wrote. It comes from a separate
+   step against the same route list, so a build that ran without that step would publish a sitemap
+   missing the newest route - a page that exists and is listed nowhere, which is the defect this
+   whole family of checks exists for. Comparing the file on disk to the pages written in this pass
+   is the one comparison here where both sides are artefacts rather than lists. */
+const sitemapFile = path.join(DIST, 'sitemap.xml');
+const locs = new Set();
+if (fs.existsSync(sitemapFile)) {
+  for (const m of fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    locs.add(m[1].trim().replace(SITE_URL, '').replace(/\/$/, ''));
+  }
+}
+const unlisted = PRERENDER_ROUTES.map((r) => r.path).filter((p) => !locs.has(p));
+if (!fs.existsSync(sitemapFile) || unlisted.length) {
+  console.error(
+    'prerender: the sitemap is not a superset of the pages this build wrote: ' +
+      (fs.existsSync(sitemapFile) ? unlisted.join(', ') : 'there is no sitemap.xml in dist at all')
+  );
+  process.exit(1);
+}
+
 console.log(`prerender: ${written} page(s) written, ${appPages} app route page(s), 404.html copied`);
 console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${coverage.listed} in the sitemap, ${coverage.excluded} excluded with a reason`);
