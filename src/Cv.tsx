@@ -13,7 +13,9 @@ import './cv.css';
 const BASE = (import.meta as any).env?.BASE_URL || '/';
 
 /** destination codes the feed can rank at all, because a requirement file is built for them */
-const RANKABLE = new Set(['SA', 'GB', 'SG']);
+// Every destination is asked for a requirement file; the ones with no readable postings say so
+// themselves. A hardcoded short list is how the UAE kept showing "no file built" after its file existed.
+const RANKABLE = new Set(['SA', 'AE', 'QA', 'GB', 'SG']);
 
 const SEVERITY_LABEL: Record<string, string> = { blocker: 'Blocks the file', gap: 'Missing', minor: 'Worth fixing' };
 const severityLabel = (f: { severity: string; action: string }) =>
