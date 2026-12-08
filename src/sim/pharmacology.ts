@@ -194,7 +194,9 @@ export type Drug = {
       to parse rather than run at the wrong rate, which is the whole reason this is a union. */
   unit: DoseUnit;
   strength: string;
-  start: { lo: number; hi: number; cite: Cite };
+  /** the infusion band the pump starts on. REQUIRED for a record that runs on a channel,
+      ABSENT for a push record - its band is in `bolus`, and one fact does not get two homes. */
+  start?: { lo: number; hi: number; cite: Cite };
   maintenance?: { lo: number; hi: number; cite: Cite };
   kinetics: { steadyState: string; halfLife: string; offset: string; onset: string; cite: Cite };
   mechanism: { text: string; cite: Cite };
@@ -202,11 +204,17 @@ export type Drug = {
   pd: PD;
   /** a push dose in mg: this drug is given as a bolus, not run on a pump, so it has no rate */
   bolus?: { lo: number; hi: number; cite: Cite };
-  /** the pump's allowed range, from the same label */
-  pumpRange: [number, number];
+  /** the pump's allowed range, from the same label. REQUIRED on a record that runs on a
+      channel, ABSENT on a push record: a bolus drug can never reach a channel, because
+      `destsFor` routes any record carrying `bolus` to a single IV push destination and the drop
+      handler tests for a bolus before it looks at a pump zone. So this field on a push record
+      would be dead data that looks alive - leave it off, and the shape of the record says which
+      kind of drug it is rather than leaving a reader to infer it. */
+  pumpRange?: [number, number];
   /** the label's own minimum interval between rate changes, where it sets one */
   adjustMin?: { minutes: number; cite: Cite };
-  pumpStep: number;
+  /** how far one tap of the rate stepper moves the pump; absent with `pumpRange` */
+  pumpStep?: number;
   /** The site's own class palette, not a standard. BS ISO 26825 and its equivalents are not
       publicly readable, so no hex here is claimed to match one; the card identifies the drug
       by name and class in words and the colour is decoration. If the standard ever becomes
@@ -532,10 +540,6 @@ export const ATROPINE: Drug = {
   route: 'IV push',
   unit: 'mg',
   strength: '1 mg in 10 mL (0.1 mg/mL)',
-  start: {
-    lo: 0.5, hi: 1,
-    cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' },
-  },
   /* Only one sentence in this label speaks to kinetics: the heart-rate effect is delayed by
      7 to 8 minutes after an intravenous dose. Half-life, steady state and offset are not
      stated for atropine, so they say so rather than carrying a fitted number in a sourced
@@ -566,8 +570,7 @@ export const ATROPINE: Drug = {
     sedation: 0, preload: 0,
   },
   bolus: { lo: 0.5, hi: 1, cite: { src: ATROPINE_LABEL, quote: 'The recommended dose is 0.5 to 1 mg by intravenous route.' } },
-  pumpRange: [0.5, 1],
-  pumpStep: 0.5,
+
   colour: '#9b7bd4',
   why: 'A slow heart with a pressure falling behind it',
 };

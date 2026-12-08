@@ -516,7 +516,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
       }
       const drug = DRUGS.find((x) => x.id === item.drugId)!;
       if (!put(drug.id, pumpPlace(ch))) { say('Channel ' + ch + ' is in use. Nothing was replaced.'); return; }
-      setPump(ch, { rate: drug.start.lo, running: false });
+      setPump(ch, { rate: (drug.start ?? drug.bolus!).lo, running: false });
       setBlocker(null);
       /* loading is the act the debrief names, so it is recorded when it happens, not when the
          pump is started: a student who loaded a drug onto a channel did load it */
@@ -560,7 +560,9 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     const drugId = drugIn(ch);
     if (!s || !drugId) return;
     const drug = DRUGS.find((x) => x.id === drugId)!;
-    const next = Math.max(drug.pumpRange[0], Math.min(drug.pumpRange[1], +(pumpUi[ch].rate + d).toFixed(2)));
+    const band = drug.pumpRange;
+    if (!band) return;
+    const next = Math.max(band[0], Math.min(band[1], +(pumpUi[ch].rate + d).toFixed(2)));
     const wait = s.adjustHold(drugId);
     if (wait > 0) { setHold({ ch, until: snap.t + wait }); return; }
     setHold(null);
@@ -795,15 +797,15 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
                           The effect site is still catching up.</p>
                         <div className="sim-pump-hold-b">
                           <button onClick={() => setHold(null)}>Wait</button>
-                          <button onClick={() => { const nx = Math.max(d.pumpRange[0], Math.min(d.pumpRange[1], +(ui.rate + d.pumpStep).toFixed(2))); applyRate(ch, nx); setHold(null); }}>Change anyway</button>
+                          <button onClick={() => { const band = d.pumpRange; if (!band) return; const nx = Math.max(band[0], Math.min(band[1], +(ui.rate + (d.pumpStep || 0.5)).toFixed(2))); applyRate(ch, nx); setHold(null); }}>Change anyway</button>
                         </div>
                       </div>
                     )}
                     {/* the dose on this panel carries the source the engine reads: same record,
                         so the panel cannot drift from what the model is doing */}
-                    <a className="sim-pump-src" href={d.start.cite.src.url} target="_blank" rel="noreferrer"
-                      title={d.start.cite.src.title}>{d.start.cite.src.org.split(' · ')[0]}
-                      {(d.start.cite.src.updated || '').match(/\d{4}/) ? ' · ' + (d.start.cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
+                    <a className="sim-pump-src" href={(d.start ?? d.bolus!).cite.src.url} target="_blank" rel="noreferrer"
+                      title={(d.start ?? d.bolus!).cite.src.title}>{(d.start ?? d.bolus!).cite.src.org.split(' · ')[0]}
+                      {((d.start ?? d.bolus!).cite.src.updated || '').match(/\d{4}/) ? ' · ' + ((d.start ?? d.bolus!).cite.src.updated || '').match(/\d{4}/)![0] : ''}</a>
                   </>
                 ) : (
                   <p className="sim-pump-hint">{armedDrug ? 'Tap to load ' + armedDrug.name : 'Nothing infusing'}</p>
@@ -1196,7 +1198,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-card-lead">{selDrug.why}</p>
             <dl className="sim-dl">
               <dt>Form</dt><dd>{selItem.form}</dd>
-              <dt>Start</dt><dd>{selDrug.start.lo}–{selDrug.start.hi} {selDrug.unit}<cite>{selDrug.start.cite.quote} <a href={selDrug.start.cite.src.url} target="_blank" rel="noreferrer">{selDrug.start.cite.src.org}</a></cite></dd>
+              {/* a push record has no start rate: its dose band lives in `bolus`, and the sheet
+                  reads whichever the record actually carries rather than a field that would be
+                  duplicated for the sake of a uniform shape */}
+              <dt>{selDrug.bolus ? 'Dose' : 'Start'}</dt><dd>{(selDrug.bolus || selDrug.start!).lo}–{(selDrug.bolus || selDrug.start!).hi} {selDrug.unit}<cite>{(selDrug.bolus || selDrug.start!).cite.quote} <a href={(selDrug.bolus || selDrug.start!).cite.src.url} target="_blank" rel="noreferrer">{(selDrug.bolus || selDrug.start!).cite.src.org}</a></cite></dd>
               <dt>Onset</dt><dd>{selDrug.kinetics.onset}<cite>{selDrug.kinetics.cite.quote} <a href={selDrug.kinetics.cite.src.url} target="_blank" rel="noreferrer">{selDrug.kinetics.cite.src.org}</a></cite></dd>
               <dt>Steady state</dt><dd>{selDrug.kinetics.steadyState} · half-life {selDrug.kinetics.halfLife}</dd>
               <dt>Offset</dt><dd>{selDrug.kinetics.offset}</dd>

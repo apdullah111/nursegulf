@@ -617,6 +617,7 @@ export class Sim {
     const d = DRUGS.find((x) => x.id === drugId);
     if (!d) return;
     const p = this.pumps[drugId];
+    if (!d.pumpRange) return; // a push drug has no rate to set
     p.rate = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     p.running = true;
     p.startedAt = this.t;
@@ -653,6 +654,7 @@ export class Sim {
     const d = DRUGS.find((x) => x.id === drugId);
     if (!d) return;
     const p = this.pumps[drugId];
+    if (!d.pumpRange) return; // a push drug has no rate to set
     const next = clamp(rate, d.pumpRange[0], d.pumpRange[1]);
     if (Math.abs(next - p.rate) < 1e-9) return;
     const early = this.adjustHold(drugId);
