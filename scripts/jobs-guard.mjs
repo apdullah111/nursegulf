@@ -11,6 +11,12 @@
  * Thresholds are deliberately generous. The real feed is ~5,700 rows, the old fixture 234, so 1,000
  * separates them by a mile. Two days is longer than the daily refresh should ever be late.
  *
+ * MIN_ROWS is a dead-feed floor, not a health check: a feed that lost most of its rows overnight is
+ * still far above it. So there is a second floor, MIN_FRACTION of the last count this repo stood
+ * behind, kept in scripts/jobs-baseline.json. That file is raised by hand
+ * (node scripts/jobs-guard.mjs --write-baseline) and never written by a build, because a floor that
+ * a bad day can lower is not a floor.
+ *
  * Satisfy it by putting the collector's real output at public/jobs/index.json before the build (the
  * deploy step copies the repo's jobs/ directory in), or pass --feed <path>. The copy has to happen for
  * this build: a file left over from an earlier one is exactly what this must not accept.
@@ -19,6 +25,16 @@ import fs from 'fs';
 import path from 'path';
 
 const MIN_ROWS = 1000;
+/* The share of the last stood-behind count a feed has to keep. 0.7 fails a feed that lost nearly a
+   third of its rows, which is the kind of day this exists to catch, and leaves room for a source
+   that genuinely drops a country or two. */
+const MIN_FRACTION = 0.7;
+const BASELINE_FILE = new URL('./jobs-baseline.json', import.meta.url);
+let baselineRows = 0;
+try {
+  baselineRows = Number(JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8')).rows) || 0;
+} catch { /* no baseline committed yet: MIN_ROWS is the only floor */ }
+const floor = Math.max(MIN_ROWS, Math.ceil(baselineRows * MIN_FRACTION));
 const MAX_AGE_HOURS = 48;
 /* Only the file the copy step placed for THIS build. dist/ is deliberately not a candidate: a stale
    dist from an earlier build holds the real feed and passes both checks, so it would vouch for a feed
@@ -69,8 +85,21 @@ const ageHours = Number.isNaN(at) ? null : (Date.now() - at) / 36e5;
 
 const facts = `path=${file} rows=${rows} countries=${countries.length} with_jobs=${withJobs} generated_at=${generatedAt || '(none)'} age_hours=${ageHours === null ? 'unknown' : ageHours.toFixed(1)}`;
 
-if (rows < MIN_ROWS) {
-  console.error(`jobs-guard: the feed holds ${rows} rows, under the ${MIN_ROWS} minimum.\n  ${facts}`);
+if (argv.includes('--write-baseline')) {
+  fs.writeFileSync(
+    BASELINE_FILE,
+    JSON.stringify({ rows, generated_at: generatedAt, written_at: new Date().toISOString() }, null, 2) + '\n'
+  );
+  console.log(`jobs-guard: baseline written at ${rows} rows (${facts})`);
+  process.exit(0);
+}
+
+if (rows < floor) {
+  console.error(
+    `jobs-guard: the feed holds ${rows} rows, under the floor of ${floor}` +
+      (baselineRows ? ` (${MIN_FRACTION} of the ${baselineRows} rows in scripts/jobs-baseline.json)` : ` (the ${MIN_ROWS} row minimum)`) +
+      `.\n  ${facts}`
+  );
   process.exit(1);
 }
 if (ageHours === null) {
