@@ -212,7 +212,7 @@
    uses; the cards bleed 16px past the wrap so the column can afford it. */
 @media (min-width: 1120px) {
   .hero {
-    grid-template-columns: 256px minmax(0, 1fr) 280px;
+    grid-template-columns: 320px minmax(0, 1fr) 280px;
     grid-template-areas: "heart copy cards" "stat copy cards";
     grid-template-rows: auto auto;
     align-content: center;
@@ -221,7 +221,7 @@
     row-gap: 16px;
     padding: 32px 0 24px;
   }
-  .hero > .heart-stage { grid-area: heart; width: 100%; max-width: 264px; justify-self: center; --heart-fill: 0.62; }
+  .hero > .heart-stage { grid-area: heart; width: 100%; max-width: 320px; justify-self: center; --heart-fill: 0.62; }
   .hero-copy { grid-area: copy; }
   .hero-stat { grid-area: stat; margin-top: -28px; }
   .hero-cards { grid-area: cards; margin-right: -16px; }
@@ -248,7 +248,7 @@
 /* the phone: one column, the heart on top, the cards stacked and solid (no blur to pay for) */
 @media (max-width: 919px) {
   .hero { gap: 16px; padding: 4px 0 0; grid-template-areas: "heart" "copy" "stat" "cards"; }
-  .hero > .heart-stage { grid-area: heart; width: 58%; max-width: 240px; margin: 0 auto; justify-self: center; --heart-fill: 0.78; }
+  .hero > .heart-stage { grid-area: heart; width: 94%; max-width: 300px; margin: 0 auto; justify-self: center; --heart-fill: 0.78; }
   .hero-copy { grid-area: copy; }
   .hero-stat { grid-area: stat; }
   .hero-cards { grid-area: cards; }

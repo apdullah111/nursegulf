@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { PALETTE, TIMING, ANATOMY } from './scene/settings';
 import { webglAvailable, detectTier, prefersReducedMotion } from './scene/quality';
 import { acquireFrameBudget, releaseFrameBudget } from './scene/renderBudget';
@@ -20,23 +21,82 @@ type Rig = {
 
 const CM = 0.01;
 
+/* Driven from draw(): the beat strength, and the clock the wet highlight travels on. */
+const U_TIME = { value: 0 };
+const U_PULSE = { value: 0 };
+
+/* A wet surface, not a painted one. Three things do the work, all of them in the material:
+   a clearcoat over a rougher base (a moist membrane over tissue rather than plastic), a warm
+   rim that stands in for light carried through the wall, and one virtual light circling in
+   front of the specimen so the highlight travels as it beats. The model is an atlas scan with
+   baked per-structure colours, so none of this can come from a texture. */
 function paletteMaterial(name: string, dim: number) {
-  const make = (hex: number, rough: number, metal: number, em: number) =>
-    new THREE.MeshStandardMaterial({
+  const make = (hex: number, rough: number, metal: number, em: number, coat = 1) => {
+    const mat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(hex).multiplyScalar(dim),
       roughness: rough,
       metalness: metal,
+      clearcoat: coat,
+      clearcoatRoughness: 0.46,
       emissive: new THREE.Color(hex).multiplyScalar(em),
       transparent: false,
       side: THREE.DoubleSide,
     });
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = U_TIME;
+      shader.uniforms.uPulse = U_PULSE;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vObjPos = position;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>
+          uniform float uTime;
+          uniform float uPulse;
+          varying vec3 vObjPos;
+          float ngHash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+          float ngNoise(vec3 p){
+            vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(mix(ngHash(i), ngHash(i + vec3(1,0,0)), f.x), mix(ngHash(i + vec3(0,1,0)), ngHash(i + vec3(1,1,0)), f.x), f.y),
+                       mix(mix(ngHash(i + vec3(0,0,1)), ngHash(i + vec3(1,0,1)), f.x), mix(ngHash(i + vec3(0,1,1)), ngHash(i + vec3(1,1,1)), f.x), f.y), f.z);
+          }`)
+        .replace('#include <opaque_fragment>', `
+          vec3 nW = normalize(vNormal);
+          vec3 vW = normalize(vViewPosition);
 
-  if (name.includes('valve')) return make(ANATOMY.valve, 0.5, 0.02, 0.04);
-  if (name.includes('pulmonary_artery') || name.includes('pulmonary_trunk')) return make(ANATOMY.pulmonaryArtery, 0.46, 0.1, 0.05);
-  if (name.includes('vein') || name.includes('cava')) return make(ANATOMY.vein, 0.48, 0.1, 0.05);
-  if (name.includes('vessel')) return make(ANATOMY.artery, 0.44, 0.1, 0.05);
-  if (name.includes('atrium')) return make(ANATOMY.atrium, 0.56, 0.06, 0.04);
-  return make(ANATOMY.myocardium, 0.58, 0.06, 0.04);
+          /* The surface is not one flat colour. Two octaves of grain, and a gradient of it that
+             bends the normal, so the wall has microrelief instead of a smooth painted skin. The
+             atlas mesh carries no texture and no uv set, so this is the only honest way to give
+             it one - generated, not photographed. */
+          float g1 = ngNoise(vObjPos * 190.0);
+          float g2 = ngNoise(vObjPos * 62.0);
+          float grain = 0.68 * g1 + 0.32 * g2;
+          float e = 0.0025;
+          float gx = ngNoise((vObjPos + vec3(e, 0.0, 0.0)) * 190.0) - g1;
+          float gy = ngNoise((vObjPos + vec3(0.0, e, 0.0)) * 190.0) - g1;
+          nW = normalize(nW + vec3(gx, gy, 0.0) * 9.0);
+
+          /* light carried through the wall: a wrapped diffuse plus a red-shifted edge */
+          float wrap = clamp(dot(nW, vW) * 0.5 + 0.5, 0.0, 1.0);
+          outgoingLight += vec3(0.30, 0.045, 0.035) * pow(1.0 - wrap, 2.2) * (0.55 + 0.45 * uPulse);
+          outgoingLight *= 0.80 + 0.40 * grain;
+          #include <opaque_fragment>`);
+    };
+    return mat;
+  };
+
+  /* One specimen, several tissues. The atlas mesh carries named structures and nothing else -
+     there is no material map to read - so the zones are the variation: the ventricular wall is
+     duller and darker than the atria, the fat that carries the coronaries is paler and much
+     rougher, the great vessels are smoother and greyer, the valves paler still. A single finish
+     over all of it is what makes a scan read as a model. */
+  if (name.includes('valve')) return make(ANATOMY.valve, 0.62, 0.01, 0.03, 0.18);
+  if (name.includes('fat') || name.includes('adipose')) return make(0xc9a99a, 0.86, 0.0, 0.02, 0.06);
+  if (name.includes('pulmonary_artery') || name.includes('pulmonary_trunk')) return make(ANATOMY.pulmonaryArtery, 0.44, 0.06, 0.03, 0.22);
+  if (name.includes('vein') || name.includes('cava')) return make(ANATOMY.vein, 0.46, 0.06, 0.03, 0.22);
+  if (name.includes('vessel')) return make(ANATOMY.artery, 0.40, 0.06, 0.03, 0.26);
+  if (name.includes('atrium')) return make(ANATOMY.atrium, 0.52, 0.03, 0.03, 0.30);
+  if (name.includes('left_ventricle') || name.includes('right_ventricle') || name.includes('septum')) return make(ANATOMY.myocardium, 0.58, 0.03, 0.03, 0.26);
+  return make(ANATOMY.myocardium, 0.56, 0.03, 0.03, 0.28);
 }
 
 function pivotFor(obj: THREE.Object3D, base: THREE.Vector3, axis: THREE.Vector3) {
@@ -79,21 +139,26 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier === 0 ? 2 : 1.5));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    /* photographed, not rendered: ACES rolls the highlights off instead of clipping them, and a
+       soft studio environment gives the surface something real to reflect - the shine comes from
+       the room now, not from a spotlight following the wall */
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.92;
     renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(30, 1, 0.001, 20);
 
-    scene.add(new THREE.AmbientLight(PALETTE.navy, 1.7));
-    const key = new THREE.DirectionalLight(0xfff2ee, 2.0);
+    scene.add(new THREE.AmbientLight(PALETTE.navy, 0.75));
+    const key = new THREE.DirectionalLight(0xfff2ee, 1.45);
     key.position.set(0.22, 0.34, 0.42);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdfe9ff, 0.6);
+    const fill = new THREE.DirectionalLight(0xdfe9ff, 0.42);
     fill.position.set(-0.4, 0.1, 0.3);
     scene.add(fill);
     // a low front fill so the recesses read as anatomy rather than holes
-    const front = new THREE.DirectionalLight(0xffe9e2, 0.5);
+    const front = new THREE.DirectionalLight(0xffe9e2, 0.34);
     front.position.set(0.1, -0.2, 0.6);
     scene.add(front);
     /* the accent rim: upper left, behind the specimen, so the left edge carries a bright
@@ -107,6 +172,12 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     const rim2 = new THREE.PointLight(PALETTE.teal, 0.5, 1.2, 2);
     rim2.position.set(-0.62, 0.05, -0.1);
     scene.add(rim2);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    scene.environmentIntensity = 0.38;
+    pmrem.dispose();
 
     const root = new THREE.Group();
     scene.add(root);
@@ -125,7 +196,8 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
     (window as any).__ngHeart = state;
 
     let specimen: THREE.Object3D | null = null;
-    let ventricles: { pivot: THREE.Group; lv: boolean }[] = [];
+    let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion }[] = [];
+    const vessels: { obj: THREE.Object3D; slow: boolean }[] = [];
     let atria: Rig['atria'] = [];
     /* bounding sphere radius, for a camera distance that stays put */
     let radius = 0.12;
@@ -180,8 +252,12 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
             /* the specimen's muscle tone is darker than the tissue the hero was built
                around, and against a near-black page it sinks. Lift the muscle only:
                the vessel colours stay as loaded so the coronaries keep their contrast */
-            const lift = name.includes('muscle') ? 1.34 : 1;
+            /* the atlas tone leads. The muscle is taken a shade darker and a little less
+               saturated - real myocardium is a dull red-brown, not a bright red - and lifted
+               only as far as it takes to keep it off the near-black page */
+            const lift = name.includes('muscle') ? 1.06 : 1;
             mat.color.copy((orig as any).color).multiplyScalar(state.dim * lift);
+            if (name.includes('muscle')) mat.color.offsetHSL(0, -0.07, -0.035);
             mat.emissive.copy(mat.color).multiplyScalar(name.includes('muscle') ? 0.1 : 0.05);
           }
           /* The right atrium wall is the one surface in this specimen whose normals
@@ -211,13 +287,16 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
           const name = (m.name || '').toLowerCase();
           if (ventricular.test(name)) {
             const p = pivotFor(m, lvBase, lvAxis);
-            if (p) ventricles.push({ pivot: p, lv: name.includes('left_ventricle') });
+            if (p) ventricles.push({ pivot: p, lv: name.includes('left_ventricle'), rest: p.quaternion.clone() });
           } else if (atrial.test(name)) {
             const centre = name.includes('left')
               ? new THREE.Vector3(-0.58, 0.41, -2.13)
               : new THREE.Vector3(-3.93, -0.95, 1.44);
             const base = centre.multiplyScalar(CM);
             atria.push({ obj: m, base });
+          } else if (/aorta|pulmonary_trunk|pulmonary_artery|cava/.test(name)) {
+            /* the great vessels move on their own, later clock; the vena cava barely moves */
+            vessels.push({ obj: m, slow: name.includes('cava') });
           }
         }
 
@@ -249,32 +328,54 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
       },
     );
 
-    function draw(seconds: number) {
-      const beat = TIMING.beat;
-      const t = (seconds % beat) / beat;
+    /* A resting heart at about 75 bpm, with the two things that make a beat read as a beat rather
+       than as a breath: the atria go first and the ventricles follow after the AV delay, and the
+       motion is shortening along the long axis with a little torsion, not a scale. */
+    const BEAT = 0.8;
+    const AV = 0.14;
+    const pulse = (p: number, a: number, b: number) => {
+      if (p <= a || p >= b) return 0;
+      const u = (p - a) / (b - a);
+      /* a fast squeeze and a slower release, which is what a contraction looks like */
+      return Math.pow(Math.sin(Math.PI * Math.pow(u, 0.72)), 2);
+    };
+    /* sinus rhythm is not metronomic: the interval wanders by a few percent, deterministically */
+    const phaseOf = (seconds: number) => {
+      let t = seconds;
+      let i = 0;
+      let len = BEAT;
+      while (t >= len) { t -= len; i += 1; len = BEAT * (1 + 0.045 * Math.sin(i * 2.399)); }
+      return t / len;
+    };
+    const TORSION = new THREE.Quaternion();
 
-      // systole: 0 -> 1 -> 0 across the first third of the cycle
-      const sys = state.forceContract ?? (t < 0.34 ? 0.5 - 0.5 * Math.cos((Math.PI * t) / 0.34) : 0);
-      // atrial kick late in the cycle, small and its own motion
-      const atr = t > 0.8 ? 0.5 - 0.5 * Math.cos((Math.PI * (t - 0.8)) / 0.2) : 0;
-      state.contract = Number(sys.toFixed(3));
+    function draw(seconds: number) {
+      const p = phaseOf(seconds);
+      const atrial = pulse(p, 0.0, 0.14);
+      const vent = pulse(p, AV, 0.52);
+      const late = pulse(p, 0.30, 0.72);
+      state.contract = Number(vent.toFixed(3));
 
       for (const v of ventricles) {
-        v.pivot.scale.set(1 + 0.055 * sys, 1 - 0.095 * sys, 1 + 0.055 * sys);
+        /* base to apex: the pivot's local Y is the long axis, so a shorter Y with a wider X/Z is
+           the wall thickening as the chamber empties. The amplitude is small on purpose - a
+           resting heart barely changes its outline. */
+        v.pivot.scale.set(1 + 0.026 * vent, 1 - 0.052 * vent, 1 + 0.026 * vent);
+        TORSION.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.05 * vent);
+        v.pivot.quaternion.copy(v.rest).multiply(TORSION);
       }
       for (const a of atria) {
-        a.obj.scale.setScalar(1 - 0.05 * atr);
+        a.obj.scale.setScalar(1 - 0.032 * atrial);
       }
-      /* this specimen is six structure meshes with no shared vertices: squeezing the
-         ventricular wall on its own would open a seam at the valves, so the opening
-         beat moves the whole specimen and the CSS pulse carries the resting rhythm */
-      if (!ventricles.length && specimen) {
-        specimen.scale.set(1 + 0.012 * sys, 1 - 0.02 * sys, 1 + 0.012 * sys);
+      for (const g of vessels) {
+        g.obj.scale.setScalar(1 + (g.slow ? 0.004 : 0.012) * late);
       }
 
       /* the specimen has a cut face: a full revolution would show the chambers
          from inside, so the hero sways within the exterior arc instead */
       root.rotation.y = state.yaw ?? SWAY_CENTRE + SWAY * Math.sin((seconds * Math.PI * 2) / SWAY_PERIOD);
+      U_TIME.value = seconds;
+      U_PULSE.value = vent;
       renderer.render(scene, camera);
       state.frames += 1;
       state.draws = renderer.info.render.calls;
@@ -286,7 +387,13 @@ export function Heart3D({ onReady }: { onReady?: () => void }) {
        is a CSS transform on the frame it left behind, which costs the main thread nothing. Drawing
        sixty frames a second forever was the most expensive thing on the page, and a heartbeat does
        not need three.js to keep time. */
-    const INTRO_MS = 1700;
+    /* long enough to carry two beats and to let the highlight travel across the wall, short
+       enough that it is over before the background field finishes its own intro: two live
+       WebGL layers at once is the one thing this page cannot afford. */
+    const INTRO_MS = 4200;
+    /* a handle for measurement and for the harness: draw(t) renders one frame at time t */
+    (window as unknown as { __ngHeart?: unknown }).__ngHeart = { draw, state };
+
     function loop() {
       raf = requestAnimationFrame(loop);
       if (document.hidden) return;
