@@ -670,8 +670,8 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <p className="sim-guide-foot">
               The guide is a reference, not a checklist. Any drug that moves the right variable helps this patient,
               whichever one it is — and a drug that moves the wrong one will hurt them.
-              The MAP alarm sounds when the pressure has been below 65 for eight seconds and clears at 67.
-              That pair is this simulation's choice, not a published monitoring standard.
+              The MAP alarm sounds when the pressure has been below 63 for eight seconds and clears at 65,
+              the target. The pair is this simulation's setting, not a published monitoring standard.
             </p>
           </div>
         )}

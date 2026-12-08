@@ -514,13 +514,15 @@ export class Sim {
     const v = this.v;
     const g = this.limits;
     const list: Alarm[] = [];
-    /* Hysteresis, so the tone follows the numbers rather than chattering on them: it fires
-       when the pressure has been under the target for 8 s, and it clears 2 mmHg above the
-       target. A two-second dip does not fire it and a MAP sitting on the line does not flap. */
-    if (v.map < g.mapLo) { if (this.mapBelowSince < 0) this.mapBelowSince = this.t; }
+    /* The alarm means "below target", so it fires 2 mmHg under the target and stops the
+       moment the target is reached - the way a nurse sets it. Hysteresis only keeps it from
+       chattering: it fires after 8 s continuously below 63 and clears at 65, so a two-second
+       dip does not fire it and the dose that reaches target does silence it. */
+    const mapFire = g.mapLo - 2;
+    if (v.map < mapFire) { if (this.mapBelowSince < 0) this.mapBelowSince = this.t; }
     else this.mapBelowSince = -1;
     if (!this.mapAlarmOn && this.mapBelowSince >= 0 && this.t - this.mapBelowSince >= 8) this.mapAlarmOn = true;
-    if (this.mapAlarmOn && v.map >= g.mapLo + 2) this.mapAlarmOn = false;
+    if (this.mapAlarmOn && v.map >= g.mapLo) this.mapAlarmOn = false;
     if (this.mapAlarmOn) {
       list.push({ id: 'map', text: 'MAP below target', tone: v.map < g.mapLo - 6 ? 'danger' : 'warn', since: this.t });
     }
