@@ -1892,7 +1892,15 @@ def emit(rows,probe=False):
     _rows=sum(c['count'] for c in countries)
     if _rows<1000:
         raise SystemExit(f"feed_guard: {_rows} rows is under the 1000 minimum; refusing to write {os.path.join(base,'index.json')}")
-    doc={'generated_at':now,'countries':countries}
+    # The checked/unchecked counts are written here so the page can read them instead of the
+    # checker's own report, which lags the feed and made a well-read feed look unread (owner,
+    # 2026-12-08). Counted the same way the badge on each card is counted: a row is checked when
+    # it carries a real reading in last_checked, and nothing here changes a row.
+    _chk=[r['last_checked'] for c in countries for r in c['jobs'] if r.get('last_checked')]
+    doc={'generated_at':now,
+         'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
+                       'checked_through':max(_chk) if _chk else None,'counted_from':'last_checked'},
+         'countries':countries}
     wjson(os.path.join(base,'index.json'),doc)
     # The manifest carries every country in the site's coverage, with count 0 where there
     # is nothing and no file to fetch (owner, 2026-12-08). The zeros come from COUNTRIES,
