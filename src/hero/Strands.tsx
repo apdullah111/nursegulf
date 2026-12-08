@@ -23,8 +23,6 @@ import { webglAvailable, detectTier, prefersReducedMotion } from '../scene/quali
 type Props = { onReady?: () => void };
 
 const INTRO_S = 6.4;
-/* the wall-clock cap: a device too slow to draw gets the still frame rather than an endless loop */
-const INTRO_MS = 12000;
 
 const VERT = `
 varying vec2 vUv;
@@ -152,11 +150,15 @@ export function Strands({ onReady }: Props) {
     let elapsed = 0;
     let last = 0;
     let lastDraw = 0;
+    let slowRun = 0;
+    let hiddenAt = 0;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
     const narrowNow = () => (el.clientWidth || 1) / Math.max(1, el.clientHeight || 1) < 0.95;
     /* a soft field hides resolution: drawing it below device pixel ratio costs nothing visible */
-    const dpr = narrowNow() ? 0.9 : tier === 0 ? 1.2 : 1.0;
+    /* a soft noise field survives a coarse buffer: on a phone it is drawn at roughly a third
+       of the device pixels and upscaled, which is a battery cost before it is a frame cost */
+    const dpr = narrowNow() ? 0.55 : tier === 0 ? 1.2 : 1.0;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr));
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
@@ -215,12 +217,20 @@ export function Strands({ onReady }: Props) {
       raf = requestAnimationFrame(loop);
       if (document.hidden) return;
       if (!started) { started = now; last = now; }
-      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      const raw = Math.max(0, (now - last) / 1000);
+      const dt = Math.min(0.05, raw);
       last = now;
       elapsed += dt;
       /* 30 fps is plenty for a drift this slow and halves what the layer costs */
       if (now - lastDraw >= 33) { lastDraw = now; draw(elapsed); }
-      if (elapsed > INTRO_S || now - started > INTRO_MS) {
+      /* The intro runs on the wall clock. It used to run on `elapsed`, which is clamped per
+         frame, so a device drawing at 20 fps took 12.8 seconds to finish a 6.4 second intro
+         and the only thing that ended it was a separate twelve-second cap. A device that
+         cannot hold the field gets the still frame early: six frames in a row under 12 fps
+         and the intro ends here, on the frame it has. */
+      slowRun = raw > 0.08 ? slowRun + 1 : 0;
+      const wall = (now - started) / 1000;
+      if (wall >= INTRO_S || slowRun >= 6) {
         stop();
         el.classList.add('helix-still');
         draw(elapsed);
@@ -250,6 +260,25 @@ export function Strands({ onReady }: Props) {
     };
     window.addEventListener('resize', onResize);
 
+    /* a hidden tab stops the loop instead of ticking a frame callback it will not draw;
+       the time spent hidden does not count against the intro */
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (running) { hiddenAt = performance.now(); stop(); }
+        return;
+      }
+      if (!hiddenAt || still || el.classList.contains('helix-still')) return;
+      started += performance.now() - hiddenAt;
+      hiddenAt = 0;
+      slowRun = 0;
+      last = performance.now();
+      lastDraw = 0;
+      running = true;
+      state.running = true;
+      raf = requestAnimationFrame(loop);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     /* off-screen it costs nothing */
     const io = new IntersectionObserver((entries) => {
       const visible = entries.some((e) => e.isIntersecting);
@@ -264,6 +293,7 @@ export function Strands({ onReady }: Props) {
       stop();
       io.disconnect();
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
       quad.geometry.dispose();
       material.dispose();
       renderer.dispose();

@@ -31,10 +31,11 @@
 }
 @keyframes helixIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* after the loop stops, the frame it left drifts on the compositor: no draw calls, still alive */
+/* after the loop stops, the frame it left drifts on the compositor: no draw calls, still alive.
+   No will-change: the transform animation promotes the layer while it runs, and a layer kept
+   promoted for a picture that has stopped moving is a cost with nothing behind it. */
 .hero-helix.helix-still canvas {
   animation: helixDrift 150s ease-in-out infinite alternate;
-  will-change: transform;
 }
 @keyframes helixDrift {
   from { transform: scale(1.01) translate3d(0, 0, 0); }
@@ -253,6 +254,9 @@
   .hero-stat { grid-area: stat; }
   .hero-cards { grid-area: cards; }
   .hero-helix { inset: -32px -24% -16px -24%; }
+  /* the drift is a compositor cost on a layer taller than the screen, and on a phone it is
+     not worth it: the field simply holds the frame it stopped on */
+  .hero-helix.helix-still canvas { animation: none; }
 }
 @media (max-width: 600px) {
   .hero-cards { gap: 16px; }
