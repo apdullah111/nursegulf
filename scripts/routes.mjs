@@ -23,3 +23,16 @@ export const ROUTES = [
   { id: 'nclex', path: 'pathway/nclex', priority: '0.8', changefreq: 'monthly' },
   { id: 'india', path: 'pathway/india', priority: '0.8', changefreq: 'monthly' },
 ];
+
+/**
+ * App routes that are rendered by React but now ship a real block of content in their served HTML,
+ * so they may be listed in the sitemap. A route belongs here only when scripts/app-blocks.mjs gives
+ * it a block: the prerender step fails the build if one of these ends up with an empty #root, which
+ * is what keeps the sitemap from advertising a shell.
+ */
+export const APP_ROUTES_WITH_BLOCKS = [
+  { id: 'practice', path: 'practice', priority: '0.9', changefreq: 'monthly' },
+  { id: 'mock', path: 'mock', priority: '0.9', changefreq: 'monthly' },
+  { id: 'learn', path: 'learn', priority: '0.8', changefreq: 'monthly' },
+  { id: 'cases', path: 'cases', priority: '0.8', changefreq: 'monthly' },
+];

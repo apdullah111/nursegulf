@@ -10,13 +10,14 @@
  * scripts/prerender.mjs fails the build if routes.mjs and PRERENDER_ROUTES drift apart.
  */
 import fs from 'fs';
-import { ROUTES } from './routes.mjs';
+import { ROUTES, APP_ROUTES_WITH_BLOCKS } from './routes.mjs';
 import { SITE_URL } from './site.mjs';
 
 const BASE = SITE_URL;
 
 const today = new Date().toISOString().slice(0, 10);
-const body = ROUTES.map((r) => {
+const all = [...ROUTES, ...APP_ROUTES_WITH_BLOCKS];
+const body = all.map((r) => {
   const loc = r.path ? `${BASE}${r.path}/` : BASE;
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`;
 }).join('\n');
@@ -25,4 +26,4 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 fs.mkdirSync('public', { recursive: true });
 fs.writeFileSync('public/sitemap.xml', xml);
 fs.writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
-console.log(`sitemap: ${ROUTES.length} url(s) written from scripts/routes.mjs`);
+console.log(`sitemap: ${all.length} url(s) written from scripts/routes.mjs`);

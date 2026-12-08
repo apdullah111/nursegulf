@@ -1337,7 +1337,14 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
     : bank.casesByTrack?.[track]?.first?.screens ?? null;
   const options = [
     { id: 'quick', title: track === 'nclex' ? 'Quick practice run' : 'Quick mock', items: poolCount == null ? null : Math.min(20, poolCount), minutes: Math.round(20 * spec.paceMinutes), blurb: track === 'nclex' ? 'Twenty items in the app\u2019s own practice interface. Practice, not the exam, and it does not wear the exam chrome.' : 'A short timed set across every section, to check your pace.' },
-    { id: 'case', title: 'Case study set', items: caseScreens, minutes: Math.round(((caseScreens || 6) * spec.paceMinutes)), blurb: 'One full case study: six linked screens, one per clinical-judgment step.', caseId: cases[0]?.id },
+    { id: 'case', title: 'Case study set', items: caseScreens, minutes: Math.round(((caseScreens || 6) * spec.paceMinutes)),
+      /* The sentence has to describe the set the button will actually open: it said "six linked
+         screens" while the Gulf sets are four, which is the kind of prose that goes stale the moment
+         a set is written to a different step count. The badge was already generated; this now is. */
+      blurb: caseScreens
+        ? `One full case study: ${caseScreens} linked screens, one per clinical-judgment step.`
+        : 'One full case study, one screen per clinical-judgment step.',
+      caseId: cases[0]?.id },
     { id: 'half', title: 'Half mock', items: poolCount == null ? null : Math.min(Math.round(full / 2), poolCount), minutes: Math.round((full / 2) * spec.paceMinutes), blurb: 'Half the real length, with the real proportions.' },
     { id: 'full', title: 'Full simulation', items: full, minutes: examMinutes, blurb: track === 'nclex' ? `${full} items, the official minimum, up to ${Math.round(examMinutes / 60)} hours: the real exam adapts between ${spec.minItems} and ${spec.maxItems} items inside that clock.` : `${full} items, ${Math.round(examMinutes / 60)} hours, the real interface and the real clock.` },
   /* The case card used to be hidden on the Gulf track because the SNLE simulation is four-option

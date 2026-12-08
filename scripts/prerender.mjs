@@ -9,6 +9,11 @@ import fs from 'fs';
 import path from 'path';
 import { ROUTES } from './routes.mjs';
 import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
+import { appBlock, BLOCK_ROUTES } from './app-blocks.mjs';
+
+/* The graph is built inside the SSR loop; the app shells are written after it and carry the same
+   nodes, so the last one built is kept here rather than duplicated. */
+let SITE_GRAPH_OUT = null;
 
 const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
@@ -124,6 +129,7 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
         'https://nursegulf.substack.com/',
         'https://substack.com/@nursegulf',
         'https://medium.com/@nursegulf',
+        'https://www.tiktok.com/@nurse_gulf',
       ],
     },
     {
@@ -141,6 +147,7 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
      a BreadcrumbList for the pathway pages. Article/TechArticle is deliberately absent: Google
      requires an image and an author for that rich result and this site has neither, and shipping a
      type whose required fields are missing would be worse than shipping none. */
+  SITE_GRAPH_OUT = SITE_GRAPH;
   const graph = rel === ''
     ? SITE_GRAPH
     : [...SITE_GRAPH,
@@ -202,7 +209,23 @@ for (const rel of APP_PATHS || []) {
   const license = rel === 'credits'
     ? '<div class="wrap" style="padding:24px 0"><h1>Credits</h1><p>3D anatomy models: BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>.</p></div>'
     : '';
-  const out = license ? html.replace('<div id="root"></div>', '<div id="root">' + license + '</div>') : html;
+  /* App routes get their block from scripts/app-blocks.mjs. It sits inside #root, so React replaces
+     it on mount and nobody reads it twice. */
+  /* The founder line is part of the shell, not only of React: a page whose only mention of the
+     person is inside a script is a page where a crawler reads a Person node asserting a founder and
+     sees nobody. So it goes into #root on every app route as well, and React replaces it on mount. */
+  /* The app shells carry the same graph as the SSR pages, so a crawler reading /practice/ alone
+     still finds the Organization, Person and WebSite with the same @id. */
+  const appGraph = SITE_GRAPH_OUT
+    ? JSON.stringify({ '@context': 'https://schema.org', '@graph': SITE_GRAPH_OUT }).replace(/</g, '\\u003c')
+    : '';
+  const htmlWithGraph = appGraph
+    ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
+    : html;
+  const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
+  const block = license || appBlock(rel);
+  const injected = block ? block + FOUNDER : FOUNDER;
+  const out = htmlWithGraph.replace('<div id="root"></div>', '<div id="root">' + injected + '</div>');
   const dir = path.join(DIST, rel);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), out);
@@ -212,5 +235,22 @@ for (const rel of APP_PATHS || []) {
 // GitHub Pages serves 404.html for a path with no file. It has to be the app shell, or a deep
 // link that arrives before the prerendered files exist would show Pages' own 404.
 fs.writeFileSync(path.join(DIST, '404.html'), shellWithTags);
+
+/* A route that is in the sitemap and produced an empty #root is the defect this whole step exists to
+   prevent: a crawler gets nothing and the sitemap told it the page was worth visiting. Fail loudly. */
+const empty = [];
+for (const id of BLOCK_ROUTES) {
+  const file = path.join(DIST, id, 'index.html');
+  const served = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  /* Text inside #root, with the inline scripts removed: the shell carries a JSON summary script
+     before </body>, and a naive first-</div> match either stops too early or reads that script. */
+  const after = served.slice(served.indexOf('<div id="root">') + '<div id="root">'.length).split('</body>')[0];
+  const root = after.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!root) empty.push(id);
+}
+if (empty.length) {
+  console.error('prerender: FAILED - these routes are in the sitemap but serve an empty #root: ' + empty.join(', '));
+  process.exit(1);
+}
 
 console.log(`prerender: ${written} page(s) written, ${appPages} app route page(s), 404.html copied`);
