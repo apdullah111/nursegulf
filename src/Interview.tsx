@@ -15,20 +15,42 @@ import './interview.css';
  */
 
 /** The countries in the order a nurse here looks for them; anything else follows alphabetically. */
-const COUNTRY_ORDER = ['Egypt', 'Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
+const COUNTRY_ORDER = ['Egypt', 'Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'United Kingdom', 'Ireland', 'Germany', 'United States', 'Singapore', 'New Zealand'];
 
 const countryRank = (c: string) => {
   const i = COUNTRY_ORDER.indexOf(c);
   return i < 0 ? COUNTRY_ORDER.length : i;
 };
 
-const SourceLine = ({ label, url }: { label?: string; url?: string | null }) => {
-  if (!label) return null;
-  return (
-    <p className="iv-src">
-      {url ? <a href={url} target="_blank" rel="noopener noreferrer">{label}</a> : <span>{label}</span>}
-    </p>
-  );
+type SourceRef = { kind?: 'document' | 'policy' | null; label?: string; url?: string | null };
+
+/**
+ * Where an item came from, and nothing where it came from nowhere.
+ *
+ * Renders when the source has a url, or when its kind says it is a policy - a local hospital rule
+ * with no document behind it, which is a real provenance and must not look like a citation. A label
+ * with no url and no kind is a placeholder and renders as absence: no line, no reserved space,
+ * nothing, because a citation-shaped line with nothing behind it teaches a reader that the sources
+ * here are decorative.
+ *
+ * The policy line is one text node on purpose. Mark and label in separate spans with a dot between
+ * them let the separator collapse to nothing in a flex row - it shipped that way once and read
+ * "Local policyControlled drugs policy". Text cannot collapse.
+ */
+const SourceLine = ({ source }: { source?: SourceRef | null }) => {
+  if (!source) return null;
+  const kind = source.kind ?? (source.url ? 'document' : null);
+  if (kind === 'policy') {
+    return <p className="iv-src iv-src--policy">Local policy · {source.label}</p>;
+  }
+  if (kind === 'document' && source.label) {
+    return (
+      <p className="iv-src">
+        {source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> : <span>{source.label}</span>}
+      </p>
+    );
+  }
+  return null;
 };
 
 const Tile = ({ c, big }: { c: Collection; big?: boolean }) => (
@@ -69,7 +91,7 @@ const QuestionCard = ({ item, index }: { item: Item; index: number }) => (
     <p className="iv-answer">{answerOf(item)}</p>
     {item.why ? <p className="iv-why">{item.why}</p> : null}
     {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
-    {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
+    <SourceLine source={item.source} />
     {!item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
   </article>
 );
@@ -86,7 +108,7 @@ const Read = ({ c }: { c: Collection }) => {
           <ul className="iv-route">
             {(c.hiring.lines || []).map((line) => <li key={line}>{line}</li>)}
           </ul>
-          {c.hiring.source ? <SourceLine label={c.hiring.source.label} url={c.hiring.source.url} /> : null}
+          <SourceLine source={c.hiring.source} />
         </section>
       ) : null}
 
@@ -96,7 +118,7 @@ const Read = ({ c }: { c: Collection }) => {
           {reports.map((r) => (
             <div className="iv-report" key={r.text}>
               <p>{r.text}</p>
-              {r.source ? <SourceLine label={r.source.label} url={r.source.url} /> : null}
+              <SourceLine source={r.source} />
             </div>
           ))}
           {accounts.map((item, i) => <QuestionCard item={item} index={i} key={item.id} />)}
@@ -196,7 +218,7 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
           <p className="iv-verdict">{ok ? 'Correct' : `Not quite. The answer is: ${answerOf(item)}`}</p>
           {item.why ? <p className="iv-why">{item.why}</p> : null}
           {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
-          {item.source ? <SourceLine label={item.source.label} url={item.source.url} /> : null}
+          <SourceLine source={item.source} />
           {!item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
           <button className="btn s" onClick={next}>{at + 1 >= items.length ? 'See the result' : 'Next question'}</button>
         </div>

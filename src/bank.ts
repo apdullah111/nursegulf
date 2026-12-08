@@ -15,7 +15,8 @@ export type ItemType = 'mcq' | 'sata' | 'cloze' | 'highlight' | 'matrix' | 'bowt
 
 export type Exhibit = { label: string; body: string };
 
-export type SourceLine = { title: string; fullTitle: string; url: string; section: string; licence: string; line: string };
+export type SourceLine = { title: string; fullTitle: string; url: string; section: string; licence: string; line: string;
+  /** a document, or a local policy with no document behind it */ kind?: 'document' | 'policy' | null };
 
 export type Item = {
   id: string;

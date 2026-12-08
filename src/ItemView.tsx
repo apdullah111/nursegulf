@@ -557,6 +557,10 @@ export function Explanations({ item }: { item: Item }) {
   const rowNotes = item.itemType === 'matrix' ? (item.rowNotes || []) : [];
   const kp = (item.keyPoint || '').trim();
   const dupKey = kp.length > 20 && item.explanationCorrect.toLowerCase().includes(kp.toLowerCase().slice(0, 40));
+  /* Only a real source is printed: one with a url, or a policy that has no document behind it. A
+     label with neither is a placeholder, and the rule is the same one the interview pages use - it
+     renders nothing rather than a citation-shaped line with nothing behind it. */
+  const realSources = (item.sources || []).filter((s) => (s.url || '').trim() !== '' || s.kind === 'policy');
   return (
     <div className="expl">
       <section className="expl-block expl-right">
@@ -597,9 +601,9 @@ export function Explanations({ item }: { item: Item }) {
           with no source renders nothing here at all - no empty line, no placeholder - since a gap
           printed on every unsourced item would announce an unfinished bank on every question.
           The shape and the licence rule live in scripts/source-line.mjs. */}
-      {(item.sources || []).map((s, i) => (
+      {realSources.map((s, i) => (
         <p className="note expl-src" key={i}>
-          {item.sources!.length > 1 ? `Source ${i + 1}: ` : 'Source: '}
+          {s.kind === 'policy' ? 'Local policy \u00b7 ' : realSources.length > 1 ? `Source ${i + 1}: ` : 'Source: '}
           {s.url ? (
             <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.fullTitle !== s.title ? s.fullTitle : undefined}>
               {s.title}

@@ -26,7 +26,10 @@ import path from 'path';
 
 const BANK = 'public/interview/bank.json';
 const DIST = 'dist';
-const SRC_LINE = /class="iv-src"/g;
+/* The policy line carries a second class (`iv-src iv-src--policy`), so the count matches the
+   attribute rather than the exact string: a check that only knows one spelling of the line would
+   report a policy line as missing while the page was showing it. */
+const SRC_LINE = /class="iv-src(?:\s[^"]*)?"/g;
 
 const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
@@ -65,18 +68,30 @@ export function shapeProblems(bank) {
   return problems;
 }
 
+/** A source prints when it says where it came from: a url, or a kind of policy, which is a local
+ *  hospital rule with no document behind it and is still a real provenance. A label with neither is
+ *  a placeholder, and the renderer prints nothing for it - no line, no reserved space - so the count
+ *  expects nothing for it either. Counting a placeholder as a line is what let 141 questions publish
+ *  a citation-shaped line with nothing behind it. */
+export function renders(source) {
+  if (!source || !isPlainObject(source)) return false;
+  if (source.kind === 'policy') return true;
+  return typeof source.url === 'string' && source.url.trim() !== '';
+}
+
 /** What the page must show, counted from the bank the same way the Read view renders it. */
 export function expectedLines(c) {
   const all = (c.items || []).length;
-  const items = (c.items || []).filter((i) => i && i.source).length;
-  const hiring = c.hiring && c.hiring.source ? 1 : 0;
-  const reports = (c.notes || []).filter((r) => r && r.source).length;
+  const items = (c.items || []).filter((i) => i && renders(i.source)).length;
+  const hiring = c.hiring && renders(c.hiring.source) ? 1 : 0;
+  const reports = (c.notes || []).filter((r) => r && renders(r.source)).length;
   return { all, items, sourceless: all - items, hiring, reports, total: items + hiring + reports };
 }
 
 export function countProblems(bank, distDir) {
   const problems = [];
   const rows = [];
+  const rosterOnly = [];
   for (const c of bank.collections || []) {
     const file = path.join(distDir, 'interview', c.id, 'index.html');
     const want = expectedLines(c);
@@ -87,8 +102,12 @@ export function countProblems(bank, distDir) {
     const html = fs.readFileSync(file, 'utf8');
     const got = (html.match(SRC_LINE) || []).length;
     rows.push({ id: c.id, ...want, got });
-    if (want.all === 0) {
-      problems.push(`${c.id}: the bank holds no items, so a page with no source lines proves nothing`);
+    if (want.total === 0) {
+      /* A roster-only collection has no questions and no hiring source to cite, so its page has
+         nothing to prove about source lines. It is counted and reported rather than asserted on -
+         but a line appearing on such a page is still a problem, because nothing there owns one. */
+      if (got === 0) { rosterOnly.push(c.id); continue; }
+      problems.push(`${c.id}: ${got} source line(s) on a page whose collection has no items and no hiring source`);
       continue;
     }
     if (got !== want.total) {
@@ -100,7 +119,7 @@ export function countProblems(bank, distDir) {
       );
     }
   }
-  return { problems, rows };
+  return { problems, rows, rosterOnly };
 }
 
 function loadBank(file = BANK) {
@@ -109,7 +128,7 @@ function loadBank(file = BANK) {
 
 function printRows(rows) {
   for (const r of rows) {
-    console.log(`  ${r.id.padEnd(14)} items ${String(r.all).padStart(3)}${r.sourceless ? ` (${r.sourceless} with no source)` : ''} + hiring ${r.hiring} + reports ${r.reports} = ${String(r.total).padStart(3)}  |  on the page ${String(r.got).padStart(3)}  ${r.got === r.total ? 'ok' : 'MISMATCH'}`);
+    console.log(`  ${r.id.padEnd(14)} items ${String(r.all).padStart(3)}${r.sourceless ? ` (${r.sourceless} with no line)` : ''} + hiring ${r.hiring} + reports ${r.reports} = ${String(r.total).padStart(3)}  |  on the page ${String(r.got).padStart(3)}  ${r.got === r.total ? 'ok' : 'MISMATCH'}`);
   }
 }
 
@@ -148,7 +167,7 @@ function selfTest() {
      a page with one line too many, and a page that is not there at all. The bank has two items
      and one source, so an item with no source is counted as zero lines rather than failing. */
   const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'iv-src-'));
-  const bank = { collections: [{ id: 'x', items: [{ id: 'a', source: { label: 'x', url: null } }, { id: 'b' }] }] };
+  const bank = { collections: [{ id: 'x', items: [{ id: 'a', source: { label: 'x', url: 'https://example.test/a' } }, { id: 'b' }] }] };
   const page = (n) => `<article class="iv-q"></article>${'<p class="iv-src"><span>x</span></p>'.repeat(n)}`;
   fs.mkdirSync(path.join(tmp, 'interview', 'x'), { recursive: true });
   fs.writeFileSync(path.join(tmp, 'interview', 'x', 'index.html'), page(1));
@@ -165,9 +184,26 @@ function selfTest() {
   fs.rmSync(path.join(tmp, 'interview', 'x', 'index.html'));
   if (countProblems(bank, tmp).problems.length) ok += 1;
   else console.error('self-test FAILED: the count check accepts a missing page');
+
+  /* A placeholder - a label with no url and no kind - prints nothing, and a policy prints a line
+     with no url behind it. The count has to agree with both or it disagrees with the page. */
+  const mixed = { collections: [{ id: 'y', items: [
+    { id: 'a', source: { label: 'General preparation', url: null } },
+    { id: 'b', source: { label: 'Controlled drugs policy', kind: 'policy' } },
+  ] }] };
+  fs.mkdirSync(path.join(tmp, 'interview', 'y'), { recursive: true });
+  const policyLine = '<p class="iv-src iv-src--policy">Local policy \u00b7 Controlled drugs policy</p>';
+  fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), policyLine);
+  if (countProblems(mixed, tmp).problems.length) {
+    console.error('self-test FAILED: the count check does not expect exactly the policy line and no placeholder line');
+    process.exit(1);
+  }
+  fs.writeFileSync(path.join(tmp, 'interview', 'y', 'index.html'), page(2));
+  if (countProblems(mixed, tmp).problems.length) ok += 1;
+  else console.error('self-test FAILED: the count check accepts a line printed for a placeholder source');
   fs.rmSync(tmp, { recursive: true, force: true });
 
-  const kinds = cases.length + 3;
+  const kinds = cases.length + 4;
   if (ok !== kinds) {
     console.error(`self-test: ${ok} of ${kinds} bad cases rejected`);
     process.exit(1);
@@ -198,8 +234,9 @@ if (arg === '--self-test') {
   console.log(`interview sources: ${withSource} of ${all} item(s) carry an object source with a label` +
     (none.length ? `; ${none.length} carry none on purpose: ${none.join(', ')}` : ''));
 } else if (arg === '--count') {
-  const { problems, rows } = countProblems(loadBank(), DIST);
+  const { problems, rows, rosterOnly } = countProblems(loadBank(), DIST);
   printRows(rows);
+  if (rosterOnly.length) console.log(`  roster-only collection(s) with no items and no hiring source, not asserted on: ${rosterOnly.length} (${rosterOnly.join(', ')})`);
   if (problems.length) {
     console.error(`FAIL: ${problems.length} collection(s) do not match the bank:`);
     for (const p of problems) console.error(`  ${p}`);

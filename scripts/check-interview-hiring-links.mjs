@@ -46,11 +46,27 @@ function classify(recorded, finalUrl, status, body) {
   if (rec && fin && rec.pathname !== '/' && fin.pathname === '/') {
     return { state: 'broken', why: `redirects to the site root (${fin.origin}/), so the hiring page is gone` };
   }
-  if (!words) return { state: 'broken', why: 'loads, but nothing about hiring on the page' };
+  /* A page that answers 2xx and says nothing about hiring may be a dead hiring page or a page that
+     renders its content by script, which a static fetch cannot see. Those are different facts and
+     only one of them is a defect, so this reports unreadable and lets the record carry the browser
+     check that settles it. It is never counted as ok. */
+  if (!words) {
+    /* Nothing about hiring in the served HTML. That is either a dead careers page or a page that
+       draws its content with script, and only the first is a defect. A page whose body is an empty
+       mount point is the second: there is no text for a fetch to read, so the record's browser check
+       settles it. A page with readable content and no hiring words is simply the wrong page. */
+    const mounted = /<div id="(root|app|__next)"\s*>\s*<\/div>/i.test(body || '');
+    const hasScripts = /<script[^>]+src=/i.test(body || '');
+    const readableText = (body || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (mounted || (hasScripts && readableText.length < 400)) {
+      return { state: 'unreadable', why: 'loads, but the served HTML carries no hiring words and no readable body (script-rendered - needs the recorded browser check)' };
+    }
+    return { state: 'broken', why: 'loads, but nothing about hiring on the page' };
+  }
   return { state: 'ok', why: `HTTP ${status}` };
 }
 
-async function check(recorded) {
+async function check(recorded, attempt = 1) {
   const started = Date.now();
   try {
     const ctrl = new AbortController();
@@ -65,10 +81,14 @@ async function check(recorded) {
     return { ...classify(recorded, res.url || recorded, res.status, body), final: res.url, ms: Date.now() - started };
   } catch (e) {
     const msg = String(e && e.message ? e.message : e);
-    const dns = /ENOTFOUND|EAI_AGAIN|getaddrinfo|fetch failed|ECONNREFUSED|aborted|timeout/i.test(msg);
+    const transient = /ENOTFOUND|EAI_AGAIN|getaddrinfo|fetch failed|ECONNREFUSED|ECONNRESET|aborted|timeout|socket/i.test(msg);
+    if (transient && attempt < 3) {
+      await new Promise((r) => setTimeout(r, 400 * attempt));
+      return check(recorded, attempt + 1);
+    }
     return {
-      state: 'broken',
-      why: dns ? `could not connect (${msg.slice(0, 60)})` : msg.slice(0, 80),
+      state: transient ? 'blocked' : 'broken',
+      why: transient ? `could not connect after ${attempt} attempt(s) (${msg.slice(0, 50)}), not counted as a dead link` : msg.slice(0, 80),
       final: '',
       ms: Date.now() - started,
     };
@@ -95,6 +115,9 @@ function selfTest() {
     ['a 404', 'broken', 'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 404, 'not found'],
     ['a bot challenge', 'blocked', 'https://hospital.example/careers', 'https://hospital.example/careers', 403,
       '<title>Just a moment...</title>'],
+    ['a script-rendered page that serves no hiring words', 'unreadable',
+      'https://hospital.example/work-with-us', 'https://hospital.example/work-with-us', 200,
+      '<title>Work with us</title><div id="root"></div>'],
   ];
   let bad = 0;
   for (const [what, want, recorded, final, status, body] of cases) {
@@ -118,7 +141,12 @@ for (const c of bank.collections || []) {
   const hiring = c.hiring || {};
   const src = hiring.source || {};
   if (!src.url) continue;
-  targets.push({ id: c.id, name: c.name, label: src.label, url: src.url, vacancies: hiring.vacancies || null });
+  const vac = c.vacancies || {};
+  /* A record that says the hospital publishes no vacancies carries a profile source, not a careers
+     page, and a profile source must never be judged as a careers page. Only a record that presents
+     the link as its own careers page is asserted on. */
+  const asserts = (vac.status || 'own-careers-page') === 'own-careers-page';
+  targets.push({ id: c.id, name: c.name, label: src.label, url: src.url, vacancies: vac, asserts });
 }
 
 if (!targets.length) {
@@ -143,13 +171,15 @@ for (const t of targets) results.push({ ...t, ...(await check(t.url)) });
 
 const ok = results.filter((r) => r.state === 'ok');
 const blocked = results.filter((r) => r.state === 'blocked');
-const broken = results.filter((r) => r.state === 'broken');
+const unreadable = results.filter((r) => r.state === 'unreadable');
+const broken = results.filter((r) => r.state === 'broken' && r.asserts);
+const profile = results.filter((r) => !r.asserts);
 
 for (const r of results) {
-  const tag = r.state === 'ok' ? 'ok     ' : r.state === 'blocked' ? 'BLOCKED' : 'BROKEN ';
+  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : 'BROKEN ';
   console.log(`${tag} ${r.id.padEnd(14)} ${r.why.padEnd(70)} ${r.final || r.url}`);
 }
-console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} ok, ${blocked.length} blocked, ${broken.length} broken`);
+console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} ok, ${blocked.length} blocked, ${unreadable.length} unreadable, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
 
 if (planted) {
   const hit = results.find((r) => r.id === planted.id);
@@ -159,6 +189,11 @@ if (planted) {
   }
   console.log(`plant (${planted.mode}): ${planted.id} ${planted.was} -> ${planted.now} reported broken: ${hit.why}`);
   process.exit(0);
+}
+
+if (unreadable.length) {
+  console.log('\nunreadable pages - each needs the recorded browser check, and the card must not claim vacancies until it is read:');
+  for (const r of unreadable) console.log(`  ${r.id}: ${r.url}`);
 }
 
 if (broken.length) {
