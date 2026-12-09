@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 3583 rows, 2197 rest on terms that have been read and passed, and 1386 sit on sources whose
+Of 3612 rows, 2248 rest on terms that have been read and passed, and 1364 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -52,14 +52,13 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | Ramsay Health Care (SmartRecruiters) | AU | 132 | **passed** | Terms read: the clauses on content concern material users submit, with no prohibition on listing postings. | before 2026-12-09 |
 | Sheikh Shakhbout Medical City | AE | 68 | **passed** | No terms page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
 | DRK Kliniken Berlin | DE | 58 | **passed** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Uniklinik Koeln | DE | 56 | **passed** | Read in full in the browser: nothing restricts the material; both copying clauses bind the subscribing employer, not a reader. | 2026-12-09 |
 | Aster DM Healthcare | AE/QA/OM | 40 | **passed** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
 | Charite Berlin | DE | 23 | **passed** | Read in full: the Impressum carries a bare copyright notice, no prohibition found. | 2026-12-09 |
 | NMC Healthcare | AE | 19 | **passed** | Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found. | 2026-12-09 |
 | Fakeeh Care | SA | 13 | **passed** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
 | KFSHRC | SA | 11 | **passed** | Read in full: no prohibition on copying or republishing. | before 2026-12-09 |
-| Saudi Hospital | JO | 4 | **passed** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
 | Taiba | KW | 2 | **passed** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
-| Muscat Private Hospital | OM | 1 | **passed** | Personal and non-commercial use only, with no ban on automated access: rows carry facts and a link, so the restriction is respected. | 2026-12-09 |
 | I Work for NSW (NSW public sector) | AU | 493 | *unread* | Terms page not read yet. | not read |
 | Te Whatu Ora | NZ | 232 | *unread* | Terms page not read yet. | not read |
 | careers.pageuppeople.com/532 (SA Health) | AU | 186 | *unread* | Terms page not read yet. | not read |
@@ -73,16 +72,13 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | careers.easternhealth.org.au | AU | 17 | *unread* | Terms page not read yet. | not read |
 | careers.wh.org.au | AU | 17 | *unread* | Terms page not read yet. | not read |
 | careers.alfredhealth.org.au | AU | 16 | *unread* | Terms page not read yet. | not read |
-| American Hospital Dubai | AE | 15 | *unread* | Home page answers 403; with the browser line. | not read |
 | HMG | SA | 9 | *unread* | Terms page is a JavaScript shell and has not been read yet. | not read |
-| Wuzzuf | EG | 6 | *unread* | Home page answers 403; with the browser line. | not read |
 | careers.rch.org.au | AU | 6 | *unread* | Terms page not read yet. | not read |
 | Forasna | EG | 4 | *unread* | Home page answers 403; with the browser line. | not read |
 | LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
 | Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
 | JHAH | SA | 3 | *unread* | Terms page not read yet. | not read |
 | AMH | BH | 1 | *unread* | Only a privacy policy is published on the site; still looking for terms. | not read |
-| Badr Al Samaa Hospitals | OM | 1 | *unread* | Home page answers 403; with the browser line. | not read |
 | Ibn Al-Nafees | BH | 1 | *unread* | No terms page found on the site. | not read |
 | careers.petermac.org | AU | 1 | *unread* | Terms page not read yet. | not read |
 
@@ -95,11 +91,10 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 - **HMG** - 9 postings - read from talents.hmg.com - robots allowed, checked 9 Dec 2026.
 - **JHAH** - 3 postings - read from careers.jhah.com - robots allowed, checked 9 Dec 2026.
 
-### United Arab Emirates (AE) - 102 postings
+### United Arab Emirates (AE) - 87 postings
 
 - **Sheikh Shakhbout Medical City** - 68 postings - read from fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 - **NMC Healthcare** - 19 postings - read from eiby.fa.em2.oraclecloud.com - robots allowed, checked 9 Dec 2026.
-- **American Hospital Dubai** - 15 postings - read from fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 
 ### Qatar (QA) - 7 postings
 
@@ -109,15 +104,12 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 - **Taiba** - 2 postings - read from careers.taibahospital.com - robots allowed, checked 9 Dec 2026.
 
-### Oman (OM) - 10 postings
+### Oman (OM) - 9 postings
 
 - **Aster DM Healthcare** - 8 postings - read from hcdt.fa.us2.oraclecloud.com - robots allowed, checked 9 Dec 2026.
-- **Muscat Private Hospital** - 1 postings - read from muscatprivatehospital.com - robots allowed, checked 9 Dec 2026.
-- **Badr Al Samaa Hospitals** - 1 postings - read from badralsamaahospitals.com - robots allowed, checked 9 Dec 2026.
 
-### Jordan (JO) - 4 postings
+### Jordan (JO) - no board in the feed yet
 
-- **Saudi Hospital** - 4 postings - read from www.alsaudihospital.com - robots allowed, checked 9 Dec 2026.
 
 ### Lebanon (LB) - 4 postings
 
@@ -161,8 +153,9 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 - **CHS** - 998 postings - read from jobs.chs.net - robots allowed, checked 9 Dec 2026.
 - **Mayo Clinic** - 357 postings - read from fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com, Mayo's own Oracle career site - robots allowed, checked 9 Dec 2026; terms read 9 Dec 2026, no prohibition on copying or republishing.
 
-### Germany (DE) - 552 postings
+### Germany (DE) - 608 postings
 
+- **Uniklinik Koeln** - 56 postings - read from jobs-uk-koeln.onlyfy.jobs - robots allowed, checked 9 Dec 2026; terms read 9 Dec 2026, the only copying clauses bind the subscribing employer, not a reader.
 - **Asklepios** - 336 postings - read from karriere.asklepios.com - robots allowed, checked 9 Dec 2026.
 - **Vivantes Berlin** - 135 postings - read from karriere.vivantes.de - robots allowed, checked 9 Dec 2026.
 - **DRK Kliniken Berlin** - 58 postings - read from jobs.drk-kliniken-berlin.de - robots allowed, checked 9 Dec 2026.
@@ -172,9 +165,8 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 - **MyCareersFuture** - 2075 postings - read from www.mycareersfuture.gov.sg - robots allowed, checked 9 Dec 2026.
 
-### Egypt (EG) - 10 postings
+### Egypt (EG) - 4 postings
 
-- **Wuzzuf** - 6 postings - read from wuzzuf.net - robots allowed, checked 9 Dec 2026.
 - **Forasna** - 4 postings - read from forasna.com - robots allowed, checked 9 Dec 2026.
 
 ### India (IN) - 25 postings
@@ -191,11 +183,23 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 ## Boards left out, and why
 
+- **Wuzzuf** (6 postings, Egypt) - out 9 December 2026. Their terms ban reproducing, republishing or
+  publicly displaying the material and limit use to personal and non-commercial purposes: a restriction
+  on the material itself, which catches facts and a link as surely as it catches a copy.
+- **Badr Al Samaa Hospitals** (1 posting, Oman) - out 9 December 2026. Their usage agreement sits at a
+  /privacy-policy/ URL and restricts use of the material.
+- **American Hospital Dubai** (15 postings, United Arab Emirates) - out 9 December 2026. No general
+  terms page exists; the patient portal terms prohibit automated extraction and reproduction, which is
+  taken as the organisation's stated position.
+- **Muscat Private Hospital** (1 posting, Oman) - out 9 December 2026. Personal and non-commercial use
+  only; this feed is public, so the restriction applies to us.
+- **Saudi Hospital** (4 postings, Jordan) - out 9 December 2026. No terms page was read, only the home
+  page's copyright line, and nothing stays in the feed on unread terms.
 - **Mediclinic** (3 postings, United Arab Emirates) - out 9 December 2026. Their terms allow a user to
   use information from the site "for its own personal and non-commercial use" and state that "under no
   circumstances may a user ... reproduce, transcribe, store in a retrieval system ... or retransmit in
   any form" what they obtain from it. Personal use plus an explicit ban on reproducing, so out.
-- **Uniklinik Koeln** (56 postings, Germany) - out 9 December 2026. The postings are served by the
+- (withdrawn) **Uniklinik Koeln** was out and is back in on 9 December 2026 after the browser read. Original note: out 9 December 2026. The postings are served by the
   onlyfy.jobs platform, whose terms we could not read: the terms page and its PDF both answer with a
   JavaScript shell rather than the text. The employer's own Impressum carries a bare copyright notice,
   which would pass, but the platform that serves the postings is the board, so the rows come out until
