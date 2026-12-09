@@ -1674,7 +1674,8 @@ EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de',
 # source name rather than host because SEHA, SSMC and AUBMC share Oracle tenants with each other.
 EXCLUDED_SOURCES=('SEHA','Zulekha Hospital','AUBMC','Michigan Medicine','Mediclinic',
                  'Wuzzuf','Badr Al Samaa Hospitals','American Hospital Dubai','Muscat Private Hospital','Saudi Hospital',
-                 'I Work for NSW (NSW public sector)','Job Bank Canada','Queensland Health (SmartJobs)')
+                 'I Work for NSW (NSW public sector)','Job Bank Canada','Queensland Health (SmartJobs)',
+                 'JHAH')
 def excluded_host(u):
     try: h=urllib.parse.urlsplit(u or '').netloc.lower()
     except Exception: return False
