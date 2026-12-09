@@ -7,11 +7,18 @@
 // because a dead link announces itself.
 //
 // Each link is classified:
-//   ok      2xx, and the page it lands on mentions hiring in English or Arabic
-//   blocked 401, 403, 406, 429 or a bot-challenge page. Not broken: a person gets through where a
-//           script does not, and the record should say so rather than the URL being churned
-//   broken  404 or 410, a DNS or connection failure, a redirect to the site root when the recorded
-//           URL pointed deeper, or a 2xx page with no hiring words on it
+//   ok          2xx, and the page it lands on mentions hiring in English or Arabic
+//   blocked     401, 403, 406, 429 or a bot-challenge page. Not broken: a person gets through where a
+//               script does not, and the record should say so rather than the URL being churned
+//   broken      404 or 410, a redirect to the site root when the recorded URL pointed deeper, or a
+//               2xx page with no hiring words on it. These are defects on the card and fail the build
+//   unreachable the host did not answer: a Cloudflare 52x origin timeout, a 502 or 504, a DNS or
+//               connection failure. That says nothing about whether the page exists, so it does not
+//               fail the build. It is recorded instead, with the status and the time, in
+//               reports/hiring-links-unreachable.json and printed as a summary, so a link that is
+//               down tonight is visibly unverified rather than silently passed. A link that stays
+//               unreachable for days is a card that should stop promising vacancies, and the record
+//               above is what shows it.
 //
 // Plants, so the checker can be seen to fail rather than assumed to work:
 //   --plant=dead      one hospital's URL replaced with a host that does not exist
@@ -25,6 +32,11 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/6
 const TIMEOUT_MS = 25000;
 const HIRING_WORDS = ['nurs', 'vacanc', 'career', 'recruit', 'apply', 'وظائف', 'توظيف', 'التوظيف', 'شاغر'];
 const BLOCK_CODES = new Set([401, 403, 406, 429, 451, 503]);
+/* The host did not answer. 52x is Cloudflare's family for an origin that timed out or dropped the
+   connection, 502 and 504 are the same fact from another proxy. None of them is evidence that the
+   page is gone, so none of them is a dead link. */
+const UNREACHABLE_CODES = new Set([502, 504, 520, 521, 522, 523, 524, 525, 526, 527, 529]);
+const UNREACHABLE_REPORT = 'reports/hiring-links-unreachable.json';
 const BLOCK_TITLES = ['just a moment', 'attention required', 'access denied', 'are you a robot', 'captcha'];
 
 const args = process.argv.slice(2);
@@ -39,7 +51,10 @@ function classify(recorded, finalUrl, status, body) {
     return { state: 'blocked', why: `HTTP ${status || 'challenge'}, bot protection rather than a dead page` };
   }
   if (status === 404 || status === 410) return { state: 'broken', why: `HTTP ${status}` };
-  if (status < 200 || status >= 300) return { state: 'broken', why: `HTTP ${status}` };
+  if (UNREACHABLE_CODES.has(status)) {
+    return { state: 'unreachable', why: `HTTP ${status}, the host did not answer`, status };
+  }
+  if (status < 200 || status >= 300) return { state: 'broken', why: `HTTP ${status}`, status };
   let rec = null;
   let fin = null;
   try { rec = new URL(recorded); fin = new URL(finalUrl); } catch { /* not a URL */ }
@@ -87,7 +102,7 @@ async function check(recorded, attempt = 1) {
       return check(recorded, attempt + 1);
     }
     return {
-      state: transient ? 'blocked' : 'broken',
+      state: transient ? 'unreachable' : 'broken',
       why: transient ? `could not connect after ${attempt} attempt(s) (${msg.slice(0, 50)}), not counted as a dead link` : msg.slice(0, 80),
       final: '',
       ms: Date.now() - started,
@@ -118,6 +133,11 @@ function selfTest() {
     ['a script-rendered page that serves no hiring words', 'unreadable',
       'https://hospital.example/work-with-us', 'https://hospital.example/work-with-us', 200,
       '<title>Work with us</title><div id="root"></div>'],
+    ['a Cloudflare 522 origin timeout', 'unreachable',
+      'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 522, 'error'],
+    ['a 504 from the proxy', 'unreachable',
+      'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 504, 'gateway timeout'],
+    ['a 410 gone', 'broken', 'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 410, 'gone'],
   ];
   let bad = 0;
   for (const [what, want, recorded, final, status, body] of cases) {
@@ -146,6 +166,10 @@ for (const c of bank.collections || []) {
      page, and a profile source must never be judged as a careers page. Only a record that presents
      the link as its own careers page is asserted on. */
   const asserts = (vac.status || 'own-careers-page') === 'own-careers-page';
+  /* A retired card is not served: it has no page, no tile and no link for anyone to follow, so its
+     hiring URL is not a claim this site makes and a dead one there is not this build's defect.
+     Checking it anyway holds the whole site hostage to a card that was taken off the wall. */
+  if (c.retired) continue;
   targets.push({ id: c.id, name: c.name, label: src.label, url: src.url, vacancies: vac, asserts });
 }
 
@@ -157,13 +181,34 @@ if (!targets.length) {
 /* The plant replaces the first hospital that has a link, so the run proves the checker can fail
    without needing the record to be wrong. */
 let planted = null;
+const deepTargets = targets.filter((t) => { try { return new URL(t.url).pathname !== '/'; } catch { return false; } });
+const plantVictim = targets.find((t) => t.id === 'kfshrc') || deepTargets[0] || targets[0];
+
+if (PLANT === 'homepage') {
+  /* The homepage plant has to keep the recorded deep link and move only where the fetch lands, or there
+     is no redirect for the rule to catch: overwriting the recorded URL with the site root makes the
+     link the root it was recorded as, and the rule never fires. So this fetches the site's own root and
+     classifies the deep link against it, which is exactly the case this whole check exists for. */
+  const rootUrl = new URL('/', plantVictim.url).toString();
+  let got;
+  try {
+    const res = await fetch(rootUrl, { redirect: 'follow', headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml' } });
+    got = classify(plantVictim.url, res.url || rootUrl, res.status, await res.text());
+  } catch (e) {
+    got = { state: 'unreachable', why: `could not fetch the site root (${String(e.message || e).slice(0, 40)})` };
+  }
+  if (got.state !== 'broken') {
+    console.error(`interview-hiring-links: FAILED - the homepage plant was not caught (${plantVictim.id} ${plantVictim.url} against its root came back ${got.state}).`);
+    process.exit(1);
+  }
+  console.log(`plant (homepage): ${plantVictim.id} ${plantVictim.url} -> ${rootUrl} reported broken: ${got.why}`);
+  process.exit(0);
+}
+
 if (PLANT) {
-  const victim = targets.find((t) => t.id === 'kfshrc') || targets[0];
-  const url = PLANT === 'dead'
-    ? 'https://this-host-does-not-exist.invalid/careers'
-    : new URL('/', victim.url).toString();
-  planted = { id: victim.id, was: victim.url, now: url, mode: PLANT };
-  victim.url = url;
+  const url = 'https://this-host-does-not-exist.invalid/careers';
+  planted = { id: plantVictim.id, was: plantVictim.url, now: url, mode: PLANT };
+  plantVictim.url = url;
 }
 
 const results = [];
@@ -173,27 +218,45 @@ const ok = results.filter((r) => r.state === 'ok');
 const blocked = results.filter((r) => r.state === 'blocked');
 const unreadable = results.filter((r) => r.state === 'unreadable');
 const broken = results.filter((r) => r.state === 'broken' && r.asserts);
+const unreachable = results.filter((r) => r.state === 'unreachable');
 const profile = results.filter((r) => !r.asserts);
 
 for (const r of results) {
-  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : 'BROKEN ';
+  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : r.state === 'unreachable' ? 'UNREACH' : 'BROKEN ';
   console.log(`${tag} ${r.id.padEnd(14)} ${r.why.padEnd(70)} ${r.final || r.url}`);
 }
-console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} ok, ${blocked.length} blocked, ${unreadable.length} unreadable, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
+console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} ok, ${blocked.length} blocked, ${unreadable.length} unreadable, ${unreachable.length} unreachable, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
 
 if (planted) {
   const hit = results.find((r) => r.id === planted.id);
-  if (hit.state !== 'broken') {
+  /* The dead plant is a host that does not resolve, which is unreachable rather than broken. Both
+     are caught; neither is allowed to pass as ok. The homepage plant must still be broken. */
+  const want = planted.mode === 'dead' ? ['unreachable', 'broken'] : ['broken'];
+  if (!want.includes(hit.state)) {
     console.error(`interview-hiring-links: FAILED - the ${planted.mode} plant was not caught (${planted.id} came back ${hit.state}).`);
     process.exit(1);
   }
-  console.log(`plant (${planted.mode}): ${planted.id} ${planted.was} -> ${planted.now} reported broken: ${hit.why}`);
+  console.log(`plant (${planted.mode}): ${planted.id} ${planted.was} -> ${planted.now} reported ${hit.state}: ${hit.why}`);
   process.exit(0);
 }
 
 if (unreadable.length) {
   console.log('\nunreadable pages - each needs the recorded browser check, and the card must not claim vacancies until it is read:');
   for (const r of unreadable) console.log(`  ${r.id}: ${r.url}`);
+}
+
+/* Unreachable is a fact worth keeping, not a pass. It goes to a file with the status and the time so
+   the next run, and the person watching, can see how long a link has been down without reading a log. */
+if (unreachable.length) {
+  const report = {
+    checked_at: new Date().toISOString(),
+    note: 'Links whose host did not answer. Not evidence that the page is gone; evidence that it could not be read. A link unreachable for days means the card should stop claiming vacancies there.',
+    links: unreachable.map((r) => ({ id: r.id, url: r.url, status: r.status || null, why: r.why, at: new Date().toISOString() })),
+  };
+  fs.mkdirSync('reports', { recursive: true });
+  fs.writeFileSync(UNREACHABLE_REPORT, JSON.stringify(report, null, 2) + '\n');
+  console.log(`\nunreachable hosts - recorded in ${UNREACHABLE_REPORT}, not counted as dead links:`);
+  for (const r of unreachable) console.log(`  ${r.id}: ${r.url} - ${r.why}`);
 }
 
 if (broken.length) {
