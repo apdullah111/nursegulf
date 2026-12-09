@@ -68,6 +68,9 @@ export type Collection = {
   profile?: string | null;
   /** the order the section lists them in: the owner's order first, then the rest */
   rank?: number;
+  /** taken off the site on the owner's word: no card, no page, no sitemap entry, no photographs.
+   *  Set by the roster; nothing is published while it is true, and clearing it publishes again. */
+  retired?: boolean;
   logo?: string | null;
   /** the page the logo was taken from, recorded next to the asset the way a question records its source */
   logo_source?: string | null;
