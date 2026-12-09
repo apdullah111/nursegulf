@@ -35,7 +35,7 @@
 /* One ratio for every hospital page, so each opens the same way: 3:2, cover, never a
    card twice the height of the next. The logo chip stays capped well under its file size. */
 .iv-photo{margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-3);overflow:hidden;background:var(--surface-2)}
-.iv-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.iv-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:var(--surface-2,#eef3f4)}
 .iv-back{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 2px;margin:2px 0 10px;
   color:var(--ink-2);font:600 var(--fs-small)/1 var(--ff-body);cursor:pointer}
 .iv-back:hover{color:var(--ink)}

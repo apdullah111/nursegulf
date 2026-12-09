@@ -87,7 +87,7 @@ for (const c of bank.collections || []) {
       continue;
     }
     /* What the frame keeps after object-fit: cover. */
-    const kept = Math.min(size.w, Math.round(size.h * shape));
+    const kept = isCover ? size.w : Math.min(size.w, Math.round(size.h * shape)); /* covers are letterboxed, never cropped: measure native width */
     if (kept < floor) {
       const failing = size.h * shape < size.w ? 'height' : 'width';
       problems.push(`${c.id}: ${src} is ${size.w}x${size.h}, which keeps ${kept}px of width as a ${role}, under the ${floor}px floor. ${failing === 'height' ? `Its width (${size.w}) is fine; its height (${size.h}) is what fails the shape.` : `Its width (${size.w}) is what fails.`}`);
