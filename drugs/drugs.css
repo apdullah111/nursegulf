@@ -1,0 +1,252 @@
+/* ==========================================================================
+   ICU drug library  ·  drugs.css
+
+   The shell and the content shapes for the drug pages. The fragments carry the site's class names
+   and nothing else, so this file is the whole of how a drug page looks: the dark surface, the site's
+   type scale, the header and footer, and the shapes the pages actually use. It reads the tokens from
+   tokens.css, which is emitted above it, so a change to the palette reaches these pages without
+   anyone editing them.
+   ========================================================================== */
+
+/* The site's two faces, shipped with these pages rather than borrowed from the app bundle: a static
+   page cannot reach the hashed font files vite emits for the app, and a drug page set in the
+   system sans is the clearest possible sign that it was built by something else. */
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  src: url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+
+html { background: var(--c-bg); }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font: var(--fs-body)/var(--lh-body) var(--ff-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* headings are the site's heading face, at the site's tracking */
+.ng-idx h1, .idx-group h2, .dcard h3, .ng-drug h1 { font-family: var(--ff-head); letter-spacing: -.015em; }
+
+/* ------------------------------------------------------------------ header */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(7, 13, 16, .88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-line);
+}
+.top-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 12px 18px; }
+.wordmark { color: var(--c-ink); font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+.nav-d { display: flex; gap: 16px; margin-left: auto; flex-wrap: wrap; }
+.nav-d a { color: var(--c-ink-2); text-decoration: none; font-size: 14px; }
+.nav-d a:hover, .nav-d a[aria-current="page"] { color: var(--c-accent-ink); }
+/* On a phone the bar is one row that scrolls rather than a bar that wraps: seven links wrapping put
+   one of them alone on a line under the others, which reads as broken before anyone has read a
+   word. The app has the same problem solved its own way, with a bar at the bottom; a static page
+   cannot mount that, so it keeps one row and lets it scroll. */
+@media (max-width: 720px) {
+  .top-in { flex-wrap: nowrap; gap: 12px; padding: 10px 14px; }
+  .nav-d { flex-wrap: nowrap; gap: 12px; margin-left: auto; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav-d::-webkit-scrollbar { display: none; }
+  .nav-d a { font-size: 13px; }
+  /* the row ends at the screen edge, and the fade says the row continues rather than that a link
+     was cut off */
+  .nav-d { mask-image: linear-gradient(to right, #000 88%, transparent); -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); }
+}
+
+/* ------------------------------------------------------------------ the page */
+.ng-drug { max-width: 820px; margin: 0 auto; padding: 30px 18px 64px; }
+.ng-drug h1 { font-size: clamp(26px, 4.4vw, 34px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
+.ng-drug .sub { font-size: 17px; color: var(--c-ink-2); margin: 0 0 8px; font-weight: 600; }
+.ng-drug p { margin: 0 0 12px; }
+/* a table followed straight by its prose needs the gap the paragraph margin cannot give it */
+.ng-drug table + p, .ng-drug table + p.basis { margin-top: 12px; }
+.ng-drug a { color: var(--c-accent-ink); text-decoration: none; border-bottom: 1px solid var(--c-accent-line); }
+.ng-drug a:hover { border-bottom-color: var(--c-accent-bright); }
+
+/* The class line. On most pages it is a label, but on a thin page it is the sentence that says what
+   the record does and does not contain, so it is set at reading size and the tier badge is a small
+   marker inside that sentence rather than the subject of it. */
+.ng-drug .klass { font-size: 15px; line-height: 1.6; color: var(--c-ink-2); margin: 0 0 18px; }
+
+.ng-drug h2 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--c-ink-3); font-weight: 700;
+  margin: 30px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--c-line);
+  /* the header is sticky, so an in-page jump must land below it rather than under it */
+  scroll-margin-top: 72px;
+}
+
+.ng-drug ul { margin: 8px 0 0; padding-left: 20px; }
+.ng-drug li { margin: 6px 0; }
+
+/* the paragraph that says why this drug is on the page */
+.ng-drug .why { border-left: 3px solid var(--c-accent-line); padding: 2px 0 2px 14px; color: var(--c-ink-2); margin: 0 0 18px; }
+
+/* the one thing to get right */
+.ng-drug .keyharm {
+  background: var(--c-danger-soft); border: 1px solid var(--c-danger-line);
+  border-left: 4px solid var(--c-danger); border-radius: 10px;
+  padding: 12px 14px; margin: 0 0 18px;
+}
+.ng-drug .keyharm strong { color: var(--c-danger-ink); }
+
+/* A guideline dose is one citation. The document line comes first and stays in the same block as
+   the statement it supports, so a reader who reads only the first line knows which document the
+   dose came from. The generator may emit the document line as its own paragraph; the shell folds
+   the two together at render time (see foldGuidelineCitations). */
+.ng-drug .guideline { border-left: 3px solid var(--c-accent-line); padding-left: 14px; margin: 0 0 16px; }
+.ng-drug .gcite { font-size: 14px; line-height: 1.55; color: var(--c-ink-2); margin: 0 0 8px; }
+/* a retrieval date is one token: it must not break across the hyphen */
+.ng-drug .gret { white-space: nowrap; }
+.ng-drug .gstat { margin: 0; }
+
+/* tables: dose, sources, comparison */
+.ng-drug table { border-collapse: collapse; width: 100%; margin: 10px 0 0; font-size: 14px; }
+.ng-drug th, .ng-drug td { border-bottom: 1px solid var(--c-line); text-align: left; padding: 8px; vertical-align: top; }
+.ng-drug th { color: var(--c-ink-3); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.ng-drug table.dose td:first-child { width: 34%; color: var(--c-ink-3); }
+.ng-drug table.sources { font-size: 13px; }
+.ng-drug table.sources td:first-child { color: var(--c-ink-3); white-space: nowrap; }
+.ng-drug table.compare { font-size: 12.5px; }
+.ng-drug table.compare th, .ng-drug table.compare td { padding: 7px 6px; }
+
+/* a citation marker, the quote beside a source, and the tier badge */
+.ng-drug .s { color: var(--c-ink-3); font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.ng-drug .q { color: var(--c-ink-2); }
+/* a citation marker inside a cell is a reference, not a token: it wraps. The shell's own markers are
+   short and stay on one line, which is right there and wrong here: a source table on a phone was
+   1225px wide because one span would not break. */
+.ng-drug td .s, .ng-drug th .s { white-space: normal; overflow-wrap: anywhere; }
+.ng-drug table { table-layout: auto; }
+/* On a phone a dense table has two honest options: compress until the columns are three words wide,
+   or keep its width and scroll inside its wrapper. The generator already wraps every table in
+   .tw, so it scrolls; the min-width is what stops it choosing compression instead. The label face
+   also drops its uppercase tracking at this size, which is where the light version had the room. */
+.ng-drug .badge {
+  display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  border: 1px solid var(--c-line-strong); border-radius: 6px; padding: 0 6px;
+  color: var(--c-ink-3); margin: 0 4px; vertical-align: 1px;
+}
+
+/* the list of drugs the library does not carry, and why */
+.ng-drug ul.omissions li { color: var(--c-ink-2); }
+.ng-drug ul.omissions strong { color: var(--c-ink); }
+
+/* ------------------------------------------------------------------ footer */
+.foot { border-top: 1px solid var(--c-line); margin-top: 40px; }
+.foot-in { max-width: 1080px; margin: 0 auto; padding: 22px 18px; color: var(--c-ink-3); font-size: 13px; }
+.foot-in p { margin: 0 0 6px; }
+.foot-founder { color: var(--c-ink-2); }
+.foot-links a { color: var(--c-ink-3); text-decoration: none; margin-right: 14px; border-bottom: 1px solid var(--c-line); }
+.foot-links a:hover { color: var(--c-accent-ink); }
+
+
+/* ------------------------------------------------------------------- index
+   The section's front door. It reads the same tokens as the app, so a visitor arriving from the
+   app does not land in a different website: the dark ground, the --fs-* scale, the --sp-* rhythm,
+   the --r-* corners and the --dur-* times are the site's, not this section's. */
+.ng-idx { max-width: 1080px; margin: 0 auto; padding: var(--sp-7) var(--sp-4) var(--sp-9); }
+.idx-hero { margin: 0 0 var(--sp-5); }
+.idx-hero h1 { font-size: var(--fs-page-l); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 var(--sp-3); }
+.idx-lede { font-size: var(--fs-lead); line-height: 1.6; color: var(--c-ink-2); margin: 0 0 var(--sp-2); max-width: 68ch; }
+.idx-scope { font-size: var(--fs-small); color: var(--c-ink-3); margin: 0; }
+.idx-scope a { color: var(--c-accent-ink); text-decoration: none; border-bottom: 1px solid var(--c-accent-line); }
+.idx-scope a:hover { border-bottom-color: var(--c-accent-bright); }
+@media (max-width: 640px) {
+  .ng-idx { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
+  .idx-hero h1 { font-size: var(--fs-page); }
+}
+
+/* the three record types, explained once at the top: a pill has to mean something before a reader
+   meets it on a card */
+.dkey { list-style: none; margin: 0 0 var(--sp-6); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-2); border: 1px solid var(--c-line); border-radius: var(--r-3); background: var(--c-surface); }
+.dkey li { display: flex; align-items: baseline; gap: var(--sp-3); font-size: var(--fs-small); color: var(--c-ink-2); margin: 0; }
+
+.dpill { flex: none; display: inline-block; font-size: var(--fs-micro); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); padding: 2px 9px; color: var(--c-ink-3); white-space: nowrap; }
+.dpill.deep { color: var(--c-accent-ink); border-color: var(--c-accent-line); background: var(--c-accent-soft); }
+.dpill.thin { color: var(--c-warn-ink); border-color: var(--c-warn-line); background: var(--c-warn-soft); }
+.dpill.rate { color: var(--c-ok-ink); border-color: var(--c-ok-line); background: var(--c-ok-soft); }
+
+.idx-jump { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-6); }
+.idx-jump a { font-size: var(--fs-small); color: var(--c-ink-2); text-decoration: none; border: 1px solid var(--c-line); border-radius: var(--r-pill); padding: 5px 11px; transition: color var(--dur-2) var(--ease-soft), border-color var(--dur-2) var(--ease-soft), background var(--dur-2) var(--ease-soft); }
+.idx-jump a:hover { color: var(--c-accent-ink); border-color: var(--c-accent-line); background: var(--c-accent-soft); }
+.idx-jump b { color: var(--c-ink-3); font-weight: 700; margin-left: 6px; }
+
+.idx-group { margin: 0 0 var(--sp-7); }
+.idx-group h2 { display: flex; align-items: baseline; gap: var(--sp-3); font-size: var(--fs-sec); color: var(--c-ink); margin: 0 0 var(--sp-4); padding: 0 0 var(--sp-2); border-bottom: 1px solid var(--c-line); scroll-margin-top: 84px; }
+.idx-group .gid { font-size: var(--fs-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); }
+.idx-group .gcount { margin-left: auto; font-size: var(--fs-meta); color: var(--c-ink-3); font-weight: 400; }
+
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-3); }
+.dcard { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-4); color: inherit; text-decoration: none; transition: border-color var(--dur-2) var(--ease-soft), background var(--dur-2) var(--ease-soft), transform var(--dur-3) var(--ease-spring); }
+.dcard:hover { border-color: var(--c-line-strong); background: var(--c-surface-2); transform: translateY(-2px); }
+.dcard:focus-visible { outline: var(--ring-w) solid var(--ring-c); outline-offset: 2px; }
+.dcard-top { display: flex; align-items: baseline; gap: var(--sp-2); justify-content: space-between; }
+.dcard h3 { font-size: var(--fs-card); margin: 0; color: var(--c-ink); letter-spacing: -.01em; }
+.dcard-inn { font-size: var(--fs-meta); color: var(--c-ink-3); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.dcard-klass { font-size: var(--fs-small); color: var(--c-ink-2); }
+.dcard-note { font-size: var(--fs-meta); color: var(--c-ink-3); padding-left: var(--sp-2); border-left: 2px solid var(--c-line-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dcard-f { display: grid; gap: 3px; }
+.dcard .frow { display: grid; grid-template-columns: 58px 1fr; gap: var(--sp-2); align-items: baseline; }
+.dcard .fk { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: .06em; color: var(--c-ink-3); }
+.dcard .fv { font-size: var(--fs-small); color: var(--c-ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dcard-harm { font-size: var(--fs-small); color: var(--c-ink-2); border-top: 1px solid var(--c-line); padding-top: var(--sp-2); }
+.dcard .hlabel { display: block; font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: .06em; color: var(--c-danger-ink); margin-bottom: 2px; }
+.dcard .htext { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dcard-foot { margin-top: auto; padding-top: var(--sp-2); display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-meta); color: var(--c-ink-3); border-top: 1px solid var(--c-line); }
+.dcard-go { color: var(--c-accent-ink); }
+
+
+/* ------------------------------------------------- the generated documents
+   The 138 pages and the index were emitted before this stylesheet existed, each carrying the same
+   2,375-byte inline block on a light ground. They link this file now and carry no style of their
+   own, so the palette, the scale and the motion are decided here once for the whole section. The
+   class names are the generator's and stay as they are: a page's body is its own, and renaming a
+   class would be a change to 140 bodies for no reader's benefit. */
+.ng-drug .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: var(--fs-small); color: var(--c-ink-3); margin: 0 0 var(--sp-4); }
+.ng-drug .crumbs a { color: var(--c-ink-2); text-decoration: none; border-bottom: 1px solid var(--c-line); }
+.ng-drug .crumbs a:hover { color: var(--c-accent-ink); border-bottom-color: var(--c-accent-line); }
+.ng-drug .grp { font-size: var(--fs-small); color: var(--c-ink-3); }
+.ng-drug .band { background: var(--c-warn-soft); border: 1px solid var(--c-warn-line); border-radius: var(--r-2); padding: var(--sp-3); margin: 0 0 var(--sp-4); font-weight: 600; color: var(--c-ink); }
+.ng-drug .tw { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ng-drug .est td { background: var(--c-warn-soft); }
+.ng-drug .est td:first-child { border-left: 3px solid var(--c-warn-line); }
+.ng-drug .est-badge { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--c-warn-line); border-radius: var(--r-1); padding: 1px 6px; color: var(--c-warn-ink); background: transparent; white-space: nowrap; }
+.ng-drug .q { color: var(--c-ink-2); }
+/* a citation marker inside a cell is a reference, not a token: it wraps. The shell's own markers are
+   short and stay on one line, which is right there and wrong here: a source table on a phone was
+   1225px wide because one span would not break. */
+.ng-drug td .s, .ng-drug th .s { white-space: normal; overflow-wrap: anywhere; }
+.ng-drug table { table-layout: auto; }
+/* On a phone a dense table has two honest options: compress until the columns are three words wide,
+   or keep its width and scroll inside its wrapper. The generator already wraps every table in
+   .tw, so it scrolls; the min-width is what stops it choosing compression instead. The label face
+   also drops its uppercase tracking at this size, which is where the light version had the room. */
+/* the disclaimer the generator writes inside the page, not the site footer under it */
+.ng-drug footer { margin-top: var(--sp-6); border-top: 1px solid var(--c-line); padding-top: var(--sp-3); color: var(--c-ink-3); font-size: var(--fs-small); }
+
+/* The three-column tables are the ones a phone cannot hold: a label, a value and the source it came
+   from. Above the breakpoint they stay tables, because three comfortable columns is what a table is
+   for. Below it each row becomes a stacked row - label, then value, then source, in that order -
+   which keeps the reading order without a sideways scroll and without shrinking a column to three
+   words. The dose table is two columns and fits at 390 already, so it is not in this rule: it keeps
+   its shape and its numbers stay in a column a reader can scan. */
+@media (max-width: 560px) {
+  .ng-drug table.wide, .ng-drug table.wide tbody, .ng-drug table.wide tr,
+  .ng-drug table.wide td, .ng-drug table.wide th { display: block; width: auto; }
+  .ng-drug table.wide { min-width: 0; }
+  .ng-drug table.wide tr { border-bottom: 1px solid var(--c-line); padding: 10px 0; }
+  .ng-drug table.wide tr:first-child { padding-top: 0; }
+  .ng-drug table.wide td, .ng-drug table.wide th { border: 0; padding: 0 0 6px; }
+  .ng-drug table.wide td:last-child, .ng-drug table.wide th:last-child { padding-bottom: 0; }
+  .ng-drug table.wide td:first-child, .ng-drug table.wide th:first-child { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: .06em; color: var(--c-ink-3); }
+  .ng-drug th { text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .ng-drug th, .ng-drug td { padding: 6px 7px; }
+  .ng-drug table.wide td, .ng-drug table.wide th { padding: 0 0 6px; }
+}
