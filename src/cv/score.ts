@@ -204,7 +204,7 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
 
 // ---------------------------------------------------------------- ranking
 
-export type ReqPosting = { id: string; title: string; spec: string; level: string; years: number | null; items: string[] };
+export type ReqPosting = { id: string; key?: string; title: string; spec: string; level: string; years: number | null; items: string[] };
 export type ReqFile = { built_at: string; country: string; source: string; note: string; postings: ReqPosting[] };
 
 export type Ranked = {
@@ -235,11 +235,60 @@ export type Ranking = {
   cvClusters: string[];
 };
 
+// ---------------------------------------------------------------- stable key
+// A posting id is minted by the feed build and rotates when the feed is rebuilt, so a record
+// keyed on the id alone orphans the whole file on a refresh: on 9 December the United Kingdom's
+// 759 records matched none of the 159 postings in the feed, and Oman's one record matched none of
+// its 8.
+//
+// The key is country | employer | title | city, normalised. The jobs build emits it on the
+// posting row, and that value is used when it is there: one normalisation, theirs. The functions
+// below exist so a record from a file built before the feed carried keys can still be joined, and
+// they have to agree with the jobs build, so they are deliberately the plain reading of the same
+// rule: NFD, combining marks dropped, lowercased, anything that is not a letter or a digit
+// becomes one space, each part trimmed, parts joined with a single pipe.
+export function normPart(s: string | null | undefined): string {
+  if (!s) return '';
+  const t = String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  let out = '';
+  let space = false;
+  for (const ch of t) {
+    if (/[\p{L}\p{N}]/u.test(ch)) { out += ch; space = false; }
+    else if (out && !space) { out += ' '; space = true; }
+  }
+  return out.trim();
+}
+
+export function postingKey(
+  destCode: string,
+  job: { employer?: string | null; title?: string | null; city?: string | null },
+): string {
+  return [destCode.toUpperCase(), normPart(job.employer), normPart(job.title), normPart(job.city)].join('|');
+}
+
+/** The key a posting is joined on: the feed's own when the row carries one, ours otherwise. */
+export function jobKey(destCode: string, job: Job): string {
+  const own = (job as Job & { key?: string }).key;
+  return own && own.trim() ? own : postingKey(destCode, job);
+}
+
 export function rankPostings(parsed: ParsedCV, jobs: Job[], req: ReqFile | null, destCode: string): Ranking {
   const cvYears = parsed.experience.months / 12;
   const cvItems = new Set(parsed.items);
   const cvClusters = parsed.experience.clusters;
-  const records = new Map((req?.postings || []).map((r) => [r.id, r]));
+  // Joined on the posting id first, then on the stable key, so a feed rebuild that mints new ids
+  // no longer orphans a whole file. A key that two records share is not used at all: two postings
+  // with the same employer, title and city are different postings, and joining one to the other's
+  // record would rank it on requirements it never stated.
+  const byId = new Map<string, ReqPosting>();
+  const byKey = new Map<string, ReqPosting>();
+  const seenKeys = new Set<string>();
+  for (const r of req?.postings || []) {
+    byId.set(r.id, r);
+    if (!r.key) continue;
+    if (seenKeys.has(r.key)) byKey.delete(r.key);
+    else { seenKeys.add(r.key); byKey.set(r.key, r); }
+  }
   const ranked: Ranked[] = [];
   let noRecord = 0;
   let thin = 0;
@@ -252,7 +301,7 @@ export function rankPostings(parsed: ParsedCV, jobs: Job[], req: ReqFile | null,
     // A BSN nurse is not helped by being ranked into aide and assistant posts, so those are
     // counted and reported rather than listed as good matches.
     if (hasDegree && AIDE.test(job.title)) { belowLevel += 1; continue; }
-    const rec = records.get(job.id);
+    const rec = byId.get(job.id) || byKey.get(jobKey(destCode, job));
     if (!rec) { noRecord += 1; continue; }
     if (rec.items.length < 2) { thin += 1; continue; }
     let got = 0;
