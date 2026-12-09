@@ -32,15 +32,26 @@ function publishTree() {
   if (fs.existsSync(files)) {
     const dest = path.join(OUT, 'files');
     fs.mkdirSync(dest, { recursive: true });
+    const live = new Set();
     let copied = 0;
     for (const name of fs.readdirSync(files)) {
       const from = path.join(files, name);
       /* files/ holds a quarantine directory beside the mirrored files; only files are published */
       if (!fs.statSync(from).isFile()) continue;
+      live.add(name);
       const to = path.join(dest, name);
       if (!fs.existsSync(to)) { fs.copyFileSync(from, to); copied++; }
     }
     if (copied) console.log(`documents-bundle: copied ${copied} file(s) from ${files} to ${dest}`);
+    /* The mirror is committed, so it outlives the collector's decisions: a file the collector has
+       quarantined or dropped stayed here for ever, kept shipping, and went on being linked from the
+       page long after the row lost its download. The copy above only adds. This removes what the
+       collector no longer publishes, so the shipped set is the collector's set. */
+    const stale = fs.readdirSync(dest)
+      .filter((name) => fs.statSync(path.join(dest, name)).isFile() && !live.has(name))
+      .sort();
+    for (const name of stale) fs.unlinkSync(path.join(dest, name));
+    if (stale.length) console.log(`documents-bundle: pruned ${stale.length} file(s) no longer published by the collector: ${stale.join(', ')}`);
   }
   return true;
 }

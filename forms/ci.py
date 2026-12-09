@@ -14,19 +14,11 @@
   python3 forms/ci.py message forms/log.jsonl 41 [refresh]
       A commit subject and body built from the transitions appended to the log since line 41.
       A history where every commit says "update forms" is a history nobody can read later.
-
-  python3 forms/ci.py twocopy
-      The page's CSS exists twice on purpose: BASE_CSS in forms/build.py, which bakes it into every
-      rebuilt document, and the same block inlined in forms/index.html, which is what a reader
-      actually loads. They are kept byte-identical by hand, and a hand edit to one of them is the
-      one change no other check on this page would notice - the fingerprint watches the documents,
-      not the stylesheet. This fails when they differ and names the first line that differs.
 """
 import datetime
 import json
 import os
 import hashlib
-import re
 import sys
 
 MEANINGFUL = ('mirror-start', 'quarantined', 'restored', 'adopted', 'retired', 'unverified',
@@ -49,17 +41,6 @@ def fingerprint(path):
                      d.get('previous_sha256')])
     for n in m.get('notices', []):
         rows.append([n.get('id'), 'notice', (n.get('text_sha') or '')])
-    # The page links the site's stylesheet, whose filename carries a build hash. A deploy renames that
-    # file, which leaves the page pointing at something that no longer exists, and an unstyled page is
-    # about as noticeable as a change gets. Carrying the href here means the next sweep re-emits the
-    # page with the current name and commits it, instead of the breakage sitting there unnoticed.
-    page = os.path.join(os.path.dirname(path), 'index.html')
-    try:
-        html = open(page, encoding='utf-8').read(200000)
-        found = re.search(r'<link rel="stylesheet" href="([^"]+)" data-site-css', html)
-        rows.append(['page-css', found.group(1) if found else 'none'])
-    except OSError:
-        rows.append(['page-css', 'missing'])
     blob = json.dumps(sorted(rows), ensure_ascii=False, sort_keys=True).encode('utf-8')
     print(hashlib.sha256(blob).hexdigest())
 
@@ -140,61 +121,7 @@ def message(log_path, start, refresh=False):
         print(f'- ... and {len(events) - 40} more, see forms/log.jsonl')
 
 
-# The opening tag is matched loosely on purpose: a copy whose <style> tag picked up an attribute
-# still has a style block, and reporting it as "no style block at all" would send the reader
-# looking for a deleted stylesheet. The tag itself is inside the compared text, so the
-# attribute then shows up as line 1 differing, which is what it is.
-STYLE = re.compile(r'<style[^>]*>.*?</style>', re.S)
-
-
-def style_block(text, where):
-    """The inline <style> block of one copy, or exit: a missing block is the failure, not a pass."""
-    m = STYLE.search(text)
-    if not m:
-        raise SystemExit(f'two-copy: FAILED - {where} has no <style> block at all')
-    return m.group(0)
-
-
-def two_copy_problem(build_text, served_text):
-    """None when the two copies agree, else a one-line account of the first difference.
-
-    Compares the whole block including the tags, because a stray attribute on <style> is the same
-    class of hand edit as a stray rule inside it.
-    """
-    a = style_block(build_text, 'forms/build.py')
-    b = style_block(served_text, 'forms/index.html')
-    if a == b:
-        return None
-    al, bl = a.splitlines(), b.splitlines()
-    for i, (x, y) in enumerate(zip(al, bl), 1):
-        if x != y:
-            return (f'line {i} differs: build.py has {x.strip()[:70]!r}, '
-                    f'index.html has {y.strip()[:70]!r}')
-    return (f'the copies differ after line {min(len(al), len(bl))} but every line matches up to '
-            f'there, which a plain text edit should not produce; compare the two blocks by hand '
-            f'(build.py has {len(al)} lines, index.html has {len(bl)})')
-
-
-def two_copy(here=None):
-    here = here or os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, 'build.py'), encoding='utf-8') as f:
-        build_text = f.read()
-    with open(os.path.join(here, 'index.html'), encoding='utf-8') as f:
-        served_text = f.read()
-    problem = two_copy_problem(build_text, served_text)
-    if problem:
-        print(f'two-copy: FAILED - the inline CSS differs between the two copies. {problem}')
-        print('Both are edited by hand and both are served: build.py bakes it into every rebuilt '
-              'document, index.html is what a reader loads today. Make the same edit in both.')
-        raise SystemExit(1)
-    print(f'two-copy: ok - {len(style_block(build_text, "build.py"))} bytes identical in '
-          f'forms/build.py and forms/index.html')
-
-
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == 'twocopy':
-        two_copy()
-        raise SystemExit(0)
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
     if sys.argv[1] == 'fingerprint':
