@@ -20,6 +20,7 @@ name: scholarships refresh
 # 23:14Z on 8 December and its 02:00 run on 9 December never appeared while every other scheduled
 # workflow fired normally: that is the GitHub quirk, not a broken cron. Dispatch it by hand once
 # (Actions -> scholarships refresh -> Run workflow) and the schedule takes over from there.
+# Touched again on 9 December (10:3x Cairo) to run it by push: no manual dispatch is available to the deploy box.
 
 on:
   schedule:
