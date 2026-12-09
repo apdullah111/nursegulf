@@ -23,3 +23,9 @@ These apply to every country file here, and to the page that renders them.
    the instrument measured the thing. On 9 Dec "82 adverts name DHA" was a case-insensitive substring
    match, and 80 of the 82 were the letters d-h-a inside "Abu Dhabi"; on word boundaries the figure was
    2. A count of a pattern presented as a count of a concept is the defect this rule exists for.
+8. **Read the PDF layout text when the tables are the point.** A fetch or a text extraction drops
+   tables and reports the document as read when it has only returned front matter. Four times on
+   9 Dec a table was invisible to a fetch and complete under `pdftotext -layout`: the UAE PQR's
+   nursing qualification table, its specialty list, the DHP eligibility table in Qatar, and Bahrain's
+   per-title requirements. Download the document and read it as pages before concluding a table does
+   not exist.
