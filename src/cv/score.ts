@@ -129,20 +129,20 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
         if (!item) continue;
         if (item.dest && !item.dest.includes(dest.code)) continue;
         if (item.cat === 'clinical') continue;
-        if (parsed.items.includes(id)) continue;
-        // A higher qualification satisfies a lower one. A BSN holder is not missing a diploma.
-        if (id === 'edu_diploma' && (parsed.items.includes('edu_bsn') || parsed.items.includes('edu_masters'))) continue;
-        if (id === 'edu_bsn' && parsed.items.includes('edu_masters')) continue;
         const share = count / seg.total;
         if (seg.total < minSample || share < 0.25) continue;
         seen.add(id);
+        // A higher qualification satisfies a lower one. A BSN holder is not missing a diploma.
+        const met = parsed.items.includes(id)
+          || (id === 'edu_diploma' && (parsed.items.includes('edu_bsn') || parsed.items.includes('edu_masters')))
+          || (id === 'edu_bsn' && parsed.items.includes('edu_masters'));
         const isBoardLicence = item.cat === 'registration';
         checks.push({
           id: 'freq_' + id,
           label: isBoardLicence ? `${item.label} before applying` : item.label,
           severity: isBoardLicence || share >= 0.5 ? 'gap' : 'minor',
-          ok: false,
-          missing: [isBoardLicence
+          ok: met,
+          missing: met ? [] : [isBoardLicence
             ? `the registration itself: it is issued by the ${dest.name} board, so it cannot be added by editing the CV`
             : `a line naming ${item.label.toLowerCase()} in the ${item.where} section`],
           where: isBoardLicence ? 'Before applying' : item.where,
