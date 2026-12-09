@@ -81,7 +81,7 @@ export const SA_REQUIREMENTS: Requirement[] = [
     label: 'The licence with its number and dates',
     severity: 'gap',
     test: (p) => p.certificates.some((c) => c.id === 'reg_moh_eg') || (/\blicen[cs]e\s*(no|number|#)/i.test(p.text) && /\b(19|20)\d\d\b/.test(p.text)),
-    missing: () => ['the Egyptian practice licence: issuing body, licence number, issue and expiry dates'],
+    missing: () => ['the Egyptian practice licence, with issuing body, licence number, issue and expiry dates'],
     where: 'Licences',
     citation: 'SCFHS classification: the home-country licence with a verification letter. DataFlow verifies the licence inside the nursing package.',
     why: 'A licence named without its number and dates cannot be verified, so the verification letter has nothing to match.',
@@ -92,8 +92,8 @@ export const SA_REQUIREMENTS: Requirement[] = [
     severity: 'blocker',
     test: (p) => p.experience.months >= 12,
     missing: (p) => [p.experience.months > 0
-      ? `the rest of the year: the CV dates about ${p.experience.months} months, and classification for non-Saudis needs twelve`
-      : 'a dated experience section: employer, job title, and month and year for start and end'],
+      ? `the rest of the year, because the CV dates about ${p.experience.months} months and classification for non-Saudis needs twelve`
+      : 'a dated experience section, with employer, job title, and month and year for start and end'],
     where: 'Experience',
     citation: 'SCFHS professional classification: at least one year of professional experience for non-Saudis, evidenced by an experience letter.',
     why: 'This is the one hard gate on experience in the Saudi route. The SNLE can be sat before it; classification cannot.',

@@ -143,7 +143,7 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
           severity: isBoardLicence || share >= 0.5 ? 'gap' : 'minor',
           ok: met,
           missing: met ? [] : [isBoardLicence
-            ? `the registration itself: it is issued by the ${dest.name} board, so it cannot be added by editing the CV`
+            ? `the registration itself, which is issued by the ${dest.name} board and cannot be added by editing the CV`
             : `a line naming ${item.label.toLowerCase()} in the ${item.where} section`],
           where: isBoardLicence ? 'Before applying' : item.where,
           action: isBoardLicence ? 'obtain' : 'add',
