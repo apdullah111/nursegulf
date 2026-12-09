@@ -1587,7 +1587,7 @@ ROTATE=60
 DEAD=(404,410)
 GONE='/downloads/nursegulf/gone.json'  # urls confirmed gone for good; never emitted again
 # Domains behind a WAF answer 403/404 to crawlers while the posting is live: never drop on status alone there.
-WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net')
+WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU answers 404 to one request and 200 to the next
 
 def _probe(url):
     for method in ('HEAD','GET'):
