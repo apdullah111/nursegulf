@@ -1178,6 +1178,12 @@
     var target = e.target;
     if (!target || !target.closest) return;
     if (target.closest(OWN_UI)) return;
+    /* A control that opens the account card itself says so with this attribute. The gate runs in the
+       capture phase and stops immediate propagation, so without this exemption the React handler on
+       a sign-in button never runs and its "signin" argument is discarded: every sign-in affordance
+       landed on the Create account face. The attribute is explicit rather than a class, so a future
+       control is not caught by accident. */
+    if (target.closest('[data-auth-open]')) return;
     if (target.closest(BROWSING)) return;
     var hit = target.closest(INTERACTIVE);
     if (!hit) return;
