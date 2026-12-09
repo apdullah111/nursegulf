@@ -316,3 +316,19 @@ Rules that follow, for every country after this:
    is a hash and tells a reader nothing.
 5. A regulator's category names are not the adverts' title families. Record both and never map one to
    the other without the advert saying so.
+
+## Regulator categories are not the adverts' title families (general rule, 2026-12-09)
+
+A country file records the regulator's own category names. The feed records the employer's title. They
+are different vocabularies and they must be joined by a mapping that is written down and marked
+unverified until an advert states its own category.
+
+DoH Abu Dhabi's nursing categories are Assistant Nurse, Registered Nurse, Specialty Nurse and Nurse
+Practitioner; the 87 UAE adverts say Staff Nurse (38), Practical Nurse (11), Registered Nurse (11),
+Registered Midwife (2), plus 2 managerial titles and 23 others. Only Registered Nurse and Nurse
+Practitioner appear in both lists as written. A page must never show a posting in a category its advert
+does not name, and a ranking must never score a title against a category it was matched to by us.
+
+The way to turn a mapping into a fact is to read the advert text we already hold for the employer's own
+words ("with DHA/DOH licence", "Bachelor in Nursing required") and record those separately from our
+inference.
