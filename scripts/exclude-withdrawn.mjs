@@ -90,12 +90,21 @@ if (existsSync(MANIFEST)) {
   }
   const man = JSON.parse(readFileSync(MANIFEST, 'utf8'));
   const before = JSON.stringify(man);
-  for (const key of Object.keys(man)) {
-    if (bases.has(key.replace(/-(?:320|640|960)$/i, ''))) {
-      delete man[key];
-      manifestStripped += 1;
+  /* One sweep per level: the records used to sit at the top of the manifest, and the manifest now
+     wraps them under `photos`. Sweeping only the top level left every withdrawn frame described
+     there - its native size and the widths produced - which is the one thing this strip exists to
+     stop. */
+  const sweep = (obj) => {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+    for (const key of Object.keys(obj)) {
+      if (bases.has(key.replace(/-(?:320|640|960)$/i, ''))) {
+        delete obj[key];
+        manifestStripped += 1;
+      }
     }
-  }
+  };
+  sweep(man);
+  sweep(man.photos);
   if (manifestStripped) {
     const after = JSON.stringify(man, null, 2);
     if (after === before) throw new Error('manifest strip removed a key but wrote the same bytes');
