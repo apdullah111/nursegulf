@@ -1642,6 +1642,13 @@ DEAD=(404,410)
 GONE='/downloads/nursegulf/gone.json'  # urls confirmed gone for good; never emitted again
 # Domains behind a WAF answer 403/404 to crawlers while the posting is live: never drop on status alone there.
 WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU answers 404 to one request and 200 to the next
+# A board whose own terms forbid a third party from listing its postings. A row from one of these is a
+# defect, not a source: drop it and say so, so no later stage can quietly reintroduce it.
+EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de')
+def excluded_host(u):
+    try: h=urllib.parse.urlsplit(u or '').netloc.lower()
+    except Exception: return False
+    return any(h==x or h.endswith('.'+x) for x in EXCLUDED_HOSTS)
 
 def _probe(url):
     for method in ('HEAD','GET'):
@@ -1938,6 +1945,10 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
+        _ex=[r for r in js if excluded_host(r.get('url'))]
+        if _ex:
+            print(f'excluded board rows dropped in {code}: {len(_ex)}',file=sys.stderr)
+            js=[r for r in js if not excluded_host(r.get('url'))]
         c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','cities','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page','last_checked','search_term')} for r in js]}
         pass
         countries.append(c)
