@@ -32,7 +32,7 @@ import { probeSection } from './courses';
 const ItemView = React.lazy(() => import('./ItemView').then((m) => ({ default: m.ItemView })));
 const Explanations = React.lazy(() => import('./ItemView').then((m) => ({ default: m.Explanations })));
 import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
-import { Bar, Counter, Tilt } from './motion';
+import { Bar, Counter, Tilt, useReveal } from './motion';
 import { readStore, writeStore, type Mistake, type Store } from './progress';
 import { Heart, Ring } from './heart';
 import { HeroHelix } from './hero/HeroHelix';
@@ -493,6 +493,9 @@ export function App() {
      read into this browser. Both the label on the analytics screen and the store below follow it. */
   const auth = useAuth();
   const [route, setRoute] = useState<Route>(() => { migrateLegacyHash(); return parsePath(); });
+  /* one entrance for the whole site: sections and cards fade up as they come into view, and the
+     scan re-runs per route so a page that arrives after its chunk still enters the same way */
+  useReveal(route.name + (route.arg || ''));
   // An attempt reopens by itself only when it is live, the route is the mock route and this load
   // was a reload. Leaving the exam, or coming back by the back or forward button, cannot silently
   // drop a candidate into a timed exam; the mock screen still offers the attempt back.

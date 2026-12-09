@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { PALETTE, TIMING, ANATOMY } from './scene/settings';
+import { PALETTE, ANATOMY } from './scene/settings';
 import { webglAvailable, detectTier, prefersReducedMotion } from './scene/quality';
 import { acquireFrameBudget, releaseFrameBudget } from './scene/renderBudget';
 
@@ -12,6 +12,18 @@ import { acquireFrameBudget, releaseFrameBudget } from './scene/renderBudget';
  * recoloured from the page tokens. Ventricular parts contract about the
  * published base plane along the published long axis, so the base stays put
  * and the apex travels toward it - the movement a real systole makes.
+ *
+ * Two things about the beat are deliberate and were wrong before:
+ *
+ *  - A vessel does not lengthen when the heart beats. The great vessels used to
+ *    be scaled uniformly about the model origin, which pushed them out of the
+ *    specimen and pulled them back on every cycle. They now dilate across their
+ *    own axis and keep their length exactly.
+ *  - The beat is drawn every frame the specimen is on screen, at whatever rate
+ *    the device can hold, and the render scale follows the measured frame cost.
+ *    It used to stop after four seconds and hand the pulse to a CSS transform on
+ *    the finished canvas, which is why the heart appeared to stutter and then go
+ *    faint. Nothing is thinned out to hide the cost; the resolution gives way.
  */
 
 type Rig = {
@@ -26,35 +38,102 @@ const CM = 0.01;
 const U_TIME = { value: 0 };
 const U_PULSE = { value: 0 };
 
+/* ---------------------------------------------------------------------------
+   The grain. The surface relief used to be four evaluations of a sin-hash value
+   noise per fragment - thirty-two sin() calls for a pattern that never changes.
+   One tiling texture, built once, gives the same grain for two texture fetches
+   and leaves the frame budget to the beat. */
+let GRAIN: THREE.DataTexture | null = null;
+
+function grainTexture(): THREE.DataTexture {
+  if (GRAIN) return GRAIN;
+  const S = 256;
+  const data = new Uint8Array(S * S * 4);
+  const hash = (x: number, y: number, s: number) => {
+    let h = (x * 374761393 + y * 668265263 + s * 1442695040) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  };
+  const at = (x: number, y: number, p: number, s: number) => hash(((x % p) + p) % p, ((y % p) + p) % p, s);
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  const octave = (u: number, v: number, p: number, s: number) => {
+    const x = u * p;
+    const y = v * p;
+    const x0 = Math.floor(x);
+    const y0 = Math.floor(y);
+    const fx = smooth(x - x0);
+    const fy = smooth(y - y0);
+    const a = at(x0, y0, p, s);
+    const b = at(x0 + 1, y0, p, s);
+    const c = at(x0, y0 + 1, p, s);
+    const d = at(x0 + 1, y0 + 1, p, s);
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+  };
+  for (let y = 0; y < S; y += 1) {
+    for (let x = 0; x < S; x += 1) {
+      const u = x / S;
+      const v = y / S;
+      const n = 0.55 * octave(u, v, 16, 1) + 0.3 * octave(u, v, 42, 2) + 0.15 * octave(u, v, 96, 3);
+      const i = (y * S + x) * 4;
+      const g = Math.round(n * 255);
+      data[i] = g;
+      data[i + 1] = g;
+      data[i + 2] = g;
+      data[i + 3] = 255;
+    }
+  }
+  const tex = new THREE.DataTexture(data, S, S, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.needsUpdate = true;
+  GRAIN = tex;
+  return tex;
+}
+
 /* A wet surface, not a painted one. Three things do the work, all of them in the material:
    a clearcoat over a rougher base (a moist membrane over tissue rather than plastic), a warm
    rim that stands in for light carried through the wall, and one virtual light circling in
    front of the specimen so the highlight travels as it beats. The model is an atlas scan with
    baked per-structure colours, so none of this can come from a texture. */
 function paletteMaterial(name: string, dim: number, cheap = false) {
-  /* the microrelief costs two more evaluations of the value noise on every fragment: four in
-     total, thirty-two sin() per pixel. On a phone the grain alone carries the surface, so the
-     normal perturbation is the part that goes. */
-  const relief = cheap
-    ? ''
-    : `float e = 0.0025;
-          float gx = ngNoise((vObjPos + vec3(e, 0.0, 0.0)) * 190.0) - g1;
-          float gy = ngNoise((vObjPos + vec3(0.0, e, 0.0)) * 190.0) - g1;
+  /* the microrelief costs two more texture fetches on every fragment and it is worth both of them
+     on every device: what gives way when a frame runs long is the render scale, measured, not the
+     surface. */
+  const relief = `float e = 0.0022;
+          float gx = ngGrain(vObjPos + vec3(e, 0.0, 0.0)) - g1;
+          float gy = ngGrain(vObjPos + vec3(0.0, e, 0.0)) - g1;
           nW = normalize(nW + vec3(gx, gy, 0.0) * 9.0);`;
   const make = (hex: number, rough: number, metal: number, em: number, coat = 1) => {
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(hex).multiplyScalar(dim),
-      roughness: rough,
-      metalness: metal,
-      clearcoat: coat,
-      clearcoatRoughness: 0.46,
-      emissive: new THREE.Color(hex).multiplyScalar(em),
-      transparent: false,
-      side: THREE.DoubleSide,
-    });
+    /* The clearcoat is the wet membrane over the tissue, and it costs a second specular lobe and a
+       second environment lookup on every fragment. Where the device has the headroom for it the
+       specimen gets it; where it does not, the finish is simplified so the beat stays smooth,
+       because a stutter costs more than a highlight. */
+    const mat = cheap
+      ? new THREE.MeshStandardMaterial({
+        color: new THREE.Color(hex).multiplyScalar(dim),
+        roughness: Math.min(1, rough + 0.06),
+        metalness: metal,
+        emissive: new THREE.Color(hex).multiplyScalar(em),
+        transparent: false,
+        side: THREE.DoubleSide,
+      })
+      : new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(hex).multiplyScalar(dim),
+        roughness: rough,
+        metalness: metal,
+        clearcoat: coat,
+        clearcoatRoughness: 0.46,
+        emissive: new THREE.Color(hex).multiplyScalar(em),
+        transparent: false,
+        side: THREE.DoubleSide,
+      });
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = U_TIME;
       shader.uniforms.uPulse = U_PULSE;
+      shader.uniforms.uGrain = { value: grainTexture() };
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vObjPos = position;');
@@ -62,12 +141,13 @@ function paletteMaterial(name: string, dim: number, cheap = false) {
         .replace('#include <common>', `#include <common>
           uniform float uTime;
           uniform float uPulse;
+          uniform sampler2D uGrain;
           varying vec3 vObjPos;
-          float ngHash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
-          float ngNoise(vec3 p){
-            vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
-            return mix(mix(mix(ngHash(i), ngHash(i + vec3(1,0,0)), f.x), mix(ngHash(i + vec3(0,1,0)), ngHash(i + vec3(1,1,0)), f.x), f.y),
-                       mix(mix(ngHash(i + vec3(0,0,1)), ngHash(i + vec3(1,0,1)), f.x), mix(ngHash(i + vec3(0,1,1)), ngHash(i + vec3(1,1,1)), f.x), f.y), f.z);
+          /* two projections of the one tiling grain: no visible axis, one texture */
+          float ngGrain(vec3 p){
+            float a = texture2D(uGrain, p.xy * 190.0).r;
+            float b = texture2D(uGrain, p.zy * 190.0 + vec2(0.37, 0.11)).r;
+            return mix(a, b, 0.5);
           }`)
         .replace('#include <opaque_fragment>', `
           vec3 nW = normalize(vNormal);
@@ -77,15 +157,17 @@ function paletteMaterial(name: string, dim: number, cheap = false) {
              bends the normal, so the wall has microrelief instead of a smooth painted skin. The
              atlas mesh carries no texture and no uv set, so this is the only honest way to give
              it one - generated, not photographed. */
-          float g1 = ngNoise(vObjPos * 190.0);
-          float g2 = ngNoise(vObjPos * 62.0);
+          float g1 = ngGrain(vObjPos);
+          float g2 = ngGrain(vObjPos * 0.33);
           float grain = 0.68 * g1 + 0.32 * g2;
           ${relief}
 
-          /* light carried through the wall: a wrapped diffuse plus a red-shifted edge */
+          /* light carried through the wall: a wrapped diffuse plus a red-shifted edge, and the
+             whole tissue brightens with the squeeze, which is what makes the beat read as a
+             pulse of the muscle rather than as a shape changing size */
           float wrap = clamp(dot(nW, vW) * 0.5 + 0.5, 0.0, 1.0);
-          outgoingLight += vec3(0.30, 0.045, 0.035) * pow(1.0 - wrap, 2.2) * (0.55 + 0.45 * uPulse);
-          outgoingLight *= 0.80 + 0.40 * grain;
+          outgoingLight += vec3(0.34, 0.05, 0.038) * pow(1.0 - wrap, 2.1) * (0.30 + 0.80 * uPulse);
+          outgoingLight *= (0.80 + 0.40 * grain) * (0.97 + 0.14 * uPulse);
           #include <opaque_fragment>`);
     };
     return mat;
@@ -120,6 +202,22 @@ function pivotFor(obj: THREE.Object3D, base: THREE.Vector3, axis: THREE.Vector3)
   return pivot;
 }
 
+/* A vessel's own long axis, read off its bounding box. The pivot built on it lets the vessel
+   widen across the axis while its length stays exactly what it is. */
+function vesselPivot(obj: THREE.Mesh) {
+  const geom = obj.geometry;
+  if (!geom.boundingBox) geom.computeBoundingBox();
+  const bb = geom.boundingBox;
+  if (!bb) return null;
+  const size = bb.getSize(new THREE.Vector3());
+  const axis = new THREE.Vector3(
+    size.x >= size.y && size.x >= size.z ? 1 : 0,
+    size.y >= size.x && size.y >= size.z ? 1 : 0,
+    size.z >= size.x && size.z >= size.y ? 1 : 0,
+  );
+  return pivotFor(obj, bb.getCenter(new THREE.Vector3()), axis);
+}
+
 /* Idle motion only, and a yaw only: three degrees, no pitch. This specimen is an atlas
    heart with deliberate cut planes, and any rotation off its own orientation walks onto
    one of them - a pitch tips the trimmed vessel ends toward the viewer and the top of
@@ -145,8 +243,20 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
     let disposed = false;
     let raf = 0;
 
+    /* The render scale is a control, not a constant: it starts where the device can be
+       expected to hold, and then follows what the frames actually cost. This is the fix for
+       the stutter - a lower resolution costs detail nobody can see at 320 px, a dropped frame
+       is the thing he does see. */
+    /* A high pixel ratio where the screen and the device can carry it, and never so much that a
+       frame runs long: on a phone 1.5 of a 3x screen is already crisp, and the extra samples are
+       paid for on every frame of the beat. The controller below walks this down further if the
+       frames it measures are actually long, and back up if they are not. */
+    const maxDpr = Math.min(window.devicePixelRatio || 1, tier === 0 ? 2 : 1.5);
+    const minDpr = 0.75;
+    const perf = { dpr: maxDpr, samples: [] as number[], last: 0, settle: 0, p75: 0 };
+
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: tier === 0, powerPreference: 'low-power' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier === 0 ? 2 : 1.5));
+    renderer.setPixelRatio(perf.dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     /* photographed, not rendered: ACES rolls the highlights off instead of clipping them, and a
@@ -204,15 +314,23 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
       dim: 1,
       yaw: null as number | null,
       forceContract: null as number | null,
+      dpr: perf.dpr,
+      frameMs: 0,
     };
     (window as any).__ngHeart = state;
 
     let specimen: THREE.Object3D | null = null;
     let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion }[] = [];
-    const vessels: { obj: THREE.Object3D; slow: boolean }[] = [];
+    const vessels: { pivot: THREE.Group; k: number }[] = [];
     let atria: Rig['atria'] = [];
     /* bounding sphere radius, for a camera distance that stays put */
     let radius = 0.12;
+    let restPos = new THREE.Vector3();
+
+    /* the stage carries the beat as a custom property, so the glow around the specimen can
+       follow the same clock the geometry does instead of guessing at it */
+    const stage = (el.closest('.heart-stage') as HTMLElement | null) || el;
+    let lastBeat = -1;
 
     const resize = () => {
       const w = el.clientWidth || 1;
@@ -315,8 +433,12 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
             const base = centre.multiplyScalar(CM);
             atria.push({ obj: m, base });
           } else if (/aorta|pulmonary_trunk|pulmonary_artery|cava/.test(name)) {
-            /* the great vessels move on their own, later clock; the vena cava barely moves */
-            vessels.push({ obj: m, slow: name.includes('cava') });
+            /* A vessel does not get longer when the heart beats. Scaling it uniformly about the
+               model origin did exactly that, which is why the arteries appeared to push out of the
+               specimen and pull back on every cycle. Its own long axis is the pivot, so the beat
+               widens it across the axis and its length does not change by a thousandth. */
+            const p = vesselPivot(m);
+            if (p) vessels.push({ pivot: p, k: name.includes('cava') ? 0.004 : 0.010 });
           }
         }
 
@@ -332,6 +454,7 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
         const sphere = box.getBoundingSphere(new THREE.Sphere());
         root.position.sub(sphere.center);
         root.rotation.set(0, 0, 0);
+        restPos = root.position.clone();
         radius = sphere.radius;
 
         resize();
@@ -345,6 +468,8 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
           if (disposed) return;
           onReady?.();
           draw(0);
+          /* reduced motion gets one frame and no loop: a genuine still of the specimen, not a
+             slowed-down beat */
           if (!still) loop();
         };
         const asyncCompile = renderer as unknown as { compileAsync?: (s: THREE.Scene, c: THREE.Camera) => Promise<unknown> };
@@ -360,11 +485,12 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
       },
     );
 
-    /* A resting heart at about 75 bpm, with the two things that make a beat read as a beat rather
-       than as a breath: the atria go first and the ventricles follow after the AV delay, and the
-       motion is shortening along the long axis with a little torsion, not a scale. */
-    const BEAT = 0.8;
-    const AV = 0.14;
+    /* A resting heart at about 72 a minute, with the things that make a beat read as a beat
+       rather than as a breath: the atria go first and the ventricles follow after the AV delay,
+       the ventricles shorten along their long axis and thicken across it, the apex travels
+       toward the base, and the whole specimen gives a little with the ejection. */
+    const BEAT = 0.84;
+    const AV = 0.13;
     const pulse = (p: number, a: number, b: number) => {
       if (p <= a || p >= b) return 0;
       const u = (p - a) / (b - a);
@@ -380,28 +506,34 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
       return t / len;
     };
     const TORSION = new THREE.Quaternion();
+    const AXIS_Y = new THREE.Vector3(0, 1, 0);
 
     function draw(seconds: number) {
       const p = phaseOf(seconds);
-      const atrial = pulse(p, 0.0, 0.14);
+      const atrial = pulse(p, 0.0, 0.13);
       const vent = pulse(p, AV, 0.52);
       const late = pulse(p, 0.30, 0.72);
       state.contract = Number(vent.toFixed(3));
 
       for (const v of ventricles) {
         /* base to apex: the pivot's local Y is the long axis, so a shorter Y with a wider X/Z is
-           the wall thickening as the chamber empties. The amplitude is small on purpose - a
-           resting heart barely changes its outline. */
-        v.pivot.scale.set(1 + 0.026 * vent, 1 - 0.052 * vent, 1 + 0.026 * vent);
-        TORSION.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.05 * vent);
+           the wall thickening as the chamber empties. Ten per cent of the long axis is a beat you
+           can see across a room; it was five before, which read as a breath. */
+        v.pivot.scale.set(1 + 0.058 * vent, 1 - 0.105 * vent, 1 + 0.058 * vent);
+        TORSION.setFromAxisAngle(AXIS_Y, 0.10 * vent);
         v.pivot.quaternion.copy(v.rest).multiply(TORSION);
       }
       for (const a of atria) {
-        a.obj.scale.setScalar(1 - 0.032 * atrial);
+        /* the atrial kick, then the atrium fills while the ventricle empties */
+        a.obj.scale.setScalar(1 - 0.075 * atrial + 0.024 * vent);
       }
       for (const g of vessels) {
-        g.obj.scale.setScalar(1 + (g.slow ? 0.004 : 0.012) * late);
+        /* across the axis only: the length of a vessel is not a function of the cardiac cycle */
+        const d = 1 + g.k * late;
+        g.pivot.scale.set(d, 1, d);
       }
+      /* the specimen gives toward the apex with each ejection, about a millimetre */
+      root.position.set(restPos.x, restPos.y - 0.0014 * vent, restPos.z);
 
       /* the specimen has a cut face: a full revolution would show the chambers
          from inside, so the hero sways within the exterior arc instead */
@@ -413,57 +545,76 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
       if (!(window as any).__ngFirstRenderDone) { (window as any).__ngFirstRenderDone = 1; __M('ng:first-render-done'); requestAnimationFrame(() => { __M('ng:first-frame-painted'); onFirstFrame?.(); }); }
       state.frames += 1;
       state.draws = renderer.info.render.calls;
-    }
 
-    const start = performance.now();
-    let lastDraw = 0;
-    /* The scene animates for its opening beats and then stops: the resting pulse you see after that
-       is a CSS transform on the frame it left behind, which costs the main thread nothing. Drawing
-       sixty frames a second forever was the most expensive thing on the page, and a heartbeat does
-       not need three.js to keep time. */
-    /* long enough to carry two beats and to let the highlight travel across the wall, short
-       enough that it is over before the background field finishes its own intro: two live
-       WebGL layers at once is the one thing this page cannot afford. */
-    const INTRO_MS = 4200;
-    /* a handle for measurement and for the harness: draw(t) renders one frame at time t */
-    (window as unknown as { __ngHeart?: unknown }).__ngHeart = { draw, state };
-
-    function loop() {
-      raf = requestAnimationFrame(loop);
-      if (document.hidden) return;
-      const now = performance.now();
-      // 30 fps is plenty for a contraction this slow, and halves what this layer costs
-      if (now - lastDraw < 33) return;
-      lastDraw = now;
-      draw((now - start) / 1000);
-      if (now - start > INTRO_MS) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-        stillFrame = true;
-        drop();
-        if (!prefersReducedMotion()) {
-          const cv = renderer.domElement;
-          cv.style.animation = 'ng-heart-pulse 830ms cubic-bezier(.33,0,.67,1) infinite';
-          cv.style.transformOrigin = '50% 55%';
-          cv.style.willChange = 'transform';
-        }
-        /* rest on a neutral pose rather than wherever the intro happened to stop */
-        draw(TIMING.beat);
+      /* the glow around the specimen follows the same beat, so the light on the page pulses
+         with the muscle instead of drifting on its own clock */
+      if (still) return;
+      if (Math.abs(vent - lastBeat) > 0.015) {
+        lastBeat = vent;
+        try { stage.style.setProperty('--beat', vent.toFixed(3)); } catch { /* the glow is a nicety */ }
       }
     }
 
-    let stillFrame = false;
+    /* Frame cost, measured: a rolling window of the last forty frames, taken at the 75th
+       percentile so one hitch does not move the resolution. Over budget, the render scale
+       steps down; well under, it steps back up. Nothing about the animation changes. */
+    function adapt(now: number) {
+      if (perf.last) {
+        const dt = now - perf.last;
+        if (dt > 0 && dt < 200) perf.samples.push(dt);
+      }
+      perf.last = now;
+      if (perf.samples.length < 40) return;
+      const s = perf.samples.slice().sort((a, b) => a - b);
+      const p75 = s[Math.floor(s.length * 0.75)];
+      perf.samples.length = 0;
+      state.frameMs = Number(p75.toFixed(1));
+      let next = perf.dpr;
+      if (p75 > 19 && perf.dpr > minDpr) next = Math.max(minDpr, perf.dpr * 0.82);
+      else if (p75 < 12.5 && perf.dpr < maxDpr) next = Math.min(maxDpr, perf.dpr * 1.08);
+      if (Math.abs(next - perf.dpr) > 0.005) {
+        perf.dpr = next;
+        state.dpr = Number(next.toFixed(2));
+        renderer.setPixelRatio(next);
+      }
+    }
+
+    const start = performance.now();
+    /* a handle for measurement and for the harness: draw(t) renders one frame at time t, and
+       measure() reports the world-space size of each great vessel at whatever phase was last drawn,
+       which is how the length of a vessel is proved constant across a beat */
+    (window as unknown as { __ngHeart?: unknown }).__ngHeart = {
+      draw,
+      state,
+      measure: () => vessels.map((v) => {
+        const b = new THREE.Box3().setFromObject(v.pivot);
+        const s = b.getSize(new THREE.Vector3());
+        return [+s.x.toFixed(4), +s.y.toFixed(4), +s.z.toFixed(4)];
+      }),
+    };
+
+    function loop() {
+      raf = requestAnimationFrame(loop);
+      /* nothing is drawn off screen, in a hidden tab, or before the model exists: a loop that
+         keeps painting a specimen nobody can see is the one cost this beat must not have */
+      if (document.hidden || !onScreen || !state.ready) return;
+      const now = performance.now();
+      draw((now - start) / 1000);
+      adapt(now);
+    }
+
     let holds = false;
+    let onScreen = false;
     const hold = () => { if (!holds) { holds = true; acquireFrameBudget(); } };
     const drop = () => { if (holds) { holds = false; releaseFrameBudget(); } };
     const io = new IntersectionObserver((entries) => {
-      const visible = entries.some((e) => e.isIntersecting);
-      if (visible && state.ready) hold();
+      onScreen = entries.some((e) => e.isIntersecting);
+      if (onScreen && state.ready) hold();
       else drop();
     }, { threshold: 0.01 });
     io.observe(el);
 
-    const ro = new ResizeObserver(() => { if (state.ready) { resize(); if (stillFrame) draw(INTRO_MS / 1000); } });
+    const ro = new ResizeObserver(() => { if (state.ready) resize(); });
     ro.observe(el);
 
     return () => {

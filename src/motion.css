@@ -23,16 +23,24 @@
   position: relative; width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 4 / 5;
   display: grid; place-items: center; pointer-events: none; z-index: 0;
 }
-/* a soft ground glow so the specimen sits in the scene instead of floating on top of it */
+/* a soft ground glow so the specimen sits in the scene instead of floating on top of it, and it
+   carries the beat too: Heart3D writes the contraction it just drew into --beat */
 .heart-stage::after {
   content: ''; position: absolute; left: 12%; right: 12%; bottom: 2%; height: 26%;
   background: radial-gradient(ellipse at 50% 100%, rgba(45, 212, 191, .16), rgba(19, 148, 135, .07) 45%, transparent 72%);
   filter: blur(12px); pointer-events: none; z-index: -1;
+  opacity: calc(.55 + .45 * var(--beat, 0));
 }
+/* The glow keeps the specimen's clock. Heart3D writes the contraction it has just drawn into
+   --beat, so the light around the heart rises with the muscle instead of breathing on a timer of
+   its own that drifts against it. Composited properties only: no repaint of the gradient. */
 .heart-halo {
   position: absolute; inset: 8%; border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, rgba(45, 212, 191, .28), rgba(16, 185, 129, .10) 45%, transparent 70%);
-  filter: blur(18px); animation: haloBreathe 9s ease-in-out infinite;
+  background: radial-gradient(circle at 50% 45%, rgba(45, 212, 191, .30), rgba(16, 185, 129, .10) 45%, transparent 70%);
+  filter: blur(18px);
+  opacity: calc(.60 + .40 * var(--beat, 0));
+  transform: scale(calc(1 + .10 * var(--beat, 0)));
+  will-change: opacity, transform;
 }
 .heart-3d {
   position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
@@ -47,9 +55,6 @@
   animation: spark 9s linear infinite; animation-delay: calc(var(--i) * -1.1s);
   transform: translate(calc(var(--i) * 18px - 70px), calc(var(--i) * -14px + 60px));
 }
-@keyframes haloBreathe { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
-@keyframes heartFloat { 0%, 100% { transform: translateY(-4px) rotate(-1.2deg); } 50% { transform: translateY(6px) rotate(1.2deg); } }
-@keyframes heartBeat { 0%, 100% { transform: scale(1); } 8% { transform: scale(1.035); } 16% { transform: scale(1); } 24% { transform: scale(1.02); } 32% { transform: scale(1); } }
 @keyframes spark {
   0% { opacity: 0; transform: translate(calc(var(--i) * 18px - 70px), calc(var(--i) * -14px + 60px)) scale(.6); }
   35% { opacity: .9; }
@@ -87,7 +92,7 @@
 @keyframes sheetUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .heart-halo, .heart-sparks i { animation: none; }
+  .heart-sparks i { animation: none; opacity: .35; }
   .heart-3d { transition: none; }
   .sheet-in { animation: none; }
   .topic:hover { transform: none; }
@@ -116,3 +121,63 @@ header.top { background: #080e0f; }
   opacity: 1; transition: opacity .45s ease;
 }
 .heart-poster.is-gone { opacity: 0; }
+
+/* ============================================================================
+   The site's one entrance  ·  see useReveal in motion.tsx
+
+   A block fades up by 14px as it comes into view; blocks that arrive together are
+   staggered by their order on the page. Scoped to html.rv-on, which only the hook
+   adds, so content is never hidden by a script that did not run. `translate` is a
+   separate property from `transform`, so a card's hover lift and its entrance never
+   overwrite each other.
+   ========================================================================== */
+html.rv-on [data-rv] {
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    translate var(--dur-3) var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 35ms);
+}
+html.rv-on [data-rv='out'] { opacity: 0; translate: 0 14px; }
+
+/* ---------- cards, shelves and walls: the same three moves everywhere ----------
+   Lift, edge, zoom. Applied to the controls that already look like cards, on a device with a
+   pointer, and never to the exam shells, which reproduce an official screen. */
+@media (hover: hover) and (pointer: fine) {
+  .books-card, .doc-card, .ui-card--link, .iv-card {
+    transition:
+      transform var(--dur-3) var(--ease-out),
+      border-color var(--dur-2) var(--ease-soft),
+      background-color var(--dur-2) var(--ease-soft),
+      box-shadow var(--dur-3) var(--ease-out);
+  }
+  .books-card:hover, .ui-card--link:hover {
+    transform: translateY(-3px);
+    border-color: var(--c-accent-line);
+    box-shadow: 0 26px 50px -30px rgba(0, 0, 0, .95), var(--sh-inset);
+  }
+  .doc-card:hover { transform: translateY(-1px); }
+  .iv-card:hover { transform: translateY(-2px); }
+  .ph-wall-item img, .ph-tile img, .ph-strip-item img {
+    transition: transform var(--dur-4) var(--ease-out), filter var(--dur-2) var(--ease-out);
+  }
+  .ph-wall-item:hover img, .ph-tile:hover img, .ph-strip-item:hover img { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rv-on [data-rv],
+  html.rv-on [data-rv='out'] { transition: none; opacity: 1; translate: none; }
+  .books-card, .doc-card, .ui-card--link, .iv-card { transition: none; }
+  .books-card:hover, .doc-card:hover, .ui-card--link:hover, .iv-card:hover { transform: none; }
+  .ph-wall-item:hover img, .ph-tile:hover img, .ph-strip-item:hover img { transform: none; }
+}
+
+/* ---------- the simulator's door ----------
+   The bay is a place, so it opens like one: the room comes up from a hair back, and the
+   monitors settle a beat later. Nothing here touches the patient's numbers. */
+@keyframes bayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bayLift { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+.sim-page { animation: bayIn var(--dur-4) var(--ease-out) both; }
+.sim-mon, .sim-vitals, .sim-cabtab, .sim-shelf { animation: bayLift var(--dur-4) var(--ease-out) both; animation-delay: 90ms; }
+@media (prefers-reduced-motion: reduce) {
+  .sim-page, .sim-mon, .sim-vitals, .sim-cabtab, .sim-shelf { animation: none; }
+}

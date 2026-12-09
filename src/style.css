@@ -442,9 +442,11 @@ header.top .more-btn::after {
   .iv-app .iv-cell-label{display:inline}
 }
 
-/* ---------- page transition ---------- */
-.wrap{animation:pageIn .34s cubic-bezier(.22,.61,.36,1) both}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---------- page transition ----------
+   The route is keyed on <main>, so this runs once per navigation. It moves `translate`, not
+   `transform`, so nothing inside a page inherits a containing block it did not ask for. */
+.wrap{animation:pageIn var(--dur-4) var(--ease-out) both}
+@keyframes pageIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:none}}
 
 /* ---------- grain ---------- */
 .bg .grain{position:absolute;inset:0;opacity:.055;pointer-events:none;mix-blend-mode:overlay;
@@ -877,22 +879,10 @@ body.exam-live .ng-auth-user{display:none !important}
   .specimen-gap{display:block;height:138px}
 }
 
-/* The heart after its opening beats: the frame the 3D scene left behind, pulsed by the compositor
-   instead of redrawn every frame. 830 ms is a resting adult rate, ~72 a minute. */
-@keyframes ng-heart-pulse {
-  0%, 100% { transform: scale(1); }
-  12% { transform: scale(1.014, 0.988); }
-  28% { transform: scale(0.997, 1.005); }
-  48% { transform: scale(1); }
-}
-.heart-canvas.heart-still canvas {
-  animation: ng-heart-pulse 830ms cubic-bezier(.33, 0, .67, 1) infinite;
-  transform-origin: 50% 55%;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .heart-canvas.heart-still canvas { animation: none; }
-}
+/* The beat is drawn by the scene itself, every frame the specimen is on screen. There used to be
+   a hand-off here to a CSS transform on the finished canvas once the loop stopped; it moved the
+   vessels, it ran at a fixed rate against a wandering rhythm, and it was the faint pulse he
+   rejected. Nothing on this page animates the canvas from outside any more. */
 
 /* practice: the section chooser sits on the page itself, above the question */
 .practice-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:800px;margin:0 auto 10px}
