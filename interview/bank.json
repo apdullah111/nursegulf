@@ -442,22 +442,88 @@
           "title": "Patient safety",
           "questions": [
             {
-              "text": "The International Patient Safety Goals reviewed in full"
+              "text": "The International Patient Safety Goals reviewed in full",
+              "classification": "Expected",
+              "source": {
+                "label": "Joint Commission International, hospital standards 8th edition change pages: the International Patient Safety Goals chapter runs as IPSG.01.00 to IPSG.05.00 in the 8th edition, effective 1 January 2025, with the goals as identified, communication, high-alert medications, safe surgery and health-care associated infections; read 9 Dec 2026, and read with the JCI International Patient Safety Goals page (Joint Commission International, all rights reserved)",
+                "url": "https://digitalassets.jointcommission.org/api/public/content/assets/3/7/ebjcih24_sample_pages.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Five goals in the 8th edition of the JCI hospital standards, effective 1 January 2025: identify patients correctly; improve effective communication; improve the safety of high-alert medications; ensure safe surgery; and reduce the risk of health-care associated infections. Falls is no longer one of them: the 8th edition renumbered that standard out of the goals chapter into the Assessment of Patients chapter as AOP.02.00, with its four measurable elements on fall risk. That is the detail that separates a current answer from a remembered one, and JCI notes the goals vary by setting and accreditation programme.",
+              "rationale": "Panels ask this to hear whether you know the current list or a remembered one, and the fifth goal is where candidates recite an older set.",
+              "arabic": "أهداف سلامة المريض الدولية مجمّعة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Patient identification: verifying identity with the full name and the medical number"
+              "text": "Patient identification: verifying identity with the full name and the medical number",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Patient Safety Solutions, solution 2 on patient identification: use at least two identifiers, such as name and date of birth, to verify identity on admission, on transfer and before care is given, and neither identifier should be the patient's room number; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution2-patient-identification.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Two identifiers, taken from the patient or the family rather than from the notes, and never the bed, the room or the diagnosis: the full name and the medical record number here, and name with date of birth is the common alternative. The check happens on admission, on transfer and before every intervention, drug, sample and procedure, with the identity band read rather than assumed, and a mismatch stops the task until it is resolved.",
+              "rationale": "The identity question is where wrong-patient events start, so the answer is judged on the two identifiers, on where they are read from, and on what you do when they disagree.",
+              "arabic": "التحقق من هوية المريض بالاسم الكامل والرقم الطبي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Patient rights: what nursing owes a surgical patient"
+              "text": "Patient rights: what nursing owes a surgical patient",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Patient Safety Rights Charter (launched April 2024): ten patient safety rights, including the right to timely, effective and appropriate care, the right to safe health care processes and practices, the right to qualified and competent staff, and the right to patient and family engagement; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/news/item/18-04-2024-who-launches-first-ever-patient-safety-rights-charter"
+              },
+              "no_source_note": null,
+              "answer": "The safety charter WHO published in 2024 sets out ten rights, and the ones a surgical nurse can name are the right to timely, effective and appropriate care, the right to safe processes and practices, the right to qualified and competent staff, the right to information and to patient and family engagement, and the right to dignity. In practice those become consent taken properly, the site marked and confirmed, the patient told what will happen and what to expect afterwards, and privacy kept while they are anaesthetised and unconscious.",
+              "rationale": "It rewards an answer that turns rights into things done at the bedside, because a recital of a charter is not what the panel is testing.",
+              "arabic": "حقوق المريض: ما الذي تدين به الممرضة لمريض جراحي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The surgical safety checklist: the sign in, the time out and the sign out"
+              "text": "The surgical safety checklist: the sign in, the time out and the sign out",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): three phases led by a named checklist coordinator, before induction of anaesthesia, before skin incision and before the patient leaves the operating room, with identity, site and consent confirmed at the first, team introductions and prophylactic antibiotics within the previous 60 minutes at the second, and counts, specimen labelling and equipment problems at the third; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Three phases, and one person named as the coordinator, usually the circulating nurse. Sign in, before induction: identity, procedure and site confirmed with the patient where possible, consent checked, site marked, allergy, airway and blood-loss risk reviewed, and a functioning pulse oximeter on. Time out, before the incision: everyone introduces themselves by name and role, the team confirms the patient, the operation and the site out loud, and each member states the critical points of the plan, with prophylactic antibiotics confirmed as given in the previous 60 minutes and imaging on display. Sign out, before the patient leaves the room: the operation recorded, swab and instrument counts confirmed, specimens labelled, and equipment problems and the recovery plan discussed.",
+              "rationale": "This is the question that separates someone who has read the checklist from someone who has stood in a theatre while it was done, and the three phases with their contents are the whole answer.",
+              "arabic": "قائمة التحقق الجراحية الآمنة: التسجيل قبل التخدير، والتوقف قبل الشق، والتسجيل قبل الخروج",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Safe patient transfer with straps and a pat slide"
+              "text": "Safe patient transfer with straps and a pat slide",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Pressure ulcers: prevention and management (CG179), Recommendations: consider a high-specification foam theatre mattress or an equivalent pressure redistributing surface for all adults undergoing surgery, and discuss a heel offloading strategy with adults at high risk of a heel pressure ulcer; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "A planned transfer, not a lift: enough people for the patient's size, the trolley at the same height and braked, the patient told what is about to happen, a transfer board used so nobody drags, limbs supported rather than pulled, and the straps secured before the trolley moves with the rails up. For any adult having surgery the theatre mattress should be a high-specification foam or equivalent pressure redistributing surface, and that is the part of the transfer the evidence covers.",
+              "rationale": "The panel is listening for whether you plan the transfer or improvise it, and whether you know the pressure risk starts on the operating table rather than on the ward.",
+              "arabic": "النقل الآمن للمريض باستخدام الأحزمة ولوح النقل",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Positioning: the precautions for each position by type of operation, such as spine, orthopaedics, gynaecology and haemorrhoids"
+              "text": "Positioning: the precautions for each position by type of operation, such as spine, orthopaedics, gynaecology and haemorrhoids",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Pressure ulcers: prevention and management (CG179), Recommendations: consider a high-specification foam theatre mattress or an equivalent pressure redistributing surface for all adults undergoing surgery, and discuss a heel offloading strategy with adults at high risk of a heel pressure ulcer; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "Each position loads a different set of pressure points and stretches a different set of nerves, so the precautions are named per position and confirmed by the team before the incision: heels offloaded, arms not left hanging over the edge or abducted for long, the head and neck supported in the prone and sitting positions, and the eyes and ears protected when the face is down. The position is stated out loud at the time out, recorded, and checked again whenever the table is moved or tilted, and the surface underneath is a pressure redistributing theatre mattress.",
+              "rationale": "It tests whether you can describe positioning as a set of named risks rather than as 'we make them comfortable'.",
+              "arabic": "احتياطات التثبيت (الوضعية) حسب نوع العملية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -465,28 +531,104 @@
           "title": "Sterilisation and infection control",
           "questions": [
             {
-              "text": "The 5 Moments of Hand Hygiene"
+              "text": "The 5 Moments of Hand Hygiene",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Your 5 Moments for Hand Hygiene (poster): before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk and after glove removal, after touching a patient, and after touching patient surroundings, each with the reason it protects; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/infection-prevention-and-control/your-5-moments-for-hand-hygiene-poster.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Five moments: before touching a patient; before a clean or aseptic procedure; after a body fluid exposure risk and after the gloves come off; after touching a patient; and after touching the patient's surroundings. Each one has its own reason, and the reasons are worth knowing because they are what you say when someone asks why now: the first protects the patient from what you brought in, the second protects them from their own germs entering a body site, the third protects you and the next surface, and the last two protect the next patient.",
+              "rationale": "It is the most asked infection-control question in the bank, and the panel listens for the reasons, not just the list.",
+              "arabic": "لحظات نظافة اليدين الخمس",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Hand rubbing against surgical hand washing, and the time each takes"
+              "text": "Hand rubbing against surgical hand washing, and the time each takes",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Hand Hygiene Technical Reference Manual: the hand hygiene indications it sets out apply to routine care only and not to procedures requiring surgical hand preparation, which is a separate preparation with its own protocol; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/hand-hygiene/monitoring/9789241598606_eng.pdf?sfvrsn=f0870e7e_11"
+              },
+              "no_source_note": null,
+              "answer": "They are for different jobs and one does not substitute for the other. Routine hand hygiene is the short action at the five moments, hands only, at the moment of indication. Surgical hand preparation covers the hands and forearms up to the elbows, is done with an alcohol-based product for the contact time its label states, and is repeated for every case, because it is designed to leave the skin as clean as it can be for the length of an operation rather than to clear a single contact. The routine indications are written for routine care and explicitly do not cover procedures that need surgical preparation, so the theatre protocol governs the scrub, and the number of minutes in it is the one your department has validated with the product.",
+              "rationale": "The trap is answering with one number for both. The distinction between the routine indications and surgical preparation is the part candidates miss.",
+              "arabic": "الفرق بين فرك اليدين والغسل الجراحي ووقت كل منهما",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Scrubbing, gowning and gloving: the principles and the technique"
+              "text": "Scrubbing, gowning and gloving: the principles and the technique",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The order is what keeps it sterile. Prepare the hands and forearms first and keep them higher than the elbows so water runs away from the hands, dry properly, then gown: pick it up at the neck and let it fall open, slide the arms in without touching the outside, and have someone tie the back. Glove last, by the closed or the open method, so that the bare hand never touches the outside of the glove, and bring the cuff of the glove over the cuff of the gown. After that the hands stay above the waist and in your own sight, and anything that drops below the waist or out of sight is no longer sterile.",
+              "rationale": "It is judged on sequence and on the two places contamination happens: the outside of the gown before it is on, and the bare hand during gloving.",
+              "arabic": "الفرش والتجفيف وارتداء الروب والقفازات: المبادئ والطريقة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "PPE: the types and when each is used, including ordinary and special masks and gowns"
+              "text": "PPE: the types and when each is used, including ordinary and special masks and gowns",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Gloves whenever there is contact with blood, body fluids, mucous membranes or broken skin; a gown or apron when the forearms or your clothing may be splashed or will be in contact with the patient; a mask and eye protection whenever a splash to the face is possible, which in theatre means every case; a cap in theatre; and a respirator instead of a surgical mask when the risk is airborne, as in a suspected or confirmed tuberculosis or measles case. Putting them on and taking them off in the right order matters as much as choosing them, because the removal is where the contamination happens.",
+              "rationale": "The panel is listening for the choice per task and for the removal order, not for a list of items.",
+              "arabic": "معدات الحماية الشخصية: أنواعها ومتى يُستخدم كل نوع",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Keeping the sterile field sterile and cutting contamination"
+              "text": "Keeping the sterile field sterile and cutting contamination",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The field is a space rather than a table: everything on it is sterile, everything off it is not, and the team agrees where the boundary is before the case starts. Keep your hands above the waist and where you can see them, walk around the table rather than reaching across it, never turn your back on the field, keep the edges dry, and replace a drape that has become soaked, because moisture carries bacteria through the fabric. The working rule is that if you did not see it stay sterile, it is not sterile.",
+              "rationale": "It rewards a rule the candidate actually uses under pressure rather than a list of prohibitions.",
+              "arabic": "الحفاظ على تعقيم المجال الجراحي ومنع التلوث",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "What to do the moment an unsterile or contaminated instrument or swab is found during an operation"
+              "text": "What to do the moment an unsterile or contaminated instrument or swab is found during an operation",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): the scrub nurse confirms that sterilisation was performed and that the sterility indicator verified it, and any discrepancy is reported to all team members and addressed before the incision; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Say it out loud immediately and stop what you are doing: the surgeon has to know before the incision, or before that instrument is used again. The item comes off the field and is replaced, the field around it is checked, and the event is documented and reported through the incident system, because a contaminated instrument has a cause upstream that will do it again to the next patient. The same reflex applies to a sterility indicator that does not match what was expected, which is reported to the whole team and settled before the incision.",
+              "rationale": "The answer they want is the first three seconds: say it, stop, get it off the field. Silence is the failure they are testing for.",
+              "arabic": "ماذا تفعل لحظة اكتشاف أداة غير معقمة أو ملوثة أثناء العملية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The SSI bundle for preventing surgical site infection"
+              "text": "The SSI bundle for preventing surgical site infection",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Surgical site infection (NG125), Recommendations: a single intravenous dose of antibiotic prophylaxis on starting anaesthesia and earlier where a tourniquet is used, alcohol-based chlorhexidine skin preparation allowed to dry, electric clippers with a single-use head rather than a razor where hair must be removed, and nasal mupirocin with a chlorhexidine body wash considered for Staphylococcus aureus carriers before higher-risk procedures; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng125/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "It is a set of steps taken together rather than one silver step: antibiotic prophylaxis at the right moment (a single intravenous dose on starting anaesthesia, and earlier where a tourniquet is used), skin prepared with an alcohol-based chlorhexidine solution and allowed to dry, hair removed only when it has to be and then with clippers and a single-use head rather than a razor, glucose and temperature kept in range, and the sterile field kept sterile with the number of people and the door traffic in the room kept down. Each step adds a little; the bundle is what changes the infection rate.",
+              "rationale": "The question is testing whether the candidate knows the bundle as a system, and the timing of the antibiotic is the step most often got wrong.",
+              "arabic": "حزمة الوقاية من عدوى الموقع الجراحي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Traffic zones in theatre: restricted, semi-restricted and unrestricted"
+              "text": "Traffic zones in theatre: restricted, semi-restricted and unrestricted",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Three zones. Unrestricted is outside the theatre suite, where staff, patients and visitors come and go in ordinary clothes. Semi-restricted is the corridor, the anaesthetic room and the scrub area, where theatre dress and a cap are worn and the traffic is limited to staff and patients. Restricted is the operating room itself, where masks are on and only the people needed for the case are inside. The zoning is not housekeeping: it controls how many people and how much air movement there is around an open wound, and that is what the infection risk turns on.",
+              "rationale": "A candidate who can say why the zones exist, rather than only naming them, is the one who will keep them.",
+              "arabic": "مناطق الحركة في غرفة العمليات: المقيدة وشبه المقيدة وغير المقيدة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -494,19 +636,68 @@
           "title": "Preparing the operating room",
           "questions": [
             {
-              "text": "General preparation of the room for any surgical case"
+              "text": "General preparation of the room for any surgical case",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A room is prepared by a checklist rather than from memory: the table set and locked, the lights and the suction working, the diathermy tested with its pad on, the anaesthetic machine checked and its drugs drawn up, the sets and any implant for this case open with their sterility indicators read, the consumables the surgeon asked for actually in the room, waste and sharps bins in place, ventilation and temperature running, and the notes and imaging on display. Then walk the room once and ask what is missing, because fetching it now costs a minute and fetching it mid-case costs the case.",
+              "rationale": "It tests whether the candidate prepares with a list and a walk-round or by memory, and the walk-round is the habit that prevents the commonest avoidable delay.",
+              "arabic": "التحضير العام لغرفة العمليات لأي عملية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Preparing the patient physically and psychologically before they come in"
+              "text": "Preparing the patient physically and psychologically before they come in",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Perioperative care in adults (NG180), Recommendations: give people having surgery a point of contact in the perioperative team for information and support, and tell them they may drink clear fluids until 2 hours before the operation, that doing so reduces headache, nausea and vomiting afterwards, and what counts as a clear fluid; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng180/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "Physically: identity band on and confirmed, the site marked by the surgeon, consent in the notes and understood by the patient, allergies and the last anticoagulant checked, fasting per protocol with clear fluids allowed until two hours before, skin clean, jewellery, dentures and nail polish off, warming and compression stockings as the protocol says, and the bladder emptied. Psychologically: someone has told the patient what will happen, where they will wake up, who will be with them and when they will see their family, and they have a named contact they can ask before the day. A patient who knows what is coming needs less sedation and cooperates more, and that is a clinical gain, not a courtesy.",
+              "rationale": "The physical list is the easy half; the panel is listening for whether the candidate treats information as part of preparation or as something someone else does.",
+              "arabic": "تحضير المريض جسدياً ونفسياً قبل الدخول",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Standard theatre temperature and air pressure"
+              "text": "Standard theatre temperature and air pressure",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Quote your department's standard, and give the reason behind it, because the reason is what the panel is testing. The room is kept cooler than a ward because the team works in gowns under lights; the patient is kept warm separately, with a forced air blanket and warmed fluids, because anaesthesia takes away their own temperature control and a cold patient bleeds more and infects more; and the theatre is held at positive pressure to the corridor so that air moves out of the room rather than into the wound. If the airflow alarm sounds or the pressure reverses, the case does not start until it is put right.",
+              "rationale": "The number is in the department's policy, but the three reasons, team comfort, patient warmth and directional airflow, are the answer that shows understanding.",
+              "arabic": "درجة حرارة غرفة العمليات والضغط الهوائي المعتادان",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Why patients are fasted: preventing aspiration"
+              "text": "Why patients are fasted: preventing aspiration",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Perioperative care in adults (NG180), Recommendations: give people having surgery a point of contact in the perioperative team for information and support, and tell them they may drink clear fluids until 2 hours before the operation, that doing so reduces headache, nausea and vomiting afterwards, and what counts as a clear fluid; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng180/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "Because an anaesthetised patient loses the reflexes that keep stomach contents out of the lungs, and aspirating stomach contents is a chemical burn to the airway as well as an infection risk. The rules are a balance rather than a long starve: clear fluids are allowed until two hours before the operation, and drinking them reduces headache, nausea and vomiting afterwards, while starving someone for twelve hours dehydrates them and makes them miserable without making them safer. Solids and milk need longer, and a patient with a full stomach, reflux or an obstruction is identified before induction so the anaesthetist can plan the induction around it.",
+              "rationale": "The trap is reciting 'nil by mouth from midnight'. The modern answer is the shortest fast that is safe, and the reason for it.",
+              "arabic": "سبب الصيام قبل العملية: منع الشفط (الاستنشاق) في الرئة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The policy for handling and storing surgical specimens"
+              "text": "The policy for handling and storing surgical specimens",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): before the patient leaves the operating room the team reviews the operation performed, the completion of swab and instrument counts and the labelling of any surgical specimens obtained; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "A specimen is a patient identifier before it is a piece of tissue. It is labelled at the moment it is taken, in the room, with the patient's name and number, the site, the side and the type of specimen, and checked by two people before it leaves the theatre. It goes into the container and the fixative the request asks for, fresh or in formalin, and it is handed over with a signature rather than left on a bench for someone to find. The labelling is confirmed out loud at the sign out with the counts, because a specimen that loses its label is a patient who may have to be re-operated on to get another one.",
+              "rationale": "It rewards an answer that treats the label as part of the specimen and the handover as part of the process.",
+              "arabic": "سياسة التعامل مع العينات الجراحية وحفظها",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -514,19 +705,62 @@
           "title": "Equipment and instruments",
           "questions": [
             {
-              "text": "The basic equipment: operating table, diathermy, suction and anaesthetic machine"
+              "text": "The basic equipment: operating table, diathermy, suction and anaesthetic machine",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Four things you check before the patient comes in, each for its own reason. The table: set, locked, able to take the position the surgeon asked for, and padded. The diathermy: tested, the pad on a muscle mass close to the operative site with no bony prominence or metal under it, and the alarm audible. The suction: working and with a spare bottle, because suction that fails during bleeding is an emergency of its own. The anaesthetic machine: the anaesthetist checks it and says so, and the circuit and the drugs are their responsibility rather than yours, but you need to know it has been done.",
+              "rationale": "Each item is asked about for a different failure it prevents, and a candidate who gives the reason as well as the check is the one who will actually do it.",
+              "arabic": "المعدات الأساسية: طاولة العمليات، الدياثيرمي، الشفط، جهاز التخدير",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Orthopaedic equipment: the surgical air pump and the tourniquet"
+              "text": "Orthopaedic equipment: the surgical air pump and the tourniquet",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The tourniquet is a controlled ischaemia: it is inflated to a pressure set from the patient's systolic pressure and the limb, it is timed from the moment of inflation, and the time is written where the whole team can see it, because the risk of nerve and muscle injury climbs with the minutes. The air pump for orthopaedic work powers the saws and drills and delivers pulsed lavage, and it is checked with its pressure set before the incision rather than when the surgeon reaches for it. Both are recorded in the case notes with their times, because if the patient wakes with a nerve palsy, that record is what answers the question.",
+              "rationale": "Tourniquet time and the record of it is the part candidates leave out, and it is the part that matters afterwards.",
+              "arabic": "معدات العظام: مضخة الهواء الجراحية والرابط (التورنيكيت)",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Safe settings for diathermy and tourniquet"
+              "text": "Safe settings for diathermy and tourniquet",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The settings are the department's, written in its theatre policy, and set by the surgeon or the anaesthetist for the individual patient rather than by habit: the diathermy on the lowest power that will do the job, the pad well placed and checked on the skin, and the tourniquet pressure calculated from the systolic pressure rather than a fixed number for every adult. The safety habits around them matter as much as the numbers: no alcohol-based preparation left wet under a diathermy, the tourniquet timed out loud, and the alarm on both machines left audible.",
+              "rationale": "It is a question where a candidate recites a number. The safer answer is who sets it, from what, and what you never do around it.",
+              "arabic": "الإعدادات الآمنة للدياثيرمي والرابط",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Dry sterilisation times with formaldehyde and Cidex"
+              "text": "Dry sterilisation times with formaldehyde and Cidex",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The times are the manufacturer's stated contact time for the product you actually have, and the department's policy is written from that, so the answer is to read the label and the policy rather than to trust a number carried from another hospital. What matters is the same for both methods: the item is clean and dry first, because residue blocks the chemical; it is fully immersed or fully exposed for the whole contact time; the concentration and the temperature are the ones the label specifies; and the load is documented with the product, the batch, the time in and the time out, because that record is the only proof afterwards that it was done.",
+              "rationale": "The panel is checking whether the candidate knows the time comes from the product and the record, not from memory. Guessing a number here is how sterilisation failures happen.",
+              "arabic": "أزمنة التعقيم الجاف بالفورمالدهيد والغلوطارالدهيد (سايدكس)",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Reading and checking the chemical and biological indicators"
+              "text": "Reading and checking the chemical and biological indicators",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): the scrub nurse confirms that sterilisation was performed and that the sterility indicator verified it, any discrepancy being reported to all team members and addressed before the incision, and the team confirms the completion of swab and instrument counts before the patient leaves the room; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "The chemical indicator tells you the package went through the process; the biological indicator tells you the process actually killed something. So the chemical strip or tape is read on every pack before it goes on the field, and its colour change is compared with the chart rather than glanced at. The biological indicator is run on the cycle schedule the department sets, incubated and read by the person responsible, and its result is logged with the load. A pack whose indicator has not changed is not sterile, and a failed biological indicator means the loads back to the last good one are held until the sterilisation unit has been checked.",
+              "rationale": "The distinction between the two indicators, process versus kill, is the whole answer, and candidates routinely treat them as the same thing.",
+              "arabic": "قراءة وفحص المؤشرات الكيميائية والبيولوجية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -534,16 +768,54 @@
           "title": "Counting and emergencies",
           "questions": [
             {
-              "text": "The three counts: instruments, swabs and needles, before starting, when opening new items and before skin closure"
+              "text": "The three counts: instruments, swabs and needles, before starting, when opening new items and before skin closure",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): the scrub nurse confirms that sterilisation was performed and that the sterility indicator verified it, any discrepancy being reported to all team members and addressed before the incision, and the team confirms the completion of swab and instrument counts before the patient leaves the room; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Three counts, and each is a promise to the patient that nothing of ours stays inside them: instruments, swabs and needles, counted before the case starts, again when anything new is opened or added, and again before the skin is closed, with a final count before the patient leaves the room. The scrub nurse and the circulating nurse count together and both say the number out loud, and the count is recorded with the names of both, because a count with one name on it is a count nobody can check.",
+              "rationale": "The question is testing the three moments and who is accountable for them, and the recording of both names is the detail that shows experience.",
+              "arabic": "الجرد الثلاثي: الأدوات والمسحات والإبر قبل البدء وعند فتح عبوات جديدة وقبل إغلاق الجلد",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The count is shared: the spoken coordination between the scrub nurse and the circulating nurse"
+              "text": "The count is shared: the spoken coordination between the scrub nurse and the circulating nurse",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "It is a conversation with a fixed shape, not a mumble across the table. The scrub nurse counts aloud in the same order each time, the circulating nurse writes as they go and reads the totals back, and neither moves on until the two numbers agree. If the room is noisy, the count waits, because a count done while somebody is talking is a guess with a number written next to it. The surgeon is told the result before closure, not after.",
+              "rationale": "It rewards the answer that names the ritual, aloud, in order, read back, and silent when it cannot be heard.",
+              "arabic": "الجرد مسؤولية مشتركة: التنسيق المنطوق بين ممرضة الأدوات والممرضة الجائلة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "A miscount: tell the surgeon, search, X-ray, write the report"
+              "text": "A miscount: tell the surgeon, search, X-ray, write the report",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): the scrub nurse confirms that sterilisation was performed and that the sterility indicator verified it, any discrepancy being reported to all team members and addressed before the incision, and the team confirms the completion of swab and instrument counts before the patient leaves the room; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Stop and say it: the surgeon is told before the closure goes any further, and nobody closes until it is resolved. The search then runs in a fixed order: the field, the drapes, the bins, the floor, the patient's notes and the instrument sets, then a check of what was opened against what was counted. If the item is still missing, the surgeon decides on an intraoperative X-ray, and the result is documented. Then comes the part people skip: the incident report, with what was missing, what was found and how long it took, because a miscount that is only whispered in the room will happen again.",
+              "rationale": "The order of the answer is what is judged: tell, search, image, document, report. Candidates usually stop at search.",
+              "arabic": "حالة عدم تطابق الجرد: إبلاغ الجراح والبحث والأشعة والتقرير",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Controlling bleeding: which materials and supplies are used, by type of operation"
+              "text": "Controlling bleeding: which materials and supplies are used, by type of operation",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "By what is bleeding and where: pressure and packing first, then a swab on a stick for a small vessel in a deep corner, then the diathermy for a vessel you can see, then ligatures or clips for the named vessel, then a haemostatic agent on a raw surface such as the liver bed, and a tourniquet or a limb cuff where the operation allows it. In major haemorrhage the answer widens to the blood bank and the massive transfusion protocol, warming, calcium and tranexamic acid, and to calling for the second surgeon rather than doing the calling yourself.",
+              "rationale": "It is a hierarchy question, and the answer they want climbs it in order instead of naming the most dramatic option first.",
+              "arabic": "التحكم في النزف: المواد والمستلزمات حسب نوع العملية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -551,56 +823,190 @@
           "title": "Experience-based questions",
           "questions": [
             {
-              "text": "The operations you have taken part in, and your role in each"
+              "text": "The operations you have taken part in, and your role in each",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Answer with three cases, not a list of everything you have seen: the operation and the specialty, your role in it (scrubbed, circulating or recovering), one thing you did that mattered, and one thing you learned from it. Three cases you can describe in detail beat twenty you can only name, because the next question is always 'tell me about the difficult moment in that one', and the candidate who has the detail is the one who was actually in the room.",
+              "rationale": "It is a warm-up question that sets up everything after it, and the panel is testing whether you can choose and describe rather than recite.",
+              "arabic": "العمليات التي شاركت فيها ودورك في كل منها",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The special instruments for those operations, by name and use"
+              "text": "The special instruments for those operations, by name and use",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Name them with their use attached, because an instrument named without its purpose is a word. For example: a Langenbeck retractor to hold the wound edges open, an Allis forceps to grip tissue that will be removed rather than tissue that will stay, a needle holder and toothed forceps for skin closure, a fine-tipped diathermy pencil to coagulate a small vessel, laparoscopic ports and graspers for a keyhole case, and a tourniquet for a limb. Then say which of them you have actually handled.",
+              "rationale": "The follow-up is always 'and what did you use it for', so the answer should be built to survive it.",
+              "arabic": "الأدوات الخاصة بتلك العمليات بالاسم والاستخدام",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Quality indicators: how KPIs are applied and followed in the department"
+              "text": "Quality indicators: how KPIs are applied and followed in the department",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A department picks a handful of things it can measure from its own records, such as the surgical site infection rate, first-case on-time starts, cancellations on the day, count discrepancies, unplanned returns to theatre and patient experience. Each is collected by someone, reviewed in a monthly meeting with the whole team, and given an owner and an action when it is off target. Your part as a nurse is the documentation that feeds the number, which is why an incomplete record is a quality problem and not an administrative one.",
+              "rationale": "It tests whether the candidate understands KPIs as something the ward does rather than something done to the ward.",
+              "arabic": "مؤشرات الجودة: كيف تُطبَّق وتُتابَع في القسم",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "High-alert drugs and look-alike, sound-alike drugs (LASA)"
+              "text": "High-alert drugs and look-alike, sound-alike drugs (LASA)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "High-alert drugs are the ones where a small error does a lot of harm, and look-alike sound-alike drugs are the pairs whose names or packaging get confused, especially when someone reads a handwritten order. The high-alert list in most hospitals includes insulin, heparin, concentrated potassium, opioids, chemotherapy and adrenaline; the classic look-alikes are things like hydralazine and hydroxyzine, or Lantus and Lente. The controls are what matters in the answer: separate storage, labels in tall-man letters, a second checker for the calculation and the pump, read-back of verbal orders, and never leaving a drawn-up syringe unlabelled.",
+              "rationale": "Naming a list is easy; the panel wants the controls, and the unlabelled syringe is the one that kills people.",
+              "arabic": "الأدوية عالية الخطورة والأدوية المتشابهة اسماً أو شكلاً",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The duties of the scrub nurse and the recovery nurse"
+              "text": "The duties of the scrub nurse and the recovery nurse",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The scrub nurse owns the field: prepares the instruments and the sutures for the case, counts with the circulating nurse, anticipates what the surgeon will ask for next, keeps the field sterile, and accounts for every swab and needle. The recovery nurse owns the patient waking up: airway, breathing, circulation, conscious level, pain, nausea, temperature, wound and drains, and the fluid balance, with observations at a set interval and a written handover to the ward using a structured format. The two jobs meet at the theatre door, and the handover at that door is where most of the risk is.",
+              "rationale": "It asks for two roles and the panel listens for the boundaries between them plus the handover, which is where things get dropped.",
+              "arabic": "مهام ممرضة الأدوات وممرضة الإفاقة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
         {
           "questions": [
             {
-              "text": "Priority in an emergency: ABCDE. Airway: make sure it is open. Breathing: assess and give oxygen if needed. Circulation: check the pulse and blood pressure and control bleeding. Disability: assess consciousness with the GCS and check the glucose if needed. Exposure: examine the patient fully while keeping them warm."
+              "text": "Priority in an emergency: ABCDE. Airway: make sure it is open. Breathing: assess and give oxygen if needed. Circulation: check the pulse and blood pressure and control bleeding. Disability: assess consciousness with the GCS and check the glucose if needed. Exposure: examine the patient fully while keeping them warm.",
+              "classification": "Expected",
+              "source": {
+                "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): assess and treat in Airway, Breathing, Circulation, Disability, Exposure order, treating a life-threatening problem before moving to the next, with airway obstruction an emergency and a first look, listen and feel of about 30 seconds; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/abcde-approach"
+              },
+              "no_source_note": null,
+              "answer": "ABCDE, and the rule that makes it work is that you treat a life-threatening problem before you move to the next letter. Airway: is it open, is there stridor, is the patient talking in full sentences, and if not, call for help now. Breathing: rate, effort, saturation, chest sounds, and oxygen if it is needed. Circulation: pulse, blood pressure, capillary refill, bleeding controlled with pressure. Disability: conscious level, pupils, and a glucose check. Exposure: undress enough to examine properly and cover them again to keep them warm. Then you reassess, because the patient who was stable at D can be obstructed at A two minutes later.",
+              "rationale": "It is the backbone question of the whole set, and the answer is judged on the order and on the treat-before-you-move rule rather than on the five words.",
+              "arabic": "الأولوية في الطوارئ: ABCDE",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Triage: level 1 immediate resuscitation (cardiac or respiratory arrest), level 2 very critical (MI, stroke, shock), level 3 needs rapid intervention, level 4 simple case, level 5 not urgent."
+              "text": "Triage: level 1 immediate resuscitation (cardiac or respiratory arrest), level 2 very critical (MI, stroke, shock), level 3 needs rapid intervention, level 4 simple case, level 5 not urgent.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A five-level scale assigns a level from the first look, and the level sets how long the patient can safely wait rather than what is wrong with them. Level one is immediate resuscitation, the arrested or peri-arrest patient; level two is very urgent, the chest pain, the stroke, the shocked patient; level three needs rapid intervention and can wait a short while with monitoring; level four is a single simple problem; level five is not urgent. The scale your hospital uses, and its target times, are written in its triage policy, and the number to quote in an interview is that policy's, not a remembered one from another country.",
+              "rationale": "Triage is the question where a candidate from another country quotes another country's target times, so the answer is built to point at the department's own policy.",
+              "arabic": "الفرز: المستويات من الأول إلى الخامس",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Common emergencies: chest pain, breathlessness (asthma, COPD, pulmonary oedema), stroke, acute coronary syndrome and MI, shock, seizures, trauma, bleeding, burns, poisoning, anaphylaxis, high and low blood sugar."
+              "text": "Common emergencies: chest pain, breathlessness (asthma, COPD, pulmonary oedema), stroke, acute coronary syndrome and MI, shock, seizures, trauma, bleeding, burns, poisoning, anaphylaxis, high and low blood sugar.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Each of these is a pattern rather than a diagnosis, and the first move is the same: assess with ABCDE, give oxygen if the saturation is low, get help early, and start the specific pathway. Chest pain means an ECG and aspirin on the way to the cath lab pathway; breathlessness means sitting the patient up, oxygen to target, nebulisers for wheeze, and thinking about pulmonary oedema, pneumothorax and embolism; stroke means the time of onset and the stroke pathway; anaphylaxis means intramuscular adrenaline; hypoglycaemia means glucose now and a recheck; seizures mean protecting the airway and the time; burns mean cooling and fluids by the burn size; poisoning means the toxin, the time and the antidote.",
+              "rationale": "The question is a list, so the answer has to be organised by the first action for each rather than a recital of definitions.",
+              "arabic": "الطوارئ الشائعة: ألم الصدر، ضيق النفس، الجلطة، الصدمة، التشنجات وغيرها",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Types of shock: hypovolaemic, cardiogenic, septic, anaphylactic and neurogenic."
+              "text": "Types of shock: hypovolaemic, cardiogenic, septic, anaphylactic and neurogenic.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Hypovolaemic, from lost blood or fluid, with a fast pulse, cool peripheries and a low blood pressure that comes late. Cardiogenic, from a failing pump, with cold clammy skin, raised jugular venous pressure and pulmonary oedema. Septic, with warm peripheries early, a high or low temperature, a rising lactate and a falling pressure later. Anaphylactic, with the rash, the wheeze and the sudden drop after an exposure. Neurogenic, with a low blood pressure and a slow pulse and warm dry skin after a spinal injury. The point of naming them is that the treatment differs: fluid and blood for the first, inotropes and oxygen for the second, antibiotics and fluid for the third, adrenaline for the fourth, and vasopressors with careful fluids for the fifth.",
+              "rationale": "Naming five is easy; the answer earns its marks by giving the sign that separates them and the treatment that follows from it.",
+              "arabic": "أنواع الصدمة: نقص الحجم، القلبية، الإنتانية، التحسسية، العصبية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Important drugs: oxygen, aspirin, nitroglycerin, adrenaline, atropine, amiodarone, adenosine, dopamine, noradrenaline, furosemide and morphine, according to protocol."
+              "text": "Important drugs: oxygen, aspirin, nitroglycerin, adrenaline, atropine, amiodarone, adenosine, dopamine, noradrenaline, furosemide and morphine, according to protocol.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Group them by what they do rather than in one list. Oxygen is a drug with a target range and it is prescribed. Aspirin and nitroglycerin belong to the chest pain pathway. Adrenaline is the arrest drug and the anaphylaxis drug, at very different doses and routes, which is exactly why it is a high-alert drug. Atropine is for the bradycardia that is causing a problem, amiodarone and adenosine are rhythm drugs, and dopamine and noradrenaline are the vasoactive infusions that run through a pump with a second checker. Furosemide is for the fluid overloaded patient and morphine for pain and for pulmonary oedema, both with their monitoring. The safety answer underneath all of them is the same: right patient, right drug, right dose, right route, right time, and a double check for anything on a pump or a high-alert list.",
+              "rationale": "The list is a prompt for the candidate, and the panel is listening for the routes and doses that differ and for the pump check.",
+              "arabic": "الأدوية المهمة في الطوارئ حسب البروتوكول",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Important tests: an ECG within 10 minutes for a patient with chest pain, ABG, CBC, electrolytes, cardiac enzymes, blood sugar and a coagulation profile."
+              "text": "Important tests: an ECG within 10 minutes for a patient with chest pain, ABG, CBC, electrolytes, cardiac enzymes, blood sugar and a coagulation profile.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "For chest pain the first test is the ECG, and it should be on the patient within minutes of arrival rather than after the paperwork, because the answer changes what happens next. Then the bloods: arterial blood gas when the oxygen or the acid-base state is in question, full blood count, urea and electrolytes, cardiac markers, glucose, and coagulation before any intervention that bleeds. The result you act on is the one that changes the plan, so the skill being tested is not the list of tubes but knowing which result you would look at first in this patient.",
+              "rationale": "It rewards triage of tests rather than a recital of the phlebotomy list.",
+              "arabic": "الفحوصات المهمة: تخطيط القلب، غازات الدم، التحاليل",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Basic ECG reading: bradycardia, tachycardia, atrial fibrillation, ventricular tachycardia, ventricular fibrillation and STEMI."
+              "text": "Basic ECG reading: bradycardia, tachycardia, atrial fibrillation, ventricular tachycardia, ventricular fibrillation and STEMI.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Read it in a fixed order so you never miss the dangerous thing: rate, then rhythm (regular or not, and is there a P wave before every QRS), then QRS width (narrow or broad), then the ST segment and the T waves. Bradycardia and tachycardia are rate answers; atrial fibrillation is an irregular rhythm without P waves; ventricular tachycardia is broad and fast and regular; ventricular fibrillation is chaos with no identifiable complexes; STEMI is ST elevation in a territory with reciprocal change. The rule that keeps you safe is that a broad, fast, regular rhythm in an unwell patient is ventricular tachycardia until proven otherwise, and the patient, not the trace, decides how urgent it is.",
+              "rationale": "It tests a reading method and a safety rule, which is what a panel wants from a nurse rather than a cardiologist's interpretation.",
+              "arabic": "قراءة تخطيط القلب الأساسية: بطء، تسرع، رجفان أذيني، VT، VF، STEMI",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "CPR: compressions at 100 to 120 a minute, 5 to 6 cm deep, 30:2 without an advanced airway, and as little interruption of compressions as possible."
+              "text": "CPR: compressions at 100 to 120 a minute, 5 to 6 cm deep, 30:2 without an advanced airway, and as little interruption of compressions as possible.",
+              "classification": "Expected",
+              "source": {
+                "label": "Resuscitation Council UK, Adult basic life support guidelines (2021): compress the chest at 100-120 a minute to a depth of at least 5 cm but not more than 6 cm, alternate 30 compressions with 2 rescue breaths, give continuous compressions if you cannot ventilate, and keep interruptions to a minimum; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-basic-life-support-guidelines"
+              },
+              "no_source_note": null,
+              "answer": "Compressions at 100 to 120 a minute, at least 5 cm and not more than 6 cm deep, with the chest allowed to come all the way back up, and 30 compressions to 2 rescue breaths if there is no advanced airway. If you cannot or will not ventilate, give continuous compressions. Interruptions are kept as few and as short as possible, because the perfusion pressure falls within seconds of stopping, and the defibrillator is attached and used as soon as it arrives. The quality of the compressions, not the number of drugs, is what buys the patient their chance.",
+              "rationale": "The numbers are asked for verbatim, and the reason attached to them is what makes the answer sound like practice rather than a poster.",
+              "arabic": "الإنعاش القلبي الرئوي: 100-120 ضغطة، 5-6 سم، 30:2",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Practical skills: cannulation, taking blood samples, giving intravenous drugs, urinary catheterisation, wound care, vital signs and using the defibrillator."
+              "text": "Practical skills: cannulation, taking blood samples, giving intravenous drugs, urinary catheterisation, wound care, vital signs and using the defibrillator.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Cannulation and blood sampling: choose the vein, clean the skin and let it dry, use the smallest cannula that does the job, secure it and label the dressing with the date, and label the blood tubes at the bedside rather than at the desk. Intravenous drugs: the five rights plus a second check for a high-alert drug, and flush between drugs. Catheterisation: aseptic technique, the right catheter for the reason, and a documented output. Wound care: clean gloves to remove, sterile to dress, and a note of what the wound looked like. Vital signs and the defibrillator: the machine checked at the start of the shift, the pads in date, and the skills rehearsed rather than read.",
+              "rationale": "The panel asks this to hear the safety habits attached to each skill, and the bedside labelling and the second check are the ones that show real experience.",
+              "arabic": "المهارات العملية: القنية، سحب الدم، الأدوية الوريدية، القسطرة، العناية بالجرح، العلامات الحيوية، جهاز الصدمات",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "The questions they ask: how do you deal with an unconscious patient, what is the first thing you do when a patient arrives in emergency, how do you deal with chest pain, what is triage, what do you do with a patient in shock, what is the difference between VT and VF, when do you defibrillate and when do you cardiovert, what are the signs of a stroke, and how do you deal with a patient who is hypoglycaemic."
+              "text": "The questions they ask: how do you deal with an unconscious patient, what is the first thing you do when a patient arrives in emergency, how do you deal with chest pain, what is triage, what do you do with a patient in shock, what is the difference between VT and VF, when do you defibrillate and when do you cardiovert, what are the signs of a stroke, and how do you deal with a patient who is hypoglycaemic.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Every one of those is answered in the same shape: what you see, what you do first, what you do next, who you call, and what you record. For the unconscious patient, airway and breathing and a glucose check before anything else. For the patient arriving in emergency, ABCDE and a set of observations before the history. For chest pain, an ECG and the pathway. For shock, the type and the treatment that follows from it. For VT against VF, an organised broad rhythm against chaos. For defibrillation against cardioversion, an arrest against a patient with a pulse. For stroke, the time of onset and the face, arm, speech test. For hypoglycaemia, glucose now and a recheck, then the reason it happened.",
+              "rationale": "It is a list of the questions the panel actually asks, and the answer that names the shared shape is the one that sounds like someone who has answered them before.",
+              "arabic": "الأسئلة التي يسألونها: المريض فاقد الوعي، ألم الصدر، الصدمة، الفرق بين VT وVF، الجلطة، نقص السكر",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "What you are expected to know: infection control, patient safety, patient rights, giving medicines safely (right patient, right drug, right dose, right route, right time and the rest), correct documentation, communicating with the team using SBAR, the RRT and the code blue team, and, where there is a cath lab, how to prepare a patient for it. If a patient comes in with chest pain and the ECG shows a STEMI, what do you do, and how is the STEMI code activated?"
+              "text": "What you are expected to know: infection control, patient safety, patient rights, giving medicines safely (right patient, right drug, right dose, right route, right time and the rest), correct documentation, communicating with the team using SBAR, the RRT and the code blue team, and, where there is a cath lab, how to prepare a patient for it. If a patient comes in with chest pain and the ECG shows a STEMI, what do you do, and how is the STEMI code activated?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Infection control at the five moments, patient safety through identification and the checklist, patient rights through consent and information, medicines safely through the rights plus a second check for high-alert drugs, documentation that is contemporaneous and factual, and communication with SBAR so that a doctor gets the situation, the background, the assessment and the recommendation in that order. Then the teams: the rapid response team for the deteriorating ward patient, the code blue team for the arrest, and, where there is one, the cath lab pathway. For a STEMI the answer is a sequence: ECG, aspirin, oxygen only if hypoxic, nitrates if not contraindicated, pain relief, two IV lines, and activate the STEMI code so the lab is ready before the patient moves.",
+              "rationale": "It is the closing question of the sheet and it asks the candidate to connect the whole set, which is why the STEMI sequence makes a good ending.",
+              "arabic": "ما يُتوقع أن تعرفه: مكافحة العدوى، سلامة المريض، إعطاء الأدوية، التوثيق، SBAR، فريق الاستجابة السريعة، مسار STEMI",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
