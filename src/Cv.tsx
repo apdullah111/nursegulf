@@ -12,11 +12,6 @@ import './cv.css';
 
 const BASE = (import.meta as any).env?.BASE_URL || '/';
 
-/** destination codes the feed can rank at all, because a requirement file is built for them */
-// Every destination is asked for a requirement file; the ones with no readable postings say so
-// themselves. A hardcoded short list is how the UAE kept showing "no file built" after its file existed.
-const RANKABLE = new Set(['SA', 'AE', 'QA', 'GB', 'SG']);
-
 const SEVERITY_LABEL: Record<string, string> = { blocker: 'Blocks the file', gap: 'Missing', minor: 'Worth fixing' };
 const severityLabel = (f: { severity: string; action: string }) =>
   f.action === 'obtain' ? 'Before applying' : SEVERITY_LABEL[f.severity];
@@ -122,7 +117,7 @@ export function Cv() {
   const destInfo = DESTINATIONS.find((d) => d.code === dest) || null;
 
   useEffect(() => {
-    if (!parsed || !dest || !RANKABLE.has(dest)) { setReq(null); setReqState('idle'); return; }
+    if (!parsed || !dest) { setReq(null); setReqState('idle'); return; }
     let live = true;
     setReqState('loading');
     fetch(`${BASE}cv/req-${dest}.json`, { cache: 'no-store' })
@@ -156,7 +151,7 @@ export function Cv() {
   const general = useMemo(() => (parsed ? readGeneral(parsed) : null), [parsed]);
   const evaluation = useMemo(() => (parsed && dest ? evaluate(parsed, dest, profile) : null), [parsed, dest, profile]);
   const ranking: Ranking | null = useMemo(
-    () => (parsed && jobs && dest && RANKABLE.has(dest) ? rankPostings(parsed, jobs, req, dest) : null),
+    () => (parsed && jobs && dest ? rankPostings(parsed, jobs, req, dest) : null),
     [parsed, jobs, req, dest],
   );
 
@@ -362,14 +357,7 @@ export function Cv() {
               It is not a chance of being hired, and nobody can know that before you apply.
             </p>
 
-            {dest && !RANKABLE.has(dest) && (
-              <div className="card pad cv-empty">
-                <IconInfoCircle size={18} stroke={1.8} />
-                <p>Nothing in the feed carries readable requirements for {destInfo?.name} yet, so nothing there can be ranked.</p>
-              </div>
-            )}
-
-            {dest && RANKABLE.has(dest) && ranking && (
+            {dest && ranking && reqState !== 'loading' && (
               <>
                 {top.length > 0 ? (
                   <ul className="cv-matches">
@@ -404,9 +392,11 @@ export function Cv() {
                   <div className="card pad cv-empty">
                     <IconInfoCircle size={18} stroke={1.8} />
                     <p>
-                      {ranking.unrankable
-                        ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo?.name} says what it requires in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
-                        : `No postings in ${destInfo?.name} are in the feed today.`}
+                      {reqState === 'missing'
+                        ? `The requirement file for ${destInfo?.name} has not been built yet, so its postings cannot be ranked here.`
+                        : ranking.unrankable
+                          ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo?.name} says what it requires in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
+                          : `No postings in ${destInfo?.name} are in the feed today.`}
                     </p>
                   </div>
                 )}
