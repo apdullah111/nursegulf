@@ -5,6 +5,8 @@ overstate how much of the feed is settled."""
 import json,glob,re,sys
 PASS,FAIL,UNREAD,NOTERMS='passed','failed','unread','noterms'
 V={
+ 'Michigan Medicine':('US',NOTERMS,'No terms page exists: the careers host publishes a non-discrimination statement, accessibility and security statements and the Regents copyright line, with no terms of use or privacy link; the university root publishes a privacy notice and no terms of use.','2026-12-09'),
+ 'Saudi Hospital':('JO',NOTERMS,'No terms page exists: the footer carries the Khalda address and a copyright line naming Almenthar Medical Investment Co., with no terms, privacy, legal or disclaimer link anywhere. Al Saudi Hospital, Amman.','2026-12-09'),
  'JHAH':('SA',PASS,'Read in full: the terms grant a licence to access the site and reserve rights not granted, which is ownership language and not a prohibition. Nothing there prohibits automated access, reproduction of the content, or public or commercial use.','2026-12-09'),
  'CHS':('US',PASS,'Read in full: a copyright assertion, and no clause forbidding copying or republishing.','2026-12-09'),
  'Mayo Clinic':('US',PASS,'One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing.','2026-12-09'),

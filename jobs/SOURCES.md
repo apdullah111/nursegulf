@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 2955 rows, 2948 rest on a source that has been read (its terms permit, or it publishes none), and 7 sit on sources whose
+Of 2961 rows, 2954 rest on a source that has been read (its terms permit, or it publishes none), and 7 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -73,14 +73,12 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | careers.easternhealth.org.au | AU | 17 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | Forasna | EG | 4 | **no terms page** | No usage agreement published: the site carries a privacy policy and a copyright line, and no terms page. The copyright line is ownership language, not a prohibition. | 2026-12-09 |
+| Saudi Hospital | JO | 4 | **no terms page** | No terms page exists: the footer carries the Khalda address and a copyright line naming Almenthar Medical Investment Co., with no terms, privacy, legal or disclaimer link anywhere. Al Saudi Hospital, Amman. | 2026-12-09 |
+| Michigan Medicine | US | 2 | **no terms page** | No terms page exists: the careers host publishes a non-discrimination statement, accessibility and security statements and the Regents copyright line, with no terms of use or privacy link; the university root publishes a privacy notice and no terms of use. | 2026-12-09 |
 | AMH | BH | 1 | **no terms page** | No usage agreement published: the site carries a privacy policy and no terms page. | 2026-12-09 |
 | Ibn Al-Nafees | BH | 1 | **no terms page** | No usage agreement published: no terms page exists on the site. | 2026-12-09 |
 | LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
 | Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
-
-A country with no rows we can carry does not appear in the country filter. Its absence is a statement,
-not a hole: the reason for every one of them is in the lists above - a prohibition, a wall, or a terms page
-nobody has read yet - and the country comes back the moment it has a row we can stand behind.
 
 ## Boards in the feed
 
@@ -108,8 +106,11 @@ nobody has read yet - and the country comes back the moment it has a row we can 
 
 - **Aster DM Healthcare** - 8 postings - read from hcdt.fa.us2.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 
-### Jordan (JO) - no board in the feed yet
+### Jordan (JO) - 4 postings
 
+- **Al Saudi Hospital, Amman** - 4 postings - read from alsaudihospital.com - robots allowed, checked 9 Dec 2026; no terms
+  page exists: the footer carries the Khalda address and a copyright line naming Almenthar Medical Investment Co., with no
+  terms, privacy, legal or disclaimer link anywhere.
 The only Jordanian board that carried rows was let in on a copyright line on its home page and turned out never to have had a terms page read. It is out, and Jordan is empty rather than padded.
 
 ### Lebanon (LB) - 4 postings
@@ -157,8 +158,11 @@ Job Bank Canada, the only Canadian board this feed read, prohibits automated acc
 - **careers.rch.org.au** - 6 postings - read from careers.rch.org.au - robots allowed, checked 9 Dec 2026.
 - **careers.petermac.org** - 1 postings - read from careers.petermac.org - robots allowed, checked 9 Dec 2026.
 
-### United States (US) - 1,355 postings
+### United States (US) - 1,357 postings
 
+- **Michigan Medicine** - 2 postings - read from careers.umich.edu - robots allowed, checked 9 Dec 2026; no terms page
+  exists: the careers host publishes non-discrimination, accessibility and security statements and the Regents copyright
+  line, and the university root publishes a privacy notice and no terms of use.
 - **CHS** - 998 postings - read from jobs.chs.net - robots allowed, checked 9 Dec 2026.
 - **Mayo Clinic** - 357 postings - read from fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com, Mayo's own Oracle career site - robots allowed, checked 9 Dec 2026; terms read 9 Dec 2026, no prohibition on copying or republishing.
 
@@ -220,8 +224,7 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
   taken as the organisation's stated position.
 - **Muscat Private Hospital** (1 posting, Oman) - out 9 December 2026. Personal and non-commercial use
   only; this feed is public, so the restriction applies to us.
-- **Al Saudi Hospital, Amman** (4 postings, Jordan) - out 9 December 2026. No terms page was read, only the home
-  page's copyright line, and nothing stays in the feed on unread terms.
+
 - **Mediclinic** (3 postings, United Arab Emirates) - out 9 December 2026. Their terms allow a user to
   use information from the site "for its own personal and non-commercial use" and state that "under no
   circumstances may a user ... reproduce, transcribe, store in a retrieval system ... or retransmit in
@@ -231,9 +234,7 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
   JavaScript shell rather than the text. The employer's own Impressum carries a bare copyright notice,
   which would pass, but the platform that serves the postings is the board, so the rows come out until
   its terms are read and pass.
-- **Michigan Medicine** (2 postings, United States) - out 9 December 2026. Their terms had not been
-  read, and nothing sits in this feed on terms nobody has read. Back in as soon as the terms are read
-  and pass.
+
 - **SEHA** (18 postings, United Arab Emirates) - out 9 December 2026. Their terms say unauthorized
   reproduction of the site's content "in any form (partial or full) is not permitted without obtaining
   our written permission", and that "prior written permission from SEHA is required for any use".
