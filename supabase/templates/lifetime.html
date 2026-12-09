@@ -1,0 +1,43 @@
+<!--
+  NurseGulf - the lifetime activation email.
+
+  Sent by hand from the NurseGulf mailbox today, one per person, with a code minted for them at
+  /admin/. The site cannot send it itself: it is a static bundle and the only mailer attached to it
+  is Supabase's auth mail. The day a server-side sender exists (an edge function calling
+  public.ng_mint_lifetime_code() and this body), nothing in the words changes.
+
+  Two things are substituted and nothing else:
+    {{ .Name }}  the person's name as he would address them ("Dr. Ahmed", "Mariam")
+    {{ .Code }}  the sixteen-character code, on its own line, exactly as minted
+
+  The greeting is the only line that changes per recipient. Keep the rest word for word: it is the
+  copy the owner approved.
+
+  Plain on purpose, like the other two: no logo, no image, no button, no tracking pixel. The code
+  sits on its own line in a monospace face so it can be read off a phone and typed without a
+  mistake, and the sentence above it says the two things that matter - it works once, and it is
+  theirs alone.
+
+  It ends with the sign-off every NurseGulf message ends with. Do not remove it.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your lifetime access to NurseGulf</title>
+</head>
+<body style="margin:0;padding:28px 22px;background:#ffffff;color:#111827;">
+  <div style="max-width:520px;margin:0 auto;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 18px;">Hello {{ .Name }},</p>
+    <p style="margin:0 0 18px;">We're glad you're here, and we have good news.</p>
+    <p style="margin:0 0 18px;">You have lifetime access to NurseGulf, on us. Every feature, every practice question, every book, every job posting, for as long as the site is standing. No subscription, no renewal, no invoice. Ever.</p>
+    <p style="margin:0 0 18px;">You didn't ask for it, and that is rather the point: we would like you with us.</p>
+    <p style="margin:0 0 10px;">Your activation code is below. Enter it once and your account is set for life. Keep it somewhere safe, because it works exactly once, and only for you.</p>
+    <p style="margin:0 0 24px;font:600 22px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:3px;color:#0f172a;">{{ .Code }}</p>
+    <p style="margin:0 0 24px;">Welcome aboard. We are honoured to have you with us.</p>
+    <p style="margin:0 0 22px;">Team NurseGulf</p>
+    <p style="margin:0;font-size:13px;color:#6b7280;">You are getting this because someone at NurseGulf set your account up. If that was not expected, reply to this email and we will take it off.</p>
+  </div>
+</body>
+</html>

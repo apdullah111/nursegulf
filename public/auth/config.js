@@ -14,12 +14,16 @@ window.NURSEGULF_AUTH = {
   brandName: 'NurseGulf',
   supportEmail: 'nursegulf.eg@gmail.com',
 
-  /* Activation codes are OFF. The site is static and cannot send email, so a
-   * code has to be generated in the database, read by the administrator and
-   * sent by hand from the NurseGulf mailbox: too slow to be part of signing up.
-   * They come back when the domain is accepted and a real sender exists. No
-   * page asks for one while this is false. See supabase/admin-queries.sql for
-   * the administrator's side, kept for that day. */
+  /* The six-digit signup verification codes are OFF. The site is static and
+   * cannot send email, so a code has to be generated in the database, read by
+   * the administrator and sent by hand from the NurseGulf mailbox: too slow to
+   * be part of signing up. They come back when the domain is accepted and a real
+   * sender exists. No page asks for one while this is false. See
+   * supabase/admin-queries.sql for the administrator's side, kept for that day.
+   *
+   * This is NOT the lifetime activation code. That one is sixteen characters,
+   * is minted by the owner at /admin/, and needs no mailbox: the redeem module
+   * (auth/ng-redeem.js) is loaded by index.html and always live. */
   emailCodesEnabled: false,
   /* Email confirmation. OFF means what happens today: an account is created and usable in the
    * same breath, with no email and no code, so nothing about signing up depends on a mailbox.

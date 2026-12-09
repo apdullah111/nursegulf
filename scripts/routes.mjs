@@ -95,6 +95,9 @@ export const EXCLUDED_FROM_SITEMAP = {
   exam: 'Client-rendered landing with 0 characters of its own text in the served HTML, so the sitemap content gate refuses to list it. It is indexable (no noindex); listing it needs server-rendered text, not a sitemap edit.',
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
   '404.html': 'The GitHub Pages not-found document, which must never be indexed.',
+  team: 'A static file, not a route: names and roles only, no account state and no bank, served like privacy.html. Linked from the site footer.',
+  redeem: 'Noindex state page: the address the activation letter names, so a code can be entered from a link. Its content is the account dialog.',
+  admin: 'The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner.',
   diplomas: 'Its feed has never been published, so the page states one fact - there are none yet - and measures 112 characters of its own text, under the sitemap content floor. Served for the footer and for a direct link, unlisted until the feed publishes.',
 };
 
