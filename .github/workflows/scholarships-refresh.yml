@@ -15,6 +15,11 @@ name: scholarships refresh
 #   * it also writes the same file to the source branch, because the build copies public/ over
 #     the served tree. Without that step a rebuild would put the old feed back, which is exactly
 #     how the served file and the build drifted apart on 7-8 December.
+#
+# A workflow added to main often misses or delays its FIRST scheduled fire. This file was added at
+# 23:14Z on 8 December and its 02:00 run on 9 December never appeared while every other scheduled
+# workflow fired normally: that is the GitHub quirk, not a broken cron. Dispatch it by hand once
+# (Actions -> scholarships refresh -> Run workflow) and the schedule takes over from there.
 
 on:
   schedule:
