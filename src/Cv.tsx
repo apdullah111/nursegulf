@@ -29,6 +29,26 @@ const monthLabel = (iso: string) => {
   return `${MONTH_NAMES[i] || m} ${y}`;
 };
 
+/** The country card's heading. Counts at two or more checks, the single check by name at one,
+    and the country's state at none: "0 of 0 checks pass" is not a sentence a reader should meet. */
+function countryHeading(e: Evaluation): string {
+  const name = e.destinationName;
+  const poss = /s$/.test(name) ? `${name}'` : `${name}'s`;
+  const open = e.findings.length;
+  if (e.total >= 2) {
+    return e.met === e.total
+      ? `All ${e.total} country checks pass.`
+      : `${e.met} of ${e.total} country checks pass. ${open} open.`;
+  }
+  if (e.total === 1) {
+    const only = e.checks[0];
+    return e.met === 1
+      ? `One check of ${poss} own: ${only.label}, and your CV meets it.`
+      : `One check of ${poss} own: ${only.label} is missing.`;
+  }
+  return `Nothing about ${name} could be checked yet.`;
+}
+
 function Ring({ pct }: { pct: number }) {
   const [p, setP] = useState(() => (reducedMotion() ? pct : 0));
   useEffect(() => {
@@ -161,7 +181,6 @@ export function Cv() {
     }
     return out;
   }, [ranking]);
-  const cleared = evaluation?.findings.length === 0;
 
   return (
     <section className="cv">
@@ -306,23 +325,22 @@ export function Cv() {
                   <Ring pct={evaluation.percent} />
                   <div className="cv-verdict-mid">
                     <strong className={`${evaluation.met}/${evaluation.total}`.length > 4 ? 'long' : ''}><Counter value={evaluation.met} /><span>/{evaluation.total}</span></strong>
-                    <em>checks</em>
+                    <em>country checks</em>
                   </div>
                 </div>
               )}
               <div className="cv-verdict-copy">
                 {/* The ring and this line are the same statement, in the same numbers, so they
-                    cannot read as a contradiction at a glance. */}
-                <h2>
-                  {cleared
-                    ? `All ${evaluation.total} checks pass.`
-                    : `${evaluation.met} of ${evaluation.total} checks pass. ${evaluation.findings.length} open.`}
-                </h2>
+                    cannot read as a contradiction at a glance. Below two country checks there is
+                    no ring to agree with, so the line carries the whole case. */}
+                <h2>{countryHeading(evaluation)}</h2>
                 <p>{destInfo?.note}</p>
-                <p className="cv-verdict-fine">
-                  The ring is the share of these checks that passed, weighted by how much each one matters.
-                  It is not a mark out of ten and it does not predict an employer's answer.
-                </p>
+                {evaluation.total >= 2 && (
+                  <p className="cv-verdict-fine">
+                    The ring is the share of this country's own checks that passed. It is not a mark out of
+                    ten and it does not predict an employer's answer.
+                  </p>
+                )}
               </div>
             </div>
           </div>
