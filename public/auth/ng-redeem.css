@@ -26,3 +26,12 @@
 }
 
 .ng-card:focus { outline: none; }
+
+/* the sign-off every message the platform sends carries, in the same quiet
+   weight as the hint text rather than as a second heading */
+.ngr-sign {
+  margin: 4px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ng-muted, #6d8186);
+}

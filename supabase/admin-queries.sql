@@ -75,3 +75,31 @@ order by 1 desc;
 --    the profile row all cascade).
 --
 -- delete from auth.users where email = 'person@example.com';
+
+-- 7. Mint a lifetime activation code. Sixteen characters, single use, no expiry, bound to the
+--    account that redeems it. The code comes back in the result grid, ONCE: copy it before you
+--    close the tab. Minting is also on the site at /admin/, which shows it in a bigger box.
+--
+--    Replace the note with who it is for; the note is what the ledger shows you later.
+select public.ng_mint_lifetime_code('Dr. example - ECU, 9 Dec') as minted;
+
+-- 8. The ledger: every code, what it was minted for, and who spent it. This is the break-glass
+--    query and it shows the FULL code, which /admin/ deliberately does not. Use it to answer
+--    "which code did I send to this person", not to hand codes out.
+select
+  c.minted_at,
+  c.code,
+  c.minted_note        as minted_for,
+  c.redeemed_at,
+  p.email              as redeemed_by,
+  c.revoked_at
+from public.lifetime_codes c
+left join public.profiles p on p.id = c.redeemed_by
+order by c.minted_at desc;
+
+-- 9. Withdraw a code that has not been used yet. A redeemed code is never withdrawn: the account
+--    that holds it keeps lifetime access, and taking it back is a decision to make deliberately,
+--    by hand, not with a one-line query.
+--
+-- update public.lifetime_codes set revoked_at = now()
+--  where code = 'XXXX-XXXX-XXXX-XXXX' and redeemed_by is null;

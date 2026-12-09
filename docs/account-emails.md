@@ -198,3 +198,32 @@ signup goes straight through, exactly as it does now.
 - The screen says "Six-digit code" while the field takes six to eight. That matches the project
   setting the mailbox lane is applying; if the setting ever goes back to eight, the words are the
   part that would need changing, not the box.
+
+## 7. The sign-off, on every message
+
+Every message NurseGulf sends ends with the same line, on its own line:
+
+    Team NurseGulf
+
+All four templates carry it: the code email, the reset link, the welcome, and the lifetime
+activation. In the markup it is the last line of the message and the small print sits under it as
+the legal footer, so the sentence a person reads last is the sign-off. A new template is not
+finished until it has one.
+
+## 8. The lifetime activation email — `supabase/templates/lifetime.html`
+
+The one email that is not a signup email: it tells a person that lifetime access has been granted,
+and it carries the sixteen-character code that turns it on. It is sent by hand today, from the
+NurseGulf mailbox, one per person, with a code minted for that person at `/admin/`.
+
+- **Subject:** `Lifetime access to NurseGulf, activated`
+- **Two substitutions and nothing else:** the person's name, and the code on its own line.
+- **What it promises** is the site as it is: the practice banks, the interview bank, the books and
+  documents, the jobs feed, the scholarships feed, the hospital directory. Every one of those is a
+  live page; if a benefit is ever added to or removed from the site, the list in this letter changes
+  with it, because a letter that promises something the site does not do is worse than no letter.
+- **The activation address** it names has to resolve and has to have the redeem box on it. That is
+  `public/redeem/index.html`, which opens the same dialog the account menu opens and takes the code
+  straight from the link.
+- **Why it is not automated:** the site is a static bundle with no server-side sender. The day one
+  exists, it calls `public.ng_mint_lifetime_code()` and sends this body; nothing in the words changes.

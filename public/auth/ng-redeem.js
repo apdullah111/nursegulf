@@ -1,7 +1,7 @@
 /* NurseGulf - redeem a lifetime access code
  * -----------------------------------------
  * One screen, one field. A code is single-use and binds to the account that
- * redeems it. The grant happens in the database (public.redeem_code), so
+ * redeems it. The grant happens in the database (public.redeem_lifetime_code), so
  * nothing here can hand out access: this file asks and reports the answer.
  *
  * Loaded by index.html after auth/ng-auth.js. Inert until that module is
@@ -69,27 +69,31 @@
     return node;
   }
 
-  /* NG-XXXX-XXXX. Accepts anything the visitor types or pastes: the letters
-     are uppercased, everything that is not a letter or a digit is dropped, a
-     leading NG is tolerated, and the dashes are put back. */
+  /* Sixteen characters, four groups of four, letters and digits. Accepts
+     anything the visitor types or pastes: the letters are uppercased, anything
+     that is not a letter or a digit is dropped, the three letters that are not
+     in the code alphabet are read as the digit they look like (I and L as 1, O
+     as 0, and a typed U as V), and the dashes are put back every four. The
+     database normalises the same way, so what is shown here and what is stored
+     can never disagree. */
   function norm(raw) {
     var v = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (v.slice(0, 2) === 'NG') v = v.slice(2);
-    v = v.slice(0, 8);
-    var out = 'NG-';
-    if (v.length) out += v.slice(0, 4);
-    if (v.length > 4) out += '-' + v.slice(4);
+    v = v.replace(/[IL]/g, '1').replace(/O/g, '0').replace(/U/g, 'V');
+    v = v.slice(0, 16);
+    var out = '';
+    for (var i = 0; i < v.length; i += 4) {
+      if (out) out += '-';
+      out += v.slice(i, i + 4);
+    }
     return out;
   }
-  function complete(v) { return /^NG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v); }
+  function complete(v) { return /^[0-9A-Z]{4}(-[0-9A-Z]{4}){3}$/.test(v); }
 
   function messageFor(reason) {
     switch (reason) {
       case 'not_found':    return 'That code is not recognised. Check it against the message you were sent.';
-      case 'used':         return 'This code has already been used. Each one works once.';
+      case 'used':         return 'This code is already active on another account. A code locks to the account that uses it and cannot be moved to a second one.';
       case 'revoked':      return 'This code has been withdrawn. Ask for a new one.';
-      case 'expired':      return 'This code has expired. Ask for a new one.';
-      case 'rate_limited': return 'Too many tries on this account. Wait a few minutes, then try again.';
       case 'signed_out':   return 'Sign in first, then paste your activation code.';
       default:             return 'Something went wrong. Try again in a moment.';
     }
@@ -160,8 +164,8 @@
       autocapitalize: 'characters',
       autocorrect: 'off',
       spellcheck: 'false',
-      maxlength: '14',
-      placeholder: 'NG-XXXX-XXXX',
+      maxlength: '19',
+      placeholder: 'XXXX-XXXX-XXXX-XXXX',
       'aria-describedby': 'ngr-help',
       oninput: onInput,
       onkeydown: function (e) { if (e.key === 'Enter') { e.preventDefault(); submitDialog(); } }
@@ -276,6 +280,8 @@
         ? 'The code was not used a second time. Nothing has changed and nothing was charged.'
         : 'Your account is marked lifetime. Everything here stays free for you, now and later.'
     }));
+    /* Every message the platform sends ends with the sign-off, including this one. */
+    ui.done.appendChild(h('p', { class: 'ngr-sign', text: 'Team NurseGulf' }));
     ui.done.appendChild(h('button', { class: 'ng-submit', type: 'button', onclick: close }, ['Done']));
     /* focus the card, not the button: the dialog is announced and Tab reaches
        Done, without a focus ring sitting on a button nobody has tabbed to */
@@ -312,7 +318,7 @@
     if (state.busy) return;
     var v = norm(ui.input.value);
     if (!complete(v)) {
-      showError('That is not a full activation code yet. We send codes in the shape NG-XXXX-XXXX.');
+      showError('That is not a full activation code yet. A code is sixteen characters, in four groups of four.');
       return;
     }
     var c = client();
@@ -327,7 +333,7 @@
       }
       busy(true);
       showError('');
-      return c.rpc('redeem_code', { p_code: v }).then(function (res) {
+      return c.rpc('redeem_lifetime_code', { p_code: v }).then(function (res) {
         if (res && res.error) { busy(false); showError(networkMessage(res.error)); return; }
         var out = res && res.data;
         if (out && out.ok) {
@@ -474,10 +480,10 @@
       return Promise.resolve({ ok: ok, reason: reason, message: message });
     }
 
-    if (!v || v === 'NG-') return Promise.resolve(done(false, 'empty', ''));
+    if (!v) return Promise.resolve(done(false, 'empty', ''));
     if (!complete(v)) {
       return Promise.resolve(done(false, 'malformed',
-        'That is not a full activation code. We send codes in the shape NG-XXXX-XXXX.'));
+        'That is not a full activation code. A code is sixteen characters, in four groups of four.'));
     }
 
     var c = client();
@@ -496,7 +502,7 @@
         return done(false, 'pending',
           'Saved. Your activation code will be applied as soon as you are signed in.');
       }
-      return c.rpc('redeem_code', { p_code: v }).then(function (res) {
+      return c.rpc('redeem_lifetime_code', { p_code: v }).then(function (res) {
         if (res && res.error) {
           remember(v, true);
           return done(false, 'network',
