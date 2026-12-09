@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { PALETTE, ANATOMY } from './scene/settings';
 import { webglAvailable, detectTier, prefersReducedMotion } from './scene/quality';
 import { acquireFrameBudget, releaseFrameBudget } from './scene/renderBudget';
+import { prepareHeart } from './heartPrepare';
 
 /**
  * Anatomical hero heart: the Human Reference Atlas "Heart, Male" derivative,
@@ -29,7 +30,7 @@ import { acquireFrameBudget, releaseFrameBudget } from './scene/renderBudget';
 type Rig = {
   lvBase: THREE.Vector3;
   lvAxis: THREE.Vector3;
-  atria: { obj: THREE.Object3D; base: THREE.Vector3 }[];
+  atria: { pivot: THREE.Group; rest: THREE.Quaternion }[];
 };
 
 const CM = 0.01;
@@ -188,6 +189,12 @@ function paletteMaterial(name: string, dim: number, cheap = false) {
   return make(ANATOMY.myocardium, 0.56, 0.03, 0.03, 0.28);
 }
 
+/* A pivot whose local Y is `axis`, sitting at `base`, with the mesh at exactly the place it
+   already was. The wrapper carries the rotation so that scaling the pivot happens in the
+   vessel's or chamber's own frame, and the inner group carries the rotation back out: with a
+   bare `-base` translation and no inverse rotation the mesh is rotated by the pivot at rest,
+   which swung the ventricular wall sixty-odd degrees off the atria and left the vessels
+   pointing at where the muscle used to be. */
 function pivotFor(obj: THREE.Object3D, base: THREE.Vector3, axis: THREE.Vector3) {
   const parent = obj.parent;
   if (!parent) return null;
@@ -195,26 +202,22 @@ function pivotFor(obj: THREE.Object3D, base: THREE.Vector3, axis: THREE.Vector3)
   pivot.position.copy(base);
   pivot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.clone().normalize());
   const inner = new THREE.Group();
-  inner.position.copy(base).negate();
+  inner.quaternion.copy(pivot.quaternion).invert();
+  inner.position.copy(base).applyQuaternion(inner.quaternion).negate();
   parent.add(pivot);
   pivot.add(inner);
   inner.add(obj);
   return pivot;
 }
 
-/* A vessel's own long axis, read off its bounding box. The pivot built on it lets the vessel
-   widen across the axis while its length stays exactly what it is. */
-function vesselPivot(obj: THREE.Mesh) {
+/* The pivot a vessel widens on. The caller names the axis the vessel runs along, because a
+   bounding box cannot: the cava's box is widest corner to corner, and reading the axis off it
+   put the pivot at a box corner, so the vessel swung on the beat instead of widening. */
+function vesselPivot(obj: THREE.Mesh, axis: THREE.Vector3) {
   const geom = obj.geometry;
   if (!geom.boundingBox) geom.computeBoundingBox();
   const bb = geom.boundingBox;
   if (!bb) return null;
-  const size = bb.getSize(new THREE.Vector3());
-  const axis = new THREE.Vector3(
-    size.x >= size.y && size.x >= size.z ? 1 : 0,
-    size.y >= size.x && size.y >= size.z ? 1 : 0,
-    size.z >= size.x && size.z >= size.y ? 1 : 0,
-  );
   return pivotFor(obj, bb.getCenter(new THREE.Vector3()), axis);
 }
 
@@ -371,12 +374,20 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
 
         const lvBase = new THREE.Vector3(0.77, -1.8, -1.13).multiplyScalar(CM);
         const lvAxis = new THREE.Vector3(0.482, -0.439, 0.758).normalize();
+        const UP = new THREE.Vector3(0, 1, 0);
 
         const parts: THREE.Mesh[] = [];
         model.traverse((o) => {
           const m = o as THREE.Mesh;
           if (m.isMesh) parts.push(m);
         });
+
+        /* The export clipped this specimen at its bounding box: the great vessels arrived as
+           flat sheets lying on those box faces plus fragments in mid-air, and the coronary trees
+           were baked into the same vessel meshes. heartPrepare.ts strips the sheets, splits the
+           coronaries out and rebuilds the vessels from the rims that survive. The pieces come
+           back as geometry; they are parented below, where the beat is decided. */
+        const prep = prepareHeart(model);
 
         for (const m of parts) {
           const name = (m.name || '').toLowerCase();
@@ -419,7 +430,9 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
 
         // ventricles and everything inside them ride the same pivot, so the
         // septum and papillary muscles move with the walls instead of tearing away
-        const ventricular = /ventricle|septum|papillary/;
+        /* `ventricular-wall` is the name this specimen actually uses; /ventricle/ never matched
+           it, so the muscle that does the beating was the one mesh left out of the rig. */
+        const ventricular = /ventric|septum|papillary|valve/;
         const atrial = /atrium/;
         for (const m of parts) {
           const name = (m.name || '').toLowerCase();
@@ -431,15 +444,67 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
               ? new THREE.Vector3(-0.58, 0.41, -2.13)
               : new THREE.Vector3(-3.93, -0.95, 1.44);
             const base = centre.multiplyScalar(CM);
-            atria.push({ obj: m, base });
+            /* the atrium breathes about its own centre: a scalar about the model origin moved
+               its roof against the venae cavae by several pixels on every beat */
+            const p = pivotFor(m, base, UP);
+            if (p) atria.push({ pivot: p, rest: p.quaternion.clone() });
           } else if (/aorta|pulmonary_trunk|pulmonary_artery|cava/.test(name)) {
             /* A vessel does not get longer when the heart beats. Scaling it uniformly about the
                model origin did exactly that, which is why the arteries appeared to push out of the
                specimen and pull back on every cycle. Its own long axis is the pivot, so the beat
                widens it across the axis and its length does not change by a thousandth. */
-            const p = vesselPivot(m);
+            const p = vesselPivot(m, UP);
             if (p) vessels.push({ pivot: p, k: name.includes('cava') ? 0.004 : 0.010 });
           }
+        }
+
+        /* The rebuilt pieces join the rig by what they are. The coronaries are embedded in the
+           muscle, so they ride the ventricular pivot and cannot slide across the wall. The atrial
+           cap is the same surface as the wall it closes, so it rides that atrium's pivot. A vessel
+           widens across its own axis and is otherwise carried by the specimen, because its length
+           is not a function of the cardiac cycle. */
+        const vesselColour = (kind: string) => {
+          const src = model.getObjectByName(
+            kind === 'pulmonary' ? 'pulmonary-trunk' : kind === 'vein' ? 'superior-vena-cava' : 'ascending-aorta',
+          ) as THREE.Mesh | undefined;
+          const c = (src?.material as THREE.MeshStandardMaterial | undefined)?.color;
+          return c ? c.clone() : new THREE.Color(0x8c2f2f);
+        };
+        const attach = (
+          geom: THREE.BufferGeometry,
+          colour: THREE.Color,
+          name: string,
+          ride: 'muscle' | 'atrium' | 'vessel',
+          axis?: number[],
+          k?: number,
+        ) => {
+          const m = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+            color: colour.clone(),
+            roughness: ride === 'vessel' ? 0.44 : 0.56,
+            metalness: 0.03,
+            emissive: colour.clone().multiplyScalar(0.05),
+            side: THREE.DoubleSide,
+          }));
+          m.name = name;
+          model.add(m);
+          state.tris += (geom.index ? geom.index.count : geom.attributes.position.count) / 3;
+          if (ride === 'muscle') {
+            const p = pivotFor(m, lvBase, lvAxis);
+            if (p) ventricles.push({ pivot: p, lv: false, rest: p.quaternion.clone() });
+          } else if (ride === 'atrium') {
+            const p = pivotFor(m, new THREE.Vector3(-3.93, -0.95, 1.44).multiplyScalar(CM), UP);
+            if (p) atria.push({ pivot: p, rest: p.quaternion.clone() });
+          } else if (axis) {
+            const p = vesselPivot(m, new THREE.Vector3(axis[0], axis[1], axis[2]).normalize());
+            if (p) vessels.push({ pivot: p, k: k ?? 0.010 });
+          }
+          return m;
+        };
+        attach(prep.aortaTube.geometry, prep.aortaTube.colour, 'aorta-tube', 'vessel', [0, 1, 0], 0.010);
+        attach(prep.raCap.geometry, prep.raCap.colour, 'right-atrium-cap', 'atrium');
+        for (const c of prep.coronaries) attach(c.geometry, c.colour, 'coronary-' + c.source, 'muscle');
+        for (const v of prep.vessels) {
+          attach(v.geometry, vesselColour(v.kind), v.name, 'vessel', v.axis, v.kind === 'vein' ? 0.006 : 0.010);
         }
 
         // frame the model on the union of its meshes: setFromObject over the whole
@@ -525,7 +590,7 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
       }
       for (const a of atria) {
         /* the atrial kick, then the atrium fills while the ventricle empties */
-        a.obj.scale.setScalar(1 - 0.075 * atrial + 0.024 * vent);
+        a.pivot.scale.setScalar(1 - 0.075 * atrial + 0.024 * vent);
       }
       for (const g of vessels) {
         /* across the axis only: the length of a vessel is not a function of the cardiac cycle */
