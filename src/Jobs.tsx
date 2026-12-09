@@ -203,7 +203,7 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
             {filtering
               ? `${matched.length} of ${country.jobs.length} match${cardCount < matched.length ? `, in ${cardCount} listings` : ''}`
               : `${country.jobs.length} ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}${cardCount < country.jobs.length ? ` in ${cardCount} listings` : ''}`}
-            {filtering && <button className="jobs-clear-all" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>}
+            {filtering && <button className="jobs-clear-all" data-browse="" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>}
           </p>
 
           {matched.length === 0 ? (
@@ -221,7 +221,7 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
               {shown.length > cap && (
                 <p className="jobs-count">
                   Showing {Math.min(cap, shown.length)} of {shown.length} cards.
-                  <button className="jobs-clear-all" onClick={() => setCap((c) => c + 120)}>Show 120 more</button>
+                  <button className="jobs-clear-all" data-browse="" onClick={() => setCap((c) => c + 120)}>Show 120 more</button>
                 </p>
               )}
             </>
