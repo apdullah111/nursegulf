@@ -107,6 +107,7 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 ### Jordan (JO) - no board in the feed yet
 
+The only Jordanian board that carried rows was let in on a copyright line on its home page and turned out never to have had a terms page read. It is out, and Jordan is empty rather than padded.
 
 ### Lebanon (LB) - 4 postings
 
@@ -120,14 +121,20 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 ### United Kingdom (GB) - no board in the feed yet
 
-- **NHS Jobs** - 883 postings - read from www.jobs.nhs.uk - robots allowed, checked 9 Dec 2026.
+The national board, NHS Jobs, does not allow its postings to be republished, so England is being rebuilt from NHS trusts own career sites. That work is in progress and nothing is listed from the national board today.
 
 ### Ireland (IE) - 44 postings
 
 - **HSE** - 44 postings - read from about.hse.ie - robots allowed, checked 9 Dec 2026.
 
+### Switzerland (CH) - no board in the feed yet
+
+No Swiss board has been sourced and read yet, so the country is empty rather than padded. A board
+goes in only after its terms are read and permit it.
+
 ### Canada (CA) - no board in the feed yet
 
+Job Bank Canada, the only Canadian board this feed read, prohibits automated access to its services. Canada is empty today rather than padded, and rows return if a Canadian employer-own board is read and passes.
 
 ### Australia (AU) - 512 postings
 
@@ -158,7 +165,7 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 ### Singapore (SG) - no board in the feed yet
 
-- **MyCareersFuture** - 2075 postings - read from www.mycareersfuture.gov.sg - robots allowed, checked 9 Dec 2026.
+MyCareersFuture does not allow its postings to be republished, so Singapore is being rebuilt from the hospital groups own boards. Nothing is listed today.
 
 ### Egypt (EG) - 4 postings
 
