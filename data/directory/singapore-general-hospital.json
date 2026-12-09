@@ -1,22 +1,21 @@
 {
   "collection": {
-    "id": "gleneagles-hospital",
-    "name": "Gleneagles Hospital",
+    "id": "singapore-general-hospital",
+    "name": "Singapore General Hospital",
     "city": "Singapore",
     "country": "Singapore",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/singapore-general-hospital-logo.png",
     "photos": [],
-    "short": "A private tertiary hospital on Napier Road.",
-    "profile": "Gleneagles Hospital is a 221-bed private tertiary hospital on Napier Road in Singapore, supported by more than 500 specialists, and it opened in 1959: its own timeline records that it marked a 60th anniversary in June 2019 and a 65th in 2024, which is the basis for that year rather than a founding sentence on the site. Its own page lists an urgent care centre, intensive care and high dependency units, a neonatal intensive care unit, day surgery, an endoscopy centre, radiology, rehabilitation and operating theatres, and records the da Vinci Xi robotic system being introduced in 2024. It achieved Singapore Quality Class in 2018 and WHO Baby-Friendly Hospital certification in 2019, and it appears in its own account of the Newsweek Best Specialised Hospitals Asia Pacific 2026 listing across ten specialties. It is part of IHH Healthcare.",
+    "short": "Singapore's largest tertiary hospital.",
+    "profile": "Singapore General Hospital describes itself as the largest tertiary hospital in Singapore, providing comprehensive multi-disciplinary care, and as an academic hospital that integrates clinical care with research and education. Its own account traces it to 1821, when the first General Hospital stood in the cantonment for troops near the Singapore River, and records that after several moves it settled at Sepoy Lines in Outram Road in 1882, where it still is. Five national specialty centres stand on the SGH campus alongside it, and it names them: the National Cancer Centre Singapore, the National Dental Centre Singapore, the National Heart Centre Singapore, the National Neuroscience Institute and the Singapore National Eye Centre. It organises its own work into clinical departments and specialist centres built around disease conditions, with allied health departments, pharmacy and nursing behind them, and through the SingHealth Duke-NUS Academic Medical Centre it runs condition-based disease centres.",
     "hiring": {
       "lines": [
-        "Nursing vacancies are posted centrally by IHH Healthcare Singapore, not by the hospital: https://parkway.recruitmentplatform.com/fo/QMBFK026203F3VBQBV7797VZ8/UK/?LOV2=6722&LOV1=6717&srcsubmit=Search",
-        "IHH's own nursing pages describe two recognised routes, Registered and Enrolled, with specialisms in paediatrics, midwifery, maternity, neuroscience, orthopaedics, critical care, perioperative, oncology and palliative care."
+        "Applications go through the hospital's own careers pages, which list the posts it has open."
       ]
     },
     "hiring_checked_at": "2026-12-09",
-    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way the hospital works, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way an academic tertiary hospital works, drawn from UK and WHO guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
     "reported": [
       {
         "title": "Practice: nursing in an academic medical centre",
@@ -182,7 +181,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "singapore-general-hospital",
+      "collection": "singapore-general-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/singapore-general-hospital/",
+      "source_url": "https://www.sgh.com.sg/",
+      "image_url": "https://www.sgh.com.sg/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "singapore-general-hospital-logo.png",
+      "native_or_out_size": "320x355",
+      "kb": 27,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

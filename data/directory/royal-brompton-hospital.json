@@ -1,21 +1,21 @@
 {
   "collection": {
-    "id": "uclh",
-    "name": "University College London Hospitals NHS Foundation Trust",
+    "id": "royal-brompton-hospital",
+    "name": "Royal Brompton Hospital",
     "city": "London",
     "country": "England",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/royal-brompton-hospital-logo.svg",
     "photos": [],
-    "short": "An acute and specialist NHS trust in central London.",
-    "profile": "University College London Hospitals NHS Foundation Trust runs University College Hospital and five other hospitals across central London, and the figures below are the trust's, because the trust is what publishes them. The trust has existed since 1994, and its own history traces its origins back over 250 years, with archives dating to 1747. Its hospitals, as it names them: University College Hospital, incorporating the Elizabeth Garrett Anderson Wing, the Grafton Way Building, the Macmillan Cancer Centre and UCH at Westmoreland Street; the Royal London Hospital for Integrated Medicine; the Royal National ENT and Eastman Dental Hospitals; the National Hospital for Neurology and Neurosurgery, at Queen Square, Cleveland Street and Chalfont; the Institute of Sport, Exercise and Health; and the Hospital for Tropical Diseases. Its Annual Report and Accounts for 2024/25 gives turnover of 1,780 million pounds against 1,681 million the year before, 10,950 permanent staff and 12,860 staff in total, and care to over a million patients a year. It is an NHS foundation trust working through North London Partners in Health and Care and the North Central London integrated care system, serving the 1.3 million people in those areas, and a founding partner of UCLPartners, one of the UK's first Academic Health Science Centres, with a stated partnership between the trust and UCL. It describes itself as one of the largest NHS trusts in the country, providing acute and specialist services, and its neurology and neurosurgery service page describes the National Hospital for Neurology and Neurosurgery as the UK's largest dedicated neurological and neurosurgical hospital, treating over 6,000 inpatients, 180,000 outpatients and 12,000 day cases a year, with 276 inpatient beds at that hospital. The NIHR Biomedical Research Centre at UCLH and the Cancer Clinical Trials Unit appear on its research pages. No trust-wide bed count is published, so this card gives none.",
+    "short": "A heart and lung hospital in London, part of Guy's and St Thomas'.",
+    "profile": "Royal Brompton Hospital is a specialist heart and lung hospital in Chelsea, west London, with 350 beds, and its own trust describes it as a leader in adult specialist surgery, intensive care, respiratory medicine, cardiology, sleep medicine and ventilation. It records that the hospital is home to Europe's largest centre for the treatment of cystic fibrosis and cares for people with asthma and other complex respiratory conditions, that it provides children's heart and lung services as part of Evelina London, and that its diagnostic centre opened in 2022.",
     "hiring": {
       "lines": [
-        "Applications go through the trust's own recruitment pages, which list the vacancies it has across its hospitals."
+        "The trust's recruitment pages list the vacancies it has across its hospitals, and applications go through them."
       ]
     },
     "hiring_checked_at": "2026-12-09",
-    "note": "There is no published interview set for this trust. Everything here is preparation: the ward work, the way the hospital works, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what these hospitals ask.",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the values and the escalation a British NHS trust asks about, drawn from UK guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
     "reported": [
       {
         "title": "Practice: nursing in an NHS teaching hospital",
@@ -119,7 +119,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "royal-brompton-hospital",
+      "collection": "royal-brompton-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/royal-brompton-hospital/",
+      "source_url": "https://www.guysandstthomas.nhs.uk/",
+      "image_url": "https://www.guysandstthomas.nhs.uk/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "royal-brompton-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 13,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

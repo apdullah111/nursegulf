@@ -5,7 +5,7 @@
     "city": "London",
     "country": "England",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/royal-free-hospital-logo.svg",
     "photos": [],
     "short": "A teaching hospital in Hampstead, part of the Royal Free London group.",
     "profile": "The Royal Free Hospital is one of the four main hospitals of the Royal Free London NHS Foundation Trust, which traces its foundation to 1828 and describes a pioneering history in healthcare. Its own account states that the trust employs more than 19,000 staff from 140 countries, serves more than 1.6 million people across 70 sites in north London and Hertfordshire, and is one of the biggest providers of cancer care in the UK; it names liver and kidney transplantation, haemophilia, renal and HIV care among the specialist services that draw patients from beyond the region, and records that the hospital has a high-level isolation unit for Ebola and similar infectious diseases.",
@@ -119,7 +119,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "royal-free-hospital",
+      "collection": "royal-free-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/royal-free-hospital/",
+      "source_url": "https://www.royalfree.nhs.uk/",
+      "image_url": "https://www.royalfree.nhs.uk/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "royal-free-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 8,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

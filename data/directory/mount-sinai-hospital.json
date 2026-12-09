@@ -1,32 +1,32 @@
 {
   "collection": {
-    "id": "cleveland-clinic-ohio",
-    "name": "Cleveland Clinic",
-    "city": "Cleveland, Ohio",
+    "id": "mount-sinai-hospital",
+    "name": "The Mount Sinai Hospital",
+    "city": "New York",
     "country": "United States",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/mount-sinai-hospital-logo.png",
     "photos": [],
-    "short": "A nonprofit academic medical centre in Cleveland, Ohio.",
-    "profile": "Cleveland Clinic describes itself as a nonprofit multispecialty academic medical centre that integrates clinical and hospital care with research and education, and its own account dates it to 1921, when its founders opened it as a multi-specialty group practice, recording that it has since introduced medical firsts and opened facilities around the world. It organises its specialties into institutes whose departments work together, and names the Cancer Institute, Children's, the Diagnostics Institute, the Digestive Disease Institute, the Heart, Vascular and Thoracic Institute, the Integrated Hospital Care Institute, the Integrated Surgical Institute, the Medical Specialty Institute, the Neurological Institute, the Obstetrics and Gynecology Institute, the Primary Care Institute and Pharmacy. Among its departments and centres it lists anaesthesiology and pain management, bariatric and metabolic care, dermatology and plastic surgery, emergency services, endocrinology and metabolism, eye care, head and neck, imaging, orthopaedic and rheumatologic care, palliative and supportive care, pathology and laboratory medicine, rehabilitation and sports therapy, respiratory care, a transplant centre, urology and kidney care, and a women's comprehensive health and research centre.",
+    "short": "A teaching hospital in Manhattan, founded in 1852.",
+    "profile": "The Mount Sinai Hospital was founded in 1852 and stands at 1 Gustave L. Levy Place in Manhattan, and its own account describes it as one of the nation's largest and most respected hospitals, serving one of the most diverse populations in the world. It reports its place on the U.S. News Best Hospitals Honor Roll for 2026-27 with 12 specialties ranked nationally, and its children's hospital, Mount Sinai Kravis Children's Hospital, among the country's top children's hospitals. It records a fifth consecutive Magnet recognition for nursing excellence, awarded to less than 10 percent of U.S. hospitals, and it cites Newsweek's rankings: World's Best Hospitals 2026 at 22nd in the world, 7th nationally and first in New York State and New York City, World's Best Smart Hospitals 2027 at third in the United States, and World's Best Specialized Hospitals 2027 with first place in New York for cardiology, gastroenterology and nephrology.",
     "hiring": {
       "lines": [
-        "Cleveland Clinic recruits through its own careers pages, which list the openings across its hospitals and facilities."
+        "Applications go through the Mount Sinai Health System's own careers pages, which list the openings across its hospitals."
       ]
     },
     "hiring_checked_at": "2026-12-09",
-    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way an academic medical centre works, drawn from UK and WHO guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way the hospital works, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
     "reported": [
       {
-        "title": "Practice: nursing in an academic medical centre",
+        "title": "Practice: nursing in an integrated group practice",
         "questions": [
           {
-            "text": "What does academic medical centre mean for a staff nurse?",
-            "answer": "The patient in front of you is also teaching material and sometimes research: students and residents on the round, protocols that change because a trial reported, and consent that may be for research as well as treatment. You know what is being done and why before you take part in it."
+            "text": "What does integrated, team-based care mean for the nurse?",
+            "answer": "The team around the patient meets and shares a plan rather than each specialty working alone, and the nurse is the one who sees the patient between the visits. It means knowing the plan well enough to say when the patient is not following it."
           },
           {
-            "text": "How do you supervise a student on your shift?",
-            "answer": "You agree what they can do and what they watch, you are within reach for anything invasive, and you check what they did rather than assuming. If it goes wrong it is your patient and your record."
+            "text": "How do you prepare a patient from another country for treatment here?",
+            "answer": "The records and the language, the medication list verified rather than copied, the expectations about length of stay, and who is with them. International patients are often far from their own doctor, so the discharge plan starts on admission."
           },
           {
             "text": "How do you read an arterial blood gas?",
@@ -41,24 +41,24 @@
             "answer": "Airway, breathing, circulation, wound and drain, pain, fluid balance, temperature and mobilisation, with the complications you are watching for named."
           },
           {
-            "text": "How do you care for a patient with a central line?",
-            "answer": "Aseptic non-touch technique for every access, the dressing and patency checked, flushing as policy sets out, and watching for infection or thrombosis. Never force a flush."
+            "text": "How do you care for a patient having chemotherapy?",
+            "answer": "The protocol and the prescription checked, the counts and the consent, extravasation precautions with the right line, safe handling of the drug and the waste, and the anti-sickness given before it is needed rather than after."
           },
           {
-            "text": "What do you do when a patient refuses a treatment you think they need?",
-            "answer": "Make sure the refusal is informed and not made in a bad hour, tell the team, record it, and keep caring for them. Refusal of treatment is not refusal of nursing."
-          },
-          {
-            "text": "How do you care for a patient after a cardiac catheterisation?",
-            "answer": "The puncture site and the pulses below it, the observations, the bed rest the protocol sets, bleeding or swelling at the site, and urine output."
-          },
-          {
-            "text": "A patient's early warning score is rising. What do you do?",
-            "answer": "Repeat the observations, look at the patient and not only the number, follow the escalation policy, and stay with them until someone senior arrives. Record the time you called."
+            "text": "What do you do when a patient's family disagree with the plan of care?",
+            "answer": "Listen to what they are actually worried about, explain what has been decided and why in plain words, involve the treating team, and record the conversation."
           },
           {
             "text": "How do you hand over at the change of shift?",
             "answer": "Sick patients first, then anything pending, in a fixed order: who they are, why they are in, what has been done, what is outstanding, what to watch for."
+          },
+          {
+            "text": "How do you care for a patient with a central line?",
+            "answer": "Aseptic non-touch technique for every access, the dressing and patency checked, flushing as policy sets out, and watching for infection or thrombosis. Never force a flush."
+          },
+          {
+            "text": "What do you do about a pressure injury that was there on admission?",
+            "answer": "You document it exactly as you find it, with the site, the stage and a photograph where policy allows, and you report it. It is not yours to have caused, and it is yours to record honestly."
           },
           {
             "text": "How do you manage pain in a patient who is reluctant to take opioids?",
@@ -189,7 +189,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "mount-sinai-hospital",
+      "collection": "mount-sinai-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/mount-sinai-hospital/",
+      "source_url": "https://www.mountsinai.org/",
+      "image_url": "https://www.mountsinai.org/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "mount-sinai-hospital-logo.png",
+      "native_or_out_size": "223x75",
+      "kb": 5,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

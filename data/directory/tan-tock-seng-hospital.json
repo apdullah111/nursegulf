@@ -1,21 +1,21 @@
 {
   "collection": {
-    "id": "singapore-general-hospital",
-    "name": "Singapore General Hospital",
+    "id": "tan-tock-seng-hospital",
+    "name": "Tan Tock Seng Hospital",
     "city": "Singapore",
     "country": "Singapore",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/tan-tock-seng-hospital-logo.png",
     "photos": [],
-    "short": "Singapore's largest tertiary hospital.",
-    "profile": "Singapore General Hospital describes itself as the largest tertiary hospital in Singapore, providing comprehensive multi-disciplinary care, and as an academic hospital that integrates clinical care with research and education. Its own account traces it to 1821, when the first General Hospital stood in the cantonment for troops near the Singapore River, and records that after several moves it settled at Sepoy Lines in Outram Road in 1882, where it still is. Five national specialty centres stand on the SGH campus alongside it, and it names them: the National Cancer Centre Singapore, the National Dental Centre Singapore, the National Heart Centre Singapore, the National Neuroscience Institute and the Singapore National Eye Centre. It organises its own work into clinical departments and specialist centres built around disease conditions, with allied health departments, pharmacy and nursing behind them, and through the SingHealth Duke-NUS Academic Medical Centre it runs condition-based disease centres.",
+    "short": "A large multidisciplinary hospital at Novena, in central Singapore.",
+    "profile": "Tan Tock Seng Hospital was founded in 1844 by the philanthropist Tan Tock Seng, first known as the Chinese Pauper Hospital on Pearl's Hill, and has stood on its fourth and current site at Novena since 2000. Its own corporate profile describes it as an anchor hospital of NHG Health, one of Singapore's largest and pioneering multidisciplinary hospitals, with a healthcare team of over 11,000, more than 2,000 beds and care across more than 60 clinical disciplines, committed to residents in Central and North Singapore. Its campus, HealthCity Novena, is described on its own site as Singapore's leading integrated frailty-ready healthcare and learning campus, with the National Centre for Infectious Diseases, the NHG Heart Centre, the NHG Cancer Institute and the NHG Eye Institute on it.",
     "hiring": {
       "lines": [
-        "Applications go through the hospital's own careers pages, which list the posts it has open."
+        "Applications go through the hospital's own nursing pages, which describe the orientation programme and the preceptors and trainers who guide newly employed nurses, sponsorship for nursing students of up to S$1,100 a month, and a nursing discovery programme for students aged 16 and over."
       ]
     },
     "hiring_checked_at": "2026-12-09",
-    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way an academic tertiary hospital works, drawn from UK and WHO guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way the hospital works, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
     "reported": [
       {
         "title": "Practice: nursing in an academic medical centre",
@@ -181,7 +181,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "tan-tock-seng-hospital",
+      "collection": "tan-tock-seng-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/tan-tock-seng-hospital/",
+      "source_url": "https://www.ttsh.com.sg/",
+      "image_url": "https://www.ttsh.com.sg/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "tan-tock-seng-hospital-logo.png",
+      "native_or_out_size": "512x226",
+      "kb": 41,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

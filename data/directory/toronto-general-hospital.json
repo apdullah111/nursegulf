@@ -5,7 +5,7 @@
     "city": "Toronto, Ontario",
     "country": "Canada",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/toronto-general-hospital-logo.png",
     "photos": [],
     "short": "A teaching hospital in Toronto, part of University Health Network.",
     "profile": "Toronto General Hospital, at 200 Elizabeth Street on University Avenue in downtown Toronto, describes itself as leading the way in cardiac care, organ transplants and the treatment of complex patient needs, and treats inpatients and outpatients through four programs: the Ajmera Transplant Centre, the Medicine Program, the Peter Munk Cardiac Centre, and Surgery and Critical Care. It runs its own emergency department, entered from Elizabeth Street at Gerrard Street. It is one of the hospitals of University Health Network, which its own site describes as a research hospital fully affiliated with the University of Toronto.",
@@ -205,7 +205,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "toronto-general-hospital",
+      "collection": "toronto-general-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/toronto-general-hospital/",
+      "source_url": "https://www.uhn.ca/",
+      "image_url": "https://www.uhn.ca/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "toronto-general-hospital-logo.png",
+      "native_or_out_size": "512x93",
+      "kb": 15,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

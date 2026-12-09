@@ -1,21 +1,21 @@
 {
   "collection": {
-    "id": "mayo-clinic",
-    "name": "Mayo Clinic",
-    "city": "Rochester, Minnesota",
+    "id": "massachusetts-general-hospital",
+    "name": "Massachusetts General Hospital",
+    "city": "Boston",
     "country": "United States",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/massachusetts-general-hospital-logo.svg",
     "photos": [],
-    "short": "A not-for-profit medical group practice based in Rochester, Minnesota.",
-    "profile": "Mayo Clinic describes itself as the largest integrated, not-for-profit medical group practice in the world, tracing its team-based approach to medicine back almost 150 years to the brothers Will and Charlie Mayo, and its own account names campuses in Minnesota, Arizona and Florida with a network of regional clinics and hospitals and international locations, stating that 1.2 million patients from more than 140 countries visit its campuses each year. It publishes a medical departments and centres directory rather than a short list, and that directory runs across pain medicine and pain rehabilitation, palliative care, paediatric cardiology, paediatric haematology and oncology, paediatric rehabilitation and paediatric surgery, physical medicine and rehabilitation, pharmacogenomics, plastic surgery and primary care, alongside its other departments.",
+    "short": "A Harvard teaching hospital in Boston.",
+    "profile": "Massachusetts General Hospital is a founding member of Mass General Brigham and a teaching hospital of Harvard Medical School. Its own account gives 1,045 inpatient beds, nearly 4,000 doctors and 3,660 physicians, describes it as home to the largest hospital-based research enterprise in the United States, and says it offers a full range of clinical services across 30 institutes, centres and departments. It reports its place in the 2026-27 U.S. News rankings as first in the nation for psychiatry and in the top ten for cancer, cardiology and heart surgery, diabetes and endocrinology, obstetrics and gynaecology, ophthalmology with Mass Eye and Ear, and rheumatology.",
     "hiring": {
       "lines": [
-        "Mayo Clinic recruits through its own careers site, which lists the openings it has across its campuses."
+        "Applications go through Mass General Brigham's own careers pages, which list the openings across the system's hospitals."
       ]
     },
     "hiring_checked_at": "2026-12-09",
-    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way an integrated group practice works, drawn from UK and WHO guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way the hospital works, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
     "reported": [
       {
         "title": "Practice: nursing in an integrated group practice",
@@ -189,7 +189,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "massachusetts-general-hospital",
+      "collection": "massachusetts-general-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/massachusetts-general-hospital/",
+      "source_url": "https://www.massgeneral.org/",
+      "image_url": "https://www.massgeneral.org/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "massachusetts-general-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 11,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

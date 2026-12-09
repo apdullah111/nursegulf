@@ -1,21 +1,21 @@
 {
   "collection": {
-    "id": "st-thomas-hospital",
-    "name": "St Thomas' Hospital",
-    "city": "London",
+    "id": "royal-liverpool-university-hospital",
+    "name": "Royal Liverpool University Hospital",
+    "city": "Liverpool",
     "country": "England",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/royal-liverpool-university-hospital-logo.svg",
     "photos": [],
-    "short": "A teaching hospital on the South Bank in London, part of Guy's and St Thomas'.",
-    "profile": "St Thomas' Hospital is the largest of its trust's hospitals, with 840 beds, on the River Thames opposite the Houses of Parliament, and its own trust describes it as one of the UK's leading centres for emergency, acute and critical care with one of the busiest emergency departments in London. It names cardiology, heart and vascular surgery, respiratory and gastrointestinal medicine, plastic surgery, eye care, neurology, rheumatology and genetics among its specialist services, records one of London's busiest maternity services with more than 6,000 babies born each year, and sits alongside Evelina London Children's Hospital.",
+    "short": "A large planned-care and specialist hospital in Liverpool.",
+    "profile": "The Royal Liverpool University Hospital's current building opened in October 2022, next to the site it replaced, and its own page describes it as the largest hospital in the country to give inpatients 100 per cent single en-suite bedrooms, with its work mainly complex planned care and specialist services. It is a national centre for ocular oncology and a regional centre for pancreatic, urological, ocular, testicular, anal and oesophago-gastric cancers, specialist palliative care, specialist radiology, pathology and chemotherapy, it is home to St Paul's Eye Unit, more than 150 years old and with an emergency eye department, and it runs the regional kidney transplant service for around 130 patients a year from Merseyside, Cheshire, North Wales and the Isle of Man. It is one of five high consequence infectious disease units in England and NHS England's lead site for them, and Liverpool University Dental Hospital is co-located. The hospital is one of five in NHS University Hospitals of Liverpool Group, formed on 1 November 2024 alongside Aintree University Hospital, Broadgreen Hospital, Liverpool Heart and Chest Hospital and Liverpool Women's Hospital, and the group in turn sits in the Cheshire and Merseyside Provider Collaborative. The group's own figures, which are the group's rather than this hospital's, are over 18,900 colleagues, five hospital sites plus community services, general and emergency care for 630,000 people across Merseyside, and specialised regional services reaching more than two million people in the North West. No bed count is published on the hospital's own pages, so this card gives none.",
     "hiring": {
       "lines": [
-        "Vacancies across the trust's hospitals are listed on its recruitment pages."
+        "Applications go through the group's own recruitment pages, which list the vacancies across its five hospitals."
       ]
     },
     "hiring_checked_at": "2026-12-09",
-    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the values and the escalation a British NHS trust asks about, drawn from UK guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: the ward work, the way the hospital works, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
     "reported": [
       {
         "title": "Practice: nursing in an NHS teaching hospital",
@@ -119,7 +119,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "royal-liverpool-university-hospital",
+      "collection": "royal-liverpool-university-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/royal-liverpool-university-hospital/",
+      "source_url": "https://www.uhliverpool.nhs.uk/",
+      "image_url": "https://www.uhliverpool.nhs.uk/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "royal-liverpool-university-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 7,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

@@ -5,7 +5,7 @@
     "city": "Ottawa, Ontario",
     "country": "Canada",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/the-ottawa-hospital-logo.svg",
     "photos": [],
     "short": "An academic health sciences centre in Ottawa.",
     "profile": "The Ottawa Hospital states that no Canadian academic health sciences centre sees more patients, and that it serves 1.2 million people across Eastern Ontario from three main campuses, the Civic, the General and the Riverside. Its trauma service is the adult trauma centre for Eastern Ontario, based at the Civic Campus, where surgeons, physicians, nurses and allied health staff work with patients from injury through recovery, and as a tertiary trauma centre it leads the development and quality improvement of trauma care across the region. It runs the Regional Trauma Network for the Champlain region on a hub-and-spoke model with surrounding hospitals, EMS and Ornge, provides trauma education for health professionals locally, regionally and nationally, and takes part in trauma research and clinical trials, collecting data for provincial and national reporting.",
@@ -205,7 +205,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "the-ottawa-hospital",
+      "collection": "the-ottawa-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/the-ottawa-hospital/",
+      "source_url": "https://www.ottawahospital.on.ca/",
+      "image_url": "https://www.ottawahospital.on.ca/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "the-ottawa-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 22,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

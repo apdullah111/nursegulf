@@ -1,17 +1,18 @@
 {
   "collection": {
-    "id": "tan-tock-seng-hospital",
-    "name": "Tan Tock Seng Hospital",
+    "id": "gleneagles-hospital",
+    "name": "Gleneagles Hospital",
     "city": "Singapore",
     "country": "Singapore",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/gleneagles-hospital-logo.png",
     "photos": [],
-    "short": "A large multidisciplinary hospital at Novena, in central Singapore.",
-    "profile": "Tan Tock Seng Hospital was founded in 1844 by the philanthropist Tan Tock Seng, first known as the Chinese Pauper Hospital on Pearl's Hill, and has stood on its fourth and current site at Novena since 2000. Its own corporate profile describes it as an anchor hospital of NHG Health, one of Singapore's largest and pioneering multidisciplinary hospitals, with a healthcare team of over 11,000, more than 2,000 beds and care across more than 60 clinical disciplines, committed to residents in Central and North Singapore. Its campus, HealthCity Novena, is described on its own site as Singapore's leading integrated frailty-ready healthcare and learning campus, with the National Centre for Infectious Diseases, the NHG Heart Centre, the NHG Cancer Institute and the NHG Eye Institute on it.",
+    "short": "A private tertiary hospital on Napier Road.",
+    "profile": "Gleneagles Hospital is a 221-bed private tertiary hospital on Napier Road in Singapore, supported by more than 500 specialists, and it opened in 1959: its own timeline records that it marked a 60th anniversary in June 2019 and a 65th in 2024, which is the basis for that year rather than a founding sentence on the site. Its own page lists an urgent care centre, intensive care and high dependency units, a neonatal intensive care unit, day surgery, an endoscopy centre, radiology, rehabilitation and operating theatres, and records the da Vinci Xi robotic system being introduced in 2024. It achieved Singapore Quality Class in 2018 and WHO Baby-Friendly Hospital certification in 2019, and it appears in its own account of the Newsweek Best Specialised Hospitals Asia Pacific 2026 listing across ten specialties. It is part of IHH Healthcare.",
     "hiring": {
       "lines": [
-        "Applications go through the hospital's own nursing pages, which describe the orientation programme and the preceptors and trainers who guide newly employed nurses, sponsorship for nursing students of up to S$1,100 a month, and a nursing discovery programme for students aged 16 and over."
+        "Nursing vacancies are posted centrally by IHH Healthcare Singapore, not by the hospital: https://parkway.recruitmentplatform.com/fo/QMBFK026203F3VBQBV7797VZ8/UK/?LOV2=6722&LOV1=6717&srcsubmit=Search",
+        "IHH's own nursing pages describe two recognised routes, Registered and Enrolled, with specialisms in paediatrics, midwifery, maternity, neuroscience, orthopaedics, critical care, perioperative, oncology and palliative care."
       ]
     },
     "hiring_checked_at": "2026-12-09",
@@ -181,7 +182,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "gleneagles-hospital",
+      "collection": "gleneagles-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/gleneagles-hospital/",
+      "source_url": "https://www.gleneagles.com.sg/",
+      "image_url": "https://www.gleneagles.com.sg/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "gleneagles-hospital-logo.png",
+      "native_or_out_size": "512x67",
+      "kb": 38,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

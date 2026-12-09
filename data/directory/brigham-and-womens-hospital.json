@@ -1,14 +1,14 @@
 {
   "collection": {
-    "id": "massachusetts-general-hospital",
-    "name": "Massachusetts General Hospital",
+    "id": "brigham-and-womens-hospital",
+    "name": "Brigham and Women's Hospital",
     "city": "Boston",
     "country": "United States",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/brigham-and-womens-hospital-logo.svg",
     "photos": [],
     "short": "A Harvard teaching hospital in Boston.",
-    "profile": "Massachusetts General Hospital is a founding member of Mass General Brigham and a teaching hospital of Harvard Medical School. Its own account gives 1,045 inpatient beds, nearly 4,000 doctors and 3,660 physicians, describes it as home to the largest hospital-based research enterprise in the United States, and says it offers a full range of clinical services across 30 institutes, centres and departments. It reports its place in the 2026-27 U.S. News rankings as first in the nation for psychiatry and in the top ten for cancer, cardiology and heart surgery, diabetes and endocrinology, obstetrics and gynaecology, ophthalmology with Mass Eye and Ear, and rheumatology.",
+    "profile": "Brigham and Women's Hospital is a founding member of Mass General Brigham and a teaching hospital of Harvard Medical School, and its own account describes it as home to one of the largest hospital-based research enterprises in the United States, offering a full range of clinical services across 30 institutes, centres and departments. It reports that U.S. News recognises it among the best hospitals in cancer, heart and vascular care, diabetes and endocrine disorders, ear, nose and throat, gastroenterology and gastrointestinal surgery, geriatric care, obstetrics and gynaecology, neurology and neurosurgery, orthopaedics, pulmonology, rheumatology and urology.",
     "hiring": {
       "lines": [
         "Applications go through Mass General Brigham's own careers pages, which list the openings across the system's hospitals."
@@ -189,7 +189,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "brigham-and-womens-hospital",
+      "collection": "brigham-and-womens-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/brigham-and-womens-hospital/",
+      "source_url": "https://www.brighamandwomens.org/",
+      "image_url": "https://www.brighamandwomens.org/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "brigham-and-womens-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 11,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }

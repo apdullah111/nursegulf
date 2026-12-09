@@ -5,7 +5,7 @@
     "city": "Heidelberg",
     "country": "Germany",
     "kind": "hospital",
-    "logo": null,
+    "logo": "photos/heidelberg-university-hospital-logo.svg",
     "photos": [],
     "short": "A university hospital in Heidelberg.",
     "profile": "Heidelberg University Hospital describes itself as one of the largest and most renowned medical centres in Germany, and its own account states that around 85,600 patients receive inpatient and day-care treatment there each year and more than 1,163,000 receive outpatient treatment, from the Rhine-Neckar region and from abroad. It traces Heidelberg medicine back more than 600 years and names five research priorities: infectious diseases, cardiovascular research, neurosciences, translational and individualised oncology, and transplantation and individualised immunotherapy.",
@@ -119,7 +119,28 @@
           }
         ]
       }
-    ]
+    ],
+    "hero": "mark"
   },
-  "credits": []
+  "credits": [
+    {
+      "hospital": "heidelberg-university-hospital",
+      "collection": "heidelberg-university-hospital",
+      "kind": "logo",
+      "carries_image": true,
+      "people": false,
+      "page_path": "/interview/heidelberg-university-hospital/",
+      "source_url": "https://www.klinikum.uni-heidelberg.de/",
+      "image_url": "https://www.klinikum.uni-heidelberg.de/",
+      "source_label": "the hospital's own site",
+      "source_type": "hospital",
+      "what": "the hospital mark",
+      "decision": "used as the logo",
+      "file": "heidelberg-university-hospital-logo.svg",
+      "native_or_out_size": "svg",
+      "kb": 132,
+      "statement": "The mark is the institution's own trademark, used to identify the hospital this page is about. It is not a licensed photograph.",
+      "note": null
+    }
+  ]
 }
