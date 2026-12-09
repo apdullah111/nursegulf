@@ -259,3 +259,12 @@ and then prove the names survived by parsing the file with three and printing
 `mesh.name` for every mesh - not by looking at the binary, and not by eyeballing
 the render. The expected names are right-atrium-wall, ventricular-wall,
 tricuspid-valve, superior-vena-cava, pulmonary-trunk, ascending-aorta.
+
+## The drugs stylesheet exists twice, deliberately, until the fragments land
+
+`src/drugs.css` is the source. `public/drugs/drugs.css` is a byte-identical copy that exists because
+the 140 documents in `public/drugs` link it relatively and `scripts/drug-shell.mjs` emits nothing
+today: it expects `public/drugs/fragments/<id>.html` and builds `dist/drugs` from those. Until the
+fragments pass lands and `drug-shell.mjs` runs as a build step, edit both and keep them identical
+(`md5sum src/drugs.css public/drugs/drugs.css` must print one hash). After that pass, the copy goes
+and the shell owns the stylesheet.
