@@ -136,6 +136,10 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
   const shown = useMemo(() => groupRequisitions(matched), [matched]);
 
   const filtering = Boolean(city || kw.trim());
+  /* The header counts vacancies; the list shows one card per advert, so a board that published
+     one job several times gives fewer cards than vacancies. Say both numbers, or a visitor who
+     counts the cards reads the gap as a broken page. */
+  const cardCount = shown.length;
 
   return (
     <section className="jobs-detail">
@@ -147,8 +151,8 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
           <p className="sub">
             {country.jobs.length
               ? filtering
-                ? `${matched.length} of ${country.jobs.length} vacancies match`
-                : `${country.jobs.length} open ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}`
+                ? `${matched.length} of ${country.jobs.length} vacancies match${cardCount < matched.length ? `, in ${cardCount} cards` : ''}`
+                : `${country.jobs.length} open ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}${cardCount < country.jobs.length ? ` in ${cardCount} cards` : ''}`
               : 'No open vacancies'}
           </p>
         </div>
@@ -198,8 +202,8 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
 
           <p className="jobs-count">
             {filtering
-              ? `${matched.length} of ${country.jobs.length} match`
-              : `${country.jobs.length} ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}`}
+              ? `${matched.length} of ${country.jobs.length} match${cardCount < matched.length ? `, in ${cardCount} cards` : ''}`
+              : `${country.jobs.length} ${country.jobs.length === 1 ? 'vacancy' : 'vacancies'}${cardCount < country.jobs.length ? ` in ${cardCount} cards` : ''}`}
             {filtering && <button className="jobs-clear-all" onClick={() => { setKw(''); setCity(''); }}>Clear filters</button>}
           </p>
 
