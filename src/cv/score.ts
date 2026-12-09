@@ -154,50 +154,7 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
       }
     }
   } else if (!dest.documented) {
-    notes.push(`We hold no readable posting text for ${dest.name}, so only the general checks could run.`);
-  }
-
-  // Certificates: the reader can see which ones were recognised, and which have no date on them.
-  const certs = parsed.certificates;
-  if (certs.length) {
-    const undated = certs.filter((c) => !c.year && !c.expires);
-    const expired = certs.filter((c) => c.expired);
-    checks.push({
-      id: 'cert_dates',
-      label: 'A date on every certificate',
-      severity: 'minor',
-      ok: undated.length === 0 && expired.length === 0,
-      missing: [
-        ...undated.slice(0, 4).map((c) => `the year ${c.label} was issued`),
-        ...expired.slice(0, 4).map((c) => `a current ${c.label}: the one on the CV has expired`),
-      ],
-      where: 'Certifications',
-      citation: 'An undated or expired certificate cannot be counted by an employer or by a verification body.',
-      why: 'DataFlow verifies the licence against the issuing authority, and employers ask for current cards. A certificate with no date reads as a claim, not a record.',
-    });
-  }
-
-  // Structure: true of every CV, everywhere.
-  const structure = [
-    { id: 'st_readable', label: parsed.wordCount >= 60 ? 'The text could be read' : 'Enough text to judge', ok: parsed.wordCount >= 60,
-      severity: 'blocker' as Severity,
-      missing: [parsed.wordCount === 0
-        ? 'a CV whose text can be selected. A scan or a photo cannot be read, and nothing below this line can be checked.'
-        : `a fuller CV: ${parsed.wordCount} words is a summary, not a CV. Add the experience and education sections in full.`],
-      where: 'Whole CV',
-      why: 'Nothing below this line means anything if there is not enough text to read.' },
-    { id: 'st_headings', label: 'Sections a reader can find', ok: parsed.sectionOrder.includes('experience') && parsed.sectionOrder.includes('education'),
-      severity: 'gap' as Severity, missing: ['headings for Experience and Education, spelled the usual way'], where: 'Whole CV',
-      why: 'A recruiter scans for headings. So does every parsing system an employer uses.' },
-    { id: 'st_quantified', label: 'Numbers in the experience section', ok: parsed.quantified >= 0.15, severity: 'minor' as Severity,
-      missing: ['a number in the experience bullets: patients, beds, staff, procedures, percentages'], where: 'Experience',
-      why: 'Duties read the same on every CV. Numbers are what a reader remembers.' },
-  ];
-  for (const s of structure) {
-    checks.push({
-      id: s.id, label: s.label, severity: s.severity, ok: s.ok, missing: s.ok ? [] : s.missing,
-      where: s.where, citation: 'General CV structure, not a licensing rule.', why: s.why,
-    });
+    notes.push(`We hold no readable posting text for ${dest.name} yet.`);
   }
 
   for (const c of checks) {
