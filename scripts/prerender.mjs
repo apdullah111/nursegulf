@@ -616,3 +616,7 @@ if (BASE !== '/nursegulf/') {
   walk(DIST);
   console.log(`base: rewrote ${refs} root-relative /nursegulf/ reference(s) to ${BASE} in ${pages} page(s)`);
 }
+
+/* Withdrawn images leave the artefact here, after every page is written and before the link
+   check runs, so a page that still points at one fails the build instead of shipping a 404. */
+await import('./exclude-withdrawn.mjs');
