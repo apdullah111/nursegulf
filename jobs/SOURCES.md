@@ -145,10 +145,11 @@ request.
 - **Ramsay Health Care UK** - 54 postings - read from the group's own Workday tenant (Ramsay_Careers). No terms page exists: checked in five places on 9 December 2026 (careers page footer, home page footer, /legal-and-regulatory, /website-terms-and-conditions, sitemap.xml); the website terms page serves the patient treatment terms. Workday answers 429 to a plain scripted request and 200 to the same request from curl, so this board is read with curl.
 - **HCA UK** - 43 postings - read from the group's own Workday tenant (hcahealthcare/hcacareers). No terms page exists: checked in five places on 9 December 2026 (careers page footer, home page footer, /terms which answers 404, the /legal index, sitemap.xml), and the /legal index carries a privacy policy and a modern slavery statement only.
 
-Not covered in England yet: Nuffield Health (its search is at nuffieldhealth.com/jobs-careers and was not
-read in this pass), Circle Health Group (403 to a plain request), The London Clinic (/careers is a 404). Manchester University NHS Foundation Trust and Imperial
-College Healthcare are out rather than unread: both serve their vacancy lists from Trac's host, which is the
-reason in the exclusions below.
+Nuffield Health is out on its own words, quoted in the exclusions below. Circle Health Group answers 403 to a
+plain fetch and is unread, not dead. The London Clinic's board is identified on its own tenant on webitrent.com
+(ce0606li_webrecruitment), and its terms are unread, so it waits. Manchester University NHS Foundation Trust and
+Imperial College Healthcare are out rather than unread: both serve their vacancy lists from Trac's host, which is
+the reason in the exclusions below.
 
 ### Ireland (IE) - 44 postings
 
@@ -195,11 +196,22 @@ Job Bank Canada, the only Canadian board this feed read, prohibits automated acc
 
 ### Singapore (SG) - no board in the feed yet
 
-MyCareersFuture is out on its own words. Its terms of use (mycareersfuture.gov.sg/terms-of-use, read 9 December
-2026) say "You will not reproduce, distribute, publicly display, publicly perform, communicate to the public,
-create derivative works from or otherwise use and exploit any Website Content or the Services except as permitted
-by these Terms", and that no part of any works on the site may be reproduced or transmitted "without written
-permission from SWDA". Singapore is being rebuilt from the hospital groups' own boards; nothing is listed today.
+Both routes are out on their own words. MyCareersFuture's terms of use (mycareersfuture.gov.sg/terms-of-use, read
+9 December 2026) say "You will not reproduce, distribute, publicly display, publicly perform, communicate to the
+public, create derivative works from or otherwise use and exploit any Website Content or the Services except as
+permitted by these Terms", and that no part of any works on the site may be reproduced or transmitted "without
+written permission from SWDA".
+
+The hospital groups do not reopen it. SingHealth's Website T&Cs (singhealth.com.sg/terms-of-use, read 9 December
+2026) make the site and its functions available "for your personal, non-commercial use only", allow one copy "for
+your personal, internal and non-commercial use only", and require "the prior written consent of SINGHEALTH" to
+reproduce its content. Its career site does serve real listings on its own domain, 25 per institution board, and
+none of that matters under those terms: a public feed is republishing. SingHealth is the group that matters in
+Singapore, so Singapore is empty with a reason rather than built from one group that happened to be readable.
+
+The other groups: Thomson Medical routes its careers page to Jobstreet, an aggregator, so it is out with the
+aggregator; Parkway Pantai does not answer; Farrer Park answers 403; Raffles Medical runs its own portal at
+rmg.applyourjobs.com, whose list sits behind postbacks and was not read.
 
 ### Egypt (EG) - 4 postings
 
@@ -235,6 +247,15 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
   vacancies; a platform that prohibits and serves the material from its own host is out, even when a reader
   arrives from the trust's own page. Imperial publishes no terms of use at all (/terms-of-use and
   /about-us/terms-of-use both answer 404), so there is no trust permission to fall back on either.
+- **Nuffield Health (United Kingdom)** - out 9 December 2026. Its careers site's terms and conditions
+  (nuffieldhealthcareers.com/legal/terms-conditions, read 9 December 2026) say the content "may not be reproduced
+  other than when downloaded and viewed on a single CPU for private use only", and that it "is not to be
+  reproduced or transmitted or made available on a network without the prior written consent of Nuffield Health".
+  That is a prohibition on the material with a written-consent gate, so its postings are out.
+- **SingHealth (Singapore)** - out 9 December 2026. Its Website T&Cs (singhealth.com.sg/terms-of-use, read
+  9 December 2026) make the site "available for your personal, non-commercial use only", allow one copy for
+  "personal, internal and non-commercial use only", and require "the prior written consent of SINGHEALTH" to
+  reproduce its content. A public feed is out, and SingHealth is the group that matters in Singapore.
 - **HMG (Dr Sulaiman Al Habib)** (9 postings, Saudi Arabia) - out 9 December 2026. Their terms allow a user to
   use information from the site only "for its own personal and non-commercial use", forbid selling, reselling,
   transmitting or disseminating it to third parties, and forbid reproducing or retransmitting it "without the
