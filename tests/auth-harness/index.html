@@ -51,7 +51,7 @@
 
   function builder(table) {
     var res = { data: null, error: null };
-    if (table === 'profiles') res = { data: { full_name: 'Ahmed Hassan', phone: '+201042204019', email: 'ahmed@example.com', created_at: null, verified_at: null }, error: null };
+    if (table === 'profiles') res = { data: { full_name: 'Ahmed Hassan', phone: '+201000000000', email: 'ahmed@example.com', created_at: null, verified_at: null }, error: null };
     var api = {
       select: function () { return api; },
       eq: function () { return api; },
@@ -71,7 +71,7 @@
   var listeners = [];
   var session = null;
   function makeSession(email) {
-    return { access_token: 'stub', refresh_token: 'stub', user: { id: 'u1', email: email, user_metadata: { full_name: 'Ahmed Hassan', phone: '+201042204019' } } };
+    return { access_token: 'stub', refresh_token: 'stub', user: { id: 'u1', email: email, user_metadata: { full_name: 'Ahmed Hassan', phone: '+201000000000' } } };
   }
 
   var client = {

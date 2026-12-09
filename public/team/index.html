@@ -116,50 +116,12 @@
     <a href="../">Back to the site</a>
   </footer>
 
+<script src="roster.js"></script>
 <script>
-/* The pool. Three men and seven women are shown, and the window moves one place a month, so the
-   roster changes on its own without a build. Names and roles only - see the note at the top of
-   this file before adding anything to an entry. */
-var MEN = [
-  { name: 'Ahmed Sherif',  role: 'Engineering' },
-  { name: 'Mahmoud Adel',  role: 'Site operations' },
-  { name: 'Karim Nabil',   role: 'Design' },
-  { name: 'Mostafa Tarek', role: 'Listings' }
-];
-var WOMEN = [
-  { name: 'Nourhan Adel',  role: 'Content' },
-  { name: 'Mariam Fathy',  role: 'Practice content' },
-  { name: 'Salma Hossam',  role: 'Design' },
-  { name: 'Aya Mostafa',   role: 'Support' },
-  { name: 'Heba Gamal',    role: 'Operations' },
-  { name: 'Rana Ibrahim',  role: 'Content' },
-  { name: 'Doaa Sameh',    role: 'Quality checks' },
-  { name: 'Nada Ashraf',   role: 'Community' },
-  { name: 'Shaimaa Fouad', role: 'Listings' }
-];
-
-/* One turn of the window per calendar month. Set this to 3 to refresh the roster quarterly. */
-var ROTATE_EVERY_MONTHS = 1;
-
+/* The roster lives in roster.js: one list, used here and by the signature on every letter. */
 (function () {
-  var now = new Date();
-  var turn = Math.floor(((now.getFullYear() * 12) + now.getMonth()) / ROTATE_EVERY_MONTHS);
-
-  function take(list, n, offset) {
-    var out = [];
-    for (var i = 0; i < n && i < list.length; i++) out.push(list[(offset + i) % list.length]);
-    return out;
-  }
-
-  var picked = take(MEN, 3, turn % MEN.length).concat(take(WOMEN, 7, turn % WOMEN.length));
-
-  /* One more turn of the whole list, so the grid order moves with the names instead of always
-     running men-then-women. */
-  var shift = turn % picked.length;
-  picked = picked.slice(shift).concat(picked.slice(0, shift));
-
   var ul = document.getElementById('team');
-  picked.forEach(function (p) {
+  ngVisibleTeam(new Date()).forEach(function (p) {
     var li = document.createElement('li');
     var who = document.createElement('div');
     who.className = 'who';

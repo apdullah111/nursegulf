@@ -26,6 +26,8 @@ const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.C
 const Documents = React.lazy(() => import('./Documents').then((m) => ({ default: m.Documents })));
 const Interview = React.lazy(() => import('./Interview').then((m) => ({ default: m.Interview })));
 const PathwayRoute = React.lazy(() => import('./PathwayRoute'));
+/* The paid surface. Its own chunk: a visitor exploring the site never downloads it. */
+const Ready = React.lazy(() => import('./Ready').then((m) => ({ default: m.Ready })));
 import { NotFound } from './NotFound';
 export { NotFound };
 import { probeSection } from './courses';
@@ -317,6 +319,7 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
     the chip runs, one row for the name and the address it is on. */
 function AccountEntry({ onDone }: { onDone?: () => void }) {
   const phase = useAuth().phase;
+  const access = useAccess();
   if (phase !== 'in') return null;
   const a = authApi();
   const profile = a && a.getProfile ? a.getProfile() : null;
@@ -339,6 +342,26 @@ function AccountEntry({ onDone }: { onDone?: () => void }) {
           <em className="acct-mail" title={email}>{email}</em>
         </span>
       </div>
+      {/* The subscribe entry point, and the only place it exists: signed in, with nothing yet.
+          Nothing is drawn for a trial, a subscription or a lifetime account, and nothing at all
+          for a signed-out visitor. */}
+      {access.state === 'visitor' && (
+        <a className="more-item acct-sub" href={`${BASE}pay/`} onClick={() => { if (onDone) onDone(); }}>
+          <span className="more-txt">
+            <b>Subscribe</b>
+            <em className="acct-mail">Gulf Ready, from 400 EGP a quarter</em>
+          </span>
+          <IconChevronRight size={16} stroke={2} />
+        </a>
+      )}
+      {access.state === 'entitled' && access.plan === 'trial' && (
+        <div className="more-item acct-who">
+          <span className="more-txt">
+            <b>Trial</b>
+            <em className="acct-mail">{access.days && access.days > 0 ? `${access.days} day${access.days === 1 ? '' : 's'} left` : 'Ending today'}</em>
+          </span>
+        </div>
+      )}
       <button className="more-item acct-out" onClick={signOut}>
         <span className="more-txt"><b>Sign out</b></span>
         <IconChevronRight size={16} stroke={2} />
@@ -393,6 +416,37 @@ function subscribeAuth(fn: () => void) {
     authSubs.delete(fn);
     if (!authSubs.size && authTicker) { clearInterval(authTicker); authTicker = null; }
   };
+}
+
+/* What the account may see of the offer. One read, from ng_my_access, through the account layer:
+   'out' when nobody is signed in, 'visitor' when signed in with nothing, 'entitled' when paid,
+   lifetime or on a trial, 'unknown' until the read lands. Only 'visitor' ever draws the way to pay:
+   an entitled person is not sold the thing they already own, and a signed-out visitor is asked to
+   make an account before they are shown anything to buy. */
+type AccessState = 'out' | 'visitor' | 'entitled' | 'unknown';
+function readAccess(): { state: AccessState; plan: string | null; days: number | null } {
+  const a = authApi();
+  if (!a || typeof a.getAccess !== 'function') return { state: 'out', plan: null, days: null };
+  const v = a.getAccess() || {};
+  const state: AccessState =
+    v.state === 'entitled' ? 'entitled' : v.state === 'visitor' ? 'visitor' : v.state === 'unknown' ? 'unknown' : 'out';
+  return { state, plan: v.plan || null, days: typeof v.days_left === 'number' ? v.days_left : null };
+}
+
+function useAccess() {
+  const [snap, setSnap] = useState(readAccess);
+  useEffect(() => {
+    const read = () => setSnap((prev) => {
+      const next = readAccess();
+      return next.state === prev.state && next.plan === prev.plan && next.days === prev.days ? prev : next;
+    });
+    read();
+    const onAccess = () => read();
+    window.addEventListener('nursegulf:access', onAccess);
+    const off = subscribeAuth(read);
+    return () => { window.removeEventListener('nursegulf:access', onAccess); off(); };
+  }, []);
+  return snap;
 }
 
 function useAuth() {
@@ -1055,6 +1109,8 @@ export function App() {
         return <SimPage onLeave={() => go('home')} />;
       case 'results':
         return <Results bank={bank} result={result} go={go} />;
+      case 'ready':
+        return <Ready bank={bank} result={result} go={go} />;
       case 'notfound':
         return <NotFound path={route.arg || ''} go={go} />;
       default:
@@ -1247,7 +1303,7 @@ function pathFor(name: string, arg?: string, mode?: string) {
    like the site working. */
 const ROUTE_NAMES = new Set([
   'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
-  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam', 'interview',
+  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam', 'interview', 'ready',
 ]);
 
 function parsePath(): Route {
