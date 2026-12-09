@@ -1,0 +1,66 @@
+{
+ "country": "GB",
+ "profession": "Registered nurse (adult and other fields)",
+ "built_at": "2026-12-09T11:24:06.696270Z",
+ "method": "Country facts are read from the regulator and cited to the page. Nothing is inferred; what was not read is marked unverified in the same object as the fact.",
+ "country_layer": {
+  "regulated": {
+   "value": true,
+   "statement": "Nursing is a regulated profession in the United Kingdom. The Nursing and Midwifery Council keeps the register, and an applicant trained outside the UK joins it through the NMC's own route, which includes a Test of Competence and a face-to-face identity check at a Test of Competence centre.",
+   "cite": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/",
+   "verified_at": "2026-12-09"
+  },
+  "national_or_devolved": {
+   "value": "national regulator, one register",
+   "statement": "The NMC is the regulator for the United Kingdom and there is one register, so the language and competence requirements on this page are national rather than devolved. I did not read a page that states the devolution question in those words, so the national reading rests on the single-register route itself.",
+   "caveat": "if any part of the UK has a separate additional requirement, it is not in this file",
+   "verified_at": "2026-12-09",
+   "cite": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/"
+  },
+  "competence_test": {
+   "value": "Test of Competence (ToC)",
+   "statement": "Applicants from overseas take the NMC's Test of Competence, and every applicant has a face-to-face ID check at a ToC centre to verify documents as originals.",
+   "cite": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/",
+   "verified_at": "2026-12-09"
+  },
+  "language": {
+   "value": "English language evidence, by test",
+   "statement": "Everyone applying to the register must show the necessary knowledge of English. The accepted evidence is a score in an accepted test or, for some internationally educated professionals, supporting information from employers (SIFE).",
+   "cite": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/",
+   "verified_at": "2026-12-09",
+   "accepted_tests": [
+    {
+     "test": "IELTS Academic",
+     "requirement": "at least 7 for reading, listening and speaking; at least 6.5 for writing",
+     "caveat": "paper-based or computer-based at a test centre; IELTS Academic UKVI accepted; IELTS Indicator, IELTS Online and One Skill Retake are not accepted",
+     "cite": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/",
+     "verified_at": "2026-12-09"
+    },
+    {
+     "test": "OET",
+     "requirement": "at least grade B (350 or above) for reading, listening and speaking; at least grade C+ (300 or above) for writing",
+     "caveat": "the page also lists rules for combining scores across two sittings",
+     "cite": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/oet/",
+     "verified_at": "2026-12-09"
+    }
+   ],
+   "not_verified": "no overall-band rule was stated on the IELTS page I read, so none is claimed here"
+  }
+ },
+ "advert_layer": {
+  "fields": [
+   "the employer's own registration requirement where the advert states one",
+   "clinical area",
+   "years of experience where the advert gives a number"
+  ],
+  "override_rule": "an advert that names a requirement overrides the country default for that posting and says so",
+  "note": "the 159 UK postings come from Spire, Ramsay and HCA, whose adverts state the NMC requirement more often than they state anything else"
+ },
+ "claims_the_page_may_make": [
+  "this post fits your qualification and clinical area",
+  "to work at all you need NMC registration, a Test of Competence, and English evidence at the level above; a specific advert may ask for more"
+ ],
+ "claims_the_page_may_not_make": [
+  "that a nurse matches a UK job without registration and English evidence stated"
+ ]
+}
