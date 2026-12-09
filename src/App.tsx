@@ -40,7 +40,9 @@ import { applyRouteMeta } from './meta';
 import { Empty } from './Empty';
 import { Credits } from './Credits';
 import { SiteFooter } from './SiteFooter';
-import { SimPage } from './sim/Sim';
+/* The simulation is the heaviest thing in the app and nothing on any other route touches it, so it
+   loads the way the exam shells do: on its own chunk, when its route is opened. */
+const SimPage = React.lazy(() => import('./sim/Sim').then((m) => ({ default: m.SimPage })));
 const Analytics = React.lazy(() => import('./Analytics').then((m) => ({ default: m.Analytics })));
 
 /** the field lives in its own chunk so first paint never waits for it */
