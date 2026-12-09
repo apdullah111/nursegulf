@@ -417,6 +417,25 @@ export function Jobs() {
 
   useEffect(() => { load(); }, [load]);
 
+  const feed = state.kind === 'ok' ? state.feed : null;
+  const countries = feed?.countries || [];
+
+  const withJobs = useMemo(
+    () => countries.filter((c: any) => c.jobs.length > 0).sort((a: any, b: any) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name)),
+    [countries],
+  );
+
+  const needle = q.trim().toLowerCase();
+  const match = (c: Country) => !needle || c.name.toLowerCase().includes(needle) || c.nameAr.includes(q.trim()) || c.code.toLowerCase() === needle;
+  const shownWith = withJobs.filter(match);
+
+  const selected = picked ? countries.find((c) => c.code === picked) || null : null;
+  const stamp = feed ? fmtStamp(feed.generatedAt) || 'an undated feed' : '';
+  const age = feed ? feedAgeHours(feed.generatedAt) : null;
+
+  /* The track switch sits after every hook in this component. Put it above the useMemo and the
+     number of hooks changes between renders, which React refuses, and the first time this shipped
+     it took the whole page down on the first click. */
   if (track === 'teaching') {
     return (
       <>
@@ -434,22 +453,6 @@ export function Jobs() {
       </>
     );
   }
-
-  const feed = state.kind === 'ok' ? state.feed : null;
-  const countries = feed?.countries || [];
-
-  const withJobs = useMemo(
-    () => countries.filter((c: any) => c.jobs.length > 0).sort((a: any, b: any) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name)),
-    [countries],
-  );
-
-  const needle = q.trim().toLowerCase();
-  const match = (c: Country) => !needle || c.name.toLowerCase().includes(needle) || c.nameAr.includes(q.trim()) || c.code.toLowerCase() === needle;
-  const shownWith = withJobs.filter(match);
-
-  const selected = picked ? countries.find((c) => c.code === picked) || null : null;
-  const stamp = feed ? fmtStamp(feed.generatedAt) || 'an undated feed' : '';
-  const age = feed ? feedAgeHours(feed.generatedAt) : null;
 
   if (state.kind === 'loading') {
     /* The skeleton is the shape of what is coming: the same grid, the same
