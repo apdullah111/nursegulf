@@ -155,6 +155,8 @@ export const Documents = () => {
   const total = state.kind === 'ok' ? state.documents.length : 0;
   const verified = state.kind === 'ok' ? state.counts.ok || 0 : 0;
   const links = state.kind === 'ok' ? state.counts.link || 0 : 0;
+  const takenDown = state.kind === 'ok' ? (state.counts.changed || 0) + (state.counts.missing || 0) : 0;
+  const retired = state.kind === 'ok' ? state.counts.retired || 0 : 0;
 
   return (
     <div className="doc-wrap">
@@ -163,7 +165,7 @@ export const Documents = () => {
         <h1>Every official form, ready to print</h1>
         <p className="doc-lede">The forms a nurse actually has to print, sign and hand in, fetched from the authority that publishes each one and served from this site. Print it, fill it in, hand it over.</p>
         {state.kind === 'ok' && (
-          <p className="doc-stamp">{total} documents · {verified} verified{links ? ` · ${links} open on the publisher's site` : ''} · last sweep {fmtChecked(state.probeAt)}</p>
+          <p className="doc-stamp">{total} documents · {verified} verified{links ? ` · ${links} open on the publisher's site` : ''}{takenDown ? ` · ${takenDown} taken down` : ''}{retired ? ` · ${retired} retired` : ''} · last sweep {fmtChecked(state.probeAt)}</p>
         )}
       </header>
 

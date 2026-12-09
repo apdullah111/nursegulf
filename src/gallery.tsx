@@ -3,7 +3,7 @@ import { photoFileHref, photoFileSrcSet } from './interview';
 import './gallery.css';
 
 /** How long one photograph holds before the next one starts to appear. */
-const DWELL = 6000;
+const DWELL = 4000;
 /** The scale a photograph drifts to across its hold. Small enough to read as breathing. */
 const DRIFT = 0.045;
 

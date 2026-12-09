@@ -13,7 +13,7 @@
    then read as "too small" when it was only being cut to the wrong shape. Most hospital
    photography in the Gulf is landscape, so the strip takes a landscape frame everywhere and the
    cover keeps its portrait 4:5 tile where that shape belongs. */
-.gal-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s var(--ease-out);
+.gal-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s var(--ease-out);
   pointer-events:none}
 .gal-slide.on{opacity:1;pointer-events:auto}
 .gal-slide img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1);
