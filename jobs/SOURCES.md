@@ -76,7 +76,7 @@ objects, their rows come out the same day.
 - **AMH** - 1 postings - read from www.amh.org.bh - robots allowed, checked 9 Dec 2026.
 - **Ibn Al-Nafees** - 1 postings - read from www.ibnalnafees.com - robots allowed, checked 9 Dec 2026.
 
-### United Kingdom (GB) - 883 postings
+### United Kingdom (GB) - no board in the feed yet
 
 - **NHS Jobs** - 883 postings - read from www.jobs.nhs.uk - robots allowed, checked 9 Dec 2026.
 
@@ -117,7 +117,7 @@ objects, their rows come out the same day.
 - **Uniklinik Koeln** - 56 postings - read from jobs-uk-koeln.onlyfy.jobs (robots asks 1 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 - **Charite Berlin** - 23 postings - read from karriere.charite.de - robots allowed, checked 9 Dec 2026.
 
-### Singapore (SG) - 2075 postings
+### Singapore (SG) - no board in the feed yet
 
 - **MyCareersFuture** - 2075 postings - read from www.mycareersfuture.gov.sg - robots allowed, checked 9 Dec 2026.
 
@@ -146,6 +146,18 @@ objects, their rows come out the same day.
   postings, and that anyone who has downloaded and stored their data must delete it once the placement
   process is over. Nothing there permits a third party to republish their listings, so no postings are
   taken from them, and no key is being requested. Read in full on 9 December 2026.
+- **NHS Jobs (United Kingdom)** - excluded on 9 December 2026. Their acceptable-use terms allow printing
+  and downloading extracts only "for personal non-commercial use", and the reader agrees not to use
+  NHS Jobs for commercial purposes without prior written agreement, nor to copy, reproduce, distribute,
+  republish, download, display, post or transmit any of its content beyond that. A public feed that
+  republishes postings is republishing, so all 883 rows came out. There is no credit-line exception in
+  their terms. England is being rebuilt from NHS trusts' own career sites.
+- **MyCareersFuture (Singapore)** - excluded on 9 December 2026. Clause 5 of their terms of use says the
+  user will not reproduce, distribute, publicly display, communicate to the public, create derivative
+  works from or otherwise use and exploit any Website Content except as those terms or the relevant
+  employer's own terms allow. We reproduced their content wholesale and cannot verify an employer's
+  separate permission row by row, so all 2,075 rows came out. Singapore is being rebuilt from the
+  hospital groups' own boards.
 - **EURES** - not used: a script-only site with no public list we could read.
 - **USAJOBS / US Department of Veterans Affairs** - not used: their API needs a key registered in
   someone's name, and the VA's postings route to USAJOBS anyway.

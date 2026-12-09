@@ -1659,7 +1659,8 @@ GONE='/downloads/nursegulf/gone.json'  # urls confirmed gone for good; never emi
 WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU answers 404 to one request and 200 to the next
 # A board whose own terms forbid a third party from listing its postings. A row from one of these is a
 # defect, not a source: drop it and say so, so no later stage can quietly reintroduce it.
-EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de')
+EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de',
+                'jobs.nhs.uk','mycareersfuture.gov.sg','api.mycareersfuture.gov.sg')
 def excluded_host(u):
     try: h=urllib.parse.urlsplit(u or '').netloc.lower()
     except Exception: return False
@@ -2111,7 +2112,7 @@ def emit(rows,probe=False):
 import os,time
 from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
+STAGE_SOURCES=['jobbank','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
