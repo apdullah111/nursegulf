@@ -7,6 +7,8 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
+import { ensureKey } from './bank';
+import { useItemKeys } from './keys';
 import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import type { ExamResult, ExamState } from './Exam';
@@ -1720,7 +1722,10 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   const short = need !== null && pickedN < need;
   const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
 
-  const check = () => {
+  const check = async () => {
+    /* The key for this question comes from the account database; it is normally already in hand,
+       because the item asked for it the moment it was on screen. */
+    await ensureKey(q);
     const ok = isCorrect(q, pick);
     setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
     setCorrectCount((c) => c + (ok ? 1 : 0));
@@ -2091,6 +2096,8 @@ function Mistakes({ bank, track, store, startExam, go }: any) {
 // ------------------------------------------------------------------ results
 
 function Results({ bank, result, go }: any) {
+  /* Every reviewed item needs its key; each is one request, and only for the attempt on screen. */
+  useItemKeys(result ? result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) : []);
   if (!result) {
     return (
       <Empty

@@ -170,6 +170,9 @@ export async function loadBank(): Promise<BankState> {
     if (!json || !Array.isArray(json.collections)) {
       return { kind: 'error', detail: 'The bank file carries no collections.' };
     }
+    /* Every item is stamped with the collection it sits in: the answer key is fetched per item and
+       the item id alone is not unique across collections. */
+    json.collections.forEach((c) => (c.items || []).forEach((it: any) => { it.__coll = c.id; }));
     return { kind: 'ok', bank: json };
   } catch {
     return { kind: 'error', detail: 'The bank did not load.' };
@@ -261,3 +264,55 @@ export const otherPhotos = (c: Collection): PhotoRec[] => {
 
 export const hostOf = (url?: string | null): string =>
   url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
+
+
+/* ---------------------------------------------------------------- answer keys
+ *
+ * The model answers used to travel in bank.json: one request returned correct, why and judgment
+ * for every question in the bank. They now live in the account database, one row per item, and
+ * this asks for the answer of the question the reader is actually looking at. Read mode asks once
+ * per question it prints; the test asks for the question it is showing.
+ */
+const ikeyEndpoint = () => {
+  const cfg = (typeof window !== 'undefined' && (window as any).NURSEGULF_AUTH) || {};
+  const base = cfg.supabaseUrl || 'https://nqvloooqjaxdhyasmlvr.supabase.co';
+  const anon = cfg.supabaseAnonKey || 'sb_publishable_A4FwNJlfVmdBnalGgp3dFg_RgB_J8Ax';
+  return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_reveal', anon };
+};
+
+const ikeyLoaded = new Set<string>();
+const ikeyPending = new Map<string, Promise<void>>();
+const ikeyListeners = new Set<() => void>();
+
+export const interviewKeyOf = (item: any): string => `${item?.__coll || ''}/${item?.id || ''}`;
+export function onInterviewKeyReady(fn: () => void) {
+  ikeyListeners.add(fn);
+  return () => { ikeyListeners.delete(fn); };
+}
+export const interviewKeyLoaded = (item: any) => ikeyLoaded.has(interviewKeyOf(item));
+
+export function ensureInterviewKey(item: any): Promise<void> {
+  const id = interviewKeyOf(item);
+  if (!item || !item.id || ikeyLoaded.has(id)) return Promise.resolve();
+  const started = ikeyPending.get(id);
+  if (started) return started;
+  const api = ikeyEndpoint();
+  const p = fetch(api.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + api.anon },
+    body: JSON.stringify({ p_item: id }),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((k) => {
+      if (!k || typeof k !== 'object') return;
+      if (typeof k.c === 'number') item.correct = k.c;
+      if (typeof k.w === 'string') item.why = k.w;
+      if (typeof k.j === 'string') item.judgment = k.j;
+      ikeyLoaded.add(id);
+      ikeyListeners.forEach((fn) => fn());
+    })
+    .catch(() => {})
+    .then(() => { ikeyPending.delete(id); });
+  ikeyPending.set(id, p);
+  return p;
+}

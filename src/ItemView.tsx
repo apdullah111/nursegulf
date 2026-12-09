@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Answer, Item, bowtieBuckets, bowtieColumns, highlightAsked, isCorrect, matrixColumns, matrixRows } from './bank';
+import { useItemKeys } from './keys';
 
 type Props = {
   item: Item;
@@ -145,6 +146,8 @@ function BowtieDiagram({ children, version }: { children: React.ReactNode; versi
 }
 
 export function ItemView({ item, answer, onChange, mode, reveal, disabled, locked, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit }: Props) {
+  /* The answer key for this question arrives from the account database, one item at a time. */
+  useItemKeys([item]);
   const isCase = !!item.caseId;
   const type = item.itemType;
   /* The Gulf practice bank carries formats the SNLE paper never shows: select-all, matrix, cloze,
@@ -555,6 +558,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
 
 /** Per-option explanations, used in practice feedback and the end-of-exam review. */
 export function Explanations({ item }: { item: Item }) {
+  useItemKeys([item]);
   // A reason that is only whitespace is no reason: the block must not render a heading over nothing.
   const wrong = Object.keys(item.wrongExplanations)
     .map(Number)

@@ -26,20 +26,40 @@ const REVIEW_KEYS = ['explanation_correct', 'explanations_wrong', 'key_point', '
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-const examOf = (item) => {
+/* The key is not shipped at all: correct_index, correct_indices and a matrix or bowtie item's row
+   answers are served one item at a time from the account database (src/keys.ts). A section module
+   that carried them was one request for every answer in that section. */
+const KEY_FIELDS = ['correct_index', 'correct_indices'];
+const ROW_KEY_FIELDS = ['correct', 'correct_column', 'correct_index', 'answer', 'correct_indices'];
+const stripKey = (item) => {
   const copy = { ...item };
   REVIEW_KEYS.forEach((k) => delete copy[k]);
+  KEY_FIELDS.forEach((k) => delete copy[k]);
+  const itn = copy.interaction;
+  if (itn && typeof itn === 'object') {
+    const next = { ...itn };
+    delete next.correct;
+    delete next.correct_indices;
+    if (Array.isArray(next.rows)) {
+      next.rows = next.rows.map((r) => {
+        if (!r || typeof r !== 'object') return r;
+        const row = { ...r };
+        ROW_KEY_FIELDS.forEach((k) => delete row[k]);
+        return row;
+      });
+    }
+    copy.interaction = next;
+  }
   return copy;
 };
+const examOf = (item) => stripKey(item);
 /* w is the wrong-option reasons keyed by option index, and it travels as written: the loader keys
    the renderer off those keys and never off position. n carries a matrix item's per-row notes,
    which are not per-option and so are not part of w. */
-const reviewOf = (item) => [item.id, {
-  e: item.explanation_correct ?? '',
-  w: item.explanations_wrong ?? {},
-  k: item.key_point ?? '',
-  ...(item.row_notes ? { n: item.row_notes } : {}),
-}];
+/* The rationale travels with the key now, so the review group is a shape the loader still accepts
+   and nothing more. Keeping the entry (empty) means the review screen never sits in its "rationale
+   is still loading" state waiting for a payload that is not coming. */
+const reviewOf = (item) => [item.id, { e: '', w: {}, k: '' }];
 
 let groups = 0;
 let examBytes = 0;
@@ -107,7 +127,9 @@ for (const key of keyNames) {
       const kids = c.items || c.screens || [];
       return kids.some((ci) => ids.has(typeof ci === 'string' ? ci : ci?.id));
     });
-    b.data.cases = keep;
+    /* A case header carries its own copies of the items; they are the same questions and go
+       through the same stripping, or a case screen would hand back the key the item route holds. */
+    b.data.cases = keep.map((c) => (Array.isArray(c.items) ? { ...c, items: c.items.map(examOf) } : c));
     caseSizes[key] = (caseSizes[key] || 0) + JSON.stringify(keep).length;
     examBatches.push({ file: f, data: { ...b.data, items: b.data.items.map(examOf) } });
     b.data.items.forEach((it) => reviewEntries.push(reviewOf(it)));

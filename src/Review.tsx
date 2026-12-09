@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Answer, Item, bowtieBuckets, isCorrect, matrixColumns, matrixRows } from './bank';
 import { ItemView } from './ItemView';
+import { useItemKeys } from './keys';
 
 /* Question-by-question review after an attempt is submitted.
    Nothing here can run inside the exam: it only receives a finished result. */
@@ -79,6 +80,7 @@ function correctLabels(item: Item, a: Answer): string[] {
 }
 
 export function Review({ items, answers, title }: { items: Item[]; answers: Record<string, Answer>; title?: string }) {
+  useItemKeys(items);
   const rows = useMemo<Row[]>(
     () =>
       items.map((it) => {
@@ -188,6 +190,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
 }
 
 function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: number; title?: string }) {
+  useItemKeys([row.it]);
   const { it, a, ok, skipped } = row;
   const picks = pickedLabels(it, a);
   const bad = wrongPicks(it, a);

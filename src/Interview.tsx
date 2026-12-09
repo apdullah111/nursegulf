@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf } from './interview';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
 import { setInterviewDescription } from './meta';
@@ -164,9 +164,20 @@ const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
   );
 };
 
+/* The model answer for each question on screen comes from the account database, one item at a
+   time; the component re-renders when it lands. */
+function useInterviewKeys(items: any[]) {
+  const [, bump] = useReducer((n: number) => n + 1, 0);
+  const ids = items.map((i) => interviewKeyOf(i)).join('|');
+  useEffect(() => onInterviewKeyReady(() => bump()), []);
+  useEffect(() => { items.forEach((i) => ensureInterviewKey(i)); }, [ids]);
+}
+
 /* ------------------------------------------------------------------ read */
 
-const QuestionCard = ({ item, index, sources = true }: { item: Item; index: number; sources?: boolean }) => (
+const QuestionCard = ({ item, index, sources = true }: { item: Item; index: number; sources?: boolean }) => {
+  useInterviewKeys([item]);
+  return (
   <article className="iv-q">
     <h3 className="iv-prompt">
       <span className="iv-qn">{index + 1}</span>
@@ -178,7 +189,8 @@ const QuestionCard = ({ item, index, sources = true }: { item: Item; index: numb
     {sources ? <SourceLine source={item.source} /> : null}
     {sources && !item.source && item.no_source_note ? <p className="iv-grounds">{item.no_source_note}</p> : null}
   </article>
-);
+  );
+};
 
 /* The questions a candidate was actually asked here, in the order they were reported, each one
    followed by the bank item that answers it where the bank has one. The answer opens in place: a
@@ -290,6 +302,11 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
   const [right, setRight] = useState(0);
   const [done, setDone] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+  /* Only the question on screen is asked for, so a test costs one request per question. */
+  const [, refresh] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => onInterviewKeyReady(() => refresh()), []);
+  const shown = items[at];
+  useEffect(() => { if (shown) ensureInterviewKey(shown); }, [shown && interviewKeyOf(shown)]);
 
   const reset = useCallback(() => { setAt(0); setPicked(null); setRight(0); setDone(false); }, []);
 
@@ -339,7 +356,9 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
               key={opt}
               className={'iv-opt' + state}
               disabled={answered}
-              onClick={() => {
+              onClick={async () => {
+                /* The answer comes back from the account database, so the verdict waits for it. */
+                await ensureInterviewKey(item);
                 setPicked(i);
                 if (i === item.correct) setRight((n) => n + 1);
               }}

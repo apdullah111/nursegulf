@@ -305,6 +305,89 @@ export function readWrongExplanations(raw: any, options: string[], correctIndice
   return out;
 }
 
+/* ---------------------------------------------------------------- answer keys
+ *
+ * The key is no longer part of the bundle: correctIndex, correctIndices, the explanations, the key
+ * point and a matrix or bowtie item's row answers all live in the account database, one row per
+ * item, behind a function that answers for the item it is asked about. Each screen asks for the key
+ * of the question it is showing, so the bank costs one request per question instead of one request
+ * for everything.
+ *
+ * This is the only place the key enters the page. Every existing screen keeps reading the same
+ * fields: applyKey() fills the item in place.
+ */
+const KEY_API = () => {
+  const cfg = (typeof window !== 'undefined' && (window as any).NURSEGULF_AUTH) || {};
+  const base = cfg.supabaseUrl || 'https://nqvloooqjaxdhyasmlvr.supabase.co';
+  const anon = cfg.supabaseAnonKey || 'sb_publishable_A4FwNJlfVmdBnalGgp3dFg_RgB_J8Ax';
+  return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_key', anon };
+};
+
+const keyLoaded = new Set<string>();
+const keyPending = new Map<string, Promise<void>>();
+const keyListeners = new Set<() => void>();
+
+export const keyIsLoaded = (id: string) => keyLoaded.has(id);
+export function onKeyReady(fn: () => void) {
+  keyListeners.add(fn);
+  return () => { keyListeners.delete(fn); };
+}
+
+/* A response fills the item in place. Every field is optional: a response that names no row leaves
+   the item as it was rather than blanking what another load already put there. */
+function applyKey(item: Item, k: any) {
+  if (!k || typeof k !== 'object' || k.found === false) return;
+  const ints = (v: any) => (Array.isArray(v) ? v.map((n: any) => Number(n)).filter((n: number) => Number.isFinite(n) && n >= 0) : []);
+  const idx = ints(k.k);
+  if (idx.length) {
+    item.correctIndices = idx;
+    item.correctIndex = idx[0];
+  }
+  if (typeof k.e === 'string') item.explanationCorrect = k.e;
+  if (k.w && typeof k.w === 'object') item.wrongExplanations = readWrongExplanations(k.w, item.options, item.correctIndices);
+  if (typeof k.p === 'string') item.keyPoint = k.p;
+  if (Array.isArray(k.n)) item.rowNotes = k.n.map((t: any) => str(t));
+  const rows = (item.interaction && Array.isArray(item.interaction.rows)) ? item.interaction.rows : null;
+  if (rows && Array.isArray(k.rows)) {
+    k.rows.forEach((v: any, i: number) => {
+      const r = rows[i];
+      if (r && typeof r === 'object') r.correct = Number(v);
+    });
+  }
+  if (rows && k.buckets && typeof k.buckets === 'object') {
+    rows.forEach((r: any) => {
+      if (!r || typeof r !== 'object') return;
+      const own = k.buckets[String(r.bucket)];
+      if (Array.isArray(own)) r.correct_indices = own.map((n: any) => Number(n));
+    });
+  }
+  if (Array.isArray(k.icol) && item.interaction) item.interaction = { ...item.interaction, correct: k.icol.map((n: any) => Number(n)) };
+  keyLoaded.add(item.id);
+}
+
+/** The key for one item. Resolves immediately once that item's key is in hand. */
+export function ensureKey(item: Item): Promise<void> {
+  if (!item || !item.id) return Promise.resolve();
+  if (keyLoaded.has(item.id)) return Promise.resolve();
+  const started = keyPending.get(item.id);
+  if (started) return started;
+  const api = KEY_API();
+  const p = fetch(api.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + api.anon },
+    body: JSON.stringify({ p_item: item.id }),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((k) => { applyKey(item, k); keyListeners.forEach((fn) => fn()); })
+    /* A key that did not arrive leaves the question answerable and its feedback quiet, which is the
+       same state the review screen already shows while the rationale is still in flight. It is not
+       cached as loaded, so the next screen that asks tries again. */
+    .catch(() => {})
+    .then(() => { keyPending.delete(item.id); });
+  keyPending.set(item.id, p);
+  return p;
+}
+
 /* Every Bank built on this page. A section load builds its own Bank and never writes bankCache, so
    re-attaching the rationale only to the cached bank left the practice screen's items with an empty
    explanation for good: the heading rendered, the paragraph under it never had text. */
