@@ -84,7 +84,7 @@ const HospitalMark = ({ c }: { c: Collection }) => (
     </span>
     <figcaption>
       <b>{c.name}</b>
-      <span>Its own mark.</span>
+      <span>{(c as any).mark_reason || 'Its own mark.'}</span>
     </figcaption>
   </figure>
 );
@@ -106,7 +106,10 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
      with no questions read as the card admitting it had nothing. */
   const meta = [c.city, c.country, shownQuestions(c) ? `${shownQuestions(c)} questions` : ''].filter(Boolean).join(' · ');
   const main = mainPhoto(c);
-  const shown = main && photoMaxWidth(main.src) >= PHOTO_FLOOR ? main : null;
+  /* A card whose record declares the mark as its hero shows the mark, even when it holds interior
+     photographs: the cover position is a decision on the record, and a tile that overrode it made
+     nasser-institute read as a photographic card while its page said the opposite. */
+  const shown = heroMode(c) !== 'mark' && main && photoMaxWidth(main.src) >= PHOTO_FLOOR ? main : null;
   return (
     <button className="ph-tile ui-card" onClick={() => go('interview', c.id)}>
       {shown ? (
