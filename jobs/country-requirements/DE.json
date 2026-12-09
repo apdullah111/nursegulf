@@ -99,23 +99,23 @@
       "verified_at": "2026-12-09",
       "language": {
         "level": null,
-        "caveat": "not read from this Land's own page, so no level is stated here",
-        "source": null,
+        "caveat": "the Land's own page states that no proof of German language is required for the equivalence assessment (Feststellung der Gleichwertigkeit) by the central recognition office, and that proof of sufficient spoken and written German plus specialist language is required afterwards, when the Berufserlaubnis is applied for, from the competent authority (the lower health authority or the district governments). No level is stated on that page, so none is recorded.",
+        "source": "https://www.bezreg-muenster.de/themen/gesundheit-und-soziales/zentrale-anerkennungsstelle-fuer-gesundheitsberufe/anerkennung-1",
         "verified_at": "2026-12-09",
         "verified": false
       }
     },
     {
       "land": "Bayern",
-      "authority": "Landesamt für Pflege (named in the Bavarian material; the page itself was not read for this file)",
-      "cite": "https://www.lfp.bayern.de/anerkennung/pflegefachkraft/",
-      "verified_at": null,
+      "authority": "Landesamt für Pflege (LfP), Bayern",
+      "cite": "https://www.lfp.bayern.de/faq-items/welche-deutschkenntnisse-muss-ich-nachweisen/",
+      "verified_at": "2026-12-09",
       "language": {
-        "level": null,
-        "caveat": "not read from this Land's own page, so no level is stated here",
-        "source": null,
-        "verified_at": null,
-        "verified": false
+        "level": "B2",
+        "caveat": "the Land's FAQ states that a language certificate at level B2 of the Common European Framework must be presented to receive the Erlaubnis-Urkunde, and that no separate Fachsprachenprüfung is currently required.",
+        "source": "https://www.lfp.bayern.de/faq-items/welche-deutschkenntnisse-muss-ich-nachweisen/",
+        "verified_at": "2026-12-09",
+        "verified": true
       }
     },
     {
@@ -133,40 +133,40 @@
     },
     {
       "land": "Hessen",
-      "authority": "unverified",
-      "cite": null,
-      "verified_at": null,
+      "authority": "Hessisches Landesamt für Gesundheit und Pflege (HLfGP)",
+      "cite": "https://hlfgp.hessen.de/sites/hlfgp.hessen.de/files/2024-11/pflegefachberuf_merkblatt_deutschkenntnisse_202407.pdf",
+      "verified_at": "2026-12-09",
       "language": {
-        "level": null,
-        "caveat": "not read from this Land's own page, so no level is stated here",
-        "source": null,
-        "verified_at": null,
-        "verified": false
+        "level": "B2",
+        "caveat": "the Land's leaflet on German language certificates for the Pflegefachberufe (July 2024) lists accepted proofs at B2 or higher: telc Deutsch B2, telc Deutsch B2 Beruf or B2 Pflege, telc Deutsch B2+ Beruf, telc Deutsch-Test für den Beruf B2, Goethe-Zertifikat B2, Goethe-Test PRO Pflege (equivalent to B2), ÖSD Zertifikat B2, ECL-Sprachzertifikat B2.",
+        "source": "https://hlfgp.hessen.de/sites/hlfgp.hessen.de/files/2024-11/pflegefachberuf_merkblatt_deutschkenntnisse_202407.pdf",
+        "verified_at": "2026-12-09",
+        "verified": true
       }
     },
     {
       "land": "Sachsen",
-      "authority": "unverified",
-      "cite": null,
-      "verified_at": null,
+      "authority": "Koordinierungsstelle Gesundheitssicherheit / Koordination Gesundheitsfachberufe, Sachsen",
+      "cite": "https://www.koordination-gesundheitsfachberufe.sachsen.de/sprachliche-anforderung-4056.html",
+      "verified_at": "2026-12-09",
       "language": {
-        "level": null,
-        "caveat": "not read from this Land's own page, so no level is stated here",
-        "source": null,
-        "verified_at": null,
-        "verified": false
+        "level": "B2",
+        "caveat": "the Land's page states that German at least at level B2 of the Common European Framework must be proven for admission to the profession, and C2 for Logopädie. Accepted proofs include telc Deutsch B2 or higher, Goethe-Zertifikat B2 or higher, ÖSD Zertifikat B2 or higher, DSH 1/B2 and the BAMF Deutsch-Test für den Beruf B2 or higher.",
+        "source": "https://www.koordination-gesundheitsfachberufe.sachsen.de/sprachliche-anforderung-4056.html",
+        "verified_at": "2026-12-09",
+        "verified": true
       }
     },
     {
       "land": "Schleswig-Holstein",
-      "authority": "unverified",
-      "cite": null,
-      "verified_at": null,
+      "authority": "SHIBB, Gesundheitsberufe (Landesprüfungsamt Gesundheitsberufe), Schleswig-Holstein",
+      "cite": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/SHIBB/Behoerde/05_Gesundheitsberufe/nGesundheitberufe/GesundheitsUndKrankenfleger/Hauptartikel_GesundheitsUndKrankenpfleger",
+      "verified_at": "2026-12-09",
       "language": {
         "level": null,
-        "caveat": "not read from this Land's own page, so no level is stated here",
-        "source": null,
-        "verified_at": null,
+        "caveat": "the Land's page requires that the applicant has the German language knowledge needed to practise the profession, and states no level, so none is recorded.",
+        "source": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/SHIBB/Behoerde/05_Gesundheitsberufe/nGesundheitberufe/GesundheitsUndKrankenfleger/Hauptartikel_GesundheitsUndKrankenpfleger",
+        "verified_at": "2026-12-09",
         "verified": false
       }
     },
@@ -1018,5 +1018,26 @@
     "no-block and not-fetched are different sentences: one says the advert does not state its requirements in that form, the other says we could not read the page. Never show the second as the first.",
     "A posting in german_requirement overrides the country default for that posting and says the advert said so.",
     "The three-to-four-month figure is the federal portal's typical figure, not a promise about a case."
-  ]
+  ],
+  "land_table_verified_summary": {
+    "verified_b2": [
+      "Berlin",
+      "Hamburg",
+      "Baden-Württemberg",
+      "Bayern",
+      "Hessen",
+      "Sachsen"
+    ],
+    "read_and_no_level_stated": [
+      "Nordrhein-Westfalen",
+      "Schleswig-Holstein"
+    ],
+    "not_read": [
+      "Brandenburg",
+      "Rheinland-Pfalz",
+      "Mecklenburg-Vorpommern",
+      "the other five Länder"
+    ],
+    "checked_at": "2026-12-09"
+  }
 }
