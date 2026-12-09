@@ -673,6 +673,10 @@ export function App() {
      page still pulled every exam group, so a mistyped address cost a student the whole bank. */
   const needsItems = (!COUNT_ONLY.has(route.name) && route.name !== 'notfound') || !!exam;
   const [itemsLoading, setItemsLoading] = useState(false);
+  /* The whole bank, not the first pass. A case set's screens live in the group files, so a screen
+     that draws case sets is not loaded until every group is: the first pass carries the shard,
+     which holds no case records at all. */
+  const [bankWhole, setBankWhole] = useState(false);
   /* What the items in memory actually cover: 'all', or one section of one track. Without this a
      section's items would look like the whole bank and a later All sections view would answer from
      a twelfth of it. */
@@ -703,9 +707,15 @@ export function App() {
          draws, which is a different question, so a deep link loads the bank and resolves against
          all of it. Loading the pool here narrowed the address space to whatever happened to be in
          it, and every id outside it opened the not-found card. */
-      ? (practiceItem ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
+      /* The case screen's content is the case sets, and those only exist in the group files: the
+         first pass (the shard) holds none, so the screen used to draw its "no case studies" card
+         for the seconds before the whole bank landed, which reads as a site with no cases. Ask
+         for the whole bank here and skip the second pass it would otherwise need. */
+      ? ((practiceItem || route.name === 'cases') ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
           setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
           setLoadedFor(loadKey);
+          if (practiceItem || route.name === 'cases') setBankWhole(true);
+          if (route.name === 'cases') return;
           /* the rest of the bank arrives after the first question is readable, not before it:
              a mixed session only needs a pool, and nobody should wait on twelve groups to see
              question one. Kept off the critical path, and a failure here changes nothing. */
@@ -716,7 +726,10 @@ export function App() {
           window.setTimeout(() => {
             preloadBank()
               .then(() => loadBank())
-              .then((whole) => setBank((prev: any) => ({ ...whole, counts: prev.counts, topics: prev.topics, types: prev.types, totals: prev.totals, summary: prev.summary })))
+              .then((whole) => {
+                setBank((prev: any) => ({ ...whole, counts: prev.counts, topics: prev.topics, types: prev.types, totals: prev.totals, summary: prev.summary }));
+                setBankWhole(true);
+              })
               .catch(() => {});
           }, 6000);
         })
@@ -741,7 +754,7 @@ export function App() {
     job
       .catch((e) => setItemsError(String(e?.message || e)))
       .finally(() => setItemsLoading(false));
-  }, [needsItems, bank, itemsLoading, fixtures, want, loadKey, practiceSection, loadedFor, retryTick]);
+  }, [needsItems, bank, itemsLoading, fixtures, want, loadKey, practiceSection, loadedFor, retryTick, route.name]);
 
   /* the rationale streams in after the questions, and the screen that shows it has to re-render
      when it lands rather than waiting for the next click */
@@ -1001,7 +1014,7 @@ export function App() {
           go={go}
         />;
       case 'cases':
-        return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} />;
+        return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} loading={!bankWhole && bank.cases.length === 0 && !itemsError} />;
       case 'mock':
         return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} />;
       case 'progress':
@@ -1160,6 +1173,23 @@ export function App() {
                   </span>
                   <IconChevronRight size={16} stroke={2} />
                 </button>
+                {/* The drug library is a set of its own pages, not a route of this app, so this one
+                    is an anchor and a full page load rather than a go(). It sat on the site with
+                    nothing linking to it: 138 pages a visitor could only reach by knowing the
+                    address. */}
+                <a
+                  className="more-item"
+                  style={{ textDecoration: 'none' }}
+                  href={BASE + 'drugs/'}
+                  onClick={() => setMoreOpen(false)}
+                >
+                  <span className="more-ic"><IconPill size={18} stroke={1.8} /></span>
+                  <span className="more-txt">
+                    <b>ICU drug library</b>
+                    <em>138 drugs with the labelled dose, the ceiling and the harm to watch for</em>
+                  </span>
+                  <IconChevronRight size={16} stroke={2} />
+                </a>
               </div>
               {moreGroups(hasSection).map((g) => (
                 <div className="more-group" key={g.title}>
@@ -1969,7 +1999,7 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
 
 // ------------------------------------------------------------------ cases
 
-function Cases({ bank, track, go, startExam, pace }: any) {
+function Cases({ bank, track, go, startExam, pace, loading }: any) {
   // Each track keeps its own case library: a Gulf visitor sees the Gulf sets, an NCLEX visitor the
   // NCLEX ones. The sets are written to different step counts, so the line under the title is
   // worked out from the sets actually on screen rather than hard-coded.
@@ -1982,10 +2012,27 @@ function Cases({ bank, track, go, startExam, pace }: any) {
     : 'One screen per clinical-judgment step.';
   const [open, setOpen] = useState<string | null>(null);
   if (!cases.length) {
-    return (
+    const header = (
       <>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
-        <div className="sec-head"><h1>Case studies: clinical judgment in six steps</h1></div>
+        <div className="sec-head"><h1>Case studies</h1></div>
+      </>
+    );
+    /* Loading is not empty. A case set's screens live in the group files, so on a cold visit this
+       screen has no cases to draw until the bank arrives. Saying "no case studies in the bank yet"
+       during that window is a claim about the bank the page cannot make yet, and a reader who
+       leaves inside those seconds has been told the site has no case studies at all. */
+    if (loading) {
+      return (
+        <>
+          {header}
+          <div className="card pad empty"><h3>Loading case studies</h3><p>The case sets are on their way.</p></div>
+        </>
+      );
+    }
+    return (
+      <>
+        {header}
         <Empty
           kind="list"
           title="No case studies in the bank yet"

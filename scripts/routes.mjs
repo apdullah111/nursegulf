@@ -104,21 +104,23 @@ export const EXCLUDED_FROM_SITEMAP = {
  * which fails the build if the page is not there - so the sitemap entry below can never point at a
  * file that does not exist.
  */
-/* The drug library: an index and 115 pages, written straight into public/drugs and copied into the
-   build by vite. Derived from the directory rather than listed, for the same reason the interview
-   routes are derived from the bank: a hand list would go stale the first time the library grew and
-   the sitemap would silently stop mentioning the new pages. */
-const DRUG_DIR = new URL('../public/drugs/', import.meta.url);
+/* The drug library: an index plus one page per body fragment. The pages themselves are written by
+   scripts/drug-shell.mjs at prerender time from public/drugs/fragments, so the fragments are what
+   decides the sitemap. This used to derive from the documents in public/drugs, which worked while
+   the documents were source and silently emptied the section out of the sitemap the day they became
+   build output. Derived rather than listed, for the same reason as before: a hand list goes stale
+   the first time the library grows. */
+const DRUG_DIR = new URL('../public/drugs/fragments/', import.meta.url);
 const drugRoutes = () => {
-  if (!fs.existsSync(DRUG_DIR)) return [];
-  return fs.readdirSync(DRUG_DIR)
+  const index = { id: 'drugs', path: 'drugs', priority: '0.8', changefreq: 'monthly' };
+  if (!fs.existsSync(DRUG_DIR)) return [index];
+  const pages = fs.readdirSync(DRUG_DIR)
     .filter((f) => f.endsWith('.html'))
     .sort()
-    .map((f) => (f === 'index.html'
-      ? { id: 'drugs', path: 'drugs', priority: '0.8', changefreq: 'monthly' }
-      /* The library writes flat files, drugs/<slug>.html, so the URL carries the .html: a trailing
-         slash would name a directory the build never creates. */
-      : { id: `drugs/${f.slice(0, -5)}`, path: `drugs/${f}`, priority: '0.6', changefreq: 'yearly' }));
+    /* The library writes flat files, drugs/<slug>.html, so the URL carries the .html: a trailing
+       slash would name a directory the build never creates. */
+    .map((f) => ({ id: `drugs/${f.slice(0, -5)}`, path: `drugs/${f}`, priority: '0.6', changefreq: 'yearly' }));
+  return [index, ...pages];
 };
 
 export const EXTRA_ROUTES = [

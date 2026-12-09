@@ -16,7 +16,7 @@ import { pageBlock } from './page-blocks.mjs';
 import { inlineSummaryTag } from './bank-inline.mjs';
 import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
 import { notFoundDocument } from './not-found.mjs';
-import { build as buildDrugLibrary } from './drug-shell.mjs';
+import { build as buildDrugLibrary, buildIndex as buildDrugIndex } from './drug-shell.mjs';
 import { injectCoursesTag } from './courses-inline.mjs';
 import { SIM_BOOT_CSS, SIM_BOOT_BODY } from './sim-boot.mjs';
 import { citedDocuments, documentsSectionHtml } from './credits-sources.mjs';
@@ -522,6 +522,30 @@ if (thin.length) {
   written++;
 }
 
+/* The library is assembled before the coverage check, not after it: coverage counts the pages in
+   the build, and a section written afterwards is a section the check cannot see. It reported 146
+   pages the first time these pages moved out of public/, which is the check quietly losing its
+   subject. */
+/* The ICU drug library: the library's generator owns each page body, this owns the document around
+   it. The stylesheet is emitted from the site's own tokens plus the drug shapes, so the section
+   cannot drift away from the palette the rest of the site uses. */
+try {
+  const css = fs.readFileSync(path.join('src', 'tokens.css'), 'utf8') + '\n' + fs.readFileSync(path.join('src', 'drugs.css'), 'utf8');
+  /* The index is a page of the library, so the same shell builds it: one owner for the document
+     around it, one stylesheet, and the same nav a drug page carries. */
+  const idx = buildDrugIndex({ css });
+  console.log(idx.missing
+    ? 'drug-index: no icu-drugs.json in the tree, nothing to build'
+    : `drug-index: ${idx.cards} card(s) in ${idx.groups} group(s), built from the records`);
+  const drugs = buildDrugLibrary({ css });
+  console.log(drugs.missing
+    ? 'drug-shell: no fragments in the tree, nothing to assemble'
+    : `drug-shell: ${drugs.pages} drug page(s) assembled with the site shell and one stylesheet`);
+} catch (err) {
+  console.error('drug-shell: ' + err.message);
+  process.exit(1);
+}
+
 /* Reverse coverage, the check that runs last and the one that matters most: every page in the build
    is either listed in the sitemap or excluded with a written reason. Before this existed, 33 served
    pages were missing from a 15-URL sitemap and every other guard passed, because they all started
@@ -562,16 +586,3 @@ console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${cover
    here rather than as another step on the build line. */
 await import('./check-browse-marks.mjs');
 
-/* The ICU drug library: the library's generator owns each page body, this owns the document around
-   it. The stylesheet is emitted from the site's own tokens plus the drug shapes, so the section
-   cannot drift away from the palette the rest of the site uses. */
-try {
-  const css = fs.readFileSync(path.join('src', 'tokens.css'), 'utf8') + '\n' + fs.readFileSync(path.join('src', 'drugs.css'), 'utf8');
-  const drugs = buildDrugLibrary({ css });
-  console.log(drugs.missing
-    ? 'drug-shell: no fragments in the tree, nothing to assemble'
-    : `drug-shell: ${drugs.pages} drug page(s) assembled with the site shell and one stylesheet`);
-} catch (err) {
-  console.error('drug-shell: ' + err.message);
-  process.exit(1);
-}

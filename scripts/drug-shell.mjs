@@ -8,11 +8,16 @@
  * still their own and can still drift: a canonical can be edited in one file and not the other 139,
  * an og set can be added to a page and forgotten, and nothing in the build notices.
  *
- * The shell already builds a page from a body fragment plus a small head JSON, and prerender calls
- * it. It emits nothing today because public/drugs holds finished documents where it expects
- * public/drugs/fragments/<id>.html. The moment those fragments exist, every head is written by this
- * module and the drift becomes impossible by construction. Until then, if you add a page by hand,
- * copy the head from a neighbour and know that you are adding to the debt.
+ * The shell builds every page from a body fragment (public/drugs/fragments/<id>.html) plus a small
+ * head JSON beside it, and prerender calls it. As of this pass that is the only way a drug page
+ * exists: every head is written here, so the drift the paragraphs above describe can no longer
+ * happen. scripts/drugs-page-fix.mjs is gone with it - it rewrote the committed documents in place,
+ * and its first fix targeted an inline rule that no longer exists, so it had become a script that
+ * reported success while doing nothing.
+ *
+ * To add a drug: add its record to public/drugs/icu-drugs.json, write the fragment and its head
+ * JSON, and the build does the rest. Do not write a document by hand, and do not add a script that
+ * rewrites pages in place; that is the pattern this directory spent two days escaping.
  */
 /**
  * The shell for the ICU drug library.
@@ -58,8 +63,11 @@ const NAV = [
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function header(current) {
+  /* Every page under /drugs/ is the Drugs section, not just its index: a drug page marked as no
+     section at all is a page the bar cannot answer for. */
+  const inSection = (href) => href === current || (href === '/drugs/' && String(current || '').startsWith('/drugs/'));
   const links = NAV.map(([href, label]) => {
-    const here = href === current ? ' aria-current="page"' : '';
+    const here = inSection(href) ? ' aria-current="page"' : '';
     return `<a href="..${href}"${here}>${esc(label)}</a>`;
   }).join('');
   return `<header class="top"><div class="top-in">`
@@ -118,33 +126,22 @@ export function head({ title, description, canonicalPath, breadcrumb = [], about
     + `<script type="application/ld+json">${JSON.stringify(graph)}</script>`;
 }
 
-/* One guideline block, one citation.
+/* One guideline block, one citation - and not one word moved.
  *
  * The generator writes a guideline as <p class="guideline"> with the society and year first, and
- * puts the document behind it in a following <p class="basis">. Read as two paragraphs, the society
- * and year a reader meets first belong to a document that is only named in the line below, so the
- * reader has to infer the link. Folded here, at render time, every block on every page reads the
- * same way: the document, then the society and year where the document does not already name them,
- * then the retrieval date, then the statement the citation supports. A block with no document line
- * is left exactly as the generator wrote it.
+ * the document behind it in a following <p class="basis">. Read in that order a reader meets a
+ * society before the document it came from, so the two want to be presented the other way round.
+ * That is presentation, so it lives in the stylesheet: the pair is wrapped in one block here and
+ * the basis is ordered above the statement with flex order. Nothing is merged and nothing is
+ * dropped - an earlier version folded the two paragraphs into one and deleted the society name
+ * wherever the document line repeated it, which read as tidying and behaved as data loss. A drug
+ * page's text is the generator's text, and the only thing this function adds is a wrapper.
  */
 const GUIDELINE = /<p class="guideline">([\s\S]*?)<\/p>(\s*)<p class="basis">([\s\S]*?)<\/p>/g;
 
 export function foldGuidelineCitations(html) {
-  return html.replace(GUIDELINE, (whole, statement, gap, basisText) => {
-    const soc = (statement.match(/^\s*<strong>([\s\S]*?)<\/strong>/) || [null, ''])[1].trim();
-    const rest = (soc ? statement.replace(/^\s*<strong>[\s\S]*?<\/strong>/, '') : statement).trim();
-    const basis = basisText.trim().replace(/\.\s*$/, '');
-    const ret = (basis.match(/(Retrieved\s+\S+)\s*$/i) || [null, ''])[1];
-    const doc = (ret ? basis.slice(0, basis.length - ret.length) : basis).trim().replace(/[.,]\s*$/, '');
-    if (!doc) return whole;
-    const socName = soc.replace(/,?\s*\d{4}\s*\.?$/, '').replace(/[.,]\s*$/, '').trim();
-    const socYear = (soc.match(/\b(1[89]\d{2}|20\d{2})\b/) || [null, ''])[1];
-    const namesSoc = socName && doc.toLowerCase().includes(socName.toLowerCase());
-    const namesYear = socYear && doc.includes(socYear);
-    const cite = [doc + '.', namesSoc ? '' : soc, ret ? `<span class="gret">${ret}.</span>` : ''].filter(Boolean).join(' ');
-    return `<div class="guideline"><p class="gcite">${cite}</p><p class="gstat">${rest}</p></div>`;
-  });
+  return html.replace(GUIDELINE, (whole, statement, gap, basis) =>
+    `<div class="gl"><p class="guideline">${statement}</p>${gap}<p class="basis">${basis}</p></div>`);
 }
 
 export function document({ body, headData }) {
@@ -213,7 +210,9 @@ const clip = (s, max) => {
   const t = String(s).replace(/\s+/g, ' ').trim();
   const m = t.match(/^(.{20,}?[.?!])(\s|$)/);
   let out = m ? m[1] : t;
-  if (out.length > max) out = out.slice(0, max).replace(/[\s,;:.\u2013-]+$/, '') + '\u2026';
+  /* cut at a word boundary: "nothi..." reads as a bug, "nothing..." reads as a card that is
+     shorter than the sentence it came from */
+  if (out.length > max) out = out.slice(0, max).replace(/[\s,;:.\u2013-]+$/, '').replace(/\s+\S*$/, '') + '\u2026';
   return out;
 };
 /* A dose ceiling cut mid-token reads as a smaller ceiling than it is. Cut at a clause instead, and
@@ -263,6 +262,24 @@ export function buildIndex({ root = '.', css }) {
   const title = 'ICU drug library: doses, rate ceilings and monitoring \u00b7 NurseGulf';
   const description = `${recs.length} adult ICU drugs, each with the labelled starting dose, the ceiling on how fast it may go in, and the harm that follows a wrong rate. Every dose traced to the section of the label it came from.`;
   const jump = ordered.map((g) => `<a href="#group-${esc(g.id.toLowerCase())}">${esc(g.name)}<b>${g.items.length}</b></a>`).join('');
+  /* Fragments that are not a drug record: the comparison page is one. They get a section of their
+     own rather than a card among the drugs, and they are found from the directory so a new one
+     appears without anyone remembering to add it here. A page nothing links to is a page a visitor
+     cannot reach, which is the defect this whole section started with. */
+  const known = new Set(recs.map((r) => r.id));
+  const fragDir = path.join(root, FRAGMENTS);
+  const extras = fs.existsSync(fragDir)
+    ? fs.readdirSync(fragDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+        .filter((id) => !known.has(id)).sort().map((id) => {
+          let h = {};
+          try { h = JSON.parse(fs.readFileSync(path.join(fragDir, id + '.json'), 'utf8')); } catch { h = {}; }
+          const label = (h.breadcrumb && h.breadcrumb[h.breadcrumb.length - 1]) || id;
+          return `<a class="dcard" href="${esc(id)}.html"><span class="dcard-top"><h3>${esc(label)}</h3>`
+            + `<span class="dpill">Reference</span></span>`
+            + (h.description ? `<span class="dcard-klass">${esc(clip(h.description, 150))}</span>` : '')
+            + `<span class="dcard-foot"><span>Read</span><span class="dcard-go">Open</span></span></a>`;
+        })
+    : [];
   const body = `<main class="ng-idx">`
     + `<div class="idx-hero">`
     + `<h1>ICU drug library</h1>`
@@ -275,6 +292,7 @@ export function buildIndex({ root = '.', css }) {
     + `<li><span class="dpill rate">Rate only</span>The labelled dose, the ceiling on the rate, and what to watch while it goes in.</li>`
     + `</ul>`
     + `<nav class="idx-jump" aria-label="Drug groups">${jump}</nav>`
+    + (extras.length ? `<section class="idx-group"><h2><span class="gid">More</span>Reference<span class="gcount">${extras.length}</span></h2><div class="idx-grid">${extras.join('')}</div></section>` : '')
     + ordered.map((g) => `<section class="idx-group" id="group-${esc(g.id.toLowerCase())}">`
         + `<h2><span class="gid">Group ${esc(g.id)}</span>${esc(g.name)}<span class="gcount">${g.items.length}</span></h2>`
         + `<div class="idx-grid">${g.items.map(card).join('')}</div>`
