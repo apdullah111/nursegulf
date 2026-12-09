@@ -34,17 +34,20 @@
      "requirement": "at least 7 for reading, listening and speaking; at least 6.5 for writing",
      "caveat": "paper-based or computer-based at a test centre; IELTS Academic UKVI accepted; IELTS Indicator, IELTS Online and One Skill Retake are not accepted",
      "cite": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/",
-     "verified_at": "2026-12-09"
+     "verified_at": "2026-12-09",
+     "verified": true
     },
     {
      "test": "OET",
      "requirement": "at least grade B (350 or above) for reading, listening and speaking; at least grade C+ (300 or above) for writing",
      "caveat": "the page also lists rules for combining scores across two sittings",
      "cite": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/oet/",
-     "verified_at": "2026-12-09"
+     "verified_at": "2026-12-09",
+     "verified": true
     }
    ],
-   "not_verified": "no overall-band rule was stated on the IELTS page I read, so none is claimed here"
+   "not_verified": "no overall-band rule was stated on the IELTS page I read, so none is claimed here",
+   "verified": true
   }
  },
  "advert_layer": {
@@ -62,5 +65,11 @@
  ],
  "claims_the_page_may_not_make": [
   "that a nurse matches a UK job without registration and English evidence stated"
+ ],
+ "renderer_constraints": [
+  "Both accepted tests are stated by skill, not by an overall band. The page must not invent an overall score.",
+  "The test rules include what the NMC refuses (IELTS Indicator, IELTS Online, One Skill Retake). A reader who took one of those has wasted money, so the page should say it.",
+  "An advert that names a requirement overrides this country default for that posting and says so.",
+  "Registration, the Test of Competence and English evidence are conditions of working at all; they are not scored against the CV."
  ]
 }
