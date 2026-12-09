@@ -81,6 +81,8 @@ export type Collection = {
   /** one plain line about what this hospital is, when that is not obvious from the name */
   note?: string | null;
   hiring?: Hiring | null;
+  /** the date the hiring vacancies were read, ISO 8601; rendered as its own muted line */
+  hiring_checked_at?: string | null;
   notes?: Report[];
   /** the questions people were actually asked here, in the order they were reported */
   reported?: ReportedGroup[];

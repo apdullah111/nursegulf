@@ -84,7 +84,7 @@ const HospitalMark = ({ c }: { c: Collection }) => (
     </span>
     <figcaption>
       <b>{c.name}</b>
-      <span>Its own mark: the hospital publishes no photograph of its building.</span>
+      <span>Its own mark.</span>
     </figcaption>
   </figure>
 );
@@ -236,6 +236,12 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
           <ul className="iv-route">
             {(c.hiring.lines || []).map((line) => <li key={line}>{line}</li>)}
           </ul>
+          {c.hiring_checked_at ? (
+            <p className="iv-hiring-date">
+              Vacancies as listed on{' '}
+              {new Date(c.hiring_checked_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+          ) : null}
           {cite ? <SourceLine source={c.hiring.source} /> : null}
         </section>
       ) : null}
