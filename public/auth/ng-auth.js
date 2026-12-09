@@ -1118,7 +1118,7 @@
     try { return /\/sim(\/|$)/.test(location.pathname); } catch (e) { return false; }
   }
 
-  var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
+  var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], label.iv-opt, summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
   /* The footer is not the gate's business. The privacy note and the credits page are the two
      things a visitor has to be able to open without an account - the licence on the 3D models
      requires the credit to be reachable - and they are the only interactive things down there. */

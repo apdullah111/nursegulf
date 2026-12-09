@@ -1004,7 +1004,11 @@ body.exam-live .ng-auth-user{display:none !important}
    highlight segments lose their underline and the "N of M selected" counter goes, so nothing on the
    item invites a tap that cannot land. Three classes beat the two-class shell rules wherever they
    sit in the cascade, and this sheet is loaded on the app route as well as inside both exam shells. */
-.iv.iv-locked button, .iv.iv-locked input, .iv.iv-locked label, .iv.iv-locked select, .iv.iv-locked [role="button"] { pointer-events: none; }
+/* Signed out, the item is read-only but the answer rows must still be hit-testable: with
+   pointer-events off on the input and the label, every tap landed on the bare li, no click
+   reached a control, and the account gate never saw it, so a tap on an answer did nothing at
+   all. The gate opens the card on that click; the app itself still refuses the answer. */
+.iv.iv-locked button, .iv.iv-locked select, .iv.iv-locked [role="button"] { pointer-events: none; }
 .iv.iv-locked .iv-hl-seg { border-bottom: 0; cursor: default; }
 .iv.iv-locked .iv-hl-count { display: none; }
 .iv.iv-locked .iv-opt { cursor: default; }
