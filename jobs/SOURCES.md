@@ -107,6 +107,37 @@ A separate file, not part of index.json, so the nursing feed's shape and counts 
   Fields per row: id, track, subject, title, employer, city, country, url, posted, deadline, source, sector.
 - Rebuild: `python3 jobs/teaching_build.py` (58 page requests). Every row links to the advert's own page.
 
+## Demonstrator track - Gulf universities, `jobs/demonstrator/index.json`
+
+The المعيدين tab: demonstrator, lecturer, teaching-assistant and clinical-instructor posts in nursing
+colleges at Gulf universities, read from each university's own careers site. Professorial grades are a
+different job and are not taken. Rows carry the employer's own advert link.
+
+| University | Country | Rows | Verdict | What the terms say | Date read |
+|---|---|---|---|---|---|
+| Sultan Qaboos University | OM | 9 | **no terms page reachable** | `careers.squ.edu.om` publishes no robots.txt and no terms link; the only legal text on the board is a bare copyright line in the footer. The university site returned 503 (maintenance) on every page tried on 10 December 2026, so its terms are unread. Nothing found that forbids listing. | 2026-12-10 |
+
+Of the 9 SQU rows, 6 are restricted to Omani nationals and 3 are open. The row says which in `eligibility`.
+
+Left out, and why:
+- **RAK Medical & Health Sciences University (AE)** - read, prohibitive. Its terms at
+  `https://www.rakmhsu.ac.ae/terms` say: "No part of the website may be reproduced or redistributed without
+  our prior written permission." It had one nursing post at this grade, a Clinical Instructor in Midwifery,
+  and it is not listed.
+- **University of Sharjah (AE)** - read; the academic vacancies page lists professorial posts only, nothing
+  at demonstrator or lecturer grade.
+- **United Arab Emirates University (AE)** - read; current vacancies hold one teaching-assistant post, in
+  arid land agriculture, nothing in nursing.
+- **Kuwait University (KW)** - its college careers pages point at a recruitment portal
+  (`vpaa.ku.edu.kw/viewjobs/`) that returns 404; no list to read.
+- **Qatar University (QA)** - the careers link goes to an Oracle iRecruitment portal that needs a session
+  before it will list anything.
+- **King Saud bin Abdulaziz University for Health Sciences (SA)** - the connection is reset from here on
+  every attempt; not read.
+- **King Saud University, King Abdulaziz University, Imam Abdulrahman bin Faisal (SA)** - no reachable
+  vacancies endpoint from here. KSU's own HR page says معيد posts are advertised on the HR deanship site
+  and are for Saudi nationals.
+
 ## Boards in the feed
 
 ### Saudi Arabia (SA) - 36 postings

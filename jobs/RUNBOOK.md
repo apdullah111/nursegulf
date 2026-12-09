@@ -34,6 +34,13 @@ Writes `teaching/index.json` (110 rows, England only, `track: "teaching"`, `subj
 - Reuse is under the Open Government Licence v3.0, so the attribution line and licence field must stay in the file, and nothing from this track may sit behind the paid tier or any paid surface.
 - Rows past their apply-by date are dropped at build time, so a week without a run leaves the track thin.
 
+## 2c. Demonstrator track - `python3 demonstrator_build.py`
+Writes `demonstrator/index.json` (نursing colleges, Gulf universities, `track: "demonstrator"`), separate from the nursing feed and from the teaching track.
+- Today it reads one board, Sultan Qaboos University's careers site: the listing, then one page per advert. Advert pages are cached 12 hours in `/downloads/nursegulf/cache/squ_detail.json`, so a daily run fetches only new adverts.
+- Keeps entry academic grades only (demonstrator, lecturer, teaching assistant, clinical instructor, instructor). Professorial grades are a different job and are dropped.
+- Rows past their closing date are dropped at build time. A row restricted to nationals says so in `eligibility`.
+- A university whose terms forbid reproduction is left out and named in SOURCES.md. RAKMHSU is out on its terms; do not add it back without a licence.
+
 ## 3. Publish
 git pull --rebase origin main (the site build agent also pushes), copy index.json, build.py,
 kfshrc.json into jobs/, commit, push with the nursegulf-jobs-bot deploy key.
