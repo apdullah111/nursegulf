@@ -123,11 +123,11 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
           </figure>
         ) : null
       ))}
-      <button className="gal-ctl gal-prev" type="button" aria-label="Previous photograph" onClick={() => go(-1)}>‹</button>
-      <button className="gal-ctl gal-next" type="button" aria-label="Next photograph" onClick={() => go(1)}>›</button>
+      <button className="gal-ctl gal-prev" type="button" data-browse="" aria-label="Previous photograph" onClick={() => go(-1)}>‹</button>
+      <button className="gal-ctl gal-next" type="button" data-browse="" aria-label="Next photograph" onClick={() => go(1)}>›</button>
       <div className="gal-dots">
         {photos.map((p, i) => (
-          <button key={p.src} type="button" className={i === idx ? 'on' : ''}
+          <button key={p.src} type="button" data-browse="" className={i === idx ? 'on' : ''}
             aria-label={`Photograph ${i + 1} of ${photos.length}`} aria-current={i === idx}
             onClick={() => { acc.current = 0; setIdx(i); }} />
         ))}
