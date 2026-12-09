@@ -1090,7 +1090,7 @@
        "classification": "Expected",
        "source": null,
        "no_source_note": null,
-       "answer": "In an ICU the observations are a set rather than five numbers: the rhythm on the monitor, the blood pressure both ways where a line is in, the saturation against the oxygen or the ventilator setting, the respiratory rate from the ventilator, the temperature, the urine output by the hour, the conscious level, the pain score and the glucose. The set is recorded at the interval the unit sets and read as a trend, and what you escalate is a change in the pattern rather than a single number that looks odd.",
+       "answer": "In an ICU the observations are a set rather than five numbers: the rhythm on the monitor, the blood pressure both ways where a line is in, the oxygen saturation against the oxygen or the ventilator setting, the respiratory rate from the ventilator, the temperature, the urine output by the hour, the conscious level, the pain score and the glucose. The normal figures are the ward ones, temperature 36.0 to 37.5 C, pulse 60 to 100 a minute, respirations 12 to 20, and saturation 95 to 100 per cent on air, and what you escalate is a change in the pattern rather than a single number that looks odd. The set is recorded at the interval the unit sets and read as a trend.",
        "rationale": "It rewards the answer that treats observations as a trend and knows the ICU adds urine output, conscious level and ventilator data to the ward set.",
        "arabic": "العلامات الحيوية في العناية المركزة",
        "verified_at": "2026-12-09",
@@ -5190,7 +5190,7 @@
     {
      "questions": [
       {
-       "text": "What are the 6 International Patient Safety Goals (IPSG)?",
+       "text": "What are the International Patient Safety Goals?",
        "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, and reduce the risk of health-care-associated infections. Those are the five goals of the 8th edition, effective 1 January 2025. Falls is no longer one of them: it sits in the Assessment of Patients chapter as AOP.02.00, a fall-risk standard. Each goal is met by a practice you can name, such as two identifiers at the bedside, a read-back on a telephone order, and a time-out with the site marked before the incision. The sixth goal in the question is the 7th-edition set, which a hospital still surveyed under that edition uses, so quote the set the hospital you are sitting at uses."
       },
       {
@@ -13048,12 +13048,6 @@
      "questions": [
       {
        "text": "Tell us about yourself."
-      },
-      {
-       "text": "Why should we hire you over another nurse with the same experience?"
-      },
-      {
-       "text": "Where do you want to be in three years?"
       }
      ]
     }
@@ -13343,12 +13337,6 @@
      "questions": [
       {
        "text": "Tell us about yourself."
-      },
-      {
-       "text": "Why should we hire you over another nurse with the same experience?"
-      },
-      {
-       "text": "Where do you want to be in three years?"
       }
      ]
     }
@@ -15609,9 +15597,6 @@
        "answer": "Use the hospital's interpreter where it exists, keep sentences short, use pictures or demonstration, and check understanding by asking them to explain back. Do not use a child as the interpreter."
       },
       {
-       "text": "What do you know about working in Egypt's public university hospitals?"
-      },
-      {
        "text": "Where do you see yourself in three years?"
       },
       {
@@ -16390,10 +16375,6 @@
        "answer": "The university hospitals of the Faculty of Medicine at Alexandria University. Their own site lists the Main University Hospital, the New University Hospital in the educational building, a one-day services centre, Smouha's emergency and children's hospitals, Shatby's obstetrics and children's hospitals, El-Mowasat, Al Hadrah, the Borg El Arab paediatric oncology centre and the University Students Hospital."
       },
       {
-       "text": "This card leads with the university's mark, not a building. Why?",
-       "answer": "Because no photograph of the Main University Hospital was available that could lead it, and the two frames here are two of its hospitals rather than the main one. The card shows the mark and names each building it shows, so nobody mistakes either for the Main."
-      },
-      {
        "text": "What is the difference between the Main University Hospital and the others in the group?",
        "answer": "The Main, known as El-Mairy El-Gamei, is the group's central hospital; the others are specialised or located in other districts. Say what you know and ask which building your post is in before you accept."
       },
@@ -16915,7 +16896,7 @@
       },
       {
        "text": "What is the VAP bundle?",
-       "answer": "Elevate the head of the bed to 30 to 45 degrees to prevent aspiration; a sedation vacation; peptic ulcer prophylaxis; deep vein thrombosis prophylaxis; daily oral care with chlorhexidine."
+       "answer": "Elevate the head of the bed to 30 to 45 degrees; a daily sedation interruption and assessment for extubation; peptic ulcer prophylaxis; deep vein thrombosis prophylaxis; and daily oral care with toothbrushing, but not with chlorhexidine, which current guidance advises against. Add subglottic secretion drainage and early mobilisation where the unit uses them."
       },
       {
        "text": "What are the six links in the chain of infection?",
@@ -16935,7 +16916,7 @@
       },
       {
        "text": "Which neurological conditions and injuries affect breathing or airway control?",
-       "answer": "Certain neurological conditions that affect breathing or airway control, and trauma or injury."
+       "answer": "Anything that lowers consciousness or paralyses the muscles of breathing: head injury and raised intracranial pressure, stroke, seizures and status epilepticus, drug overdose, and neuromuscular disease such as Guillain-Barre or myasthenia. Of the injuries, cervical spine injury, maxillofacial and laryngeal trauma, and inhalation burns, which close the airway from above."
       }
      ]
     },
@@ -18864,6 +18845,52 @@
      ]
     },
     {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      }
+     ]
+    },
+    {
      "title": "Asked in nursing interviews everywhere",
      "questions": [
       {
@@ -18989,43 +19016,43 @@
      "note": "System knowledge, not exam practice: how registration, funding and consent work in Canada, with sources.",
      "questions": [
       {
-       "text": "In Ontario, who registers you to work as a nurse?",
-       "answer": "A provincial or territorial nursing college, not a national body. In Ontario it is the College of Nurses of Ontario, which registers Registered Nurses, Registered Practical Nurses and Nurse Practitioners, and each category has its own registration requirements. You register where you intend to practise.",
+       "text": "In Alberta, who registers you to work as a nurse?",
+       "answer": "A provincial college, not a national body. In Alberta it is the College of Registered Nurses of Alberta, which registers registered nurses and nurse practitioners and issues the practice permit, and each application type has its own evidence requirements. You register in the province where you intend to practise.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The College of Registered Nurses of Alberta, Registration Requirements; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
        }
       },
       {
-       "text": "In Ontario, what does the college require before it will register an RN?",
-       "answer": "A nursing education program that prepares you for the category you are applying for; evidence that you have practised as a nurse within the past three years; success in the registration examination approved for the category; success in the jurisprudence examination; the transition to practice requirement; proficiency in English or French; proof of your authorization to work in Ontario; and declarations on character, conduct and health, including a police criminal record check.",
+       "text": "In Alberta, what does the college require before it will issue an RN permit?",
+       "answer": "The NCLEX-RN, unless you are already registered in Canada. A post-secondary nursing education that meets the college requirement, with verification of equivalent education if yours was outside Canada. English language proficiency in speaking, writing, listening and reading. Currency of practice. Continuing competence. Good character and reputation. Fitness to practise. A jurisprudence requirement. Professional liability protection through the Canadian Nurses Protective Society. A criminal record check, by an alternative method if you are outside Canada, and government-issued identification.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The College of Registered Nurses of Alberta, Registration Requirements; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
        }
       },
       {
-       "text": "In Ontario, what is the jurisprudence examination, and is it the same as the registration examination?",
-       "answer": "No, it is a separate requirement. The college requires the jurisprudence examination for your category in addition to the registration examination, so a candidate sits both.",
+       "text": "In Alberta, is there a jurisprudence requirement separate from the registration examination?",
+       "answer": "Yes. The college lists jurisprudence as one of the permit requirements alongside the registration examination, so it is met in addition to passing the NCLEX-RN rather than instead of it.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The College of Registered Nurses of Alberta, Registration Requirements; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
        }
       },
       {
-       "text": "In Ontario, you have not nursed for four years. What does the college want to see?",
-       "answer": "Evidence of practice as a nurse within the past three years. The college lists completing an approved Ontario nursing program inside that window as one route to meeting it, and it lists other ways as well, so the return-to-practice route is a question to ask the college rather than to guess at.",
+       "text": "In Alberta, you have not nursed for four years. What does the college want to see?",
+       "answer": "The currency of practice requirement, judged by your application type. The college lists bridging programmes and assessment programmes, including the Registered Nurses Canadian Competence Assessment Program, as routes that can be used towards the currency of practice or the post-secondary requirement. Which of them fits four years out of practice is a question for the college, not something to assume.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The College of Registered Nurses of Alberta, Registration Requirements; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
        }
       },
       {
-       "text": "In Ontario, which languages can you register in?",
-       "answer": "English or French. The college requires proficiency in one of them before you can practise nursing in Ontario.",
+       "text": "In Alberta, which language do you have to show proficiency in?",
+       "answer": "English, and not a choice between two. The college requires proficiency in speaking, writing, listening and reading English to the level needed to practise safely, competently and ethically, and it will ask for evidence if your training was not in English.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The College of Registered Nurses of Alberta, Registration Requirements; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
        }
       },
       {
@@ -19061,11 +19088,11 @@
        }
       },
       {
-       "text": "In Ontario, what must you be able to show about your right to work before you register?",
-       "answer": "Proof of your citizenship, residency status, or authorization to practise nursing in Ontario. Registration and immigration status are separate questions, and the college asks for the work authorization as part of registration.",
+       "text": "In Alberta, what must you show about your identity and your record before you register?",
+       "answer": "Government-issued identification, and a criminal record check, with an alternative method of completing the record check if you do not live in Canada. Registration and immigration are separate questions: the college decides whether you may practise, it does not give you the right to work in Canada.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The College of Registered Nurses of Alberta, Registration Requirements; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.nurses.ab.ca/nursing-in-alberta/registration-requirements/"
        }
       }
      ]
@@ -19190,6 +19217,52 @@
       {
        "text": "What belongs in a nursing record?",
        "answer": "What you saw, what you did, when, who you told and what they said. Facts and times, not opinions. If it is not written, it did not happen."
+      }
+     ]
+    },
+    {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
       }
      ]
     },
@@ -19813,6 +19886,52 @@
       {
        "text": "What belongs in a nursing record?",
        "answer": "What you saw, what you did, when, who you told and what they said. Facts and times, not opinions. If it is not written, it did not happen."
+      }
+     ]
+    },
+    {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
       }
      ]
     },
@@ -20444,43 +20563,43 @@
      "note": "System knowledge, not exam practice: how registration, funding and consent work in Canada, with sources.",
      "questions": [
       {
-       "text": "In Ontario, who registers you to work as a nurse?",
-       "answer": "A provincial or territorial nursing college, not a national body. In Ontario it is the College of Nurses of Ontario, which registers Registered Nurses, Registered Practical Nurses and Nurse Practitioners, and each category has its own registration requirements. You register where you intend to practise.",
+       "text": "In Quebec, who registers you to work as a nurse?",
+       "answer": "The Ordre des infirmières et infirmiers du Québec, the OIIQ, which issues the permit to practise. A nurse trained outside Canada does not apply for a licence directly: the route is admission by equivalence, decided by the order's Comité d'admission par équivalence.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       },
       {
-       "text": "In Ontario, what does the college require before it will register an RN?",
-       "answer": "A nursing education program that prepares you for the category you are applying for; evidence that you have practised as a nurse within the past three years; success in the registration examination approved for the category; success in the jurisprudence examination; the transition to practice requirement; proficiency in English or French; proof of your authorization to work in Ontario; and declarations on character, conduct and health, including a police criminal record check.",
+       "text": "In Quebec, what does the OIIQ require from a nurse trained outside Canada?",
+       "answer": "A demand for admission by equivalence. The committee compares your training and experience with the Quebec programme, and it can require additional training in the areas where yours falls short, such as care of adults and older people, mental health, paediatrics or perinatal care. It can require the programme d'intégration professionnelle en milieu clinique, a minimum of 75 days, or 525 hours, in a Quebec clinical setting. You then sit the order's own admission examination before the permit is issued.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       },
       {
-       "text": "In Ontario, what is the jurisprudence examination, and is it the same as the registration examination?",
-       "answer": "No, it is a separate requirement. The college requires the jurisprudence examination for your category in addition to the registration examination, so a candidate sits both.",
+       "text": "In Quebec, which examination do you sit?",
+       "answer": "The order's own admission examination, set by the OIIQ, not the NCLEX-RN that the other provinces use. The order publishes a preparation guide for it and describes it as the examination for entry into the profession in Quebec, which is why the jurisprudence and registration examinations that Ontario splits into two are not the shape of the Quebec route.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Guide de préparation à l'examen d'admission à la profession, 6th edition; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/268313/FR-Guide-Examen-6e.pdf/7d9f35c0-27b3-9537-53e3-470466e4f3bd"
        }
       },
       {
-       "text": "In Ontario, you have not nursed for four years. What does the college want to see?",
-       "answer": "Evidence of practice as a nurse within the past three years. The college lists completing an approved Ontario nursing program inside that window as one route to meeting it, and it lists other ways as well, so the return-to-practice route is a question to ask the college rather than to guess at.",
+       "text": "In Quebec, you have not nursed for four years. What happens?",
+       "answer": "The equivalence committee decides case by case: it weighs your training and your experience, and it can prescribe additional training or the integration programme to close what it finds. How a four-year gap is treated is a question for the order rather than something to assume, and the answer depends on what you have done in that time.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       },
       {
-       "text": "In Ontario, which languages can you register in?",
-       "answer": "English or French. The college requires proficiency in one of them before you can practise nursing in Ontario.",
+       "text": "In Quebec, which language do you have to meet?",
+       "answer": "French. Quebec requires sufficient knowledge of French to become a member of a professional order and to obtain a permit to practise, and the order's admission examination is set in French, so a nurse whose training was in English should plan the language requirement before the examination rather than after it.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "Government of Quebec, Obligation légale liée à la connaissance du français pour devenir membre d un ordre professionnel; read 10 December 2026 (government site, no reuse terms stated)",
+        "url": "https://www.quebec.ca/education/apprendre-le-francais/ordre-professionnel/devenir-membre"
        }
       },
       {
@@ -20516,11 +20635,11 @@
        }
       },
       {
-       "text": "In Ontario, what must you be able to show about your right to work before you register?",
-       "answer": "Proof of your citizenship, residency status, or authorization to practise nursing in Ontario. Registration and immigration status are separate questions, and the college asks for the work authorization as part of registration.",
+       "text": "In Quebec, what runs in parallel with the permit?",
+       "answer": "Immigration. The order decides whether you may practise; the federal and Quebec governments decide whether you may live and work in Canada. The equivalence file and the immigration file run in parallel, and the order's own documents treat them as two processes rather than one.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       }
      ]
@@ -21495,43 +21614,43 @@
      "note": "System knowledge, not exam practice: how registration, funding and consent work in Canada, with sources.",
      "questions": [
       {
-       "text": "In Ontario, who registers you to work as a nurse?",
-       "answer": "A provincial or territorial nursing college, not a national body. In Ontario it is the College of Nurses of Ontario, which registers Registered Nurses, Registered Practical Nurses and Nurse Practitioners, and each category has its own registration requirements. You register where you intend to practise.",
+       "text": "In Quebec, who registers you to work as a nurse?",
+       "answer": "The Ordre des infirmières et infirmiers du Québec, the OIIQ, which issues the permit to practise. A nurse trained outside Canada does not apply for a licence directly: the route is admission by equivalence, decided by the order's Comité d'admission par équivalence.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       },
       {
-       "text": "In Ontario, what does the college require before it will register an RN?",
-       "answer": "A nursing education program that prepares you for the category you are applying for; evidence that you have practised as a nurse within the past three years; success in the registration examination approved for the category; success in the jurisprudence examination; the transition to practice requirement; proficiency in English or French; proof of your authorization to work in Ontario; and declarations on character, conduct and health, including a police criminal record check.",
+       "text": "In Quebec, what does the OIIQ require from a nurse trained outside Canada?",
+       "answer": "A demand for admission by equivalence. The committee compares your training and experience with the Quebec programme, and it can require additional training in the areas where yours falls short, such as care of adults and older people, mental health, paediatrics or perinatal care. It can require the programme d'intégration professionnelle en milieu clinique, a minimum of 75 days, or 525 hours, in a Quebec clinical setting. You then sit the order's own admission examination before the permit is issued.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       },
       {
-       "text": "In Ontario, what is the jurisprudence examination, and is it the same as the registration examination?",
-       "answer": "No, it is a separate requirement. The college requires the jurisprudence examination for your category in addition to the registration examination, so a candidate sits both.",
+       "text": "In Quebec, which examination do you sit?",
+       "answer": "The order's own admission examination, set by the OIIQ, not the NCLEX-RN that the other provinces use. The order publishes a preparation guide for it and describes it as the examination for entry into the profession in Quebec, which is why the jurisprudence and registration examinations that Ontario splits into two are not the shape of the Quebec route.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Guide de préparation à l'examen d'admission à la profession, 6th edition; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/268313/FR-Guide-Examen-6e.pdf/7d9f35c0-27b3-9537-53e3-470466e4f3bd"
        }
       },
       {
-       "text": "In Ontario, you have not nursed for four years. What does the college want to see?",
-       "answer": "Evidence of practice as a nurse within the past three years. The college lists completing an approved Ontario nursing program inside that window as one route to meeting it, and it lists other ways as well, so the return-to-practice route is a question to ask the college rather than to guess at.",
+       "text": "In Quebec, you have not nursed for four years. What happens?",
+       "answer": "The equivalence committee decides case by case: it weighs your training and your experience, and it can prescribe additional training or the integration programme to close what it finds. How a four-year gap is treated is a question for the order rather than something to assume, and the answer depends on what you have done in that time.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       },
       {
-       "text": "In Ontario, which languages can you register in?",
-       "answer": "English or French. The college requires proficiency in one of them before you can practise nursing in Ontario.",
+       "text": "In Quebec, which language do you have to meet?",
+       "answer": "French. Quebec requires sufficient knowledge of French to become a member of a professional order and to obtain a permit to practise, and the order's admission examination is set in French, so a nurse whose training was in English should plan the language requirement before the examination rather than after it.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "Government of Quebec, Obligation légale liée à la connaissance du français pour devenir membre d un ordre professionnel; read 10 December 2026 (government site, no reuse terms stated)",
+        "url": "https://www.quebec.ca/education/apprendre-le-francais/ordre-professionnel/devenir-membre"
        }
       },
       {
@@ -21567,11 +21686,11 @@
        }
       },
       {
-       "text": "In Ontario, what must you be able to show about your right to work before you register?",
-       "answer": "Proof of your citizenship, residency status, or authorization to practise nursing in Ontario. Registration and immigration status are separate questions, and the college asks for the work authorization as part of registration.",
+       "text": "In Quebec, what runs in parallel with the permit?",
+       "answer": "Immigration. The order decides whether you may practise; the federal and Quebec governments decide whether you may live and work in Canada. The equivalence file and the immigration file run in parallel, and the order's own documents treat them as two processes rather than one.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The Ordre des infirmières et infirmiers du Québec, Programme d'intégration en milieu clinique des infirmières diplômées hors Canada; read 10 December 2026 (order's own document, no reuse terms stated)",
+        "url": "https://www.oiiq.org/documents/20147/9823707/equivalence-programme-pipmc-20250908.pdf"
        }
       }
      ]
@@ -22925,6 +23044,52 @@
      ]
     },
     {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      }
+     ]
+    },
+    {
      "title": "Asked in nursing interviews everywhere",
      "questions": [
       {
@@ -23241,6 +23406,52 @@
      ]
     },
     {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      }
+     ]
+    },
+    {
      "title": "Asked in nursing interviews everywhere",
      "questions": [
       {
@@ -23358,6 +23569,52 @@
       {
        "text": "What belongs in a nursing record?",
        "answer": "What you saw, what you did, when, who you told and what they said. Facts and times, not opinions. If it is not written, it did not happen."
+      }
+     ]
+    },
+    {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
       }
      ]
     },
@@ -23487,43 +23744,43 @@
      "note": "System knowledge, not exam practice: how registration, funding and consent work in Canada, with sources.",
      "questions": [
       {
-       "text": "In Ontario, who registers you to work as a nurse?",
-       "answer": "A provincial or territorial nursing college, not a national body. In Ontario it is the College of Nurses of Ontario, which registers Registered Nurses, Registered Practical Nurses and Nurse Practitioners, and each category has its own registration requirements. You register where you intend to practise.",
+       "text": "In British Columbia, who registers you to work as a nurse?",
+       "answer": "A provincial college, not a national body. In British Columbia it is the BC College of Nurses and Midwives. For an internationally educated applicant it assesses most applications for both licensed practical nurse and registered nurse licensure in one application, so you can enter the workforce as an LPN while you finish the RN requirements, without applying again.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The BC College of Nurses and Midwives, Internationally educated nurses; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
        }
       },
       {
-       "text": "In Ontario, what does the college require before it will register an RN?",
-       "answer": "A nursing education program that prepares you for the category you are applying for; evidence that you have practised as a nurse within the past three years; success in the registration examination approved for the category; success in the jurisprudence examination; the transition to practice requirement; proficiency in English or French; proof of your authorization to work in Ontario; and declarations on character, conduct and health, including a police criminal record check.",
+       "text": "In British Columbia, what does the college require before it will license an RN?",
+       "answer": "An application to the college and to Inspire Global Assessments, which confirms your identity, evaluates your English proficiency and your credentials, and runs a competency assessment. Verification of your nursing practice and licensure, sent to the college directly by your employers and regulators. An equivalency determination against what a graduate of a recognised programme is expected to know. Transitional education where gaps are found, which can be one course or a full re-entry programme. The NCLEX-RN. Good character and capacity to practise. A provisional licence is available once everything except the examination is done, and you are not authorised to practise until you are listed in the online directory.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The BC College of Nurses and Midwives, Internationally educated nurses; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
        }
       },
       {
-       "text": "In Ontario, what is the jurisprudence examination, and is it the same as the registration examination?",
-       "answer": "No, it is a separate requirement. The college requires the jurisprudence examination for your category in addition to the registration examination, so a candidate sits both.",
+       "text": "In British Columbia, is there a jurisprudence examination?",
+       "answer": "No. The college states that the jurisprudence requirement is no longer required and that the jurisprudence examination does not have to be taken to complete an application. That is a real difference from Ontario, where the jurisprudence examination sits alongside the registration examination as a separate requirement.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The BC College of Nurses and Midwives, Jurisprudence; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/Pages/Jurisprudence.aspx"
        }
       },
       {
-       "text": "In Ontario, you have not nursed for four years. What does the college want to see?",
-       "answer": "Evidence of practice as a nurse within the past three years. The college lists completing an approved Ontario nursing program inside that window as one route to meeting it, and it lists other ways as well, so the return-to-practice route is a question to ask the college rather than to guess at.",
+       "text": "In British Columbia, you have not nursed for four years. What does the college look for?",
+       "answer": "Whether your education and practice are substantially equivalent to what a graduate of a recognised programme is expected to know. The college says applicants are more likely to succeed if they completed their nursing education within the last ten years, or practised consistently as a nurse in that time, and where it finds gaps it identifies transitional education or experience, from a single course to a re-entry programme. Four years out is not disqualifying; it is assessed.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The BC College of Nurses and Midwives, Internationally educated nurses; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
        }
       },
       {
-       "text": "In Ontario, which languages can you register in?",
-       "answer": "English or French. The college requires proficiency in one of them before you can practise nursing in Ontario.",
+       "text": "In British Columbia, what English proficiency do you have to show?",
+       "answer": "One of the accepted tests, no more than two years old: CELBAN with reading 8, listening 9, writing 7 and speaking 8; or IELTS Academic at an overall 7.0 with reading 6.5, listening 7.0, writing 6.5 and speaking 7.0; or OET with reading C+, listening B, writing C+ and speaking B; or PTE Academic with reading 66, listening 73, writing 68 and speaking 75. Other evidence is accepted, and internationally educated applicants who applied after 31 January 2023 submit it to Inspire.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The BC College of Nurses and Midwives, English proficiency; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.bccnm.ca/RN/applications_registration/Pages/English_proficiency.aspx"
        }
       },
       {
@@ -23559,11 +23816,11 @@
        }
       },
       {
-       "text": "In Ontario, what must you be able to show about your right to work before you register?",
-       "answer": "Proof of your citizenship, residency status, or authorization to practise nursing in Ontario. Registration and immigration status are separate questions, and the college asks for the work authorization as part of registration.",
+       "text": "In British Columbia, what must you show about your right to work before you are licensed?",
+       "answer": "The college recommends holding the permits that let you work in Canada before you apply, because licensure and immigration are separate processes and waiting on one delays the other. Being licensed is not the same as being allowed to work, and you are not authorised to practise until your name is in the online directory.",
        "source": {
-        "label": "The College of Nurses of Ontario, Registration Requirements; read 9 December 2026",
-        "url": "https://www.cno.org/en/become-a-nurse/registration-requirements/"
+        "label": "The BC College of Nurses and Midwives, Internationally educated nurses; read 10 December 2026 (college site, no reuse terms stated)",
+        "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
        }
       }
      ]
@@ -24373,6 +24630,52 @@
       {
        "text": "What belongs in a nursing record?",
        "answer": "What you saw, what you did, when, who you told and what they said. Facts and times, not opinions. If it is not written, it did not happen."
+      }
+     ]
+    },
+    {
+     "title": "Practice: how nursing is regulated in Germany",
+     "note": "System knowledge, not exam practice: how recognition, the compensation measure and the Berufserlaubnis work for a nurse trained outside Germany, with sources.",
+     "questions": [
+      {
+       "text": "How does a nurse trained outside Germany get recognised?",
+       "answer": "You apply to the competent authority for the federal state where you will work, with your qualification, your transcripts, proof of the practical part of your training and your language certificate. The authority compares your qualification with the German reference profession, Pflegefachfrau or Pflegefachmann, and decides whether it is equivalent. The procedure usually takes three to four months and ends in a written decision, the Bescheid.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What happens if the authority finds substantial differences?",
+       "answer": "It prescribes a compensation measure: an adaptation course, the Anpassungslehrgang, an aptitude test, the Eignungsprüfung, or a knowledge test, the Kenntnisprüfung. Passing it establishes the equivalence of your qualification, and the remaining conditions for the licence to practise are checked after it rather than before.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
+      },
+      {
+       "text": "What German language level does recognition require?",
+       "answer": "B2. The recognition authorities ask for an original certificate at B2 from an ALTE-certified language school, such as Goethe, telc or ÖSD, and it is checked as part of the file rather than accepted later. Expect the interview with the employer to be in German as well.",
+       "source": {
+        "label": "Regierungspräsidium Stuttgart, recognition in the nursing professions, the documents list including German at B2; read 9 December 2026 (state authority site, no reuse terms stated)",
+        "url": "https://rp.baden-wuerttemberg.de/en/themen/bildung/ausbildung/seiten/gesundheitsberufe-ausland/de/nursing-professions/"
+       }
+      },
+      {
+       "text": "What is the Berufserlaubnis, and how is it different from the Anerkennung?",
+       "answer": "The Anerkennung is the recognition decision itself and it carries the permission to use the professional title. The Berufserlaubnis is the time-limited permission to work before that decision: section 3 of the nursing professions law allows it while the procedure or the compensation measure is still running, usually for two years and extendable, and you work under supervision until the adaptation course or the knowledge test is passed.",
+       "source": {
+        "label": "Anerkennung in Deutschland, glossary entries for Anerkennung, Anerkennungsbescheid and Berufserlaubnis; read 9 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/service/glossar.php"
+       }
+      },
+      {
+       "text": "Which authority is competent for me, and how do I find it?",
+       "answer": "The one for the state where you will work. Competence follows the profession and the place of work, so it differs between the states: in Baden-Württemberg the recognition applications for the nursing professions go to the Regierungspräsidium Stuttgart. The federal portal's Anerkennungs-Finder lists the competent authority for your profession and place of work, and the application can be made from outside Germany.",
+       "source": {
+        "label": "Anerkennung in Deutschland, the federal recognition portal, Anerkennungsverfahren; read 10 December 2026 (federal portal, no reuse terms stated)",
+        "url": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+       }
       }
      ]
     },
