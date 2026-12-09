@@ -484,6 +484,7 @@ export function App() {
   const [bank, setBank] = useState<Bank | null>(() => readInlineSummary());
   const [error, setError] = useState<string | null>(null);
   const [store, setStore] = useState<Store>(() => readStore());
+  const firstStoreWrite = useRef(true);
   /* Whether the account layer has answered yet, and whether the account's saved progress has been
      read into this browser. Both the label on the analytics screen and the store below follow it. */
   const auth = useAuth();
@@ -769,7 +770,20 @@ export function App() {
     if (exam || route.name === 'results') preloadReview();
   }, [bank, !!exam, route.name, practiceSection, store.track]);
 
-  useEffect(() => { writeStore(store); }, [store]);
+  useEffect(() => {
+    /* Two guards, because every write to this key is a save the account layer sends up. The first
+       run is the mount, and writing there put this device's copy back over whatever the account
+       layer had just merged in between hydration and this effect. The second is for a change that
+       arrives while a merge is landing: a store that knows fewer answers than the copy already on
+       disk is never written over it, the disk copy is adopted instead. */
+    if (firstStoreWrite.current) { firstStoreWrite.current = false; return; }
+    const onDisk = readStore();
+    if (Object.keys(store.answers || {}).length < Object.keys(onDisk.answers || {}).length) {
+      setStore(onDisk);
+      return;
+    }
+    writeStore(store);
+  }, [store]);
   /* The account layer reads the account's copy at boot and at sign-in, merges it with this
      browser's, and writes the result to the same key. That write used to be invisible to a page
      that was already mounted: the store in memory kept the empty copy it was born with, so a
@@ -782,8 +796,12 @@ export function App() {
       setStore((cur) => (JSON.stringify(cur) === JSON.stringify(next) ? cur : next));
     };
     window.addEventListener('ng:store-external', onExternal);
+    /* The account read can finish before this listener exists, and an announce with no listener
+       is gone. So read once on subscribe, and again whenever the account layer says its progress
+       is ready: the merge is on disk by then. */
+    onExternal();
     return () => window.removeEventListener('ng:store-external', onExternal);
-  }, []);
+  }, [auth.phase, auth.ready]);
   // the exam shell owns the whole screen: page chrome that floats over it must stand down
   useEffect(() => {
     document.body.classList.toggle('exam-live', !!exam);
@@ -1748,7 +1766,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
-            ? <button className="btn p" data-gate="" disabled={signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={signedOut ? () => openAccountCard('signup') : check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
+            ? <button className="btn p" data-gate="" disabled={signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={signedOut ? () => openAccountCard('signin') : check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
         </div>
       </div>
