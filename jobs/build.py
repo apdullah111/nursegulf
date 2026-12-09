@@ -850,7 +850,7 @@ DE_UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) NurseGulf/1.0 (+https://apd
 DE_NURSE=re.compile(r'(pflegefach|krankenpfleg|pflegefachperson|pflegekraft|pflegefachassistenz|gesundheits- und krankenpfleg|pflegeexperte|pflegedienst)',re.I)
 # An apprenticeship, an internship or a voluntary year is a training place, not a vacancy
 # a qualified nurse can apply for, so those stay out of the feed.
-DE_NOT_JOB=re.compile(r'(ausbildung|auszubildend|azubi|praktik|bundesfreiwillig|freiwilliges\s+soziales)',re.I)
+DE_NOT_JOB=re.compile(r'(ausbildung|auszubildend|azubi|praktik|bundesfreiwillig|freiwilliges\s+soziales|anpassungskurs|anpassungslehrgang|kurs\b|studium|duale[sr]?\s+stud)',re.I)
 DE_LANG=re.compile(r'[^.\n]{0,90}(?:Deutschkenntnis\w*|Deutsch|Sprachniveau|Sprachkenntnis\w*|\bB2\b|\bC1\b)[^.\n]{0,90}',re.I)
 
 def _de_get(u):
@@ -1007,11 +1007,47 @@ def onlyfy_de():
     print('onlyfy_de rows',len(out),file=sys.stderr)
     return out
 
+# ---------------- DRK Kliniken Berlin (DE) ----------------
+# The careers page is a Next.js app whose initial payload already holds every posting it has open,
+# and each posting's own page carries a schema.org JobPosting block with the posting date, the
+# employer's own name and the Berlin address. Read once per build; details fetched in parallel.
+DRK_JOBS='https://karriere.drk-kliniken-berlin.de/jobs'
+def drk_de():
+    s=_de_get(DRK_JOBS)
+    m=re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',s,re.S)
+    if not m: raise RuntimeError('DRK careers page no longer carries its job payload')
+    d=json.loads(m.group(1))
+    jd=((d.get('props') or {}).get('initialState') or {}).get('jobsState',{}).get('jobsData') or []
+    cands=[j for j in jd if j.get('url') and j.get('title')
+           and DE_NURSE.search(j['title']) and not DE_NOT_JOB.search(j['title'])]
+    def one(j):
+        try: s=_de_get(j['url'])
+        except Exception: return None
+        js=_de_ld(s)
+        if not js: return None
+        x=js[0]
+        title=strip(html.unescape(x.get('title') or j['title']))
+        if not DE_NURSE.search(title) or DE_NOT_JOB.search(title): return None
+        desc=re.sub(r'<[^>]+>',' ',x.get('description') or '')
+        org=x.get('hiringOrganization') or {}
+        org=org.get('name') if isinstance(org,dict) else None
+        city=_de_place(x) or (j.get('location') or '').strip()
+        city=re.sub(r'^\d{4,5}\s+','',city).strip() or 'Berlin'
+        return _de_row('DRK Kliniken Berlin',strip(org or 'DRK Kliniken Berlin'),title,city,j['url'],
+            (x.get('datePosted') or '')[:10] or None,(x.get('validThrough') or '')[:10] or None,
+            html.unescape(desc),x.get('employmentType'))
+    out=[]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for r in ex.map(one,cands):
+            if r: out.append(r)
+    print('drk_de candidates',len(cands),'read',len(out),file=sys.stderr)
+    return out
+
 def germany():
     """Three routes, deduped on each advert's own identity (Charite Kennziffer in the URL,
     Vivantes slug, onlyfy job id), never on the title."""
     out=[]; seen=set()
-    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de)):
+    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de),('drk',drk_de)):
         p=os.path.join(CACHE,'de_'+name+'.json')
         part=None
         if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<21600:
