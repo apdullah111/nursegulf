@@ -106,10 +106,23 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
      with no questions read as the card admitting it had nothing. */
   const meta = [c.city, c.country, shownQuestions(c) ? `${shownQuestions(c)} questions` : ''].filter(Boolean).join(' · ');
   const main = mainPhoto(c);
-  /* A card whose record declares the mark as its hero shows the mark, even when it holds interior
-     photographs: the cover position is a decision on the record, and a tile that overrode it made
-     nasser-institute read as a photographic card while its page said the opposite. */
-  const shown = heroMode(c) !== 'mark' && main && photoMaxWidth(main.src) >= PHOTO_FLOOR ? main : null;
+  /* The tile asks a different question from the hero. The hero is the cover position, and a record
+     that declares a mark keeps the mark on its page. The tile is the one picture a reader chooses a
+     card by, and a card holding photographs under any name other than photos/<id>.webp was falling
+     through to its mark while a card of identical shape with a cover showed a photograph: six cards
+     and twenty-one photographs were hidden that way. So the tile takes the cover when there is one,
+     and otherwise the widest photograph the record holds that clears the floor. */
+  const widest = (c.photos || [])
+    .filter((p) => p && p.src)
+    .reduce<PhotoRec | null>((best, p) => (!best || photoMaxWidth(p.src) > photoMaxWidth(best.src) ? p : best), null);
+  const shown =
+    heroMode(c) === 'mark'
+      ? (main ? null : widest && photoMaxWidth(widest.src) >= PHOTO_FLOOR ? widest : null)
+      : main && photoMaxWidth(main.src) >= PHOTO_FLOOR
+        ? main
+        : widest && photoMaxWidth(widest.src) >= PHOTO_FLOOR
+          ? widest
+          : null;
   return (
     <button className="ph-tile ui-card" onClick={() => go('interview', c.id)}>
       {shown ? (
