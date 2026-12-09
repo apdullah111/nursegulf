@@ -250,9 +250,3 @@ body {
   .ng-drug th, .ng-drug td { padding: 6px 7px; }
   .ng-drug table.wide td, .ng-drug table.wide th { padding: 0 0 6px; }
 }
-
-/* A guideline and the document behind it. The generator writes the statement first and the document
-   second; the block shows the document first by ordering it, not by moving it in the text. */
-.ng-drug .gl { display: flex; flex-direction: column; margin: 0 0 var(--sp-4); border-left: 3px solid var(--c-accent-line); padding-left: 14px; }
-.ng-drug .gl .basis { order: -1; margin: 0 0 6px; font-size: var(--fs-small); color: var(--c-ink-2); }
-.ng-drug .gl .guideline { margin: 0; border-left: 0; padding-left: 0; }

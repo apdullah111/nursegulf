@@ -288,18 +288,3 @@ today: it expects `public/drugs/fragments/<id>.html` and builds `dist/drugs` fro
 fragments pass lands and `drug-shell.mjs` runs as a build step, edit both and keep them identical
 (`md5sum src/drugs.css public/drugs/drugs.css` must print one hash). After that pass, the copy goes
 and the shell owns the stylesheet.
-
-## Fixture data in a screenshot never carries a real person
-
-A screenshot of a queue, a form or an order is read as evidence. If the rows in it carry the
-owner's name, a real email address or a real account number, nobody can tell a fixture from a
-customer, and the picture is one confirmed order away from a real person getting a free year.
-
-So a fixture row uses an invented name, an address on `example.com`, and a reference that reads
-like a reference (`TEST-REF-0001`). It never carries the owner's name or address, and never the
-wallet number that buyers send to: that number belongs in the "send it here" card and nowhere
-else, least of all in the column where the buyer's own transfer reference goes. The test of a
-fixture is that nobody could mistake it for a customer, not that it looks realistic.
-
-When a frame is built from fixtures rather than from the live table, say so in the message that
-carries it, in the same sentence as the frame.

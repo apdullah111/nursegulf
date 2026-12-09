@@ -64,9 +64,6 @@ export const ROUTES = [
   { id: 'snle', path: 'pathway/snle', priority: '0.8', changefreq: 'monthly' },
   { id: 'nclex', path: 'pathway/nclex', priority: '0.8', changefreq: 'monthly' },
   { id: 'india', path: 'pathway/india', priority: '0.8', changefreq: 'monthly' },
-  /* The Gulf Ready report. Public as a page because it explains the product, but it renders a
-     verdict only from a sitting held in memory, so a crawler sees the explanation and no scores. */
-  { id: 'ready', path: 'ready', priority: '0.8', changefreq: 'monthly' },
 ];
 
 /**

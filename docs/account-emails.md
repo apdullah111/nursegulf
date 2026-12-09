@@ -18,7 +18,7 @@ account.
   of the digits, and lists 35 countries, Egypt first, then the Gulf and the rest of the Arab world,
   then the places nurses actually emigrate to. A number typed in full international form (`+44 …`)
   is used exactly as typed and the picker is ignored, so nobody whose country is missing is stuck.
-  The trunk zero is dropped: `01012345678` with Egypt selected becomes `+201012345678`, and
+  The trunk zero is dropped: `01042204019` with Egypt selected becomes `+201042204019`, and
   `0512345678` with Saudi Arabia selected becomes `+966512345678`. Before this change any number
   starting with 0 was assumed Egyptian, which silently turned a Gulf number into an Egyptian one.
 - **What the number is for: reaching the person about their account.** Nothing else. It is not a
@@ -201,37 +201,14 @@ signup goes straight through, exactly as it does now.
 
 ## 7. The sign-off, on every message
 
-Every message NurseGulf sends ends with the same line, on its own line, and then a named person:
+Every message NurseGulf sends ends with the same line, on its own line:
 
     Team NurseGulf
-    Nourhan Adel
-    Content
 
 All four templates carry it: the code email, the reset link, the welcome, and the lifetime
 activation. In the markup it is the last line of the message and the small print sits under it as
 the legal footer, so the sentence a person reads last is the sign-off. A new template is not
 finished until it has one.
-
-**One name, not a list.** A company line invites nothing; a name invites a reply, and that is the
-point of it. So the signatory is a single person, her role under her name, and nothing else: no
-credentials, no degrees, no years of experience, no clinical titles, and never a photograph. The
-owner's rule is that the site invents no qualification and puts no real face to an invented name.
-
-**Who signs is computed, never chosen.** `public/team/roster.js` holds the only copy of the pool,
-and `ngSignatory()` returns the woman for a given week: one name per calendar week, cycling the
-pool in order, derived from the date alone. The same week therefore always gives the same name, on
-the team page and on a letter, with no stored state to drift. Two letters to the same person in the
-same week come from the same signatory. The team page shows the week's signatory as its first
-woman, so a letter is never signed by somebody the page does not show.
-
-The lifetime activation is signed this way, by substitution. The three auth templates carry a fixed
-name and role instead, because Supabase's mailer cannot compute a week; refresh that name when the
-roster turns. Either way the name and role must match `roster.js` exactly.
-
-**Replies must land somewhere a person reads.** The letters are sent from `nursegulf.eg@gmail.com`
-and the reply-to is set to that same mailbox, so a reply reaches a person rather than a void. Any
-future sender - an edge function, a provider - has to keep that true: if the From address is ever
-something other than a monitored mailbox, set Reply-To to `nursegulf.eg@gmail.com` explicitly.
 
 ## 8. The lifetime activation email — `supabase/templates/lifetime.html`
 

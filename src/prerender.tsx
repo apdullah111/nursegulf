@@ -13,7 +13,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
 import { Documents } from './Documents';
-import { Ready } from './Ready';
 import { Interview } from './Interview';
 import { heroMode } from './interview';
 /* The bank is data, not code: the build reads the same file the app fetches, so the served HTML for
@@ -151,9 +150,6 @@ function routeBody(id: string, summary?: any): string | null {
   /* Every row is in the served HTML: the build's snapshot is the initial state of the same
      component the app renders, so the static page cannot drift from the live one. */
   if (id === 'documents') return staticNav('documents') + renderToStaticMarkup(<Documents />);
-  /* The report with no sitting: it renders the explanation of what it does, which is what a
-     crawler and a first-time visitor should see. A verdict needs a result held in memory. */
-  if (id === 'ready') return staticNav('ready') + renderToStaticMarkup(<Ready bank={null} result={null} go={noop} />);
   if (id === 'interview') return staticNav('interview') + renderToStaticMarkup(<Interview initial={INTERVIEW_BANK as any} go={noop} />);
   if (id.startsWith('interview/')) {
     const one = (INTERVIEW_BANK as any).collections.find((c: any) => c.id === id.slice('interview/'.length));
@@ -272,5 +268,4 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
     .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
-  { id: 'ready', path: 'ready' },
 ];

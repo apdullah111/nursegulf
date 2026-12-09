@@ -35,46 +35,12 @@
     background: radial-gradient(900px 420px at 50% -160px, rgba(45,212,191,.09), transparent 70%), var(--c-bg);
     color: var(--c-ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 18px 60px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 26px 18px 60px; }
   h1 { font-size: 26px; margin: 8px 0 6px; letter-spacing: -.3px; }
   .sub { color: var(--c-ink-3); margin: 0 0 22px; font-size: 15px; }
   .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 14px; padding: 18px; margin: 0 0 16px; }
-  /* The queue is wide by nature; it scrolls sideways inside its card rather than clipping the
-     buttons. It used to bleed 18px past the card on each side and the card carried its own
-     overflow-x as well, so the two scrollers fought and the whole page slid sideways at phone
-     width instead of the table moving inside its box. One scroller, inside the card, no bleed. */
-  .card { min-width: 0; }
-  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-  .tablewrap > table { min-width: 720px; }
-  /* The Confirm button is the one thing on this page he must reach on a phone, so its column
-     stays pinned to the right edge of the card while the rest of the row scrolls under it. */
-  /* A phone is where he actually reads this queue, so below 640px the table stops being a table:
-     each order becomes its own block, every value keeps its column name on the left, and Confirm
-     sits full width at the foot of the row where his thumb is. Nothing slides sideways. */
-  @media (max-width: 640px) {
-    .tablewrap { overflow-x: visible; }
-    .tablewrap > table, .tablewrap tbody, .tablewrap tr, .tablewrap td { display: block; width: 100%; }
-    .tablewrap > table { min-width: 0; }
-    .tablewrap thead { display: none; }
-    .tablewrap tr { border-top: 1px solid var(--c-line); padding: 12px 0; }
-    .tablewrap tr:first-child { border-top: 0; }
-    .tablewrap td { border: 0; padding: 4px 0; white-space: normal; display: flex; align-items: baseline; gap: 14px; justify-content: space-between; text-align: right; }
-    .tablewrap td::before { content: attr(data-label); flex: 0 0 auto; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-ink-3); text-align: left; }
-    .tablewrap td:not([data-label])::before { content: none; }
-    .tablewrap td.acts { display: block; padding-top: 10px; }
-    .tablewrap td.acts .row-actions { display: flex; gap: 8px; }
-    .tablewrap td.acts .row-actions button { flex: 1 1 auto; }
-    .tablewrap td .who { text-align: right; min-width: 0; }
-    /* a long address wraps inside the row rather than running under the card edge */
-    .tablewrap td .who small { overflow-wrap: anywhere; }
-  }
   .hide { display: none !important; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { white-space: nowrap; }
-  td .who { white-space: normal; }
-  td small { display: block; font-size: 11px; color: var(--c-muted); margin-top: 2px; }
-  th, td { padding-left: 10px; padding-right: 10px; }
-
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th { text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); padding: 0 10px 8px 0; white-space: nowrap; }
   td { padding: 12px 10px 12px 0; border-top: 1px solid var(--c-line); vertical-align: top; }
   tr[data-status="pending"] { background: rgba(245,183,97,.045); }
@@ -116,21 +82,13 @@
         <button type="button" id="sweep">Expire anything over 14 days</button>
       </div>
     </div>
-    <div class="card" id="eventscard">
-      <h2 style="margin:0 0 6px;font-size:16px">Report prints</h2>
-      <p class="sub" id="eventsNote" style="margin:0 0 10px">Who printed a Gulf Ready report, and when. This is the alert: a print is recorded against the account, not just on their device.</p>
-      <ul class="orders" id="events"><li class="muted">Loading…</li></ul>
-    </div>
-
     <div class="card">
-      <div class="tablewrap">
       <table>
         <thead>
-          <tr><th>Reference no.</th><th>Sender</th><th>Amount</th><th>Method</th><th>Claimed</th><th>Plan</th><th>Status</th><th></th></tr>
+          <tr><th>Reference</th><th>Account</th><th>Plan</th><th>Amount</th><th>Claimed</th><th>Status</th><th></th></tr>
         </thead>
-        <tbody id="queue"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+        <tbody id="queue"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
       </table>
-      </div>
     </div>
   </div>
 </div>
@@ -167,12 +125,9 @@
     return v;
   }
 
-  function cell(text, cls, label) {
+  function cell(text, cls) {
     var td = document.createElement('td');
     if (cls) td.className = cls;
-    /* the column name travels with the value, so a phone can stack the row and still say which
-       figure is which without a header row above it */
-    if (label) td.setAttribute('data-label', label);
     td.textContent = text;
     return td;
   }
@@ -181,7 +136,7 @@
     var body = $('queue');
     body.innerHTML = '';
     if (!rows || !rows.length) {
-      body.innerHTML = '<tr><td colspan="8" class="empty">No orders yet. A row appears the moment somebody presses I have paid.</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="empty">No orders yet. A row appears the moment somebody presses I have paid.</td></tr>';
       $('summary').textContent = '';
       return;
     }
@@ -194,55 +149,25 @@
       var tr = document.createElement('tr');
       tr.setAttribute('data-status', r.status);
 
-      /* The order he described: the reference the wallet issued, who sent it, how much, by which
-         method, and when they said so. Those five, in that order, are the whole matching job. Our
-         own order number is there afterwards, small, for the record. */
-      var refNo = document.createElement('td');
-      var rspan = document.createElement('span');
-      rspan.className = 'ref';
-      rspan.setAttribute('dir', 'ltr');
-      rspan.textContent = r.sender_ref || '(none given)';
-      refNo.setAttribute('data-label', 'Reference');
-      refNo.appendChild(rspan);
-      /* our own order number, small, because the wallet reference is the one that matters */
-      var own = document.createElement('small');
-      own.textContent = r.reference;
-      refNo.appendChild(own);
-      tr.appendChild(refNo);
+      var ref = cell(r.reference, 'ref');
+      tr.appendChild(ref);
 
-      var sender = document.createElement('td');
+      var who = document.createElement('td');
       var span = document.createElement('span');
       span.className = 'who';
-      span.textContent = r.sender_name || '(no name given)';
-      /* the account email, under the name, because the name alone does not say which account */
+      span.textContent = r.full_name || '(no name)';
       var small = document.createElement('small');
-      small.textContent = r.email || r.full_name || '';
+      small.textContent = r.email || '';
       span.appendChild(small);
-      sender.setAttribute('data-label', 'Sender');
-      sender.appendChild(span);
-      tr.appendChild(sender);
+      who.appendChild(span);
+      tr.appendChild(who);
 
-      tr.appendChild(cell(money(r.amount, r.currency), 'amt', 'Amount'));
-      tr.appendChild(cell(r.method || 'not stated', '', 'Method'));
-      tr.appendChild(cell(when(r.created_at), 'amt', 'Claimed'));
-
-      tr.appendChild(cell(String(r.plan || '').replace('_', ' '), '', 'Plan'));
-
-      var statusCell = document.createElement('td');
-      var statusPill = document.createElement('span');
-      statusPill.className = 'pill ' + r.status;
-      statusPill.textContent = r.status;
-      statusCell.appendChild(statusPill);
-      /* Whether he was told rides here rather than in a column of its own: a failed send is the one
-         thing on this row that needs a second look. */
-      var told = document.createElement('small');
-      told.textContent = (r.notified === 'sent' ? 'told' : r.notified === 'failed' ? 'not told: ' + String(r.notify_error || 'send failed').slice(0, 40) : 'not told yet');
-      statusCell.appendChild(told);
-      statusCell.setAttribute('data-label', 'Status');
-      tr.appendChild(statusCell);
+      tr.appendChild(cell(String(r.plan || '').replace('_', ' ')));
+      tr.appendChild(cell(money(r.amount, r.currency), 'amt'));
+      tr.appendChild(cell(when(r.created_at), 'amt'));
+      tr.appendChild(cell(r.status, 'pill ' + r.status));
 
       var actions = document.createElement('td');
-      actions.className = 'acts';
       var wrap = document.createElement('div');
       wrap.className = 'row-actions';
       if (r.status === 'pending') {
@@ -286,36 +211,10 @@
     });
   }
 
-  function loadEvents() {
-    client.rpc('ng_report_events').then(function (res) {
-      var ul = $('events');
-      var rows = res && res.data;
-      if (typeof rows === 'string') { try { rows = JSON.parse(rows); } catch (e) { rows = []; } }
-      if (res.error) { ul.innerHTML = '<li class="muted">The report events could not be read.</li>'; return; }
-      if (!rows || !rows.length) { ul.innerHTML = '<li class="muted">Nobody has printed a report yet.</li>'; return; }
-      ul.innerHTML = '';
-      rows.forEach(function (r) {
-        var li = document.createElement('li');
-        /* Each fact on its own line, and a missing plan says so: "print2026-12-09 19:22" was a
-           rendering bug, and a blank where the plan should be reads as a page that half loaded. */
-        var b = document.createElement('b');
-        b.style.display = 'block';
-        b.textContent = (r.email || '(unknown account)') + ' · ' + (r.kind || 'event');
-        var meta = document.createElement('span');
-        meta.className = 'muted';
-        meta.style.display = 'block';
-        meta.textContent = when(r.at) + ' · ' + (r.plan ? String(r.plan).replace('_', ' ') : 'no plan on record');
-        li.appendChild(b); li.appendChild(meta);
-        ul.appendChild(li);
-      });
-    });
-  }
-
   function load() {
-    loadEvents();
     client.rpc('ng_order_queue').then(function (res) {
       if (res.error) {
-        $('queue').innerHTML = '<tr><td colspan="8" class="empty">The queue could not be read. ' +
+        $('queue').innerHTML = '<tr><td colspan="7" class="empty">The queue could not be read. ' +
           String(res.error.message || '') + '</td></tr>';
         return;
       }

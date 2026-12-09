@@ -48,7 +48,6 @@
     profile: null,
     verified: false,
     entitlement: null,
-    access: null,
     keyId: '',
     view: 'signup',       /* signup | signin | recover | newpass | done */
     purpose: 'signup',    /* signup | recovery */
@@ -315,42 +314,7 @@
     return state.entitlement;
   }
 
-  /* ---------------------------------------------------------------- access state
-     One read decides what a signed-in person is offered: ng_my_access returns visitor, or entitled
-     with the plan and the days left. Three states, and the subscribe entry point exists in exactly
-     one of them:
-       - signed out:        nothing to buy, anywhere. They create an account first.
-       - signed in, none:   the subscribe entry point appears. This is the only state that shows it.
-       - signed in, has it: nothing. Not a disabled button, not an upgrade prompt, not a link.
-     A trial counts as entitled for this purpose, so nobody on a trial is sold the thing twice. */
-  function access() {
-    if (!state.session || !state.verified) return { state: 'out', plan: null, expires_at: null, days_left: null };
-    if (!state.access) return { state: 'unknown', plan: null, expires_at: null, days_left: null };
-    return state.access;
-  }
-
-  async function loadAccess() {
-    if (!state.session || !state.verified) { state.access = null; return null; }
-    try {
-      var res = await client.rpc('ng_my_access');
-      if (res.error) throw new Error(res.error.message);
-      var row = res.data;
-      if (typeof row === 'string') row = JSON.parse(row);
-      state.access = row || { state: 'visitor', plan: null, expires_at: null, days_left: null };
-    } catch (e) {
-      /* An unreadable access state is not a reason to sell somebody something they may already
-         own. Fail closed on the offer, and say nothing on the page. */
-      if (window.console) console.warn('[NurseGulf] access read failed', e && e.message);
-      state.access = { state: 'unknown', plan: null, expires_at: null, days_left: null };
-    }
-    if (window.console) console.info('[NurseGulf] access', state.access.state);
-    try { window.dispatchEvent(new CustomEvent('nursegulf:access', { detail: state.access })); } catch (e) {}
-    return state.access;
-  }
-
   function hasAccess() { return !!(state.session && state.verified); }
-
-  function forgetAccess() { state.access = null; }
 
   /* Both flows end here: a new account and a returning one go straight in.
      There is no code step and no waiting state to send anyone to. */
@@ -360,7 +324,6 @@
     state.sentLabel = '';
     forgetPending();
     await loadProfile();
-    await loadAccess();
     await afterSignIn();
   }
 
@@ -1069,7 +1032,6 @@
        screen re-read it: a write to localStorage alone is invisible to them. */
     pullProgress().then(function (changed) { if (changed) announceStore(); });
     loadEntitlement();
-    loadAccess();
   }
 
   function finishDialog() {
@@ -1275,7 +1237,6 @@
   async function doSignOut() {
     await client.auth.signOut();
     state.session = null; state.profile = null; state.verified = false;
-    forgetAccess();
     progressReady = false; progressState = 'idle';
     setPhase('out');
     renderChip();
@@ -1807,7 +1768,6 @@
       /* The account's copy is read before anything draws a zero that only means "not read yet". */
       pullProgress().then(function (changed) { if (changed) announceStore(); });
       loadEntitlement();
-      loadAccess();
     });
   });
 
@@ -1836,9 +1796,6 @@
     getProfile: function () { return state.profile; },
     isVerified: function () { return state.verified; },
     getEntitlement: function () { return state.entitlement; },
-    /* visitor | entitled | unknown, plus plan, expires_at and days_left. unknown is not 'out'. */
-    getAccess: access,
-    reloadAccess: loadAccess,
     hasAccess: hasAccess,
     /* 'unknown' until the stored session has been probed, then 'in' or 'out'. A page must not
        read 'unknown' as 'out': that is the state that used to draw the sign-up card in front of
