@@ -43,6 +43,22 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
 
+## The test, in the order it is applied
+
+1. Does the clause restrict access, or does it restrict the material? A ban on scraping, robots or
+   automated access is about how the page was read, and facts plus a link can still stand where nothing
+   else forbids them. A ban on reproducing, redistributing or publicly displaying the material is about
+   the material itself and catches a single hand-copied advert, so the board is out however we came by it.
+2. Who does the clause bind? A prohibition on the Customer, the subscriber, the account holder or the
+   registered user is a prohibition on somebody else. Onlyfy's copying clauses bind the subscribing
+   employer, not a reader, which is why Uniklinik Koeln's rows are in. Wuzzuf's bind the reader, which
+   is why its rows are out.
+3. Out if the terms restrict reproduction, redistribution, public or commercial use, or automated access.
+   In if they carry a bare copyright notice, a privacy policy only, or nothing at all.
+4. A usage agreement can sit at a URL that does not say so - Badr Al Samaa's is under /privacy-policy/.
+   Open whatever page the site labels as its agreement, whatever the address looks like.
+5. Nothing stays in the feed on unread terms past the day it is noticed.
+
 ## Terms are the board's, not the employer's
 
 When postings are served by a third-party ATS, the ATS's terms are the ones that decide, not the
