@@ -239,3 +239,9 @@ The question that sorts a platform from a tenant: whose host serves the material
 SuccessFactors on the Victorian hospitals: the platform's terms contained no prohibition, so there was nothing to override and the hospital's terms decided by default. Spire on its own Oracle tenant and Ramsay on its own Workday tenant: the employer fills the board and owns the vacancies, so the vendor's terms do not bind a reader of the employer's site. Trac embedded on imperial.nhs.uk and on mft.nhs.uk/careers/search-apply: the page is the trust's, but the list is loaded by feeds.trac.jobs from Trac's host, and Trac's terms forbid publishing any element of its site. Out.
 
 A page on the trust's own domain is not by itself permission. Check for an embedded feed script before believing a list is in-house.
+
+### A summary is not the advert (2026-12-09)
+
+The German rows in the 8 December snapshot carried a `summary` of about 158 characters each, and across 201 postings it contained the word "Deutsch" zero times, "Sprach" zero, B2 zero, C1 zero, "Anerkennung" zero. The sample was Vivantes' "Ihre Aufgaben" block: the duties paragraph, not the advert. A language level and a recognition route live in "Ihr Profil", which a summary never reaches.
+
+So a corpus built from summaries cannot answer a question about language requirements, and a feed that shows a German vacancy without its language requirement is less useful than one that shows nothing. Today's feed carries no prose at all, which is a different and safe state; anything that needs the advert text must fetch the profile section itself.
