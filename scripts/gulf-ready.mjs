@@ -83,12 +83,12 @@ export function buildReadyReport({ track = 'gulf', rows = [], blueprint } = {}) 
   const other = { total: 0, nRight: 0 };
   for (const r of rows) {
     const b = buckets.get(r.section);
-    if (!b) { other.total += 1; if (r.nRight) other.nRight += 1; continue; }
+    if (!b) { other.total += 1; if (r.correct) other.nRight += 1; continue; }
     b.total += 1;
-    if (r.nRight) b.nRight += 1;
+    if (r.correct) b.nRight += 1;
     const t = b.topics.get(r.topic || 'unfiled') || { total: 0, nRight: 0 };
     t.total += 1;
-    if (r.nRight) t.nRight += 1;
+    if (r.correct) t.nRight += 1;
     b.topics.set(r.topic || 'unfiled', t);
   }
 
