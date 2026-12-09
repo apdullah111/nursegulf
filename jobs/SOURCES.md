@@ -220,7 +220,7 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
   taken as the organisation's stated position.
 - **Muscat Private Hospital** (1 posting, Oman) - out 9 December 2026. Personal and non-commercial use
   only; this feed is public, so the restriction applies to us.
-- **Saudi Hospital** (4 postings, Jordan) - out 9 December 2026. No terms page was read, only the home
+- **Al Saudi Hospital, Amman** (4 postings, Jordan) - out 9 December 2026. No terms page was read, only the home
   page's copyright line, and nothing stays in the feed on unread terms.
 - **Mediclinic** (3 postings, United Arab Emirates) - out 9 December 2026. Their terms allow a user to
   use information from the site "for its own personal and non-commercial use" and state that "under no
