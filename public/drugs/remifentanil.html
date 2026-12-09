@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Analgesic · opioid agonist, mu-receptor, esterase-metabolised · Intravenous infusion only; bolus only during general anaesthesia</p>
 <p class="why">The opioid you can turn off. It is broken down by esterases in blood and tissue rather than by liver or kidney, so its offset is minutes whether the infusion ran for one hour or twelve.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Respiratory depression is dose-related: above 0.2 mcg/kg/min the rate generally falls under 8 breaths a minute. <span class="s">[rem-10]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>1 mg, 2 mg and 5 mg powder for reconstitution</td></tr>
 <tr><td>Starting rate</td><td>0.1 mcg/kg/min</td></tr>
 <tr><td>Maintenance</td><td>0.025 to 0.2 mcg/kg/min</td></tr>
 <tr><td>Infusion range</td><td>0.025 to 0.2 mcg/kg/min</td></tr>
-</table>
+</table></div>
 <p class="basis">0.1 mcg/kg/min is the labelled rate for continuing remifentanil as an analgesic into the postoperative period and the intensive care setting.</p>
 <p class="basis">The labelled range for that continuation is 0.025 to 0.2 mcg/kg/min, with no supplemental bolus recommended.</p>
 <h2>Generic name</h2><ul>
@@ -101,7 +101,7 @@ a{color:#1a5c8f}
 <li>It is synergistic with other anaesthetics: thiopental, propofol, isoflurane and midazolam doses may need to be reduced by up to 75%. <span class="s">[rem-1]</span></li>
 <li>Mixed agonist and partial agonist opioids may reduce its effect or precipitate withdrawal. <span class="s">[rem-4]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">rem-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10">ULTIVA (remifentanil hydrochloride) for Injection - Prescribing Information</a><br><span class="s">Section 1, Indications and Usage</span></td><td class="q">For continuation as an analgesic into the immediate postoperative period in adult patients under the direct supervision of an anesthesia practitioner in a postoperative anesthesia care unit or intensive care setting.</td></tr>
 <tr><td class="s">rem-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10">ULTIVA (remifentanil hydrochloride) for Injection - Prescribing Information</a><br><span class="s">Section 2.2, Dosage, Table 1, continuation as an analgesic</span></td><td class="q">Continuation as an analgesic into the immediate postoperative period 0.1 0.025 – 0.2 not recommended</td></tr>
 <tr><td class="s">rem-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10">ULTIVA (remifentanil hydrochloride) for Injection - Prescribing Information</a><br><span class="s">Section 2.1, Important Dosage and Administration Information</span></td><td class="q">Continuous infusions of ULTIVA should be administered only by an infusion device. ... ULTIVA should not be administered without dilution.</td></tr>
@@ -114,6 +114,6 @@ a{color:#1a5c8f}
 <tr><td class="s">rem-10</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10">ULTIVA (remifentanil hydrochloride) for Injection - Prescribing Information</a><br><span class="s">Section 2.4, Dosage, monitored anesthesia care</span></td><td class="q">Rates greater than 0.2 mcg/kg/min are generally associated with respiratory depression (respiratory rates less than 8 breaths/min).</td></tr>
 <tr><td class="s">rem-11</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10">ULTIVA (remifentanil hydrochloride) for Injection - Prescribing Information</a><br><span class="s">Section 10, Overdosage</span></td><td class="q">For clinically significant respiratory or circulatory depression secondary to remifentanil overdose, stop the infusion or administer an opioid overdose reversal agent such as naloxone or nalmefene.</td></tr>
 <tr><td class="s">rem-12</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10">ULTIVA (remifentanil hydrochloride) for Injection - Prescribing Information</a><br><span class="s">Section 12.3, Pharmacokinetics, titration</span></td><td class="q">In general, every 0.1 mcg/kg/min change in the IV infusion rate will lead to a corresponding 2.5 ng/mL change in blood remifentanil concentration within 5 to 10 minutes.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug; the time constants follow the label's 1 minute blood-brain equilibration and its 5 to 10 minute recovery.</td></tr>
-</table>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug; the time constants follow the label's 1 minute blood-brain equilibration and its 5 to 10 minute recovery.</td></tr>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

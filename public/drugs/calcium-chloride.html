@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -32,11 +32,11 @@ a{color:#1a5c8f}
 <div class="band">Dose, ceiling and monitoring record. It carries the labelled dose, the ceiling on how fast the drug may go in, and what to watch while it goes in. It does not carry kinetics.</div>
 <p class="why">The calcium salt that burns: it goes into a central or deep vein, at no more than a millilitre a minute, and it must not leak into tissue.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> The immediate harm is local: extravasation or injection into perivascular tissue causes severe necrosis and sloughing. <span class="s">[cc-4]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>10% solution, 100 mg/mL (1.4 mEq calcium per mL), supplied in a 10 mL unit of use syringe</td></tr>
 <tr><td>Starting dose</td><td>200 to 1000 mg</td></tr>
 <tr><td>Rate ceiling</td><td>Not to exceed 1 mL/min, by slow intravenous injection, preferably in a central or deep vein. One mL of the 10% solution carries 100 mg of calcium chloride, so 1 mL/min is 100 mg/min by arithmetic on the label's own two figures; the label states the mL rate and the concentration separately and does not itself give the milligram rate.</td></tr>
-</table>
+</table></div>
 <p class="basis">200 mg to 1 g, which is 2 to 10 mL of the 10% solution, at intervals of 1 to 3 days depending on the response and the serum ionised calcium. Those intervals are the label's, not a dosing interval this record recommends.</p>
 <h2>Generic name</h2><ul>
 <li>Calcium chloride, as a 10% solution for intravenous injection, 100 mg per mL. <span class="s">[cc-6]</span></li>
@@ -80,12 +80,12 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>Contraindicated for cardiac resuscitation in ventricular fibrillation, or where there is a risk of existing digitalis toxicity, and not recommended in asystole or electromechanical dissociation. <span class="s">[cc-5]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">cc-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90b8936e-61f2-5318-e053-2995a90aac44">10% Calcium Chloride Injection, USP - prescribing information</a><br><span class="s">Indications and Usage</span></td><td class="q">10% Calcium Chloride Injection, USP is indicated for the treatment of hypocalcemia in those conditions requiring a prompt increase in plasma calcium levels.</td></tr>
 <tr><td class="s">cc-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90b8936e-61f2-5318-e053-2995a90aac44">10% Calcium Chloride Injection, USP - prescribing information</a><br><span class="s">Dosage and Administration, adult dose</span></td><td class="q">The usual adult dosage in hypocalcemic disorders ranges from 200 mg to 1 g (2 to 10 mL) at intervals of 1 to 3 days depending on the response of the patient and/or results of serum ionized calcium determinations.</td></tr>
 <tr><td class="s">cc-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90b8936e-61f2-5318-e053-2995a90aac44">10% Calcium Chloride Injection, USP - prescribing information</a><br><span class="s">Dosage and Administration, rate of injection</span></td><td class="q">10% Calcium Chloride Injection, USP is administered only by slow intravenous injection (not to exceed 1 mL/min), preferably in a central or deep vein.</td></tr>
 <tr><td class="s">cc-4</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90b8936e-61f2-5318-e053-2995a90aac44">10% Calcium Chloride Injection, USP - prescribing information</a><br><span class="s">Dosage and Administration, extravasation</span></td><td class="q">10% Calcium Chloride Injection, USP is irritating to veins and must not be injected into tissues, since severe necrosis and sloughing may occur. Great care should be taken to avoid extravasation or accidental injection into perivascular tissues.</td></tr>
 <tr><td class="s">cc-5</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90b8936e-61f2-5318-e053-2995a90aac44">10% Calcium Chloride Injection, USP - prescribing information</a><br><span class="s">Contraindications and warnings, cardiac use</span></td><td class="q">Calcium chloride is contraindicated for cardiac resuscitation in the presence of ventricular fibrillation or in patients with the risk of existing digitalis toxicity. Calcium chloride is not recommended in the treatment of asystole and electromechanical dissociation.</td></tr>
 <tr><td class="s">cc-6</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90b8936e-61f2-5318-e053-2995a90aac44">10% Calcium Chloride Injection, USP - prescribing information</a><br><span class="s">Description</span></td><td class="q">Each mL contains 100 mg (1.4 mEq/mL) of calcium chloride, dihydrate (1.4 mEq each of Ca++ and Cl-) in water for injection.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,10 +31,10 @@ a{color:#1a5c8f}
 <p class="klass">Antidote (paracetamol overdose) · Intravenous infusion, three sequential bags over 21 hours</p>
 <p class="why">The paracetamol antidote, and the one drug in this library whose dose is a sequence rather than a number: 150 mg/kg over an hour, 50 mg/kg over four hours, then 100 mg/kg over sixteen, three bags and 21 hours. The two things that go wrong at the bedside are the infusion reaction and the fluid load, and the label names both.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> An acute hypersensitivity reaction during the infusion, including hypotension, wheezing, shortness of breath and bronchospasm. The label asks that the patient be observed during and after the infusion and the infusion stopped immediately if a serious reaction occurs. <span class="s">[iv-7]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>Acetylcysteine injection 200 mg/mL, 30 mL vials</td></tr>
 <tr><td>Starting dose</td><td>150 mg/kg</td></tr>
-</table>
+</table></div>
 <p class="basis">The first bag is 150 mg/kg in 3 mL/kg of diluent over one hour. The second is 50 mg/kg in 7 mL/kg over four hours, and the third is 100 mg/kg in 14 mL/kg over sixteen hours, a total of three doses over 21 hours.</p>
 <h2>Generic name</h2><ul>
 <li>Acetylcysteine, given intravenously as the antidote to paracetamol poisoning. <span class="s">[iv-1]</span></li>
@@ -84,7 +84,7 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>The contraindication is a previous hypersensitivity reaction to acetylcysteine; the interaction section is not carried in this record. <span class="s">[iv-6]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">iv-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2324d60b-4f49-4759-a46e-a06bfce7e8aa">Acetylcysteine Injection (prescribing information)</a><br><span class="s">Dosage and Administration, Bag 1 loading dose</span></td><td class="q">150 mg/kg in 3 mL/kg of diluent* infused over 1 hour</td></tr>
 <tr><td class="s">iv-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2324d60b-4f49-4759-a46e-a06bfce7e8aa">Acetylcysteine Injection (prescribing information)</a><br><span class="s">Dosage and Administration, Bag 2 second dose</span></td><td class="q">50 mg/kg in 7 mL/kg of diluent* infused over 4 hours</td></tr>
 <tr><td class="s">iv-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2324d60b-4f49-4759-a46e-a06bfce7e8aa">Acetylcysteine Injection (prescribing information)</a><br><span class="s">Dosage and Administration, Bag 3 third dose</span></td><td class="q">Bag 3 (Third Dose) 100 mg/kg diluted in 14 mL/kg of diluent* infused over 16 hours</td></tr>
@@ -93,5 +93,5 @@ a{color:#1a5c8f}
 <tr><td class="s">iv-6</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2324d60b-4f49-4759-a46e-a06bfce7e8aa">Acetylcysteine Injection (prescribing information)</a><br><span class="s">Contraindications, hypersensitivity</span></td><td class="q">Acetylcysteine is contraindicated in patients with a previous hypersensitivity reaction to acetylcysteine</td></tr>
 <tr><td class="s">iv-7</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2324d60b-4f49-4759-a46e-a06bfce7e8aa">Acetylcysteine Injection (prescribing information)</a><br><span class="s">Warnings and Precautions 5.1, hypersensitivity reactions</span></td><td class="q">Hypersensitivity Reactions, Including Hypotension, Wheezing, Shortness of Breath and Bronchospasm: Observe patients during and after the infusion; immediately discontinue infusion if a serious reaction occurs and initiate appropriate treatment</td></tr>
 <tr><td class="s">iv-8</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2324d60b-4f49-4759-a46e-a06bfce7e8aa">Acetylcysteine Injection (prescribing information)</a><br><span class="s">Warnings and Precautions 5.2, fluid overload</span></td><td class="q">Total volume administered should be reduced for patients weighing less than 40 kg and for those requiring fluid restriction</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

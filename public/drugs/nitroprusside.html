@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,11 +31,11 @@ a{color:#1a5c8f}
 <p class="klass">Vasodilator (nitric oxide donor) · Intravenous infusion, diluted before use</p>
 <p class="why">The fastest blood pressure an ICU can buy, and the only drug here with a boxed warning about a metabolite rather than the drug: above 2 mcg/kg/min it makes cyanide faster than the patient can clear it, and the label puts a ten minute limit on the top rate. The page exists because the rate and the clock are the safety, not the blood pressure.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Except briefly or below 2 mcg/kg/min, it generates cyanide in quantities that can reach toxic or lethal levels, and more than 500 mcg/kg given faster than 2 mcg/kg/min makes cyanide faster than the patient can eliminate it. <span class="s">[np-1]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>50 mg per vial, diluted to 200, 100 or 50 mcg/mL</td></tr>
 <tr><td>Starting rate</td><td>0.3 mcg/kg/min</td></tr>
 <tr><td>Rate ceiling</td><td>The maximum recommended infusion rate is 10 mcg/kg/min, reached by upward titration every few minutes until the effect is achieved or that rate is reached.</td></tr>
-</table>
+</table></div>
 <p class="basis">Start at a very low rate, 0.3 mcg/kg/min, and titrate upward every few minutes until the effect is achieved or the maximum recommended rate of 10 mcg/kg/min is reached. The average effective rate is about 3 mcg/kg/min, and some patients become dangerously hypotensive at that average.</p>
 <h2>Generic name</h2><ul>
 <li>Sodium nitroprusside injection, a vasodilator. <span class="s">[np-8]</span></li>
@@ -83,7 +83,7 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>It is contraindicated in compensatory hypertension from aortic coarctation or arteriovenous shunting, and in patients with inadequate cerebral circulation or in moribund patients. <span class="s">[np-5]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">np-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f">Sodium Nitroprusside Injection (prescribing information)</a><br><span class="s">Boxed Warning, cyanide</span></td><td class="q">Except when used briefly or at low (&lt; 2 mcg/kg/min) infusion rates, sodium nitroprusside gives rise to important quantities of cyanide ion, which can reach toxic, potentially lethal levels (see WARNINGS ).</td></tr>
 <tr><td class="s">np-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f">Sodium Nitroprusside Injection (prescribing information)</a><br><span class="s">Boxed Warning, maximum rate</span></td><td class="q">The usual dose rate is 0.5-10 mcg/kg/min, but infusion at the maximum dose rate should never last more than 10 minutes. If blood pressure has not been adequately controlled after 10 minutes of infusion at the maximum rate, administration of sodium nitroprusside should be terminated immediately.</td></tr>
 <tr><td class="s">np-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f">Sodium Nitroprusside Injection (prescribing information)</a><br><span class="s">Dosage and Administration, avoidance of excessive hypotension</span></td><td class="q">Infusion of sodium nitroprusside should therefore be started at a very low rate (0.3 mcg/kg/min), with upward titration every few minutes until the desired effect is achieved or the maximum recommended infusion rate (10 mcg/kg/min) has been reached.</td></tr>
@@ -95,5 +95,5 @@ a{color:#1a5c8f}
 <tr><td class="s">np-9</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f">Sodium Nitroprusside Injection (prescribing information)</a><br><span class="s">Clinical Pharmacology</span></td><td class="q">The principal pharmacological action of sodium nitroprusside is relaxation of vascular smooth muscle and consequent dilatation of peripheral arteries and veins.</td></tr>
 <tr><td class="s">np-10</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f">Sodium Nitroprusside Injection (prescribing information)</a><br><span class="s">Clinical Pharmacology, clearance</span></td><td class="q">The drug is cleared from this volume by intraerythrocytic reaction with hemoglobin (Hgb), and sodium nitroprusside's resulting circulatory half-life is about 2 minutes.</td></tr>
 <tr><td class="s">np-11</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2122b9c1-0af4-493b-82cc-63eee02f987f">Sodium Nitroprusside Injection (prescribing information)</a><br><span class="s">Clinical Pharmacology, thiocyanate clearance</span></td><td class="q">Clearance of SCN - is primarily renal, with a half-life of about 3 days.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

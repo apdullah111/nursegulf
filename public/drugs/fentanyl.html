@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Analgesic · opioid agonist, mu-receptor · Intravenous bolus or continuous infusion</p>
 <p class="why">The opioid an ICU reaches for first: it acts in seconds, lasts about as long as a dressing change, and is the one whose infusion rate the UK SmPC actually publishes.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Respiratory depression is the danger, and naloxone wears off before fentanyl does, so the patient is watched until breathing is reliably back. <span class="s">[fen-8]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>50 mcg/mL (100 mcg per 2 mL, 250 mcg per 5 mL)</td></tr>
 <tr><td>Starting rate</td><td>0.05 to 0.1 mcg/kg/min</td></tr>
 <tr><td>Maintenance</td><td>0.05 to 0.1 mcg/kg/min</td></tr>
 <tr><td>Infusion range</td><td>0.05 to 0.1 mcg/kg/min</td></tr>
-</table>
+</table></div>
 <p class="basis">0.1 mcg/kg/min is the SmPC's maintenance infusion for a ventilated patient after a loading dose. The band starts at 0.05 because that is the low end the SmPC gives when spontaneous ventilation is to be maintained.</p>
 <p class="basis">0.1 mcg/kg/min for a ventilated patient, 0.05 to 0.08 mcg/kg/min if the patient is to breathe spontaneously.</p>
 <h2>Generic name</h2><ul>
@@ -103,7 +103,7 @@ a{color:#1a5c8f}
 <li>Serotonergic drugs, including SSRIs, SNRIs and MAOIs, raise the risk of serotonin syndrome, which may occur within the recommended dose. <span class="s">[fen-sm-5]</span></li>
 <li>Other central nervous system depressants deepen the respiratory depression, and the label asks that their duration be known before they are combined. <span class="s">[fen-3]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">fen-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce5db1c2-feb1-4ad2-847a-d02e865bd47e">SUBLIMAZE (fentanyl citrate) Injection - Prescribing Information</a><br><span class="s">Section 1, Indications and Usage</span></td><td class="q">Fentanyl Citrate Injection is indicated for: analgesic action of short duration during the anesthetic periods, premedication, induction and maintenance, and in the immediate postoperative period (recovery room) as the need arises.</td></tr>
 <tr><td class="s">fen-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce5db1c2-feb1-4ad2-847a-d02e865bd47e">SUBLIMAZE (fentanyl citrate) Injection - Prescribing Information</a><br><span class="s">Section 2.2, Dosage, adults</span></td><td class="q">Initiate treatment in adults with 50 mcg to 100 mcg.</td></tr>
 <tr><td class="s">fen-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce5db1c2-feb1-4ad2-847a-d02e865bd47e">SUBLIMAZE (fentanyl citrate) Injection - Prescribing Information</a><br><span class="s">Section 2.1, Important Dosage and Administration Instructions</span></td><td class="q">Ensure that an opioid overdose reversal agent (e.g., naloxone, nalmefene), resuscitative and intubation equipment, and oxygen are readily available. ... As with other potent opioids, the respiratory depressant effect of fentanyl may persist longer than the measured analgesic effect.</td></tr>
@@ -120,6 +120,6 @@ a{color:#1a5c8f}
 <tr><td class="s">fen-sm-4</td><td><a href="https://www.medicines.org.uk/emc/product/6617/smpc">Fentanyl 50 micrograms/ml Solution for Injection/Infusion - Summary of Product Characteristics</a><br><span class="s">Section 4.4, Special warnings, muscle rigidity</span></td><td class="q">Induction of muscle rigidity, which may also involve the thoracic muscles, can occur, but can be avoided by the following measures: slow I.V. injection (ordinarily sufficient for lower doses), premedication with benzodiazepines and the use of muscle relaxants.</td></tr>
 <tr><td class="s">fen-sm-5</td><td><a href="https://www.medicines.org.uk/emc/product/6617/smpc">Fentanyl 50 micrograms/ml Solution for Injection/Infusion - Summary of Product Characteristics</a><br><span class="s">Section 4.4, Special warnings, serotonin syndrome</span></td><td class="q">The development of a potentially life-threatening serotonin syndrome may occur with the concomitant use of serotonergic drugs such as Selective Serotonin Re-uptake Inhibitors (SSRIs) and Serotonin Norepinephrine Re-uptake Inhibitors (SNRIs), and with drugs which impair metabolism of serotonin (including Monoamine Oxidase Inhibitors [MAOIs]).</td></tr>
 <tr><td class="s">fen-sm-6</td><td><a href="https://www.medicines.org.uk/emc/product/6617/smpc">Fentanyl 50 micrograms/ml Solution for Injection/Infusion - Summary of Product Characteristics</a><br><span class="s">Section 5.2, Pharmacokinetic properties</span></td><td class="q">Up to 80% of fentanyl is bound to plasma proteins. ... The terminal half-life of fentanyl is 3.7 hours.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug; the time constants follow the label's 30 to 60 minute duration of analgesia, its 5 to 15 minute peak respiratory depression and its 13 minute redistribution time.</td></tr>
-</table>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug; the time constants follow the label's 30 to 60 minute duration of analgesia, its 5 to 15 minute peak respiratory depression and its 13 minute redistribution time.</td></tr>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

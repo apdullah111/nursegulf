@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">5-HT3 receptor antagonist antiemetic - not a dopamine antagonist · Intravenous injection or infusion; undiluted for the postoperative dose, diluted in 50 mL for the chemotherapy dose</p>
 <p class="why">The antiemetic whose two bedside risks are the ones nurses are asked about: it prolongs the QT interval in a dose-dependent way, and it can cause serotonin syndrome. It is not a dopamine antagonist, so it does not cause the extrapyramidal effects metoclopramide does.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> It lengthens the QT interval and the more is given the longer it gets, so the patient with a low potassium or a long QT is the one it hurts. <span class="s">[ond-7]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>Ondansetron injection, USP, 4 mg/2 mL (2 mg/mL) single-dose vials</td></tr>
 <tr><td>Dose per administration</td><td>0.15 mg/kg</td></tr>
 <tr><td>Rate ceiling</td><td>The label sets no separate maximum rate: the constraint is the infusion itself, 15 minutes for the diluted chemotherapy dose, with the rate of a smaller postoperative dose not stated in the text available.</td></tr>
 <tr><td>Maximum dose</td><td>A maximum of 16 mg per dose in the emetogenic chemotherapy regimen. In severe hepatic impairment the label caps a single daily dose at 8 mg, and the education section carries that cap with its own source.</td></tr>
-</table>
+</table></div>
 <p class="basis">The adult intravenous dose the label states in words is the chemotherapy one: 0.15 mg/kg per dose for 3 doses, with a maximum of 16 mg per dose, diluted in 50 mL and infused over 15 minutes. The adult postoperative dose sits in the label's Table 1, which the machine-readable text does not carry, so no postoperative figure is printed here as a labelled dose; the label's own prose records that a single prophylactic intravenous dose of 4 mg is what the postoperative trials used, and that repeating it does not help.</p>
 <h2>Generic name</h2><ul>
 <li>Ondansetron hydrochloride, a 5-HT3 receptor antagonist antiemetic given intravenously. <span class="s">[ond-1]</span></li>
@@ -83,7 +83,7 @@ a{color:#1a5c8f}
 <li>Contraindicated with apomorphine, because of profound hypotension and loss of consciousness, and in known hypersensitivity. <span class="s">[ond-6]</span></li>
 <li>Avoid it in congenital long QT syndrome. <span class="s">[ond-11]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">ond-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a44601b-c31c-4779-a688-28cc4cc75e8b">Ondansetron Injection, USP - prescribing information</a><br><span class="s">Dosage and Administration, section 2.1, emetogenic chemotherapy</span></td><td class="q">Adults and pediatric patients 6 months of age and older: The recommended dosage is 0.15 mg/kg per dose for 3 doses (maximum of 16 mg per dose), infused intravenously over 15 minutes.</td></tr>
 <tr><td class="s">ond-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a44601b-c31c-4779-a688-28cc4cc75e8b">Ondansetron Injection, USP - prescribing information</a><br><span class="s">Dosage and Administration, section 2.1, Important Preparation Instructions</span></td><td class="q">Dilution of Ondansetron Injection in 50 mL of 5% Dextrose Injection or 0.9% Sodium Chloride Injection is required before administration to adult and pediatric patients for the prevention of nausea and vomiting associated with emetogenic chemotherapy.</td></tr>
 <tr><td class="s">ond-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a44601b-c31c-4779-a688-28cc4cc75e8b">Ondansetron Injection, USP - prescribing information</a><br><span class="s">Dosage and Administration, section 2.3 Dosage Adjustment for Patients with Hepatic Impairment</span></td><td class="q">In patients with severe hepatic impairment (Child-Pugh score of 10 or greater), a single maximal daily dose of 8 mg infused over 15 minutes beginning 30 minutes before the start of the emetogenic chemotherapy is recommended.</td></tr>
@@ -96,5 +96,5 @@ a{color:#1a5c8f}
 <tr><td class="s">ond-10</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a44601b-c31c-4779-a688-28cc4cc75e8b">Ondansetron Injection, USP - prescribing information</a><br><span class="s">Clinical Studies, postoperative nausea and vomiting</span></td><td class="q">Repeat Dosing in Adults: In patients who do not achieve adequate control of postoperative nausea and vomiting following a single, prophylactic, preinduction, intravenous dose of ondansetron 4 mg, administration of a second intravenous dose of ondansetron 4 mg postoperatively does not provide additional control of nausea and vomiting.</td></tr>
 <tr><td class="s">ond-11</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a44601b-c31c-4779-a688-28cc4cc75e8b">Ondansetron Injection, USP - prescribing information</a><br><span class="s">Warnings and Precautions, section 5.2 QT Prolongation</span></td><td class="q">Avoid Ondansetron Injection in patients with congenital long QT syndrome.</td></tr>
 <tr><td class="s">ond-12</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a44601b-c31c-4779-a688-28cc4cc75e8b">Ondansetron Injection, USP - prescribing information</a><br><span class="s">Warnings and Precautions, section 5.1 Hypersensitivity Reactions</span></td><td class="q">Hypersensitivity reactions, including anaphylaxis and bronchospasm, have been reported in patients who have exhibited hypersensitivity to other selective 5-HT 3 receptor antagonists.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

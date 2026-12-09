@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -32,11 +32,11 @@ a{color:#1a5c8f}
 <div class="band">Dose, ceiling and monitoring record. It carries the labelled dose, the ceiling on how fast the drug may go in, and what to watch while it goes in. It does not carry kinetics.</div>
 <p class="why">The anticoagulant you dose against a number, not against a feeling: the aPTT decides whether the next bag goes up as it is, and the platelet count decides whether it goes up at all.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> The sign of too much is an aPTT above the target range of 1.5 to 2 times normal, which is what the monitoring schedule exists to catch. <span class="s">[hep-2]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>Heparin sodium injection in 1,000, 5,000, 10,000 and other unit-per-mL vials</td></tr>
 <tr><td>Starting rate</td><td>833 to 1667 units/hour</td></tr>
 <tr><td>Rate ceiling</td><td>Continuous infusion of 20,000 to 40,000 units per 24 hours in 1,000 mL of 0.9% sodium chloride, after an initial 5,000 unit intravenous bolus, in a 68 kg patient, adjusted by laboratory monitoring. The label sets no separate maximum rate: adequacy is judged by the aPTT at 1.5 to 2 times normal, with aPTT, INR and platelet count at baseline and aPTT about every 4 hours at the start.</td></tr>
-</table>
+</table></div>
 <p class="basis">20,000 to 40,000 units per 24 hours is 833 to 1,667 units per hour, and that division is arithmetic on the label's 24 hour figure, which the label states for a 68 kg patient after a 5,000 unit intravenous bolus. The label gives the 24 hour range, not an hourly rate, and says to adjust by laboratory monitoring.</p>
 <h2>Generic name</h2><ul>
 <li>Heparin sodium, given as an intravenous bolus followed by a continuous infusion. <span class="s">[hep-1]</span></li>
@@ -81,11 +81,11 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>The dose is adjusted on laboratory monitoring rather than set once, and the label states the schedule for a 68 kg patient as a basis, not a fixed dose. <span class="s">[hep-1]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">hep-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab">Heparin Sodium Injection - prescribing information</a><br><span class="s">Dosage and Administration, full-dose heparin schedule</span></td><td class="q">Intravenous Infusion Initial dose 5,000 units by intravenous injection, Continuous 20,000 to 40,000 units/24 hours in 1000 mL of 0.9% Sodium Chloride Injection, USP (or in any compatible solution) for infusion. Based on 150 lb (68 kg) patient. Adjust dose based on laboratory monitoring.</td></tr>
 <tr><td class="s">hep-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab">Heparin Sodium Injection - prescribing information</a><br><span class="s">Dosage and Administration, adequacy of dose</span></td><td class="q">Dosage is considered adequate when the activated partial thromboplastin time (aPTT) is 1.5 to 2 times normal or when the whole blood clotting time is elevated approximately 2.5 to 3 times the control value.</td></tr>
 <tr><td class="s">hep-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab">Heparin Sodium Injection - prescribing information</a><br><span class="s">Dosage and Administration, monitoring on continuous infusion</span></td><td class="q">When initiating treatment with Heparin Sodium Injection by continuous intravenous infusion, determine the coagulation status (aPTT, INR, platelet count) at baseline and continue to follow aPTT approximately every 4 hours and then at appropriate intervals thereafter.</td></tr>
 <tr><td class="s">hep-4</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab">Heparin Sodium Injection - prescribing information</a><br><span class="s">Dosage and Administration, mixing</span></td><td class="q">When heparin is added to an infusion solution for continuous intravenous administration, invert the container repeatedly to ensure adequate mixing and prevent pooling of the heparin in the solution.</td></tr>
 <tr><td class="s">hep-5</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7014808d-cec9-4b2c-8eb5-940493e356ab">Heparin Sodium Injection - prescribing information</a><br><span class="s">Dosage and Administration, extracorporeal dialysis</span></td><td class="q">A dose of 25 units/kg to 30 units/kg followed by an infusion rate of 1,500 units/hour to 2,000 units/hour is suggested based on pharmacodynamic data if specific manufacturers' recommendations are not available.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>
