@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 3077 rows, 3077 rest on a source that has been read (its terms permit, or it publishes none), and 0 sit on sources whose
+Of 3120 rows, 3120 rest on a source that has been read (its terms permit, or it publishes none), and 0 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -71,6 +71,7 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | **no terms page** | No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s). | 2026-12-09 |
 | careers.healthscope.com.au | AU | 56 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | Ramsay Health Care UK | GB | 54 | **no terms page** | No terms page exists. Checked in five places on 9 Dec 2026: the careers page footer, the home page footer, /legal-and-regulatory, /website-terms-and-conditions and sitemap.xml. The website terms page serves the patient treatment terms; nothing on the site restricts a reader from listing the postings. The board is the group's own Workday tenant (Ramsay_Careers). | 2026-12-09 |
+| HCA UK | GB | 43 | **no terms page** | No terms page exists. Checked in five places on 9 Dec 2026: the careers page footer, the home page footer, /terms (a 404), the /legal index and sitemap.xml. The /legal index carries a privacy policy and a modern slavery statement only, so no page states what a visitor may do with the site. The board is the group's own Workday tenant (hcahealthcare/hcacareers). | 2026-12-09 |
 | inPA | IT | 35 | **no terms page** | No usage agreement for readers is published on the portal; it carries a privacy policy, and the ministerial decree on the portal governs how public bodies use it. | 2026-12-09 |
 | careers.easternhealth.org.au | AU | 17 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
@@ -125,7 +126,7 @@ The only Jordanian board that carried rows was let in on a copyright line on its
 - **AMH** - 1 postings - read from www.amh.org.bh - robots allowed, checked 9 Dec 2026.
 - **Ibn Al-Nafees** - 1 postings - read from www.ibnalnafees.com - robots allowed, checked 9 Dec 2026.
 
-### United Kingdom (GB) - 116 postings
+### United Kingdom (GB) - 159 postings
 
 Both national routes are out on their own words, so England is covered through the private hospital
 groups' own boards, where the postings and the terms are the group's.
@@ -142,10 +143,10 @@ request.
 
 - **Spire Healthcare** - 62 postings - read from the group's own Oracle Cloud Recruiting tenant (site CX_4001), which its careers site links to. No terms page exists: checked in five places on 9 December 2026 (careers page footer, home page footer, /legal, /legal/terms-and-conditions, sitemap.xml), and the only legal pages are patient treatment terms and a privacy policy. The tenant host is the vendor's; the board, the postings and the careers site are Spire's.
 - **Ramsay Health Care UK** - 54 postings - read from the group's own Workday tenant (Ramsay_Careers). No terms page exists: checked in five places on 9 December 2026 (careers page footer, home page footer, /legal-and-regulatory, /website-terms-and-conditions, sitemap.xml); the website terms page serves the patient treatment terms. Workday answers 429 to a plain scripted request and 200 to the same request from curl, so this board is read with curl.
+- **HCA UK** - 43 postings - read from the group's own Workday tenant (hcahealthcare/hcacareers). No terms page exists: checked in five places on 9 December 2026 (careers page footer, home page footer, /terms which answers 404, the /legal index, sitemap.xml), and the /legal index carries a privacy policy and a modern slavery statement only.
 
 Not covered in England yet: Nuffield Health (its search is at nuffieldhealth.com/jobs-careers and was not
-read in this pass), HCA UK (a Workday tenant of its own, not read in this pass), Circle Health Group (403 to a
-plain request), The London Clinic (/careers is a 404). Manchester University NHS Foundation Trust and Imperial
+read in this pass), Circle Health Group (403 to a plain request), The London Clinic (/careers is a 404). Manchester University NHS Foundation Trust and Imperial
 College Healthcare are out rather than unread: both serve their vacancy lists from Trac's host, which is the
 reason in the exclusions below.
 
