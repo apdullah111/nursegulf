@@ -873,6 +873,9 @@
      accounts on one browser from ever seeing or receiving each other's work. */
   var OWNER_KEY = 'ng.store.owner';
   var pushTimer = null;
+  /* The account's copy as this device last saw it. It is what lets a blank device copy be told
+     apart from a person who deleted their own work. */
+  var cloudSnapshot = null;
 
   function readOwner() { try { return localStorage.getItem(OWNER_KEY) || ''; } catch (e) { return ''; } }
   function writeOwner(uid) {
@@ -885,6 +888,11 @@
 
   function writeLocalStore(value) {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(value)); } catch (e) { /* storage blocked */ }
+  }
+
+  function storeIsEmpty(s) {
+    if (!s) return true;
+    return !Object.keys(s.answers || {}).length && !(s.mocks || []).length && !Object.keys(s.mistakes || {}).length;
   }
 
   function mergeStore(local, cloud) {
@@ -957,6 +965,18 @@
     if (owner && owner !== uid) return;
     var data = readLocalStore();
     if (!data) return;
+    /* A blank store is a device that lost its copy, not a person who deleted their work: nothing on
+       the site clears progress, so a blank store is never worth sending up. When the account has a
+       copy, the device is repaired from it; when this device has not read the account yet, the blank
+       store is simply left alone and the read that is already on its way fills it in. */
+    if (storeIsEmpty(data)) {
+      if (cloudSnapshot && !storeIsEmpty(cloudSnapshot)) {
+        writeLocalStore(cloudSnapshot);
+        writeOwner(uid);
+        announceStore();
+      }
+      return;
+    }
     var res = await client.from('progress').upsert({
       user_id: uid,
       data: data,
@@ -969,6 +989,7 @@
       if ((attempt || 0) < 1) setTimeout(function () { pushProgress((attempt || 0) + 1); }, 4000);
       return;
     }
+    cloudSnapshot = data;
     writeOwner(uid);
   }
 
@@ -1003,6 +1024,7 @@
       return false;
     }
     var cloud = res.data && res.data.data;
+    cloudSnapshot = cloud || null;
     var owner = readOwner();
     var local = readLocalStore();
     var foreign = !!(owner && owner !== uid);
