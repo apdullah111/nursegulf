@@ -227,7 +227,6 @@
       "b2": 8,
       "c1": 2,
       "stated_without_a_modal_word": 7,
-      "name_an_actionable_recognition_route": 2,
       "note": "2.8 per cent state a level and none explains the recognition route, so the advert layer is thin by nature and must never be presented as covering the country. The 7 with a null level are adverts that ask for German without saying how much: they are a finding, not missing data.",
       "counted_from": "the per-posting german_requirement fields under this advert_layer, which is what the page reads",
       "cross_check_by_text": {
@@ -238,13 +237,6 @@
         "c1": 2,
         "pattern": "case-insensitive: (deutsch|german) within 60 characters of (kenntnis|sprache|niveau|fliessend|wort und schrift|erforderlich|voraussetzung), or the reverse within 40 characters. The narrow pattern (deutschkenntnis|sprachkenntnis) gives 16. The broader pattern catches adverts such as a Charite one requiring 'verhandlungssicher ... in deutscher Sprache', which states a requirement without the noun.",
         "note": "a text search over the same 608 texts agrees on the level count exactly (10, eight B2 and two C1) and lands within one advert on the requirement count, because a pattern counts matches where the per-posting field counts postings."
-      },
-      "recognition_route_breakdown": {
-        "adverts_matching_a_route_word": 10,
-        "mean_the_german_state_qualification_the_applicant_must_hold": 8,
-        "advertise_employer_support_or_a_role_in_the_Anerkennungsverfahren": 2,
-        "explain_the_route_itself": 0,
-        "note": "this is why the figure above is 2 and not 5: eight of the ten 'Anerkennung' hits are a requirement on the applicant ('staatliche Anerkennung als Gesundheits- und Krankenpfleger'), not a route the advert explains."
       }
     },
     "readable": {
@@ -1002,6 +994,79 @@
           "evidence": "stated in the advert"
         }
       ]
+    },
+    "recognition_route": {
+      "note": "every advert that mentions a route word, in one of four buckets, each holding the posting id and the clause quoted from the advert. The count of each bucket is the length of its list, so a reader can open any posting and check it.",
+      "population": "10 of the 608 adverts mention Anerkennung, Gleichwertigkeit, Kenntnispruefung, Anpassungslehrgang, Defizitbescheid or Berufsanerkennung at all",
+      "advertised_the_process": {
+        "count": 2,
+        "postings": [
+          {
+            "id": "de-asklepios-8023c75deb",
+            "quote": "Anleitung von Auszubildenden und Mitarbeitern, auch im Anerkennungsprozess"
+          },
+          {
+            "id": "de-asklepios-f341c7ccdf",
+            "quote": "Begleitung, Unterstützung und praktische Anleitung internationaler Mitarbeitender im Anerkennungsverfahren"
+          }
+        ]
+      },
+      "requires_the_german_qualification": {
+        "count": 4,
+        "postings": [
+          {
+            "id": "de-asklepios-8e47599dc4",
+            "quote": "exam. Pflegefachkraft, z. B. staatliche Anerkennung als Gesundheits- und Krankenpfleger"
+          },
+          {
+            "id": "de-asklepios-feddf6e07e",
+            "quote": "staatliche Anerkennung als Gesundheits- und Krankenpfleger, Pflegefachmann bzw. Krankenpfleger"
+          },
+          {
+            "id": "de-charite-berl-71b10e3024",
+            "quote": "Du verfügst über eine staatliche Anerkennung als Gesundheits- und (Kinder-) Krankenpflegefachkraft"
+          },
+          {
+            "id": "de-vivantes-ber-caa08fc1a2",
+            "quote": "Staatliche Anerkennung als Gesundheits- und Krankenpfleger*in oder Anästhesietechnische*r Assistent*in (ATA)"
+          }
+        ]
+      },
+      "requires_experience_after_completed_recognition": {
+        "count": 2,
+        "note": "a fourth bucket, added because these two adverts do say something a foreign nurse can act on, though not about the process itself",
+        "postings": [
+          {
+            "id": "de-charite-berl-15f8224761",
+            "quote": "bei einem im Ausland erworbenen Berufsabschluss: mindestens 1 Jahr Berufserfahrung als anerkannte Pflegekraft in einem deutschen Krankenhaus nach erfolgter Anerkennung"
+          },
+          {
+            "id": "de-charite-berl-a750dcd0cd",
+            "quote": "bei einem im Ausland erworbenen Berufsabschluss: mindestens 1 Jahr Berufserfahrung als anerkannte Pflegekraft in einem deutschen Krankenhaus nach erfolgter Anerkennung"
+          }
+        ]
+      },
+      "mentions_without_either": {
+        "count": 2,
+        "postings": [
+          {
+            "id": "de-asklepios-09aec4f428",
+            "quote": "Sowohl im orthopädischen als auch im gynäkologischen Bereich verfügen wir über AHB-Anerkennungen",
+            "why": "recognitions of the clinic as a rehabilitation provider, nothing to do with a nurse's qualification"
+          },
+          {
+            "id": "de-asklepios-8b81f5a9f6",
+            "quote": "Attraktive Vergütung nach BV Lohn 2.0 mit Anerkennung deiner Berufserfahrung",
+            "why": "recognition of experience in the pay scale, not a licensing route"
+          }
+        ]
+      },
+      "explains_the_route_itself": 0,
+      "overlap": {
+        "inside_the_17_german_requirement_postings": 0,
+        "note": "checked by id against advert_layer.german_requirement.postings: none of the ten is in the seventeen. A requirement to already hold the German qualification, or to have worked a year after recognition, is a statement about the applicant's status, not about how much German she speaks."
+      },
+      "correction": "the scalar this replaces said 5 adverts name an actionable recognition route. Read advert by advert, two advertise the process or support with it, four require the German qualification, two require a year of experience after completed recognition, and two are unrelated uses of the word. None explains the route."
     }
   },
   "fetch_limits": [
@@ -1025,12 +1090,14 @@
   },
   "claims_the_page_may_make": [
     "this post fits your qualification and your clinical area",
-    "before you can be hired at all, this Land requires recognition and, where verified, a language level; 17 of the 608 adverts state a German requirement and 10 of those name a level, and where an advert states one the advert wins"
+    "before you can be hired at all, this Land requires recognition and, where verified, a language level; 17 of the 608 adverts state a German requirement and 10 of those name a level, and where an advert states one the advert wins",
+    "4 of the 608 German adverts require the applicant to already hold the German state qualification, and 2 more require a year of work as a recognised nurse in a German hospital after recognition: those postings are closed to an international nurse until she is recognised, whatever her German"
   ],
   "claims_the_page_may_not_make": [
     "that a nurse matches a German job, without the recognition and language gates stated",
     "that the German adverts state a level as a rule: 10 of 608 name a level and 7 ask for German without saying how much",
-    "that any advert explains how recognition works: none of the 608 does"
+    "that any advert explains how recognition works: none of the 608 does",
+    "that any German advert explains the recognition process: none of the 608 does, and two advertise a role that supports international staff through it"
   ],
   "renderer_constraints": [
     "The feed carries a city, not a Land. The page may state the Land rule and show the Land table; it may not say which Land a posting is in, or what applies to the posting in front of the reader.",
