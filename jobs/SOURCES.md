@@ -121,7 +121,11 @@ The only Jordanian board that carried rows was let in on a copyright line on its
 
 ### United Kingdom (GB) - no board in the feed yet
 
-The national board, NHS Jobs, does not allow its postings to be republished, so England is being rebuilt from NHS trusts own career sites. That work is in progress and nothing is listed from the national board today.
+The national board, NHS Jobs, is out on its own words. Its acceptable use page (jobs.nhs.uk/candidate/acceptable-use,
+read 9 December 2026) says you agree not to "copy, reproduce, distribute, republish, download, display, post or
+transmit in any form or by any means any of the content on NHS Jobs except as permitted above", and not to use the
+site "for commercial purposes without obtaining our prior written agreement". England is being rebuilt from NHS
+trusts' own career sites; that work is in progress and nothing is listed from the national board.
 
 ### Ireland (IE) - 44 postings
 
@@ -165,7 +169,11 @@ Job Bank Canada, the only Canadian board this feed read, prohibits automated acc
 
 ### Singapore (SG) - no board in the feed yet
 
-MyCareersFuture does not allow its postings to be republished, so Singapore is being rebuilt from the hospital groups own boards. Nothing is listed today.
+MyCareersFuture is out on its own words. Its terms of use (mycareersfuture.gov.sg/terms-of-use, read 9 December
+2026) say "You will not reproduce, distribute, publicly display, publicly perform, communicate to the public,
+create derivative works from or otherwise use and exploit any Website Content or the Services except as permitted
+by these Terms", and that no part of any works on the site may be reproduced or transmitted "without written
+permission from SWDA". Singapore is being rebuilt from the hospital groups' own boards; nothing is listed today.
 
 ### Egypt (EG) - 4 postings
 
