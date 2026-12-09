@@ -407,12 +407,6 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
       ) : null}
 
       {c.note ? <p className="iv-note">{c.note}</p> : null}
-      {c.listed ? (
-        <a className="iv-badge" href={c.listed.url} target="_blank" rel="noopener noreferrer">
-          {c.listed.label}
-        </a>
-      ) : null}
-
       {n ? (
         <div className="iv-switch" role="tablist" aria-label="How to use this set">
           <button
