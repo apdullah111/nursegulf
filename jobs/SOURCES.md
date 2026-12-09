@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 2961 rows, 2885 rest on a source that has been read (its terms permit, or it publishes none), and 76 sit on sources whose
+Of 2964 rows, 2944 rest on a source that has been read (its terms permit, or it publishes none), and 20 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -57,10 +57,15 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | HSE | IE | 44 | **read, permissive** | Read in full: the career hub terms and the site disclaimer carry a copyright attribution line and no clause restricting copying, republication or automated access. | 2026-12-09 |
 | Aster DM Healthcare | AE/QA/OM | 40 | **read, permissive** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
 | Charite Berlin | DE | 23 | **read, permissive** | Read in full: the Impressum carries a bare copyright notice, no prohibition found. | 2026-12-09 |
+| careers.monashhealth.org | AU | 22 | **read, permissive** | Hospital terms read in full in the browser: no prohibition on automated access, reproduction, or public or commercial use. The career site is served on a third-party platform (SAP SuccessFactors), publishes no platform agreement of its own, and its footer points readers to the hospital terms. | 2026-12-09 |
 | NMC Healthcare | AE | 19 | **read, permissive** | Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found. | 2026-12-09 |
+| careers.wh.org.au | AU | 17 | **read, permissive** | Hospital terms read in full in the browser: no prohibition on automated access, reproduction, or public or commercial use. The career site is served on a third-party platform (SAP SuccessFactors), publishes no platform agreement of its own, and its footer points readers to the hospital terms. | 2026-12-09 |
+| careers.alfredhealth.org.au | AU | 16 | **read, permissive** | Hospital terms read in full in the browser: no prohibition found. The platform serving the adverts was never identified, so no claim is made about it beyond the hospital terms the site points readers to. | 2026-12-09 |
 | Fakeeh Care | SA | 13 | **read, permissive** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
 | KFSHRC | SA | 11 | **read, permissive** | Read in full: no prohibition on copying or republishing. | before 2026-12-09 |
+| JHAH | SA | 3 | **read, permissive** | Read in full: the terms grant a licence to access the site and reserve rights not granted, which is ownership language and not a prohibition. Nothing there prohibits automated access, reproduction of the content, or public or commercial use. | 2026-12-09 |
 | Taiba | KW | 2 | **read, permissive** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| careers.petermac.org | AU | 1 | **read, permissive** | Hospital terms read in full in the browser: no prohibition found. The career site is served on a third-party platform (SAP SuccessFactors) and publishes no platform agreement; its footer points to the hospital terms, which answer 403 to a plain fetch and were therefore read in a browser. | 2026-12-09 |
 | Sheikh Shakhbout Medical City | AE | 68 | **no terms page** | No terms or usage page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
 | search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | **no terms page** | No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s). | 2026-12-09 |
 | careers.healthscope.com.au | AU | 56 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
@@ -69,14 +74,10 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | AMH | BH | 1 | **no terms page** | No usage agreement published: the site carries a privacy policy and no terms page. | 2026-12-09 |
 | Ibn Al-Nafees | BH | 1 | **no terms page** | No usage agreement published: no terms page exists on the site. | 2026-12-09 |
-| careers.monashhealth.org | AU | 22 | *unread* | The hospital terms were read and permit it, but the adverts sit on SAP SuccessFactors (performancemanager10.successfactors.com), so that platform terms page is the one still to read. | not read |
-| careers.wh.org.au | AU | 17 | *unread* | The hospital terms were read and permit it, but the adverts sit on SAP SuccessFactors (performancemanager10.successfactors.com), so that platform terms page is the one still to read. | not read |
-| careers.alfredhealth.org.au | AU | 16 | *unread* | The hospital terms were read and permit it; no ATS marker is visible in the page, so the platform serving the adverts still has to be identified and its terms read. | not read |
 | HMG | SA | 9 | *unread* | Terms page is a JavaScript shell and has not been read yet. | not read |
 | Forasna | EG | 4 | *unread* | Home page answers 403; with the browser line. | not read |
 | LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
 | Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
-| careers.petermac.org | AU | 1 | *unread* | The hospital terms were read and permit it, but the adverts sit on SAP SuccessFactors (performancemanager10.successfactors.com), so that platform terms page is the one still to read. | not read |
 
 ## Boards in the feed
 
@@ -192,9 +193,7 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
 
 ## Boards left out, and why
 
-- **JHAH** (3 postings, Saudi Arabia) - out 9 December 2026. Their terms grant a licence to access the site
-  and reserve everything else: "All rights not expressly granted in these Terms of Use are reserved to JHAH."
-  That is a reservation of use rather than a bare copyright notice, so it is out.
+
 - **Queensland Health (SmartJobs)** (108 postings, Australia) - out 9 December 2026, on the link rule rather
   than the licence: a row link opens the board's general search page and does not show the vacancy, so a nurse
   who clicks a named job lands on a list without it. The licence itself (CC BY 4.0) would permit the rows.

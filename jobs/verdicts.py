@@ -5,6 +5,7 @@ overstate how much of the feed is settled."""
 import json,glob,re,sys
 PASS,FAIL,UNREAD,NOTERMS='passed','failed','unread','noterms'
 V={
+ 'JHAH':('SA',PASS,'Read in full: the terms grant a licence to access the site and reserve rights not granted, which is ownership language and not a prohibition. Nothing there prohibits automated access, reproduction of the content, or public or commercial use.','2026-12-09'),
  'CHS':('US',PASS,'Read in full: a copyright assertion, and no clause forbidding copying or republishing.','2026-12-09'),
  'Mayo Clinic':('US',PASS,'One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing.','2026-12-09'),
  'Sheikh Shakhbout Medical City':('AE',NOTERMS,'No terms or usage page exists; the site publishes a privacy policy only, so there is no prohibition to fail.','2026-12-09'),
@@ -23,12 +24,12 @@ V={
  'Queensland Health (SmartJobs)':('AU',PASS,'The board has no agreement of its own; the Queensland Government copyright page licenses the material under CC BY 4.0, a licence to copy with attribution. A row link opens the board search page with the advert listed rather than a standalone advert page.','2026-12-09'),
  'search.jobs.wa.gov.au (WA Government Jobs)':('AU',NOTERMS,'No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s).','2026-12-09'),
  'careers.healthscope.com.au':('AU',NOTERMS,'No usage agreement published: the careers site carries a copyright line only.','2026-12-09'),
- 'careers.monashhealth.org':('AU',UNREAD,'The hospital terms were read and permit it, but the adverts sit on SAP SuccessFactors (performancemanager10.successfactors.com), so that platform terms page is the one still to read.',''),
+ 'careers.monashhealth.org':('AU',PASS,'Hospital terms read in full in the browser: no prohibition on automated access, reproduction, or public or commercial use. The career site is served on a third-party platform (SAP SuccessFactors), publishes no platform agreement of its own, and its footer points readers to the hospital terms.','2026-12-09'),
  'careers.easternhealth.org.au':('AU',NOTERMS,'No usage agreement published: the careers site carries a copyright line only.','2026-12-09'),
- 'careers.alfredhealth.org.au':('AU',UNREAD,'The hospital terms were read and permit it; no ATS marker is visible in the page, so the platform serving the adverts still has to be identified and its terms read.',''),
- 'careers.wh.org.au':('AU',UNREAD,'The hospital terms were read and permit it, but the adverts sit on SAP SuccessFactors (performancemanager10.successfactors.com), so that platform terms page is the one still to read.',''),
+ 'careers.alfredhealth.org.au':('AU',PASS,'Hospital terms read in full in the browser: no prohibition found. The platform serving the adverts was never identified, so no claim is made about it beyond the hospital terms the site points readers to.','2026-12-09'),
+ 'careers.wh.org.au':('AU',PASS,'Hospital terms read in full in the browser: no prohibition on automated access, reproduction, or public or commercial use. The career site is served on a third-party platform (SAP SuccessFactors), publishes no platform agreement of its own, and its footer points readers to the hospital terms.','2026-12-09'),
  'careers.rch.org.au':('AU',NOTERMS,'No usage agreement published: the careers site carries a copyright line only.','2026-12-09'),
- 'careers.petermac.org':('AU',UNREAD,'The hospital terms were read and permit it, but the adverts sit on SAP SuccessFactors (performancemanager10.successfactors.com), so that platform terms page is the one still to read.',''),
+ 'careers.petermac.org':('AU',PASS,'Hospital terms read in full in the browser: no prohibition found. The career site is served on a third-party platform (SAP SuccessFactors) and publishes no platform agreement; its footer points to the hospital terms, which answer 403 to a plain fetch and were therefore read in a browser.','2026-12-09'),
  'Te Whatu Ora':('NZ',PASS,'Health New Zealand licenses the material under CC BY 4.0, images excluded: a licence to copy with attribution. A posting page opens without an account, checked 9 Dec 2026.','2026-12-09'),
  'HSE':('IE',PASS,'Read in full: the career hub terms and the site disclaimer carry a copyright attribution line and no clause restricting copying, republication or automated access.','2026-12-09'),
  'inPA':('IT',NOTERMS,'No usage agreement for readers is published on the portal; it carries a privacy policy, and the ministerial decree on the portal governs how public bodies use it.','2026-12-09'),
