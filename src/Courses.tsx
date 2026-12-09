@@ -10,6 +10,10 @@ import { Empty, feedEmptyCopy } from './Empty';
 
 type Part = 'courses' | 'events' | 'diplomas';
 
+/** Which parts have a feed file behind them at all. A tab follows the supply, not the row count:
+    a failed load keeps its tab, an absent feed does not get one. */
+const FEED_PUBLISHED: Record<Part, boolean> = { courses: true, diplomas: false, events: true };
+
 const ON = 'Online';
 
 /** a fact the file did not carry shows a quiet dash */
@@ -269,8 +273,19 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
     { key: 'diplomas', label: 'Diplomas', count: diplomaRows.length },
     { key: 'events', label: 'Events', count: eventRows.length },
   ];
+  /* A tab is a promise that a section exists. It comes off only when there is no feed behind it at
+     all: /diplomas/ has no feed file, so its tab can only ever open "there are none yet". A part
+     whose feed exists keeps its tab even while the load is failing, because the supply is real and
+     the failure is ours to fix - hiding it would bury the rows rather than repair them. The count
+     is drawn only when it is known, so a failed load shows the label and no figure. When one tab
+     is left the bar goes too: a strip holding a single tab is a control with nothing to choose. */
+  const shownTabs = tabs.filter((t) => FEED_PUBLISHED[t.key]);
 
   const reload = part === 'courses' ? reloadCourses : part === 'diplomas' ? reloadDiplomas : reloadEvents;
+
+  /* The events feed exists and serves rows, so an empty events page is a failed read, not a section
+     with no supply. It says so and tells the reader what to do; it does not offer a retry, because
+     a control that can only redraw the same card reads as a broken page with a button on it. */
 
   return (
     <>
@@ -279,16 +294,15 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
         <p className="ui-lede">{part === 'courses' ? coursesSub(courses) : SUBS[part]}</p>
       </div>
 
-      <div className="sec-tabs" data-browse role="tablist" aria-label="Courses, diplomas and events">
-        {/* All three stay on the row when a feed is empty. The tab is how the
-            section is reached, so hiding it on a zero count left a visitor
-            looking at a blank strip with no way across to the other two. */}
-        {tabs.map((t) => (
-          <button key={t.key} role="tab" aria-selected={part === t.key} className={part === t.key ? 'on' : ''} onClick={() => onPart(t.key)}>
-            {t.label}{t.count > 0 && <b>{t.count}</b>}
-          </button>
-        ))}
-      </div>
+      {shownTabs.length > 1 && (
+        <div className="sec-tabs" data-browse role="tablist" aria-label="Courses, diplomas and events">
+          {shownTabs.map((t) => (
+            <button key={t.key} role="tab" aria-selected={part === t.key} className={part === t.key ? 'on' : ''} onClick={() => onPart(t.key)}>
+              {t.label}{t.count > 0 && <b>{t.count}</b>}
+            </button>
+          ))}
+        </div>
+      )}
 
       {total > 0 && (
         <div className="jobs-meta">
@@ -300,8 +314,17 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
       {total === 0 ? (
         <Empty
           kind={activeFeed.kind === 'error' ? 'down' : 'list'}
-          {...feedEmptyCopy(activeFeed.kind === 'ok' ? 'empty' : activeFeed.kind, WHAT[part])}
-          actions={<button className="btn s" onClick={reload}><IconRefresh size={16} stroke={2} />Try again</button>}
+          {...(part === 'events' && activeFeed.kind !== 'ok'
+            ? { title: 'The events list did not load', body: 'Reload in a moment. The events exist and the page could not read the feed.' }
+            : feedEmptyCopy(activeFeed.kind === 'ok' ? 'empty' : activeFeed.kind, WHAT[part]))}
+          /* A retry belongs on a feed that failed. On a feed that loaded and is empty, or was
+             never published, the same button can only produce the same card again, which tells
+             the reader a feed exists and is failing. Those states get no action at all. */
+          actions={
+            activeFeed.kind === 'error'
+              ? <button className="btn s" onClick={reload}><IconRefresh size={16} stroke={2} />Try again</button>
+              : undefined
+          }
         />
       ) : (
         <>

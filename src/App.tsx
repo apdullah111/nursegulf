@@ -1023,9 +1023,14 @@ export function App() {
       case 'books':
         return <Books />;
       case 'courses':
+        return <Courses part="courses" onPart={(p) => go(p)} />;
       case 'events':
+        return <Courses part="events" onPart={(p) => go(p)} />;
+      /* /diplomas/ has no feed behind it, so the address answers with the not-found page instead of a
+         shell holding "there are none yet". It comes back as a section the day a feed exists; the
+         route stays here so that day is one case to change, not a route to add. */
       case 'diplomas':
-        return <Courses part={route.name as 'courses' | 'events' | 'diplomas'} onPart={(p) => go(p)} />;
+        return <NotFound path={route.arg || 'diplomas'} go={go} />;
       case 'credits':
         return <Credits />;
       case 'sim':

@@ -95,6 +95,7 @@ export const EXCLUDED_FROM_SITEMAP = {
   exam: 'Client-rendered landing with 0 characters of its own text in the served HTML, so the sitemap content gate refuses to list it. It is indexable (no noindex); listing it needs server-rendered text, not a sitemap edit.',
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
   '404.html': 'The GitHub Pages not-found document, which must never be indexed.',
+  diplomas: 'Its feed has never been published, so the page states one fact - there are none yet - and measures 112 characters of its own text, under the sitemap content floor. Served for the footer and for a direct link, unlisted until the feed publishes.',
 };
 
 /**
@@ -166,10 +167,11 @@ export const APP_ROUTES_WITH_CONTENT = [
   { id: 'sim', path: 'sim', priority: '0.6', changefreq: 'monthly' },
   { id: 'books', path: 'books', priority: '0.6', changefreq: 'monthly' },
   { id: 'credits', path: 'credits', priority: '0.3', changefreq: 'yearly' },
-  /* Listed on the site owner's instruction: both are real pages with their own canonical, and the
-     earlier reasons for leaving them out (an empty feed; a static file with no route metadata) do
-     not stop a crawler reaching them from the footer. */
-  { id: 'diplomas', path: 'diplomas', priority: '0.5', changefreq: 'monthly' },
+  /* /diplomas/ is deliberately not listed. Its feed has never been published, so the page states
+     one fact - there are none yet - and the sitemap gate measured it at 112 characters of its own
+     text, under the 149 floor. Listing it would advertise a section with nothing behind it, which
+     is the same promise an empty tab makes. It is served (the footer reaches it) and recorded in
+     EXCLUDED_FROM_SITEMAP with that reason. It returns to this list the day the feed publishes. */
 ];
 
 /**

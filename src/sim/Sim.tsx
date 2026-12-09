@@ -9,6 +9,11 @@ import { gaugeOf, setCannulaGauge } from './gauges';
 import { byId } from './pharmacology';
 import bayPhoto from './bay-photo-room.webp';
 import { CATEGORIES, ITEMS, classById, itemsIn, LABEL_STANDARD } from './inventory';
+
+/* A cabinet drawer is offered only when something is in it. Three of the eight categories declare
+   classes that hold no item yet, so they opened an empty shelf under a name that promised drugs.
+   The filter is on the stock, not on a list of ids: a drawer comes back the day its first item does. */
+const STOCKED = CATEGORIES.filter((c) => itemsIn(c).length > 0);
 import { ItemArt, hasArt, mlOf } from './ItemArt';
 import { DRUGS, CRYSTALLOID, NORADRENALINE, ADRENALINE, UNIT_DECIMALS, UNIT_LABEL } from './pharmacology';
 import { Bay } from './Bay';
@@ -128,7 +133,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
     setVentUi((v) => ({ ...v, ...patch }));
     simRef.current?.setVent(patch);
   };
-  const [cat, setCat] = useState(CATEGORIES[0].id);
+  const [cat, setCat] = useState(STOCKED[0].id);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
   const [guide, setGuide] = useState(false);
@@ -618,11 +623,11 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
   };
 
   const items = useMemo(() => {
-    const list = q.trim() ? ITEMS.filter((i) => (i.name + ' ' + (i.generic || '') + ' ' + i.use).toLowerCase().includes(q.toLowerCase())) : itemsIn(CATEGORIES.find((c) => c.id === cat)!);
+    const list = q.trim() ? ITEMS.filter((i) => (i.name + ' ' + (i.generic || '') + ' ' + i.use).toLowerCase().includes(q.toLowerCase())) : itemsIn(STOCKED.find((c) => c.id === cat)!);
     return list;
   }, [q, cat]);
 
-  const active = CATEGORIES.find((c) => c.id === cat)!;
+  const active = STOCKED.find((c) => c.id === cat)!;
 
   const selItem = sel ? ITEMS.find((i) => i.id === sel) : null;
   const selDrug = selItem?.drugId ? DRUGS.find((d) => d.id === selItem.drugId) : null;
@@ -1108,7 +1113,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
         </div>
         <div className="sim-cats-wrap" data-fade={catFade}>
         <div className="sim-cats" role="tablist" ref={catRow} onScroll={catFadeNow}>
-          {CATEGORIES.map((c) => (
+          {STOCKED.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id && !q} className={cat === c.id && !q ? 'on' : ''} onClick={() => { setCat(c.id); setQ(''); }}>
               {c.name}<i>{itemsIn(c).length || '0'}</i>
             </button>
