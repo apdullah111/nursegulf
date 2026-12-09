@@ -21,8 +21,13 @@ window.NURSEGULF_AUTH = {
    * page asks for one while this is false. See supabase/admin-queries.sql for
    * the administrator's side, kept for that day. */
   emailCodesEnabled: false,
-  /* Password recovery would also need an email that arrives on its own, so it
-   * stays off. While it is false the "Forgot your password?" link is hidden
-   * instead of leading to a step that cannot send anything. */
+  /* Email confirmation. OFF means what happens today: an account is created and usable in the
+   * same breath, with no email and no code, so nothing about signing up depends on a mailbox.
+   * Turn it on only when the sender is live and a code has actually arrived at a real address,
+   * because with it on a signup that never gets the code never gets an account. The templates
+   * it sends are in docs/account-emails.md and supabase/templates/. */
+  emailConfirmationEnabled: false,
+  /* Password recovery by email, same rule: it needs a mailer that arrives on its own, so it
+   * stays off and the "Forgot your password?" link stays hidden until one exists. */
   passwordRecoveryEnabled: false
 };

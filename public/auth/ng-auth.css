@@ -171,6 +171,49 @@
 .ng-input[aria-invalid="true"] { border-color: rgba(248, 113, 113, 0.7); }
 .ng-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16); }
 .ng-form-field--pw .ng-input { padding-right: 62px; }
+
+/* Country code and number share one field: the picker is the left-hand part of the input, so the
+   two cannot drift apart and the number still has the full width on a phone. */
+.ng-dial {
+  flex: none;
+  height: 42px;
+  max-width: 128px;
+  margin-right: 6px;
+  padding: 0 24px 0 10px;
+  border: 1px solid var(--ng-line);
+  border-radius: 12px;
+  background-color: rgba(220, 238, 242, 0.045);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2393a7ab' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  color: var(--ng-text);
+  font: inherit;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.ng-dial:hover { border-color: var(--ng-line-strong); }
+.ng-dial:focus {
+  outline: none;
+  border-color: rgba(45, 212, 191, 0.75);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+.ng-dial option { background: var(--ng-bg-2); color: var(--ng-text); }
+
+/* The six-digit code is the only thing on its screen, so it is set large enough to read back
+   from an inbox without squinting, with the digits spaced as one group. */
+.ng-code-input {
+  height: 52px;
+  font-size: 24px;
+  letter-spacing: 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.ng-code-input::placeholder { letter-spacing: 8px; }
 .ng-reveal {
   position: absolute;
   right: 6px;
@@ -495,6 +538,8 @@
   .ng-tabs { margin-bottom: 8px; }
   .ng-tab { height: 28px; }
   .ng-input { height: 36px; }
+  .ng-dial { height: 36px; font-size: 12.5px; max-width: 112px; }
+  .ng-code-input { height: 46px; font-size: 22px; }
   .ng-form-field { margin-bottom: 4px; }
   .ng-form-field label { margin-bottom: 2px; }
   .ng-hint { margin-top: 2px; line-height: 1.3; }

@@ -1,0 +1,33 @@
+<!--
+  NurseGulf - the password reset email, sent when someone asks for a reset link.
+
+  Where it goes: Supabase -> Authentication -> Emails -> Templates -> "Reset password".
+    Subject:  Reset your NurseGulf password
+    Body:     the markup below, pasted as-is.
+
+  {{ .ConfirmationURL }} is the single-use reset link. It is a link rather than a button because a
+  button is a picture in most mail clients: this one survives a client that blocks images, and it
+  can be copied by hand if the click does not work.
+
+  The "one hour" and "works once" sentences must match the project's email OTP expiration (3600
+  seconds by default). Change them with the setting, not after it.
+
+  Nothing here says whether the address has an account, so the email cannot be used to find out
+  who is registered.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset your NurseGulf password</title>
+</head>
+<body style="margin:0;padding:28px 22px;background:#ffffff;color:#111827;">
+  <div style="max-width:520px;margin:0 auto;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 14px;">We got a request to reset the password on your NurseGulf account.</p>
+    <p style="margin:0 0 22px;font-size:17px;"><a href="{{ .ConfirmationURL }}" style="color:#0f766e;">Reset the password</a></p>
+    <p style="margin:0 0 18px;">The link works once and expires in one hour.</p>
+    <p style="margin:0;font-size:13px;color:#6b7280;">If you did not ask for this, ignore this email. Your password has not changed.</p>
+  </div>
+</body>
+</html>

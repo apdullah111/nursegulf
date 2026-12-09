@@ -1,0 +1,239 @@
+<!--
+  An offline harness for the account dialog: no network, no Supabase project, no real account.
+
+  It stands in a stub auth client, loads the real public/auth/ng-auth.js, config.js and CSS, and
+  drives every screen so the flows can be checked after any change to them.
+
+  How to run, from the repository root, with Chrome installed:
+
+    google-chrome-stable --headless=new --no-sandbox --virtual-time-budget=9000 \
+      --dump-dom "file://$PWD/tests/auth-harness/test.html?confirm=0" | sed -n 's/.*<pre id="out">//p'
+
+  test.html?confirm=0   signs up with the confirmation flag off: the person goes straight in
+  test.html?confirm=1   the code screen, a wrong code, an expired code, the right code, resend
+  test.html?recovery=1&mode=link&code=abc123   a reset link lands and opens "choose a new password"
+  index.html?state=signup   any single screen, for a screenshot: signup, signup-filled, signup-error,
+                            code, code-error, code-ok, recover, recover-sent, newpass, signin, menu
+
+  The stub answers from memory. It proves the screens and the calls they make, not that Supabase
+  accepts them; that needs one real signup once the sender is live.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auth harness</title>
+<link rel="stylesheet" href="../../public/auth/ng-auth.css">
+<style>
+  /* test only: the dialog fades in over 160ms, and a headless screenshot can catch it mid-fade */
+  .ng-overlay, .ng-card, .ng-toast { transition: none !important; opacity: 1 !important; }
+  html, body { margin: 0; height: 100%; background: #0b1417; }
+  body { font-family: system-ui, sans-serif; color: #e8f2f4; }
+  .site { padding: 24px; }
+  button.site-btn { padding: 10px 14px; border-radius: 10px; border: 1px solid #2dd4bf; background: transparent; color: #2dd4bf; font: inherit; }
+</style>
+</head>
+<body>
+<div class="site">
+  <h1 style="font-size:20px">NurseGulf harness</h1>
+  <button class="site-btn" id="open-signup" type="button">Create account</button>
+  <button class="site-btn" id="open-signin" type="button">Sign in</button>
+</div>
+
+<script>
+/* A stand-in for the Supabase client, so every screen can be driven with no network and no real
+   account. Only the calls ng-auth.js actually makes are implemented. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var confirmOn = q.get('confirm') === '1';
+  window.__sent = [];
+
+  function builder(table) {
+    var res = { data: null, error: null };
+    if (table === 'profiles') res = { data: { full_name: 'Ahmed Hassan', phone: '+201042204019', email: 'ahmed@example.com', created_at: null, verified_at: null }, error: null };
+    var api = {
+      select: function () { return api; },
+      eq: function () { return api; },
+      order: function () { return api; },
+      limit: function () { return api; },
+      maybeSingle: function () { return Promise.resolve(res); },
+      single: function () { return Promise.resolve(res); },
+      upsert: function () { return api; },
+      update: function () { return api; },
+      insert: function () { return api; },
+      delete: function () { return api; },
+      then: function (ok) { return Promise.resolve(res).then(ok); }
+    };
+    return api;
+  }
+
+  var listeners = [];
+  var session = null;
+  function makeSession(email) {
+    return { access_token: 'stub', refresh_token: 'stub', user: { id: 'u1', email: email, user_metadata: { full_name: 'Ahmed Hassan', phone: '+201042204019' } } };
+  }
+
+  var client = {
+    auth: {
+      getSession: function () { return Promise.resolve({ data: { session: session }, error: null }); },
+      onAuthStateChange: function (cb) { listeners.push(cb); return { data: { subscription: { unsubscribe: function () {} } } }; },
+      signUp: function (args) {
+        window.__sent.push({ call: 'signUp', args: args });
+        if (confirmOn) return Promise.resolve({ data: { user: { id: 'u2', email: args.email, identities: [{}] }, session: null }, error: null });
+        session = makeSession(args.email);
+        return Promise.resolve({ data: { user: session.user, session: session }, error: null });
+      },
+      resend: function (args) { window.__sent.push({ call: 'resend', args: args }); return Promise.resolve({ data: {}, error: null }); },
+      verifyOtp: function (args) {
+        window.__sent.push({ call: 'verifyOtp', args: args });
+        if (String(args.token) === '000000') return Promise.resolve({ data: {}, error: { message: 'Token has expired or is invalid' } });
+        session = makeSession(args.email);
+        listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
+        return Promise.resolve({ data: { session: session, user: session.user }, error: null });
+      },
+      resetPasswordForEmail: function (email, opts) { window.__sent.push({ call: 'resetPasswordForEmail', args: { email: email, opts: opts } }); return Promise.resolve({ data: {}, error: null }); },
+      exchangeCodeForSession: function (code) { window.__sent.push({ call: 'exchangeCodeForSession', args: { code: code } }); session = makeSession('reset@example.com'); listeners.forEach(function (cb) { cb('SIGNED_IN', session); }); return Promise.resolve({ data: { session: session }, error: null }); },
+      setSession: function (t) { window.__sent.push({ call: 'setSession', args: t }); session = makeSession('reset@example.com'); return Promise.resolve({ data: { session: session }, error: null }); },
+      updateUser: function (args) { window.__sent.push({ call: 'updateUser', args: args }); return Promise.resolve({ data: { user: session && session.user }, error: null }); },
+      signOut: function () { session = null; return Promise.resolve({ error: null }); },
+      signInWithPassword: function (args) {
+        window.__sent.push({ call: 'signInWithPassword', args: args });
+        if (args.password === 'wrong') return Promise.resolve({ data: {}, error: { message: 'Invalid login credentials' } });
+        if (args.password === 'unconfirmed') return Promise.resolve({ data: {}, error: { message: 'Email not confirmed' } });
+        session = makeSession(args.email);
+        listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
+        return Promise.resolve({ data: { session: session, user: session.user }, error: null });
+      }
+    },
+    from: function (table) { return builder(table); }
+  };
+
+  window.supabase = { createClient: function () { return client; } };
+})();
+</script>
+<script src="../../public/auth/config.js"></script>
+<script>
+  var q2 = new URLSearchParams(location.search);
+  if (q2.get('confirm') === '1') {
+    window.NURSEGULF_AUTH.emailConfirmationEnabled = true;
+    window.NURSEGULF_AUTH.passwordRecoveryEnabled = true;
+  }
+  if (q2.get('recovery') === '1') {
+    window.NURSEGULF_AUTH.passwordRecoveryEnabled = true;
+  }
+</script>
+<script src="../../public/auth/ng-auth.js"></script>
+<script>
+/* ?state= drives one screen and leaves it there for the screenshot. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var state = q.get('state') || '';
+  function fill(sel, value) {
+    var el = document.querySelector(sel);
+    if (!el) throw new Error('missing ' + sel);
+    el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  function submit() {
+    var f = document.querySelector('.ng-card form');
+    f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  }
+  function settle(ms) { return new Promise(function (r) { setTimeout(r, ms || 250); }); }
+
+  window.__run = async function () {
+    await settle(150);
+    if (state === 'signup') { window.NurseGulfAuth.open('signup'); return; }
+    if (state === 'signup-error') {
+      window.NurseGulfAuth.open('signup');
+      await settle(80);
+      fill('#ng-name', 'Ahmed Hassan');
+      fill('#ng-email', 'ahmed@example.com');
+      fill('#ng-phone', '');
+      fill('#ng-password', 'short');
+      submit();
+      return;
+    }
+    if (state === 'signup-filled') {
+      window.NurseGulfAuth.open('signup');
+      await settle(80);
+      fill('#ng-name', 'Ahmed Hassan');
+      fill('#ng-email', 'ahmed@example.com');
+      var dial = document.querySelector('.ng-dial');
+      dial.value = '+966';
+      fill('#ng-phone', '0512345678');
+      fill('#ng-password', 'NurseGulf2026');
+      document.querySelector('#ng-consent').checked = true;
+      return;
+    }
+    if (state === 'code') {
+      window.NurseGulfAuth.open('signup');
+      await settle(80);
+      fill('#ng-name', 'Ahmed Hassan');
+      fill('#ng-email', 'ahmed@example.com');
+      fill('#ng-phone', '1001234567');
+      fill('#ng-password', 'NurseGulf2026');
+      document.querySelector('#ng-consent').checked = true;
+      submit();
+      await settle(200);
+      return;
+    }
+    if (state === 'code-error') {
+      await window.__runCodeFirst();
+      fill('#ng-code', '000000');
+      submit();
+      await settle(200);
+      return;
+    }
+    if (state === 'code-ok') {
+      await window.__runCodeFirst();
+      fill('#ng-code', '482913');
+      submit();
+      await settle(300);
+      return;
+    }
+    if (state === 'recover') { window.NurseGulfAuth.open('recover'); return; }
+    if (state === 'recover-sent') {
+      window.NurseGulfAuth.open('recover');
+      await settle(80);
+      fill('#ng-email', 'ahmed@example.com');
+      submit();
+      await settle(250);
+      return;
+    }
+    if (state === 'newpass') { window.NurseGulfAuth.open('newpass'); return; }
+    if (state === 'signin') { window.NurseGulfAuth.open('signin'); return; }
+    if (state === 'menu') {
+      window.NurseGulfAuth.open('signin');
+      await settle(80);
+      fill('#ng-email', 'ahmed@example.com');
+      fill('#ng-password', 'NurseGulf2026');
+      submit();
+      await settle(400);
+      var done = document.querySelector('.ng-done .ng-submit');
+      if (done) done.click();
+      await settle(250);
+      var chip = document.querySelector('.ng-auth-user');
+      if (chip) chip.click();
+      await settle(300);
+      return;
+    }
+  };
+
+  window.__runCodeFirst = async function () {
+    window.NurseGulfAuth.open('signup');
+    await settle(80);
+    fill('#ng-name', 'Ahmed Hassan');
+    fill('#ng-email', 'ahmed@example.com');
+    fill('#ng-phone', '1001234567');
+    fill('#ng-password', 'NurseGulf2026');
+    document.querySelector('#ng-consent').checked = true;
+    submit();
+    await settle(200);
+  };
+
+  window.__run().then(function () { return new Promise(function (r) { setTimeout(r, 700); }); });
+})();
+</script>
+</body>
+</html>
