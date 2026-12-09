@@ -36,7 +36,7 @@ Writes `teaching/index.json` (110 rows, England only, `track: "teaching"`, `subj
 
 ## 2c. Demonstrator track - `python3 demonstrator_build.py`
 Writes `demonstrator/index.json` (نursing colleges, Gulf universities, `track: "demonstrator"`), separate from the nursing feed and from the teaching track.
-- Today it reads one board, Sultan Qaboos University's careers site: the listing, then one page per advert. Advert pages are cached 12 hours in `/downloads/nursegulf/cache/squ_detail.json`, so a daily run fetches only new adverts.
+- Today it reads one board, Sultan Qaboos University's careers site: the listing, then one page per advert. Advert pages are cached in `/downloads/nursegulf/cache/squ_detail.json` and refreshed a slice at a time: an advert is refetched when its cache is over 6 days old, when its closing date is within 2 days, or when it falls in today's rotating fifth. At most 80 pages per run, so a cold cache can never push a run past the command cap; whatever is left is picked up by the next run.
 - Keeps entry academic grades only (demonstrator, lecturer, teaching assistant, clinical instructor, instructor). Professorial grades are a different job and are dropped.
 - Rows past their closing date are dropped at build time. A row restricted to nationals says so in `eligibility`.
 - A university whose terms forbid reproduction is left out and named in SOURCES.md. RAKMHSU is out on its terms; do not add it back without a licence.

@@ -23,7 +23,14 @@ CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
 
 CACHE = '/downloads/nursegulf/cache/squ_detail.json'
-CACHE_HOURS = 12
+# A cold cache is 196 advert pages, which is more than one command may take, so the
+# builder refreshes a slice per run instead of everything at once: entries are refetched
+# when they are older than MAX_AGE_DAYS, when their closing date is within SOON_DAYS, or
+# when they fall in today's rotating fifth. MAX_FETCH caps the work in any single run.
+MAX_AGE_DAYS = 6
+SOON_DAYS = 2
+ROTATE = 5
+MAX_FETCH = 80
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demonstrator', 'index.json')
 
 DMU_LIST = 'https://qa.dmu.ae/careers'
@@ -141,9 +148,22 @@ def squ():
     cache = load_cache()
     now = time.time()
     fetched = 0
-    for j in jpids:
+    today = date.today()
+    slice_no = today.toordinal() % ROTATE
+    for idx, j in enumerate(jpids):
         hit = cache.get(j)
-        if hit and now - hit.get('at', 0) < CACHE_HOURS * 3600:
+        if hit:
+            age_days = (now - hit.get('at', 0)) / 86400.0
+            closing = (parse_squ_detail(hit.get('raw') or '') or {}).get('closing') or ''
+            soon = False
+            if closing:
+                try:
+                    soon = (datetime.strptime(closing, '%d-%m-%Y').date() - today).days <= SOON_DAYS
+                except ValueError:
+                    soon = False
+            if age_days < MAX_AGE_DAYS and not soon and idx % ROTATE != slice_no:
+                continue
+        if fetched >= MAX_FETCH:
             continue
         url = SQU_BASE + 'JobPositionDetails.aspx?jpid=' + j
         try:
@@ -190,9 +210,10 @@ def squ():
             'eligibility': 'Omani nationals only' if f['national_only'] else 'Open',
             'qualification': f['qualification'],
         })
+    stale = sum(1 for j in jpids if not cache.get(j, {}).get('raw'))
     print(f'squ: {len(jpids)} adverts on the board, {seen} read, '
           f'{len(rows)} entry-grade rows a nurse can hold, {dropped_past} past their closing date, '
-          f'{fetched} pages fetched this run')
+          f'{fetched} pages fetched this run' + (f', {stale} still unread (next run picks them up)' if stale else ''))
     return rows
 
 
