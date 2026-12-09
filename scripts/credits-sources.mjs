@@ -44,11 +44,20 @@ export function citedDocuments(bank) {
   return [...map.values()].sort((a, b) => a.label.localeCompare(b.label));
 }
 
+/* One lookup for both renderers: the static HTML and the hydrated page call this with the same map
+   (src/credits-note.json hostNotes), keyed by host without a leading www. A host with no entry
+   returns an empty string, so nothing renders for it. */
+export function hostNoteFor(url, hostNotes) {
+  if (!url || !hostNotes) return '';
+  const host = url.replace(/^https?:\/\//, '').split('/')[0].replace(/^www\./, '');
+  return hostNotes[host] || '';
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* The same markup src/Credits.tsx renders, so the hydrated page does not replace what the HTML
    already said with something that looks different. */
-export function documentCardHtml(d) {
+export function documentCardHtml(d, hostNotes) {
   const host = d.url ? d.url.replace(/^https?:\/\//, '').split('/')[0] : '';
   return (
     '<li class="ui-card credit">' +
@@ -57,15 +66,16 @@ export function documentCardHtml(d) {
     `<p class="credit-licence">${esc(d.licence)}</p>` +
     `<p class="credit-note">Cited by: ${esc(d.sets.join(', '))}</p>` +
     (d.url ? `<a class="credit-link" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a>` : '') +
+    (hostNoteFor(d.url, hostNotes) ? `<p class="credit-host-note">${esc(hostNoteFor(d.url, hostNotes))}</p>` : '') +
     '</li>'
   );
 }
 
-export function documentsSectionHtml(docs) {
+export function documentsSectionHtml(docs, hostNotes) {
   if (!docs || !docs.length) return '';
   return (
     '<h2 class="credit-sec">Documents cited on the interview pages</h2>' +
     '<p class="ui-note">The interview pages carry no source line, so this is where every document behind them is named: its terms, where to read it, and the sets it stands behind. It is built from the bank, so a document that arrives with a new set appears here with it.</p>' +
-    '<ul class="credit-list">' + docs.map(documentCardHtml).join('') + '</ul>'
+    '<ul class="credit-list">' + docs.map((d) => documentCardHtml(d, hostNotes)).join('') + '</ul>'
   );
 }

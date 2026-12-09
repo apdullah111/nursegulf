@@ -110,7 +110,7 @@ for (const row of IMAGES) {
    arrives with a new set appears here without a second edit. */
 /* One reader, shared with scripts/prerender.mjs, so the rows in the served HTML and the rows React
    renders cannot drift apart. */
-import { citedDocuments } from '../scripts/credits-sources.mjs';
+import { citedDocuments, hostNoteFor } from '../scripts/credits-sources.mjs';
 const CITED = citedDocuments(BANK) as { label: string; url: string; licence: string; sets: string[] }[];
 
 import note from './credits-note.json';
@@ -179,6 +179,9 @@ export function Credits() {
               <a className="credit-link" href={d.url} target="_blank" rel="noopener noreferrer">
                 {d.url.replace(/^https?:\/\//, '').split('/')[0]}
               </a>
+            ) : null}
+            {hostNoteFor(d.url, (note as { hostNotes?: Record<string, string> }).hostNotes) ? (
+              <p className="credit-host-note">{hostNoteFor(d.url, (note as { hostNotes?: Record<string, string> }).hostNotes)}</p>
             ) : null}
           </li>
         ))}

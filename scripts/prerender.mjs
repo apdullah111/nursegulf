@@ -362,7 +362,7 @@ for (const rel of APP_PATHS || []) {
      into the served HTML as well. It sits inside #root, so React replaces it on mount and a reader
      never sees it twice. */
   const license = rel === 'credits'
-    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>' + documentsSectionHtml(citedDocuments(INTERVIEW_BANK)) + '</div>'
+    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>' + documentsSectionHtml(citedDocuments(INTERVIEW_BANK), CREDITS_NOTE.hostNotes) + '</div>'
     : '';
   /* App routes get their block from scripts/app-blocks.mjs. It sits inside #root, so React replaces
      it on mount and nobody reads it twice. */

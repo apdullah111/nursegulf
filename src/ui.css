@@ -604,3 +604,5 @@ html body :is(a, button, input, select, textarea, summary, [role="button"], [tab
 /* the two controls that are painted inside a scrollable strip keep their ring inside the box so a
    parent's overflow does not clip it */
 .sim-cats button:focus-visible, .tabbar button:focus-visible { outline-offset: -3px !important; }
+
+.credit-host-note { margin: 6px 0 0; font-size: .78rem; opacity: .7; }
