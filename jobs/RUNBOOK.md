@@ -245,3 +245,51 @@ A page on the trust's own domain is not by itself permission. Check for an embed
 The German rows in the 8 December snapshot carried a `summary` of about 158 characters each, and across 201 postings it contained the word "Deutsch" zero times, "Sprach" zero, B2 zero, C1 zero, "Anerkennung" zero. The sample was Vivantes' "Ihre Aufgaben" block: the duties paragraph, not the advert. A language level and a recognition route live in "Ihr Profil", which a summary never reaches.
 
 So a corpus built from summaries cannot answer a question about language requirements, and a feed that shows a German vacancy without its language requirement is less useful than one that shows nothing. Today's feed carries no prose at all, which is a different and safe state; anything that needs the advert text must fetch the profile section itself.
+### Reading an advert in full: the two endpoints (2026-12-09)
+
+A posting URL is not the advert. On both platforms the page a candidate opens is a shell, and the
+text comes from one JSON call per posting. Two shapes cover every employer-own board in this feed.
+
+Oracle Cloud Recruiting (Spire `CX_4001`, Aster `CX`). The candidate page is about 29 KB of script
+and no text. The requisition is at
+
+    https://<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails
+      ?expand=all&onlyData=true&finder=ById;Id="<id>",siteNumber=<site>
+
+The id is quoted, the site code is bare, and the finder is `ById`; every `ByRequisitionId` spelling
+answers 400 "not valid". The advert is `ExternalDescriptionStr`, with
+`ExternalResponsibilitiesStr`, `ExternalQualificationsStr` and `ShortDescriptionStr` beside it.
+Read the finder out of the site's own JS bundle when it changes: `static.oracle.com/cdn/fa/oj-hcm-ce/`
+carries the call.
+
+Workday (Ramsay `ramsayhealthcare/Ramsay_Careers`, HCA `hcahealthcare/hcacareers`). The posting URL
+answers `{"widget":"redirect"}`. Convert it: drop the locale segment, drop a `recruiting` segment if
+there is one, and read
+
+    https://<host>/wday/cxs/<tenant>/<site>/job/<location>/<slug>
+
+where the tenant is the first label of the host, or the segment after `recruiting`. The advert is
+`jobPostingInfo.jobDescription`. Workday blocks on the TLS fingerprint, so use curl.
+
+Aster publishes no advert body at all. All 15 of its requisitions in Oman and Qatar (8 and 7)
+return an empty description, empty responsibilities, empty qualifications and empty skills: a
+title, a category, a schedule and a location, nothing else. Rows stay in the feed because the
+requisitions are real; the CV records mark them `text_source: title-only` and `cv_indexable: false`
+so nothing is scored against 90 characters.
+
+### CV requirement records (2026-12-09)
+
+`cv/rebuild.py` derives them from the feed, and the advert text it reads lives outside git at
+`/downloads/nursegulf/cvtext/<CC>/` (other people's copy; it does not belong in a repo or on the
+site). Delete a file there to force a refetch.
+
+The record key is `country|norm(employer)|norm(title)|norm(city)`, NFKD to ASCII with
+non-alphanumerics collapsed to one space. Where two postings share a key, both keep the base in
+`base_key` and their own key gains `|<posting id>`, so a colliding posting stays reachable; the
+others are listed in `also[]`. The page joins records to postings on the posting id, so the key is
+stability across refreshes, not the join.
+
+An item is written only where the fetched text says it. A clinical area needs the advert's title or
+two mentions in the body: one mention in a hospital's boilerplate is not a requirement of the post.
+Records ship to `src/public/cv/`, which is what the site build copies; the feed repo's `cv/` holds
+the same files and is the lane that generates them.

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T11:07:27.102790Z",
+ "built_at": "2026-12-09T11:15:08.750601Z",
  "country": "OM",
  "source": "advert pages on the employers' own boards, fetched today",
  "full_text": true,
@@ -7,6 +7,7 @@
  "postings": [
   {
    "key": "OM|aster dm healthcare|staff nurse aster royal hospital muscat|muscat",
+   "posting_id": "om-aster-dm-hea-53ce55943f",
    "id": "om-aster-dm-hea-53ce55943f",
    "title": "Staff Nurse - Aster Royal Hospital, Muscat",
    "employer": "Aster DM Healthcare",
@@ -18,7 +19,8 @@
    "years": null,
    "items": [],
    "chars": 104,
-   "text_source": "requisition fields only (board publishes no advert body)",
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false,
    "also": [
     {
      "id": "om-aster-dm-hea-b949c7e8af",
@@ -34,6 +36,7 @@
   },
   {
    "key": "OM|aster dm healthcare|midwife gynecology and obstetrics aster royal hospital muscat|muscat",
+   "posting_id": "om-aster-dm-hea-cf209cddd6",
    "id": "om-aster-dm-hea-cf209cddd6",
    "title": "Midwife - Gynecology and Obstetrics - Aster Royal Hospital, Muscat",
    "employer": "Aster DM Healthcare",
@@ -47,10 +50,41 @@
     "cl_midwifery"
    ],
    "chars": 114,
-   "text_source": "requisition fields only (board publishes no advert body)"
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false
+  },
+  {
+   "key": "OM|aster dm healthcare|staff nurse aster royal hospital muscat|muscat",
+   "posting_id": "om-aster-dm-hea-b949c7e8af",
+   "id": "om-aster-dm-hea-b949c7e8af",
+   "title": "Staff Nurse - Aster Royal Hospital, Muscat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13674",
+   "posted": "2023-01-09",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 104,
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false,
+   "also": [
+    {
+     "id": "om-aster-dm-hea-53ce55943f",
+     "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20534",
+     "posted": "2023-12-03"
+    },
+    {
+     "id": "om-aster-dm-hea-6fdb6547a5",
+     "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13111",
+     "posted": "2022-12-06"
+    }
+   ]
   },
   {
    "key": "OM|aster dm healthcare|staff nurse aster hospital muscat|muscat",
+   "posting_id": "om-aster-dm-hea-af11bb45dc",
    "id": "om-aster-dm-hea-af11bb45dc",
    "title": "Staff Nurse - Aster Hospital - Muscat",
    "employer": "Aster DM Healthcare",
@@ -62,10 +96,12 @@
    "years": null,
    "items": [],
    "chars": 94,
-   "text_source": "requisition fields only (board publishes no advert body)"
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false
   },
   {
    "key": "OM|aster dm healthcare|staff nurse al raffah poly clinic amerat|muscat",
+   "posting_id": "om-aster-dm-hea-d8aa417fbf",
    "id": "om-aster-dm-hea-d8aa417fbf",
    "title": "Staff Nurse - Al Raffah Poly clinic-Amerat",
    "employer": "Aster DM Healthcare",
@@ -77,10 +113,41 @@
    "years": null,
    "items": [],
    "chars": 104,
-   "text_source": "requisition fields only (board publishes no advert body)"
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false
+  },
+  {
+   "key": "OM|aster dm healthcare|staff nurse aster royal hospital muscat|muscat",
+   "posting_id": "om-aster-dm-hea-6fdb6547a5",
+   "id": "om-aster-dm-hea-6fdb6547a5",
+   "title": "Staff Nurse - Aster Royal Hospital, Muscat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13111",
+   "posted": "2022-12-06",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 104,
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false,
+   "also": [
+    {
+     "id": "om-aster-dm-hea-53ce55943f",
+     "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20534",
+     "posted": "2023-12-03"
+    },
+    {
+     "id": "om-aster-dm-hea-b949c7e8af",
+     "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13674",
+     "posted": "2023-01-09"
+    }
+   ]
   },
   {
    "key": "OM|aster dm healthcare|nursing assistant rehab centre aster hospital muscat|muscat",
+   "posting_id": "om-aster-dm-hea-76a390af6f",
    "id": "om-aster-dm-hea-76a390af6f",
    "title": "Nursing Assistant - Rehab Centre - Aster Hospital - Muscat",
    "employer": "Aster DM Healthcare",
@@ -92,10 +159,12 @@
    "years": null,
    "items": [],
    "chars": 96,
-   "text_source": "requisition fields only (board publishes no advert body)"
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false
   },
   {
    "key": "OM|aster dm healthcare|head nurse aster hospital ibri|ibri",
+   "posting_id": "om-aster-dm-hea-28f85b7ddc",
    "id": "om-aster-dm-hea-28f85b7ddc",
    "title": "Head Nurse - Aster Hospital - Ibri",
    "employer": "Aster DM Healthcare",
@@ -107,7 +176,8 @@
    "years": null,
    "items": [],
    "chars": 89,
-   "text_source": "requisition fields only (board publishes no advert body)"
+   "text_source": "title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)",
+   "cv_indexable": false
   }
  ]
 }

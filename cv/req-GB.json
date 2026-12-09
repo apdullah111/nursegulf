@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T11:07:24.733630Z",
+ "built_at": "2026-12-09T11:15:08.745802Z",
  "country": "GB",
  "source": "advert pages on the employers' own boards, fetched today",
  "full_text": true,
@@ -7,6 +7,7 @@
  "postings": [
   {
    "key": "GB|spire healthcare|nursing manager wards|ilford",
+   "posting_id": "gb-spire-health-4d760aca8c",
    "id": "gb-spire-health-4d760aca8c",
    "title": "Nursing Manager - Wards",
    "employer": "Spire Healthcare",
@@ -20,10 +21,12 @@
     "reg_nmc_uk"
    ],
    "chars": 5378,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|specialist nurse chemotherapy ftc|southampton",
+   "posting_id": "gb-spire-health-7b0f9e69ef",
    "id": "gb-spire-health-7b0f9e69ef",
    "title": "Specialist Nurse - Chemotherapy FTC",
    "employer": "Spire Healthcare",
@@ -36,16 +39,15 @@
    "items": [
     "reg_nmc_uk",
     "cert_iv",
-    "cl_mental",
-    "cl_icu",
-    "cl_cardiac",
     "cl_oncology"
    ],
    "chars": 4566,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse wards|cambridge",
+   "posting_id": "gb-spire-health-a7a07248fa",
    "id": "gb-spire-health-a7a07248fa",
    "title": "Bank Registered Nurse - Wards",
    "employer": "Spire Healthcare",
@@ -56,16 +58,16 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cl_mental",
     "cl_theatre",
-    "cl_periop_other",
     "cl_ortho"
    ],
    "chars": 2993,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|scrub nurse odp|stafford",
+   "posting_id": "gb-ramsay-healt-e4712af210",
    "id": "gb-ramsay-healt-e4712af210",
    "title": "Scrub Nurse/ODP",
    "employer": "Ramsay Health Care UK",
@@ -78,14 +80,15 @@
    "items": [
     "reg_nmc_uk",
     "soft_shift",
-    "cl_theatre",
-    "cl_oncology"
+    "cl_theatre"
    ],
    "chars": 4692,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse odp theatres duchy hospital|cornwall",
+   "posting_id": "gb-ramsay-healt-bdc3d13860",
    "id": "gb-ramsay-healt-bdc3d13860",
    "title": "Bank Staff Nurse/ODP Theatres Duchy Hospital",
    "employer": "Ramsay Health Care UK",
@@ -99,10 +102,12 @@
     "cl_theatre"
    ],
    "chars": 4797,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|sister charge nurse oncology|the harley street clinic",
+   "posting_id": "gb-hca-uk-20a43a082c",
    "id": "gb-hca-uk-20a43a082c",
    "title": "Sister/Charge Nurse - Oncology",
    "employer": "HCA UK",
@@ -119,10 +124,12 @@
     "cl_oncology"
    ],
    "chars": 5129,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse haematology|the christie private care",
+   "posting_id": "gb-hca-uk-4f7960fc09",
    "id": "gb-hca-uk-4f7960fc09",
    "title": "Staff Nurse - Haematology",
    "employer": "HCA UK",
@@ -139,10 +146,12 @@
     "cl_oncology"
    ],
    "chars": 5848,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|bank staff nurse med surg|bank",
+   "posting_id": "gb-hca-uk-a9416756eb",
    "id": "gb-hca-uk-a9416756eb",
    "title": "Bank Staff Nurse - Med/Surg",
    "employer": "HCA UK",
@@ -158,10 +167,12 @@
     "soft_shift"
    ],
    "chars": 4017,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|bank staff nurse general|bank",
+   "posting_id": "gb-hca-uk-674554e605",
    "id": "gb-hca-uk-674554e605",
    "title": "Bank Staff Nurse  - General",
    "employer": "HCA UK",
@@ -177,10 +188,12 @@
     "soft_shift"
    ],
    "chars": 3998,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|bank staff nurse general surgery|bank",
+   "posting_id": "gb-hca-uk-ba58a742bd",
    "id": "gb-hca-uk-ba58a742bd",
    "title": "BANK- Staff Nurse General Surgery",
    "employer": "HCA UK",
@@ -196,10 +209,12 @@
     "soft_shift"
    ],
    "chars": 3858,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff midwife|the portland hospital",
+   "posting_id": "gb-hca-uk-7832678512",
    "id": "gb-hca-uk-7832678512",
    "title": "Senior Staff Midwife",
    "employer": "HCA UK",
@@ -216,10 +231,12 @@
     "cl_midwifery"
    ],
    "chars": 4886,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse outpatients|united kingdom",
+   "posting_id": "gb-spire-health-fbebbcca92",
    "id": "gb-spire-health-fbebbcca92",
    "title": "Bank Registered Nurse - Outpatients",
    "employer": "Spire Healthcare",
@@ -234,10 +251,12 @@
     "sk_wound"
    ],
    "chars": 3446,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank itu nurse|manchester",
+   "posting_id": "gb-spire-health-e0ad5849a8",
    "id": "gb-spire-health-e0ad5849a8",
    "title": "Bank ITU Nurse",
    "employer": "Spire Healthcare",
@@ -250,15 +269,16 @@
    "items": [
     "reg_nmc_uk",
     "sk_ventilator",
-    "cl_periop_other",
     "cl_icu",
     "cl_cardiac"
    ],
    "chars": 3478,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank cancer nurse specialist sact|edinburgh",
+   "posting_id": "gb-spire-health-dc0474a7da",
    "id": "gb-spire-health-dc0474a7da",
    "title": "Bank Cancer Nurse Specialist - SACT",
    "employer": "Spire Healthcare",
@@ -273,10 +293,12 @@
     "cl_oncology"
    ],
    "chars": 2963,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|clinical nurse specialist breast service|edinburgh",
+   "posting_id": "gb-spire-health-ae83802207",
    "id": "gb-spire-health-ae83802207",
    "title": "Clinical Nurse Specialist - Breast Service",
    "employer": "Spire Healthcare",
@@ -288,14 +310,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cl_oncology",
-    "cl_ortho"
+    "cl_oncology"
    ],
    "chars": 4237,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|endoscopy nurse|chorley",
+   "posting_id": "gb-ramsay-healt-c0b02de29d",
    "id": "gb-ramsay-healt-c0b02de29d",
    "title": "Endoscopy Nurse",
    "employer": "Ramsay Health Care UK",
@@ -311,10 +334,12 @@
     "cl_theatre"
    ],
    "chars": 4884,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse oncology sact|chelmsford",
+   "posting_id": "gb-ramsay-healt-a22b2d0270",
    "id": "gb-ramsay-healt-a22b2d0270",
    "title": "Senior Staff Nurse - Oncology/ SACT",
    "employer": "Ramsay Health Care UK",
@@ -330,10 +355,12 @@
     "cl_oncology"
    ],
    "chars": 5012,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse wards|torquay",
+   "posting_id": "gb-ramsay-healt-57a17673f4",
    "id": "gb-ramsay-healt-57a17673f4",
    "title": "Staff Nurse - Wards",
    "employer": "Ramsay Health Care UK",
@@ -345,14 +372,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4250,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-76615dce71",
    "id": "gb-ramsay-healt-76615dce71",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -364,14 +392,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4258,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward nights|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-886e40ca74",
    "id": "gb-ramsay-healt-886e40ca74",
    "title": "Staff Nurse - Ward - Nights",
    "employer": "Ramsay Health Care UK",
@@ -383,14 +412,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4284,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse chemotherapy day unit|the christie private care",
+   "posting_id": "gb-hca-uk-85592eb445",
    "id": "gb-hca-uk-85592eb445",
    "title": "Senior Staff Nurse – Chemotherapy Day Unit",
    "employer": "HCA UK",
@@ -407,10 +437,12 @@
     "cl_oncology"
    ],
    "chars": 5420,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|lead clinical research nurse|sarah cannon research institute",
+   "posting_id": "gb-hca-uk-c7409161e5",
    "id": "gb-hca-uk-c7409161e5",
    "title": "Lead Clinical Research Nurse",
    "employer": "HCA UK",
@@ -427,10 +459,12 @@
     "cl_oncology"
    ],
    "chars": 6936,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse|2 locations",
+   "posting_id": "gb-hca-uk-bd4e62d318",
    "id": "gb-hca-uk-bd4e62d318",
    "title": "Staff Nurse",
    "employer": "HCA UK",
@@ -448,10 +482,12 @@
     "cl_midwifery"
    ],
    "chars": 5101,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse endoscopy|2 locations",
+   "posting_id": "gb-hca-uk-05f452cb7c",
    "id": "gb-hca-uk-05f452cb7c",
    "title": "Senior Staff Nurse - Endoscopy",
    "employer": "HCA UK",
@@ -468,10 +504,12 @@
     "cl_midwifery"
    ],
    "chars": 5851,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|blackpool",
+   "posting_id": "gb-spire-health-804e391325",
    "id": "gb-spire-health-804e391325",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -486,10 +524,12 @@
     "sk_wound"
    ],
    "chars": 2667,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse|nottingham",
+   "posting_id": "gb-ramsay-healt-7b23eaa984",
    "id": "gb-ramsay-healt-7b23eaa984",
    "title": "Bank Staff Nurse",
    "employer": "Ramsay Health Care UK",
@@ -500,14 +540,15 @@
    "level": "entry",
    "years": 50,
    "items": [
-    "reg_nmc_uk",
-    "cl_ortho"
+    "reg_nmc_uk"
    ],
    "chars": 3518,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|2 locations",
+   "posting_id": "gb-ramsay-healt-1c2ee0fe45",
    "id": "gb-ramsay-healt-1c2ee0fe45",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -519,14 +560,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4300,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse general surgery|london bridge hospital",
+   "posting_id": "gb-hca-uk-ba15084e14",
    "id": "gb-hca-uk-ba15084e14",
    "title": "Staff Nurse - General Surgery",
    "employer": "HCA UK",
@@ -539,17 +581,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_medication",
-    "cl_theatre",
-    "cl_midwifery",
-    "cl_icu",
-    "cl_dialysis",
-    "cl_oncology"
+    "cl_midwifery"
    ],
    "chars": 5043,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse urgent care centre|the princess grace hospital",
+   "posting_id": "gb-hca-uk-f331d1d906",
    "id": "gb-hca-uk-f331d1d906",
    "title": "Senior Staff Nurse – Urgent Care Centre",
    "employer": "HCA UK",
@@ -566,10 +606,12 @@
     "cl_midwifery"
    ],
    "chars": 4569,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse pre assessment|the harborne hospital",
+   "posting_id": "gb-hca-uk-992c4371e8",
    "id": "gb-hca-uk-992c4371e8",
    "title": "Staff Nurse - Pre-Assessment",
    "employer": "HCA UK",
@@ -582,17 +624,16 @@
    "items": [
     "reg_nmc_uk",
     "sk_medication",
-    "cl_theatre",
     "cl_periop_other",
-    "cl_midwifery",
-    "cl_cardiac",
-    "cl_oncology"
+    "cl_midwifery"
    ],
    "chars": 5717,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|sister charge nurse ivf|the lister hospital",
+   "posting_id": "gb-hca-uk-4739c3de59",
    "id": "gb-hca-uk-4739c3de59",
    "title": "Sister/Charge Nurse – IVF",
    "employer": "HCA UK",
@@ -608,10 +649,12 @@
     "cl_midwifery"
    ],
    "chars": 5748,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse outpatients|ilford",
+   "posting_id": "gb-spire-health-dca912b32a",
    "id": "gb-spire-health-dca912b32a",
    "title": "Registered Nurse - Outpatients",
    "employer": "Spire Healthcare",
@@ -623,14 +666,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "sk_wound",
-    "cl_mental"
+    "sk_wound"
    ],
    "chars": 3565,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|specialist nurse itu|surrey",
+   "posting_id": "gb-spire-health-8d2eb48dd5",
    "id": "gb-spire-health-8d2eb48dd5",
    "title": "Specialist Nurse ITU",
    "employer": "Spire Healthcare",
@@ -642,16 +686,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cl_mental",
-    "cl_theatre",
-    "cl_icu",
-    "cl_ortho"
+    "cl_icu"
    ],
    "chars": 3939,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|nursing manager outpatients|sutton",
+   "posting_id": "gb-spire-health-20818389b0",
    "id": "gb-spire-health-20818389b0",
    "title": "Nursing Manager - Outpatients",
    "employer": "Spire Healthcare",
@@ -663,15 +706,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cl_mental",
-    "cl_theatre",
-    "cl_icu"
+    "cl_mental"
    ],
    "chars": 6788,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse outpatients|chelmsford",
+   "posting_id": "gb-ramsay-healt-0045dfa398",
    "id": "gb-ramsay-healt-0045dfa398",
    "title": "Senior Staff Nurse - Outpatients",
    "employer": "Ramsay Health Care UK",
@@ -683,14 +726,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4631,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward nights|peterborough",
+   "posting_id": "gb-ramsay-healt-52ab647af9",
    "id": "gb-ramsay-healt-52ab647af9",
    "title": "Staff Nurse - Ward - Nights",
    "employer": "Ramsay Health Care UK",
@@ -702,14 +746,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4275,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse outpatients|elstree dtc",
+   "posting_id": "gb-hca-uk-66e664ca66",
    "id": "gb-hca-uk-66e664ca66",
    "title": "Senior Staff Nurse - Outpatients",
    "employer": "HCA UK",
@@ -726,10 +771,12 @@
     "cl_midwifery"
    ],
    "chars": 5779,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse endoscopy|the wellington hospital",
+   "posting_id": "gb-hca-uk-a968ebf4a9",
    "id": "gb-hca-uk-a968ebf4a9",
    "title": "Senior Staff Nurse - Endoscopy",
    "employer": "HCA UK",
@@ -742,16 +789,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_medication",
-    "cl_midwifery",
-    "cl_cardiac",
-    "cl_oncology",
-    "cl_ortho"
+    "cl_midwifery"
    ],
    "chars": 5754,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|sutton coldfield",
+   "posting_id": "gb-spire-health-19795ff8dd",
    "id": "gb-spire-health-19795ff8dd",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -763,14 +809,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cl_mental",
     "cl_ortho"
    ],
    "chars": 3668,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank specialist nurse cyp|manchester",
+   "posting_id": "gb-spire-health-72a303451d",
    "id": "gb-spire-health-72a303451d",
    "title": "Bank Specialist Nurse - CYP",
    "employer": "Spire Healthcare",
@@ -786,10 +833,12 @@
     "cl_paeds"
    ],
    "chars": 2964,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse odp theatre|preston",
+   "posting_id": "gb-ramsay-healt-0c2a56fe6d",
    "id": "gb-ramsay-healt-0c2a56fe6d",
    "title": "Staff Nurse/ODP - Theatre",
    "employer": "Ramsay Health Care UK",
@@ -806,10 +855,12 @@
     "cl_ortho"
    ],
    "chars": 5408,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank endometriosis clinical nurse specialist|colchester",
+   "posting_id": "gb-ramsay-healt-33e89677c2",
    "id": "gb-ramsay-healt-33e89677c2",
    "title": "Bank Endometriosis Clinical Nurse Specialist",
    "employer": "Ramsay Health Care UK",
@@ -823,10 +874,12 @@
     "reg_nmc_uk"
    ],
    "chars": 4618,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|anaesthetic practitioner odp rn|middlesbrough",
+   "posting_id": "gb-ramsay-healt-8eb2c359c8",
    "id": "gb-ramsay-healt-8eb2c359c8",
    "title": "Anaesthetic Practitioner - ODP/RN",
    "employer": "Ramsay Health Care UK",
@@ -843,10 +896,12 @@
     "cl_periop_other"
    ],
    "chars": 5243,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|bingley",
+   "posting_id": "gb-ramsay-healt-8a8bef36e8",
    "id": "gb-ramsay-healt-8a8bef36e8",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -858,14 +913,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4280,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse odp anaesthetics and recovery|torquay",
+   "posting_id": "gb-ramsay-healt-f4f30528f0",
    "id": "gb-ramsay-healt-f4f30528f0",
    "title": "Bank Staff Nurse/ODP Anaesthetics and Recovery",
    "employer": "Ramsay Health Care UK",
@@ -878,14 +934,15 @@
    "items": [
     "reg_nmc_uk",
     "cl_theatre",
-    "cl_periop_other",
-    "cl_oncology"
+    "cl_periop_other"
    ],
    "chars": 5160,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|outpatient staff nurse|exeter medical",
+   "posting_id": "gb-ramsay-healt-016d4d8e7b",
    "id": "gb-ramsay-healt-016d4d8e7b",
    "title": "Outpatient Staff Nurse",
    "employer": "Ramsay Health Care UK",
@@ -897,14 +954,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4293,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse outpatients|kettering",
+   "posting_id": "gb-ramsay-healt-ed565ed58d",
    "id": "gb-ramsay-healt-ed565ed58d",
    "title": "Bank Staff Nurse - Outpatients",
    "employer": "Ramsay Health Care UK",
@@ -915,11 +973,11 @@
    "level": "entry",
    "years": 50,
    "items": [
-    "reg_nmc_uk",
-    "cl_oncology"
+    "reg_nmc_uk"
    ],
    "chars": 3409,
    "text_source": "advert body",
+   "cv_indexable": true,
    "also": [
     {
      "id": "gb-ramsay-healt-20bb78f1a5",
@@ -930,6 +988,7 @@
   },
   {
    "key": "GB|ramsay health care uk|registered nurse wards|banbury",
+   "posting_id": "gb-ramsay-healt-efbbe07d56",
    "id": "gb-ramsay-healt-efbbe07d56",
    "title": "Registered Nurse - Wards",
    "employer": "Ramsay Health Care UK",
@@ -941,14 +1000,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4303,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse wards|ashtead",
+   "posting_id": "gb-ramsay-healt-e31dbe2d72",
    "id": "gb-ramsay-healt-e31dbe2d72",
    "title": "Senior Staff Nurse - Wards",
    "employer": "Ramsay Health Care UK",
@@ -960,14 +1020,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4650,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|salisbury",
+   "posting_id": "gb-ramsay-healt-80fa9e5a11",
    "id": "gb-ramsay-healt-80fa9e5a11",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -979,16 +1040,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_theatre",
-    "cl_oncology",
-    "cl_ortho"
+    "soft_shift"
    ],
    "chars": 4884,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank theatre scrub nurse orthopaedics|milton keynes",
+   "posting_id": "gb-ramsay-healt-27d5d0710e",
    "id": "gb-ramsay-healt-27d5d0710e",
    "title": "Bank Theatre Scrub Nurse – Orthopaedics",
    "employer": "Ramsay Health Care UK",
@@ -1001,14 +1061,15 @@
    "items": [
     "reg_nmc_uk",
     "cl_theatre",
-    "cl_oncology",
     "cl_ortho"
    ],
    "chars": 4253,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|lead duty nurse manager|the princess grace hospital",
+   "posting_id": "gb-hca-uk-1626103d85",
    "id": "gb-hca-uk-1626103d85",
    "title": "Lead Duty Nurse Manager",
    "employer": "HCA UK",
@@ -1022,14 +1083,15 @@
     "reg_nmc_uk",
     "cert_acls",
     "sk_medication",
-    "cl_midwifery",
-    "cl_ortho"
+    "cl_midwifery"
    ],
    "chars": 5649,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse itu|the wellington hospital",
+   "posting_id": "gb-hca-uk-4de6f40b7b",
    "id": "gb-hca-uk-4de6f40b7b",
    "title": "Senior Staff Nurse - ITU",
    "employer": "HCA UK",
@@ -1049,6 +1111,7 @@
    ],
    "chars": 6503,
    "text_source": "advert body",
+   "cv_indexable": true,
    "also": [
     {
      "id": "gb-hca-uk-5a768fa430",
@@ -1058,7 +1121,39 @@
    ]
   },
   {
+   "key": "GB|hca uk|senior staff nurse itu|the wellington hospital",
+   "posting_id": "gb-hca-uk-5a768fa430",
+   "id": "gb-hca-uk-5a768fa430",
+   "title": "Senior Staff Nurse - ITU",
+   "employer": "HCA UK",
+   "city": "The Wellington Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Senior-Staff-Nurse---ITU_0055277",
+   "posted": "2026-12-02",
+   "spec": "icu",
+   "level": "advanced",
+   "years": 50,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "sk_ventilator",
+    "cl_midwifery",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 6503,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-hca-uk-4de6f40b7b",
+     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Senior-Staff-Nurse---ITU_0055278-3",
+     "posted": "2026-12-02"
+    }
+   ]
+  },
+  {
    "key": "GB|spire healthcare|registered nurse|united kingdom",
+   "posting_id": "gb-spire-health-97fe4bc793",
    "id": "gb-spire-health-97fe4bc793",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1069,16 +1164,15 @@
    "level": "entry",
    "years": null,
    "items": [
-    "reg_nmc_uk",
-    "cl_mental",
-    "cl_icu",
-    "cl_cardiac"
+    "reg_nmc_uk"
    ],
    "chars": 4437,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|sheffield",
+   "posting_id": "gb-spire-health-766ebba5b4",
    "id": "gb-spire-health-766ebba5b4",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1091,14 +1185,15 @@
    "items": [
     "reg_nmc_uk",
     "soft_shift",
-    "cl_mental",
     "cl_theatre"
    ],
    "chars": 4228,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse ftc|blackpool",
+   "posting_id": "gb-spire-health-6256a6dd94",
    "id": "gb-spire-health-6256a6dd94",
    "title": "Registered Nurse FTC",
    "employer": "Spire Healthcare",
@@ -1113,10 +1208,12 @@
     "sk_wound"
    ],
    "chars": 2744,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|nursing team lead cyp|edinburgh",
+   "posting_id": "gb-spire-health-975c2a4c04",
    "id": "gb-spire-health-975c2a4c04",
    "title": "Nursing Team Lead - CYP",
    "employer": "Spire Healthcare",
@@ -1132,10 +1229,12 @@
     "cl_paeds"
    ],
    "chars": 3659,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|orthopaedic scrub nurse|kettering",
+   "posting_id": "gb-ramsay-healt-654255c463",
    "id": "gb-ramsay-healt-654255c463",
    "title": "Orthopaedic Scrub Nurse",
    "employer": "Ramsay Health Care UK",
@@ -1152,10 +1251,12 @@
     "cl_ortho"
    ],
    "chars": 6462,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|chs advocacy nurse specialist|corporate",
+   "posting_id": "gb-hca-uk-4484adec9d",
    "id": "gb-hca-uk-4484adec9d",
    "title": "CHS Advocacy Nurse Specialist",
    "employer": "HCA UK",
@@ -1171,10 +1272,12 @@
     "cl_midwifery"
    ],
    "chars": 6208,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse neonatal unit|the portland hospital",
+   "posting_id": "gb-hca-uk-718d13c73b",
    "id": "gb-hca-uk-718d13c73b",
    "title": "Senior Staff Nurse-Neonatal Unit",
    "employer": "HCA UK",
@@ -1188,14 +1291,15 @@
     "reg_nmc_uk",
     "sk_medication",
     "cl_midwifery",
-    "cl_icu",
     "cl_nicu"
    ],
    "chars": 5863,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|leeds",
+   "posting_id": "gb-spire-health-3d721c8a0c",
    "id": "gb-spire-health-3d721c8a0c",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1207,14 +1311,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "sk_wound",
-    "cl_theatre"
+    "sk_wound"
    ],
    "chars": 3789,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|elland",
+   "posting_id": "gb-spire-health-3fb64e5a35",
    "id": "gb-spire-health-3fb64e5a35",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1227,14 +1332,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_wound",
-    "soft_shift",
-    "cl_ortho"
+    "soft_shift"
    ],
    "chars": 4023,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|sact nurse|leicester",
+   "posting_id": "gb-spire-health-37747be538",
    "id": "gb-spire-health-37747be538",
    "title": "SACT Nurse",
    "employer": "Spire Healthcare",
@@ -1248,14 +1354,15 @@
     "reg_nmc_uk",
     "cert_iv",
     "sk_triage",
-    "cl_mental",
     "cl_oncology"
    ],
    "chars": 4336,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|wrexham",
+   "posting_id": "gb-spire-health-bfc02829c8",
    "id": "gb-spire-health-bfc02829c8",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1267,14 +1374,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "sk_wound",
-    "cl_theatre"
+    "sk_wound"
    ],
    "chars": 3529,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank specialist nurse|edinburgh",
+   "posting_id": "gb-spire-health-11c997e7e7",
    "id": "gb-spire-health-11c997e7e7",
    "title": "Bank Specialist Nurse",
    "employer": "Spire Healthcare",
@@ -1290,10 +1398,12 @@
     "cl_cardiac"
    ],
    "chars": 3051,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse ftc|surrey",
+   "posting_id": "gb-spire-health-cc7ff5be22",
    "id": "gb-spire-health-cc7ff5be22",
    "title": "Registered Nurse FTC",
    "employer": "Spire Healthcare",
@@ -1306,15 +1416,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_wound",
-    "cl_mental",
-    "cl_theatre",
     "cl_midwifery"
    ],
    "chars": 4294,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|nursing team lead wards|sutton",
+   "posting_id": "gb-spire-health-9a1435658b",
    "id": "gb-spire-health-9a1435658b",
    "title": "Nursing Team Lead - Wards",
    "employer": "Spire Healthcare",
@@ -1326,15 +1436,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cert_infection",
-    "cl_mental",
-    "cl_theatre"
+    "cert_infection"
    ],
    "chars": 3984,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank cancer nurse specialist|leicester",
+   "posting_id": "gb-spire-health-8f748ff5ba",
    "id": "gb-spire-health-8f748ff5ba",
    "title": "Bank Cancer Nurse Specialist",
    "employer": "Spire Healthcare",
@@ -1347,14 +1457,15 @@
    "items": [
     "cert_iv",
     "cert_infection",
-    "cl_mental",
     "cl_oncology"
    ],
    "chars": 4037,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|breast clinical nurse specialist bank|the wellington hospital",
+   "posting_id": "gb-hca-uk-597f9a1945",
    "id": "gb-hca-uk-597f9a1945",
    "title": "Breast Clinical Nurse Specialist Bank",
    "employer": "HCA UK",
@@ -1368,14 +1479,15 @@
     "reg_nmc_uk",
     "edu_postbasic",
     "sk_medication",
-    "cl_periop_other",
     "cl_oncology"
    ],
    "chars": 4297,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|nottingham",
+   "posting_id": "gb-spire-health-2fb1bb4473",
    "id": "gb-spire-health-2fb1bb4473",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1387,14 +1499,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_mental"
+    "soft_shift"
    ],
    "chars": 4688,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|manchester",
+   "posting_id": "gb-spire-health-2833a49641",
    "id": "gb-spire-health-2833a49641",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1407,16 +1520,15 @@
    "items": [
     "cert_iv",
     "cert_infection",
-    "sk_wound",
-    "cl_periop_other",
-    "cl_cardiac",
-    "cl_ortho"
+    "sk_wound"
    ],
    "chars": 3061,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|macclesfield",
+   "posting_id": "gb-spire-health-e85f4cdced",
    "id": "gb-spire-health-e85f4cdced",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1432,6 +1544,7 @@
    ],
    "chars": 3499,
    "text_source": "advert body",
+   "cv_indexable": true,
    "also": [
     {
      "id": "gb-spire-health-30f712a626",
@@ -1447,6 +1560,7 @@
   },
   {
    "key": "GB|spire healthcare|cath lab nurse|manchester",
+   "posting_id": "gb-spire-health-a8f817ffaa",
    "id": "gb-spire-health-a8f817ffaa",
    "title": "Cath Lab Nurse",
    "employer": "Spire Healthcare",
@@ -1461,10 +1575,12 @@
     "cl_cardiac"
    ],
    "chars": 2650,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|nursing manager pre assessment|manchester",
+   "posting_id": "gb-spire-health-723642279e",
    "id": "gb-spire-health-723642279e",
    "title": "Nursing Manager - Pre-Assessment",
    "employer": "Spire Healthcare",
@@ -1480,10 +1596,12 @@
     "cl_periop_other"
    ],
    "chars": 3760,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|registered ward nurse bank|ashtead",
+   "posting_id": "gb-ramsay-healt-6c73c7cb50",
    "id": "gb-ramsay-healt-6c73c7cb50",
    "title": "Registered Ward Nurse - Bank",
    "employer": "Ramsay Health Care UK",
@@ -1494,14 +1612,15 @@
    "level": "entry",
    "years": 50,
    "items": [
-    "reg_nmc_uk",
-    "cl_oncology"
+    "reg_nmc_uk"
    ],
    "chars": 3362,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse chemotherapy day unit|london bridge hospital",
+   "posting_id": "gb-hca-uk-b4a801bf19",
    "id": "gb-hca-uk-b4a801bf19",
    "title": "Senior Staff Nurse – Chemotherapy Day Unit",
    "employer": "HCA UK",
@@ -1518,10 +1637,12 @@
     "cl_oncology"
    ],
    "chars": 5651,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse|the princess grace hospital",
+   "posting_id": "gb-hca-uk-61984791d0",
    "id": "gb-hca-uk-61984791d0",
    "title": "Staff Nurse",
    "employer": "HCA UK",
@@ -1534,14 +1655,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_medication",
-    "cl_periop_other",
     "cl_midwifery"
    ],
    "chars": 5199,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse medical surgical|the lister hospital",
+   "posting_id": "gb-hca-uk-515c3a3ac6",
    "id": "gb-hca-uk-515c3a3ac6",
    "title": "Staff Nurse - Medical Surgical",
    "employer": "HCA UK",
@@ -1558,10 +1680,12 @@
     "cl_midwifery"
    ],
    "chars": 5487,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|macclesfield",
+   "posting_id": "gb-spire-health-5f14ddbd8b",
    "id": "gb-spire-health-5f14ddbd8b",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1573,14 +1697,79 @@
    "years": 2,
    "items": [
     "reg_nmc_uk",
-    "cl_oncology",
-    "cl_ortho"
+    "cl_oncology"
    ],
    "chars": 3272,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse|macclesfield",
+   "posting_id": "gb-spire-health-30f712a626",
+   "id": "gb-spire-health-30f712a626",
+   "title": "Bank Registered Nurse",
+   "employer": "Spire Healthcare",
+   "city": "MACCLESFIELD",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28828",
+   "posted": "2026-11-26",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_wound"
+   ],
+   "chars": 3499,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-spire-health-e85f4cdced",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
+     "posted": "2026-11-27"
+    },
+    {
+     "id": "gb-spire-health-df2c988bc8",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29127",
+     "posted": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse|macclesfield",
+   "posting_id": "gb-spire-health-df2c988bc8",
+   "id": "gb-spire-health-df2c988bc8",
+   "title": "Bank Registered Nurse",
+   "employer": "Spire Healthcare",
+   "city": "MACCLESFIELD",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29127",
+   "posted": "2026-11-26",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_wound"
+   ],
+   "chars": 3499,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-spire-health-e85f4cdced",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
+     "posted": "2026-11-27"
+    },
+    {
+     "id": "gb-spire-health-30f712a626",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28828",
+     "posted": "2026-11-26"
+    }
+   ]
   },
   {
    "key": "GB|spire healthcare|interim nursing team lead pre assessment|hove",
+   "posting_id": "gb-spire-health-a486d7de91",
    "id": "gb-spire-health-a486d7de91",
    "title": "Interim Nursing Team Lead - Pre-assessment",
    "employer": "Spire Healthcare",
@@ -1594,14 +1783,15 @@
     "reg_nmc_uk",
     "cert_iv",
     "sk_triage",
-    "cl_mental",
     "cl_periop_other"
    ],
    "chars": 5022,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse outpatients|ormskirk",
+   "posting_id": "gb-ramsay-healt-b4c3d4d08f",
    "id": "gb-ramsay-healt-b4c3d4d08f",
    "title": "Bank Staff Nurse - Outpatients",
    "employer": "Ramsay Health Care UK",
@@ -1613,10 +1803,12 @@
    "years": 50,
    "items": [],
    "chars": 4351,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse nights|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-6ea7038d11",
    "id": "gb-ramsay-healt-6ea7038d11",
    "title": "Staff Nurse - Nights",
    "employer": "Ramsay Health Care UK",
@@ -1631,10 +1823,12 @@
     "soft_shift"
    ],
    "chars": 4309,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse outpatients|york",
+   "posting_id": "gb-ramsay-healt-d11a06cc6c",
    "id": "gb-ramsay-healt-d11a06cc6c",
    "title": "Senior Staff Nurse - Outpatients",
    "employer": "Ramsay Health Care UK",
@@ -1649,14 +1843,15 @@
     "cert_iv",
     "sk_wound",
     "soft_shift",
-    "cl_theatre",
-    "cl_periop_other"
+    "cl_theatre"
    ],
    "chars": 4751,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse preoperative assessment|york",
+   "posting_id": "gb-ramsay-healt-ada85f9a65",
    "id": "gb-ramsay-healt-ada85f9a65",
    "title": "Senior Staff Nurse - Preoperative Assessment",
    "employer": "Ramsay Health Care UK",
@@ -1671,14 +1866,15 @@
     "cert_iv",
     "sk_wound",
     "soft_shift",
-    "cl_theatre",
-    "cl_periop_other"
+    "cl_theatre"
    ],
    "chars": 4789,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|nurse associate medical surgical ward|london bridge hospital",
+   "posting_id": "gb-hca-uk-099310e06c",
    "id": "gb-hca-uk-099310e06c",
    "title": "Nurse Associate - Medical & Surgical Ward",
    "employer": "HCA UK",
@@ -1695,10 +1891,12 @@
     "cl_cardiac"
    ],
    "chars": 5593,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|washington",
+   "posting_id": "gb-spire-health-551a9dc503",
    "id": "gb-spire-health-551a9dc503",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1712,10 +1910,12 @@
     "reg_nmc_uk"
    ],
    "chars": 2720,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse poa|ilford",
+   "posting_id": "gb-spire-health-be071ac1c3",
    "id": "gb-spire-health-be071ac1c3",
    "title": "Registered Nurse - POA",
    "employer": "Spire Healthcare",
@@ -1727,14 +1927,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "sk_medication",
-    "cl_mental"
+    "sk_medication"
    ],
    "chars": 3227,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|ormskirk",
+   "posting_id": "gb-ramsay-healt-6858c98b5b",
    "id": "gb-ramsay-healt-6858c98b5b",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -1746,14 +1947,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 3947,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse cardiothoracic|the harborne hospital",
+   "posting_id": "gb-hca-uk-07e447de7e",
    "id": "gb-hca-uk-07e447de7e",
    "title": "Staff Nurse – Cardiothoracic",
    "employer": "HCA UK",
@@ -1771,10 +1973,12 @@
     "cl_cardiac"
    ],
    "chars": 5543,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|reading",
+   "posting_id": "gb-spire-health-6cb56a3e92",
    "id": "gb-spire-health-6cb56a3e92",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1788,10 +1992,12 @@
     "reg_nmc_uk"
    ],
    "chars": 4680,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|birmingham",
+   "posting_id": "gb-spire-health-d564598b47",
    "id": "gb-spire-health-d564598b47",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -1803,16 +2009,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cert_infection",
-    "cl_mental",
-    "cl_theatre",
-    "cl_periop_other"
+    "cert_infection"
    ],
    "chars": 3789,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse kings lynn clinic|norwich",
+   "posting_id": "gb-spire-health-d049348f54",
    "id": "gb-spire-health-d049348f54",
    "title": "Bank Registered Nurse - Kings Lynn Clinic",
    "employer": "Spire Healthcare",
@@ -1827,16 +2032,15 @@
     "cert_iv",
     "cert_infection",
     "sk_wound",
-    "soft_shift",
-    "cl_mental",
-    "cl_cardiac",
-    "cl_ortho"
+    "soft_shift"
    ],
    "chars": 5407,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|hitchin",
+   "posting_id": "gb-ramsay-healt-dbfcf6372b",
    "id": "gb-ramsay-healt-dbfcf6372b",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -1851,10 +2055,38 @@
     "soft_shift"
    ],
    "chars": 4360,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|bank staff nurse outpatients|kettering",
+   "posting_id": "gb-ramsay-healt-20bb78f1a5",
+   "id": "gb-ramsay-healt-20bb78f1a5",
+   "title": "Bank Staff Nurse - Outpatients",
+   "employer": "Ramsay Health Care UK",
+   "city": "Kettering",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Kettering/Bank-Staff-Nurse---Outpatients_JR18094",
+   "posted": "2026-11-24",
+   "spec": "general",
+   "level": "entry",
+   "years": 50,
+   "items": [
+    "reg_nmc_uk"
+   ],
+   "chars": 3409,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-ramsay-healt-ed565ed58d",
+     "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Kettering/Bank-Staff-Nurse---Outpatients_JR18114",
+     "posted": "2026-12-02"
+    }
+   ]
   },
   {
    "key": "GB|spire healthcare|bank chemotherapy nurse|reading",
+   "posting_id": "gb-spire-health-799c87f1e3",
    "id": "gb-spire-health-799c87f1e3",
    "title": "Bank Chemotherapy Nurse",
    "employer": "Spire Healthcare",
@@ -1870,10 +2102,12 @@
     "cl_oncology"
    ],
    "chars": 4289,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank specialist nurse cancer services|brentwood",
+   "posting_id": "gb-spire-health-89ec080d67",
    "id": "gb-spire-health-89ec080d67",
    "title": "Bank Specialist Nurse - Cancer Services",
    "employer": "Spire Healthcare",
@@ -1886,14 +2120,15 @@
    "items": [
     "reg_nmc_uk",
     "cert_ils",
-    "cl_theatre",
     "cl_oncology"
    ],
    "chars": 3016,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse ftc|edinburgh",
+   "posting_id": "gb-spire-health-9bb7800f07",
    "id": "gb-spire-health-9bb7800f07",
    "title": "Registered Nurse FTC",
    "employer": "Spire Healthcare",
@@ -1907,10 +2142,12 @@
     "reg_nmc_uk"
    ],
    "chars": 4023,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse theatre|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-7e9d5e4866",
    "id": "gb-ramsay-healt-7e9d5e4866",
    "title": "Staff Nurse - Theatre",
    "employer": "Ramsay Health Care UK",
@@ -1928,6 +2165,7 @@
    ],
    "chars": 5369,
    "text_source": "advert body",
+   "cv_indexable": true,
    "also": [
     {
      "id": "gb-ramsay-healt-1e57905ecc",
@@ -1938,6 +2176,7 @@
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward day unit part time|middlesbrough",
+   "posting_id": "gb-ramsay-healt-fabfe0673d",
    "id": "gb-ramsay-healt-fabfe0673d",
    "title": "Staff Nurse Ward/Day Unit - Part Time",
    "employer": "Ramsay Health Care UK",
@@ -1949,15 +2188,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology",
-    "cl_ortho"
+    "soft_shift"
    ],
    "chars": 4602,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|clinical nurse specialist cns breast|st pauls op dtc",
+   "posting_id": "gb-hca-uk-22e869b23f",
    "id": "gb-hca-uk-22e869b23f",
    "title": "Clinical Nurse Specialist (CNS) – Breast",
    "employer": "HCA UK",
@@ -1975,10 +2214,12 @@
     "cl_oncology"
    ],
    "chars": 4855,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|nursing team lead wards|blackpool",
+   "posting_id": "gb-spire-health-3e7ef91153",
    "id": "gb-spire-health-3e7ef91153",
    "title": "Nursing Team Lead - Wards",
    "employer": "Spire Healthcare",
@@ -1990,14 +2231,15 @@
    "years": 40,
    "items": [
     "reg_nmc_uk",
-    "cert_infection",
-    "cl_oncology"
+    "cert_infection"
    ],
    "chars": 2535,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse ftc|wrexham",
+   "posting_id": "gb-spire-health-8e169b86b9",
    "id": "gb-spire-health-8e169b86b9",
    "title": "Registered Nurse FTC",
    "employer": "Spire Healthcare",
@@ -2011,10 +2253,12 @@
     "reg_nmc_uk"
    ],
    "chars": 3531,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|nottingham",
+   "posting_id": "gb-spire-health-9848dc2b55",
    "id": "gb-spire-health-9848dc2b55",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -2026,14 +2270,15 @@
    "years": 2,
    "items": [
     "reg_nmc_uk",
-    "sk_wound",
-    "cl_mental"
+    "sk_wound"
    ],
    "chars": 4886,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse wards|harpenden",
+   "posting_id": "gb-spire-health-e89737686f",
    "id": "gb-spire-health-e89737686f",
    "title": "Bank Registered Nurse - Wards",
    "employer": "Spire Healthcare",
@@ -2044,16 +2289,16 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cl_mental",
     "cl_theatre",
-    "cl_periop_other",
     "cl_ortho"
    ],
    "chars": 3221,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse ftc outpatients|harpenden",
+   "posting_id": "gb-spire-health-d4c8471620",
    "id": "gb-spire-health-d4c8471620",
    "title": "Registered Nurse FTC - Outpatients",
    "employer": "Spire Healthcare",
@@ -2069,10 +2314,12 @@
     "cl_midwifery"
    ],
    "chars": 4480,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|theatre scrub nurse odp|ashtead",
+   "posting_id": "gb-ramsay-healt-392f3b0a43",
    "id": "gb-ramsay-healt-392f3b0a43",
    "title": "Theatre Scrub Nurse/ODP",
    "employer": "Ramsay Health Care UK",
@@ -2088,10 +2335,12 @@
     "cl_theatre"
    ],
    "chars": 4356,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank ophthalmic scrub nurse odp|ashtead",
+   "posting_id": "gb-ramsay-healt-b10f91553c",
    "id": "gb-ramsay-healt-b10f91553c",
    "title": "Bank Ophthalmic Scrub Nurse/ODP",
    "employer": "Ramsay Health Care UK",
@@ -2103,14 +2352,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "cl_theatre",
-    "cl_oncology"
+    "cl_theatre"
    ],
    "chars": 3448,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|endoscopy theatre nurse odp bank|ashtead",
+   "posting_id": "gb-ramsay-healt-2ff6fd85ef",
    "id": "gb-ramsay-healt-2ff6fd85ef",
    "title": "Endoscopy Theatre Nurse/ODP - Bank",
    "employer": "Ramsay Health Care UK",
@@ -2122,14 +2372,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "cl_theatre",
-    "cl_oncology"
+    "cl_theatre"
    ],
    "chars": 3435,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|scrub nurse odp theatre practitioner|ashtead",
+   "posting_id": "gb-ramsay-healt-b530db968f",
    "id": "gb-ramsay-healt-b530db968f",
    "title": "Scrub Nurse/ODP - Theatre Practitioner",
    "employer": "Ramsay Health Care UK",
@@ -2145,10 +2396,12 @@
     "cl_theatre"
    ],
    "chars": 4356,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse ucc|the princess grace hospital",
+   "posting_id": "gb-hca-uk-e89e1c7e37",
    "id": "gb-hca-uk-e89e1c7e37",
    "title": "Staff Nurse-UCC",
    "employer": "HCA UK",
@@ -2166,10 +2419,12 @@
     "cl_midwifery"
    ],
    "chars": 4366,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse oncology|the wellington hospital",
+   "posting_id": "gb-hca-uk-78c447791d",
    "id": "gb-hca-uk-78c447791d",
    "title": "Senior Staff Nurse - Oncology",
    "employer": "HCA UK",
@@ -2184,10 +2439,12 @@
     "cl_oncology"
    ],
    "chars": 4507,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse outpatient|reading",
+   "posting_id": "gb-spire-health-9f0d4bdf2f",
    "id": "gb-spire-health-9f0d4bdf2f",
    "title": "Bank Registered Nurse- Outpatient",
    "employer": "Spire Healthcare",
@@ -2203,10 +2460,12 @@
     "soft_shift"
    ],
    "chars": 3742,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse outpatients|leicester",
+   "posting_id": "gb-spire-health-7fce57bc6b",
    "id": "gb-spire-health-7fce57bc6b",
    "title": "Bank Registered Nurse - Outpatients",
    "employer": "Spire Healthcare",
@@ -2221,10 +2480,12 @@
     "sk_wound"
    ],
    "chars": 3668,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|senior staff nurse oncology|the harley street clinic",
+   "posting_id": "gb-hca-uk-fa000f3f48",
    "id": "gb-hca-uk-fa000f3f48",
    "title": "Senior Staff Nurse - Oncology",
    "employer": "HCA UK",
@@ -2241,10 +2502,12 @@
     "cl_oncology"
    ],
    "chars": 5750,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse theatre scrub|stafford",
+   "posting_id": "gb-ramsay-healt-99bc858c85",
    "id": "gb-ramsay-healt-99bc858c85",
    "title": "Staff Nurse Theatre - Scrub",
    "employer": "Ramsay Health Care UK",
@@ -2257,15 +2520,15 @@
    "items": [
     "reg_nmc_uk",
     "soft_shift",
-    "cl_theatre",
-    "cl_oncology",
-    "cl_ortho"
+    "cl_theatre"
    ],
    "chars": 5102,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank specialist nurse cancer services|hove",
+   "posting_id": "gb-spire-health-6be3262ed1",
    "id": "gb-spire-health-6be3262ed1",
    "title": "Bank Specialist Nurse - Cancer Services",
    "employer": "Spire Healthcare",
@@ -2278,14 +2541,15 @@
    "items": [
     "reg_nmc_uk",
     "cert_iv",
-    "cl_mental",
     "cl_oncology"
    ],
    "chars": 3936,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse|hove",
+   "posting_id": "gb-spire-health-f3dac32d00",
    "id": "gb-spire-health-f3dac32d00",
    "title": "Registered Nurse",
    "employer": "Spire Healthcare",
@@ -2297,14 +2561,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "sk_wound",
-    "cl_mental"
+    "sk_wound"
    ],
    "chars": 2950,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse wards|nottingham",
+   "posting_id": "gb-ramsay-healt-7104fecfc9",
    "id": "gb-ramsay-healt-7104fecfc9",
    "title": "Bank Staff Nurse - Wards",
    "employer": "Ramsay Health Care UK",
@@ -2314,14 +2579,14 @@
    "spec": "theatre",
    "level": "entry",
    "years": 50,
-   "items": [
-    "cl_theatre"
-   ],
+   "items": [],
    "chars": 5167,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse pre assessment|stafford",
+   "posting_id": "gb-ramsay-healt-8cccbf8de9",
    "id": "gb-ramsay-healt-8cccbf8de9",
    "title": "Staff Nurse - Pre-Assessment",
    "employer": "Ramsay Health Care UK",
@@ -2336,10 +2601,12 @@
     "soft_shift"
    ],
    "chars": 4288,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|scrub nurse bank|milton keynes",
+   "posting_id": "gb-ramsay-healt-e4ec6f6aee",
    "id": "gb-ramsay-healt-e4ec6f6aee",
    "title": "Scrub nurse - Bank",
    "employer": "Ramsay Health Care UK",
@@ -2351,14 +2618,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "cl_theatre",
-    "cl_oncology"
+    "cl_theatre"
    ],
    "chars": 4110,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank orthopaedic scrub nurse odp|ashtead",
+   "posting_id": "gb-ramsay-healt-77b6a696d7",
    "id": "gb-ramsay-healt-77b6a696d7",
    "title": "Bank Orthopaedic Scrub Nurse/ODP",
    "employer": "Ramsay Health Care UK",
@@ -2370,14 +2638,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "cl_theatre",
-    "cl_oncology"
+    "cl_theatre"
    ],
    "chars": 3457,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse wards|hitchin",
+   "posting_id": "gb-ramsay-healt-e51c3ab2fc",
    "id": "gb-ramsay-healt-e51c3ab2fc",
    "title": "Senior Staff Nurse - Wards",
    "employer": "Ramsay Health Care UK",
@@ -2394,10 +2663,12 @@
     "soft_shift"
    ],
    "chars": 4699,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse ftc|reading",
+   "posting_id": "gb-spire-health-e07be93959",
    "id": "gb-spire-health-e07be93959",
    "title": "Registered Nurse FTC",
    "employer": "Spire Healthcare",
@@ -2411,10 +2682,12 @@
     "reg_nmc_uk"
    ],
    "chars": 4340,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|nursing associate outpatients|the harley street clinic",
+   "posting_id": "gb-hca-uk-2a7df79498",
    "id": "gb-hca-uk-2a7df79498",
    "title": "Nursing Associate - Outpatients",
    "employer": "HCA UK",
@@ -2433,10 +2706,12 @@
     "cl_midwifery"
    ],
    "chars": 5696,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse poa|gatwick",
+   "posting_id": "gb-spire-health-29fff9da04",
    "id": "gb-spire-health-29fff9da04",
    "title": "Registered Nurse - POA",
    "employer": "Spire Healthcare",
@@ -2448,14 +2723,15 @@
    "years": null,
    "items": [
     "cert_iv",
-    "sk_triage",
-    "cl_mental"
+    "sk_triage"
    ],
    "chars": 4494,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank paediatric recovery nurse|edinburgh",
+   "posting_id": "gb-spire-health-30594aef3f",
    "id": "gb-spire-health-30594aef3f",
    "title": "Bank Paediatric Recovery Nurse",
    "employer": "Spire Healthcare",
@@ -2472,10 +2748,12 @@
     "cl_periop_other"
    ],
    "chars": 2815,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse ward|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-f48630f7db",
    "id": "gb-ramsay-healt-f48630f7db",
    "title": "Bank Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -2487,14 +2765,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 3981,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|pre assessment lead nurse|banbury",
+   "posting_id": "gb-ramsay-healt-397dcd11e2",
    "id": "gb-ramsay-healt-397dcd11e2",
    "title": "Pre-Assessment Lead Nurse",
    "employer": "Ramsay Health Care UK",
@@ -2507,16 +2786,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_wound",
-    "soft_shift",
-    "cl_theatre",
-    "cl_periop_other",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 7850,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse outpatients|torquay",
+   "posting_id": "gb-ramsay-healt-4d9f0b2426",
    "id": "gb-ramsay-healt-4d9f0b2426",
    "title": "Bank Staff Nurse - Outpatients",
    "employer": "Ramsay Health Care UK",
@@ -2528,10 +2806,12 @@
    "years": 50,
    "items": [],
    "chars": 4232,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse ward|chelmsford",
+   "posting_id": "gb-ramsay-healt-f062797b7d",
    "id": "gb-ramsay-healt-f062797b7d",
    "title": "Bank Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -2543,14 +2823,44 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 3604,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|staff nurse theatre|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-1e57905ecc",
+   "id": "gb-ramsay-healt-1e57905ecc",
+   "title": "Staff Nurse Theatre",
+   "employer": "Ramsay Health Care UK",
+   "city": "Sawbridgeworth",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse-Theatre_JR17831-1",
+   "posted": "2026-11-13",
+   "spec": "theatre",
+   "level": "entry",
+   "years": 60,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift",
+    "cl_theatre",
+    "cl_periop_other"
+   ],
+   "chars": 5369,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-ramsay-healt-7e9d5e4866",
+     "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse---Theatre_JR17971",
+     "posted": "2026-11-23"
+    }
+   ]
   },
   {
    "key": "GB|ramsay health care uk|bank theatre scrub nurse odp|2 locations",
+   "posting_id": "gb-ramsay-healt-7c7ecc6a33",
    "id": "gb-ramsay-healt-7c7ecc6a33",
    "title": "Bank Theatre Scrub Nurse/ODP",
    "employer": "Ramsay Health Care UK",
@@ -2566,10 +2876,12 @@
     "cl_ortho"
    ],
    "chars": 4567,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|senior scrub nurse orthopaedics|chelmsford",
+   "posting_id": "gb-ramsay-healt-17f42e4f9f",
    "id": "gb-ramsay-healt-17f42e4f9f",
    "title": "Senior Scrub Nurse - Orthopaedics",
    "employer": "Ramsay Health Care UK",
@@ -2588,10 +2900,12 @@
     "cl_ortho"
    ],
    "chars": 7076,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|theatre nurse odp anaesthetics recovery|2 locations",
+   "posting_id": "gb-ramsay-healt-4f19467430",
    "id": "gb-ramsay-healt-4f19467430",
    "title": "Theatre Nurse/ODP - Anaesthetics/Recovery",
    "employer": "Ramsay Health Care UK",
@@ -2607,10 +2921,12 @@
     "cl_periop_other"
    ],
    "chars": 4096,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|manchester",
+   "posting_id": "gb-spire-health-7f42037a05",
    "id": "gb-spire-health-7f42037a05",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -2625,10 +2941,12 @@
     "sk_wound"
    ],
    "chars": 2454,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|ashtead",
+   "posting_id": "gb-ramsay-healt-62bb86dc32",
    "id": "gb-ramsay-healt-62bb86dc32",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -2640,14 +2958,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4751,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|york",
+   "posting_id": "gb-ramsay-healt-f7ede91a29",
    "id": "gb-ramsay-healt-f7ede91a29",
    "title": "Staff Nurse - Ward",
    "employer": "Ramsay Health Care UK",
@@ -2659,14 +2978,15 @@
    "years": 50,
    "items": [
     "reg_nmc_uk",
-    "soft_shift",
-    "cl_oncology"
+    "soft_shift"
    ],
    "chars": 4283,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|nursing associate medical ward|the princess grace hospital",
+   "posting_id": "gb-hca-uk-7a68ab3259",
    "id": "gb-hca-uk-7a68ab3259",
    "title": "Nursing Associate – Medical Ward",
    "employer": "HCA UK",
@@ -2685,10 +3005,12 @@
     "cl_midwifery"
    ],
    "chars": 6554,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|theatre scrub nurse odp orthopaedics|bingley",
+   "posting_id": "gb-ramsay-healt-a95bca899b",
    "id": "gb-ramsay-healt-a95bca899b",
    "title": "Theatre Scrub Nurse/ODP - Orthopaedics",
    "employer": "Ramsay Health Care UK",
@@ -2702,14 +3024,15 @@
     "reg_nmc_uk",
     "soft_shift",
     "cl_theatre",
-    "cl_cardiac",
     "cl_ortho"
    ],
    "chars": 5459,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|specialist breast care nurse outpatients|gatwick",
+   "posting_id": "gb-spire-health-7b2ef1b90c",
    "id": "gb-spire-health-7b2ef1b90c",
    "title": "Specialist Breast Care Nurse - Outpatients",
    "employer": "Spire Healthcare",
@@ -2723,14 +3046,15 @@
     "reg_nmc_uk",
     "edu_bsn",
     "sk_wound",
-    "cl_mental",
     "cl_theatre"
    ],
    "chars": 4769,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank specialist nurse outpatients|macclesfield",
+   "posting_id": "gb-spire-health-b9ccfb35c4",
    "id": "gb-spire-health-b9ccfb35c4",
    "title": "Bank Specialist Nurse - Outpatients",
    "employer": "Spire Healthcare",
@@ -2745,10 +3069,12 @@
     "cl_ortho"
    ],
    "chars": 4752,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|specialist nurse cyp|bristol",
+   "posting_id": "gb-spire-health-30d67198ef",
    "id": "gb-spire-health-30d67198ef",
    "title": "Specialist Nurse - CYP",
    "employer": "Spire Healthcare",
@@ -2759,15 +3085,15 @@
    "level": "specialist",
    "years": null,
    "items": [
-    "reg_nmc_uk",
-    "cl_paeds",
-    "cl_periop_other"
+    "reg_nmc_uk"
    ],
    "chars": 2887,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse wards|southend on sea",
+   "posting_id": "gb-spire-health-c347eac810",
    "id": "gb-spire-health-c347eac810",
    "title": "Bank Registered Nurse - Wards",
    "employer": "Spire Healthcare",
@@ -2777,15 +3103,14 @@
    "spec": "mental",
    "level": "entry",
    "years": null,
-   "items": [
-    "cl_mental",
-    "cl_ortho"
-   ],
+   "items": [],
    "chars": 3238,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank breast specialist nurse surgical|leicester",
+   "posting_id": "gb-spire-health-d04ad61173",
    "id": "gb-spire-health-d04ad61173",
    "title": "Bank Breast Specialist Nurse (Surgical)",
    "employer": "Spire Healthcare",
@@ -2798,14 +3123,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_wound",
-    "cl_mental",
     "cl_theatre"
    ],
    "chars": 4158,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|avon",
+   "posting_id": "gb-spire-health-90ac638a31",
    "id": "gb-spire-health-90ac638a31",
    "title": "Bank Registered Nurse",
    "employer": "Spire Healthcare",
@@ -2817,17 +3143,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cert_infection",
-    "cl_mental",
-    "cl_periop_other",
-    "cl_cardiac",
-    "cl_ortho"
+    "cert_infection"
    ],
    "chars": 4396,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|specialist nurse cancer services|reading",
+   "posting_id": "gb-spire-health-2f74bf7710",
    "id": "gb-spire-health-2f74bf7710",
    "title": "Specialist Nurse - Cancer Services",
    "employer": "Spire Healthcare",
@@ -2843,10 +3167,12 @@
     "cl_oncology"
    ],
    "chars": 5230,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
+   "posting_id": "gb-hca-uk-824fbc5845",
    "id": "gb-hca-uk-824fbc5845",
    "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
    "employer": "HCA UK",
@@ -2859,14 +3185,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_medication",
-    "cl_midwifery",
-    "cl_oncology"
+    "cl_midwifery"
    ],
    "chars": 5067,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse|the harley street clinic",
+   "posting_id": "gb-hca-uk-a4c4b60e23",
    "id": "gb-hca-uk-a4c4b60e23",
    "title": "Staff Nurse",
    "employer": "HCA UK",
@@ -2884,6 +3211,7 @@
    ],
    "chars": 4774,
    "text_source": "advert body",
+   "cv_indexable": true,
    "also": [
     {
      "id": "gb-hca-uk-55fbe3c154",
@@ -2894,6 +3222,7 @@
   },
   {
    "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
+   "posting_id": "gb-hca-uk-b7189b3d90",
    "id": "gb-hca-uk-b7189b3d90",
    "title": "Senior Staff Nurse – Oncology/Haematology",
    "employer": "HCA UK",
@@ -2907,15 +3236,16 @@
     "reg_nmc_uk",
     "cert_iv",
     "sk_medication",
-    "cl_theatre",
     "cl_midwifery",
     "cl_oncology"
    ],
    "chars": 5579,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse haematology|hca at uch",
+   "posting_id": "gb-hca-uk-3e8e43e14e",
    "id": "gb-hca-uk-3e8e43e14e",
    "title": "Staff Nurse – Haematology",
    "employer": "HCA UK",
@@ -2932,10 +3262,12 @@
     "cl_oncology"
    ],
    "chars": 4951,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse itu|london bridge hospital",
+   "posting_id": "gb-hca-uk-ea3f20931c",
    "id": "gb-hca-uk-ea3f20931c",
    "title": "Staff Nurse - ITU",
    "employer": "HCA UK",
@@ -2948,14 +3280,15 @@
    "items": [
     "reg_nmc_uk",
     "cl_midwifery",
-    "cl_icu",
-    "cl_cardiac"
+    "cl_icu"
    ],
    "chars": 5778,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|staff nurse spinal and thoracic|the princess grace hospital",
+   "posting_id": "gb-hca-uk-8db368fb09",
    "id": "gb-hca-uk-8db368fb09",
    "title": "Staff Nurse - Spinal and Thoracic",
    "employer": "HCA UK",
@@ -2968,14 +3301,15 @@
    "items": [
     "reg_nmc_uk",
     "sk_medication",
-    "cl_periop_other",
     "cl_midwifery"
    ],
    "chars": 4831,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
+   "posting_id": "gb-hca-uk-fcef8b2c82",
    "id": "gb-hca-uk-fcef8b2c82",
    "title": "Nursing Associate – Oncology & Haematology",
    "employer": "HCA UK",
@@ -2992,10 +3326,41 @@
     "cl_oncology"
    ],
    "chars": 5822,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse|the harley street clinic",
+   "posting_id": "gb-hca-uk-55fbe3c154",
+   "id": "gb-hca-uk-55fbe3c154",
+   "title": "Staff Nurse",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0051551-1",
+   "posted": null,
+   "spec": "maternity",
+   "level": "entry",
+   "years": 50,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "cl_midwifery"
+   ],
+   "chars": 4774,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-hca-uk-a4c4b60e23",
+     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
+     "posted": null
+    }
+   ]
   },
   {
    "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
+   "posting_id": "gb-hca-uk-56d153f898",
    "id": "gb-hca-uk-56d153f898",
    "title": "Bank Staff Nurse – Chemotherapy Day Unit",
    "employer": "HCA UK",
@@ -3011,10 +3376,12 @@
     "cl_oncology"
    ],
    "chars": 5577,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
+   "posting_id": "gb-hca-uk-bbc67d4d9e",
    "id": "gb-hca-uk-bbc67d4d9e",
    "title": "Nursing Associate – Neuro Rehabilitation",
    "employer": "HCA UK",
@@ -3028,11 +3395,11 @@
     "reg_nmc_uk",
     "sk_wound",
     "sk_medication",
-    "cl_midwifery",
-    "cl_icu"
+    "cl_midwifery"
    ],
    "chars": 5021,
-   "text_source": "advert body"
+   "text_source": "advert body",
+   "cv_indexable": true
   }
  ]
 }
