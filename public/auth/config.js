@@ -12,7 +12,7 @@ window.NURSEGULF_AUTH = {
   supabaseAnonKey: 'sb_publishable_A4FwNJlfVmdBnalGgp3dFg_RgB_J8Ax',
 
   brandName: 'NurseGulf',
-  supportEmail: 'nursegulf@mailfence.com',
+  supportEmail: 'nursegulf.eg@gmail.com',
 
   /* Activation codes are OFF. The site is static and cannot send email, so a
    * code has to be generated in the database, read by the administrator and
