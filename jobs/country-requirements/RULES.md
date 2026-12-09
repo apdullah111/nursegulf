@@ -1,0 +1,20 @@
+# Rules for a country requirement file
+
+These apply to every country file here, and to the page that renders them.
+
+1. **No country-level figure where the country sets the figure per category.** Germany sets the
+   language level per Land, the UAE sets experience per nursing title, Qatar sets it per scope of
+   practice, the United Kingdom per regulator. No sentence states a figure for the country in those
+   cases, and every figure carries the category it belongs to.
+2. **Regulated first.** The file says first whether the profession is regulated in that country, with
+   a source, before any route or level. `regulated_states` gives the four values;
+   `regulated_route_not_published` is a finding, not the same as unregulated and not the same as unread.
+3. **Unread stays unverified.** A field that was not read is marked `verified: false` with what was
+   read and where. A field that was sought and not found says so, with the URLs tried.
+4. **Cite the document, not just the URL.** Where a regulator serves hashed media files, quote the
+   section and page as well.
+5. **Regulator categories are not the adverts' title families.** Join them by a mapping that is
+   written down and marked unverified until an advert states its own category.
+6. **Licensing conditions are gate, never score.** Registration, the qualifying examination, primary
+   source verification and any language proof are conditions of being licensed at all. They sit beside
+   registration in the gate and are never scored against a CV.

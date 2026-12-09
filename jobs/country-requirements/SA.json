@@ -1,4 +1,6 @@
 {
+  "rules": "see RULES.md in this directory, six rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
   "country": "SA",
   "profession": "Registered nurse",
   "built_at": "2026-12-09T11:25:07.429174Z",
@@ -41,6 +43,13 @@
       "verified": false,
       "level": null,
       "caveat": "not read"
+    },
+    "experience_rule": {
+      "verified": true,
+      "statement": "experience must not be below one year for non-Saudis, with the exception of non-Saudis who hold a bachelor's degree in nursing and have a valid professional registration from their country",
+      "cite": "https://scfhs.org.sa/en/requirements-re-classification-based-new-qualifications",
+      "verified_at": "2026-12-09",
+      "caveat": "read on the page for re-classification based on new qualifications. It is the only years-of-experience figure found on the Commission's own pages so far; the classification categories themselves (technician, specialist, senior specialist, consultant) and their experience thresholds are not on the pages read."
     }
   },
   "regulated_states": {
