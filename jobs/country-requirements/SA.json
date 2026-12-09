@@ -35,7 +35,7 @@
         "professional registration certificate with a verification letter",
         "equalisation certificate from the Ministry of Education for Saudis holding academic qualifications from outside the Kingdom"
       ],
-      "caveat": "this is the page's list of what a classification application must contain. The nursing-specific classification categories, the years of experience and the classification exam are not on this page as read, so none of them is claimed.",
+      "caveat": "read from the classification requirements page (document list) and the scope-of-practice document (categories). The experience thresholds per category and the classification examination's own eligibility rules are not stated on the pages read.",
       "cite": "https://scfhs.org.sa/en/professional-classification-requirements",
       "verified_at": "2026-12-09"
     },
@@ -50,6 +50,24 @@
       "cite": "https://scfhs.org.sa/en/requirements-re-classification-based-new-qualifications",
       "verified_at": "2026-12-09",
       "caveat": "read on the page for re-classification based on new qualifications. It is the only years-of-experience figure found on the Commission's own pages so far; the classification categories themselves (technician, specialist, senior specialist, consultant) and their experience thresholds are not on the pages read."
+    },
+    "classification_categories": {
+      "verified": true,
+      "cite": "https://scfhs.org.sa/sites/default/files/2024-08/The%20Scope%20of%20Nursing%20and%20Midwifery%20Practice%20in%20Saudi%20Arabia%20%282%29_0.pdf",
+      "source_document": "The Scope of Nursing and Midwifery Practice in Saudi Arabia, SCFHS, August 2024, glossary",
+      "verified_at": "2026-12-09",
+      "categories": [
+        {
+          "category": "Nurse/Midwife Technician",
+          "requirement": "a minimum of three years of a nursing or midwifery diploma programme, the assessments required by the SCFHS, and continuing to meet the national standards of the nurse/midwife technician. National nurses and midwives who completed and were classified as technicians after two years of education fall under this category."
+        },
+        {
+          "category": "Nurse/Midwife Specialist",
+          "requirement": "a bachelor's degree in nursing or midwifery or its equivalent, the SCFHS assessments for entry into practice, and continuing to meet the national standards of the nurse/midwife specialist. Works autonomously and in collaboration with others."
+        }
+      ],
+      "registered_nurse_definition": "a self-regulated healthcare professional who graduated from a university or college of nursing or midwifery and passed the licensure examination set by the nursing and midwifery body; the document treats Registered Nurse as covering both classification levels",
+      "caveat": "the document sets the two categories and what each needs to qualify, and names the SCFHS assessments. It does not state years of experience for either category, so no experience threshold is claimed here. A third, advanced level (advanced practice) is noted in the document as not yet established."
     }
   },
   "regulated_states": {
