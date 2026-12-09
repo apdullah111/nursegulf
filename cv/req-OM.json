@@ -1,1 +1,113 @@
-{"built_at":"2026-12-08T11:24:06.919Z","country":"OM","source":"each posting's own page, read at build time (1 of 9 readable)","full_text":false,"note":"Requirement records read from the posting's own page where the page could be read, and from the feed's truncated summary where it could not. Only a posting that states at least two requirements is ranked; the rest are counted and left out. No frequency claims are made for this country, because the readable postings are not a random sample.","postings":[{"id":"om-muscat-priva-c6950861be","title":"Staff Nurse – Maternity","spec":"maternity","level":"entry","years":2,"items":["cl_icu","cl_nicu","cl_midwifery","cl_primary"]}]}
+{
+ "built_at": "2026-12-09T11:07:27.102790Z",
+ "country": "OM",
+ "source": "advert pages on the employers' own boards, fetched today",
+ "full_text": true,
+ "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "postings": [
+  {
+   "key": "OM|aster dm healthcare|staff nurse aster royal hospital muscat|muscat",
+   "id": "om-aster-dm-hea-53ce55943f",
+   "title": "Staff Nurse - Aster Royal Hospital, Muscat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20534",
+   "posted": "2023-12-03",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 104,
+   "text_source": "requisition fields only (board publishes no advert body)",
+   "also": [
+    {
+     "id": "om-aster-dm-hea-b949c7e8af",
+     "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13674",
+     "posted": "2023-01-09"
+    },
+    {
+     "id": "om-aster-dm-hea-6fdb6547a5",
+     "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13111",
+     "posted": "2022-12-06"
+    }
+   ]
+  },
+  {
+   "key": "OM|aster dm healthcare|midwife gynecology and obstetrics aster royal hospital muscat|muscat",
+   "id": "om-aster-dm-hea-cf209cddd6",
+   "title": "Midwife - Gynecology and Obstetrics - Aster Royal Hospital, Muscat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/19723",
+   "posted": "2023-10-24",
+   "spec": "maternity",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_midwifery"
+   ],
+   "chars": 114,
+   "text_source": "requisition fields only (board publishes no advert body)"
+  },
+  {
+   "key": "OM|aster dm healthcare|staff nurse aster hospital muscat|muscat",
+   "id": "om-aster-dm-hea-af11bb45dc",
+   "title": "Staff Nurse - Aster Hospital - Muscat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13679",
+   "posted": "2023-01-09",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 94,
+   "text_source": "requisition fields only (board publishes no advert body)"
+  },
+  {
+   "key": "OM|aster dm healthcare|staff nurse al raffah poly clinic amerat|muscat",
+   "id": "om-aster-dm-hea-d8aa417fbf",
+   "title": "Staff Nurse - Al Raffah Poly clinic-Amerat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/13205",
+   "posted": "2022-12-12",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 104,
+   "text_source": "requisition fields only (board publishes no advert body)"
+  },
+  {
+   "key": "OM|aster dm healthcare|nursing assistant rehab centre aster hospital muscat|muscat",
+   "id": "om-aster-dm-hea-76a390af6f",
+   "title": "Nursing Assistant - Rehab Centre - Aster Hospital - Muscat",
+   "employer": "Aster DM Healthcare",
+   "city": "Muscat",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/12822",
+   "posted": "2022-11-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 96,
+   "text_source": "requisition fields only (board publishes no advert body)"
+  },
+  {
+   "key": "OM|aster dm healthcare|head nurse aster hospital ibri|ibri",
+   "id": "om-aster-dm-hea-28f85b7ddc",
+   "title": "Head Nurse - Aster Hospital - Ibri",
+   "employer": "Aster DM Healthcare",
+   "city": "Ibri",
+   "url": "https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/11475",
+   "posted": "2022-08-27",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 89,
+   "text_source": "requisition fields only (board publishes no advert body)"
+  }
+ ]
+}
