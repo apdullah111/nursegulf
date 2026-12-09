@@ -1,1 +1,50 @@
-{"built_at":"2026-12-08T11:24:08.288Z","country":"LB","source":"each posting's own page, read at build time (3 of 7 readable)","full_text":false,"note":"Requirement records read from the posting's own page where the page could be read, and from the feed's truncated summary where it could not. Only a posting that states at least two requirements is ranked; the rest are counted and left out. No frequency claims are made for this country, because the readable postings are not a random sample.","postings":[{"id":"lb-lau-mc-94701693b1","title":"Registered Nurse ( Intensive Care Unit)","spec":"icu","level":"advanced","years":null,"items":["cl_icu"]},{"id":"lb-lau-mc-6877c843ae","title":"Registered Nurse ( Medical Surgical Unit","spec":"general","level":"entry","years":null,"items":[]},{"id":"lb-lau-mc-402051f923","title":"Registered Nurse (NICU/PICU)","spec":"paeds","level":"advanced","years":null,"items":["cl_icu","cl_nicu"]},{"id":"lb-lau-mc-c4fcff53d9","title":"Registered Nurse ( Emergency Room)","spec":"ed","level":"advanced","years":null,"items":["cl_icu","cl_ed"]},{"id":"lb-aubmc-61400d2290","title":"Registered Nurse - Infusion Center in Basile Outpatient","spec":"primary","level":"entry","years":5,"items":["edu_bsn","cl_oncology","cl_community","cl_primary","lang_arabic","lang_english"]},{"id":"lb-aubmc-3a27ccfb57","title":"Practical Nurse","spec":"general","level":"entry","years":2,"items":["cert_infection","lang_arabic","lang_english"]},{"id":"lb-aubmc-9a43fd517c","title":"Registered Nurse - Specialty Clinics Surgery","spec":"primary","level":"entry","years":5,"items":["edu_bsn","cl_community","sk_wound","lang_arabic","lang_english"]}]}
+{
+ "built_at": "2026-12-08T11:24:08.288Z",
+ "country": "LB",
+ "source": "each posting's own page, read at build time (3 of 7 readable)",
+ "full_text": false,
+ "note": "Requirement records read from the posting's own page where the page could be read, and from the feed's truncated summary where it could not. Only a posting that states at least two requirements is ranked; the rest are counted and left out. No frequency claims are made for this country, because the readable postings are not a random sample.",
+ "postings": [
+  {
+   "id": "lb-lau-mc-94701693b1",
+   "title": "Registered Nurse ( Intensive Care Unit)",
+   "spec": "icu",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "cl_icu"
+   ]
+  },
+  {
+   "id": "lb-lau-mc-6877c843ae",
+   "title": "Registered Nurse ( Medical Surgical Unit",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "lb-lau-mc-402051f923",
+   "title": "Registered Nurse (NICU/PICU)",
+   "spec": "paeds",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "cl_icu",
+    "cl_nicu"
+   ]
+  },
+  {
+   "id": "lb-lau-mc-c4fcff53d9",
+   "title": "Registered Nurse ( Emergency Room)",
+   "spec": "ed",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "cl_icu",
+    "cl_ed"
+   ]
+  }
+ ],
+ "pruned_at": "2026-12-09T11:16:01.834676Z"
+}
