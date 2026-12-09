@@ -1,4 +1,4 @@
-name: forms recheck
+name: documents recheck
 
 # /documents/ is a static mirror of the documents SCFHS, DataFlow, NCSBN and the state boards publish.
 # This re-checks all of them, plus the pages the official notices sit on, every five hours and
@@ -16,7 +16,7 @@ name: forms recheck
 
 on:
   schedule:
-    - cron: '0 */5 * * *'
+    - cron: '17 */5 * * *'   # minute 17, not minute 0: GitHub delays or drops scheduled fires at the top of the hour
   workflow_dispatch:
 
 permissions:

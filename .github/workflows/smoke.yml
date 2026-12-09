@@ -16,6 +16,9 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write   # to dispatch a missed sweep
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +38,31 @@ jobs:
           mkdir -p public/jobs
           git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
           node scripts/jobs-guard.mjs
+      # A cron we do not control will drop fires again: scheduled events are delayed at high load,
+      # and the top of the hour is the worst minute for it, which is why both sweeps sat at 01:13Z
+      # with two fires due and neither run. Every push repairs a missed sweep, so a dropped fire
+      # costs at most the gap between pushes rather than a day. One dispatch per workflow per push.
+      - name: a dropped sweep is caught up on the next push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          for wf in documents-recheck.yml forms-recheck.yml; do
+            created=$(gh run list --workflow "$wf" --limit 1 --json createdAt --jq '.[0].createdAt // ""' 2>/dev/null || echo "")
+            if [ -z "$created" ]; then
+              age=999999
+              echo "sweep catch-up: $wf has no run on record, so it is overdue"
+            else
+              age=$(( now - $(date -u -d "$created" +%s) ))
+            fi
+            if [ "$age" -gt 21600 ]; then
+              echo "sweep catch-up: $wf last ran ${age}s ago (over 6h), dispatching one run"
+              gh workflow run "$wf" || echo "sweep catch-up: dispatch of $wf failed, the schedule is still the fallback"
+            else
+              echo "sweep catch-up: $wf ran ${age}s ago, nothing to do"
+            fi
+          done
       - run: npm run build:site
       # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
       # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
