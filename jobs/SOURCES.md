@@ -231,7 +231,21 @@ rmg.applyourjobs.com, whose list sits behind postbacks and was not read.
 
 ### Egypt (EG) - 4 postings
 
-- **Forasna** - 4 postings - read from forasna.com - robots allowed, checked 9 Dec 2026.
+- **Andalusia Group** - 4 postings - read from the group's own careers portal at
+  people.andalusiagroup.net, backed by its own API at admin.people.andalusiagroup.net/api/vacancies.
+  The list answers one plain GET per page (110 vacancies on 9 Dec 2026, five nursing titles, four nurse
+  posts; "Inpatient Nurse Aid" is an aide role and stays out) and the advert is one more call by slug,
+  which carries the employer's own posted date and the number of openings. Terms looked for in five
+  places on 9 Dec 2026: people.andalusiagroup.net/robots.txt allows all,
+  admin.people.andalusiagroup.net/robots.txt disallows nothing, www.andalusiagroup.net/robots.txt
+  allows all, /terms and /privacy render the app shell with no content, and the settings field behind
+  them (api/settings/privacy) is empty. No terms page exists. The group's only rights language is a
+  bare "All rights reserved" in the corporate footer. These four postings are dated 27 and 28 July
+  2025 and the portal still lists them as open with a headcount, so they ship under the owner's
+  older-than-a-year rule with their date on the card.
+
+Forasna, a national board, carried four Egyptian rows until 9 Dec 2026 and they are out: a row sourced
+that way is allowed only where the employer is named and is a hospital, and those four named nobody.
 
 ### India (IN) - 25 postings
 
@@ -362,6 +376,11 @@ rmg.applyourjobs.com, whose list sits behind postbacks and was not read.
 - **Insel Gruppe (Switzerland)** - individual postings are server-rendered at
   jobs.inselgruppe.ch/offene-stellen/<slug>/<uuid>, but the list that enumerates them was not found: the
   list paths on that host answer 404 and the main site's list is filled by script. Unread, not empty.
+- **Dar Al Fouad (Egypt)** and **Misr International Hospital (Egypt)** - no reachable board:
+  www.daralfouad.com and www.misrinternationalhospital.com do not resolve at all, and daralfouad.org
+  answers without a vacancy section. Neither has been skipped silently; there is nothing to read.
+- **Ministry of Health, Egypt** - www.mohp.gov.eg and jobs.mohp.gov.eg time out on 443 and on 80 with no
+  page back. That is a network path on our side, not a refusal, so it is worth another route later.
 
 ## What each row carries
 
