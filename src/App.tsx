@@ -432,15 +432,21 @@ function LockedLabel({ children, lockedText }: any) {
   return useSignedOut() ? <>{lockedText}</> : <>{children}</>;
 }
 
+/* One way into the account card, shared by every entry point: the nav, the answer gate and the
+   primary button on a practice item. Signed out, that button used to sit disabled while its label
+   promised "Sign in to answer", so the one path from wanting to answer a question to having an
+   account dead-ended on a press that did nothing. */
+function openAccountCard(mode: 'signin' | 'signup') {
+  const a = (window as any).NurseGulfAuth;
+  if (a && a.open) { a.open(mode); return; }
+  const load = (window as any).__ngLoadAuth;
+  if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open(mode); });
+}
+
 function AnswerGate() {
   const signedOut = useSignedOut();
   if (!signedOut) return null;
-  const open = () => {
-    const a = (window as any).NurseGulfAuth;
-    if (a && a.open) { a.open('signup'); return; }
-    const load = (window as any).__ngLoadAuth;
-    if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open('signup'); });
-  };
+  const open = () => openAccountCard('signup');
   return (
     <div className="ans-gate" role="note">
       <p><b>Answering needs an account.</b> Sign in and your answers and progress stay with your account, on any device.</p>
@@ -1504,6 +1510,7 @@ function SataSummary({ item, answer, rule }: { item: Item; answer: Answer; rule:
 }
 
 function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRetry, store, setStore, go }: any) {
+  const signedOut = useSignedOut();
   const collection = sectionId.startsWith('c:') ? COLLECTIONS.find((c) => c.id === sectionId.slice(2)) : null;
   /* A question opened by id. This used to be read only when import.meta.env.DEV was true, so in a
      production build the parameter was read and thrown away and the runner drew whatever it liked:
@@ -1741,7 +1748,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
-            ? <button className="btn p" data-gate="" disabled={pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
+            ? <button className="btn p" data-gate="" disabled={signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={signedOut ? () => openAccountCard('signup') : check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
         </div>
       </div>

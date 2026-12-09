@@ -385,6 +385,8 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
         </div>
       </header>
 
+      {c.profile ? <p className="iv-lede">{c.profile}</p> : null}
+
       {inside.length ? (
         <div className={'ph-strip' + (inside.length === 1 ? ' ph-strip--single' : '')}>
           {inside.map((p) => (

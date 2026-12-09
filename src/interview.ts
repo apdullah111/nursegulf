@@ -64,6 +64,8 @@ export type Collection = {
   city?: string;
   /** the country the hospital is in: a dimension of the data, not a separate section */
   country?: string;
+  /** one paragraph on what the hospital is, shown under its name on its own page */
+  profile?: string | null;
   /** the order the section lists them in: the owner's order first, then the rest */
   rank?: number;
   logo?: string | null;
