@@ -86,16 +86,19 @@
   /* A click that lands before the session probe answers is held, not decided: signed in, it is
      replayed at the control the person aimed at; signed out, it opens the account dialog. */
   function whenSettled(fn) {
-    if (phase !== 'unknown') { fn(); return; }
+    if (phase !== 'unknown') { fn(true); return; }
     var done = false;
-    var go = function () {
+    var timer = null;
+    var onAuth = function () { finish(true); };
+    var finish = function (settled) {
       if (done) return;
       done = true;
-      window.removeEventListener('ng:auth', go);
-      fn();
+      window.removeEventListener('ng:auth', onAuth);
+      if (timer) clearTimeout(timer);
+      fn(settled);
     };
-    window.addEventListener('ng:auth', go);
-    setTimeout(go, 5000);
+    window.addEventListener('ng:auth', onAuth);
+    timer = setTimeout(function () { finish(false); }, 5000);
   }
 
   var ui = {};
@@ -1203,7 +1206,12 @@
        ask serves both. The click is held until the session probe answers, never decided before it:
        settled and signed in it is replayed at the control the person aimed at, settled and signed
        out they get the card. */
-    whenSettled(function () {
+    whenSettled(function (settled) {
+      /* A probe that has not answered in five seconds is a slow probe, not a signed-out visitor.
+         The click is dropped rather than turned into an account card the person never asked for:
+         a stray tap on a gallery arrow on a weak connection must not read as the site grabbing
+         them. They can tap again, and once the probe has answered the card is the right answer. */
+      if (!settled) { state.pending = null; return; }
       if (hasAccess()) { replayPending(); return; }
       openDialog('signup');
     });
